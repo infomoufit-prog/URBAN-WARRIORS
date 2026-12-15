@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-07T21:25:23.437Z",
+  "generated_at": "2026-10-16T23:20:48.328Z",
   "master_locale": "es",
   "master_catalog_keys": 1881,
   "locales": {
@@ -78,7 +78,7 @@
   },
   "errors": [],
   "warnings": [],
-  "active_translation_references": 1301,
+  "active_translation_references": 1302,
   "missing_active_keys_by_locale": {
     "es": [],
     "en": [],
