@@ -1,3 +1,4 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
   command = "npm run release:build"
   publish = "dist"
@@ -69,6 +70,20 @@
   force = true
 
 [[redirects]]
+  from = "/directorio-deportivo"
+  to = "/directorio-deportivo.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/js/modules/sport-examples.js"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, nosnippet"
+[[headers]]
+  for = "/assets/demo-sport/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, nosnippet"

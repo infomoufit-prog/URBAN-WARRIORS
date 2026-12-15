@@ -12,7 +12,7 @@ import { generateEventGraphic, shareGraphic, shareUrl, qrSvg } from './kombax-ev
 import { mediaFrameAttrs, mediaFrameStyle, effectiveMediaPresentation, openMediaFramingEditor } from '../ui/media-framing.js';
 import { openVideoCoverEditor } from '../ui/video-cover.js';
 import { renderCompetitionPreparation, registerOfficialWeighIn } from './competition-preparation.js';
-import { openFighterDiscovery } from './fighter-discovery.js';
+
 import { openKombaxDiscovery } from './kombax-discovery.js';
 import { openEventBrandSponsorshipSettings } from './brand-business.js';
 import { renderPlanServices } from './plan-services.js';
@@ -1405,7 +1405,7 @@ async function openFightCardManager(event,{returnToBuilder=false}={}){
   wrap.querySelector('#kx-fight-card-poster-remove')?.addEventListener('click',async buttonEvent=>{if(!currentPoster)return;if(!confirm('¿Retirar el cartel gráfico de la cartelera? Los combates estructurados no se eliminan.'))return;const button=buttonEvent.currentTarget;button.disabled=true;try{await repos.kombaxEvents.removeMedia(currentPoster);invalidateEventDetail(fresh.id);toast('Cartel gráfico retirado.');setTimeout(()=>openFightCardManager(fresh,{returnToBuilder}),120);}catch(error){button.disabled=false;toast(error?.message||'No se pudo retirar el cartel.','error');}});
   wrap.querySelector('#kx-manager-add-fight')?.addEventListener('click',()=>openFightEditor(fresh,null,{returnToBuilder}));
   wrap.querySelector('#kx-manager-add-participants')?.addEventListener('click',()=>openParticipantManager(fresh,{returnToBuilder}));
-  wrap.querySelector('#kx-manager-find-fighter')?.addEventListener('click',()=>openFighterDiscovery({event:fresh,onInvited:()=>toast('Invitación registrada en el evento.')}));
+  wrap.querySelector('#kx-manager-find-fighter')?.addEventListener('click',()=>openKombaxDiscovery({preset:'competitor',event:fresh}));
   wrap.querySelector('#kx-manager-back-builder')?.addEventListener('click',()=>openEventBuilder(fresh));
   wrap.querySelectorAll('[data-kx-fight-edit]').forEach(b=>b.addEventListener('click',()=>{const row=fights.find(x=>String(x.id)===String(b.dataset.kxFightEdit));if(row)openFightEditor(fresh,row,{returnToBuilder});}));
   wrap.querySelectorAll('[data-kx-fight-remove]').forEach(b=>b.addEventListener('click',async()=>{const row=fights.find(x=>String(x.id)===String(b.dataset.kxFightRemove));if(!row)return;if(!confirm(`¿Eliminar ${row.a_nombre||'Competidor A'} vs ${row.b_nombre||'Competidor B'} de la Fight Card?`))return;b.disabled=true;try{await repos.kombaxEvents.removeFight(row.id);invalidateEventDetail(fresh.id);toast('Combate retirado de la Fight Card.');setTimeout(()=>openFightCardManager(fresh,{returnToBuilder}),120);}catch(error){b.disabled=false;toast(error?.message||'No se pudo eliminar el combate.','error')}}));

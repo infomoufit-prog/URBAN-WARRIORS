@@ -1,4 +1,6 @@
 export default {
+  "discoveryNavSubtitle": "\u0e19\u0e31\u0e01\u0e2a\u0e39\u0e49\u0e41\u0e25\u0e30\u0e1b\u0e23\u0e30\u0e27\u0e31\u0e15\u0e34\u0e01\u0e35\u0e2c\u0e32",
+  "discoveryCta": "\u0e04\u0e49\u0e19\u0e2b\u0e32\u0e19\u0e31\u0e01\u0e2a\u0e39\u0e49",
   "title": "KOMBAX Social",
   "network": "เครือข่ายของฉัน",
   "hero": {

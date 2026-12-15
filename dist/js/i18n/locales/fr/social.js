@@ -1,4 +1,6 @@
 export default {
+  "discoveryNavSubtitle": "Combattants et fiches sportives",
+  "discoveryCta": "D\u00e9couvrir des combattants",
   "title": "KOMBAX Social",
   "network": "Mon réseau",
   "hero": {

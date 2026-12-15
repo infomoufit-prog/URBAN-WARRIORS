@@ -1,9 +1,4 @@
-KOMBAX R280 / build 20178 - CANDIDATO ACUMULATIVO
-Base: 9fb9a6ccc9664730bba6b61111ebbc2c4b675268, rama work/multiacceso-federativa-r280, cambios sin commit. Main/deploy observado: 500bff7bff8df34a21d6d7d9af2e1f7d139aa178.
-Proyecto completo con HQ coordinacion interna previa, multiacceso, directorio deportivo independiente, varias licencias y combates totales/ganados/perdidos/empates declarados. Sin UI Owner-Kombax HQ ni migracion 20261215120000_kombax_hq_v1.sql.
-Pruebas: 16/16 multiacceso, 23/23 deportiva, 227/227 cuatro suites previas; build Node24 136 PASS, 3 P2 i18n heredados. Candidato sin certificar para produccion.
-PENDIENTES CRITICOS: Node22+npm ci limpio; Auth/Supabase aislado completo; RLS por contexto activo; QA movil/escritorio; reconciliacion R33/v200. Cola de coincidencias pendiente interfaz manual; nuevas traducciones nativas pendientes (fallback ingles). Sin acceso anonimo al directorio.
-La configuracion publica heredada apunta al backend existente. Configurar Supabase aislado y CSP antes de ejecutar la app. No ejecutar scripts deploy ni migraciones productivas.
-Node22: npm ci y npm run release:build. Netlify publish=dist, NODE_VERSION=22.
-Migraciones candidatas nuevas: 20261215170000_kombax_multiaccess_r280.sql y 20261215171000_kombax_sport_directory_r280.sql. Bootstrap historico 082 recuperado de entrega saneada previa, parametrizado; no reaplicar a produccion.
-Usuario ha autorizado este ZIP candidato. Informe detallado: informes-tecnicos/R280_MULTIACCESO_FICHA_DEPORTIVA_CIERRE.md. Los informes anteriores conservan su fecha y pendientes; este LEEME identifica el empaquetado actual.
+KOMBAX R280 build 20178 - ZIP ACUMULATIVO DEL PILOTO
+Leer informes-tecnicos/ENTREGA_NETLIFY_Y_CARNETS_FICTICIOS_R280.md antes de desplegar.
+Incluye web, dist, Android, scripts, migraciones y los tres carnets ficticios. El directorio publico real sigue apagado. No se ha publicado.
+Para la portada/directorio local ficticio: ejecutar ABRIR_DIRECTORIO_PUBLICO_LOCAL.cmd.

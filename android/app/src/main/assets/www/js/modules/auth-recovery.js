@@ -11,7 +11,7 @@ function openCodeStep({email,onComplete}){
     subtitle:`Hemos procesado la solicitud para ${email}. Introduce el código recibido y elige una nueva contraseña.`,
     width:'620px',
     fields:[
-      {name:'token',label:'Código de verificación',required:true,maxLength:6,placeholder:'000000',help:'Código de 6 dígitos enviado por correo.'},
+      {name:'token',label:'Código de verificación',required:true,placeholder:'000000',help:'Código de 6 dígitos enviado por correo.'},
       {name:'password',label:'Nueva contraseña',type:'password',required:true,help:'Mínimo 8 caracteres.'},
       {name:'password_repeat',label:'Repite la nueva contraseña',type:'password',required:true}
     ],
@@ -26,6 +26,11 @@ function openCodeStep({email,onComplete}){
       setTimeout(()=>onComplete?.(email),340);
     }
   });
+  const codeInput=modal.form.elements.token;
+  codeInput.inputMode='numeric';
+  codeInput.autocomplete='one-time-code';
+  codeInput.pattern='[0-9]{6}';
+  codeInput.title='Introduce los seis dígitos completos del código.';
   const actions=modal.form.querySelector('.modal-actions');
   const resend=document.createElement('button');
   resend.type='button';resend.className='btn btn-ghost';resend.textContent='Reenviar código';

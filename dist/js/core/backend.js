@@ -1,3 +1,4 @@
+import {makeStudentInvitationHint} from './club-invite-entry.js';
 import { SupabaseClient, AuthExpiredError } from './supabase.js';
 import { state } from './state.js';
 import { clubSessionRole } from './club-session-role.js';
@@ -215,7 +216,7 @@ export const backend={
     state.clearError();
     const normalized=String(email||'').trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized))throw new Error('Indica un correo electrónico válido.');
-    try{await client.requestPasswordRecovery(normalized);}
+    try{await new SupabaseClient(cfg.supabase,{persistAuth:false}).requestPasswordRecovery(normalized);}
     catch(error){
       const message=String(error?.message||'');
       if(/rate.?limit|too many|frequent|seconds|429/i.test(message)||Number(error?.status)===429)throw new Error('Has solicitado códigos demasiado rápido. Espera un momento antes de volver a intentarlo.');
@@ -231,17 +232,26 @@ export const backend={
     const next=String(password||'');
     if(!/^\d{6}$/.test(code))throw new Error('El código debe tener 6 dígitos.');
     if(next.length<8)throw new Error('La nueva contraseña debe tener al menos 8 caracteres.');
+    const recoveryClient=new SupabaseClient(cfg.supabase,{persistAuth:false});
     try{
-      await client.verifyPasswordRecovery(normalized,code);
-      await client.updatePassword(next);
+      await recoveryClient.verifyPasswordRecovery(normalized,code);
     }catch(error){
-      const message=String(error?.message||'');
-      if(/otp|token|code|expired|invalid/i.test(message))throw new Error('El código no es válido o ha caducado. Solicita uno nuevo e inténtalo otra vez.');
+      const reason=String(error?.message||'');
+      if(['otp_expired','otp_disabled','bad_code_verifier','validation_failed'].includes(error?.code)||/otp|token|verification code|expired|inv[aá]lid[oa]/i.test(reason)){
+        throw Object.assign(new Error('El código no es válido o ha caducado. Solicita uno nuevo e inténtalo otra vez.'),{code:'KX_RECOVERY_CODE'});
+      }
       throw error;
+    }
+    try{
+      await recoveryClient.updatePassword(next);
+    }catch(error){
+      const reason=String(error?.message||'');
+      if(['weak_password','same_password','validation_failed'].includes(error?.code)||/password.*(?:weak|short|invalid|character|same|required|policy)|invalid password/i.test(reason)){
+        throw Object.assign(new Error('La contraseña nueva no cumple los requisitos o coincide con la anterior. Elige otra y solicita un código nuevo.'),{code:'KX_RECOVERY_PASSWORD'});
+      }
+      throw Object.assign(new Error('No pudimos confirmar el cambio de contraseña. Si no puedes entrar con la nueva, solicita un código nuevo.'),{code:'KX_RECOVERY_UNCONFIRMED'});
     }finally{
-      if(client.session)await client.signOut();
-      persistSession(null);
-      state.setCapabilities([]);
+      if(recoveryClient.session)await recoveryClient.signOut({localOnly:true});
     }
     return {ok:true,email:normalized};
   },
@@ -386,7 +396,7 @@ export const backend={
       await client.signOut();
     }finally{state.session=null;state.setCapabilities([]);try{sessionStorage.removeItem('uw2_platform_admin_session')}catch{}}
   },
-  async registerGlobalAccount({email,password,nombre='',apellidos='',fecha_nacimiento='',terms=false,privacy=false,accountType='',pendingTeamAccess=null,pendingStudentInvite=null}){
+  async registerGlobalAccount({email,password,nombre='',apellidos='',fecha_nacimiento='',terms=false,privacy=false,accountType='',pendingTeamAccess=null,pendingStudentInvite=null,studentInvitationContinuation=null}){
     state.clearError();
     if(String(password||'').length<8)throw new Error(t('marketing.gateway.auth.passwordError'));
     if(terms!==true)throw new Error('Debes aceptar las Condiciones de uso de KOMBAX.');
@@ -400,7 +410,7 @@ export const backend={
       email:String(email||'').trim().toLowerCase(),
       role:String(pendingTeamAccess.role||'').trim().toLowerCase()||null
     }:null;
-    const auth=await client.signUp(email,password,{nombre,apellidos,fecha_nacimiento:birth.value,tipo_cuenta:'kombax_global',kombax_account_type:selectedType,preferred_locale:getLocale(),kombax_pending_team_access:teamIntent,kombax_pending_student_invite:pendingStudentInvite?{code:String(pendingStudentInvite.code||''),email:String(email).trim().toLowerCase()}:null});
+    const auth=await client.signUp(email,password,{nombre,apellidos,fecha_nacimiento:birth.value,tipo_cuenta:'kombax_global',kombax_account_type:selectedType,preferred_locale:getLocale(),kombax_pending_team_access:teamIntent,kombax_student_invitation_continuation:makeStudentInvitationHint(studentInvitationContinuation),kombax_pending_student_invite:pendingStudentInvite?{code:String(pendingStudentInvite.code||''),email:String(email).trim().toLowerCase()}:null});
     if(!auth?.access_token){
       localStorage.setItem('uw2_pending_kombax_global',JSON.stringify({email}));
       localStorage.setItem('uw2_pending_platform_legal',JSON.stringify({email,terms_version:PLATFORM_TERMS_VERSION,privacy_version:PLATFORM_PRIVACY_VERSION}));
@@ -568,7 +578,7 @@ export const backend={
     clearContractCache();state.clearTenantState();state.setCapabilities([]);clearSelectedClub();persistSession(session);
     return session;
   },
-  async switchClub(slug){
+  async switchClub(slug,{role=null}={}){
     if(!client.session?.access_token)throw new AuthExpiredError();
     const previous=state.session;
     try{
@@ -576,7 +586,10 @@ export const backend={
       const authUser=client.session.user||{id:previous?.id,email:previous?.email,user_metadata:{nombre:previous?.nombre,apellidos:previous?.apellidos}};
       const session=await identityFromAuth(authUser,slug);
       if(session.club?.slug!==slug)throw new Error('No perteneces a este club o la membresía no está activa.');
-      await this.contract(session);persistSession(session);return session;
+      const next=role?chooseClubSpace(session,String(role)):session;
+      await this.contract(next);persistSession(next);
+      if(role)writeClubSpacePreference(next.id,next.club_id,next.rol);
+      return next;
     }catch(error){
       state.clearTenantState();state.setCapabilities([]);clearContractCache();if(previous?.club?.slug){try{const renewed=await identityFromAuth(client.session.user,previous.club.slug);await this.contract(renewed);persistSession(renewed);}catch{await this.switchGlobal().catch(()=>this.signOut());}}else{await this.switchGlobal().catch(()=>this.signOut());}throw error;
     }

@@ -1,32 +1,33 @@
 {
-  "generated_at": "2026-12-15T17:21:09.581Z",
-  "candidates": 5463,
-  "covered_r79": 542,
-  "covered_r78": 1216,
-  "covered_legacy_all7": 3431,
-  "unresolved": 274,
+  "generated_at": "2026-12-15T19:02:03.661Z",
+  "candidates": 5507,
+  "covered_r79": 545,
+  "covered_r78": 1213,
+  "covered_legacy_all7": 3430,
+  "unresolved": 319,
   "by_file": {
     "web/js/modules/platform-admin.js": 69,
     "web/js/modules/customer-operations.js": 64,
+    "web/js/modules/sport-directory.js": 41,
     "web/js/modules/plan-services.js": 31,
     "web/js/modules/gateway.js": 30,
     "web/js/modules/professional-operations.js": 21,
     "web/js/modules/media-content-center.js": 12,
     "web/js/modules/managed-profile-hub.js": 10,
     "web/js/modules/finance-guide.js": 5,
+    "web/js/modules/public-profile.js": 5,
     "web/js/core/repositories.js": 4,
     "web/js/core/utils.js": 4,
     "web/js/modules/admin.js": 4,
     "web/js/modules/showcase.js": 4,
     "web/js/core/backend.js": 3,
     "web/js/modules/club-poster.js": 3,
-    "web/js/modules/public-profile.js": 3,
+    "web/js/modules/kombax-discovery.js": 3,
     "web/js/modules/club-profile.js": 2,
     "web/js/core/media.js": 1,
     "web/js/modules/comms-material.js": 1,
     "web/js/modules/guides.js": 1,
-    "web/js/modules/help-legal.js": 1,
-    "web/js/modules/kombax-discovery.js": 1
+    "web/js/modules/help-legal.js": 1
   },
   "unresolved_rows": [
     {
@@ -1601,6 +1602,32 @@
     {
       "file": "web/js/modules/kombax-discovery.js",
       "value": "Médico / Sanitario",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/kombax-discovery.js",
+      "value": "Carnets, licencias e historial",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/kombax-discovery.js",
+      "value": "Usa el buscador completo para encontrar un rival disponible o profesionales para tu equipo, club o evento.",
       "missing": [
         "en",
         "fr",
@@ -3492,6 +3519,31 @@
       ]
     },
     {
+      "file": "web/js/modules/public-profile.js",
+      "value": "Abrir carnet deportivo",
+      "missing": [
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/public-profile.js",
+      "value": "Ver deportistas de esta federación",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
       "file": "web/js/modules/showcase.js",
       "value": "Verificación de la identidad vendedora necesaria",
       "missing": [
@@ -3533,6 +3585,538 @@
     {
       "file": "web/js/modules/showcase.js",
       "value": "Mi Showcase aún no está habilitado",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Sin licencias de competición publicadas",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "años",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Historial declarado por el deportista. Una licencia no verifica estos resultados.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "disabled placeholder=\"Federación seleccionada\"",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Solicitar o editar mi carnet deportivo",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Mostrar mi edad, no mi fecha de nacimiento",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Mostrar mi historial de combates",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Permitir que otros enlacen mi carnet cuando anoten un combate conmigo",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Guardar carnet",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Gestiona tu visibilidad y tu historial declarado.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Historial declarado. Si no has enlazado rival, su identidad no será pública.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "El identificador del carnet no es válido.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Combate guardado.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Buscar rival opcional",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Solo verás carnets visibles que permiten ser enlazados en historiales.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "No hay carnets enlazables con ese nombre.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "No se pudo buscar. Puedes continuar sin vincular.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Mi historial de combates",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Quitar este combate del historial",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Confirmar que quiero quitar este combate",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Quitar combate",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Combate retirado.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Iván Pons",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Marcos Durán",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Open Demo Mediterráneo",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Récord no publicado",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Abrir carnet",
+      "missing": [
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Aún no hay combates detallados.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Historial no publicado. Esto no equivale a cero combates.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Volver a Descubrir",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Vinculación federativa",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Historial de combates",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "'+(row.example?'Rivales y combates ficticios.':'Historial declarado por el deportista. Una licencia no verifica estos resultados.')+'",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Busca deportistas por trayectoria y licencias, aunque no estén disponibles para competir.",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Nombre o club",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Buscar fichas",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Editar carnet y privacidad",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Gestionar historial",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Nombre del rival",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Buscar rival",
+      "missing": [
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/modules/sport-directory.js",
+      "value": "Continuar sin vincular",
       "missing": [
         "en",
         "fr",

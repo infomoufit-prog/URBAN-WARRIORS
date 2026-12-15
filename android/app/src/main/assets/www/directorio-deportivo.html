@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directorio Deportivo de Kombax</title>
+<meta name="description" content="Encuentra peleadores por nombre, disciplina, categoría de peso, club y zona. Consulta su carnet deportivo en Kombax.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/kombax-symbol.png">
+<link rel="stylesheet" href="/css/kombax-premium.css">
+<link rel="stylesheet" href="/css/kombax-brand-heroes.css">
+<link rel="stylesheet" href="/css/kombax-directorio-publico.css">
+<script type="module" src="/js/modules/public-directory.js"></script>
+</head><body>
+<header class="d-top"><div class="d-wrap d-header"><a class="d-logo" href="/" aria-label="Kombax"><img src="/assets/brand/kombax-symbol-white.png" alt="" width="31" height="31">KOMBAX</a><nav aria-label="Kombax"><a class="d-skip" href="#resultados" data-copy="skip">Ir a los resultados</a><a href="/" data-copy="account">Mi cuenta en Kombax</a><select class="d-lang" id="lang" aria-label="Idioma"></select></nav></div></header>
+<main class="d-wrap">
+<div id="kx-discover-surface"><section class="d-hero" aria-labelledby="d-title"><div class="d-hero-copy"><p class="d-kicker"><span></span><i data-copy="section">KOMBAX / DESCUBRIR</i></p><h1 id="d-title"><span data-copy="title1">Directorio</span><em data-copy="title2">deportivo.</em></h1><p class="d-intro" data-copy="intro">Encuentra peleadores, consulta su trayectoria y descubre quién acepta propuestas de combate. Sin crear una cuenta.</p><div class="d-hero-tags"><span data-copy="badgeSpain">España primero</span><span data-copy="badgeWorld">Proyección internacional</span></div></div></section></div>
+<section class="d-directory" aria-label="Buscador" data-aria-copy="filterArea"><form id="filters" class="d-filter" aria-label="Buscar peleadores" data-aria-copy="search"><div class="d-filters-title"><p class="d-kicker" data-copy="find">BUSCADOR DE PELEADORES</p><p data-copy="public">Acceso público · Sin registro</p></div>
+<div class="d-grid"><label><span data-copy="name">Nombre o alias</span><input name="q" type="search" maxlength="80" data-placeholder="nameHint" placeholder="Ej. Lucía Vega"></label><label><span data-copy="discipline">Disciplina</span><select name="discipline"></select></label><label><span data-copy="country">País de entrenamiento</span><select name="country"></select></label><label><span data-copy="level">Nivel competitivo</span><select name="mode" id="mode"></select></label>
+<fieldset class="d-weight"><legend data-copy="weight">Categoría de peso (kg)</legend><div><label><span class="sr" data-copy="minLabel">Mínimo</span><input name="min" type="number" step="0.01" min="1" max="300" data-placeholder="min" placeholder="Desde"></label><label><span class="sr" data-copy="maxLabel">Máximo</span><input name="max" type="number" step="0.01" min="1" max="300" data-placeholder="max" placeholder="Hasta"></label></div></fieldset></div>
+<details id="more"><summary data-copy="more">Más filtros</summary><div class="d-grid d-more"><label><span data-copy="region">Comunidad, región o ciudad</span><input name="region" maxlength="80"></label><label><span data-copy="club">Club</span><input name="club" maxlength="80"></label><label><span data-copy="issuer">Federación o emisor</span><input name="issuer" maxlength="80"></label><label><span data-copy="destination">Destino para propuestas</span><select name="destination" id="destination"></select></label><label class="d-toggle"><input name="available" type="checkbox"><span data-copy="availableOnly">Solo acepta propuestas</span></label></div></details>
+<div class="d-actions"><button type="submit" class="d-primary" data-copy="search">Buscar peleadores</button><button type="reset" class="d-text" data-copy="clear">Restablecer</button><button type="button" class="d-quick" id="quick" data-copy="quick">Amateur · 68–72 kg</button></div></form>
+<div id="resultados" tabindex="-1" class="d-result-head"><div><p class="d-kicker" data-copy="resultsLabel">DIRECTORIO DEPORTIVO</p><h2 data-copy="results">Peleadores</h2></div><p role="status" id="result-status"></p></div>
+<p class="d-demo" id="demo" hidden data-copy="demo">Vista de prueba local. Fichas y combates ficticios.</p>
+<div id="cards" class="d-cards"></div><button id="next" type="button" class="d-quick d-next" hidden data-copy="next">Cargar más</button>
+</section>
+</main><footer class="d-wrap d-footer"><span>KOMBAX</span><a href="/privacy" data-copy="privacy">Privacidad</a></footer>
+<dialog id="credential" aria-labelledby="c-name"><div id="credential-body"></div></dialog>
+</body></html>

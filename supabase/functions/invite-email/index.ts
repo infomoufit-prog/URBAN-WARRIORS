@@ -62,10 +62,31 @@ Deno.serve(async(req:Request)=>{
       :await callerRpc(base,key,bearer,'app_kombax_invitacion_email_payload_v059',{p_invitacion_id:invitationId});
   }catch(error){return json(403,{ok:false,error:'invite_not_authorized'})}
   const inviteType=String(invite?.tipo||'');
+  const student=inviteType==='alumno';
+  if(student&&invite?.estado==='caducada')return json(409,{ok:false,error:'invite_expired'});
+
   if(!invite||invite.estado!=='pendiente'||!['equipo','alumno','federation_team'].includes(inviteType))return json(409,{ok:false,error:'invite_not_pending'});
   const updateEmailState=async(status:string,error:string|null)=>isFederation
     ?callerRpc(base,key,bearer,'app_kombax_federation_invitation_email_state_v200',{p_invitation_id:invitationId,p_status:status,p_error:error})
     :callerRpc(base,key,bearer,'app_kombax_invitacion_email_estado_v059',{p_invitacion_id:invitationId,p_estado:status==='sent'?'enviado':status==='error'?'error':'pendiente',p_error:error});
+  if(student&&(!Number.isFinite(Date.parse(String(invite.expira_en||'')))||Date.parse(String(invite.expira_en))<=Date.now()))return json(409,{ok:false,error:'invite_expired'});
+  let attemptId='',serviceKey='';
+  if(student){
+    if(!resend)return json(503,{ok:false,error:'email_not_configured'});
+    serviceKey=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'';
+    if(!serviceKey)return json(503,{ok:false,error:'tracking_not_configured'});
+    let claim:any;
+    try{claim=await callerRpc(base,serviceKey,'Bearer '+serviceKey,'app_kombax_student_invite_claim_email_r280',{p_invitation_id:invitationId,p_resend:body?.resend===true});}
+    catch{return json(503,{ok:false,error:'tracking_unavailable'});}
+    if(claim?.status==='already_sent')return json(200,{ok:true,invitation_id:invitationId,status:'already_sent',deduped:true,provider_accepted:true,tracking_recorded:true,type:inviteType});
+    if(['expired','not_pending','delivery_unconfirmed','retry_requires_confirmation','resend_too_soon'].includes(claim?.status)){
+      const error=['expired','not_pending'].includes(claim.status)?'invite_'+claim.status:claim.status;
+      return json(claim.status==='resend_too_soon'?429:409,{ok:false,error});
+    }
+    if(claim?.status!=='claimed'||!claim?.attempt_id)return json(503,{ok:false,error:'tracking_unavailable'});
+    attemptId=String(claim.attempt_id);
+  }
+
   if(!resend){await updateEmailState('pending','RESEND_API_KEY no configurada').catch(()=>{});return json(503,{ok:false,error:'email_not_configured'});}
 
   const name=String(invite.nombre||'').trim();
@@ -102,6 +123,25 @@ Deno.serve(async(req:Request)=>{
     bindingCopy,
     c.personalNotice
   ].join('\n\n');
+
+  if(student){
+    const finish=async(outcome:string)=>callerRpc(base,serviceKey,'Bearer '+serviceKey,'app_kombax_student_invite_finish_email_r280',{p_invitation_id:invitationId,p_attempt_id:attemptId,p_outcome:outcome}).then(result=>result===true).catch(()=>false);
+    let response:Response;
+    try{
+      response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${resend}`,'content-type':'application/json','Idempotency-Key':'kombax-student-invite/'+attemptId},body:JSON.stringify({from,to:[invite.email],subject,html,text}),signal:AbortSignal.timeout(12000)});
+    }catch{
+      await finish('uncertain');
+      return json(502,{ok:false,error:'delivery_unconfirmed'});
+    }
+    if(!response.ok){
+      const definitive=[400,401,403,404,405,413,415,422,429].includes(response.status);
+      const tracking=await finish(definitive?'rejected':'uncertain');
+      return json(502,{ok:false,error:definitive&&tracking?'email_send_failed':'delivery_unconfirmed'});
+    }
+    const output=await response.json().catch(()=>({}));
+    const tracked=await finish('accepted');
+    return json(200,{ok:true,invitation_id:invitationId,status:'sent',provider_accepted:true,tracking_recorded:tracked,provider_id:output?.id||null,type:inviteType,user_locale:locale});
+  }
 
   try{
     const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${resend}`,'content-type':'application/json'},body:JSON.stringify({from,to:[invite.email],subject,html,text}),signal:AbortSignal.timeout(12000)});

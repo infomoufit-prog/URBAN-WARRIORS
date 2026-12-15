@@ -12,12 +12,12 @@ const {renderSportDirectory,openSportDetail}=await import('/js/modules/sport-dir
 state.session={id:'qa-user',rol:'kombax',scope:'kombax'};
 const athlete='00000000-0000-4000-8000-000000000001', hidden='00000000-0000-4000-8000-000000000002', issuer='00000000-0000-4000-8000-000000000003';
 const record={id:athlete,name:'Competidor ficticio QA',zone:'Zona QA',fights:10,wins:6,losses:3,draws:1,licenses:[{issuer_id:issuer,issuer:'Federacion QA',discipline:'Boxeo',kind:'competitor',status:'verified',season:'2026',valid_until:'2099-01-01'},{issuer_id:issuer,issuer:'Federacion QA',discipline:'MMA',kind:'coach',status:'expired',season:'2025',valid_until:'2025-12-31'}]};
-backend.globalReadRpc=async(name,p)=>{if(name!=='kx_sport_directory_r280')throw Error('unexpected RPC '+name);return p.p_id===hidden||p.p_query==='no-match'?[]:[record];};
-await renderSportDirectory();const card=document.querySelector('.kx-discovery-card');if(!card||!card.textContent.includes('Ganados: 6')||!card.textContent.includes('Perdidos: 3'))throw Error('stats');
-if(document.querySelectorAll('.kx-discovery-card').length!==1)throw Error('duplicates');
+backend.globalReadRpc=async(name,p)=>{if(name==='kx_sport_card_extensions_r280')return p.p_id===hidden?null:record;if(name==='kx_sport_catalog_geo_r280')return p.p_query==='no-match'?[]:[record];throw Error('unexpected RPC '+name);};
+await renderSportDirectory({view:'catalog'});for(let n=0;n<40&&!document.querySelector('.kx-card-summary');n++)await new Promise(r=>setTimeout(r,25));const card=document.querySelector('.kx-card-summary');const stats=Array.from(card?.querySelectorAll('.kx-card-record strong')||[]).map(s=>s.textContent).join('/');if(stats!=='10/6/3/1')throw Error('stats '+stats);
+if(document.querySelectorAll('.kx-card-summary').length!==1)throw Error('duplicates');
 if(document.documentElement.scrollWidth>innerWidth+2)throw Error('horizontal overflow '+document.documentElement.scrollWidth+'/'+innerWidth);
-await openSportDetail(hidden);if(document.querySelector('#modal-layer'))throw Error('hidden modal');
-await openSportDetail(athlete);if(!document.querySelector('#modal-layer'))throw Error('detail absent');
+await openSportDetail(hidden);if(document.querySelector('#kx-card-full'))throw Error('hidden modal');
+await openSportDetail(athlete);if(!document.querySelector('#kx-card-full'))throw Error('detail absent');
 document.body.dataset.qa='PASS';document.body.dataset.viewport=String(innerWidth);
 }catch(e){document.body.dataset.qa='FAIL';document.body.dataset.error=e.message;}
 `;

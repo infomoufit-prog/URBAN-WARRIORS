@@ -1,4 +1,6 @@
 export default {
+  "discoveryNavSubtitle": "Fighters and sports records",
+  "discoveryCta": "Discover fighters",
   "title": "KOMBAX Social",
   "network": {
     "privateConnection": "The connection is private and requires acceptance. Your network list and size are not public.",

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {weight,localSearch,categoryMatch} from '../web/js/core/public-directory-model.js';
+const f=JSON.parse(await readFile(new URL('../qa/public-directory-fixture.json',import.meta.url)));
+const s=x=>localSearch(f,x).map(x=>x.slug);
+assert.deepEqual(s({country:'ES'}),['lucia-vega','alex-vidal','samira-leon']);
+assert.deepEqual(s({q:'LA COSTA'}),['lucia-vega']);assert.deepEqual(s({q:'Alex'}),['alex-vidal']);
+assert.deepEqual(s({mode:'amateur',min:68,max:72}),['lucia-vega']);
+assert.deepEqual(s({mode:'amateur',discipline:'Kickboxing',min:68,max:72}),[]);
+assert.deepEqual(s({mode:'amateur',discipline:'Muay Thai',min:68,max:72}),['lucia-vega']);
+assert.deepEqual(s({destination:'usa'}),['alex-vidal']);assert.deepEqual(s({destination:'asia'}),['lucia-vega']);
+assert.deepEqual(s({country:'ES',region:'cataluna',club:'Costa',issuer:'federacion'}),['lucia-vega']);
+assert.deepEqual(s({available:true}),['lucia-vega','alex-vidal']);
+assert.equal(categoryMatch({discipline:'Muay Thai',mode:'amateur'},{min:68}),false);
+assert.match(weight(70,'en'),/70 kg \/ 154.3 lb/);
+assert.match(weight(70,'es'),/70 kg \/ 154,3 lb/);
+console.log('PASS 13: visibility, alias, country/club/issuer, one-category range, destinations, metric and imperial.');

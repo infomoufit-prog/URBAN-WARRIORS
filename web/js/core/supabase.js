@@ -28,15 +28,16 @@ export class AuthExpiredError extends Error {
 }
 
 export class SupabaseClient {
-  constructor(config) {
+  constructor(config,{persistAuth=true}={}) {
+    this.persistAuth=persistAuth;
     this.url=(config.url||'').replace(/\/$/,''); this.key=config.anonKey||'';
-    this.session=this.#read(); this.refreshPromise=null;
+    this.session=persistAuth?this.#read():null; this.refreshPromise=null;
   }
   #read(){ try{return JSON.parse(localStorage.getItem(AUTH_STORAGE)||'null')}catch{return null} }
   #save(s){
-    if(!s){this.session=null;localStorage.removeItem(AUTH_STORAGE);return null;}
+    if(!s){this.session=null;if(this.persistAuth)localStorage.removeItem(AUTH_STORAGE);return null;}
     const c={...s}; if(!c.expires_at&&c.expires_in)c.expires_at=Math.floor(Date.now()/1000)+Number(c.expires_in);
-    this.session=c; localStorage.setItem(AUTH_STORAGE,JSON.stringify(c)); return c;
+    this.session=c; if(this.persistAuth)localStorage.setItem(AUTH_STORAGE,JSON.stringify(c)); return c;
   }
   clear(){this.#save(null)}
   expiring(){return !!(this.session?.expires_at && Number(this.session.expires_at)<=Math.floor(Date.now()/1000)+75)}
@@ -66,14 +67,15 @@ export class SupabaseClient {
     if(!res.ok){
       const message=body&&typeof body==='object'?[body.message,body.detail,body.details,body.hint,body.msg,body.error_description,body.error].filter(Boolean).join(' · '):String(body||`HTTP ${res.status}`);
       const refreshFailure=path.includes('/auth/v1/token?grant_type=refresh_token')&&/invalid\s*refresh\s*token|refresh\s*token\s*(?:not\s*found|invalid|expired)|refresh_token_not_found|refresh_token.*(?:invalid|expired)/i.test(message);
-      const expired=res.status===401||/jwt.*expired|token.*expired|invalid.*jwt/i.test(message)||refreshFailure;
+      const anonymousAuth=!useAuth&&!path.includes('/auth/v1/token?grant_type=refresh_token')&&path.startsWith('/auth/v1/');
+      const expired=!anonymousAuth&&(res.status===401||/jwt.*expired|token.*expired|invalid.*jwt/i.test(message)||refreshFailure);
       if(expired&&retry&&this.session?.refresh_token&&!authPath){await this.refresh();return this.request(path,options,false)}
       if(expired){this.clear();throw new AuthExpiredError()}
-      const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;err.code=body?.code;err.details=body?.details;err.hint=body?.hint;throw err;
+      const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;err.code=body?.code||body?.error_code;err.details=body?.details;err.hint=body?.hint;throw err;
     }
     return body;
   }
-  async signIn(email,password){const b=await this.request('/auth/v1/token?grant_type=password',{method:'POST',useAuth:false,body:JSON.stringify({email,password})},false);return this.#save(b)}
+  async signIn(email,password){const b=await this.request('/auth/v1/token?grant_type=password',{method:'POST',useAuth:false,body:JSON.stringify({email:String(email??'').trim().toLowerCase(),password})},false);return this.#save(b)}
   async signUp(email,password,data={}){const b=await this.request('/auth/v1/signup',{method:'POST',useAuth:false,body:JSON.stringify({email,password,data})},false);if(b?.access_token)this.#save(b);return b}
   async requestPasswordRecovery(email){return this.request('/auth/v1/recover',{method:'POST',useAuth:false,body:JSON.stringify({email})},false)}
   async requestEmailOtp(email){return this.request('/auth/v1/otp',{method:'POST',useAuth:false,body:JSON.stringify({email,create_user:false})},false)}
@@ -81,7 +83,7 @@ export class SupabaseClient {
   async verifyPasswordRecovery(email,token){const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'recovery',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de recuperación.');return this.#save(b)}
   async updatePassword(password){if(!this.session?.access_token)throw new AuthExpiredError('El código de recuperación debe validarse antes de cambiar la contraseña.');return this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({password})},false)}
   async updateUserMetadata(data={}){if(!this.session?.access_token)throw new AuthExpiredError();const user=await this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({data})},false);if(this.session){this.#save({...this.session,user:{...(this.session.user||{}),...(user||{}),user_metadata:{...(this.session.user?.user_metadata||{}),...(user?.user_metadata||data)}}});}return user;}
-  async signOut(){try{if(this.session)await this.request('/auth/v1/logout',{method:'POST'},false)}catch(e){console.warn('Logout remoto:',humanError(e))}finally{this.clear()}}
+  async signOut({localOnly=false}={}){try{if(this.session)await this.request(localOnly?'/auth/v1/logout?scope=local':'/auth/v1/logout',{method:'POST'},false)}catch(e){console.warn('Logout remoto:',humanError(e))}finally{this.clear()}}
   async select(table,query='select=*',useAuth=true){return this.request(`/rest/v1/${table}?${query}`,{method:'GET',useAuth})}
   async rpc(name,payload={}){return this.request(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(payload)})}
   async invokeFunction(name,payload={},timeoutMs=30000){return this.request(`/functions/v1/${encodeURIComponent(name)}`,{method:'POST',body:JSON.stringify(payload),timeoutMs})}

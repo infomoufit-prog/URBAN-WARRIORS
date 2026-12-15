@@ -1,0 +1,28 @@
+PASS 1 una ficha por cuenta
+PASS 2 consistencia combates
+PASS 3 hom├│nimos no se fusionan
+PASS 4 menor no puede publicar
+PASS 5 importaci├│n controlada pendiente
+PASS 6 reimportaci├│n idempotente
+PASS 7 ambiguo sin ficha a revisi├│n
+PASS 8 referencia contradictoria a revisi├│n
+PASS 9 emisor ajeno bloqueado
+PASS 10 una tarjeta y tres licencias
+PASS 11 tipo entrenador independiente
+PASS 12 combates declarados
+PASS 13 caducada diferenciada
+PASS 14 filtro misma licencia
+PASS 15 filtro federaci├│n/disciplina vigente
+PASS 16 revocaci├│n inmediata
+PASS 17 sin datos sensibles en proyecci├│n
+PASS 18 Social opcional verdadero
+PASS 19 Social independiente
+PASS 20 ocultaci├│n detalle mismo guard
+PASS 21 ocultaci├│n b├║squeda
+PASS 22 an├│nimo bloqueado
+PASS 23 tabla no concedida a authenticated
+PASS 24 filtro federacion vigente
+PASS 25 filtro emisor revocado no vigente
+PASS 26 filtro por nombre federacion
+PASS 27 filtro federativo respeta ocultacion
+RESULT 27/27 PASS en PGlite ficticio; RPC exactos del candidato.

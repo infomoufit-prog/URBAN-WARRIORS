@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const {PGlite}=await import(process.env.KX_TEST_PGLITE||'@electric-sql/pglite');
+const db=new PGlite(),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const as=async n=>db.query("select set_config('qa.uid',$1,false)",[n?id(n):'']);
+const get=async(s,p=[]) => (await db.query(s,p)).rows[0]?.v;
+let count=0;const ok=(b,msg)=>{assert.ok(b,msg);console.log('PASS '+(++count)+' '+msg);};
+try{
+ await db.exec(`create role anon;create role authenticated;create schema auth;grant usage on schema auth to authenticated;
+ create function auth.uid() returns uuid language sql as $$select nullif(current_setting('qa.uid',true),'')::uuid$$;
+ create table perfiles(id uuid primary key);create table perfiles_kombax_directos(id uuid primary key,perfil_id uuid,tipo text,estado text,verificacion_estado text,nombre_publico text);
+ create table kombax_account_private_r117(perfil_id uuid primary key,fecha_nacimiento date);
+ create table kombax_social_perfiles(id uuid primary key,perfil_directo_id uuid,visible boolean,estado text);`);
+ for(const [n,type,age] of [[1,'competidor',26],[2,'competidor',27],[3,'competidor',17],[4,'federacion',36],[5,'federacion',35]]){
+  await db.query('insert into perfiles values($1)',[id(n)]);
+  await db.query("insert into perfiles_kombax_directos values($1,$2,$3,'activo','verificado',$4)",[id(n+100),id(n),type,'QA '+n]);
+  await db.query("insert into kombax_account_private_r117 values($1,(current_date-make_interval(years=>$2))::date)",[id(n),age]);
+ }
+ await db.query("insert into kombax_social_perfiles values($1,$2,true,'activo')",[id(201),id(101)]);
+ for(const path of ['20261215171000_kombax_sport_directory_r280.sql','20261215195500_kombax_sport_card_v2_r280.sql']) await db.exec(await fs.readFile(new URL('../supabase/migrations/'+path,import.meta.url),'utf8'));
+ const save=(n,{vis=true,social=false,age=false,history=false,opponent=false,level='amateur'}={})=>get('select kx_sport_save_card_r280($1,$2,$3,$4,$5,10,6,3,1,$6,$7,$8,$9,$10) v',[id(n+100),'Fighter '+n,'Girona',vis,social,age,history,opponent,level,'Club de prueba']);
+ const card=aid=>get('select kx_sport_card_v2_r280($1) v',[aid]);
+ const search=(args=['',null,'','', '', 'all','',0])=>get('select kx_sport_catalog_v2_r280($1,$2,$3,$4,$5,$6,$7,$8) v',args);
+ const bout=(n,opponent=null,bid=null,remove=false)=>get('select kx_sport_save_bout_r280($1,$2,$3,$4,$5,$6,$7,$8) v',[id(n+100),bid,'2020-03-01','Evento de prueba','Boxeo','win',opponent,remove]);
+ await as(1);const a=await save(1,{age:true,history:true,social:true});
+ await as(2);const b=await save(2,{opponent:true,level:'professional'});
+ await as(3);await assert.rejects(save(3),/ADULT_REQUIRED/);ok(true,'adult only');
+ await as(1);const bi=await bout(1,b);ok((await get('select kx_sport_find_opponents_r280($1) v',['Fighter'])).some(x=>x.id===b),'search finds consenting opponents');await assert.rejects(bout(1,b),/DUPLICATE_BOUT/);ok(!!bi,'no duplicate bout');
+ const ac=await card(a);ok(ac.age===26&&ac.social_id===id(201)&&!('fecha_nacimiento' in ac),'optional age and social, no private DOB');
+ ok(ac.history[0].opponent_id===b&&ac.history[0].source==='declared','opponent opt-in and declared provenance');
+ await as(2);await assert.rejects(bout(2,null,bi,true),/NOT_AUTHORIZED/);ok(true,'cannot delete a bout owned by another athlete');
+ await save(2,{opponent:false,level:'professional'});ok((await card(a)).history[0].opponent===null,'withdrawn opponent consent hides identity immediately');ok(!(await get('select kx_sport_find_opponents_r280($1) v',['Fighter'])).some(x=>x.id===b),'withdrawn opponent consent hides search result');
+ await as(1);await assert.rejects(bout(1,b),/OPPONENT_NOT_LINKABLE/);await save(1,{age:false,history:false});const privateA=await card(a);ok(privateA.age===null&&privateA.history.length===0&&privateA.social_id===null,'privacy independent');
+ await as(4);const l=await get("select kx_sport_import_r280($1,$2,'test-ref','Boxeo','Sénior','2026','competitor','2020-01-01','2099-01-01') v",[id(104),b]); await get("select kx_sport_review_license_r280($1,$2,'verified') v",[id(104),l.license_id]);
+ await as(5);const other=await get("select kx_sport_import_r280($1,$2,'other-ref','Kickboxing','Sénior','2026','coach','2020-01-01','2099-01-01') v",[id(105),b]);await get("select kx_sport_review_license_r280($1,$2,'verified') v",[id(105),other.license_id]);
+ await as(1);ok((await search(['Club de prueba',null,'QA 4','Boxeo','Girona','current','professional',0])).length===1,'search by club, issuer, discipline, zone, validity and level');
+ ok((await search(['',null,'QA 4','Kickboxing','','current','',0])).length===0,'filter combination belongs to a single license');
+ ok((await search(['',null,'QA 5','Kickboxing','','current','',0])).length===0,'coaching does not qualify as a fighting license');
+ ok((await search(['',null,'','','','all','',21])).length===0,'directory pagination');
+ await save(1,{vis:false});ok(await card(a)===null,'hidden card not accessible by direct link');
+ await as(null);await assert.rejects(card(b),/AUTH_REQUIRED/);await assert.rejects(search(),/AUTH_REQUIRED/);ok(true,'anonymous blocked');
+await db.exec(await fs.readFile(new URL('../supabase/migrations/20261215200600_kombax_sport_geo_filters_r280.sql',import.meta.url),'utf8'));
+await as(1);
+const geoSave=(n,c,ds,club)=>get("select kx_sport_save_geo_r280($1,$2,'Girona',true,false,10,6,3,1,false,true,false,'amateur',$3,$4,$5) v",[id(n+100),'Fighter '+n,club,c,ds]);
+const geo=(d='',c='',club='',issuer='',validity='all')=>get("select kx_sport_catalog_geo_r280('',null,$1,$2,'',$3,'',0,$4,$5) v",[issuer,d,validity,c,club]);
+await geoSave(1,'ES',['Jiu-jitsu brasileño (BJJ)','BJJ','Muay Thai'],'Club Atlas');
+await as(2);await geoSave(2,'PT',['Boxeo','Kickboxing'],'Club Litoral');
+await as(1);
+const found=await geo('BJJ','ES','Atlas');
+ok(found.length===1&&found[0].id===a&&found[0].disciplines.length===2,'country, club and BJJ alias; declared duplicates deduplicated');
+ok((await geo('BJJ','PT','Atlas')).length===0,'country filter does not return a foreign training base');
+ok((await geo('Muaythai','ES','Atlas')).length===1,'Muay Thai alias resolves');
+ok((await geo('Kickboxing','PT','Litoral')).length===1,'declared disciplines apply without license filters');
+ok((await geo('Kickboxing','PT','Litoral','QA 4','current')).length===0,'declared discipline cannot match verified license search');
+ok((await geo('Boxeo','PT','Litoral','QA 4','current')).length===1,'all verified constraints match one license');
+await assert.rejects(geoSave(1,'ZZ',['Judo'],'Atlas'));ok(true,'invalid country rejected server-side');
+await assert.rejects(geoSave(1,'ES',Array.from({length:13},(_,i)=>'QA '+i),'Atlas'),/MAX_DISCIPLINES_12/);ok(true,'declared discipline limit enforced');
+const gcard=await get('select kx_sport_card_geo_r280($1) v',[a]);ok(gcard.country==='ES'&&!('fecha_nacimiento' in gcard),'activity country, not nationality or private information');
+await as(null);await assert.rejects(geo(),/AUTH_REQUIRED/);ok(true,'geographic directory blocks anonymous requests');await as(1);
+
+ await db.exec('set role authenticated');await assert.rejects(db.query('select * from public.kx_sport_bouts_r280'),/permission denied/);ok(true,'no direct table access');await db.exec('reset role');
+ console.log('RESULT '+count+'/'+count+' PASS · isolated fictional data');
+}finally{await db.close();}

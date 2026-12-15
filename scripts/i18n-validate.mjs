@@ -1,3 +1,4 @@
+import { DIRECTORY_COPY, DIRECTORY_LANGS } from '../web/js/i18n/r280-pilot-public-directory-copy.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -29,6 +30,21 @@ scan(path.join(root,'web/js'));
 report.active_translation_references=refs.size;
 report.missing_active_keys_by_locale={};
 for(const locale of locales){const flat=flatten(resources[locale]);report.missing_active_keys_by_locale[locale]=[...refs].filter(k=>!(k in flat)||!String(flat[k]||'').trim()).sort();if(report.missing_active_keys_by_locale[locale].length){const issue={locale,missing_active_keys:report.missing_active_keys_by_locale[locale]};if(enabledLocales.has(locale))report.errors.push(issue);else report.warnings.push({...issue,note:'Disabled locale uses EN/ES fallback for newly migrated UI.'});}}
+// The standalone public page deliberately has its own dictionary (no account bootstrap).
+// Check its literal and data-driven UI keys against that dictionary, not the in-app catalog.
+const standaloneDirSource=fs.readFileSync(path.join(root,'web/js/modules/public-directory.js'),'utf8');
+const standaloneDirHtml=fs.readFileSync(path.join(root,'web/directorio-deportivo.html'),'utf8');
+const standaloneDirKeys=new Set([
+ ...[...standaloneDirSource.matchAll(/\bdirectoryText\(\s*['"]([^'"]+)['"]/g)].map(m=>m[1]),
+ ...[...standaloneDirHtml.matchAll(/\bdata-(?:copy|aria-copy|placeholder)="([^"]+)"/g)].map(m=>m[1]),
+ 'amateur','professional','europe','asia','usa',
+]);
+report.public_directory_active_translation_references=standaloneDirKeys.size;
+for(const locale of DIRECTORY_LANGS){
+ const dict=DIRECTORY_COPY[locale]||{};
+ const missing=[...standaloneDirKeys].filter(k=>!Object.hasOwn(dict,k)||!String(dict[k]||'').trim()).sort();
+ if(missing.length)report.errors.push({surface:'public sports directory',locale,missing_active_keys:missing});
+}
 // Regional hardcodes are forbidden outside the single canonical localeTag map.
 const regional=[];
 const scanRegion=(dir)=>{for(const ent of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,ent.name);if(ent.isDirectory())scanRegion(p);else if(ent.isFile()&&p.endsWith('.js')){const rel=path.relative(root,p).replaceAll('\\','/');if(rel==='web/js/i18n/formatters.js')continue;const src=fs.readFileSync(p,'utf8');if(/["']es-ES["']|["']es_ES["']/.test(src))regional.push(rel);}}};

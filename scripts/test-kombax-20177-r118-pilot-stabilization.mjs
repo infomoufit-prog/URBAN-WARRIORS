@@ -31,6 +31,13 @@ const [
   read('docs/R118_ARCHITECTURE_CONTRACT.md')
 ]);
 
+const {makeStudentInvitationHint,readConfirmedStudentInvitation}=await import('../web/js/core/club-invite-entry.js');
+const studentEntry={code:'ALU-ABC123DEF4',slug:'club-qa'};
+const signupHint=JSON.parse(JSON.stringify(makeStudentInvitationHint(studentEntry)));
+const confirmedUser={id:'synthetic',email:'qa@example.invalid',email_confirmed_at:'confirmed',user_metadata:{kombax_student_invitation_continuation:signupHint}};
+assert.deepEqual(readConfirmedStudentInvitation(confirmedUser),studentEntry);
+assert.equal(readConfirmedStudentInvitation({...confirmedUser,email_confirmed_at:null}),null);
+assert.equal(makeStudentInvitationHint({...studentEntry,slug:'https://invalid.example'}),null);
 const checks=[];
 const ok=(name,value)=>{assert.ok(value,name);checks.push(name);};
 
@@ -57,7 +64,7 @@ ok('pilot intent survives cross-tab confirmation',/localStorage\.setItem\(PILOT_
 ok('pilot backend still avoids approval/code/document gates',/invite_code_required',false/.test(m312)&&/approval_required',false/.test(m312)&&/document_verification_required',false/.test(m312));
 
 ok('normal registration creates pre-enrollment before membership',/membership_created',false/.test(m311)&&/club_authorization_required',true/.test(m311));
-ok('bound student invitation survives email confirmation',/uw2_pending_student_membership/.test(app)&&/app_kombax_alumno_aceptar_r59/.test(backend));
+ok('bound student invitation survives email confirmation',/studentInvitationContinuation:entry/.test(app)&&/kombax_student_invitation_continuation:makeStudentInvitationHint/.test(backend)&&/kx-global-password-login/.test(gateway)&&/kx-global-password-login/.test(app)&&/requireInvitationAccount/.test(app)&&/app_kombax_alumno_aceptar_r59/.test(backend));
 ok('generic team request remains approval-gated',/r\.estado='pendiente'/.test(m315)&&/rol_solicitado/.test(m315));
 ok('team request persists across confirmation',/kombax_pending_team_access/.test(backend)&&/completePendingTeamAccess/.test(backend));
 

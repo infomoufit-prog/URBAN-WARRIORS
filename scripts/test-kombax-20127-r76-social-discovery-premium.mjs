@@ -14,7 +14,18 @@ const gradle=read('android/app/build.gradle');
 
 test('R76 permanece en la release acumulativa',()=>{const b=Number(config.match(/build:\s*(\d+)/)?.[1]||0),a=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0);if(b<20134||a!==b)throw new Error('Release no monotónica');has(sw,`kombax-build-${b}`)});
 test('index carga realmente la hoja Social Discovery',()=>{if(!/\.\/css\/kombax-social\.css\?v=20\d{3}/.test(index))throw new Error('Falta CSS Social versionado')});
-test('Discovery recibe una capa visual dedicada, no el modal genérico',()=>{has(mod,"wrap.classList.add('kx-discovery-layer')");has(css,'.kx-discovery-layer{');has(css,'.kx-discovery-modal{')});
+test('Descubrir separa oportunidades y carnets, conservando el buscador y sus filtros',()=>{
+ const router=read('web/js/app.js');
+ has(router,"'sport-directory':()=>renderSportDirectory");
+ has(mod,"history.replaceState({},'',location.pathname+(params.size?'?'+params:'')+'#discover')");
+ has(mod,'id="kx-discover-page"');
+ has(mod,"choice('opportunities',");
+ has(mod,"choice('catalog',");
+ has(mod,"host.querySelector('[data-kx-opportunity-search]')");
+ has(mod,'renderKombaxDiscovery(content,{preset:p,event,fight,onInvited})');
+ has(mod,'mountSportsCatalog(host,{issuer:issuerId,onBack})');
+ has(css,'.kx-discovery-filters{');
+});
 test('workspace elimina la superficie gris plana',()=>{has(css,'radial-gradient(circle at 13% 8%,rgba(241,58,55,.17)');has(css,'linear-gradient(155deg,#0c1015 0%,#07090c 48%,#050608 100%)')});
 test('filtros tienen superficie premium y foco Social',()=>{has(css,'.kx-discovery-filters{');has(css,'border-color:rgba(241,58,55,.55)');has(css,'background:linear-gradient(135deg,#ff7a35,#f13a37)')});
 test('tarjetas de peleadores tienen jerarquía y separación visual',()=>{has(css,'.kx-discovery-card{');has(css,'min-height:230px');has(css,'.kx-discovery-avatar{');has(css,'width:70px;height:70px');has(css,'object-position:center 22%')});

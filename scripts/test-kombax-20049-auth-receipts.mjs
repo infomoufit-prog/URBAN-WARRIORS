@@ -26,10 +26,10 @@ ok(supa.includes("'/auth/v1/user'")&&supa.includes("method:'PUT'")&&supa.include
 ok(!recovery.includes('service_role')&&!backend.includes('SUPABASE_SERVICE_ROLE_KEY'),'recuperación no usa secretos privilegiados en frontend');
 ok(backend.includes('requestPasswordRecovery')&&backend.includes('user.*not found')&&backend.includes('accepted:true'),'solicitud evita enumeración de cuentas');
 ok(backend.includes("if(!/^\\d{6}$/.test(code))")&&backend.includes('next.length<8'),'backend valida OTP de 6 dígitos y contraseña mínima');
-ok(backend.includes('await client.signOut()')&&backend.includes('persistSession(null)'),'sesión temporal se cierra después del proceso');
+ok(backend.includes('new SupabaseClient(cfg.supabase,{persistAuth:false})')&&backend.includes('recoveryClient.signOut({localOnly:true})'),'sesión temporal se cierra después del proceso');
 ok(recovery.includes('Si existe una cuenta con ese correo')&&recovery.includes('Reenviar código'),'UX usa respuesta neutra y permite reenvío');
 ok(app.includes('forgot-password-btn')&&app.includes('openPasswordRecovery'),'login de Club expone recuperar contraseña');
-ok(gateway.includes('He olvidado mi contraseña')&&gateway.includes('openPasswordRecovery'),'login KOMBAX global expone recuperar contraseña');
+ok(gateway.includes('marketing.gateway.auth.forgotPassword')&&gateway.includes('openPasswordRecovery'),'login KOMBAX global expone recuperar contraseña');
 ok(template.includes('{{ .Token }}')&&!template.includes('{{ .ConfirmationURL }}'),'plantilla recovery entrega código OTP, no depende de enlace');
 ok(templateReadme.includes('Authentication → Email Templates → Reset password'),'paquete documenta configuración hosted de plantilla');
 
@@ -49,7 +49,7 @@ const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0),android=Number(gradle.ma
 ok(build>=20049,'config build conserva 20049 o posterior');
 ok(android>=20049,'Android versionCode conserva 20049 o posterior');
 ok(idx.includes(`?v=${build}`),'cache busting coincide con build actual');
-ok(sw.includes(`uw2-2.0.0-rc13-${build}`),'service worker coincide con build actual');
+ok(sw.match(/^const BUILD_MARKER='kombax-build-(\d+)';$/m)?.[1]===String(build),'service worker coincide con build actual');
 console.log('KOMBAX BUILD 20049 · password recovery OTP + multi-club receipts: PASS');
 
 // Behavioral contract for the custom GoTrue REST client. No network is used.

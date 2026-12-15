@@ -151,7 +151,7 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
 
       nav.prepend(group);
       nav.querySelectorAll('[data-kx-personal-nav]').forEach(b=>{if(!['workspace','logout'].includes(b.dataset.kxPersonalNav))b.remove();else if(b.dataset.kxPersonalNav==='workspace')b.querySelector('span:last-child').textContent='Gestionar mi cuenta e identidades';});
-      const selector=document.createElement('button');selector.type='button';selector.className='btn btn-ghost kx-workspace-selector';selector.dataset.kxWorkspaceSelect='';selector.textContent='Seleccionar identidad';document.querySelector('.kx-personal-account')?.after(selector);
+      const selector=document.createElement('button');selector.type='button';selector.className='btn btn-ghost kx-workspace-selector';selector.dataset.kxWorkspaceSelect='';selector.textContent='Cambiar de espacio';document.querySelector('.kx-personal-account')?.after(selector);
     }
     const openModule=mod=>{
       document.querySelector('.kx-personal-shell')?.classList.remove('menu-open');document.querySelector('#kx-personal-menu')?.setAttribute('aria-expanded','false');

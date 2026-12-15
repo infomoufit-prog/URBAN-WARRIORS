@@ -17,7 +17,7 @@ module_map={
 'member-notifications':['portal'],'member-requests':['portal'],'member-profile':['public-profile','sports-profile'],'member-install':['pwa-install'],
 'account-create':['gateway'],'account-login':['gateway','auth-recovery'],'identity-choose':['gateway','managed-profile-hub'],
 'service-activate':['plan-services','organization-billing'],'profile-public':['public-profile','profile-administration'],'profile-showcase':['showcase','profile-operations'],
-'profile-events':['kombax-events','professional-operations'],'profile-brand':['brand-hub','brand-business'],'profile-federation':['federation-hub','federation-licenses','sport-directory'],
+'profile-events':['kombax-events','professional-operations'],'profile-brand':['brand-hub','brand-business'],'profile-federation':['federation-hub','federation-licenses','sport-directory','sport-examples'],
 'profile-documents':['professional-documents'],'charge-create':['finance-premium','finance'],'payment-record':['finance-premium','finance'],
 'tariff-change':['finance-premium','finance'],'payment-validate':['finance-premium','finance'],'finance-report':['finance-premium','finance'],
 'automation-prepare':['finance-premium'],'social-explore':['kombax-social'],'social-publish':['kombax-social','social-post-management'],
@@ -44,7 +44,7 @@ special={
 inventory=[]
 for gid,extra in {
  'account-create':['account-birth-date','platform-legal'], 'profile':['club-poster'], 'profile-events':['competition-preparation','kombax-event-visuals'],
- 'profile-public':['competitor-hub','professional-hub','spectator-hub','fighter-discovery','kombax-discovery','sport-directory'],
+ 'profile-public':['competitor-hub','professional-hub','spectator-hub','fighter-discovery','kombax-discovery','sport-directory','sport-examples'],
  'finance':['finance-context','finance-guide','finance-premium-bootstrap','payments-center','professional-finance'],
  'identity-choose':['kombax-home'], 'social-media':['media-content-center'], 'privacy':['help-legal','moderation-notices'],
  'social-publish':['instagram-integration'], 'communications':['profile-conversations'], 'start':['resource-center','guides','consulting']

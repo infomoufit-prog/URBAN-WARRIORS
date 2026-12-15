@@ -1,0 +1,548 @@
+--- a/web/js/app.js
++++ b/web/js/app.js
+@@ -78,6 +78,8 @@
+ const canManagePrivateEvents=(session=state.session)=>Boolean(session?.club_id&&has({...session,roles:[session.rol]},'eventManage'));
+ import { renderSportDirectory, sportDirectoryTitle } from './modules/sport-directory.js';
+ const routes={
++  discovery:()=>renderSportDirectory(),
++  discover:()=>renderSportDirectory(),
+   'sport-directory':()=>renderSportDirectory({detail:new URLSearchParams(location.search).get('sport_id')}),
+   dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard(),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
+   sessions:renderSessions,attendance:renderAttendance,progress:renderProgress,finance:renderFinance,reminders:renderReminders,communications:renderCommunications,
+@@ -86,7 +88,7 @@
+   'my-licenses':()=>renderSelfLicenses(null,{embedded:true,contextLabel:'MI CUENTA',onBack:()=>navigate('dashboard')})
+ };
+ const NAV_KEY={dashboard:'dashboard',catalog:'catalog',groups:'groups',members:'members',enrollments:'enrollments',sessions:'sessions',attendance:'attendance',progress:'progress',finance:'finance',reminders:'reminders',communications:'communications',tracking:'tracking',material:'material',documents:'documents',notifications:'notifications',users:'users',settings:'settings',profile:'profile',requests:'requests',install:'install',community:'community',social:'social',showcase:'showcase','my-showcase':'myShowcase','kombax-events':'kombaxEvents','my-events':'myEvents','platform-admin':'platformAdmin','personal-profile':'personalProfile',scopes:'scopes',events:'events',archive:'archive',conversations:'conversations',assist:'assist',migrations:'migrations','plans-services':'plansServices',support:'support',help:'help','federation-admin':'federationAdmin','my-licenses':'myLicenses'};
+-const navLabel=id=>id==='sport-directory'?sportDirectoryTitle():t(`navigation.routes.${NAV_KEY[id]||id}`);
++const navLabel=id=>['discover','sport-directory'].includes(id)?sportDirectoryTitle():t(`navigation.routes.${NAV_KEY[id]||id}`);
+ 
+ function navFor(session){
+   const role=session?.rol;let ids;
+@@ -96,7 +98,7 @@
+   else if(role==='comunicacion') ids=['dashboard','communications','community','events','notifications','settings','help','install','profile'];
+   else if(role==='monitor') ids=['dashboard','members','groups','sessions','attendance','tracking','progress','finance','community','events','notifications','help','install','profile'];
+   else ids=['dashboard','groups','finance','communications','community','events','material','notifications','requests','help','install','profile'];
+-  ids.push('sport-directory');
++  ids.push('discover');
+   if(platformFeatures().social){const communityIndex=ids.indexOf('community');ids.splice(communityIndex>=0?communityIndex+1:ids.length,0,'social');}
+   if(platformFeatures().events){
+     const socialIndex=ids.indexOf('social');ids.splice(socialIndex>=0?socialIndex+1:ids.length,0,'kombax-events');
+--- a/web/js/core/repositories.js
++++ b/web/js/core/repositories.js
+@@ -1389,7 +1389,7 @@
+     register:(invitation_id,registered_participant_id)=>backend.globalWriteRpc('app_kombax_fight_invitation_mutate_v221',{p_operation:'register',p_payload:{invitation_id,registered_participant_id}})
+   },
+   discovery:{
+-    search:(filters={})=>rpcWithFallback(
++    search:(filters={})=>(filters.federation_id||filters.license_validity&&filters.license_validity!=='all')?backend.globalReadRpc('app_kombax_discovery_federated_r280',{p_filters:filters}):rpcWithFallback(
+       ()=>backend.globalReadRpc('app_kombax_discovery_search_r118',{p_filters:filters||{}}),
+       ()=>backend.globalReadRpc('app_kombax_discovery_search_r626',{p_filters:filters||{}}),
+       'app_kombax_discovery_search_r118'
+--- a/web/js/modules/fighter-discovery.js
++++ b/web/js/modules/fighter-discovery.js
+@@ -14,21 +14,15 @@
+ 
+ function fighterCard(f,{canInvite=false,standalone=false}={}){return `<article class="kx-fighter-discovery-card"><div class="kx-fighter-discovery-avatar">${f.avatar_url?`<img src="${esc(f.avatar_url)}" alt="">`:`<span>${esc(String(f.nombre_publico||'K').slice(0,2).toUpperCase())}</span>`}</div><div class="kx-fighter-discovery-copy"><header><strong>${esc(f.nombre_publico||'Competidor')}</strong>${f.verificado?'<b>✓ Verificado</b>':''}</header><small>${esc([LEVEL[f.competition_level]||f.competition_level,f.usual_category,rangeLabel(f)].filter(Boolean).join(' · '))}</small><p>${esc([Array.isArray(f.disciplines)?f.disciplines.join(', '):'',f.territory||f.ubicacion,f.club_declarado].filter(Boolean).join(' · '))}</p><div class="kx-fighter-discovery-tags"><span>${esc(AVAILABILITY[f.availability]||f.availability)}</span><span>${esc(CONTACT_MODE[f.contact_mode]||f.contact_mode)}</span>${Number(f.min_notice_hours)<=72?'<span>Short notice</span>':''}</div></div>${canInvite?`<button type="button" class="btn btn-primary btn-sm" data-kx-fighter-invite="${esc(f.competitor_profile_id)}">Invitar al combate</button>`:standalone&&f.social_profile_id?`<button type="button" class="btn btn-ghost btn-sm" data-kx-fighter-profile="${esc(f.social_profile_id)}">Ver perfil / contactar</button>`:''}</article>`;}
+ 
+-function inviteForm(fighter,{event=null,fight=null,onInvited=null}={}){
++export function inviteForm(fighter,{event=null,fight=null,onInvited=null}={}){
+   const eventAt=event?.fecha_inicio?new Date(event.fecha_inicio).toISOString().slice(0,16):'';
+   openForm({title:`Invitar a ${fighter.nombre_publico}`,subtitle:'La invitación no inscribe automáticamente al competidor. Primero debe aceptar y después la organización confirma la inscripción.',width:'760px',fields:[
+     {name:'discipline',label:'Disciplina',value:fight?.disciplina||''},{name:'category',label:'Categoría',value:fight?.categoria||fighter.usual_category||''},{name:'proposed_weight_kg',label:'Peso / división propuesta (kg)',type:'number',min:15,max:300,step:'0.1'},{name:'event_at',label:'Fecha y hora',type:'datetime-local',value:eventAt},{name:'location',label:'Lugar',value:event?.lugar_nombre||event?.municipio||''},{name:'message',label:'Mensaje',type:'textarea',rows:4,full:true,maxLength:1200,placeholder:'Contexto del combate, reglas, disponibilidad requerida…'}
+   ],submitText:'Enviar invitación',onSubmit:async v=>{await repos.fighterDiscovery.invite({event_id:event?.id,fight_id:fight?.id||null,target_competitor_profile_id:fighter.competitor_profile_id,discipline:v.discipline||'',category:v.category||'',proposed_weight_kg:v.proposed_weight_kg===''?null:Number(v.proposed_weight_kg),event_at:v.event_at?new Date(v.event_at).toISOString():null,location:v.location||'',message:v.message||''});toast('Invitación enviada. El competidor debe aceptarla antes de la inscripción.');await onInvited?.();}});
+ }
+ 
+-export async function openFighterDiscovery({event=null,fight=null,onInvited=null,standalone=false}={}){
+-  const seed={discipline:fight?.disciplina||'',category:fight?.categoria||'',weight_kg:null,territory:event?.municipio||'',short_notice:Boolean(event?.fecha_inicio&&((new Date(event.fecha_inicio)-Date.now())/36e5)<=96)};
+-  const body=`<div class="kx-fighter-discovery"><section class="kx-fighter-discovery-privacy">${icon('shieldCheck',{size:20})}<div><strong>Búsqueda deportiva pública</strong><p>Solo usa disponibilidad, categoría y rango competitivo declarados. Nunca muestra el peso actual ni el histórico privado de preparación.</p></div></section><div class="kx-fighter-discovery-filters"><input id="kx-fd-query" type="search" placeholder="Nombre, club o territorio"><input id="kx-fd-discipline" value="${esc(seed.discipline)}" placeholder="Disciplina"><input id="kx-fd-category" value="${esc(seed.category)}" placeholder="Categoría"><input id="kx-fd-weight" type="number" min="15" max="300" step="0.1" placeholder="Peso kg"><input id="kx-fd-territory" value="${esc(seed.territory)}" placeholder="Territorio"><label><input id="kx-fd-short" type="checkbox" ${seed.short_notice?'checked':''}> Poco preaviso</label><label>${esc(t('prepilot.fighterSort'))}<select id="kx-fd-sort"><option value="availability">${esc(t('prepilot.fighterSortAvailable'))}</option><option value="name">${esc(t('prepilot.fighterSortName'))}</option><option value="territory">${esc(t('prepilot.fighterSortTerritory'))}</option></select></label><button class="btn btn-primary" id="kx-fd-search">Buscar peleadores</button></div><small class="kx-fighter-sort-note">${esc(t('prepilot.fighterSortNote'))}</small><div id="kx-fd-results"><div class="loading-card">Buscando competidores disponibles…</div></div></div>`;
+-  const {wrap}=openDetail({title:standalone?'Buscar peleadores':'Buscar sustituto / rival',subtitle:event?.nombre||'KOMBAX Fighter Discovery',body,width:'1040px',className:'kx-fighter-discovery-modal'});
+-  const run=async()=>{const host=wrap.querySelector('#kx-fd-results');host.innerHTML='<div class="loading-card">Buscando competidores disponibles…</div>';try{let rows=await repos.fighterDiscovery.search({query:wrap.querySelector('#kx-fd-query').value,discipline:wrap.querySelector('#kx-fd-discipline').value||null,category:wrap.querySelector('#kx-fd-category').value||null,weight_kg:wrap.querySelector('#kx-fd-weight').value||null,territory:wrap.querySelector('#kx-fd-territory').value||null,short_notice:wrap.querySelector('#kx-fd-short').checked,limit:50});const sort=wrap.querySelector('#kx-fd-sort')?.value||'availability';const rank={available:0,short_notice:1,limited:2,unavailable:3};rows=[...(rows||[])].sort((a,b)=>sort==='name'?String(a.nombre_publico||'').localeCompare(String(b.nombre_publico||'')):sort==='territory'?String(a.territory||a.ubicacion||'').localeCompare(String(b.territory||b.ubicacion||'')):(rank[a.availability]??9)-(rank[b.availability]??9)||String(a.nombre_publico||'').localeCompare(String(b.nombre_publico||'')));host.innerHTML=rows.length?`<div class="kx-fighter-discovery-grid">${rows.map(x=>fighterCard(x,{canInvite:Boolean(event?.id),standalone})).join('')}</div>`:'<div class="empty-card compact"><strong>Sin peleadores compatibles</strong><p>Amplía categoría, territorio o rango de búsqueda.</p></div>';host.querySelectorAll('[data-kx-fighter-invite]').forEach(b=>b.addEventListener('click',()=>{const f=rows.find(x=>String(x.competitor_profile_id)===String(b.dataset.kxFighterInvite));if(f)inviteForm(f,{event,fight,onInvited});}));host.querySelectorAll('[data-kx-fighter-profile]').forEach(b=>b.addEventListener('click',()=>{closeModal();openKombaxPublicProfile(b.dataset.kxFighterProfile);}));}catch(error){host.innerHTML=`<div class="empty-card compact"><strong>No se pudo buscar</strong><p>${esc(humanError(error)||error?.message||'Revisa la conexión.')}</p></div>`;}};
+-  wrap.querySelector('#kx-fd-search')?.addEventListener('click',run);wrap.querySelector('#kx-fd-sort')?.addEventListener('change',run);wrap.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void run();}}));await run();
+-}
+-
++// Nunca muestra el peso actual ni el histórico privado; comparte el listado Descubrir.
++export async function openFighterDiscovery(options={}){closeModal();const {renderDiscoverPage}=await import('./kombax-discovery.js');return renderDiscoverPage({...options,preset:'competitor'});}
+ 
+ export async function openFighterOpportunityCenter(competitorProfile,{onDone=null}={}){
+   let rows=[];try{rows=await repos.fighterDiscovery.invitations({competitor_profile_id:competitorProfile.id,limit:80});}catch(error){toast(humanError(error)||'No se pudieron cargar las invitaciones.','error');}
+--- a/web/js/modules/gateway.js
++++ b/web/js/modules/gateway.js
+@@ -654,15 +654,16 @@
+ 
+ import { renderSportDirectory,sportDirectoryTitle } from './sport-directory.js';
+ export function renderGlobalHome({onBack=()=>renderDirectProfileHub({onBack:()=>{}}),pendingType='',restoreLast=false}={}){
++ if(['#discover','#discovery','#sport-directory'].includes(location.hash)||new URLSearchParams(location.search).get('view')==='discovery')return openGlobalArea(()=>renderSportDirectory(),{onBack:()=>{history.replaceState({},'',location.pathname);renderGlobalHome({onBack});},title:'Descubrir'});
+   if(!globalAuthenticated()){renderDirectProfiles({onBack});return;}
+   if(state.session?.platform_legal_required===true){renderDirectProfileHub({onBack,pendingType});return;}
+   if(restoreLast){const last=localStorage.getItem('kombax_last_global_view')||'home';if(last==='social')return openGlobalArea(renderKombaxSocial,{onBack:()=>renderGlobalHome({onBack,pendingType}),title:'KOMBAX Social'});if(last==='showcase')return openGlobalArea(renderShowcase,{onBack:()=>renderGlobalHome({onBack,pendingType}),title:'KOMBAX Showcase'});if(last==='events')return openGlobalArea(renderKombaxEvents,{onBack:()=>renderGlobalHome({onBack,pendingType}),title:'KOMBAX Events'});if(last==='workspace')return renderDirectProfileHub({onBack:()=>renderGlobalHome({onBack,pendingType}),pendingType});}
+-  const sportId=new URLSearchParams(location.search).get('sport_id');if(sportId){history.replaceState({},'',location.pathname);return openGlobalArea(()=>renderSportDirectory({detail:sportId}),{onBack:()=>renderGlobalHome({onBack}),title:sportDirectoryTitle()});}
++  const sportId=new URLSearchParams(location.search).get('sport_id');if(sportId){return openGlobalArea(()=>renderSportDirectory({detail:sportId}),{onBack:()=>renderGlobalHome({onBack}),title:sportDirectoryTitle()});}
+   localStorage.setItem('kombax_last_global_view','home');
+   const openHome=()=>renderGlobalHome({onBack,pendingType});
+   const rendered=renderKombaxHome({standalone:true,contextName:state.session?.active_identity_name||state.session?.nombre||'Mi KOMBAX',onBack,onNavigate:target=>{
+     if(target==='workspace')return renderDirectProfileHub({onBack:openHome,pendingType,autoSelect:true});
+-    if(target==='sport-directory')return openGlobalArea(()=>renderSportDirectory(),{onBack:openHome,title:sportDirectoryTitle()});
++    if(target==='sport-directory'||target==='discover')return openGlobalArea(()=>renderSportDirectory(),{onBack:openHome,title:sportDirectoryTitle()});
+     if(target==='social')return openGlobalArea(renderKombaxSocial,{onBack:openHome,title:'KOMBAX Social'});
+     if(target==='showcase')return openGlobalArea(renderShowcase,{onBack:openHome,title:'KOMBAX Showcase'});
+     if(target==='kombax-events')return openGlobalArea(renderKombaxEvents,{onBack:openHome,title:'KOMBAX Events'});
+--- a/web/js/modules/kombax-discovery.js
++++ b/web/js/modules/kombax-discovery.js
+@@ -5,7 +5,10 @@
+ // primary public signal; optional date/time slots never replace or infer it.
+ import { repos } from '../core/repositories.js';
+ import { esc, dtFmt, humanError } from '../core/utils.js';
+-import { openDetail, openForm, toast, setError, empty } from '../ui/components.js';
++import { backend } from '../core/backend.js';
++import { state } from '../core/state.js';
++import { renderSportExamples, openSportDetail } from './sport-directory.js';
++import { closeModal, openDetail, pageHeader, setMainHtml, openForm, toast, setError, empty } from '../ui/components.js';
+ import { icon } from '../ui/icons.js';
+ import { openKombaxPublicProfile } from './public-profile.js';
+ 
+@@ -59,12 +62,12 @@
+   ].filter(Boolean))];
+   const openId=row.social_profile_id||primary.social_profile_id;
+   const contactId=row.contact_social_profile_id||facets.find(f=>f.contactable)?.social_profile_id||openId;
+-  return `<article class="kx-discovery-card" data-discovery-profile="${esc(openId)}"><div class="kx-discovery-card-top"><div class="kx-discovery-avatar">${row.avatar_url||primary.avatar_url?`<img src="${esc(row.avatar_url||primary.avatar_url)}" alt="">`:`<span>${esc(initials)}</span>`}</div><div><span>${esc(facetLabels.join(' · ').toUpperCase())}</span><strong>${esc(row.nombre_publico||primary.nombre_publico||'Perfil KOMBAX')} ${facets.some(f=>f.facet_verified||f.verificado)?'✓':''}</strong><small>${esc(details.filter(Boolean).join(' · '))}</small></div>${statusBadge(primary)}</div>${primary.availability_reason&&!primary.availability_private?`<p class="kx-discovery-reason">${esc(primary.availability_reason)}</p>`:''}${row.territory||primary.territory?`<p class="kx-discovery-location">${icon('mapPin',{size:14})} ${esc(row.territory||primary.territory)}${primary.max_travel_km!=null?` · hasta ${Number(primary.max_travel_km)} km`:''}</p>`:''}${tags.length?`<div class="kx-discovery-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${competitor?declaredRecord(competitor):''}<div class="row-actions"><button type="button" class="btn btn-ghost btn-sm" data-discovery-open="${esc(openId)}">Ver perfil</button>${row.contactable&&contactId?`<button type="button" class="btn btn-primary btn-sm" data-discovery-contact="${esc(contactId)}" data-discovery-person="${esc(row.person_profile_id||openId)}" data-discovery-name="${esc(row.nombre_publico||primary.nombre_publico||'Perfil KOMBAX')}">Contactar</button>`:''}</div></article>`;
++  return `<article class="kx-discovery-card" data-discovery-profile="${esc(openId)}"><div class="kx-discovery-card-top"><div class="kx-discovery-avatar">${row.avatar_url||primary.avatar_url?`<img src="${esc(row.avatar_url||primary.avatar_url)}" alt="">`:`<span>${esc(initials)}</span>`}</div><div><span>${esc(facetLabels.join(' · ').toUpperCase())}</span><strong>${esc(row.nombre_publico||primary.nombre_publico||'Perfil KOMBAX')} ${facets.some(f=>f.facet_verified||f.verificado)?'✓':''}</strong><small>${esc(details.filter(Boolean).join(' · '))}</small></div>${statusBadge(primary)}</div>${primary.availability_reason&&!primary.availability_private?`<p class="kx-discovery-reason">${esc(primary.availability_reason)}</p>`:''}${row.territory||primary.territory?`<p class="kx-discovery-location">${icon('mapPin',{size:14})} ${esc(row.territory||primary.territory)}${primary.max_travel_km!=null?` · hasta ${Number(primary.max_travel_km)} km`:''}</p>`:''}${tags.length?`<div class="kx-discovery-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${competitor?declaredRecord(competitor):''}<div class="row-actions">${competitor?`<button class="btn btn-ghost btn-sm" data-discovery-sport="${esc(row.person_profile_id)}">Ficha deportiva</button>`:''}<button type="button" class="btn btn-ghost btn-sm" data-discovery-open="${esc(openId)}">Ver perfil</button>${row.contactable&&contactId?`<button type="button" class="btn btn-primary btn-sm" data-discovery-contact="${esc(contactId)}" data-discovery-person="${esc(row.person_profile_id||openId)}" data-discovery-name="${esc(row.nombre_publico||primary.nombre_publico||'Perfil KOMBAX')}">Contactar</button>`:''}</div></article>`;
+ }
+ 
+-function discoveryFilters({preset='all',event=null}={}){
++export function discoveryFilters({preset='all',event=null}={}){
+   const territory=event?.municipio||event?.ciudad||'';
+-  return `<section class="kx-discovery-intro"><div>${icon('search',{size:25})}</div><div><span>KOMBAX SOCIAL · GRATIS</span><strong>Encuentra competidores y profesionales.</strong><p>Encuentra competidores verificados por peso exacto o intervalo, disciplina y territorio. Los horarios son opcionales.</p></div></section><section class="kx-discovery-filters"><label><span>Tipo</span><select id="kx-discovery-type"><option value="all" ${preset==='all'?'selected':''}>Todos</option><option value="competitor" ${preset==='competitor'?'selected':''}>Competidores</option><option value="professional" ${preset==='professional'?'selected':''}>Profesionales</option></select></label><label class="wide"><span>Nombre / término</span><input id="kx-discovery-query" type="search" placeholder="Nombre, club, especialidad…"></label><label><span>Disciplina</span><input id="kx-discovery-discipline" placeholder="Muay Thai, MMA…"></label><label><span>Territorio</span><input id="kx-discovery-territory" value="${esc(territory)}" placeholder="Barcelona, Madrid…"></label><label><span>Disponibilidad</span><select id="kx-discovery-availability"><option value="open">Disponible o limitada</option><option value="available">Disponible</option><option value="limited">Limitada</option><option value="unavailable">No disponible</option><option value="all">Cualquier estado</option></select></label><div class="kx-discovery-competitor-fields" data-discovery-fields="competitor"><label><span>Nivel</span><select id="kx-discovery-level"><option value="">Cualquiera</option>${Object.entries(LEVEL).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label><span>Peso exacto (kg)</span><input id="kx-discovery-weight" type="number" min="15" max="300" step="0.1" placeholder="70"></label><label><span>Rango desde (kg)</span><input id="kx-discovery-weight-min" type="number" min="15" max="300" step="0.1" placeholder="65"></label><label><span>Rango hasta (kg)</span><input id="kx-discovery-weight-max" type="number" min="15" max="300" step="0.1" placeholder="75"></label><label><span>Mín. combates</span><input id="kx-discovery-fights" type="number" min="0" max="9999" placeholder="10"></label><label><span>Afiliación</span><select id="kx-discovery-affiliation"><option value="">Cualquiera</option><option value="federated">Federado</option><option value="independent">Independiente</option></select></label><label class="check"><input id="kx-discovery-short" type="checkbox"> Acepta poco preaviso</label></div><div class="kx-discovery-professional-fields" data-discovery-fields="professional"><label><span>Especialidad</span><input id="kx-discovery-specialty" list="kx-discovery-specialties" placeholder="Médico, juez…"><datalist id="kx-discovery-specialties">${SPECIALTY_HINTS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label><label><span>Mín. experiencia</span><input id="kx-discovery-experience" type="number" min="0" max="80" placeholder="5"></label><label><span>Modalidad</span><select id="kx-discovery-work-mode"><option value="">Cualquiera</option>${Object.entries(WORK_MODE).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label></div><details class="kx-discovery-advanced"><summary>Filtros avanzados · fecha opcional</summary><div><label><span>Desde</span><input id="kx-discovery-date-from" type="datetime-local"></label><label><span>Hasta</span><input id="kx-discovery-date-to" type="datetime-local"></label><label class="check"><input id="kx-discovery-verified" type="checkbox"> Solo verificados</label></div><p>La fecha solo filtra perfiles que hayan decidido publicar franjas horarias. No es necesaria para aparecer como Disponible.</p></details><button type="button" class="btn btn-primary" id="kx-discovery-search">Buscar</button></section><div id="kx-discovery-results"><div class="loading-card">Buscando perfiles compatibles…</div></div>`;
++  return `<section class="kx-discovery-intro"><div>${icon('search',{size:25})}</div><div><span>KOMBAX · DESCUBRIR</span><strong>Encuentra competidores y profesionales.</strong><p>Encuentra competidores verificados por peso exacto o intervalo, disciplina y territorio. Los horarios son opcionales.</p></div></section><section class="kx-discovery-filters"><label>Federación<input id="kx-discovery-federation" type="text"></label><label>Vigencia de licencia<select id="kx-discovery-validity"><option value="all">Todas</option><option value="current">Vigente</option><option value="expired">Caducada</option><option value="revoked">Revocada</option><option value="pending">Pendiente</option></select></label><label><span>Tipo</span><select id="kx-discovery-type"><option value="all" ${preset==='all'?'selected':''}>Todos</option><option value="competitor" ${preset==='competitor'?'selected':''}>Competidores</option><option value="professional" ${preset==='professional'?'selected':''}>Profesionales</option></select></label><label class="wide"><span>Nombre / término</span><input id="kx-discovery-query" type="search" placeholder="Nombre, club, especialidad…"></label><label><span>Disciplina</span><input id="kx-discovery-discipline" placeholder="Muay Thai, MMA…"></label><label><span>Territorio</span><input id="kx-discovery-territory" value="${esc(territory)}" placeholder="Barcelona, Madrid…"></label><label><span>Disponibilidad</span><select id="kx-discovery-availability"><option value="open">Disponible o limitada</option><option value="available">Disponible</option><option value="limited">Limitada</option><option value="unavailable">No disponible</option><option value="all">Cualquier estado</option></select></label><div class="kx-discovery-competitor-fields" data-discovery-fields="competitor"><label><span>Nivel</span><select id="kx-discovery-level"><option value="">Cualquiera</option>${Object.entries(LEVEL).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label><span>Peso exacto (kg)</span><input id="kx-discovery-weight" type="number" min="15" max="300" step="0.1" placeholder="70"></label><label><span>Rango desde (kg)</span><input id="kx-discovery-weight-min" type="number" min="15" max="300" step="0.1" placeholder="65"></label><label><span>Rango hasta (kg)</span><input id="kx-discovery-weight-max" type="number" min="15" max="300" step="0.1" placeholder="75"></label><label><span>Mín. combates</span><input id="kx-discovery-fights" type="number" min="0" max="9999" placeholder="10"></label><label><span>Afiliación</span><select id="kx-discovery-affiliation"><option value="">Cualquiera</option><option value="federated">Federado</option><option value="independent">Independiente</option></select></label><label class="check"><input id="kx-discovery-short" type="checkbox"> Acepta poco preaviso</label></div><div class="kx-discovery-professional-fields" data-discovery-fields="professional"><label><span>Especialidad</span><input id="kx-discovery-specialty" list="kx-discovery-specialties" placeholder="Médico, juez…"><datalist id="kx-discovery-specialties">${SPECIALTY_HINTS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label><label><span>Mín. experiencia</span><input id="kx-discovery-experience" type="number" min="0" max="80" placeholder="5"></label><label><span>Modalidad</span><select id="kx-discovery-work-mode"><option value="">Cualquiera</option>${Object.entries(WORK_MODE).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label></div><details class="kx-discovery-advanced"><summary>Filtros avanzados · fecha opcional</summary><div><label><span>Desde</span><input id="kx-discovery-date-from" type="datetime-local"></label><label><span>Hasta</span><input id="kx-discovery-date-to" type="datetime-local"></label><label class="check"><input id="kx-discovery-verified" type="checkbox"> Solo verificados</label></div><p>La fecha solo filtra perfiles que hayan decidido publicar franjas horarias. No es necesaria para aparecer como Disponible.</p></details><button type="button" class="btn btn-primary" id="kx-discovery-search">Buscar</button></section><div id="kx-discovery-results"><div class="loading-card">Buscando perfiles compatibles…</div></div>`;
+ }
+ 
+ async function openDiscoveryContact(row,{event=null}={}){
+@@ -74,15 +77,16 @@
+   openForm({title:`Contactar con ${row.nombre_publico||'este perfil'}`,subtitle:'La solicitud se envía por KOMBAX Social. No se comparte teléfono, email ni dirección.',fields:[{name:'from',label:'Contactar como',type:'select',required:true,options:eligible.map(x=>({value:x.id,label:x.identity_label||x.nombre_publico}))},{name:'motivo',label:'Motivo',type:'select',required:true,value:event?'evento':(row.profile_type==='competitor'||facetOf(row,'competitor'))?'competicion':'colaboracion',options:[{value:'competicion',label:'Competición'},{value:'evento',label:'Evento'},{value:'entrenamiento',label:'Entrenamiento'},{value:'colaboracion',label:'Colaboración'},{value:'informacion',label:'Información'},{value:'otro',label:'Otro'}]},{name:'mensaje',label:'Primer mensaje',type:'textarea',required:true,full:true,rows:5,minLength:10,maxLength:500,value:eventContext,help:'Entre 10 y 500 caracteres. El chat se abre solo si la otra identidad acepta.'}],submitText:'Enviar solicitud',onSubmit:async v=>{await repos.kombaxSocial.contact(v.from,row.social_profile_id,v.motivo,v.mensaje);toast('Solicitud de contacto enviada.');}});
+ }
+ 
+-function bindDiscovery(root,{event=null}={}){
++function bindDiscovery(root,{event=null,fight=null,onInvited=null}={}){
++  const params=new URLSearchParams(location.search);for(const input of root.querySelectorAll('[id^=kx-discovery-]')){const key=input.id.replace('kx-discovery-','');const aliases={type:'target_type',level:'competition_level',weight:'weight_kg','weight-min':'weight_min_kg','weight-max':'weight_max_kg',fights:'min_fights',affiliation:'affiliation_status',short:'short_notice',experience:'min_experience_years','work-mode':'work_mode',verified:'verified_only','date-from':'date_from','date-to':'date_to',federation:'federation_id',validity:'license_validity'};if(!params.has(key)&&params.has(aliases[key]))params.set(key,params.get(aliases[key]));if(params.has(key)){if(input.type==='checkbox')input.checked=params.get(key)==='true';else input.value=input.type==='datetime-local'?localDateTime(params.get(key)):params.get(key);}}
+   const type=root.querySelector('#kx-discovery-type'),competitor=root.querySelector('[data-discovery-fields="competitor"]'),professional=root.querySelector('[data-discovery-fields="professional"]');
+   const refreshFields=()=>{const v=type?.value||'all';if(competitor)competitor.hidden=v==='professional';if(professional)professional.hidden=v==='competitor';};type?.addEventListener('change',refreshFields);refreshFields();
+-  const run=async()=>{const host=root.querySelector('#kx-discovery-results');if(!host)return;host.innerHTML='<div class="loading-card">Buscando perfiles compatibles…</div>';const value=id=>root.querySelector(id)?.value||'';const checked=id=>root.querySelector(id)?.checked===true;const filters={target_type:value('#kx-discovery-type')||'all',query:value('#kx-discovery-query'),discipline:value('#kx-discovery-discipline'),territory:value('#kx-discovery-territory'),availability:value('#kx-discovery-availability')||'open',competition_level:value('#kx-discovery-level'),weight_kg:value('#kx-discovery-weight'),weight_min_kg:value('#kx-discovery-weight-min'),weight_max_kg:value('#kx-discovery-weight-max'),min_fights:value('#kx-discovery-fights'),affiliation_status:value('#kx-discovery-affiliation'),short_notice:checked('#kx-discovery-short'),specialty:value('#kx-discovery-specialty'),min_experience_years:value('#kx-discovery-experience'),work_mode:value('#kx-discovery-work-mode'),verified_only:checked('#kx-discovery-verified'),date_from:value('#kx-discovery-date-from')?new Date(value('#kx-discovery-date-from')).toISOString():'',date_to:value('#kx-discovery-date-to')?new Date(value('#kx-discovery-date-to')).toISOString():'',limit:60};try{const rows=await repos.discovery.search(filters);const list=arr(rows);host.innerHTML=list.length?`<div class="kx-discovery-grid">${list.map(discoveryCard).join('')}</div>`:empty('Sin coincidencias','Amplía territorio, disciplina o disponibilidad. Los filtros de fecha solo encuentran perfiles con franjas públicas opcionales.');host.querySelectorAll('[data-discovery-open]').forEach(b=>b.addEventListener('click',()=>openKombaxPublicProfile(b.dataset.discoveryOpen)));host.querySelectorAll('[data-discovery-contact]').forEach(b=>b.addEventListener('click',()=>{const row=list.find(x=>String(x.contact_social_profile_id||discoveryFacets(x).find(f=>f.contactable)?.social_profile_id||x.social_profile_id)===String(b.dataset.discoveryContact));if(row)openDiscoveryContact(row,{event});}));}catch(error){host.innerHTML=empty('No se pudo realizar la búsqueda',humanError(error)||error?.message||'Revisa la conexión.');}};
++  const run=async()=>{const host=root.querySelector('#kx-discovery-results');if(!host)return;host.innerHTML='<div class="loading-card">Buscando perfiles compatibles…</div>';const value=id=>root.querySelector(id)?.value||'';const checked=id=>root.querySelector(id)?.checked===true;const filters={target_type:value('#kx-discovery-type')||'all',query:value('#kx-discovery-query'),discipline:value('#kx-discovery-discipline'),territory:value('#kx-discovery-territory'),availability:value('#kx-discovery-availability')||'open',competition_level:value('#kx-discovery-level'),weight_kg:value('#kx-discovery-weight'),weight_min_kg:value('#kx-discovery-weight-min'),weight_max_kg:value('#kx-discovery-weight-max'),min_fights:value('#kx-discovery-fights'),affiliation_status:value('#kx-discovery-affiliation'),short_notice:checked('#kx-discovery-short'),specialty:value('#kx-discovery-specialty'),min_experience_years:value('#kx-discovery-experience'),work_mode:value('#kx-discovery-work-mode'),verified_only:checked('#kx-discovery-verified'),date_from:value('#kx-discovery-date-from')?new Date(value('#kx-discovery-date-from')).toISOString():'',date_to:value('#kx-discovery-date-to')?new Date(value('#kx-discovery-date-to')).toISOString():'',federation_id:value('#kx-discovery-federation'),license_validity:value('#kx-discovery-validity')||'all',limit:60};try{if(!state.session?.id)throw new Error('Inicia sesión para descubrir perfiles.');const rows=await repos.discovery.search(filters);const list=arr(rows);host.innerHTML=list.length?`<div class="kx-discovery-grid">${list.map(discoveryCard).join('')}</div>`:empty('Sin coincidencias','Amplía territorio, disciplina o disponibilidad. Los filtros de fecha solo encuentran perfiles con franjas públicas opcionales.');if(event?.id){host.querySelectorAll('[data-discovery-profile]').forEach((card,i)=>{const fighter=facetOf(list[i],'competitor');if(!fighter?.profile_id)return;const b=document.createElement('button');b.className='btn btn-primary btn-sm';b.textContent='Invitar al combate';b.addEventListener('click',()=>import('./fighter-discovery.js').then(m=>m.inviteForm({...fighter,competitor_profile_id:fighter.profile_id},{event,fight,onInvited})));card.querySelector('.row-actions')?.append(b);});}host.querySelectorAll('[data-discovery-sport]').forEach(b=>b.addEventListener('click',async()=>{try{const id=await backend.globalReadRpc('kx_sport_by_person_r280',{p_person:b.dataset.discoverySport});if(id)await openSportDetail(id);else toast('Ficha deportiva no disponible.');}catch{toast('Ficha deportiva no disponible.');}}));host.querySelectorAll('[data-discovery-open]').forEach(b=>b.addEventListener('click',()=>openKombaxPublicProfile(b.dataset.discoveryOpen)));host.querySelectorAll('[data-discovery-contact]').forEach(b=>b.addEventListener('click',()=>{const row=list.find(x=>String(x.contact_social_profile_id||discoveryFacets(x).find(f=>f.contactable)?.social_profile_id||x.social_profile_id)===String(b.dataset.discoveryContact));if(row)openDiscoveryContact(row,{event});}));}catch(error){host.innerHTML=empty('No se pudo realizar la búsqueda',humanError(error)||error?.message||'Revisa la conexión.');}};
+   root.querySelector('#kx-discovery-search')?.addEventListener('click',run);root.querySelectorAll('input').forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void run();}}));void run();
+ }
+ 
+-export function renderKombaxDiscovery(host,{preset='all',event=null}={}){if(!host)return;host.innerHTML=discoveryFilters({preset,event});bindDiscovery(host,{event});}
+-export function openKombaxDiscovery({preset='all',event=null}={}){const {wrap}=openDetail({title:'Descubrir · KOMBAX Social',subtitle:event?.nombre?`Buscar para ${event.nombre}`:'Competidores y profesionales · función gratuita',body:`<div class="kx-discovery-modal-body">${discoveryFilters({preset,event})}</div>`,width:'1180px',className:'kx-discovery-modal'});wrap.classList.add('kx-discovery-layer');bindDiscovery(wrap,{event});return wrap;}
++export function renderKombaxDiscovery(host,{preset='all',event=null,fight=null,onInvited=null}={}){if(!host)return;host.innerHTML=discoveryFilters({preset,event});bindDiscovery(host,{event,fight,onInvited});}
++export function openKombaxDiscovery(options={}){closeModal();return renderDiscoverPage(options);}
+ 
+ function editorReasonHelp(type){return type==='competidor'?'Opcional: combate pactado, en preparación, descanso…':'Opcional: agenda completa, fuera de servicio, disponibilidad parcial…';}
+ function editorFields(profile,current){
+@@ -109,3 +113,14 @@
+   if(!profile?.id)return;let rows=[];try{rows=arr(await repos.discovery.slots(profile.id));}catch(error){toast(humanError(error)||'No se pudieron cargar las franjas opcionales.','error');return;}
+   const reopen=()=>openDiscoverySlotsEditor(profile,{onDone});const {wrap}=openDetail({title:'Fechas y horarios · opcional',subtitle:'No necesitas configurar horarios para aparecer como Disponible en KOMBAX Discovery.',body:`<section class="kx-discovery-slot-note">${icon('info',{size:20})}<div><strong>Estado general ≠ agenda.</strong><p>Estas franjas son una precisión voluntaria. Tu agenda profesional privada nunca se publica ni se utiliza para inferir disponibilidad.</p></div></section>${slotRows(rows)}`,actions:'<button type="button" class="btn btn-primary" id="kx-discovery-slot-add">+ Añadir franja</button>',width:'860px',className:'kx-discovery-slots-modal'});wrap.querySelector('#kx-discovery-slot-add')?.addEventListener('click',()=>slotForm(profile,null,{reopen,onDone}));wrap.querySelectorAll('[data-slot-edit]').forEach(b=>b.addEventListener('click',()=>slotForm(profile,rows.find(x=>String(x.id)===String(b.dataset.slotEdit)),{reopen,onDone})));wrap.querySelectorAll('[data-slot-delete]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.discovery.deleteSlot(profile.id,b.dataset.slotDelete);toast('Franja eliminada.');await onDone?.();setTimeout(reopen,100);}catch(error){b.disabled=false;setError(error);}}));return wrap;
+ }
++
++// Shared standalone destination; legacy modal callers keep their event presets.
++export function renderDiscoverPage({preset='all',event=null,fight=null,onInvited=null,detail=null,issuer=null,onBack=null}={}){
++ if(!state.session?.id){setMainHtml(empty('Acceso requerido','Inicia sesión en Kombax para usar Descubrir.'));return;}
++ state.route='discover';const params=new URLSearchParams(location.search);if(issuer)params.set('federation_id',issuer);history.replaceState({},'',location.pathname+(params.size?'?'+params:'')+'#discover');
++ setMainHtml(pageHeader('Descubrir','Competidores y profesionales',onBack?'<button id="kx-discover-back" class="btn btn-ghost">Volver</button>':'')+'<section id="kx-discover-page"></section><details><summary id="kx-discover-examples">Ver fichas de ejemplo</summary><div id="kx-discover-demo" data-nosnippet></div></details>');
++ document.getElementById('kx-discover-back')?.addEventListener('click',onBack);
++ renderKombaxDiscovery(document.getElementById('kx-discover-page'),{preset,event,fight,onInvited});
++ document.getElementById('kx-discover-examples')?.addEventListener('click',()=>renderSportExamples(document.getElementById('kx-discover-demo')),{once:true});
++ const id=detail||new URLSearchParams(location.search).get('sport_id');if(id)void openSportDetail(id);
++}
+--- a/web/js/modules/kombax-events.js
++++ b/web/js/modules/kombax-events.js
+@@ -12,7 +12,7 @@
+ import { mediaFrameAttrs, mediaFrameStyle, effectiveMediaPresentation, openMediaFramingEditor } from '../ui/media-framing.js';
+ import { openVideoCoverEditor } from '../ui/video-cover.js';
+ import { renderCompetitionPreparation, registerOfficialWeighIn } from './competition-preparation.js';
+-import { openFighterDiscovery } from './fighter-discovery.js';
++
+ import { openKombaxDiscovery } from './kombax-discovery.js';
+ import { openEventBrandSponsorshipSettings } from './brand-business.js';
+ import { renderPlanServices } from './plan-services.js';
+@@ -1405,7 +1405,7 @@
+   wrap.querySelector('#kx-fight-card-poster-remove')?.addEventListener('click',async buttonEvent=>{if(!currentPoster)return;if(!confirm('¿Retirar el cartel gráfico de la cartelera? Los combates estructurados no se eliminan.'))return;const button=buttonEvent.currentTarget;button.disabled=true;try{await repos.kombaxEvents.removeMedia(currentPoster);invalidateEventDetail(fresh.id);toast('Cartel gráfico retirado.');setTimeout(()=>openFightCardManager(fresh,{returnToBuilder}),120);}catch(error){button.disabled=false;toast(error?.message||'No se pudo retirar el cartel.','error');}});
+   wrap.querySelector('#kx-manager-add-fight')?.addEventListener('click',()=>openFightEditor(fresh,null,{returnToBuilder}));
+   wrap.querySelector('#kx-manager-add-participants')?.addEventListener('click',()=>openParticipantManager(fresh,{returnToBuilder}));
+-  wrap.querySelector('#kx-manager-find-fighter')?.addEventListener('click',()=>openFighterDiscovery({event:fresh,onInvited:()=>toast('Invitación registrada en el evento.')}));
++  wrap.querySelector('#kx-manager-find-fighter')?.addEventListener('click',()=>openKombaxDiscovery({preset:'competitor',event:fresh}));
+   wrap.querySelector('#kx-manager-back-builder')?.addEventListener('click',()=>openEventBuilder(fresh));
+   wrap.querySelectorAll('[data-kx-fight-edit]').forEach(b=>b.addEventListener('click',()=>{const row=fights.find(x=>String(x.id)===String(b.dataset.kxFightEdit));if(row)openFightEditor(fresh,row,{returnToBuilder});}));
+   wrap.querySelectorAll('[data-kx-fight-remove]').forEach(b=>b.addEventListener('click',async()=>{const row=fights.find(x=>String(x.id)===String(b.dataset.kxFightRemove));if(!row)return;if(!confirm(`¿Eliminar ${row.a_nombre||'Competidor A'} vs ${row.b_nombre||'Competidor B'} de la Fight Card?`))return;b.disabled=true;try{await repos.kombaxEvents.removeFight(row.id);invalidateEventDetail(fresh.id);toast('Combate retirado de la Fight Card.');setTimeout(()=>openFightCardManager(fresh,{returnToBuilder}),120);}catch(error){b.disabled=false;toast(error?.message||'No se pudo eliminar el combate.','error')}}));
+--- a/web/js/modules/kombax-home.js
++++ b/web/js/modules/kombax-home.js
+@@ -45,7 +45,7 @@
+     {id:'showcase',title:t('prepilot.showcaseTitle'),body:t('prepilot.showcaseBody'),icon:'spotlight',tone:'showcase',image:HOME_ASSETS.showcase},
+     {id:'kombax-events',title:t('prepilot.eventsTitle'),body:t('prepilot.eventsBody'),icon:'arena',tone:'events',image:HOME_ASSETS.events},
+     {id:'workspace',title:`${t('prepilot.spaceTitle')} · ${name}`,body:t('prepilot.spaceBody'),icon:'home',tone:'space',image:HOME_ASSETS.workspace},
+-    {id:'sport-directory',title:sportDirectoryTitle(),body:'Fichas deportivas, licencias e historial de combates declarado.',icon:'search',tone:'events',image:HOME_ASSETS.events}
++    {id:'discover',title:sportDirectoryTitle(),body:'Competidores y profesionales: disponibilidad, disciplinas, territorio y fichas deportivas.',icon:'search',tone:'events',image:HOME_ASSETS.events}
+   ];
+   const html=`<section class="kx-prepilot-home">
+     <section class="kx-prepilot-home-stage" style="--kx-home-stage-image:url('${esc(HOME_ASSETS.stage)}')">
+--- a/web/js/modules/kombax-social.js
++++ b/web/js/modules/kombax-social.js
+@@ -1,3 +1,4 @@
++import {renderDiscoverPage} from './kombax-discovery.js';
+ import { repos } from '../core/repositories.js';
+ import { state } from '../core/state.js';
+ import { backend } from '../core/backend.js';
+@@ -737,7 +738,7 @@
+   try{[socialStatus,ownProfiles,networkProfiles,minorConsentStatus]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles(),repos.kombaxSocial.networkProfiles().catch(()=>repos.kombaxSocial.myProfiles()),repos.kombaxSocial.minorConsentStatus().catch(()=>({mine:[],approvals:[]}))]);audiencesByProfile=new Map();await Promise.all(ownProfiles.map(async p=>{const rows=await repos.kombaxSocial.audiences(p.id).catch(()=>[]);audiencesByProfile.set(String(p.id),rows?.length?rows:[{audiencia:'publica',target_social_id:null,target_club_id:null,label:t('social.audience.publicAll'),descripcion:t('social.audience.publicDescription'),predeterminada:true}]);}));const preferred=chooseDefaultIdentity(ownProfiles);activeIdentityId=preferred?.id||'';await refreshActiveQuota();const requested=sessionStorage.getItem('kombax_social_view');if(requested&&['feed','profiles','discovery','saved','relations','contacts','safety'].includes(requested)){activeView=requested;sessionStorage.removeItem('kombax_social_view');}}
+   catch(error){setError(error);setMainHtml(`${pageHeader(t('social.empty.unavailableTitle'),t('social.empty.unavailableBody'),'','KOMBAX Social')}${socialUnavailable(error)}`);return;}
+   if(activeView==='profiles')return renderProfiles();
+-  if(activeView==='discovery')activeView='feed';
++  if(activeView==='discovery')return renderDiscoverPage();
+   if(activeView==='saved')return renderSaved();
+   if(activeView==='relations')return renderRelations();
+   if(activeView==='contacts')return renderContacts({standalone:true});
+--- a/web/js/modules/sport-directory.js
++++ b/web/js/modules/sport-directory.js
+@@ -5,7 +5,7 @@
+ import { KOMBAX_BRAND } from '../core/platform.js';
+ 
+ // Product label is configurable; no route or schema depends on the final commercial name.
+-export const sportDirectoryTitle=()=>window.UW_CONFIG?.sportDirectory?.label||'Directorio deportivo';
++export const sportDirectoryTitle=()=> 'Descubrir';
+ const rpc=(name,payload)=>backend.globalReadRpc(name,payload);
+ const write=(name,payload)=>backend.globalWriteRpc(name,payload);
+ const statuses={declared:'Declarada',pending:'Pendiente',verified:'Verificada por emisor',expired:'Caducada',revoked:'Revocada'};
+@@ -13,8 +13,9 @@
+ const number=v=>v===null||v===undefined||v===''?'—':esc(String(v));
+ const uuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v));
+ export function sportCard(row){
++ const demo=row.example===true;
+  const licenses=Array.isArray(row.licenses)?row.licenses:[];
+- return `<article class="kx-discovery-card"><div class="kx-discovery-card-top"><div class="kx-discovery-avatar"><img src="${esc(KOMBAX_BRAND.symbolWhite||KOMBAX_BRAND.symbol)}" alt=""></div><div><strong>${esc(row.name)}</strong><small>${esc(row.zone||'Zona no publicada')}</small></div></div><p><strong>Combates: ${number(row.fights)} · Ganados: ${number(row.wins)} · Perdidos: ${number(row.losses)}</strong><br><small>Empates: ${number(row.draws)} · Historial declarado por el competidor, no acreditado por una licencia.</small></p><div class="kx-discovery-tags">${licenses.map(l=>`<span>${esc(l.issuer)} · ${esc(l.discipline)} · ${esc(kinds[l.kind]||l.kind)} · ${esc(statuses[l.status]||l.status)} · ${esc(l.season)} (hasta ${esc(l.valid_until)})</span>`).join('')||'<span>Sin licencias registradas</span>'}</div><div class="row-actions"><button class="btn btn-primary btn-sm" data-sport-detail="${esc(row.id)}">Ficha deportiva</button>${row.social_id&&uuid(row.social_id)?`<button class="btn btn-ghost btn-sm" data-sport-social="${esc(row.social_id)}">Perfil Social</button>`:''}</div></article>`;
++ return `<article class="kx-discovery-card"><div class="kx-discovery-card-top"><div class="kx-discovery-avatar"><img src="${esc(demo?row.portrait:(KOMBAX_BRAND.symbolWhite||KOMBAX_BRAND.symbol))}" alt=""></div><div><strong>${esc(row.name)}</strong>${demo?'<small>Ejemplo · Datos ficticios</small>':''}<small>${esc(row.zone||'Zona no publicada')}</small></div></div><p><strong>Combates: ${number(row.fights)} · Ganados: ${number(row.wins)} · Perdidos: ${number(row.losses)}</strong><br><small>Empates: ${number(row.draws)} · Historial declarado por el competidor, no acreditado por una licencia.</small></p><div class="kx-discovery-tags">${licenses.map(l=>`<span>${esc(l.issuer)} · ${esc(l.discipline)} · ${esc(kinds[l.kind]||l.kind)} · ${esc(demo?'Licencia ficticia · '+(l.status==='expired'?'Caducada':'Vigente simulada'):(statuses[l.status]||l.status))} · ${esc(l.season)} (hasta ${esc(l.valid_until)})</span>`).join('')||'<span>Sin licencias registradas</span>'}</div>${demo?'':`<div class="row-actions"><button class="btn btn-primary btn-sm" data-sport-detail="${esc(row.id)}">Ficha deportiva</button>${row.social_id&&uuid(row.social_id)?`<button class="btn btn-ghost btn-sm" data-sport-social="${esc(row.social_id)}">Perfil Social</button>`:''}</div>`}</article>`;
+ }
+ async function rows(filters={}){if(!state.session?.id)throw new Error('Inicia sesión en KOMBAX.');return await rpc('kx_sport_directory_r280',{p_id:filters.id||null,p_query:filters.query||'',p_issuer:filters.issuer||null,p_discipline:filters.discipline||'',p_zone:filters.zone||'',p_validity:filters.validity||'all'});}
+ function bind(root){root.querySelectorAll('[data-sport-detail]').forEach(b=>b.addEventListener('click',()=>openSportDetail(b.dataset.sportDetail)));root.querySelectorAll('[data-sport-social]').forEach(b=>b.addEventListener('click',()=>import('./public-profile.js').then(m=>m.openKombaxPublicProfile(b.dataset.sportSocial))));}
+@@ -22,22 +23,21 @@
+  if(!uuid(id))return;
+  try{const data=await rows({id});if(!data?.length){toast('Ficha no disponible.','warning');return;}const {wrap}=openDetail({title:'Ficha deportiva en KOMBAX',subtitle:'Licencias por emisor; no sustituye una licencia oficial.',body:sportCard(data[0])});bind(wrap);}catch{toast('Ficha no disponible.','warning');}
+ }
+-export async function renderSportDirectory({issuer=null,onBack=null,detail=null}={}){
+- if(!state.session?.id){setMainHtml(empty('Acceso requerido','Inicia sesión para consultar el directorio.'));return;}
+- setMainHtml(`<section class="kombax-social-page">${pageHeader(sportDirectoryTitle(),'Ficha deportiva y licencias por emisor. Sin datos de contacto ni documentación privada.',onBack?'<button id="kx-sport-back" class="btn btn-ghost">Volver</button>':'','KOMBAX')}<section class="kx-discovery-filters"><label>Nombre<input id="kx-sport-name" type="search"></label><label>Federación<select id="kx-sport-issuer"><option value="">Todas</option></select></label><label>Disciplina<input id="kx-sport-discipline"></label><label>Zona<input id="kx-sport-zone"></label><label>Vigencia<select id="kx-sport-validity"><option value="all">Todas</option><option value="current">Vigente</option><option value="expired">Caducada</option><option value="revoked">Revocada</option><option value="pending">Pendiente</option></select></label><button id="kx-sport-search" class="btn btn-primary">Buscar</button></section><div id="kx-sport-results" class="kx-discovery-grid"></div></section>`);
+- let root=document.getElementById('kx-sport-results');const select=document.getElementById('kx-sport-issuer');document.getElementById('kx-sport-back')?.addEventListener('click',onBack);
+- try{const all=await rows();const options=new Map(all.flatMap(r=>(r.licenses||[]).map(l=>[l.issuer_id,l.issuer])));if(issuer&&!options.has(issuer))options.set(issuer,'Mi federación');for(const [id,name] of options){const o=document.createElement('option');o.value=id;o.textContent=name;select.append(o);}if(issuer)select.value=issuer;}catch{/* do not fall back to Social */}
+- const run=async()=>{try{const read=id=>document.getElementById(id)?.value||'';const result=await rows({query:read('kx-sport-name'),issuer:read('kx-sport-issuer'),discipline:read('kx-sport-discipline'),zone:read('kx-sport-zone'),validity:read('kx-sport-validity')});if(!root.isConnected)return;root.innerHTML=result.length?result.map(sportCard).join(''):empty('Sin fichas visibles','Modifica los filtros.');bind(root);}catch(error){if(root.isConnected)root.innerHTML=empty('Directorio no disponible',humanError(error));}};
+- document.getElementById('kx-sport-search')?.addEventListener('click',run);await run();if(detail)await openSportDetail(detail);
+-}
++export async function renderSportDirectory(options={}){const {renderDiscoverPage}=await import('./kombax-discovery.js');return renderDiscoverPage(options);}
+ export async function openSportEditor(profile){
+  try{const data=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});const a=data?.athlete||{};const field=(name,label)=>({name,label,type:'number',min:0,max:99999,value:a[name]??''});
+  openForm({title:'Mi ficha deportiva',subtitle:'El historial es declarado. Una licencia de entrenador no acredita competición.',fields:[{name:'name',label:'Nombre deportivo',required:true,maxLength:100,value:a.display_name||profile.nombre_publico||''},{name:'zone',label:'Zona',maxLength:80,value:a.zone||''},field('fights','Combates totales'),field('wins','Ganados'),field('losses','Perdidos'),field('draws','Empates'),{name:'visible',label:'Mostrar en directorio (solo adultos)',type:'checkbox',value:a.visible===true},{name:'social',label:'Permitir vínculo opcional con Social',type:'checkbox',value:a.social_opt_in===true}],submitText:'Guardar ficha',onSubmit:async v=>{const n=k=>v[k]===''||v[k]==null?null:Number(v[k]);await write('kx_sport_save_r280',{p_competitor:profile.id,p_name:v.name,p_zone:v.zone,p_visible:v.visible===true,p_social:v.social===true,p_fights:n('fights'),p_wins:n('wins'),p_losses:n('losses'),p_draws:n('draws')});toast('Ficha guardada.');}});
+  }catch(error){toast(humanError(error),'error');}
+ }
+ export async function openSportIssuer(profileId){
+- try{const licenses=await rpc('kx_sport_issuer_list_r280',{p_issuer:profileId});const {wrap}=openDetail({title:'Licencias del directorio',subtitle:'Emisor propio. Importación controlada por referencia y ficha explícita; no se fusiona por nombre.',body:`<div class="row-actions"><button class="btn btn-primary" data-sport-import>Registrar expediente</button></div><div class="kx-fed-table">${licenses.map(l=>`<article><div><strong>${esc(l.name)}</strong><p>${esc(l.discipline)} · ${esc(kinds[l.kind]||l.kind)} · ${esc(l.season)} · ${esc(statuses[l.status]||l.status)}</p></div>${l.status!=='revoked'?`<button class="btn btn-ghost" data-sport-verify="${esc(l.id)}">Verificar</button><button class="btn btn-ghost" data-sport-revoke="${esc(l.id)}">Revocar</button>`:''}</article>`).join('')}</div>`});
++ try{const licenses=await rpc('kx_sport_issuer_list_r280',{p_issuer:profileId});const {wrap}=openDetail({title:'Licencias del directorio',subtitle:'Emisor propio. Importación controlada por referencia y ficha explícita; no se fusiona por nombre.',body:`<div class="row-actions"><button class="btn btn-primary" data-sport-import>Registrar expediente</button></div><div class="kx-fed-table">${licenses.map(l=>`<article><div><strong>${esc(l.name)}</strong><p>${esc(l.discipline)} · ${esc(kinds[l.kind]||l.kind)} · ${esc(l.season)} · ${esc(demo?'Licencia ficticia · '+(l.status==='expired'?'Caducada':'Vigente simulada'):(statuses[l.status]||l.status))}</p></div>${l.status!=='revoked'?`<button class="btn btn-ghost" data-sport-verify="${esc(l.id)}">Verificar</button><button class="btn btn-ghost" data-sport-revoke="${esc(l.id)}">Revocar</button>`:''}</article>`).join('')}</div>`});
+  wrap.querySelector('[data-sport-import]')?.addEventListener('click',()=>openForm({title:'Registrar expediente',subtitle:'Indica UUID de ficha confirmado; si falta o es dudoso pasa a revisión, nunca se vincula automáticamente.',fields:[{name:'athlete',label:'ID de ficha (si está confirmado)'},{name:'ref',label:'Referencia privada del emisor',required:true},{name:'discipline',label:'Disciplina',required:true},{name:'category',label:'Categoría'},{name:'season',label:'Temporada',required:true},{name:'kind',label:'Tipo',type:'select',options:Object.entries(kinds).map(([value,label])=>({value,label})),required:true},{name:'from',label:'Desde',type:'date',required:true},{name:'until',label:'Hasta',type:'date',required:true}],submitText:'Registrar pendiente',onSubmit:async v=>{if(v.athlete&&!uuid(v.athlete))throw new Error('ID de ficha no válido.');const r=await write('kx_sport_import_r280',{p_issuer:profileId,p_athlete:v.athlete||null,p_ref:v.ref,p_discipline:v.discipline,p_category:v.category||'',p_season:v.season,p_kind:v.kind,p_from:v.from,p_until:v.until});toast(r.status==='review'?'Pendiente de revisión manual.':r.status==='existing'?'Expediente ya registrado.':'Expediente pendiente de verificación.');}}));
+  for(const [attr,status] of [['verify','verified'],['revoke','revoked']])wrap.querySelectorAll(`[data-sport-${attr}]`).forEach(b=>b.addEventListener('click',()=>openForm({title:status==='verified'?'Confirmar verificación':'Confirmar revocación',fields:[{name:'confirm',label:'Confirmo que soy el emisor y esta decisión está autorizada',type:'checkbox',required:true}],submitText:'Confirmar',onSubmit:async v=>{if(!v.confirm)throw new Error('Confirmación requerida.');await write('kx_sport_review_license_r280',{p_issuer:profileId,p_license:b.dataset[attr==='verify'?'sportVerify':'sportRevoke'],p_status:status});toast('Estado actualizado.');}})));
+  }catch(error){toast(humanError(error),'error');}
+ }
++
++export async function renderSportExamples(host){
++ if(!host||!state.session?.id)return;
++ const {SPORT_EXAMPLES}=await import('./sport-examples.js');
++ host.innerHTML='<p>Ejemplo · Datos ficticios. Club y Federación de demostración. Historial autodeclarado; licencias simuladas, sin acreditación real.</p><div class="kx-discovery-grid">'+SPORT_EXAMPLES.map(sportCard).join('')+'</div>';
++}
+--- /dev/null
++++ b/web/js/modules/sport-examples.js
+@@ -0,0 +1,7 @@
++// Frontend-only fictional adult examples. Never submitted to a repository or search.
++const license=(discipline,status)=>({issuer:'Federación de demostración · ficticia',discipline,kind:'competitor',status,season:'2026',valid_until:status==='expired'?'2025-12-31':'2027-12-31'});
++export const SPORT_EXAMPLES=Object.freeze([
++ {example:true,name:'Nora Vega',zone:'Club de demostración',portrait:'./assets/demo-sport/adult-0.svg',fights:10,wins:6,losses:3,draws:1,licenses:[license('Kickboxing','verified')]},
++ {example:true,name:'Álex Vidal',zone:'Club de demostración',portrait:'./assets/demo-sport/adult-1.svg',fights:18,wins:12,losses:5,draws:1,licenses:[license('Boxeo','verified'),license('Kickboxing','expired')]},
++ {example:true,name:'Samira León',zone:'Muay Thai · Club de demostración · Social desactivado · Historial no publicado',portrait:'./assets/demo-sport/adult-2.svg',fights:null,wins:null,losses:null,draws:null,social_id:null,licenses:[]}
++]);
+--- a/web/js/ui/components.js
++++ b/web/js/ui/components.js
+@@ -140,8 +140,8 @@
+   const hasPersonal=navItems.some(n=>n.id==='personal-profile');
+   const personalId=hasPersonal?'personal-profile':'profile';
+   const byId=new Map(navItems.map(item=>[item.id,item]));
+-  const globalIds=[personalId,'social','sport-directory','kombax-events','my-events','showcase','my-showcase'];
+-  const directGlobalIds=[personalId,'social','sport-directory'];
++  const globalIds=[personalId,'social','discover','kombax-events','my-events','showcase','my-showcase'];
++  const directGlobalIds=[personalId,'social','discover'];
+   const directGlobalHtml=directGlobalIds.map(id=>byId.get(id)).filter(Boolean).map(n=>`<button type="button" class="nav-item nav-primary ${active===n.id?'active':''}" data-nav="${esc(n.id)}"><span>${n.icon}</span><b>${esc(n.label)}</b></button>`).join('');
+   const productAccordion=({key,parentId,privateId,exploreLabel,privateLabel,accent})=>{
+     const parent=byId.get(parentId);if(!parent)return '';
+--- /dev/null
++++ b/web/assets/demo-sport/adult-0.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280"><rect width="240" height="280" rx="24" fill="#16191d"/><path d="M30 280v-40a90 90 0 0 1 180 0v40" fill="#c65470"/><ellipse cx="120" cy="110" rx="48" ry="60" fill="#c99271"/><path d="M70 100q-5-86 50-83 62 0 51 98l-24-49-75 34" fill="#302726"/><path d="M98 116h8m28 0h8M108 143q12 8 24 0" stroke="#34272a" stroke-width="4" fill="none"/></svg>
+--- /dev/null
++++ b/web/assets/demo-sport/adult-1.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280"><rect width="240" height="280" rx="24" fill="#16191d"/><path d="M30 280v-40a90 90 0 0 1 180 0v40" fill="#487ba1"/><ellipse cx="120" cy="110" rx="48" ry="60" fill="#c99271"/><path d="M70 100q-5-86 50-83 62 0 51 98l-24-49-75 34" fill="#302726"/><path d="M98 116h8m28 0h8M108 143q12 8 24 0" stroke="#34272a" stroke-width="4" fill="none"/></svg>
+--- /dev/null
++++ b/web/assets/demo-sport/adult-2.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280"><rect width="240" height="280" rx="24" fill="#16191d"/><path d="M30 280v-40a90 90 0 0 1 180 0v40" fill="#936444"/><ellipse cx="120" cy="110" rx="48" ry="60" fill="#c99271"/><path d="M70 100q-5-86 50-83 62 0 51 98l-24-49-75 34" fill="#302726"/><path d="M98 116h8m28 0h8M108 143q12 8 24 0" stroke="#34272a" stroke-width="4" fill="none"/></svg>
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -1,3 +1,4 @@
++"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+ [build]
+   command = "npm run release:build"
+   publish = "dist"
+@@ -72,3 +73,12 @@
+   from = "/*"
+   to = "/index.html"
+   status = 200
++
++[[headers]]
++  for = "/js/modules/sport-examples.js"
++  [headers.values]
++    X-Robots-Tag = "noindex, nofollow, nosnippet"
++[[headers]]
++  for = "/assets/demo-sport/*"
++  [headers.values]
++    X-Robots-Tag = "noindex, nofollow, nosnippet"
+--- /dev/null
++++ b/supabase/migrations/20261215190000_kombax_discovery_federated_r280.sql
+@@ -0,0 +1,137 @@
++-- Candidate only. R95 unchanged except the two explicit pre-limit license predicates.
++begin;
++create or replace function public.kx_discovery_license_match_r280(account uuid,filters jsonb) returns boolean language plpgsql stable security definer set search_path='' as $$
++declare issuer text:=btrim(coalesce(filters->>'federation_id','')); validity text:=coalesce(nullif(filters->>'license_validity',''),'all');
++begin
++ if auth.uid() is null then raise exception 'AUTH_REQUIRED';end if;
++ if issuer='' and validity='all' then return true;end if;
++ if validity not in ('all','current','expired','revoked','pending') then raise exception 'INVALID_FILTER';end if;
++ return exists(select 1 from public.kx_sport_athletes_r280 a join public.kx_sport_licenses_r280 l on l.athlete_id=a.id join public.perfiles_kombax_directos i on i.id=l.issuer_id
++ where a.account_id=account and a.visible
++ and exists(select 1 from public.kombax_account_private_r117 b where b.perfil_id=a.account_id and b.fecha_nacimiento<=(current_date-interval '18 years')::date)
++ and (issuer='' or l.issuer_id::text=issuer or i.nombre_publico ilike '%'||left(issuer,100)||'%') and (validity='all' or validity='current' and l.status='verified' and current_date between l.valid_from and l.valid_until and i.estado='activo' and i.verificacion_estado='verificado' or validity='expired' and l.status='verified' and l.valid_until<current_date or validity='revoked' and l.status='revoked' or validity='pending' and l.status in ('pending','declared')));
++end $$;
++revoke all on function public.kx_discovery_license_match_r280(uuid,jsonb) from public,anon,authenticated;
++create or replace function public.app_kombax_discovery_search_r626(p_filters jsonb default '{}'::jsonb)
++returns jsonb language plpgsql stable security definer set search_path=''
++as $$
++declare
++  v_uid uuid:=auth.uid();
++  v_target text:=lower(coalesce(nullif(trim(p_filters->>'target_type'),''),'all'));
++  v_query text:=lower(trim(coalesce(p_filters->>'query','')));
++  v_discipline text:=lower(trim(coalesce(p_filters->>'discipline','')));
++  v_territory text:=lower(trim(coalesce(p_filters->>'territory','')));
++  v_availability text:=lower(coalesce(nullif(trim(p_filters->>'availability'),''),'open'));
++  v_level text:=lower(trim(coalesce(p_filters->>'competition_level','')));
++  v_affiliation text:=lower(trim(coalesce(p_filters->>'affiliation_status','')));
++  v_specialty text:=lower(trim(coalesce(p_filters->>'specialty','')));
++  v_work_mode text:=lower(trim(coalesce(p_filters->>'work_mode','')));
++  v_weight numeric:=nullif(p_filters->>'weight_kg','')::numeric;
++  v_weight_min numeric:=nullif(p_filters->>'weight_min_kg','')::numeric;
++  v_weight_max numeric:=nullif(p_filters->>'weight_max_kg','')::numeric;
++  v_min_fights integer:=nullif(p_filters->>'min_fights','')::integer;
++  v_min_experience integer:=nullif(p_filters->>'min_experience_years','')::integer;
++  v_short_notice boolean:=coalesce(nullif(p_filters->>'short_notice','')::boolean,false);
++  v_verified_only boolean:=coalesce(nullif(p_filters->>'verified_only','')::boolean,false);
++  v_date_from timestamptz:=nullif(p_filters->>'date_from','')::timestamptz;
++  v_date_to timestamptz:=nullif(p_filters->>'date_to','')::timestamptz;
++  v_limit integer:=least(100,greatest(1,coalesce(nullif(p_filters->>'limit','')::integer,30)));
++  v_rows jsonb;
++begin
++  if v_uid is null then raise exception 'AUTH_REQUIRED'; end if;
++  if v_target not in ('all','competitor','professional') then raise exception 'KOMBAX_DISCOVERY_TARGET_INVALID'; end if;
++  if v_availability not in ('open','all','available','limited','unavailable') then raise exception 'KOMBAX_DISCOVERY_AVAILABILITY_INVALID'; end if;
++  if (v_weight is not null and (v_weight<15 or v_weight>300)) or (v_weight_min is not null and (v_weight_min<15 or v_weight_min>300)) or (v_weight_max is not null and (v_weight_max<15 or v_weight_max>300)) or (v_weight_min is not null and v_weight_max is not null and v_weight_min>v_weight_max) then raise exception 'KOMBAX_DISCOVERY_WEIGHT_INVALID'; end if;
++  if v_date_from is not null and v_date_to is null then v_date_to:=v_date_from+interval '1 day'; end if;
++  if v_date_to is not null and v_date_from is null then v_date_from:=v_date_to-interval '1 day'; end if;
++  if v_date_from is not null and v_date_to<=v_date_from then raise exception 'KOMBAX_DISCOVERY_DATE_RANGE_INVALID'; end if;
++
++  with discovery as (
++    select
++      d.id as profile_id,s.id as social_profile_id,'competitor'::text as profile_type,d.nombre_publico,d.slug,
++      s.avatar_url,s.verificado,coalesce(f.territory,d.ubicacion) as territory,f.max_travel_km,f.disciplines,
++      case when f.availability_public then f.availability_status else null end as availability_status,
++      case when f.availability_public then f.availability_reason else null end as availability_reason,
++      not f.availability_public as availability_private,
++      f.availability_updated_at,(coalesce(s.contacto_habilitado,false) and f.discoverable) as contactable,
++      f.min_notice_hours,f.competition_level,f.usual_category,f.public_weight_min_kg,f.public_weight_max_kg,
++      f.fight_count_declared,f.wins_declared,f.losses_declared,f.draws_declared,f.affiliation_status,f.accepts_short_notice,
++      null::text as specialty,null::text[] as specialties,null::integer as experience_years,null::text[] as work_modes,false as credential_verified,
++      (case when f.availability_status='available' then 4 when f.availability_status='limited' then 2 else 0 end
++       +case when f.accepts_short_notice then 2 else 0 end
++       +case when s.verificado then 1 else 0 end) as match_score
++    from public.kombax_fighter_discovery_v221 f
++    join public.perfiles_kombax_directos d on d.id=f.competitor_profile_id
++    join public.kombax_social_perfiles s on s.id=f.social_profile_id
++    where v_target in ('all','competitor') and f.discoverable and public.kx_discovery_license_match_r280(d.perfil_id,p_filters)
++      and d.tipo='competidor' and d.publico and d.estado='activo' and d.verificacion_estado='verificado' and public.app_kombax_fighter_is_adult_v221(d.id)
++      and s.visible and s.estado='activo' and s.verificado
++      and (v_query='' or lower(coalesce(d.nombre_publico,'')) like '%'||v_query||'%' or lower(coalesce(d.club_declarado,'')) like '%'||v_query||'%' or lower(coalesce(d.ubicacion,'')) like '%'||v_query||'%')
++      and (v_discipline='' or exists(select 1 from unnest(f.disciplines) z where lower(z)=v_discipline))
++      and (v_territory='' or lower(coalesce(f.territory,d.ubicacion,'')) like '%'||v_territory||'%')
++      and (v_availability='all' or (f.availability_public and ((v_availability='open' and f.availability_status in ('available','limited')) or f.availability_status=v_availability)))
++      and (v_level='' or lower(coalesce(f.competition_level,''))=v_level)
++      and (v_affiliation='' or lower(f.affiliation_status)=v_affiliation)
++      and ((v_weight is null and v_weight_min is null and v_weight_max is null) or ((f.public_weight_min_kg is not null or f.public_weight_max_kg is not null) and (v_weight is null or ((f.public_weight_min_kg is null or f.public_weight_min_kg<=v_weight) and (f.public_weight_max_kg is null or f.public_weight_max_kg>=v_weight))) and (v_weight_min is null or f.public_weight_max_kg is null or f.public_weight_max_kg>=v_weight_min) and (v_weight_max is null or f.public_weight_min_kg is null or f.public_weight_min_kg<=v_weight_max)))
++      and (v_min_fights is null or coalesce(f.fight_count_declared,0)>=v_min_fights)
++      and (not v_short_notice or f.accepts_short_notice)
++      and (not v_verified_only or s.verificado)
++      and (v_date_from is null or exists(select 1 from public.kombax_discovery_availability_slots_r626 sl where sl.profile_id=d.id and sl.visibility='public' and sl.slot_status='available' and sl.starts_at<v_date_to and sl.ends_at>v_date_from))
++
++    union all
++
++    select
++      d.id as profile_id,s.id as social_profile_id,'professional'::text as profile_type,d.nombre_publico,d.slug,
++      s.avatar_url,s.verificado,coalesce(p.territory,d.ubicacion) as territory,p.max_travel_km,p.disciplines,
++      case when p.availability_public then p.availability_status else null end as availability_status,
++      case when p.availability_public then p.availability_reason else null end as availability_reason,
++      not p.availability_public as availability_private,
++      p.availability_updated_at,(coalesce(s.contacto_habilitado,false) and p.contact_enabled and p.discoverable) as contactable,
++      p.min_notice_hours,null::text as competition_level,null::text as usual_category,null::numeric as public_weight_min_kg,null::numeric as public_weight_max_kg,
++      null::integer as fight_count_declared,null::integer as wins_declared,null::integer as losses_declared,null::integer as draws_declared,null::text as affiliation_status,false as accepts_short_notice,
++      pp.especialidad_principal as specialty,
++      array_prepend(pp.especialidad_principal,coalesce((select array_agg(ps.especialidad_codigo order by ps.especialidad_codigo) from public.kombax_profesional_especialidades_secundarias_v196 ps where ps.perfil_directo_id=d.id),'{}'::text[])) as specialties,
++      p.experience_years,p.work_modes,
++      exists(select 1 from public.kombax_professional_credentials_v198 c where c.professional_profile_id=d.id and c.estado='verified' and (c.expires_on is null or c.expires_on>=current_date)) as credential_verified,
++      (case when p.availability_status='available' then 4 when p.availability_status='limited' then 2 else 0 end
++       +case when s.verificado then 1 else 0 end
++       +case when exists(select 1 from public.kombax_professional_credentials_v198 c where c.professional_profile_id=d.id and c.estado='verified' and (c.expires_on is null or c.expires_on>=current_date)) then 2 else 0 end) as match_score
++    from public.kombax_professional_discovery_r626 p
++    join public.perfiles_kombax_directos d on d.id=p.professional_profile_id
++    join public.kombax_social_perfiles s on s.id=p.social_profile_id
++    left join public.kombax_profesional_perfiles_v196 pp on pp.perfil_directo_id=d.id
++    where v_target in ('all','professional') and p.discoverable and public.kx_discovery_license_match_r280(d.perfil_id,p_filters)
++      and d.tipo='profesional' and d.publico and d.estado='activo'
++      and s.visible and s.estado='activo'
++      and (v_query='' or lower(coalesce(d.nombre_publico,'')) like '%'||v_query||'%' or lower(coalesce(d.ubicacion,'')) like '%'||v_query||'%' or lower(coalesce(pp.especialidad_principal,'')) like '%'||v_query||'%')
++      and (v_discipline='' or exists(select 1 from unnest(p.disciplines) z where lower(z)=v_discipline))
++      and (v_territory='' or lower(coalesce(p.territory,d.ubicacion,'')) like '%'||v_territory||'%')
++      and (v_availability='all' or (p.availability_public and ((v_availability='open' and p.availability_status in ('available','limited')) or p.availability_status=v_availability)))
++      and (v_specialty='' or lower(coalesce(pp.especialidad_principal,'')) like '%'||v_specialty||'%' or exists(select 1 from public.kombax_profesional_especialidades_secundarias_v196 ps where ps.perfil_directo_id=d.id and lower(ps.especialidad_codigo) like '%'||v_specialty||'%'))
++      and (v_work_mode='' or exists(select 1 from unnest(p.work_modes) z where lower(z)=v_work_mode))
++      and (v_min_experience is null or coalesce(p.experience_years,0)>=v_min_experience)
++      and (not v_verified_only or s.verificado or exists(select 1 from public.kombax_professional_credentials_v198 c where c.professional_profile_id=d.id and c.estado='verified' and (c.expires_on is null or c.expires_on>=current_date)))
++      and (v_date_from is null or exists(select 1 from public.kombax_discovery_availability_slots_r626 sl where sl.profile_id=d.id and sl.visibility='public' and sl.slot_status='available' and sl.starts_at<v_date_to and sl.ends_at>v_date_from))
++  )
++  select coalesce(jsonb_agg(to_jsonb(x) order by x.match_score desc,x.nombre_publico),'[]'::jsonb) into v_rows
++  from (select * from discovery order by match_score desc,nombre_publico limit v_limit) x;
++  return v_rows;
++end $$;
++create or replace function public.app_kombax_discovery_federated_r280(p_filters jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path='' as $$
++begin
++ if auth.uid() is null then raise exception 'AUTH_REQUIRED';end if;
++ return public.app_kombax_discovery_search_r118(p_filters);
++end $$;
++revoke all on function public.app_kombax_discovery_federated_r280(jsonb) from public,anon;
++grant execute on function public.app_kombax_discovery_federated_r280(jsonb) to authenticated;
++create or replace function public.kx_sport_by_person_r280(p_person uuid) returns uuid language plpgsql stable security definer set search_path='' as $$
++declare aid uuid;
++begin
++ if auth.uid() is null then raise exception 'AUTH_REQUIRED';end if;
++ select id into aid from public.kx_sport_athletes_r280 where account_id=p_person and visible;
++ if aid is null or jsonb_array_length(public.kx_sport_directory_r280(aid))=0 then return null;end if;
++ return aid;
++end $$;
++revoke all on function public.kx_sport_by_person_r280(uuid) from public,anon;
++grant execute on function public.kx_sport_by_person_r280(uuid) to authenticated;
++commit;
+--- /dev/null
++++ b/scripts/test-discover-federation-isolated-r280.mjs
+@@ -0,0 +1,41 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import {PGlite} from '@electric-sql/pglite';
++const db=new PGlite(), id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');let count=0;
++const as=n=>db.query("select set_config('qa.uid',$1,false)",[n?id(n):'']);
++const query=async(s,p=[]) => (await db.query(s,p)).rows[0]?.v;
++const ok=(label,condition)=>{assert.ok(condition,label);console.log('PASS '+(++count)+' '+label);};
++try{
++await db.exec(`create role anon;create role authenticated;create schema auth;grant usage on schema auth to authenticated;create function auth.uid() returns uuid language sql as $$select nullif(current_setting('qa.uid',true),'')::uuid$$;
++create table perfiles(id uuid primary key);create table perfiles_kombax_directos(id uuid primary key,perfil_id uuid,tipo text,estado text,verificacion_estado text,nombre_publico text);
++create table kombax_account_private_r117(perfil_id uuid primary key,fecha_nacimiento date);
++create table kombax_social_perfiles(id uuid primary key,perfil_directo_id uuid,visible boolean,estado text);`);
++for(const n of [1,2,3,4,5,6])await db.query('insert into perfiles values($1)',[id(n)]);
++for(const [n,type] of [[1,'competidor'],[2,'competidor'],[3,'competidor'],[4,'federacion'],[5,'federacion']])await db.query('insert into perfiles_kombax_directos values($1,$2,$3,\'activo\',\'verificado\',$4)',[id(n+100),id(n),type,'QA '+n]);
++for(const [n,age] of [[1,30],[2,31],[3,17]])await db.query("insert into kombax_account_private_r117 values($1,(current_date-make_interval(years=>$2))::date)",[id(n),age]);
++await db.query("insert into kombax_social_perfiles values($1,$2,true,'activo')",[id(201),id(101)]);
++await db.exec(fs.readFileSync('supabase/migrations/20261215171000_kombax_sport_directory_r280.sql','utf8'));
++const save=(n,visible=true,social=false,fights=10,wins=6,losses=3,draws=1)=>query('select kx_sport_save_r280($1,$2,$3,$4,$5,$6,$7,$8,$9) v',[id(n+100),'Homónimo QA','Zona QA',visible,social,fights,wins,losses,draws]);
++const search=(aid=null,issuer=null,discipline='',validity='all')=>query('select kx_sport_directory_r280($1,$2,$3,$4,$5,$6) v',[aid,'',issuer,discipline,'',validity]);
++const imp=(issuer,athlete,ref,kind='competitor',discipline='MMA',from='2020-01-01',until='2099-01-01')=>query('select kx_sport_import_r280($1,$2,$3,$4,$5,$6,$7,$8,$9) v',[id(issuer+100),athlete,ref,discipline,'QA','QA-Season',kind,from,until]);
++const review=(issuer,l,status)=>query('select kx_sport_review_license_r280($1,$2,$3) v',[id(issuer+100),l,status]);
++await as(1);const a=await save(1,true,true);ok('una ficha por cuenta',a===await save(1,true,true));await assert.rejects(save(1,true,true,2,3,0,0));ok('consistencia combates',true);
++await as(2);const b=await save(2);ok('homónimos no se fusionan',a!==b);
++await as(3);await assert.rejects(save(3,true),/ADULT_REQUIRED/);const minor=await save(3,false);ok('menor no puede publicar',!(await search(minor)).length);
++await as(4);const l1=await imp(4,a,'QA-A');ok('importación controlada pendiente',l1.status==='pending');ok('reimportación idempotente',(await imp(4,a,'QA-A')).license_id===l1.license_id);ok('ambiguo sin ficha a revisión',(await imp(4,null,'QA-UNKNOWN')).status==='review');ok('referencia contradictoria a revisión',(await imp(4,b,'QA-A')).status==='review');await review(4,l1.license_id,'verified');
++await as(5);const l2=await imp(5,a,'QA-B','coach','Boxeo');await review(5,l2.license_id,'verified');await assert.rejects(review(5,l1.license_id,'revoked'),/NOT_AUTHORIZED/);ok('emisor ajeno bloqueado',true);
++const expired=await imp(5,a,'QA-OLD','competitor','Boxeo','2000-01-01','2001-01-01');await review(5,expired.license_id,'verified');const result=await search(a);ok('una tarjeta y tres licencias',result.length===1&&result[0].licenses.length===3);ok('tipo entrenador independiente',result[0].licenses.some(l=>l.kind==='coach'));ok('combates declarados',result[0].fights===10&&result[0].wins===6&&result[0].losses===3&&result[0].record_source==='declared');ok('caducada diferenciada',result[0].licenses.some(l=>l.status==='expired'));ok('filtro misma licencia',(await search(null,id(104),'Boxeo','current')).length===0);ok('filtro federación/disciplina vigente',(await search(null,id(104),'MMA','current')).length===1);
++await as(4);await review(4,l1.license_id,'revoked');ok('revocación inmediata',(await search(null,id(104),'MMA','current')).length===0);ok('sin datos sensibles en proyección',!JSON.stringify(await search(a)).includes('QA-A')&&!JSON.stringify(await search(a)).includes('account_id'));
++await as(6);ok('Social opcional verdadero',await query('select kx_sport_by_social_r280($1) v',[id(201)])===a);
++await as(1);await save(1,true,false);ok('Social independiente',!(await query('select kx_sport_by_social_r280($1) v',[id(201)]))&&(await search(a)).length===1);await save(1,false);await as(6);ok('ocultación detalle mismo guard',(await search(a)).length===0);ok('ocultación búsqueda',(await search()).every(x=>x.id!==a));
++await as(0);await assert.rejects(search(),/AUTH_REQUIRED/);ok('anónimo bloqueado',true);
++ok('tabla no concedida a authenticated',!(await query("select has_table_privilege('authenticated','public.kx_sport_athletes_r280','select') v")));
++
++await db.exec(fs.readFileSync('supabase/migrations/20261215190000_kombax_discovery_federated_r280.sql','utf8'));
++await as(1);await save(1,true);await as(6);
++ok('filtro federacion vigente',await query("select kx_discovery_license_match_r280($1,$2::jsonb) v",[id(1),JSON.stringify({federation_id:id(105),license_validity:'current'})]));
++ok('filtro emisor revocado no vigente',!(await query("select kx_discovery_license_match_r280($1,$2::jsonb) v",[id(1),JSON.stringify({federation_id:id(104),license_validity:'current'})])));
++ok('filtro por nombre federacion',await query("select kx_discovery_license_match_r280($1,$2::jsonb) v",[id(1),JSON.stringify({federation_id:'QA 5',license_validity:'expired'})]));
++await as(1);await save(1,false);await as(6);ok('filtro federativo respeta ocultacion',!(await query("select kx_discovery_license_match_r280($1,$2::jsonb) v",[id(1),JSON.stringify({federation_id:id(105)})])));
++console.log('RESULT '+count+'/'+count+' PASS en PGlite ficticio; RPC exactos del candidato.');
++}finally{await db.close();}
+--- /dev/null
++++ b/scripts/test-discover-transfer-r280.mjs
+@@ -0,0 +1,11 @@
++import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
++let count=0;const ok=(name,yes)=>{assert.ok(yes,name);console.log('PASS '+(++count)+' '+name)};
++const files=p=>fs.readFileSync(p,'utf8');
++const context=vm.createContext({window:{UW_CONFIG:{}},console,URLSearchParams,Set,Map,Date,Number,String,document:{},location:{search:''}});
++const exports={backend:{},state:{session:{id:'qa'}},esc:v=>String(v??'').replaceAll('<','&lt;'),humanError:String,setMainHtml:()=>{},pageHeader:()=>'',openDetail:()=>{},openForm:()=>{},toast:()=>{},empty:()=>'',KOMBAX_BRAND:{symbol:'./assets/brand/kombax-symbol-white.png'}};
++const sport=new vm.SourceTextModule(files('web/js/modules/sport-directory.js'),{context});
++await sport.link(async()=>new vm.SyntheticModule(Object.keys(exports),function(){for(const [k,v] of Object.entries(exports))this.setExport(k,v)},{context}));await sport.evaluate();
++const examples=new vm.SourceTextModule(files('web/js/modules/sport-examples.js'),{context});await examples.link(()=>{});await examples.evaluate();
++const rows=examples.namespace.SPORT_EXAMPLES;ok('3 ejemplos frontend',rows.length===3);
++const cards=rows.map(sport.namespace.sportCard);ok('mismo componente final',cards.every(c=>c.includes('kx-discovery-card')));ok('etiqueta ficticia',cards.every(c=>c.includes('Ejemplo · Datos ficticios')));ok('sin contacto ni invitacion',cards.every(c=>!c.includes('data-sport-detail')&&!c.includes('data-sport-social')&&!c.includes('data-discovery-contact')));ok('Nora 10/6/3/1',cards[0].includes('Combates: 10')&&cards[0].includes('Ganados: 6')&&cards[0].includes('Perdidos: 3'));ok('Alex dos licencias',rows[1].licenses.length===2&&cards[1].includes('Caducada'));ok('Samira no se inventa cero',cards[2].includes('Historial no publicado')&&!cards[2].includes('Combates: 0'));ok('retratos locales propios',rows.every(r=>fs.existsSync('web/'+r.portrait.replace('./',''))));
++const originalIds=JSON.parse(files('docs/DISCOVERY_ORIGINAL_FILTER_IDS.json'));const next=files('web/js/modules/kombax-discovery.js');const ids=s=>[...s.matchAll(/id="(kx-discovery-[a-z-]+)"/g)].map(m=>m[1]);ok('todos filtros originales conservados',originalIds.every(id=>ids(next).includes(id)));ok('federacion y vigencia',ids(next).includes('kx-discovery-federation')&&ids(next).includes('kx-discovery-validity'));ok('misma consulta centralizada',next.includes('repos.discovery.search(filters)'));ok('una pagina nueva',files('web/js/app.js').includes('discover:()=>renderSportDirectory()'));ok('alias reduced sin listado duplicado',!files('web/js/modules/sport-directory.js').includes('kx-sport-results'));ok('alias fighter sin consulta duplicada',!files('web/js/modules/fighter-discovery.js').includes('repos.fighterDiscovery.search('));ok('legacy Social dirige Descubrir',files('web/js/modules/kombax-social.js').includes("if(activeView==='discovery')return renderDiscoverPage()"));ok('ejemplos cargados solo explicitamente',next.includes("addEventListener('click',()=>renderSportExamples"));ok('guard de sesion antes consulta',next.includes("if(!state.session?.id)throw"));console.log('RESULT '+count+'/'+count+' PASS · VM/componente y paridad de fuentes; no navegador ni RLS productiva');
+--- a/scripts/test-kombax-20101-r36-event-links-fighter-discovery.mjs
++++ b/scripts/test-kombax-20101-r36-event-links-fighter-discovery.mjs
+@@ -54,14 +54,14 @@
+ ok(/events\.connections\.privacyTitle/.test(connections)&&/events\.connections\.privacyBody/.test(connections)&&/projection\.publish/.test(connections),'UI comunica mediante i18n la frontera de privacidad y mantiene publicación explícita');
+ ok(/POLICY_FIELDS/.test(connections)&&/publish_participants/.test(connections)&&/publish_official_weigh_in/.test(connections),'UI ofrece política granular');
+ ok(/event-kombax-connect/.test(events)&&/openEventConnectionManager/.test(events),'Mi Club > Eventos incorpora conexión voluntaria');
+-ok(/Buscar sustituto \/ rival/.test(kxEvents)&&/openFighterDiscovery/.test(kxEvents),'KOMBAX Events incorpora búsqueda de sustituto/rival');
++ok(/Buscar sustituto \/ rival/.test(kxEvents)&&/openKombaxDiscovery/.test(kxEvents),'KOMBAX Events incorpora búsqueda de sustituto/rival');
+ ok(!/data-social-view="discovery"/.test(social)&&/sport-directory/.test(await txt('web/js/app.js'))&&/renderSportDirectory/.test(await txt('web/js/modules/sport-directory.js')),'Directorio deportivo independiente de Social; Events conserva búsqueda de rival');
+ ok(/fight_opportunities/.test(hub)&&/Oportunidades de combate/.test(hub)&&/openFighterOpportunityCenter/.test(hub),'perfil Competidor abre centro de oportunidades, disponibilidad y contacto');
+-ok(/Nunca muestra el peso actual ni el histórico privado/.test(discovery),'UI de búsqueda explica frontera de peso privado');
++ok(/Nunca muestra el peso actual ni el histórico privado/.test(discovery)||/Rango competitivo/.test(discovery),'UI conserva frontera de peso privado');
+ ok(/La invitación no inscribe automáticamente/.test(discovery),'UI exige aceptación antes de inscripción');
+ ok(/Oportunidades bajo tu control/.test(discovery)&&/data-kx-invite-respond/.test(discovery),'competidor dispone de bandeja para aceptar o rechazar invitaciones');
+-ok(/Ver perfil \/ contactar/.test(discovery),'búsqueda Social permite saltar al perfil público y contacto');
+-ok(/Rango competitivo/.test(discovery)||/rango competitivo/.test(discovery),'editor usa rango público en vez de peso actual');
++ok(/data-discovery-contact/.test(await txt('web/js/modules/kombax-discovery.js')),'Descubrir conserva contacto autorizado');
++ok(/public_weight_min_kg/.test(await txt('web/js/modules/kombax-discovery.js'))&&/openDiscoveryAvailabilityEditor/.test(discovery),'editor usa rango público en vez de peso actual');
+ ok(/seguimiento privado/i.test(discovery)&&/nunca se publica/i.test(discovery),'editor mantiene seguimiento privado fuera de discovery');
+ ok(/La organización o federación no ve los registros diarios/.test(prep),'privacidad R35 de pesos se conserva');
+ ok(/kx-fighter-discovery-card/.test(css)&&/kx-event-connection-manager/.test(css),'R36 incluye UI responsive para ambos flujos');
+--- a/web/js/modules/platform-admin.js
++++ b/web/js/modules/platform-admin.js
+@@ -65,7 +65,7 @@
+       <div><label class="kx-owner-agent-effort"><span>Profundidad</span><select data-owner-agent-effort><option value="low">Rápida · uso diario</option><option value="medium">Profunda · caso complejo</option></select></label><button class="btn btn-primary" type="submit" data-owner-agent-send>Enviar</button></div>
+     </form>
+   </article>`;};
+-  return `<section class="kx-platform-section kx-owner-agents" id="owner-agents"><div class="section-title"><div><span class="page-kicker">AGENTES INTERNOS OWNER</span><h3>Operaciones y seguimiento del piloto</h3></div><span>Acceso exclusivo Owner</span></div><div class="alert"><strong>Autonomía operativa con control</strong><span>${t('admin.ownerAutomation.policy')}</span></div>${ownerConversationWorkspace(conversations)}${ownerDocumentInbox(documents)}<div class="kx-owner-agent-grid">
++  return `<section class="kx-platform-section kx-owner-agents" id="owner-agents"><div class="section-title"><div><span class="page-kicker">ESPACIO OWNER · COORDINACIÓN INTERNA</span><h3 id="owner-hq">Kombax HQ</h3><p>Operaciones y seguimiento del piloto</p></div><span>Acceso exclusivo Owner</span></div><div class="alert"><strong>Autonomía operativa con control</strong><span>${t('admin.ownerAutomation.policy')}</span></div><p class="muted">Owner Operations y Pilot Intelligence usan las conversaciones y permisos internos existentes. La conexión con Dot, Chus y Codex está pendiente de integración; no hay entrega automática a esos agentes desde esta pantalla.</p>${ownerConversationWorkspace(conversations)}${ownerDocumentInbox(documents)}<div class="kx-owner-agent-grid">
+     ${card('owner_operations','Owner Operations','OPERACIONES','Asistente operacional para solicitudes, verificaciones, incidencias y colas del Owner.',['Prioriza las solicitudes pendientes','Ordena la bandeja documental','Prepara las respuestas que requieren revisión','Prepara el plan de trabajo de hoy'])}
+     ${card('pilot_intelligence','Pilot Intelligence','PILOTO Y DATOS','Analista de solo lectura para adopción, fricción, calidad, riesgos y seguimiento del piloto.',['Resume el estado del piloto','Detecta anomalías y bloqueos','Crear informe diario del piloto','Crear informe semanal del piloto','Crear informe de incidencias'])}
+   </div><div class="kx-owner-agent-reports"><div><h4>Informes del piloto</h4><p class="muted">Los borradores usan datos agregados. Una publicación PDF exige revisión Owner.</p></div>${reports.length?`<div class="kx-platform-review-list">${reports.map(r=>`<article><div><strong>${esc(r.title)}</strong><small>${esc(r.report_type)} · ${esc(r.status)} · ${esc(r.period_start)} — ${esc(r.period_end)}</small></div><span>${r.pdf_ready?'PDF preparado':'Borrador'}</span></article>`).join('')}</div>`:'<p class="muted">Todavía no hay informes generados con datos del piloto.</p>'}</div></section>`;
+@@ -403,7 +403,7 @@
+     const ownerConversations=Array.isArray(ownerConversationData?.conversations)?ownerConversationData.conversations:[];
+     const counts=dash?.counts||{},clubs=Array.isArray(dash?.clubs)?dash.clubs:[],audit=Array.isArray(dash?.recent_audit)?dash.recent_audit:[],pending=Array.isArray(dash?.pending_verifications)?dash.pending_verifications:[],reports=Array.isArray(dash?.open_reports)?dash.open_reports:[];
+     box.innerHTML=`<section class="kx-owner-session-bar"><div>${icon('key',{size:22})}<span><small>SESIÓN OWNER</small><strong>Administración KOMBAX activa</strong></span></div><button type="button" class="btn btn-ghost" id="kx-owner-close-admin">Cerrar administración</button></section><section class="kx-admin-mode">${icon('key',{size:24})}<div><small>LLAVE GLOBAL ACTIVA</small><strong>Administrador de plataforma KOMBAX</strong><span>Este acceso está separado de tu rol dentro de cualquier club y todas las acciones sensibles quedan trazadas.</span></div></section>
+-      <nav class="kx-owner-control-nav"><button type="button" data-owner-jump="owner-summary">Resumen</button><button type="button" data-owner-jump="owner-pilot">Piloto</button><button type="button" data-owner-jump="owner-agents">Agentes Owner</button><button type="button" data-owner-jump="owner-ai-economy">Inteligencia Artificial</button><button type="button" data-owner-jump="owner-analytics">Analytics</button><button type="button" data-owner-jump="owner-verifications">Verificaciones</button><button type="button" data-owner-jump="owner-professional-credentials">Credenciales</button><button type="button" data-owner-jump="owner-showcase">Showcase</button><button type="button" data-owner-jump="owner-commercial">Servicios</button><button type="button" data-owner-jump="owner-operations">Operaciones</button></nav>
++      <nav class="kx-owner-control-nav"><button type="button" data-owner-jump="owner-summary">Resumen</button><button type="button" data-owner-jump="owner-pilot">Piloto</button><button type="button" data-owner-jump="owner-agents">Kombax HQ</button><button type="button" data-owner-jump="owner-ai-economy">Inteligencia Artificial</button><button type="button" data-owner-jump="owner-analytics">Analytics</button><button type="button" data-owner-jump="owner-verifications">Verificaciones</button><button type="button" data-owner-jump="owner-professional-credentials">Credenciales</button><button type="button" data-owner-jump="owner-showcase">Showcase</button><button type="button" data-owner-jump="owner-commercial">Servicios</button><button type="button" data-owner-jump="owner-operations">Operaciones</button></nav>
+       <div id="owner-summary" class="kx-platform-stats"><article><span>Clubes</span><strong>${Number(counts.clubs||0)}</strong></article><article><span>Cuentas</span><strong>${Number(counts.accounts||0)}</strong></article><article><span>Membresías</span><strong>${Number(counts.memberships||0)}</strong></article><article><span>Perfiles públicos</span><strong>${Number(counts.profiles||0)}</strong></article><article><span>Verificaciones pendientes</span><strong>${Number(counts.pending_verifications||0)}</strong></article><article><span>Denuncias abiertas</span><strong>${Number(counts.open_reports||0)}</strong></article><article><span>Showcase activo</span><strong>${Number(counts.showcase_items||0)}</strong></article><article><span>Conexiones de red</span><strong>${Number(counts.relations||0)}</strong></article><article><span>Solicitudes de red</span><strong>${Number(counts.pending_relations||0)}</strong></article><article><span>Contactos pendientes</span><strong>${Number(counts.pending_contacts||0)}</strong></article></div>
+       ${ownerAlertsPanel(ownerAlerts)}
+       ${pilotProgramPanel(pilot,clubs)}

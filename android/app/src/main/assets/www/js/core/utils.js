@@ -65,6 +65,10 @@ function applicationFieldsMessage(raw){
 function humanErrorSpanish(error) {
   if(error?.code==='AUTH_EXPIRED')return 'Tu sesión ha caducado. Vuelve a iniciar sesión.';
   const raw=technicalError(error).trim();
+  if(error?.code==='email_not_confirmed'||/email (?:not confirmed|confirmation required)|email_not_confirmed/i.test(raw))return 'Tu correo aún no está confirmado. Abre el mensaje de confirmación de Kombax y vuelve a entrar.';
+  if(error?.code==='invalid_credentials')return 'El correo o la contraseña no son correctos.';
+  if(['KX_RECOVERY_CODE','KX_RECOVERY_PASSWORD','KX_RECOVERY_UNCONFIRMED'].includes(error?.code))return error.message;
+
   if(/MEMBER_GROUP_DISCIPLINE_MISMATCH|El grupo no pertenece a la disciplina/i.test(raw))return 'El grupo elegido no corresponde a esa disciplina. Selecciona un grupo de la disciplina correcta.';
   if(/MEMBER_GRADE_DISCIPLINE_MISMATCH|El grado no pertenece a la disciplina/i.test(raw))return 'El grado corresponde a otra disciplina. Revisa el grado de esta matrícula.';
   if(/MEMBER_GROUP_FULL|No quedan plazas disponibles|El grupo está completo/i.test(raw))return 'El grupo está completo. Escoge otro grupo o consulta al club antes de confirmar la matrícula.';

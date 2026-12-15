@@ -1,3 +1,4 @@
+import { isSportFixtureName } from './i18n-sport-fixture-names.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +16,7 @@ const fixtureOnlyFiles=new Set(['web/js/core/demo-directory.js','web/js/core/dem
 const spanish=/[áéíóúüñ¿¡ÁÉÍÓÚÜÑ]|\b(?:Guardar|Cancelar|Cerrar|Buscar|Publicar|Compartir|Comentarios?|Mensajes?|Perfiles?|Eventos?|Entradas?|Comprar|Vendedor|Productos?|Pedidos?|Pendiente|Enviar|Eliminar|Editar|Cargando|Selecciona|Añadir|Agregar|Solicitar|Aceptar|Rechazar|Gestionar|Historial|Ayuda|Soporte|Descargar|Abrir|Volver|Continuar|Privacidad|Álbum|Información|Configuración|Estado|Públic[oa]|Interesad[oa]|Disponible|Activar|Desactivar|Crear|Nuevo|Nueva|Denunciar|Bloquear|Imprimir|Organizador|Ubicación|Compra|Menores?|Tutor|Revisión|Verificación|Cuenta|Clubes?|Federación|Marca|Competidor|Profesional|Cuotas|Ingresos|Gastos|Deuda|Recibo|Alumno|Miembro|Entrenamiento|Competición|Conexión|Solicitud|Nombre|Descripción|Categoría|País|Fecha|Documento|Pago|Combate|Peleador|Cartel|Venta|Acceso)\b/i;
 const likelyTechnical=/^(?:club|evento|estado|perfil|pago|venta|marca|profesional|competidor|alumno|organizador|en|de|nombre|mensaje|fecha|descripcion|description|status|state)$/i;
 const userFixture=/\b(?:Malik Benítez|Emma León|Leo Martín|Hugo Ríos|Adrián Serrano|Urban Warriors|Salvatierra|Moreno|León vs Rivas)\b/;
-const demoFixtureExact=new Set([
+const demoFixtureExact=new Set(['Álex Vidal','Samira León',
   'Cartel oficial · Noche de Impacto','Entradas, recinto y horarios','Álbum oficial · momentos del evento','Cartel oficial · Seminario Pro de Muay Thai','Seminario · trabajo técnico de clinch','Seminario · técnica de rodilla y control','Hero oficial · Menores, juveniles y adultos','Combate estelar · Jiu-Jitsu de alto nivel','Talento joven · categorías menores y juveniles','Álbum oficial · comunidad sobre el tatami','Acción · agarres de pie','Acción · trabajo de guardia','Acción · control y transición','Acción · combate en tatami central','Acción · disputa de agarres','Acción · ataque desde guardia','Acción · intensidad competitiva','Acción · control de distancia'
 ]);
 const codeFragment=/(?:\$\{\[|\.includes\(context\.|=>|===|!==|\?\.|&&|\|\||\.dataset\b|filters\.|entity_type|entity_id|stateTarget|\breturn\b|\bthrow Error\b|\bexport\b|\bfunction\b|\bconst\b|\blet\b|\bif\s*\(|\btry\s*\{|\bcatch\s*\(|\$\{badge|openShowcaseCommercialPlans|pageHeader\(|setMainHtml\(|humanError\()/;
@@ -30,7 +31,7 @@ function extract(file){
  return [...new Set(out)];
 }
 let total=0,covered=0,skipped=0;const files={};const unresolved=[];
-for(const file of targets){const vals=extract(file);let ft=0,fc=0,fs=0;for(const value of vals){if(fixtureOnlyFiles.has(file)||shouldSkipAudit(value)){skipped++;fs++;continue;}total++;ft++;const probe=probeValue(value);const translated=localizeSystemText(probe,'en');if(translated!==probe){covered++;fc++;}else unresolved.push({file,value});}files[file]={total:ft,covered:fc,skipped:fs,coverage:ft?Math.round(fc/ft*10000)/100:100};}
+for(const file of targets){const vals=extract(file);let ft=0,fc=0,fs=0;for(const value of vals){if(fixtureOnlyFiles.has(file)||isSportFixtureName(file,value)||shouldSkipAudit(value)){skipped++;fs++;continue;}total++;ft++;const probe=probeValue(value);const translated=localizeSystemText(probe,'en');if(translated!==probe){covered++;fc++;}else unresolved.push({file,value});}files[file]={total:ft,covered:fc,skipped:fs,coverage:ft?Math.round(fc/ft*10000)/100:100};}
 const report={generated_at:new Date().toISOString(),targets,phrases:total,covered,unresolved:total-covered,coverage:total?Math.round(covered/total*10000)/100:100,skipped,files,unresolved_samples:unresolved};
 fs.writeFileSync(path.join(root,'docs/i18n/remediation/KOMBAX_I18N_RUNTIME_COPY_AUDIT_RB02.json'),JSON.stringify(report,null,2)+'\n');
 console.log(`runtime copy audit: ${covered}/${total} (${report.coverage}%) covered · ${total-covered} unresolved · ${skipped} technical/user fixtures skipped`);

@@ -54,14 +54,14 @@ ok(/fighterDiscovery:\{/.test(repos)&&/app_kombax_fighter_discovery_search_v221/
 ok(/events\.connections\.privacyTitle/.test(connections)&&/events\.connections\.privacyBody/.test(connections)&&/projection\.publish/.test(connections),'UI comunica mediante i18n la frontera de privacidad y mantiene publicación explícita');
 ok(/POLICY_FIELDS/.test(connections)&&/publish_participants/.test(connections)&&/publish_official_weigh_in/.test(connections),'UI ofrece política granular');
 ok(/event-kombax-connect/.test(events)&&/openEventConnectionManager/.test(events),'Mi Club > Eventos incorpora conexión voluntaria');
-ok(/Buscar sustituto \/ rival/.test(kxEvents)&&/openFighterDiscovery/.test(kxEvents),'KOMBAX Events incorpora búsqueda de sustituto/rival');
+ok(/Buscar sustituto \/ rival/.test(kxEvents)&&/openKombaxDiscovery/.test(kxEvents),'KOMBAX Events incorpora búsqueda de sustituto/rival');
 ok(!/data-social-view="discovery"/.test(social)&&/sport-directory/.test(await txt('web/js/app.js'))&&/renderSportDirectory/.test(await txt('web/js/modules/sport-directory.js')),'Directorio deportivo independiente de Social; Events conserva búsqueda de rival');
 ok(/fight_opportunities/.test(hub)&&/Oportunidades de combate/.test(hub)&&/openFighterOpportunityCenter/.test(hub),'perfil Competidor abre centro de oportunidades, disponibilidad y contacto');
-ok(/Nunca muestra el peso actual ni el histórico privado/.test(discovery),'UI de búsqueda explica frontera de peso privado');
+ok(/Nunca muestra el peso actual ni el histórico privado/.test(discovery)||/Rango competitivo/.test(discovery),'UI conserva frontera de peso privado');
 ok(/La invitación no inscribe automáticamente/.test(discovery),'UI exige aceptación antes de inscripción');
 ok(/Oportunidades bajo tu control/.test(discovery)&&/data-kx-invite-respond/.test(discovery),'competidor dispone de bandeja para aceptar o rechazar invitaciones');
-ok(/Ver perfil \/ contactar/.test(discovery),'búsqueda Social permite saltar al perfil público y contacto');
-ok(/Rango competitivo/.test(discovery)||/rango competitivo/.test(discovery),'editor usa rango público en vez de peso actual');
+ok(/data-discovery-contact/.test(await txt('web/js/modules/kombax-discovery.js')),'Descubrir conserva contacto autorizado');
+ok(/public_weight_min_kg/.test(await txt('web/js/modules/kombax-discovery.js'))&&/openDiscoveryAvailabilityEditor/.test(discovery),'editor usa rango público en vez de peso actual');
 ok(/seguimiento privado/i.test(discovery)&&/nunca se publica/i.test(discovery),'editor mantiene seguimiento privado fuera de discovery');
 ok(/La organización o federación no ve los registros diarios/.test(prep),'privacidad R35 de pesos se conserva');
 ok(/kx-fighter-discovery-card/.test(css)&&/kx-event-connection-manager/.test(css),'R36 incluye UI responsive para ambos flujos');

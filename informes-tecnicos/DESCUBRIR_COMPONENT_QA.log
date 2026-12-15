@@ -1,0 +1,18 @@
+PASS 1 3 ejemplos frontend
+PASS 2 mismo componente final
+PASS 3 etiqueta ficticia
+PASS 4 sin contacto ni invitacion
+PASS 5 Nora 10/6/3/1
+PASS 6 Alex dos licencias
+PASS 7 Samira no se inventa cero
+PASS 8 retratos locales propios
+PASS 9 todos filtros originales conservados
+PASS 10 federacion y vigencia
+PASS 11 misma consulta centralizada
+PASS 12 una pagina nueva
+PASS 13 alias reduced sin listado duplicado
+PASS 14 alias fighter sin consulta duplicada
+PASS 15 legacy Social dirige Descubrir
+PASS 16 ejemplos cargados solo explicitamente
+PASS 17 guard de sesion antes consulta
+RESULT 17/17 PASS ┬À VM/componente y paridad de fuentes; no navegador ni RLS productiva

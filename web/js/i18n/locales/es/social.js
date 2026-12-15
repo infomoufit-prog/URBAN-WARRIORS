@@ -1,4 +1,6 @@
 export default {
+  "discoveryNavSubtitle": "Peleadores y carnets",
+  "discoveryCta": "Descubrir peleadores",
   "title": "KOMBAX Social",
   "network": {
     "privateConnection": "La conexión es privada y requiere aceptación. La lista y el tamaño de tu red no se publican.",

@@ -1,0 +1,125 @@
+import {DIRECTORY_COPY,DIRECTORY_LANGS,DIRECTORY_LANG_NAMES} from '../i18n/r280-pilot-public-directory-copy.js';
+import {brandHero} from '../ui/brand-hero.js';
+import {SPORT_COUNTRIES,DISCIPLINE_GROUPS} from '../core/sport-catalog-options.js';
+import {localSearch,categoryMatch,weight} from '../core/public-directory-model.js';
+const $=s=>document.querySelector(s), form=$('#filters'), cards=$('#cards'), dialog=$('#credential'), body=$('#credential-body'), params=new URLSearchParams(location.search);
+const fixture=['localhost','127.0.0.1'].includes(location.hostname)&&params.get('demo')==='1';
+const requestedLang=(params.get('lang')||'').trim().toLowerCase().split('-')[0];
+let lang=DIRECTORY_LANGS.includes(requestedLang)?requestedLang:'es', topRow=null, rows=[], fCurrent={}, offset=0, seq=0, returnFocus=null;
+const pageSize=24;
+const defaults={country:'ES'};
+const directoryText=(key)=>DIRECTORY_COPY[lang][key]??key;
+const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const countries=()=>new Intl.DisplayNames([lang],{type:'region'});
+const countryLabel=code=>/^[A-Z]{2}$/.test(code??'')?countries().of(code):'';
+const dname=(d)=>lang==='en'?({Boxeo:'Boxing','Lucha libre':'Freestyle wrestling','Lucha grecorromana':'Greco-Roman wrestling','Jiu-Jitsu Brasileño':'Brazilian Jiu-Jitsu'}[d]||d):d;
+const catLabel=(c)=>[dname(c.discipline),c.mode?directoryText(c.mode):'',weight(c.category_kg,lang)].filter(Boolean).join(' · ');
+const option=(v,l)=>new Option(l,v);
+const populate=(field, opts)=>{const s=form.elements[field], v=s.value;s.replaceChildren(option('',directoryText('all')),...opts.map(([key,label])=>option(key,label)));if([...s.options].some(o=>o.value===v))s.value=v};
+function renderLanguage(){
+ document.documentElement.lang=lang;
+ document.title=directoryText('documentTitle');
+ document.querySelector('meta[name=description]').content=directoryText('description');
+ document.querySelectorAll('[data-aria-copy]').forEach(n=>n.setAttribute('aria-label',directoryText(n.dataset.ariaCopy)));
+ document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=directoryText(n.dataset.copy));
+ document.querySelectorAll('[data-placeholder]').forEach(n=>n.placeholder=directoryText(n.dataset.placeholder));
+ $('#kx-discover-surface').innerHTML=brandHero({area:'discover',headline:directoryText('title1'),accent:directoryText('title2'),body:directoryText('intro'),features:[{icon:'idCard',label:directoryText('badgeSpain')},{icon:'search',label:directoryText('badgeWorld')}]});
+ const selector=document.getElementById('lang');selector.setAttribute('aria-label',directoryText('language'));selector.value=lang;
+ populate('country',SPORT_COUNTRIES.map(c=>[c,countryLabel(c)]).sort((a,b)=>a[1].localeCompare(b[1],lang)));
+ populate('discipline',[...new Set(Object.values(DISCIPLINE_GROUPS).flat())].map(d=>[d,dname(d)]).sort((a,b)=>a[1].localeCompare(b[1],lang)));
+ populate('mode',['amateur','professional'].map(x=>[x,directoryText(x)]));populate('destination',['europe','asia','usa'].map(x=>[x,directoryText(x)]));
+}
+const keys=['q','country','discipline','mode','min','max','region','club','issuer','destination'];
+const filter=()=>({...Object.fromEntries(keys.map(k=>[k,String(form.elements[k].value).trim()])),available:form.elements.available.checked});
+function restore(){
+ for(const k of keys)if(params.has(k)||k==='country')form.elements[k].value=params.get(k)??defaults[k];
+ form.elements.available.checked=params.get('available')==='1';
+ if(['region','club','issuer','destination','available'].some(k=>params.has(k)))$('#more').open=true;
+}
+function saveUrl(slug=''){
+ const u=new URL(location.href);u.searchParams.delete('carnet');
+ const f=filter();for(const k of keys){u.searchParams.delete(k);if(f[k]||(k==='country'&&f[k]!==defaults.country))u.searchParams.set(k,f[k])}
+ if(f.available)u.searchParams.set('available','1');else u.searchParams.delete('available');
+ if(lang!=='es')u.searchParams.set('lang',lang);else u.searchParams.delete('lang');
+ if(slug)u.searchParams.set('carnet',slug);history.replaceState(null,'',u);
+}
+function portrait(r){
+ const safeDemo=fixture&&/^\/assets\/demo-sport\/directory-adult-[012]\.png$/.test(r.portrait??'');
+ const letters=String(r.public_name??'KX').split(/\s+/).slice(0,2).map(p=>[...p][0]||'').join('').toUpperCase();
+ return '<div class="d-portrait" aria-hidden="true">'+(safeDemo?'<img loading="lazy" src="'+esc(r.portrait)+'" alt="">':'<b>'+esc(letters)+'</b>')+'</div>';
+}
+const locationText=r=>[r.public_club,r.training_region,countryLabel(r.training_country)].filter(Boolean).join(' · ');
+const badge=x=>'<span>'+esc(x)+'</span>';
+function renderRows(hasMore){
+ $('#result-status').textContent=directoryText(rows.length===1?'countOne':'countOther').replace('{n}',new Intl.NumberFormat(lang).format(rows.length))+(hasMore?'+':'');
+ cards.innerHTML=rows.length?rows.map(r=>{
+  const list=r.categories||[], c=list.find(c=>categoryMatch(c,fCurrent))||list[0], detail=c?catLabel(c):'';
+  return '<article class="d-card"><figure>'+portrait(r)+'<figcaption><div class="d-badges">'+badge(fixture?directoryText('fictional'):directoryText('kombaxCard'))+(r.matching_available?badge(directoryText('available')):'')+'</div><h3>'+esc(r.public_name)+'</h3><p>'+esc(detail)+'</p><p>'+esc(locationText(r))+'</p><a class="d-link" data-slug="'+esc(r.slug)+'" href="'+esc(cardHref(r.slug))+'">'+esc(directoryText('open'))+' <span aria-hidden="true">↗</span></a></figcaption></figure></article>';
+ }).join(''):'<p class="d-empty">'+esc(directoryText('empty'))+'</p>';
+ $('#next').hidden=!hasMore;
+}
+function cardHref(slug){const u=new URL(location.href);u.searchParams.set('carnet',slug);return u.pathname+u.search}
+const sources=Object.freeze(['self_reported','club_confirmed','federation_confirmed']);
+function renderCard(r){
+ const list=r.categories||[], pubs=r.history||[], primary=list.find(c=>categoryMatch(c,fCurrent))||list[0], regions=(r.matching_regions||[]).filter(s=>['europe','asia','usa'].includes(s));
+ const dateFormat=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'});
+ const fmtDate=(date)=>/^\d{4}-\d{2}-\d{2}$/.test(date||'')&&Number.isFinite(Date.parse(date))?dateFormat.format(new Date(date)):'';
+ body.innerHTML='<header class="c-header"><p class="d-kicker">'+esc(directoryText('card'))+'</p><button class="c-close" type="button" aria-label="'+esc(directoryText('close'))+'">×</button></header>'+
+ '<div class="c-main">'+portrait(r)+'<div><div class="d-badges">'+(fixture?badge(directoryText('fictionalExample')):'')+(r.matching_available?badge(directoryText('available')):'')+'</div><h2 id="c-name">'+esc(r.public_name)+'</h2>'+(primary?'<p class="c-division">'+esc(catLabel(primary))+'</p>':'')+'<p>'+esc(locationText(r))+'</p>'+(regions.length&&r.matching_available?'<p>'+esc(directoryText('destination'))+': '+esc(regions.map(t).join(' · '))+'</p>':'')+
+ (r.issuer?'<p>'+esc(r.issuer)+(sources.includes(r.representation_source)?' · '+esc(directoryText(r.representation_source)):'')+'</p>':'')+
+ '</div></div><div class="c-grid"><section><h3>'+esc(directoryText('classes'))+'</h3>'+(list.length?list.map(c=>'<div class="c-row"><strong>'+esc(dname(c.discipline))+'</strong><span>'+esc([c.mode?directoryText(c.mode):'',weight(c.category_kg,lang)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('noclasses'))+'</p>')+
+ '</section><section><h3>'+esc(directoryText('history'))+'</h3>'+(pubs.length?pubs.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([fmtDate(h.date),directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('nodata'))+'</p>')+
+ '</section><div class="d-actions"><button type="button" class="d-primary" data-capture>'+esc(directoryText('capture'))+'</button><button type="button" class="d-quick" disabled>'+esc(directoryText('contact'))+'</button><p>'+esc(directoryText('soon'))+'</p></div></div>';
+ body.querySelector('.c-close').addEventListener('click',()=>dialog.close());
+ body.querySelector('[data-capture]').addEventListener('click',()=>renderCapture(r));
+}
+function renderCapture(r){
+ const list=r.categories||[], c=list.find(c=>categoryMatch(c,fCurrent))||list[0];
+ body.innerHTML='<header class="c-header"><button type="button" class="d-quick">'+esc(directoryText('backCard'))+'</button><button type="button" class="c-close" aria-label="'+esc(directoryText('close'))+'">×</button></header><div class="c-capture-stage"><article class="c-capture"><header><img src="/assets/brand/kombax-symbol-white.png" alt=""><span>'+esc(directoryText('card'))+'</span></header>'+portrait(r)+'<section><p>'+esc(c?catLabel(c):'')+'</p><h2 id="c-name">'+esc(r.public_name)+'</h2><p>'+esc(locationText(r))+'</p>'+(r.matching_available?'<p>'+esc(directoryText('available'))+'</p>':'')+'</section><footer><span>KOMBAX.ES</span>'+(fixture?'<span>'+esc(directoryText('demoCard'))+'</span>':'')+'</footer></article><p class="c-caption">'+esc(directoryText('caption'))+'</p></div>';
+ body.querySelector('.c-close').onclick=()=>dialog.close();body.querySelector('.c-header .d-quick').onclick=()=>{renderCard(r);body.querySelector('[data-capture]').focus()};
+ dialog.scrollTop=0;body.querySelector('.c-header .d-quick').focus();
+}
+async function rpc(name,args){
+ if(fixture){
+  const res=await fetch('/qa/public-directory-fixture.json',{cache:'no-store'});if(!res.ok)throw Error('fixture');
+  const data=await res.json();
+  if(name==='kx_directory_profile_v1')return localSearch(data,{}).filter(x=>x.slug===args.p_slug);
+  return localSearch(data,fCurrent).slice(args.p_offset,args.p_offset+args.p_limit);
+ }
+ const cfg=await import('../core/public-directory-config.js');
+ if(!cfg.publicDirectoryEnabled)return null;
+ const res=await fetch(cfg.backendUrl+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(args)});
+ if(!res.ok)throw Error('directory');return res.json();
+}
+async function refresh(append=false){
+ const f=filter(), op=++seq;fCurrent=f;
+ if(f.min&&f.max&&Number(f.min)>Number(f.max)){
+  $('#result-status').textContent=directoryText('weightOrder');cards.textContent='';$('#next').hidden=true;return;
+ }
+ if(!append){rows=[];offset=0}
+ $('#next').hidden=true;$('#result-status').textContent=directoryText('loading');
+ const args={p_query:f.q||null,p_country:f.country||null,p_region:f.region||null,p_club:f.club||null,p_issuer:f.issuer||null,p_discipline:f.discipline||null,p_mode:f.mode||null,p_min_kg:f.min?Number(f.min):null,p_max_kg:f.max?Number(f.max):null,p_matching_only:f.available,p_matching_region:f.destination||null,p_limit:pageSize,p_offset:offset};
+ try{const out=await rpc('kx_directory_search_v1',args);if(op!==seq)return;
+  if(out===null){$('#result-status').textContent=directoryText('disabled');cards.textContent='';return}
+  if(!Array.isArray(out))throw Error('directory');rows=rows.concat(out);offset+=out.length;renderRows(out.length===pageSize);
+ }catch{if(op!==seq)return;$('#result-status').textContent=directoryText('error');if(!append)cards.textContent=''}
+}
+async function openCard(slug){
+ if(!/^[a-z0-9][a-z0-9-]{0,89}$/.test(slug??''))return;
+ try{const row=rows.find(x=>x.slug===slug)||((await rpc('kx_directory_profile_v1',{p_slug:slug}))||[])[0];
+  if(!row){$('#result-status').textContent=directoryText('missing');return}
+  topRow=row;renderCard(row);if(!dialog.open){returnFocus=document.activeElement;dialog.showModal()}saveUrl(slug);
+ }catch{$('#result-status').textContent=directoryText('error')}
+}
+$('#demo').hidden=!fixture;
+document.getElementById('lang').replaceChildren(...DIRECTORY_LANGS.map((l,i)=>{const o=option(l,DIRECTORY_LANG_NAMES[i]);o.lang=l;return o}));
+renderLanguage();restore();
+form.addEventListener('submit',e=>{e.preventDefault();saveUrl();void refresh()});
+form.addEventListener('reset',()=>setTimeout(()=>{form.elements.country.value='ES';saveUrl();void refresh()},0));
+$('#quick').addEventListener('click',()=>{form.elements.mode.value='amateur';form.elements.min.value='68';form.elements.max.value='72';form.requestSubmit()});
+$('#next').addEventListener('click',()=>void refresh(true));
+cards.addEventListener('click',e=>{const a=e.target.closest('a[data-slug]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();void openCard(a.dataset.slug)});
+dialog.addEventListener('close',()=>{topRow=null;saveUrl();returnFocus?.focus()});
+$('#lang').addEventListener('change',()=>{const next=$('#lang').value;if(!DIRECTORY_LANGS.includes(next))return;lang=next;renderLanguage();saveUrl(topRow?.slug);if(topRow)renderCard(topRow);void refresh()});
+await refresh();
+if(params.has('carnet'))void openCard(params.get('carnet'));

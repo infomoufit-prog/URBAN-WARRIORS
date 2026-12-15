@@ -1,0 +1,29 @@
+KOMBAX public HTML, service worker and health endpoint synced to build 20178
+OK build 673 archivos ┬À web = dist = Android
+BLOCKED test: node scripts/i18n-r79-full-product-audit.mjs --strict
+R79 full product audit: 5462 candidates ┬À 542 R79 ┬À 1212 R78 ┬À 3421 legacy 7/7 ┬À 287 unresolved
+73	web/js/modules/platform-admin.js
+64	web/js/modules/customer-operations.js
+31	web/js/modules/plan-services.js
+30	web/js/modules/gateway.js
+21	web/js/modules/professional-operations.js
+12	web/js/modules/media-content-center.js
+10	web/js/modules/managed-profile-hub.js
+5	web/js/modules/finance-guide.js
+5	web/js/modules/sport-examples.js
+4	web/js/core/repositories.js
+4	web/js/core/utils.js
+4	web/js/modules/admin.js
+4	web/js/modules/kombax-discovery.js
+4	web/js/modules/showcase.js
+3	web/js/core/backend.js
+3	web/js/modules/club-poster.js
+3	web/js/modules/public-profile.js
+2	web/js/modules/club-profile.js
+1	web/js/core/media.js
+1	web/js/modules/comms-material.js
+1	web/js/modules/guides.js
+1	web/js/modules/help-legal.js
+1	web/js/modules/sport-directory.js
+
+

@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "web/js/app.js",
-      "sha256": "c41bb3e7a1557b29e01a9c710d4e628ae5f94e7fc552b7342e11550a4236637b",
+      "sha256": "532deeccf55c78ad75bafeac44f415cf9526f1d8a576987e5ac1caca8da61fe2",
       "functions": [
         {
           "name": "lazyModule",
@@ -12,149 +12,149 @@
         },
         {
           "name": "navFor",
-          "line": 91
+          "line": 93
         },
         {
           "name": "mobileNavFor",
-          "line": 116
+          "line": 118
         },
         {
           "name": "refreshHeaderSummary",
-          "line": 133
+          "line": 135
         },
         {
           "name": "openSocialView",
-          "line": 158
+          "line": 160
         },
         {
           "name": "openKombaxActivity",
-          "line": 159
+          "line": 161
         },
         {
           "name": "hydrateSessionAvatar",
-          "line": 166
+          "line": 168
         },
         {
           "name": "stopNotificationMonitor",
-          "line": 175
+          "line": 177
         },
         {
           "name": "startNotificationMonitor",
-          "line": 176
+          "line": 178
         },
         {
           "name": "syncNativePushToken",
-          "line": 182
+          "line": 184
         },
         {
           "name": "exitOwnerSupportMode",
-          "line": 195
+          "line": 197
         },
         {
           "name": "enterOwnerSupportMode",
-          "line": 203
+          "line": 205
         },
         {
           "name": "navigate",
-          "line": 219
+          "line": 221
         },
         {
           "name": "openClubSpaceSelector",
-          "line": 226
+          "line": 228
         },
         {
           "name": "openClubSwitcher",
-          "line": 243
+          "line": 245
         },
         {
           "name": "bindShellNavigation",
-          "line": 249
+          "line": 251
         },
         {
           "name": "renderShell",
-          "line": 267
+          "line": 269
         },
         {
           "name": "openAccountSpace",
-          "line": 272
+          "line": 274
         },
         {
           "name": "openClubEntry",
-          "line": 279
+          "line": 281
         },
         {
           "name": "renderGatewayRoot",
-          "line": 289
+          "line": 291
         },
         {
           "name": "renderClubSessionOrLegal",
-          "line": 293
+          "line": 295
         },
         {
           "name": "renderLogin",
-          "line": 303
+          "line": 305
         },
         {
           "name": "renderClubLogin",
-          "line": 309
+          "line": 311
         },
         {
           "name": "ageYears",
-          "line": 324
+          "line": 326
         },
         {
           "name": "publicCatalog",
-          "line": 325
+          "line": 327
         },
         {
           "name": "openRegistrationChoice",
-          "line": 330
+          "line": 332
         },
         {
           "name": "showPublicLegal",
-          "line": 333
-        },
-        {
-          "name": "openRegistration",
           "line": 335
         },
         {
+          "name": "openRegistration",
+          "line": 337
+        },
+        {
           "name": "openInvitationChoice",
-          "line": 351
+          "line": 353
         },
         {
           "name": "accessClubSlug",
-          "line": 357
+          "line": 359
         },
         {
           "name": "openBoundStudentActivation",
-          "line": 362
+          "line": 364
         },
         {
           "name": "openStudentAccessCode",
-          "line": 388
+          "line": 390
         },
         {
           "name": "openTeamAccessCode",
-          "line": 404
+          "line": 406
         },
         {
           "name": "openPublicInstall",
-          "line": 449
+          "line": 451
         },
         {
           "name": "boot",
-          "line": 456
+          "line": 458
         }
       ],
       "rpc_references": [
         {
           "name": "app_kombax_registro_catalogo_publico_v087",
-          "line": 326
+          "line": 328
         },
         {
           "name": "app_buscar_clubes_kombax_v040",
-          "line": 468
+          "line": 470
         }
       ]
     },
@@ -917,7 +917,7 @@
     },
     {
       "path": "web/js/core/repositories.js",
-      "sha256": "d11971a66c89ae6ea010abcb6c2bd92c7119f04764c1ec46b993d82baaf4c6ec",
+      "sha256": "8b3139725f8a64ffdecfc5c5984d796ae18c078366dbbc3176d71bdc071bb73c",
       "functions": [
         {
           "name": "eventMediaUrlCacheKey",
@@ -2664,6 +2664,10 @@
         {
           "name": "app_kombax_fight_invitation_mutate_v221",
           "line": 1389
+        },
+        {
+          "name": "app_kombax_discovery_federated_r280",
+          "line": 1392
         },
         {
           "name": "app_kombax_discovery_search_r118",
@@ -5239,11 +5243,11 @@
     },
     {
       "path": "web/js/i18n/r280-sport-copy.js",
-      "sha256": "53776a5542092556e2b532392272274a63c45ffede0c15b77d9db7f7d9aef974",
+      "sha256": "04d017b348418afec28aca4489f272d206ba5a5a62723cefdc8b1292bec0c2dd",
       "functions": [
         {
           "name": "localizeR280SportText",
-          "line": 55
+          "line": 66
         }
       ],
       "rpc_references": []
@@ -6318,7 +6322,7 @@
     },
     {
       "path": "web/js/modules/fighter-discovery.js",
-      "sha256": "493933cf8b345da8cc5d9ab498166d5272db210e19dbdd6e1daf036757b554cd",
+      "sha256": "f0c91e2c9a34db0e254d55a049b47c1be0d04916cafd8828c4690ec098ac9c37",
       "functions": [
         {
           "name": "rangeLabel",
@@ -6334,15 +6338,15 @@
         },
         {
           "name": "openFighterDiscovery",
-          "line": 24
+          "line": 25
         },
         {
           "name": "openFighterOpportunityCenter",
-          "line": 33
+          "line": 27
         },
         {
           "name": "openFighterAvailabilityEditor",
-          "line": 44
+          "line": 38
         }
       ],
       "rpc_references": []
@@ -6705,7 +6709,7 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
+      "sha256": "17fe3bd06850ce24570096bdee47ff596ba61c4a743ad8e9fd4c48fc4d375ff2",
       "functions": [
         {
           "name": "gatewayLazy",
@@ -6849,63 +6853,63 @@
         },
         {
           "name": "openGlobalArea",
-          "line": 675
+          "line": 676
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 682
+          "line": 683
         },
         {
           "name": "chooseCommercialPlan",
-          "line": 810
+          "line": 811
         },
         {
           "name": "chooseClubPlan",
-          "line": 821
-        },
-        {
-          "name": "startCommercialOnboarding",
           "line": 822
         },
         {
+          "name": "startCommercialOnboarding",
+          "line": 823
+        },
+        {
           "name": "chooseProfileType",
-          "line": 830
+          "line": 831
         },
         {
           "name": "renderDirectProfiles",
-          "line": 838
+          "line": 839
         },
         {
           "name": "finishAccountEntry",
-          "line": 859
+          "line": 860
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 875
+          "line": 876
         },
         {
           "name": "openManagedIdentity",
-          "line": 881
+          "line": 882
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 890
+          "line": 891
         },
         {
           "name": "editManagedIdentity",
-          "line": 896
+          "line": 897
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 902
+          "line": 903
         },
         {
           "name": "mountWorkspaceSearch",
-          "line": 912
+          "line": 913
         },
         {
           "name": "openOrganizationTrial",
-          "line": 943
+          "line": 944
         }
       ],
       "rpc_references": [
@@ -7072,83 +7076,87 @@
     },
     {
       "path": "web/js/modules/kombax-discovery.js",
-      "sha256": "1f9d6bc01155ae4ac8c5c35eaafdae7fb96d18ecde81703752eeefda55b57f32",
+      "sha256": "d6645185ecd8c7ce65110fb686cddaa4f07314927d66f63c4701809ef0186fa5",
       "functions": [
         {
           "name": "statusBadge",
-          "line": 25
+          "line": 28
         },
         {
           "name": "declaredRecord",
-          "line": 29
+          "line": 32
         },
         {
           "name": "weightLabel",
-          "line": 35
+          "line": 38
         },
         {
           "name": "discoveryFacets",
-          "line": 41
-        },
-        {
-          "name": "facetOf",
-          "line": 42
-        },
-        {
-          "name": "specialtyPublicLabel",
-          "line": 43
-        },
-        {
-          "name": "discoveryCard",
           "line": 44
         },
         {
+          "name": "facetOf",
+          "line": 45
+        },
+        {
+          "name": "specialtyPublicLabel",
+          "line": 46
+        },
+        {
+          "name": "discoveryCard",
+          "line": 47
+        },
+        {
           "name": "discoveryFilters",
-          "line": 65
+          "line": 68
         },
         {
           "name": "openDiscoveryContact",
-          "line": 70
+          "line": 73
         },
         {
           "name": "bindDiscovery",
-          "line": 77
+          "line": 80
         },
         {
           "name": "renderKombaxDiscovery",
-          "line": 84
-        },
-        {
-          "name": "openKombaxDiscovery",
-          "line": 85
-        },
-        {
-          "name": "editorReasonHelp",
-          "line": 87
-        },
-        {
-          "name": "editorFields",
           "line": 88
         },
         {
+          "name": "openKombaxDiscovery",
+          "line": 89
+        },
+        {
+          "name": "editorReasonHelp",
+          "line": 91
+        },
+        {
+          "name": "editorFields",
+          "line": 92
+        },
+        {
           "name": "normalizeEditor",
-          "line": 94
+          "line": 98
         },
         {
           "name": "openDiscoveryAvailabilityEditor",
-          "line": 100
+          "line": 104
         },
         {
           "name": "slotRows",
-          "line": 106
+          "line": 110
         },
         {
           "name": "slotForm",
-          "line": 107
+          "line": 111
         },
         {
           "name": "openDiscoverySlotsEditor",
-          "line": 108
+          "line": 112
+        },
+        {
+          "name": "renderDiscoverPage",
+          "line": 118
         }
       ],
       "rpc_references": []
@@ -7194,7 +7202,7 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "a40a8b6779bd10be371c030b8d71238f545cd9ecd82c7da32326a16bb6119c61",
+      "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
       "functions": [
         {
           "name": "eventActionUrl",
@@ -7873,7 +7881,7 @@
     },
     {
       "path": "web/js/modules/kombax-home.js",
-      "sha256": "f70a5f918e4697be1f5e011849b48242f3c80d7516dfbc211e80acde83da6875",
+      "sha256": "9e0913fb59623759c33a5716497146443161750ca2fd5abbdba7fb3744aef357",
       "functions": [
         {
           "name": "contextLabel",
@@ -7896,207 +7904,207 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
+      "sha256": "4998f966e7b34ae22ffbcf36606004de0747d93e39718cd6456ba194a8a51f78",
       "functions": [
         {
           "name": "socialHeader",
-          "line": 70
+          "line": 71
         },
         {
           "name": "tabBar",
-          "line": 74
+          "line": 75
         },
         {
           "name": "activeIdentity",
-          "line": 85
+          "line": 86
         },
         {
           "name": "activePublishIdentity",
-          "line": 87
-        },
-        {
-          "name": "identitySwitcher",
           "line": 88
         },
         {
+          "name": "identitySwitcher",
+          "line": 89
+        },
+        {
           "name": "socialInfoTrigger",
-          "line": 94
+          "line": 95
         },
         {
           "name": "socialHeaderActions",
-          "line": 97
-        },
-        {
-          "name": "openSocialInfoPanel",
           "line": 98
         },
         {
+          "name": "openSocialInfoPanel",
+          "line": 99
+        },
+        {
           "name": "activationPanel",
-          "line": 107
+          "line": 108
         },
         {
           "name": "guardianConsentPanel",
-          "line": 115
+          "line": 116
         },
         {
           "name": "openSocialMediaViewer",
-          "line": 131
+          "line": 132
         },
         {
           "name": "postMedia",
-          "line": 136
+          "line": 137
         },
         {
           "name": "socialRulesCard",
-          "line": 143
+          "line": 144
         },
         {
           "name": "socialTopicPolicyNotice",
-          "line": 147
+          "line": 148
         },
         {
           "name": "competitorFoundersPromo",
-          "line": 151
+          "line": 152
         },
         {
           "name": "quotaAction",
-          "line": 155
+          "line": 156
         },
         {
           "name": "refreshActiveQuota",
-          "line": 161
+          "line": 162
         },
         {
           "name": "quickComposer",
-          "line": 163
+          "line": 164
         },
         {
           "name": "attachAudienceSelectors",
-          "line": 182
+          "line": 183
         },
         {
           "name": "bindMediaOrientation",
-          "line": 205
+          "line": 206
         },
         {
           "name": "socialPromotionCard",
-          "line": 209
+          "line": 210
         },
         {
           "name": "eventLinkCard",
-          "line": 216
+          "line": 217
         },
         {
           "name": "feedCards",
-          "line": 225
+          "line": 226
         },
         {
           "name": "loadIdentityAlbum",
-          "line": 248
+          "line": 249
         },
         {
           "name": "openPublisher",
-          "line": 256
+          "line": 257
         },
         {
           "name": "openInstagramPostComposer",
-          "line": 343
+          "line": 344
         },
         {
           "name": "activateSocial",
-          "line": 353
+          "line": 354
         },
         {
           "name": "openContact",
-          "line": 360
+          "line": 361
         },
         {
           "name": "openContactThread",
-          "line": 379
+          "line": 380
         },
         {
           "name": "openReport",
-          "line": 491
+          "line": 492
         },
         {
           "name": "renderInlineComments",
-          "line": 496
+          "line": 497
         },
         {
           "name": "toggleInlineComments",
-          "line": 525
+          "line": 526
         },
         {
           "name": "shareSocial",
-          "line": 533
+          "line": 534
         },
         {
           "name": "requestRelation",
-          "line": 544
+          "line": 545
         },
         {
           "name": "openVisibilityEditor",
-          "line": 547
+          "line": 548
         },
         {
           "name": "bindQuickComposer",
-          "line": 557
+          "line": 558
         },
         {
           "name": "isBackendVersionMismatch",
-          "line": 575
-        },
-        {
-          "name": "socialUnavailable",
           "line": 576
         },
         {
+          "name": "socialUnavailable",
+          "line": 577
+        },
+        {
           "name": "bindCommon",
-          "line": 578
+          "line": 579
         },
         {
           "name": "bindFeed",
-          "line": 587
+          "line": 588
         },
         {
           "name": "loadFeed",
-          "line": 616
+          "line": 617
         },
         {
           "name": "renderFeedView",
-          "line": 636
+          "line": 637
         },
         {
           "name": "renderProfiles",
-          "line": 641
+          "line": 642
         },
         {
           "name": "renderContacts",
-          "line": 655
+          "line": 656
         },
         {
           "name": "renderKombaxConversations",
-          "line": 677
+          "line": 678
         },
         {
           "name": "renderSaved",
-          "line": 683
+          "line": 684
         },
         {
           "name": "renderRelations",
-          "line": 694
+          "line": 695
         },
         {
           "name": "moderationAction",
-          "line": 718
+          "line": 719
         },
         {
           "name": "renderSafety",
-          "line": 723
+          "line": 724
         },
         {
           "name": "renderKombaxSocial",
-          "line": 735
+          "line": 736
         }
       ],
       "rpc_references": []
@@ -8405,7 +8413,7 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "83f437b3de59c4f9d35e120ddc35c35358f7c95dc527b2c921977dd3b9ce9aae",
+      "sha256": "b374510bffbc02d2821393d65523cae4486b211752029d78ac159ee842f60363",
       "functions": [
         {
           "name": "adminOnly",
@@ -9457,7 +9465,7 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "d832e7d9b801f3b3919fc1405fe57ae6af9a950771628aa29bd120127cc83ffd",
+      "sha256": "8d82292cbb808eacaaec77a86edb93f103e9c2741d9953e7aefc118d51a19ebc",
       "functions": [
         {
           "name": "sportCard",
@@ -9465,29 +9473,39 @@
         },
         {
           "name": "rows",
-          "line": 19
-        },
-        {
-          "name": "bind",
           "line": 20
         },
         {
-          "name": "openSportDetail",
+          "name": "bind",
           "line": 21
         },
         {
+          "name": "openSportDetail",
+          "line": 22
+        },
+        {
           "name": "renderSportDirectory",
-          "line": 25
+          "line": 26
         },
         {
           "name": "openSportEditor",
-          "line": 33
+          "line": 27
         },
         {
           "name": "openSportIssuer",
-          "line": 38
+          "line": 32
+        },
+        {
+          "name": "renderSportExamples",
+          "line": 39
         }
       ],
+      "rpc_references": []
+    },
+    {
+      "path": "web/js/modules/sport-examples.js",
+      "sha256": "38ae2fd9457b95f8f88121eecd4dd3063230399f0ecf9e14dfe090e1ee9ad5a4",
+      "functions": [],
       "rpc_references": []
     },
     {
@@ -9711,7 +9729,7 @@
     },
     {
       "path": "web/js/ui/components.js",
-      "sha256": "3f399d44a883081f295feee47f3d6e9ec14e7b68bfa2434aeebbbc391dd43977",
+      "sha256": "bb20568a8f862bc2aafc0019bec0bc04ffd144dd01178cf9e19537f25587de7f",
       "functions": [
         {
           "name": "activeModalLayer",
@@ -10155,9 +10173,9 @@
       "rpc_references": []
     }
   ],
-  "file_count": 398,
-  "named_function_count": 1346,
-  "rpc_reference_count": 554,
+  "file_count": 399,
+  "named_function_count": 1348,
+  "rpc_reference_count": 555,
   "unique_rpc_names": [
     "api_cost_eur",
     "app_buscar_clubes_kombax_v040",
@@ -10273,6 +10291,7 @@
     "app_kombax_demo_event_seed_v178",
     "app_kombax_demo_urban_warriors_jiujitsu_cleanup_v180",
     "app_kombax_demo_urban_warriors_jiujitsu_seed_v180",
+    "app_kombax_discovery_federated_r280",
     "app_kombax_discovery_mutate_r626",
     "app_kombax_discovery_profile_r626",
     "app_kombax_discovery_public_profile_r118",

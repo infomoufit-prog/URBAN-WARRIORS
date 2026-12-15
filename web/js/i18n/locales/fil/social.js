@@ -1,4 +1,6 @@
 export default {
+  "discoveryNavSubtitle": "Mga manlalaban at rekord",
+  "discoveryCta": "Tuklasin ang mga manlalaban",
   "title": "KOMBAX Social",
   "network": "Network ko",
   "hero": {

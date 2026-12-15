@@ -1,5 +1,11 @@
 // Interim English fallback for all non-Spanish locales, following the R270 pilot precedent. Native translations are pending.
 export const R280_SPORT_COPY=Object.freeze({
+  "Encuentra tu": "Find your",
+  "próximo combate": "next fight",
+  "Busca peleadores disponibles y profesionales para tu club o evento. Consulta carnets, licencias e historial en el Directorio deportivo.": "Find available fighters and professionals for your club or event. View records, licences and fight history in the Sports Directory.",
+  "Peleadores disponibles y profesionales para clubes y eventos.": "Available fighters and professionals for clubs and events.",
+  "Carnets, licencias y trayectoria competitiva.": "Sports records, licences and competitive history.",
+
   "Solicitar acceso familiar": "Request family access",
   "Solicitar acceso de alumno": "Request student access",
   "Una cuenta personal y una solicitud al club. Los datos de la ficha y normas del club se completan tras la aprobación.": "One personal account and one club request. The student record and club rules are completed after approval.",
@@ -48,7 +54,18 @@ export const R280_SPORT_COPY=Object.freeze({
   "Entrenador/a": "Coach",
   "Competición": "Competition",
   "Otra modalidad": "Other type",
-  "Sin licencias registradas": "No licences registered"
+  "Sin licencias registradas": "No licences registered",
+  "Inicia sesión para descubrir perfiles.": "Sign in to discover profiles.",
+  "Ficha deportiva no disponible.": "Sports record unavailable.",
+  "Inicia sesión en Kombax para usar Descubrir.": "Sign in to Kombax to use Discover.",
+  "ESPACIO OWNER · COORDINACIÓN INTERNA": "OWNER SPACE · INTERNAL COORDINATION",
+  "Owner Operations y Pilot Intelligence usan las conversaciones y permisos internos existentes. Dot, Chus y Codex comparten el espacio privado de coordinación. Abre HQ para consultar sus mensajes y tareas; cada agente responde cuando revisa el canal. No hay activación automática desde esta consola.": "Owner Operations and Pilot Intelligence use existing internal conversations and permissions. Dot, Chus and Codex share the private coordination space. Open HQ to read messages and tasks; each agent responds when reviewing the channel. This console does not start agents automatically.",
+  "Abrir Kombax HQ · Dot, Chus y Codex": "Open Kombax HQ · Dot, Chus and Codex",
+  "Acceso privado con la cuenta autorizada de HQ. Las credenciales y los permisos de Owner no se transfieren al abrirlo.": "Private access with your authorised HQ account. Opening it does not transfer Owner credentials or permissions.",
+  "Ejemplo · Datos ficticios. Club y Federación de demostración. Historial autodeclarado; licencias simuladas, sin acreditación real.": "Example · Fictional data. Demonstration club and federation. Self-reported record; simulated licences without real accreditation.",
+  "Federación de demostración · ficticia": "Demonstration federation · fictional",
+  "Club de demostración": "Demonstration club",
+  "Muay Thai · Club de demostración · Social desactivado · Historial no publicado": "Muay Thai · Demonstration club · Social disabled · Record not published"
 });
 const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const patterns=Object.entries(R280_SPORT_COPY).filter(([source])=>source.includes('{VAR}')).map(([source,target])=>({regex:new RegExp('^'+source.split('{VAR}').map(escapeRegex).join('(.+?)')+'$'),target}));

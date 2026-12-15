@@ -1,4 +1,6 @@
 export default {
+  "discoveryNavSubtitle": "Lutadores e fichas desportivas",
+  "discoveryCta": "Descobrir lutadores",
   "title": "KOMBAX Social",
   "network": "Minha rede",
   "hero": {

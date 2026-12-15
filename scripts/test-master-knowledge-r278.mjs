@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';import {readFileSync,readdirSync} from 'node:fs';import {createHash} from 'node:crypto';
 import {sourceFingerprint} from './source-fingerprint.mjs';
 import master from '../supabase/functions/_shared/usage-help-master-r278.json' with {type:'json'};
 import supplements from '../supabase/functions/_shared/usage-help-supplements-r278.json' with {type:'json'};
@@ -16,7 +16,7 @@ for(const a of [...master.articles,...supplements.articles]){
 const contexts=[{}, {kind:'public',userId:'qa'}, {kind:'profile',type:'espectador',verified:false,paid:false,userId:'qa'}, {kind:'profile',type:'marca',verified:true,paid:true,premium:true,userId:'qa'}, {kind:'club',type:'club',role:'alumno',paid:false,userId:'qa'}, {kind:'club',type:'club',role:'direccion',paid:true,premium:true,userId:'qa'}];
 for(const c of contexts)for(const a of supplements.articles){const text=usageHelpContent(a.title,{},'es',c,[])[0].text;const raw=text.split('Guías publicadas: ')[1].split('\nHilo reciente')[0];const sources=JSON.parse(raw);ok(raw.length<=7000,'bounded valid JSON');if(!helpAudienceAllowed(ids.get(a.guide_id),c))ok(!sources.some(s=>s.title===a.title),'no inherited permission bypass '+a.title);ok(!text.includes('Owner Operations')&&!text.includes('Pilot Intelligence'),'private Owner corpus absent');}
 const club=contexts.at(-1);const text=usageHelpContent('Mi alumno hace karate y kickboxing en varios grupos',{},'es',club,[])[0].text;ok(text.includes('Varias disciplinas')||text.includes('Grupos de mañana'),'specific multi-activity question retrieves useful sources');
-const inventory=JSON.parse(readFileSync('docs/AUDITORIA_MODULOS_R278.json','utf8'));ok(inventory.modules.length===73,'entire module inventory');ok(inventory.modules.every(m=>m.sha256&&m.exports&&m.repositories),'traceable inventory, not an end-to-end claim');
+const inventory=JSON.parse(readFileSync('docs/AUDITORIA_MODULOS_R278.json','utf8'));assert.deepEqual(inventory.modules.map(m=>m.path).sort(),readdirSync('web/js/modules').filter(n=>n.endsWith('.js')).map(n=>'web/js/modules/'+n).sort(),'inventario cubre todos los modulos');ok(inventory.modules.every(m=>m.sha256&&m.exports&&m.repositories),'traceable inventory, not an end-to-end claim');
 for(const [question,expected] of [
  ['No me deja cambiar la tarifa del alumno','tariff-change'],
  ['Tengo dos hijos y quiero inscribirlos','students'],

@@ -65,3 +65,11 @@ verify_jwt = false
 
 [functions.kombax-usage-help]
 verify_jwt = true
+
+# Local Auth only. Hosted settings must be verified separately.
+[auth.email]
+otp_length = 6
+
+[auth.email.template.recovery]
+subject = "Tu código para recuperar la contraseña de KOMBAX"
+content_path = "./supabase/auth_templates/recovery_otp_20073.html"

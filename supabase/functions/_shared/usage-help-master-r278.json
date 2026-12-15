@@ -105,7 +105,7 @@
         },
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
+          "sha256": "4d7a68f91f9d5151d50760ca835e036c0d4d2d7642153abb3fe39b6941bcbefb",
           "line": 221
         },
         {
@@ -151,13 +151,13 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
-          "line": 113
+          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
+          "line": 118
         },
         {
           "path": "web/js/modules/auth-recovery.js",
-          "sha256": "71f77c48e55a8557cab77f44ce8d05e8a41a64d64d7b039227d53a7efb076e94",
-          "line": 41
+          "sha256": "f3be815b8be5610d56e8dd8e50f765a624d72d05c4061d89ef87acbb5e6bd6a6",
+          "line": 46
         }
       ],
       "review_status": "source_reviewed",
@@ -196,8 +196,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "6f8866a776e78610b75ba10ab48e24c770783fbc5b9a006cd3502808958d49fb",
-          "line": 30
+          "sha256": "ebe5ed375a1c671a95c73b022499b8837f0ffc26b457e89a910da81df7a5c08b",
+          "line": 31
         },
         {
           "path": "web/js/modules/portal.js",
@@ -241,8 +241,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "6f8866a776e78610b75ba10ab48e24c770783fbc5b9a006cd3502808958d49fb",
-          "line": 30
+          "sha256": "ebe5ed375a1c671a95c73b022499b8837f0ffc26b457e89a910da81df7a5c08b",
+          "line": 31
         },
         {
           "path": "web/js/modules/portal.js",
@@ -412,8 +412,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "6f8866a776e78610b75ba10ab48e24c770783fbc5b9a006cd3502808958d49fb",
-          "line": 30
+          "sha256": "ebe5ed375a1c671a95c73b022499b8837f0ffc26b457e89a910da81df7a5c08b",
+          "line": 31
         }
       ],
       "review_status": "source_reviewed",
@@ -623,8 +623,8 @@
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -698,8 +698,8 @@
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         }
       ],
       "review_status": "source_reviewed",
@@ -833,7 +833,7 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "a40a8b6779bd10be371c030b8d71238f545cd9ecd82c7da32326a16bb6119c61",
+          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
           "line": 803
         }
       ],
@@ -917,8 +917,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
-          "line": 343
+          "sha256": "555ed8141cd2b510fc5f1d973f009c64f6778993121f56ae7bae7714fcc82efe",
+          "line": 344
         },
         {
           "path": "web/js/modules/social-network.js",
@@ -1591,8 +1591,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
-          "line": 343
+          "sha256": "555ed8141cd2b510fc5f1d973f009c64f6778993121f56ae7bae7714fcc82efe",
+          "line": 344
         }
       ],
       "review_status": "source_reviewed",
@@ -1753,7 +1753,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
+          "sha256": "4d7a68f91f9d5151d50760ca835e036c0d4d2d7642153abb3fe39b6941bcbefb",
           "line": 221
         },
         {
@@ -1835,8 +1835,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
-          "line": 113
+          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
+          "line": 118
         },
         {
           "path": "web/js/modules/account-birth-date.js",
@@ -1882,13 +1882,13 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
-          "line": 113
+          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
+          "line": 118
         },
         {
           "path": "web/js/modules/auth-recovery.js",
-          "sha256": "71f77c48e55a8557cab77f44ce8d05e8a41a64d64d7b039227d53a7efb076e94",
-          "line": 41
+          "sha256": "f3be815b8be5610d56e8dd8e50f765a624d72d05c4061d89ef87acbb5e6bd6a6",
+          "line": 46
         }
       ],
       "review_status": "source_reviewed",
@@ -1924,17 +1924,17 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
-          "line": 113
+          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
+          "line": 118
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "3afb723f44ec5c821478524d87b0169021c4d589ff9371bd2dc707355dde3caa",
+          "sha256": "6c548f171d9e2950c1f96b6779a4079ba1b73653c065eed938b5819b09eb51c6",
           "line": 80
         },
         {
           "path": "web/js/modules/kombax-home.js",
-          "sha256": "f70a5f918e4697be1f5e011849b48242f3c80d7516dfbc211e80acde83da6875",
+          "sha256": "42091603ae523435c5a57f615109e888bd139a4da7515d66f25046b3c486322f",
           "line": 41
         }
       ],
@@ -2013,7 +2013,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
+          "sha256": "4d7a68f91f9d5151d50760ca835e036c0d4d2d7642153abb3fe39b6941bcbefb",
           "line": 221
         },
         {
@@ -2038,18 +2038,23 @@
         },
         {
           "path": "web/js/modules/fighter-discovery.js",
-          "sha256": "493933cf8b345da8cc5d9ab498166d5272db210e19dbdd6e1daf036757b554cd",
-          "line": 24
+          "sha256": "f0c91e2c9a34db0e254d55a049b47c1be0d04916cafd8828c4690ec098ac9c37",
+          "line": 17
         },
         {
           "path": "web/js/modules/kombax-discovery.js",
-          "sha256": "1f9d6bc01155ae4ac8c5c35eaafdae7fb96d18ecde81703752eeefda55b57f32",
-          "line": 84
+          "sha256": "59ff943dd3df8e64f342d8a3ae964394fd06717f133c153bbffb5eeaa79163d3",
+          "line": 69
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "d832e7d9b801f3b3919fc1405fe57ae6af9a950771628aa29bd120127cc83ffd",
-          "line": 15
+          "sha256": "1f3cbf80b962e306bc92955a6a5fc1761913198af972e90ad83ec9dc776dcda6",
+          "line": 34
+        },
+        {
+          "path": "web/js/modules/sport-examples.js",
+          "sha256": "19234b642d9eb15f97d0ad4576a7a32cd29cf706571650a952307e317c97cddd",
+          "line": 1
         }
       ],
       "review_status": "source_reviewed",
@@ -2127,7 +2132,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "a40a8b6779bd10be371c030b8d71238f545cd9ecd82c7da32326a16bb6119c61",
+          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
           "line": 803
         },
         {
@@ -2231,8 +2236,13 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "d832e7d9b801f3b3919fc1405fe57ae6af9a950771628aa29bd120127cc83ffd",
-          "line": 15
+          "sha256": "1f3cbf80b962e306bc92955a6a5fc1761913198af972e90ad83ec9dc776dcda6",
+          "line": 34
+        },
+        {
+          "path": "web/js/modules/sport-examples.js",
+          "sha256": "19234b642d9eb15f97d0ad4576a7a32cd29cf706571650a952307e317c97cddd",
+          "line": 1
         }
       ],
       "review_status": "source_reviewed",
@@ -2307,8 +2317,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2351,8 +2361,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2395,8 +2405,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2438,8 +2448,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2481,8 +2491,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2525,8 +2535,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "02047cca3bea61979a24fae772916f4ea54144e302856d9ee30c08ccb05876ca",
-          "line": 60
+          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
+          "line": 70
         }
       ],
       "review_status": "source_reviewed",
@@ -2562,8 +2572,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
-          "line": 343
+          "sha256": "555ed8141cd2b510fc5f1d973f009c64f6778993121f56ae7bae7714fcc82efe",
+          "line": 344
         }
       ],
       "review_status": "source_reviewed",
@@ -2600,8 +2610,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
-          "line": 343
+          "sha256": "555ed8141cd2b510fc5f1d973f009c64f6778993121f56ae7bae7714fcc82efe",
+          "line": 344
         },
         {
           "path": "web/js/modules/social-post-management.js",
@@ -2648,7 +2658,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
+          "sha256": "4d7a68f91f9d5151d50760ca835e036c0d4d2d7642153abb3fe39b6941bcbefb",
           "line": 221
         },
         {
@@ -2780,7 +2790,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "a40a8b6779bd10be371c030b8d71238f545cd9ecd82c7da32326a16bb6119c61",
+          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
           "line": 803
         }
       ],
@@ -2818,7 +2828,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "a40a8b6779bd10be371c030b8d71238f545cd9ecd82c7da32326a16bb6119c61",
+          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
           "line": 803
         },
         {
@@ -2939,8 +2949,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
-          "line": 113
+          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
+          "line": 118
         },
         {
           "path": "web/js/modules/professional-documents.js",

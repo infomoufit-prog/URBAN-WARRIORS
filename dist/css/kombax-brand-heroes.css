@@ -48,7 +48,7 @@
 @media(max-width:620px){
   .kx-brand-hero-smoke{background-size:cover}
   .kx-brand-hero-smoke.smoke-a{left:7%;bottom:auto;top:30%;width:94%;height:24%}.kx-brand-hero-smoke.smoke-b{right:-20%;top:5%;width:76%;height:23%}.kx-brand-hero-smoke.smoke-c{left:32%;top:23%;width:70%;height:20%}
-  .kx-brand-hero-social{--kx-smoke-opacity-a:.15;--kx-smoke-opacity-b:.09;--kx-smoke-opacity-c:.07;--kx-smoke-low-a:.09;--kx-smoke-low-b:.05;--kx-smoke-low-c:.04}.kx-brand-hero-events{--kx-smoke-opacity-a:.19;--kx-smoke-opacity-b:.11;--kx-smoke-opacity-c:.09;--kx-smoke-low-a:.12;--kx-smoke-low-b:.065;--kx-smoke-low-c:.055}.kx-brand-hero-showcase{--kx-smoke-opacity-a:.09;--kx-smoke-opacity-b:.055;--kx-smoke-opacity-c:.04;--kx-smoke-low-a:.05;--kx-smoke-low-b:.03;--kx-smoke-low-c:.025}
+  :is(.kx-brand-hero-social,.kx-brand-hero-discover){--kx-smoke-opacity-a:.15;--kx-smoke-opacity-b:.09;--kx-smoke-opacity-c:.07;--kx-smoke-low-a:.09;--kx-smoke-low-b:.05;--kx-smoke-low-c:.04}.kx-brand-hero-events{--kx-smoke-opacity-a:.19;--kx-smoke-opacity-b:.11;--kx-smoke-opacity-c:.09;--kx-smoke-low-a:.12;--kx-smoke-low-b:.065;--kx-smoke-low-c:.055}.kx-brand-hero-showcase{--kx-smoke-opacity-a:.09;--kx-smoke-opacity-b:.055;--kx-smoke-opacity-c:.04;--kx-smoke-low-a:.05;--kx-smoke-low-b:.03;--kx-smoke-low-c:.025}
 }
 @media(prefers-reduced-motion:reduce){.kx-brand-hero-smoke{animation:none!important;will-change:auto!important;transform:none!important}}
 
@@ -184,3 +184,30 @@
 @media(min-width:1025px){
   .kx-brand-hero-social .kx-brand-hero-photo{inset:14px 0 auto 0!important;height:calc(100% - 28px)!important;object-position:68% top!important;transform:none!important}
 }
+
+/* Descubrir uses the Social photo, not the Social red accents. */
+#kx-discover-surface .kx-brand-hero-discover{--kx-hero-accent:#61ff70;--kx-hero-rgb:97,255,112;--kx-hero-photo-position:76% top;--kx-smoke-a:url('../assets/brand-heroes/smoke-alpha-neutral.webp');--kx-smoke-c:url('../assets/brand-heroes/smoke-alpha-neutral.webp');min-height:clamp(318px,34vw,440px);margin:0;border-color:#326b3d;background:#061009}
+#kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-copy{box-sizing:border-box;width:min(61%,700px);padding:clamp(22px,3.8vw,48px)}
+#kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-photo{filter:saturate(1.03) contrast(1.03)}
+#kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-media:after{background:linear-gradient(90deg,#050b07 1%,#07120af5 26%,#0b190fc4 48%,#0b211238 74%,#08160d33 100%),linear-gradient(135deg,#10251a4d,transparent 61%,#3acab810)}
+#kx-discover-surface .kx-brand-hero-discover h1{font-size:clamp(39px,5.25vw,72px);line-height:.96}
+#kx-discover-surface .kx-brand-hero-discover p{max-width:49ch;color:#d7e8da;font-size:clamp(.85rem,1.35vw,1rem);margin-top:15px}
+#kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-lockup{margin-bottom:20px}
+#kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-features{margin-top:19px;padding-top:12px}
+@media(max-width:620px){
+ #kx-discover-surface .kx-brand-hero-discover{min-height:335px;border-radius:19px}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-media{inset:0 0 auto;height:67%}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-photo{object-position:72% top!important}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-media:after{background:linear-gradient(180deg,#17592313 0%,#10181118 36%,#09190ecc 76%,#061009 100%)}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-copy{min-height:inherit;width:100%!important;padding:142px 15px 19px;background:linear-gradient(0deg,#061009 12%,#080b10ed 43%,#080b1000 76%)}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-lockup{margin-bottom:10px}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-lockup img{width:33px;height:33px}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-lockup strong{font-size:20px}
+ #kx-discover-surface .kx-brand-hero-discover h1{font-size:clamp(32px,8.5vw,47px)}
+ #kx-discover-surface .kx-brand-hero-discover p{margin-top:9px;font-size:.83rem}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-features{display:none}
+}
+
+#kx-discover-surface .kx-brand-hero-discover h1 em{color:var(--kx-hero-accent)}
+#kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-lockup strong{color:#61ff70}
+

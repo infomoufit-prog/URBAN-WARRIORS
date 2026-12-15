@@ -1,0 +1,127 @@
+[
+  {
+    "slug": "lucia-vega",
+    "public_name": "Lucía «La Costa» Vega",
+    "aliases": [
+      "La Costa"
+    ],
+    "training_country": "ES",
+    "training_region": "Cataluña · Barcelona",
+    "public_club": "Costa Fight Lab (demo)",
+    "categories": [
+      {
+        "discipline": "Muay Thai",
+        "category_kg": 70,
+        "mode": "amateur"
+      },
+      {
+        "discipline": "Kickboxing",
+        "category_kg": 65,
+        "mode": "amateur"
+      }
+    ],
+    "portrait": "/assets/demo-sport/directory-adult-0.png",
+    "adult": true,
+    "explicit_public": true,
+    "matching_available": true,
+    "matching_regions": [
+      "europe",
+      "asia"
+    ],
+    "issuer": "Federación de demostración",
+    "representation_source": "federation_confirmed",
+    "history": [
+      {
+        "date": "2026-10-24",
+        "event": "Open Costa (demo)",
+        "opponent": "M. Torres (demo)",
+        "outcome": "victoria"
+      },
+      {
+        "date": "2026-05-09",
+        "event": "Copa del Mediterráneo (demo)",
+        "opponent": "A. Ruiz (demo)",
+        "outcome": "empate"
+      }
+    ]
+  },
+  {
+    "slug": "alex-vidal",
+    "public_name": "Álex «Norte» Vidal",
+    "aliases": [
+      "Norte"
+    ],
+    "training_country": "ES",
+    "training_region": "Madrid",
+    "public_club": "Norte Combat Club (demo)",
+    "categories": [
+      {
+        "discipline": "MMA",
+        "category_kg": 77.1,
+        "mode": "professional"
+      },
+      {
+        "discipline": "Kickboxing",
+        "category_kg": 74,
+        "mode": "professional"
+      }
+    ],
+    "portrait": "/assets/demo-sport/directory-adult-1.png",
+    "adult": true,
+    "explicit_public": true,
+    "matching_available": true,
+    "matching_regions": [
+      "europe",
+      "usa"
+    ],
+    "issuer": "Norte Combat Club (demo)",
+    "representation_source": "club_confirmed",
+    "history": [
+      {
+        "date": "2026-09-10",
+        "event": "Noche de Combate (demo)",
+        "opponent": "D. Martín (demo)",
+        "outcome": "victoria"
+      }
+    ]
+  },
+  {
+    "slug": "samira-leon",
+    "public_name": "Samira «Punto Sur» León",
+    "aliases": [
+      "Punto Sur"
+    ],
+    "training_country": "ES",
+    "training_region": "Andalucía · Málaga",
+    "public_club": "Sur Muay Thai (demo)",
+    "categories": [
+      {
+        "discipline": "Muay Thai",
+        "category_kg": 57,
+        "mode": "amateur"
+      }
+    ],
+    "portrait": "/assets/demo-sport/directory-adult-2.png",
+    "adult": true,
+    "explicit_public": true,
+    "matching_available": false,
+    "matching_regions": [],
+    "representation_source": "self_reported"
+  },
+  {
+    "slug": "unlisted-example",
+    "public_name": "Control no público",
+    "training_country": "ES",
+    "categories": [],
+    "adult": true,
+    "explicit_public": false
+  },
+  {
+    "slug": "underage-example",
+    "public_name": "Control no adulto",
+    "training_country": "ES",
+    "categories": [],
+    "adult": false,
+    "explicit_public": true
+  }
+]

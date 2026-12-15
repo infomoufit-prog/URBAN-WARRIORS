@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:21:11.114Z",
+  "generated_at": "2026-12-15T18:16:35.567Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -114,6 +114,7 @@
     "web/js/modules/social-post-management.js",
     "web/js/modules/spectator-hub.js",
     "web/js/modules/sport-directory.js",
+    "web/js/modules/sport-examples.js",
     "web/js/modules/sports-profile.js",
     "web/js/modules/support-privacy.js",
     "web/js/modules/training.js",
@@ -135,11 +136,11 @@
     "web/js/ui/usage-help.js",
     "web/js/ui/video-cover.js"
   ],
-  "phrases": 5262,
-  "covered": 5006,
+  "phrases": 5258,
+  "covered": 5002,
   "unresolved": 256,
   "coverage": 95.13,
-  "skipped": 482,
+  "skipped": 481,
   "files": {
     "web/js/app.js": {
       "total": 123,
@@ -532,8 +533,8 @@
       "coverage": 100
     },
     "web/js/modules/fighter-discovery.js": {
-      "total": 32,
-      "covered": 32,
+      "total": 24,
+      "covered": 24,
       "skipped": 4,
       "coverage": 100
     },
@@ -604,10 +605,10 @@
       "coverage": 100
     },
     "web/js/modules/kombax-discovery.js": {
-      "total": 68,
-      "covered": 67,
+      "total": 75,
+      "covered": 74,
       "skipped": 9,
-      "coverage": 98.53
+      "coverage": 98.67
     },
     "web/js/modules/kombax-event-visuals.js": {
       "total": 7,
@@ -616,21 +617,21 @@
       "coverage": 100
     },
     "web/js/modules/kombax-events.js": {
-      "total": 844,
-      "covered": 844,
+      "total": 843,
+      "covered": 843,
       "skipped": 68,
       "coverage": 100
     },
     "web/js/modules/kombax-home.js": {
-      "total": 3,
-      "covered": 3,
+      "total": 2,
+      "covered": 2,
       "skipped": 1,
       "coverage": 100
     },
     "web/js/modules/kombax-social.js": {
       "total": 261,
       "covered": 261,
-      "skipped": 13,
+      "skipped": 12,
       "coverage": 100
     },
     "web/js/modules/lifecycle.js": {
@@ -688,10 +689,10 @@
       "coverage": 100
     },
     "web/js/modules/platform-admin.js": {
-      "total": 217,
-      "covered": 150,
+      "total": 220,
+      "covered": 153,
       "skipped": 15,
-      "coverage": 69.12
+      "coverage": 69.55
     },
     "web/js/modules/platform-legal.js": {
       "total": 9,
@@ -814,8 +815,14 @@
       "coverage": 100
     },
     "web/js/modules/sport-directory.js": {
-      "total": 30,
-      "covered": 30,
+      "total": 23,
+      "covered": 23,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/sport-examples.js": {
+      "total": 3,
+      "covered": 3,
       "skipped": 2,
       "coverage": 100
     },

@@ -1,3 +1,7 @@
+import { countryOptions, DISCIPLINE_GROUPS, SPORT_DISCIPLINES, SPORT_POPULAR, foldSport, disciplineName, disciplineList } from '../core/sport-catalog-options.js';
+import { getLocale } from '../i18n/index.js';
+import { localizeSystemText } from '../i18n/legacy-runtime.js';
+import { openCarnetMediaAndLinks, openCarnetFederationRequests, resolveCarnetPortrait } from './sport-card-links.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
 import { esc, humanError } from '../core/utils.js';
@@ -5,39 +9,138 @@ import { setMainHtml, pageHeader, openDetail, openForm, toast, empty } from '../
 import { KOMBAX_BRAND } from '../core/platform.js';
 
 // Product label is configurable; no route or schema depends on the final commercial name.
-export const sportDirectoryTitle=()=>window.UW_CONFIG?.sportDirectory?.label||'Directorio deportivo';
+export const sportDirectoryTitle=()=> 'Descubrir';
 const rpc=(name,payload)=>backend.globalReadRpc(name,payload);
 const write=(name,payload)=>backend.globalWriteRpc(name,payload);
 const statuses={declared:'Declarada',pending:'Pendiente',verified:'Verificada por emisor',expired:'Caducada',revoked:'Revocada'};
 const kinds={competitor:'Competición',coach:'Entrenador/a',other:'Otra modalidad'};
 const number=v=>v===null||v===undefined||v===''?'—':esc(String(v));
 const uuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v));
+const levels={'':'Sin indicar',amateur:'Amateur',semi_pro:'Semiprofesional',professional:'Profesional',elite:'Élite'};
+const outcomes={win:'Victoria',loss:'Derrota',draw:'Empate',no_contest:'Sin resultado'};
+const asList=v=>Array.isArray(v)?v:[];
+
+const displayDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v).split('-').reverse().join('/'):'—';
+const stateLabel=(l,demo)=>demo?'Simulada · '+(l.status==='expired'?'caducada':'vigente'):(statuses[l.status]||l.status);
+const portrait=row=>(row.example&&row.portrait)||row.portraitUrl?row.portraitUrl||row.portrait:(KOMBAX_BRAND.symbolWhite||KOMBAX_BRAND.symbol);
+const totals=row=>row.fights==null?'<p class="kx-card-muted">Récord no publicado</p>':'<div class="kx-card-record">'+[['Combates','fights'],['Ganados','wins'],['Perdidos','losses'],['Empates','draws']].map(([label,key])=>'<div><strong>'+number(row[key])+'</strong><span>'+label+'</span></div>').join('')+'</div>';
+const countries=()=>countryOptions(getLocale()||'es');
+const countryLabel=code=>countries().find(c=>c.value===code)?.label||'';
+function countryCode(value){
+ const key=foldSport(value);if(!key)return '';
+ return countries().find(c=>foldSport(c.label)===key||c.value.toLowerCase()===key)?.value||null;
+}
+
 export function sportCard(row){
- const licenses=Array.isArray(row.licenses)?row.licenses:[];
- return `<article class="kx-discovery-card"><div class="kx-discovery-card-top"><div class="kx-discovery-avatar"><img src="${esc(KOMBAX_BRAND.symbolWhite||KOMBAX_BRAND.symbol)}" alt=""></div><div><strong>${esc(row.name)}</strong><small>${esc(row.zone||'Zona no publicada')}</small></div></div><p><strong>Combates: ${number(row.fights)} · Ganados: ${number(row.wins)} · Perdidos: ${number(row.losses)}</strong><br><small>Empates: ${number(row.draws)} · Historial declarado por el competidor, no acreditado por una licencia.</small></p><div class="kx-discovery-tags">${licenses.map(l=>`<span>${esc(l.issuer)} · ${esc(l.discipline)} · ${esc(kinds[l.kind]||l.kind)} · ${esc(statuses[l.status]||l.status)} · ${esc(l.season)} (hasta ${esc(l.valid_until)})</span>`).join('')||'<span>Sin licencias registradas</span>'}</div><div class="row-actions"><button class="btn btn-primary btn-sm" data-sport-detail="${esc(row.id)}">Ficha deportiva</button>${row.social_id&&uuid(row.social_id)?`<button class="btn btn-ghost btn-sm" data-sport-social="${esc(row.social_id)}">Perfil Social</button>`:''}</div></article>`;
+ const ls=asList(row.licenses).filter(l=>l.kind==='competitor');const id=row.example?row.demoKey:row.id;
+ return '<article class="kx-card-summary"><div class="kx-card-cover"><img src="'+esc(portrait(row))+'" alt=""><span>'+ (row.example?'EJEMPLO · DATOS FICTICIOS':'CARNET DEPORTIVO')+'</span></div><div class="kx-card-summary-body"><h3>'+esc(row.name)+'</h3><p class="kx-card-muted">'+esc([levels[row.level]||'',countryLabel(row.country),row.zone||'Zona no publicada'].filter(Boolean).join(' · '))+'</p><p class="kx-card-issuer">'+esc(ls[0]?.issuer||'Sin licencias de competición publicadas')+'</p>'+totals(row)+'<button type="button" class="btn btn-ghost" '+(row.example?'data-sport-demo':'data-sport-detail')+'="'+esc(id)+'">Abrir carnet</button></div></article>';
 }
-async function rows(filters={}){if(!state.session?.id)throw new Error('Inicia sesión en KOMBAX.');return await rpc('kx_sport_directory_r280',{p_id:filters.id||null,p_query:filters.query||'',p_issuer:filters.issuer||null,p_discipline:filters.discipline||'',p_zone:filters.zone||'',p_validity:filters.validity||'all'});}
-function bind(root){root.querySelectorAll('[data-sport-detail]').forEach(b=>b.addEventListener('click',()=>openSportDetail(b.dataset.sportDetail)));root.querySelectorAll('[data-sport-social]').forEach(b=>b.addEventListener('click',()=>import('./public-profile.js').then(m=>m.openKombaxPublicProfile(b.dataset.sportSocial))));}
-export async function openSportDetail(id){
- if(!uuid(id))return;
- try{const data=await rows({id});if(!data?.length){toast('Ficha no disponible.','warning');return;}const {wrap}=openDetail({title:'Ficha deportiva en KOMBAX',subtitle:'Licencias por emisor; no sustituye una licencia oficial.',body:sportCard(data[0])});bind(wrap);}catch{toast('Ficha no disponible.','warning');}
+function setCardScreen(html){setMainHtml(html); const h=document.querySelector('#kx-card-full h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});} }
+function renderCredential(row,{onBack}={}){
+ const ls=asList(row.licenses);const history=asList(row.history);
+ const social=row.social_id&&uuid(row.social_id)?'<button type="button" class="btn btn-ghost" data-sport-social="'+esc(row.social_id)+'">Ver perfil en Combat Social</button>':'';
+ const licenses=ls.length?ls.map(l=>'<div class="kx-card-license"><div><strong>'+esc(l.issuer)+'</strong><small>'+esc([l.discipline,kinds[l.kind]||l.kind,l.category].filter(Boolean).join(' · '))+'</small></div><div><strong>'+esc(stateLabel(l,row.example))+'</strong><small>Hasta '+esc(displayDate(l.valid_until))+'</small></div></div>').join(''):'<p class="kx-card-muted">No hay licencias publicadas.</p>';
+ const ledger=row.history_visible?(history.length?'<ol class="kx-card-history">'+history.map(b=>'<li><time datetime="'+esc(b.date)+'">'+esc(displayDate(b.date))+'</time><div><strong>'+esc(b.event)+'</strong><small>'+esc(b.discipline)+'</small></div><div>'+(b.opponent_id&&uuid(b.opponent_id)?'<button class="btn btn-ghost btn-sm" data-sport-opponent="'+esc(b.opponent_id)+'">'+esc(b.opponent||'Rival publicado')+'</button>':esc(b.opponent||'Rival no publicado'))+'</div><strong data-outcome="'+esc(b.outcome)+'">'+esc(outcomes[b.outcome]||'—')+'</strong></li>').join('')+'</ol>':'<p class="kx-card-muted">Aún no hay combates detallados.</p>'):'<p class="kx-card-muted">Historial no publicado. Esto no equivale a cero combates.</p>';
+ const meta=[['Edad',row.age!=null?row.age+' años':'No publicada'],['Club declarado',row.linked_club?.name||row.club||'No publicado'],['País de actividad',countryLabel(row.country)||'No publicado'],['Zona',row.zone||'No publicada'],['Nivel',levels[row.level]||'Sin indicar']];
+ const historyNote=localizeSystemText(row.example ? 'Rivales y combates ficticios.' : 'Historial declarado por el deportista. Una licencia no verifica estos resultados.');
+ setCardScreen('<section id="kx-card-full"><button type="button" id="kx-card-back" class="btn btn-ghost">Volver a Descubrir</button><article class="kx-card-credential"><div class="kx-card-brand"><img src="'+esc(KOMBAX_BRAND.symbolWhite||KOMBAX_BRAND.symbol)+'" alt="Kombax"><span>'+(row.example?'EJEMPLO FICTICIO':'KOMBAX · IDENTIDAD DEPORTIVA')+'</span></div><div class="kx-card-identity"><div><span class="kx-card-eyebrow">CARNET DEPORTIVO</span><h1>'+esc(row.name)+'</h1><dl>'+meta.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+(asList(row.disciplines).length?'<p class="kx-card-declared">Disciplinas declaradas: '+esc(row.disciplines.join(' · '))+'</p>':'')+'</div><img class="kx-card-main-photo" src="'+esc(portrait(row))+'" alt=""></div><section><h2>Vinculación federativa</h2>'+licenses+'</section>'+totals(row)+'</article><div class="kx-card-actions">'+social+'</div><section class="kx-card-ledger"><h2>Historial de combates</h2><p class="kx-card-muted">'+esc(historyNote)+'</p>'+ledger+'</section></section>');
+ const wrap=document.getElementById('kx-card-full');
+ wrap.querySelector('#kx-card-back').onclick=onBack||(()=>renderSportDirectory({view:'catalog'}));
+ wrap.querySelector('[data-sport-social]')?.addEventListener('click',()=>import('./public-profile.js').then(m=>m.openKombaxPublicProfile(row.social_id)));
+ wrap.querySelectorAll('[data-sport-opponent]').forEach(x=>x.onclick=()=>openSportDetail(x.dataset.sportOpponent,{onBack:()=>renderCredential(row,{onBack})}));
 }
-export async function renderSportDirectory({issuer=null,onBack=null,detail=null}={}){
- if(!state.session?.id){setMainHtml(empty('Acceso requerido','Inicia sesión para consultar el directorio.'));return;}
- setMainHtml(`<section class="kombax-social-page">${pageHeader(sportDirectoryTitle(),'Ficha deportiva y licencias por emisor. Sin datos de contacto ni documentación privada.',onBack?'<button id="kx-sport-back" class="btn btn-ghost">Volver</button>':'','KOMBAX')}<section class="kx-discovery-filters"><label>Nombre<input id="kx-sport-name" type="search"></label><label>Federación<select id="kx-sport-issuer"><option value="">Todas</option></select></label><label>Disciplina<input id="kx-sport-discipline"></label><label>Zona<input id="kx-sport-zone"></label><label>Vigencia<select id="kx-sport-validity"><option value="all">Todas</option><option value="current">Vigente</option><option value="expired">Caducada</option><option value="revoked">Revocada</option><option value="pending">Pendiente</option></select></label><button id="kx-sport-search" class="btn btn-primary">Buscar</button></section><div id="kx-sport-results" class="kx-discovery-grid"></div></section>`);
- let root=document.getElementById('kx-sport-results');const select=document.getElementById('kx-sport-issuer');document.getElementById('kx-sport-back')?.addEventListener('click',onBack);
- try{const all=await rows();const options=new Map(all.flatMap(r=>(r.licenses||[]).map(l=>[l.issuer_id,l.issuer])));if(issuer&&!options.has(issuer))options.set(issuer,'Mi federación');for(const [id,name] of options){const o=document.createElement('option');o.value=id;o.textContent=name;select.append(o);}if(issuer)select.value=issuer;}catch{/* do not fall back to Social */}
- const run=async()=>{try{const read=id=>document.getElementById(id)?.value||'';const result=await rows({query:read('kx-sport-name'),issuer:read('kx-sport-issuer'),discipline:read('kx-sport-discipline'),zone:read('kx-sport-zone'),validity:read('kx-sport-validity')});if(!root.isConnected)return;root.innerHTML=result.length?result.map(sportCard).join(''):empty('Sin fichas visibles','Modifica los filtros.');bind(root);}catch(error){if(root.isConnected)root.innerHTML=empty('Directorio no disponible',humanError(error));}};
- document.getElementById('kx-sport-search')?.addEventListener('click',run);await run();if(detail)await openSportDetail(detail);
+export async function openSportDetail(id,{onBack=null}={}){
+ if(!uuid(id)||!state.session?.id)return;
+ try{const data=await rpc('kx_sport_card_extensions_r280',{p_id:id});if(!data){toast('Ficha no disponible.','warning');return;}renderCredential({...data,portraitUrl:await resolveCarnetPortrait(data.portrait_key)},{onBack});}catch{toast('No se pudo consultar la ficha deportiva.','warning');}
 }
+export async function renderSportDirectory(options={}){const {renderDiscoverPage}=await import('./kombax-discovery.js');return renderDiscoverPage({...options,view:options.view||(options.issuer||options.detail?'catalog':'opportunities')});}
+const choice=(value,label)=>'<option value="'+esc(value)+'">'+esc(label)+'</option>';
+export function mountSportsCatalog(host,{issuer,onBack}={}){
+ if(!host||!state.session?.id)return;
+ const issuerId=uuid(issuer)?issuer:null;
+ const issuerPlaceholder=localizeSystemText(issuerId ? 'Federación seleccionada' : 'Cualquier federación');
+ const issuerDisabled=issuerId ? ' disabled' : '';
+ host.innerHTML='<header class="kx-card-section kx-discover-section"><span class="kx-card-eyebrow">KOMBAX · DESCUBRIR</span><h2>Directorio deportivo</h2><p class="kx-card-muted">Encuentra carnets por país y disciplina, sin depender de la disponibilidad para competir.</p></header><form class="kx-geo-search" data-sport-find> <div class="kx-geo-primary">  <label><span>Nombre deportivo</span><input name="query" type="search" maxlength="100" placeholder="Ej. Lucía Vega"></label>  <label><span>País de actividad</span><input name="country" list="kx-card-countries" maxlength="90" autocomplete="off" placeholder="Todos los países"><datalist id="kx-card-countries">'+countries().map(c=>'<option value="'+esc(c.label)+'" label="'+esc(c.value)+'"></option>').join('')+'</datalist></label>  <label><span>Disciplina</span><input name="discipline" list="kx-card-disciplines" maxlength="80" autocomplete="off" placeholder="Ej. MMA, boxeo, BJJ"><datalist id="kx-card-disciplines">'+Object.entries(DISCIPLINE_GROUPS).flatMap(([g,ds])=>ds.map(d=>'<option value="'+esc(d)+'" label="'+esc(g)+'"></option>')).join('')+'</datalist></label> </div> <div class="kx-geo-shortcuts" aria-label="Disciplinas frecuentes">'+SPORT_POPULAR.map(d=>'<button type="button" class="btn btn-ghost btn-sm" aria-pressed="false" data-sport-discipline="'+esc(d)+'">'+esc(d)+'</button>').join('')+'</div> <details class="kx-geo-advanced"><summary>Más filtros <span data-geo-advanced-count></span></summary>  <div class="kx-geo-primary">   <label><span>Nombre del club</span><input name="club" type="search" maxlength="100" placeholder="Cualquier club"></label>   <label><span>Zona o ciudad</span><input name="zone" maxlength="80" placeholder="Ej. Girona"></label>   <label><span>Federación</span><input name="issuer" maxlength="100" placeholder="'+esc(issuerPlaceholder)+'"'+issuerDisabled+'></label>   <label><span>Nivel</span><select name="level">'+Object.entries(levels).map(([v,l])=>choice(v,v?l:'Todos')).join('')+'</select></label>   <label><span>Vigencia de licencia</span><select name="validity">'+[['all','Todas'],['current','Vigente'],['expired','Caducada'],['pending','Pendiente'],['revoked','Revocada']].map(([v,l])=>choice(v,l)).join('')+'</select></label>  </div> </details> <div class="kx-card-actions"><button class="btn btn-primary" type="submit">Buscar fichas</button><button class="btn btn-ghost" type="reset">Limpiar</button></div></form><p data-sport-count aria-live="polite"></p><div class="kx-card-grid" data-sport-list></div><button hidden class="btn btn-ghost" type="button" data-sport-more>Cargar más</button><details class="kx-card-examples"><summary>Ver tres carnets de ejemplo</summary><div data-sport-examples></div></details>';
+ const form=host.querySelector('form'),list=host.querySelector('[data-sport-list]'),notice=host.querySelector('[data-sport-count]'),more=host.querySelector('[data-sport-more]');
+ let serial=0,offset=0,snapshot={};
+ const back=()=>renderSportDirectory({view:'catalog',issuer,onBack});
+ async function load(append=false){
+  const n=++serial;
+  if(!append){const f=new FormData(form);const v=k=>String(f.get(k)||'').trim();snapshot={p_query:v('query'),p_issuer:issuerId,p_issuer_name:v('issuer'),p_discipline:disciplineName(v('discipline')),p_zone:v('zone'),p_country:countryCode(v('country'))||'',p_club:v('club'),p_validity:v('validity')||'all',p_level:v('level')};list.textContent='';offset=0;}
+  notice.textContent='Buscando fichas…';more.hidden=true;
+  try{
+   const data=asList(await rpc('kx_sport_catalog_geo_r280',{...snapshot,p_offset:offset}));if(n!==serial||!host.isConnected)return;
+   const page=data.slice(0,20);list.insertAdjacentHTML('beforeend',page.map(sportCard).join(''));offset+=page.length;more.hidden=data.length<=20;
+   notice.textContent=offset?(offset===1?'1 ficha mostrada':offset+' fichas mostradas'):'No se encontraron fichas con esos filtros.';
+  }catch{if(n===serial)notice.textContent='No se pudo consultar el directorio en este entorno. Los ejemplos no son resultados reales.';}
+ }
+ const input=form.elements.namedItem('country');const disc=form.elements.namedItem('discipline');
+ const setActive=()=>host.querySelectorAll('[data-sport-discipline]').forEach(b=>b.setAttribute('aria-pressed',String(foldSport(b.dataset.sportDiscipline)===foldSport(disciplineName(disc.value)))));
+ const moreCount=()=>{const f=new FormData(form);const n=['club','zone','issuer','level','validity'].filter(k=>f.get(k)&&f.get(k)!=='all').length;host.querySelector('[data-geo-advanced-count]').textContent=n?'· '+n+' activos':'';};
+ form.addEventListener('input',()=>{input.setCustomValidity('');input.removeAttribute('aria-invalid');setActive();moreCount();});
+ host.querySelectorAll('[data-sport-discipline]').forEach(b=>b.onclick=()=>{disc.value=b.getAttribute('aria-pressed')==='true'?'':b.dataset.sportDiscipline;setActive();form.requestSubmit();});
+ form.addEventListener('submit',e=>{e.preventDefault();if(countryCode(input.value)===null){input.setCustomValidity('Elige un país del listado.');input.setAttribute('aria-invalid','true');input.reportValidity();return;}void load();});
+ form.addEventListener('reset',e=>{e.preventDefault();for(const k of ['query','country','discipline','club','zone','issuer','level','validity']){const field=form.elements.namedItem(k);field.value=k==='validity'?'all':'';}input.setCustomValidity('');input.removeAttribute('aria-invalid');setActive();moreCount();void load();});
+
+ list.addEventListener('click',e=>{const b=e.target.closest('[data-sport-detail]');if(b)void openSportDetail(b.dataset.sportDetail,{onBack:back});});
+ more.onclick=()=>load(true);
+ const examplesHost=host.querySelector('[data-sport-examples]');
+ examplesHost?.closest('details')?.querySelector('summary')?.addEventListener('click',()=>renderSportExamples(examplesHost,{onBack:back}),{once:true});
+ void load();
+}
+function pickName(r){return r&&r.name?r.name:'Competidor';}
 export async function openSportEditor(profile){
- try{const data=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});const a=data?.athlete||{};const field=(name,label)=>({name,label,type:'number',min:0,max:99999,value:a[name]??''});
- openForm({title:'Mi ficha deportiva',subtitle:'El historial es declarado. Una licencia de entrenador no acredita competición.',fields:[{name:'name',label:'Nombre deportivo',required:true,maxLength:100,value:a.display_name||profile.nombre_publico||''},{name:'zone',label:'Zona',maxLength:80,value:a.zone||''},field('fights','Combates totales'),field('wins','Ganados'),field('losses','Perdidos'),field('draws','Empates'),{name:'visible',label:'Mostrar en directorio (solo adultos)',type:'checkbox',value:a.visible===true},{name:'social',label:'Permitir vínculo opcional con Social',type:'checkbox',value:a.social_opt_in===true}],submitText:'Guardar ficha',onSubmit:async v=>{const n=k=>v[k]===''||v[k]==null?null:Number(v[k]);await write('kx_sport_save_r280',{p_competitor:profile.id,p_name:v.name,p_zone:v.zone,p_visible:v.visible===true,p_social:v.social===true,p_fights:n('fights'),p_wins:n('wins'),p_losses:n('losses'),p_draws:n('draws')});toast('Ficha guardada.');}});
+ try{
+ const data=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});const a=data?.athlete||{};const field=(name,label)=>({name,label,type:'number',min:0,max:99999,value:a[name]??''});
+ const firstDiscipline=asList(a.declared_disciplines).find(d=>SPORT_DISCIPLINES.includes(d))||'';
+ const rest=asList(a.declared_disciplines).filter(d=>d!==firstDiscipline).join(', ');
+
+ const settings=()=>openForm({title:'Solicitar o editar mi carnet deportivo',subtitle:'El carnet es opcional; una licencia solo la verifica su emisor.',fields:[{name:'name',label:'Nombre deportivo',required:true,maxLength:100,value:a.display_name||profile.nombre_publico||''},{name:'zone',label:'Zona',maxLength:80,value:a.zone||''},{name:'country',label:'País donde entrenas o compites (opcional)',type:'select',value:a.country_code||'',options:[{value:'',label:'No publicar país'},...countries()]},{name:'discipline',label:'Disciplina principal (opcional)',type:'select',value:firstDiscipline,options:[{value:'',label:'Sin indicar'},...SPORT_DISCIPLINES.map(d=>({value:d,label:d}))]},{name:'other_disciplines',label:'Otras disciplinas',value:rest,maxLength:480,help:'Sepáralas por comas. Ejemplo: BJJ, Boxeo. No equivale a una licencia.'},{name:'club',label:'Club que deseas mostrar',maxLength:100,value:a.public_club||''},{name:'level',label:'Nivel competitivo',type:'select',value:a.competition_level||'',options:Object.entries(levels).map(([value,label])=>({value,label}))},field('fights','Combates totales'),field('wins','Ganados'),field('losses','Perdidos'),field('draws','Empates'),{name:'visible',label:'Mostrar mi carnet en el directorio (adultos)',type:'checkbox',value:a.visible===true},{name:'social',label:'Enlazar a Combat Social',type:'checkbox',value:a.social_opt_in===true},{name:'age',label:'Mostrar mi edad, no mi fecha de nacimiento',type:'checkbox',value:a.show_age===true},{name:'history',label:'Mostrar mi historial de combates',type:'checkbox',value:a.show_history===true},{name:'opponent',label:'Permitir que otros enlacen mi carnet cuando anoten un combate conmigo',type:'checkbox',value:a.allow_opponent_link===true}],submitText:'Guardar carnet',onSubmit:async v=>{const n=k=>v[k]===''||v[k]==null?null:Number(v[k]);await write('kx_sport_save_geo_r280',{p_competitor:profile.id,p_name:v.name,p_zone:v.zone,p_visible:v.visible===true,p_social:v.social===true,p_fights:n('fights'),p_wins:n('wins'),p_losses:n('losses'),p_draws:n('draws'),p_show_age:v.age===true,p_show_history:v.history===true,p_allow_opponent_link:v.opponent===true,p_level:v.level||'',p_club:v.club||'',p_country:v.country||'',p_disciplines:disciplineList([v.discipline,v.other_disciplines].filter(Boolean).join(','))});toast('Carnet guardado.');}});
+ if(!a.id){settings();return;}
+ const {wrap}=openDetail({title:pickName({name:a.display_name})+' · Mi carnet',subtitle:'Gestiona tu visibilidad y tu historial declarado.',body:'<div class="row-actions"><button class="btn btn-primary" data-card-settings>Editar carnet y privacidad</button><button class="btn btn-ghost" data-card-bouts>Gestionar historial</button><button class="btn btn-ghost" data-card-links>Imagen, club y federación</button></div>'});
+ wrap.querySelector('[data-card-settings]').onclick=settings;
+ wrap.querySelector('[data-card-bouts]').onclick=()=>openMyBouts(profile);
+ wrap.querySelector('[data-card-links]').onclick=()=>openCarnetMediaAndLinks({athlete:a,profile});
  }catch(error){toast(humanError(error),'error');}
 }
+async function openMyBouts(profile){
+ try{
+ const data=asList(await rpc('kx_sport_my_bouts_r280',{p_competitor:profile.id}));
+ const edit=(b={})=>openForm({title:b.id?'Editar combate':'Añadir combate',subtitle:b.rivalName?'Rival enlazado: '+b.rivalName:'Historial declarado. Si no has enlazado rival, su identidad no será pública.',fields:[{name:'date',label:'Fecha',type:'date',required:true,value:b.bout_date||''},{name:'event',label:'Evento',required:true,maxLength:120,value:b.event_name||''},{name:'discipline',label:'Disciplina',required:true,maxLength:80,value:b.discipline||''},{name:'outcome',label:'Resultado',type:'select',required:true,value:b.outcome||'win',options:Object.entries(outcomes).map(([value,label])=>({value,label}))}],submitText:'Guardar combate',onSubmit:async v=>{const oid=String(b.opponent_athlete_id||'').trim();if(oid&&!uuid(oid))throw new Error('El identificador del carnet no es válido.');await write('kx_sport_save_bout_r280',{p_competitor:profile.id,p_id:b.id||null,p_date:v.date,p_event:v.event,p_discipline:v.discipline,p_outcome:v.outcome,p_opponent:oid||null,p_remove:false});toast('Combate guardado.');}});
+ const choose=(b={})=>{
+  const {wrap}=openDetail({title:'Buscar rival opcional',subtitle:'Solo verás carnets visibles que permiten ser enlazados en historiales.',body:'<form data-rival-form><label>Nombre del rival <input name="name" type="search" minlength="2" maxlength="100" required></label><div class="row-actions"><button class="btn btn-primary" type="submit">Buscar rival</button><button class="btn btn-ghost" type="button" data-rival-skip>Continuar sin vincular</button></div></form><div data-rival-results aria-live="polite"></div>'});
+  const form=wrap.querySelector('form'),results=wrap.querySelector('[data-rival-results]');let serial=0;
+  wrap.querySelector('[data-rival-skip]').onclick=()=>edit({...b,opponent_athlete_id:null,rivalName:null});
+  form.onsubmit=async e=>{e.preventDefault();const n=++serial,value=String(new FormData(form).get('name')||'').trim();if(value.length<2)return;results.textContent='Buscando…';
+   try{const rows=asList(await rpc('kx_sport_find_opponents_r280',{p_query:value}));if(n!==serial||!wrap.isConnected)return;results.innerHTML=rows.length?rows.map(r=>'<button type="button" class="btn btn-ghost" data-rival-choice="'+esc(r.id)+'">'+esc(r.name)+(r.zone?' · '+esc(r.zone):'')+'</button>').join(' '):'No hay carnets enlazables con ese nombre.';
+    results.querySelectorAll('[data-rival-choice]').forEach(x=>x.onclick=()=>{const r=rows.find(y=>y.id===x.dataset.rivalChoice);if(r)edit({...b,opponent_athlete_id:r.id,rivalName:r.name});});
+   }catch{if(n===serial)results.textContent='No se pudo buscar. Puedes continuar sin vincular.';}
+  };
+ };
+
+ const {wrap}=openDetail({title:'Mi historial de combates',subtitle:'Solo aparece en el carnet si lo has activado.',body:'<button type="button" class="btn btn-primary" data-bout-add>Añadir combate</button><ul class="kx-card-history">'+data.map(b=>'<li><time>'+esc(displayDate(b.bout_date))+'</time><strong>'+esc(b.event_name)+'</strong><span>'+esc(outcomes[b.outcome])+'</span><div><button class="btn btn-ghost btn-sm" data-bout-edit="'+esc(b.id)+'">Editar</button><button class="btn btn-ghost btn-sm" data-bout-remove="'+esc(b.id)+'">Quitar</button></div></li>').join('')+'</ul>'});
+ wrap.querySelector('[data-bout-add]').onclick=()=>choose();
+ wrap.querySelectorAll('[data-bout-edit]').forEach(b=>b.onclick=()=>choose(data.find(d=>d.id===b.dataset.boutEdit)));
+ wrap.querySelectorAll('[data-bout-remove]').forEach(b=>b.onclick=()=>openForm({title:'Quitar este combate del historial',fields:[{name:'confirm',type:'checkbox',label:'Confirmar que quiero quitar este combate'}],submitText:'Quitar combate',onSubmit:async v=>{if(!v.confirm)throw new Error('Confirma que quieres quitarlo.');await write('kx_sport_save_bout_r280',{p_competitor:profile.id,p_id:b.dataset.boutRemove,p_date:null,p_event:null,p_discipline:null,p_outcome:null,p_opponent:null,p_remove:true});toast('Combate retirado.');}}));
+ }catch(e){toast(humanError(e),'error');}
+}
+
 export async function openSportIssuer(profileId){
- try{const licenses=await rpc('kx_sport_issuer_list_r280',{p_issuer:profileId});const {wrap}=openDetail({title:'Licencias del directorio',subtitle:'Emisor propio. Importación controlada por referencia y ficha explícita; no se fusiona por nombre.',body:`<div class="row-actions"><button class="btn btn-primary" data-sport-import>Registrar expediente</button></div><div class="kx-fed-table">${licenses.map(l=>`<article><div><strong>${esc(l.name)}</strong><p>${esc(l.discipline)} · ${esc(kinds[l.kind]||l.kind)} · ${esc(l.season)} · ${esc(statuses[l.status]||l.status)}</p></div>${l.status!=='revoked'?`<button class="btn btn-ghost" data-sport-verify="${esc(l.id)}">Verificar</button><button class="btn btn-ghost" data-sport-revoke="${esc(l.id)}">Revocar</button>`:''}</article>`).join('')}</div>`});
+ try{const licenses=await rpc('kx_sport_issuer_list_r280',{p_issuer:profileId});const {wrap}=openDetail({title:'Licencias del directorio',subtitle:'Emisor propio. Importación controlada por referencia y ficha explícita; no se fusiona por nombre.',body:`<div class="row-actions"><button class="btn btn-primary" data-sport-import>Registrar expediente</button><button type="button" class="btn btn-ghost" data-sport-requests>Solicitudes de deportistas</button></div><div class="kx-fed-table">${licenses.map(l=>`<article><div><strong>${esc(l.name)}</strong><p>${esc(l.discipline)} · ${esc(kinds[l.kind]||l.kind)} · ${esc(l.season)} · ${esc(statuses[l.status]||l.status)}</p></div>${l.status!=='revoked'?`<button class="btn btn-ghost" data-sport-verify="${esc(l.id)}">Verificar</button><button class="btn btn-ghost" data-sport-revoke="${esc(l.id)}">Revocar</button>`:''}</article>`).join('')}</div>`});
+ wrap.querySelector('[data-sport-requests]')?.addEventListener('click',()=>openCarnetFederationRequests(profileId));
  wrap.querySelector('[data-sport-import]')?.addEventListener('click',()=>openForm({title:'Registrar expediente',subtitle:'Indica UUID de ficha confirmado; si falta o es dudoso pasa a revisión, nunca se vincula automáticamente.',fields:[{name:'athlete',label:'ID de ficha (si está confirmado)'},{name:'ref',label:'Referencia privada del emisor',required:true},{name:'discipline',label:'Disciplina',required:true},{name:'category',label:'Categoría'},{name:'season',label:'Temporada',required:true},{name:'kind',label:'Tipo',type:'select',options:Object.entries(kinds).map(([value,label])=>({value,label})),required:true},{name:'from',label:'Desde',type:'date',required:true},{name:'until',label:'Hasta',type:'date',required:true}],submitText:'Registrar pendiente',onSubmit:async v=>{if(v.athlete&&!uuid(v.athlete))throw new Error('ID de ficha no válido.');const r=await write('kx_sport_import_r280',{p_issuer:profileId,p_athlete:v.athlete||null,p_ref:v.ref,p_discipline:v.discipline,p_category:v.category||'',p_season:v.season,p_kind:v.kind,p_from:v.from,p_until:v.until});toast(r.status==='review'?'Pendiente de revisión manual.':r.status==='existing'?'Expediente ya registrado.':'Expediente pendiente de verificación.');}}));
  for(const [attr,status] of [['verify','verified'],['revoke','revoked']])wrap.querySelectorAll(`[data-sport-${attr}]`).forEach(b=>b.addEventListener('click',()=>openForm({title:status==='verified'?'Confirmar verificación':'Confirmar revocación',fields:[{name:'confirm',label:'Confirmo que soy el emisor y esta decisión está autorizada',type:'checkbox',required:true}],submitText:'Confirmar',onSubmit:async v=>{if(!v.confirm)throw new Error('Confirmación requerida.');await write('kx_sport_review_license_r280',{p_issuer:profileId,p_license:b.dataset[attr==='verify'?'sportVerify':'sportRevoke'],p_status:status});toast('Estado actualizado.');}})));
  }catch(error){toast(humanError(error),'error');}
+}
+
+export async function renderSportExamples(host,{onBack=null}={}){
+ if(!host?.isConnected||!state.session?.id)return;
+ const {SPORT_EXAMPLES}=await import('./sport-examples.js');if(!host.isConnected)return;
+ const rivals=['Marta Blanco','Valeria Gil','Laia Serra','Celia Ruiz','Irene Ramos','Diana Soler','Emma Valls','Elena Mas','Helena Vidal','Clara Roca','Bruno Moya','Iván Pons','Hugo Peris','Adrià Serra','Marcos Durán','Youssef Kadri','Darío Moreno','Leo Serrano'];
+ const examples=SPORT_EXAMPLES.map((r,i)=>{
+  const seq=[...Array(r.wins||0).fill('win'),...Array(r.losses||0).fill('loss'),...Array(r.draws||0).fill('draw')];
+  return {...r,zone:['Girona','Barcelona','Tarragona'][i],country:'ES',disciplines:[['Muay Thai','Kickboxing'],['MMA','Kickboxing'],['Muay Thai']][i],demoKey:String(i),portrait:r.portrait,level:['amateur','professional','amateur'][i],age:i===2?null:26+i*3,club:'Club de demostración',history_visible:i<2,history:seq.map((outcome,k)=>({date:new Date(Date.UTC(2026,10-k,21-k%6)).toISOString().slice(0,10),event:['Copa Demo del Litoral','Open Demo Mediterráneo','Trofeo Demo Pirineos'][k%3],opponent:rivals[(k+i*5)%rivals.length],discipline:i===1?'MMA':i===0?'Muay Thai':'Kickboxing',outcome}))};
+ });
+ host.innerHTML='<p class="kx-card-muted">Ejemplos ficticios; no forman parte del directorio real ni son acreditaciones oficiales.</p><div class="kx-card-grid">'+examples.map(sportCard).join('')+'</div>';
+ host.querySelectorAll('[data-sport-demo]').forEach(b=>b.onclick=()=>renderCredential(examples[Number(b.dataset.sportDemo)],{onBack}));
 }

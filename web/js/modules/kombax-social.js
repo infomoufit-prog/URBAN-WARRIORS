@@ -1,3 +1,4 @@
+import {renderDiscoverPage} from './kombax-discovery.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import { backend } from '../core/backend.js';
@@ -94,7 +95,7 @@ function identitySwitcher(){
 function socialInfoTrigger(){
   return `<button type="button" class="icon-btn kx-social-info-trigger" id="kx-social-info" aria-label="${esc(t('social.info.title'))}" title="${esc(t('social.info.title'))}">${icon('info',{size:20})}</button>`;
 }
-function socialHeaderActions(primary=''){return `${primary||''}${socialInfoTrigger()}`;}
+function socialHeaderActions(primary=''){return `${primary||''}<a class="btn btn-ghost" href="#discover" data-social-open-discover>${icon('search',{size:17})} ${t('social.discoveryCta')}</a>${socialInfoTrigger()}`;}
 function openSocialInfoPanel(){
   const modal=openDetail({title:t('social.info.title'),subtitle:t('social.info.subtitle'),body:`<div class="kx-social-info-panel">${identitySwitcher()}${socialTopicPolicyNotice()}${socialRulesCard()}</div>`,actions:'',width:'680px',className:'kx-social-info-modal'});
   modal.wrap.querySelector('#kx-active-identity')?.addEventListener('change',e=>{activeIdentityId=e.target.value;setActiveIdentity(activeIdentityId);closeModal();renderKombaxSocial();});
@@ -576,6 +577,11 @@ function isBackendVersionMismatch(error){const raw=String(error?.message||error|
 function socialUnavailable(error){return isBackendVersionMismatch(error)?'<div class="alert alert-danger"><strong>KOMBAX Social pendiente de sincronización</strong><span>La interfaz y el backend no están en la misma versión. El acceso Social queda bloqueado para evitar mezclar identidades o clubes hasta completar la actualización segura.</span></div>':empty('KOMBAX Social no disponible',humanError(error)||'No se pudo completar la operación.')}
 
 function bindCommon(){
+  document.querySelectorAll('[data-social-open-discover]').forEach(link=>link.addEventListener('click',async e=>{
+    if(state.session?.club_id||!state.session?.id||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    e.preventDefault();
+    try{const gateway=await import('./gateway.js');await gateway.openGlobalDiscoverFromSocial();}catch(error){setError(error);}
+  }));
   document.querySelectorAll('[data-instagram-post]').forEach(b=>b.addEventListener('click',()=>{const post=posts.find(p=>p.id===b.dataset.instagramPost),identity=ownProfiles.find(p=>p.id===post?.autor_id);if(post&&identity)void publishPostToInstagram(post,identity);}));
   document.querySelectorAll('[data-social-view]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.socialView;if(next==='contacts'){try{sessionStorage.setItem('kombax_conversation_channel','social')}catch{};location.hash='#conversations';return;}activeView=next;renderKombaxSocial();}));
   document.getElementById('kombax-social-publish')?.addEventListener('click',openPublisher);
@@ -737,7 +743,7 @@ export async function renderKombaxSocial(){
   try{[socialStatus,ownProfiles,networkProfiles,minorConsentStatus]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles(),repos.kombaxSocial.networkProfiles().catch(()=>repos.kombaxSocial.myProfiles()),repos.kombaxSocial.minorConsentStatus().catch(()=>({mine:[],approvals:[]}))]);audiencesByProfile=new Map();await Promise.all(ownProfiles.map(async p=>{const rows=await repos.kombaxSocial.audiences(p.id).catch(()=>[]);audiencesByProfile.set(String(p.id),rows?.length?rows:[{audiencia:'publica',target_social_id:null,target_club_id:null,label:t('social.audience.publicAll'),descripcion:t('social.audience.publicDescription'),predeterminada:true}]);}));const preferred=chooseDefaultIdentity(ownProfiles);activeIdentityId=preferred?.id||'';await refreshActiveQuota();const requested=sessionStorage.getItem('kombax_social_view');if(requested&&['feed','profiles','discovery','saved','relations','contacts','safety'].includes(requested)){activeView=requested;sessionStorage.removeItem('kombax_social_view');}}
   catch(error){setError(error);setMainHtml(`${pageHeader(t('social.empty.unavailableTitle'),t('social.empty.unavailableBody'),'','KOMBAX Social')}${socialUnavailable(error)}`);return;}
   if(activeView==='profiles')return renderProfiles();
-  if(activeView==='discovery')activeView='feed';
+  if(activeView==='discovery')return renderDiscoverPage();
   if(activeView==='saved')return renderSaved();
   if(activeView==='relations')return renderRelations();
   if(activeView==='contacts')return renderContacts({standalone:true});

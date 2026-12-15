@@ -651,7 +651,7 @@ export const repos={
     createStudentInvitation:(email,nombre='')=>backend.writeRpc('app_kombax_invitacion_crear_v059',{p_club_id:session()?.club_id,p_tipo:'alumno',p_email:String(email||'').trim().toLowerCase(),p_rol:null,p_nombre:String(nombre||'').trim()||null,p_expira_horas:168}),
     sendInvitation:(invitation_id)=>backend.invokeFunction('invite-email',{invitation_id,user_locale:getLocale()}),
     sendTeamInvitation:(invitation_id)=>backend.invokeFunction('invite-email',{invitation_id,user_locale:getLocale()}),
-    sendStudentInvitation:(invitation_id)=>backend.invokeFunction('invite-email',{invitation_id,user_locale:getLocale()})
+    sendStudentInvitation:(invitation_id,{resend=false}={})=>backend.invokeFunction('invite-email',{invitation_id,user_locale:getLocale(),...(resend?{resend:true}:{})})
   },
   accessCodes:{
     get:()=>backend.readRpc('app_kombax_codigos_club_v060',{p_club_id:session()?.club_id}),
@@ -1389,7 +1389,7 @@ export const repos={
     register:(invitation_id,registered_participant_id)=>backend.globalWriteRpc('app_kombax_fight_invitation_mutate_v221',{p_operation:'register',p_payload:{invitation_id,registered_participant_id}})
   },
   discovery:{
-    search:(filters={})=>rpcWithFallback(
+    search:(filters={})=>(filters.federation_id||filters.license_validity&&filters.license_validity!=='all')?backend.globalReadRpc('app_kombax_discovery_federated_r280',{p_filters:filters}):rpcWithFallback(
       ()=>backend.globalReadRpc('app_kombax_discovery_search_r118',{p_filters:filters||{}}),
       ()=>backend.globalReadRpc('app_kombax_discovery_search_r626',{p_filters:filters||{}}),
       'app_kombax_discovery_search_r118'
