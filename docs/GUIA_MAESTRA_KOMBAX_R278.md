@@ -745,7 +745,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:345`, `web/js/modules/social-network.js:17`.
+Fuentes: `web/js/modules/kombax-social.js:343`, `web/js/modules/social-network.js:17`.
 
 ## Showcase
 
@@ -1272,7 +1272,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:345`.
+Fuentes: `web/js/modules/kombax-social.js:343`.
 
 ## KOMBAX Showcase
 
@@ -1507,7 +1507,7 @@ Fuentes: `web/js/modules/gateway.js:113`, `web/js/modules/auth-recovery.js:41`.
 
 ## Seleccionar mi identidad
 
-Una cuenta puede administrar identidades personales y organizaciones separadas. Club, Marca y Federación conservan su perfil público y espacio propios.
+Una cuenta puede administrar identidades personales y organizaciones separadas. En Mis espacios se elige club y rol autorizado; un rol no concede permisos por sí solo. Club, Marca y Federación conservan su perfil público y espacio propios.
 
 Contexto: public. Roles de la guía: todos. Tipos: según contexto. Las restricciones adicionales del backend prevalecen.
 
@@ -1535,7 +1535,7 @@ Una capacidad personal adicional no debe generar otra persona duplicada.
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:113`, `web/js/modules/managed-profile-hub.js:79`, `web/js/modules/kombax-home.js:40`.
+Fuentes: `web/js/modules/gateway.js:113`, `web/js/modules/managed-profile-hub.js:80`, `web/js/modules/kombax-home.js:41`.
 
 ## Consultar y activar servicios
 
@@ -1599,7 +1599,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/public-profile.js:221`, `web/js/modules/profile-administration.js:7`, `web/js/modules/competitor-hub.js:2`, `web/js/modules/professional-hub.js:2`, `web/js/modules/spectator-hub.js:2`, `web/js/modules/fighter-discovery.js:24`, `web/js/modules/kombax-discovery.js:84`.
+Fuentes: `web/js/modules/public-profile.js:221`, `web/js/modules/profile-administration.js:7`, `web/js/modules/competitor-hub.js:2`, `web/js/modules/professional-hub.js:2`, `web/js/modules/spectator-hub.js:2`, `web/js/modules/fighter-discovery.js:24`, `web/js/modules/kombax-discovery.js:84`, `web/js/modules/sport-directory.js:15`.
 
 ## Catálogo y activación como vendedor
 
@@ -1727,7 +1727,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/federation-hub.js:2`, `web/js/modules/federation-licenses.js:34`.
+Fuentes: `web/js/modules/federation-hub.js:2`, `web/js/modules/federation-licenses.js:34`, `web/js/modules/sport-directory.js:15`.
 
 ## Verificación y acreditaciones profesionales
 
@@ -1993,7 +1993,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:345`.
+Fuentes: `web/js/modules/kombax-social.js:343`.
 
 ## Publicar en KOMBAX Social
 
@@ -2026,7 +2026,7 @@ Un Miembro necesita una vinculación aprobada al club; el resto de perfiles debe
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:345`, `web/js/modules/social-post-management.js:10`, `web/js/modules/instagram-integration.js:12`.
+Fuentes: `web/js/modules/kombax-social.js:343`, `web/js/modules/social-post-management.js:10`, `web/js/modules/instagram-integration.js:12`.
 
 ## Editar foto, banner y álbum
 
@@ -2318,7 +2318,7 @@ Guía y permisos de origen: `account-login`.
 
 Comprobación: No compartas la contraseña con el club ni con el chatbot.
 
-Fuente: `web/js/modules/gateway.js:725`.
+Fuente: `web/js/modules/gateway.js:728`.
 
 ### Un correo y varias identidades
 
@@ -2565,7 +2565,7 @@ Guía y permisos de origen: `social-explore`.
 
 Comprobación: Crear un perfil no habilita automáticamente publicar.
 
-Fuente: `web/js/modules/kombax-social.js:27`.
+Fuente: `web/js/modules/kombax-social.js:26`.
 
 ### Publicar como club o como persona
 
@@ -2918,7 +2918,7 @@ Separar error de sesión, permisos, datos, proveedor IA y PDF. Conservar referen
 
 ## Inventario completo de módulos
 
-Se han indexado 72 módulos, sus exportaciones, llamadas a repositorios y dependencias. Cada fichero tiene una huella SHA-256 en AUDITORIA_MODULOS_R278.json. Los módulos sin capítulo directo son infraestructura o requieren ampliar la revisión; no se declaran cubiertos por inferencia.
+Se han indexado 73 módulos, sus exportaciones, llamadas a repositorios y dependencias. Cada fichero tiene una huella SHA-256 en AUDITORIA_MODULOS_R278.json. Los módulos sin capítulo directo son infraestructura o requieren ampliar la revisión; no se declaran cubiertos por inferencia.
 
 | Módulo | Líneas | Guías vinculadas |
 |---|---:|---|
@@ -2942,14 +2942,14 @@ Se han indexado 72 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/event-connections.js` | 105 | events-create |
 | `web/js/modules/events.js` | 164 | events, member-events |
 | `web/js/modules/federation-hub.js` | 2 | profile-federation |
-| `web/js/modules/federation-licenses.js` | 188 | profile-federation |
+| `web/js/modules/federation-licenses.js` | 191 | profile-federation |
 | `web/js/modules/fighter-discovery.js` | 47 | profile-public |
 | `web/js/modules/finance-context.js` | 37 | finance |
 | `web/js/modules/finance-guide.js` | 22 | finance |
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
 | `web/js/modules/finance-premium.js` | 223 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
 | `web/js/modules/finance.js` | 229 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
-| `web/js/modules/gateway.js` | 939 | access, account-create, account-login, identity-choose, identity-create |
+| `web/js/modules/gateway.js` | 945 | access, account-create, account-login, identity-choose, identity-create |
 | `web/js/modules/groups-members.js` | 139 | enrollments, students, groups |
 | `web/js/modules/guides.js` | 38 | start |
 | `web/js/modules/help-legal.js` | 133 | privacy |
@@ -2958,10 +2958,10 @@ Se han indexado 72 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/kombax-discovery.js` | 111 | profile-public |
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
 | `web/js/modules/kombax-events.js` | 1534 | events, profile-events, events-explore, events-create |
-| `web/js/modules/kombax-home.js` | 69 | identity-choose |
-| `web/js/modules/kombax-social.js` | 752 | social, member-social, social-explore, social-publish |
+| `web/js/modules/kombax-home.js` | 71 | identity-choose |
+| `web/js/modules/kombax-social.js` | 747 | social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
-| `web/js/modules/managed-profile-hub.js` | 170 | identity-choose |
+| `web/js/modules/managed-profile-hub.js` | 171 | identity-choose |
 | `web/js/modules/media-content-center.js` | 36 | social-media |
 | `web/js/modules/moderation-notices.js` | 11 | privacy |
 | `web/js/modules/organization-billing.js` | 28 | service-activate |
@@ -2981,7 +2981,7 @@ Se han indexado 72 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/profile-conversations.js` | 23 | communications |
 | `web/js/modules/profile-operations.js` | 48 | profile-showcase |
 | `web/js/modules/profile-team.js` | 51 | team |
-| `web/js/modules/public-profile.js` | 357 | profile, member-profile, profile-public, social-media |
+| `web/js/modules/public-profile.js` | 359 | profile, member-profile, profile-public, social-media |
 | `web/js/modules/pwa-install.js` | 85 | install, member-install |
 | `web/js/modules/resource-center.js` | 145 | start |
 | `web/js/modules/showcase-cart.js` | 72 | showcase-explore |
@@ -2990,6 +2990,7 @@ Se han indexado 72 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/social-network.js` | 75 | social |
 | `web/js/modules/social-post-management.js` | 64 | social-publish, social-media |
 | `web/js/modules/spectator-hub.js` | 2 | profile-public |
+| `web/js/modules/sport-directory.js` | 43 | profile-public, profile-federation |
 | `web/js/modules/sports-profile.js` | 102 | member-profile |
 | `web/js/modules/support-privacy.js` | 75 | privacy |
 | `web/js/modules/training.js` | 99 | sessions, attendance, tracking, progress |

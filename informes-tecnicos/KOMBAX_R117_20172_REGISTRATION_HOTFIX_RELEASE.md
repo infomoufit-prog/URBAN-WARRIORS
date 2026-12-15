@@ -12,7 +12,7 @@
 
 Una cuenta nueva podía mostrar el campo Fecha de nacimiento en la interfaz y, aun así, fallar antes de crear `auth.users`. El backend exigía `raw_user_meta_data.fecha_nacimiento`, mientras determinadas rutas frontend no lo enviaban al `signUp`. El error específico terminaba convertido en un mensaje genérico.
 
-La cuenta de prueba `sheilaazogue@gmail.com` no llegó a persistirse en Auth, por lo que no quedó una cuenta parcial que limpiar.
+La cuenta de prueba `owner@example.invalid` no llegó a persistirse en Auth, por lo que no quedó una cuenta parcial que limpiar.
 
 ## Contrato de registro consolidado
 

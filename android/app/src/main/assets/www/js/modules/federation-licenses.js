@@ -57,6 +57,7 @@ async function showLicenseDocuments(license,{federationProfileId=null,canShare=f
   }catch(e){setError(e);}
 }
 
+import { renderSportDirectory, openSportIssuer } from './sport-directory.js';
 export async function renderFederationAdmin(profileId,{onBack,focus='overview'}={}){
   shell('Mi Federación','Federados, licencias, clubes relacionados, documentación y equipo.',`<div class="loading-card">Cargando administración federativa…</div>`,onBack);
   try{
@@ -64,7 +65,7 @@ export async function renderFederationAdmin(profileId,{onBack,focus='overview'}=
     shell(data.profile?.name||'Mi Federación','Administración institucional de tu propia Federación.',`
       ${privacyNotice()}
       ${kpis([['Federados activos',k.federates_active,'Solo de esta Federación'],['Solicitudes pendientes',k.licenses_pending,'Pendientes de revisión'],['Próximas a vencer',k.licenses_expiring,'Siguientes 30 días'],['Clubes relacionados',k.clubs_active,'Solo relación propia']])}
-      <section class="kx-fed-actions">${c.has('federation.team.manage')?'<button class="btn btn-primary" id="kx-fed-invite">+ Invitar al equipo</button>':''}<button class="btn btn-ghost" id="kx-fed-refresh">Actualizar</button></section>
+      <section class="kx-fed-actions">${c.has('federation.team.manage')?'<button class="btn btn-primary" id="kx-fed-invite">+ Invitar al equipo</button>':''}<button class="btn btn-ghost" id="kx-fed-sport-list">Directorio de la federación</button><button class="btn btn-ghost" id="kx-fed-sport-admin">Expedientes deportivos</button><button class="btn btn-ghost" id="kx-fed-refresh">Actualizar</button></section>
       <section class="kx-fed-panel" id="kx-fed-licenses"><div class="kx-fed-heading"><div><span>MI FEDERACIÓN</span><h2>Federados y licencias</h2></div><small>${(data.licenses||[]).length} expedientes</small></div>
         ${c.has('federation.licenses.read')?`<div class="kx-fed-actions kx-fed-search"><label for="kx-fed-filter">Buscar por deportista, club o licencia</label><input id="kx-fed-filter" type="search" placeholder="Nombre, disciplina, club o temporada" autocomplete="off"><select id="kx-fed-status-filter" aria-label="Estado"><option value="">Todos los estados</option>${Object.entries(STATUS_LABEL).map(([code,label])=>`<option value="${esc(code)}">${esc(label)}</option>`).join('')}</select><button class="btn btn-ghost" id="kx-fed-export" type="button">Exportar CSV autorizado</button></div>${(data.licenses||[]).length>=500?'<p class="muted">Esta consulta tiene un límite de 500 licencias. La exportación es parcial; aplica filtros en origen para obtener un informe completo.</p>':''}`:''}
 
@@ -76,6 +77,8 @@ export async function renderFederationAdmin(profileId,{onBack,focus='overview'}=
     `,onBack);
     const focusTarget=focus==='federation_team'?'kx-fed-team':focus==='affiliated_clubs'?'kx-fed-clubs':focus==='federates'?'kx-fed-federates':focus==='licenses'?'kx-fed-licenses':null;
     if(focusTarget)requestAnimationFrame(()=>document.getElementById(focusTarget)?.scrollIntoView({behavior:'smooth',block:'start'}));
+    document.getElementById('kx-fed-sport-list')?.addEventListener('click',()=>renderSportDirectory({issuer:profileId,onBack:()=>renderFederationAdmin(profileId,{onBack,focus})}));
+    document.getElementById('kx-fed-sport-admin')?.addEventListener('click',()=>openSportIssuer(profileId));
     document.getElementById('kx-fed-refresh')?.addEventListener('click',()=>renderFederationAdmin(profileId,{onBack,focus}));
     const filterFederationRows=()=>{
       const query=String(document.getElementById('kx-fed-filter')?.value||'').trim().toLocaleLowerCase();

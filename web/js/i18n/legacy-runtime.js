@@ -1,3 +1,4 @@
+import {localizeR280SportText} from './r280-sport-copy.js';
 import {localizeR272UsageText} from './r272-usage-copy.js';
 import {localizeR270PilotText} from './r270-pilot-copy.js';
 import {localizeR120ProfileText} from "./r120-profile-copy.js";
@@ -150,6 +151,7 @@ export function localizeSystemText(value,locale=getLocale()){
   const raw=String(value??'');if(!raw||locale==='es')return raw;
   const leading=raw.match(/^\s*/)?.[0]||'',trailing=raw.match(/\s*$/)?.[0]||'';
   const source=normalize(raw);if(!source)return raw;
+  const r280Value=localizeR280SportText(source,locale);if(r280Value)return leading+r280Value+trailing;
   const r272Value=localizeR272UsageText(source,locale);if(r272Value)return leading+r272Value+trailing;
   const r270Value=localizeR270PilotText(source,locale);if(r270Value)return leading+r270Value+trailing;
   const metaInstagramValue=localizeMetaInstagramText(source,locale);if(metaInstagramValue)return leading+metaInstagramValue+trailing;

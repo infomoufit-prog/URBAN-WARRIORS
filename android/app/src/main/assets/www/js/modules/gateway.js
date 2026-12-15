@@ -652,14 +652,17 @@ async function openGlobalDeletionCenter(){
   }catch(error){setError(error);}
 }
 
+import { renderSportDirectory,sportDirectoryTitle } from './sport-directory.js';
 export function renderGlobalHome({onBack=()=>renderDirectProfileHub({onBack:()=>{}}),pendingType='',restoreLast=false}={}){
   if(!globalAuthenticated()){renderDirectProfiles({onBack});return;}
   if(state.session?.platform_legal_required===true){renderDirectProfileHub({onBack,pendingType});return;}
   if(restoreLast){const last=localStorage.getItem('kombax_last_global_view')||'home';if(last==='social')return openGlobalArea(renderKombaxSocial,{onBack:()=>renderGlobalHome({onBack,pendingType}),title:'KOMBAX Social'});if(last==='showcase')return openGlobalArea(renderShowcase,{onBack:()=>renderGlobalHome({onBack,pendingType}),title:'KOMBAX Showcase'});if(last==='events')return openGlobalArea(renderKombaxEvents,{onBack:()=>renderGlobalHome({onBack,pendingType}),title:'KOMBAX Events'});if(last==='workspace')return renderDirectProfileHub({onBack:()=>renderGlobalHome({onBack,pendingType}),pendingType});}
+  const sportId=new URLSearchParams(location.search).get('sport_id');if(sportId){history.replaceState({},'',location.pathname);return openGlobalArea(()=>renderSportDirectory({detail:sportId}),{onBack:()=>renderGlobalHome({onBack}),title:sportDirectoryTitle()});}
   localStorage.setItem('kombax_last_global_view','home');
   const openHome=()=>renderGlobalHome({onBack,pendingType});
   const rendered=renderKombaxHome({standalone:true,contextName:state.session?.active_identity_name||state.session?.nombre||'Mi KOMBAX',onBack,onNavigate:target=>{
     if(target==='workspace')return renderDirectProfileHub({onBack:openHome,pendingType,autoSelect:true});
+    if(target==='sport-directory')return openGlobalArea(()=>renderSportDirectory(),{onBack:openHome,title:sportDirectoryTitle()});
     if(target==='social')return openGlobalArea(renderKombaxSocial,{onBack:openHome,title:'KOMBAX Social'});
     if(target==='showcase')return openGlobalArea(renderShowcase,{onBack:openHome,title:'KOMBAX Showcase'});
     if(target==='kombax-events')return openGlobalArea(renderKombaxEvents,{onBack:openHome,title:'KOMBAX Events'});
@@ -854,8 +857,11 @@ export function renderDirectProfiles({onBack}){
 
 // The choice selects a destination, never grants a profile or a permission.
 export async function finishAccountEntry({onBack,pendingType='',destination='direct'}={}){
+  if(state.session?.signup_link_error){toast('No se pudo confirmar la solicitud. Revisa la vinculación desde Mis espacios.','warning');return renderDirectProfileHub({onBack,pendingType});}
+  if(state.session?.signup_link_pending){toast('Solicitud de vinculación registrada. El club debe aprobar el acceso.');return renderDirectProfileHub({onBack,pendingType});}
   if(pendingType||pilotPending())return renderDirectProfileHub({onBack,pendingType});
   if(destination==='account'||state.session?.platform_legal_required||state.session?.birth_date_required)return renderDirectProfileHub({onBack,pendingType});
+  const sportId=new URLSearchParams(location.search).get('sport_id');if(sportId)return openGlobalArea(()=>renderSportDirectory({detail:sportId}),{onBack:()=>renderGlobalHome({onBack}),title:sportDirectoryTitle()});
   try{
     const [profiles,clubs,settings,applications]=await Promise.all([repos.kombaxProfiles.mine(),backend.accountClubs(),repos.kombaxProfiles.workspaceSettings(),repos.kombaxProfiles.applications()]);
     const targets=accountWorkspaceTargets({profiles,clubs,settings}),route=accountEntryDestination(targets,{destination,applications,supportMode:state.session?.support_mode});
@@ -868,7 +874,7 @@ export async function finishAccountEntry({onBack,pendingType='',destination='dir
 
 export async function enterWorkspaceTarget(target){
   clearPersonalWorkspaceNavigation();
-  if(target.kind==='club'){await backend.switchClub(target.slug);location.hash='workspace';location.reload();return;}
+  if(target.kind==='club'){await backend.switchClub(target.slug);if(target.role)await backend.selectClubSpace(target.role);location.hash='workspace';location.reload();return;}
   return openManagedIdentity(target.id);
 }
 
@@ -896,8 +902,8 @@ export async function editManagedIdentity(profileId){
 export async function openWorkspaceIdentitySelector({targets=null,onSelect=null}={}){
   try{
     if(!targets){const [profiles,clubs,settings]=await Promise.all([repos.kombaxProfiles.mine(),backend.accountClubs(),repos.kombaxProfiles.workspaceSettings()]);targets=accountWorkspaceTargets({profiles,clubs,settings});}
-    const modal=openDetail({title:'Seleccionar identidad',subtitle:'Cada espacio conserva su equipo, sus permisos y sus servicios.',
-      body:`<div class="kx-workspace-selection">${targets.map((x,i)=>`<button class="btn btn-ghost" type="button" data-workspace-target="${i}"><strong>${esc(x.name||'Perfil')}</strong><small>${esc(TYPE_LABEL[x.type]||x.type)}</small></button>`).join('')||'<p>No hay espacios activos. Puedes crear una identidad o vincularte a un club desde tu cuenta.</p>'}</div>`,actions:'<button class="btn btn-primary" type="button" data-workspace-account>Gestionar mi cuenta e identidades</button>'});
+    const modal=openDetail({title:'Mis espacios',subtitle:'Cada espacio conserva su equipo, sus permisos y sus servicios.',
+      body:`<div class="kx-workspace-selection">${targets.map((x,i)=>`<button class="btn btn-ghost" type="button" data-workspace-target="${i}"><strong>${esc(x.name||'Perfil')}</strong><small>${esc(x.role?({alumno:'Mi ficha de alumno',familia:'Familia',coordinacion:'Gestión · Coordinación',direccion:'Gestión · Dirección',monitor:'Monitor'}[x.role]||x.role):(TYPE_LABEL[x.type]||x.type))}</small></button>`).join('')||'<p>No hay espacios activos. Puedes crear una identidad o vincularte a un club desde tu cuenta.</p>'}</div>`,actions:'<button class="btn btn-primary" type="button" data-workspace-account>Gestionar mi cuenta e identidades</button>'});
     modal.wrap.querySelectorAll('[data-workspace-target]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{const target=targets[Number(b.dataset.workspaceTarget)];closeModal();await (onSelect?onSelect(target):enterWorkspaceTarget(target));}catch(error){b.disabled=false;setError(error);}}));
     modal.wrap.querySelector('[data-workspace-account]')?.addEventListener('click',()=>{closeModal();renderDirectProfileHub({onBack:()=>renderGlobalHome()});});
   }catch(error){setError(error);}

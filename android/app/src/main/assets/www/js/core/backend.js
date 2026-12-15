@@ -107,6 +107,13 @@ async function completePendingTeamAccess(authUser){
   return {completed:true,kind:pending.kind,club_slug:pending.club_slug,result};
 }
 
+async function completePendingClubSignup(authUser){
+  const intent=authUser?.user_metadata?.kombax_pending_club_signup;
+  if(!intent||!intent.club_slug||!['member','family'].includes(intent.kind))return null;
+  const result=await client.rpc('app_kombax_complete_club_signup_r280',{p_slug:String(intent.club_slug),p_kind:intent.kind});
+  await client.updateUserMetadata({kombax_pending_club_signup:null}).catch(()=>{});
+  return result;
+}
 async function globalIdentityFromAuth(authUser){
   const userId=authUser.id;
   const profiles=await client.select('perfiles',`select=*&id=eq.${qs(userId)}&limit=1`).catch(()=>[]);
@@ -141,25 +148,25 @@ async function identityFromAuth(authUser,requestedSlug=''){
   const candidate=requested?memberships.find(m=>String(m.clubes?.slug||'').toLowerCase()===requested):memberships[0];
   if(requested&&!candidate)throw new Error('Esta cuenta no está vinculada a este club. Vuelve a KOMBAX para localizar tu club o solicita la vinculación.');
   if(candidate?.clubes?.slug)selectClubSlug(candidate.clubes.slug,candidate.clubes);
+  // A personal view requires an active role and a verified active own/tutor association.
+  const approved=await client.rpc('app_kombax_mis_membresias_r58',{}).catch(()=>[]);
+  const birthDate=await accountBirthDateStatusSafe();
+  const validPersonal=m=>Array.isArray(approved)&&approved.some(a=>a.club_id===m.club_id&&a.estado==='activo'&&a.modo===(m.rol==='familia'?'tutor':'alumno'))&&(m.rol!=='familia'||Number(birthDate?.age)>=18);
+  memberships=memberships.filter(m=>!['familia','alumno'].includes(m.rol)||validPersonal(m));
   const clubMemberships=memberships.filter(m=>m.club_id===candidate.club_id);
-  // A participant may also be a tutor without a separate 'familia' membership row.
-  // Read only the authenticated user's own or tutored relationships; no role is inserted.
-  const [ownProfiles,tutorLinks]=await Promise.all([
-    client.select('socios',`select=id&club_id=eq.${qs(candidate.club_id)}&perfil_id=eq.${qs(userId)}&limit=1`).catch(()=>[]),
-    client.select('tutores_socios',`select=id&club_id=eq.${qs(candidate.club_id)}&tutor_perfil_id=eq.${qs(userId)}&limit=1`).catch(()=>[])
-  ]);
-  const clubSpaceFacets=[...(ownProfiles?.length?['alumno']:[]),...(tutorLinks?.length?['familia']:[])];
-  const clubRole=clubSessionRole(clubMemberships,candidate);
+  const clubSpaceFacets=clubMemberships.filter(m=>['familia','alumno'].includes(m.rol)).map(m=>m.rol);
+  const clubRole=clubSessionRole(clubMemberships,clubMemberships[0]);
   const isCoordination=clubRole.coordinacion;
   const chosen=clubRole.chosen;
   const profiles=await client.select('perfiles',`select=*&id=eq.${qs(userId)}&limit=1`).catch(()=>[]);
   const profile=profiles?.[0]||{};
   // The saved choice is display-only, and is revalidated against current active memberships.
   const effectiveRole=resolveClubSpaceRole({id:userId,club_id:candidate.club_id,rol:clubRole.rol,memberships,club_space_facets:clubSpaceFacets},readClubSpacePreference(userId,candidate.club_id));
+  if(!effectiveRole)throw new Error('No hay un espacio de club autorizado.');
   const effectiveRoles=clubRole.roles;
   const platform=await platformContext();
   const platformLegal=await platformLegalStatus();
-  const birthDate=await accountBirthDateStatusSafe();
+
   return {
     id:userId,email:authUser.email||'',nombre:profile.nombre||authUser.user_metadata?.nombre||authUser.email||'',
     apellidos:profile.apellidos||authUser.user_metadata?.apellidos||'',telefono:profile.telefono||authUser.user_metadata?.telefono||'',preferred_locale:profile.preferred_locale||'',avatar_path:profile.avatar_path||'',avatar_presentation:profile.avatar_presentation||{},
@@ -272,18 +279,22 @@ export const backend={
   async signInGlobal(email,password){
     state.clearError();
     const auth=await client.signIn(email,password);
-    const pendingStudent=localStorage.getItem('uw2_pending_student_membership');
+    const remoteStudent=auth.user?.user_metadata?.kombax_pending_student_invite;
+    const pendingStudent=remoteStudent?JSON.stringify(remoteStudent):localStorage.getItem('uw2_pending_student_membership');
     if(pendingStudent){
       try{
         const p=JSON.parse(pendingStudent)||{};
         if(!p.email||String(p.email).toLowerCase()===String(auth.user.email||'').toLowerCase()){
           await client.rpc('app_kombax_alumno_aceptar_r59',{p_codigo:String(p.code||'').trim()});
           localStorage.removeItem('uw2_pending_student_membership');
+          await client.updateUserMetadata({kombax_pending_student_invite:null}).catch(()=>{});
         }
       }catch(error){console.warn('Membresía de alumno pendiente:',humanError(error));}
     }
     try{await completePendingTeamAccess(auth.user);}catch(error){console.warn('Solicitud de equipo pendiente:',humanError(error));}
+    let signupResult=null,signupError=false;try{signupResult=await completePendingClubSignup(auth.user);}catch(error){signupError=true;console.warn("Vinculación pendiente:",humanError(error));}
     let session=await globalIdentityFromAuth(auth.user);
+    if(signupResult||signupError)session={...session,signup_link_pending:!!signupResult,signup_link_error:signupError};
     const pendingLegal=localStorage.getItem('uw2_pending_platform_legal');
     if(pendingLegal){
       try{const pending=JSON.parse(pendingLegal)||{};if(!pending.email||String(pending.email).toLowerCase()===String(auth.user.email||'').toLowerCase()){const legal=await recordPlatformLegalAcceptance();localStorage.removeItem('uw2_pending_platform_legal');session={...session,platform_legal_required:legal?.required!==false,platform_legal:legal};}}
@@ -375,7 +386,7 @@ export const backend={
       await client.signOut();
     }finally{state.session=null;state.setCapabilities([]);try{sessionStorage.removeItem('uw2_platform_admin_session')}catch{}}
   },
-  async registerGlobalAccount({email,password,nombre='',apellidos='',fecha_nacimiento='',terms=false,privacy=false,accountType='',pendingTeamAccess=null}){
+  async registerGlobalAccount({email,password,nombre='',apellidos='',fecha_nacimiento='',terms=false,privacy=false,accountType='',pendingTeamAccess=null,pendingStudentInvite=null}){
     state.clearError();
     if(String(password||'').length<8)throw new Error(t('marketing.gateway.auth.passwordError'));
     if(terms!==true)throw new Error('Debes aceptar las Condiciones de uso de KOMBAX.');
@@ -389,7 +400,7 @@ export const backend={
       email:String(email||'').trim().toLowerCase(),
       role:String(pendingTeamAccess.role||'').trim().toLowerCase()||null
     }:null;
-    const auth=await client.signUp(email,password,{nombre,apellidos,fecha_nacimiento:birth.value,tipo_cuenta:'kombax_global',kombax_account_type:selectedType,preferred_locale:getLocale(),kombax_pending_team_access:teamIntent});
+    const auth=await client.signUp(email,password,{nombre,apellidos,fecha_nacimiento:birth.value,tipo_cuenta:'kombax_global',kombax_account_type:selectedType,preferred_locale:getLocale(),kombax_pending_team_access:teamIntent,kombax_pending_student_invite:pendingStudentInvite?{code:String(pendingStudentInvite.code||''),email:String(email).trim().toLowerCase()}:null});
     if(!auth?.access_token){
       localStorage.setItem('uw2_pending_kombax_global',JSON.stringify({email}));
       localStorage.setItem('uw2_pending_platform_legal',JSON.stringify({email,terms_version:PLATFORM_TERMS_VERSION,privacy_version:PLATFORM_PRIVACY_VERSION}));
@@ -442,14 +453,15 @@ export const backend={
     const clubSlug=input.club_slug||selectedClubSlug()||cfg.clubSlug;
     const minimumAge=input.tipo_cuenta==='tutor'?18:16;
     const birth=validateBirthDate(input.adulto_fecha_nacimiento,{minAge:minimumAge,minimumMessage:input.tipo_cuenta==='tutor'?'La cuenta de padre, madre o tutor requiere una persona adulta de 18 años o más.':'El autorregistro como alumno está disponible a partir de los 16 años.'});
-    const auth=await client.signUp(input.email,input.password,{nombre:input.adulto_nombre,apellidos:input.adulto_apellidos,fecha_nacimiento:birth.value,telefono:input.telefono,tipo_cuenta:input.tipo_cuenta,club_slug:clubSlug,preferred_locale:getLocale()});
+    const intent={club_slug:clubSlug,kind:input.tipo_cuenta==='tutor'?'family':'member'};
+    const auth=await client.signUp(input.email,input.password,{nombre:input.adulto_nombre,apellidos:input.adulto_apellidos,fecha_nacimiento:birth.value,tipo_cuenta:'kombax_global',preferred_locale:getLocale(),kombax_pending_club_signup:intent});
     const payload={club_slug:clubSlug,tipo_cuenta:input.tipo_cuenta,adulto_nombre:input.adulto_nombre,adulto_apellidos:input.adulto_apellidos,telefono:input.telefono||'',fecha_nacimiento_adulto:input.adulto_fecha_nacimiento||null,menor_nombre:input.menor_nombre||null,menor_apellidos:input.menor_apellidos||null,fecha_nacimiento_menor:input.menor_fecha_nacimiento||null,disciplina_id:input.disciplina_id||null,grupo_id:input.grupo_id||null,tarifa_id:input.tarifa_id||null,invite_code:input.invite_code||null};
     const legalEntries=input.legal_acceptances||[];
-    if(!auth?.access_token){localStorage.setItem('uw2_pending_registration',JSON.stringify({email:input.email,payload}));if(legalEntries.length)localStorage.setItem('uw2_pending_legal',JSON.stringify(legalEntries));return {confirmationRequired:true};}
-    await this.bootstrapMutate('cuenta.registrar',payload);
-    const session=await identityFromAuth(auth.user);await this.contract(session);persistSession(session);
-    for(const item of legalEntries){await this.mutate('legal.aceptar',{tipo:item.tipo,version:item.version||'2.0.0',aceptado:item.aceptado!==false,socio_id:item.socio_id||null,user_agent:navigator.userAgent});}
-    return {confirmationRequired:false,session};
+    if(!auth?.access_token)return {confirmationRequired:true};
+    const result=await completePendingClubSignup(auth.user);
+    const session={...await globalIdentityFromAuth(auth.user),signup_link_pending:true};persistSession(session);state.setCapabilities([]);
+    // Club legal acceptances remain a separate authenticated step once a ficha is approved.
+    return {confirmationRequired:false,session,pending:true,result};
   },
   async accountBirthDateStatus(){
     if(!client.session?.access_token)throw new AuthExpiredError();
@@ -504,7 +516,7 @@ export const backend={
     }catch(error){
       // Una pérdida puntual de red no invalida una sesión que sigue almacenada.
       // Conservamos el contexto local y dejamos que las lecturas reintenten al recuperar conexión.
-      if(isTransientNetworkError(error)&&client.session?.access_token){console.warn('Sesión conservada sin conexión:',humanError(error));persistSession(saved);return saved;}
+      if(isTransientNetworkError(error)&&client.session?.access_token){state.clearTenantState();state.setCapabilities([]);persistSession(null);return null;}
       const authExpired=error instanceof AuthExpiredError||error?.code==='AUTH_EXPIRED';
       // Una cuenta KOMBAX puede existir sin membresía de club. No debe expulsarse por ello.
       if(!authExpired)try{
@@ -521,20 +533,28 @@ export const backend={
   },
   async selectClubSpace(requestedRole){
     // Selection never changes the actual authenticated Supabase identity or grants a role.
-    const next=chooseClubSpace(state.session,String(requestedRole||''));
     const previous=state.session;
-    if(next.rol===previous.rol)return next;
+    if(!previous?.club_id||previous.support_mode)throw new Error('No hay un espacio autorizado.');
+    let current;try{await client.fresh();current=await identityFromAuth(client.session.user,previous.club?.slug);}catch(error){state.clearTenantState();state.setCapabilities([]);clearContractCache();await this.switchGlobal().catch(()=>this.signOut());throw error;}
+    let next;try{next=chooseClubSpace(current,String(requestedRole||''));}catch(error){state.clearTenantState();state.setCapabilities([]);persistSession(current);await this.contract(current);throw error;}
+    clearContractCache();state.setCapabilities([]);
     invalidateCache(`${previous.club_id}:${previous.id}:`);
     state.clearTenantState();
-    persistSession(next);
+    await this.contract(next);persistSession(next);
     writeClubSpacePreference(next.id,next.club_id,next.rol);
     return next;
   },
+  async refreshClubAccess(){
+    const prior=state.session;if(!prior?.club_id||prior.support_mode)return prior;
+    try{await client.fresh();const fresh=await identityFromAuth(client.session.user,prior.club.slug);if(fresh.rol!==prior.rol){invalidateCache(`${prior.club_id}:${prior.id}:`);state.clearTenantState();state.setCapabilities([]);clearContractCache();await this.contract(fresh);}persistSession(fresh);return fresh;}catch(error){state.clearTenantState();state.setCapabilities([]);clearContractCache();await this.switchGlobal().catch(()=>this.signOut());return state.session;}
+  },
   async accountClubs(){
     if(!client.session?.access_token||!state.session?.id)throw new AuthExpiredError();
-    const rows=await client.select('miembros_club',`select=club_id,rol,clubes(id,nombre,slug,logo_url)&perfil_id=eq.${qs(state.session.id)}&activo=eq.true`);
+    const rows=await client.select('miembros_club',`select=club_id,rol,coordinacion,clubes(id,nombre,slug,logo_url)&perfil_id=eq.${qs(state.session.id)}&activo=eq.true`);
+    const approved=await client.rpc('app_kombax_mis_membresias_r58',{}).catch(()=>[]);
+    const age=await accountBirthDateStatusSafe();
     const clubs=new Map();
-    for(const row of rows||[]){if(!row.clubes?.slug)continue;const item=clubs.get(row.club_id)||{club_id:row.club_id,club:row.clubes,roles:[]};if(!item.roles.includes(row.rol))item.roles.push(row.rol);clubs.set(row.club_id,item);}
+    for(const row of rows||[]){if(!row.clubes?.slug)continue;if(['familia','alumno'].includes(row.rol)&&!(Array.isArray(approved)&&approved.some(m=>m.club_id===row.club_id&&m.estado==='activo'&&m.modo===(row.rol==='familia'?'tutor':'alumno'))&&(row.rol!=='familia'||Number(age?.age)>=18)))continue;const item=clubs.get(row.club_id)||{club_id:row.club_id,club:row.clubes,roles:[]};if(!item.roles.includes(row.rol))item.roles.push(row.rol);if(row.coordinacion&&!item.roles.includes('coordinacion')&&!item.roles.includes('direccion'))item.roles.push('coordinacion');clubs.set(row.club_id,item);}
     return [...clubs.values()];
   },
   async switchGlobal(){
@@ -558,7 +578,7 @@ export const backend={
       if(session.club?.slug!==slug)throw new Error('No perteneces a este club o la membresía no está activa.');
       await this.contract(session);persistSession(session);return session;
     }catch(error){
-      if(previous?.club?.slug)selectClubSlug(previous.club.slug);else clearSelectedClub();persistSession(previous);throw error;
+      state.clearTenantState();state.setCapabilities([]);clearContractCache();if(previous?.club?.slug){try{const renewed=await identityFromAuth(client.session.user,previous.club.slug);await this.contract(renewed);persistSession(renewed);}catch{await this.switchGlobal().catch(()=>this.signOut());}}else{await this.switchGlobal().catch(()=>this.signOut());}throw error;
     }
   },
   async setPreferredLocale(locale){
@@ -572,7 +592,7 @@ export const backend={
     try{const out=await client.rpc('app_kombax_get_preferred_locale_i18n_b01',{});return out?.preferred_locale||state.session?.preferred_locale||null;}catch{return state.session?.preferred_locale||null;}
   },
   hasCapability(operation){return state.can(operation)},
-  async signOut({preserveTrace=false}={}){await client.signOut();persistSession(null);clearContractCache();state.moduleCache.clear();if(!preserveTrace)state.trace=[];},
+  async signOut({preserveTrace=false}={}){await client.signOut();const prior=state.session;if(prior?.id)invalidateCache(`${prior.club_id||'public'}:${prior.id}:`);persistSession(null);clearContractCache();state.clearTenantState();state.setCapabilities([]);clearSelectedClub();readInflight.clear();if(!preserveTrace)state.trace=[];},
   async select(table,query='select=*'){
     return dedupeRead(`select:${table}:${query}`,async()=>{
       const t0=performance.now();

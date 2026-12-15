@@ -849,8 +849,8 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "19b62b1a25715cefc2816fc81ed0607d1c9486e760634e6daa23d963baade21f",
-      "lines": 188,
+      "sha256": "fba26223f900438fa51b642720a5b95089a4911456cc67375ae16387ccf164c1",
+      "lines": 191,
       "exports": [
         {
           "name": "federationCsvCell",
@@ -862,23 +862,23 @@
         },
         {
           "name": "renderFederationAdmin",
-          "line": 60
+          "line": 61
         },
         {
           "name": "renderClubFederationAdmin",
-          "line": 105
+          "line": 108
         },
         {
           "name": "renderSelfLicenses",
-          "line": 166
+          "line": 169
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 180
+          "line": 183
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 185
+          "line": 188
         }
       ],
       "repositories": [
@@ -905,6 +905,7 @@
         "../ui/icons.js",
         "./customer-operations.js",
         "../core/internal-club-license.js",
+        "./sport-directory.js",
         ",label:"
       ],
       "guide_ids": [
@@ -1149,8 +1150,8 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "0194827f9ebea1e613676fae72d1c449760c3998893a017fcc0ea85e728320f3",
-      "lines": 939,
+      "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
+      "lines": 945,
       "exports": [
         {
           "name": "renderIdentityPresentation",
@@ -1178,39 +1179,39 @@
         },
         {
           "name": "renderGlobalHome",
-          "line": 655
+          "line": 656
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 679
+          "line": 682
         },
         {
           "name": "renderDirectProfiles",
-          "line": 835
+          "line": 838
         },
         {
           "name": "finishAccountEntry",
-          "line": 856
+          "line": 859
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 869
-        },
-        {
-          "name": "openManagedIdentity",
           "line": 875
         },
         {
-          "name": "openManagedIdentityMedia",
-          "line": 884
+          "name": "openManagedIdentity",
+          "line": 881
         },
         {
-          "name": "editManagedIdentity",
+          "name": "openManagedIdentityMedia",
           "line": 890
         },
         {
-          "name": "openWorkspaceIdentitySelector",
+          "name": "editManagedIdentity",
           "line": 896
+        },
+        {
+          "name": "openWorkspaceIdentitySelector",
+          "line": 902
         }
       ],
       "repositories": [
@@ -1274,7 +1275,8 @@
         "./plan-services.js",
         "./resource-center.js",
         "./kombax-home.js",
-        "../core/personal-space.js"
+        "../core/personal-space.js",
+        "./sport-directory.js"
       ],
       "guide_ids": [
         "access",
@@ -1712,12 +1714,12 @@
     },
     {
       "path": "web/js/modules/kombax-home.js",
-      "sha256": "61f6568d8d41d74c6c33e5ef359e9a1f80be84ad0f3054839996a318b2ae6f1d",
-      "lines": 69,
+      "sha256": "f70a5f918e4697be1f5e011849b48242f3c80d7516dfbc211e80acde83da6875",
+      "lines": 71,
       "exports": [
         {
           "name": "renderKombaxHome",
-          "line": 40
+          "line": 41
         }
       ],
       "repositories": [],
@@ -1727,7 +1729,8 @@
         "../ui/components.js",
         "../ui/icons.js",
         "../core/platform.js",
-        "../i18n/index.js"
+        "../i18n/index.js",
+        "./sport-directory.js"
       ],
       "guide_ids": [
         "identity-choose"
@@ -1736,20 +1739,20 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "b10828e246823e5db42f3030ebe40e4ec593ef7a6fa50faf0dbb0cf089b5dda9",
-      "lines": 752,
+      "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
+      "lines": 747,
       "exports": [
         {
           "name": "openInstagramPostComposer",
-          "line": 345
+          "line": 343
         },
         {
           "name": "renderKombaxConversations",
-          "line": 682
+          "line": 677
         },
         {
           "name": "renderKombaxSocial",
-          "line": 740
+          "line": 735
         }
       ],
       "repositories": [
@@ -1826,7 +1829,6 @@
         "../ui/brand-hero.js",
         "../ui/media-framing.js",
         "../ui/video-cover.js",
-        "./kombax-discovery.js",
         "./social-network.js",
         "../ui/conversation-ui.js",
         "../i18n/index.js",
@@ -1875,16 +1877,16 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "902c44e9be7e372a286b83d5330e55c2e1e37d74906188694640389bba90f968",
-      "lines": 170,
+      "sha256": "3afb723f44ec5c821478524d87b0169021c4d589ff9371bd2dc707355dde3caa",
+      "lines": 171,
       "exports": [
         {
           "name": "renderManagedProfileHub",
-          "line": 79
+          "line": 80
         },
         {
           "name": "managedHubTitle",
-          "line": 168
+          "line": 169
         }
       ],
       "repositories": [
@@ -1918,6 +1920,7 @@
         "./profile-team.js",
         "./profile-operations.js",
         "./profile-administration.js",
+        "./sport-directory.js",
         "./kombax-events.js",
         "./showcase.js",
         "./gateway.js"
@@ -2608,8 +2611,8 @@
     },
     {
       "path": "web/js/modules/public-profile.js",
-      "sha256": "bc878074437b5bd1ab16ef95fb145e9d80feb4197e4af4e670c8a9e3a40e0630",
-      "lines": 357,
+      "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
+      "lines": 359,
       "exports": [
         {
           "name": "openBannerPositionEditor",
@@ -2621,7 +2624,7 @@
         },
         {
           "name": "renderOwnKombaxProfilePage",
-          "line": 347
+          "line": 349
         }
       ],
       "repositories": [
@@ -2668,7 +2671,9 @@
         "./professional-documents.js",
         "./gateway.js",
         "./gateway.js",
-        "./kombax-discovery.js"
+        "./kombax-discovery.js",
+        "../core/backend.js",
+        "./sport-directory.js"
       ],
       "guide_ids": [
         "profile",
@@ -3018,6 +3023,48 @@
       ],
       "guide_ids": [
         "profile-public"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/sport-directory.js",
+      "sha256": "d832e7d9b801f3b3919fc1405fe57ae6af9a950771628aa29bd120127cc83ffd",
+      "lines": 43,
+      "exports": [
+        {
+          "name": "sportCard",
+          "line": 15
+        },
+        {
+          "name": "openSportDetail",
+          "line": 21
+        },
+        {
+          "name": "renderSportDirectory",
+          "line": 25
+        },
+        {
+          "name": "openSportEditor",
+          "line": 33
+        },
+        {
+          "name": "openSportIssuer",
+          "line": 38
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/utils.js",
+        "../ui/components.js",
+        "../core/platform.js",
+        "./public-profile.js",
+        ",label:"
+      ],
+      "guide_ids": [
+        "profile-public",
+        "profile-federation"
       ],
       "review": "source_indexed_not_live_certification"
     },

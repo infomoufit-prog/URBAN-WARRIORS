@@ -4,7 +4,7 @@ begin;
 
 do $bootstrap$
 declare
-  v_email text:='infomoufit@gmail.com';
+  v_email text:=nullif(current_setting('kombax.bootstrap_owner_email',true),'');
   v_profile_id uuid;
   v_count integer;
 begin

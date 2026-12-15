@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-10-16T23:20:44.431Z",
-  "candidates": 5387,
+  "generated_at": "2026-12-15T17:21:09.581Z",
+  "candidates": 5463,
   "covered_r79": 542,
-  "covered_r78": 1217,
-  "covered_legacy_all7": 3355,
-  "unresolved": 273,
+  "covered_r78": 1216,
+  "covered_legacy_all7": 3431,
+  "unresolved": 274,
   "by_file": {
     "web/js/modules/platform-admin.js": 69,
     "web/js/modules/customer-operations.js": 64,
@@ -18,9 +18,9 @@
     "web/js/core/utils.js": 4,
     "web/js/modules/admin.js": 4,
     "web/js/modules/showcase.js": 4,
+    "web/js/core/backend.js": 3,
     "web/js/modules/club-poster.js": 3,
     "web/js/modules/public-profile.js": 3,
-    "web/js/core/backend.js": 2,
     "web/js/modules/club-profile.js": 2,
     "web/js/core/media.js": 1,
     "web/js/modules/comms-material.js": 1,
@@ -46,6 +46,18 @@
       "value": "Esta cuenta no está vinculada a este club. Vuelve a KOMBAX para localizar tu club o solicita la vinculación.",
       "missing": [
         "en",
+        "fr",
+        "pt",
+        "it",
+        "de",
+        "th",
+        "fil"
+      ]
+    },
+    {
+      "file": "web/js/core/backend.js",
+      "value": "Solicitud enviada al club. Tu acceso está pendiente de aprobación.",
+      "missing": [
         "fr",
         "pt",
         "it",

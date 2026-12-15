@@ -105,7 +105,7 @@
         },
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "bc878074437b5bd1ab16ef95fb145e9d80feb4197e4af4e670c8a9e3a40e0630",
+          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
           "line": 221
         },
         {
@@ -151,7 +151,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "0194827f9ebea1e613676fae72d1c449760c3998893a017fcc0ea85e728320f3",
+          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
           "line": 113
         },
         {
@@ -917,8 +917,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "b10828e246823e5db42f3030ebe40e4ec593ef7a6fa50faf0dbb0cf089b5dda9",
-          "line": 345
+          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
+          "line": 343
         },
         {
           "path": "web/js/modules/social-network.js",
@@ -1591,8 +1591,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "b10828e246823e5db42f3030ebe40e4ec593ef7a6fa50faf0dbb0cf089b5dda9",
-          "line": 345
+          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
+          "line": 343
         }
       ],
       "review_status": "source_reviewed",
@@ -1753,7 +1753,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "bc878074437b5bd1ab16ef95fb145e9d80feb4197e4af4e670c8a9e3a40e0630",
+          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
           "line": 221
         },
         {
@@ -1835,7 +1835,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "0194827f9ebea1e613676fae72d1c449760c3998893a017fcc0ea85e728320f3",
+          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
           "line": 113
         },
         {
@@ -1882,7 +1882,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "0194827f9ebea1e613676fae72d1c449760c3998893a017fcc0ea85e728320f3",
+          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
           "line": 113
         },
         {
@@ -1897,7 +1897,7 @@
     {
       "guide_id": "identity-choose",
       "title": "Seleccionar mi identidad",
-      "meaning": "Una cuenta puede administrar identidades personales y organizaciones separadas. Club, Marca y Federación conservan su perfil público y espacio propios.",
+      "meaning": "Una cuenta puede administrar identidades personales y organizaciones separadas. En Mis espacios se elige club y rol autorizado; un rol no concede permisos por sí solo. Club, Marca y Federación conservan su perfil público y espacio propios.",
       "prerequisites": [],
       "steps": [
         "Abre Seleccionar identidad o Gestionar mi cuenta e identidades.",
@@ -1924,18 +1924,18 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "0194827f9ebea1e613676fae72d1c449760c3998893a017fcc0ea85e728320f3",
+          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
           "line": 113
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "902c44e9be7e372a286b83d5330e55c2e1e37d74906188694640389bba90f968",
-          "line": 79
+          "sha256": "3afb723f44ec5c821478524d87b0169021c4d589ff9371bd2dc707355dde3caa",
+          "line": 80
         },
         {
           "path": "web/js/modules/kombax-home.js",
-          "sha256": "61f6568d8d41d74c6c33e5ef359e9a1f80be84ad0f3054839996a318b2ae6f1d",
-          "line": 40
+          "sha256": "f70a5f918e4697be1f5e011849b48242f3c80d7516dfbc211e80acde83da6875",
+          "line": 41
         }
       ],
       "review_status": "source_reviewed",
@@ -2013,7 +2013,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "bc878074437b5bd1ab16ef95fb145e9d80feb4197e4af4e670c8a9e3a40e0630",
+          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
           "line": 221
         },
         {
@@ -2045,6 +2045,11 @@
           "path": "web/js/modules/kombax-discovery.js",
           "sha256": "1f9d6bc01155ae4ac8c5c35eaafdae7fb96d18ecde81703752eeefda55b57f32",
           "line": 84
+        },
+        {
+          "path": "web/js/modules/sport-directory.js",
+          "sha256": "d832e7d9b801f3b3919fc1405fe57ae6af9a950771628aa29bd120127cc83ffd",
+          "line": 15
         }
       ],
       "review_status": "source_reviewed",
@@ -2221,8 +2226,13 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "19b62b1a25715cefc2816fc81ed0607d1c9486e760634e6daa23d963baade21f",
+          "sha256": "fba26223f900438fa51b642720a5b95089a4911456cc67375ae16387ccf164c1",
           "line": 34
+        },
+        {
+          "path": "web/js/modules/sport-directory.js",
+          "sha256": "d832e7d9b801f3b3919fc1405fe57ae6af9a950771628aa29bd120127cc83ffd",
+          "line": 15
         }
       ],
       "review_status": "source_reviewed",
@@ -2552,8 +2562,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "b10828e246823e5db42f3030ebe40e4ec593ef7a6fa50faf0dbb0cf089b5dda9",
-          "line": 345
+          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
+          "line": 343
         }
       ],
       "review_status": "source_reviewed",
@@ -2590,8 +2600,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "b10828e246823e5db42f3030ebe40e4ec593ef7a6fa50faf0dbb0cf089b5dda9",
-          "line": 345
+          "sha256": "3a00b69a99c1401efc71f8a8c8b0befb94e8ae0f7d5e02e8ac49d9dfe1c8a9b8",
+          "line": 343
         },
         {
           "path": "web/js/modules/social-post-management.js",
@@ -2638,7 +2648,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "bc878074437b5bd1ab16ef95fb145e9d80feb4197e4af4e670c8a9e3a40e0630",
+          "sha256": "e606b31bf3105479bac39651b819aa6e9afcc8d638c8570013caf37e31c91dcc",
           "line": 221
         },
         {
@@ -2929,7 +2939,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "0194827f9ebea1e613676fae72d1c449760c3998893a017fcc0ea85e728320f3",
+          "sha256": "6603df25af1d15c59837fd64d4a02610ee5ca8c79e6ed95b64aaec1e63848a39",
           "line": 113
         },
         {

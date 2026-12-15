@@ -4,7 +4,7 @@ export function accountWorkspaceTargets({profiles=[],clubs=[],settings=[]}={}){
   const direct=profiles.filter(p=>!prefs.get(String(p.id))?.archived&&p.estado!=='suspendido'&&p.workflow_estado!=='suspended')
     .map(p=>({key:`profile:${p.id}`,kind:'profile',id:p.id,type:p.tipo,name:p.nombre_publico,profile:p}));
   const unique=new Map();
-  for(const c of clubs){const id=c.club_id||c.id,club=c.club||c,slug=club.slug||c.club_slug;if(id&&slug&&!unique.has(String(id)))unique.set(String(id),{key:`club:${id}`,kind:'club',id,type:'club',name:club.nombre||c.club_nombre,slug});}
+  for(const c of clubs){const id=c.club_id||c.id,club=c.club||c,slug=club.slug||c.club_slug;if(!id||!slug)continue;const roles=[...new Set(c.roles||[])];for(const role of roles.length?roles:['']){const key=`club:${id}:${role}`;if(!unique.has(key))unique.set(key,{key,kind:'club',id,type:'club',role,name:club.nombre||c.club_nombre,slug});}}
   return [...direct,...unique.values()];
 }
 export function automaticWorkspaceTarget(targets,{pendingType='',applications=[],legalRequired=false,supportMode=false}={}){

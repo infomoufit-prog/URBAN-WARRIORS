@@ -339,7 +339,9 @@ export async function openKombaxPublicProfile(socialId){
     p.person_facets=await repos.discovery.personFacets(p.id).catch(()=>null);
     await enrichPersonalCapabilities(p);
     if(type==='marca'&&p.perfil_directo_id)p.brand_business=await repos.brandBusiness.publicProfile(p.perfil_directo_id).catch(()=>null);
-    const modal=openDetail({title:p.nombre_publico,subtitle:`Perfil público KOMBAX · ${identityTypeLabel[type]||type}`,body:profileArticle(p,{usage}),actions:profileActions(p),width:'980px',className:'kx-public-profile-modal'});
+    const sportId=await import('../core/backend.js').then(m=>m.backend.globalReadRpc('kx_sport_by_social_r280',{p_social:p.id})).catch(()=>null);
+    const modal=openDetail({title:p.nombre_publico,subtitle:`Perfil público KOMBAX · ${identityTypeLabel[type]||type}`,body:profileArticle(p,{usage})+(sportId?'<div class="row-actions"><button class="btn btn-ghost" id="kx-open-sport-card">Ficha deportiva</button></div>':''),actions:profileActions(p),width:'980px',className:'kx-public-profile-modal'});
+    modal.wrap.querySelector('#kx-open-sport-card')?.addEventListener('click',()=>import('./sport-directory.js').then(m=>m.openSportDetail(sportId)));
     bindProfileActions(modal.wrap,p,{onRefresh:async()=>{modal.close?.();setTimeout(()=>openKombaxPublicProfile(p.id),120);}});return p;
   }catch(error){setError(error);return null;}
 }

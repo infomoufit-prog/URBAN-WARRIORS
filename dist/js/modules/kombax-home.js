@@ -4,6 +4,7 @@ import { setAppHtml, setMainHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { KOMBAX_BRAND } from '../core/platform.js';
 import { t } from '../i18n/index.js';
+import { sportDirectoryTitle } from './sport-directory.js';
 
 const asset=(relative)=>new URL(relative,import.meta.url).href;
 const HOME_ASSETS=Object.freeze({
@@ -43,7 +44,8 @@ export async function renderKombaxHome({onNavigate=()=>{},standalone=false,conte
     {id:'social',title:t('prepilot.socialTitle'),body:t('prepilot.socialBody'),icon:'network',tone:'social',image:HOME_ASSETS.social},
     {id:'showcase',title:t('prepilot.showcaseTitle'),body:t('prepilot.showcaseBody'),icon:'spotlight',tone:'showcase',image:HOME_ASSETS.showcase},
     {id:'kombax-events',title:t('prepilot.eventsTitle'),body:t('prepilot.eventsBody'),icon:'arena',tone:'events',image:HOME_ASSETS.events},
-    {id:'workspace',title:`${t('prepilot.spaceTitle')} · ${name}`,body:t('prepilot.spaceBody'),icon:'home',tone:'space',image:HOME_ASSETS.workspace}
+    {id:'workspace',title:`${t('prepilot.spaceTitle')} · ${name}`,body:t('prepilot.spaceBody'),icon:'home',tone:'space',image:HOME_ASSETS.workspace},
+    {id:'sport-directory',title:sportDirectoryTitle(),body:'Fichas deportivas, licencias e historial de combates declarado.',icon:'search',tone:'events',image:HOME_ASSETS.events}
   ];
   const html=`<section class="kx-prepilot-home">
     <section class="kx-prepilot-home-stage" style="--kx-home-stage-image:url('${esc(HOME_ASSETS.stage)}')">

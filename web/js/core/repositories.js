@@ -695,7 +695,7 @@ export const repos={
       ]);
       const ids=[...new Set((links||[]).map(row=>row.socio_id).filter(Boolean))];
       const tutored=ids.length?await read('socios',`select=*&${filterClub()}&id=in.(${ids.map(enc).join(',')})&order=apellidos,nombre&limit=200`):[];
-      return [...new Map([...(own||[]),...(tutored||[])].map(row=>[String(row.id),row])).values()];
+      return current.rol==='familia'?tutored:current.rol==='alumno'?(own||[]):[];
     },
     enrollments:({socioIds=null}={})=>read('socio_disciplinas',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&order=fecha_inicio.desc&limit=400`),
     graduations:({socioIds=null}={})=>read('graduaciones',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&order=fecha.desc&limit=200`),

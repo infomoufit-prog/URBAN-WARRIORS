@@ -1,3 +1,0 @@
-verify_and_contract=0
-netlify_gate=0
-android_preflight=2

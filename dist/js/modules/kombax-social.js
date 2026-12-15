@@ -14,7 +14,6 @@ import { createAdaptivePoller } from '../core/adaptive-poller.js';
 import { brandHero } from '../ui/brand-hero.js';
 import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js';
 import { openVideoCoverEditor } from '../ui/video-cover.js';
-import { renderKombaxDiscovery, openKombaxDiscovery } from './kombax-discovery.js';
 import { RELATION_LABEL, possibleRelations, requestNetworkConnection } from './social-network.js';
 import { conversationChannelTabs, bindConversationChannelTabs } from '../ui/conversation-ui.js';
 import { t } from '../i18n/index.js';
@@ -76,7 +75,6 @@ function tabBar(){
   return `<div class="kombax-social-tabs" role="tablist">
     <button type="button" data-social-view="feed" class="${activeView==='feed'?'active':''}">${icon('activity',{size:17})} ${t('social.tabs.feed')}</button>
     <button type="button" data-social-view="profiles" class="${activeView==='profiles'?'active':''}">${icon('users',{size:17})} ${t('social.tabs.profiles')}</button>
-    <button type="button" data-social-view="discovery" class="${activeView==='discovery'?'active':''}">${icon('search',{size:17})} ${t('social.tabs.discover')}</button>
     <button type="button" data-social-view="saved" class="${activeView==='saved'?'active':''}">${icon('archive',{size:17})} ${t('social.tabs.saved')}</button>
     <button type="button" data-social-view="relations" class="${activeView==='relations'?'active':''}">${icon('network',{size:17})} ${t('social.tabs.network')}</button>
     <button type="button" data-social-view="contacts" class="${activeView==='contacts'?'active':''}">${icon('message',{size:17})} ${t('social.tabs.messages')}</button>
@@ -641,7 +639,7 @@ function renderFeedView(){
 }
 
 async function renderProfiles(){
-  setMainHtml(`<div class="kombax-social-page">${socialHeader()}${pageHeader('Perfiles públicos','Tu perfil personal reúne tus capacidades. Clubes, marcas, federaciones y medios conservan su identidad pública independiente.',socialHeaderActions('<button type="button" class="btn btn-ghost" id="kx-social-discovery-open">Descubrir competidores y profesionales</button>'),'KOMBAX Social')}${tabBar()}<div class="kombax-social-search"><input id="kombax-profile-query" type="search" placeholder="Buscar por nombre, club o presentación"><button class="btn btn-primary" id="kombax-profile-search">Buscar</button></div><div id="kombax-profile-results"><div class="loading-card">Buscando perfiles…</div></div></div>`);bindCommon();
+  setMainHtml(`<div class="kombax-social-page">${socialHeader()}${pageHeader('Perfiles públicos','Tu perfil personal reúne tus capacidades. Clubes, marcas, federaciones y medios conservan su identidad pública independiente.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}<div class="kombax-social-search"><input id="kombax-profile-query" type="search" placeholder="Buscar por nombre, club o presentación"><button class="btn btn-primary" id="kombax-profile-search">Buscar</button></div><div id="kombax-profile-results"><div class="loading-card">Buscando perfiles…</div></div></div>`);bindCommon();
   const run=async()=>{const box=document.getElementById('kombax-profile-results'),q=document.getElementById('kombax-profile-query')?.value||'';try{const rows=await repos.kombaxSocial.directory(q,40);box.innerHTML=rows.length?`<div class="kombax-profile-grid">${rows.map(p=>`<article class="kx-profile-card" data-social-profile-open="${esc(p.id)}" tabindex="0" role="button"><div class="kombax-social-avatar large">${profileAvatar(p)}</div><div><strong>${esc(p.nombre_publico)} ${verified(p.verificado,p.perfil_tipo||p.sujeto_tipo)}</strong><small>${esc(PUBLIC_TYPE_LABEL[p.perfil_tipo]||PROFILE_LABEL[p.sujeto_tipo]||p.sujeto_tipo)}</small>${affiliationChip(p)}</div><p>${esc(p.bio||(p.perfil_tipo==='miembro'?'Miembro de la comunidad KOMBAX':'Perfil público KOMBAX'))}</p><div class="row-actions">${p.contactable&&!isOwn(p.id)?`<button class="btn btn-ghost btn-sm" data-social-contact="${esc(p.id)}" data-social-name="${esc(p.nombre_publico)}">Contactar</button>`:''}${!isOwn(p.id)&&ownProfiles.some(x=>possibleRelations(x.perfil_tipo||x.sujeto_tipo,p.perfil_tipo||p.sujeto_tipo).length)?`<button class="btn btn-ghost btn-sm" data-social-relation="${esc(p.id)}">Añadir a mi red</button>`:''}${!isOwn(p.id)?`<button class="btn btn-ghost btn-sm" data-social-report-profile="${esc(p.id)}">Denunciar</button>`:''}</div></article>`).join('')}</div>`:empty('Sin coincidencias','Prueba con otro término.');
     box.querySelectorAll('[data-social-profile-open]').forEach(card=>{const open=()=>openKombaxPublicProfile(card.dataset.socialProfileOpen);card.addEventListener('click',e=>{if(e.target.closest('button,a'))return;open();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
     box.querySelectorAll('[data-social-affiliation-club]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(b.dataset.socialAffiliationClub)openKombaxPublicProfile(b.dataset.socialAffiliationClub);}));
@@ -649,13 +647,10 @@ async function renderProfiles(){
     box.querySelectorAll('[data-social-relation]').forEach(b=>b.addEventListener('click',()=>{const target=rows.find(x=>String(x.id)===String(b.dataset.socialRelation));if(target)requestRelation(target);}));
     box.querySelectorAll('[data-social-report-profile]').forEach(b=>b.addEventListener('click',()=>openReport('perfil',b.dataset.socialReportProfile)));
   }catch(error){box.innerHTML=empty('No se pudo buscar',humanError(error)||'Revisa la conexión.');}};
-  document.getElementById('kx-social-discovery-open')?.addEventListener('click',()=>openKombaxDiscovery({preset:'all'}));document.getElementById('kombax-profile-search')?.addEventListener('click',run);document.getElementById('kombax-profile-query')?.addEventListener('keydown',e=>{if(e.key==='Enter')run();});await run();
+  document.getElementById('kombax-profile-search')?.addEventListener('click',run);document.getElementById('kombax-profile-query')?.addEventListener('keydown',e=>{if(e.key==='Enter')run();});await run();
 }
 
-async function renderDiscovery(){
-  setMainHtml(`<div class="kombax-social-page">${socialHeader()}${pageHeader('Descubrir','Encuentra competidores y profesionales por disciplina, territorio y disponibilidad. Gratis como parte de KOMBAX Social.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}<div id="kx-social-discovery-root"></div></div>`);bindCommon();
-  renderKombaxDiscovery(document.getElementById('kx-social-discovery-root'),{preset:'all'});
-}
+
 
 async function renderContacts({standalone=false,context={}}={}){
   if(standalone){try{const requested=sessionStorage.getItem('kombax_conversation_channel');if(['social','showcase'].includes(requested))contactFilter=requested;}catch{};if(contactFilter==='all')contactFilter='social';}
@@ -742,7 +737,7 @@ export async function renderKombaxSocial(){
   try{[socialStatus,ownProfiles,networkProfiles,minorConsentStatus]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles(),repos.kombaxSocial.networkProfiles().catch(()=>repos.kombaxSocial.myProfiles()),repos.kombaxSocial.minorConsentStatus().catch(()=>({mine:[],approvals:[]}))]);audiencesByProfile=new Map();await Promise.all(ownProfiles.map(async p=>{const rows=await repos.kombaxSocial.audiences(p.id).catch(()=>[]);audiencesByProfile.set(String(p.id),rows?.length?rows:[{audiencia:'publica',target_social_id:null,target_club_id:null,label:t('social.audience.publicAll'),descripcion:t('social.audience.publicDescription'),predeterminada:true}]);}));const preferred=chooseDefaultIdentity(ownProfiles);activeIdentityId=preferred?.id||'';await refreshActiveQuota();const requested=sessionStorage.getItem('kombax_social_view');if(requested&&['feed','profiles','discovery','saved','relations','contacts','safety'].includes(requested)){activeView=requested;sessionStorage.removeItem('kombax_social_view');}}
   catch(error){setError(error);setMainHtml(`${pageHeader(t('social.empty.unavailableTitle'),t('social.empty.unavailableBody'),'','KOMBAX Social')}${socialUnavailable(error)}`);return;}
   if(activeView==='profiles')return renderProfiles();
-  if(activeView==='discovery')return renderDiscovery();
+  if(activeView==='discovery')activeView='feed';
   if(activeView==='saved')return renderSaved();
   if(activeView==='relations')return renderRelations();
   if(activeView==='contacts')return renderContacts({standalone:true});

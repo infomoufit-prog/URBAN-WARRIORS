@@ -28,4 +28,4 @@ MIGRACIONES ACUMULATIVAS R117 EN ESTE ZIP
 - 308_kombax_registration_birth_date_contract_r117.sql
 
 NOTA
-La migracion de datos concreta que convirtio la antigua solicitud de sanpedrourbanwarriors@gmail.com en Club Piloto activo fue una operacion de datos del piloto y no se replica como seed general.
+La migracion de datos concreta que convirtio la antigua solicitud de owner@example.invalid en Club Piloto activo fue una operacion de datos del piloto y no se replica como seed general.

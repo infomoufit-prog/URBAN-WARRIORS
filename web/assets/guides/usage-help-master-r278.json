@@ -1409,7 +1409,7 @@
       "module": null,
       "route": null,
       "types": [],
-      "concept": "Una cuenta puede administrar identidades personales y organizaciones separadas. Club, Marca y Federación conservan su perfil público y espacio propios.",
+      "concept": "Una cuenta puede administrar identidades personales y organizaciones separadas. En Mis espacios se elige club y rol autorizado; un rol no concede permisos por sí solo. Club, Marca y Federación conservan su perfil público y espacio propios.",
       "explanations": [
         {
           "title": "Un correo y varias identidades",

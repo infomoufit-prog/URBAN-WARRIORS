@@ -12,7 +12,7 @@ export function availableClubSpaces(memberships=[],clubId,facets=[]){
 }
 export function resolveClubSpaceRole(session,preferred=''){
   const available=availableClubSpaces(session?.memberships||[],session?.club_id,session?.club_space_facets||[]);
-  return available.includes(preferred)?preferred:(available.includes(session?.rol)?session.rol:available[0]||session?.rol||'');
+  return available.includes(preferred)?preferred:(available.includes(session?.rol)?session.rol:available[0]||'');
 }
 export function chooseClubSpace(session,requested){
   if(!session?.club_id||!session.id||session.support_mode||session.scope==='owner-support')throw new Error('No hay un espacio de club disponible.');

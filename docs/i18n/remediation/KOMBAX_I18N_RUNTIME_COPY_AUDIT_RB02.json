@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-16T23:20:45.941Z",
+  "generated_at": "2026-12-15T17:21:11.114Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -113,6 +113,7 @@
     "web/js/modules/social-network.js",
     "web/js/modules/social-post-management.js",
     "web/js/modules/spectator-hub.js",
+    "web/js/modules/sport-directory.js",
     "web/js/modules/sports-profile.js",
     "web/js/modules/support-privacy.js",
     "web/js/modules/training.js",
@@ -134,15 +135,15 @@
     "web/js/ui/usage-help.js",
     "web/js/ui/video-cover.js"
   ],
-  "phrases": 5186,
-  "covered": 4930,
+  "phrases": 5262,
+  "covered": 5006,
   "unresolved": 256,
-  "coverage": 95.06,
-  "skipped": 480,
+  "coverage": 95.13,
+  "skipped": 482,
   "files": {
     "web/js/app.js": {
-      "total": 127,
-      "covered": 127,
+      "total": 123,
+      "covered": 123,
       "skipped": 7,
       "coverage": 100
     },
@@ -171,10 +172,10 @@
       "coverage": 100
     },
     "web/js/core/backend.js": {
-      "total": 6,
-      "covered": 5,
+      "total": 49,
+      "covered": 48,
       "skipped": 5,
-      "coverage": 83.33
+      "coverage": 97.96
     },
     "web/js/core/capability-resolver.js": {
       "total": 0,
@@ -525,8 +526,8 @@
       "coverage": 100
     },
     "web/js/modules/federation-licenses.js": {
-      "total": 46,
-      "covered": 46,
+      "total": 47,
+      "covered": 47,
       "skipped": 1,
       "coverage": 100
     },
@@ -567,10 +568,10 @@
       "coverage": 100
     },
     "web/js/modules/gateway.js": {
-      "total": 287,
-      "covered": 263,
+      "total": 292,
+      "covered": 268,
       "skipped": 7,
-      "coverage": 91.64
+      "coverage": 91.78
     },
     "web/js/modules/groups-members.js": {
       "total": 182,
@@ -621,8 +622,8 @@
       "coverage": 100
     },
     "web/js/modules/kombax-home.js": {
-      "total": 2,
-      "covered": 2,
+      "total": 3,
+      "covered": 3,
       "skipped": 1,
       "coverage": 100
     },
@@ -810,6 +811,12 @@
       "total": 0,
       "covered": 0,
       "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/sport-directory.js": {
+      "total": 30,
+      "covered": 30,
+      "skipped": 2,
       "coverage": 100
     },
     "web/js/modules/sports-profile.js": {

@@ -1,0 +1,74 @@
+KOMBAX release legal gate: PASS
+KOMBAX public HTML, service worker and health endpoint synced to build 20178
+OK build 668 archivos ┬À web = dist = Android
+BLOCKED pretest: node scripts/test-build-syntax-protocol.mjs
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: node:internal/modules/run_main:107
+
+    triggerUncaughtException(
+
+    ^
+
+
+
+AssertionError [ERR_ASSERTION]: Generated copy drift: js\core\backend.js
+
++ actual - expected
+
+
+
++ '25a5f127f5070216bf01a3e1208a1da8796d7455b89d2142fc5d50d435629de4'
+
+- '80f2384bc4b3465a1312bb3c5f960adb3afb243a8efb76feff728f01c07a723d'
+
+
+
+    at file:///C:/Users/Bryan%20Work/.codex/.chatgpt-projects/g-p-6a7c88f0c3308191b368d9ec115fdd63/KX_MULTI_R280/scripts/verify-build-compatibility.mjs:27:71
+
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+
+    at async node:internal/modules/esm/loader:647:26
+
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+
+  generatedMessage: false,
+
+  code: 'ERR_ASSERTION',
+
+  actual: '25a5f127f5070216bf01a3e1208a1da8796d7455b89d2142fc5d50d435629de4',
+
+  expected: '80f2384bc4b3465a1312bb3c5f960adb3afb243a8efb76feff728f01c07a723d',
+
+  operator: 'strictEqual',
+
+  diff: 'simple'
+
+}
+
+
+
+Node.js v24.24.0
+
+
+
+1 !== 0
+
+    at file:///C:/Users/Bryan%20Work/.codex/.chatgpt-projects/g-p-6a7c88f0c3308191b368d9ec115fdd63/KX_MULTI_R280/scripts/test-build-syntax-protocol.mjs:13:59
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+
+BUILD_EXIT=1

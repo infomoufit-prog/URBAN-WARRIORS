@@ -76,7 +76,9 @@ const PRIVATE_SHOWCASE_ROLES=new Set(['direccion','coordinacion']);
 const canUseOrgAssist=(session=state.session)=>Boolean(session?.club_id&&ORG_ASSIST_ROLES.has(String(session?.rol||'')));
 const canManagePrivateShowcase=(session=state.session)=>Boolean(session?.club_id&&PRIVATE_SHOWCASE_ROLES.has(String(session?.rol||'')));
 const canManagePrivateEvents=(session=state.session)=>Boolean(session?.club_id&&has({...session,roles:[session.rol]},'eventManage'));
+import { renderSportDirectory, sportDirectoryTitle } from './modules/sport-directory.js';
 const routes={
+  'sport-directory':()=>renderSportDirectory({detail:new URLSearchParams(location.search).get('sport_id')}),
   dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard(),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
   sessions:renderSessions,attendance:renderAttendance,progress:renderProgress,finance:renderFinance,reminders:renderReminders,communications:renderCommunications,
   tracking:renderTracking,material:renderMaterial,documents:renderDocuments,notifications:renderNotifications,users:renderUsers,settings:renderSettings,requests:renderPortalRequests,install:renderInstall,profile:()=>isPortal()?renderPortalProfile():(['direccion','coordinacion'].includes(state.session?.rol)?renderClubKombaxHub():renderProfile), 'personal-profile':renderProfile,'platform-admin':renderPlatformAdmin,scopes:renderWorkScopes,community:renderCommunity,social:renderKombaxSocial,conversations:renderKombaxConversations,showcase:renderShowcase,'my-showcase':renderMyShowcase,'kombax-events':renderKombaxEvents,'my-events':renderMyEventsCenter,events:renderEvents,archive:renderLifecycle,assist:renderKombaxAssistHome,migrations:renderKombaxMigrationsHome,'plans-services':()=>renderPlanServices({audience:'club',subjectType:'club',subjectId:state.session?.club_id}),support:renderKombaxSupportHome,help:renderHelpLegal,
@@ -84,7 +86,7 @@ const routes={
   'my-licenses':()=>renderSelfLicenses(null,{embedded:true,contextLabel:'MI CUENTA',onBack:()=>navigate('dashboard')})
 };
 const NAV_KEY={dashboard:'dashboard',catalog:'catalog',groups:'groups',members:'members',enrollments:'enrollments',sessions:'sessions',attendance:'attendance',progress:'progress',finance:'finance',reminders:'reminders',communications:'communications',tracking:'tracking',material:'material',documents:'documents',notifications:'notifications',users:'users',settings:'settings',profile:'profile',requests:'requests',install:'install',community:'community',social:'social',showcase:'showcase','my-showcase':'myShowcase','kombax-events':'kombaxEvents','my-events':'myEvents','platform-admin':'platformAdmin','personal-profile':'personalProfile',scopes:'scopes',events:'events',archive:'archive',conversations:'conversations',assist:'assist',migrations:'migrations','plans-services':'plansServices',support:'support',help:'help','federation-admin':'federationAdmin','my-licenses':'myLicenses'};
-const navLabel=id=>t(`navigation.routes.${NAV_KEY[id]||id}`);
+const navLabel=id=>id==='sport-directory'?sportDirectoryTitle():t(`navigation.routes.${NAV_KEY[id]||id}`);
 
 function navFor(session){
   const role=session?.rol;let ids;
@@ -94,6 +96,7 @@ function navFor(session){
   else if(role==='comunicacion') ids=['dashboard','communications','community','events','notifications','settings','help','install','profile'];
   else if(role==='monitor') ids=['dashboard','members','groups','sessions','attendance','tracking','progress','finance','community','events','notifications','help','install','profile'];
   else ids=['dashboard','groups','finance','communications','community','events','material','notifications','requests','help','install','profile'];
+  ids.push('sport-directory');
   if(platformFeatures().social){const communityIndex=ids.indexOf('community');ids.splice(communityIndex>=0?communityIndex+1:ids.length,0,'social');}
   if(platformFeatures().events){
     const socialIndex=ids.indexOf('social');ids.splice(socialIndex>=0?socialIndex+1:ids.length,0,'kombax-events');
@@ -234,7 +237,7 @@ function openClubSpaceSelector(){
       closeModal();
       renderShell();
       toast(`Espacio: ${CLUB_SPACE_LABELS[desired]||desired}`);
-    }catch(error){button.disabled=false;setError(error);}
+    }catch(error){button.disabled=false;if(!state.session?.club_id){closeModal();renderGatewayRoot();}else if(state.session.rol!==session.rol){closeModal();renderShell();}setError(error);}
   }));
 }
 function openClubSwitcher(){
@@ -332,16 +335,14 @@ function showPublicLegal(doc){
 async function openRegistration(type,invite=null){
   try{
     const c=await publicCatalog();const tutor=type==='tutor';const byType=Object.fromEntries((c.legal||[]).map(x=>[x.tipo,x]));
-    const modal=openForm({title:tutor?'Cuenta familiar':'Cuenta de alumno',subtitle:'Cuenta → datos básicos → solicitud de vinculación → consentimientos',width:'900px',fields:[
+    const modal=openForm({title:tutor?'Solicitar acceso familiar':'Solicitar acceso de alumno',subtitle:'Una cuenta personal y una solicitud al club. Los datos de la ficha y normas del club se completan tras la aprobación.',width:'900px',fields:[
       {name:'email',label:'Email de acceso',type:'email',required:true,value:invite?.email||''},{name:'password',label:'Contraseña',type:'password',required:true},{name:'adulto_nombre',label:tutor?'Nombre del adulto':'Nombre',required:true},{name:'adulto_apellidos',label:tutor?'Apellidos del adulto':'Apellidos',required:true},{name:'adulto_fecha_nacimiento',label:tutor?'Fecha de nacimiento del adulto':'Fecha de nacimiento',type:'date',required:true,help:'Dato privado utilizado para aplicar las reglas de edad de KOMBAX.'},{name:'telefono',label:'Teléfono',help:'Opcional. Puedes completarlo más adelante en tu ficha.'},
-      ...(tutor?[{name:'menor_nombre',label:'Nombre del menor',required:true},{name:'menor_apellidos',label:'Apellidos del menor',required:true},{name:'menor_fecha_nacimiento',label:'Nacimiento menor',type:'date',required:true}]:[]),
-      {name:'disciplina_id',label:'Disciplina · opcional',type:'select',options:c.d.map(x=>({value:x.id,label:x.nombre})),help:'Puedes crear la cuenta y solicitar la vinculación sin asignar todavía una disciplina.'},{name:'grupo_id',label:'Grupo preferido · opcional',type:'select',options:c.g.map(x=>({value:x.id,label:x.nombre})),help:'Puede asignarse después desde el Club.'},{name:'tarifa_id',label:'Tarifa · opcional',type:'select',options:c.t.map(x=>({value:x.id,label:`${x.nombre} · ${Number(x.importe||0).toFixed(2)} €`}))},
       {name:'terms',label:'He leído y acepto las Condiciones de uso.',type:'checkbox',value:false,required:true,full:true},{name:'privacy',label:'He leído la Política de privacidad.',type:'checkbox',value:false,required:true,full:true},{name:'image_rights',label:tutor?'Autorizo, de forma opcional, el uso de la imagen del menor dentro del club.':'Autorizo, de forma opcional, el uso de mi imagen dentro del club.',type:'checkbox',value:false,full:true}
     ],submitText:'Crear cuenta y enviar solicitud',onSubmit:async v=>{
       if(!v.terms||!v.privacy)throw new Error('Debes aceptar las Condiciones de uso y confirmar que has leído la Política de privacidad.');
       validateBirthDate(v.adulto_fecha_nacimiento,{minAge:tutor?18:16,minimumMessage:tutor?'La cuenta de padre, madre o tutor requiere una persona adulta de 18 años o más.':'El autorregistro como alumno está disponible a partir de los 16 años. Si eres menor de 16, utiliza el alta mediante tutor o contacta con el club.'});
       const legal_acceptances=[{tipo:'condiciones_uso',version:byType.condiciones_uso?.version||'2.0.0',aceptado:true},{tipo:'privacidad',version:byType.privacidad?.version||'2.0.0',aceptado:true},{tipo:'derechos_imagen',version:byType.derechos_imagen?.version||'2.0.0',aceptado:v.image_rights===true}];
-      const r=await backend.registerAccount({...v,tipo_cuenta:type,legal_acceptances,invite_code:invite?.code||null,club_slug:invite?.club_slug||selectedClubSlug()});if(r.confirmationRequired){toast('Revisa tu email para confirmar la cuenta');renderLogin(v.email);}else{toast('Cuenta creada');renderClubSessionOrLegal({startAtHome:true});}
+      const r=await backend.registerAccount({...v,tipo_cuenta:type,legal_acceptances,invite_code:invite?.code||null,club_slug:invite?.club_slug||selectedClubSlug()});if(r.confirmationRequired){toast('Confirma tu correo y vuelve a Acceder a mi cuenta. La solicitud se enviará al club correcto.');renderGatewayRoot();}else{toast('Cuenta creada. Vinculación pendiente de aprobación del club.');renderGlobalHome({onBack:renderGatewayRoot});}
     }});
     modal.wrap.querySelector('.modal-head>div')?.insertAdjacentHTML('afterbegin',`<div class="registration-platform-mark"><img src="${esc(KOMBAX_BRAND.symbol)}" alt=""><span>Tecnología KOMBAX</span></div>`);
     const grid=modal.form.querySelector('.form-grid');const legalBox=document.createElement('div');legalBox.className='registration-legal-links field full';legalBox.innerHTML=`<strong>Lee antes de aceptar</strong><div class="row-actions">${['condiciones_uso','privacidad','comunidad','derechos_imagen'].filter(k=>byType[k]).map(k=>`<button type="button" class="btn btn-ghost btn-sm legal-preview" data-type="${esc(k)}">${esc(({condiciones_uso:'Condiciones de uso',privacidad:'Privacidad',comunidad:'Comunidad del Club',derechos_imagen:'Derechos de imagen'})[k])}</button>`).join('')}</div><small>La autorización de imagen es opcional y puede retirarse posteriormente.</small>`;grid.appendChild(legalBox);legalBox.querySelectorAll('.legal-preview').forEach(b=>b.addEventListener('click',()=>showPublicLegal(byType[b.dataset.type])));
@@ -360,12 +361,12 @@ function accessClubSlug(){
 }
 function openBoundStudentActivation(info,code,email){
   const clubName=String(info?.club_nombre||'tu club');
-  const memberName=String(info?.nombre||'tu ficha de alumno');
+  const memberName='Tu ficha';
   openForm({title:`Activar ficha · ${clubName}`,subtitle:`${memberName} ya está registrado/a administrativamente en el club. Activa esta misma ficha sin crear otra.`,width:'760px',fields:[
     {name:'modo_cuenta',label:'¿Ya tienes una cuenta KOMBAX?',type:'select',required:true,value:'existente',options:[{value:'existente',label:'Sí, ya tengo cuenta KOMBAX'},{value:'nueva',label:'No, crear mi cuenta KOMBAX'}]},
     {name:'email',label:'Email de acceso',type:'email',required:true,value:email,disabled:true,help:'La invitación solo puede activarse con este correo verificado.'},
     {name:'password',label:'Contraseña',type:'password',required:true,help:'Mínimo 8 caracteres.'},
-    {name:'nombre',label:'Nombre (solo cuenta nueva)',value:String(info?.nombre||'')},{name:'apellidos',label:'Apellidos (solo cuenta nueva)'},{name:'fecha_nacimiento',label:'Fecha de nacimiento (solo cuenta nueva)',type:'date',help:'Obligatoria al crear una cuenta nueva. Dato privado.'},
+    {name:'nombre',label:'Nombre (solo cuenta nueva)',value:''},{name:'apellidos',label:'Apellidos (solo cuenta nueva)'},{name:'fecha_nacimiento',label:'Fecha de nacimiento (solo cuenta nueva)',type:'date',help:'Obligatoria al crear una cuenta nueva. Dato privado.'},
     {name:'terms',label:'He leído y acepto las Condiciones de uso de KOMBAX.',type:'checkbox',value:false,required:true,full:true},
     {name:'privacy',label:'He leído la Política de Privacidad global de KOMBAX.',type:'checkbox',value:false,required:true,full:true}
   ],submitText:'Activar mi ficha',onSubmit:async v=>{
@@ -378,7 +379,7 @@ function openBoundStudentActivation(info,code,email){
     }
     if(!String(v.nombre||'').trim())throw new Error('Indica tu nombre para crear la cuenta.');
     const birth=validateBirthDate(v.fecha_nacimiento,{minAge:16,minimumMessage:'La cuenta KOMBAX independiente está disponible a partir de los 16 años. Si eres menor, utiliza el acceso familiar/tutor.'});
-    const created=await backend.registerGlobalAccount({email,password:v.password,nombre:v.nombre,apellidos:v.apellidos||'',fecha_nacimiento:birth.value,terms:v.terms,privacy:v.privacy});
+    const created=await backend.registerGlobalAccount({email,password:v.password,nombre:v.nombre,apellidos:v.apellidos||'',fecha_nacimiento:birth.value,terms:v.terms,privacy:v.privacy,pendingStudentInvite:{code}});
     if(created.confirmationRequired){localStorage.setItem('uw2_pending_student_membership',JSON.stringify({code,email,club_id:info?.club_id||null,socio_id:info?.socio_id||null}));toast('Cuenta creada. Confirma tu correo y al entrar KOMBAX activará esta misma ficha del club.');renderGatewayRoot();return;}
     await backend.acceptStudentMembership(code);toast(`Cuenta creada y ficha de ${clubName} activada.`,'ok');
     await backend.signOut();renderClubLogin(email);
@@ -469,7 +470,7 @@ async function boot(){
   window.addEventListener('uw-native-push-token',async e=>{try{if(state.session&&e.detail){await backend.mutate('push.registrar',{token:e.detail,plataforma:'android'});localStorage.setItem('uw_push_synced_token',`${state.session.id}:${e.detail}`);}}catch(error){console.warn('Push token:',error)}});
   window.addEventListener('popstate',()=>{if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true})});
   window.addEventListener('hashchange',()=>{if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true})});
-  window.addEventListener('focus',()=>{if(state.session?.club_id)notificationPoller?.trigger()});
+  window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(!after?.club_id){renderGatewayRoot();return;}if(before.rol!==after.rol||before.club_id!==after.club_id)renderShell();else notificationPoller?.trigger();});
   try{
     const session=await backend.restore();
     const paymentsEntry=String(entryParams.get('payments')||''),connectType=String(entryParams.get('connect_type')||''),connectId=String(entryParams.get('connect_id')||''),paymentEntry=String(entryParams.get('payment')||''),paymentKind=String(entryParams.get('payment_kind')||'');
@@ -483,6 +484,7 @@ async function boot(){
     }
     if(session&&paymentEntry==='success')paymentNotice=paymentKind==='event_ticket'?'Pago recibido. Stripe está confirmando la operación; tus entradas aparecerán en KOMBAX Events → Mis entradas.':paymentKind==='showcase_order'?'Pago recibido. Puedes seguir la preparación y el envío desde KOMBAX Showcase → Mis pedidos.':'Pago recibido. La confirmación se actualizará automáticamente.';
     else if(session&&paymentEntry==='cancelled')paymentNotice='Pago cancelado. No se ha confirmado la operación.';
+    if(session?.club_id&&entryParams.get('sport_id')&&!session.platform_legal_required&&!session.birth_date_required){location.hash='sport-directory';renderClubSessionOrLegal();return;}
     const marketingIdentity=marketingProfiles.has(marketingProfile)?marketingProfile:'';
     const hasTransactionalEntry=Boolean(paymentsEntry||paymentEntry||validConnect);
     if(marketingIdentity&&!hasTransactionalEntry&&(!session||session?.scope==='kombax')){
