@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);
 const read=p=>readFile(new URL(p,root),'utf8');
 const [mig,rb]=await Promise.all([
-  read('supabase/migrations/101_kombax_rls_policy_consolidation_20057.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/101_kombax_rls_policy_consolidation_20057.sql'),
   read('supabase/rollbacks/101_kombax_rls_policy_consolidation_20057_rollback.sql')
 ]);
 const n=s=>s.toLowerCase().replace(/\s+/g,' ');

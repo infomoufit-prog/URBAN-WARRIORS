@@ -20,8 +20,8 @@ create table public.notificaciones(club_id uuid,perfil_id uuid,subject_type text
 create function kombax_commercial.active_plan_r64(text,uuid) returns text language sql stable as $$select null::text$$;
 create function public.app_kombax_reconcile_entitlements_v071(uuid,uuid) returns void language plpgsql as $$begin update public.perfiles_kombax_directos set publico=false where id=$1;end$$;
 create function public.app_kombax_space_trial_r118(text,uuid,boolean) returns jsonb language sql as $$select '{"ok":true,"status":"available","activation_allowed":true}'::jsonb$$;`);
-const migration=(await readdir('supabase/migrations')).find(n=>n.endsWith('_kombax_verified_billing_r118.sql'));await db.exec(await readFile('supabase/migrations/'+migration,'utf8'));
-const followup=(await readdir('supabase/migrations')).find(n=>n.endsWith('_kombax_billing_consent_snapshot_r118.sql'));await db.exec(await readFile('supabase/migrations/'+followup,'utf8'));
+const migration=(await readdir('supabase/migration_archive/R306_no_ejecutar')).find(n=>n.endsWith('_kombax_verified_billing_r118.sql'));await db.exec(await readFile('supabase/migration_archive/R306_no_ejecutar/'+migration,'utf8'));
+const followup=(await readdir('supabase/migration_archive/R306_no_ejecutar')).find(n=>n.endsWith('_kombax_billing_consent_snapshot_r118.sql'));await db.exec(await readFile('supabase/migration_archive/R306_no_ejecutar/'+followup,'utf8'));
 await rejects(`select public.app_kombax_billing_context_r118('club','${club}')`,/AUTHENTICATION_REQUIRED/);
 await db.exec(`set request.jwt.claim.sub='${other}'`);await rejects(`select public.app_kombax_billing_context_r118('club','${club}')`,/OWNER_REQUIRED/);
 await db.exec(`set request.jwt.claim.sub='${uid}'`);ok('Not verified gate',(await context()).verified===false);

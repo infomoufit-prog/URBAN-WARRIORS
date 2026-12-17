@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const db=new PGlite();let count=0;
 const ok=(name,value)=>{assert.ok(value,name);count++};
-const migration=readFileSync(new URL('../supabase/migrations/20261004193838_kombax_pilot_profile_input_r119.sql',import.meta.url),'utf8');
-const legacy=readFileSync(new URL('../supabase/migrations/307_kombax_pilot_club_direct_self_service_r117.sql',import.meta.url),'utf8').split('do $$')[0];
+const migration=readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004193838_kombax_pilot_profile_input_r119.sql',import.meta.url),'utf8');
+const legacy=readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/307_kombax_pilot_club_direct_self_service_r117.sql',import.meta.url),'utf8').split('do $$')[0];
 try{
  await db.exec(`create role anon;create role authenticated;create role service_role;create schema auth;
  create table public.perfiles(id uuid primary key);create table auth.users(id uuid primary key,email text,deleted_at timestamptz);

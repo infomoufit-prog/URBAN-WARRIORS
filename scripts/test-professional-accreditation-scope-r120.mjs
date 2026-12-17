@@ -34,8 +34,8 @@ try{
  insert into perfiles_kombax_directos values('${profile}','${owner}','profesional','activo','pendiente','pending'),('${other}','${owner}','profesional','activo','verificado','verified'),('${brand}','${owner}','marca','activo','verificado','verified');
  insert into kombax_profesional_perfiles_v196 values('${profile}','entrenador'),('${other}','medico_sanitario');
  insert into kombax_profesional_especialidades_secundarias_v196 values('${profile}','medico_sanitario');`);
- await db.exec(readFileSync(new URL('../supabase/migrations/20261005142904_kombax_professional_accreditation_scope_r120.sql',import.meta.url),'utf8'));
- await db.exec(readFileSync(new URL('../supabase/migrations/20261005143523_kombax_professional_team_private_scope_r120.sql',import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261005142904_kombax_professional_accreditation_scope_r120.sql',import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261005143523_kombax_professional_team_private_scope_r120.sql',import.meta.url),'utf8'));
  await rejects(`select * from app_kombax_profile_capabilities_v196('${profile}')`,/AUTH_REQUIRED/);
  await db.query("select set_config('request.jwt.claim.sub',$1,false)",[owner]);
  ok('preparation remains possible',(await caps(profile)).includes('professional.credentials.manage'));

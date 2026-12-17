@@ -5,7 +5,7 @@ const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RELEASE E: ${msg}`);console.log(`OK RELEASE E: ${msg}`)};
 const [sql,rollback,repos,ui,css]=await Promise.all([
-  read('supabase/migrations/024_finance_annual_metrics.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/024_finance_annual_metrics.sql'),
   read('supabase/rollbacks/024_finance_annual_metrics.sql'),
   read('web/js/core/repositories.js'),
   read('web/js/modules/finance.js'),

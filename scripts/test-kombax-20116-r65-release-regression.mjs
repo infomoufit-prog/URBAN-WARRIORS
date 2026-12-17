@@ -24,20 +24,20 @@ const financeEdge=read('supabase/functions/stripe-account-finance/index.ts');
 const dispatch=read('supabase/functions/notification-dispatch/index.ts');
 const webhook=read('supabase/functions/stripe-webhook/index.ts');
 const r65MigrationFiles=[
-  'supabase/migrations/20260913223620_kombax_r65_commerce_events_operations_part1.sql',
-  'supabase/migrations/20260913223644_kombax_r65_commerce_events_operations_part2.sql',
-  'supabase/migrations/20260913223707_kombax_r65_refund_prepare.sql',
-  'supabase/migrations/20260913223732_kombax_r65_refund_finalize_and_batches.sql',
-  'supabase/migrations/20260913223753_kombax_r65_sales_and_finance.sql',
-  'supabase/migrations/20260913223819_kombax_r65_bi_qr_order_operations.sql',
-  'supabase/migrations/20260913223837_kombax_r65_webhook_v265.sql',
-  'supabase/migrations/20260913223848_kombax_r65_outbox_hardening.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223620_kombax_r65_commerce_events_operations_part1.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223644_kombax_r65_commerce_events_operations_part2.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223707_kombax_r65_refund_prepare.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223732_kombax_r65_refund_finalize_and_batches.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223753_kombax_r65_sales_and_finance.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223819_kombax_r65_bi_qr_order_operations.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223837_kombax_r65_webhook_v265.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223848_kombax_r65_outbox_hardening.sql',
 ]
 const r65=r65MigrationFiles.map(read).join('\n');
-const r644=read('supabase/migrations/20260913231000_kombax_r644_destacar_accessible.sql');
-const r63=read('supabase/migrations/20260912004500_kombax_r63_commercial_compliance_hardening.sql');
-const r628Show=read('supabase/migrations/20260911133000_kombax_r628_showcase_orders.sql');
-const r628Events=read('supabase/migrations/20260911133100_kombax_r628_events_ticketing_addon.sql');
+const r644=read('supabase/migration_archive/R306_no_ejecutar/20260913231000_kombax_r644_destacar_accessible.sql');
+const r63=read('supabase/migration_archive/R306_no_ejecutar/20260912004500_kombax_r63_commercial_compliance_hardening.sql');
+const r628Show=read('supabase/migration_archive/R306_no_ejecutar/20260911133000_kombax_r628_showcase_orders.sql');
+const r628Events=read('supabase/migration_archive/R306_no_ejecutar/20260911133100_kombax_r628_events_ticketing_addon.sql');
 const supaConfig=read('supabase/config.toml');
 
 test('Release identity is R65 build 20116 everywhere',()=>{
@@ -92,7 +92,7 @@ test('Events core/add-on split, ticketing and QR access remain present',()=>{
 test('R65 migration history matches the eight migrations already applied live',()=>{
   assert.equal(r65MigrationFiles.length,8);
   for(const file of r65MigrationFiles) assert.ok(fs.existsSync(path.join(root,file)),`Missing ${file}`);
-  assert.ok(!fs.existsSync(path.join(root,'supabase/migrations/20260914003000_kombax_r65_commerce_events_operations.sql')),'Consolidated R65 migration must not remain in active migrations');
+  assert.ok(!fs.existsSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/20260914003000_kombax_r65_commerce_events_operations.sql')),'Consolidated R65 migration must not remain in active migrations');
   assert.ok(fs.existsSync(path.join(root,'supabase/migration_archive/R65_CONSOLIDATED_REFERENCE_20260914003000.sql')),'Consolidated reference must be archived');
 });
 

@@ -81,10 +81,17 @@ export function icon(name,{size=20,className=''}={}){
   return `<svg class="uw-icon ${className}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
 }
 
-export const navIcon = (id) => icon({dashboard:'home',catalog:'layers',groups:'users',members:'user',enrollments:'userPlus',sessions:'calendar',attendance:'checkin',progress:'chart',finance:'wallet',reminders:'bell',communications:'megaphone',tracking:'clipboard',material:'package',notifications:'bell',users:'users',settings:'settings',diagnostics:'activity',certification:'shieldCheck',profile:'idCard',requests:'plus',documents:'folder',archive:'archive',install:'download',community:'dojo',discover:'search',discovery:'search','sport-directory':'idCard',social:'network',showcase:'spotlight','kombax-events':'arena','my-events':'calendar','my-showcase':'shoppingBag','platform-admin':'key','personal-profile':'idCard',scopes:'shieldCheck',events:'calendar',assist:'sparkles',migrations:'upload',help:'fileText','federation-admin':'federation','my-licenses':'idCard',more:'more'}[id]||'activity');
+export const navIcon = (id) => Object.hasOwn(productGlyphs,id)?kombaxProductIcon(id,{size:24}):icon({dashboard:'home',catalog:'layers',groups:'users',members:'user',enrollments:'userPlus',sessions:'calendar',attendance:'checkin',progress:'chart',finance:'wallet',reminders:'bell',communications:'megaphone',tracking:'clipboard',material:'package',notifications:'bell',users:'users',settings:'settings',diagnostics:'activity',certification:'shieldCheck',profile:'idCard',requests:'plus',documents:'folder',archive:'archive',install:'download',community:'dojo',discover:'search',discovery:'search','sport-directory':'idCard',social:'network',showcase:'spotlight','kombax-events':'arena','my-events':'calendar','my-showcase':'shoppingBag','platform-admin':'key','personal-profile':'idCard',scopes:'shieldCheck',events:'calendar',assist:'sparkles',migrations:'upload',help:'fileText','federation-admin':'federation','my-licenses':'idCard',more:'more'}[id]||'activity');
 
 
 const featurePaths={
+  device:'<rect class="fi-main" x="14" y="9" width="36" height="46" rx="7"/><path class="fi-main" d="M28 48h8"/><path class="fi-accent" d="M32 17v18m-7-7 7 7 7-7"/><circle class="fi-node" cx="32" cy="41" r="2"/>',
+  finder:"<circle class=\"fi-main\" cx=\"27\" cy=\"27\" r=\"15\"/><path class=\"fi-main\" d=\"m38 38 14 14M25 14v6m0 14v6M14 27h6m14 0h6\"/><path class=\"fi-accent\" d=\"M25 23a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM43 14h10m-5-5v10\"/><circle class=\"fi-node\" cx=\"51\" cy=\"51\" r=\"3\"/>",
+  payments:"<rect class=\"fi-main\" x=\"9\" y=\"16\" width=\"46\" height=\"32\" rx=\"8\"/><path class=\"fi-main\" d=\"M9 29h46M16 40h8\"/><path class=\"fi-accent\" d=\"M39 37h9m-4.5-4v8M17 11h29\"/><circle class=\"fi-node\" cx=\"50\" cy=\"11\" r=\"2.5\"/>",
+  arena:"<rect class=\"fi-main\" x=\"11\" y=\"16\" width=\"42\" height=\"36\" rx=\"7\"/><path class=\"fi-main\" d=\"M11 27h42M21 11v11m22-11v11M20 35h24M20 43h24\"/><path class=\"fi-accent\" d=\"m33 35-6 7m6 0 6-7\"/><circle class=\"fi-node\" cx=\"31\" cy=\"21\" r=\"2.3\"/>",
+  market:"<path class=\"fi-main\" d=\"M14 25h36l4 24a4 4 0 0 1-4 5H14a4 4 0 0 1-4-5l4-24Z\"/><path class=\"fi-main\" d=\"M23 27v-7a9 9 0 0 1 18 0v7\"/><path class=\"fi-accent\" d=\"m29 40 4-6 4 6 6 3-6 3-4 5-4-5-6-3 6-3Z\"/><circle class=\"fi-node\" cx=\"49\" cy=\"18\" r=\"2.5\"/>",
+  socialNetwork:"<path class=\"fi-main\" d=\"M25 22 17 42m22-20 8 20m-25 5h20\"/><circle class=\"fi-main\" cx=\"32\" cy=\"16\" r=\"9\"/><circle class=\"fi-accent\" cx=\"15\" cy=\"46\" r=\"7\"/><circle class=\"fi-accent\" cx=\"49\" cy=\"46\" r=\"7\"/><circle class=\"fi-node\" cx=\"32\" cy=\"33\" r=\"3\"/>",
+  guidance:"<path class=\"fi-main\" d=\"M13 18h38v25H30l-11 8v-8h-6z\"/><path class=\"fi-accent\" d=\"M24 28h17m-17 7h12M43 10v10m-5-5h10\"/><circle class=\"fi-node\" cx=\"16\" cy=\"13\" r=\"3\"/>",
   club:`<path class="fi-main" d="M12 51h40M16 51V26l16-12 16 12v25M22 51V35h20v16M14 27h36"/><path class="fi-accent" d="M25 23h14M30 35v16M20 31h24"/><circle class="fi-node" cx="32" cy="13" r="3"/>`,
   identity:`<rect class="fi-main" x="10" y="15" width="44" height="34" rx="7"/><circle class="fi-accent" cx="24" cy="30" r="7"/><path class="fi-main" d="M15 44c2.5-6 5.5-9 9-9s6.5 3 9 9M37 26h11M37 33h9M37 40h7"/><path class="fi-accent" d="M44 12v7M40.5 15.5h7"/>`,
   fighter:`<circle class="fi-accent" cx="32" cy="12" r="6"/><path class="fi-main" d="M24 24l8-7 8 7 6 12-8 5-3 15M28 31 18 42l-8-7M38 42l10 9 6-8"/><path class="fi-accent" d="M24 25 15 29M40 25l9 5"/>`,
@@ -96,4 +103,12 @@ const featurePaths={
 export function featureIcon(name,{size=64,className=''}={}){
   const body=featurePaths[name]||featurePaths.identity;
   return `<svg class="feature-icon ${className}" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">${body}</svg>`;
+}
+
+const productGlyphs=Object.freeze({
+ discover:'finder',social:'socialNetwork',showcase:'market','kombax-events':'arena',assist:'guidance',install:'device'
+});
+export function kombaxProductIcon(id,{size=28}={}){
+ const safeId=Object.hasOwn(productGlyphs,id)?id:'assist';
+ return featureIcon(productGlyphs[safeId],{size,className:'kx-product-glyph kx-product-glyph-'+safeId});
 }

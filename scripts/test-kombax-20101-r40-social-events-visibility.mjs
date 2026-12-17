@@ -13,15 +13,15 @@ const docs=await txt('web/js/modules/documents.js');
 const ui=await txt('web/js/ui/components.js');
 const index=await txt('web/index.html');
 const sw=await txt('web/service-worker.js');
-const m235=await txt('supabase/migrations/235_kombax_social_network_visibility_r40.sql');
-const m236=await txt('supabase/migrations/236_kombax_event_visibility_r40.sql');
+const m235=await txt('supabase/migration_archive/R306_no_ejecutar/235_kombax_social_network_visibility_r40.sql');
+const m236=await txt('supabase/migration_archive/R306_no_ejecutar/236_kombax_event_visibility_r40.sql');
 const brand=await txt('web/js/modules/brand-business.js').catch(()=> '');
 const pkg=JSON.parse(await txt('package.json'));
 
 ok(await exists('docs/06_HISTORY/PLANS/PLAN_IMPLEMENTACION_R40.md'),'plan R40 existe');
 ok(await exists('docs/06_HISTORY/PLANS/PROMPT_INTERNO_IMPLEMENTACION_R40.md'),'prompt interno R40 existe');
-ok(await exists('supabase/migrations/235_kombax_social_network_visibility_r40.sql'),'migración Social R40 existe');
-ok(await exists('supabase/migrations/236_kombax_event_visibility_r40.sql'),'migración Events R40 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/235_kombax_social_network_visibility_r40.sql'),'migración Social R40 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/236_kombax_event_visibility_r40.sql'),'migración Events R40 existe');
 ok(/globalIds=\[personalId,'social','kombax-events','showcase'\]/.test(ui),'navegación global R39 se preserva');
 ok(/sectionOrder=\['Inicio','Gestión del club','Eventos del club','Economía','Comunicaciones','Federaciones y licencias','Administración','Equipo y permisos','Asistencia','Configuración del club','Mi cuenta'\]/.test(ui),'orden interno Mi Club R39 se preserva');
 

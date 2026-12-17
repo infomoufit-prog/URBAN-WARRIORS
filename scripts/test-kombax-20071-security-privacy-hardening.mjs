@@ -17,21 +17,21 @@ const manifest=read('android/app/src/main/AndroidManifest.xml');
 const main=read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java');
 const messaging=read('android/app/src/main/java/com/urbanwarriors/app/UrbanWarriorsMessagingService.java');
 const gradle=read('android/app/build.gradle');
-const migration=read('supabase/migrations/119_kombax_privacy_deletion_owner_20071.sql');
-const pushPolicy=read('supabase/migrations/120_kombax_club_push_mandatory_20071.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/119_kombax_privacy_deletion_owner_20071.sql');
+const pushPolicy=read('supabase/migration_archive/R306_no_ejecutar/120_kombax_club_push_mandatory_20071.sql');
 const executor=read('supabase/functions/account-deletion-executor/index.ts');
 const dispatch=read('supabase/functions/notification-dispatch/index.ts');
 const reminders=read('supabase/functions/payment-reminders/index.ts');
 const netlify=read('netlify.toml');
-const minorConsent=read('supabase/migrations/121_kombax_minor_social_guardian_consent_20071.sql');
-const messageReport=read('supabase/migrations/122_kombax_message_reporting_20071.sql');
-const minorSafety=read('supabase/migrations/123_kombax_minor_social_safety_controls_20071.sql');
-const r115IdentityGate=read('supabase/migrations/301_kombax_pilot_onboarding_member_social_gate_r115.sql');
+const minorConsent=read('supabase/migration_archive/R306_no_ejecutar/121_kombax_minor_social_guardian_consent_20071.sql');
+const messageReport=read('supabase/migration_archive/R306_no_ejecutar/122_kombax_message_reporting_20071.sql');
+const minorSafety=read('supabase/migration_archive/R306_no_ejecutar/123_kombax_minor_social_safety_controls_20071.sql');
+const r115IdentityGate=read('supabase/migration_archive/R306_no_ejecutar/301_kombax_pilot_onboarding_member_social_gate_r115.sql');
 const socialUi=read('web/js/modules/kombax-social.js');
 const privacyPage=read('web/privacy.html');
 const childSafetyPage=read('web/child-safety.html');
 const legalGate=read('scripts/release-legal-gate.mjs');
-const readinessTruth=read('supabase/migrations/127_kombax_pilot_readiness_truth_20071.sql');
+const readinessTruth=read('supabase/migration_archive/R306_no_ejecutar/127_kombax_pilot_readiness_truth_20071.sql');
 const pkg=JSON.parse(read('package.json'));
 
 const build=Number(config.match(/build:\s*(\d+)/)?.[1]);
@@ -129,8 +129,8 @@ assert.match(socialUi,/release\?\.webUrl\|\|'https:\/\/kombax\.es'/);
 assert.doesNotMatch(socialUi,/location\.origin\}\$\{location\.pathname\}#social/);
 
 
-const sql125=read('supabase/migrations/125_kombax_minor_trigger_rpc_shutdown_20071.sql');
-const sql126=read('supabase/migrations/126_kombax_legacy_anon_code_validator_shutdown_20071.sql');
+const sql125=read('supabase/migration_archive/R306_no_ejecutar/125_kombax_minor_trigger_rpc_shutdown_20071.sql');
+const sql126=read('supabase/migration_archive/R306_no_ejecutar/126_kombax_legacy_anon_code_validator_shutdown_20071.sql');
 assert.ok(sql125.includes('kombax_minor_social_consent_guard_v121')&&sql125.includes('from public,anon,authenticated'),'trigger guards de menores no quedan expuestos como RPC');
 assert.ok(sql126.includes('app_kombax_codigo_validar_v060')&&sql126.includes('from anon'),'oracle anónimo histórico de códigos queda retirado');
 
@@ -147,7 +147,7 @@ assert.match(childSafetyPage,/childsafety@kombax\.es/);
 assert.doesNotMatch(childSafetyPage,/KOMBAX_CHILD_SAFETY_CONTACT_EMAIL/);
 assert.match(netlify,/from = "\/privacy"/);
 assert.match(netlify,/from = "\/child-safety"/);
-assert.equal(pkg.scripts['release:build'],'npm run release:legal-gate && node scripts/release-netlify-r104-3.mjs');
+assert.equal(pkg.scripts['release:build'],'npm run release:legal-gate && node scripts/release-netlify-r104-3.mjs && node scripts/production-artifact.mjs && node scripts/test-release-safety-r307.mjs');
 assert.match(read('scripts/release-netlify-r104-3.mjs'),/scripts\/build\.mjs/);
 assert.match(legalGate,/RELEASE BLOCKED/);
 assert.match(netlify,/command = "npm run release:build"/);

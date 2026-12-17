@@ -79,6 +79,7 @@ Fuente: implementación acumulativa R277 y revisión R278. Este documento descri
 - Consultar datos con Assist (`assist-data`)
 - Importar datos con Migrations (`migrations-import`)
 - Crear una identidad o perfil público (`identity-create`)
+- Explorar Kombax desde la portada (`explore-landing`)
 
 ## Inicio y panel del club
 
@@ -111,7 +112,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/dashboard-catalog.js:14`, `web/js/modules/portal.js:86`, `web/js/modules/resource-center.js:101`, `web/js/modules/guides.js:20`, `web/js/modules/consulting.js:12`.
+Fuentes: `web/js/modules/dashboard-catalog.js:20`, `web/js/modules/portal.js:86`, `web/js/modules/resource-center.js:101`, `web/js/modules/guides.js:20`, `web/js/modules/consulting.js:12`.
 
 ## Perfil del club y perfil público
 
@@ -178,7 +179,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:118`, `web/js/modules/auth-recovery.js:46`.
+Fuentes: `web/js/modules/gateway.js:122`, `web/js/modules/auth-recovery.js:46`.
 
 ## Solicitudes de inscripción
 
@@ -211,7 +212,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/groups-members.js:31`, `web/js/modules/portal.js:86`.
+Fuentes: `web/js/modules/groups-members.js:32`, `web/js/modules/portal.js:86`.
 
 ## Alumnos y fichas
 
@@ -244,7 +245,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/groups-members.js:31`, `web/js/modules/portal.js:86`.
+Fuentes: `web/js/modules/groups-members.js:32`, `web/js/modules/portal.js:86`.
 
 ## Equipo del club, roles y solicitudes
 
@@ -344,7 +345,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/dashboard-catalog.js:14`.
+Fuentes: `web/js/modules/dashboard-catalog.js:20`.
 
 ## Grupos
 
@@ -377,7 +378,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/groups-members.js:31`.
+Fuentes: `web/js/modules/groups-members.js:32`.
 
 ## Sesiones y recurrencia
 
@@ -390,8 +391,8 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, monitor.
 - Los monitores restringidos solo modifican sesiones dentro de sus grupos autorizados.
 
 ### Procedimiento
-1. Selecciona el grupo y crea la serie o sesión.
-2. Define fecha, hora y recurrencia cuando proceda.
+1. Ve a Clases → Crear clase, selecciona el grupo y elige Una sola vez o Cada semana.
+2. Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.
 3. Registra excepciones, cambios o finalización de series desde la propia sesión.
 
 ### Comprobación y resolución
@@ -523,7 +524,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Familias y alumnos solo ven la información económica que les corresponde.
 
 ### Procedimiento
-1. Filtra por periodo, alumno o estado.
+1. En Finanzas, usa Día a día para Resumen, Cargos, Pagos o Recibos. Abre Filtros de cargos para filtrar por periodo, alumno o estado. Métodos de cobro, Reglas de cargos e Informes están en Herramientas. Las reglas programan la creación de cargos; no cobran por sí solas.
 2. Registra o revisa el cobro según tu permiso.
 3. Comprueba que el estado final coincide con el movimiento realizado.
 
@@ -543,7 +544,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:99`, `web/js/modules/finance-premium.js:70`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:52`, `web/js/modules/professional-finance.js:24`.
+Fuentes: `web/js/modules/finance.js:101`, `web/js/modules/finance-premium.js:73`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:56`, `web/js/modules/professional-finance.js:24`.
 
 ## Recibos y justificantes
 
@@ -576,7 +577,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:99`, `web/js/modules/finance-premium.js:70`.
+Fuentes: `web/js/modules/finance.js:101`, `web/js/modules/finance-premium.js:73`.
 
 ## Avisos de cobro
 
@@ -609,7 +610,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/comms-material.js:67`, `web/js/modules/finance.js:99`.
+Fuentes: `web/js/modules/comms-material.js:67`, `web/js/modules/finance.js:101`.
 
 ## Comunicaciones y avisos
 
@@ -675,7 +676,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/events.js:146`, `web/js/modules/kombax-events.js:803`.
+Fuentes: `web/js/modules/events.js:146`, `web/js/modules/kombax-events.js:808`.
 
 ## Comunidad del Club
 
@@ -778,7 +779,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:83`, `web/js/modules/showcase-compliance.js:4`.
+Fuentes: `web/js/modules/showcase.js:87`, `web/js/modules/showcase-compliance.js:4`.
 
 ## Material
 
@@ -810,7 +811,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/comms-material.js:67`, `web/js/modules/showcase.js:83`.
+Fuentes: `web/js/modules/comms-material.js:67`, `web/js/modules/showcase.js:87`.
 
 ## Archivo documental
 
@@ -954,7 +955,7 @@ Contexto: club. Roles de la guía: todos. Tipos: según contexto. Las restriccio
 - El QR debe resolver el club; el código corto valida el canal de alta.
 
 ### Procedimiento
-1. Abre Instalar app.
+1. Pulsa Instalar Kombax en la portada, sin registrarte, o abre Instalar app desde el menú.
 2. Instala la PWA desde el navegador compatible o utiliza el canal Android del club.
 3. Gestor/Coordinación/Secretaría pueden abrir el cartel genérico y completar QR/código cuando proceda.
 
@@ -1305,7 +1306,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:83`.
+Fuentes: `web/js/modules/showcase.js:87`.
 
 ## Mis notificaciones
 
@@ -1420,7 +1421,7 @@ Contexto: club. Roles de la guía: alumno. Tipos: según contexto. Las restricci
 
 ### Procedimiento
 1. Abre Instalar app.
-2. Sigue la opción disponible para tu dispositivo o navegador.
+2. Acepta el cuadro del navegador si aparece. En iPhone, desde Safari usa Compartir → Añadir a pantalla de inicio y activa Abrir como app web si aparece.
 3. Una vez instalada, entra con la misma cuenta de tu club.
 
 ### Comprobación y resolución
@@ -1471,7 +1472,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:118`, `web/js/modules/account-birth-date.js:8`, `web/js/modules/platform-legal.js:5`.
+Fuentes: `web/js/modules/gateway.js:122`, `web/js/modules/account-birth-date.js:8`, `web/js/modules/platform-legal.js:5`.
 
 ## Entrar y recuperar la contraseña
 
@@ -1503,7 +1504,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:118`, `web/js/modules/auth-recovery.js:46`.
+Fuentes: `web/js/modules/gateway.js:122`, `web/js/modules/auth-recovery.js:46`.
 
 ## Seleccionar mi identidad
 
@@ -1535,7 +1536,7 @@ Una capacidad personal adicional no debe generar otra persona duplicada.
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:118`, `web/js/modules/managed-profile-hub.js:80`, `web/js/modules/kombax-home.js:41`.
+Fuentes: `web/js/modules/gateway.js:122`, `web/js/modules/managed-profile-hub.js:82`, `web/js/modules/kombax-home.js:42`.
 
 ## Consultar y activar servicios
 
@@ -1599,7 +1600,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/public-profile.js:221`, `web/js/modules/profile-administration.js:7`, `web/js/modules/competitor-hub.js:2`, `web/js/modules/professional-hub.js:2`, `web/js/modules/spectator-hub.js:2`, `web/js/modules/fighter-discovery.js:17`, `web/js/modules/kombax-discovery.js:69`, `web/js/modules/sport-directory.js:34`, `web/js/modules/sport-examples.js:1`.
+Fuentes: `web/js/modules/public-profile.js:221`, `web/js/modules/profile-administration.js:7`, `web/js/modules/competitor-hub.js:2`, `web/js/modules/professional-hub.js:2`, `web/js/modules/spectator-hub.js:2`, `web/js/modules/fighter-discovery.js:17`, `web/js/modules/kombax-discovery.js:69`, `web/js/modules/sport-directory.js:37`, `web/js/modules/sport-examples.js:1`.
 
 ## Catálogo y activación como vendedor
 
@@ -1631,7 +1632,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:83`, `web/js/modules/profile-operations.js:11`.
+Fuentes: `web/js/modules/showcase.js:87`, `web/js/modules/profile-operations.js:11`.
 
 ## Eventos y ticketing
 
@@ -1663,7 +1664,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:803`, `web/js/modules/professional-operations.js:34`, `web/js/modules/competition-preparation.js:73`, `web/js/modules/kombax-event-visuals.js:17`.
+Fuentes: `web/js/modules/kombax-events.js:808`, `web/js/modules/professional-operations.js:34`, `web/js/modules/competition-preparation.js:73`, `web/js/modules/kombax-event-visuals.js:17`.
 
 ## Campañas y colaboraciones de marca
 
@@ -1727,7 +1728,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/federation-hub.js:2`, `web/js/modules/federation-licenses.js:34`, `web/js/modules/sport-directory.js:34`, `web/js/modules/sport-examples.js:1`.
+Fuentes: `web/js/modules/federation-hub.js:2`, `web/js/modules/federation-licenses.js:35`, `web/js/modules/sport-directory.js:37`, `web/js/modules/sport-examples.js:1`.
 
 ## Verificación y acreditaciones profesionales
 
@@ -1793,7 +1794,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:70`, `web/js/modules/finance.js:99`.
+Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
 
 ## Registrar un pago o cobro parcial
 
@@ -1827,7 +1828,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:70`, `web/js/modules/finance.js:99`.
+Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
 
 ## Crear o cambiar la tarifa de un alumno
 
@@ -1861,7 +1862,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:70`, `web/js/modules/finance.js:99`.
+Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
 
 ## Validar pagos comunicados
 
@@ -1894,7 +1895,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:70`, `web/js/modules/finance.js:99`.
+Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
 
 ## Generar un informe financiero PDF
 
@@ -1927,7 +1928,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:70`, `web/js/modules/finance.js:99`.
+Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
 
 ## Preparar una automatización de cuotas
 
@@ -1961,7 +1962,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:70`.
+Fuentes: `web/js/modules/finance-premium.js:73`.
 
 ## Explorar Social e interactuar
 
@@ -1973,10 +1974,9 @@ Contexto: public. Roles de la guía: según contexto. Tipos: según contexto. La
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre KOMBAX Social desde la navegación.
-2. Explora publicaciones y perfiles públicos; inicia sesión para las interacciones que lo requieran.
-3. Puedes usar las acciones visibles de comentar, dar me gusta o guardar según tu cuenta.
-4. Para publicar necesitas una identidad con autorización. Un perfil espectador no obtiene permiso de publicar.
+1. Desde Explorar Kombax, pulsa Kombax Social e inicia sesión o crea tu cuenta.
+2. Explora el feed con tu cuenta. Ver, comentar o publicar depende del perfil y de sus permisos.
+3. Crear una cuenta de espectador no concede permiso para publicar.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -2063,7 +2063,7 @@ Fuentes: `web/js/modules/public-profile.js:221`, `web/js/modules/social-post-man
 
 ## Explorar productos en Showcase
 
-KOMBAX Showcase es el catálogo donde puedes explorar productos y servicios de la comunidad. Explorar o comprar no te convierte en vendedor autorizado.
+Showcase permite ver productos publicados sin cuenta. La compra exige sesión y un producto disponible para la venta; explorar no activa una cuenta vendedora.
 
 Contexto: public. Roles de la guía: según contexto. Tipos: según contexto. Las restricciones adicionales del backend prevalecen.
 
@@ -2071,10 +2071,10 @@ Contexto: public. Roles de la guía: según contexto. Tipos: según contexto. La
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre KOMBAX Showcase; explorar está disponible para las cuentas gratuitas.
-2. Utiliza los filtros y la vista de cuadrícula grande, compacta o lista cuando estén disponibles.
-3. Abre un producto para revisar imágenes, descripción y vendedor.
-4. Comprar, publicar un catálogo y vender son funciones distintas; revisar productos no te convierte en vendedor autorizado.
+1. Desde la portada, abre Explorar Kombax → Explorar Showcase sin iniciar sesión.
+2. Busca por producto o marca, elige una categoría y abre el detalle.
+3. Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.
+4. Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -2091,7 +2091,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:83`, `web/js/modules/showcase-cart.js:19`.
+Fuentes: `web/js/modules/showcase.js:87`, `web/js/modules/showcase-cart.js:19`, `web/js/modules/showcase-public.js:1`, `web/js/modules/gateway.js:122`.
 
 ## Publicar o retirar un producto
 
@@ -2124,7 +2124,7 @@ Un permiso de publicación promocional no demuestra que Stripe esté habilitado 
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:83`, `web/js/modules/showcase-compliance.js:4`.
+Fuentes: `web/js/modules/showcase.js:87`, `web/js/modules/showcase-compliance.js:4`.
 
 ## Descubrir eventos y consultar entradas
 
@@ -2156,7 +2156,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:803`.
+Fuentes: `web/js/modules/kombax-events.js:808`.
 
 ## Preparar un evento y su ticketing
 
@@ -2189,7 +2189,7 @@ No anuncies venta habilitada hasta que el estado de activación lo confirme.
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:803`, `web/js/modules/event-connections.js:67`.
+Fuentes: `web/js/modules/kombax-events.js:808`, `web/js/modules/event-connections.js:67`.
 
 ## Consultar datos con Assist
 
@@ -2201,11 +2201,10 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria. Tipos: s
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre Administración y selecciona KOMBAX Assist.
-2. Pregunta directamente por el dato que necesitas, por ejemplo el saldo de un alumno o los próximos eventos.
-3. Assist utiliza el contexto autorizado de tu club; comprueba que estás en el espacio correcto.
-4. Para aprender un procedimiento usa ¿Necesitas ayuda?; para importar archivos usa Migrations.
-5. Las consultas IA mantienen el cupo y los créditos de tu plan. Una respuesta no equivale a haber ejecutado un cobro o una modificación.
+1. Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.
+2. Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.
+3. Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.
+4. Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan.
 
 ### Comprobación y resolución
 - No interpretes datos ausentes como deuda cero.
@@ -2223,7 +2222,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:316`.
+Fuentes: `web/js/modules/customer-operations.js:316`, `web/js/modules/gateway.js:122`.
 
 ## Importar datos con Migrations
 
@@ -2235,11 +2234,10 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria. Tipos: s
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre Administración y selecciona Migrations.
-2. Indica qué quieres importar y adjunta el archivo admitido con los datos que puedes gestionar.
-3. Revisa la identificación de columnas, posibles duplicados y datos pendientes.
-4. Corrige las incidencias y revisa la propuesta antes de confirmar la importación.
-5. Comprueba el resultado en el módulo de destino. No envíes contraseñas ni archivos ajenos al trámite.
+1. Pulsa ¿Necesitas ayuda? → Importar datos desde un espacio autorizado.
+2. Selecciona Iniciar migración para crear el caso y adjunta los archivos admitidos en ese flujo, no en la guía general.
+3. Revisa las columnas, posibles duplicados y datos pendientes. Corrige las incidencias antes de confirmar la importación.
+4. Comprueba el resultado en el módulo de destino. Una vista previa no confirma la incorporación.
 
 ### Comprobación y resolución
 - Comprueba columnas, disciplinas, grupos y registros duplicados antes de confirmar.
@@ -2257,7 +2255,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:316`.
+Fuentes: `web/js/modules/customer-operations.js:316`, `web/js/modules/gateway.js:122`.
 
 ## Crear una identidad o perfil público
 
@@ -2290,7 +2288,41 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:118`, `web/js/modules/professional-documents.js:6`.
+Fuentes: `web/js/modules/gateway.js:122`, `web/js/modules/professional-documents.js:6`.
+
+## Explorar Kombax desde la portada
+
+Explorar Kombax agrupa Descubrir, Showcase y Kombax Social. Ver productos de Showcase no exige cuenta; comprar y entrar en Kombax Social sí.
+
+Contexto: public. Roles de la guía: todos. Tipos: según contexto. Las restricciones adicionales del backend prevalecen.
+
+### Requisitos
+- No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla.
+- Si hay sesión, el botón de cuenta de la portada es Ir a mi cuenta. No es necesario crear otra cuenta para cambiar de espacio.
+
+### Procedimiento
+1. En la portada tienes los accesos de Club, Perfil y Explorar Kombax. Debajo de Kombax Assist, abre la explicación «¿Qué es Kombax?». El apartado «Qué puedes hacer» resume Descubrir, clubes, cobros, Events, Showcase, Social, perfiles y federaciones, familias y ayuda.
+2. Pulsa Explorar Showcase para buscar, filtrar y abrir productos sin cuenta. Para comprar o hacer un pedido, inicia sesión o crea una cuenta.
+3. Pulsa Buscar peleadores cuando el directorio público esté disponible. La vista de prueba no contiene inscripciones reales. Solo se muestran fichas autorizadas para esa modalidad de acceso.
+4. Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso al feed, los perfiles privados ni los mensajes.
+5. Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles.
+
+### Comprobación y resolución
+- Comprueba la cuenta, el espacio y la identidad activos.
+- Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.
+- Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.
+
+**No encuentro la opción de explorar kombax desde la portada, ¿qué reviso?**
+
+Comprueba la cuenta, el espacio y la identidad activos. No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla.
+
+**¿Cómo compruebo el resultado en explorar kombax desde la portada?**
+
+Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.
+
+Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
+
+Fuentes: `web/js/modules/gateway.js:122`, `web/js/modules/showcase-public.js:1`, `web/js/modules/public-directory.js:1`, `web/js/modules/kombax-social.js:344`.
 
 ## Casos especializados de atención
 
@@ -2305,7 +2337,7 @@ Guía y permisos de origen: `account-create`.
 
 Comprobación: No crees otra cuenta solo para añadir una identidad.
 
-Fuente: `web/js/modules/gateway.js:53`.
+Fuente: `web/js/modules/gateway.js:57`.
 
 ### Acceder con una cuenta ya creada
 
@@ -2318,7 +2350,7 @@ Guía y permisos de origen: `account-login`.
 
 Comprobación: No compartas la contraseña con el club ni con el chatbot.
 
-Fuente: `web/js/modules/gateway.js:762`.
+Fuente: `web/js/modules/gateway.js:836`.
 
 ### Un correo y varias identidades
 
@@ -2331,7 +2363,7 @@ Guía y permisos de origen: `identity-choose`.
 
 Comprobación: No cambies de identidad para esquivar una limitación.
 
-Fuente: `web/js/modules/managed-profile-hub.js:1`.
+Fuente: `web/js/modules/managed-profile-hub.js:2`.
 
 ### Archivar o eliminar una identidad
 
@@ -2370,7 +2402,7 @@ Guía y permisos de origen: `students`.
 
 Comprobación: No uses la cuenta de un hermano para modificar los datos de otro.
 
-Fuente: `web/js/modules/groups-members.js:14`.
+Fuente: `web/js/modules/groups-members.js:15`.
 
 ### Varias disciplinas para el mismo alumno
 
@@ -2383,7 +2415,7 @@ Guía y permisos de origen: `groups`.
 
 Comprobación: Vuelve a abrir la ficha para confirmar que se han conservado las relaciones anteriores.
 
-Fuente: `web/js/modules/groups-members.js:22`.
+Fuente: `web/js/modules/groups-members.js:23`.
 
 ### Grupos de mañana y tarde
 
@@ -2396,7 +2428,7 @@ Guía y permisos de origen: `groups`.
 
 Comprobación: No sustituyas involuntariamente la asignación anterior al añadir otra.
 
-Fuente: `web/js/modules/groups-members.js:24`.
+Fuente: `web/js/modules/groups-members.js:25`.
 
 ### Grados y colores por disciplina
 
@@ -2409,7 +2441,7 @@ Guía y permisos de origen: `catalog`.
 
 Comprobación: Comprueba la disciplina antes de cambiar un grado.
 
-Fuente: `web/js/modules/dashboard-catalog.js:64`.
+Fuente: `web/js/modules/dashboard-catalog.js:80`.
 
 ### Varios coordinadores y secretarios
 
@@ -2474,7 +2506,7 @@ Guía y permisos de origen: `attendance`.
 
 Comprobación: Comprueba fecha, grupo y alumno si no aparece alguien.
 
-Fuente: `web/js/modules/training.js:51`.
+Fuente: `web/js/modules/training.js:125`.
 
 ### Varias cuotas o cargos para una familia
 
@@ -2487,7 +2519,7 @@ Guía y permisos de origen: `charge-create`.
 
 Comprobación: No repitas el cargo si el fallo fue solo de conexión sin revisar primero el listado.
 
-Fuente: `web/js/modules/finance-premium.js:77`.
+Fuente: `web/js/modules/finance-premium.js:32`.
 
 ### Pagos parciales y saldo pendiente
 
@@ -2500,7 +2532,7 @@ Guía y permisos de origen: `payment-record`.
 
 Comprobación: No registres como recibido un dinero que todavía no se ha cobrado.
 
-Fuente: `web/js/modules/finance-premium.js:18`.
+Fuente: `web/js/modules/finance-premium.js:19`.
 
 ### Cambiar una tarifa o un cargo ya emitido
 
@@ -2513,7 +2545,7 @@ Guía y permisos de origen: `tariff-change`.
 
 Comprobación: Un cargo pagado requiere conservar la trazabilidad; no borres el pago para ocultar una corrección.
 
-Fuente: `web/js/modules/finance-premium.js:23`.
+Fuente: `web/js/modules/finance-premium.js:24`.
 
 ### Antigüedad del alumno y cobros anteriores
 
@@ -2539,7 +2571,7 @@ Guía y permisos de origen: `receipts`.
 
 Comprobación: Comprueba el documento generado antes de enviarlo a la familia.
 
-Fuente: `web/js/modules/finance-premium.js:103`.
+Fuente: `web/js/modules/finance-premium.js:106`.
 
 ### Una automatización no equivale a cobrar
 
@@ -2552,7 +2584,7 @@ Guía y permisos de origen: `automation-prepare`.
 
 Comprobación: No prometas una domiciliación automática por haber guardado una regla.
 
-Fuente: `web/js/modules/finance-premium.js:104`.
+Fuente: `web/js/modules/finance-premium.js:112`.
 
 ### Explorar Social sin tener perfil público
 
@@ -2656,7 +2688,7 @@ Guía y permisos de origen: `showcase-publish`.
 
 Comprobación: No muevas productos entre identidades para sortear una activación pendiente.
 
-Fuente: `web/js/modules/showcase.js:23`.
+Fuente: `web/js/modules/showcase.js:27`.
 
 ### Carrito, pedidos y consultas
 
@@ -2682,7 +2714,7 @@ Guía y permisos de origen: `events-explore`.
 
 Comprobación: Comprueba el estado final antes de considerar confirmada la asistencia.
 
-Fuente: `web/js/modules/kombax-events.js:11`.
+Fuente: `web/js/modules/kombax-events.js:12`.
 
 ### Organizador profesional sin suscripción de club
 
@@ -2708,7 +2740,7 @@ Guía y permisos de origen: `events-create`.
 
 Comprobación: No publiques datos de acceso o códigos de una entrada en Social.
 
-Fuente: `web/js/modules/kombax-events.js:111`.
+Fuente: `web/js/modules/kombax-events.js:112`.
 
 ### Acreditaciones profesionales y visibilidad
 
@@ -2760,7 +2792,7 @@ Guía y permisos de origen: `profile-federation`.
 
 Comprobación: No confirmes vigencia o aprobación de una licencia sin el dato verificado.
 
-Fuente: `web/js/modules/federation-licenses.js:9`.
+Fuente: `web/js/modules/federation-licenses.js:10`.
 
 ### Conectar Instagram y compartir contenido
 
@@ -2918,7 +2950,7 @@ Separar error de sesión, permisos, datos, proveedor IA y PDF. Conservar referen
 
 ## Inventario completo de módulos
 
-Se han indexado 79 módulos, sus exportaciones, llamadas a repositorios y dependencias. Cada fichero tiene una huella SHA-256 en AUDITORIA_MODULOS_R278.json. Los módulos sin capítulo directo son infraestructura o requieren ampliar la revisión; no se declaran cubiertos por inferencia.
+Se han indexado 86 módulos, sus exportaciones, llamadas a repositorios y dependencias. Cada fichero tiene una huella SHA-256 en AUDITORIA_MODULOS_R278.json. Los módulos sin capítulo directo son infraestructura o requieren ampliar la revisión; no se declaran cubiertos por inferencia.
 
 | Módulo | Líneas | Guías vinculadas |
 |---|---:|---|
@@ -2928,47 +2960,50 @@ Se han indexado 79 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/auth-recovery.js` | 60 | access, account-login |
 | `web/js/modules/brand-business.js` | 113 | profile-brand |
 | `web/js/modules/brand-hub.js` | 2 | profile-brand |
+| `web/js/modules/club-counter-sales.js` | 66 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/club-group-access.js` | 10 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/club-groups-pilot.js` | 90 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/club-kombax-hub.js` | 86 | profile |
 | `web/js/modules/club-poster.js` | 23 | profile |
 | `web/js/modules/club-profile.js` | 113 | profile |
 | `web/js/modules/comms-material.js` | 216 | reminders, communications, material, member-comms, member-material |
-| `web/js/modules/community.js` | 151 | community, member-community |
+| `web/js/modules/community.js` | 152 | community, member-community |
 | `web/js/modules/competition-preparation.js` | 120 | profile-events |
 | `web/js/modules/competitor-hub.js` | 2 | profile-public |
 | `web/js/modules/consulting.js` | 21 | start |
 | `web/js/modules/customer-operations.js` | 556 | assist-data, migrations-import |
-| `web/js/modules/dashboard-catalog.js` | 82 | start, catalog |
+| `web/js/modules/dashboard-catalog.js` | 98 | start, catalog |
 | `web/js/modules/documents.js` | 76 | documents |
 | `web/js/modules/event-connections.js` | 105 | events-create |
 | `web/js/modules/events.js` | 164 | events, member-events |
 | `web/js/modules/federation-hub.js` | 2 | profile-federation |
-| `web/js/modules/federation-licenses.js` | 191 | profile-federation |
+| `web/js/modules/federation-licenses.js` | 193 | profile-federation |
 | `web/js/modules/fighter-discovery.js` | 41 | profile-public |
 | `web/js/modules/finance-context.js` | 37 | finance |
 | `web/js/modules/finance-guide.js` | 22 | finance |
-| `web/js/modules/finance-navigation-layout.js` | 38 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/finance-navigation-layout.js` | 61 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
-| `web/js/modules/finance-premium.js` | 235 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
-| `web/js/modules/finance.js` | 229 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
-| `web/js/modules/gateway.js` | 1014 | access, account-create, account-login, identity-choose, identity-create |
-| `web/js/modules/groups-members.js` | 141 | enrollments, students, groups |
+| `web/js/modules/finance-premium.js` | 243 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
+| `web/js/modules/finance.js` | 231 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
+| `web/js/modules/gateway.js` | 1094 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
+| `web/js/modules/groups-members.js` | 142 | enrollments, students, groups |
 | `web/js/modules/guides.js` | 38 | start |
 | `web/js/modules/help-legal.js` | 133 | privacy |
 | `web/js/modules/historical-finance.js` | 29 | finance |
 | `web/js/modules/instagram-integration.js` | 64 | social-publish |
 | `web/js/modules/kombax-discovery.js` | 147 | profile-public |
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
-| `web/js/modules/kombax-events.js` | 1534 | events, profile-events, events-explore, events-create |
-| `web/js/modules/kombax-home.js` | 71 | identity-choose |
-| `web/js/modules/kombax-social.js` | 753 | social, member-social, social-explore, social-publish |
+| `web/js/modules/kombax-events.js` | 1539 | events, profile-events, events-explore, events-create |
+| `web/js/modules/kombax-home.js` | 72 | identity-choose |
+| `web/js/modules/kombax-social.js` | 753 | explore-landing, social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
-| `web/js/modules/managed-profile-hub.js` | 171 | identity-choose |
+| `web/js/modules/managed-profile-hub.js` | 175 | identity-choose |
 | `web/js/modules/media-content-center.js` | 36 | social-media |
 | `web/js/modules/moderation-notices.js` | 11 | privacy |
 | `web/js/modules/organization-billing.js` | 28 | service-activate |
 | `web/js/modules/owner-agent-approvals.js` | 30 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/owner-content-moderation.js` | 64 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/payments-center.js` | 118 | finance |
+| `web/js/modules/payments-center.js` | 130 | finance |
 | `web/js/modules/plan-services.js` | 160 | service-activate |
 | `web/js/modules/platform-admin-access.js` | 68 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/platform-admin.js` | 471 | Sin capítulo directo; revisar inventario |
@@ -2983,21 +3018,25 @@ Se han indexado 79 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/profile-conversations.js` | 23 | communications |
 | `web/js/modules/profile-operations.js` | 48 | profile-showcase |
 | `web/js/modules/profile-team.js` | 51 | team |
-| `web/js/modules/public-directory.js` | 125 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/public-directory.js` | 125 | explore-landing |
 | `web/js/modules/public-profile.js` | 361 | profile, member-profile, profile-public, social-media |
-| `web/js/modules/pwa-install.js` | 85 | install, member-install |
+| `web/js/modules/pwa-install.js` | 88 | install, member-install |
 | `web/js/modules/resource-center.js` | 145 | start |
+| `web/js/modules/showcase-buyer-center.js` | 31 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/showcase-cart.js` | 72 | showcase-explore |
 | `web/js/modules/showcase-compliance.js` | 50 | showcase, showcase-publish |
-| `web/js/modules/showcase.js` | 671 | showcase, material, member-showcase, profile-showcase, showcase-explore, showcase-publish |
+| `web/js/modules/showcase-public.js` | 73 | explore-landing, showcase-explore |
+| `web/js/modules/showcase-seller-journey.js` | 76 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/showcase.js` | 686 | showcase, material, member-showcase, profile-showcase, showcase-explore, showcase-publish |
 | `web/js/modules/social-network.js` | 75 | social |
 | `web/js/modules/social-post-management.js` | 64 | social-publish, social-media |
 | `web/js/modules/spectator-hub.js` | 2 | profile-public |
 | `web/js/modules/sport-card-links.js` | 69 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/sport-directory.js` | 146 | profile-public, profile-federation |
+| `web/js/modules/sport-card-organizations.js` | 63 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/sport-directory.js` | 152 | profile-public, profile-federation |
 | `web/js/modules/sport-examples.js` | 7 | profile-public, profile-federation |
 | `web/js/modules/sports-profile.js` | 102 | member-profile |
-| `web/js/modules/student-invites-admin.js` | 126 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/student-invites-admin.js` | 131 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/support-privacy.js` | 75 | privacy |
-| `web/js/modules/training.js` | 99 | sessions, attendance, tracking, progress |
+| `web/js/modules/training.js` | 173 | sessions, attendance, tracking, progress |
 | `web/js/modules/work-scopes.js` | 53 | scopes |

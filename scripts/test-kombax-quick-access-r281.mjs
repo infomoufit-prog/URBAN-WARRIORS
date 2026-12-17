@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {clubQuickRoutes,canonicalKombaxRoute,canUseClubChargeShortcut} from '../web/js/core/kombax-quick-access.js';
+const routes=['enrollments','groups','sessions','discover','finance','documents'];
+const context={club_id:'A',rol:'direccion'};
+assert.deepEqual(clubQuickRoutes(context,routes),['enrollments','groups','sessions','create-charge']);
+assert.deepEqual(clubQuickRoutes({...context,rol:'coordinacion'},routes),['enrollments','groups','sessions','finance']);
+assert.deepEqual(clubQuickRoutes({...context,rol:'monitor'},routes),['groups','sessions']);
+assert.deepEqual(clubQuickRoutes(context,['groups','discover']),['groups']);
+for(const role of ['familia','alumno','owner','constructor'])assert.deepEqual(clubQuickRoutes({...context,rol:role},routes),[]);
+assert.deepEqual(clubQuickRoutes({...context,support_mode:true},routes),[]);
+for(const rol of ['direccion','secretaria','economia'])assert.equal(canUseClubChargeShortcut({...context,rol}),true);
+for(const rol of ['coordinacion','monitor','familia','alumno','owner'])assert.equal(canUseClubChargeShortcut({...context,rol,roles:['direccion']}),false);
+assert.equal(canUseClubChargeShortcut({...context,support_mode:true}),false);
+assert.equal(canUseClubChargeShortcut({...context,club_id:null}),false);
+for(const key of ['discovery','sport-directory','discover'])assert.equal(canonicalKombaxRoute(key),'discover');
+console.log('PASS access: create-charge restricted to existing roles, finance fallback, directory aliases');

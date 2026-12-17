@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const gateway=read('web/js/modules/gateway.js'),hub=read('web/js/modules/managed-profile-hub.js'),repos=read('web/js/core/repositories.js'),sql=read('supabase/migrations/199_kombax_managed_profile_hubs_20101_r29.sql'),css=read('web/css/kombax-premium.css'),index=read('web/index.html'),sw=read('web/service-worker.js');
+const gateway=read('web/js/modules/gateway.js'),hub=read('web/js/modules/managed-profile-hub.js'),repos=read('web/js/core/repositories.js'),sql=read('supabase/migration_archive/R306_no_ejecutar/199_kombax_managed_profile_hubs_20101_r29.sql'),css=read('web/css/kombax-premium.css'),index=read('web/index.html'),sw=read('web/service-worker.js');
 const wrappers=['federation-hub.js','brand-hub.js','professional-hub.js','competitor-hub.js','spectator-hub.js'].every(f=>fs.existsSync(path.join(root,'web/js/modules',f)));
 const checks=[
  ['Five distinct hubs',hub.includes("title:'Mi Federación'")&&hub.includes("title:'Mi Marca'")&&hub.includes("title:'Mi actividad'")&&hub.includes("title:'Mi Competidor'")&&hub.includes("title:'Mi perfil'")&&wrappers],

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..');const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC9: ${msg}`);console.log(`OK RC9: ${msg}`)};
 const [cfg,permissions,backend,app,admin,dashboard,sql,pkg,gradle]=await Promise.all([
-  read('web/config.js'),read('web/js/core/permissions.js'),read('web/js/core/backend.js'),read('web/js/app.js'),read('web/js/modules/admin.js'),read('web/js/modules/dashboard-catalog.js'),read('supabase/migrations/021_access_roles_gestor_coordinacion_v165.sql'),read('package.json'),read('android/app/build.gradle')
+  read('web/config.js'),read('web/js/core/permissions.js'),read('web/js/core/backend.js'),read('web/js/app.js'),read('web/js/modules/admin.js'),read('web/js/modules/dashboard-catalog.js'),read('supabase/migration_archive/R306_no_ejecutar/021_access_roles_gestor_coordinacion_v165.sql'),read('package.json'),read('android/app/build.gradle')
 ]);
 assert(cfg.includes("version: '2.0.0-rc.13'")&&Number(cfg.match(/build:\s*(\d+)/)?.[1])>=20020&&cfg.includes("app_diagnostico_final_v166"),'RC13 conserva Gestor/Coordinación de RC9 y diagnóstico v166');
 assert(permissions.includes("direccion:'Gestor de la app'")&&permissions.includes("coordinacion:'Coordinación'"),'nombres de rol definitivos');

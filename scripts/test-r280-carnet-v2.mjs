@@ -17,7 +17,7 @@ try{
   await db.query("insert into kombax_account_private_r117 values($1,(current_date-make_interval(years=>$2))::date)",[id(n),age]);
  }
  await db.query("insert into kombax_social_perfiles values($1,$2,true,'activo')",[id(201),id(101)]);
- for(const path of ['20261215171000_kombax_sport_directory_r280.sql','20261215195500_kombax_sport_card_v2_r280.sql']) await db.exec(await fs.readFile(new URL('../supabase/migrations/'+path,import.meta.url),'utf8'));
+ for(const path of ['20261215171000_kombax_sport_directory_r280.sql','20261215195500_kombax_sport_card_v2_r280.sql']) await db.exec(await fs.readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/'+path,import.meta.url),'utf8'));
  const save=(n,{vis=true,social=false,age=false,history=false,opponent=false,level='amateur'}={})=>get('select kx_sport_save_card_r280($1,$2,$3,$4,$5,10,6,3,1,$6,$7,$8,$9,$10) v',[id(n+100),'Fighter '+n,'Girona',vis,social,age,history,opponent,level,'Club de prueba']);
  const card=aid=>get('select kx_sport_card_v2_r280($1) v',[aid]);
  const search=(args=['',null,'','', '', 'all','',0])=>get('select kx_sport_catalog_v2_r280($1,$2,$3,$4,$5,$6,$7,$8) v',args);
@@ -39,7 +39,7 @@ try{
  ok((await search(['',null,'','','','all','',21])).length===0,'directory pagination');
  await save(1,{vis:false});ok(await card(a)===null,'hidden card not accessible by direct link');
  await as(null);await assert.rejects(card(b),/AUTH_REQUIRED/);await assert.rejects(search(),/AUTH_REQUIRED/);ok(true,'anonymous blocked');
-await db.exec(await fs.readFile(new URL('../supabase/migrations/20261215200600_kombax_sport_geo_filters_r280.sql',import.meta.url),'utf8'));
+await db.exec(await fs.readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261215200600_kombax_sport_geo_filters_r280.sql',import.meta.url),'utf8'));
 await as(1);
 const geoSave=(n,c,ds,club)=>get("select kx_sport_save_geo_r280($1,$2,'Girona',true,false,10,6,3,1,false,true,false,'amateur',$3,$4,$5) v",[id(n+100),'Fighter '+n,club,c,ds]);
 const geo=(d='',c='',club='',issuer='',validity='all')=>get("select kx_sport_catalog_geo_r280('',null,$1,$2,'',$3,'',0,$4,$5) v",[issuer,d,validity,c,club]);

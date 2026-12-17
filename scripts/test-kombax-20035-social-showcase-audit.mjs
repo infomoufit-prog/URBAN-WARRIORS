@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const social=read('web/js/modules/kombax-social.js');
 const icons=read('web/js/ui/icons.js');
 const repo=read('web/js/core/repositories.js');
-const mig=read('supabase/migrations/062_kombax_social_showcase_audit_hardening.sql');
+const mig=read('supabase/migration_archive/R306_no_ejecutar/062_kombax_social_showcase_audit_hardening.sql');
 const cfg=read('web/config.js');
 const gradle=read('android/app/build.gradle');
 const checks=[

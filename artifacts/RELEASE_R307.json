@@ -1,0 +1,12 @@
+{
+  "revision": "R307",
+  "context": "local-production-build",
+  "demoAssets": false,
+  "backendCapabilities": {
+    "nativePush": true,
+    "studentInvites": true,
+    "terminalReconciliation": true,
+    "counterSales": true
+  },
+  "supabaseHost": "poggsobhtutbuagjiydc.supabase.co"
+}

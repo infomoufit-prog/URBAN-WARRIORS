@@ -11,7 +11,7 @@ const gateway=read('web/js/modules/gateway.js');
 const showcase=read('web/js/modules/showcase.js');
 const clubHub=read('web/js/modules/club-kombax-hub.js');
 const events=read('web/js/modules/kombax-events.js');
-const migration=read('supabase/migrations/20260913223000_kombax_r643_showcase_commerce_ticketing_pricing.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/20260913223000_kombax_r643_showcase_commerce_ticketing_pricing.sql');
 const tests=[]; const test=(n,f)=>tests.push([n,f]);
 
 test('Build 20114 / R64.3 identity',()=>{has(read('web/config.js'),'build: 20114');has(read('web/config.js'),'r64.3-showcase-commerce-ticketing');has(read('android/app/build.gradle'),'versionCode 20114');});

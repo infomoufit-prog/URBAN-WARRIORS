@@ -4,7 +4,7 @@ const info=p=>stat(new URL(`../${p}`,import.meta.url));
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20101 R8: ${msg}`);console.log(`OK 20101 R8: ${msg}`)};
 const revisionAtLeast=(text,min,prefix='20101r')=>[...text.matchAll(new RegExp(`${prefix}(\\d+)`,'g'))].some(([,n])=>Number(n)>=min);
 const [events,repos,migration,index,sw,css,packageJson]=await Promise.all([
-  read('web/js/modules/kombax-events.js'),read('web/js/core/repositories.js'),read('supabase/migrations/180_kombax_events_urban_warriors_jiujitsu_demo_20101_r8.sql'),read('web/index.html'),read('web/service-worker.js'),read('web/css/kombax-events.css'),read('package.json')
+  read('web/js/modules/kombax-events.js'),read('web/js/core/repositories.js'),read('supabase/migration_archive/R306_no_ejecutar/180_kombax_events_urban_warriors_jiujitsu_demo_20101_r8.sql'),read('web/index.html'),read('web/service-worker.js'),read('web/css/kombax-events.css'),read('package.json')
 ]);
 const assetDir=new URL('../web/assets/demo-events/urban-warriors-jiujitsu-interclub/',import.meta.url);
 const files=(await readdir(assetDir)).filter(x=>x.endsWith('.webp')).sort();

@@ -8,7 +8,7 @@ async function exists(p){try{await access(resolve(root,p));return true}catch{ret
 const app=await txt('web/js/app.js');
 const managed=await txt('web/js/modules/managed-profile-hub.js');
 const ops=await txt('web/js/modules/customer-operations.js');
-const sql=await txt('supabase/migrations/235_kombax_org_assist_priority_r43.sql');
+const sql=await txt('supabase/migration_archive/R306_no_ejecutar/235_kombax_org_assist_priority_r43.sql');
 const pkg=JSON.parse(await txt('package.json'));
 ok(await exists('docs/06_HISTORY/PLANS/PLAN_IMPLEMENTACION_R43.md'),'plan R43 existe');
 ok(await exists('docs/06_HISTORY/CHANGELOGS/CHANGELOG_20101_R43.md'),'changelog R43 existe');

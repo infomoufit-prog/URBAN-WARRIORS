@@ -1,6 +1,12 @@
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
-import { has } from '../core/permissions.js';
+import { openClubCounterSales } from './club-counter-sales.js';
+import {releaseReady} from '../core/release-readiness.js';
+import { counterCopy } from '../i18n/r282-counter-copy.js';
+import { canUseClubChargeShortcut } from '../core/kombax-quick-access.js';
+import { accessCopy } from '../i18n/r281-access-copy.js';
+import { clubQuickRoutes } from '../core/kombax-quick-access.js';
+import { roleLabel, has } from '../core/permissions.js';
 import { esc, byName, money, dateFmt, isoDate, humanError } from '../core/utils.js';
 import { pageHeader, hero, metric, progress, quickRow, card, table, empty, badge, openForm, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
@@ -11,7 +17,7 @@ import { WORKSPACE_DEFAULT_BANNER } from '../core/workspace-visuals.js';
 const btn=(id,label,cls='btn btn-ghost btn-sm')=>`<button type="button" class="${cls}" data-id="${esc(id)}">${esc(label)}</button>`;
 const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(el=>el.addEventListener('click',()=>fn(el.dataset.id,el)));
 
-export async function renderDashboard(){
+export async function renderDashboard({onNavigate=null,allowedRoutes=[],onSpaces=null}={}){
   setMainHtml(`<div class="loading-card">${esc(t('admin.dashboard.loading'))}</div>`);
   try{
     const role=state.session?.rol;const d=await repos.dashboard.load();const today=isoDate();
@@ -45,12 +51,22 @@ export async function renderDashboard(){
     }
     const clubBanner=state.session?.club?.banner_url||WORKSPACE_DEFAULT_BANNER;
     document.querySelector('#main-view .hero')?.insertAdjacentHTML('beforebegin',`<section class="kx-workspace-cover ${clubBanner===WORKSPACE_DEFAULT_BANNER?'is-kombax-default':''}"><img class="kx-workspace-banner" src="${esc(clubBanner)}" alt="" decoding="async"></section>`);
+    const shortcuts=clubQuickRoutes(state.session,allowedRoutes);
+    if(shortcuts.length&&onNavigate){
+      const label=roleLabel(role);
+      const club=state.session?.club?.nombre||'';
+      const glyph={groups:'users',sessions:'calendar',enrollments:'userPlus',material:'layers',events:'arena',community:'network',documents:'fileText',communications:'megaphone',finance:'wallet','create-charge':'wallet'};
+      document.querySelector('#main-view .kx-workspace-cover, #main-view .hero')?.insertAdjacentHTML('beforebegin',`<section class="kx-club-quick" aria-labelledby="kx-club-quick-title"><header><div><h2 id="kx-club-quick-title">${esc(accessCopy('quick'))}</h2><p>${esc([label,club].filter(Boolean).join(' · '))}</p></div>${onSpaces?'<button class="btn btn-ghost btn-sm" type="button" data-kx-quick-spaces>'+esc(accessCopy('spaces'))+'</button>':''}</header><div class="kx-club-quick-grid">${canUseClubChargeShortcut(state.session)?`<button class="kx-club-quick-link" type="button" data-kx-club-counter ${releaseReady('counterSales')?'':'hidden'}><span aria-hidden="true">${icon('wallet',{size:19})}</span><strong>${esc(counterCopy('sales'))}</strong>${icon('chevronRight',{size:16})}</button>`:''}${shortcuts.map(id=>`<button class="kx-club-quick-link" type="button" data-kx-club-shortcut="${esc(id)}"><span aria-hidden="true">${icon(glyph[id]||'arrowUpRight',{size:19})}</span><strong>${esc(id==='create-charge'?accessCopy('createCharge'):id==='finance'?accessCopy('manageCharges'):t(`navigation.routes.${id}`))}</strong>${icon('chevronRight',{size:16})}</button>`).join('')}</div></section>`);
+      document.querySelectorAll('[data-kx-club-shortcut]').forEach(button=>button.addEventListener('click',()=>onNavigate(button.dataset.kxClubShortcut)));
+      document.querySelector('[data-kx-club-counter]')?.addEventListener('click',openClubCounterSales);
+      document.querySelector('[data-kx-quick-spaces]')?.addEventListener('click',onSpaces);
+    }
     if(!['familia','alumno'].includes(role)){
       const heroNode=document.querySelector('#main-view .hero');
       heroNode?.insertAdjacentHTML('afterend',migrationAssistBanner({title:'¿Vienes de otro programa, Excel o fichas en papel?',body:'KOMBAX Migrations te ayuda a trasladar alumnos, grupos, cuotas y documentación mediante chat directo y subida de archivos, con revisión antes de importar.'}));
       document.querySelector('#main-view [data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);
     }
-    document.querySelectorAll('#main-view [data-nav]').forEach(b=>b.addEventListener('click',()=>document.querySelector(`.nav-item[data-nav="${b.dataset.nav}"]`)?.click()||document.querySelector(`.bottom-nav [data-nav="${b.dataset.nav}"]`)?.click()));
+    document.querySelectorAll('#main-view [data-nav]').forEach(b=>b.addEventListener('click',()=>(document.querySelector(`.nav-item[data-nav="${b.dataset.nav}"]`)??document.querySelector(`.bottom-nav [data-nav="${b.dataset.nav}"]`))?.click()));
   }catch(e){setError(e);setMainHtml(`${pageHeader('Inicio')} ${empty('No se pudo cargar el panel',humanError(e))}`)}
 }
 

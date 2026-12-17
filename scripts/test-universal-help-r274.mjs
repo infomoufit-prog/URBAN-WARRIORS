@@ -40,7 +40,7 @@ check('anonymous cannot get publishing procedure even though previously public',
 check('verified free competitor retains Social publication guidance',()=>assert.ok(selectHelpTopics(catalog.guides,'publicar social',{kind:'profile',type:'competidor',userId:'qa',verified:true,paid:false},30).some(g=>g.id==='social-publish')));
 check('Basic does not receive premium reports',()=>assert.equal(selectHelpTopics(catalog.guides,'informe finanzas',{kind:'club',role:'direccion',userId:'qa',paid:true,premium:false},30).some(g=>g.id==='finance-report'),false));
 check('Premium gets authorized report guide',()=>assert.ok(selectHelpTopics(catalog.guides,'informe finanzas',{kind:'club',role:'direccion',userId:'qa',paid:true,premium:true},30).some(g=>g.id==='finance-report')));
-const sql=readFileSync('supabase/migrations/20261015182614_universal_help_free_quota_r274.sql','utf8');
+const sql=readFileSync('supabase/migration_archive/R306_no_ejecutar/20261015182614_universal_help_free_quota_r274.sql','utf8');
 check('quota locks and unique account request prevent concurrent duplicates',()=>{assert.ok(sql.includes('pg_advisory_xact_lock'));assert.ok(sql.includes('unique(user_id,request_id)'));assert.ok(sql.includes('v_used>=5'))});
 check('free help never reads operational private records',()=>assert.ok(!sql.includes('public.cuotas')&&!sql.includes('public.pagos')));
 check('finish cannot be called by customer',()=>assert.ok(sql.includes('app_usage_help_finish_r274(uuid,text,integer,integer,boolean) to service_role')));

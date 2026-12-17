@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);const read=p=>readFile(new URL(p,root),'utf8');
-const [app,ui,repos,state,css,migration,rollback]=await Promise.all([read('web/js/app.js'),read('web/js/ui/components.js'),read('web/js/core/repositories.js'),read('web/js/core/state.js'),read('web/css/kombax-premium.css'),read('supabase/migrations/103_kombax_header_activity_20058.sql'),read('supabase/rollbacks/103_kombax_header_activity_20058_rollback.sql')]);
+const [app,ui,repos,state,css,migration,rollback]=await Promise.all([read('web/js/app.js'),read('web/js/ui/components.js'),read('web/js/core/repositories.js'),read('web/js/core/state.js'),read('web/css/kombax-premium.css'),read('supabase/migration_archive/R306_no_ejecutar/103_kombax_header_activity_20058.sql'),read('supabase/rollbacks/103_kombax_header_activity_20058_rollback.sql')]);
 const ok=(v,m)=>{if(!v)throw new Error(m);console.log('OK '+m)};
 ok(ui.includes('id="kombax-notification-button"')&&ui.includes('id="notification-button"')&&ui.includes('id="message-button"'),'cabecera contiene tres accesos independientes KOMBAX / Club / Mensajes');
 ok(ui.includes('setKombaxNotificationBadge')&&ui.includes('setMessageBadge'),'badges KOMBAX y Mensajes tienen estado independiente');

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 const R=new URL('../',import.meta.url),read=p=>readFile(new URL(p,R),'utf8');
-const [cfg,index,sw,gradle,admin,social,pub,mig,pkg]=await Promise.all([read('web/config.js'),read('web/index.html'),read('web/service-worker.js'),read('android/app/build.gradle'),read('web/js/modules/admin.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/public-profile.js'),read('supabase/migrations/058_kombax_social_profile_avatar_consistency.sql'),read('package.json')]);
+const [cfg,index,sw,gradle,admin,social,pub,mig,pkg]=await Promise.all([read('web/config.js'),read('web/index.html'),read('web/service-worker.js'),read('android/app/build.gradle'),read('web/js/modules/admin.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/public-profile.js'),read('supabase/migration_archive/R306_no_ejecutar/058_kombax_social_profile_avatar_consistency.sql'),read('package.json')]);
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL KOMBAX 20031: ${msg}`);console.log(`OK KOMBAX 20031: ${msg}`)};
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0),android=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0);
 assert(build>=20031&&android>=20031&&index.includes(`?v=${build}`)&&sw.includes(String(build)),'web, caché y Android conservan o superan build 20031');

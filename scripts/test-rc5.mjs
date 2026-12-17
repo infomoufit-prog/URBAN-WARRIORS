@@ -8,7 +8,7 @@ const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC5: ${msg}`);console.log(`
 const [app,components,icons,repos,comms,admin,css,supa,backend,m006,m012,dispatch]=await Promise.all([
   read('web/js/app.js'),read('web/js/ui/components.js'),read('web/js/ui/icons.js'),read('web/js/core/repositories.js'),
   read('web/js/modules/comms-material.js'),read('web/js/modules/admin.js'),read('web/css/app.css'),read('web/js/core/supabase.js'),
-  read('web/js/core/backend.js'),read('supabase/migrations/006_production_runtime_fixes.sql'),read('supabase/migrations/012_operational_integrity_v152.sql'),
+  read('web/js/core/backend.js'),read('supabase/migration_archive/R306_no_ejecutar/006_production_runtime_fixes.sql'),read('supabase/migration_archive/R306_no_ejecutar/012_operational_integrity_v152.sql'),
   read('supabase/functions/notification-dispatch/index.ts')
 ]);
 
@@ -42,7 +42,7 @@ assert(dispatch.includes("publicar_comunicaciones_programadas")&&dispatch.includ
 
 // Las migraciones no se modifican en RC5: mismo hash conocido de RC3/RC4.
 let mh=createHash('sha256');
-for(const f of (await readdir(resolve(root,'supabase/migrations'))).filter(x=>/^(00[1-9]|01[0-7])_.*\.sql$/.test(x)).sort()) {mh.update(f);mh.update(await readFile(resolve(root,'supabase/migrations',f)));}
+for(const f of (await readdir(resolve(root,'supabase/migration_archive/R306_no_ejecutar'))).filter(x=>/^(00[1-9]|01[0-7])_.*\.sql$/.test(x)).sort()) {mh.update(f);mh.update(await readFile(resolve(root,'supabase/migration_archive/R306_no_ejecutar',f)));}
 assert(mh.digest('hex')==='f3f33071f6f9aefa76bca6972957482e2d1f907b3640f613a5277c5a858c0403','migraciones 001→017 permanecen idénticas a la base certificada');
 
 console.log('RC5 MEDIA + ICONOS + NOTIFICACIONES: PASS');

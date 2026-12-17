@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 
 const read=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
-const migration=read('supabase/migrations/259_kombax_payments_connect_showcase_commerce_r61.sql');
-const directMigration=read('supabase/migrations/20260909183939_kombax_connect_direct_charges_stripe_managed_fees_r62.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/259_kombax_payments_connect_showcase_commerce_r61.sql');
+const directMigration=read('supabase/migration_archive/R306_no_ejecutar/20260909183939_kombax_connect_direct_charges_stripe_managed_fees_r62.sql');
 const webhook=read('supabase/functions/stripe-webhook/index.ts');
 const checkout=read('supabase/functions/stripe-checkout/index.ts');
 const connect=read('supabase/functions/stripe-connect/index.ts');

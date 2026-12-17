@@ -34,16 +34,16 @@ create table public.kombax_account_private_r117(perfil_id uuid,fecha_nacimiento 
 create table public.kombax_perfil_persona_privada_v196(perfil_directo_id uuid,fecha_nacimiento date);
 create table public.notificaciones(id uuid primary key default gen_random_uuid(),club_id uuid,perfil_id uuid,clave text,tipo text,titulo text,cuerpo text,ruta text,datos jsonb,subject_type text,subject_id uuid,leida boolean default false,leida_en timestamptz,ciclo_estado text default 'activo',archivado_en timestamptz,creado_en timestamptz default now(),push_enviado_en timestamptz,push_intentos int default 0,push_error text);
 `);
-await db.exec(readFileSync(resolve(root,'supabase/migrations/293_kombax_owner_agents_r105.sql'),'utf8'));
-await db.exec(readFileSync(resolve(root,'supabase/migrations/318_kombax_r118_professional_credentials.sql'),'utf8'));
+await db.exec(readFileSync(resolve(root,'supabase/migration_archive/R306_no_ejecutar/293_kombax_owner_agents_r105.sql'),'utf8'));
+await db.exec(readFileSync(resolve(root,'supabase/migration_archive/R306_no_ejecutar/318_kombax_r118_professional_credentials.sql'),'utf8'));
 await db.exec(`
 create or replace function public.app_kombax_owner_agent_turn_context_r105(p_turn_id uuid) returns jsonb language sql as $$select jsonb_build_object('context','{}'::jsonb,'history','[]'::jsonb,'documents','[]'::jsonb)$$;
 create function public.app_kombax_metrics_platform_v133(integer) returns jsonb language sql as $$select '{}'::jsonb$$;
 create function public.app_kombax_application_validate_v196(uuid) returns jsonb language plpgsql as $$begin if not exists(select 1 from public.kombax_solicitudes_alta where id=$1 and declaracion_aceptada) then raise exception 'DECLARATION_REQUIRED';end if;return '{"valid":true}'::jsonb;end$$;
 create function public.app_kombax_perfil_mutate_v196(text,jsonb,uuid) returns jsonb language plpgsql as $$begin if not public.app_kombax_es_platform_admin_v055() then raise exception 'PLATFORM_ADMIN_REQUIRED';end if;update public.kombax_solicitudes_alta set estado=$2->>'estado' where id=($2->>'solicitud_id')::uuid;return '{"ok":true}'::jsonb;end$$;
 `);
-const migration=readdirSync(resolve(root,'supabase/migrations')).find(n=>n.endsWith('_owner_verification_flow_r118_fix.sql'));
-await db.exec(readFileSync(resolve(root,'supabase/migrations',migration),'utf8'));
+const migration=readdirSync(resolve(root,'supabase/migration_archive/R306_no_ejecutar')).find(n=>n.endsWith('_owner_verification_flow_r118_fix.sql'));
+await db.exec(readFileSync(resolve(root,'supabase/migration_archive/R306_no_ejecutar',migration),'utf8'));
 await db.query('insert into public.perfiles values($1),($2)',[owner,account]);
 await db.query('insert into public.kombax_platform_admins values($1,true)',[owner]);
 await db.query("insert into public.perfiles_kombax_directos(id,perfil_id,tipo,nombre_publico) values($1,$2,'profesional','Test Professional')",[profile,account]);

@@ -14,7 +14,7 @@ insert into invitaciones_club(club_id,email,expira_en,estado,tipo_invitacion) va
 create function app_kombax_alumno_invitar_r58(uuid,uuid,text) returns jsonb language plpgsql as $$declare v jsonb;begin
 v:=app_kombax_invitacion_crear_v059($1,'alumno',$3,null,null,168);
 update invitaciones_club set socio_id=$2 where id=(v->>'id')::uuid;return v||jsonb_build_object('socio_id',$2);end$$;`);
-await db.exec(readFileSync('supabase/migrations/20261217151000_kx_student_invite_sender.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261217151000_kx_student_invite_sender.sql','utf8'));
 const get=async (q,p=[]) => (await db.query(q,p)).rows[0].v;
 const create=(email)=>get('select app_kombax_student_invite_get_or_create_r280($1,$2) v',[c,email]);
 const bound=(s)=>get('select app_kombax_student_invite_get_or_create_bound_r280($1,$2) v',[c,s]);

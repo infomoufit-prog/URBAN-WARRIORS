@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);const read=p=>readFile(new URL(p,root),'utf8');
 const [gateway,social,showcase,css,cfg,html,sw,gradle,mutations,validation,continuity,guards]=await Promise.all([
   read('web/js/modules/gateway.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/showcase.js'),read('web/css/app.css'),read('web/config.js'),read('web/index.html'),read('web/service-worker.js'),read('android/app/build.gradle'),
-  read('supabase/migrations/077_kombax_verified_profiles_mutations_20044.sql'),read('supabase/migrations/072_kombax_verified_profiles_validation_20044.sql'),read('supabase/migrations/073_kombax_competitor_identity_continuity_20044.sql'),read('supabase/migrations/074_kombax_verified_profiles_social_guards_20044.sql')
+  read('supabase/migration_archive/R306_no_ejecutar/077_kombax_verified_profiles_mutations_20044.sql'),read('supabase/migration_archive/R306_no_ejecutar/072_kombax_verified_profiles_validation_20044.sql'),read('supabase/migration_archive/R306_no_ejecutar/073_kombax_competitor_identity_continuity_20044.sql'),read('supabase/migration_archive/R306_no_ejecutar/074_kombax_verified_profiles_social_guards_20044.sql')
 ]);
 const ok=(v,m)=>{if(!v)throw new Error(`20062: ${m}`);console.log('OK '+m)};
 const competitorBlock=gateway.match(/\{id:'competidor'[\s\S]*?benefits:\[[^\]]+\]\}/)?.[0]||'';

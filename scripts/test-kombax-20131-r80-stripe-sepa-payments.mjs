@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const has=(txt,frag,msg=frag)=>assert.ok(txt.includes(frag),`Missing ${msg}`);
 const no=(txt,frag,msg=frag)=>assert.ok(!txt.includes(frag),`Unexpected ${msg}`);
 const tests=[];const test=(n,f)=>tests.push([n,f]);
-const migration=read('supabase/migrations/269_kombax_stripe_sepa_payment_center_r80.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/269_kombax_stripe_sepa_payment_center_r80.sql');
 const connect=read('supabase/functions/stripe-connect/index.ts');
 const sepa=read('supabase/functions/stripe-sepa/index.ts');
 const webhook=read('supabase/functions/stripe-webhook/index.ts');

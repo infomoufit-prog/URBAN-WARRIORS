@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=process.cwd();const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const cfg=read('web/config.js'),gradle=read('android/app/build.gradle'),admin=read('web/js/modules/admin.js'),repos=read('web/js/core/repositories.js'),backend=read('web/js/core/backend.js'),app=read('web/js/app.js'),edge=read('supabase/functions/invite-email/index.ts'),mig=read('supabase/migrations/059_kombax_invitation_codes.sql');
+const cfg=read('web/config.js'),gradle=read('android/app/build.gradle'),admin=read('web/js/modules/admin.js'),repos=read('web/js/core/repositories.js'),backend=read('web/js/core/backend.js'),app=read('web/js/app.js'),edge=read('supabase/functions/invite-email/index.ts'),mig=read('supabase/migration_archive/R306_no_ejecutar/059_kombax_invitation_codes.sql');
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0),versionCode=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0);assert.ok(build>=20074);assert.ok(versionCode>=20074);
 assert.match(admin,/Correo electrónico del miembro/);assert.match(admin,/type:'email'/);assert.match(admin,/createTeamInvitation\(email,role/);assert.match(admin,/sendTeamInvitation\(invitation\.id\)/);
 assert.match(repos,/app_kombax_invitacion_crear_v059/);assert.match(repos,/invokeFunction\('invite-email'/);

@@ -16,18 +16,18 @@ const [
   read('web/js/modules/gateway.js'),read('web/js/modules/kombax-discovery.js'),
   read('web/js/modules/public-profile.js'),read('web/js/modules/professional-operations.js'),
   read('web/js/modules/platform-admin.js'),read('web/js/core/backend.js'),read('web/js/app.js'),
-  read('supabase/migrations/311_kombax_progressive_club_enrollment_r117.sql'),
-  read('supabase/migrations/312_kombax_pilot_club_minimal_progressive_r117.sql'),
-  read('supabase/migrations/315_kombax_team_access_request_notifications_r117.sql'),
-  read('supabase/migrations/316_kombax_request_notification_lifecycle_r117.sql'),
-  read('supabase/migrations/317_kombax_r118_multifacet_identity_core.sql'),
-  read('supabase/migrations/318_kombax_r118_professional_credentials.sql'),
-  read('supabase/migrations/319_kombax_r118_canonical_person_discovery.sql'),
-  read('supabase/migrations/320_kombax_r118_discovery_contact_limit.sql'),
-  read('supabase/migrations/321_kombax_r118_request_outcome_notifications.sql'),
-  read('supabase/migrations/322_kombax_r118_already_linked_request_guard.sql'),
-  read('supabase/migrations/323_kombax_r118_notification_lifecycle_gateway.sql'),
-  read('supabase/migrations/324_kombax_r118_resolved_link_notification_cleanup.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/311_kombax_progressive_club_enrollment_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/312_kombax_pilot_club_minimal_progressive_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/315_kombax_team_access_request_notifications_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/316_kombax_request_notification_lifecycle_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/317_kombax_r118_multifacet_identity_core.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/318_kombax_r118_professional_credentials.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/319_kombax_r118_canonical_person_discovery.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/320_kombax_r118_discovery_contact_limit.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/321_kombax_r118_request_outcome_notifications.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/322_kombax_r118_already_linked_request_guard.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/323_kombax_r118_notification_lifecycle_gateway.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/324_kombax_r118_resolved_link_notification_cleanup.sql'),
   read('docs/R118_ARCHITECTURE_CONTRACT.md')
 ]);
 
@@ -41,13 +41,14 @@ assert.equal(makeStudentInvitationHint({...studentEntry,slug:'https://invalid.ex
 const checks=[];
 const ok=(name,value)=>{assert.ok(value,name);checks.push(name);};
 
-ok('web build 20178',/build:\s*20178/.test(config));
-ok('dist build 20178',/build:\s*20178/.test(distConfig));
-ok('android asset build 20178',/build:\s*20178/.test(androidConfig));
-ok('R118 release name',/r118-pilot-stabilization-2/.test(config)&&/r118-pilot-stabilization-2/.test(gradle));
-ok('Android versionCode 20178',/versionCode\s+20178/.test(gradle));
-ok('Android UA 20178',/KOMBAXRevision\/r118-pilot-stabilization KOMBAXApp\/2\.0\.0-rc\.13\/20178/.test(activity));
-ok('package version R118',/"version":\s*"2\.0\.0-rc\.13-r118-pilot-stabilization-2"/.test(packageJson));
+const currentBuild=Number(config.match(/build:\s*(\d+)/)?.[1]);
+const currentVersion=JSON.parse(packageJson).version;
+ok('release build advances from R118',currentBuild>=20178);
+ok('dist and Android match current build',[distConfig,androidConfig].every(s=>Number(s.match(/build:\s*(\d+)/)?.[1])===currentBuild));
+ok('release version matches config and Android',config.includes("version: '"+currentVersion+"'")&&gradle.includes("versionName '"+currentVersion+"'"));
+ok('Android versionCode matches',Number(gradle.match(/versionCode\s+(\d+)/)?.[1])===currentBuild);
+ok('Android UA matches current build',activity.includes('/2.0.0-rc.13/'+currentBuild));
+
 
 ok('R118 contract says one canonical social profile',/Perfil Social público canónico/.test(contract));
 ok('R118 contract separates entitlement subject',/subject_type \+ subject_id \+ capability/.test(contract));

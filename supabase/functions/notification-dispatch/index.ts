@@ -127,7 +127,12 @@ Deno.serve(async (request) => {
     const due=(notifications||[]).filter(n=>!n.programada_para||new Date(n.programada_para).getTime()<=Date.now())
     for(const notification of due){
       const recipientIds=new Set<string>()
-      if(notification.perfil_id)recipientIds.add(notification.perfil_id)
+      if(notification.perfil_id){
+        if(notification.club_id){
+          const {data:membership,error}=await supabase.from('miembros_club').select('perfil_id').eq('club_id',notification.club_id).eq('perfil_id',notification.perfil_id).eq('activo',true).limit(1);if(error)throw error
+          if(membership?.length)recipientIds.add(notification.perfil_id)
+        }else recipientIds.add(notification.perfil_id)
+      }
       if(!notification.perfil_id&&(notification.rol_destino||notification.audiencia==='todos')){
         let memberQuery=supabase.from('miembros_club').select('perfil_id').eq('club_id',notification.club_id).eq('activo',true)
         if(notification.rol_destino)memberQuery=memberQuery.eq('rol',notification.rol_destino)

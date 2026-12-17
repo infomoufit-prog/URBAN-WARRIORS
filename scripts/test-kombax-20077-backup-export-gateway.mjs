@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const exportFn=fs.readFileSync(new URL('../supabase/functions/backup-export-20077/index.ts',import.meta.url),'utf8');
 const verifyFn=fs.readFileSync(new URL('../supabase/functions/backup-verify-20077/index.ts',import.meta.url),'utf8');
-const mig141=fs.readFileSync(new URL('../supabase/migrations/141_kombax_backup_export_gateway_20077.sql',import.meta.url),'utf8');
-const mig142=fs.readFileSync(new URL('../supabase/migrations/142_kombax_backup_run_tracking_20077.sql',import.meta.url),'utf8');
+const mig141=fs.readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/141_kombax_backup_export_gateway_20077.sql',import.meta.url),'utf8');
+const mig142=fs.readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/142_kombax_backup_run_tracking_20077.sql',import.meta.url),'utf8');
 for(const fn of [exportFn,verifyFn]){
   assert.match(fn,/x-kombax-backup-token/);
   assert.doesNotMatch(fn,/searchParams\.get\(['"]token['"]\)/);

@@ -13,7 +13,7 @@ create function kombax_compliance.product_compliance_ready_r630(id uuid) returns
 insert into public.kombax_showcase_elementos values('00000000-0000-4000-8000-000000000010','00000000-0000-4000-8000-000000000001');
 insert into kombax_compliance.product_profiles values('00000000-0000-4000-8000-000000000010','[{"private_path":"secret.pdf"}]',true);
 insert into kombax_compliance.product_category_rules values('general_goods','General','allowed',true,true,'conditional',false,false);`);
-for(const f of ['20261006214336_product_compliance_rules_ui_fix16.sql','20261006214428_product_compliance_editor_fix16.sql'])await db.exec(await readFile(new URL('../supabase/migrations/'+f,import.meta.url),'utf8'));
+for(const f of ['20261006214336_product_compliance_rules_ui_fix16.sql','20261006214428_product_compliance_editor_fix16.sql'])await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/'+f,import.meta.url),'utf8'));
 for(const f of ['app_showcase_product_editor_fix16(uuid)','app_showcase_product_rules_fix16()']){ok((await db.query(`select has_function_privilege('authenticated','public.${f}','execute') x`)).rows[0].x);ok(!(await db.query(`select has_function_privilege('anon','public.${f}','execute') x`)).rows[0].x);}
 await assert.rejects(()=>db.query('select public.app_showcase_product_rules_fix16()'),/AUTH_REQUIRED/);n++;
 await db.query(`select set_config('qa.uid','00000000-0000-4000-8000-000000000002',false)`);

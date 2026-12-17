@@ -1,4 +1,0 @@
-KOMBAX R280 build 20178 - ZIP ACUMULATIVO DEL PILOTO
-Leer informes-tecnicos/ENTREGA_NETLIFY_Y_CARNETS_FICTICIOS_R280.md antes de desplegar.
-Incluye web, dist, Android, scripts, migraciones y los tres carnets ficticios. El directorio publico real sigue apagado. No se ha publicado.
-Para la portada/directorio local ficticio: ejecutar ABRIR_DIRECTORIO_PUBLICO_LOCAL.cmd.

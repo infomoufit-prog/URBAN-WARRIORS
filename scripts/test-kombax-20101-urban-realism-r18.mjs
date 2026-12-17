@@ -3,7 +3,7 @@ import path from 'node:path';
 const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const js=read('web/js/modules/kombax-events.js');
-const migration=read('supabase/migrations/184_kombax_events_urban_realism_20101_r18.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/184_kombax_events_urban_realism_20101_r18.sql');
 const dir=path.join(root,'web/assets/demo-events/urban-warriors-jiujitsu-interclub/fighters-realistic');
 const fighters=['malik-benitez','bruno-sato','aina-torres','hana-ribeiro','daniel-ortiz','marc-vidal','laia-costa','emma-leon','leo-martin','hugo-rios'];
 const files=fighters.map(x=>`${x}.webp`);

@@ -9,7 +9,7 @@ const tests=[];const test=(name,fn)=>tests.push([name,fn]);
 const showcase=read('web/js/modules/showcase.js');
 const premium=read('web/css/kombax-premium.css');
 const pricing=read('web/js/core/commercial-pricing.js');
-const migration=read('supabase/migrations/20260914080534_kombax_r68_showcase_seller_activation_basic_access.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/20260914080534_kombax_r68_showcase_seller_activation_basic_access.sql');
 const config=read('web/config.js');
 const gradle=read('android/app/build.gradle');
 const mainActivity=read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java');

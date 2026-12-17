@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const read=p=>readFileSync(resolve(root,p),'utf8');
 const must=(ok,msg)=>{if(!ok)throw new Error(`20041: ${msg}`)};
-const migration='supabase/migrations/067_kombax_content_lifecycle_media_20041.sql';
+const migration='supabase/migration_archive/R306_no_ejecutar/067_kombax_content_lifecycle_media_20041.sql';
 must(existsSync(resolve(root,migration)),'falta migración 067');
 const sql=read(migration),repos=read('web/js/core/repositories.js'),social=read('web/js/modules/kombax-social.js'),showcase=read('web/js/modules/showcase.js'),publicProfile=read('web/js/modules/public-profile.js'),clubProfile=read('web/js/modules/club-profile.js'),material=read('web/js/modules/comms-material.js'),appCss=read('web/css/app.css'),premium=read('web/css/kombax-premium.css'),config=read('web/config.js');
 

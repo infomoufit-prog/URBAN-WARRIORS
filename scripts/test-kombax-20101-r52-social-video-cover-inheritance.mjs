@@ -4,8 +4,8 @@ const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const repo=read('web/js/core/repositories.js');
 const social=read('web/js/modules/kombax-social.js');
-const migration=read('supabase/migrations/246_kombax_social_album_cover_inheritance_r52.sql');
-const r51=read('supabase/migrations/245_kombax_video_covers_album_framing_r51.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/246_kombax_social_album_cover_inheritance_r52.sql');
+const r51=read('supabase/migration_archive/R306_no_ejecutar/245_kombax_video_covers_album_framing_r51.sql');
 let ok=0,fail=0;
 const test=(name,condition)=>{if(condition){console.log('PASS',name);ok++;}else{console.error('FAIL',name);fail++;}};
 

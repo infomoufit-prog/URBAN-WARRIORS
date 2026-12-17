@@ -186,7 +186,7 @@
 }
 
 /* Descubrir uses the Social photo, not the Social red accents. */
-#kx-discover-surface .kx-brand-hero-discover{--kx-hero-accent:#61ff70;--kx-hero-rgb:97,255,112;--kx-hero-photo-position:76% top;--kx-smoke-a:url('../assets/brand-heroes/smoke-alpha-neutral.webp');--kx-smoke-c:url('../assets/brand-heroes/smoke-alpha-neutral.webp');min-height:clamp(318px,34vw,440px);margin:0;border-color:#326b3d;background:#061009}
+#kx-discover-surface .kx-brand-hero-discover{--kx-hero-accent:#61ff70;--kx-hero-rgb:97,255,112;--kx-hero-photo-position:76% 18%;--kx-smoke-a:url('../assets/brand-heroes/smoke-alpha-neutral.webp');--kx-smoke-c:url('../assets/brand-heroes/smoke-alpha-neutral.webp');min-height:clamp(318px,34vw,440px);margin:0;border-color:#326b3d;background:#061009}
 #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-copy{box-sizing:border-box;width:min(61%,700px);padding:clamp(22px,3.8vw,48px)}
 #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-photo{filter:saturate(1.03) contrast(1.03)}
 #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-media:after{background:linear-gradient(90deg,#050b07 1%,#07120af5 26%,#0b190fc4 48%,#0b211238 74%,#08160d33 100%),linear-gradient(135deg,#10251a4d,transparent 61%,#3acab810)}
@@ -197,7 +197,7 @@
 @media(max-width:620px){
  #kx-discover-surface .kx-brand-hero-discover{min-height:335px;border-radius:19px}
  #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-media{inset:0 0 auto;height:67%}
- #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-photo{object-position:72% top!important}
+ #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-photo{object-position:76% 19%!important}
  #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-media:after{background:linear-gradient(180deg,#17592313 0%,#10181118 36%,#09190ecc 76%,#061009 100%)}
  #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-copy{min-height:inherit;width:100%!important;padding:142px 15px 19px;background:linear-gradient(0deg,#061009 12%,#080b10ed 43%,#080b1000 76%)}
  #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-lockup{margin-bottom:10px}

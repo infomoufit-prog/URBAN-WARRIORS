@@ -36,6 +36,6 @@ ok('Social retains R56 publication/profile contract',social.includes('function q
 ok(currentBuild>=20108?'Showcase preserves deliberate R58+ evolution':'Showcase module is unchanged from R55',currentBuild>=20108?(showcase.includes("media:'Media / Creador'")&&(showcase.includes('Consultar en Showcase')||showcase.includes('Me interesa'))):sha(showcase)==='af769c24f454393515da9822077d62159953d263405178a7952edd6b8f0edbae');
 ok(currentBuild>=20110?'Events preserves deliberate R60 navigation/media evolution':'Events module is unchanged from R55',currentBuild>=20110?(events.includes('openEvent')&&events.includes('invalidateEventDetail')&&events.includes('eventDetailInflight')):sha(events)==='2bc0f20a14f84e2d8164d250de1ca03eeba484ebe31fff73a5df0624d3345549');
 ok(currentBuild>=20108?'Repositories preserve R58+ membership evolution':'Repositories are unchanged from R55',currentBuild>=20109?(repos.includes('app_kombax_mis_membresias_r58')&&repos.includes('app_kombax_preinscripcion_aprobar_r59')):currentBuild>=20108?repos.includes('app_kombax_mis_membresias_r58'):sha(repos)==='dfd0474ed65336208a66b620f85f842419fee19de54418edf072e9b2e6f3c4c4');
-const migrations=await readdir(new URL('../supabase/migrations/',import.meta.url));
+const migrations=await readdir(new URL('../supabase/migration_archive/R306_no_ejecutar/',import.meta.url));
 ok('R56 is frontend-only with no new database migration',!migrations.some(x=>/r56/i.test(x)));
 console.log('R56 public profile UX/freeze candidate: 25/25 PASS');

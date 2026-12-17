@@ -5,8 +5,8 @@ const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RELEASE F: ${msg}`);console.log(`OK RELEASE F: ${msg}`)};
 const [schema,reminders,rollbackSchema,rollbackReminders,repos,ui,financeUi,dispatch,paymentWorker]=await Promise.all([
-  read('supabase/migrations/025_material_validation_finance.sql'),
-  read('supabase/migrations/026_material_payment_reminders.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/025_material_validation_finance.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/026_material_payment_reminders.sql'),
   read('supabase/rollbacks/025_material_validation_finance.sql'),
   read('supabase/rollbacks/026_material_payment_reminders.sql'),
   read('web/js/core/repositories.js'),

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const migration=read('supabase/migrations/247_kombax_network_public_profiles_r53.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/247_kombax_network_public_profiles_r53.sql');
 const network=read('web/js/modules/social-network.js');
 const profile=read('web/js/modules/public-profile.js');
 const social=read('web/js/modules/kombax-social.js');

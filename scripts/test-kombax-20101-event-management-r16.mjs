@@ -20,7 +20,7 @@ const checks=[
  ["R14 creator preserved",/EVENT CREATOR · R(?:14|1[5-9]|2\d)/.test(events)],
  ["R15 responsive tuning preserved",read("web/css/kombax-brand-heroes.css").includes("KOMBAX 20.101 R15 · RESPONSIVE VISUAL TUNING")],
  ["cache bust R16",revisionAtLeast(index,16)&&revisionAtLeast(sw,16,'media-r')],
- ["no backend changes introduced",fs.existsSync(path.join(root,"supabase/migrations/181_kombax_events_creator_participant_update_20101_r14.sql"))],
+ ["no backend changes introduced",fs.existsSync(path.join(root,"supabase/migration_archive/R306_no_ejecutar/181_kombax_events_creator_participant_update_20101_r14.sql"))],
 ];
 let bad=0;for(const [name,ok] of checks){console.log(`${ok?"PASS":"FAIL"} · ${name}`);if(!ok)bad++;}
 if(bad)process.exit(1);

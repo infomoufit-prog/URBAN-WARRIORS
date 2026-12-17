@@ -14,7 +14,7 @@ for(const n of [1,2,3,4,5,6])await db.query('insert into perfiles values($1)',[i
 for(const [n,type] of [[1,'competidor'],[2,'competidor'],[3,'competidor'],[4,'federacion'],[5,'federacion']])await db.query('insert into perfiles_kombax_directos values($1,$2,$3,\'activo\',\'verificado\',$4)',[id(n+100),id(n),type,'QA '+n]);
 for(const [n,age] of [[1,30],[2,31],[3,17]])await db.query("insert into kombax_account_private_r117 values($1,(current_date-make_interval(years=>$2))::date)",[id(n),age]);
 await db.query("insert into kombax_social_perfiles values($1,$2,true,'activo')",[id(201),id(101)]);
-await db.exec(fs.readFileSync('supabase/migrations/20261215171000_kombax_sport_directory_r280.sql','utf8'));
+await db.exec(fs.readFileSync('supabase/migration_archive/R306_no_ejecutar/20261215171000_kombax_sport_directory_r280.sql','utf8'));
 const save=(n,visible=true,social=false,fights=10,wins=6,losses=3,draws=1)=>query('select kx_sport_save_r280($1,$2,$3,$4,$5,$6,$7,$8,$9) v',[id(n+100),'Homónimo QA','Zona QA',visible,social,fights,wins,losses,draws]);
 const search=(aid=null,issuer=null,discipline='',validity='all')=>query('select kx_sport_directory_r280($1,$2,$3,$4,$5,$6) v',[aid,'',issuer,discipline,'',validity]);
 const imp=(issuer,athlete,ref,kind='competitor',discipline='MMA',from='2020-01-01',until='2099-01-01')=>query('select kx_sport_import_r280($1,$2,$3,$4,$5,$6,$7,$8,$9) v',[id(issuer+100),athlete,ref,discipline,'QA','QA-Season',kind,from,until]);
@@ -31,7 +31,7 @@ await as(1);await save(1,true,false);ok('Social independiente',!(await query('se
 await as(0);await assert.rejects(search(),/AUTH_REQUIRED/);ok('anónimo bloqueado',true);
 ok('tabla no concedida a authenticated',!(await query("select has_table_privilege('authenticated','public.kx_sport_athletes_r280','select') v")));
 
-await db.exec(fs.readFileSync('supabase/migrations/20261215190000_kombax_discovery_federated_r280.sql','utf8'));
+await db.exec(fs.readFileSync('supabase/migration_archive/R306_no_ejecutar/20261215190000_kombax_discovery_federated_r280.sql','utf8'));
 await as(1);await save(1,true);await as(6);
 ok('filtro federacion vigente',await query("select kx_discovery_license_match_r280($1,$2::jsonb) v",[id(1),JSON.stringify({federation_id:id(105),license_validity:'current'})]));
 ok('filtro emisor revocado no vigente',!(await query("select kx_discovery_license_match_r280($1,$2::jsonb) v",[id(1),JSON.stringify({federation_id:id(104),license_validity:'current'})])));

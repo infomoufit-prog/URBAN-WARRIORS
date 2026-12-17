@@ -20,8 +20,8 @@ const gateway=read('web/js/modules/gateway.js');
 const showcase=read('web/js/modules/showcase.js');
 const events=read('web/js/modules/kombax-events.js');
 const admin=read('web/js/modules/platform-admin.js');
-const r66=read('supabase/migrations/20260913232901_kombax_r66_commercial_discovery_onboarding.sql');
-const founderGuard=read('supabase/migrations/20260913233235_kombax_r66_founder_monthly_guard.sql');
+const r66=read('supabase/migration_archive/R306_no_ejecutar/20260913232901_kombax_r66_commercial_discovery_onboarding.sql');
+const founderGuard=read('supabase/migration_archive/R306_no_ejecutar/20260913233235_kombax_r66_founder_monthly_guard.sql');
 
 // Identity / discovery
 
@@ -126,8 +126,8 @@ test('R64.4 commercial prices and limits remain unchanged',()=>{
 });
 
 test('R66 migrations match the two live-applied migration versions packaged for Work',()=>{
-  assert.ok(fs.existsSync(path.join(root,'supabase/migrations/20260913232901_kombax_r66_commercial_discovery_onboarding.sql')));
-  assert.ok(fs.existsSync(path.join(root,'supabase/migrations/20260913233235_kombax_r66_founder_monthly_guard.sql')));
+  assert.ok(fs.existsSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/20260913232901_kombax_r66_commercial_discovery_onboarding.sql')));
+  assert.ok(fs.existsSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/20260913233235_kombax_r66_founder_monthly_guard.sql')));
 });
 
 test('SaaS Billing remains intentionally out of scope',()=>{

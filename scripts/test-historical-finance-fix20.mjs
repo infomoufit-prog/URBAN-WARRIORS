@@ -31,9 +31,9 @@ declare r jsonb;begin
  if r is not null then return r;end if;
  r:=jsonb_build_object('data',jsonb_build_object('socio_id',$2->'member'->>'id'));
  insert into public.kombax_member_batch_requests_r120 values($3,auth.uid(),$1,$2,r);return r;end $$;`);
-const paymentSql=readFileSync('supabase/migrations/012_operational_integrity_v152.sql','utf8').split('create or replace function public.registrar_cobro_cuota(',2)[1].split('end; $$;',1)[0];
+const paymentSql=readFileSync('supabase/migration_archive/R306_no_ejecutar/012_operational_integrity_v152.sql','utf8').split('create or replace function public.registrar_cobro_cuota(',2)[1].split('end; $$;',1)[0];
 await db.exec('create or replace function public.registrar_cobro_cuota('+paymentSql+'end; $$;');
-await db.exec(readFileSync('supabase/migrations/20261007195031_member_seniority_historical_finance_fix20.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261007195031_member_seniority_historical_finance_fix20.sql','utf8'));
 await as(admin);
 const payload={socio_id:student,estado:'pendiente',concepto:'Karate histórico',importe:50,periodo:'2020-01-01',vencimiento:'2020-01-10'};
 const call=(p,r=id(20),c=club)=>db.query('select app_kombax_historical_finance_fix20($1,$2,$3) result',[c,JSON.stringify(p),r]);

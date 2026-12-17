@@ -32,7 +32,7 @@ assert(app.includes('login-password-toggle')&&app.includes('eyeOff'),'login inco
 assert(app.includes('backend.signIn')&&app.includes('renderClubLogin'),'rediseño conserva flujo de autenticación existente');
 for(const p of ['web/assets/icons/icon-192.png','web/assets/icons/icon-512.png','web/assets/icons/icon-maskable-512.png','android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png'])assert(await exists(p),`${p} disponible`);
 for(const n of [37,38,39,40,41,42]){
-  const files=await readdir(resolve(root,'supabase/migrations'));
+  const files=await readdir(resolve(root,'supabase/migration_archive/R306_no_ejecutar'));
   assert(files.some(f=>f.startsWith(String(n).padStart(3,'0')+'_')),`migración ${String(n).padStart(3,'0')} sigue empaquetada`);
 }
 const forbidden=['.env','keystore.properties'];

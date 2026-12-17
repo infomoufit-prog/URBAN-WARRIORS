@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const sql=fs.readFileSync(path.join(root,'supabase/migrations/128_kombax_verifier_storage_least_privilege_20072.sql'),'utf8');
+const sql=fs.readFileSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/128_kombax_verifier_storage_least_privilege_20072.sql'),'utf8');
 assert.match(sql,/kombax_verification_docs_select_v128/);
 assert.match(sql,/app_kombax_es_verificador_v117\(\)/);
 assert.match(sql,/kombax_verification_docs_delete_v128/);

@@ -6,7 +6,7 @@ const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC12 FINANCE: ${msg}`);console.log(`OK RC12 FINANCE: ${msg}`)};
 
 const [migration,preflight,verify,transactional,rollback,ui,repos]=await Promise.all([
-  read('supabase/migrations/031_finance_receipts_breakdown.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/031_finance_receipts_breakdown.sql'),
   read('supabase/verification/preflight_031_finance_receipts.sql'),
   read('supabase/verification/verify_031_finance_receipts.sql'),
   read('supabase/verification/test_031_receipts_transactional.sql'),

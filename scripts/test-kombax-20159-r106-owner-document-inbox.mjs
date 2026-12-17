@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const root=process.cwd();
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
-const migration=read('supabase/migrations/294_kombax_owner_document_inbox_r106.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/294_kombax_owner_document_inbox_r106.sql');
 const edge=read('supabase/functions/kombax-owner-agents-r105/index.ts');
 const repo=read('web/js/core/repositories.js');
 const ui=read('web/js/modules/platform-admin.js');

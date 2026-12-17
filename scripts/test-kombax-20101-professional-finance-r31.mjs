@@ -1,7 +1,7 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const schema=read('supabase/migrations/202_kombax_professional_basic_finance_20101_r31.sql');
-const runtime=read('supabase/migrations/203_kombax_professional_finance_runtime_20101_r31.sql');
+const schema=read('supabase/migration_archive/R306_no_ejecutar/202_kombax_professional_basic_finance_20101_r31.sql');
+const runtime=read('supabase/migration_archive/R306_no_ejecutar/203_kombax_professional_finance_runtime_20101_r31.sql');
 const ui=read('web/js/modules/professional-finance.js');const adapter=read('web/js/core/finance-adapter.js');const repos=read('web/js/core/repositories.js');const hub=read('web/js/modules/managed-profile-hub.js');const index=read('web/index.html');const sw=read('web/service-worker.js');
 const checks=[
  ['No fake Club tenancy',!schema.includes('club_id uuid')&&schema.includes('professional_profile_id uuid not null')&&runtime.includes("'fake_club',false")],

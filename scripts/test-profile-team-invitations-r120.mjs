@@ -30,7 +30,7 @@ try{
  insert into kombax_account_private_r117 values('${owner}',current_date-interval '30 years'),('${target}',current_date-interval '25 years'),('${outsider}',current_date-interval '25 years'),('${minor}',current_date-interval '17 years');
  insert into perfiles_kombax_directos values('${brand}','${owner}','marca','activo','QA Brand'),('${other}','${outsider}','marca','activo','Other Brand'),('${club}','${owner}','club','activo','Pilot');`);
  await db.exec(readFileSync(new URL('./fixtures/profile-manager-v070-before-r120.sql',import.meta.url),'utf8'));
- await db.exec(readFileSync(new URL('../supabase/migrations/20261005142905_kombax_profile_team_invitations_r120.sql',import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261005142905_kombax_profile_team_invitations_r120.sql',import.meta.url),'utf8'));
  await rejects('team.invite',{profile_id:brand,email:'team@example.invalid'},/AUTH_REQUIRED/);
  await as(outsider);await rejects('team.invite',{profile_id:brand,email:'team@example.invalid'},/PROFILE_ADMIN_REQUIRED/);
  await as(owner);await rejects('team.invite',{profile_id:club,email:'team@example.invalid'},/EXISTING_MEMBERSHIP_FLOW/);

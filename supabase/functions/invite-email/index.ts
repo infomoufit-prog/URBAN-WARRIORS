@@ -52,7 +52,8 @@ Deno.serve(async(req:Request)=>{
   const key=Deno.env.get('SUPABASE_ANON_KEY')||'';
   const resend=Deno.env.get('RESEND_API_KEY')||'';
   const from=Deno.env.get('KOMBAX_INVITE_FROM')||'KOMBAX <no-reply@kombax.es>';
-  const web=(Deno.env.get('KOMBAX_WEB_URL')||'https://kombax.es').replace(/\/+$/,'');
+  const web=(Deno.env.get('KOMBAX_WEB_URL')||(base==='https://poggsobhtutbuagjiydc.supabase.co'?'https://kombax.es':'')).replace(/\/+$/,'');
+  try{const u=new URL(web);if(u.username||u.password||u.pathname!=='/'||u.search||u.hash||!(u.protocol==='https:'||u.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(u.hostname)))throw Error();}catch{return json(503,{ok:false,error:'web_not_configured'});}
   if(!base||!key)return json(503,{ok:false,error:'backend_not_configured'});
 
   let invite:any;

@@ -28,7 +28,7 @@ try{
  insert into disciplinas values('${d1}','${club}'),('${d2}','${club}');
  insert into miembros_club(club_id,perfil_id,rol,activo,coordinacion) values
  ('${club}','${owner}','direccion',true,false),('${club}','${coach}','monitor',true,false),('${club}','${coord}','secretaria',true,true),('${club}','${coord}','economia',true,true),('${club}','${coord}','comunicacion',true,true);`);
- await db.exec(readFileSync(new URL('../supabase/migrations/20261006093011_club_grade_team_role_fix14.sql',import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261006093011_club_grade_team_role_fix14.sql',import.meta.url),'utf8'));
  await as(owner);
  const change=(target,role,c=club)=>db.query('select app_kombax_club_team_role_fix14($1,$2,$3) v',[c,target,role]);
  await change(coach,'coordinacion');ok('monitor becomes coordination with three functions',(await db.query('select count(*)::int n from miembros_club where perfil_id=$1 and activo and coordinacion',[coach])).rows[0].n===3);
@@ -66,7 +66,7 @@ try{
  create function app_kombax_es_moderador_v041() returns boolean language sql stable as $$select false$$;
  create function app_kombax_es_platform_admin_v055() returns boolean language sql stable as $$select false$$;
  create function kombax_commercial.active_plan_r64(text,uuid) returns text language sql stable as $$select null::text$$;`);
- await db.exec(readFileSync(new URL('../supabase/migrations/20261006093718_club_owner_final_decisions_fix14.sql',import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261006093718_club_owner_final_decisions_fix14.sql',import.meta.url),'utf8'));
  await as(coord);await reject("select app_kombax_eliminacion_mutate_v047('kombax.deletion.request',jsonb_build_object('alcance','club','club_id',$1::text),$2)",[club,id(60)],/KOMBAX_DELETION_CLUB_FORBIDDEN/);
  await as(owner);const deletion=await db.query("select app_kombax_eliminacion_mutate_v047('kombax.deletion.request',jsonb_build_object('alcance','club','club_id',$1::text),$2) v",[club,id(61)]);ok('club owner can request deletion',deletion.rows[0].v.ok);
  await db.query("insert into kombax_showcase_marcas values($1,$2,'marca',null)",[id(70),id(71)]);

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T18:16:35.567Z",
+  "generated_at": "2026-12-17T22:17:15.671Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -8,6 +8,7 @@
     "web/js/core/assist-specialists.js",
     "web/js/core/backend.js",
     "web/js/core/capability-resolver.js",
+    "web/js/core/club-invite-entry.js",
     "web/js/core/club-navigation.js",
     "web/js/core/club-session-role.js",
     "web/js/core/club-workspaces.js",
@@ -23,18 +24,25 @@
     "web/js/core/identity-context.js",
     "web/js/core/internal-club-license.js",
     "web/js/core/invitations.js",
+    "web/js/core/kombax-quick-access.js",
     "web/js/core/media.js",
     "web/js/core/member-enrollment.js",
     "web/js/core/moderation-filters.js",
+    "web/js/core/native-push-backend.js",
+    "web/js/core/native-push-registration.js",
     "web/js/core/owner-insights-r278.js",
     "web/js/core/permissions.js",
     "web/js/core/personal-space.js",
     "web/js/core/platform.js",
     "web/js/core/profile-registry.js",
+    "web/js/core/public-directory-config.js",
+    "web/js/core/public-directory-model.js",
     "web/js/core/query-cache.js",
+    "web/js/core/release-readiness.js",
     "web/js/core/repositories.js",
     "web/js/core/security-go-live-20084.js",
     "web/js/core/social-identity-resolution.js",
+    "web/js/core/sport-catalog-options.js",
     "web/js/core/state.js",
     "web/js/core/supabase.js",
     "web/js/core/telemetry.js",
@@ -51,6 +59,9 @@
     "web/js/modules/auth-recovery.js",
     "web/js/modules/brand-business.js",
     "web/js/modules/brand-hub.js",
+    "web/js/modules/club-counter-sales.js",
+    "web/js/modules/club-group-access.js",
+    "web/js/modules/club-groups-pilot.js",
     "web/js/modules/club-kombax-hub.js",
     "web/js/modules/club-poster.js",
     "web/js/modules/club-profile.js",
@@ -69,6 +80,7 @@
     "web/js/modules/fighter-discovery.js",
     "web/js/modules/finance-context.js",
     "web/js/modules/finance-guide.js",
+    "web/js/modules/finance-navigation-layout.js",
     "web/js/modules/finance-premium-bootstrap.js",
     "web/js/modules/finance-premium.js",
     "web/js/modules/finance.js",
@@ -88,6 +100,7 @@
     "web/js/modules/media-content-center.js",
     "web/js/modules/moderation-notices.js",
     "web/js/modules/organization-billing.js",
+    "web/js/modules/owner-agent-approvals.js",
     "web/js/modules/owner-content-moderation.js",
     "web/js/modules/payments-center.js",
     "web/js/modules/plan-services.js",
@@ -104,18 +117,25 @@
     "web/js/modules/profile-conversations.js",
     "web/js/modules/profile-operations.js",
     "web/js/modules/profile-team.js",
+    "web/js/modules/public-directory.js",
     "web/js/modules/public-profile.js",
     "web/js/modules/pwa-install.js",
     "web/js/modules/resource-center.js",
+    "web/js/modules/showcase-buyer-center.js",
     "web/js/modules/showcase-cart.js",
     "web/js/modules/showcase-compliance.js",
+    "web/js/modules/showcase-public.js",
+    "web/js/modules/showcase-seller-journey.js",
     "web/js/modules/showcase.js",
     "web/js/modules/social-network.js",
     "web/js/modules/social-post-management.js",
     "web/js/modules/spectator-hub.js",
+    "web/js/modules/sport-card-links.js",
+    "web/js/modules/sport-card-organizations.js",
     "web/js/modules/sport-directory.js",
     "web/js/modules/sport-examples.js",
     "web/js/modules/sports-profile.js",
+    "web/js/modules/student-invites-admin.js",
     "web/js/modules/support-privacy.js",
     "web/js/modules/training.js",
     "web/js/modules/work-scopes.js",
@@ -130,22 +150,26 @@
     "web/js/ui/managed-profile-navigation.js",
     "web/js/ui/media-framing.js",
     "web/js/ui/member-enrollment-picker.js",
+    "web/js/ui/mobile-push-offer.js",
     "web/js/ui/personal-navigation.js",
     "web/js/ui/product-catalog-view.js",
+    "web/js/ui/profile-request-options.js",
     "web/js/ui/social-profile-invitation.js",
+    "web/js/ui/usage-help-public-page.js",
     "web/js/ui/usage-help.js",
-    "web/js/ui/video-cover.js"
+    "web/js/ui/video-cover.js",
+    "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5258,
-  "covered": 5002,
-  "unresolved": 256,
-  "coverage": 95.13,
-  "skipped": 481,
+  "phrases": 5452,
+  "covered": 5202,
+  "unresolved": 250,
+  "coverage": 95.41,
+  "skipped": 506,
   "files": {
     "web/js/app.js": {
-      "total": 123,
-      "covered": 123,
-      "skipped": 7,
+      "total": 134,
+      "covered": 134,
+      "skipped": 6,
       "coverage": 100
     },
     "web/js/core/account-birth-date.js": {
@@ -173,15 +197,21 @@
       "coverage": 100
     },
     "web/js/core/backend.js": {
-      "total": 49,
-      "covered": 48,
+      "total": 52,
+      "covered": 51,
       "skipped": 5,
-      "coverage": 97.96
+      "coverage": 98.08
     },
     "web/js/core/capability-resolver.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/club-invite-entry.js": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 2,
       "coverage": 100
     },
     "web/js/core/club-navigation.js": {
@@ -274,6 +304,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/kombax-quick-access.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/media.js": {
       "total": 12,
       "covered": 11,
@@ -287,6 +323,18 @@
       "coverage": 100
     },
     "web/js/core/moderation-filters.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/native-push-backend.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/native-push-registration.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -322,7 +370,25 @@
       "skipped": 6,
       "coverage": 100
     },
+    "web/js/core/public-directory-config.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/public-directory-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/query-cache.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/release-readiness.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -343,6 +409,12 @@
     "web/js/core/social-identity-resolution.js": {
       "total": 1,
       "covered": 1,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/sport-catalog-options.js": {
+      "total": 8,
+      "covered": 8,
       "skipped": 0,
       "coverage": 100
     },
@@ -371,10 +443,10 @@
       "coverage": 100
     },
     "web/js/core/utils.js": {
-      "total": 62,
-      "covered": 59,
+      "total": 69,
+      "covered": 66,
       "skipped": 0,
-      "coverage": 95.16
+      "coverage": 95.65
     },
     "web/js/core/verification-visual.js": {
       "total": 1,
@@ -419,14 +491,14 @@
       "coverage": 100
     },
     "web/js/modules/admin.js": {
-      "total": 167,
-      "covered": 165,
+      "total": 168,
+      "covered": 166,
       "skipped": 7,
-      "coverage": 98.8
+      "coverage": 98.81
     },
     "web/js/modules/auth-recovery.js": {
-      "total": 18,
-      "covered": 18,
+      "total": 19,
+      "covered": 19,
       "skipped": 1,
       "coverage": 100
     },
@@ -437,6 +509,24 @@
       "coverage": 100
     },
     "web/js/modules/brand-hub.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/club-counter-sales.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/club-group-access.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/club-groups-pilot.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -545,10 +635,16 @@
       "coverage": 100
     },
     "web/js/modules/finance-guide.js": {
-      "total": 5,
-      "covered": 0,
+      "total": 6,
+      "covered": 2,
       "skipped": 2,
-      "coverage": 0
+      "coverage": 33.33
+    },
+    "web/js/modules/finance-navigation-layout.js": {
+      "total": 23,
+      "covered": 23,
+      "skipped": 0,
+      "coverage": 100
     },
     "web/js/modules/finance-premium-bootstrap.js": {
       "total": 3,
@@ -557,8 +653,8 @@
       "coverage": 100
     },
     "web/js/modules/finance-premium.js": {
-      "total": 110,
-      "covered": 110,
+      "total": 105,
+      "covered": 105,
       "skipped": 24,
       "coverage": 100
     },
@@ -569,22 +665,22 @@
       "coverage": 100
     },
     "web/js/modules/gateway.js": {
-      "total": 292,
-      "covered": 268,
+      "total": 295,
+      "covered": 274,
       "skipped": 7,
-      "coverage": 91.78
+      "coverage": 92.88
     },
     "web/js/modules/groups-members.js": {
-      "total": 182,
-      "covered": 182,
+      "total": 155,
+      "covered": 155,
       "skipped": 13,
       "coverage": 100
     },
     "web/js/modules/guides.js": {
       "total": 1,
-      "covered": 0,
+      "covered": 1,
       "skipped": 0,
-      "coverage": 0
+      "coverage": 100
     },
     "web/js/modules/help-legal.js": {
       "total": 324,
@@ -605,10 +701,10 @@
       "coverage": 100
     },
     "web/js/modules/kombax-discovery.js": {
-      "total": 75,
-      "covered": 74,
+      "total": 78,
+      "covered": 77,
       "skipped": 9,
-      "coverage": 98.67
+      "coverage": 98.72
     },
     "web/js/modules/kombax-event-visuals.js": {
       "total": 7,
@@ -661,6 +757,12 @@
     "web/js/modules/organization-billing.js": {
       "total": 0,
       "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/owner-agent-approvals.js": {
+      "total": 9,
+      "covered": 9,
       "skipped": 0,
       "coverage": 100
     },
@@ -760,19 +862,31 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/modules/public-directory.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/modules/public-profile.js": {
-      "total": 93,
-      "covered": 89,
+      "total": 95,
+      "covered": 91,
       "skipped": 10,
-      "coverage": 95.7
+      "coverage": 95.79
     },
     "web/js/modules/pwa-install.js": {
-      "total": 18,
-      "covered": 18,
+      "total": 20,
+      "covered": 20,
       "skipped": 0,
       "coverage": 100
     },
     "web/js/modules/resource-center.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/showcase-buyer-center.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -790,11 +904,23 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/modules/showcase-public.js": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/modules/showcase-seller-journey.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
     "web/js/modules/showcase.js": {
-      "total": 340,
-      "covered": 336,
+      "total": 323,
+      "covered": 320,
       "skipped": 16,
-      "coverage": 98.82
+      "coverage": 99.07
     },
     "web/js/modules/social-network.js": {
       "total": 0,
@@ -814,22 +940,40 @@
       "skipped": 0,
       "coverage": 100
     },
-    "web/js/modules/sport-directory.js": {
-      "total": 23,
-      "covered": 23,
+    "web/js/modules/sport-card-links.js": {
+      "total": 30,
+      "covered": 30,
+      "skipped": 2,
+      "coverage": 100
+    },
+    "web/js/modules/sport-card-organizations.js": {
+      "total": 0,
+      "covered": 0,
       "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/sport-directory.js": {
+      "total": 58,
+      "covered": 58,
+      "skipped": 10,
       "coverage": 100
     },
     "web/js/modules/sport-examples.js": {
       "total": 3,
       "covered": 3,
-      "skipped": 2,
+      "skipped": 3,
       "coverage": 100
     },
     "web/js/modules/sports-profile.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/student-invites-admin.js": {
+      "total": 51,
+      "covered": 51,
+      "skipped": 5,
       "coverage": 100
     },
     "web/js/modules/support-privacy.js": {
@@ -839,9 +983,9 @@
       "coverage": 100
     },
     "web/js/modules/training.js": {
-      "total": 52,
-      "covered": 52,
-      "skipped": 9,
+      "total": 62,
+      "covered": 62,
+      "skipped": 11,
       "coverage": 100
     },
     "web/js/modules/work-scopes.js": {
@@ -869,8 +1013,8 @@
       "coverage": 100
     },
     "web/js/ui/brand-hero.js": {
-      "total": 0,
-      "covered": 0,
+      "total": 1,
+      "covered": 1,
       "skipped": 0,
       "coverage": 100
     },
@@ -887,8 +1031,8 @@
       "coverage": 100
     },
     "web/js/ui/conversation-ui.js": {
-      "total": 0,
-      "covered": 0,
+      "total": 1,
+      "covered": 1,
       "skipped": 0,
       "coverage": 100
     },
@@ -916,6 +1060,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/mobile-push-offer.js": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/personal-navigation.js": {
       "total": 2,
       "covered": 2,
@@ -928,15 +1078,27 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/profile-request-options.js": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/social-profile-invitation.js": {
       "total": 5,
       "covered": 5,
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/usage-help-public-page.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/usage-help.js": {
-      "total": 33,
-      "covered": 33,
+      "total": 40,
+      "covered": 40,
       "skipped": 5,
       "coverage": 100
     },
@@ -944,6 +1106,12 @@
       "total": 12,
       "covered": 12,
       "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/workspace-overview.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 2,
       "coverage": 100
     }
   },
@@ -1270,10 +1438,6 @@
     },
     {
       "file": "web/js/modules/finance-guide.js",
-      "value": "Ver en KOMBAX Guías"
-    },
-    {
-      "file": "web/js/modules/finance-guide.js",
       "value": "Revisa perfil público, logo, alumnos, permisos y estado de Stripe."
     },
     {
@@ -1350,10 +1514,6 @@
     },
     {
       "file": "web/js/modules/gateway.js",
-      "value": "Tu cuenta KOMBAX es única y gratuita. Puedes añadir perfiles y capacidades compatibles sin perder los que ya tienes; cada verificación y cada organización conservan sus propios permisos."
-    },
-    {
-      "file": "web/js/modules/gateway.js",
       "value": "Crea o utiliza tu cuenta KOMBAX. Tras confirmar el correo, completarás los datos básicos y, mientras la ventana tenga plazas, el sistema activará directamente el Club Piloto Premium."
     },
     {
@@ -1362,23 +1522,11 @@
     },
     {
       "file": "web/js/modules/gateway.js",
-      "value": "Identidad pública gratuita · suscripción organizativa independiente"
-    },
-    {
-      "file": "web/js/modules/gateway.js",
-      "value": "Faceta personal · verificación independiente cuando corresponda"
-    },
-    {
-      "file": "web/js/modules/gateway.js",
       "value": "Una cuenta, un Perfil Social, varias capacidades"
     },
     {
       "file": "web/js/modules/gateway.js",
       "value": "Tu Perfil Social personal no se duplica. Puedes ser Miembro, Competidor y Profesional con la misma cuenta. Los roles de Club, las verificaciones y las suscripciones de organizaciones se gestionan por separado."
-    },
-    {
-      "file": "web/js/modules/guides.js",
-      "value": "Guía de Finanzas"
     },
     {
       "file": "web/js/modules/help-legal.js",
@@ -1955,10 +2103,6 @@
     {
       "file": "web/js/modules/public-profile.js",
       "value": "Una sola identidad pública. Las capacidades y credenciales se verifican por separado."
-    },
-    {
-      "file": "web/js/modules/showcase.js",
-      "value": "Verificación de la identidad vendedora necesaria"
     },
     {
       "file": "web/js/modules/showcase.js",

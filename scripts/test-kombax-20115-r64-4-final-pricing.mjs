@@ -8,7 +8,7 @@ const not=(txt,frag,msg=frag)=>assert.ok(!txt.includes(frag),`Unexpected ${msg}`
 const pricing=read('web/js/core/commercial-pricing.js');
 const events=read('web/js/modules/kombax-events.js');
 const showcase=read('web/js/modules/showcase.js');
-const migration=read('supabase/migrations/20260913231000_kombax_r644_destacar_accessible.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/20260913231000_kombax_r644_destacar_accessible.sql');
 const stripeCheckout=read('supabase/functions/stripe-checkout/index.ts');
 const tests=[]; const test=(n,f)=>tests.push([n,f]);
 

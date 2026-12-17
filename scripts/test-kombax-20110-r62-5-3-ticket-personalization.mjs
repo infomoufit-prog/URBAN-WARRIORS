@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
-const sql=read('supabase/migrations/20260911085236_kombax_r6253_event_ticket_personalization.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/20260911085236_kombax_r6253_event_ticket_personalization.sql');
 const repos=read('web/js/core/repositories.js');
 const events=read('web/js/modules/kombax-events.js');
 const css=read('web/css/kombax-events.css');

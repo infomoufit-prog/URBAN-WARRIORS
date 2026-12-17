@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const base=new URL('../',import.meta.url);
 const file=p=>readFileSync(new URL(p,base),'utf8');
-const social=file('web/js/modules/kombax-social.js'),instagram=file('web/js/modules/instagram-integration.js'),events=file('web/js/modules/kombax-events.js'),repos=file('web/js/core/repositories.js'),sql=file('supabase/migrations/20261014214000_kombax_event_ticket_categories_preflight_r269.sql');
+const social=file('web/js/modules/kombax-social.js'),instagram=file('web/js/modules/instagram-integration.js'),events=file('web/js/modules/kombax-events.js'),repos=file('web/js/core/repositories.js'),sql=file('supabase/migration_archive/R306_no_ejecutar/20261014214000_kombax_event_ticket_categories_preflight_r269.sql');
 const tests=[];
 const check=(name,fn)=>{try{fn();tests.push(name);}catch(e){throw new Error(`${name}: ${e.message}`)}};
 check('instagram upload route',()=>assert.match(instagram,/data-instagram-new-post/));

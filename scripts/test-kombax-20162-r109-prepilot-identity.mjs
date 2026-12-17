@@ -4,10 +4,10 @@ import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..');
 const read=(p)=>readFile(resolve(root,p),'utf8');
 const [migration,backend,gateway,utils,policy,r100,r58,registry,config,gradle,sw]=await Promise.all([
-  read('supabase/migrations/296_kombax_prepilot_identity_permissions_r109.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/296_kombax_prepilot_identity_permissions_r109.sql'),
   read('web/js/core/backend.js'),read('web/js/modules/gateway.js'),read('web/js/core/utils.js'),
-  read('web/js/core/account-profile-policy.js'),read('supabase/migrations/272_kombax_account_type_lock_r100.sql'),
-  read('supabase/migrations/249_kombax_identity_memberships_media_r58.sql'),read('web/js/core/profile-registry.js'),read('web/config.js'),
+  read('web/js/core/account-profile-policy.js'),read('supabase/migration_archive/R306_no_ejecutar/272_kombax_account_type_lock_r100.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/249_kombax_identity_memberships_media_r58.sql'),read('web/js/core/profile-registry.js'),read('web/config.js'),
   read('android/app/build.gradle'),read('web/service-worker.js')
 ]);
 const ok=(condition,message)=>{assert.ok(condition,message);console.log('PASS',message)};

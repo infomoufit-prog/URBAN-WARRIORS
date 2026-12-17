@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);const read=p=>readFile(new URL(p,root),'utf8');
-const [social,css,migration]=await Promise.all([read('web/js/modules/kombax-social.js'),read('web/css/kombax-premium.css'),read('supabase/migrations/104_kombax_unlimited_chat_20059.sql')]);
+const [social,css,migration]=await Promise.all([read('web/js/modules/kombax-social.js'),read('web/css/kombax-premium.css'),read('supabase/migration_archive/R306_no_ejecutar/104_kombax_unlimited_chat_20059.sql')]);
 const ok=(v,m)=>{if(!v)throw new Error(`20059 read receipts: ${m}`);console.log('OK '+m)};
 ok(social.includes("label:'✓ Enviado'")&&social.includes("label:'✓✓ Leído'"),'mensajes propios distinguen Enviado y Leído');
 ok(social.includes('if(!m.propio)return')&&social.includes('kx-contact-message-status'),'estado de lectura solo se representa en mensajes propios');

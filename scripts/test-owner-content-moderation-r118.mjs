@@ -27,9 +27,9 @@ try{
  create table kombax_payments.showcase_order_items(id uuid default gen_random_uuid(),product_id uuid);
  insert into public.kombax_social_publicaciones(id,autor_perfil_id,texto) values('${post}','${social}','Entrenamiento del club');
  insert into public.kombax_showcase_elementos(id,marca_id,nombre,descripcion,creado_por) values('${product}','${brand}','Guantes','Material deportivo','${author}');`);
- await db.exec(await readFile(new URL('../supabase/migrations/20261004072423_kombax_visual_moderation_r118.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../supabase/migrations/20261004075015_kombax_visual_moderation_notices_r118.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../supabase/migrations/20261004080350_kombax_moderation_notice_race_r118.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004072423_kombax_visual_moderation_r118.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004075015_kombax_visual_moderation_notices_r118.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004080350_kombax_moderation_notice_race_r118.sql',import.meta.url),'utf8'));
  await rejects(`select public.app_kombax_content_browse_r118('social')`,/MODERATOR_REQUIRED/);
  await q(`select set_config('request.jwt.claim.sub','${author}',false)`);
  await rejects(act('social',post,'hide'),/MODERATOR_REQUIRED/);
@@ -73,7 +73,7 @@ try{
  await q(`insert into public.kombax_social_publicaciones(autor_perfil_id,texto) values('00000000-0000-4000-8000-000000000077','Vendo arma de fuego')`);
  check('automatic club warning reaches submitting account',(await q(`select count(*)::int n from public.notificaciones where perfil_id='${author}'`)).rows[0].n>beforeClub);
  check('moderation snapshot excludes private purchase costs',(await q(`select kombax_moderation.snapshot('{"nombre":"Guantes","precio_compra_medio":50,"proveedor_compra":"private"}'::jsonb) data`)).rows[0].data.precio_compra_medio===undefined);
- await db.exec(await readFile(new URL('../supabase/migrations/20261004105535_kombax_owner_delete_session_notice_r118.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004105535_kombax_owner_delete_session_notice_r118.sql',import.meta.url),'utf8'));
  await q(`select set_config('request.jwt.claim.sub','${author}',false),set_config('test.moderator','yes',false)`);
  await rejects(act('social',post,'delete',{},'ELIMINAR'),/sesión Owner válida/);
  await q(`select set_config('request.jwt.claim.sub','${owner}',false)`);

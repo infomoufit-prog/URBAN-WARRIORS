@@ -5,6 +5,7 @@ Object.defineProperty(globalThis,'localStorage',{value:makeStorage(),configurabl
 Object.defineProperty(globalThis,'sessionStorage',{value:makeStorage(),configurable:true});
 globalThis.window={UW_CONFIG:{supabase:{url:'https://auth-test.invalid',anonKey:'qa-only'}}};
 globalThis.fetch=async()=>{throw new Error('No external network allowed in this test')};
+window.UW_CONFIG.release={backendCapabilities:{studentInvites:true}};
 const {state}=await import('../web/js/core/state.js');state.session={id:'fixture',club_id:'club-fixture',rol:'direccion'};
 const {memberInviteEmailFields,validateSenderEmail,studentInvitesPanel,studentMailFeedback}=await import('../web/js/modules/student-invites-admin.js');
 const fake={email:'minor@example.invalid',kombax_acceso_email:'unverified@example.invalid'};

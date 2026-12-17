@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const read=(path)=>fs.readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
-const sql=read('supabase/migrations/213_kombax_assistance_allowances.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/213_kombax_assistance_allowances.sql');
 const ui=read('web/js/modules/customer-operations.js');
 const repos=read('web/js/core/repositories.js');
 

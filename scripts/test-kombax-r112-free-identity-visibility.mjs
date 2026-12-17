@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
-const sql=fs.readFileSync(new URL('../supabase/migrations/299_kombax_free_public_identity_capabilities_r112.sql',import.meta.url),'utf8');
-const r111=fs.readFileSync(new URL('../supabase/migrations/298_kombax_account_identity_guard_table_scope_fix_r111.sql',import.meta.url),'utf8');
+const sql=fs.readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/299_kombax_free_public_identity_capabilities_r112.sql',import.meta.url),'utf8');
+const r111=fs.readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/298_kombax_account_identity_guard_table_scope_fix_r111.sql',import.meta.url),'utf8');
 let pass=0;
 const test=(name,fn)=>{try{fn();pass++;console.log('PASS',name);}catch(e){console.error('FAIL',name,e.message);process.exitCode=1;}};
 

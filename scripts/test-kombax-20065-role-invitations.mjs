@@ -12,7 +12,7 @@ const app=read('web/js/app.js');
 const repos=read('web/js/core/repositories.js');
 const backend=read('web/js/core/backend.js');
 const invitations=read('web/js/core/invitations.js');
-const sql=read('supabase/migrations/109_kombax_role_invitations_team_filter_20065.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/109_kombax_role_invitations_team_filter_20065.sql');
 
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]);
 const android=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]);

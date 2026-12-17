@@ -1,0 +1,60 @@
+{
+  "revision": "R307",
+  "build": 20179,
+  "productionProject": "poggsobhtutbuagjiydc",
+  "testProject": "ltsqqpgsjmkyhxtgnsbx",
+  "inviteEmailVersion": 13,
+  "migrations": [
+    {
+      "version": "20261217212040",
+      "name": "kombax_push_device_release_r291"
+    },
+    {
+      "version": "20261217212100",
+      "name": "kombax_push_device_register_r306"
+    },
+    {
+      "version": "20261217215035",
+      "name": "kombax_terminal_conciliacion_r282"
+    },
+    {
+      "version": "20261217215037",
+      "name": "kombax_ventas_efectivo_transferencia_r282"
+    },
+    {
+      "version": "20261217215039",
+      "name": "kombax_terminal_confirmacion_r282"
+    },
+    {
+      "version": "20261217220213",
+      "name": "kombax_r307_carnets_additive_private_no_issuance"
+    },
+    {
+      "version": "20261217220252",
+      "name": "kombax_r307_student_invites_additive_legacy_preserved"
+    },
+    {
+      "version": "20261217220634",
+      "name": "kombax_r307_multiaccess_discovery_additive_legacy_preserved"
+    },
+    {
+      "version": "20261217221119",
+      "name": "kombax_r307_preserve_legacy_terminal_versions_additive"
+    },
+    {
+      "version": "20261217221257",
+      "name": "kombax_r307_new_link_rpc_authenticated_only"
+    }
+  ],
+  "bucket": {
+    "id": "kx-sport-carnet",
+    "public": false
+  },
+  "anonymousDirectoryEnabled": false,
+  "realPaymentsEnabledByThisRelease": false,
+  "hqAgentsActivated": false,
+  "webPublished": false,
+  "githubModified": false,
+  "healthVersion": 44,
+  "productionHealth": "HTTP 200; build 20179; db ok"
+}

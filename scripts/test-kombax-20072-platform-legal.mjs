@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const read=f=>fs.readFileSync(f,'utf8');
-const migration=read('supabase/migrations/129_kombax_platform_legal_acceptance_20072.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/129_kombax_platform_legal_acceptance_20072.sql');
 const backend=read('web/js/core/backend.js');
 const gateway=read('web/js/modules/gateway.js');
 const app=read('web/js/app.js');

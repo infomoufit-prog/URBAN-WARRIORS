@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const read=file=>fs.readFileSync(file,'utf8');
-const sql=read('supabase/migrations/295_kombax_owner_conversations_r107.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/295_kombax_owner_conversations_r107.sql');
 const repo=read('web/js/core/repositories.js');
 const ui=read('web/js/modules/platform-admin.js');
 const css=read('web/css/kombax-premium.css');

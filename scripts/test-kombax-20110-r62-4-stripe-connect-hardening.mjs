@@ -7,7 +7,7 @@ const shared=read('supabase/functions/_shared/stripe.ts');
 const connect=read('supabase/functions/stripe-connect/index.ts');
 const checkout=read('supabase/functions/stripe-checkout/index.ts');
 const webhook=read('supabase/functions/stripe-webhook/index.ts');
-const migration=read('supabase/migrations/20260910175619_kombax_stripe_connect_hardening_federation_r62_4.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/20260910175619_kombax_stripe_connect_hardening_federation_r62_4.sql');
 const verify=read('supabase/verification/verify_r62_4_stripe_connect.sql');
 const repos=read('web/js/core/repositories.js');
 const hub=read('web/js/modules/managed-profile-hub.js');
@@ -71,7 +71,7 @@ assert.match(verify,/R624_INTERNAL_CONNECT_RPC_EXPOSED/);
 assert.match(webhook,/crypto\.subtle\.verify/);
 assert.match(webhook,/STRIPE_CONNECT_WEBHOOK_SECRET/);
 assert.match(webhook,/app_stripe_event_apply_v260/);
-assert.match(read('supabase/migrations/20260909183939_kombax_connect_direct_charges_stripe_managed_fees_r62.sql'),/STRIPE_CONNECTED_ACCOUNT_MISMATCH/);
+assert.match(read('supabase/migration_archive/R306_no_ejecutar/20260909183939_kombax_connect_direct_charges_stripe_managed_fees_r62.sql'),/STRIPE_CONNECTED_ACCOUNT_MISMATCH/);
 
 // No Stripe secrets in client-delivered trees.
 const root=new URL('../',import.meta.url).pathname;

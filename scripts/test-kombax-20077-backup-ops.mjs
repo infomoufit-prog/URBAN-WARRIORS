@@ -5,8 +5,8 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
-const m141=read('supabase/migrations/141_kombax_backup_export_gateway_20077.sql');
-const m142=read('supabase/migrations/142_kombax_backup_run_tracking_20077.sql');
+const m141=read('supabase/migration_archive/R306_no_ejecutar/141_kombax_backup_export_gateway_20077.sql');
+const m142=read('supabase/migration_archive/R306_no_ejecutar/142_kombax_backup_run_tracking_20077.sql');
 const exporter=read('supabase/functions/backup-export-20077/index.ts');
 const verifier=read('supabase/functions/backup-verify-20077/index.ts');
 const netlify=read('netlify.toml');

@@ -17,7 +17,7 @@ gate=true;terms=false;await ui.checkoutCartRows([{quantity:1}]);assert.equal(con
 terms=true;await ui.buyProduct({...item,seller_account_active:false},{});assert.equal(confirm,null);
 await ui.buyProduct({...item,kind:'service'},{});assert.equal(confirm,null);
 assert.equal(checkout,1);
-const sql=read('supabase/migrations/317_kombax_r118_multifacet_identity_core.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/317_kombax_r118_multifacet_identity_core.sql');
 assert(sql.includes('metadata only')&&sql.includes('KOMBAX_PROFILE_APPLICATION_MISMATCH'));
 const edge=read('supabase/functions/stripe-checkout/index.ts');
 assert(edge.includes('authenticatedUser(request)')&&edge.includes('app_kombax_checkout_adult_gate_r629')&&edge.includes('app_showcase_checkout_gate_r627'));

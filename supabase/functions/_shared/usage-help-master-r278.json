@@ -35,8 +35,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "f554a0adbf927db3d3c5071bbcb4452e19d006f646e15fe2ad8e9cd066878414",
-          "line": 14
+          "sha256": "6823bf837b718591ba670f4c5c425d13e9cdb4c0aa1b6985ebc87f586bba0e14",
+          "line": 20
         },
         {
           "path": "web/js/modules/portal.js",
@@ -151,8 +151,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
-          "line": 118
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -196,8 +196,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "ebe5ed375a1c671a95c73b022499b8837f0ffc26b457e89a910da81df7a5c08b",
-          "line": 31
+          "sha256": "241b9a7095ab0bc6d1e6a88d81c18464d656c5cf2b7a1e5a46225181bb71b68a",
+          "line": 32
         },
         {
           "path": "web/js/modules/portal.js",
@@ -241,8 +241,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "ebe5ed375a1c671a95c73b022499b8837f0ffc26b457e89a910da81df7a5c08b",
-          "line": 31
+          "sha256": "241b9a7095ab0bc6d1e6a88d81c18464d656c5cf2b7a1e5a46225181bb71b68a",
+          "line": 32
         },
         {
           "path": "web/js/modules/portal.js",
@@ -292,7 +292,7 @@
         },
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "2737de285874cd379b0cf243399c201b414496be254fa299ab6d8c1c950ff53b",
+          "sha256": "d9bfa2f9e29671be332ae5b2b06299f6456de4f2584cee0cc2b116bd50c682be",
           "line": 26
         }
       ],
@@ -372,8 +372,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "f554a0adbf927db3d3c5071bbcb4452e19d006f646e15fe2ad8e9cd066878414",
-          "line": 14
+          "sha256": "6823bf837b718591ba670f4c5c425d13e9cdb4c0aa1b6985ebc87f586bba0e14",
+          "line": 20
         }
       ],
       "review_status": "source_reviewed",
@@ -412,8 +412,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "ebe5ed375a1c671a95c73b022499b8837f0ffc26b457e89a910da81df7a5c08b",
-          "line": 31
+          "sha256": "241b9a7095ab0bc6d1e6a88d81c18464d656c5cf2b7a1e5a46225181bb71b68a",
+          "line": 32
         }
       ],
       "review_status": "source_reviewed",
@@ -428,8 +428,8 @@
         "Los monitores restringidos solo modifican sesiones dentro de sus grupos autorizados."
       ],
       "steps": [
-        "Selecciona el grupo y crea la serie o sesión.",
-        "Define fecha, hora y recurrencia cuando proceda.",
+        "Ve a Clases → Crear clase, selecciona el grupo y elige Una sola vez o Cada semana.",
+        "Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.",
         "Registra excepciones, cambios o finalización de series desde la propia sesión."
       ],
       "checks": [
@@ -452,7 +452,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2d5c1c44c9adcb9e4f446036fee9975475d876d09625b8db7288de25a7ac18a4",
+          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
           "line": 13
         },
         {
@@ -497,7 +497,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2d5c1c44c9adcb9e4f446036fee9975475d876d09625b8db7288de25a7ac18a4",
+          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
           "line": 13
         }
       ],
@@ -537,7 +537,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2d5c1c44c9adcb9e4f446036fee9975475d876d09625b8db7288de25a7ac18a4",
+          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
           "line": 13
         }
       ],
@@ -577,7 +577,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2d5c1c44c9adcb9e4f446036fee9975475d876d09625b8db7288de25a7ac18a4",
+          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
           "line": 13
         }
       ],
@@ -594,7 +594,7 @@
         "Familias y alumnos solo ven la información económica que les corresponde."
       ],
       "steps": [
-        "Filtra por periodo, alumno o estado.",
+        "En Finanzas, usa Día a día para Resumen, Cargos, Pagos o Recibos. Abre Filtros de cargos para filtrar por periodo, alumno o estado. Métodos de cobro, Reglas de cargos e Informes están en Herramientas. Las reglas programan la creación de cargos; no cobran por sí solas.",
         "Registra o revisa el cobro según tu permiso.",
         "Comprueba que el estado final coincide con el movimiento realizado."
       ],
@@ -618,13 +618,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -638,7 +638,7 @@
         },
         {
           "path": "web/js/modules/finance-guide.js",
-          "sha256": "285f8db7f2abd37d7ea04abbff582b07aa515bf475dd62c8283913a5e3910341",
+          "sha256": "2d5b4ccce68db15ad05606bf407ff2fda9ff90d6ba374b80d56b6ae0f6e228e7",
           "line": 19
         },
         {
@@ -648,8 +648,8 @@
         },
         {
           "path": "web/js/modules/payments-center.js",
-          "sha256": "0a0006e630217488cc0e9b69ad037db440058e4d4d88d2698d228f34a229e5e8",
-          "line": 52
+          "sha256": "6ffa50b0745360d38a19207fdcb8038a586335eb64450ef3dc88ddcd3c52eddc",
+          "line": 56
         },
         {
           "path": "web/js/modules/professional-finance.js",
@@ -693,13 +693,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         }
       ],
       "review_status": "source_reviewed",
@@ -743,8 +743,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -833,8 +833,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
-          "line": 803
+          "sha256": "d39b523aaebcbf37045ded36210ba199529da7b9ef398e274f99a487d3e194f3",
+          "line": 808
         }
       ],
       "review_status": "source_reviewed",
@@ -874,7 +874,7 @@
       "sources": [
         {
           "path": "web/js/modules/community.js",
-          "sha256": "8c972158a6da8550024bf243fda4c7b1728213fd6d898b2aefbaebeaf928447d",
+          "sha256": "1d0a28215dceb181f56841012b35138da6c06a07257aa5cf33aa7aabb13732e8",
           "line": 106
         }
       ],
@@ -962,8 +962,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "918e547f6891eaa5290e120dce0700ca9a17ac2809203aa32fb4b3dab9d13d3a",
-          "line": 83
+          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
+          "line": 87
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -1011,8 +1011,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "918e547f6891eaa5290e120dce0700ca9a17ac2809203aa32fb4b3dab9d13d3a",
-          "line": 83
+          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
+          "line": 87
         }
       ],
       "review_status": "source_reviewed",
@@ -1175,7 +1175,7 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "2737de285874cd379b0cf243399c201b414496be254fa299ab6d8c1c950ff53b",
+          "sha256": "d9bfa2f9e29671be332ae5b2b06299f6456de4f2584cee0cc2b116bd50c682be",
           "line": 26
         }
       ],
@@ -1191,7 +1191,7 @@
         "El QR debe resolver el club; el código corto valida el canal de alta."
       ],
       "steps": [
-        "Abre Instalar app.",
+        "Pulsa Instalar Kombax en la portada, sin registrarte, o abre Instalar app desde el menú.",
         "Instala la PWA desde el navegador compatible o utiliza el canal Android del club.",
         "Gestor/Coordinación/Secretaría pueden abrir el cartel genérico y completar QR/código cuando proceda."
       ],
@@ -1215,7 +1215,7 @@
       "sources": [
         {
           "path": "web/js/modules/pwa-install.js",
-          "sha256": "229278656b76dbde7ce83f4ac6455fbc4f8fb24aba8446a7f7ace180c71d93ad",
+          "sha256": "2f6cc0ccaeb97fa481b947172cd361e76c0755e191f60362c88bb0fe5915d565",
           "line": 8
         }
       ],
@@ -1550,7 +1550,7 @@
       "sources": [
         {
           "path": "web/js/modules/community.js",
-          "sha256": "8c972158a6da8550024bf243fda4c7b1728213fd6d898b2aefbaebeaf928447d",
+          "sha256": "1d0a28215dceb181f56841012b35138da6c06a07257aa5cf33aa7aabb13732e8",
           "line": 106
         }
       ],
@@ -1631,8 +1631,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "918e547f6891eaa5290e120dce0700ca9a17ac2809203aa32fb4b3dab9d13d3a",
-          "line": 83
+          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
+          "line": 87
         }
       ],
       "review_status": "source_reviewed",
@@ -1775,7 +1775,7 @@
       ],
       "steps": [
         "Abre Instalar app.",
-        "Sigue la opción disponible para tu dispositivo o navegador.",
+        "Acepta el cuadro del navegador si aparece. En iPhone, desde Safari usa Compartir → Añadir a pantalla de inicio y activa Abrir como app web si aparece.",
         "Una vez instalada, entra con la misma cuenta de tu club."
       ],
       "checks": [
@@ -1798,7 +1798,7 @@
       "sources": [
         {
           "path": "web/js/modules/pwa-install.js",
-          "sha256": "229278656b76dbde7ce83f4ac6455fbc4f8fb24aba8446a7f7ace180c71d93ad",
+          "sha256": "2f6cc0ccaeb97fa481b947172cd361e76c0755e191f60362c88bb0fe5915d565",
           "line": 8
         }
       ],
@@ -1835,8 +1835,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
-          "line": 118
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         },
         {
           "path": "web/js/modules/account-birth-date.js",
@@ -1882,8 +1882,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
-          "line": 118
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -1924,18 +1924,18 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
-          "line": 118
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "6c548f171d9e2950c1f96b6779a4079ba1b73653c065eed938b5819b09eb51c6",
-          "line": 80
+          "sha256": "4f0c6e79d8233f2146b8f9e70879b8fd0152764b0e5a228484785e579d71f7ef",
+          "line": 82
         },
         {
           "path": "web/js/modules/kombax-home.js",
-          "sha256": "42091603ae523435c5a57f615109e888bd139a4da7515d66f25046b3c486322f",
-          "line": 41
+          "sha256": "a22fc1c83926e4808f49d0e7a45250a940cb47a46d4d07bbc35cfbd3c46bc33a",
+          "line": 42
         }
       ],
       "review_status": "source_reviewed",
@@ -2048,8 +2048,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "1f3cbf80b962e306bc92955a6a5fc1761913198af972e90ad83ec9dc776dcda6",
-          "line": 34
+          "sha256": "8b4c600e857b3db601f742181e390addfc86e88939a8f303f20b582a2cc9a513",
+          "line": 37
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -2090,8 +2090,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "918e547f6891eaa5290e120dce0700ca9a17ac2809203aa32fb4b3dab9d13d3a",
-          "line": 83
+          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
+          "line": 87
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -2132,8 +2132,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
-          "line": 803
+          "sha256": "d39b523aaebcbf37045ded36210ba199529da7b9ef398e274f99a487d3e194f3",
+          "line": 808
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -2231,13 +2231,13 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "fba26223f900438fa51b642720a5b95089a4911456cc67375ae16387ccf164c1",
-          "line": 34
+          "sha256": "5a68317c49b286e9c696ea756f81ef293e95729fc1abcbf23d702e0e48211b59",
+          "line": 35
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "1f3cbf80b962e306bc92955a6a5fc1761913198af972e90ad83ec9dc776dcda6",
-          "line": 34
+          "sha256": "8b4c600e857b3db601f742181e390addfc86e88939a8f303f20b582a2cc9a513",
+          "line": 37
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -2317,13 +2317,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -2361,13 +2361,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -2405,13 +2405,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -2448,13 +2448,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -2491,13 +2491,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "525fd03ae9d259975bf63b834ad5dc2f5bde0f908372b38564eb2435be5b9de6",
-          "line": 99
+          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -2535,8 +2535,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8c1fb9dcceb1dbe38fc9238de3576b4851f4daf6067571f2ce6c0ac583c11040",
-          "line": 70
+          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
+          "line": 73
         }
       ],
       "review_status": "source_reviewed",
@@ -2548,10 +2548,9 @@
       "meaning": "KOMBAX Social es el espacio para descubrir perfiles y contenido de la comunidad. Explorar y publicar tienen requisitos distintos; crear una cuenta no concede automáticamente permiso para publicar.",
       "prerequisites": [],
       "steps": [
-        "Abre KOMBAX Social desde la navegación.",
-        "Explora publicaciones y perfiles públicos; inicia sesión para las interacciones que lo requieran.",
-        "Puedes usar las acciones visibles de comentar, dar me gusta o guardar según tu cuenta.",
-        "Para publicar necesitas una identidad con autorización. Un perfil espectador no obtiene permiso de publicar."
+        "Desde Explorar Kombax, pulsa Kombax Social e inicia sesión o crea tu cuenta.",
+        "Explora el feed con tu cuenta. Ver, comentar o publicar depende del perfil y de sus permisos.",
+        "Crear una cuenta de espectador no concede permiso para publicar."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2678,13 +2677,13 @@
     {
       "guide_id": "showcase-explore",
       "title": "Explorar productos en Showcase",
-      "meaning": "KOMBAX Showcase es el catálogo donde puedes explorar productos y servicios de la comunidad. Explorar o comprar no te convierte en vendedor autorizado.",
+      "meaning": "Showcase permite ver productos publicados sin cuenta. La compra exige sesión y un producto disponible para la venta; explorar no activa una cuenta vendedora.",
       "prerequisites": [],
       "steps": [
-        "Abre KOMBAX Showcase; explorar está disponible para las cuentas gratuitas.",
-        "Utiliza los filtros y la vista de cuadrícula grande, compacta o lista cuando estén disponibles.",
-        "Abre un producto para revisar imágenes, descripción y vendedor.",
-        "Comprar, publicar un catálogo y vender son funciones distintas; revisar productos no te convierte en vendedor autorizado."
+        "Desde la portada, abre Explorar Kombax → Explorar Showcase sin iniciar sesión.",
+        "Busca por producto o marca, elige una categoría y abre el detalle.",
+        "Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.",
+        "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2705,13 +2704,23 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "918e547f6891eaa5290e120dce0700ca9a17ac2809203aa32fb4b3dab9d13d3a",
-          "line": 83
+          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
+          "line": 87
         },
         {
           "path": "web/js/modules/showcase-cart.js",
           "sha256": "821e49b8b0db6d3b1aa36cd772e7531dbe43ca3f30d241c423d9640305c82887",
           "line": 19
+        },
+        {
+          "path": "web/js/modules/showcase-public.js",
+          "sha256": "61c3ede4d21d7498fa8355efad66b0ae949f10beb7975296523b78fdb3efecdb",
+          "line": 1
+        },
+        {
+          "path": "web/js/modules/gateway.js",
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         }
       ],
       "review_status": "source_reviewed",
@@ -2748,8 +2757,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "918e547f6891eaa5290e120dce0700ca9a17ac2809203aa32fb4b3dab9d13d3a",
-          "line": 83
+          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
+          "line": 87
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -2790,8 +2799,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
-          "line": 803
+          "sha256": "d39b523aaebcbf37045ded36210ba199529da7b9ef398e274f99a487d3e194f3",
+          "line": 808
         }
       ],
       "review_status": "source_reviewed",
@@ -2828,8 +2837,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "877cfb072e50f52ea136731ddb2f11f5a06eee2129f8e7f14a8bf31292966a85",
-          "line": 803
+          "sha256": "d39b523aaebcbf37045ded36210ba199529da7b9ef398e274f99a487d3e194f3",
+          "line": 808
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -2846,11 +2855,10 @@
       "meaning": "Assist interpreta información autorizada del espacio activo; Ayuda explica la plataforma y Migrations prepara incorporaciones de archivos.",
       "prerequisites": [],
       "steps": [
-        "Abre Administración y selecciona KOMBAX Assist.",
-        "Pregunta directamente por el dato que necesitas, por ejemplo el saldo de un alumno o los próximos eventos.",
-        "Assist utiliza el contexto autorizado de tu club; comprueba que estás en el espacio correcto.",
-        "Para aprender un procedimiento usa ¿Necesitas ayuda?; para importar archivos usa Migrations.",
-        "Las consultas IA mantienen el cupo y los créditos de tu plan. Una respuesta no equivale a haber ejecutado un cobro o una modificación."
+        "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
+        "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
+        "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
+        "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan."
       ],
       "checks": [
         "No interpretes datos ausentes como deuda cero.",
@@ -2872,8 +2880,13 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "cb7e355dddfa120a4f3c8bfa2e764ef85334cdb866da6618d95a409a531b8b61",
+          "sha256": "43ea45e501789771627e801cf1782745749d51581823cfaf91cab4b5327fde5e",
           "line": 316
+        },
+        {
+          "path": "web/js/modules/gateway.js",
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         }
       ],
       "review_status": "source_reviewed",
@@ -2885,11 +2898,10 @@
       "meaning": "Migrations prepara datos de archivos para revisión; una vista previa no demuestra que ya estén incorporados.",
       "prerequisites": [],
       "steps": [
-        "Abre Administración y selecciona Migrations.",
-        "Indica qué quieres importar y adjunta el archivo admitido con los datos que puedes gestionar.",
-        "Revisa la identificación de columnas, posibles duplicados y datos pendientes.",
-        "Corrige las incidencias y revisa la propuesta antes de confirmar la importación.",
-        "Comprueba el resultado en el módulo de destino. No envíes contraseñas ni archivos ajenos al trámite."
+        "Pulsa ¿Necesitas ayuda? → Importar datos desde un espacio autorizado.",
+        "Selecciona Iniciar migración para crear el caso y adjunta los archivos admitidos en ese flujo, no en la guía general.",
+        "Revisa las columnas, posibles duplicados y datos pendientes. Corrige las incidencias antes de confirmar la importación.",
+        "Comprueba el resultado en el módulo de destino. Una vista previa no confirma la incorporación."
       ],
       "checks": [
         "Comprueba columnas, disciplinas, grupos y registros duplicados antes de confirmar.",
@@ -2911,8 +2923,13 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "cb7e355dddfa120a4f3c8bfa2e764ef85334cdb866da6618d95a409a531b8b61",
+          "sha256": "43ea45e501789771627e801cf1782745749d51581823cfaf91cab4b5327fde5e",
           "line": 316
+        },
+        {
+          "path": "web/js/modules/gateway.js",
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         }
       ],
       "review_status": "source_reviewed",
@@ -2949,8 +2966,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ce9cf5e0ab0ea53f2c50a2eb5874cc2dde1d6cda5bb001d821164b2a77bdfb05",
-          "line": 118
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -2960,6 +2977,62 @@
       ],
       "review_status": "source_reviewed",
       "audience_from": "identity-create"
+    },
+    {
+      "guide_id": "explore-landing",
+      "title": "Explorar Kombax desde la portada",
+      "meaning": "Explorar Kombax agrupa Descubrir, Showcase y Kombax Social. Ver productos de Showcase no exige cuenta; comprar y entrar en Kombax Social sí.",
+      "prerequisites": [
+        "No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla.",
+        "Si hay sesión, el botón de cuenta de la portada es Ir a mi cuenta. No es necesario crear otra cuenta para cambiar de espacio."
+      ],
+      "steps": [
+        "En la portada tienes los accesos de Club, Perfil y Explorar Kombax. Debajo de Kombax Assist, abre la explicación «¿Qué es Kombax?». El apartado «Qué puedes hacer» resume Descubrir, clubes, cobros, Events, Showcase, Social, perfiles y federaciones, familias y ayuda.",
+        "Pulsa Explorar Showcase para buscar, filtrar y abrir productos sin cuenta. Para comprar o hacer un pedido, inicia sesión o crea una cuenta.",
+        "Pulsa Buscar peleadores cuando el directorio público esté disponible. La vista de prueba no contiene inscripciones reales. Solo se muestran fichas autorizadas para esa modalidad de acceso.",
+        "Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso al feed, los perfiles privados ni los mensajes.",
+        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles."
+      ],
+      "checks": [
+        "Comprueba la cuenta, el espacio y la identidad activos.",
+        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
+        "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado."
+      ],
+      "troubleshooting": [
+        {
+          "question": "No encuentro la opción de explorar kombax desde la portada, ¿qué reviso?",
+          "answer": "Comprueba la cuenta, el espacio y la identidad activos. No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla."
+        },
+        {
+          "question": "¿Cómo compruebo el resultado en explorar kombax desde la portada?",
+          "answer": "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado."
+        }
+      ],
+      "escalation": "Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.",
+      "sources": [
+        {
+          "path": "web/js/modules/gateway.js",
+          "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
+          "line": 122
+        },
+        {
+          "path": "web/js/modules/showcase-public.js",
+          "sha256": "61c3ede4d21d7498fa8355efad66b0ae949f10beb7975296523b78fdb3efecdb",
+          "line": 1
+        },
+        {
+          "path": "web/js/modules/public-directory.js",
+          "sha256": "399c5ae588aeb5b0084fe4aeab723ba903ece90227debf4769428e040d70e44c",
+          "line": 1
+        },
+        {
+          "path": "web/js/modules/kombax-social.js",
+          "sha256": "555ed8141cd2b510fc5f1d973f009c64f6778993121f56ae7bae7714fcc82efe",
+          "line": 344
+        }
+      ],
+      "review_status": "source_reviewed",
+      "audience_from": "explore-landing"
     }
   ]
 }

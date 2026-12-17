@@ -4,9 +4,9 @@ const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 let failures=0;
 function ok(cond,msg){if(cond)console.log(`PASS ${msg}`);else{console.error(`FAIL ${msg}`);failures++;}}
-const sqlShow=read('supabase/migrations/20260911133000_kombax_r628_showcase_orders.sql');
-const sqlEvents=read('supabase/migrations/20260911133100_kombax_r628_events_ticketing_addon.sql');
-const sqlLegal=read('supabase/migrations/20260911133200_kombax_r628_kombax_spain_policies.sql');
+const sqlShow=read('supabase/migration_archive/R306_no_ejecutar/20260911133000_kombax_r628_showcase_orders.sql');
+const sqlEvents=read('supabase/migration_archive/R306_no_ejecutar/20260911133100_kombax_r628_events_ticketing_addon.sql');
+const sqlLegal=read('supabase/migration_archive/R306_no_ejecutar/20260911133200_kombax_r628_kombax_spain_policies.sql');
 const showcase=read('web/js/modules/showcase.js');
 const events=read('web/js/modules/kombax-events.js');
 const owner=read('web/js/modules/platform-admin.js');

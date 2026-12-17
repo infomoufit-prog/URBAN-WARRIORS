@@ -7,7 +7,7 @@ const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RELEASE D: ${msg}`);console
 const [ui,finance,sql,dispatch,reminders]=await Promise.all([
   read('web/js/modules/comms-material.js'),
   read('web/js/modules/finance.js'),
-  read('supabase/migrations/004_payment_reminders_workflow.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/004_payment_reminders_workflow.sql'),
   read('supabase/functions/notification-dispatch/index.ts'),
   read('supabase/functions/payment-reminders/index.ts')
 ]);

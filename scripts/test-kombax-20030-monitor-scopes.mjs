@@ -7,20 +7,20 @@ const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL KOMBAX 20030: ${msg}`);cons
 
 const [cfg,index,sw,gradle,sql57,pre57,verify57,test57,rollback57,app,repos,scopes,members,finance,dashboard,icons,css,release56]=await Promise.all([
   read('web/config.js'),read('web/index.html'),read('web/service-worker.js'),read('android/app/build.gradle'),
-  read('supabase/migrations/057_club_work_scopes_finance_privacy.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/057_club_work_scopes_finance_privacy.sql'),
   read('supabase/verification/preflight_057_work_scopes.sql'),
   read('supabase/verification/verify_057_work_scopes.sql'),
   read('supabase/verification/test_057_work_scopes_transactional.sql'),
   read('supabase/rollbacks/057_club_work_scopes_finance_privacy_rollback.sql'),
   read('web/js/app.js'),read('web/js/core/repositories.js'),read('web/js/modules/work-scopes.js'),
   read('web/js/modules/groups-members.js'),read('web/js/modules/finance.js'),read('web/js/modules/dashboard-catalog.js'),
-  read('web/js/ui/icons.js'),read('web/css/kombax-premium.css'),read('supabase/migrations/056_kombax_release_contract.sql')
+  read('web/js/ui/icons.js'),read('web/css/kombax-premium.css'),read('supabase/migration_archive/R306_no_ejecutar/056_kombax_release_contract.sql')
 ]);
 
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0),androidBuild=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0);
 assert(build>=20030&&androidBuild>=20030,'Web y Android conservan o superan build 20030');
 assert(index.includes(`?v=${build}`)&&sw.includes(String(build))&&Number(release56.match(/'build',\s*(\d+)/)?.[1]||0)>=20030,'runtime, service worker y release contract conservan versionado 20030+');
-for(const p of ['supabase/migrations/057_club_work_scopes_finance_privacy.sql','supabase/verification/preflight_057_work_scopes.sql','supabase/verification/verify_057_work_scopes.sql','supabase/verification/test_057_work_scopes_transactional.sql','supabase/rollbacks/057_club_work_scopes_finance_privacy_rollback.sql']) assert(await exists(p),`${p} presente`);
+for(const p of ['supabase/migration_archive/R306_no_ejecutar/057_club_work_scopes_finance_privacy.sql','supabase/verification/preflight_057_work_scopes.sql','supabase/verification/verify_057_work_scopes.sql','supabase/verification/test_057_work_scopes_transactional.sql','supabase/rollbacks/057_club_work_scopes_finance_privacy_rollback.sql']) assert(await exists(p),`${p} presente`);
 
 for(const table of ['club_ambitos_trabajo','club_ambito_equipo','club_ambito_socios','club_ambito_grupos']) assert(sql57.includes(`public.${table}`),`057 crea/usa ${table}`);
 assert(sql57.includes('uq_ambito_socio_principal_v057')&&sql57.includes('where activo and principal'),'un alumno tiene como máximo un ámbito principal activo');

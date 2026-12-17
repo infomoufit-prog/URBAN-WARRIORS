@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {createNativePushSync} from '../web/js/core/native-push-registration.js';
+import {offerMobilePush} from '../web/js/ui/mobile-push-offer.js';
+let s={id:'a',club_id:'clubA'},perm='prompt',clock=0,request,after;
+const calls=[],storage=new Map(),native={getNotificationPermissionState:()=>perm,getPushToken:()=>'a-fake-device-token',requestNotifications:()=>{perm='granted';after=sync();}};
+const sync=createNativePushSync({session:()=>s,bridge:()=>native,now:()=>clock,register:async(...a)=>{calls.push(a);return request?await request():true;}});
+const handlers={};
+globalThis.document={getElementById:()=>null, createElement:()=>({dataset:{},setAttribute(){},remove(){},querySelector(id){return {addEventListener(_,fn){handlers[id]=fn;}};}})};
+offerMobilePush({session:s,native,anchor:{before(){}},storage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}});
+assert.equal(await sync(),false);assert.equal(calls.length,0);handlers['[data-push-enable]']();assert.equal(await after,true);
+assert.equal(await sync(),true);assert.equal(calls.length,1);assert.deepEqual(calls[0],['clubA','a-fake-device-token']);
+s={id:'b',club_id:'clubB'};assert.equal(await sync(),true);assert.equal(calls.length,2);
+clock=600010;request=()=>Promise.reject(Error('offline'));assert.equal(await sync(),false);request=null;assert.equal(await sync(),true);
+s={id:'b',club_id:'clubB',support_mode:true};assert.equal(await sync(),false);assert.equal(calls.length,4);
+console.log('PASS Android consent action -> permission event equivalent -> registration; account/club isolation, dedupe, retry and support excluded');

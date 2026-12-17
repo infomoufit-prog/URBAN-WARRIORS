@@ -6,7 +6,7 @@ const profile=read('web/js/modules/public-profile.js');
 const manager=read('web/js/modules/social-post-management.js');
 const repos=read('web/js/core/repositories.js');
 const css=read('web/css/kombax-premium.css');
-const migration=read('supabase/migrations/099_kombax_social_product_limits_20054.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/099_kombax_social_product_limits_20054.sql');
 const rollback=read('supabase/rollbacks/099_kombax_social_product_limits_20054_rollback.sql');
 const config=read('web/config.js');const gradle=read('android/app/build.gradle');const sw=read('web/service-worker.js');const index=read('web/index.html');
 ok(social.includes('Cómo funciona KOMBAX Social')&&social.includes('30 publicaciones activas')&&social.includes('3 publicaciones nuevas al día'),'normas visibles en la entrada de KOMBAX Social');

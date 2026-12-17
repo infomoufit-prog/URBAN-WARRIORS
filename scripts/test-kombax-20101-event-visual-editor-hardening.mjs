@@ -6,7 +6,7 @@ const repos=read('web/js/core/repositories.js');
 const heroCss=read('web/css/kombax-brand-heroes.css');
 const eventCss=read('web/css/kombax-events.css');
 const social=read('web/js/modules/kombax-social.js');
-const migration=read('supabase/migrations/178_kombax_events_visual_editor_hardening_20101.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/178_kombax_events_visual_editor_hardening_20101.sql');
 
 const ok=(cond,msg)=>{assert.ok(cond,msg);console.log(`OK 20101 R3: ${msg}`)};
 const publicReaderVersion=Math.max(0,...[...repos.matchAll(/app_kombax_eventos_publicos(?:_page)?_v(\d+)/g)].map(m=>Number(m[1])));

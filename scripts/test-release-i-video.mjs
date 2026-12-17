@@ -6,7 +6,7 @@ const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RELEASE I: ${msg}`);console.log(`OK RELEASE I: ${msg}`)};
 const [media,repos,ui,sql,rollback,dispatch]=await Promise.all([
   read('web/js/core/media.js'),read('web/js/core/repositories.js'),read('web/js/modules/community.js'),
-  read('supabase/migrations/029_community_video_covers.sql'),read('supabase/rollbacks/029_community_video_covers.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/029_community_video_covers.sql'),read('supabase/rollbacks/029_community_video_covers.sql'),
   read('supabase/functions/notification-dispatch/index.ts')
 ]);
 

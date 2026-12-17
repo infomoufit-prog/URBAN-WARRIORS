@@ -13,8 +13,8 @@ const verify={
   34:['preflight_034_notifications.sql','verify_034_notifications.sql','test_034_notifications_transactional.sql'],35:['preflight_035_club_public_profile.sql','verify_035_club_public_profile.sql'],
   36:['preflight_036_social_access.sql','verify_036_social_access.sql']
 };
-for(const [n,f] of Object.entries(migrations)){await access(resolve(root,'supabase/migrations',f));assert(true,`migración ${n} existe`);await access(resolve(root,'supabase/rollbacks',f));assert(true,`rollback ${n} existe`);for(const vf of verify[n]){await access(resolve(root,'supabase/verification',vf));assert(true,`${vf} existe`)}}
-const sql={};for(const [n,f] of Object.entries(migrations))sql[n]=await read(`supabase/migrations/${f}`);
+for(const [n,f] of Object.entries(migrations)){await access(resolve(root,'supabase/migration_archive/R306_no_ejecutar',f));assert(true,`migración ${n} existe`);await access(resolve(root,'supabase/rollbacks',f));assert(true,`rollback ${n} existe`);for(const vf of verify[n]){await access(resolve(root,'supabase/verification',vf));assert(true,`${vf} existe`)}}
+const sql={};for(const [n,f] of Object.entries(migrations))sql[n]=await read(`supabase/migration_archive/R306_no_ejecutar/${f}`);
 const rb={};for(const [n,f] of Object.entries(migrations))rb[n]=await read(`supabase/rollbacks/${f}`);
 const p32=await read('supabase/verification/preflight_032_social.sql'),p33=await read('supabase/verification/preflight_033_events.sql'),p34=await read('supabase/verification/preflight_034_notifications.sql'),p35=await read('supabase/verification/preflight_035_club_public_profile.sql'),p36=await read('supabase/verification/preflight_036_social_access.sql');
 assert(sql[31].includes('app_finance_receipts_audit_v031')&&sql[31].includes('v_estado_cuenta_socio'),'031 separa estado de cuenta y auditoría de recibos');

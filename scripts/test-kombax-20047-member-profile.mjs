@@ -3,7 +3,7 @@ const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const fail=m=>{console.error('FAIL 20047 MEMBER PROFILE:',m);process.exit(1)};
 const ok=(c,m)=>{if(!c)fail(m)};
 
-const mig=read('supabase/migrations/093_kombax_member_public_profile_null_badge_fix_20047.sql');
+const mig=read('supabase/migration_archive/R306_no_ejecutar/093_kombax_member_public_profile_null_badge_fix_20047.sql');
 const profile=read('web/js/modules/public-profile.js');
 const portal=read('web/js/modules/portal.js');
 const admin=read('web/js/modules/admin.js');

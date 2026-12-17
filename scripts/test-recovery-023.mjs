@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-const migration=await readFile(new URL('../supabase/migrations/023_restore_rc10_gateway_v166.sql',import.meta.url),'utf8');
+const migration=await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/023_restore_rc10_gateway_v166.sql',import.meta.url),'utf8');
 const rollback=await readFile(new URL('../supabase/rollbacks/023_restore_rc10_gateway_v166.sql',import.meta.url),'utf8');
 
 for(const operation of ['notificacion.leer_grupo','notificacion.leer_todas','notificaciones.preferencias','comunidad.publicar']){

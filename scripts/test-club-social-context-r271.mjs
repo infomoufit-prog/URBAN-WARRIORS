@@ -34,7 +34,7 @@ const publish=async id=>(await db.query('select public.app_kombax_social_puede_a
 await as(owner);const original=await status(demo);
 await check('reproduces previous wrong personal context',async()=>assert.equal(original.scope,'person'));
 await check('demo originally blocked without verification',async()=>assert.equal(original.publication_enabled,false));
-const migration=readFileSync(new URL('../supabase/migrations/20261014233134_social_club_status_context_r271.sql',import.meta.url),'utf8');
+const migration=readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261014233134_social_club_status_context_r271.sql',import.meta.url),'utf8');
 await db.exec(migration);let s=await status(demo);
 await check('owner gets club context',async()=>assert.equal(s.scope,'club'));
 await check('existing club active, no personal activation required',async()=>assert.equal(s.status,'activa'));

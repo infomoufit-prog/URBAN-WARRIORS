@@ -20,9 +20,9 @@ try{
  create function kombax_commercial.active_plan_r64(text,uuid) returns text language sql stable as $$select modalidad from public.kombax_suscripciones where sujeto_tipo=case when $1='direct_profile' then 'perfil_directo' else $1 end and sujeto_id=$2 and estado in('activa','prueba') and inicia_en<=now() and termina_en>now() limit 1$$;
  insert into public.clubes values('${club}','${uid}');insert into public.perfiles_kombax_directos values('${fed}','${uid}','federacion','activo');
  insert into public.kombax_social_perfiles values('${social}','club','${club}',null);`);
- await db.exec(await readFile(new URL('../supabase/migrations/20261004010000_kombax_r118_space_trial_quota.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../supabase/migrations/20261004011000_kombax_r118_trial_entitlement_expiry.sql',import.meta.url),'utf8'));
- await db.exec(await readFile(new URL('../supabase/migrations/20261004012000_kombax_r118_trial_explicit_activation.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004010000_kombax_r118_space_trial_quota.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004011000_kombax_r118_trial_entitlement_expiry.sql',import.meta.url),'utf8'));
+ await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004012000_kombax_r118_trial_explicit_activation.sql',import.meta.url),'utf8'));
  await rejects(`select public.app_kombax_space_trial_r118('club','${club}',true)`,/AUTHENTICATION_REQUIRED/);
  await q(`select set_config('request.jwt.claim.sub','${uid}',false)`);
  const status=(await q(`select public.app_kombax_space_trial_r118('club','${club}',false) result`)).rows[0].result;check('available without activation',status.activation_allowed);

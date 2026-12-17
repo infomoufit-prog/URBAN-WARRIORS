@@ -6,7 +6,7 @@ const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RELEASE H: ${msg}`);console.log(`OK RELEASE H: ${msg}`)};
 const [media,repos,ui,sql,rollback,supabase]=await Promise.all([
   read('web/js/core/media.js'),read('web/js/core/repositories.js'),read('web/js/modules/community.js'),
-  read('supabase/migrations/028_community_image_metadata.sql'),read('supabase/rollbacks/028_community_image_metadata.sql'),read('web/js/core/supabase.js')
+  read('supabase/migration_archive/R306_no_ejecutar/028_community_image_metadata.sql'),read('supabase/rollbacks/028_community_image_metadata.sql'),read('web/js/core/supabase.js')
 ]);
 
 assert(media.includes('MAX_IMAGE_EDGE=1920')&&media.includes('MAX_IMAGE_OUTPUT_BYTES=5*1024*1024'),'optimización limita resolución y peso final');

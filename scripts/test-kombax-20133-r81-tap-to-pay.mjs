@@ -1,7 +1,7 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 const root=process.cwd();const read=p=>fs.readFileSync(path.join(root,p),'utf8');const exists=p=>fs.existsSync(path.join(root,p));let n=0;const ok=(v,m)=>{assert.ok(v,m);n++;};
 const cfg=read('web/config.js'),sw=read('web/service-worker.js'),idx=read('web/index.html'),pkg=JSON.parse(read('package.json'));
-const migration=read('supabase/migrations/270_kombax_terminal_tap_to_pay_r81.sql');const edge=read('supabase/functions/stripe-terminal/index.ts');const webhook=read('supabase/functions/stripe-webhook/index.ts');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/270_kombax_terminal_tap_to_pay_r81.sql');const edge=read('supabase/functions/stripe-terminal/index.ts');const webhook=read('supabase/functions/stripe-webhook/index.ts');
 const center=read('web/js/modules/payments-center.js'),repo=read('web/js/core/repositories.js'),css=read('web/css/kombax-premium.css');
 const supabaseConfig=read('supabase/config.toml');
 const gradle=read('android/app/build.gradle'),manifest=read('android/app/src/main/AndroidManifest.xml'),main=read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),manager=read('android/app/src/main/java/com/urbanwarriors/app/KombaxTerminalManager.java'),app=read('android/app/src/main/java/com/urbanwarriors/app/KombaxApplication.java');

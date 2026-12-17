@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 const read=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
-const sql=read('supabase/migrations/20260911083016_kombax_r6252_event_ticket_qr_access.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/20260911083016_kombax_r6252_event_ticket_qr_access.sql');
 const verify=read('supabase/verification/verify_r62_5_2_event_ticket_qr_access.sql');
-const perf=read('supabase/migrations/20260911083146_kombax_r6252_qr_access_performance_hardening.sql');
+const perf=read('supabase/migration_archive/R306_no_ejecutar/20260911083146_kombax_r6252_qr_access_performance_hardening.sql');
 const repos=read('web/js/core/repositories.js');
 const events=read('web/js/modules/kombax-events.js');
 const appCss=read('web/css/app.css');

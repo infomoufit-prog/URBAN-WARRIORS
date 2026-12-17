@@ -62,7 +62,9 @@ function applicationFieldsMessage(raw){
   return `Revisa los campos obligatorios antes de enviar: ${labels.join(', ')}.`;
 }
 
+const CLASS_FORM_ERRORS=Object.freeze({"KX_CLASS_CONTEXT":"Cambiaste de espacio. Vuelve a abrir el formulario.","KX_CLASS_REQUIRED":"Completa el grupo, la fecha y la hora.","KX_CLASS_HOURS":"La hora de fin debe ser posterior al inicio.","KX_CLASS_DAYS":"Selecciona al menos un día de la semana.","KX_CLASS_END":"La fecha de fin no puede ser anterior a la de inicio.","KX_CLASS_NO_DATES":"No hay clases en las fechas elegidas. Amplía el intervalo o cambia los días.","KX_CLASS_FREQUENCY":"Elige una frecuencia válida."});
 function humanErrorSpanish(error) {
+  if(Object.hasOwn(CLASS_FORM_ERRORS,error?.code))return CLASS_FORM_ERRORS[error.code];
   if(error?.code==='AUTH_EXPIRED')return 'Tu sesión ha caducado. Vuelve a iniciar sesión.';
   const raw=technicalError(error).trim();
   if(error?.code==='email_not_confirmed'||/email (?:not confirmed|confirmation required)|email_not_confirmed/i.test(raw))return 'Tu correo aún no está confirmado. Abre el mensaje de confirmación de Kombax y vuelve a entrar.';

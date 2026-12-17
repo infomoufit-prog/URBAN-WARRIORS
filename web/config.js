@@ -12,8 +12,10 @@ window.UW_CONFIG = {
     anonKey: 'sb_publishable_wLRr_1E8WmJcOW_gd-VH4g_KquHKiL3'
   },
   release: {
-    version: '2.0.0-rc.13-r118-pilot-stabilization-2',
-    build: 20178,
+    revision: 'R307',
+    backendCapabilities: { nativePush: true, studentInvites: true, terminalReconciliation: true, counterSales: true },
+    version: '2.0.0-rc.13-r307-additive-1',
+    build: 20179,
     backendVersion: '1.6.0',
     schemaEpoch: 160,
     mutationEndpoint: 'app_mutate_v160',
@@ -36,7 +38,8 @@ window.UW_CONFIG = {
     kombaxShowcase: true,
     kombaxEvents: true,
     demoDirectory: false,
-    showcaseDemo: true
+    showcaseDemo: false,
+    localExamples: false
   },
   brand: {
     name: 'Urban Warriors',

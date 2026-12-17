@@ -3,7 +3,7 @@ const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const [cfg,gradle,index,sw,app,backend,repos,admin,members,mig,verify,edge,pkg]=await Promise.all([
   read('web/config.js'),read('android/app/build.gradle'),read('web/index.html'),read('web/service-worker.js'),
   read('web/js/app.js'),read('web/js/core/backend.js'),read('web/js/core/repositories.js'),read('web/js/modules/admin.js'),
-  read('web/js/modules/groups-members.js'),read('supabase/migrations/059_kombax_invitation_codes.sql'),
+  read('web/js/modules/groups-members.js'),read('supabase/migration_archive/R306_no_ejecutar/059_kombax_invitation_codes.sql'),
   read('supabase/verification/verify_059_invitation_codes.sql'),read('supabase/functions/invite-email/index.ts'),read('package.json')
 ]);
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL KOMBAX 20032: ${msg}`);console.log(`OK KOMBAX 20032: ${msg}`)};

@@ -2,7 +2,7 @@ import fs from 'node:fs';import path from 'node:path';import assert from 'node:a
 const root=path.resolve(import.meta.dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const exists=p=>fs.existsSync(path.join(root,p));
-const sql=read('supabase/migrations/186_kombax_urban_warriors_muay_thai_seminar_20101_r20.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/186_kombax_urban_warriors_muay_thai_seminar_20101_r20.sql');
 const events=read('web/js/modules/kombax-events.js');
 const repos=read('web/js/core/repositories.js');
 const assets=['poster.webp','banner.webp','album-01-clinch.webp','album-02-knee-technique.webp','fighter-adrian-serrano.webp'];

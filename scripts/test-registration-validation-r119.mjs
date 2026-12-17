@@ -12,12 +12,12 @@ try{
  create table public.clubes(id uuid primary key,slug text,activo boolean);
  insert into public.clubes values('00000000-0000-4000-8000-000000000010','qa',true);
  `);
- await db.exec(read('supabase/migrations/308_kombax_registration_birth_date_contract_r117.sql').split('create or replace function public.crear_perfil_usuario()')[0]);
+ await db.exec(read('supabase/migration_archive/R306_no_ejecutar/308_kombax_registration_birth_date_contract_r117.sql').split('create or replace function public.crear_perfil_usuario()')[0]);
  await db.exec(read('supabase/tests/fixtures-registration-before-fix11.sql'));
  await db.exec(`create trigger signup after insert on auth.users for each row execute function public.crear_perfil_usuario();`);
  const signup=(date,type='kombax_global')=>db.query('insert into auth.users(raw_user_meta_data) values($1) returning id',[JSON.stringify({nombre:'QA',apellidos:'Test',fecha_nacimiento:date,tipo_cuenta:type})]);
  await signup('2015-01-01');ok('baseline proves server age was not enforced',(await db.query('select count(*)::int n from auth.users')).rows[0].n===1);
- await db.exec(read('supabase/migrations/20261004195147_kombax_registration_validation_r119.sql'));
+ await db.exec(read('supabase/migration_archive/R306_no_ejecutar/20261004195147_kombax_registration_validation_r119.sql'));
  const adult=await signup('1990-01-01');
  ok('profile persisted',(await db.query('select count(*)::int n from public.perfiles where id=$1',[adult.rows[0].id])).rows[0].n===1);
  ok('private DOB persisted',(await db.query('select fecha_nacimiento::text d from public.kombax_account_private_r117 where perfil_id=$1',[adult.rows[0].id])).rows[0].d==='1990-01-01');

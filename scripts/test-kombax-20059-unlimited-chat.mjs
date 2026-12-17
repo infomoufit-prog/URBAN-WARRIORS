@@ -1,6 +1,6 @@
 import {readFile,access} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);const read=p=>readFile(new URL(p,root),'utf8');const exists=async p=>{try{await access(new URL(p,root));return true}catch{return false}};
-const [cfg,gradle,repos,social,profile,migration,rollback,verification]=await Promise.all([read('web/config.js'),read('android/app/build.gradle'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/public-profile.js'),read('supabase/migrations/104_kombax_unlimited_chat_20059.sql'),read('supabase/rollbacks/104_kombax_unlimited_chat_20059_rollback.sql'),read('supabase/verification/104_kombax_unlimited_chat_20059_verification.sql')]);
+const [cfg,gradle,repos,social,profile,migration,rollback,verification]=await Promise.all([read('web/config.js'),read('android/app/build.gradle'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/public-profile.js'),read('supabase/migration_archive/R306_no_ejecutar/104_kombax_unlimited_chat_20059.sql'),read('supabase/rollbacks/104_kombax_unlimited_chat_20059_rollback.sql'),read('supabase/verification/104_kombax_unlimited_chat_20059_verification.sql')]);
 const ok=(v,m)=>{if(!v)throw new Error(`20059: ${m}`);console.log('OK '+m)};
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]);const android=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]);
 ok(build>=20059&&android===build,'build web y Android mantienen versión 20059 o superior');
@@ -19,5 +19,5 @@ ok(social.includes('Enter para enviar · Shift+Enter para salto de línea'),'com
 ok(social.includes("['pendiente','aceptada']")&&social.includes('Ya tenéis un chat abierto.'),'Contactar reutiliza hilo abierto o pendiente en Social');
 ok(!profile.includes('20 mensajes totales')&&!profile.includes('mensaje 1/20'),'perfil público ya no anuncia límite obsoleto');
 ok(rollback.includes('ROLLBACK_BLOCKED_CHAT_ORDINAL_OVER_SMALLINT')&&verification.includes('app_kombax_social_network_mutate_v104'),'rollback y verificación 104 disponibles');
-ok(await exists('supabase/migrations/104_kombax_unlimited_chat_20059.sql'),'migración 104 empaquetada');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/104_kombax_unlimited_chat_20059.sql'),'migración 104 empaquetada');
 console.log('KOMBAX BUILD 20059 · UNLIMITED CHAT: PASS');

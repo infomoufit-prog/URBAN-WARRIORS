@@ -20,8 +20,8 @@ try{
  create function app_kombax_profile_capabilities_v196(uuid) returns table(capacidad_clave text) language sql stable as $$select 'events.public.organize' where $1='${pro}'$$;
  insert into perfiles_kombax_directos values('${brand}','${owner}','marca','activo','Brand','verificado','verified','brand_start'),('${fed}','${owner}','federacion','activo','Federation','verificado','verified','federation'),('${pro}','${owner}','profesional','activo','Organizer','verificado','verified',null),('${otherBrand}','${other}','marca','activo','Other','verificado','verified','brand_growth');
 `);
- const migration=readdirSync('supabase/migrations').find(n=>n.endsWith('_kombax_profile_operations_r120.sql'));
- const sql=readFileSync('supabase/migrations/'+migration,'utf8');
+ const migration=readdirSync('supabase/migration_archive/R306_no_ejecutar').find(n=>n.endsWith('_kombax_profile_operations_r120.sql'));
+ const sql=readFileSync('supabase/migration_archive/R306_no_ejecutar/'+migration,'utf8');
  await db.exec(readFileSync('scripts/fixtures/brand-schema-live-r120.sql','utf8'));
  await db.exec(`alter table kombax_brand_campaigns_v223 add primary key(id);
  insert into kombax_brand_campaigns_v223(id,brand_profile_id,title,status) values('${campaign}','${otherBrand}','Other campaign','active');`);

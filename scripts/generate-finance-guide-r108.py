@@ -182,7 +182,7 @@ toc = [
     "1. Qué controla Finanzas y qué significa cada estado",
     "2. Preparación inicial del club",
     "3. Crear un cargo puntual",
-    "4. Automatizar cuotas recurrentes",
+    "4. Reglas de cargos para cuotas recurrentes",
     "5. Registrar cobros manuales y pagos parciales",
     "6. Cobrar con tarjeta mediante Stripe",
     "7. Domiciliaciones y SEPA cuando estén habilitadas",
@@ -192,7 +192,7 @@ toc = [
 ]
 story += [p(x, "toc") for x in toc]
 
-story += [p("1 · Mapa de Finanzas", "h1"), p("Finanzas Premium reúne la visión del club, el detalle de cargos, las reglas automáticas, los cobros comunicados, los recibos y los informes. La información se filtra por año, mes, alumno, grupo, disciplina, categoría, estado, automatización, método de pago y antigüedad de deuda.", "lead")]
+story += [p("1 · Mapa de Finanzas", "h1"), p("Finanzas Premium reúne la visión del club, el detalle de cargos, las reglas automáticas, los cobros comunicados, los recibos y los informes. La información se filtra por año, mes, alumno, grupo, disciplina, categoría, estado, regla de cargos, método de pago y antigüedad de deuda.", "lead")]
 story += [matrix(["Concepto", "Qué significa", "Qué debes hacer"], [
     ["Cargo", "Importe que el club asigna a una persona o conjunto de personas.", "Revisar destinatario, concepto, importe, periodo y vencimiento."],
     ["Pendiente", "El cargo todavía conserva saldo.", "Esperar el pago, enviar un aviso o registrar un cobro."],
@@ -229,9 +229,9 @@ story += [steps([
 ])]
 story += [callout("EJEMPLO", "25 alumnos activos × 45,00 € = 1.125,00 €. Si la vista previa muestra 24 alumnos o 1.080,00 €, vuelve atrás y revisa el grupo antes de confirmar.", "green")]
 
-story += [p("4 · Automatizar cuotas recurrentes", "h1"), p("Las automatizaciones sirven para cargos previsibles. Una regla puede guardarse en pausa y activarse después de completar las comprobaciones internas.", "lead")]
+story += [p("4 · Reglas de cargos para cuotas recurrentes", "h1"), p("En Herramientas, abre Reglas de cargos. Una regla programa la creación de cargos, pero no cobra por sí sola. Se puede guardar en pausa y activar después de las comprobaciones internas.", "lead")]
 story += [steps([
-    "Pulsa <b>Nueva automatización</b> y asigna un nombre interno claro.",
+    "Pulsa <b>Nueva regla de cargos</b> y asigna un nombre interno claro.",
     "Define categoría, concepto e importe.",
     "Elige periodicidad: mensual, trimestral, semestral, anual o única.",
     "Indica fecha de inicio, día de generación y día de vencimiento. Los días configurables se mantienen entre 1 y 28 para evitar problemas de calendario.",
@@ -306,7 +306,7 @@ story += [callout("IDENTIDAD VISUAL", "Actualiza primero el logotipo del perfil 
 story += [p("10 · Tres casos completos", "h1")]
 story += [p("Caso A · Cuota mensual de grupo", "h2"), steps([
     "Confirma que el grupo tiene 18 alumnos activos.",
-    "Crea o revisa la automatización: Cuota mensual · 45 € · generación día 1 · vencimiento día 10.",
+    "Crea o revisa la regla de cargos: Cuota mensual · 45 € · generación día 1 · vencimiento día 10.",
     "Ejecuta una simulación: deben aparecer 18 cargos y un total de 810 €.",
     "Activa la regla después de comprobarla.",
     "Revisa pagos por validar y el histograma del mes.",
@@ -349,7 +349,7 @@ story += [callout("DATOS SENSIBLES", "No escribas números completos de tarjeta,
 story += [p("Ayuda rápida", "h1"), p("Si necesitas resolver una duda mientras trabajas, abre la ayuda desplegable de Finanzas. Para una revisión completa, abre este PDF desde Finanzas Premium o KOMBAX Guías.", "lead")]
 story += [matrix(["Quiero…", "Ruta recomendada"], [
     ["Crear un cargo", "Finanzas Premium → + Nuevo cargo"],
-    ["Automatizar una cuota", "Finanzas Premium → Nueva automatización"],
+    ["Automatizar una cuota", "Finanzas Premium → Reglas de cargos → Nueva regla de cargos"],
     ["Registrar transferencia o efectivo", "Abrir cargo → Registrar cobro"],
     ["Activar tarjeta", "Cobros y domiciliaciones → Continuar en Stripe"],
     ["Configurar avisos", "Finanzas → Avisos de cobro"],

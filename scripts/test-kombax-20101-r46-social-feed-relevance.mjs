@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const social=read('web/js/modules/kombax-social.js');
 const repo=read('web/js/core/repositories.js');
 const css=read('web/css/kombax-premium.css');
-const sql=read('supabase/migrations/236_kombax_social_feed_relevance_r46.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/236_kombax_social_feed_relevance_r46.sql');
 const checks=[];const ok=(name,cond)=>checks.push([name,Boolean(cond)]);
 ok('primary action says Me interesa',social.includes('>Me interesa</span>')||social.includes('>Me interesa</b>'));
 ok('R46 personal hide contract is superseded safely by R47 preference',(!social.includes('data-social-hide')&&social.includes('No me interesa'))||(social.includes('data-social-hide')&&social.includes('hidePost')));

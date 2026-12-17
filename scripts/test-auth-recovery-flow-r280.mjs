@@ -39,5 +39,7 @@ calls=[];mode='ok';await backend.completePasswordRecovery(req);assert.deepEqual(
 calls=[];mode='weak';await assert.rejects(backend.completePasswordRecovery(req),e=>e.code==='KX_RECOVERY_PASSWORD'&&!/caducado/.test(humanError(e)));assert.equal(calls.at(-1).path,'/auth/v1/logout?scope=local');
 calls=[];mode='network';await assert.rejects(backend.completePasswordRecovery(req),e=>e.code==='KX_RECOVERY_UNCONFIRMED'&&/confirmar/.test(humanError(e)));assert.equal(localStorage.getItem('uw2_supabase_session'),stored);
 calls=[];await assert.rejects(backend.completePasswordRecovery({...req,token:'abc'}),/6 d/);assert.equal(calls.length,0);
-const ui=await readFile(new URL('../web/js/modules/gateway.js',import.meta.url),'utf8');assert.match(ui,/onComplete:email=>openGlobalAuth\(\{onBack,pendingType,mode:'login',onAuthenticated,prefillEmail:email\}\)/);
+const ui=await readFile(new URL('../web/js/modules/gateway.js',import.meta.url),'utf8');
+const callback=ui.match(/onComplete:email=>openGlobalAuth\(\{([^}]+)\}\)/)?.[1];assert.ok(callback,'Recovery returns to account sign-in');
+for(const value of ['onBack','pendingType',"mode:'login'",'onAuthenticated','prefillEmail:email'])assert.ok(callback.includes(value),value);
 console.log('PASS acceso y recuperacion: 22 comprobaciones con API simulada; ningun correo ni llamada real.');

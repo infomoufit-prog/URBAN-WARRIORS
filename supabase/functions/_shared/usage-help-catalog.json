@@ -225,8 +225,8 @@
       ],
       "keywords": "sesiones clases recurrencia calendario sustitución cancelar horario",
       "steps": [
-        "Selecciona el grupo y crea la serie o sesión.",
-        "Define fecha, hora y recurrencia cuando proceda.",
+        "Ve a Clases → Crear clase, selecciona el grupo y elige Una sola vez o Cada semana.",
+        "Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.",
         "Registra excepciones, cambios o finalización de series desde la propia sesión."
       ],
       "rules": [
@@ -326,7 +326,7 @@
       ],
       "keywords": "finanzas cuotas pagos cobros cartera tesorería mensualidad",
       "steps": [
-        "Filtra por periodo, alumno o estado.",
+        "En Finanzas, usa Día a día para Resumen, Cargos, Pagos o Recibos. Abre Filtros de cargos para filtrar por periodo, alumno o estado. Métodos de cobro, Reglas de cargos e Informes están en Herramientas. Las reglas programan la creación de cargos; no cobran por sí solas.",
         "Registra o revisa el cobro según tu permiso.",
         "Comprueba que el estado final coincide con el movimiento realizado."
       ],
@@ -635,7 +635,7 @@
       ],
       "keywords": "instalar pwa android cartel qr código descarga app club",
       "steps": [
-        "Abre Instalar app.",
+        "Pulsa Instalar Kombax en la portada, sin registrarte, o abre Instalar app desde el menú.",
         "Instala la PWA desde el navegador compatible o utiliza el canal Android del club.",
         "Gestor/Coordinación/Secretaría pueden abrir el cartel genérico y completar QR/código cuando proceda."
       ],
@@ -935,7 +935,7 @@
       "keywords": "instalar app pwa android móvil acceso directo",
       "steps": [
         "Abre Instalar app.",
-        "Sigue la opción disponible para tu dispositivo o navegador.",
+        "Acepta el cuadro del navegador si aparece. En iPhone, desde Safari usa Compartir → Añadir a pantalla de inicio y activa Abrir como app web si aparece.",
         "Una vez instalada, entra con la misma cuenta de tu club."
       ],
       "rules": [
@@ -1346,10 +1346,9 @@
       "scope": "public",
       "keywords": "social explorar comentar guardar like comunidad",
       "steps": [
-        "Abre KOMBAX Social desde la navegación.",
-        "Explora publicaciones y perfiles públicos; inicia sesión para las interacciones que lo requieran.",
-        "Puedes usar las acciones visibles de comentar, dar me gusta o guardar según tu cuenta.",
-        "Para publicar necesitas una identidad con autorización. Un perfil espectador no obtiene permiso de publicar."
+        "Desde Explorar Kombax, pulsa Kombax Social e inicia sesión o crea tu cuenta.",
+        "Explora el feed con tu cuenta. Ver, comentar o publicar depende del perfil y de sus permisos.",
+        "Crear una cuenta de espectador no concede permiso para publicar."
       ],
       "source": {
         "file": "web/js/modules/kombax-social.js",
@@ -1407,17 +1406,17 @@
       "scope": "public",
       "keywords": "showcase producto tienda explorar cuadricula lista compacta",
       "steps": [
-        "Abre KOMBAX Showcase; explorar está disponible para las cuentas gratuitas.",
-        "Utiliza los filtros y la vista de cuadrícula grande, compacta o lista cuando estén disponibles.",
-        "Abre un producto para revisar imágenes, descripción y vendedor.",
-        "Comprar, publicar un catálogo y vender son funciones distintas; revisar productos no te convierte en vendedor autorizado."
+        "Desde la portada, abre Explorar Kombax → Explorar Showcase sin iniciar sesión.",
+        "Busca por producto o marca, elige una categoría y abre el detalle.",
+        "Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.",
+        "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
         "screen": "KOMBAX Showcase"
       },
       "module": "showcase",
-      "concept": "KOMBAX Showcase es el catálogo donde puedes explorar productos y servicios de la comunidad. Explorar o comprar no te convierte en vendedor autorizado.",
+      "concept": "Showcase permite ver productos publicados sin cuenta. La compra exige sesión y un producto disponible para la venta; explorar no activa una cuenta vendedora.",
       "purpose": "Sirve para descubrir productos y servicios y revisar su información y vendedor."
     },
     {
@@ -1489,11 +1488,10 @@
       "scope": "club",
       "keywords": "assist deuda alumno cuanto debe proximo evento informacion datos",
       "steps": [
-        "Abre Administración y selecciona KOMBAX Assist.",
-        "Pregunta directamente por el dato que necesitas, por ejemplo el saldo de un alumno o los próximos eventos.",
-        "Assist utiliza el contexto autorizado de tu club; comprueba que estás en el espacio correcto.",
-        "Para aprender un procedimiento usa ¿Necesitas ayuda?; para importar archivos usa Migrations.",
-        "Las consultas IA mantienen el cupo y los créditos de tu plan. Una respuesta no equivale a haber ejecutado un cobro o una modificación."
+        "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
+        "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
+        "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
+        "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1506,7 +1504,7 @@
       ],
       "memberOnly": false,
       "module": null,
-      "concept": "KOMBAX Assist es el copiloto de gestión que puede ayudarte a interpretar información autorizada de tu espacio. Ayuda KOMBAX explica cómo funciona la plataforma; son funciones distintas.",
+      "concept": "Kombax Assist reúne guía de uso, consultas de gestión y preparación de migraciones. GPT usa el contexto autorizado del espacio y no ejecuta cambios por sí solo.",
       "purpose": "Sirve para revisar información y prioridades que tu rol tenga permitido consultar."
     },
     {
@@ -1517,11 +1515,10 @@
       "scope": "club",
       "keywords": "migrations importar excel csv archivo datos alumnos migracion",
       "steps": [
-        "Abre Administración y selecciona Migrations.",
-        "Indica qué quieres importar y adjunta el archivo admitido con los datos que puedes gestionar.",
-        "Revisa la identificación de columnas, posibles duplicados y datos pendientes.",
-        "Corrige las incidencias y revisa la propuesta antes de confirmar la importación.",
-        "Comprueba el resultado en el módulo de destino. No envíes contraseñas ni archivos ajenos al trámite."
+        "Pulsa ¿Necesitas ayuda? → Importar datos desde un espacio autorizado.",
+        "Selecciona Iniciar migración para crear el caso y adjunta los archivos admitidos en ese flujo, no en la guía general.",
+        "Revisa las columnas, posibles duplicados y datos pendientes. Corrige las incidencias antes de confirmar la importación.",
+        "Comprueba el resultado en el módulo de destino. Una vista previa no confirma la incorporación."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1552,6 +1549,32 @@
       ],
       "concept": "Una identidad indica desde qué perfil participas o gestionas KOMBAX. Una cuenta puede reunir varias identidades, conservando separados los espacios y permisos correspondientes.",
       "purpose": "Sirve para elegir con qué perfil te presentas y qué espacio de gestión utilizas."
+    },
+    {
+      "id": "explore-landing",
+      "title": "Explorar Kombax desde la portada",
+      "summary": "Busca peleadores, explora Showcase o entra a Kombax Social desde la portada.",
+      "scope": "public",
+      "roles": [
+        "todos"
+      ],
+      "route": null,
+      "module": null,
+      "types": [],
+      "keywords": "explorar kombax portada accesos directos sin cuenta buscar peleadores directorio descubrir showcase catalogo combatir combat social necesitas ayuda asistente gpt navegacion",
+      "steps": [
+        "En la portada tienes los accesos de Club, Perfil y Explorar Kombax. Debajo de Kombax Assist, abre la explicación «¿Qué es Kombax?». El apartado «Qué puedes hacer» resume Descubrir, clubes, cobros, Events, Showcase, Social, perfiles y federaciones, familias y ayuda.",
+        "Pulsa Explorar Showcase para buscar, filtrar y abrir productos sin cuenta. Para comprar o hacer un pedido, inicia sesión o crea una cuenta.",
+        "Pulsa Buscar peleadores cuando el directorio público esté disponible. La vista de prueba no contiene inscripciones reales. Solo se muestran fichas autorizadas para esa modalidad de acceso.",
+        "Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso al feed, los perfiles privados ni los mensajes.",
+        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles."
+      ],
+      "rules": [
+        "No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla.",
+        "Si hay sesión, el botón de cuenta de la portada es Ir a mi cuenta. No es necesario crear otra cuenta para cambiar de espacio."
+      ],
+      "concept": "Explorar Kombax agrupa Descubrir, Showcase y Kombax Social. Ver productos de Showcase no exige cuenta; comprar y entrar en Kombax Social sí.",
+      "purpose": "Permite encontrar lo que buscas sin abrir una cuenta antes de tiempo."
     }
   ]
 }

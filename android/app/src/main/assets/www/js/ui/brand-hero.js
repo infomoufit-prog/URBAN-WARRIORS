@@ -5,7 +5,7 @@ import { icon } from './icons.js';
 const asset=(relative)=>new URL(relative,import.meta.url).href;
 const AREA_META=Object.freeze({
   social:{label:'SOCIAL',claim:'CONNECT · COMPETE · GROW',image:asset('../../assets/brand-heroes/hero-social.webp'),tone:'red'},
-  discover:{label:'DESCUBRIR',claim:'DEPORTES DE COMBATE',image:asset('../../assets/brand-heroes/hero-social.webp'),tone:'neon-green'},
+  discover:{label:'DESCUBRIR',claim:'DEPORTES DE COMBATE',image:asset('../../assets/brand-heroes/hero-discover-r281.webp'),tone:'neon-green'},
   events:{label:'EVENTS',claim:'FROM HYPE TO HISTORY',image:asset('../../assets/brand-heroes/hero-events.webp'),tone:'cyan'},
   showcase:{label:'SHOWCASE',claim:'MUESTRA · PROMOCIONA · DESTACA',image:asset('../../assets/brand-heroes/hero-showcase.webp'),tone:'gold'}
 });

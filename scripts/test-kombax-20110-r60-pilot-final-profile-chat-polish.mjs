@@ -10,8 +10,8 @@ const network=read('web/js/modules/social-network.js');
 const profile=read('web/js/modules/public-profile.js');
 const repos=read('web/js/core/repositories.js');
 const edge=read('supabase/functions/kombax-history-delete-r60/index.ts');
-const migration=read('supabase/migrations/255_kombax_pilot_profile_chat_network_media_fix_r60.sql');
-const cleanup=read('supabase/migrations/257_kombax_pilot_public_qa_cleanup_r60.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/255_kombax_pilot_profile_chat_network_media_fix_r60.sql');
+const cleanup=read('supabase/migration_archive/R306_no_ejecutar/257_kombax_pilot_public_qa_cleanup_r60.sql');
 
 const checks=[];
 function check(name,ok){checks.push([name,Boolean(ok)]);console.log(`${ok?'PASS':'FAIL'} · ${name}`)}

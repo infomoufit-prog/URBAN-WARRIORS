@@ -3,7 +3,7 @@ const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20097 EVENTS WORKSPACE: ${msg}`);console.log(`OK 20097: ${msg}`)};
 const [config,sw,index,repo,events,m171,m172,m190,post,gradle,main,health]=await Promise.all([
  read('web/config.js'),read('web/service-worker.js'),read('web/index.html'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),
- read('supabase/migrations/171_kombax_events_workspace_isolation_20097.sql'),read('supabase/migrations/172_kombax_events_workspace_invitations_20097.sql'),read('supabase/migrations/190_kombax_events_bundle_roles_20101_r22.sql'),read('docs/03_OPERATIONS/POSTDEPLOY_ENABLE_URBAN_WARRIORS_EVENTS_20097.sql'),
+ read('supabase/migration_archive/R306_no_ejecutar/171_kombax_events_workspace_isolation_20097.sql'),read('supabase/migration_archive/R306_no_ejecutar/172_kombax_events_workspace_invitations_20097.sql'),read('supabase/migration_archive/R306_no_ejecutar/190_kombax_events_bundle_roles_20101_r22.sql'),read('docs/03_OPERATIONS/POSTDEPLOY_ENABLE_URBAN_WARRIORS_EVENTS_20097.sql'),
  read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/functions/health/index.ts')
 ]);
 const b=Number(config.match(/build:\s*(\d+)/)?.[1]||0),a=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0),w=Number(sw.match(/-(\d+)'/)?.[1]||0),h=Number(health.match(/build:(\d+)/)?.[1]||0);

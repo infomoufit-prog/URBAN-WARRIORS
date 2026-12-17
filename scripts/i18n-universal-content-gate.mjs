@@ -10,7 +10,7 @@ const exists=(p)=>fs.existsSync(path.join(root,p));
 const checks=[];
 const check=(name,fn)=>{fn();checks.push(name);console.log(`✓ ${name}`);};
 
-const migration='supabase/migrations/20260915224500_kombax_universal_content_translation_u01.sql';
+const migration='supabase/migration_archive/R306_no_ejecutar/20260915224500_kombax_universal_content_translation_u01.sql';
 const edge='supabase/functions/kombax-content-translate/index.ts';
 const runtime='web/js/i18n/user-content-translation.js';
 const app='web/js/app.js';

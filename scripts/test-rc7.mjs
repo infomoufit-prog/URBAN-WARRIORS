@@ -5,7 +5,7 @@ const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC7: ${msg}`);console.log(`
 const [cfg,repos,perms,app,groups,training,catalog,finance,comms,admin,sql]=await Promise.all([
   read('web/config.js'),read('web/js/core/repositories.js'),read('web/js/core/permissions.js'),read('web/js/app.js'),
   read('web/js/modules/groups-members.js'),read('web/js/modules/training.js'),read('web/js/modules/dashboard-catalog.js'),
-  read('web/js/modules/finance.js'),read('web/js/modules/comms-material.js'),read('web/js/modules/admin.js'),read('supabase/migrations/019_final_deletion_media_cleanup_v163.sql')
+  read('web/js/modules/finance.js'),read('web/js/modules/comms-material.js'),read('web/js/modules/admin.js'),read('supabase/migration_archive/R306_no_ejecutar/019_final_deletion_media_cleanup_v163.sql')
 ]);
 assert(cfg.includes("version: '2.0.0-rc.13'")&&Number(cfg.match(/build:\s*(\d+)/)?.[1])>=20020&&cfg.includes("app_diagnostico_final_v166"),'RC13 conserva regresión RC7 / v166');
 for(const op of ['grupo.eliminar_forzado','alumno.eliminar_forzado','sesion.eliminar_forzado','disciplina.eliminar_forzado','grado.eliminar_forzado','tarifa.eliminar_forzado','material.eliminar_forzado','publicacion.limpiar_antiguas']) assert(sql.includes(`'${op}'`)&&repos.includes(`'${op}'`),`operación ${op}`);

@@ -1,3 +1,11 @@
+# R307: backend already prepared through reviewed, additive changes.
+# Never replay the historical SQL or fixtures on a GitHub push.
+[db.migrations]
+enabled = false
+
+[db.seed]
+enabled = false
+
 [functions.health]
 verify_jwt = false
 
@@ -73,3 +81,6 @@ otp_length = 6
 [auth.email.template.recovery]
 subject = "Tu código para recuperar la contraseña de KOMBAX"
 content_path = "./supabase/auth_templates/recovery_otp_20073.html"
+
+[functions.sepa-auto-sandbox]
+verify_jwt = false

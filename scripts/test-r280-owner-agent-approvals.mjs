@@ -7,7 +7,7 @@ const invoke=async (action,tid=null,target=null,scope=null,brief=null)=>(await d
 try{
  await db.exec("create role anon;create role authenticated;create schema auth;create function auth.uid() returns uuid language sql as $$select nullif(current_setting('qa.uid',true),'')::uuid$$;create table public.kombax_platform_admins(perfil_id uuid primary key,nivel text,activo boolean)");
  await db.query("insert into public.kombax_platform_admins values ($1,'owner',true),($2,'owner',true),($3,'admin',true),($4,'owner',false)",[id(1),id(2),id(3),id(4)]);
- await db.exec(await fs.readFile(new URL('../supabase/migrations/20261215202000_kombax_owner_agent_approvals_r280.sql',import.meta.url),'utf8'));
+ await db.exec(await fs.readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261215202000_kombax_owner_agent_approvals_r280.sql',import.meta.url),'utf8'));
  for(const n of [null,3,4,5]){await who(n);await assert.rejects(invoke('list'),/NOT_AUTHORIZED/);}
  await who(1);const {id:tid}=await invoke('draft',null,'dot','planificacion','Demo');assert.equal((await invoke('list'))[0].state,'draft');
  await assert.rejects(invoke('draft',null,'dot','publish','Demo'));

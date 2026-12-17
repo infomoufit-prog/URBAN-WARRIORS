@@ -6,7 +6,7 @@ const cfg=read('web/config.js'),sw=read('web/service-worker.js'),gradle=read('an
 const activity=read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java');
 const pricing=read('web/js/core/commercial-pricing.js'),plans=read('web/js/modules/plan-services.js');
 const gateway=read('web/js/modules/gateway.js'),repos=read('web/js/core/repositories.js');
-const r115=read('supabase/migrations/301_kombax_pilot_onboarding_member_social_gate_r115.sql');
+const r115=read('supabase/migration_archive/R306_no_ejecutar/301_kombax_pilot_onboarding_member_social_gate_r115.sql');
 const netlify=read('netlify.toml'),terms=read('web/terms.html'),playBundle=read('scripts/android-play-bundle.mjs');
 let pass=0;const test=(name,fn)=>{fn();pass++;console.log(`✓ ${name}`)};
 test('R116 freeze lineage remains preserved in R116 or later',()=>{const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0);assert.ok(build>=20169);assert.ok(Number(pkg.version.match(/-r(\d+)/)?.[1])>=116);assert.ok(cfg.includes(`version: '${pkg.version}'`));assert.ok(gradle.includes(`versionName '${pkg.version}'`));assert.ok(sw.includes(`kombax-build-${build}`));assert.ok(gradle.includes(`versionCode ${build}`));assert.ok(activity.includes(`/2.0.0-rc.13/${build}`));});
@@ -17,7 +17,7 @@ test('Neutral free-account onboarding and eight routes remain frozen',()=>{for(c
 test('Member Social publishing still requires club-confirmed active membership',()=>{assert.ok(r115.includes("s.kombax_acceso_estado='activo'")&&r115.includes("mc.rol='alumno'")&&r115.includes('mc.activo')&&r115.includes('KOMBAX_MEMBER_CLUB_CONFIRMATION_REQUIRED'));assert.ok(repos.includes('app_kombax_identity_mutate_v124'));});
 test('Competitor can remain standalone after its verification flow',()=>{assert.ok(r115.includes("d.tipo='competidor'")&&r115.includes("d.verificacion_estado='verificado'"));assert.ok(gateway.includes('Tu cuenta personal puede solicitar Competidor de forma autónoma'));});
 test('Android target configuration is Play-ready for October 2026',()=>{assert.ok(gradle.includes('compileSdk 36')&&gradle.includes('targetSdk 36')&&gradle.includes("applicationId 'com.urbanwarriors.app'"));assert.ok(gradle.includes("com.google.gms.google-services"),'Firebase Gradle plugin must remain configured. google-services.json is intentionally validated only by android:preflight and Android build scripts, not by the Netlify web build.');});
-test('Netlify release contract is deterministic',()=>{assert.ok(netlify.includes('command = "npm run release:build"')&&netlify.includes('publish = "dist"')&&netlify.includes('NODE_VERSION = "22"'));assert.ok(netlify.includes('Content-Security-Policy'));});
+test('Netlify release contract is deterministic',()=>{assert.ok(netlify.includes('command = "npm run release:build"')&&netlify.includes('publish = "publish"')&&netlify.includes('NODE_VERSION = "22"'));assert.ok(read('scripts/production-artifact.mjs').includes('Content-Security-Policy'));});
 test('Play legal/public endpoints remain packaged',()=>{for(const p of ['web/privacy.html','web/terms.html','web/delete-account.html','web/child-safety.html'])assert.ok(existsSync(new URL(`../${p}`,import.meta.url)),p);});
 test('Pilot public legal surface does not disclose pre-launch plan amounts',()=>{assert.ok(!/\b8\s*(?:EUR|€)/.test(terms));assert.ok(terms.includes('cuando esta opción esté disponible tras el lanzamiento'));});
 test('Android release artifacts retain Golden Pilot naming',()=>{assert.ok(playBundle.includes('GOLDEN_PILOT_GOOGLE_PLAY.aab')&&playBundle.includes('GOLDEN_PILOT_SIGNED.apk'));});

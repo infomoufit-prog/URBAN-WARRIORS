@@ -4,11 +4,12 @@ import { t } from '../i18n/index.js';
 export const CONVERSATION_CHANNELS=['social','showcase','assist','migrations'];
 
 export function conversationChannelTabs(active='social',{showAssist=true,showMigrations=true}={}){
+  const inHelp=['assist','migrations'].includes(active);
   const tabs=[
     ['social','Social'],
     ['showcase','Showcase'],
-    ...(showAssist?[['assist','Assist']]:[]),
-    ...(showMigrations?[['migrations','Migrations']]:[])
+    ...(showAssist?[['assist',inHelp?'Gestión':'KOMBAX Assist']]:[]),
+    ...(showMigrations&&(inHelp||!showAssist)?[['migrations','Importar datos']]:[])
   ];
   return `<nav class="kx-conversation-channels" aria-label="${esc(t('navigation.routes.conversations'))}">${tabs.map(([id,label])=>`<button type="button" data-kx-conversation-channel="${id}" class="${active===id?'active':''}" aria-current="${active===id?'page':'false'}">${esc(label)}</button>`).join('')}</nav>`;
 }

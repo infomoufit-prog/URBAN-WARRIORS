@@ -5,6 +5,7 @@ from importlib.machinery import SourceFileLoader
 root=Path(__file__).resolve().parents[1]
 guides=json.loads((root/'web/assets/guides/usage-help-r272.json').read_text(encoding='utf-8'))['guides']
 module_map={
+'explore-landing':['gateway','showcase-public','public-directory','kombax-social'],
 'start':['dashboard-catalog','portal'],'profile':['club-profile','club-kombax-hub','public-profile'],'access':['gateway','auth-recovery'],
 'enrollments':['groups-members','portal'],'students':['groups-members','portal'],'team':['profile-team','admin'],'scopes':['work-scopes'],
 'catalog':['dashboard-catalog'],'groups':['groups-members'],'sessions':['training','private-training'],'attendance':['training'],'tracking':['training'],'progress':['training'],
@@ -21,8 +22,8 @@ module_map={
 'profile-documents':['professional-documents'],'charge-create':['finance-premium','finance'],'payment-record':['finance-premium','finance'],
 'tariff-change':['finance-premium','finance'],'payment-validate':['finance-premium','finance'],'finance-report':['finance-premium','finance'],
 'automation-prepare':['finance-premium'],'social-explore':['kombax-social'],'social-publish':['kombax-social','social-post-management'],
-'social-media':['public-profile','social-post-management'],'showcase-explore':['showcase','showcase-cart'],'showcase-publish':['showcase','showcase-compliance'],
-'events-explore':['kombax-events'],'events-create':['kombax-events','event-connections'],'assist-data':['customer-operations'],'migrations-import':['customer-operations'],
+'social-media':['public-profile','social-post-management'],'showcase-explore':['showcase','showcase-cart','showcase-public','gateway'],'showcase-publish':['showcase','showcase-compliance'],
+'events-explore':['kombax-events'],'events-create':['kombax-events','event-connections'],'assist-data':['customer-operations','gateway'],'migrations-import':['customer-operations','gateway'],
 'identity-create':['gateway','professional-documents']}
 special={
 'students':('Una cuenta de acceso, una ficha de alumno y una identidad pública no son lo mismo. La ficha pertenece al club; un tutor puede relacionarse con varios hijos sin convertirlos en una sola persona.', ['Busca primero la ficha del alumno para evitar duplicados.','Revisa por separado las disciplinas y grupos asignados; no sustituyas la ficha para añadir otra actividad.','Comprueba la autorización del tutor y selecciona el hijo correcto antes de modificar sus datos.']),
@@ -78,7 +79,7 @@ owner={ 'audience':'owner_only','topics':[
 data={'version':'r278','review_date':'2026-10-16','articles':articles}
 (root/'supabase/functions/_shared/usage-help-master-r278.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (root/'supabase/functions/_shared/owner-master-r278.json').write_text(json.dumps(owner,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-(root/'docs/AUDITORIA_MODULOS_R278.json').write_text(json.dumps({'version':'r278','modules':inventory},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(root/'docs/AUDITORIA_MODULOS_R278.json').write_text(json.dumps({'version':'r278','modules':inventory,'navigation_sources':[{'path':p,'sha256':hashlib.sha256((root/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()} for p in ['web/index.html','web/js/app.js','web/js/ui/usage-help.js','web/js/core/usage-help-knowledge.js','supabase/functions/_shared/usage-help-knowledge.js','supabase/functions/_shared/usage-help-guide.ts','web/js/ui/conversation-ui.js','web/js/ui/managed-profile-navigation.js','web/js/ui/workspace-overview.js','web/assets/guides/usage-help-r272.json','supabase/functions/_shared/usage-help-catalog.json']]},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 supplements=[]
 for i,row in enumerate(SourceFileLoader('supplements',str(root/'scripts/master-supplements-r278.py')).load_module().SUPPLEMENTS,1):
  gid,title,keywords,module,meaning,steps,check,term=row

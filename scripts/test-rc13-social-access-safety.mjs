@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..');const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC13 SOCIAL ACCESS 20020: ${msg}`);console.log(`OK RC13 SOCIAL ACCESS 20020: ${msg}`)};
-const [sql,preflight,verify,repos,community,portal,app,css,config]=await Promise.all([read('supabase/migrations/036_social_access_safety_age.sql'),read('supabase/verification/preflight_036_social_access.sql'),read('supabase/verification/verify_036_social_access.sql'),read('web/js/core/repositories.js'),read('web/js/modules/community.js'),read('web/js/modules/portal.js'),read('web/js/app.js'),read('web/css/app.css'),read('web/config.js')]);
+const [sql,preflight,verify,repos,community,portal,app,css,config]=await Promise.all([read('supabase/migration_archive/R306_no_ejecutar/036_social_access_safety_age.sql'),read('supabase/verification/preflight_036_social_access.sql'),read('supabase/verification/verify_036_social_access.sql'),read('web/js/core/repositories.js'),read('web/js/modules/community.js'),read('web/js/modules/portal.js'),read('web/js/app.js'),read('web/css/app.css'),read('web/config.js')]);
 const currentBuild=Number(config.match(/build:\s*(\d+)/)?.[1]||20020);
 assert(sql.includes("if p_operation='cuenta.registrar'")&&sql.includes('if v_age<16'),'backend impide autorregistro autónomo de alumno menor de 16');
 assert(sql.includes("m.rol='alumno'")&&sql.includes("s.estado='activo'")&&sql.includes('edad_min_comunidad_general')&&sql.includes('if v_age<v_min_social_age'),'Comunidad General exige socio activo validado, rol alumno y umbral social configurable con suelo 14');

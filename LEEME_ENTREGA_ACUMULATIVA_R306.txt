@@ -1,0 +1,9 @@
+KOMBAX R306 — Código acumulativo. Candidato sin publicar.
+
+Incluye código web, dist, Android, iOS, scripts y migraciones/funciones Supabase.
+Las maquetas y servidores nuevos con datos ficticios están solo en qa/; no se publican desde dist/.
+QA local: Node 22 + Edge en Windows. Para la demo inicia qa/serve-finanzas-r296.mjs en 5239, ejecuta qa/package-pilot-demo-r302.mjs con un directorio nuevo KOMBAX_PREVIA_PILOTO_*, y sirve esa carpeta con qa/serve-pilot-demo-r302.mjs (5245). Para vendedor: qa/serve-showcase-seller.mjs (5252).
+El ZIP no aplica migraciones, no activa pagos ni publica nada.
+Conserva el ZIP estable anterior. No reemplaces main sin revisar diferencias y un Deploy Preview aislado.
+Un preview Netlify solo es aislado cuando tiene un backend de pruebas configurado. No simules flujos sobre producción.
+No se incluyen archivos locales de credenciales, entornos, logs ni datos de pruebas de navegador.

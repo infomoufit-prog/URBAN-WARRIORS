@@ -98,8 +98,8 @@ export async function renderProfile(){
   const nativePush=pushState!=='web';
   const pushGranted=pushState==='granted';
   const pushNeedsSettings=pushState==='settings';
-  const pushDescription=pushGranted?'Notificaciones Android activadas en este dispositivo':pushNeedsSettings?'Android tiene las notificaciones bloqueadas. Puedes habilitarlas desde Ajustes.':'Permite las notificaciones para recibir comunicaciones importantes del club, avisos de cobro y recordatorios.';
-  const pushAction=pushGranted?badge('Activadas','ok'):`<button class="btn btn-ghost btn-sm" id="enable-push">${pushNeedsSettings?'Abrir ajustes de notificaciones':'Activar notificaciones'}</button>`;
+  const pushDescription=pushGranted?'Notificaciones Android activadas en este dispositivo':pushNeedsSettings?'Android tiene las notificaciones bloqueadas. Puedes habilitarlas desde Ajustes.':!nativePush?'Los avisos se consultan en Kombax. Las alertas del navegador no equivalen a avisos con la aplicación cerrada.':'Permite las notificaciones para recibir comunicaciones importantes del club, avisos de cobro y recordatorios.';
+  const pushAction=pushGranted?badge('Activadas','ok'):`<button class="btn btn-ghost btn-sm" id="enable-push">${pushNeedsSettings?'Abrir ajustes de notificaciones':!nativePush?'Permitir alertas del navegador':'Activar notificaciones'}</button>`;
   const [avatarUrl,socialProfiles]=await Promise.all([s?.avatar_path?repos.settings.avatarUrl(s.avatar_path).catch(()=> ''):Promise.resolve(''),repos.kombaxSocial.myProfiles().catch(()=>[])]);
   const memberSocial=(socialProfiles||[]).find(x=>x?.perfil_tipo==='miembro'||x?.sujeto_tipo==='miembro')||null;
   const memberSocialHasAvatar=Boolean(memberSocial?.avatar_path||memberSocial?.avatar_url);

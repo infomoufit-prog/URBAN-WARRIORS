@@ -53,6 +53,7 @@ export const managedIdentityNavigationTypes=Object.freeze(Object.keys(SECTIONS))
 export function managedNavigationModel({profile={},modules=[],allowed=()=>true,actionable=new Set(),canManageTeam=false,canOpen=()=>true}={}){
   const type=String(profile?.tipo||'').toLowerCase();
   const eligible=new Set((Array.isArray(modules)?modules:[]).filter(m=>typeof m==='string'&&m.length));
+  if(eligible.has('assist_management')&&allowed('assist_management')&&actionable.has('assist_management')&&canOpen('assist_management'))eligible.delete('migration_guide');
   eligible.add('privacy_support');
   if(canManageTeam)eligible.add('profile_team');
   const items=[],used=new Set();

@@ -12,7 +12,7 @@ create function app_kombax_evento_puede_gestionar_v160(uuid) returns boolean lan
 create function app_kombax_event_can_view_v236(uuid) returns boolean language sql as $$select true$$;
 create function app_kombax_social_tipo_v051(uuid) returns text language sql as $$select 'club'::text$$;
 create table reports(club_id uuid,snapshot jsonb);create table receipts(club_id uuid,emisor_logo_url text);`);
-const sql=await readFile(new URL('../supabase/migrations/20261004114011_kombax_document_identity_logos_r118.sql',import.meta.url),'utf8');
+const sql=await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261004114011_kombax_document_identity_logos_r118.sql',import.meta.url),'utf8');
 await db.exec(sql.slice(0,sql.indexOf('CREATE OR REPLACE FUNCTION public.app_kombax_report_payload_r77'))+'revoke all on all functions in schema kombax_documents from public,anon,authenticated;commit;');
 await db.exec(`create trigger logo before insert on reports for each row execute function app_finance_report_public_logo_r104();create trigger logo before insert on receipts for each row execute function app_receipt_public_logo_r104();
 insert into clubes values('00000000-0000-4000-8000-000000000001','https://old.example/old.png'),('00000000-0000-4000-8000-000000000002','https://club2.example/logo.jpg');

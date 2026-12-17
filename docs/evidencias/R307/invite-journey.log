@@ -1,0 +1,4 @@
+(node:27008) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS SMTP local + SQL persistente: envío autorizado y sin duplicados; correo distinto rechazado; ficha existente enlazada una vez; cuenta nueva confirma y retoma; solicitud pendiente sin rol; el estado persiste al reiniciar.
+Límites: Auth y operación final de alta futura simulados; callbacks reales de la UI sin DOM. Sin buzón externo, Supabase alojado, aprobación real ni asistencia.

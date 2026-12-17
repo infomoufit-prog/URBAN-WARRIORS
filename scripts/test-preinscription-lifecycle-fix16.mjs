@@ -18,7 +18,7 @@ begin
 end $$;
 create trigger lifecycle before update on notificaciones for each row execute function guard();
 `);
-await db.exec(readFileSync('supabase/migrations/20261006201705_preinscription_notification_lifecycle_fix16.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006201705_preinscription_notification_lifecycle_fix16.sql','utf8'));
 await db.exec("create trigger sync after insert or update on preinscripciones for each row execute function private.kombax_preinscripcion_notification_sync_r117();");
 await db.exec("insert into preinscripciones values('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000010','enviada','Student','One',null),('00000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000010','enviada','Student','Two',null);");
 assert.equal((await db.query('select count(*)::int n from notificaciones')).rows[0].n,4);

@@ -8,14 +8,14 @@ const [config,gradle,mainActivity,app,gateway,members,utils,platformAdmin,backen
   read('web/config.js'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),
   read('web/js/app.js'),read('web/js/modules/gateway.js'),read('web/js/modules/groups-members.js'),read('web/js/core/utils.js'),
   read('web/js/modules/platform-admin.js'),read('web/js/core/backend.js'),read('web/js/core/account-birth-date.js'),read('web/js/modules/account-birth-date.js'),
-  read('supabase/migrations/308_kombax_registration_birth_date_contract_r117.sql'),
-  read('supabase/migrations/309_kombax_member_save_optional_sport_r117.sql'),
-  read('supabase/migrations/310_kombax_preenrollment_optional_sport_r117.sql'),
-  read('supabase/migrations/311_kombax_progressive_club_enrollment_r117.sql'),
-  read('supabase/migrations/312_kombax_pilot_club_minimal_progressive_r117.sql'),
-  read('supabase/migrations/313_kombax_member_social_profile_canonical_age_r117.sql'),
-  read('supabase/migrations/314_kombax_professional_social_profile_progressive_r117.sql'),
-  read('supabase/migrations/315_kombax_team_access_request_notifications_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/308_kombax_registration_birth_date_contract_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/309_kombax_member_save_optional_sport_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/310_kombax_preenrollment_optional_sport_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/311_kombax_progressive_club_enrollment_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/312_kombax_pilot_club_minimal_progressive_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/313_kombax_member_social_profile_canonical_age_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/314_kombax_professional_social_profile_progressive_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/315_kombax_team_access_request_notifications_r117.sql'),
   read('BASELINE_R117_20174_FRICTION_PROFILE_SOCIAL.txt')
 ]);
 const checks=[]; const ok=(name,condition)=>{assert.ok(condition,name);checks.push(name)};

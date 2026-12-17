@@ -29,6 +29,6 @@ check('Fight editor exposes Main and Co-Main',js.includes('Main Event / combate 
 check('builder promoted to R48',js.includes('EVENT CREATOR · R48'));
 check('builder Fight Card step includes poster',js.includes('Main · Co-Main · Fight Card')&&js.includes("hasFightCardPoster?' · cartel listo':''"));
 check('album marks Fight Card poster',js.includes('fight-poster-badge')&&css.includes('.fight-poster-badge'));
-check('no Supabase migration required by R48 source',!fs.readdirSync('supabase/migrations').some(x=>/r48/i.test(x)));
+check('no Supabase migration required by R48 source',!fs.readdirSync('supabase/migration_archive/R306_no_ejecutar').some(x=>/r48/i.test(x)));
 check('R48 npm script registered',pkg.scripts?.['test:20101:r48']?.includes('test-kombax-20101-r48-events-premium-polish.mjs'));
 const bad=checks.filter(([,ok])=>!ok);for(const [name,ok] of checks)console.log(`${ok?'PASS':'FAIL'} ${name}`);console.log(`R48 ${checks.length-bad.length}/${checks.length} PASS`);if(bad.length)process.exit(1);

@@ -5,7 +5,7 @@ const ok=(c,m)=>{if(!c)fail(m)};
 const gateway=read('web/js/modules/gateway.js');
 const admin=read('web/js/modules/platform-admin.js');
 const repos=read('web/js/core/repositories.js');
-const migration=read('supabase/migrations/098_kombax_club_verification_20053.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/098_kombax_club_verification_20053.sql');
 const rollback=read('supabase/rollbacks/098_kombax_club_verification_20053_rollback.sql');
 const cfg=read('web/config.js');const sw=read('web/service-worker.js');const idx=read('web/index.html');const gradle=read('android/app/build.gradle');
 

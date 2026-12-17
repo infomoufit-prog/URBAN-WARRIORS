@@ -13,7 +13,7 @@ insert into invitaciones_club(club_id,email,rol,coordinacion,tipo_invitacion,cod
 ('${club}','other@example.invalid','monitor',false,'equipo','OTHER','pendiente',now()+interval '1 day'),
 ('${club}','qa@example.invalid','monitor',false,'equipo','EXPIRED','pendiente',now()-interval '1 day'),
 ('${club}','qa@example.invalid','direccion',false,'equipo','OWNER','pendiente',now()+interval '1 day');`);
-await db.exec(readFileSync('supabase/migrations/20261006212918_team_invitation_accept_permissions_fix16.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006212918_team_invitation_accept_permissions_fix16.sql','utf8'));
 ok((await db.query("select has_function_privilege('authenticated','app_kombax_invitacion_aceptar_equipo_v059(text)','execute') v")).rows[0].v);ok(!(await db.query("select has_function_privilege('anon','app_kombax_invitacion_aceptar_equipo_v059(text)','execute') v")).rows[0].v);
 await deny('COORD',/AUTH_REQUIRED/);await db.exec(`select set_config('qa.uid','${uid}',false),set_config('qa.email','qa@example.invalid',false)`);
 await deny('OTHER',/otro correo/);await deny('EXPIRED',/caducado/);await deny('OWNER',/ROLE_NOT_ALLOWED/);

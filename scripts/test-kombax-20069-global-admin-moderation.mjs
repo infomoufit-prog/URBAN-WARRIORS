@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const [sql,admin,social,repos,config,gradle,index,worker]=await Promise.all([
-  read('supabase/migrations/114_kombax_global_admin_moderation_20069.sql'),read('web/js/modules/platform-admin.js'),
+  read('supabase/migration_archive/R306_no_ejecutar/114_kombax_global_admin_moderation_20069.sql'),read('web/js/modules/platform-admin.js'),
   read('web/js/modules/kombax-social.js'),read('web/js/core/repositories.js'),read('web/config.js'),
   read('android/app/build.gradle'),read('web/index.html'),read('web/service-worker.js')
 ]);

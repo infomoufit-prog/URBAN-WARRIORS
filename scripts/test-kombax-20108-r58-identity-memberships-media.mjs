@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..');
 const read=(p)=>readFile(resolve(root,p),'utf8');
 const [sql,registry,identity,repos,app,showcase,gateway,gradle,config,sw]=await Promise.all([
-  read('supabase/migrations/249_kombax_identity_memberships_media_r58.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/249_kombax_identity_memberships_media_r58.sql'),
   read('web/js/core/profile-registry.js'),read('web/js/core/identity-context.js'),read('web/js/core/repositories.js'),
   read('web/js/app.js'),read('web/js/modules/showcase.js'),read('web/js/modules/gateway.js'),read('android/app/build.gradle'),read('web/config.js'),read('web/service-worker.js')
 ]);

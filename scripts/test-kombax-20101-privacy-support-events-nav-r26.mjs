@@ -7,7 +7,7 @@ const files={
   repo:read('web/js/core/repositories.js'),
   events:read('web/js/modules/kombax-events.js'),
   app:read('web/js/app.js'),
-  sql:read('supabase/migrations/194_kombax_authorized_support_privacy_20101_r26.sql'),
+  sql:read('supabase/migration_archive/R306_no_ejecutar/194_kombax_authorized_support_privacy_20101_r26.sql'),
   index:read('web/index.html'),
   sw:read('web/service-worker.js')
 };

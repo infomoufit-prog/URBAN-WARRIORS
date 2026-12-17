@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 const revisionAtLeast=(text,min,prefix='20101r')=>[...text.matchAll(new RegExp(`${prefix}(\\d+)`,'g'))].some(([,n])=>Number(n)>=min);
 const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const migration=read('supabase/migrations/185_kombax_showcase_urban_warriors_demo_products_20101_r19.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/185_kombax_showcase_urban_warriors_demo_products_20101_r19.sql');
 const verification=read('supabase/verification/verify_185_kombax_showcase_urban_warriors_demo_products_20101_r19.sql');
 const showcase=read('web/js/modules/showcase.js');
 const index=read('web/index.html');
@@ -45,7 +45,7 @@ const checks=[
   ['Showcase preserves legacy external CTA or later KOMBAX commerce evolution',showcase.includes('La contratación o compra, cuando exista, se realiza directamente con el club, la marca o su web externa.')||(showcase.includes('KOMBAX proporciona la infraestructura tecnológica')&&showcase.includes('Comprar en KOMBAX'))],
   ['verification checks Urban ownership and uniqueness',verification.includes('count(distinct e.imagen_url) as unique_images')&&verification.includes("m.club_id='11111111-1111-4111-8111-111111111111'::uuid")],
   ['cache bumped to R19',revisionAtLeast(index,19)&&revisionAtLeast(sw,19,'media-r')],
-  ['R18 Urban realism preserved',fs.existsSync(path.join(root,'supabase/migrations/184_kombax_events_urban_realism_20101_r18.sql'))&&fs.existsSync(path.join(root,'scripts/test-kombax-20101-urban-realism-r18.mjs'))]
+  ['R18 Urban realism preserved',fs.existsSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/184_kombax_events_urban_realism_20101_r18.sql'))&&fs.existsSync(path.join(root,'scripts/test-kombax-20101-urban-realism-r18.mjs'))]
 ];
 let bad=0;
 for(const [name,ok] of checks){console.log(`${ok?'PASS':'FAIL'} · ${name}`);if(!ok)bad++;}

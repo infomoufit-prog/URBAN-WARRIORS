@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const need=(cond,msg)=>{if(!cond)throw new Error(`20045: ${msg}`)};
-const mig=read('supabase/migrations/083_kombax_public_profiles_post_audiences_20045.sql');
+const mig=read('supabase/migration_archive/R306_no_ejecutar/083_kombax_public_profiles_post_audiences_20045.sql');
 const repo=read('web/js/core/repositories.js');
 const social=read('web/js/modules/kombax-social.js');
 const profile=read('web/js/modules/public-profile.js');

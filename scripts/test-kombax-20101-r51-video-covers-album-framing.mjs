@@ -15,7 +15,7 @@ const files={
   gateway:read('web/js/modules/gateway.js'),
   css:read('web/css/app.css'),
   premium:read('web/css/kombax-premium.css'),
-  migration:read('supabase/migrations/245_kombax_video_covers_album_framing_r51.sql'),
+  migration:read('supabase/migration_archive/R306_no_ejecutar/245_kombax_video_covers_album_framing_r51.sql'),
   edge:read('supabase/functions/event-media-url/index.ts'),
   package:read('package.json')
 };

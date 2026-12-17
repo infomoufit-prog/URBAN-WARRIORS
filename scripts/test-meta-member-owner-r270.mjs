@@ -13,7 +13,7 @@ insert into public.socios values('${u(4)}','${u(11)}','${u(3)}','activo',current
 insert into public.miembros_club values('${u(11)}','${u(12)}',true,'direccion'),('${u(11)}','${u(13)}',true,'secretaria');
 insert into public.perfiles_kombax_directos values('${u(21)}','activo','marca','${u(22)}');
 insert into public.kombax_perfil_gestores values('${u(21)}','${u(23)}','activo','admin'),('${u(21)}','${u(24)}','activo','editor');`);
-await db.exec(readFileSync('supabase/migrations/20261014213846_meta_instagram_member_owner_r270.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261014213846_meta_instagram_member_owner_r270.sql','utf8'));
 const allowed=async(actor=u(3),social=u(1))=>(await db.query('select kombax_meta.can_manage($1,$2) allowed',[actor,social])).rows[0].allowed;
 assert.equal(await allowed(),true);n++;
 for(const actor of [null,u(99),u(12)]){assert.equal(await allowed(actor),false);n++;}

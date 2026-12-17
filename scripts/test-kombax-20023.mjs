@@ -1,7 +1,7 @@
 import {readFile,access} from 'node:fs/promises';import {resolve} from 'node:path';
 const root=resolve(import.meta.dirname,'..'),read=p=>readFile(resolve(root,p),'utf8'),exists=async p=>{try{await access(resolve(root,p));return true}catch{return false}},assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL KOMBAX 20023: ${msg}`);console.log(`OK KOMBAX 20023: ${msg}`)};
 const [cfg,gradle,manifest,app,gateway,platform,demos,backend,components,css,sql,fixture]=await Promise.all([
-  read('web/config.js'),read('android/app/build.gradle'),read('android/app/src/main/AndroidManifest.xml'),read('web/js/app.js'),read('web/js/modules/gateway.js'),read('web/js/core/platform.js'),read('web/js/core/demo-directory.js'),read('web/js/core/backend.js'),read('web/js/ui/components.js'),read('web/css/app.css'),read('supabase/migrations/040_kombax_gateway_multiclub.sql'),read('supabase/fixtures/040_demo_clubs.sql')
+  read('web/config.js'),read('android/app/build.gradle'),read('android/app/src/main/AndroidManifest.xml'),read('web/js/app.js'),read('web/js/modules/gateway.js'),read('web/js/core/platform.js'),read('web/js/core/demo-directory.js'),read('web/js/core/backend.js'),read('web/js/ui/components.js'),read('web/css/app.css'),read('supabase/migration_archive/R306_no_ejecutar/040_kombax_gateway_multiclub.sql'),read('supabase/fixtures/040_demo_clubs.sql')
 ]);
 assert(Number(cfg.match(/build:\s*(\d+)/)?.[1])>=20023&&Number(gradle.match(/versionCode\s+(\d+)/)?.[1])>=20023,'web y Android conservan o superan build 20023');
 assert(gradle.includes("applicationId 'com.urbanwarriors.app'")&&manifest.includes('android:name=".MainActivity"'),'identidad Android y ruta de actualización permanecen estables');

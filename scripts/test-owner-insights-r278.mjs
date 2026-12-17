@@ -10,7 +10,7 @@ try{
  create table public.kombax_social_perfiles(visible boolean,verificado boolean,publicar_habilitado boolean);
  create table kombax_help_knowledge.observations_r277(review_state text);`);
  await denied('select public.app_kombax_pilot_metrics_r97()');
- await db.exec(readFileSync('supabase/migrations/20261016175613_owner_knowledge_reports_r278.sql','utf8'));
+ await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261016175613_owner_knowledge_reports_r278.sql','utf8'));
  ok(Number((await q('select public.app_kombax_pilot_metrics_r97() r'))[0].r.credits_used_total)===1.378,'fractional credits preserved');
  await db.exec('set role anon');await denied('select public.app_kombax_owner_insights_r278()');await db.exec('reset role;set role authenticated');await denied('select public.app_kombax_owner_insights_r278()');await db.exec('reset role');
  await q("select set_config('qa.uid','00000000-0000-4000-8000-000000000001',false),set_config('qa.owner','true',false)");

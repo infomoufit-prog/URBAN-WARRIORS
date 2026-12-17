@@ -13,7 +13,7 @@ try{
  insert into clubes values('${id(1)}'),('${id(2)}');
  insert into config_club values('${id(1)}','finance_recurring_enabled','false',null,null),('${id(2)}','finance_pilot_live_enabled','false',null,null);
  insert into kombax_commercial.pilot_entities_r97 values('club','${id(2)}');`);
- const dir=new URL('../supabase/migrations/',import.meta.url),name=readdirSync(dir).find(n=>n.endsWith('_club_finance_panel_all_pilot_premium_fix13.sql'));
+ const dir=new URL('../supabase/migration_archive/R306_no_ejecutar/',import.meta.url),name=readdirSync(dir).find(n=>n.endsWith('_club_finance_panel_all_pilot_premium_fix13.sql'));
  await db.exec(readFileSync(new URL(name,dir),'utf8'));
  ok('existing ordinary club gets manual panel',await flag(1,'finance_v2_enabled')===true&&await flag(1,'finance_dashboard_v2_enabled')===true);
  ok('registered pilot gets premium reports',await flag(2,'finance_reports_enabled')===true);

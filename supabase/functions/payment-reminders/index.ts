@@ -191,20 +191,23 @@ Deno.serve(async (request) => {
       if (profileIds.length) {
         const { data: devices, error: devicesError } = await supabase
           .from('dispositivos_push')
-          .select('id,perfil_id,token')
+          .select('id,club_id,perfil_id,token')
           .eq('activo', true)
           .in('perfil_id', profileIds)
         if (devicesError) throw devicesError
         for (const device of devices || []) {
-          const list = devicesByProfile.get(device.perfil_id) || []
+          const list = devicesByProfile.get(device.club_id+':'+device.perfil_id) || []
           list.push({ id: device.id, token: device.token })
-          devicesByProfile.set(device.perfil_id, list)
+          devicesByProfile.set(device.club_id+':'+device.perfil_id, list)
         }
       }
 
       for (const notification of notifications || []) {
-        const tokens = devicesByProfile.get(notification.perfil_id) || []
+        const tokens = devicesByProfile.get(notification.club_id+':'+notification.perfil_id) || []
         if (!tokens.length) continue
+        const {data:membership,error:membershipError}=await supabase.from('miembros_club').select('perfil_id').eq('club_id',notification.club_id).eq('perfil_id',notification.perfil_id).eq('activo',true).limit(1)
+        if(membershipError)throw membershipError
+        if(!membership?.length)continue
         let delivered = false
         const errors: string[] = []
         for (const device of tokens) {

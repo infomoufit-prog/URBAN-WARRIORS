@@ -2,7 +2,7 @@ import {readFile,stat,readdir} from 'node:fs/promises';
 const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20101 DEMO EVENT: ${msg}`);console.log(`OK 20101: ${msg}`)};
 const [config,sw,index,events,repos,migration,gradle,main,health]=await Promise.all([
-  read('web/config.js'),read('web/service-worker.js'),read('web/index.html'),read('web/js/modules/kombax-events.js'),read('web/js/core/repositories.js'),read('supabase/migrations/177_kombax_events_demo_showcase_20101.sql'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/functions/health/index.ts')
+  read('web/config.js'),read('web/service-worker.js'),read('web/index.html'),read('web/js/modules/kombax-events.js'),read('web/js/core/repositories.js'),read('supabase/migration_archive/R306_no_ejecutar/177_kombax_events_demo_showcase_20101.sql'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/functions/health/index.ts')
 ]);
 const b=Number(config.match(/build:\s*(\d+)/)?.[1]||0),a=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0),w=Number(sw.match(/-(\d+)'/)?.[1]||0),h=Number(health.match(/build:(\d+)/)?.[1]||0);
 assert(b>=20101&&a===b&&w===b&&h>=20101,'identidad web/android actual consistente y backend health compatible 20101+');

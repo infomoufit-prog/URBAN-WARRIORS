@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);const read=p=>readFile(new URL(p,root),'utf8');
 const [cfg,html,sw,gradle,social,showcase,repos,components,app,css,migration,verification,hub,gateway,admin]=await Promise.all([
-  read('web/config.js'),read('web/index.html'),read('web/service-worker.js'),read('android/app/build.gradle'),read('web/js/modules/kombax-social.js'),read('web/js/modules/showcase.js'),read('web/js/core/repositories.js'),read('web/js/ui/components.js'),read('web/js/app.js'),read('web/css/kombax-premium.css'),read('supabase/migrations/107_kombax_social_showcase_messaging_20063.sql'),read('supabase/verification/107_kombax_social_showcase_messaging_20063_verification.sql'),read('web/js/modules/club-kombax-hub.js'),read('web/js/modules/gateway.js'),read('web/js/modules/platform-admin.js')
+  read('web/config.js'),read('web/index.html'),read('web/service-worker.js'),read('android/app/build.gradle'),read('web/js/modules/kombax-social.js'),read('web/js/modules/showcase.js'),read('web/js/core/repositories.js'),read('web/js/ui/components.js'),read('web/js/app.js'),read('web/css/kombax-premium.css'),read('supabase/migration_archive/R306_no_ejecutar/107_kombax_social_showcase_messaging_20063.sql'),read('supabase/verification/107_kombax_social_showcase_messaging_20063_verification.sql'),read('web/js/modules/club-kombax-hub.js'),read('web/js/modules/gateway.js'),read('web/js/modules/platform-admin.js')
 ]);
 const ok=(v,m)=>{if(!v)throw new Error(`20063: ${m}`);console.log('OK '+m)};
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]),android=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]),swBuild=Number(sw.match(/rc13-(\d+)/)?.[1]),refs=[...html.matchAll(/\?v=(\d+)/g)].map(x=>Number(x[1]));

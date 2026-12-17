@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=process.cwd(),read=p=>fs.readFileSync(path.join(root,p),'utf8'),has=(t,f)=>assert.ok(t.includes(f),`Missing ${f}`),tests=[],test=(n,f)=>tests.push([n,f]);
-const sql=read('supabase/migrations/20260914195741_kombax_r73_reputation_community_completion.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/20260914195741_kombax_r73_reputation_community_completion.sql');
 const repos=read('web/js/core/repositories.js'),showcase=read('web/js/modules/showcase.js'),events=read('web/js/modules/kombax-events.js'),css=read('web/css/kombax-premium.css'),config=read('web/config.js'),sw=read('web/service-worker.js'),gradle=read('android/app/build.gradle'),health=read('supabase/functions/health/index.ts');
 test('R73 functionality is preserved on the cumulative release',()=>{const b=Number(config.match(/build:\s*(\d+)/)?.[1]||0),a=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0);assert.ok(b>=20134);assert.equal(a,b);has(sw,`kombax-build-${b}`);has(health,`build:${b}`);has(sql,'app_kombax_event_community_r73');});
 test('R73 derives verified purchase dynamically',()=>{has(sql,'app_kombax_showcase_reviews_r73');has(sql,'verified_purchase_order_r72');has(repos,'app_kombax_showcase_reviews_r73');});

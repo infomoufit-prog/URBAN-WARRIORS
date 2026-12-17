@@ -13,7 +13,7 @@ const icons=await txt('web/js/ui/icons.js');
 const css=await txt('web/css/kombax-premium.css');
 const index=await txt('web/index.html');
 const sw=await txt('web/service-worker.js');
-const migration=await txt('supabase/migrations/210_kombax_managed_profile_modules_r33_1.sql');
+const migration=await txt('supabase/migration_archive/R306_no_ejecutar/210_kombax_managed_profile_modules_r33_1.sql');
 const plan=await txt('PLAN_IMPLEMENTACION_R33_1.md');
 const pkg=JSON.parse(await txt('package.json'));
 

@@ -24,7 +24,7 @@ for(const [n,type,verified] of [[1,'competidor','verificado'],[2,'competidor','v
  await run("insert into public.perfiles_kombax_directos values($1,$2,$3,'activo',$4,$5)",[id(100+n),type+' '+n,type,verified,id(n)]);
  if(n<=2){await run('insert into public.kx_sport_athletes_r280 values($1,$2,$3,$4,true)',[id(n+200),id(n),id(n+100),'Fighter '+n]);await run("insert into public.kombax_account_private_r117 values($1,current_date-interval '25 years')",[id(n)]);}
 }
-await db.exec(await fs.readFile(new URL('../supabase/migrations/20261215202100_kombax_carnet_links_r280.sql',import.meta.url),'utf8'));
+await db.exec(await fs.readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261215202100_kombax_carnet_links_r280.sql',import.meta.url),'utf8'));
 const media=id(201)+'/'+id(801)+'.jpg',legacy=id(201)+'/'+id(802)+'.jpg',other=id(202)+'/'+id(801)+'.jpg';
 const owns=(path,w)=>value('select public.kx_sport_portrait_allowed_r280($1,$2) v',[path,w]);
 const portrait=(a,k)=>value('select kx_sport_portrait_set_r280($1,$2) v',[a,k]);

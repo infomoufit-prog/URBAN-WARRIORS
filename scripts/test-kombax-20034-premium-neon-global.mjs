@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);const read=p=>readFile(new URL(p,root),'utf8');
 const assert=(c,m)=>{if(!c)throw new Error(`20034 premium neon: ${m}`)};
 const [css,platform,admin,clubProfile,publicProfile,repos,index,config,gradle,sw,mig]=await Promise.all([
-  read('web/css/app.css'),read('web/js/core/platform.js'),read('web/js/modules/admin.js'),read('web/js/modules/club-profile.js'),read('web/js/modules/public-profile.js'),read('web/js/core/repositories.js'),read('web/index.html'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('supabase/migrations/061_kombax_premium_neon_theme_public_profiles.sql')
+  read('web/css/app.css'),read('web/js/core/platform.js'),read('web/js/modules/admin.js'),read('web/js/modules/club-profile.js'),read('web/js/modules/public-profile.js'),read('web/js/core/repositories.js'),read('web/index.html'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('supabase/migration_archive/R306_no_ejecutar/061_kombax_premium_neon_theme_public_profiles.sql')
 ]);
 for(const t of ['theme-combat-dark','theme-performance-pro','theme-champion-gold','theme-dojo-heritage'])assert(css.includes(t),`falta ${t}`);
 for(const token of ['--theme-accent-2','--theme-glow-strong','--theme-surface-2','--theme-accent-line'])assert(css.includes(token),`falta token ${token}`);

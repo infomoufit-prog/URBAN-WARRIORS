@@ -2,12 +2,12 @@ import {readFile,access} from 'node:fs/promises';
 const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20094 LIVE RESULTS HIGHLIGHTS HISTORY: ${msg}`);console.log(`OK 20094: ${msg}`)};
 const [m164,m165,m166,m168,m169,m170,repo,backend,events,profile,css,gateway,config,gradle,sw,edge]=await Promise.all([
-  read('supabase/migrations/164_kombax_events_live_results_20094.sql'),
-  read('supabase/migrations/165_kombax_events_media_highlights_20094.sql'),
-  read('supabase/migrations/166_kombax_events_history_hardening_20094.sql'),
-  read('supabase/migrations/168_kombax_events_result_write_path_hardening_20094.sql'),
-  read('supabase/migrations/169_kombax_events_fk_indexes_20094.sql'),
-  read('supabase/migrations/170_kombax_events_media_asset_acl_20094.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/164_kombax_events_live_results_20094.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/165_kombax_events_media_highlights_20094.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/166_kombax_events_history_hardening_20094.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/168_kombax_events_result_write_path_hardening_20094.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/169_kombax_events_fk_indexes_20094.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/170_kombax_events_media_asset_acl_20094.sql'),
   read('web/js/core/repositories.js'),read('web/js/core/backend.js'),read('web/js/modules/kombax-events.js'),read('web/js/modules/public-profile.js'),read('web/css/kombax-events.css'),read('web/js/modules/gateway.js'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('supabase/functions/event-media-url/index.ts')
 ]);
 const sql=[m164,m165,m166,m168,m169,m170].join('\n');

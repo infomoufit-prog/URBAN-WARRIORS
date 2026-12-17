@@ -3,7 +3,7 @@ const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20099 EVENTS OFFICIAL ALBUM: ${msg}`);console.log(`OK 20099: ${msg}`)};
 const [config,sw,index,repo,media,events,css,m175,m176,v175,gradle,main,health]=await Promise.all([
   read('web/config.js'),read('web/service-worker.js'),read('web/index.html'),read('web/js/core/repositories.js'),read('web/js/core/media.js'),read('web/js/modules/kombax-events.js'),read('web/css/kombax-events.css'),
-  read('supabase/migrations/175_kombax_events_official_album_media_20099.sql'),read('supabase/migrations/176_kombax_events_album_idempotency_hardening_20099.sql'),read('supabase/verification/verify_175_events_official_album_media.sql'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/functions/health/index.ts')
+  read('supabase/migration_archive/R306_no_ejecutar/175_kombax_events_official_album_media_20099.sql'),read('supabase/migration_archive/R306_no_ejecutar/176_kombax_events_album_idempotency_hardening_20099.sql'),read('supabase/verification/verify_175_events_official_album_media.sql'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/functions/health/index.ts')
 ]);
 const b=Number(config.match(/build:\s*(\d+)/)?.[1]||0),a=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0),w=Number(sw.match(/-(\d+)'/)?.[1]||0),h=Number(health.match(/build:(\d+)/)?.[1]||0);
 assert(b>=20099&&a>=20099&&w>=20099&&h>=20099,'identidad local conserva 20099 o superior en web/PWA/Android/health source');

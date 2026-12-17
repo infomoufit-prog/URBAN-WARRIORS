@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);const read=p=>readFile(new URL(p,root),'utf8');
 const [cfg,gradle,app,repos,backend,poller,social,portal,dashboard,migration,rollback,verification,budget]=await Promise.all([
-  read('web/config.js'),read('android/app/build.gradle'),read('web/js/app.js'),read('web/js/core/repositories.js'),read('web/js/core/backend.js'),read('web/js/core/adaptive-poller.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/portal.js'),read('web/js/modules/dashboard-catalog.js'),read('supabase/migrations/105_kombax_platform_performance_20060.sql'),read('supabase/rollbacks/105_kombax_platform_performance_20060_rollback.sql'),read('supabase/verification/105_kombax_platform_performance_20060_verification.sql'),read('PLATFORM_PERFORMANCE_BUDGET_20060.md')
+  read('web/config.js'),read('android/app/build.gradle'),read('web/js/app.js'),read('web/js/core/repositories.js'),read('web/js/core/backend.js'),read('web/js/core/adaptive-poller.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/portal.js'),read('web/js/modules/dashboard-catalog.js'),read('supabase/migration_archive/R306_no_ejecutar/105_kombax_platform_performance_20060.sql'),read('supabase/rollbacks/105_kombax_platform_performance_20060_rollback.sql'),read('supabase/verification/105_kombax_platform_performance_20060_verification.sql'),read('PLATFORM_PERFORMANCE_BUDGET_20060.md')
 ]);
 const ok=(v,m)=>{if(!v)throw new Error(`20060: ${m}`);console.log('OK '+m)};
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]);const android=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]);

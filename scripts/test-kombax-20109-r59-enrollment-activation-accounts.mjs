@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 const read=p=>fs.readFileSync(p,'utf8');
 let n=0;const ok=(cond,msg)=>{n++;if(!cond)throw new Error(`R59 QA FAIL ${n}: ${msg}`);console.log(`PASS ${n}: ${msg}`)};
-const sql=read('supabase/migrations/250_kombax_enrollment_activation_accounts_r59.sql');
-const r58=read('supabase/migrations/249_kombax_identity_memberships_media_r58.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/250_kombax_enrollment_activation_accounts_r59.sql');
+const r58=read('supabase/migration_archive/R306_no_ejecutar/249_kombax_identity_memberships_media_r58.sql');
 const groups=read('web/js/modules/groups-members.js');
 const repos=read('web/js/core/repositories.js');
 const backend=read('web/js/core/backend.js');

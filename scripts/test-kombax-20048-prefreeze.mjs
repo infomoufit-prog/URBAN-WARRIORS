@@ -3,8 +3,8 @@ const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const fail=m=>{console.error('FAIL 20048 PREFREEZE:',m);process.exit(1)};
 const ok=(c,m)=>{if(!c)fail(m)};
 
-const mig94=read('supabase/migrations/094_kombax_canonical_member_profile_20048.sql');
-const mig95=read('supabase/migrations/095_kombax_club_social_directory_20048.sql');
+const mig94=read('supabase/migration_archive/R306_no_ejecutar/094_kombax_canonical_member_profile_20048.sql');
+const mig95=read('supabase/migration_archive/R306_no_ejecutar/095_kombax_club_social_directory_20048.sql');
 const repos=read('web/js/core/repositories.js');
 const portal=read('web/js/modules/portal.js');
 const profile=read('web/js/modules/public-profile.js');

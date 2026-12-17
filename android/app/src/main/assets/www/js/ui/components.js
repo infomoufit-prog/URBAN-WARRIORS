@@ -140,12 +140,12 @@ export function shell(navItems,active,mobileItems=[]){
   const hasPersonal=navItems.some(n=>n.id==='personal-profile');
   const personalId=hasPersonal?'personal-profile':'profile';
   const byId=new Map(navItems.map(item=>[item.id,item]));
-  const globalIds=[personalId,'social','discover','kombax-events','my-events','showcase','my-showcase'];
-  const directGlobalIds=[personalId,'social','discover'];
+  const globalIds=[personalId,'social','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'];
+  const directGlobalIds=[personalId,'social'];
   const directGlobalHtml=directGlobalIds.map(id=>byId.get(id)).filter(Boolean).map(n=>{
-    const product=n.id==='social'||n.id==='discover';
-    const caption=n.id==='social'?t('social.features.community'):t('social.discoveryNavSubtitle');
-    const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.label)}</b>`;
+    const product=['social','group-messaging','discover'].includes(n.id);
+    const caption=n.id==='group-messaging'?String(n.caption||''):n.id==='social'?t('social.features.community'):t('social.discoveryNavSubtitle');
+    const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id===personalId?localizeSystemText('Mi espacio'):n.label)}</b>`;
     return `<button type="button" class="nav-item nav-primary ${product?'kx-product-direct':''} ${active===n.id?'active':''}" data-nav="${esc(n.id)}"${active===n.id?' aria-current="page"':''}>${body}</button>`;
   }).join('');
   const productAccordion=({key,parentId,privateId,exploreLabel,privateLabel,accent})=>{
@@ -166,7 +166,9 @@ export function shell(navItems,active,mobileItems=[]){
   // exploreLabel:'Explorar Showcase' privateLabel:'Mi Showcase'
   const eventsAccordion=productAccordion({key:'events',parentId:'kombax-events',privateId:'my-events',exploreLabel:t('navigation.products.exploreEvents'),privateLabel:t('navigation.products.myEvents'),accent:'events-product-nav'});
   const showcaseAccordion=productAccordion({key:'showcase',parentId:'showcase',privateId:'my-showcase',exploreLabel:t('navigation.products.exploreShowcase'),privateLabel:t('navigation.products.myShowcase'),accent:'showcase-product-nav'});
-  const globalHtml=`${directGlobalHtml}${eventsAccordion}${showcaseAccordion}`;
+  const explore=byId.get('discover');
+  const discoveryLink=explore?'<button type="button" class="nav-item kx-directory-shortcut'+(active==='discover'?' active':'')+'" data-nav="discover"'+(active==='discover'?' aria-current="page"':'')+'><span>'+explore.icon+'</span><b>'+esc(explore.label)+'</b><small>'+esc(t('social.discoveryNavSubtitle'))+'</small></button>':'';
+  const globalHtml=`${directGlobalHtml}${eventsAccordion}${showcaseAccordion}${discoveryLink}`;
   const excluded=new Set([...globalIds,'notifications','platform-admin']);
   const clubItems=navItems.filter(n=>!excluded.has(n.id)).sort((a,b)=>{const sa=sections[a.id]||'myAccount',sb=sections[b.id]||'myAccount';const ds=sectionOrder.indexOf(sa)-sectionOrder.indexOf(sb);return ds||Number(itemOrder[a.id]||999)-Number(itemOrder[b.id]||999);});
   currentClubNavItems=clubItems;
@@ -190,18 +192,18 @@ export function shell(navItems,active,mobileItems=[]){
       <nav class="nav-list" aria-label="${esc(t('common.accessibility.mainNavigation'))}">
         <div class="nav-section nav-section-global">KOMBAX</div>
         <div class="nav-global">${globalHtml}</div>
-        <details class="kx-sidebar-resources" id="kx-resources-nav" data-product-nav="resources" ${resourcesOpen?'open':''}>
-          <summary><span class="kx-resources-icon">${icon('sparkles',{size:18})}</span><span class="kx-resources-label"><b>${esc(t('prepilot.resources'))}</b><small>${esc(t('prepilot.rcResourcesSub'))}</small></span><span class="kx-resources-chevron">${icon('chevronRight',{size:17})}</span></summary>
+        ${s?.club_id?`<details class="club-nav-accordion ${clubOpen?'is-open':''}" id="club-nav-accordion" ${clubOpen?'open':''}>
+          <summary><span class="club-nav-icon">${icon('dojo',{size:20})}</span><span class="club-nav-copy"><b>${esc(t('navigation.products.myClub'))}</b><small>${esc(s?.club?.nombre||t('common.app.activeClub'))}</small></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary>
+          <div class="club-nav-panel">${clubHtml}</div>
+        </details>`: ''}
+        <details class="kx-sidebar-resources kx-sidebar-help-footer" id="kx-resources-nav" data-product-nav="resources" ${resourcesOpen?'open':''}>
+          <summary><span class="kx-resources-icon">${icon('sparkles',{size:18})}</span><span class="kx-resources-label"><b>${esc(t('navigation.routes.help'))}</b><small>${esc(t('prepilot.resources'))}</small></span><span class="kx-resources-chevron">${icon('chevronRight',{size:17})}</span></summary>
           <div class="kx-sidebar-resources-panel">
             <button type="button" data-nav="resources" data-resource-target="usage" class="${active==='resources'&&resourceSection==='usage'?'active':''}"><span>${icon('fileText',{size:16})}</span>${esc(t('prepilot.rcLearn'))}</button>
             <button type="button" data-nav="resources" data-resource-target="knowledge" class="${active==='resources'&&resourceSection==='knowledge'?'active':''}"><span>${icon('folder',{size:16})}</span>${esc(t('prepilot.rcKnowledge'))}</button>
             <button type="button" data-nav="resources" data-resource-target="territories" class="${active==='resources'&&resourceSection==='territories'?'active':''}"><span>${icon('mapPin',{size:16})}</span>${esc(t('prepilot.rcTerritories'))}</button>
             <button type="button" data-nav="resources" data-resource-target="consulting" class="${active==='resources'&&resourceSection==='consulting'?'active':''}"><span>${icon('sparkles',{size:16})}</span>${esc(t('prepilot.consulting'))}</button>
           </div>
-        </details>
-        <details class="club-nav-accordion ${clubOpen?'is-open':''}" id="club-nav-accordion" ${clubOpen?'open':''}>
-          <summary><span class="club-nav-icon">${icon('dojo',{size:20})}</span><span class="club-nav-copy"><b>${esc(t('navigation.products.myClub'))}</b><small>${esc(s?.club?.nombre||t('common.app.activeClub'))}</small></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary>
-          <div class="club-nav-panel">${clubHtml}</div>
         </details>
         </nav>
       <div class="sidebar-foot"><div class="user-avatar session-avatar" data-session-avatar><span>${esc(initials(`${s?.nombre||''} ${s?.apellidos||''}`))}</span><img alt="${esc(t('common.accessibility.profilePhoto'))}" hidden></div><span>${esc(`${s?.nombre||''} ${s?.apellidos||''}`.trim())}</span><small>${esc(rolesLabel([s?.rol]))}</small>${byId.has('install')?`<button type="button" class="btn btn-ghost btn-sm" data-nav="install">${esc(byId.get('install').label)}</button>`:''}<button type="button" class="btn btn-ghost btn-sm" id="logout-btn">${icon('logOut',{size:15})} Cerrar sesión</button></div>

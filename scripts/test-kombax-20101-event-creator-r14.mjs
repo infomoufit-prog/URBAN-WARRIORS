@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const events=read('web/js/modules/kombax-events.js');
 const repos=read('web/js/core/repositories.js');
 const css=read('web/css/kombax-events.css');
-const migration=read('supabase/migrations/181_kombax_events_creator_participant_update_20101_r14.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/181_kombax_events_creator_participant_update_20101_r14.sql');
 const index=read('web/index.html'),sw=read('web/service-worker.js');
 const checks=[
  ['R14 builder exists',events.includes('async function openEventBuilder')&&(/EVENT CREATOR · R(?:14|1[5-9]|2\d)/.test(events))],

@@ -5,7 +5,7 @@ const read=p=>readFile(resolve(root,p),'utf8');
 const [cfg,gradle,activity,gateway,members,repos,social,app,m303,m304,m305,m306]=await Promise.all([
   read('web/config.js'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),
   read('web/js/modules/gateway.js'),read('web/js/modules/groups-members.js'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-social.js'),read('web/js/app.js'),
-  read('supabase/migrations/303_kombax_pilot_open_registration_no_code_r117.sql'),read('supabase/migrations/304_kombax_public_profiles_member_spectator_r117.sql'),read('supabase/migrations/305_kombax_pilot_easy_linking_elite_social_network_r117.sql'),read('supabase/migrations/306_kombax_elite_social_universal_public_profiles_r117.sql')
+  read('supabase/migration_archive/R306_no_ejecutar/303_kombax_pilot_open_registration_no_code_r117.sql'),read('supabase/migration_archive/R306_no_ejecutar/304_kombax_public_profiles_member_spectator_r117.sql'),read('supabase/migration_archive/R306_no_ejecutar/305_kombax_pilot_easy_linking_elite_social_network_r117.sql'),read('supabase/migration_archive/R306_no_ejecutar/306_kombax_elite_social_universal_public_profiles_r117.sql')
 ]);
 const checks=[];const ok=(c,m)=>{checks.push([!!c,m]);if(!c)throw new Error(m)};
 const currentBuild=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0);

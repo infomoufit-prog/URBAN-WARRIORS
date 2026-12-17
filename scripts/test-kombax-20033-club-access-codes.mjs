@@ -3,7 +3,7 @@ const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(cond,msg)=>{if(!cond)throw new Error(`20033 access codes: ${msg}`)};
 const [app,backend,repos,admin,members,mig,verify,config,gradle,sw,index]=[
   read('web/js/app.js'),read('web/js/core/backend.js'),read('web/js/core/repositories.js'),read('web/js/modules/admin.js'),read('web/js/modules/groups-members.js'),
-  read('supabase/migrations/060_kombax_club_access_codes.sql'),read('supabase/verification/verify_060_club_access_codes.sql'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('web/index.html')
+  read('supabase/migration_archive/R306_no_ejecutar/060_kombax_club_access_codes.sql'),read('supabase/verification/verify_060_club_access_codes.sql'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('web/index.html')
 ];
 assert(app.includes('Código para alumnos y familias')&&app.includes('Código para miembros del equipo'),'UI pública mantiene separados ambos tipos de código');
 assert(!app.includes("repos.accessCodes.validate(slug,'alumnos',code)")&&!app.includes("repos.accessCodes.validate(slug,'equipo',code)"),'20.046 retira la validación anónima previa; el backend autenticado valida el código');

@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(`../${path}`,import.meta.url),'utf8');
 const [sql,showcase,publicProfile,config,gradle,index,worker]=await Promise.all([
-  read('supabase/migrations/113_kombax_showcase_all_profile_types_20068.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/113_kombax_showcase_all_profile_types_20068.sql'),
   read('web/js/modules/showcase.js'),read('web/js/modules/public-profile.js'),read('web/config.js'),
   read('android/app/build.gradle'),read('web/index.html'),read('web/service-worker.js')
 ]);

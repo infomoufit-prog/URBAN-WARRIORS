@@ -4,11 +4,11 @@ await db.exec(`create table app_mutation_requests(request_id uuid primary key,re
 await db.exec(readFileSync('scripts/fixtures/account-code-live-fix16.sql','utf8'));
 const call=(code='12345')=>db.query("select app_mutate_v160_pre_lifecycle_133('cuenta.registrar',$1,gen_random_uuid()) v",[JSON.stringify({club_slug:'qa','invite_code:':null,invite_code:code})]);
 await assert.rejects(()=>call(),/ambiguous/);n++;
-await db.exec(readFileSync('supabase/migrations/20261006213057_family_code_registration_result_fix16.sql','utf8'));
-await db.exec(readFileSync('supabase/migrations/20261006213119_family_registration_variable_fix16.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006213057_family_code_registration_result_fix16.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006213119_family_registration_variable_fix16.sql','utf8'));
 const out=(await call()).rows[0].v;assert.equal(out.ok,true);n++;assert.equal(out.data.club_access_code.tipo,'alumnos');n++;assert.equal(out.data.club_access_code.version,1);n++;
 assert.deepEqual((await db.query('select result from app_mutation_requests')).rows[0].result,out);n++;
 assert.equal((await call('wrong')).rows[0].v.ok,false);n++;assert.equal((await db.query('select count(*)::int n from app_mutation_requests')).rows[0].n,1);n++;
-await db.exec(readFileSync('supabase/migrations/20261006213119_family_registration_variable_fix16.sql','utf8'));assert.equal((await call()).rows[0].v.ok,true);n++;
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006213119_family_registration_variable_fix16.sql','utf8'));assert.equal((await call()).rows[0].v.ok,true);n++;
 console.log('PASS '+n+' account-code gateway checks (real wrapper; isolated downstream stub)');
 }finally{await db.close();}

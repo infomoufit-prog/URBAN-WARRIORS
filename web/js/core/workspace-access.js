@@ -1,7 +1,7 @@
 // Account access is independent from the active tenant or Social publishing identity.
 export function accountWorkspaceTargets({profiles=[],clubs=[],settings=[]}={}){
   const prefs=new Map(settings.map(x=>[String(x.profile_id),x]));
-  const direct=profiles.filter(p=>!prefs.get(String(p.id))?.archived&&p.estado!=='suspendido'&&p.workflow_estado!=='suspended')
+  const direct=profiles.filter(p=>!prefs.get(String(p.id))?.archived&&!['suspendido','cerrado','archivado'].includes(p.estado)&&!['suspended','closed','archived'].includes(p.workflow_estado))
     .map(p=>({key:`profile:${p.id}`,kind:'profile',id:p.id,type:p.tipo,name:p.nombre_publico,profile:p}));
   const unique=new Map();
   for(const c of clubs){const id=c.club_id||c.id,club=c.club||c,slug=club.slug||c.club_slug;if(!id||!slug)continue;const roles=[...new Set(c.roles||[])];for(const role of roles.length?roles:['']){const key=`club:${id}:${role}`;if(!unique.has(key))unique.set(key,{key,kind:'club',id,type:'club',role,name:club.nombre||c.club_nombre,slug});}}

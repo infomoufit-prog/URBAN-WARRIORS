@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(process.argv[2]||path.join(import.meta.dirname,'..'));const read=p=>fs.readFileSync(path.join(root,p),'utf8');const must=(x,m)=>{if(!x)throw Error(m)};
-const m143=read('supabase/migrations/143_kombax_finance_premium_v2_20079.sql'),m144=read('supabase/migrations/144_kombax_finance_premium_dashboard_v2_20080.sql'),m145=read('supabase/migrations/145_kombax_finance_premium_reports_v2_20081.sql'),m146=read('supabase/migrations/146_kombax_finance_premium_qa_v2_20082.sql');
+const m143=read('supabase/migration_archive/R306_no_ejecutar/143_kombax_finance_premium_v2_20079.sql'),m144=read('supabase/migration_archive/R306_no_ejecutar/144_kombax_finance_premium_dashboard_v2_20080.sql'),m145=read('supabase/migration_archive/R306_no_ejecutar/145_kombax_finance_premium_reports_v2_20081.sql'),m146=read('supabase/migration_archive/R306_no_ejecutar/146_kombax_finance_premium_qa_v2_20082.sql');
 const cases=[
  ['pending payment excluded from collection',/estado_validacion='validado'/,m143+m144+m146],
  ['partial payments preserved in consolidated math',/pagado_validado/.test(m144)&&/saldo/.test(m144),null],

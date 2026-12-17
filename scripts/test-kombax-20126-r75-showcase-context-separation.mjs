@@ -3,10 +3,11 @@ const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const showcase=read('web/js/modules/showcase.js');
 const app=read('web/js/app.js');
 const hub=read('web/js/modules/club-kombax-hub.js');
-const sql=read('supabase/migrations/264_kombax_showcase_multiclub_context_r75.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/264_kombax_showcase_multiclub_context_r75.sql');
 let pass=0;const ok=(cond,msg)=>{if(!cond)throw new Error(`FAIL R75: ${msg}`);pass++;console.log(`PASS ${pass}: ${msg}`)};
-ok(/export async function renderShowcase\(\)[\s\S]*activeView='catalog';[\s\S]*managedBrands=\[\];[\s\S]*categories=await repos\.kombaxShowcase\.categories\(\)/.test(showcase),'Explorar Showcase resetea estado y carga solo catálogo público');
-ok(!/export async function renderShowcase\(\)[\s\S]*Promise\.all\(\[repos\.kombaxShowcase\.categories\(\),repos\.kombaxShowcase\.myBrands/.test(showcase),'Explorar Showcase no depende de espacios privados');
+const publicShowcaseEntry=showcase.slice(showcase.indexOf('export async function renderShowcase('));
+ok(/^export async function renderShowcase\(\{entryProduct=null\}=\{\}\)[\s\S]*activeView='catalog';[\s\S]*managedBrands=\[\];[\s\S]*categories=await repos\.kombaxShowcase\.categories\(\)/.test(publicShowcaseEntry),'Explorar Showcase resetea estado y carga solo catálogo público');
+ok(!/repos\.kombaxShowcase\.(?:myBrands|sellerEntry)\(/.test(publicShowcaseEntry)&&!/renderManagement\(/.test(publicShowcaseEntry)&&/return loadCatalog\(false,\{itemId:entryProduct\?\.id\|\|null\}\)/.test(publicShowcaseEntry),'Explorar Showcase no depende de espacios privados');
 // FIX14 conserva la separación pública/privada y añade un destino de identidad opcional.
 ok(/export async function renderMyShowcase\([^)]*\)[\s\S]*repos\.kombaxShowcase\.myBrands\(\)/.test(showcase),'Mi Showcase resuelve explícitamente el espacio privado');
 ok(/if\(profileId\)\{[\s\S]*perfil_directo_id\)===String\(profileId\)[\s\S]*sellerEntry\(profileId\)[\s\S]*renderManagement\(provider.id\)/.test(showcase),'La identidad seleccionada resuelve su proveedor y nunca la primera marca por defecto');

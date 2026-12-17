@@ -16,7 +16,7 @@ assert.equal(clubSessionRole([secretary,owner],secretary).chosen,owner);
 assert.equal(clubSessionRole([owner],owner).coordinacion,false);
 const db=new PGlite();try{
 await db.exec('create role anon;create role authenticated;create table miembros_club(id int primary key,rol text,coordinacion boolean);insert into miembros_club values(1,\'direccion\',true),(2,\'secretaria\',true),(3,\'monitor\',false);');
-await db.exec(readFileSync('supabase/migrations/20261006200115_club_owner_session_priority_fix16.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006200115_club_owner_session_priority_fix16.sql','utf8'));
 assert.deepEqual((await db.query('select id,coordinacion from miembros_club order by id')).rows,[{id:1,coordinacion:false},{id:2,coordinacion:true},{id:3,coordinacion:false}]);
 await db.exec("update miembros_club set coordinacion=true where id=1;insert into miembros_club values(4,'direccion',true);");
 assert.equal((await db.query("select count(*)::int as n from miembros_club where rol='direccion' and coordinacion")).rows[0].n,0);

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..');const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC13 CLUB PUBLIC 20020: ${msg}`);console.log(`OK RC13 CLUB PUBLIC 20020: ${msg}`)};
-const [sql,preflight,repos,profile,community,css]=await Promise.all([read('supabase/migrations/035_club_public_profile.sql'),read('supabase/verification/preflight_035_club_public_profile.sql'),read('web/js/core/repositories.js'),read('web/js/modules/club-profile.js'),read('web/js/modules/community.js'),read('web/css/app.css')]);
+const [sql,preflight,repos,profile,community,css]=await Promise.all([read('supabase/migration_archive/R306_no_ejecutar/035_club_public_profile.sql'),read('supabase/verification/preflight_035_club_public_profile.sql'),read('web/js/core/repositories.js'),read('web/js/modules/club-profile.js'),read('web/js/modules/community.js'),read('web/css/app.css')]);
 assert(sql.includes('create table if not exists public.perfiles_club_publicos')&&sql.includes('club_id uuid primary key'),'perfil público está separado y ligado al club');
 assert(sql.includes('revoke all on public.perfiles_club_publicos from public,anon,authenticated')&&!sql.includes('grant select on public.perfiles_club_publicos to authenticated'),'tabla pública no expone SELECT directo');
 assert(sql.includes('app_perfil_club_publico_v035')&&sql.includes('app_buscar_identidades_publicas_v035'),'lectura usa RPC segura y capa común de identidad');

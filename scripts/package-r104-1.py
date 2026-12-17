@@ -37,9 +37,9 @@ with ZipFile(output) as archive:
         "dist/index.html",
         "android/app/src/main/assets/www/index.html",
         "supabase/functions/backup-verify-20077/index.ts",
-        "supabase/migrations/287_kombax_club_visual_identity_sync_r104.sql",
-        "supabase/migrations/288_kombax_reconcile_existing_club_logo_r104.sql",
-        "supabase/migrations/289_kombax_public_logo_documents_r104.sql",
+        "supabase/migration_archive/R306_no_ejecutar/287_kombax_club_visual_identity_sync_r104.sql",
+        "supabase/migration_archive/R306_no_ejecutar/288_kombax_reconcile_existing_club_logo_r104.sql",
+        "supabase/migration_archive/R306_no_ejecutar/289_kombax_public_logo_documents_r104.sql",
         "docs/releases/R104_1_PILOT_TECHNICAL_GATE.md",
         "docs/releases/R104_1_FREEZE_MANIFEST.md",
     }

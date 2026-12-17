@@ -36,16 +36,16 @@ with ZipFile(output) as archive:
         'web/js/modules/media-content-center.js',
         'web/js/modules/managed-profile-hub.js',
         'web/js/modules/showcase.js',
-        'supabase/migrations/273_kombax_media_content_member_showcase_r101.sql',
+        'supabase/migration_archive/R306_no_ejecutar/273_kombax_media_content_member_showcase_r101.sql',
         'android/app/src/main/assets/www/js/modules/media-content-center.js',
         'docs/releases/R102_VERIFIED_BADGES.md',
-        'supabase/migrations/274_kombax_paid_organization_badges_r102.sql',
+        'supabase/migration_archive/R306_no_ejecutar/274_kombax_paid_organization_badges_r102.sql',
         'web/js/core/verification-visual.js',
         'docs/releases/R103_AI_CREDITS_CLOSURE.md',
-        'supabase/migrations/285_kombax_ai_admin_expiry_r103.sql',
-        'supabase/migrations/286_kombax_ai_cache_analytics_r103.sql',
-        'supabase/migrations/284_kombax_ai_migration_batch_r103.sql',
-        'supabase/migrations/275_kombax_ai_metering_precision_r103.sql',
+        'supabase/migration_archive/R306_no_ejecutar/285_kombax_ai_admin_expiry_r103.sql',
+        'supabase/migration_archive/R306_no_ejecutar/286_kombax_ai_cache_analytics_r103.sql',
+        'supabase/migration_archive/R306_no_ejecutar/284_kombax_ai_migration_batch_r103.sql',
+        'supabase/migration_archive/R306_no_ejecutar/275_kombax_ai_metering_precision_r103.sql',
     }
     missing = required.difference(archive.namelist())
     if missing:

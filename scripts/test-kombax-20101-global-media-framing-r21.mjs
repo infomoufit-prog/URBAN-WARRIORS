@@ -5,8 +5,8 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const revisionAtLeast=(text,min,prefix='20101r')=>[...text.matchAll(new RegExp(`${prefix}(\\d+)`,'g'))].some(([,n])=>Number(n)>=min);
 const files={
  plan:read('docs/06_HISTORY/PLANS/PHASE_20101_R21_IMPLEMENTATION_PLAN.md'),
- migration:read('supabase/migrations/187_kombax_global_media_framing_20101_r21.sql'),
- completion:read('supabase/migrations/188_kombax_global_media_framing_completion_20101_r21.sql'),
+ migration:read('supabase/migration_archive/R306_no_ejecutar/187_kombax_global_media_framing_20101_r21.sql'),
+ completion:read('supabase/migration_archive/R306_no_ejecutar/188_kombax_global_media_framing_completion_20101_r21.sql'),
  repo:read('web/js/core/repositories.js'),
  framing:read('web/js/ui/media-framing.js'),
  events:read('web/js/modules/kombax-events.js'),
@@ -57,7 +57,7 @@ const checks=[
  ['Showcase secondary gallery supports individual slot framing',files.showcase.includes('Ajustar galería')&&files.showcase.includes('showcase_gallery_')&&files.repo.includes('galeria_presentacion')],
  ['session avatar and shell club logo render persisted framing',files.backend.includes('avatar_presentation')&&files.components.includes('logo_presentation')],
  ['document attachments remain outside presentation framing by design',!files.framing.includes('payment_proof')&&!files.framing.includes('verification_document')],
- ['R20 seed and R19 Showcase migrations remain preserved',fs.existsSync(path.join(root,'supabase/migrations/186_kombax_urban_warriors_muay_thai_seminar_20101_r20.sql'))&&fs.existsSync(path.join(root,'supabase/migrations/185_kombax_showcase_urban_warriors_demo_products_20101_r19.sql'))]
+ ['R20 seed and R19 Showcase migrations remain preserved',fs.existsSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/186_kombax_urban_warriors_muay_thai_seminar_20101_r20.sql'))&&fs.existsSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/185_kombax_showcase_urban_warriors_demo_products_20101_r19.sql'))]
 ];
 let bad=0;for(const [name,ok] of checks){console.log(`${ok?'PASS':'FAIL'} · ${name}`);if(!ok)bad++;}
 if(bad)process.exit(1);

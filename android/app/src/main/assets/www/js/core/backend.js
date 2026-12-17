@@ -605,7 +605,19 @@ export const backend={
     try{const out=await client.rpc('app_kombax_get_preferred_locale_i18n_b01',{});return out?.preferred_locale||state.session?.preferred_locale||null;}catch{return state.session?.preferred_locale||null;}
   },
   hasCapability(operation){return state.can(operation)},
-  async signOut({preserveTrace=false}={}){await client.signOut();const prior=state.session;if(prior?.id)invalidateCache(`${prior.club_id||'public'}:${prior.id}:`);persistSession(null);clearContractCache();state.clearTenantState();state.setCapabilities([]);clearSelectedClub();readInflight.clear();if(!preserveTrace)state.trace=[];},
+  async signOut({preserveTrace=false}={}){
+    const prior=state.session;
+    if(prior?.id&&!prior.support_mode&&client.session?.access_token){
+      try{
+        const native=window.UrbanWarriorsNative, token=String(native?.getPushToken?.()||'').trim();
+        if(token){
+          await client.request('/rest/v1/rpc/app_kombax_push_device_release_r291',{method:'POST',body:JSON.stringify({p_token:token}),timeoutMs:4000},false);
+          const prefix=`uw_push_synced_token_20083:${prior.id}:`;
+          for(let index=localStorage.length-1;index>=0;index--){const key=localStorage.key(index);if(key?.startsWith(prefix))localStorage.removeItem(key);}
+        }
+      }catch{console.warn('No se pudo confirmar la desvinculación de los avisos de este dispositivo.');}
+    }
+    await client.signOut();if(prior?.id)invalidateCache(`${prior.club_id||'public'}:${prior.id}:`);persistSession(null);clearContractCache();state.clearTenantState();state.setCapabilities([]);clearSelectedClub();readInflight.clear();if(!preserveTrace)state.trace=[];},
   async select(table,query='select=*'){
     return dedupeRead(`select:${table}:${query}`,async()=>{
       const t0=performance.now();

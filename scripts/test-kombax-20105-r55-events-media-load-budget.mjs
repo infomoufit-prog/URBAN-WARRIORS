@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const [supa,repos,events,sql]=await Promise.all(['web/js/core/supabase.js','web/js/core/repositories.js','web/js/modules/kombax-events.js','supabase/migrations/248_kombax_events_media_architecture_r55.sql'].map(async p=>readFile(new URL(`../${p}`,import.meta.url),'utf8')));
+const [supa,repos,events,sql]=await Promise.all(['web/js/core/supabase.js','web/js/core/repositories.js','web/js/modules/kombax-events.js','supabase/migration_archive/R306_no_ejecutar/248_kombax_events_media_architecture_r55.sql'].map(async p=>readFile(new URL(`../${p}`,import.meta.url),'utf8')));
 const MB=1024*1024;
 const photosOriginal=30*8*MB;
 const videos=5*100*MB;

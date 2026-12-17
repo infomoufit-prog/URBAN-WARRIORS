@@ -3,7 +3,7 @@ import path from 'node:path';
 const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const js=read('web/js/modules/kombax-events.js');
-const migration=read('supabase/migrations/183_kombax_events_single_main_event_demo_hardening_20101_r18.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/183_kombax_events_single_main_event_demo_hardening_20101_r18.sql');
 const checks=[
  ['strict fight boolean parser exists',js.includes("const strictFlag=value=>value===true||value===1||value==='1'||value==='true'||value==='t';")],
  ['Fight Card featured class uses strictFlag',js.includes("strictFlag(f.destacado)?'featured':''")],

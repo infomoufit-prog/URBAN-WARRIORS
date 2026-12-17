@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const sql=read('supabase/migrations/20260911124000_kombax_r627_showcase_marketplace_owner.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/20260911124000_kombax_r627_showcase_marketplace_owner.sql');
 const checkout=read('supabase/functions/stripe-checkout/index.ts');
 const showcase=read('web/js/modules/showcase.js');
 const repos=read('web/js/core/repositories.js');

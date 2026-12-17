@@ -13,9 +13,9 @@ const events=read('web/js/modules/kombax-events.js');
 const plans=read('web/js/modules/plan-services.js');
 const admin=read('web/js/modules/platform-admin.js');
 const repos=read('web/js/core/repositories.js');
-const mOnboard=read('supabase/migrations/20260913211500_kombax_r642_club_onboarding_premium.sql');
-const mEvents=read('supabase/migrations/20260913213000_kombax_r642_events_entitlement_review.sql');
-const mEventsRuntime=read('supabase/migrations/20260912212000_kombax_r64_events_ai_partner_runtime.sql');
+const mOnboard=read('supabase/migration_archive/R306_no_ejecutar/20260913211500_kombax_r642_club_onboarding_premium.sql');
+const mEvents=read('supabase/migration_archive/R306_no_ejecutar/20260913213000_kombax_r642_events_entitlement_review.sql');
+const mEventsRuntime=read('supabase/migration_archive/R306_no_ejecutar/20260912212000_kombax_r64_events_ai_partner_runtime.sql');
 const registry=read('web/js/core/profile-registry.js');
 const tests=[];const test=(n,f)=>tests.push([n,f]);
 

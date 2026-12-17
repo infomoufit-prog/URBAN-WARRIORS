@@ -13,11 +13,11 @@ const social=read('web/js/modules/kombax-social.js');
 const finance=read('web/js/modules/finance.js')+read('web/js/modules/finance-premium.js');
 const profileRegistry=read('web/js/core/profile-registry.js');
 const stripeFn=read('supabase/functions/stripe-checkout/index.ts');
-const m1=read('supabase/migrations/20260912210000_kombax_r64_commercial_pricing_foundation.sql');
-const m2=read('supabase/migrations/20260912211000_kombax_r64_connect_platform_fees_ticketing.sql');
-const m3=read('supabase/migrations/20260912212000_kombax_r64_events_ai_partner_runtime.sql');
-const m4=read('supabase/migrations/20260912213000_kombax_r64_migrations_brand_guide_access.sql');
-const m5=read('supabase/migrations/20260912214000_kombax_r64_plan_compat_ticketing_promotion.sql');
+const m1=read('supabase/migration_archive/R306_no_ejecutar/20260912210000_kombax_r64_commercial_pricing_foundation.sql');
+const m2=read('supabase/migration_archive/R306_no_ejecutar/20260912211000_kombax_r64_connect_platform_fees_ticketing.sql');
+const m3=read('supabase/migration_archive/R306_no_ejecutar/20260912212000_kombax_r64_events_ai_partner_runtime.sql');
+const m4=read('supabase/migration_archive/R306_no_ejecutar/20260912213000_kombax_r64_migrations_brand_guide_access.sql');
+const m5=read('supabase/migration_archive/R306_no_ejecutar/20260912214000_kombax_r64_plan_compat_ticketing_promotion.sql');
 
 const tests=[];
 const test=(name,fn)=>tests.push([name,fn]);
@@ -42,7 +42,7 @@ test('Large event threshold 1000',()=>{has(pricing,'large_event_threshold:1000')
 
 // Profiles / onboarding
 test('Professional taxonomy reuses Trainer/Organizer specialties',()=>{has(profileRegistry,"{code:'entrenador'");has(profileRegistry,"{code:'promotor_organizador'");has(profileRegistry,"{id:'profesional'");assert.ok(!profileRegistry.includes("{id:'entrenador'"));assert.ok(!profileRegistry.includes("{id:'promotor_organizador'"));});
-test('18+ commercial gates remain present',()=>{has(read('supabase/migrations/20260912004500_kombax_r63_commercial_compliance_hardening.sql'),'KOMBAX_PURCHASE_REQUIRES_18_PLUS');});
+test('18+ commercial gates remain present',()=>{has(read('supabase/migration_archive/R306_no_ejecutar/20260912004500_kombax_r63_commercial_compliance_hardening.sql'),'KOMBAX_PURCHASE_REQUIRES_18_PLUS');});
 test('Brand verification/commercial provider protections remain',()=>{has(m2,'can_manage_provider');});
 
 // Assist / migrations / partner

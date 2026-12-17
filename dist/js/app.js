@@ -1,3 +1,6 @@
+import {offerMobilePush} from './ui/mobile-push-offer.js';
+import {syncPushForWorkspace} from './core/context-isolation-20083.js';
+import {releaseReady} from './core/release-readiness.js';
 import {installUsageHelp} from './ui/usage-help.js';
 import { backend, client } from './core/backend.js';
 import { state } from './core/state.js';
@@ -24,7 +27,7 @@ import { renderEvents } from './modules/events.js';
 import { renderHelpLegal } from './modules/help-legal.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
 import { renderLifecycle } from './modules/lifecycle.js';
-import { renderKombaxGateway, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount } from './modules/gateway.js';
+import { renderKombaxGateway, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector } from './modules/gateway.js';
 import { renderClubKombaxHub } from './modules/club-kombax-hub.js';
 import { renderPlatformAdminAccess, renderPlatformAdminConsole } from './modules/platform-admin-access.js';
 import { renderWorkScopes } from './modules/work-scopes.js';
@@ -78,11 +81,12 @@ const canUseOrgAssist=(session=state.session)=>Boolean(session?.club_id&&ORG_ASS
 const canManagePrivateShowcase=(session=state.session)=>Boolean(session?.club_id&&PRIVATE_SHOWCASE_ROLES.has(String(session?.rol||'')));
 const canManagePrivateEvents=(session=state.session)=>Boolean(session?.club_id&&has({...session,roles:[session.rol]},'eventManage'));
 import { renderSportDirectory, sportDirectoryTitle } from './modules/sport-directory.js';
+import { canUseClubChargeShortcut, canonicalKombaxRoute } from './core/kombax-quick-access.js';
 const routes={
   discovery:()=>renderSportDirectory(),
   discover:()=>renderSportDirectory(),
   'sport-directory':()=>renderSportDirectory({detail:new URLSearchParams(location.search).get('sport_id')}),
-  dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard(),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
+  dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard({onNavigate:id=>id==='create-charge'?navigate('finance',{openNewCharge:true}):navigate(id),allowedRoutes:navFor(state.session).map(x=>x.id),onSpaces:()=>openWorkspaceIdentitySelector()}),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
   sessions:renderSessions,attendance:renderAttendance,progress:renderProgress,finance:renderFinance,reminders:renderReminders,communications:renderCommunications,
   tracking:renderTracking,material:renderMaterial,documents:renderDocuments,notifications:renderNotifications,users:renderUsers,settings:renderSettings,requests:renderPortalRequests,install:renderInstall,profile:()=>isPortal()?renderPortalProfile():(['direccion','coordinacion'].includes(state.session?.rol)?renderClubKombaxHub():renderProfile), 'personal-profile':renderProfile,'platform-admin':renderPlatformAdmin,scopes:renderWorkScopes,community:renderCommunity,social:renderKombaxSocial,conversations:renderKombaxConversations,showcase:renderShowcase,'my-showcase':renderMyShowcase,'kombax-events':renderKombaxEvents,'my-events':renderMyEventsCenter,events:renderEvents,archive:renderLifecycle,assist:renderKombaxAssistHome,migrations:renderKombaxMigrationsHome,'plans-services':()=>renderPlanServices({audience:'club',subjectType:'club',subjectId:state.session?.club_id}),support:renderKombaxSupportHome,help:renderHelpLegal,
   'federation-admin':()=>renderClubFederationAdmin(state.session?.club_id,{onBack:()=>navigate('dashboard')}),
@@ -112,9 +116,9 @@ function navFor(session){
     if(canManagePrivateShowcase(session)){const showcaseIndex=ids.indexOf('showcase');ids.splice(showcaseIndex+1,0,'my-showcase');}
   }
   if(['direccion','coordinacion','secretaria'].includes(role)){const anchor=ids.indexOf('documents');ids.splice(anchor>=0?anchor:ids.length,0,'federation-admin');}
-  if(canUseOrgAssist(session)){const accountAnchor=ids.indexOf('help');const commercial=role==='direccion'||role==='coordinacion'?['plans-services']:[];ids.splice(accountAnchor>=0?accountAnchor:ids.length,0,...commercial,'assist','migrations');}
+  if(canUseOrgAssist(session)){const accountAnchor=ids.indexOf('help');const commercial=role==='direccion'||role==='coordinacion'?['plans-services']:[];ids.splice(accountAnchor>=0?accountAnchor:ids.length,0,...commercial,'assist');}
   if(role==='direccion'||role==='coordinacion')ids.unshift('personal-profile');
-  return [...new Set(ids)].map(id=>({id,label:role==='monitor'&&id==='dashboard'?t('navigation.contextual.today'):role==='monitor'&&id==='members'?t('navigation.contextual.myStudents'):role==='monitor'&&id==='groups'?t('navigation.contextual.myGroups'):role==='monitor'&&id==='finance'?t('navigation.contextual.myWallet'):role==='alumno'&&id==='help'?t('navigation.contextual.myManual'):isPortal()&&id==='groups'?t('navigation.contextual.schedules'):isPortal()&&id==='finance'?t('navigation.contextual.fees'):(role==='direccion'||role==='coordinacion')&&id==='profile'?t('navigation.contextual.clubProfile'):navLabel(id),icon:navIcon(id)}));
+  return [...new Set(ids)].map(id=>({id,label:role==='monitor'&&id==='dashboard'?t('navigation.contextual.today'):role==='monitor'&&id==='members'?t('navigation.contextual.myStudents'):role==='monitor'&&id==='groups'?t('navigation.contextual.myGroups'):role==='monitor'&&id==='finance'?t('navigation.contextual.myWallet'):role==='alumno'&&id==='help'?t('navigation.contextual.myManual'):isPortal()&&id==='groups'?t('navigation.contextual.schedules'):isPortal()&&id==='finance'?t('navigation.contextual.fees'):(role==='direccion'||role==='coordinacion')&&id==='profile'?t('navigation.contextual.clubProfile'):id==='assist'?'KOMBAX Assist':navLabel(id),icon:navIcon(id)}));
 }
 function mobileNavFor(session){
   const profileId=['direccion','coordinacion'].includes(session?.rol)?'personal-profile':'profile';
@@ -182,18 +186,11 @@ function startNotificationMonitor(){
   notificationPoller.start({immediate:true});
 }
 
-async function syncNativePushToken(){
-  try{
-    if(!state.session||!window.UrbanWarriorsNative?.getPushToken)return;
-    const token=String(window.UrbanWarriorsNative.getPushToken()||'').trim();if(!token)return;
-    const key=`${state.session.id}:${token}`;if(localStorage.getItem('uw_push_synced_token')===key)return;
-    await backend.mutate('push.registrar',{token,plataforma:'android'});localStorage.setItem('uw_push_synced_token',key);
-  }catch(error){console.warn('Sincronización push:',error)}
-}
+function refreshMobilePushOffer(){offerMobilePush({session:state.session,native:window.UrbanWarriorsNative,anchor:document.querySelector('.app-shell #main-view'),ready:releaseReady('nativePush')});}
 window.addEventListener('uw-notifications-changed',()=>refreshHeaderSummary({announce:false}));
 window.addEventListener('uw-kombax-activity-changed',()=>refreshHeaderSummary({announce:false}));
 window.addEventListener('uw-profile-avatar-changed',()=>hydrateSessionAvatar());
-window.addEventListener('uw-native-notification-state',()=>{if(state.route==='profile')navigate('profile',{replace:true});});
+window.addEventListener('uw-native-notification-state',()=>{refreshMobilePushOffer();void syncPushForWorkspace();if(['profile','personal-profile','notifications'].includes(state.route))navigate(state.route,{replace:true});});
 let ownerSupportReturnSession=null;
 async function exitOwnerSupportMode(){
   const current=state.session;const entitySessionId=current?.support_entity_session_id;
@@ -219,12 +216,22 @@ async function enterOwnerSupportMode({context,data,name}={}){
 }
 window.addEventListener('uw-owner-support-enter',event=>enterOwnerSupportMode(event.detail).catch(setError));
 
-async function navigate(id,{replace=false}={}){
+async function navigate(id,{replace=false,openNewCharge=false}={}){
+  id=canonicalKombaxRoute(id);
   if(id==='guides'||id==='consulting'){try{sessionStorage.setItem('kx_resource_section',id==='guides'?'knowledge':'consulting')}catch{}id='resources';}
-  if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(['direccion','coordinacion'].includes(state.session?.rol))allowed.add('personal-profile');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
+  if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(['direccion','coordinacion'].includes(state.session?.rol))allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
   if(replace)history.replaceState({route:id},'',`#${id}`);else if(location.hash!==`#${id}`)history.pushState({route:id},'',`#${id}`);
   const resourceSection=(()=>{try{return sessionStorage.getItem('kx_resource_section')||'usage'}catch{return 'usage'}})();
-  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';await routes[id]();
+  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session)){
+    const source=state.session;
+    try{
+      const {shouldUseFinancePremium,renderFinancePremium}=await import('./modules/finance-premium.js');
+      const enabled=await shouldUseFinancePremium();
+      if(state.session!==source||state.route!==id)return;
+      if(enabled)return renderFinancePremium({openNewCharge:true});
+    }catch(error){if(state.session!==source||state.route!==id)return;}
+  }
+  await routes[id]();
 }
 function openClubSpaceSelector(){
   const session=state.session;
@@ -253,7 +260,7 @@ function bindShellNavigation(){
   const shell=document.querySelector('.app-shell'),sidebar=document.getElementById('sidebar'),menuButton=document.getElementById('menu-btn'),scrim=document.getElementById('sidebar-scrim'),clubNav=document.getElementById('club-nav-accordion');
   const productNavs=[...document.querySelectorAll('[data-product-nav]')];
   const setSidebarOpen=open=>{const next=Boolean(open);sidebar?.classList.toggle('open',next);shell?.classList.toggle('sidebar-open',next);menuButton?.setAttribute('aria-expanded',String(next));menuButton?.setAttribute('aria-label',next?'Cerrar menú':'Abrir menú');scrim?.classList.toggle('open',next);};
-  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.resourceTarget){try{sessionStorage.setItem('kx_resource_section',b.dataset.resourceTarget)}catch{}}navigate(b.dataset.nav);setSidebarOpen(false)}));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.nav==='install'){setSidebarOpen(false);void requestPwaInstall();return;}if(b.dataset.resourceTarget){try{sessionStorage.setItem('kx_resource_section',b.dataset.resourceTarget)}catch{}}navigate(b.dataset.nav);setSidebarOpen(false)}));
   menuButton?.addEventListener('click',()=>setSidebarOpen(!sidebar?.classList.contains('open')));
   document.getElementById('mobile-more')?.addEventListener('click',()=>{if(clubNav)clubNav.open=true;setSidebarOpen(true)});
   clubNav?.addEventListener('toggle',()=>{try{localStorage.setItem('uw2_club_nav_open',clubNav.open?'1':'0')}catch{}});
@@ -270,7 +277,7 @@ function bindShellNavigation(){
 }
 function renderShell(){
   if(state.session?.preferred_locale)setLocale(state.session.preferred_locale,{persist:true});
-  const nav=navFor(state.session),mobile=mobileNavFor(state.session),initial=(location.hash||'#dashboard').slice(1);const allowed=new Set(nav.map(n=>n.id));['workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));const route=allowed.has(initial)?initial:'dashboard';setAppHtml(shell(nav,route,mobile));bindDismissAlerts();bindShellNavigation();bindLanguageSelectors(document,{persistAccount:locale=>backend.setPreferredLocale(locale)});hydrateSessionAvatar();startNotificationMonitor();syncNativePushToken();navigate(route,{replace:true});
+  const nav=navFor(state.session),mobile=mobileNavFor(state.session),initial=canonicalKombaxRoute((location.hash||'#dashboard').slice(1));const allowed=new Set(nav.map(n=>n.id));['workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(canUseOrgAssist(state.session))allowed.add('migrations');const route=allowed.has(initial)?initial:'dashboard';setAppHtml(shell(nav,route,mobile));bindDismissAlerts();bindShellNavigation();bindLanguageSelectors(document,{persistAccount:locale=>backend.setPreferredLocale(locale)});hydrateSessionAvatar();startNotificationMonitor();refreshMobilePushOffer();void syncPushForWorkspace();navigate(route,{replace:true});
 }
 
 async function openAccountSpace({direct=false}={}){
@@ -533,10 +540,10 @@ async function boot(){
   const publicEventSlug=String(entryParams.get('event')||'').trim();
   const marketingProfile=String(entryParams.get('profile')||entryParams.get('discover')||'').trim().toLowerCase();
   const marketingProfiles=new Set(['club','marca','federacion','competidor','profesional','media','espectador']);
-  if(publicEventSlug){await renderPublicKombaxEventLanding(publicEventSlug,entryParams.get('fight')||null);if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r270`).catch(()=>{});return;}
+  if(publicEventSlug){await renderPublicKombaxEventLanding(publicEventSlug,entryParams.get('fight')||null);if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r297-reglas`).catch(()=>{});return;}
   if(entryParams.get('club')){try{const slug=selectClubSlug(entryParams.get('club'));const matches=await client.rpc('app_buscar_clubes_kombax_v040',{p_query:slug,p_limit:5}).catch(()=>[]),club=(matches||[]).find(x=>x.slug===slug);if(club)selectClubSlug(slug,club);}catch(error){console.warn('Enlace de club no válido:',error)}}
   // The shared PWA install controller registers the prompt before boot for every identity.
-  window.addEventListener('uw-native-push-token',async e=>{try{if(state.session&&e.detail){await backend.mutate('push.registrar',{token:e.detail,plataforma:'android'});localStorage.setItem('uw_push_synced_token',`${state.session.id}:${e.detail}`);}}catch(error){console.warn('Push token:',error)}});
+  window.addEventListener('uw-native-push-token',event=>{void syncPushForWorkspace(event.detail);});
   window.addEventListener('popstate',()=>{if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true})});
   window.addEventListener('hashchange',()=>{if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true})});
   window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(!after?.club_id){renderGatewayRoot();return;}if(before.rol!==after.rol||before.club_id!==after.club_id)renderShell();else notificationPoller?.trigger();});
@@ -562,7 +569,7 @@ async function boot(){
     const invitationEntry=readPersonalStudentEntry(location.href);if(session&&invitationEntry&&!hasTransactionalEntry)setTimeout(()=>openPersonalStudentEntry(invitationEntry),50);
     if(connectNotice||paymentNotice){history.replaceState({},'',`${location.pathname}${location.hash||''}`);setTimeout(()=>toast(connectNotice||paymentNotice,paymentEntry==='cancelled'?'error':'ok'),80);}
   }catch(e){console.error(e);renderLogin();if(e?.code==='AUTH_EXPIRED')toast(humanError(e),'error');}
-  if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r270`).catch(e=>console.warn('Service worker:',e));
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r297-reglas`).catch(e=>console.warn('Service worker:',e));
 }
 window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route).catch(setError);});
 installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});

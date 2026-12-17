@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const read=async p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const [cfg,sw,gradle,main,supa,repos,events,css,sql,edge,debug,aab,social,profile,showcase]=await Promise.all([
-  read('web/config.js'),read('web/service-worker.js'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('web/js/core/supabase.js'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),read('web/css/kombax-events.css'),read('supabase/migrations/248_kombax_events_media_architecture_r55.sql'),read('supabase/functions/event-media-url/index.ts'),read('scripts/android-debug-qa.mjs'),read('scripts/android-play-bundle.mjs'),read('web/js/modules/kombax-social.js'),read('web/js/modules/public-profile.js'),read('web/js/modules/showcase.js')
+  read('web/config.js'),read('web/service-worker.js'),read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('web/js/core/supabase.js'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),read('web/css/kombax-events.css'),read('supabase/migration_archive/R306_no_ejecutar/248_kombax_events_media_architecture_r55.sql'),read('supabase/functions/event-media-url/index.ts'),read('scripts/android-debug-qa.mjs'),read('scripts/android-play-bundle.mjs'),read('web/js/modules/kombax-social.js'),read('web/js/modules/public-profile.js'),read('web/js/modules/showcase.js')
 ]);
 const ok=(name,value)=>{assert.ok(value,name);console.log('PASS',name)};
 const sha=x=>createHash('sha256').update(x).digest('hex');

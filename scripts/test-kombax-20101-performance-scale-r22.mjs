@@ -6,7 +6,7 @@ const events=read('web/js/modules/kombax-events.js');
 const repos=read('web/js/core/repositories.js');
 const framing=read('web/js/ui/media-framing.js');
 const css=read('web/css/kombax-events.css');
-const sql=['189_kombax_events_performance_scale_fightcard_media_20101_r22.sql','190_kombax_events_bundle_roles_20101_r22.sql','191_kombax_events_keyset_asset_reuse_20101_r22.sql'].map(x=>read(`supabase/migrations/${x}`)).join('\n');
+const sql=['189_kombax_events_performance_scale_fightcard_media_20101_r22.sql','190_kombax_events_bundle_roles_20101_r22.sql','191_kombax_events_keyset_asset_reuse_20101_r22.sql'].map(x=>read(`supabase/migration_archive/R306_no_ejecutar/${x}`)).join('\n');
 const checks=[
  ['first viewport=24',events.includes('EVENT_DISCOVERY_PAGE_SIZE=24')&&repos.includes("limit=24")],
  ['no 100+120 initial merge',!events.includes("repos.kombaxEvents.live({limit:120}")&&!events.includes("repos.kombaxEvents.list({limit:100}")],

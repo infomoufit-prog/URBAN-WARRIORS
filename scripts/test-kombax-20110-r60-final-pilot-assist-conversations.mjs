@@ -6,7 +6,7 @@ const copy=resources.es;
 const root=resolve(import.meta.dirname,'..');
 const read=rel=>readFile(resolve(root,rel),'utf8');
 const [app,social,showcase,customer,hub,supportPrivacy,tabs,stab,hero,m253,m254,edge,repos]=await Promise.all([
-  read('web/js/app.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/showcase.js'),read('web/js/modules/customer-operations.js'),read('web/js/modules/managed-profile-hub.js'),read('web/js/modules/support-privacy.js'),read('web/js/ui/conversation-ui.js'),read('web/css/kombax-ui-stabilization-r60.css'),read('web/css/kombax-brand-heroes.css'),read('supabase/migrations/253_kombax_pilot_management_assist_r60.sql'),read('supabase/migrations/254_kombax_support_guided_management_split_r60.sql'),read('supabase/functions/kombax-assist-r38/index.ts'),read('web/js/core/repositories.js')
+  read('web/js/app.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/showcase.js'),read('web/js/modules/customer-operations.js'),read('web/js/modules/managed-profile-hub.js'),read('web/js/modules/support-privacy.js'),read('web/js/ui/conversation-ui.js'),read('web/css/kombax-ui-stabilization-r60.css'),read('web/css/kombax-brand-heroes.css'),read('supabase/migration_archive/R306_no_ejecutar/253_kombax_pilot_management_assist_r60.sql'),read('supabase/migration_archive/R306_no_ejecutar/254_kombax_support_guided_management_split_r60.sql'),read('supabase/functions/kombax-assist-r38/index.ts'),read('web/js/core/repositories.js')
 ]);
 const assetNames=['hero-assist.webp','hero-migrations.webp','assistant-avatar.webp','chat-empty.webp'];
 const assetOk=(await Promise.all(assetNames.map(async n=>(await stat(resolve(root,'web/assets/assist',n))).size>10000))).every(Boolean);

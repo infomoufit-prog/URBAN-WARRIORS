@@ -3,12 +3,12 @@ import {existsSync,readFileSync,readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 const read=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const sql=[
-  'supabase/migrations/20260910180156_kombax_r625_connect_event_organizer.sql',
-  'supabase/migrations/20260910180332_kombax_r625_ticketing_schema_seller.sql',
-  'supabase/migrations/20260910180404_kombax_r625_ticketing_rpcs.sql',
-  'supabase/migrations/20260910180447_kombax_r625_checkout_showcase_orders.sql',
-  'supabase/migrations/20260910180521_kombax_r625_webhook_privileges.sql',
-  'supabase/migrations/20260910180842_kombax_r625_pilot_security_performance_hardening.sql'
+  'supabase/migration_archive/R306_no_ejecutar/20260910180156_kombax_r625_connect_event_organizer.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260910180332_kombax_r625_ticketing_schema_seller.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260910180404_kombax_r625_ticketing_rpcs.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260910180447_kombax_r625_checkout_showcase_orders.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260910180521_kombax_r625_webhook_privileges.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260910180842_kombax_r625_pilot_security_performance_hardening.sql'
 ].map(read).join('\n');
 const verify=read('supabase/verification/verify_r62_5_showcase_events_ticketing.sql');
 const checkout=read('supabase/functions/stripe-checkout/index.ts');

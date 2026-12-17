@@ -3,7 +3,7 @@ const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20098 EVENTS LARGE FORMAT: ${msg}`);console.log(`OK 20098: ${msg}`)};
 const [config,sw,index,repo,events,css,m173,m174,v174,gradle,main,health]=await Promise.all([
   read('web/config.js'),read('web/service-worker.js'),read('web/index.html'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),read('web/css/kombax-events.css'),
-  read('supabase/migrations/173_kombax_events_large_format_experience_20098.sql'),read('supabase/migrations/174_kombax_events_large_format_helper_acl_20098.sql'),read('supabase/verification/verify_174_events_large_format_helper_acl.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/173_kombax_events_large_format_experience_20098.sql'),read('supabase/migration_archive/R306_no_ejecutar/174_kombax_events_large_format_helper_acl_20098.sql'),read('supabase/verification/verify_174_events_large_format_helper_acl.sql'),
   read('android/app/build.gradle'),read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/functions/health/index.ts')
 ]);
 const b=Number(config.match(/build:\s*(\d+)/)?.[1]||0),a=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0),w=Number(sw.match(/-(\d+)'/)?.[1]||0),h=Number(health.match(/build:(\d+)/)?.[1]||0);

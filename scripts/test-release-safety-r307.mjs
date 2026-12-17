@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import vm from 'node:vm';import path from 'node:path';
+import {releaseConfig} from './production-artifact.mjs';
+import {releaseReady,requireRelease,examplesAllowed} from '../web/js/core/release-readiness.js';
+import {registerNativePush} from '../web/js/core/native-push-backend.js';
+const root=path.resolve(import.meta.dirname,'..');
+assert.equal((await fs.readdir(path.join(root,'supabase/migrations'))).filter(f=>f.endsWith('.sql')).length,0,'historical SQL is not executable migration input');
+const supabaseConfig=await fs.readFile(path.join(root,'supabase/config.toml'),'utf8');
+assert.match(supabaseConfig,/\[db\.migrations\]\s*enabled\s*=\s*false/);
+assert.match(supabaseConfig,/\[db\.seed\]\s*enabled\s*=\s*false/);
+const context={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'web/config.js'),'utf8'),context);
+globalThis.window=context.window;globalThis.location={hostname:'kombax.es'};
+const installed=structuredClone(window.UW_CONFIG.release.backendCapabilities);
+window.UW_CONFIG.release.backendCapabilities={};
+assert.equal(releaseReady('studentInvites'),false);assert.throws(()=>requireRelease('terminalReconciliation'),/operación/);
+window.UW_CONFIG.release.backendCapabilities=installed;
+window.UW_CONFIG.features.localExamples=true;assert.equal(examplesAllowed(),false);location.hostname='127.0.0.1';assert.equal(examplesAllowed(),true);window.UW_CONFIG.features.localExamples=false;
+const calls=[],adapter={ready:()=>false,writeRpc:async(...a)=>{calls.push(['new',...a]);return true;},mutate:async(...a)=>{calls.push(['legacy',...a]);return {id:'fixture'};}};
+assert.equal(await registerNativePush(adapter,'club','token'),true);assert.equal(calls[0][0],'legacy');
+adapter.ready=()=>true;assert.equal(await registerNativePush(adapter,'club','token'),true);assert.equal(calls[1][1],'app_kombax_push_device_register_r306');
+adapter.writeRpc=async()=>{throw Error('permission denied')};await assert.rejects(registerNativePush(adapter,'club','token'),/permission/);assert.equal(calls.length,2,'no unauthorized legacy fallback');
+for(const CONTEXT of ['deploy-preview','branch-deploy']){
+ assert.throws(()=>releaseConfig(window.UW_CONFIG,{CONTEXT}));
+ assert.throws(()=>releaseConfig(window.UW_CONFIG,{CONTEXT,KX_TEST_SUPABASE_URL:window.UW_CONFIG.supabase.url,KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'}));
+ const next=releaseConfig(window.UW_CONFIG,{CONTEXT,KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'});
+ assert.equal(next.supabase.url,'https://isolated-test.supabase.co');assert.equal(next.release.webUrl,'https://staging.invalid');assert.equal(next.features.showcaseDemo,false);
+}
+const target=path.join(root,'publish');
+if(await fs.stat(target).catch(()=>null)){
+ for(const name of ['demo-sport','demo-showcase','demo-events'])assert.equal(await fs.stat(path.join(target,'assets',name)).then(()=>true,()=>false),false);
+ const examples=await import(new URL('../publish/js/modules/sport-examples.js',import.meta.url));assert.equal(examples.SPORT_EXAMPLES.length,0);
+ const clubs=await import(new URL('../publish/js/core/demo-directory.js',import.meta.url));assert.ok(clubs.DEMO_CLUBS.every(c=>c.demo===false));
+ assert.match(await fs.readFile(path.join(target,'_headers'),'utf8'),/Content-Security-Policy/);
+}
+console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded');

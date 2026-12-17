@@ -29,6 +29,7 @@ export function initPwaInstall(){
     installedInSession=true;
     installPending=null;
     window.__uwInstallPrompt=null;
+    document.querySelectorAll('[data-kx-public-install]').forEach(button=>button.hidden=true);
     window.dispatchEvent(new CustomEvent('kombax:pwa-installed'));
   });
 }
@@ -43,22 +44,24 @@ function manualInstructions(info){
   if(info.standalone)return '<p>KOMBAX ya está instalada y ejecutándose como aplicación. No necesitas instalarla otra vez.</p>';
   if(!info.secure)return '<p>Abre KOMBAX desde <strong>https://kombax.es</strong> para instalarla. La instalación requiere una conexión segura.</p>';
   if(info.inAppBrowser)return '<p>Abre esta página en <strong>Chrome</strong> o <strong>Safari</strong> fuera del navegador integrado de esta aplicación. Después sigue los pasos de instalación.</p>';
-  if(info.ios)return '<p>Abre KOMBAX en <strong>Safari</strong>, toca <strong>Compartir</strong> y elige <strong>Añadir a pantalla de inicio</strong>. Confirma con <strong>Añadir</strong>.</p>';
+  if(info.ios)return '<p>Abre KOMBAX en <strong>Safari</strong>, toca <strong>Compartir</strong> y elige <strong>Añadir a pantalla de inicio</strong>. Si aparece <strong>Abrir como app web</strong>, déjalo activado. Confirma con <strong>Añadir</strong>.</p>';
   if(info.android)return '<p>Abre KOMBAX en <strong>Chrome</strong>, toca el menú <strong>⋮</strong> y selecciona <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</p>';
   return '<p>En Chrome o Edge abre el menú del navegador y selecciona <strong>Instalar KOMBAX</strong> o busca el icono de instalación en la barra de direcciones. En Safari para macOS puedes usar <strong>Archivo → Añadir al Dock</strong>, si está disponible.</p>';
 }
 
-export async function openPwaInstallInstructions(){
+export async function openPwaInstallInstructions(trigger=document.activeElement){
   const {openDetail}=await import('../ui/components.js');
   const status=pwaInstallState();
   const modal=openDetail({title:'Instalar KOMBAX',subtitle:'La misma cuenta y todos tus perfiles, desde el acceso directo de tu dispositivo.',width:'580px',
     body:`<div class="kx-pwa-install-help"><p><strong>Acceso para todas tus identidades:</strong> miembro, familia, club, competidor, federación, profesional, marca, media y espectador.</p>${manualInstructions(status)}<p class="muted">La instalación de la PWA es gratuita y no cambia tus permisos ni requiere Google Play.</p></div>`,
     actions:'<button type="button" class="btn btn-primary" data-kx-pwa-install-done>Entendido</button>'});
-  modal.wrap.querySelector('[data-kx-pwa-install-done]')?.addEventListener('click',modal.close);
+  const done=modal.wrap.querySelector('[data-kx-pwa-install-done]');
+  modal.wrap.addEventListener('kx:modal-before-close',()=>queueMicrotask(()=>{if(trigger?.isConnected)trigger.focus();}),{once:true});
+  done?.addEventListener('click',modal.close);done?.focus();
   return modal;
 }
 
-export async function requestPwaInstall(){
+export async function requestPwaInstall({trigger=document.activeElement}={}){
   initPwaInstall();
   const status=pwaInstallState();
   if(status.installed){
@@ -76,10 +79,10 @@ export async function requestPwaInstall(){
       const outcome=await prompt.userChoice;
       const {toast}=await import('../ui/components.js');
       if(outcome?.outcome==='accepted'){toast('Instalación aceptada. Sigue las indicaciones del dispositivo.');return {status:'accepted'};}
-      toast('Instalación cancelada. Puedes volver a intentarlo desde tu perfil.');
+      toast('Instalación cancelada. Puedes volver a usar Instalar Kombax cuando quieras.');
       return {status:'dismissed'};
     }catch(error){console.warn('KOMBAX PWA installation:',error);}
   }
-  await openPwaInstallInstructions();
+  await openPwaInstallInstructions(trigger);
   return {status:'instructions'};
 }

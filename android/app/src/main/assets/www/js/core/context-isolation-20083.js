@@ -1,3 +1,6 @@
+import {createNativePushSync} from './native-push-registration.js';
+import {registerNativePush} from './native-push-backend.js';
+import {releaseReady} from './release-readiness.js';
 import { backend } from './backend.js';
 import { state } from './state.js';
 import { repos } from './repositories.js';
@@ -42,16 +45,10 @@ function hydrateTenantStudentSelection(){
   try{state.selectedSocioId=localStorage.getItem(selectedSocioKey())||null;}catch{state.selectedSocioId=null;}
 }
 
-async function syncPushForWorkspace(){
-  if(!isClubWorkspace()||!window.UrbanWarriorsNative?.getPushToken||!state.session?.id)return;
-  const pushToken=String(window.UrbanWarriorsNative.getPushToken()||'').trim();if(!pushToken)return;
-  const key=`uw_push_synced_token_20083:${state.session.id}:${clubId()}:${pushToken}`;
-  try{if(localStorage.getItem(key)==='1')return;}catch{}
-  try{
-    await backend.mutate('push.registrar',{token:pushToken,plataforma:'android'});
-    try{localStorage.setItem(key,'1');}catch{}
-  }catch{/* Support-only sessions without a real membership intentionally fail closed here. */}
-}
+export const syncPushForWorkspace=createNativePushSync({
+ session:()=>state.session,bridge:()=>window.UrbanWarriorsNative,
+ register:(clubId,token)=>registerNativePush({ready:()=>releaseReady('nativePush'),writeRpc:(...a)=>backend.writeRpc(...a),mutate:(...a)=>backend.mutate(...a)},clubId,token)
+});
 
 function resetContextCache(){profileCache={token:'',rows:[],at:0};}
 

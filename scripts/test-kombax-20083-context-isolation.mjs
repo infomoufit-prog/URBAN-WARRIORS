@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
-const sql=fs.readFileSync(path.join(root,'supabase/migrations/147_kombax_workspace_context_isolation_20083.sql'),'utf8');
+const sql=fs.readFileSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/147_kombax_workspace_context_isolation_20083.sql'),'utf8');
 const boot=fs.readFileSync(path.join(root,'web/js/core/context-isolation-20083.js'),'utf8');
 const index=fs.readFileSync(path.join(root,'web/index.html'),'utf8');
 const must=(ok,msg)=>{if(!ok)throw new Error(msg)};

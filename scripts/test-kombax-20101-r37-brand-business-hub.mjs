@@ -5,15 +5,15 @@ const root=resolve(fileURLToPath(new URL('..',import.meta.url)));let pass=0;
 function ok(cond,msg){if(!cond)throw new Error(`FAIL R37: ${msg}`);pass++;console.log(`PASS ${pass}: ${msg}`)}
 async function txt(p){return readFile(resolve(root,p),'utf8')}
 async function exists(p){try{await access(resolve(root,p));return true}catch{return false}}
-const m223=await txt('supabase/migrations/223_kombax_brand_business_hub_r37.sql');
-const m224=await txt('supabase/migrations/224_kombax_brand_business_api_r37.sql');
-const m225=await txt('supabase/migrations/225_kombax_brand_business_privacy_hardening_r37.sql');
-const m226=await txt('supabase/migrations/226_kombax_brand_public_targets_r37.sql');
+const m223=await txt('supabase/migration_archive/R306_no_ejecutar/223_kombax_brand_business_hub_r37.sql');
+const m224=await txt('supabase/migration_archive/R306_no_ejecutar/224_kombax_brand_business_api_r37.sql');
+const m225=await txt('supabase/migration_archive/R306_no_ejecutar/225_kombax_brand_business_privacy_hardening_r37.sql');
+const m226=await txt('supabase/migration_archive/R306_no_ejecutar/226_kombax_brand_public_targets_r37.sql');
 const ui=await txt('web/js/modules/brand-business.js');const hub=await txt('web/js/modules/managed-profile-hub.js');const clubHub=await txt('web/js/modules/club-kombax-hub.js');const events=await txt('web/js/modules/kombax-events.js');const publicProfile=await txt('web/js/modules/public-profile.js');const repos=await txt('web/js/core/repositories.js');const css=await txt('web/css/app.css');const index=await txt('web/index.html');const sw=await txt('web/service-worker.js');const pkg=JSON.parse(await txt('package.json'));
-ok(await exists('supabase/migrations/223_kombax_brand_business_hub_r37.sql'),'migración foundation R37 existe');
-ok(await exists('supabase/migrations/224_kombax_brand_business_api_r37.sql'),'migración API R37 existe');
-ok(await exists('supabase/migrations/225_kombax_brand_business_privacy_hardening_r37.sql'),'hardening R37 existe');
-ok(await exists('supabase/migrations/226_kombax_brand_public_targets_r37.sql'),'proyección pública y opt-in de Club/Event R37 existen');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/223_kombax_brand_business_hub_r37.sql'),'migración foundation R37 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/224_kombax_brand_business_api_r37.sql'),'migración API R37 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/225_kombax_brand_business_privacy_hardening_r37.sql'),'hardening R37 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/226_kombax_brand_public_targets_r37.sql'),'proyección pública y opt-in de Club/Event R37 existen');
 ok(/kombax_brand_profiles_v223/.test(m223)&&/collaboration_open boolean not null default false/.test(m223),'Marca tiene configuración comercial opt-in');
 ok(/kombax_brand_campaigns_v223/.test(m223)&&/visibility in \('private','open'\)/.test(m223),'campañas soportan privada y abierta');
 ok(/ambassadors.*fighters.*clubs.*events.*launch.*content/.test(m223.replace(/\n/g,' ')),'campañas contemplan embajadores, competidores, clubes, eventos y lanzamientos');
@@ -42,7 +42,7 @@ ok(/brand\.settings\.save/.test(m224)&&/campaign\.save/.test(m224)&&/proposal\.s
 ok(/proposal\.respond/.test(m224)&&/proposal\.brand_status/.test(m224),'CRM permite respuesta del destinatario y gestión posterior de Marca');
 ok(/campaign\.apply/.test(m224)&&/KOMBAX_COLLABORATION_OPT_IN_REQUIRED/.test(m224),'interés en campaña abierta exige opt-in del perfil');
 ok(/team\.role\.set/.test(m224)&&/KOMBAX_BRAND_MANAGER_REQUIRED/.test(m224),'rol comercial solo se asigna sobre gestores autorizados');
-ok(/p_scope text/.test(await txt('supabase/migrations/070_kombax_profile_governance_managers_20044.sql')),'base conserva scopes de gestores');
+ok(/p_scope text/.test(await txt('supabase/migration_archive/R306_no_ejecutar/070_kombax_profile_governance_managers_20044.sql')),'base conserva scopes de gestores');
 ok(/puede_gestionar_perfil_v070\(v_brand,'admin'\)/.test(m224),'asignación de roles de Marca exige permiso admin');
 ok(/for all to public using\(false\) with check\(false\)/.test(m225),'hardening niega DML directo por política explícita');
 ok(/set search_path=''/g.test(m225),'hardening fija search_path vacío en RPC R37');

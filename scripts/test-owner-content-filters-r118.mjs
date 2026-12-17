@@ -22,7 +22,7 @@ try{
  create table public.kombax_showcase_marcas(id uuid,nombre text,perfil_directo_id uuid,club_id uuid);insert into public.kombax_showcase_marcas values('${brand}','Vendedora Ana','${sid}','${club}');
  create table public.kombax_showcase_elementos(id uuid,marca_id uuid,nombre text,descripcion text,resumen text,estado text,creado_en timestamptz,imagen_url text,galeria jsonb,commerce_enabled boolean);
  insert into public.kombax_showcase_elementos values(gen_random_uuid(),'${brand}','Guantes','Descripción','Resumen','publicado','2026-10-04 12:00:00+00',null,'[]',true);`);
- const migration=(await readdir('supabase/migrations')).find(n=>n.endsWith('_kombax_owner_content_filters_r118.sql'));await db.exec(await readFile('supabase/migrations/'+migration,'utf8'));
+ const migration=(await readdir('supabase/migration_archive/R306_no_ejecutar')).find(n=>n.endsWith('_kombax_owner_content_filters_r118.sql'));await db.exec(await readFile('supabase/migration_archive/R306_no_ejecutar/'+migration,'utf8'));
  await assert.rejects(()=>browse(),/MODERATOR_REQUIRED/);passed++;
  await db.exec(`set request.jwt.claim.sub='${sid}'`);await assert.rejects(()=>browse(),/MODERATOR_REQUIRED/);passed++;
  await db.exec(`set request.jwt.claim.sub='${uid}'`);

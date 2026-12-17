@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const read=p=>readFileSync(resolve(root,p),'utf8');
 const must=(ok,msg)=>{if(!ok)throw new Error(`20043: ${msg}`)};
-const migration='supabase/migrations/068_kombax_relations_privacy_20043.sql';
+const migration='supabase/migration_archive/R306_no_ejecutar/068_kombax_relations_privacy_20043.sql';
 must(existsSync(resolve(root,migration)),'falta migración 068');
 const sql=read(migration),repos=read('web/js/core/repositories.js'),social=read('web/js/modules/kombax-social.js'),publicProfile=read('web/js/modules/public-profile.js'),config=read('web/config.js'),index=read('web/index.html'),sw=read('web/service-worker.js'),gradle=read('android/app/build.gradle');
 

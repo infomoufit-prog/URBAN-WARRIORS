@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20090 EVENTS FOUNDATION: ${msg}`);console.log(`OK 20090: ${msg}`)};
 const [app,components,events,publicEvents,repos,platform,css,migration,manifest,config,gradle,sw]=[
- 'web/js/app.js','web/js/ui/components.js','web/js/modules/events.js','web/js/modules/kombax-events.js','web/js/core/repositories.js','web/js/core/platform.js','web/css/kombax-events.css','supabase/migrations/159_kombax_events_foundation_20090.sql','web/assets/events/template-manifest.json','web/config.js','android/app/build.gradle','web/service-worker.js'
+ 'web/js/app.js','web/js/ui/components.js','web/js/modules/events.js','web/js/modules/kombax-events.js','web/js/core/repositories.js','web/js/core/platform.js','web/css/kombax-events.css','supabase/migration_archive/R306_no_ejecutar/159_kombax_events_foundation_20090.sql','web/assets/events/template-manifest.json','web/config.js','android/app/build.gradle','web/service-worker.js'
 ].map(read);
 assert(events.includes("read('eventos_competicion'")===false,'módulo interno no contiene acceso directo a tablas (continúa vía repositorio)');
 assert(repos.includes("events:{\n    list:(limit=100)=>read('eventos_competicion'")&&repos.includes("kombaxEvents:{"),'repositorios interno y público son distintos');

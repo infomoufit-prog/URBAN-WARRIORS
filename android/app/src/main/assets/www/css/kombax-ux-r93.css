@@ -88,3 +88,37 @@
  .gateway-brand-stage .gateway-entry-visual::before{background:linear-gradient(180deg,transparent 36%,rgba(8,10,13,.3) 65%,#080a0d 100%)}
  .gateway-brand-stage .gateway-intro{max-width:100%;padding:86px 4px 4px;background:linear-gradient(180deg,transparent,rgba(8,10,13,.65) 36%,#080a0d 68%)}
 }
+
+/* Use the desktop viewport on the public landing and club entry, not on account dialogs. */
+@media(min-width:901px){
+  .kombax-gateway.gateway-premium:is([data-kombax-view="gateway"],[data-kombax-view="directory"]){
+    --kx-entry-gutter:clamp(16px,2vw,40px);
+    padding-block:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom));
+    padding-inline:max(var(--kx-entry-gutter),env(safe-area-inset-left)) max(var(--kx-entry-gutter),env(safe-area-inset-right));
+  }
+  .kombax-gateway.gateway-premium:is([data-kombax-view="gateway"],[data-kombax-view="directory"])>:is(.gateway-hero,.gateway-directory){
+    width:100%;
+    max-width:none;
+    min-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)));
+    margin-inline:auto;
+  }
+}
+@media(min-width:901px) and (max-height:860px){
+  .kombax-gateway.gateway-premium[data-kombax-view="gateway"]>.gateway-brand-stage{
+    padding-block:clamp(16px,2.4vh,24px);
+    grid-template-rows:auto minmax(min-content,1fr);
+    gap:clamp(10px,1.7vh,15px);
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-intro h1{
+    font-size:clamp(34px,min(4.1vw,6.6vh),53px);
+    margin-block:10px 12px;
+  }
+}
+@media(min-width:901px) and (max-height:860px){
+  .kombax-gateway.gateway-premium[data-kombax-view="directory"]>.gateway-directory{
+    padding-block:clamp(22px,3.8vh,34px);
+  }
+  .kombax-gateway[data-kombax-view="directory"] .gateway-directory-top{
+    margin-bottom:clamp(18px,3vh,28px);
+  }
+}

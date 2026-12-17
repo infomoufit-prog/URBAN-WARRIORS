@@ -3,7 +3,7 @@ import path from 'node:path';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const checks=[];const ok=(name,cond)=>{checks.push([name,!!cond]);if(!cond)throw new Error(`FAIL: ${name}`)};
-const sql=read('supabase/migrations/20260912004500_kombax_r63_commercial_compliance_hardening.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/20260912004500_kombax_r63_commercial_compliance_hardening.sql');
 const checkout=read('supabase/functions/stripe-checkout/index.ts');
 const showcase=read('web/js/modules/showcase.js');
 const events=read('web/js/modules/kombax-events.js');

@@ -25,3 +25,11 @@ LOCAL_RELEASE_SIGNING/*.pfx
 
 # KOMBAX private editorial products (owner package only; never publish in Git/web assets)
 artifacts/manuals/
+
+# Generated R307 publish artifact
+publish/
+
+qa/edge-*/
+qa/audit*.mjs
+informes-tecnicos/
+__pycache__/

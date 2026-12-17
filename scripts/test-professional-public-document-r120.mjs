@@ -21,7 +21,7 @@ try{
  create function app_kombax_puede_gestionar_perfil_v070(uuid,text) returns boolean language sql as $$select exists(select 1 from perfiles_kombax_directos where id=$1 and perfil_id=auth.uid())$$;
  insert into perfiles_kombax_directos values('${profile}','${owner}','profesional','activo',true);
  insert into kombax_professional_credentials_v198 values('${credential}','${profile}','entrenador','verificada',current_date+30,false,now(),'${owner}','Diploma','Issuer','ref',null,null);`);
- await db.exec(readFileSync(new URL('../supabase/migrations/20261005152449_kombax_professional_public_document_r120.sql',import.meta.url),'utf8'));
+ await db.exec(readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261005152449_kombax_professional_public_document_r120.sql',import.meta.url),'utf8'));
  await db.exec('create trigger change_reset before update on kombax_professional_credentials_v198 for each row execute function app_kombax_credential_change_reset_r120()');
  await assert.rejects(publish(),/AUTH_REQUIRED/);passed++;
  await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id(99)]);await assert.rejects(publish(),/FORBIDDEN/);passed++;

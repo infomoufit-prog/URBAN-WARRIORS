@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const r=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const [premium,utils,m155,m156,report,config,index,sw,gradle,main,health]=await Promise.all([
-  r('web/js/modules/finance-premium.js'),r('web/js/core/utils.js'),r('supabase/migrations/155_kombax_finance_explorer_stability_20087.sql'),r('supabase/migrations/156_kombax_finance_stability_hardening_20087.sql'),r('supabase/functions/finance-report/index.ts'),r('web/config.js'),r('web/index.html'),r('web/service-worker.js'),r('android/app/build.gradle'),r('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),r('supabase/functions/health/index.ts')
+  r('web/js/modules/finance-premium.js'),r('web/js/core/utils.js'),r('supabase/migration_archive/R306_no_ejecutar/155_kombax_finance_explorer_stability_20087.sql'),r('supabase/migration_archive/R306_no_ejecutar/156_kombax_finance_stability_hardening_20087.sql'),r('supabase/functions/finance-report/index.ts'),r('web/config.js'),r('web/index.html'),r('web/service-worker.js'),r('android/app/build.gradle'),r('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),r('supabase/functions/health/index.ts')
 ]);
 assert.match(premium,/PAGE=20/,'Charge page size must be 20');
 assert.match(premium,/EXPLORER_PAGE=20/,'Explorer page size must be 20');

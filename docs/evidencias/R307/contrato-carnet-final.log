@@ -1,0 +1,21 @@
+PASS 1 detalle usa el parámetro RPC real p_athlete
+PASS 2 3 ejemplos frontend
+PASS 3 mismo componente final
+PASS 4 etiqueta ficticia
+PASS 5 sin contacto ni invitacion
+PASS 6 Nora 10/6/3/1
+PASS 7 Alex dos licencias con estado diferenciado
+PASS 8 Samira no se inventa cero
+PASS 9 retratos locales propios
+PASS 10 todos filtros originales conservados
+PASS 11 federacion y vigencia
+PASS 12 misma consulta centralizada
+PASS 13 una pagina nueva
+PASS 14 alias reduced sin listado duplicado
+PASS 15 alias fighter sin consulta duplicada
+PASS 16 legacy Social dirige Descubrir
+PASS 17 ejemplos cargados solo explicitamente
+PASS 18 guard de sesion antes consulta
+RESULT 18/18 PASS · VM/componente y paridad de fuentes; no navegador ni RLS productiva
+(node:23824) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

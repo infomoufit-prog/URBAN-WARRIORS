@@ -11,7 +11,7 @@ const tests=[];const test=(name,fn)=>tests.push([name,fn]);
 const events=read('web/js/modules/kombax-events.js');
 const repos=read('web/js/core/repositories.js');
 const css=read('web/css/kombax-premium.css');
-const migration=read('supabase/migrations/20260914083811_kombax_r69_event_center_operations.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/20260914083811_kombax_r69_event_center_operations.sql');
 const pricing=read('web/js/core/commercial-pricing.js');
 const config=read('web/config.js');
 const gradle=read('android/app/build.gradle');

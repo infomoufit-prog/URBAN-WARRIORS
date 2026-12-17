@@ -7,7 +7,7 @@ const read=rel=>readFile(resolve(root,rel),'utf8');
 const [backend,app,gateway,utils,birthCore,birthModule,config,gradle,mainActivity,m307,m308]=await Promise.all([
   read('web/js/core/backend.js'),read('web/js/app.js'),read('web/js/modules/gateway.js'),read('web/js/core/utils.js'),
   read('web/js/core/account-birth-date.js'),read('web/js/modules/account-birth-date.js'),read('web/config.js'),read('android/app/build.gradle'),
-  read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/migrations/307_kombax_pilot_club_direct_self_service_r117.sql'),read('supabase/migrations/308_kombax_registration_birth_date_contract_r117.sql')
+  read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java'),read('supabase/migration_archive/R306_no_ejecutar/307_kombax_pilot_club_direct_self_service_r117.sql'),read('supabase/migration_archive/R306_no_ejecutar/308_kombax_registration_birth_date_contract_r117.sql')
 ]);
 
 const checks=[];

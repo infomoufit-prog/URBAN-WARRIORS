@@ -12,19 +12,19 @@ for(const n of [69,70,71,72]){
   void files;
 }
 const migrations={
-  69:'supabase/migrations/069_kombax_verified_identity_policy_20044.sql',
-  70:'supabase/migrations/070_kombax_profile_governance_managers_20044.sql',
-  71:'supabase/migrations/071_kombax_plans_entitlements_20044.sql',
-  72:'supabase/migrations/072_kombax_verified_profiles_validation_20044.sql',
-  73:'supabase/migrations/073_kombax_competitor_identity_continuity_20044.sql',
-  74:'supabase/migrations/074_kombax_verified_profiles_social_guards_20044.sql',
-  75:'supabase/migrations/075_kombax_verified_profiles_public_apis_20044.sql',
-  76:'supabase/migrations/076_kombax_verified_profiles_owner_apis_20044.sql',
-  77:'supabase/migrations/077_kombax_verified_profiles_mutations_20044.sql',
-  78:'supabase/migrations/078_kombax_verified_profiles_media_20044.sql',
-  79:'supabase/migrations/079_kombax_verified_profiles_admin_hardening_20044.sql',
-  80:'supabase/migrations/080_kombax_subscription_window_hardening_20044.sql',
-  81:'supabase/migrations/081_kombax_verified_profile_internal_rpc_hardening_20044.sql',
+  69:'supabase/migration_archive/R306_no_ejecutar/069_kombax_verified_identity_policy_20044.sql',
+  70:'supabase/migration_archive/R306_no_ejecutar/070_kombax_profile_governance_managers_20044.sql',
+  71:'supabase/migration_archive/R306_no_ejecutar/071_kombax_plans_entitlements_20044.sql',
+  72:'supabase/migration_archive/R306_no_ejecutar/072_kombax_verified_profiles_validation_20044.sql',
+  73:'supabase/migration_archive/R306_no_ejecutar/073_kombax_competitor_identity_continuity_20044.sql',
+  74:'supabase/migration_archive/R306_no_ejecutar/074_kombax_verified_profiles_social_guards_20044.sql',
+  75:'supabase/migration_archive/R306_no_ejecutar/075_kombax_verified_profiles_public_apis_20044.sql',
+  76:'supabase/migration_archive/R306_no_ejecutar/076_kombax_verified_profiles_owner_apis_20044.sql',
+  77:'supabase/migration_archive/R306_no_ejecutar/077_kombax_verified_profiles_mutations_20044.sql',
+  78:'supabase/migration_archive/R306_no_ejecutar/078_kombax_verified_profiles_media_20044.sql',
+  79:'supabase/migration_archive/R306_no_ejecutar/079_kombax_verified_profiles_admin_hardening_20044.sql',
+  80:'supabase/migration_archive/R306_no_ejecutar/080_kombax_subscription_window_hardening_20044.sql',
+  81:'supabase/migration_archive/R306_no_ejecutar/081_kombax_verified_profile_internal_rpc_hardening_20044.sql',
 };
 for(const [n,p] of Object.entries(migrations)){must(existsSync(resolve(root,p)),`falta migración ${n}`);must(existsSync(resolve(root,`supabase/verification/verify_${String(n).padStart(3,'0')}_${p.split('/').pop().slice(4)}`)),`falta verificación ${n}`);}
 const m69=read(migrations[69]),m70=read(migrations[70]),m71=read(migrations[71]);

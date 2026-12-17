@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const read=(path)=>readFile(new URL(`../${path}`,import.meta.url),'utf8');
 const [sql,edge,ui,repositories,css,config,knowledge]=await Promise.all([
-  read('supabase/migrations/293_kombax_owner_agents_r105.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/293_kombax_owner_agents_r105.sql'),
   read('supabase/functions/kombax-owner-agents-r105/index.ts'),
   read('web/js/modules/platform-admin.js'),
   read('web/js/core/repositories.js'),

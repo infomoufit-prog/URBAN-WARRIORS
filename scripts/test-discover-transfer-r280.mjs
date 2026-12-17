@@ -3,9 +3,14 @@ import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:asser
 let count=0;const ok=(name,yes)=>{assert.ok(yes,name);console.log('PASS '+(++count)+' '+name)};
 const files=p=>fs.readFileSync(p,'utf8');
 const context=vm.createContext({window:{UW_CONFIG:{}},console,URLSearchParams,Set,Map,Date,Number,String,document:{},location:{search:''}});
-const exports={...catalog,getLocale:()=>'es',openCarnetMediaAndLinks:()=>{},openCarnetFederationRequests:()=>{},resolveCarnetPortrait:async()=>null,backend:{},state:{session:{id:'qa'}},esc:v=>String(v??'').replaceAll('<','&lt;'),humanError:String,setMainHtml:()=>{},pageHeader:()=>'',openDetail:()=>{},openForm:()=>{},toast:()=>{},empty:()=>'',KOMBAX_BRAND:{symbol:'./assets/brand/kombax-symbol-white.png'}};
+const exports={...catalog,sportOrgText:x=>x,workspaceCopy:x=>x,examplesAllowed:()=>true,localizeSystemText:x=>x,getLocale:()=>'es',openCarnetMediaAndLinks:()=>{},openCarnetFederationRequests:()=>{},resolveCarnetPortrait:async()=>null,backend:{},state:{session:{id:'qa'}},esc:v=>String(v??'').replaceAll('<','&lt;'),humanError:String,setMainHtml:()=>{},pageHeader:()=>'',openDetail:()=>{},openForm:()=>{},toast:()=>{},empty:()=>'',KOMBAX_BRAND:{symbol:'./assets/brand/kombax-symbol-white.png'}};
 const sport=new vm.SourceTextModule(files('web/js/modules/sport-directory.js'),{context});
 await sport.link(async()=>new vm.SyntheticModule(Object.keys(exports),function(){for(const [k,v] of Object.entries(exports))this.setExport(k,v)},{context}));await sport.evaluate();
+const detailCalls=[];exports.backend.globalReadRpc=async(name,args)=>{detailCalls.push({name,args});return null;};
+await sport.namespace.openSportDetail('00000000-0000-4000-8000-000000000001');
+assert.equal(detailCalls[0].name,'kx_sport_card_extensions_r280');
+assert.deepEqual(Object.keys(detailCalls[0].args),['p_athlete']);
+ok('detalle usa el parámetro RPC real p_athlete',true);
 const examples=new vm.SourceTextModule(files('web/js/modules/sport-examples.js'),{context});await examples.link(()=>{});await examples.evaluate();
 const rows=examples.namespace.SPORT_EXAMPLES;ok('3 ejemplos frontend',rows.length===3);
 const cards=rows.map(sport.namespace.sportCard);

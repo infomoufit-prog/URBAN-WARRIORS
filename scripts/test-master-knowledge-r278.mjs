@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===67&&supplements.articles.length===45,'67 core topics plus 45 specialized cases');
+ok(master.articles.length===68&&supplements.articles.length===45,'68 core topics plus 45 specialized cases');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -17,6 +17,19 @@ const contexts=[{}, {kind:'public',userId:'qa'}, {kind:'profile',type:'espectado
 for(const c of contexts)for(const a of supplements.articles){const text=usageHelpContent(a.title,{},'es',c,[])[0].text;const raw=text.split('Guías publicadas: ')[1].split('\nHilo reciente')[0];const sources=JSON.parse(raw);ok(raw.length<=7000,'bounded valid JSON');if(!helpAudienceAllowed(ids.get(a.guide_id),c))ok(!sources.some(s=>s.title===a.title),'no inherited permission bypass '+a.title);ok(!text.includes('Owner Operations')&&!text.includes('Pilot Intelligence'),'private Owner corpus absent');}
 const club=contexts.at(-1);const text=usageHelpContent('Mi alumno hace karate y kickboxing en varios grupos',{},'es',club,[])[0].text;ok(text.includes('Varias disciplinas')||text.includes('Grupos de mañana'),'specific multi-activity question retrieves useful sources');
 const inventory=JSON.parse(readFileSync('docs/AUDITORIA_MODULOS_R278.json','utf8'));assert.deepEqual(inventory.modules.map(m=>m.path).sort(),readdirSync('web/js/modules').filter(n=>n.endsWith('.js')).map(n=>'web/js/modules/'+n).sort(),'inventario cubre todos los modulos');ok(inventory.modules.every(m=>m.sha256&&m.exports&&m.repositories),'traceable inventory, not an end-to-end claim');
+ok(inventory.navigation_sources?.length===11,'navigation source tracking configured');
+for(const s of inventory.navigation_sources){ok(sourceFingerprint(readFileSync(s.path))===s.sha256,'review navigation and regenerate knowledge: '+s.path);}
+const landing=master.articles.find(x=>x.guide_id==='explore-landing');
+const shop=master.articles.find(x=>x.guide_id==='showcase-explore');
+const migration=master.articles.find(x=>x.guide_id==='migrations-import');
+ok(landing.steps.some(s=>s.includes('Kombax Social')&&s.includes('iniciar sesión'))&&landing.prerequisites.some(s=>s.includes('directorio público')),'landing guide keeps auth and public directory status distinct');
+ok(shop.steps.some(s=>s.includes('sin iniciar sesión'))&&shop.steps.some(s=>s.includes('comprar')&&s.includes('inicia sesión')),'Showcase browse and purchase are distinct');
+ok(migration.steps.some(s=>s.includes('¿Necesitas ayuda?')&&s.includes('Importar datos')),'published import instructions follow the unified entry point');
+ok(landing.steps.some(s=>s.includes('Ayuda gratis')&&s.includes('debajo de la portada')&&s.includes('gratis sin cuenta')),'Assist stays below the cover and usage help remains free without login');
+const publicMeta={};usageHelpContent('Cómo explorar Kombax desde la portada y dónde están los accesos directos',{},'es',{kind:'public'},[],[],[],publicMeta);
+ok(publicMeta.guide_ids.includes('explore-landing'),'the agent retrieves the current landing guide');
+ok(!helpAudienceAllowed(ids.get('migrations-import'),{kind:'public'}),'anonymous guide keeps migration permissions');
+
 for(const [question,expected] of [
  ['No me deja cambiar la tarifa del alumno','tariff-change'],
  ['Tengo dos hijos y quiero inscribirlos','students'],
@@ -31,4 +44,4 @@ for(const [question,expected] of [
 for(const q of ['No me deja guardar la cuota','No puedo publicar','No funciona el chat','No llega la invitación'])ok(helpQuestionIntent(q)==='troubleshooting','diagnose rather than prescribe '+q);
 for(const [q,intent] of [['Hola, me puedes explicar qué es una cuota','definition'],['Quería saber cómo crear una sesión','procedure'],['Me gustaría saber para qué sirve Assist','purpose'],['Explícame qué son los grupos','definition'],['Hola, no me deja publicar','troubleshooting']])ok(helpQuestionIntent(q)===intent,'natural introductory wording: '+q);
 const enriched=usageHelpContent('No puedo guardar una sesión',{},'es',club,[])[0].text;ok(enriched.includes('troubleshooting')&&enriched.includes('prerequisites'),'diagnosis receives source-backed prerequisites and checks');
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 112 topics, six audience layers, Owner isolation, retrieval and bounded context');
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 113 topics, six audience layers, Owner isolation, retrieval and bounded context');

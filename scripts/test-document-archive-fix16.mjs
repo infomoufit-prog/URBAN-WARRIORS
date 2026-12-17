@@ -15,11 +15,11 @@ create function app_mutate_v160_legacy(text,jsonb,uuid) returns jsonb language s
 create function guard() returns trigger language plpgsql as $$begin if (new.archivado_en,new.archivado_por) is distinct from (old.archivado_en,old.archivado_por) and coalesce(current_setting('kombax.lifecycle_gateway',true),'')<>'on' then raise exception 'LIFECYCLE_GATEWAY_REQUIRED';end if;return new;end$$;
 create trigger lifecycle before update on documentos_socios for each row execute function guard();
 insert into documentos_socios(id,club_id,estado,storage_path) values('${doc}','${club}','vigente','qa.pdf');select set_config('qa.allowed','yes',false);`);
-const source=readFileSync('supabase/migrations/019_final_deletion_media_cleanup_v163.sql','utf8');
+const source=readFileSync('supabase/migration_archive/R306_no_ejecutar/019_final_deletion_media_cleanup_v163.sql','utf8');
 const fn=source.match(/create or replace function public\.app_mutate_v160\(p_operation text,p_payload jsonb,p_request_id uuid\)[\s\S]*?end; \$\$;/i)?.[0];assert.ok(fn);
 await db.exec(fn.replace('function public.app_mutate_v160(','function public.app_mutate_v160_v163('));
 await assert.rejects(db.query(call()),/LIFECYCLE_GATEWAY_REQUIRED/);passed++;
-await db.exec(readFileSync('supabase/migrations/20261006211922_document_archive_gateway_fix16.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006211922_document_archive_gateway_fix16.sql','utf8'));
 await db.query(call());ok((await db.query(`select estado from documentos_socios where id='${doc}'`)).rows[0].estado==='archivado');
 ok((await db.query("select coalesce(current_setting('kombax.lifecycle_gateway',true),'') v")).rows[0].v==='');
 await db.query(call());ok((await db.query('select count(*)::int n from auditoria')).rows[0].n===1);
@@ -27,6 +27,6 @@ await assert.rejects(db.exec("update documentos_socios set archivado_en=now()+in
 await db.exec("select set_config('qa.allowed','no',false)");await assert.rejects(db.query(call(doc,'00000000-0000-4000-8000-000000000031')),/Sin permiso/);passed++;
 await db.exec("select set_config('qa.allowed','yes',false)");await assert.rejects(db.query(call('00000000-0000-4000-8000-000000000099','00000000-0000-4000-8000-000000000032')),/Documento no encontrado/);passed++;
 ok((await db.query("select coalesce(current_setting('kombax.lifecycle_gateway',true),'') v")).rows[0].v==='');
-await db.exec(readFileSync('supabase/migrations/20261006211922_document_archive_gateway_fix16.sql','utf8'));ok(true);
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261006211922_document_archive_gateway_fix16.sql','utf8'));ok(true);
 console.log('PASS '+passed+' document archive checks (real mutation branch; isolated database)');
 }finally{await db.close();}

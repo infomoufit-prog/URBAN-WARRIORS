@@ -38,6 +38,6 @@ ok('Events module historical hash only enforced on R57',!isHistoricalR57||sha(ev
 ok('Showcase historical hash only enforced on R57',!isHistoricalR57||sha(showcase)==='af769c24f454393515da9822077d62159953d263405178a7952edd6b8f0edbae');
 ok('public profile historical hash only enforced on R57',!isHistoricalR57||sha(profile)==='8f48e786349b00a5ef59c4d4544c2a2ea94d163cdad6803af3d49ba43ec6b5eb');
 ok('repositories historical hash only enforced on R57',!isHistoricalR57||sha(repos)==='dfd0474ed65336208a66b620f85f842419fee19de54418edf072e9b2e6f3c4c4');
-const migrations=await readdir(new URL('../supabase/migrations/',import.meta.url));
+const migrations=await readdir(new URL('../supabase/migration_archive/R306_no_ejecutar/',import.meta.url));
 ok('R57 itself remains frontend-only; later migrations are allowed',!migrations.some(x=>/20107.*r57|r57.*20107/i.test(x)));
 console.log('R57 Social information UX / QA freeze candidate: 25/25 PASS');

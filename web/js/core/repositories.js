@@ -25,7 +25,7 @@ async function eventMediaAccessUrl(mediaId,variant='asset'){
 function invalidateEventMediaUrl(mediaId){const prefix=`${String(mediaId||'')}:`;for(const key of [...eventMediaUrlCache.keys()])if(key.startsWith(prefix))eventMediaUrlCache.delete(key);}
 
 async function read(table,query){return backend.select(table,query)}
-async function mutation(op,payload){const out=await backend.mutate(op,payload);invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);return out}
+async function mutation(op,payload,options){const out=await backend.mutate(op,payload,options);invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);return out}
 const cachedRead=(suffix,loader,ttl=45000,force=false)=>cached(tenantKey(session(),suffix),loader,{ttl,force});
 async function enrichEventTicketing(rows=[]){
   const list=Array.isArray(rows)?rows:[];const ids=[...new Set(list.map(x=>x?.id).filter(Boolean))];if(!ids.length)return list;
@@ -492,8 +492,8 @@ export const repos={
     metricsMonthly:(year)=>read('v_finanzas_metricas_mensuales',`select=*&${filterClub()}${year?`&anio=eq.${enc(year)}`:''}&order=anio.desc,mes.asc&limit=240`),
     metricsAnnual:()=>read('v_finanzas_metricas_anuales',`select=*&${filterClub()}&order=anio.desc&limit=50`),
     generate:(periodo=monthStart())=>mutation('cuotas.generar',{periodo}),
-    adminPayment:(p)=>mutation('pago.registrar_admin',{cuota_id:p.cuota_id,importe:Number(p.importe),fecha:p.fecha||isoDate(),metodo:p.metodo,referencia:p.referencia||null,observaciones:p.observaciones||null}),
-    communicatePayment:(p)=>mutation('pago.comunicar',{cuota_id:p.cuota_id,importe:Number(p.importe),fecha:p.fecha||isoDate(),metodo:p.metodo,referencia:p.referencia||null,justificante_path:p.justificante_path||null,observaciones:p.observaciones||null}),
+    adminPayment:(p)=>mutation('pago.registrar_admin',{cuota_id:p.cuota_id,importe:Number(p.importe),fecha:p.fecha||isoDate(),metodo:p.metodo,referencia:p.referencia||null,observaciones:p.observaciones||null},{requestId:p.request_id}),
+    communicatePayment:(p)=>mutation('pago.comunicar',{cuota_id:p.cuota_id,importe:Number(p.importe),fecha:p.fecha||isoDate(),metodo:p.metodo,referencia:p.referencia||null,justificante_path:p.justificante_path||null,observaciones:p.observaciones||null},{requestId:p.request_id}),
     async uploadProof(socioId,file){
       if(!file||!file.size)return '';
       if(file.size>5*1024*1024)throw new Error('El justificante supera 5 MB.');
@@ -1119,8 +1119,8 @@ export const repos={
     active:()=>backend.globalReadRpc('app_kombax_mis_membresias_r58',{}),
     pending:()=>backend.globalReadRpc('app_kombax_membresias_pendientes_r58',{}),
     requestClaim:(socio_id)=>backend.globalWriteRpc('app_kombax_membresia_solicitar_r58',{p_socio_id:socio_id}),
-    contactClub:(club_id,mensaje,request_kind='member',target_socio_id=null)=>backend.globalWriteRpc('app_kombax_club_link_request_r117',{p_club_id:club_id,p_request_kind:request_kind,p_mensaje:String(mensaje||'').trim(),p_target_socio_id:target_socio_id||null}),
-    resolveClubLink:(thread_id,approve=true,socio_id=null)=>backend.globalWriteRpc('app_kombax_club_link_resolve_r117',{p_thread_id:thread_id,p_approve:approve===true,p_socio_id:socio_id||null})
+    contactClub:(club_id,mensaje,request_kind='member',target_socio_id=null)=>rpcWithFallback(()=>backend.globalWriteRpc('app_kombax_club_link_request_r307',{p_club_id:club_id,p_request_kind:request_kind,p_mensaje:String(mensaje||'').trim(),p_target_socio_id:target_socio_id||null}),()=>backend.globalWriteRpc('app_kombax_club_link_request_r117',{p_club_id:club_id,p_request_kind:request_kind,p_mensaje:String(mensaje||'').trim(),p_target_socio_id:target_socio_id||null}),'app_kombax_club_link_request_r307'),
+    resolveClubLink:(thread_id,approve=true,socio_id=null)=>rpcWithFallback(()=>backend.globalWriteRpc('app_kombax_club_link_resolve_r307',{p_thread_id:thread_id,p_approve:approve===true,p_socio_id:socio_id||null}),()=>backend.globalWriteRpc('app_kombax_club_link_resolve_r117',{p_thread_id:thread_id,p_approve:approve===true,p_socio_id:socio_id||null}),'app_kombax_club_link_resolve_r307')
   },
   federationLicenses:{
     federationContext:(profileId)=>backend.globalReadRpc('app_kombax_federation_context_v200',{p_federation_profile_id:profileId}),

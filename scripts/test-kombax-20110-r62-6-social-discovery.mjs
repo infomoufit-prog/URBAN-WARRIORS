@@ -5,7 +5,7 @@ const root=process.cwd();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`R62.6 FAIL · ${msg}`);console.log(`✓ ${msg}`);};
 
-const migration=read('supabase/migrations/20260911102242_kombax_r626_social_discovery.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/20260911102242_kombax_r626_social_discovery.sql');
 const repo=read('web/js/core/repositories.js');
 const mod=read('web/js/modules/kombax-discovery.js');
 const social=read('web/js/modules/kombax-social.js');

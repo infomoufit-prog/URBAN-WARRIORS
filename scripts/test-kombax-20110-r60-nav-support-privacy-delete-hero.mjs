@@ -10,7 +10,7 @@ const repos=read('web/js/core/repositories.js');
 const components=read('web/js/ui/components.js');
 const css=read('web/css/kombax-brand-heroes.css');
 const uiCss=read('web/css/kombax-ui-stabilization-r60.css');
-const sql=read('supabase/migrations/258_kombax_pilot_navigation_privacy_history_delete_r60.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/258_kombax_pilot_navigation_privacy_history_delete_r60.sql');
 const edge=read('supabase/functions/kombax-history-delete-r60/index.ts');
 
 ok(conv.includes("CONVERSATION_CHANNELS=['social','showcase','assist','migrations']")&&!conv.includes("['support','Support']"),'Conversaciones KOMBAX keeps exactly four channels; Support is separate');

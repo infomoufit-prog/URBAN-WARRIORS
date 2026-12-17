@@ -34,7 +34,7 @@ create schema kombax_moderation;create table kombax_moderation.content_state(cha
 insert into public.kombax_social_media values('${media}','${social}','active','photo',1000,'kombax-public-media','qa/image.jpg','image/jpeg',1080,1080);
 insert into public.kombax_social_publicaciones values('${post}','${social}','Public source','activa','publica','${media}',null);
 `);
-await db.exec(await readFile(new URL('../supabase/migrations/20261007190030_kombax_meta_instagram_fix20.sql',import.meta.url),'utf8'));
+await db.exec(await readFile(new URL('../supabase/migration_archive/R306_no_ejecutar/20261007190030_kombax_meta_instagram_fix20.sql',import.meta.url),'utf8'));
 pass('complete migration compiles in isolated PostgreSQL');
 const q=async(sql,args=[])=>db.query(sql,args);
 const internal=async(action,actor=null,id=null,data={})=>(await q('select public.app_kombax_meta_internal_fix20($1,$2,$3,$4) result',[action,actor,id,JSON.stringify(data)])).rows[0].result;

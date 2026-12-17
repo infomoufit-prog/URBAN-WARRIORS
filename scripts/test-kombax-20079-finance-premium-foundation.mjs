@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root=process.cwd()
-const migration=fs.readFileSync(path.join(root,'supabase/migrations/143_kombax_finance_premium_v2_20079.sql'),'utf8')
+const migration=fs.readFileSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/143_kombax_finance_premium_v2_20079.sql'),'utf8')
 const worker=fs.readFileSync(path.join(root,'supabase/functions/finance-recurring/index.ts'),'utf8')
 
 function must(text, pattern, message){

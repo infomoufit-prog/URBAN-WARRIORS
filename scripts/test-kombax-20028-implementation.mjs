@@ -5,7 +5,7 @@ const read=p=>readFile(resolve(root,p),'utf8');
 const exists=async p=>{try{await access(resolve(root,p));return true}catch{return false}};
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL KOMBAX 20028: ${msg}`);console.log(`OK KOMBAX 20028: ${msg}`)};
 const [cfg,gradle,index,sw,gateway,app,repos,backend,social,showcase,hub,pub,admin,identity,icons,css,sql51,sql52,sql53,sql54,sql55,sql56,grant]=await Promise.all([
-  read('web/config.js'),read('android/app/build.gradle'),read('web/index.html'),read('web/service-worker.js'),read('web/js/modules/gateway.js'),read('web/js/app.js'),read('web/js/core/repositories.js'),read('web/js/core/backend.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/showcase.js'),read('web/js/modules/club-kombax-hub.js'),read('web/js/modules/public-profile.js'),read('web/js/modules/platform-admin.js'),read('web/js/core/identity-context.js'),read('web/js/ui/icons.js'),read('web/css/kombax-premium.css'),read('supabase/migrations/051_kombax_identity_context.sql'),read('supabase/migrations/052_kombax_public_profiles.sql'),read('supabase/migrations/053_kombax_social_media_publisher.sql'),read('supabase/migrations/054_kombax_showcase_actions.sql'),read('supabase/migrations/055_kombax_platform_admin.sql'),read('supabase/migrations/056_kombax_release_contract.sql'),read('supabase/setup/grant_platform_admin.sql.example')
+  read('web/config.js'),read('android/app/build.gradle'),read('web/index.html'),read('web/service-worker.js'),read('web/js/modules/gateway.js'),read('web/js/app.js'),read('web/js/core/repositories.js'),read('web/js/core/backend.js'),read('web/js/modules/kombax-social.js'),read('web/js/modules/showcase.js'),read('web/js/modules/club-kombax-hub.js'),read('web/js/modules/public-profile.js'),read('web/js/modules/platform-admin.js'),read('web/js/core/identity-context.js'),read('web/js/ui/icons.js'),read('web/css/kombax-premium.css'),read('supabase/migration_archive/R306_no_ejecutar/051_kombax_identity_context.sql'),read('supabase/migration_archive/R306_no_ejecutar/052_kombax_public_profiles.sql'),read('supabase/migration_archive/R306_no_ejecutar/053_kombax_social_media_publisher.sql'),read('supabase/migration_archive/R306_no_ejecutar/054_kombax_showcase_actions.sql'),read('supabase/migration_archive/R306_no_ejecutar/055_kombax_platform_admin.sql'),read('supabase/migration_archive/R306_no_ejecutar/056_kombax_release_contract.sql'),read('supabase/setup/grant_platform_admin.sql.example')
 ]);
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0),androidBuild=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0);
 assert(build>=20028&&androidBuild>=20028&&build===androidBuild,'web y Android conservan o superan build 20028');
@@ -36,13 +36,13 @@ assert(/'build',20\d{3}/.test(sql56)&&admin.includes('ESTADO TÉCNICO'),'diagnó
 assert(icons.includes("'platform-admin':'key'")&&css.includes('.kx-club-hub')&&css.includes('.kx-public-profile')&&css.includes('.kx-platform-admin')&&css.includes('.kx-identity-context'),'navegación y design system cubren las nuevas superficies');
 for(const n of [51,52,53,54,55,56]){
   const nn=String(n).padStart(3,'0');
-  const migrations=await readdir(resolve(root,'supabase/migrations')),rollbacks=await readdir(resolve(root,'supabase/rollbacks')),verifications=await readdir(resolve(root,'supabase/verification'));
+  const migrations=await readdir(resolve(root,'supabase/migration_archive/R306_no_ejecutar')),rollbacks=await readdir(resolve(root,'supabase/rollbacks')),verifications=await readdir(resolve(root,'supabase/verification'));
   assert(migrations.some(f=>f.startsWith(nn+'_')),`migración ${nn} presente`);
   assert(rollbacks.some(f=>f.startsWith(nn+'_')),`rollback ${nn} presente`);
   assert(verifications.some(f=>f.startsWith(`preflight_${nn}_`)),`preflight ${nn} presente`);
   assert(verifications.some(f=>f.startsWith(`verify_${nn}_`)),`verify ${nn} presente`);
   assert(verifications.some(f=>f.startsWith(`test_${nn}_`)),`test transaccional ${nn} presente`);
-  const f=migrations.find(x=>x.startsWith(nn+'_')),sql=await read('supabase/migrations/'+f);
+  const f=migrations.find(x=>x.startsWith(nn+'_')),sql=await read('supabase/migration_archive/R306_no_ejecutar/'+f);
   assert(/^\s*(?:--[^\n]*\n\s*)*begin;/i.test(sql)&&/notify pgrst,'reload schema';\s*commit;\s*$/i.test(sql),`SQL ${nn} es transaccional y recarga esquema`);
   assert((sql.match(/\$\$/g)||[]).length%2===0,`SQL ${nn} mantiene $$ equilibrados`);
   assert(!/returns\s+table\([^)]*\bposition\s+integer/i.test(sql),`SQL ${nn} no reintroduce el conflicto reservado position`);

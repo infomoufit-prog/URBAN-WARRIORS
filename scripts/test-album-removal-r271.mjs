@@ -20,7 +20,7 @@ begin
  end if;return v_result;end $$;
 insert into kombax_social_perfiles values('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002',null,null,now());
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000002',false);`);
-await db.exec(readFileSync(new URL('../supabase/migrations/20261014231510_social_album_shared_media_r271.sql',import.meta.url),'utf8'));
+await db.exec(readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/20261014231510_social_album_shared_media_r271.sql',import.meta.url),'utf8'));
 const id='00000000-0000-0000-0000-000000000003',profile='00000000-0000-0000-0000-000000000001';
 const seed=async()=>{await db.exec(`truncate kombax_social_media,kombax_social_publicaciones,kombax_club_media,kombax_perfil_media;
 insert into kombax_social_media values('${id}','${profile}','owner/social/photo','active',true,now());`);};

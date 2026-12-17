@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 const root=new URL('../',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8');
-const migration=read('supabase/migrations/140_kombax_owner_support_mode_20077.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/140_kombax_owner_support_mode_20077.sql');
 const admin=read('web/js/modules/platform-admin.js');
 const app=read('web/js/app.js');
 const shell=read('web/js/ui/components.js');

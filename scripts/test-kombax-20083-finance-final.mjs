@@ -1,6 +1,6 @@
 import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
-const sql=fs.readFileSync(path.join(root,'supabase/migrations/148_kombax_finance_premium_final_gate_20083.sql'),'utf8');
+const sql=fs.readFileSync(path.join(root,'supabase/migration_archive/R306_no_ejecutar/148_kombax_finance_premium_final_gate_20083.sql'),'utf8');
 const ui=fs.readFileSync(path.join(root,'web/js/modules/finance-premium.js'),'utf8');
 const must=(x,m)=>{if(!x)throw new Error(m)};
 for(const s of ['trg_finance_final_gate_sync_v148','private.finance_final_gate_sync_v148','finance_pilot_live_enabled','app_finance_pilot_readiness_v148','finance_qa_shadow_approved','finance_recurring_enabled','FINANCE_PILOT_CONFIRMATION_REQUIRED','ACTIVAR RECURRENCIA','app_mutation_requests','procesar_cargos_recurrentes_pre_final_148'])must(sql.includes(s),`missing ${s}`);

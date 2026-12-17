@@ -14,7 +14,7 @@ await db.exec(read('supabase/tests/fixtures-social-sync-before-fix11.sql'));
 await db.exec(`create trigger sync_direct after insert or update on public.perfiles_kombax_directos for each row execute function public.app_kombax_social_sync_directo_v041();create trigger sync_club after insert or update on public.perfiles_club_publicos for each row execute function public.app_kombax_social_sync_club_public_v051();`);
 const create=t=>db.query("insert into public.perfiles_kombax_directos(tipo,slug,nombre_publico,descripcion) values($1,$1,$1,$2) returning id",[t,'a'.repeat(1600)]);
 await assert.rejects(create('marca'),/check constraint/);n++;
-await db.exec(read('supabase/migrations/20261004200243_kombax_profile_social_bio_limit_r119.sql'));
+await db.exec(read('supabase/migration_archive/R306_no_ejecutar/20261004200243_kombax_profile_social_bio_limit_r119.sql'));
 for(const t of ['espectador','competidor','profesional','media','marca','federacion']){
  const id=(await create(t)).rows[0].id;
  const row=(await db.query('select length(d.descripcion) full_length,length(s.bio) bio_length,s.publicar_habilitado from public.perfiles_kombax_directos d join public.kombax_social_perfiles s on s.perfil_directo_id=d.id where d.id=$1',[id])).rows[0];

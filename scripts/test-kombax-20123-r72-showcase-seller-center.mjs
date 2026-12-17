@@ -7,9 +7,11 @@ const has=(txt,frag,msg=frag)=>assert.ok(txt.includes(frag),`Missing ${msg}`);
 const not=(txt,frag,msg=frag)=>assert.ok(!txt.includes(frag),`Unexpected ${msg}`);
 const tests=[];const test=(name,fn)=>tests.push([name,fn]);
 const showcase=read('web/js/modules/showcase.js');
+const journey=read('web/js/modules/showcase-seller-journey.js');
+const sellerCopy=read('web/js/i18n/showcase-seller-copy.js');
 const premium=read('web/css/kombax-premium.css');
 const pricing=read('web/js/core/commercial-pricing.js');
-const migration=read('supabase/migrations/20260914080534_kombax_r68_showcase_seller_activation_basic_access.sql');
+const migration=read('supabase/migration_archive/R306_no_ejecutar/20260914080534_kombax_r68_showcase_seller_activation_basic_access.sql');
 const config=read('web/config.js');
 const gradle=read('android/app/build.gradle');
 const mainActivity=read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.java');
@@ -44,7 +46,8 @@ test('Seller activation definition requires verification policies and Stripe',()
 });
 
 test('Seller Center explicitly explains active account vs Commerce',()=>{
-  has(showcase,'Cuenta de vendedor ACTIVA');has(showcase,'independiente del plan Commerce');
+  has(showcase,'Cuenta de vendedor ACTIVA');has(showcase,'sellerJourneyHtml(data)');
+  has(journey,"c('plan')");has(sellerCopy,'Verificación y plan son independientes. Publicar una ficha no activa los cobros.');
   has(showcase,'Commerce es un derecho comercial separado');has(showcase,'Checkout');
 });
 

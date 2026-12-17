@@ -6,9 +6,9 @@ const social=read('web/js/modules/kombax-social.js');
 const repo=read('web/js/core/repositories.js');
 const css=read('web/css/kombax-premium.css');
 const sql=[
-  read('supabase/migrations/237_kombax_social_visibility_core_r47.sql'),
-  read('supabase/migrations/238_kombax_social_feed_preferences_r47.sql'),
-  read('supabase/migrations/239_kombax_social_mutation_visibility_r47.sql')
+  read('supabase/migration_archive/R306_no_ejecutar/237_kombax_social_visibility_core_r47.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/238_kombax_social_feed_preferences_r47.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/239_kombax_social_mutation_visibility_r47.sql')
 ].join('\n');
 const feed237=sql.split('create or replace function public.app_kombax_social_feed_v237')[1]?.split('create or replace function public.app_kombax_social_mutate_v123')[0]||'';
 const checks=[];const ok=(name,cond)=>checks.push([name,Boolean(cond)]);

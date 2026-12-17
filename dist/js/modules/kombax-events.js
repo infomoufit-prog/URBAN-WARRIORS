@@ -1,4 +1,5 @@
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
+import {examplesAllowed} from '../core/release-readiness.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
 import { esc } from '../core/utils.js';
@@ -49,7 +50,7 @@ const PILOT_REFERENCE_EVENT_SLUGS=new Set([
 ]);
 const isInternalDemoEvent=event=>{
   if(platformFeatures().demoDirectory)return false;
-  if(PILOT_REFERENCE_EVENT_SLUGS.has(String(event?.slug||'')))return false;
+  if(PILOT_REFERENCE_EVENT_SLUGS.has(String(event?.slug||'')))return true;
   return /(?:^|-)demo(?:$|-)/i.test(String(event?.slug||''))||/^\s*(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST)/i.test(String(event?.nombre||''));
 };
 function eventActionUrl(value){
@@ -251,6 +252,7 @@ function demoQaPanel(){
   return '';
 }
 async function installDemoEvent({openAfter=true,silent=false}={}){
+  if(!examplesAllowed())return;
   const button=document.getElementById('kx-install-demo-event');if(button){button.disabled=true;button.textContent='Preparando evento de ejemplo…';}
   try{
     const seeded=await repos.kombaxEvents.seedDemoEvent();const eventId=seeded?.event_id;if(!eventId)throw new Error('No se pudo crear el evento de ejemplo.');
@@ -267,6 +269,7 @@ async function installDemoEvent({openAfter=true,silent=false}={}){
 }
 
 async function installUrbanWarriorsJiuJitsuDemoEvent({openAfter=true,silent=false}={}){
+  if(!examplesAllowed())return;
   const button=document.getElementById('kx-install-urban-jiujitsu-demo');if(button){button.disabled=true;button.textContent='Preparando Interclub de Jiu-Jitsu…';}
   try{
     const seeded=await repos.kombaxEvents.seedUrbanWarriorsJiuJitsuDemoEvent();const eventId=seeded?.event_id;if(!eventId)throw new Error('No se pudo crear el Interclub de Jiu-Jitsu.');
@@ -285,6 +288,7 @@ async function installUrbanWarriorsJiuJitsuDemoEvent({openAfter=true,silent=fals
 
 
 async function maybeAutoInstallDemoAlbum(){
+  if(!examplesAllowed())return;
   if(demoAutoInstallStarted||!(state.session?.platform_admin===true||state.session?.platform_level==='owner'))return;
   const demo=cached.find(x=>x.slug===DEMO_EVENT_SLUG);if(!demo)return;
   demoAutoInstallStarted=true;
@@ -295,6 +299,7 @@ async function maybeAutoInstallDemoAlbum(){
 }
 
 async function maybeAutoInstallUrbanWarriorsJiuJitsuAlbum(){
+  if(!examplesAllowed())return;
   if(urbanJiuJitsuAutoInstallStarted||!(state.session?.platform_admin===true||state.session?.platform_level==='owner'))return;
   urbanJiuJitsuAutoInstallStarted=true;
   const demo=cached.find(x=>x.slug===URBAN_WARRIORS_JIUJITSU_DEMO_SLUG);

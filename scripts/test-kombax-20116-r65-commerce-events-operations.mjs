@@ -5,14 +5,14 @@ import assert from 'node:assert/strict';
 const root=process.cwd();
 const read=(p)=>fs.readFileSync(path.join(root,p),'utf8');
 const r65MigrationFiles=[
-  'supabase/migrations/20260913223620_kombax_r65_commerce_events_operations_part1.sql',
-  'supabase/migrations/20260913223644_kombax_r65_commerce_events_operations_part2.sql',
-  'supabase/migrations/20260913223707_kombax_r65_refund_prepare.sql',
-  'supabase/migrations/20260913223732_kombax_r65_refund_finalize_and_batches.sql',
-  'supabase/migrations/20260913223753_kombax_r65_sales_and_finance.sql',
-  'supabase/migrations/20260913223819_kombax_r65_bi_qr_order_operations.sql',
-  'supabase/migrations/20260913223837_kombax_r65_webhook_v265.sql',
-  'supabase/migrations/20260913223848_kombax_r65_outbox_hardening.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223620_kombax_r65_commerce_events_operations_part1.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223644_kombax_r65_commerce_events_operations_part2.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223707_kombax_r65_refund_prepare.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223732_kombax_r65_refund_finalize_and_batches.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223753_kombax_r65_sales_and_finance.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223819_kombax_r65_bi_qr_order_operations.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223837_kombax_r65_webhook_v265.sql',
+  'supabase/migration_archive/R306_no_ejecutar/20260913223848_kombax_r65_outbox_hardening.sql',
 ]
 const migration=r65MigrationFiles.map(read).join('\n');
 const refund=read('supabase/functions/stripe-refund/index.ts');

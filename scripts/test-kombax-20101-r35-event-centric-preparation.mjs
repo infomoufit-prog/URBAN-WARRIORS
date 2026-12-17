@@ -5,8 +5,8 @@ const root=resolve(fileURLToPath(new URL('..',import.meta.url)));let pass=0;
 function ok(cond,msg){if(!cond)throw new Error(`FAIL R35: ${msg}`);pass++;console.log(`PASS ${pass}: ${msg}`)}
 async function txt(p){return readFile(resolve(root,p),'utf8')}
 async function exists(p){try{await access(resolve(root,p));return true}catch{return false}}
-const m218=await txt('supabase/migrations/218_kombax_event_centric_preparation.sql');
-const m219=await txt('supabase/migrations/219_kombax_event_centric_preparation_privacy_hardening.sql');
+const m218=await txt('supabase/migration_archive/R306_no_ejecutar/218_kombax_event_centric_preparation.sql');
+const m219=await txt('supabase/migration_archive/R306_no_ejecutar/219_kombax_event_centric_preparation_privacy_hardening.sql');
 const prep=await txt('web/js/modules/competition-preparation.js');
 const kxEvents=await txt('web/js/modules/kombax-events.js');
 const clubEvents=await txt('web/js/modules/events.js');
@@ -20,8 +20,8 @@ const components=await txt('web/js/ui/components.js');
 const gradle=await txt('android/app/build.gradle');
 const index=await txt('web/index.html');const sw=await txt('web/service-worker.js');const pkg=JSON.parse(await txt('package.json'));
 
-ok(await exists('supabase/migrations/218_kombax_event_centric_preparation.sql'),'migración R35 event-centric existe');
-ok(await exists('supabase/migrations/219_kombax_event_centric_preparation_privacy_hardening.sql'),'hardening de privacidad R35 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/218_kombax_event_centric_preparation.sql'),'migración R35 event-centric existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/219_kombax_event_centric_preparation_privacy_hardening.sql'),'hardening de privacidad R35 existe');
 ok(/add column if not exists event_source/.test(m218)&&/public_participant_id/.test(m218)&&/internal_participant_id/.test(m218),'preparación se ancla a la inscripción pública o interna');
 ok(/uq_kombax_preparation_public_registration_v218/.test(m218)&&/uq_kombax_preparation_internal_registration_v218/.test(m218),'solo existe una preparación privada por inscripción');
 ok(/kombax_event_official_weigh_ins_v218/.test(m218)&&/locked_at/.test(m218),'pesaje oficial tiene registro propio bloqueable');

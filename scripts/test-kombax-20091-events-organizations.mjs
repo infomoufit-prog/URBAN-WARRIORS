@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20091 EVENTS ORGANIZATIONS: ${msg}`);console.log(`OK 20091: ${msg}`)};
 const [migration,repo,ui,css,config,gradle,sw,internal,manifest]=await Promise.all([
- read('supabase/migrations/160_kombax_events_organizations_20091.sql'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),read('web/css/kombax-events.css'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('web/js/modules/events.js'),read('web/assets/events/template-manifest.json')
+ read('supabase/migration_archive/R306_no_ejecutar/160_kombax_events_organizations_20091.sql'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),read('web/css/kombax-events.css'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('web/js/modules/events.js'),read('web/assets/events/template-manifest.json')
 ]);
 assert(migration.includes('kombax_evento_entidades')&&migration.includes('app_kombax_eventos_mutate_v160'),'modelo y gateway Fase 2 presentes');
 assert(!migration.includes('from public.eventos_competicion')&&!migration.includes('join public.eventos_competicion'),'Fase 2 no lee eventos internos');

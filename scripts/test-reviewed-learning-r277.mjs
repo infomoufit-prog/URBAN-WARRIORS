@@ -7,7 +7,7 @@ const q=async(sql,args=[])=> (await db.query(sql,args)).rows;
 const denied=async(sql,args=[])=>{await assert.rejects(db.query(sql,args));checks++};
 try{
  await db.exec(`create role anon;create role authenticated;create role service_role;create schema auth;grant usage on schema auth to authenticated;create function auth.uid() returns uuid language sql as $$select nullif(current_setting('qa.uid',true),'')::uuid$$;create function public.app_kombax_es_platform_admin_v055() returns boolean language sql as $$select coalesce(current_setting('qa.owner',true),'false')='true'$$;create schema kombax_ai_ops;create table kombax_ai_ops.assistance_turns(turn_id uuid,status text,category text);create table kombax_ai_ops.usage_help_turns_r274(id uuid,status text);`);
- await db.exec(readFileSync('supabase/migrations/20261016150256_help_reviewed_knowledge_r277.sql','utf8'));
+ await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261016150256_help_reviewed_knowledge_r277.sql','utf8'));
  ok((await q('select count(*) n from kombax_help_knowledge.guide_sources_r277'))[0].n===67,'all sources seeded');
  ok((await q("select count(*) n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='kombax_help_knowledge' and c.relrowsecurity"))[0].n===3,'RLS on every knowledge table');
  await db.exec('set role anon');await denied('select public.app_kombax_help_knowledge_read_r277($1)',['{finance}']);await denied('select * from kombax_help_knowledge.lessons_r277');await db.exec('reset role');

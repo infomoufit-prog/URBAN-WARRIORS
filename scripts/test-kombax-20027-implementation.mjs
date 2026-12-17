@@ -27,20 +27,20 @@ assert(await exists('web/delete-account.html'),'recurso web delete-account exist
 assert(deletePage.includes('kx-delete-web-status')&&deletePage.includes('js/delete-account.js'),'recurso web carga flujo autenticado de eliminación');
 assert(deleteJs.includes('backend.signInGlobal')&&deleteJs.includes("alcance:'account'")&&deleteJs.includes('repos.accountDeletion.request')&&deleteJs.includes('repos.accountDeletion.cancel'),'recurso web registra y cancela solicitudes reales');
 for(const n of [43,44,45,46,47,48,49,50]){
- const prefix=String(n).padStart(3,'0')+'_';const migrations=await readdir(resolve(root,'supabase/migrations'));const rollbacks=await readdir(resolve(root,'supabase/rollbacks'));const verifications=await readdir(resolve(root,'supabase/verification'));
+ const prefix=String(n).padStart(3,'0')+'_';const migrations=await readdir(resolve(root,'supabase/migration_archive/R306_no_ejecutar'));const rollbacks=await readdir(resolve(root,'supabase/rollbacks'));const verifications=await readdir(resolve(root,'supabase/verification'));
  assert(migrations.some(f=>f.startsWith(prefix)),`migración ${n} presente`);
  assert(rollbacks.some(f=>f.startsWith(prefix)),`rollback ${n} presente`);
  const nn=String(n).padStart(3,'0');assert(verifications.some(f=>f.startsWith(`preflight_${nn}_`)),`preflight ${n} presente`);
  assert(verifications.some(f=>f.startsWith(`verify_${nn}_`)),`verify ${n} presente`);
  assert(verifications.some(f=>f.startsWith(`test_${nn}_`)),`test transaccional ${n} presente`);
 }
-const sqls=await Promise.all((await readdir(resolve(root,'supabase/migrations'))).filter(f=>/^(043|044|045|046|047|048|049|050)_/.test(f)).sort().map(f=>read('supabase/migrations/'+f)));
+const sqls=await Promise.all((await readdir(resolve(root,'supabase/migration_archive/R306_no_ejecutar'))).filter(f=>/^(043|044|045|046|047|048|049|050)_/.test(f)).sort().map(f=>read('supabase/migration_archive/R306_no_ejecutar/'+f)));
 for(const [i,sql] of sqls.entries()){
  assert(/^\s*(?:--[^\n]*\n\s*)*begin;/i.test(sql),`SQL nuevo ${i+43} abre transacción`);
  assert(/notify pgrst,'reload schema';\s*commit;/i.test(sql),`SQL nuevo ${i+43} cierra con reload + commit`);
  assert((sql.match(/\$\$/g)||[]).length%2===0,`SQL nuevo ${i+43} mantiene $$ equilibrados`);
 }
-const socialGlobal=await read('supabase/migrations/049_kombax_social_global_access.sql');
+const socialGlobal=await read('supabase/migration_archive/R306_no_ejecutar/049_kombax_social_global_access.sql');
 assert(socialGlobal.includes('KOMBAX_SOCIAL_CLUB_VERIFIED_AGE_REQUIRED')&&socialGlobal.includes("d.tipo in ('competidor','profesional')")&&socialGlobal.includes("'age_gate','club_verified_required'"),'Social directo de perfiles personales exige edad verificada por club');
 for(const token of ['kx-profile-owned-grid','kx-album-grid','kx-deletion-center','kx-delete-web-grid','kx-moderation-list','kombax-post-media','showcase-detail-gallery'])assert(css.includes(token),`estilos incluyen ${token}`);
 for(const p of ['.env','keystore.properties','google-services.json'])assert(!(await exists(p)),`${p} no se incrusta en raíz`);

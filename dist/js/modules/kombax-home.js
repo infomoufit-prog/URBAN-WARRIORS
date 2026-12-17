@@ -3,6 +3,7 @@ import { esc } from '../core/utils.js';
 import { setAppHtml, setMainHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { KOMBAX_BRAND } from '../core/platform.js';
+import { accessCopy } from '../i18n/r281-access-copy.js';
 import { t } from '../i18n/index.js';
 import { sportDirectoryTitle } from './sport-directory.js';
 
@@ -44,8 +45,7 @@ export async function renderKombaxHome({onNavigate=()=>{},standalone=false,conte
     {id:'social',title:t('prepilot.socialTitle'),body:t('prepilot.socialBody'),icon:'network',tone:'social',image:HOME_ASSETS.social},
     {id:'showcase',title:t('prepilot.showcaseTitle'),body:t('prepilot.showcaseBody'),icon:'spotlight',tone:'showcase',image:HOME_ASSETS.showcase},
     {id:'kombax-events',title:t('prepilot.eventsTitle'),body:t('prepilot.eventsBody'),icon:'arena',tone:'events',image:HOME_ASSETS.events},
-    {id:'workspace',title:`${t('prepilot.spaceTitle')} · ${name}`,body:t('prepilot.spaceBody'),icon:'home',tone:'space',image:HOME_ASSETS.workspace},
-    {id:'discover',title:sportDirectoryTitle(),body:'Competidores y profesionales: disponibilidad, disciplinas, territorio y fichas deportivas.',icon:'search',tone:'discover',image:HOME_ASSETS.social}
+    {id:'workspace',title:`${t('prepilot.spaceTitle')} · ${name}`,body:t('prepilot.spaceBody'),icon:'home',tone:'space',image:HOME_ASSETS.workspace}
   ];
   const html=`<section class="kx-prepilot-home">
     <section class="kx-prepilot-home-stage" style="--kx-home-stage-image:url('${esc(HOME_ASSETS.stage)}')">
@@ -57,6 +57,7 @@ export async function renderKombaxHome({onNavigate=()=>{},standalone=false,conte
       </div>
       <div class="kx-prepilot-home-stage-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
+    <button class="kx-home-discover-shortcut" type="button" data-kx-home-target="discover"><span aria-hidden="true">${icon('search',{size:22})}</span><span><strong>${esc(sportDirectoryTitle())}</strong><small>${esc(accessCopy('discover'))}</small></span>${icon('chevronRight',{size:19})}</button>
     <div class="kx-prepilot-home-grid">${cards.map(primaryCard).join('')}</div>
     <section class="kx-prepilot-resource-zone"><header><span>${icon('sparkles',{size:18})}</span><div><strong>${esc(t('prepilot.resources'))}</strong><small>${esc(t('prepilot.resourcesLead'))}</small></div></header><div class="kx-prepilot-resource-grid">
       ${resourceCard({id:'guides',title:t('prepilot.guides'),body:t('prepilot.guidesLead'),image:HOME_ASSETS.guides,iconName:'fileText',tone:'guides'})}

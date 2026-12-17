@@ -11,7 +11,7 @@ const main=read('android/app/src/main/java/com/urbanwarriors/app/MainActivity.ja
 const health=read('supabase/functions/health/index.ts');
 let pass=0;
 const test=(name,fn)=>{fn();pass++;console.log(`✓ ${name}`)};
-test('R113 package lineage is preserved',()=>assert.ok(/^2\.0\.0-rc\.13-r11[3-9].*$/.test(pkg.version)));
+test('R113 package lineage is preserved',()=>assert.ok(/^2\.0\.0-rc\.13-r\d+/.test(pkg.version)&&Number(pkg.version.match(/-r(\d+)/)?.[1])>=113));
 test('R113 web build lineage is preserved',()=>assert.ok(Number(cfg.match(/build:\s*(\d+)/)?.[1]||0)>=20166));
 test('R113 Android lineage is preserved',()=>assert.ok(Number(gradle.match(/versionCode\s+(\d+)/)?.[1]||0)>=20166));
 test('R113 PWA lineage is preserved',()=>assert.ok(Number(sw.match(/^const BUILD_MARKER='kombax-build-(\d+)'/m)?.[1]||0)>=20166));
@@ -21,6 +21,6 @@ test('Profile editor sends the selected account type explicitly',()=>assert.ok(g
 test('Broken undeclared tipo shorthand is absent',()=>assert.ok(!gateway.includes('saveProfile({perfil_directo_id:profile?.id||null,tipo,nombre_publico:v.nombre_publico')));
 test('Competitor member source remains in payload',()=>assert.ok(gateway.includes('miembro_social_id:v.miembro_social_id||null')));
 test('Frontend still routes profile save through R58/R109 mutator',()=>assert.ok(repos.includes("app_kombax_perfil_mutate_r58")&&repos.includes("'kombax.profile.save'")));
-test('R112 free public identity migration remains cumulative',()=>assert.ok(read('supabase/migrations/299_kombax_free_public_identity_capabilities_r112.sql').includes('app_kombax_reconcile_entitlements_v071')));
-test('R111 identity guard fix remains cumulative',()=>assert.ok(read('supabase/migrations/298_kombax_account_identity_guard_table_scope_fix_r111.sql').includes("tg_table_name='perfiles_kombax_directos'")));
+test('R112 free public identity migration remains cumulative',()=>assert.ok(read('supabase/migration_archive/R306_no_ejecutar/299_kombax_free_public_identity_capabilities_r112.sql').includes('app_kombax_reconcile_entitlements_v071')));
+test('R111 identity guard fix remains cumulative',()=>assert.ok(read('supabase/migration_archive/R306_no_ejecutar/298_kombax_account_identity_guard_table_scope_fix_r111.sql').includes("tg_table_name='perfiles_kombax_directos'")));
 console.log(`R113 profile editor save QA: ${pass}/12 PASS`);

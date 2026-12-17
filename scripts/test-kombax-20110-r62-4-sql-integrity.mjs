@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
-const sql=read('supabase/migrations/20260910175619_kombax_stripe_connect_hardening_federation_r62_4.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/20260910175619_kombax_stripe_connect_hardening_federation_r62_4.sql');
 const verify=read('supabase/verification/verify_r62_4_stripe_connect.sql');
 
 assert.match(sql,/^\s*(?:--[^\n]*\n)*\s*begin;/i,'migration must be transactional');

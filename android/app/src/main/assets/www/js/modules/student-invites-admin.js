@@ -1,3 +1,5 @@
+import {releaseReady,requireRelease} from '../core/release-readiness.js';
+import {t} from '../i18n/index.js';
 import {repos} from '../core/repositories.js';
 import {backend} from '../core/backend.js';
 import {state} from '../core/state.js';
@@ -12,9 +14,9 @@ const date=x=>{const d=new Date(x||'');return Number.isFinite(d.getTime())?new I
 const alive=x=>{const n=Date.parse(x||'');return Number.isFinite(n)&&n>Date.now()};
 const norm=x=>String(x||'').trim().toLowerCase();
 const byEmail=(rows,email)=>rows.find(r=>norm(r.email)===email&&['pending','sent'].includes(r.status)&&alive(r.expires_at));
-function current(id){if(!roleCanSend()||state.session?.club_id!==id)throw new Error('Vuelve a abrir Alumnos desde el club correcto para gestionar esta invitación.')}
+function current(id){requireRelease('studentInvites');if(!roleCanSend()||state.session?.club_id!==id)throw new Error('Vuelve a abrir Alumnos desde el club correcto para gestionar esta invitación.')}
 export async function listStudentInvites(){
- if(!roleCanSend())return {rows:[],available:false};
+ if(!roleCanSend()||!releaseReady('studentInvites'))return {rows:[],available:false};
  try{
   const rows=await backend.readRpc('app_kombax_student_invites_list_r280',{p_club_id:state.session.club_id});
   return {rows:Array.isArray(rows)?rows.filter(r=>r?.id&&Object.hasOwn(labels,r.status)):[],available:Array.isArray(rows)};
@@ -22,6 +24,7 @@ export async function listStudentInvites(){
 }
 export function studentInvitesPanel(model){
  if(!roleCanSend())return '';
+ if(!releaseReady('studentInvites'))return '';
  if(!model.available)return card('Invitaciones de alumnos y familias','<p class="muted">No se puede consultar el seguimiento en este momento.</p>');
  if(!model.rows.length)return card('Invitaciones de alumnos y familias','<p class="muted">Aún no hay invitaciones. Usa «Invitar alumno por email» o la acción de la ficha.</p>');
  const rows=model.rows.map(r=>{
@@ -76,6 +79,7 @@ function resultDetail(id,email,message,clubId){
  detail.wrap.querySelector('[data-result-copy]')?.addEventListener('click',()=>copyPrivate(id,email,clubId).catch(setError));
 }
 export function openFutureStudentInvite(model,reload){
+ requireRelease('studentInvites');if(!model?.available)throw new Error(t('errors.generic'));
  const clubId=state.session?.club_id;
  openForm({title:'Invitar alumno o familia por email',subtitle:'Para un futuro miembro. Si ya tiene ficha, invítalo desde su ficha. Usa el correo de la persona adulta o de su tutor autorizado.',fields:[
   {name:'email',label:'Correo electrónico del alumno o tutor',type:'email',required:true},
@@ -92,6 +96,7 @@ export function openFutureStudentInvite(model,reload){
  }});
 }
 export function openBoundStudentInvite(member,needsTutor,model,reload){
+ requireRelease('studentInvites');
  const clubId=state.session?.club_id;
  openForm({title:(needsTutor?'Invitar a su tutor':'Activar ficha existente')+' · '+[member.nombre,member.apellidos].filter(Boolean).join(' '),
   subtitle:needsTutor?'La ficha del menor se conserva. Verifica quién es el tutor antes de enviar.':'La invitación activa esta ficha sin crear otra.',fields:memberInviteEmailFields(member,needsTutor),submitText:'Crear y enviar activación',onSubmit:async v=>{

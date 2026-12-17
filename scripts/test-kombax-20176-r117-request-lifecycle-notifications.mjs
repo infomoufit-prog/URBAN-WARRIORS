@@ -12,10 +12,10 @@ const [config,gradle,activity,backend,app,repos,comms,m310,m311,m315,m316]=await
   read('web/js/app.js'),
   read('web/js/core/repositories.js'),
   read('web/js/modules/comms-material.js'),
-  read('supabase/migrations/310_kombax_preenrollment_optional_sport_r117.sql'),
-  read('supabase/migrations/311_kombax_progressive_club_enrollment_r117.sql'),
-  read('supabase/migrations/315_kombax_team_access_request_notifications_r117.sql'),
-  read('supabase/migrations/316_kombax_request_notification_lifecycle_r117.sql')
+  read('supabase/migration_archive/R306_no_ejecutar/310_kombax_preenrollment_optional_sport_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/311_kombax_progressive_club_enrollment_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/315_kombax_team_access_request_notifications_r117.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/316_kombax_request_notification_lifecycle_r117.sql')
 ]);
 const checks=[];const ok=(name,v)=>{assert.ok(v,name);checks.push(name)};
 

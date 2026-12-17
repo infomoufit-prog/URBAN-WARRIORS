@@ -4,8 +4,8 @@ const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC13 BACKEND GATE: ${msg}`);console.log(`OK RC13 BACKEND GATE: ${msg}`)};
 const [cfg,backend,m32,m33,m34,m35,m36]=await Promise.all([
-  read('web/config.js'),read('web/js/core/backend.js'),read('supabase/migrations/032_social_profiles_likes.sql'),read('supabase/migrations/033_events_competitions.sql'),
-  read('supabase/migrations/034_notifications_actionable.sql'),read('supabase/migrations/035_club_public_profile.sql'),read('supabase/migrations/036_social_access_safety_age.sql')
+  read('web/config.js'),read('web/js/core/backend.js'),read('supabase/migration_archive/R306_no_ejecutar/032_social_profiles_likes.sql'),read('supabase/migration_archive/R306_no_ejecutar/033_events_competitions.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/034_notifications_actionable.sql'),read('supabase/migration_archive/R306_no_ejecutar/035_club_public_profile.sql'),read('supabase/migration_archive/R306_no_ejecutar/036_social_access_safety_age.sql')
 ]);
 const requiredBlock=cfg.match(/requiredOperations:\s*\[([\s\S]*?)\]/)?.[1]||'';
 const required=[...requiredBlock.matchAll(/'([^']+)'/g)].map(x=>x[1]);

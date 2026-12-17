@@ -36,7 +36,7 @@ with ZipFile(output) as archive:
         'web/js/modules/media-content-center.js',
         'web/js/modules/managed-profile-hub.js',
         'web/js/modules/showcase.js',
-        'supabase/migrations/273_kombax_media_content_member_showcase_r101.sql',
+        'supabase/migration_archive/R306_no_ejecutar/273_kombax_media_content_member_showcase_r101.sql',
         'android/app/src/main/assets/www/js/modules/media-content-center.js',
         'docs/releases/R101_PROFILE_SPACES.md',
     }

@@ -15,11 +15,11 @@ const index=await txt('web/index.html');const sw=await txt('web/service-worker.j
 const gradle=await txt('android/app/build.gradle');
 const plan=await txt('PLAN_IMPLEMENTACION_R33.md');
 const recon=await txt('R33_BACKEND_RECONCILIATION.md');
-const m205=await txt('supabase/migrations/205_kombax_federation_licenses_admin_20101_r33.sql');
-const m206=await txt('supabase/migrations/206_kombax_federation_licenses_r33_hardening.sql');
-const m207=await txt('supabase/migrations/207_kombax_federation_license_documents_reader_20101_r33.sql');
-const m208=await txt('supabase/migrations/208_kombax_federation_club_scope_fix_20101_r33.sql');
-const m209=await txt('supabase/migrations/209_kombax_federation_r33_fk_index_hardening_20101.sql');
+const m205=await txt('supabase/migration_archive/R306_no_ejecutar/205_kombax_federation_licenses_admin_20101_r33.sql');
+const m206=await txt('supabase/migration_archive/R306_no_ejecutar/206_kombax_federation_licenses_r33_hardening.sql');
+const m207=await txt('supabase/migration_archive/R306_no_ejecutar/207_kombax_federation_license_documents_reader_20101_r33.sql');
+const m208=await txt('supabase/migration_archive/R306_no_ejecutar/208_kombax_federation_club_scope_fix_20101_r33.sql');
+const m209=await txt('supabase/migration_archive/R306_no_ejecutar/209_kombax_federation_r33_fk_index_hardening_20101.sql');
 
 ok(await exists('PLAN_IMPLEMENTACION_R33.md'),'plan R33 existe antes del cierre');
 ok(await exists('web/js/modules/federation-licenses.js'),'módulo transversal Federación/Licencias existe');

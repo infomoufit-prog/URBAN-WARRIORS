@@ -15,8 +15,8 @@ const events=await txt('web/js/modules/kombax-events.js');
 const app=await txt('web/js/app.js');
 const utils=await txt('web/js/core/utils.js');
 const css=await txt('web/css/app.css');
-const migration216=await txt('supabase/migrations/216_kombax_competition_preparation_weight_control.sql');
-const migration217=await txt('supabase/migrations/217_kombax_migration_staging_uploads.sql');
+const migration216=await txt('supabase/migration_archive/R306_no_ejecutar/216_kombax_competition_preparation_weight_control.sql');
+const migration217=await txt('supabase/migration_archive/R306_no_ejecutar/217_kombax_migration_staging_uploads.sql');
 const index=await txt('web/index.html');const sw=await txt('web/service-worker.js');const pkg=JSON.parse(await txt('package.json'));
 
 ok(await exists('web/js/modules/competition-preparation.js'),'módulo Mi preparación existe');

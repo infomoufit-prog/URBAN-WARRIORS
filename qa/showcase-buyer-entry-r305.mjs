@@ -1,0 +1,12 @@
+window.UW_CONFIG={supabase:{url:location.origin+'/disabled',anonKey:'qa-only'}};
+const {state}=await import('/js/core/state.js');const {repos}=await import('/js/core/repositories.js');
+const {renderShowcase}=await import('/js/modules/showcase.js');
+state.session={id:'synthetic-buyer',scope:'kombax',rol:'kombax'};
+const trust={account_verified:true,payment_verified:false,identity_status:'not_requested',policies:[{code:'fixture-buyer',version:'qa-1',title:'Condiciones de prueba',body:'No mueve dinero ni envía documentos.',required:true,accepted:false,legal_review_status:'approved'}]};
+window.buyerQA={terms:0,docs:0,checkout:0};
+repos.kombaxShowcase.categories=async()=>[];repos.kombaxShowcase.list=async()=>[];repos.kombaxShowcase.track=async()=>{};
+repos.payments.myOrders=async()=>[];repos.marketplace.buyerTrust=async()=>structuredClone(trust);
+repos.marketplace.acceptBuyerPolicy=async()=>{trust.policies[0].accepted=true;buyerQA.terms++;};
+repos.marketplace.buyerIdentitySubmit=async()=>{buyerQA.docs++;throw Error('No se suben documentos en QA');};
+repos.payments.checkoutCart=async()=>{buyerQA.checkout++;throw Error('No se cobran pagos en QA');};
+await renderShowcase();document.body.dataset.buyerQaReady='true';

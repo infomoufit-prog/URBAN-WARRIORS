@@ -8,7 +8,7 @@ const icons=read('web/js/ui/icons.js');
 const socialCss=read('web/css/kombax-premium.css');
 const events=read('web/js/modules/kombax-events.js');
 const eventsCss=read('web/css/kombax-events.css');
-const sql=read('supabase/migrations/240_kombax_social_like_interest_separation_r49.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/240_kombax_social_like_interest_separation_r49.sql');
 const pkg=JSON.parse(read('package.json'));
 const checks=[];const check=(name,cond)=>checks.push([name,Boolean(cond)]);
 check('R49 master prompt exists',fs.existsSync('PROMPT_MAESTRO_IMPLEMENTACION_R49.md'));

@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const access=read('web/js/modules/platform-admin-access.js');
 const backend=read('web/js/core/backend.js');
 const admin=read('web/js/modules/platform-admin.js');
-const sql=read('supabase/migrations/139_kombax_owner_password_session_critical_otp_20077.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/139_kombax_owner_password_session_critical_otp_20077.sql');
 assert.match(access,/Abrir Consola Owner/);
 assert.doesNotMatch(access,/SEGUNDO FACTOR|Contraseña y OTP son obligatorios|renderOtp/);
 assert.match(backend,/app_kombax_platform_admin_password_session_v139/);

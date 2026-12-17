@@ -40,8 +40,8 @@ try{
  insert into tutores_socios values('${club}','${parent}','${child1}','Mother',true),('${club}','${parent}','${child2}','Mother',true);
  insert into grados values('${id(40)}','${club}','${d1}',true);`);
  await db.exec(readFileSync('scripts/fixtures/member-save-live-r120.sql','utf8'));
- const file=readdirSync('supabase/migrations').find(n=>n.endsWith('_kombax_member_batch_enrollment_r120.sql'));
- await db.exec(readFileSync('supabase/migrations/'+file,'utf8'));
+ const file=readdirSync('supabase/migration_archive/R306_no_ejecutar').find(n=>n.endsWith('_kombax_member_batch_enrollment_r120.sql'));
+ await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/'+file,'utf8'));
  await db.exec(readFileSync('scripts/fixtures/preenrollment-live-r120.sql','utf8'));
  await as(u);
  const details={id:member,nombre:'QA',apellidos:'Member',fecha_nacimiento:'1990-01-01',email:'qa@example.invalid',estado:'activo'};

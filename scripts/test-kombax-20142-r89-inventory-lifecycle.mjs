@@ -8,7 +8,7 @@ const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0),androidBuild=Number(grad
 ok(build>=20142,'R89 uses monotonic build >= 20142');
 ok(androidBuild===build,'Android build matches web build');
 ok(sw.includes(`kombax-build-${build}`),'service worker matches R89 build');
-const migration='supabase/migrations/20260921212710_kombax_r89_inventory_lifecycle_events_sidebar.sql';
+const migration='supabase/migration_archive/R306_no_ejecutar/20260921212710_kombax_r89_inventory_lifecycle_events_sidebar.sql';
 ok(exists(migration),'live R89 migration is archived locally');
 const sql=read(migration);
 for(const token of ['club_stock_movements_r89','app_kombax_material_inventory_r89','app_kombax_showcase_inventory_cost_r89','app_kombax_inventory_finance_r89','app_evento_comunicaciones_r89','app_ciclo_listar_page_r89','app_ciclo_eliminar_preview_r89'])ok(sql.includes(token),`R89 migration contains ${token}`);

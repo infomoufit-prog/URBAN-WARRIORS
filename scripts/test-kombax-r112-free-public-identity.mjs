@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const sql=fs.readFileSync(new URL('../supabase/migrations/299_kombax_free_public_identity_capabilities_r112.sql',import.meta.url),'utf8');
+const sql=fs.readFileSync(new URL('../supabase/migration_archive/R306_no_ejecutar/299_kombax_free_public_identity_capabilities_r112.sql',import.meta.url),'utf8');
 let pass=0;
 const test=(name,fn)=>{try{fn();pass++;console.log('PASS',name);}catch(e){console.error('FAIL',name,e.message);process.exitCode=1;}};
 test('verified public identity no longer depends on paid service',()=>{const f=sql.match(/create or replace function public\.app_kombax_reconcile_entitlements_v071[\s\S]*?end \$\$;/)?.[0]||'';assert.match(f,/publico=\(v_verified and v_type in \('competidor','marca','federacion','profesional','media'\)\)/);assert.ok(!/publico=.*v_service/.test(f));});

@@ -30,10 +30,10 @@ export async function renderSessions(){
       if(can){actions='<div class="row-actions">';if(!se.serie_id)actions+=`<button class="btn btn-ghost btn-sm edit-session" data-id="${esc(se.id)}">Editar</button>`;actions+=`<button class="btn btn-ghost btn-sm exception-session" data-id="${esc(se.id)}">Cambios / cancelar</button><button class="btn btn-danger btn-sm delete-session" data-id="${esc(se.id)}">Eliminar</button>`;actions+='</div>';}
       return `<tr><td>${dateFmt(se.fecha)}<br><small>${esc(String(se.hora_inicio||'').slice(0,5))}${se.hora_fin?'–'+esc(String(se.hora_fin).slice(0,5)):''}</small></td><td><strong>${esc(g?.nombre||'—')}</strong>${se.serie_id?'<br><small>Recurrente</small>':''}</td><td>${esc(se.monitor_nombre||'—')}${se.sala?'<br><small>'+esc(se.sala)+'</small>':''}</td><td>${badge(se.estado,se.estado==='completada'?'ok':se.estado==='cancelada'?'danger':se.estado==='en_curso'?'warn':'neutral')}</td><td><strong>${confirmed}</strong>${g?.plazas?' / '+esc(g.plazas):''}<br><small>confirmados</small></td><td>${actions}</td></tr>`;
     });
-    const headerActions=`${can?'<button class="btn btn-primary" id="new-series">Nueva serie semanal</button> <button class="btn btn-ghost" id="new-session">Sesión puntual</button>':''}<a class="btn btn-ghost" href="#archive">Histórico</a>`;
+    const headerActions=`${can?'<button class="btn btn-primary" id="new-class">Crear clase</button>':''}<a class="btn btn-ghost" href="#archive">Histórico</a>`;
     const weekActions=`<div class="week-nav"><button class="btn btn-ghost btn-sm" id="session-week-prev">← Semana anterior</button><button class="btn btn-ghost btn-sm" id="session-week-current" ${sessionWeekOffset===0?'disabled':''}>Esta semana</button><button class="btn btn-ghost btn-sm" id="session-week-next">Semana siguiente →</button></div>`;
     const weekSummary=`<div class="week-summary"><strong>${esc(weekTitle(sessionWeekOffset,range.start,range.end))}</strong><span>${dateFmt(range.start)} – ${dateFmt(range.end)} · ${weekSessions.length} ${weekSessions.length===1?'sesión':'sesiones'}</span></div>`;
-    setMainHtml(`${pageHeader('Sesiones','Organización semanal de sesiones, excepciones y confirmaciones previas',headerActions)}${card('Sesiones recurrentes',seriesRows.length?table(['Grupo','Días','Hora','Monitor','Estado','Acciones'],seriesRows):empty('Sin series recurrentes','Crea una clase semanal y KOMBAX mantendrá 12 semanas futuras generadas automáticamente.'))}${weekSummary}${card('Sesiones de la semana',rows.length?table(['Fecha','Grupo','Monitor / sala','Estado','Reservas','Acciones'],rows):empty('Sin sesiones esta semana','Usa Semana anterior / siguiente para revisar otras semanas.'),weekActions)}`);
+    setMainHtml(`${pageHeader('Clases','Programa una clase puntual o un horario semanal',headerActions)}${card('Clases semanales',seriesRows.length?table(['Grupo','Días','Hora','Monitor','Estado','Acciones'],seriesRows):empty('Sin series recurrentes','Crea una clase semanal y KOMBAX mantendrá 12 semanas futuras generadas automáticamente.'))}${weekSummary}${card('Clases de la semana',rows.length?table(['Fecha','Grupo','Monitor / sala','Estado','Reservas','Acciones'],rows):empty('Sin sesiones esta semana','Usa Semana anterior / siguiente para revisar otras semanas.'),weekActions)}`);
 
     const fields=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha',label:'Fecha',type:'date',required:true,value:isoDate()},{name:'hora_inicio',label:'Inicio',type:'time',required:true},{name:'hora_fin',label:'Fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'estado',label:'Estado',type:'select',required:true,options:['programada','en_curso','completada','cancelada'].map(x=>({value:x,label:x}))},{name:'codigo_acceso',label:'Código de acceso'},{name:'observacion_general',label:'Observación',type:'textarea',full:true}];
     const reload=()=>renderSessions();
@@ -43,7 +43,81 @@ export async function renderSessions(){
       ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].forEach((label,i)=>f.push({name:`d${i+1}`,label,type:'checkbox',value:(sr.dias_semana||[]).includes(i+1)}));
       openForm({title:sr.id?'Editar serie semanal':'Nueva serie semanal',subtitle:'Los cambios de una fecha concreta no alteran el resto de la serie.',width:'780px',fields:f,initial:{...sr,...Object.fromEntries([1,2,3,4,5,6,7].map(d=>[`d${d}`,(sr.dias_semana||[]).includes(d)]))},submitText:'Guardar serie',onSubmit:async v=>{const dias=[1,2,3,4,5,6,7].filter(d=>v[`d${d}`]);if(!dias.length)throw new Error('Selecciona al menos un día de la semana.');await repos.sessions.saveSeries({...sr,...v,dias_semana:dias,id:sr.id||null});toast('Serie semanal guardada y próximas sesiones generadas');await reload();}});
     };
-    document.getElementById('new-session')?.addEventListener('click',()=>openSession());document.getElementById('new-series')?.addEventListener('click',()=>openSeries());
+    const openClass=()=>{
+      const active=groups.filter(g=>g.activo);
+      if(!active.length)return toast('Crea o activa un grupo antes de programar una clase.','warning');
+      const openedIn={id:state.session?.id,club:state.session?.club_id,role:state.session?.rol};
+      const dayFields=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].map((label,i)=>({name:'d'+(i+1),label,type:'checkbox',value:false}));
+      const {form}=openForm({
+        title:'Crear clase',subtitle:'Elige el grupo y programa una clase puntual o varias cada semana.',submitText:'Crear clase',width:'680px',
+        initial:{grupo_id:active.length===1?active[0].id:'',monitor_nombre:active.length===1?active[0].monitor_nombre||'':'',sala:active.length===1?active[0].sala||'':''},
+        fields:[
+          {name:'frecuencia',label:'Frecuencia',type:'select',required:true,value:'puntual',options:[{value:'puntual',label:'Una sola vez'},{value:'semanal',label:'Cada semana'}]},
+          {name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(active)},
+          {name:'inicio',label:'Fecha',type:'date',required:true,value:isoDate()},
+          {name:'hora_inicio',label:'Hora de inicio',type:'time',required:true},{name:'hora_fin',label:'Hora de fin (opcional)',type:'time'},
+          ...dayFields,
+          {name:'fecha_fin',label:'Repetir hasta (opcional)',type:'date'},
+          {name:'monitor_nombre',label:'Monitor/a'},
+          {name:'sala',label:'Sala'},
+          {name:'codigo_acceso',label:'Código de acceso (opcional)'},
+          {name:'observacion_general',label:'Observación (opcional)',type:'textarea',full:true}
+        ],
+        onSubmit:async v=>{
+          const live=state.session;
+          if(!has(live,'session')||live.id!==openedIn.id||live.club_id!==openedIn.club||live.rol!==openedIn.role)throw Object.assign(new Error('Cambiaste de espacio. Vuelve a abrir el formulario.'),{code:'KX_CLASS_CONTEXT'});
+          if(!active.some(g=>g.id===v.grupo_id)||!v.inicio||!v.hora_inicio)throw Object.assign(new Error('Completa el grupo, la fecha y la hora.'),{code:'KX_CLASS_REQUIRED'});
+          if(v.hora_fin&&v.hora_fin<=v.hora_inicio)throw Object.assign(new Error('La hora de fin debe ser posterior al inicio.'),{code:'KX_CLASS_HOURS'});
+          const common={grupo_id:v.grupo_id,hora_inicio:v.hora_inicio,hora_fin:v.hora_fin,monitor_nombre:v.monitor_nombre,codigo_acceso:v.codigo_acceso};
+          if(v.frecuencia==='semanal'){
+            const dias=[1,2,3,4,5,6,7].filter(d=>v['d'+d]);
+            if(!dias.length)throw Object.assign(new Error('Selecciona al menos un día de la semana.'),{code:'KX_CLASS_DAYS'});
+            if(v.fecha_fin&&v.fecha_fin<v.inicio)throw Object.assign(new Error('La fecha de fin no puede ser anterior a la de inicio.'),{code:'KX_CLASS_END'});
+            if(v.fecha_fin){
+              const first=new Date(v.inicio+'T12:00:00Z'),weekday=first.getUTCDay()||7;
+              first.setUTCDate(first.getUTCDate()+Math.min(...dias.map(d=>(d-weekday+7)%7)));
+              if(first.toISOString().slice(0,10)>v.fecha_fin)throw Object.assign(new Error('No hay clases en las fechas elegidas. Amplía el intervalo o cambia los días.'),{code:'KX_CLASS_NO_DATES'});
+            }
+            await repos.sessions.saveSeries({...common,dias_semana:dias,fecha_inicio:v.inicio,fecha_fin:v.fecha_fin,sala:v.sala});
+            toast('Clase semanal creada');
+          }else if(v.frecuencia==='puntual'){
+            await repos.sessions.save({...common,fecha:v.inicio,estado:'programada',observacion_general:v.observacion_general});
+            toast('Clase creada');
+          }else throw Object.assign(new Error('Elige una frecuencia válida.'),{code:'KX_CLASS_FREQUENCY'});
+          await reload();
+        }
+      });
+      const field=name=>form.elements.namedItem(name);
+      const grid=form.querySelector('.form-grid');
+      const days=document.createElement('fieldset');
+      days.className='kx-class-days field full';
+      days.innerHTML='<legend>Días de clase</legend><div></div><small>Marca todos los días que comparten este horario.</small>';
+      const weekdayGrid=days.querySelector('div');
+      field('d1').closest('.field').before(days);
+      dayFields.forEach(d=>weekdayGrid.append(field(d.name).closest('.field')));
+      const more=document.createElement('details');
+      more.className='kx-class-options field full';more.innerHTML='<summary>Más opciones</summary><div></div>';
+      grid.append(more);
+      ['monitor_nombre','sala','codigo_acceso','observacion_general'].forEach(name=>more.querySelector('div').append(field(name).closest('.field')));
+      let lastSuggested=field('monitor_nombre').value,lastRoom=field('sala').value;
+      field('grupo_id').addEventListener('change',()=>{
+        const group=active.find(g=>g.id===field('grupo_id').value);
+        const monitor=field('monitor_nombre'),room=field('sala');
+        if(!monitor.value||monitor.value===lastSuggested)monitor.value=group?.monitor_nombre||'';
+        if(!room.value||room.value===lastRoom)room.value=group?.sala||'';
+        lastSuggested=group?.monitor_nombre||'';lastRoom=group?.sala||'';
+      });
+      const toggle=(name,visible)=>{field(name).disabled=!visible;field(name).closest('.field').hidden=!visible;};
+      const refresh=()=>{
+        const weekly=field('frecuencia').value==='semanal';
+        days.hidden=!weekly;days.disabled=!weekly;
+        toggle('fecha_fin',weekly);toggle('sala',weekly);toggle('observacion_general',!weekly);
+        form.querySelector('label[for="f-inicio"]').textContent=weekly?'Repetir desde':'Fecha';
+        form.querySelector('#modal-submit').textContent=weekly?'Crear clase semanal':'Crear clase';
+      };
+      field('frecuencia').addEventListener('change',refresh);refresh();
+    };
+    document.getElementById('new-class')?.addEventListener('click',openClass);
     document.getElementById('session-week-prev')?.addEventListener('click',()=>{sessionWeekOffset-=1;renderSessions();});document.getElementById('session-week-current')?.addEventListener('click',()=>{sessionWeekOffset=0;renderSessions();});document.getElementById('session-week-next')?.addEventListener('click',()=>{sessionWeekOffset+=1;renderSessions();});
     bind('.edit-session',id=>openSession(sessions.find(x=>x.id===id)));bind('.edit-series',id=>openSeries(series.find(x=>x.id===id)));
     bind('.end-series',id=>confirmDialog('Finalizar serie','No se crearán nuevas sesiones después de hoy. Las sesiones ya generadas conservan su histórico.',async()=>{await repos.sessions.endSeries(id);toast('Serie finalizada');await reload();},{confirmText:'Finalizar serie'}));

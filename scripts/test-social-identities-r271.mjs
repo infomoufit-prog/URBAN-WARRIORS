@@ -55,7 +55,7 @@ insert into kombax_social_perfiles values
 ('${u(8)}','club',null,null,'${u(20)}','Club','club',true,'activo',true,'2026-01-08','${u(30)}',true),
 ('${u(9)}','perfil_directo',null,'${u(55)}',null,'Spectator','spectator',true,'activo',false,'2026-01-09','${u(30)}',false);`);
 await db.exec(`do $$declare f record;begin for f in select p.oid::regprocedure::text signature from pg_proc p join pg_namespace ns on ns.oid=p.pronamespace where ns.nspname='public' loop execute 'alter function '||f.signature||' set search_path=public,auth';end loop;end $$;`);
-await db.exec(readFileSync('supabase/migrations/20261014221616_social_identity_resolution_r271.sql','utf8'));
+await db.exec(readFileSync('supabase/migration_archive/R306_no_ejecutar/20261014221616_social_identity_resolution_r271.sql','utf8'));
 const as=async id=>db.query("select set_config('request.jwt.claim.sub',$1,false)",[id||'']);
 const call=async(sql,args=[])=>(await db.query(sql,args)).rows[0].v;
 await assert.rejects(call('select app_kombax_social_identity_catalog_r271() v'),/AUTH_REQUIRED/);n++;

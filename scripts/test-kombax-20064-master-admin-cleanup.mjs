@@ -15,7 +15,7 @@ const utils=read('web/js/core/utils.js');
 const css=read('web/css/app.css');
 const config=read('web/config.js');
 const gradle=read('android/app/build.gradle');
-const sql=read('supabase/migrations/108_kombax_master_admin_otp_20064.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/108_kombax_master_admin_otp_20064.sql');
 
 const currentBuild=Number(config.match(/build:\s*(\d+)/)?.[1]);
 const androidBuild=Number(gradle.match(/versionCode\s+(\d+)/)?.[1]);

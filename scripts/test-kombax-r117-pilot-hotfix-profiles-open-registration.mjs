@@ -10,9 +10,9 @@ const publicProfile=read('web/js/modules/public-profile.js');
 const managed=read('web/js/modules/managed-profile-hub.js');
 const owner=read('web/js/modules/platform-admin.js');
 const repos=read('web/js/core/repositories.js');
-const m302=read('supabase/migrations/302_kombax_pilot_social_read_and_member_interest_r117.sql');
-const m303=read('supabase/migrations/303_kombax_pilot_open_registration_no_code_r117.sql');
-const m304=read('supabase/migrations/304_kombax_public_profiles_member_spectator_r117.sql');
+const m302=read('supabase/migration_archive/R306_no_ejecutar/302_kombax_pilot_social_read_and_member_interest_r117.sql');
+const m303=read('supabase/migration_archive/R306_no_ejecutar/303_kombax_pilot_open_registration_no_code_r117.sql');
+const m304=read('supabase/migration_archive/R306_no_ejecutar/304_kombax_public_profiles_member_spectator_r117.sql');
 
 test('Pilot Club registration no longer asks for an invitation code',()=>{
   assert.ok(!gateway.includes("name:'pilot_code'"));
@@ -38,7 +38,7 @@ test('Member album management is separated from feed publishing',()=>{
   assert.ok(publicProfile.includes("const canPublish=p.publication_enabled===true"));
   assert.ok(m304.includes('app_kombax_social_puede_gestionar_perfil_publico_r117'));
   assert.ok(m304.includes("mc.rol='alumno'"));
-  assert.ok(m304.includes('KOMBAX_POST_NOT_ALLOWED') || read('supabase/migrations/301_kombax_pilot_onboarding_member_social_gate_r115.sql').includes("mc.rol='alumno'"));
+  assert.ok(m304.includes('KOMBAX_POST_NOT_ALLOWED') || read('supabase/migration_archive/R306_no_ejecutar/301_kombax_pilot_onboarding_member_social_gate_r115.sql').includes("mc.rol='alumno'"));
 });
 
 test('Spectator has public profile/avatar/banner but no album or feed publishing',()=>{

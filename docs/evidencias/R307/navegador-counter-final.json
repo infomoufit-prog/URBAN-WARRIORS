@@ -1,0 +1,9 @@
+[
+  {
+    "server": "serve-counter-r282",
+    "test": "browser-counter-r282",
+    "exit": 0,
+    "serverlog": "KOMBAX QA LOCAL: http://127.0.0.1:20222/pruebas · CSP local-only · sin backend\n",
+    "tail": "{\"status\":\"PASS\",\"checks\":[\"el efectivo no se registra sin confirmación\",\"visitante sin ficha\",\"transferencia sin recibo hasta validar\",\"referencia bancaria verificada\"],\"external\":[]}\n"
+  }
+]

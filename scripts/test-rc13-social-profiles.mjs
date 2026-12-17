@@ -5,7 +5,7 @@ const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC13 SOCIAL: ${msg}`);console.log(`OK RC13 SOCIAL: ${msg}`)};
 const [sql,preflight,verify,rollback,repos,community,profile,portal,cfg]=await Promise.all([
-  read('supabase/migrations/032_social_profiles_likes.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/032_social_profiles_likes.sql'),
   read('supabase/verification/preflight_032_social.sql'),
   read('supabase/verification/verify_032_social.sql'),
   read('supabase/rollbacks/032_social_profiles_likes.sql'),

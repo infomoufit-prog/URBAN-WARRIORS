@@ -2,7 +2,7 @@ import {readFile,access} from 'node:fs/promises';
 const read=p=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL 20093 EVENTS SOCIAL & VIRAL: ${msg}`);console.log(`OK 20093: ${msg}`)};
 const [migration,repo,events,visuals,social,app,css,gateway,config,gradle,sw,manifest,m160]=await Promise.all([
- read('supabase/migrations/162_kombax_events_social_viral_20093.sql'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),read('web/js/modules/kombax-event-visuals.js'),read('web/js/modules/kombax-social.js'),read('web/js/app.js'),read('web/css/kombax-events.css'),read('web/js/modules/gateway.js'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('web/assets/events/template-manifest.json'),read('supabase/migrations/160_kombax_events_organizations_20091.sql')
+ read('supabase/migration_archive/R306_no_ejecutar/162_kombax_events_social_viral_20093.sql'),read('web/js/core/repositories.js'),read('web/js/modules/kombax-events.js'),read('web/js/modules/kombax-event-visuals.js'),read('web/js/modules/kombax-social.js'),read('web/js/app.js'),read('web/css/kombax-events.css'),read('web/js/modules/gateway.js'),read('web/config.js'),read('android/app/build.gradle'),read('web/service-worker.js'),read('web/assets/events/template-manifest.json'),read('supabase/migration_archive/R306_no_ejecutar/160_kombax_events_organizations_20091.sql')
 ]);
 assert(migration.includes('kombax_evento_interes')&&migration.includes('kombax_evento_social_links'),'engagement y puente Social presentes');
 assert(migration.includes('app_kombax_evento_publico_slug_v162')&&migration.includes('app_kombax_eventos_mutate_v162'),'deep-link público y gateway v162 presentes');

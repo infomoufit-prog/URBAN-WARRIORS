@@ -33,7 +33,7 @@ test('Resumen no contabiliza cargo anulado',()=>assert.equal(summarizeFinance(ro
 test('Resumen de deuda no contabiliza anulado',()=>assert.equal(summarizeFinance(rows).total_pendiente,100));
 test('Número de alumnos con deuda ignora anulado',()=>assert.equal(summarizeFinance(rows).alumnos_con_deuda,1));
 test('Agrupación no infla deuda por anulación',()=>assert.equal(groupFinance(rows,'estado').find(x=>x.value==='anulada').total_pendiente,0));
-const backend=read('web/js/core/repositories.js');const ui=read('web/js/modules/finance.js');const sql=read('supabase/migrations/20261014123000_kombax_fee_void_audit_r264.sql');
+const backend=read('web/js/core/repositories.js');const ui=read('web/js/modules/finance.js');const sql=read('supabase/migration_archive/R306_no_ejecutar/20261014123000_kombax_fee_void_audit_r264.sql');
 test('RPC R264 conectada por repositorio',()=>assert.match(backend,/app_kombax_fee_void_r264/));
 test('Frontend muestra acción restringida',()=>assert.match(ui,/feeCanVoid\(f\)\?`<button[^`]*void-fee/));
 test('Frontend exige motivo obligatorio',()=>assert.match(ui,/motivo\.length<8\|\|motivo\.length>500/));

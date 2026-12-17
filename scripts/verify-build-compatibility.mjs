@@ -20,11 +20,13 @@ function exactFile(file){
   }
 }
 let scripts=0,imports=0;
+const androidRoot=resolve(root,'android/app/src/main/assets/www');
+const androidProduction=existsSync(resolve(androidRoot,'_release-r307.json'));
 const syntaxFiles=[];
 for(const file of files(web)){
   const rel=relative(web,file);
   const original=sha(file);
-  for(const copy of ['dist','android/app/src/main/assets/www'])assert.equal(sha(resolve(root,copy,rel)),original,'Generated copy drift: '+rel);
+  for(const copy of androidProduction?['dist']:['dist','android/app/src/main/assets/www'])assert.equal(sha(resolve(root,copy,rel)),original,'Generated copy drift: '+rel);
   if(!file.endsWith('.js'))continue;
   syntaxFiles.push(file);
   scripts++;
@@ -55,6 +57,12 @@ try{
   rmdirSync(reportDirectory);
 }
 const config=readFileSync(resolve(web,'config.js'),'utf8');
+if(androidProduction){
+ const published=resolve(root,'publish');
+ const pubFiles=files(published).map(f=>relative(published,f)).sort();
+ assert.deepEqual(files(androidRoot).map(f=>relative(androidRoot,f)).sort(),pubFiles,'Production Android file list');
+ for(const f of pubFiles)assert.equal(sha(resolve(androidRoot,f)),sha(resolve(published,f)),'Production Android drift: '+f);
+}
 const build=Number(config.match(/build:\s*(\d+)/)?.[1]);
 const version=config.match(/version:\s*'([^']+)'/)?.[1];
 const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));

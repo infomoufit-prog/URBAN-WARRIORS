@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
-const mig=read('supabase/migrations/084_kombax_social_legacy_rpc_shutdown_20046.sql');
+const mig=read('supabase/migration_archive/R306_no_ejecutar/084_kombax_social_legacy_rpc_shutdown_20046.sql');
 const repo=read('web/js/core/repositories.js');
 const backendCore=read('web/js/core/backend.js');
 const fail=m=>{console.error('FAIL 20046 SECURITY:',m);process.exit(1)};
@@ -12,7 +12,7 @@ ok(repo.includes("app_kombax_social_mutate_v085")||repo.includes("app_kombax_soc
 ok(repo.includes("app_kombax_social_comentarios_v083"),'runtime usa comentarios 083');
 ok(repo.includes("app_kombax_perfil_publico_v083")||repo.includes("app_kombax_perfil_publico_v094"),'runtime usa perfil 083 o wrapper posterior seguro');
 console.log('KOMBAX BUILD 20046 SECURITY · legacy Social RPC shutdown: PASS');
-const mig85=read('supabase/migrations/085_kombax_restricted_social_media_20046.sql');
+const mig85=read('supabase/migration_archive/R306_no_ejecutar/085_kombax_restricted_social_media_20046.sql');
 const social=read('web/js/modules/kombax-social.js');
 ok(mig85.includes("'kombax-restricted-media'")&&mig85.includes('public=false'),'bucket restringido es privado');
 ok(mig85.includes('app_kombax_social_restricted_media_visible_v085'),'lectura Storage se vincula a audiencia de la publicación');
@@ -25,7 +25,7 @@ ok(repo.includes("mediaAccessUrl")&&repo.includes("kombax-restricted-media"),'ru
 ok(social.includes("Las publicaciones restringidas no pueden reutilizar ni guardar multimedia en el álbum público"),'UI impide mezclar álbum público con post restringido');
 ok(social.includes("mediaAccessUrl(p.media_path,p.media_bucket"),'feed resuelve media según bucket');
 console.log('KOMBAX BUILD 20046 SECURITY · restricted Social media: PASS');
-const mig86=read('supabase/migrations/086_kombax_access_code_rate_limit_20046.sql');
+const mig86=read('supabase/migration_archive/R306_no_ejecutar/086_kombax_access_code_rate_limit_20046.sql');
 const app=read('web/js/app.js');
 ok(mig86.includes('kombax_codigo_intentos_v086')&&mig86.includes("next_fail>=5")&&mig86.includes("interval '15 minutes'")&&mig86.includes("'rate_limited',true"),'códigos tienen rate limit persistente 5/15m');
 ok(!mig86.includes("if next_fail>=5 then raise exception 'KOMBAX_ACCESS_CODE_RATE_LIMIT'"),'quinto fallo no revierte el bloqueo por excepción');
@@ -38,7 +38,7 @@ ok(mig86.includes("p_operation='cuenta.registrar'")&&mig86.includes("app_kombax_
 ok(!repo.includes("validate:(clubSlug,tipo,codigo)=>backend.publicRpc('app_kombax_codigo_validar_v060'"),'frontend elimina oracle público de código');
 ok(!app.includes("repos.accessCodes.validate(slug,'alumnos'")&&!app.includes("repos.accessCodes.validate(slug,'equipo'"),'UI no valida códigos antes de auth');
 console.log('KOMBAX BUILD 20046 SECURITY · access-code anti brute-force: PASS');
-const mig87=read('supabase/migrations/087_kombax_api_surface_hardening_20046.sql');
+const mig87=read('supabase/migration_archive/R306_no_ejecutar/087_kombax_api_surface_hardening_20046.sql');
 ok(backendCore.includes("app_kombax_mis_perfiles_v072")&&!backendCore.includes("app_kombax_mis_perfiles_v043"),'login global usa perfiles v072');
 ok(backendCore.includes("app_kombax_mis_solicitudes_v072")&&!backendCore.includes("app_kombax_mis_solicitudes_v043"),'login global usa solicitudes v072');
 ok(app.includes("app_kombax_registro_catalogo_publico_v087")&&!app.includes("client.select('clubes',`select=id,nombre&slug=eq."),'registro público usa contrato RPC mínimo');
@@ -50,7 +50,7 @@ ok(mig87.includes('create policy accesos_registro_usuario on public.registros_ac
 ok(mig87.includes('app_kombax_registro_catalogo_publico_v087'),'catálogo de registro expone contrato mínimo');
 console.log('KOMBAX BUILD 20046 SECURITY · API surface + multiclub RLS: PASS');
 
-const mig88=read('supabase/migrations/088_kombax_superseded_rpc_shutdown_20046.sql');
+const mig88=read('supabase/migration_archive/R306_no_ejecutar/088_kombax_superseded_rpc_shutdown_20046.sql');
 ok(mig85.includes("p_operation='kombax.social.eliminar'")&&mig85.includes("'{data,storage_bucket}'"),'borrado de post conserva bucket para limpiar media privada');
 ok(repo.includes("backend.remove(out.storage_bucket||'kombax-public-media',out.storage_path)"),'cliente elimina post del bucket correcto');
 ok(mig88.includes('app_kombax_contactos_v065')&&mig88.includes('app_kombax_contactos_v067'),'Contacto cierra 065 y conserva 067');
@@ -60,7 +60,7 @@ ok(mig88.includes('app_kombax_showcase_list_v042')&&mig88.includes('app_kombax_s
 ok(mig88.includes('app_kombax_social_directorio_v052')&&mig88.includes('app_kombax_social_directorio_v072'),'directorio cierra proyección antigua');
 console.log('KOMBAX BUILD 20046 SECURITY · superseded RPC shutdown: PASS');
 
-const mig89=read('supabase/migrations/089_kombax_internal_rpc_default_privileges_20046.sql');
+const mig89=read('supabase/migration_archive/R306_no_ejecutar/089_kombax_internal_rpc_default_privileges_20046.sql');
 ok(mig89.includes('alter default privileges for role postgres in schema public')&&mig89.includes('revoke execute on functions from public,anon,authenticated,service_role'),'futuros objetos API son opt-in');
 ok(mig89.includes("p.prorettype='pg_catalog.trigger'::regtype")&&mig89.includes('revoke execute on function %I.%I() from public,anon,authenticated'),'todos los triggers quedan fuera del Data API');
 for(const helper of ['app_kombax_es_platform_admin_v055','app_kombax_social_acceso_v041','app_kombax_social_contactable_v041','app_kombax_social_puede_publicar_v041','app_kombax_social_tipo_v051','app_kombax_contact_reason_allowed_v044']) ok(mig89.includes(helper),`helper interno cerrado: ${helper}`);
@@ -68,14 +68,14 @@ for(const oldDiag of ['app_diagnostico_persistencia_v161','app_diagnostico_final
 ok(mig88.includes('app_diagnostico_final_v166'),'diagnóstico actual v166 permanece');
 console.log('KOMBAX BUILD 20046 SECURITY · internal helpers + deny-by-default: PASS');
 
-const mig90=read('supabase/migrations/090_kombax_default_privileges_complete_20046.sql');
+const mig90=read('supabase/migration_archive/R306_no_ejecutar/090_kombax_default_privileges_complete_20046.sql');
 const mig90n=mig90.toLowerCase().replace(/\s+/g,' ').replace(/\s*,\s*/g,',');
 ok(mig90n.includes('revoke all privileges on tables from anon,authenticated,service_role'),'defaults futuros de tablas quedan completamente cerrados');
 ok(mig90n.includes('revoke all privileges on sequences from anon,authenticated,service_role'),'defaults futuros de secuencias quedan completamente cerrados');
 ok(mig90n.includes('revoke all privileges on functions from public,anon,authenticated,service_role'),'defaults futuros de funciones quedan completamente cerrados');
 console.log('KOMBAX BUILD 20046 SECURITY · complete default privileges: PASS');
 
-const mig91=read('supabase/migrations/091_kombax_media_preserved_impl_shutdown_20046.sql');
+const mig91=read('supabase/migration_archive/R306_no_ejecutar/091_kombax_media_preserved_impl_shutdown_20046.sql');
 for(const preserved of [
   'app_kombax_social_media_v053_pre_media_v085',
   'app_kombax_social_feed_v083_pre_media_v085',
@@ -86,7 +86,7 @@ for(const preserved of [
 }
 console.log('KOMBAX BUILD 20046 SECURITY · preserved media implementations internal-only: PASS');
 
-const mig92=read('supabase/migrations/092_kombax_internal_helper_shutdown_20046.sql');
+const mig92=read('supabase/migration_archive/R306_no_ejecutar/092_kombax_internal_helper_shutdown_20046.sql');
 for(const helper of [
   'app_kombax_social_avatar_path_v058',
   'app_kombax_social_banner_path_v058',

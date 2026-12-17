@@ -23,7 +23,7 @@ try{
  insert into perfiles values('${owner}'),('${editor}'),('${other}');
  insert into perfiles_kombax_directos values('${profile}','${owner}','marca','Brand',null,null,'draft','normal'),('${second}','${other}','federacion','Federation',null,null,'verified','normal');
  insert into kombax_perfil_gestores values('${profile}','${editor}','editor','activo');`);
- const dir=new URL('../supabase/migrations/',import.meta.url),file=readdirSync(dir).find(x=>x.endsWith('_profile_admin_workspace_seller_entry_fix14.sql'));
+ const dir=new URL('../supabase/migration_archive/R306_no_ejecutar/',import.meta.url),file=readdirSync(dir).find(x=>x.endsWith('_profile_admin_workspace_seller_entry_fix14.sql'));
  await db.exec(readFileSync(new URL(file,dir),'utf8'));
  await assert.rejects(save(profile,'archive','true'),/AUTH_REQUIRED/);n++;
  await as(other);await assert.rejects(save(profile,'archive','true'),/OWNER_REQUIRED/);n++;

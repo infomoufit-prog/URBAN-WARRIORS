@@ -5,7 +5,7 @@ const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RELEASE J: ${msg}`);console.log(`OK RELEASE J: ${msg}`)};
 const [sql,rollback,repos,matrix]=await Promise.all([
-  read('supabase/migrations/030_multiclub_rls_performance.sql'),read('supabase/rollbacks/030_multiclub_rls_performance.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/030_multiclub_rls_performance.sql'),read('supabase/rollbacks/030_multiclub_rls_performance.sql'),
   read('web/js/core/repositories.js'),read('RLS_MATRIX.md')
 ]);
 

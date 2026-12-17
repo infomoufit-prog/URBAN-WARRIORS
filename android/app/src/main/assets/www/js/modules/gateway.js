@@ -1,15 +1,18 @@
+import {mountPublicProductOverview} from '../public-product-overview.js';
+import {pwaInstallState,requestPwaInstall} from './pwa-install.js';
 import { GATEWAY_HOME_ACTIONS, GATEWAY_HOME_SIGNED_LABEL } from '../i18n/r280-gateway-home-copy.js';
 import { readConfirmedStudentInvitation } from '../core/club-invite-entry.js';
+import { accessCopy } from '../i18n/r281-access-copy.js';
 import { publicDirectoryEnabled } from '../core/public-directory-config.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { languageSelectorHtml, bindLanguageSelectors } from '../i18n/ui.js';
 import { backend, client } from '../core/backend.js';
 import { DEMO_CLUBS } from '../core/demo-directory.js';
 import { KOMBAX_BRAND, platformFeatures, publicPlatformIntroduction, themeDefinition } from '../core/platform.js';
-import { esc } from '../core/utils.js';
+import { esc, humanError } from '../core/utils.js';
 import { validateBirthDate } from '../core/account-birth-date.js';
 import { setAppHtml, openDetail, openForm, closeModal, setError, toast, confirmDialog, openImmersiveMedia } from '../ui/components.js';
-import { icon, featureIcon } from '../ui/icons.js';
+import { icon, featureIcon, kombaxProductIcon } from '../ui/icons.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import { rolesLabel } from '../core/permissions.js';
@@ -30,6 +33,7 @@ const renderShowcase=(...args)=>gatewayLazy('./showcase.js').then(m=>m.renderSho
 const renderMyShowcase=(...args)=>gatewayLazy('./showcase.js').then(m=>m.renderMyShowcase(...args));
 const renderKombaxEvents=(...args)=>gatewayLazy('./kombax-events.js').then(m=>m.renderKombaxEvents(...args));
 import { renderManagedProfileHub, managedHubTitle } from './managed-profile-hub.js';
+import { workspaceOverviewHtml, bindWorkspaceOverview, workspaceCardsHtml, workspaceCopy } from '../ui/workspace-overview.js';
 import { clearPersonalWorkspaceNavigation, usageWorkspaceContext } from '../ui/personal-navigation.js';
 import { CLUB_SPACE_LABELS } from '../core/club-workspaces.js';
 import { profileRequestOptionsHtml } from '../ui/profile-request-options.js';
@@ -205,9 +209,69 @@ async function openMemberPublicProfileSetup({onBack}={}){
 }
 
 
-export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess}){
-  const previewEntry=['127.0.0.1','localhost'].includes(location.hostname)&&location.pathname==='/inicio-prueba';
-  const directoryHref=previewEntry?'/directorio-deportivo?demo=1':publicDirectoryEnabled?'/directorio-deportivo':'';
+
+const GATEWAY_EXPLORE_COPY={
+  es:['Explorar Kombax','Explorar Showcase','Mira productos sin cuenta.','Kombax Social','Entra con tu cuenta.','Inicia sesión o crea una cuenta para entrar en Kombax Social.'],
+  ca:['Explora Kombax','Explora Showcase','Mira productes sense compte.','Kombax Social','Accedeix amb el teu compte.','Inicia sessió o crea un compte per entrar a Kombax Social.'],
+  en:['Explore Kombax','Explore Showcase','Browse products without an account.','Kombax Social','Sign in to enter.','Sign in or create an account to enter Kombax Social.']
+};
+const gatewayExploreCopy=()=>GATEWAY_EXPLORE_COPY[kxGetLocale().split('-')[0]]||GATEWAY_EXPLORE_COPY.en;
+function gatewayExploreTile(id,label,description,tone,href=''){
+  const content=`<span class="gateway-discover-icon" aria-hidden="true">${kombaxProductIcon(tone,{size:25})}</span><span class="gateway-discover-copy"><strong>${esc(label)}</strong><small>${esc(description)}</small></span><span class="gateway-discover-arrow" aria-hidden="true">${icon('arrowUpRight',{size:16})}</span>`;
+  return href?`<a class="gateway-discover-strip" data-explore="${tone}" id="${id}" href="${esc(href)}">${content}</a>`:`<button class="gateway-discover-strip" data-explore="${tone}" id="${id}" type="button">${content}</button>`;
+}
+export function openProfileAssistArea({profileId,profileType,mode}={}){
+ const workspace=usageWorkspaceContext();
+ if(!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required||workspace?.profileId!==profileId||workspace?.type!==profileType||!['marca','federacion','competidor','profesional'].includes(profileType))return;
+ if(mode==='management'&&!workspace.modules.includes('assist_management'))return;
+ const back=()=>openManagedIdentity(profileId),ctx={profileId,profileType,onBack:back};
+ return openGlobalArea(async()=>{
+  const customer=await gatewayLazy('./customer-operations.js');
+  const currentWorkspace=usageWorkspaceContext();
+  if(currentWorkspace?.profileId!==profileId||state.session?.support_mode)return;
+  return (mode==='migration'?customer.renderKombaxMigrationsHome:customer.renderKombaxAssistHome)(ctx);
+ },{onBack:back,title:'KOMBAX Assist'});
+}
+
+function gatewayExploreSocial(onBack){
+  const open=()=>{
+    if(!state.session?.id||state.session?.support_mode)return;
+    if(state.session.platform_legal_required||state.session.birth_date_required)return finishAccountEntry({onBack,destination:'account'});
+    return openGlobalArea(renderKombaxSocial,{onBack,title:'KOMBAX Social'});
+  };
+  if(state.session?.id)return open();
+  return openGlobalAuth({onBack,onAuthenticated:open,entryMessage:gatewayExploreCopy()[5],onEmailConfirmation:onBack});
+}
+function gatewayExploreShowcase(onBack,preview){
+  const open=(selection)=>{
+    if(!state.session?.id||state.session?.support_mode)return;
+    if(state.session.platform_legal_required||state.session.birth_date_required)return finishAccountEntry({onBack,destination:'account'});
+    return openGlobalArea(()=>renderShowcase({entryProduct:selection}),{onBack:openBrowse,title:'KOMBAX Showcase'});
+  };
+  const openBrowse=()=>openGlobalArea(async()=>{
+    const {mountPublicShowcase}=await gatewayLazy('./showcase-public.js');
+    const config=preview&&['127.0.0.1','localhost'].includes(location.hostname)?preview:{};
+    mountPublicShowcase({...config,onPurchase:selection=>{
+      if(state.session?.id)return open(selection);
+      return openGlobalAuth({onBack:openBrowse,onAuthenticated:()=>open(selection),onEmailConfirmation:openBrowse});
+    }});
+  },{onBack,title:'Showcase'});
+  return openBrowse();
+}
+
+export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess,showcasePreview}){
+  const previewEntry=['127.0.0.1','localhost'].includes(location.hostname)&&(!publicDirectoryEnabled||location.pathname==='/inicio-prueba');
+  const directoryHref=previewEntry?'/directorio-deportivo.html?demo=1':publicDirectoryEnabled?'/directorio-deportivo':'';
+  const explore=gatewayExploreCopy();
+  const assistIntro={
+    es:['Asistente virtual','¿Necesitas ayuda?','Soy Kombax Assist. Pregúntame gratis cómo usar Kombax, sin crear una cuenta.','Hablar con Assist'],
+    ca:['Assistent virtual','Necessites ajuda?','Soc Kombax Assist. Pregunta’m gratis com fer servir Kombax, sense crear cap compte.','Parla amb Assist'],
+    en:['Virtual assistant','Need help?','I’m Kombax Assist. Ask me how to use Kombax for free, no account needed.','Chat with Assist']
+  }[kxGetLocale().split('-')[0]]||['Virtual assistant','Need help?','Ask how to use Kombax for free, no account needed.','Chat with Assist'];
+  const installLabel={es:'Instalar Kombax',ca:'Instal·lar Kombax',en:'Install Kombax'}[kxGetLocale().split('-')[0]]||'Install Kombax';
+  const showInstall=!pwaInstallState().installed;
+  const quickHelp={es:'Ayuda gratis',ca:'Ajuda gratuïta',en:'Free help'}[kxGetLocale().split('-')[0]]||'Free help';
+  const back=()=>renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess,showcasePreview});
   const homeActions=GATEWAY_HOME_ACTIONS[kxGetLocale().split('-')[0]]||GATEWAY_HOME_ACTIONS.es;
   const homeSignedLabel=GATEWAY_HOME_SIGNED_LABEL[kxGetLocale().split('-')[0]]||GATEWAY_HOME_SIGNED_LABEL.es;
 
@@ -230,6 +294,8 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
       <header class="gateway-topline">${mark()}
       <div class="gateway-top-actions">
         <button class="btn btn-primary gateway-account-login" id="gateway-account-login" type="button">${esc(state.session?.id?homeSignedLabel:homeActions[1])}</button>
+        <button class="gateway-assist-quick" type="button" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false">${kombaxProductIcon("assist",{size:21})}<span>${esc(quickHelp)}</span></button>
+        ${showInstall?`<button class="gateway-assist-quick gateway-install-quick" type="button" data-kx-public-install>${kombaxProductIcon('install',{size:21})}<span>${esc(installLabel)}</span></button>`:""}
       </div><div class="gateway-onboarding-language" data-kx-onboarding-language>${languageSelectorHtml({id:'kombax-language-onboarding',compact:true})}<small>${t('common.language.onboardingHint')}</small></div></header>
       <div class="gateway-intro">
         <span class="gateway-eyebrow">${t('marketing.gateway.home.eyebrow')}</span>
@@ -249,22 +315,27 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
           <span class="gateway-path-arrow">${icon('arrowUpRight',{size:22})}</span>
         </button>
       </div>
-      ${directoryHref?`<a class="gateway-discover-strip" id="gateway-fight-directory" href="${directoryHref}">
-        <span class="gateway-discover-icon" aria-hidden="true">${icon('search',{size:16})}</span>
-        <span class="gateway-discover-copy"><strong>${esc(homeActions[4])}</strong><small>${esc(homeActions[5])}</small></span>
-        <span class="gateway-discover-arrow" aria-hidden="true">${icon('arrowUpRight',{size:16})}</span>
-      </a>`:''}
+      <section class="gateway-explore" aria-labelledby="gateway-explore-title"><h2 id="gateway-explore-title">${esc(explore[0])}</h2><div class="gateway-explore-grid">
+        ${directoryHref?gatewayExploreTile("gateway-fight-directory",homeActions[4],previewEntry?accessCopy("demo"):homeActions[5],"discover",directoryHref):""}
+        ${gatewayExploreTile("gateway-marketplace",explore[1],explore[2],"showcase")}
+        ${gatewayExploreTile("gateway-social-entry",explore[3],explore[4],"social")}
+      </div></section>
       <div id="gateway-pilot-entry" class="gateway-pilot-entry" hidden></div>
       <div class="gateway-commercial-entry"><button class="btn btn-ghost" id="gateway-pricing" type="button">${t('marketing.gateway.home.pricing')}</button><small>${t('marketing.gateway.home.pricingHint')}</small></div>
       <footer class="gateway-footer" aria-label="CONNECT · COMPETE · GROW"><span>CONNECT</span><i></i><span>COMPETE</span><i></i><span>GROW</span><b>Built for combat sports</b><nav class="gateway-footer-legal" aria-label="Legal">${[["./privacy.html",GATEWAY_LEGAL_LABELS[kxGetLocale()]?.[0]||GATEWAY_LEGAL_LABELS.es[0]],["./terms.html",GATEWAY_LEGAL_LABELS[kxGetLocale()]?.[1]||GATEWAY_LEGAL_LABELS.es[1]],[`mailto:${SUPPORT_EMAIL}`,GATEWAY_LEGAL_LABELS[kxGetLocale()]?.[2]||GATEWAY_LEGAL_LABELS.es[2]]].map(([href,label])=>`<a href="${esc(href)}" ${href.startsWith('mailto:')?'':'target="_blank" rel="noopener noreferrer"'}>${esc(label)}</a>`).join('')}</nav></footer>
     </section>
+    <section class="gateway-assist-feature" aria-labelledby="gateway-assist-title"><span class="gateway-assist-portrait" aria-hidden="true"><img src="./assets/assist/assistant-avatar.webp" alt="" width="58" height="58" decoding="async"></span><div class="gateway-assist-copy"><span>${esc(assistIntro[0])}</span><h2 id="gateway-assist-title">${esc(assistIntro[1])}</h2><p>${esc(assistIntro[2])}</p></div><button type="button" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false">${icon("message",{size:16})} ${esc(assistIntro[3])}</button></section>
   </main>`);
-  bindLanguageSelectors(document,{onChange:()=>renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess})});
+  bindLanguageSelectors(document,{onChange:back});
+  mountPublicProductOverview(document.querySelector('[data-kombax-view="gateway"]'));
+  document.querySelector('[data-kx-public-install]')?.addEventListener('click',event=>void requestPwaInstall({trigger:event.currentTarget}));
   document.getElementById('gateway-club')?.addEventListener('click',onClubDirectory);
+  document.getElementById('gateway-marketplace')?.addEventListener('click',()=>gatewayExploreShowcase(back,showcasePreview));
+  document.getElementById('gateway-social-entry')?.addEventListener('click',()=>gatewayExploreSocial(back));
   document.getElementById('gateway-direct')?.addEventListener('click',onDirectProfiles);
-  document.getElementById('gateway-account-login')?.addEventListener('click',()=>typeof onAccountAccess==='function'?onAccountAccess():openMyAccount({onBack:()=>renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess})}));
-  document.getElementById('gateway-pricing')?.addEventListener('click',()=>renderCommercialDiscovery({onBack:()=>renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess}),onSelectPlan:selection=>startCommercialOnboarding(selection,{onBack:()=>renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess})})}));
-  hydratePilotClubEntry({onBack:()=>renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess})}).catch(()=>{});
+  document.getElementById('gateway-account-login')?.addEventListener('click',()=>typeof onAccountAccess==='function'?onAccountAccess():openMyAccount({onBack:back}));
+  document.getElementById('gateway-pricing')?.addEventListener('click',()=>renderCommercialDiscovery({onBack:back,onSelectPlan:selection=>startCommercialOnboarding(selection,{onBack:back})}));
+  hydratePilotClubEntry({onBack:back}).catch(()=>{});
 }
 
 async function searchClubs(query=''){
@@ -372,7 +443,7 @@ export async function openMyAccount({onBack,direct=false,openProfilePicker=false
   }:onBack;
   try{
     if(state.session.scope!=='kombax')await backend.switchGlobal();
-    if(direct)return renderDirectProfileHub({onBack:back,openProfilePicker});
+    if(direct)return renderDirectProfileHub({onBack:back,openProfilePicker,previousSpace:previous.club_id?`club:${previous.club_id}:${previous.rol||''}`:null});
     await renderGlobalHome({onBack});
   }catch(error){setError(error);}
 }
@@ -438,10 +509,10 @@ async function openPilotClubActivation({onBack}={}){
   });
 }
 
-export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticated=null,prefillEmail=''}={}){
+export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticated=null,prefillEmail='',entryMessage='',onEmailConfirmation=null}={}){
   if(mode==='register'){
     const registerModal=openForm({usageHelpInitial:true,
-      title:t('marketing.gateway.auth.registerTitle'),subtitle:t('marketing.accountAccess.freeNote'),
+      title:t('marketing.gateway.auth.registerTitle'),subtitle:entryMessage||t('marketing.accountAccess.freeNote'),
       width:'720px',
       fields:[
         {name:'nombre',label:t('marketing.gateway.auth.firstName'),required:true},{name:'apellidos',label:t('marketing.gateway.auth.lastName'),required:true},
@@ -460,7 +531,7 @@ export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticat
         if(result.confirmationRequired){
           sessionStorage.setItem('kombax_pending_profile_type',pendingType||'');
           toast(t('marketing.gateway.auth.confirmationToast'));
-          renderDirectProfiles({onBack});
+          if(onEmailConfirmation)onEmailConfirmation();else renderDirectProfiles({onBack});
           return;
         }
         toast(t('marketing.gateway.auth.createdToast'));
@@ -472,7 +543,7 @@ export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticat
     return;
   }
   const authModal=openForm({usageHelpInitial:true,
-    title:t('marketing.accountAccess.login'),subtitle:t('marketing.gateway.auth.loginSubtitle'),
+    title:t('marketing.accountAccess.login'),subtitle:entryMessage||t('marketing.gateway.auth.loginSubtitle'),
     fields:[
       {name:'email',label:'Email',type:'email',required:true,value:prefillEmail},
       {name:'password',label:t('marketing.gateway.auth.password'),type:'password',required:true},
@@ -482,10 +553,10 @@ export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticat
     onSubmit:async v=>{await backend.signInGlobal(v.email,v.password);activeAccountPolicy=null;toast(t('marketing.gateway.auth.sessionStarted'));setTimeout(async()=>{try{if(onAuthenticated)await onAuthenticated();else{const continuation=readConfirmedStudentInvitation(client.session?.user);if(continuation){await renderDirectProfileHub({onBack});window.dispatchEvent(new Event('kx-global-password-login'));}else await finishAccountEntry({onBack,destination:v.entry_destination||'direct',pendingType:pendingType||sessionStorage.getItem('kombax_pending_profile_type')||''});}}catch(error){setError(error);}},350);}
   });
   const recover=document.createElement('button');recover.type='button';recover.className='btn btn-ghost';recover.textContent=t('marketing.gateway.auth.forgotPassword');
-  recover.addEventListener('click',()=>openPasswordRecovery({prefillEmail:authModal.form.elements.email?.value||'',onComplete:email=>openGlobalAuth({onBack,pendingType,mode:'login',onAuthenticated,prefillEmail:email})}));
+  recover.addEventListener('click',()=>openPasswordRecovery({prefillEmail:authModal.form.elements.email?.value||'',onComplete:email=>openGlobalAuth({onBack,pendingType,mode:'login',onAuthenticated,prefillEmail:email,entryMessage,onEmailConfirmation})}));
   authModal.form.querySelector('.modal-actions')?.prepend(recover);
   const register=document.createElement('button');register.type='button';register.className='btn btn-ghost';register.textContent=t('marketing.accountAccess.register');
-  register.addEventListener('click',()=>openGlobalAuth({onBack,pendingType,mode:'register',onAuthenticated}));
+  register.addEventListener('click',()=>openGlobalAuth({onBack,pendingType,mode:'register',onAuthenticated,entryMessage,onEmailConfirmation}));
   authModal.form.querySelector('.modal-actions')?.prepend(register);
 }
 
@@ -713,7 +784,10 @@ async function openGlobalArea(renderer,{onBack,title}){
   try{await renderer();}catch(error){setError(error);}
 }
 
-export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=false,openProfilePicker=false}={}){
+export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=false,openProfilePicker=false,previousSpace=null}={}){
+  const lastClub=state.session?.club_id?`club:${state.session.club_id}:${state.session.rol||''}`:null;
+  const lastProfile=usageWorkspaceContext()?.profileId;
+  const lastSpace=previousSpace||lastClub||(lastProfile?`profile:${lastProfile}`:null);
   clearPersonalWorkspaceNavigation();
   if(state.session?.club_id&&!state.session?.support_mode){await backend.switchGlobal();}
   if(!globalAuthenticated()){renderDirectProfiles({onBack});return;}
@@ -772,7 +846,7 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
       </section>
     </main>`);
     document.getElementById('kx-hub-back')?.addEventListener('click',onBack);
-    if(managedClubs.length||teamClubs.length||membershipRows.length){const clubNav=document.querySelector('[data-kx-personal-nav="organizations"]');if(clubNav)clubNav.textContent=t('marketing.space.club');}
+    if(managedClubs.length||teamClubs.length||membershipRows.length){const clubNav=document.querySelector('[data-kx-personal-nav="organizations"]');const clubLabel=clubNav?.querySelector('span:last-child');if(clubLabel)clubLabel.textContent=t('marketing.space.club');}
     const openHome=()=>renderGlobalHome({onBack:()=>renderDirectProfileHub({onBack,pendingType}),pendingType});
     document.getElementById('kx-hub-home')?.addEventListener('click',openHome);
     document.getElementById('support-mode-exit')?.addEventListener('click',onBack);
@@ -833,6 +907,14 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
     document.querySelectorAll('[data-kx-profile-album]').forEach(b=>{const p=profileById.get(b.dataset.kxProfileAlbum);b.addEventListener('click',()=>openAlbum(p,{onBack}).catch(setError));});
     document.querySelectorAll('[data-kx-application-edit]').forEach(b=>{const a=applications.find(x=>x.id===b.dataset.kxApplicationEdit),p=profileById.get(a?.perfil_directo_id);b.addEventListener('click',()=>saveAndSubmitApplication(a.tipo,{profile:p,application:a,onBack}));});
     document.querySelectorAll('[data-kx-application-withdraw]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Retirar solicitud','La solicitud dejará de revisarse. El historial no se falsifica ni se elimina.',async()=>{await repos.kombaxProfiles.withdrawApplication(b.dataset.kxApplicationWithdraw);toast('Solicitud retirada');await renderDirectProfileHub({onBack});},{confirmText:'Eliminar',danger:true})));
+    if(!supportDirect&&!state.session?.support_mode){
+      const available=workspaceSettings?accountWorkspaceTargets({profiles,clubs:teamMemberships||[],settings:workspaceSettings}):[];
+      document.querySelector('.kx-hub-header')?.insertAdjacentHTML('afterend',workspaceOverviewHtml({targets:available,selected:lastSpace,unavailable:!workspaceSettings}));
+      const root=document.querySelector('.kx-space-overview');
+      bindWorkspaceOverview(root,available,enterWorkspaceTarget,humanError);
+      root?.querySelector('[data-kx-space-discover]')?.addEventListener('click',()=>openGlobalArea(()=>renderSportDirectory({onBack:()=>renderDirectProfileHub({onBack})}),{onBack:()=>renderDirectProfileHub({onBack}),title:sportDirectoryTitle()}));
+      root?.querySelector('[data-kx-space-manage]')?.addEventListener('click',()=>{const target=document.querySelector('.kx-workspace-filters input')||document.getElementById('kx-new-profile');target?.scrollIntoView({block:'center'});target?.focus({preventScroll:true});});
+    }
     mountWorkspaceSearch({profiles,preferenceById,onRefresh:()=>renderDirectProfileHub({onBack})});
     const newlyCreatedId=sessionStorage.getItem('kombax_new_profile_id');
     const newlyCreated=newlyCreatedId?profileById.get(newlyCreatedId):null;
@@ -938,6 +1020,7 @@ export async function openManagedIdentity(profileId){
     onSocial:()=>openGlobalArea(renderKombaxSocial,{onBack:back,title:'KOMBAX Social'}),
     onShowcase:(view,selectedId)=>openGlobalArea(view==='manage'?()=>renderMyShowcase({profileId:selectedId||profileId}):renderShowcase,{onBack:back,title:view==='manage'?'Mi Showcase':'KOMBAX Showcase'}),
     onEvents:()=>openGlobalArea(renderKombaxEvents,{onBack:back,title:'KOMBAX Events'}),
+    onDiscover:()=>openGlobalArea(()=>renderSportDirectory({onBack:back}),{onBack:back,title:sportDirectoryTitle()}),
     onProfessionalOps:id=>renderProfessionalOperations(id,{onBack:back,onEvents:()=>openGlobalArea(renderKombaxEvents,{onBack:back,title:'KOMBAX Events'})})});
 }
 export async function openManagedIdentityMedia(profileId,{onChanged}={}){
@@ -957,14 +1040,11 @@ export async function openWorkspaceIdentitySelector({targets=null,onSelect=null}
     if(!targets){const [profiles,clubs,settings]=await Promise.all([repos.kombaxProfiles.mine(),backend.accountClubs(),repos.kombaxProfiles.workspaceSettings()]);targets=accountWorkspaceTargets({profiles,clubs,settings});}
     const session=state.session, context=usageWorkspaceContext();
     const isCurrent=x=>x.kind==='club'?Boolean(session?.club_id&&x.id===session.club_id&&(!x.role||x.role===session.rol)):Boolean(context?.profileId===x.id);
-    const groups=[
-      {label:'Perfiles de Kombax',items:targets.filter(x=>x.kind==='profile')},
-      {label:'Gestión de clubes',items:targets.filter(x=>x.kind==='club'&&!['familia','alumno'].includes(x.role))},
-      {label:'Familia y participantes',items:targets.filter(x=>x.kind==='club'&&['familia','alumno'].includes(x.role))}
-    ];
-    const buttons=groups.filter(g=>g.items.length).map(g=>`<section class="kx-workspace-choice-group"><h3>${esc(g.label)}</h3><div class="kx-workspace-selection">${g.items.map(x=>`<button class="btn btn-ghost" type="button" data-workspace-target="${targets.indexOf(x)}"${isCurrent(x)?' aria-current="true"':''}><strong>${esc(x.name||'Perfil')}</strong><small>${esc(x.kind==='club'?(CLUB_SPACE_LABELS[x.role]||'Club'):(TYPE_LABEL[x.type]||x.type))}${isCurrent(x)?' · Actual':''}</small></button>`).join('')}</div></section>`).join('');
-    const modal=openDetail({title:'Mis espacios',subtitle:'Una cuenta, distintos espacios. Cambiar de espacio no cambia tus permisos ni el perfil con el que publicas en Social.',
-      body:`${buttons||'<p>No hay espacios activos. Puedes crear una identidad o vincularte a un club desde tu cuenta.</p>'}<p data-workspace-open-error role="alert" hidden></p>`,actions:'<button class="btn btn-ghost" type="button" data-workspace-account>Mi cuenta</button><button class="btn btn-primary" type="button" data-workspace-request>Solicitar un perfil</button>'});
+    const current=targets.find(isCurrent)?.key;
+    const buttons=workspaceCardsHtml(targets,{selected:current,selectedCopy:'active'});
+    const modal=openDetail({title:workspaceCopy('picker'),subtitle:workspaceCopy('lead'),
+      body:`${buttons||'<p>'+esc(workspaceCopy('none'))+'</p>'}<p data-workspace-open-error role="alert" hidden></p>`,actions:'<button class="btn btn-ghost" type="button" data-workspace-account>Mi cuenta</button><button class="btn btn-primary" type="button" data-workspace-request>Solicitar un perfil</button>'});
+
     const options=[...modal.wrap.querySelectorAll('[data-workspace-target]')];
     options.forEach(b=>b.addEventListener('click',async()=>{
       if(b.disabled)return;
@@ -981,7 +1061,7 @@ export async function openWorkspaceIdentitySelector({targets=null,onSelect=null}
 function mountWorkspaceSearch({profiles,preferenceById,onRefresh}){
   const cards=[...document.querySelectorAll('[data-workspace-profile],.kx-club-identity,.kx-team-club,.kx-member-identity')];
   const box=document.createElement('section');box.className='kx-workspace-filters';box.innerHTML=`<label>Buscar identidades o clubes<input type="search" data-workspace-search placeholder="Nombre del perfil o club"></label><label>Tipo<select data-workspace-type><option value="">Todos</option>${[...new Set(['club',...profiles.map(p=>p.tipo)])].map(type=>`<option value="${esc(type)}">${esc(TYPE_LABEL[type]||type)}</option>`).join('')}</select></label><label>Mostrar<select data-workspace-state><option value="active">Activos</option><option value="archived">Archivados</option><option value="all">Todos</option></select></label><p data-workspace-search-result role="status"></p>`;
-  document.querySelector('.kx-hub-header')?.after(box);
+  (document.querySelector('.kx-space-overview')||document.querySelector('.kx-hub-header'))?.after(box);
   const services=document.querySelector('[data-account-section="services"]');
   if(services){const details=document.createElement('details');details.className='kx-account-services';details.innerHTML='<summary>Servicios y suscripciones de mi cuenta</summary><div class="kx-account-services-panel"></div>';const panel=details.querySelector('.kx-account-services-panel');while(services.firstChild)panel.appendChild(services.firstChild);services.appendChild(details);}
   for(const card of cards){const profile=profiles.find(p=>p.id===card.dataset.workspaceProfile),prefs=preferenceById.get(String(profile?.id));card.dataset.workspaceType=profile?.tipo||'club';card.dataset.workspaceArchived=String(Boolean(prefs?.archived));card.dataset.workspaceName=profile?.nombre_publico||card.querySelector('header strong')?.textContent||card.textContent;

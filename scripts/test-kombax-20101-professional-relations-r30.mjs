@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(fileURLToPath(new URL('..',import.meta.url)));
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const sql=read('supabase/migrations/200_kombax_professional_relations_operations_20101_r30.sql');
+const sql=read('supabase/migration_archive/R306_no_ejecutar/200_kombax_professional_relations_operations_20101_r30.sql');
 const ops=read('web/js/modules/professional-operations.js');
 const hub=read('web/js/modules/managed-profile-hub.js');
 const repos=read('web/js/core/repositories.js');

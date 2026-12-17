@@ -28,7 +28,7 @@ export function helpTopicAllowed(topic,context={}){
  const role=context.role==='familia'?'alumno':context.role;
  return !topic.roles?.length||topic.roles.includes('todos')||topic.roles.includes(role);
 }
-const genericHelp=new Set(['account-create','account-login','identity-choose','social-explore','showcase-explore','events-explore']);
+const genericHelp=new Set(['account-create','account-login','identity-choose','social-explore','showcase-explore','events-explore','explore-landing']);
 export function helpAudienceAllowed(topic,context={}){
  if(!helpTopicAllowed(topic,context))return false;
  if(genericHelp.has(topic.id))return true;

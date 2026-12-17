@@ -5,7 +5,7 @@ const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RELEASE G: ${msg}`);console.log(`OK RELEASE G: ${msg}`)};
 const [sql,rollback,repos,ui]=await Promise.all([
-  read('supabase/migrations/027_community_cursor_index.sql'),read('supabase/rollbacks/027_community_cursor_index.sql'),
+  read('supabase/migration_archive/R306_no_ejecutar/027_community_cursor_index.sql'),read('supabase/rollbacks/027_community_cursor_index.sql'),
   read('web/js/core/repositories.js'),read('web/js/modules/community.js')
 ]);
 

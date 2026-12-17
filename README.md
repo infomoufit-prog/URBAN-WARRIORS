@@ -1,6 +1,10 @@
-# KOMBAX R118 FIX06 — Administración visual Social y Showcase
+# Entrega vigente: KOMBAX R307, build 20179
 
-Consulta `LEEME_KOMBAX_20178_FIX06.md` para accesos, alcance de automatización y límites de QA. Entrega acumulativa; conserva cuatro clubes piloto.
+Consulta LEEME_R307_DESPLIEGUE.md. Supabase ya estÃ¡ preparado; no ejecutar SQL histÃ³rico. Netlify debe publicar publish, nunca dist. El contenido siguiente es documentaciÃ³n histÃ³rica acumulada.
+
+# KOMBAX R118 FIX06 ï¿½ Administraciï¿½n visual Social y Showcase
+
+Consulta `LEEME_KOMBAX_20178_FIX06.md` para accesos, alcance de automatizaciï¿½n y lï¿½mites de QA. Entrega acumulativa; conserva cuatro clubes piloto.
 
 # KOMBAX R118 FIX05 Â· build 20178
 

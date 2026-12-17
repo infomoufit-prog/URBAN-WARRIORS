@@ -4,7 +4,7 @@ const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const assert=(ok,msg)=>{if(!ok)throw new Error(`FAIL RC13 EVENTS: ${msg}`);console.log(`OK RC13 EVENTS: ${msg}`)};
 const [sql,preflight,verify,rollback,repos,ui,app,permissions]=await Promise.all([
-  read('supabase/migrations/033_events_competitions.sql'),read('supabase/verification/preflight_033_events.sql'),read('supabase/verification/verify_033_events.sql'),read('supabase/rollbacks/033_events_competitions.sql'),read('web/js/core/repositories.js'),read('web/js/modules/events.js'),read('web/js/app.js'),read('web/js/core/permissions.js')
+  read('supabase/migration_archive/R306_no_ejecutar/033_events_competitions.sql'),read('supabase/verification/preflight_033_events.sql'),read('supabase/verification/verify_033_events.sql'),read('supabase/rollbacks/033_events_competitions.sql'),read('web/js/core/repositories.js'),read('web/js/modules/events.js'),read('web/js/app.js'),read('web/js/core/permissions.js')
 ]);
 
 assert(sql.includes('create table if not exists public.eventos_competicion'),'eventos tienen entidad propia');

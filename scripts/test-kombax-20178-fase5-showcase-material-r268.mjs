@@ -4,8 +4,8 @@ const txt=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const m=txt('web/js/modules/comms-material.js');
 const s=txt('web/js/modules/showcase.js');
 const r=txt('web/js/core/repositories.js');
-const mig=txt('supabase/migrations/20261014170000_kombax_showcase_preserve_inquiries_on_delete_r268.sql');
-const mig2=txt('supabase/migrations/20261014170500_kombax_showcase_preserve_associated_history_r268b.sql');
+const mig=txt('supabase/migration_archive/R306_no_ejecutar/20261014170000_kombax_showcase_preserve_inquiries_on_delete_r268.sql');
+const mig2=txt('supabase/migration_archive/R306_no_ejecutar/20261014170500_kombax_showcase_preserve_associated_history_r268b.sql');
 let count=0;
 function test(name,run){run();count++;console.log('PASS '+count+': '+name);}
 for(const file of ['js/modules/comms-material.js','js/modules/showcase.js','css/app.css']){

@@ -5,9 +5,9 @@ const root=resolve(fileURLToPath(new URL('..',import.meta.url)));let pass=0;
 function ok(cond,msg){if(!cond)throw new Error(`FAIL R36: ${msg}`);pass++;console.log(`PASS ${pass}: ${msg}`)}
 async function txt(p){return readFile(resolve(root,p),'utf8')}
 async function exists(p){try{await access(resolve(root,p));return true}catch{return false}}
-const m220=await txt('supabase/migrations/220_kombax_event_connections_publication_r36.sql');
-const m221=await txt('supabase/migrations/221_kombax_fighter_discovery_invitations_r36.sql');
-const m222=await txt('supabase/migrations/222_kombax_r36_privacy_audit_hardening.sql');
+const m220=await txt('supabase/migration_archive/R306_no_ejecutar/220_kombax_event_connections_publication_r36.sql');
+const m221=await txt('supabase/migration_archive/R306_no_ejecutar/221_kombax_fighter_discovery_invitations_r36.sql');
+const m222=await txt('supabase/migration_archive/R306_no_ejecutar/222_kombax_r36_privacy_audit_hardening.sql');
 const connections=await txt('web/js/modules/event-connections.js');
 const discovery=await txt('web/js/modules/fighter-discovery.js');
 const events=await txt('web/js/modules/events.js');
@@ -19,9 +19,9 @@ const prep=await txt('web/js/modules/competition-preparation.js');
 const css=await txt('web/css/app.css');
 const index=await txt('web/index.html');const sw=await txt('web/service-worker.js');const pkg=JSON.parse(await txt('package.json'));
 
-ok(await exists('supabase/migrations/220_kombax_event_connections_publication_r36.sql'),'migración de conexión R36 existe');
-ok(await exists('supabase/migrations/221_kombax_fighter_discovery_invitations_r36.sql'),'migración Fighter Discovery R36 existe');
-ok(await exists('supabase/migrations/222_kombax_r36_privacy_audit_hardening.sql'),'hardening R36 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/220_kombax_event_connections_publication_r36.sql'),'migración de conexión R36 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/221_kombax_fighter_discovery_invitations_r36.sql'),'migración Fighter Discovery R36 existe');
+ok(await exists('supabase/migration_archive/R306_no_ejecutar/222_kombax_r36_privacy_audit_hardening.sql'),'hardening R36 existe');
 ok(/kombax_event_connections_v220/.test(m220)&&/unique\(internal_event_id\)/.test(m220)&&/unique\(public_event_id\)/.test(m220),'conexión es explícita y uno-a-uno');
 ok(/status in \('connected','paused','disconnected'\)/.test(m220),'conexión es reversible y pausable');
 ok(/publish_general boolean not null default false/.test(m220)&&/publish_participants boolean not null default false/.test(m220),'publicación nace totalmente opt-in');
