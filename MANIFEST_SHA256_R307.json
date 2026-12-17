@@ -4361,7 +4361,7 @@
   "scripts/test-release-i-video.mjs": "379bdd611d24300a846f032267ace5d2fe830e02d376d2fff01b159a81c8dd7e",
   "scripts/test-release-j-multiclub.mjs": "7e88ecf794110bd9e47b319e79967ee4172905c68251f8b8a9ad65caedaef1bb",
   "scripts/test-release-metadata.mjs": "5e961950ad9a18a663e7f516ff4073e5eab461dd5572367d1c67ec8e649fe46b",
-  "scripts/test-release-safety-r307.mjs": "d37771702f6649611c0b05714f630684c8edb9d8114cf537ecdc87f7635ad410",
+  "scripts/test-release-safety-r307.mjs": "c187c33d3e1d557d52f6a7c7249c3a603c997d0da7996cf27ae01389a69565c7",
   "scripts/test-reviewed-learning-r277.mjs": "57bfa23eda020143c7cc6be9ce6f5124db33b0e48696b0b2fa31336b670acf6e",
   "scripts/test-showcase-compliance-editor-fix16.mjs": "e4da0ab881ba501c22a99cdc1ea2e8db8809ecd811a77cd694f14cd567ce01b9",
   "scripts/test-social-identities-r271.mjs": "9cb2207a5da83dcb84bf7b78cf9c6e17b9b453fd72e1c3086069537402b67961",

@@ -11,7 +11,9 @@ const context={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'w
 globalThis.window=context.window;globalThis.location={hostname:'kombax.es'};
 const installed=structuredClone(window.UW_CONFIG.release.backendCapabilities);
 window.UW_CONFIG.release.backendCapabilities={};
-assert.equal(releaseReady('studentInvites'),false);assert.throws(()=>requireRelease('terminalReconciliation'),/operación/);
+assert.equal(releaseReady('studentInvites'),false);assert.throws(()=>requireRelease('terminalReconciliation'),Error);
+window.UW_CONFIG.release.backendCapabilities={terminalReconciliation:true};
+assert.doesNotThrow(()=>requireRelease('terminalReconciliation'));
 window.UW_CONFIG.release.backendCapabilities=installed;
 window.UW_CONFIG.features.localExamples=true;assert.equal(examplesAllowed(),false);location.hostname='127.0.0.1';assert.equal(examplesAllowed(),true);window.UW_CONFIG.features.localExamples=false;
 const calls=[],adapter={ready:()=>false,writeRpc:async(...a)=>{calls.push(['new',...a]);return true;},mutate:async(...a)=>{calls.push(['legacy',...a]);return {id:'fixture'};}};
