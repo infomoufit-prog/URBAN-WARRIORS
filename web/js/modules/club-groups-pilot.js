@@ -1,16 +1,15 @@
-import { chatInitialsAvatar } from '../ui/conversation-ui.js';
+import { chatInitialsAvatar, messagingChannelHeader } from '../ui/conversation-ui.js';
 import {clubGroupsCopy,clubGroupReportReasons} from '../i18n/club-groups-pilot-copy.js';
 import {backend,client} from '../core/backend.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {createGroupImageView} from './group-image-client-r313.js';
 import {clubGroupAccess} from './club-group-access.js';
 import {state} from '../core/state.js';
-import {setMainHtml, pageHeader} from '../ui/components.js';
+import {setMainHtml} from '../ui/components.js';
 import {esc} from '../core/utils.js';
 import {icon} from '../ui/icons.js';
 import {t} from '../i18n/index.js';
 import {createAdaptivePoller} from '../core/adaptive-poller.js';
-import {messagingCover} from '../ui/conversation-ui.js';
 const L=k=>clubGroupsCopy(k,document.documentElement.lang);
 export async function offerClubGroups(target,onBack){
  const session=state.session;
@@ -25,10 +24,11 @@ export async function offerClubGroups(target,onBack){
  }catch{} // Old or disabled backend: do not advertise a dead route.
 }
 async function show(session,access,onBack){
- const title=pageHeader(L('title'),L('subtitle'),`<button type="button" class="btn btn-ghost" id="kx-live-group-back">${esc(t('marketing.gateway.actions.back'))}</button>`, session.club?.nombre||'Kombax');
- setMainHtml(title+messagingCover('groups')+'<section id="kx-live-group" class="card kx-live-group"></section>');
+ const dialogClose=(attrs)=>`<button type="button" class="icon-btn kx-subview-close" ${attrs} aria-label="${esc(t('common.actions.close'))}">${icon('close',{size:18})}</button>`;
+ const title=messagingChannelHeader('groups',`<button type="button" class="btn btn-ghost" id="kx-live-group-back">${esc(t('marketing.gateway.actions.back'))}</button>`+dialogClose('id="kx-live-group-close"'), {title:L('title'),body:L('subtitle')});
+ setMainHtml(title+'<section id="kx-live-group" class="card kx-live-group"></section>');
  const root=document.getElementById('kx-live-group');
- document.getElementById('kx-live-group-back')?.addEventListener('click',onBack);
+ for(const id of ['kx-live-group-back','kx-live-group-close'])document.getElementById(id)?.addEventListener('click',onBack);
  if(!document.querySelector('link[data-kx-live-group]')){
    const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../../css/kx-live-groups.css',import.meta.url).href;css.dataset.kxLiveGroup='';document.head.append(css);
  }
@@ -66,8 +66,9 @@ async function show(session,access,onBack){
   if(!live()||!room)return;
   const dialog=document.createElement('dialog');dialog.className='kx-private-roster';
   const p=getPrefs(room.id);
-  dialog.innerHTML=`<form method="dialog"><h2>${esc(L('alertSettings'))}</h2><p>${esc(L('alertScope'))}</p><label><input type="checkbox" data-room-sound ${p.sound?'checked':''} ${audioClass()?'':'disabled'}>${esc(L('alertSound'))}</label><label><input type="checkbox" data-room-vibration ${p.vibration?'checked':''} ${canVibrate()?'':'disabled'}>${esc(L('alertVibration'))}</label><p role="status" data-room-alert-result></p><button class="btn btn-ghost" type="button" data-room-alert-test>${esc(L('alertTest'))}</button><button class="btn btn-ghost" type="button" data-room-alert-permission>${esc(L('alertPermission'))}</button><p>${esc(L('alertPermissionNote'))}</p><button class="btn btn-ghost">${esc(L('cancel'))}</button></form>`;
+  dialog.innerHTML=`<form method="dialog"><header><h2>${esc(L('alertSettings'))}</h2>${dialogClose('data-kx-alert-close')}</header><p>${esc(L('alertScope'))}</p><label><input type="checkbox" data-room-sound ${p.sound?'checked':''} ${audioClass()?'':'disabled'}>${esc(L('alertSound'))}</label><label><input type="checkbox" data-room-vibration ${p.vibration?'checked':''} ${canVibrate()?'':'disabled'}>${esc(L('alertVibration'))}</label><p role="status" data-room-alert-result></p><button class="btn btn-ghost" type="button" data-room-alert-test>${esc(L('alertTest'))}</button><button class="btn btn-ghost" type="button" data-room-alert-permission>${esc(L('alertPermission'))}</button><p>${esc(L('alertPermissionNote'))}</p><button class="btn btn-ghost">${esc(L('cancel'))}</button></form>`;
   root.append(dialog);
+  dialog.querySelector('[data-kx-alert-close]').onclick=()=>dialog.close('cancel');
   const sound=dialog.querySelector('[data-room-sound]'),vibration=dialog.querySelector('[data-room-vibration]'),status=dialog.querySelector('[data-room-alert-result]');
   const check=()=>live()&&dialog.isConnected&&dialog.open&&current===room.id;
   const save=()=>putPrefs(room.id,{sound:sound.checked,vibration:vibration.checked});
@@ -98,7 +99,7 @@ async function show(session,access,onBack){
   const dialog=document.createElement('dialog');
   dialog.className='kx-private-roster';
   const create=!ownerRoom;
-  dialog.innerHTML=`<form><header><div><h2>${esc(L(create?'privateNew':'privateManage'))}</h2><p>${esc(L('privateExplain'))}</p></div><button type="button" class="btn btn-ghost" data-roster-close>${esc(L('cancel'))}</button></header>${create?`<label>${esc(L('roomName'))}<input name="name" maxlength="90" required autocomplete="off"></label>`:''}<label>${esc(L('privateSearch'))}<input name="query" type="search" maxlength="80" autocomplete="off"></label><p data-roster-error role="status"></p><div data-roster-results class="kx-roster-results" aria-live="polite"></div>${create?`<div data-roster-selected></div><footer><strong data-roster-count></strong><button class="btn btn-primary" type="submit" disabled>${esc(L('privateNew'))}</button></footer>`:''}</form>`;
+  dialog.innerHTML=`<form><header><div><h2>${esc(L(create?'privateNew':'privateManage'))}</h2><p>${esc(L('privateExplain'))}</p></div><button type="button" class="btn btn-ghost" data-roster-close>${esc(L('cancel'))}</button>${dialogClose('data-roster-close')}</header>${create?`<label>${esc(L('roomName'))}<input name="name" maxlength="90" required autocomplete="off"></label>`:''}<label>${esc(L('privateSearch'))}<input name="query" type="search" maxlength="80" autocomplete="off"></label><p data-roster-error role="status"></p><div data-roster-results class="kx-roster-results" aria-live="polite"></div>${create?`<div data-roster-selected></div><footer><strong data-roster-count></strong><button class="btn btn-primary" type="submit" disabled>${esc(L('privateNew'))}</button></footer>`:''}</form>`;
   root.append(dialog);
   const form=dialog.querySelector('form'),query=form.elements.query,results=dialog.querySelector('[data-roster-results]'),error=dialog.querySelector('[data-roster-error]'),submit=form.querySelector('button[type="submit"]');
   const chosen=new Map();
@@ -192,8 +193,9 @@ async function show(session,access,onBack){
    else if(act==='report'){
       const d=document.createElement('dialog');
       const reasons=clubGroupReportReasons;
-      d.innerHTML=`<form method="dialog"><label>${esc(L('reason'))}<select>${L('reasons').split('|').map((x,i)=>`<option value="${reasons[i]}">${esc(x)}</option>`).join('')}</select></label><button value="cancel">${esc(L('cancel'))}</button><button value="submit">${esc(L('report'))}</button></form>`;
+      d.innerHTML=`<form method="dialog">${dialogClose('data-kx-report-close')}<label>${esc(L('reason'))}<select>${L('reasons').split('|').map((x,i)=>`<option value="${reasons[i]}">${esc(x)}</option>`).join('')}</select></label><button value="cancel">${esc(L('cancel'))}</button><button value="submit">${esc(L('report'))}</button></form>`;
       root.append(d);
+      d.querySelector('[data-kx-report-close]').onclick=()=>d.close('cancel');
       const accept=await new Promise(resolve=>{d.addEventListener('close',()=>resolve(d.returnValue==='submit'),{once:true});d.showModal();});
       const reason=d.querySelector('select').value;d.remove();if(!accept)return;
       await call('report',{roomId:current,messageId:id,reason});status=L('done');

@@ -292,12 +292,12 @@
     },
     {
       "path": "web/js/modules/club-groups-pilot.js",
-      "sha256": "29fe371e867784c2f4d2ac767e5042f02b97fbdc169d832e777cfa63f0bfcfc8",
-      "lines": 245,
+      "sha256": "deb30d7569a4eb80984ee15707a84bd3846863f623a4dc2e2f23680e0645b1ec",
+      "lines": 247,
       "exports": [
         {
           "name": "offerClubGroups",
-          "line": 15
+          "line": 14
         }
       ],
       "repositories": [],
@@ -313,8 +313,7 @@
         "../core/utils.js",
         "../ui/icons.js",
         "../i18n/index.js",
-        "../core/adaptive-poller.js",
-        "../ui/conversation-ui.js"
+        "../core/adaptive-poller.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -1942,20 +1941,20 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "6ea07390bac0f4353407a9851fff835bb9740b167866033680c531aa50f95108",
-      "lines": 785,
+      "sha256": "e7724347be0985a9e212cb36b3be943de5ca6a316f8ccfd49079de92b4ce71f0",
+      "lines": 818,
       "exports": [
         {
           "name": "openInstagramPostComposer",
-          "line": 345
+          "line": 346
         },
         {
           "name": "renderKombaxConversations",
-          "line": 710
+          "line": 730
         },
         {
           "name": "renderKombaxSocial",
-          "line": 773
+          "line": 806
         }
       ],
       "repositories": [
@@ -1981,6 +1980,7 @@
         "kombaxSocial.deletePost",
         "kombaxSocial.directory",
         "kombaxSocial.feed",
+        "kombaxSocial.headerActivity",
         "kombaxSocial.like",
         "kombaxSocial.markContactRead",
         "kombaxSocial.media",
@@ -2036,6 +2036,7 @@
         "./social-network.js",
         "../ui/conversation-ui.js",
         "../ui/events-inbox-r318.js",
+        "../i18n/explorers-r316-copy.js",
         "../i18n/index.js",
         "../i18n/user-content-translation.js",
         "../core/verification-visual.js",
@@ -2043,6 +2044,7 @@
         "./gateway.js",
         "./gateway.js",
         "./customer-operations.js",
+        "./showcase.js",
         "./owner-content-moderation.js"
       ],
       "guide_ids": [
@@ -3194,24 +3196,28 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
-      "lines": 686,
+      "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
+      "lines": 695,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 87
+          "line": 89
+        },
+        {
+          "name": "renderShowcaseMyInquiries",
+          "line": 216
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 641
+          "line": 650
         },
         {
           "name": "renderMyShowcase",
-          "line": 646
+          "line": 655
         },
         {
           "name": "renderShowcase",
-          "line": 674
+          "line": 683
         }
       ],
       "repositories": [
@@ -3289,6 +3295,8 @@
         "../core/platform.js",
         "../ui/components.js",
         "../ui/icons.js",
+        "../ui/conversation-ui.js",
+        "../i18n/messaging-overview-copy.js",
         "./public-profile.js",
         "../ui/brand-hero.js",
         "../ui/media-framing.js",
@@ -3801,11 +3809,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "57223648288176028674224ceb2f69a19e817e04eda1c2d3c1c11d7f4cfa8d7d"
+      "sha256": "e2685150e070b3ba82a7946139ab32b3d3f5370fe0f550192e6aa83872c6bf67"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "3061bc5da145503e323a11755e7f393eec4ece2877890985c7d9d1a123bccb13"
+      "sha256": "82585a9e2d7039c564672fc86cf4f1fa8d5dbcfc6770b2af1cd4e6e592fab93b"
     },
     {
       "path": "web/js/ui/usage-help.js",
@@ -3825,7 +3833,7 @@
     },
     {
       "path": "web/js/ui/conversation-ui.js",
-      "sha256": "208ffb46b3b312d641016ff1b69e54c5b2d3b027bd04b642da82123296b31296"
+      "sha256": "ad4cb8bf23bba7fa6718420c212170f0d439d1b1a8d37a53bcfb50ed49c4251b"
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",

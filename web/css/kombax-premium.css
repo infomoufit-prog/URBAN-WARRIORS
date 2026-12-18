@@ -1148,3 +1148,24 @@ video.kx-immersive-media-content{width:100%;height:100%}
 @media(forced-colors:active){
   .kx-messaging-overview::before,.kx-messaging-overview::after{display:none}
 }
+
+/* Messaging: the umbrella illustration belongs to the home, not to channel headers. */
+.kx-messaging-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.kx-messaging-tile{min-width:0;min-height:110px;display:grid;grid-template-columns:42px minmax(0,1fr) 17px;align-items:start;gap:11px;width:100%;padding:14px;border:1px solid #55436e;border-radius:16px;background:linear-gradient(150deg,#211832,#151123);color:#f8f3ff;text-align:start;font:inherit;cursor:pointer}
+.kx-messaging-tile[hidden]{display:none}
+.kx-messaging-tile:hover{border-color:#ad90da;background:linear-gradient(150deg,#302144,#1d152c)}
+.kx-messaging-tile:focus-visible{outline:2px solid #d2afff;outline-offset:3px}
+.kx-messaging-tile-icon{display:grid;place-items:center;inline-size:42px;block-size:42px;flex:none;border:1px solid #71578e;border-radius:12px;background:#302047;color:#e3c9ff}
+.kx-messaging-tile-copy{min-width:0;display:grid;gap:4px;padding-top:1px;line-height:1.28;overflow-wrap:anywhere}
+.kx-messaging-tile-copy strong{font-family:var(--kx-title,inherit);font-size:1rem}
+.kx-messaging-tile-copy small{color:#dfd3ed;font-size:.81rem;line-height:1.35}
+.kx-messaging-tile-arrow{color:#cfb7eb;margin-top:3px}
+.kx-messaging-channel-head{gap:12px;padding:12px 0;margin:0 0 12px;border-bottom:1px solid #55436e}
+.kx-messaging-channel-copy{display:flex;align-items:flex-start;gap:11px;min-width:0}
+.kx-messaging-channel-copy h1{margin:0;color:inherit;font-family:var(--kx-title,inherit);font-size:clamp(1.25rem,3vw,2rem);line-height:1.15;overflow-wrap:anywhere}
+.kx-messaging-channel-copy p{margin:.25rem 0 0;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
+.kx-messaging-help{margin-inline-start:auto;display:block}
+@media(max-width:1100px){.kx-messaging-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kx-messaging-grid{grid-template-columns:minmax(0,1fr);gap:8px}.kx-messaging-tile{min-height:76px;padding:11px}.kx-messaging-channel-head{flex-wrap:wrap}}
+
+.kx-messaging-tile-copy .kx-messaging-unread:not([hidden]){display:inline-flex;justify-self:start;align-items:center;border:1px solid #9473bb;border-radius:20px;padding:3px 8px;background:#32234f;color:#f5e9ff;font-weight:700}

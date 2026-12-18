@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:40:48.885Z",
+  "generated_at": "2026-12-18T22:08:15.015Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -152,6 +152,7 @@
     "web/js/ui/club-area-navigation.js",
     "web/js/ui/components.js",
     "web/js/ui/conversation-ui.js",
+    "web/js/ui/event-workspace-r323.js",
     "web/js/ui/events-inbox-r318.js",
     "web/js/ui/icons.js",
     "web/js/ui/managed-profile-navigation.js",
@@ -167,8 +168,8 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5443,
-  "covered": 5193,
+  "phrases": 5441,
+  "covered": 5191,
   "unresolved": 250,
   "coverage": 95.41,
   "skipped": 510,
@@ -750,8 +751,8 @@
       "coverage": 100
     },
     "web/js/modules/kombax-social.js": {
-      "total": 260,
-      "covered": 260,
+      "total": 258,
+      "covered": 258,
       "skipped": 12,
       "coverage": 100
     },
@@ -1074,6 +1075,12 @@
       "coverage": 100
     },
     "web/js/ui/conversation-ui.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/event-workspace-r323.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,

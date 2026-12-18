@@ -641,12 +641,12 @@
       "rules": [
         "Diferencia comunicaciones oficiales de publicaciones sociales.",
         "Utiliza los canales internos para información operativa del club.",
-        "Comprueba la cuenta, el espacio y la identidad activos.",
-        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados."
+        "Abre Mensajería y elige el canal.",
+        "Vuelve a la portada o cierra la vista secundaria con la X."
       ],
       "scope": "club",
       "memberOnly": false,
-      "concept": "Publica información oficial del club para los destinatarios adecuados.",
+      "concept": "Mensajería reúne los canales disponibles en una sola portada. Social es para conversaciones privadas de la red. Showcase conserva los datos del producto. Events coordina grupos de un evento. Grupos y avisos depende de tu club y de tus permisos.",
       "explanations": []
     },
     {

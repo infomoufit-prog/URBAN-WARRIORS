@@ -5,7 +5,7 @@ export function releaseConfig(config,env){
  const next=structuredClone(config),preview=['deploy-preview','branch-deploy'].includes(env.CONTEXT);
  if(preview){
   const u=new URL(env.KX_TEST_SUPABASE_URL||'invalid');
-  const web=new URL(env.KX_TEST_WEB_URL||'invalid');
+  const netlifyPreview = /^https:\/\/deploy-preview-\d+--urban01\.netlify\.app\/?$/i.test(env.DEPLOY_PRIME_URL||'') ? env.DEPLOY_PRIME_URL : ''; const web=new URL(env.KX_TEST_WEB_URL||netlifyPreview||'invalid');
   if(u.protocol!=='https:'||!u.hostname.endsWith('.supabase.co')||u.hostname===productionRef+'.supabase.co'||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('Explicit isolated Supabase URL required');
   if(web.protocol!=='https:'||['kombax.es','www.kombax.es'].includes(web.hostname)||web.username||web.password||web.pathname!=='/'||web.search||web.hash)throw Error('Explicit isolated web URL required');
   if(!/^(?:sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_.-]+)$/.test(env.KX_TEST_SUPABASE_KEY||''))throw Error('Test publishable key required');

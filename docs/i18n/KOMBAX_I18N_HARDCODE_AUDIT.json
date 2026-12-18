@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T12:40:50.255Z",
+  "generated_at": "2026-12-18T22:08:15.875Z",
   "policy": "All KOMBAX-generated visible copy must use i18n. User-created content remains original and may be translated on demand in a later feature.",
-  "files_scanned": 185,
+  "files_scanned": 187,
   "system_ui_candidates": 3072,
   "target_block_1_system_ui_candidates": 595,
   "target_files": [
@@ -11222,1295 +11222,1295 @@
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 27,
+      "line": 28,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "es:['Privacidad','Condiciones','Contacto'],en:['Privacy','Terms','Contact'],fr:['Confidentialité','Conditions','Contact'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 70,
+      "line": 71,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "id:'miembro_familia',label:'Miembro / Familiar',icon:'identity',accent:'#5B8CFF',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 71,
+      "line": 72,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "description:'Vincula tu cuenta con un club como practicante/miembro o familiar/tutor. La publicación Social como Miembro solo se habilita cuando el club confirma la membresía.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 72,
+      "line": 73,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "benefits:['Buscar o invitar a mi club','Membresía aprobada por el club','Compatible con Competidor y Profesional']"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 74,
+      "line": 75,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const ONBOARDING_PROFILE_ORDER=Object.freeze(['espectador','miembro_familia','competidor','club','federacion','marca','profesional','media']);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 83,
+      "line": 84,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(type==='club'?'Esta cuenta ya gestiona un Club o tiene un alta de Club pendiente.':'Ya existe este tipo de perfil o una solicitud equivalente en esta cuenta.','warning');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 100,
+      "line": 101,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const COMMERCIAL_TYPE_AUDIENCE=Object.freeze({club:'club',marca:'brand',federacion:'federation'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 109,
+      "line": 110,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const identityI18nKey=type=>({club:'club',marca:'brand',federacion:'federation',competidor:'fighter',profesional:'professional',media:'media',espectador:'spectator'}[type]||type);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 111,
+      "line": 112,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "club:{icon:'club',commercial:true},marca:{icon:'brand',commercial:true},federacion:{icon:'federation',commercial:true},competidor:{icon:'fighter',commercial:false},profesional:{icon:'professional',commercial:false},media:{icon:'sparkles',commercial:false},espectador:{icon:'spectator',commercial:false}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 129,
+      "line": 130,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const action=type==='espectador'?t('marketing.gateway.actions.continueSpectator'):profile?t('marketing.gateway.actions.continueProfile'):isCommercial?`Crear identidad ${item.label} gratuita`:t('marketing.gateway.actions.createProfile',{profile:item.label});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 134,
+      "line": 135,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-identity-intro-hero\"><div class=\"kx-identity-intro-icon\">${featureIcon(item.icon||'identity',{size:76})}</div><div><span>${esc(item.eyebrow||item.label)}</span><h1>${esc(item.headline||item.label)}</h1><p>${esc(item.lead||item.description||'')}</p><div class=\"kx-identity-intro-tags\"><b>${t('marketing"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 172,
+      "line": 173,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"kx-member-family-back\" type=\"button\" aria-label=\"${t('marketing.gateway.actions.back')}\">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span class=\"gateway-directory-step\">MIEMBRO / FAMILIAR</span></div>"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 173,
+      "line": 174,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-identity-intro-hero\"><div class=\"kx-identity-intro-icon\">${featureIcon('identity',{size:76})}</div><div><span>PERFIL PÚBLICO + VINCULACIÓN CON CLUB</span><h1>Miembro, practicante o familiar</h1><p>Tu cuenta KOMBAX es gratuita. Como Miembro/Practicante puedes crear tu perfil público aunque tu club tod"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 174,
+      "line": 175,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-identity-intro-body\"><div class=\"kx-identity-intro-panel\"><span>QUÉ PUEDES HACER DESDE EL PRINCIPIO</span><ul><li>Crear y compartir tu perfil público de Miembro/Practicante.</li><li>Añadir foto de perfil, banner, bio e información deportiva.</li><li>Subir fotos y vídeos a tu álbum: forman parte de tu"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 175,
+      "line": 176,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-identity-intro-actions\"><button class=\"btn btn-primary\" id=\"kx-member-public-profile\" type=\"button\">Crear / abrir mi perfil público</button><button class=\"btn btn-ghost\" id=\"kx-member-family-link\" type=\"button\">Buscar y vincular mi club</button><button class=\"btn btn-ghost\" id=\"kx-member-family-competito"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 181,
+      "line": 182,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('kx-member-family-competitor')?.addEventListener('click',()=>renderIdentityPresentation('competidor',{onBack:()=>renderMemberFamilyPresentation({onBack})}));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 195,
+      "line": 196,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "usageHelpInitial:true,title:'Crear mi perfil público',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 196,
+      "line": 197,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:'No necesitas pertenecer a un club. El perfil y el álbum son independientes del permiso para publicar en el feed.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 199,
+      "line": 200,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date',required:true,full:true,help:'Se usa de forma privada para aplicar las reglas de edad. Si eres menor de 18 años, el chat directo y las compras sujetas a mayoría de edad seguirán bloqueados.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 200,
+      "line": 201,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'acepta_normas',label:'Acepto las normas de uso del espacio público KOMBAX',type:'checkbox',required:true,value:false,full:true},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 201,
+      "line": 202,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'acepta_privacidad',label:'He leído la información de privacidad aplicable al perfil público',type:'checkbox',required:true,value:false,full:true}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 203,
+      "line": 204,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "submitText:'Crear perfil público',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 205,
+      "line": 206,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!v.acepta_normas||!v.acepta_privacidad)throw new Error('Debes aceptar las normas y la información de privacidad.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 208,
+      "line": 209,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "closeModal();toast('Perfil público de Miembro/Practicante creado. La publicación Social seguirá bloqueada hasta que un club confirme tu membresía.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 218,
+      "line": 219,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "es:['Explorar Kombax','Explorar Showcase','Mira productos sin cuenta.','Kombax Social','Entra con tu cuenta.','Inicia sesión o crea una cuenta para entrar en Kombax Social.'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 219,
+      "line": 220,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "ca:['Explora Kombax','Explora Showcase','Mira productes sense compte.','Kombax Social','Accedeix amb el teu compte.','Inicia sessió o crea un compte per entrar a Kombax Social.'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 229,
+      "line": 230,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "if(!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required||workspace?.profileId!==profileId||workspace?.type!==profileType||!['marca','federacion','competidor','profesional'].includes(profileType))return;"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 280,
+      "line": 298,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "es:['Asistente virtual','¿Necesitas ayuda?','Soy Kombax Assist. Pregúntame gratis cómo usar Kombax, sin crear una cuenta.','Hablar con Assist'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 281,
+      "line": 299,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "ca:['Assistent virtual','Necessites ajuda?','Soc Kombax Assist. Pregunta’m gratis com fer servir Kombax, sense crear cap compte.','Parla amb Assist'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 286,
+      "line": 304,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const quickHelp={es:'Ayuda gratis',ca:'Ajuda gratuïta',en:'Free help'}[kxGetLocale().split('-')[0]]||'Free help';"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 372,
+      "line": 391,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast('Accede con tu cuenta KOMBAX para solicitar la vinculación con un club.','warning');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 377,
+      "line": 396,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!clubId){toast('Este club todavía no admite solicitudes desde KOMBAX.','warning');return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 380,
+      "line": 399,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const activeRows=(Array.isArray(memberships)?memberships:[]).filter(row=>String(row.club_id)===String(clubId)&&row.estado==='activo');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 381,
+      "line": 400,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const participantLinked=activeRows.some(row=>row.modo==='alumno');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 382,
+      "line": 401,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const familyLinked=activeRows.some(row=>row.modo==='tutor');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 385,
+      "line": 404,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "confirmDialog('Vincular mi ficha existente',`Hemos encontrado una ficha en ${club.nombre} asociada a tu correo confirmado. El club debe verificar y aprobar la vinculación. No crearemos otra ficha.`,async()=>{"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 387,
+      "line": 406,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(result?.already_linked?'Esta ficha ya está vinculada a tu cuenta.':result?.already_pending?'Ya existe una solicitud pendiente para esta ficha.':'Solicitud de vinculación enviada para revisión del club.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 388,
+      "line": 407,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "},{confirmText:'Solicitar vinculación'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 392,
+      "line": 411,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "?[{value:'family',label:'Familiar / Tutor (otro espacio)'}]"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 393,
+      "line": 412,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": ":[{value:'member',label:'Miembro / Practicante'},{value:'family',label:'Familiar / Tutor'}];"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 395,
+      "line": 414,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:participantLinked?`Añadir mi espacio familiar en ${club.nombre}`:`Solicitar vinculación con ${club.nombre}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 397,
+      "line": 416,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "?'Tu acceso como participante ya está aprobado. Puedes solicitar también un vínculo familiar para gestionar a tus hijos, sin otra cuenta.'"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 398,
+      "line": 417,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": ":familyLinked?'Tu relación familiar sigue activa. También puedes solicitar acceso como participante desde esta cuenta.':'No necesitas código. El club revisará tu solicitud antes de darte acceso. Si ya existe tu ficha, se vinculará sin duplicarla.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 401,
+      "line": 420,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'mensaje',label:'Mensaje para el club',type:'textarea',rows:4,required:true,full:true,value:participantLinked?'Ya participo en el club y solicito también acceso como padre, madre o tutor. Por favor, revisad mi relación familiar.':'Solicito vincular mi cuenta KOMBAX con el club. Por favor, revisad y autorizad mi a"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 403,
+      "line": 422,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "submitText:'Enviar solicitud al club',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 406,
+      "line": 425,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "const result=await repos.kombaxMemberships.contactClub(clubId,values.mensaje,kind);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 407,
+      "line": 426,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(result?.already_linked?'Ya tienes el acceso de participante activo.':result?.already_pending?'Ya existe una solicitud pendiente para este club.':'Solicitud recibida. El club revisará tu vinculación; no necesitas otra cuenta ni código.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 411,
+      "line": 430,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){setError(error);toast('No se pudo comprobar la vinculación. Revisa que tu correo esté confirmado.','error');}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 427,
+      "line": 446,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-club-onboarding-cta\"><div><strong>${mode==='member'?'¿Tu club aún no aparece?':t('marketing.gateway.directory.notYet')}</strong><span>${mode==='member'?'Puedes invitarlo a KOMBAX y solicitar después tu vinculación.':t('marketing.gateway.directory.notYetBody')}</span></div><button class=\"btn btn-ghost\" id"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 437,
+      "line": 456,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:'Invitar a mi club',subtitle:'Prepararemos un correo para que tú mismo se lo envíes al club.',fields:[{name:'email',label:'Correo del club',type:'email',required:true},{name:'nombre',label:'Nombre del club',required:true}],submitText:'Preparar invitación',onSubmit:async values=>{const subject='Invitació"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 482,
+      "line": 501,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "host.innerHTML=`<button type=\"button\" class=\"gateway-path kx-pilot-club-path\" id=\"gateway-pilot-club\"><span class=\"gateway-path-icon\">${featureIcon('club',{size:54})}</span><span class=\"gateway-path-copy\"><em>VENTANA TEMPORAL · ${metricPilotSlots(pilot)}</em><strong>Alta como Club Piloto</strong><small>Alta directa sin"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 486,
+      "line": 505,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function metricPilotSlots(pilot){const remaining=Math.max(0,Number(pilot?.slots_remaining||0));return `${remaining} ${remaining===1?'plaza disponible':'plazas disponibles'}`;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 490,
+      "line": 509,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const {wrap}=openDetail({title:'Alta Club Piloto',subtitle:'Alta directa durante la ventana temporal del piloto.',width:'640px',body:'<div class=\"gateway-auth-explain\"><strong>No necesitas código de invitación</strong><p>Crea o utiliza tu cuenta KOMBAX. Tras confirmar el correo, completarás los datos básicos y, mientra"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 497,
+      "line": 516,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!pilot?.open||Number(pilot?.slots_remaining||0)<=0){clearPilotPending();toast('La ventana de alta Club Piloto está cerrada o ya no quedan plazas.','warning');return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 499,
+      "line": 518,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(state.session?.platform_legal_required===true){setPilotPending();toast('Revisa primero las Condiciones y la Política de Privacidad de KOMBAX.','warning');renderDirectProfileHub({onBack,pendingType:'club'});return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 501,
+      "line": 520,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:'Alta Club Piloto',subtitle:'Alta directa · sin código de invitación · Premium piloto · sin documentación inicial.',width:'820px',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 504,
+      "line": 523,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'lema',label:'Lema público',maxLength:180},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 505,
+      "line": 524,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'descripcion',label:'Presentación pública',type:'textarea',rows:4,maxLength:1200,full:true},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 506,
+      "line": 525,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública · opcional',help:'Puedes completarla después desde el perfil del Club.'},{name:'ciudad',label:'Ciudad'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 507,
+      "line": 526,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'provincia',label:'Provincia / región'},{name:'pais',label:'País',value:'España'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 508,
+      "line": 527,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'disciplinas',label:'Disciplinas · opcional',full:true,help:'Separadas por comas; máximo 12. Puedes configurarlas después.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 509,
+      "line": 528,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'telefono',label:'Teléfono de contacto del Club · opcional',help:'Puedes completarlo después.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 510,
+      "line": 529,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'web_publica',label:'Web pública HTTPS',type:'url',full:true},{name:'instagram',label:'Instagram público',full:true,placeholder:'@username · https://www.instagram.com/username/'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 511,
+      "line": 530,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'declaration',label:'Confirmo que los datos introducidos son correctos y que solicito activar este Club en el programa piloto KOMBAX',type:'checkbox',required:true,value:false,full:true}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 513,
+      "line": 532,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "submitText:'Activar Club Piloto',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 519,
+      "line": 538,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "await backend.restore().catch(()=>null);closeModal();toast('Club Piloto activado. Premium piloto y vinculación de miembros disponibles.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 540,
+      "line": 559,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const birth=validateBirthDate(v.fecha_nacimiento,{minAge:16,minimumMessage:'La cuenta KOMBAX independiente está disponible a partir de los 16 años. Si eres menor, utiliza el acceso familiar/tutor.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 564,
+      "line": 583,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "...(!pendingType&&!onAuthenticated?[{name:'entry_destination',label:'¿Dónde quieres entrar?',type:'select',required:true,value:'direct',options:[{value:'direct',label:'Entrar a un perfil o club'},{value:'account',label:'Gestionar mi cuenta e identidades'}],help:'Si tienes varios espacios, podrás elegir cuál abrir. Esta"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 592,
+      "line": 611,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'nombre_publico',label:type==='marca'?'Nombre oficial':type==='federacion'?'Nombre institucional':'Nombre público',required:true,minLength:2,maxLength:160,full:true,value:profile.nombre_publico||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 593,
+      "line": 612,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'descripcion',label:'Presentación pública',type:'textarea',rows:5,maxLength:1600,full:true,value:profile.descripcion||'',help:'No incluyas teléfono, email, domicilio, fecha de nacimiento ni documentación privada.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 594,
+      "line": 613,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública',value:profile.ubicacion||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 595,
+      "line": 614,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'disciplinas',label:'Disciplinas',value:(profile.disciplinas||[]).join(', '),help:'Separadas por comas; máximo 12.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 596,
+      "line": 615,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:type==='competidor'?'Categoría / nivel':'Especialidad / categoría',value:profile.categoria||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 597,
+      "line": 616,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'club_declarado',label:type==='competidor'?'Club deportivo declarado':'Entidad o vínculo principal',value:profile.club_declarado||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 598,
+      "line": 617,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'web_publica',label:'Web pública HTTPS',type:'url',full:true,value:profile.web_publica||''}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 600,
+      "line": 619,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='competidor'&&memberProfiles.length)fields.splice(2,0,{name:'miembro_social_id',label:'Mi perfil de Miembro',type:'select',required:true,value:memberProfiles.find(x=>String(x.identidad_social_id||'')===String(profile.origen_identidad_social_id||''))?.id||memberProfiles[0].id,options:memberProfiles.map(x=>({va"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 601,
+      "line": 620,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='profesional'){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 602,
+      "line": 621,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(1,0,{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',required:!profile.id,value:'',help:'Perfil Profesional: alta autónoma 18+. Nunca se muestra públicamente.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 603,
+      "line": 622,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(2,0,{name:'especialidad_principal',label:'Especialidad principal · opcional',type:'select',value:profile.profesional_especialidad_principal||'',options:[{value:'',label:'Completar más adelante'},...PROFESSIONAL_SPECIALTIES.map(x=>({value:x.code,label:x.name}))],full:true,help:'El Perfil Social puede crear"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 604,
+      "line": 623,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(3,0,{name:'especialidades_secundarias',label:'Especialidades secundarias',value:(profile.profesional_especialidades_secundarias||[]).join(', '),full:true,help:'Opcional. Usa códigos separados por comas; máximo 4 y nunca repitas la principal.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 607,
+      "line": 626,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(1,0,{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',required:!profile.id,value:'',help:'Espectador: alta autónoma 16+. Perfil público básico, sin álbum ni publicación Social.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 615,
+      "line": 634,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const fields=[{name:'nombre_publico',label:type==='club'?'Nombre del club':`Nombre público de ${TYPE_LABEL[type]||type}`,required:true,minLength:2,maxLength:160,full:true,value:application?.nombre_publico||profile?.nombre_publico||''}];"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 616,
+      "line": 635,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='competidor')fields.push("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 617,
+      "line": 636,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública',value:data.ubicacion||profile?.ubicacion||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 619,
+      "line": 638,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:'Categoría / nivel',value:data.categoria||profile?.categoria||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 622,
+      "line": 641,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',value:verify.fecha_nacimiento||'',help:profile?.origen_identidad_social_id?'Si vienes de un Club, prevalece la edad verificada por el Club.':'Alta autónoma de Competidor: 16+.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 623,
+      "line": 642,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'email',label:'Email de verificación · privado',type:'email',required:true,value:verify.email||''}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 625,
+      "line": 644,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='marca')fields.push("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 626,
+      "line": 645,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:'Categoría comercial',required:true,value:data.categoria||profile?.categoria||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 628,
+      "line": 647,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'razon_social',label:'Razón social · privada',required:true,value:verify.razon_social||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 635,
+      "line": 654,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'pais',label:'País',required:true,value:data.pais||''},{name:'territorio',label:'Territorio / ámbito',required:true,value:data.territorio||profile?.ubicacion||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 640,
+      "line": 659,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'registro_entidad',label:'Registro / número oficial · privado',required:true,value:verify.registro_entidad||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 643,
+      "line": 662,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='marca'||type==='federacion'){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 646,
+      "line": 665,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'plan_codigo',label:'Plan opcional',type:'select',value:verify.plan_codigo||selected.plan_code||'',options:[{value:'',label:'Solo identidad pública gratuita'},...commercialPlanOptions(type)],full:true,help:'Puedes solicitar la identidad pública sin plan. La verificación no realiza ningún cobro ni activa funciones"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 650,
+      "line": 669,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='profesional')fields.push("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 651,
+      "line": 670,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'especialidad_principal',label:'Especialidad profesional',type:'select',required:true,value:data.especialidad_principal||profile?.profesional_especialidad_principal||'entrenador',options:PROFESSIONAL_SPECIALTIES.map(x=>({value:x.code,label:x.name})),full:true},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 654,
+      "line": 673,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',value:verify.fecha_nacimiento||'',help:'Debe acreditar 18+; si ya se validó en el perfil puede dejarse sin cambios.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 655,
+      "line": 674,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'email',label:'Email profesional · privado',type:'email',required:true,value:verify.email||''}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 658,
+      "line": 677,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'lema',label:'Lema público',maxLength:180,value:data.lema||''},{name:'descripcion',label:'Presentación pública',type:'textarea',rows:4,maxLength:1200,full:true,value:data.descripcion||'',help:'Será la presentación inicial del perfil público del Club.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 659,
+      "line": 678,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública',required:true,value:data.ubicacion||''},{name:'ciudad',label:'Ciudad',value:data.ciudad||''},{name:'provincia',label:'Provincia / región',value:data.provincia||''},{name:'pais',label:'País',required:true,value:data.pais||'España'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 660,
+      "line": 679,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'disciplinas',label:'Disciplina(s)',required:true,value:Array.isArray(data.disciplinas)?data.disciplinas.join(', '):String(data.disciplinas||''),help:'Separadas por comas; máximo 12.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 661,
+      "line": 680,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'web_publica',label:'Web HTTPS',type:'url',value:data.web_publica||''},{name:'instagram',label:'Instagram público',value:data.instagram||''},{name:'tiktok',label:'TikTok público',value:data.tiktok||''},{name:'youtube',label:'YouTube público',value:data.youtube||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 662,
+      "line": 681,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'forma_entidad',label:'Tipo de club / entidad · privado',type:'select',value:verify.forma_entidad||'club_deportivo',options:[{value:'club_deportivo',label:'Club deportivo'},{value:'asociacion',label:'Asociación'},{value:'autonomo',label:'Profesional / autónomo'},{value:'gimnasio',label:'Gimnasio / centro deportiv"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 663,
+      "line": 682,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'nombre_legal',label:'Nombre legal · privado',required:true,value:verify.nombre_legal||''},{name:'cif',label:'CIF / identificación fiscal · privado',value:verify.cif||verify.tax_id||'',help:'Opcional en la verificación inicial. No todos los clubes operan con la misma forma jurídica.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 664,
+      "line": 683,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'email_oficial',label:'Email oficial · privado',type:'email',required:true,value:verify.email_oficial||''},{name:'telefono',label:'Teléfono oficial · privado',required:true,value:verify.telefono||''},{name:'direccion',label:'Dirección administrativa o zona de actividad · privada',value:verify.direccion||'',full:t"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 665,
+      "line": 684,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'responsable',label:'Responsable del club',required:true,value:verify.responsable||''},{name:'rol_responsable',label:'Cargo / relación con el club',required:true,value:verify.rol_responsable||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 666,
+      "line": 685,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'plan_codigo',label:'Plan opcional',type:'select',value:verify.plan_codigo||selectedCommercialPlan('club').plan_code||'',options:[{value:'',label:'Solo perfil público gratuito'},...commercialPlanOptions('club')],full:true,help:'Puedes solicitar el perfil público sin contratar la gestión privada. La verificación d"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 669,
+      "line": 688,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='club')fields.push({name:'tipo_acreditacion',label:'Tipo de acreditación',type:'select',required:true,value:'Documento del club / centro',options:[{value:'Licencia / acreditación federativa',label:'Licencia / acreditación federativa'},{value:'Registro de club o asociación',label:'Registro de club o asociación"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 672,
+      "line": 691,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'evidencia',label:type==='club'?'Cómo podemos comprobar que el club existe y que puedes representarlo':mediaVerification?'Portfolio / referencias / actividad verificable':'Cómo podemos verificar esta identidad',type:'textarea',rows:4,maxLength:1200,required:true,full:true,value:verify.evidencia||'',help:type==='c"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 673,
+      "line": 692,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'documento',label:type==='club'?'Documento acreditativo privado':mediaVerification?'Documento adicional · opcional':'Documento acreditativo',type:'file',accept:'.pdf,image/jpeg,image/png,image/webp',required:!mediaVerification&&!application,full:true,help:type==='club'?'Necesario para enviar una solicitud nueva. "
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 674,
+      "line": 693,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'declaration',label:'Declaro que la información es correcta y que estoy autorizado para representar esta identidad',type:'checkbox',value:application?.declaracion_aceptada===true,required:true,full:true}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 682,
+      "line": 701,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:application?.estado==='needs_information'?'Completar solicitud':`Solicitar perfil ${TYPE_LABEL[type]||type}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 683,
+      "line": 702,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:'La solicitud se estudia antes de conceder la identidad oficial. Pagar nunca concede la insignia automáticamente.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 684,
+      "line": 703,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "width:'900px',fields:applicationFields(type,profile,application),submitText:'Guardar y enviar',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 686,
+      "line": 705,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!v.declaration)throw new Error('Debes confirmar la declaración de identidad y representación.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 691,
+      "line": 710,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const row=saved?.data||saved;const id=row?.id||application?.id;if(!id)throw new Error('No se pudo verificar el identificador de la solicitud guardada.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 695,
+      "line": 714,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(commercialAudienceForType(type))clearCommercialSelection(type);toast('Solicitud enviada a revisión KOMBAX');await renderDirectProfileHub({onBack});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 703,
+      "line": 722,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "usageHelpInitial:!profile,title:profile?'Editar perfil KOMBAX':`Preparar solicitud ${TYPE_LABEL[type]||type}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 704,
+      "line": 723,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:type==='competidor'?'Tu cuenta personal puede solicitar Competidor de forma autónoma. No necesitas un Club; si ya eres Miembro puedes conservar publicaciones y Mi red. La habilitación requiere revisión o autorización de piloto; se mantienen las condiciones de Social.':type==='espectador'?'Perfil público básico"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 705,
+      "line": 724,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "width:'840px',initial:profile||{},fields:profileFields(type,profile||{},memberProfiles),submitText:'Guardar borrador',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 709,
+      "line": 728,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const saved=result?.data||result;toast(profile?'Perfil actualizado':saved?.verificacion_version==='pilot-owner-authorized-fix18'?'Perfil Competidor habilitado para el piloto':'Borrador de solicitud creado');if(!profile&&saved?.id&&commercialAudienceForType(type)&&selectedCommercialPlan(type).plan_code)sessionStorage.se"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 718,
+      "line": 737,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const photos=spectator?[]:rows.filter(x=>x.tipo==='photo'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 719,
+      "line": 738,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const videos=spectator?[]:rows.filter(x=>x.tipo==='video'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 720,
+      "line": 739,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const avatar=rows.find(x=>x.tipo==='avatar'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 721,
+      "line": 740,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const banner=rows.find(x=>x.tipo==='banner'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 724,
+      "line": 743,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const tile=m=>`<article class=\"kx-album-tile\">${m.tipo==='video'?`<div class=\"kx-album-video-shell\"><video ${mediaFrameAttrs(m.media_presentation,'album')} src=\"${esc(mediaUrl(m))}\" ${mediaPoster(m)?`poster=\"${esc(mediaPoster(m))}\"`:''} preload=\"metadata\" controls playsinline></video><button type=\"button\" class=\"kx-pro"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 726,
+      "line": 745,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:spectator?`Foto y banner · ${profile.nombre_publico}`:`Álbum · ${profile.nombre_publico}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 727,
+      "line": 746,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:spectator?'El perfil Espectador no dispone de álbum ni de publicación Social.':`${photos.length}/10 fotos · ${videos.length}/3 vídeos · vídeo máximo 60 s`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 729,
+      "line": 748,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "body:`<div class=\"kx-album-hero\">${avatar?`<div><img ${mediaFrameAttrs(avatar.media_presentation,'avatar').replace('class=\"kx-media-frame-img\"','class=\"kx-media-frame-img kx-avatar-preview\"')} src=\"${esc(mediaUrl(avatar))}\" alt=\"\"><button class=\"btn btn-ghost btn-sm\" data-kx-media-frame=\"${esc(avatar.id)}\" data-kx-fram"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 730,
+      "line": 749,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "actions:'<button class=\"btn btn-ghost\" id=\"kx-album-close\">Cerrar</button>'"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 736,
+      "line": 755,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:`Subir ${type==='photo'?'foto':type==='video'?'vídeo':type}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 737,
+      "line": 756,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:type==='video'?'El vídeo se valida antes de guardar: máximo 60 segundos en MP4/HD recomendado.':'Las imágenes se optimizan antes de almacenarse.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 743,
+      "line": 762,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-direct-media-open]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxDirectMediaOpen));if(!media)return;openImmersiveMedia({src:mediaUrl(media),type:'image',alt:`Foto del perfil ${profile.nombre_publico}`});}));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 744,
+      "line": 763,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-direct-video-open]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxDirectVideoOpen));if(!media)return;openImmersiveMedia({src:mediaUrl(media),type:'video',poster:mediaPoster(media),alt:`Vídeo del perfil ${profile.nomb"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 745,
+      "line": 764,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-media-frame]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxMediaFrame));if(!media)return;const preset=button.dataset.kxFramePreset||(['photo','video'].includes(media.tipo)?'album':media.tipo);openMediaFramingEditor("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 746,
+      "line": 765,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-direct-video-cover]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxDirectVideoCover));if(!media||media.tipo!=='video')return;openVideoCoverEditor({src:mediaUrl(media),initial:media.media_presentation,title:'Portada d"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 749,
+      "line": 768,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "confirmDialog('Eliminar multimedia','Dejará de mostrarse en el perfil. El registro mantiene trazabilidad.',async()=>{await repos.kombaxProfiles.removeMedia(media);toast('Multimedia eliminada');closeModal();await onChanged?.();await openAlbum(profile,{onBack,onChanged});},{confirmText:'Eliminar',danger:true});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 754,
+      "line": 773,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const stateLabel=WORKFLOW_LABEL[app.estado]||app.estado;"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 755,
+      "line": 774,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const statusCopy=reviewStatusCopy(app.estado);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 757,
+      "line": 776,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const pilotInfo=app.tipo==='club'&&app.datos_verificacion?.pilot_requested===true?'<div class=\"kx-review-status neutral\"><strong>Piloto solicitado</strong><span>La plaza y el nivel de acceso requieren confirmación de KOMBAX. No necesitas tarjeta para el piloto.</span></div>':'';"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 758,
+      "line": 777,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "return `<article class=\"kx-application-card\"><header><div><span>VERIFICACIÓN</span><strong>${esc(TYPE_LABEL[app.tipo]||app.tipo)}</strong></div><b class=\"kx-state ${esc(workflowTone(app.estado))}\">${esc(stateLabel)}</b></header><p>${esc(app.nombre_publico)}</p>${pilotInfo}${planInfo}${statusCopy?`<div class=\"kx-review-"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 763,
+      "line": 782,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const rows=await repos.accountDeletion.list().catch(()=>[]);const open=rows.filter(x=>['requested','in_review','needs_information','confirmed'].includes(x.estado));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 764,
+      "line": 783,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const modal=openDetail({title:'Eliminar cuenta KOMBAX',subtitle:'Solicitud trazable de datos y cuenta',width:'720px',body:`<div class=\"kx-deletion-center\"><div class=\"alert alert-warning\"><strong>No se borra trazabilidad legal de forma indiscriminada</strong><span>La solicitud afecta a tu cuenta y datos eliminables. Lo"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 765,
+      "line": 784,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "modal.wrap.querySelector('#kx-delete-request')?.addEventListener('click',()=>openForm({title:'Solicitar eliminación',subtitle:'Puedes indicar un motivo opcional.',fields:[{name:'motivo',label:'Motivo',type:'textarea',rows:4,full:true,maxLength:1200}],submitText:'Enviar solicitud',onSubmit:async v=>{await repos.accountD"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 766,
+      "line": 785,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "modal.wrap.querySelectorAll('[data-kx-delete-cancel]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Cancelar solicitud','La solicitud dejará de tramitarse.',async()=>{await repos.accountDeletion.cancel(b.dataset.kxDeleteCancel);toast('Solicitud cancelada');closeModal();setTimeout(openGlobalDeletionCenter,18"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 809,
+      "line": 828,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setAppHtml(`<main class=\"kombax-gateway direct-mode gateway-premium\" data-kombax-view=\"platform-legal-required\"><div class=\"gateway-ambient\" aria-hidden=\"true\"><i></i><i></i><i></i></div><section class=\"gateway-directory premium-surface\"><div class=\"gateway-directory-top\">${mark({compact:true})}<span class=\"gateway-dir"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 815,
+      "line": 834,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setAppHtml(`<main class=\"kombax-gateway direct-mode gateway-premium\" data-kombax-view=\"profile-hub\"><div class=\"gateway-ambient\" aria-hidden=\"true\"><i></i><i></i><i></i></div><section class=\"gateway-directory premium-surface\"><div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"kx-hub-back\" type=\""
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 824,
+      "line": 843,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const memberProfilesBase=supportDirect?[]:(socialProfiles||[]).filter(x=>x.sujeto_tipo==='miembro');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 834,
+      "line": 853,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const memberMemberships=membershipRows.filter(x=>x.modo==='alumno'&&x.estado==='activo');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 835,
+      "line": 854,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const familyMemberships=membershipRows.filter(x=>x.modo==='tutor'&&x.estado==='activo');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 842,
+      "line": 861,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const membershipCards=membershipRows.map(m=>`<article class=\"kx-profile-owned kx-member-identity\"><header><div class=\"direct-profile-icon\">${featureIcon('identity',{size:44})}</div><div><span>${m.modo==='alumno'?'MIEMBRO / PRACTICANTE':'FAMILIAR / TUTOR'}</span><strong>${esc(m.modo==='alumno'?`${m.alumno_nombre||''} ${"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 843,
+      "line": 862,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const memberPublicCard=memberPublicProfile?`<article class=\"kx-profile-owned kx-member-public-identity\"><header><div class=\"direct-profile-icon\">${featureIcon('identity',{size:44})}</div><div><span>PERFIL PÚBLICO · MIEMBRO / PRACTICANTE</span><strong>${esc(memberPublicProfile.nombre_publico||state.session?.nombre||'Mi "
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 848,
+      "line": 867,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"kx-hub-back\" type=\"button\" aria-label=\"${t('marketing.gateway.actions.back')}\">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<button class=\"btn btn-ghost btn-sm\" id=\"kx-hub-home\" type=\"button\">${icon('home',{size:16})} Inicio</"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 849,
+      "line": 868,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${supportDirect?`<div class=\"kx-support-mode-banner embedded\"><div>${icon('shieldCheck',{size:18})}<span><strong>MODO SOPORTE KOMBAX</strong><small>${esc(state.session?.support_name||'Perfil')} · ${esc(state.session?.support_reason||'Acceso administrativo auditado')}</small></span></div><button class=\"btn btn-ghost btn"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 850,
+      "line": 869,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<header class=\"kx-hub-header\"><div><span class=\"gateway-eyebrow\">${supportDirect?'SOPORTE ADMINISTRATIVO':freeUnconfiguredAccount?'CUENTA KOMBAX GRATUITA':memberMemberships.length?'MIEMBRO / PRACTICANTE · CUENTA GRATUITA':familyMemberships.length?'FAMILIAR / TUTOR · CUENTA GRATUITA':'IDENTIDAD GLOBAL'}</span><h1>${esc("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 851,
+      "line": 870,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${freeUnconfiguredAccount?`<section class=\"premium-empty\" data-profile-onboarding><strong>${esc(t('marketing.space.profile'))}</strong><p>${esc(t('marketing.space.noProfile'))}</p><p>El perfil Espectador es gratuito: permite comentar, dar «me gusta» y guardar, sin publicar. Si eliges otro tipo de perfil, publicar requi"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 852,
+      "line": 871,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${supportDirect?'':`<div class=\"kx-hub-actions ${freeUnconfiguredAccount?'spectator-minimal':''}\">${activeAccountPolicy.canCreate?`<button class=\"btn btn-primary\" id=\"kx-new-profile\">Solicitar un perfil</button>`:''}<button class=\"btn btn-ghost\" id=\"kx-open-social\">KOMBAX Social</button><button class=\"btn btn-ghost\" id"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 855,
+      "line": 874,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"clubs\"><div class=\"kx-section-title\"><h2>${t('marketing.accountAccess.clubs')}</h2><button class=\"btn btn-ghost btn-sm\" id=\"kx-account-join-club\" type=\"button\">${t('marketing.accountAccess.join')}</button></div><div class=\"kx-profile-owned-grid\">${teamCards}${member"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 856,
+      "line": 875,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"organizations\"><div class=\"kx-section-title\"><h2>${esc(t('marketing.space.organizations'))}</h2></div><div class=\"kx-profile-owned-grid\">${profiles.filter(p=>!['competidor','profesional','espectador'].includes(p.tipo)).map(p=>`<article class=\"kx-profile-owned\" data-"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 857,
+      "line": 876,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"profiles\"><div class=\"kx-section-title\"><h2>${t('marketing.space.profile')}</h2></div><div class=\"kx-profile-owned-grid\">${spaceModel.hasPersonalProfile?`<article class=\"kx-canonical-profile\" data-personal-profile><strong>${esc(t('marketing.space.publicProfile'))}</"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 858,
+      "line": 877,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"verification\"><div class=\"kx-section-title\"><div><span>REVISIÓN</span><h2>Solicitudes</h2></div><small>${applications.length} solicitud${applications.length===1?'':'es'}</small></div>${applications.length?`<div class=\"kx-application-grid\">${applications.map(a=>appli"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 859,
+      "line": 878,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-safety-note\"><span class=\"gateway-safety-icon\">${icon('shieldCheck',{size:22})}</span><div><strong>Verificación separada del autorregistro</strong><p>Crear una cuenta o un perfil nunca concede una insignia, un club ni permisos sensibles. La revisión es explícita y trazable.</p></div></div>"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 868,
+      "line": 887,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('kx-global-logout')?.addEventListener('click',async()=>{await backend.signOut();toast('Sesión cerrada');renderDirectProfiles({onBack});});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 873,
+      "line": 892,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "else toast('Puedes consultar en Mi cuenta tus perfiles y solicitudes existentes.','warning');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 884,
+      "line": 903,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "document.getElementById('kx-services-seller')?.addEventListener('click',()=>openWorkspaceIdentitySelector({targets:accountWorkspaceTargets({profiles:profiles.filter(p=>['marca','federacion','profesional','media','competidor'].includes(p.tipo)),clubs:teamMemberships||[],settings:workspaceSettings||[]}),onSelect:async ta"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 897,
+      "line": 916,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('kx-account-support')?.addEventListener('click',()=>openSupportPrivacyCenter({subjectType:'account',subjectId:state.session?.id,title:'Privacidad y soporte de mi cuenta',canAuthorize:true}));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 903,
+      "line": 922,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-profile-support]').forEach(b=>b.addEventListener('click',()=>openSupportPrivacyCenter({subjectType:'direct_profile',subjectId:b.dataset.kxProfileSupport,title:'Privacidad y soporte del perfil',canAuthorize:true})));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 907,
+      "line": 926,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-club-support]').forEach(b=>b.addEventListener('click',()=>openSupportPrivacyCenter({subjectType:'club',subjectId:b.dataset.kxClubSupport,title:'Privacidad y soporte del club',canAuthorize:true})));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 913,
+      "line": 932,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const role=mode==='tutor'?'familia':mode==='alumno'?'alumno':null;"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 923,
+      "line": 942,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-application-withdraw]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Retirar solicitud','La solicitud dejará de revisarse. El historial no se falsifica ni se elimina.',async()=>{await repos.kombaxProfiles.withdrawApplication(b.dataset.kxApplicationWithdraw);toast('Solicit"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 942,
+      "line": 961,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "}else if(pendingType&&directTypes.some(t=>t.id===pendingType&&!t.disabled&&!t.baseOnly)&&['competidor','marca','federacion','profesional','media','espectador'].includes(pendingType)){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 944,
+      "line": 963,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "}else if(pendingType==='club'&&!applications.some(a=>a.tipo==='club'&&['submitted','under_review','needs_information'].includes(a.estado))){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 964,
+      "line": 983,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const type=({club:'club',brand:'marca',federation:'federacion'})[selection?.audience];"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 973,
+      "line": 992,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!available.length){toast('No hay nuevos perfiles compatibles pendientes de añadir en esta cuenta.','warning');return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 974,
+      "line": 993,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const {wrap}=openDetail({title:'Solicitar un perfil',subtitle:'Elige qué quieres hacer con tu cuenta. Abrir una opción no crea un perfil ni envía una solicitud.',width:'740px',className:'kx-profile-request-modal',body:profileRequestOptionsHtml(available,{isOrganization:t=>Boolean(commercialAudienceForType(t))})});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 990,
+      "line": 1009,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"direct-back\" type=\"button\" aria-label=\"${t('marketing.gateway.actions.back')}\">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span class=\"gateway-directory-step\">CUENTA GRATUITA KOMBAX</span></div>"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 991,
+      "line": 1010,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-direct-auth-row\"><button class=\"btn btn-primary\" id=\"kx-free-account\">Crear cuenta gratuita</button><button class=\"btn btn-ghost\" id=\"kx-existing-account\">Ya tengo cuenta KOMBAX</button></div><header><span class=\"gateway-eyebrow\">IDENTIDAD KOMBAX</span><h1>${esc(t('marketing.space.manage'))}</h1><p>Crea "
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 992,
+      "line": 1011,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"direct-profile-grid\">${onboardingTypes.map(t=>`<button class=\"direct-profile-card ${t.disabled?'is-disabled':''}\" type=\"button\" style=\"--profile-accent:${t.accent}\" data-profile-type=\"${esc(t.id)}\" ${t.disabled?'disabled':''}><div class=\"direct-profile-icon\">${featureIcon(t.icon,{size:58})}</div><div class="
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 993,
+      "line": 1012,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-safety-note\"><span class=\"gateway-safety-icon\">${icon('shieldCheck',{size:22})}</span><div><strong>Una cuenta, un Perfil Social, varias capacidades</strong><p>Tu Perfil Social personal no se duplica. Puedes ser Miembro, Competidor y Profesional con la misma cuenta. Los roles de Club, las verificacio"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1006,
+      "line": 1025,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(state.session?.signup_link_error){toast('No se pudo confirmar la solicitud. Revisa la vinculación desde Mis espacios.','warning');return renderDirectProfileHub({onBack,pendingType});}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1007,
+      "line": 1026,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(state.session?.signup_link_pending){toast('Solicitud de vinculación registrada. El club debe aprobar el acceso.');return renderDirectProfileHub({onBack,pendingType});}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1060,
+      "line": 1079,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "body:`${buttons||'<p>'+esc(workspaceCopy('none'))+'</p>'}<p data-workspace-open-error role=\"alert\" hidden></p>`,actions:'<button class=\"btn btn-ghost\" type=\"button\" data-workspace-account>Mi cuenta</button><button class=\"btn btn-primary\" type=\"button\" data-workspace-request>Solicitar un perfil</button>'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1077,
+      "line": 1096,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const box=document.createElement('section');box.className='kx-workspace-filters';box.innerHTML=`<label>Buscar identidades o clubes<input type=\"search\" data-workspace-search placeholder=\"Nombre del perfil o club\"></label><label>Tipo<select data-workspace-type><option value=\"\">Todos</option>${[...new Set(['club',...profi"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1080,
+      "line": 1099,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(services){const details=document.createElement('details');details.className='kx-account-services';details.innerHTML='<summary>Servicios y suscripciones de mi cuenta</summary><div class=\"kx-account-services-panel\"></div>';const panel=details.querySelector('.kx-account-services-panel');while(services.firstChild)panel."
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1082,
+      "line": 1101,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(profile){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Gestionar identidad';button.dataset.workspaceAdministration=profile.id;button.addEventListener('click',()=>openProfileAdministration(profile,{onRefresh}));card.querySelector('footer"
@@ -16752,973 +16752,973 @@
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 27,
+      "line": 28,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const TYPE_LABEL={actualizacion:t('social.types.update'),resultado:t('social.types.result'),evento:t('social.types.event'),oportunidad:t('social.types.opportunity')};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 28,
+      "line": 29,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const PROFILE_LABEL={club:t('social.profiles.club'),miembro:t('social.profiles.member'),perfil_directo:t('social.profiles.kombaxProfile')};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 29,
+      "line": 30,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const PUBLIC_TYPE_LABEL={club:t('social.profiles.club'),miembro:t('social.profiles.member'),competidor:t('social.types.fighter'),marca:t('social.types.brand'),federacion:t('social.types.federation'),profesional:t('social.types.professional'),media:'Media / Creador',espectador:t('social.types.spectator')};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 30,
+      "line": 31,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const AUDIENCE_PROFILE_TYPES=[['miembro',t('social.profiles.member')],['club',t('social.profiles.clubs')],['competidor',t('social.profiles.fighters')],['federacion',t('social.profiles.federations')],['marca',t('social.profiles.brands')],['profesional',t('social.profiles.professionals')],['espectador',t('social.profiles"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 34,
+      "line": 35,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const CONTACT_LABEL={entrenamiento:t('social.contact.training'),competicion:t('social.contact.competition'),evento:t('social.contact.event'),colaboracion:t('social.contact.collaboration'),patrocinio:t('social.contact.sponsorship'),informacion:t('social.contact.information'),otro:t('social.contact.other')};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 104,
+      "line": 105,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const button=document.createElement('button');button.type='button';button.className='btn btn-ghost';button.textContent='Instagram · Conexión de esta identidad';"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 121,
+      "line": 122,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const pendingMine=mine.find(x=>x.estado==='pending');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 122,
+      "line": 123,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const approvedMine=mine.find(x=>x.estado==='approved');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 126,
+      "line": 127,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(approvals.length)html+=`<section class=\"kx-social-guardian-approvals\"><div><span class=\"page-kicker\">CONTROL ADULTO</span><h3>Solicitudes de menores vinculados</h3><p>Aprueba solo si eres su padre, madre o tutor responsable y entiendes que KOMBAX Social crea una identidad pública deportiva.</p></div>${approvals.map("
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 127,
+      "line": 128,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const approvedManaged=managed.filter(x=>x.estado==='approved');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 128,
+      "line": 129,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(approvedManaged.length)html+=`<section class=\"kx-social-guardian-approvals\"><div><span class=\"page-kicker\">CONTROL ADULTO ACTIVO</span><h3>Menores con Social autorizado</h3><p>Puedes retirar la autorización en cualquier momento. La retirada oculta el perfil y bloquea nuevas publicaciones hasta una nueva autorización"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 135,
+      "line": 136,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const caption=`${post?.autor_nombre||'KOMBAX'} · ${TYPE_LABEL[post?.tipo]||post?.tipo||'Publicación'}`;"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 142,
+      "line": 143,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "? `<div class=\"kombax-post-media kx-social-video\" data-kx-media-shell=\"video\"><video ${mediaFrameAttrs(p.media_presentation,\"social\")} src=\"${esc(url)}\" ${p.media_cover_url?`poster=\"${esc(p.media_cover_url)}\"`:''} controls preload=\"metadata\" playsinline data-kx-orientation-source=\"video\"></video><button type=\"button\" c"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 143,
+      "line": 144,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": ": `<button type=\"button\" class=\"kombax-post-media kx-social-image-button\" data-kx-media-shell=\"image\" data-social-media-open=\"${esc(p.id)}\" aria-label=\"Ver imagen a pantalla completa\"><img ${mediaFrameAttrs(p.media_presentation,\"social\")} data-kx-orientation-source=\"image\" src=\"${esc(url)}\" alt=\"Multimedia de la public"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 146,
+      "line": 147,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `<section class=\"kx-social-rules-card\"><div class=\"kx-social-rules-summary\"><div>${icon('info',{size:22})}<div><strong>Cómo funciona KOMBAX Social</strong><span>Norma general actual para Miembro, Competidor, Club, Federación y Marca.</span></div></div><details><summary>Ver normas de publicación</summary><ul><li>"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 150,
+      "line": 151,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `<section class=\"kx-social-topic-policy\" role=\"note\" aria-label=\"Política temática de KOMBAX Social\"><div class=\"kx-social-topic-policy-icon\">${icon('shieldCheck',{size:24})}</div><div><span>KOMBAX SOCIAL · COMUNIDAD TEMÁTICA</span><strong>Mantén el contenido dentro del mundo del combate.</strong><p>Publica arte"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 154,
+      "line": 155,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `<section class=\"kx-founders-promo competitor\" aria-label=\"Competidores fundadores\"><div class=\"kx-founders-promo-mark\">${icon('fighter',{size:28})}</div><div><span>KOMBAX SOCIAL · COMUNIDAD</span><strong>COMPETIDORES FUNDADORES</strong><p>Construye tu perfil deportivo, muestra tu trayectoria y forma parte de lo"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 160,
+      "line": 161,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `${socialQuotaMarkup(activeQuota,{compact:true})}${atLimit?'<button type=\"button\" class=\"btn btn-ghost btn-sm\" id=\"kx-social-manage-posts\">Gestionar publicaciones</button>':''}`;"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 170,
+      "line": 171,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `<section class=\"kx-social-composer kx-social-readonly\"><div class=\"kx-social-composer-head\"><div>${icon('shieldCheck',{size:24})}</div><div><small>${spectator?'PERFIL ESPECTADOR':'VALIDACIÓN PARA PUBLICAR'}</small><strong>Explora e interactúa con tu comunidad</strong></div></div><p class=\"muted\">${spectator?'Co"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 173,
+      "line": 174,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-social-composer-head\"><div class=\"kombax-social-avatar\">${profileAvatar(current)}</div><div><small>PUBLICAR EN KOMBAX</small><strong>${esc(identityLabel(current))}</strong></div></div>"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 176,
+      "line": 177,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-social-publish-topic-hint\">${icon('fighter',{size:15})}<span><b>Solo contenido de combate.</b> Artes marciales, deportes de contacto, clubes, peleadores, eventos, entrenamiento y cultura deportiva.</span></div>"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 186,
+      "line": 187,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "grid.insertAdjacentHTML('beforeend',`<section class=\"kx-audience-club-picker\" id=\"kx-audience-club-picker\" hidden><div class=\"kx-audience-picker-head\"><div><strong id=\"kx-audience-club-title\">Clubes</strong><small id=\"kx-audience-club-help\">Selecciona los clubes de esta publicación.</small></div><span id=\"kx-audience-s"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 187,
+      "line": 188,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-audience-club-picker\" id=\"kx-audience-profile-picker\" hidden><div class=\"kx-audience-picker-head\"><div><strong>Perfiles concretos</strong><small>Selecciona identidades KOMBAX concretas. Máximo 50.</small></div><span id=\"kx-audience-profile-count\">0 seleccionados</span></div><label class=\"field full\">"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 188,
+      "line": 189,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-audience-club-picker\" id=\"kx-audience-type-picker\" hidden><div class=\"kx-audience-picker-head\"><div><strong>Tipos de perfil</strong><small>Solo las identidades de los tipos seleccionados podrán ver esta publicación.</small></div><span id=\"kx-audience-type-count\">0 seleccionados</span></div><div class"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 193,
+      "line": 194,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const profileLabels=new Map((initialProfiles||[]).map(x=>[String(x.id),{name:String(x.name||'Perfil KOMBAX'),type:String(x.type||'')}]))"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 197,
+      "line": 198,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const renderClubResults=(rows=[])=>{const set=activeClubSet();const normalized=[];for(const x of rows){if(x?.perfil_tipo==='club'&&x.club_id){clubLabels.set(String(x.club_id),x.nombre_publico||'Club KOMBAX');normalized.push({id:String(x.club_id),name:x.nombre_publico||'Club KOMBAX',verified:x.verificado===true});}}for("
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 198,
+      "line": 199,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const renderProfileResults=(rows=[])=>{const normalized=[];for(const x of rows){if(x?.id&&!isOwn(x.id)){profileLabels.set(String(x.id),{name:x.nombre_publico||'Perfil KOMBAX',type:x.perfil_tipo||x.sujeto_tipo||''});normalized.push({id:String(x.id),name:x.nombre_publico||'Perfil KOMBAX',type:x.perfil_tipo||x.sujeto_tipo"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 199,
+      "line": 200,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "let clubTimer=null;clubQuery?.addEventListener('input',()=>{clearTimeout(clubTimer);clubTimer=setTimeout(async()=>{const q=clubQuery.value.trim();if(q.length<2){renderClubResults([]);return;}clubResults.innerHTML='<p>Buscando clubes…</p>';renderClubResults(await repos.kombaxSocial.directory(q,50).catch(()=>[]));},250);"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 200,
+      "line": 201,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "let profileTimer=null;profileQuery?.addEventListener('input',()=>{clearTimeout(profileTimer);profileTimer=setTimeout(async()=>{const q=profileQuery.value.trim();if(q.length<2){renderProfileResults([]);return;}profileResults.innerHTML='<p>Buscando perfiles…</p>';renderProfileResults(await repos.kombaxSocial.directory(q,"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 202,
+      "line": 203,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const refresh=()=>{const m=mode(),showClubs=['clubes_seleccionados','kombax_excepto'].includes(m);clubPicker.hidden=!showClubs;profilePicker.hidden=m!=='perfiles_seleccionados';typePicker.hidden=m!=='tipos_perfil';if(showClubs){clubTitle.textContent=m==='kombax_excepto'?'Excluir estos clubes':'Visible para estos clubes"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 228,
+      "line": 229,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!posts.length)return `${empty('Todavía no hay publicaciones','Los clubes, miembros y perfiles KOMBAX autorizados pueden compartir aquí su actividad pública.')}${done?'':'<span id=\"kombax-social-sentinel\" class=\"kx-feed-sentinel\" aria-hidden=\"true\"></span>'}`;"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 230,
+      "line": 231,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<header class=\"kx-social-post-head\"><div class=\"kx-social-author-open\" data-social-profile-open=\"${esc(p.autor_id)}\" tabindex=\"0\" role=\"button\" aria-label=\"Ver perfil público de ${esc(p.autor_nombre)}\"><div class=\"kombax-social-avatar\">${profileAvatar(p)}</div><div class=\"kx-social-author-copy\"><strong>${esc(p.autor_no"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 231,
+      "line": 232,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<button type=\"button\" data-social-save=\"${esc(p.id)}\" data-active=\"${p.saved_by_me?'true':'false'}\">${icon('archive',{size:16})} ${p.saved_by_me?'Quitar de guardados':'Guardar publicación'}</button>"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 232,
+      "line": 233,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${instagramEnabled()&&isOwn(p.autor_id)&&p.audiencia==='publica'&&p.media_path&&p.media_tipo!=='video'?`<button type=\"button\" data-instagram-post=\"${esc(p.id)}\">Publicar también en Instagram</button>`:''}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 234,
+      "line": 235,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${isOwn(p.autor_id)&&p.social_media_id?`<button type=\"button\" data-social-frame=\"${esc(p.id)}\">${icon('image',{size:16})} Ajustar encuadre</button>`:''}${isOwn(p.autor_id)&&p.social_media_id&&p.media_tipo==='video'?`<button type=\"button\" data-social-cover=\"${esc(p.id)}\">${icon('image',{size:16})} Elegir portada del víd"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 235,
+      "line": 236,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${!isOwn(p.autor_id)?`<button type=\"button\" data-social-report-post=\"${esc(p.id)}\">${icon('alert',{size:16})} Denunciar</button><button type=\"button\" data-social-block=\"${esc(p.autor_id)}\" data-social-name=\"${esc(p.autor_nombre)}\">${icon('shield',{size:16})} Bloquear perfil</button>`:`<button type=\"button\" data-social-"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 239,
+      "line": 240,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-social-engagement-summary\"><span class=\"kx-social-like-count\">${icon('heart',{size:14})}<b>${Number(p.likes_count||0)}</b> ${Number(p.likes_count||0)===1?'Me gusta':'Me gusta'}</span><button type=\"button\" data-social-comments=\"${esc(p.id)}\" aria-expanded=\"${expandedCommentPostId===String(p.id)?'true':'fa"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 242,
+      "line": 243,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<details class=\"kx-interest-control\"><summary class=\"${Number(p.interest_by_me||0)===1?'positive':Number(p.interest_by_me||0)===-1?'negative':''}\" aria-label=\"Preferencia privada de contenido\">${icon(Number(p.interest_by_me||0)===-1?'thumbsDown':'thumbsUp',{size:19})}<span>${Number(p.interest_by_me||0)===-1?'No me inte"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 244,
+      "line": 245,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${p.audiencia==='publica'?`<button type=\"button\" data-social-share=\"${esc(p.id)}\" data-social-share-text=\"${esc(`${p.autor_nombre}: ${p.texto}`)}\">${icon('arrowUpRight',{size:19})}<span>Compartir</span></button>`:'<span class=\"kx-action-disabled\">'+icon('lock',{size:18})+' Restringida</span>'}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 246,
+      "line": 247,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-inline-comments\" data-kx-comments-panel=\"${esc(p.id)}\" ${expandedCommentPostId===String(p.id)?'':'hidden'}><div class=\"loading-card\">Cargando comentarios…</div></section>"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 247,
+      "line": 248,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "</article>${index===1&&socialPromotions[0]?socialPromotionCard(socialPromotions[0]):index===5&&socialPromotions[1]?socialPromotionCard(socialPromotions[1]):''}`).join('')}</div>${done?'':'<div class=\"kx-feed-more\"><button type=\"button\" class=\"btn btn-ghost kombax-load-more\" id=\"kombax-social-more\">Cargar más</button><s"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 252,
+      "line": 253,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "if(profile.sujeto_tipo==='club')return (await repos.clubPublic.album(profile.club_id)).filter(x=>x.estado==='active'&&['photo','video'].includes(x.tipo)).map(x=>({...x,_source_type:'club'}));"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 253,
+      "line": 254,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "if(profile.sujeto_tipo==='perfil_directo')return (await repos.kombaxProfiles.album(profile.perfil_directo_id)).filter(x=>x.estado==='active'&&['photo','video'].includes(x.tipo)).map(x=>({...x,_source_type:'perfil_directo'}));"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 254,
+      "line": 255,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "return (await repos.kombaxSocial.media(profile.id)).filter(x=>x.estado==='active'&&x.en_album&&['photo','video'].includes(x.tipo)).map(x=>({...x,_source_type:'social'}));"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 260,
+      "line": 261,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!allowed.length){toast('Tu perfil está activo, pero todavía no tiene permiso para publicar en el feed.','error');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 263,
+      "line": 264,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!initial){toast('Esta identidad no tiene permiso para publicar. Selecciona otra identidad si deseas actuar en su nombre.','warning');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 265,
+      "line": 266,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(initialQuota?.active_limit_reached){toast('Has alcanzado tus 30 publicaciones activas. Elimina una para poder publicar otra.','error');openKombaxPostManager(initial,{onChanged:async()=>{await refreshActiveQuota();await loadFeed(false);}});return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 266,
+      "line": 267,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(initialQuota?.daily_limit_reached){toast('Has alcanzado el máximo de 3 publicaciones de hoy. Podrás volver a publicar mañana.','error');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 271,
+      "line": 272,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:'Publicar en KOMBAX Social',"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 272,
+      "line": 273,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:'Elige identidad y audiencia. KOMBAX Social es exclusivo de artes marciales y deportes de contacto; el contenido fuera de temática puede ser retirado por moderación.',"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 275,
+      "line": 276,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'autor',label:'Publicar como',type:'select',required:true,value:initial.id,options:allowed.map(p=>({value:p.id,label:identityLabel(p)}))},"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 277,
+      "line": 278,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'comentarios_estado',label:'Comentarios',type:'select',required:true,value:'open',options:[{value:'open',label:'Abiertos'},{value:'verified_only',label:'Solo perfiles verificados'},{value:'closed',label:'Cerrados'}]},"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 278,
+      "line": 279,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'audiencia',label:'Audiencia',type:'select',required:true,value:audienceKey(audienceOptions(initial.id)[0]),options:audienceOptions(initial.id).map(a=>({value:audienceKey(a),label:a.label})),help:'El perfil seguirá siendo público. Esta opción solo restringe esta publicación.'},"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 279,
+      "line": 280,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'archivo',label:'Subir foto o vídeo',type:'file',accept:'image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime',full:true,help:'Opcional. Vídeo MP4 recomendado · HD hasta 1080p · máximo 60 segundos y 100 MB. Se mostrará únicamente a la audiencia elegida para esta publicación.'},"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 280,
+      "line": 281,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'guardar_album',label:'Guardar también este archivo en el álbum de la identidad',type:'checkbox',value:true,full:true},"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 281,
+      "line": 282,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "...(instagramEnabled()?[{name:'enviar_instagram',label:'Tras publicar en KOMBAX, preparar envío a Instagram (confirmación adicional)',type:'checkbox',value:instagramFirst,full:true,help:'Solo para publicaciones públicas con imagen JPEG subida. Los enlaces HTTPS van en el texto; en el feed pueden no ser clicables.'}]:[]"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 282,
+      "line": 283,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'media_id',label:'O elegir del álbum',type:'select',options:[],full:true,help:'Si subes un archivo nuevo, tendrá prioridad sobre esta selección.'},"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 283,
+      "line": 284,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'texto',label:'Contenido',type:'textarea',required:true,full:true,rows:7,maxLength:1500,help:'Máximo 1.500 caracteres. Publica solo contenido relacionado con artes marciales/deportes de contacto. No publiques teléfonos, direcciones ni datos privados de terceros.'}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 285,
+      "line": 286,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "submitText:'Publicar',"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 287,
+      "line": 288,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const profile=allowed.find(x=>x.id===v.autor);if(!profile)throw new Error('La identidad seleccionada ya no está disponible.');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 292,
+      "line": 293,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(restricted)throw new Error('Instagram requiere una publicación pública de KOMBAX Social. Selecciona audiencia pública.');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 293,
+      "line": 294,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(v.archivo?.type!=='image/jpeg')throw new Error('Para enviar a Instagram desde este formulario, sube una nueva imagen JPG/JPEG. Para compartir una foto anterior, utiliza el botón Instagram de la publicación en Social.');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 294,
+      "line": 295,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!instagramEnabled())throw new Error('Instagram no está habilitado para esta instalación.');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 298,
+      "line": 299,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "if(restricted&&(v.media_id||v.guardar_album===true))throw new Error('Las publicaciones restringidas no pueden reutilizar ni guardar multimedia en el álbum público. Sube un archivo nuevo o publica solo texto.');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 315,
+      "line": 316,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const alreadyAttached=(await repos.kombaxSocial.media(profile.id)).find(x=>x.estado==='active'&&x.storage_path===source.storage_path);"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 332,
+      "line": 333,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!publishedId){toast('Publicación creada en KOMBAX. Abre Social para compartirla manualmente en Instagram.','warning');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 340,
+      "line": 341,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const refreshMedia=()=>{const rows=mediaByProfile.get(author.value)||[];const restricted=parseAudience(audience.value).audiencia!=='publica';media.innerHTML='<option value=\"\">Sin multimedia del álbum</option>'+rows.map(x=>`<option value=\"${esc(x.id)}\">${x.tipo==='video'?'Vídeo':'Foto'}${x.tipo==='video'?` · ${Number(x."
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 349,
+      "line": 350,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!permitted){toast('Esta identidad no tiene permiso para publicar en KOMBAX Social.','error');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 357,
+      "line": 358,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const minorSafety=socialStatus?.minor===true?`<div class=\"alert alert-warning\"><strong>Seguridad para menores</strong><span>No compartas teléfono, dirección, centro educativo, documentos, contraseñas ni ubicación en tiempo real. No quedes a solas con personas conocidas únicamente por Internet sin conocimiento de un adu"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 358,
+      "line": 359,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const {wrap}=openDetail({title:'Activar KOMBAX Social',subtitle:`Normas ${esc(rules?.version||'1.1.0')} · Perfil público opcional`,body:`<div class=\"legal-document\"><p>${esc(rules?.cuerpo||'Lee y acepta las normas de KOMBAX Social.').replace(/\\n\\n/g,'</p><p>').replace(/\\n/g,'<br>')}</p></div>${minorSafety}<label class="
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 359,
+      "line": 360,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "wrap.querySelector('#social-activate-confirm')?.addEventListener('click',async()=>{const button=wrap.querySelector('#social-activate-confirm');const safetyOk=socialStatus?.minor!==true||wrap.querySelector('#social-minor-safety-ok')?.checked;if(!wrap.querySelector('#social-rules-ok')?.checked||!wrap.querySelector('#soci"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 364,
+      "line": 365,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!senders.length){toast('No tienes un perfil habilitado para contacto. Los perfiles personales menores de 18 años no pueden usar esta función.','error');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 370,
+      "line": 371,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "return mine&&other&&['pendiente','aceptada'].includes(String(c.estado));"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 373,
+      "line": 374,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(existing.estado==='aceptada')toast('Ya tenéis un chat abierto.');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 374,
+      "line": 375,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "else toast('La solicitud de contacto sigue pendiente.');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 378,
+      "line": 379,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:`Contactar con ${targetName}`,subtitle:'Indica el motivo y un primer mensaje. La otra persona debe aceptar la solicitud antes de que se habilite el chat.',fields:[{name:'remitente',label:'Enviar como',type:'select',required:true,value:senders[0].id,options:senders.map(p=>({value:p.id,label:p.nombre_publ"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 390,
+      "line": 391,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const modal=mount?null:openDetail({title:`${isShowcase()?'Showcase':'Chat KOMBAX'} · ${otherName()}`,subtitle:isShowcase()?`${current.showcase_marca_nombre||'KOMBAX Showcase'} · conversación vinculada al producto`:`${CONTACT_LABEL[current.motivo]||current.motivo} · mensajería Social`,body:'<div id=\"kx-contact-thread-ro"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 394,
+      "line": 395,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const receiptState=m=>m?.leido_en?{state:'read',label:'✓✓ Leído',title:`Leído ${dtFmt(m.leido_en)}`}:{state:'sent',label:'✓ Enviado',title:'Enviado'};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 396,
+      "line": 397,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const msgHtml=m=>{const report=!m.propio&&!/^\\[Mensaje retirado/.test(String(m.texto||''))?(isShowcase()?`<button type=\"button\" class=\"kx-message-report kx-message-options\" data-kx-message-report=\"${esc(m.id)}\" aria-label=\"Opciones del mensaje\" title=\"Opciones del mensaje\">${icon('more',{size:16})}</button>`:`<button t"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 403,
+      "line": 404,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "const submit=async()=>{const text=area?.value.trim()||'';if(!text){toast('Escribe un mensaje.','error');return;}if(!sender||!send||!ensureAlive())return;send.disabled=true;area.disabled=true;try{await repos.kombaxSocial.sendContactMessage(current.id,sender.id,text);area.value='';syncPoller?.markActive();syncState('Mens"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 409,
+      "line": 410,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const sender=senderFor();const chatOpen=current.estado==='aceptada'&&!!sender&&current.puede_chat!==false;"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 410,
+      "line": 411,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const product=isShowcase()?`<section class=\"kx-showcase-chat-product\">${current.showcase_producto_imagen_url?`<img src=\"${esc(current.showcase_producto_imagen_url)}\" alt=\"${esc(current.showcase_producto_nombre||'Producto Showcase')}\">`:`<div class=\"kx-showcase-chat-product-fallback\">${icon('shoppingBag',{size:24})}</di"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 411,
+      "line": 412,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "root.innerHTML=`<section class=\"kx-contact-thread ${isShowcase()?'showcase-channel':'social-channel'}\">${product}<header><div><span class=\"page-kicker\">${isShowcase()?'SHOWCASE':esc(String(current.estado||'').toUpperCase())} · ${esc(isShowcase()?'Consulta de producto':CONTACT_LABEL[current.motivo]||current.motivo)}</sp"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 413,
+      "line": 414,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "root.querySelectorAll('[data-kx-message-report]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Denunciar mensaje',subtitle:'Moderación recibirá únicamente este mensaje y el contexto que añadas, no acceso general a tu conversación.',fields:[{name:'motivo',label:'Motivo',type:'select',required:true,value:'a"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 429,
+      "line": 430,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){if(button?.isConnected)button.disabled=false;toast(humanError(error)||'No se pudieron cargar mensajes anteriores.','error');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 470,
+      "line": 471,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const beforeState=String(current.estado);await refreshMeta();"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 471,
+      "line": 472,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(beforeState!==String(current.estado)){activity=true;renderThread(true);}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 473,
+      "line": 474,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "syncState(activity?'Actividad sincronizada':'Actualización automática','ok');"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 474,
+      "line": 475,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){ok=false;syncState(navigator.onLine?'Reintentando sincronización…':'Sin conexión · reintentando','warn');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 486,
+      "line": 487,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){if(ensureAlive())root.innerHTML=empty('No se pudo abrir el chat',humanError(error)||'Revisa la conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 492,
+      "line": 493,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "modal?.wrap.querySelector('#kx-contact-delete-thread')?.addEventListener('click',()=>{const actor=senderFor();if(!actor){toast('No se puede identificar la copia de esta conversación.','error');return;}confirmDialog('Eliminar conversación','Desaparecerá de esta identidad y el hilo quedará cerrado. La otra persona conser"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 497,
+      "line": 498,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const reasons=[...(type==='publicacion'?[{value:'fuera_tematica',label:'Contenido fuera de temática · no relacionado con deportes de contacto'}]:[]),{value:'acoso',label:'Acoso'},{value:'odio_discriminacion',label:'Odio o discriminación'},{value:'violencia',label:'Violencia ilícita'},{value:'sexual_menores',label:'Ries"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 498,
+      "line": 499,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:'Denunciar en KOMBAX Social',subtitle:type==='publicacion'?'Moderación revisará también si el contenido respeta la temática exclusiva de artes marciales y deportes de contacto.':'La denuncia será revisada por moderación global.',fields:[{name:'motivo',label:'Motivo',type:'select',required:true,value:typ"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 504,
+      "line": 505,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "panel.hidden=false;panel.innerHTML='<div class=\"loading-card\">Cargando comentarios…</div>';"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 513,
+      "line": 514,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const one=c=>`<article class=\"kx-comment ${c.parent_id?'reply':''}\"><button type=\"button\" class=\"kombax-social-avatar kx-comment-author-open\" data-social-profile-open=\"${esc(c.autor_id)}\" aria-label=\"Ver perfil público de ${esc(c.autor_nombre)}\">${c.autor_avatar_url||c.autor_avatar_path?`<img src=\"${esc(c.autor_avatar_"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 514,
+      "line": 515,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const body=roots.map(c=>`${one(c)}${(replies.get(c.id)||[]).map(one).join('')}`).join('')||'<div class=\"empty\"><strong>Sin comentarios</strong><p>Sé el primero en participar respetando las normas.</p></div>';"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 516,
+      "line": 517,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "if(post.comentarios_estado==='closed')composer='<div class=\"kx-inline-comment-locked\">Comentarios cerrados por el autor.</div>';"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 517,
+      "line": 518,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "else if(!allowedProfiles.length)composer=`<div class=\"kx-inline-comment-locked\">${post.comentarios_estado==='verified_only'?'Esta publicación solo admite comentarios de perfiles verificados.':'Necesitas un perfil autorizado para comentar.'}</div>`;"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 518,
+      "line": 519,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "else composer=`<form class=\"kx-inline-comment-composer\" data-kx-comment-form=\"${esc(postId)}\" data-parent-id=\"${esc(replyParentId||'')}\"><div class=\"kx-inline-comment-context\">${replyTarget?`<span>Respondiendo a <strong>${esc(replyTarget.autor_nombre)}</strong></span><button type=\"button\" class=\"btn btn-ghost btn-sm\" d"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 519,
+      "line": 520,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "panel.innerHTML=`<div class=\"kx-inline-comments-head\"><strong>Comentarios</strong><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-kx-comments-collapse>Cerrar</button></div><div class=\"kx-comments\">${body}</div>${composer}`;"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 524,
+      "line": 525,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "panel.querySelectorAll('[data-kx-comment-report]').forEach(b=>b.addEventListener('click',()=>openReport('comentario',b.dataset.kxCommentReport)));"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 525,
+      "line": 526,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "panel.querySelectorAll('[data-kx-comment-remove]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Eliminar comentario','Se retirará del contenido visible conservando trazabilidad.',async()=>{await repos.kombaxSocial.removeComment(b.dataset.kxCommentRemove);toast('Comentario retirado');await renderInlineCommen"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 526,
+      "line": 527,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "panel.querySelector('[data-kx-comment-form]')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type=\"submit\"]'),text=String(form.elements.texto?.value||'').trim(),author=form.elements.autor?.value;if(!text||!author)return;button.disabled=true;try{const"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 527,
+      "line": 528,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){panel.innerHTML=empty('No se pudieron cargar los comentarios',humanError(error)||'Revisa la conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 558,
+      "line": 559,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const modal=openForm({title:'Visibilidad de la publicación',subtitle:'Decide quién puede ver este contenido. Cambiar la audiencia no elimina relaciones, mensajes ni participación en Events.',width:'760px',fields:[{name:'audiencia',label:'Visible para',type:'select',required:true,value:audienceKey(current),options:rows."
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 575,
+      "line": 576,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "catch(error){const msg=String(humanError(error)||'');if(msg.includes('KOMBAX_POST_ACTIVE_LIMIT_30')){toast('Has alcanzado tus 30 publicaciones activas. Elimina una para poder publicar otra.','error');openKombaxPostManager(profile,{onChanged:async()=>{await refreshActiveQuota();await loadFeed(false);}});}else if(msg.inc"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 581,
+      "line": 582,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function socialUnavailable(error){return isBackendVersionMismatch(error)?'<div class=\"alert alert-danger\"><strong>KOMBAX Social pendiente de sincronización</strong><span>La interfaz y el backend no están en la misma versión. El acceso Social queda bloqueado para evitar mezclar identidades o clubes hasta completar la ac"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 602,
+      "line": 603,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-social-frame]').forEach(b=>b.addEventListener('click',()=>{const post=posts.find(x=>String(x.id)===String(b.dataset.socialFrame));if(!post?.social_media_id)return;const src=post.media_url||mediaUrl(post.media_path);const mediaType=post.media_tipo==='video'?'video':'image';openMediaFrami"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 603,
+      "line": 604,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-social-cover]').forEach(b=>b.addEventListener('click',()=>{const post=posts.find(x=>String(x.id)===String(b.dataset.socialCover));if(!post?.social_media_id||post.media_tipo!=='video')return;const src=post.media_url||mediaUrl(post.media_path);openVideoCoverEditor({src,initial:post.media_"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 606,
+      "line": 607,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-social-preference]').forEach(b=>b.addEventListener('click',async()=>{if(b.disabled)return;b.disabled=true;try{await repos.kombaxSocial.preference(b.dataset.socialPreference,Number(b.dataset.value));toast(Number(b.dataset.value)===1?'Me interesa · señal privada guardada para mejorar tu f"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 615,
+      "line": 616,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-social-block]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Bloquear perfil',`Dejarás de ver el contenido de ${b.dataset.socialName}.`,async()=>{await repos.kombaxSocial.block(b.dataset.socialBlock,true);toast('Perfil bloqueado');await loadFeed(false);},{confirmText:'Bloque"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 616,
+      "line": 617,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-social-delete]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Eliminar publicación','Se eliminarán la publicación y sus interacciones. Si la foto o vídeo fue subido solo para esta publicación y no pertenece al álbum, también se eliminará del almacenamiento.',async()=>{await "
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 643,
+      "line": 644,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){setError(error);setMainHtml(`${socialHeader()}${pageHeader('KOMBAX Social','No se pudo cargar KOMBAX Social.','','Red profesional global')}<section class=\"card\">${socialUnavailable(error)}</section>`);}finally{loading=false;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 647,
+      "line": 648,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Actualidad profesional','Los perfiles son públicos. Las publicaciones son públicas por defecto y, si el autor lo elige, pueden limitarse a su club o federación sin convertir el perfil en privado.',socialHeaderActions(activePublishIdentity()?'<b"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 652,
+      "line": 653,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Perfiles públicos','Tu perfil personal reúne tus capacidades. Clubes, marcas, federaciones y medios conservan su identidad pública independiente.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}<div class=\"kombax-social-search\"><input id=\"ko"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 653,
+      "line": 654,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const run=async()=>{const box=document.getElementById('kombax-profile-results'),q=document.getElementById('kombax-profile-query')?.value||'';try{const rows=await repos.kombaxSocial.directory(q,40);box.innerHTML=rows.length?`<div class=\"kombax-profile-grid\">${rows.map(p=>`<article class=\"kx-profile-card\" data-social-pro"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 658,
+      "line": 659,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.querySelectorAll('[data-social-report-profile]').forEach(b=>b.addEventListener('click',()=>openReport('perfil',b.dataset.socialReportProfile)));"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 659,
+      "line": 660,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudo buscar',humanError(error)||'Revisa la conexión.');}};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 668,
+      "line": 669,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "const head=standalone?`${pageHeader('Conversaciones KOMBAX','Mensajes y asistencia en una capa propia. Cada canal conserva sus permisos y su contexto.',subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:'Volver'}),'Conversaciones')}${conversationChannelTabs(contactFilter,{showAssi"
+      "sample": "const head=standalone?messagingChannelHeader(contextArea,subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')})):`${socialHeader()}${pageHeader('Mensajes KOMBAX','Conversaciones privadas de Social y consultas comerciales de Showcase.',socialHeader"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 669,
+      "line": 670,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const filterTabs=standalone?'':`<div class=\"kx-message-filters\" role=\"tablist\" aria-label=\"Filtrar mensajes\"><button type=\"button\" data-message-filter=\"social\" class=\"${contactFilter==='social'?'active':''}\">${icon('users',{size:15})} Social</button><button type=\"button\" data-message-filter=\"showcase\" class=\"${contactF"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 700,
+      "line": 692,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.innerHTML=(visible.length?`<div class=\"kombax-contact-list\">${visible.map(c=>{const showcase=String(c.canal||'social')==='showcase';return `<article class=\"kx-message-card ${showcase?'showcase':'social'}\"><header><div><span class=\"page-kicker\">${showcase?'SHOWCASE':esc(c.direccion==='recibida'?'SOCIAL · RECIBIDA':c"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 703,
+      "line": 695,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.querySelectorAll('[data-contact-state]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.kombaxSocial.contactStatus(b.dataset.contactId,b.dataset.contactState);toast(b.dataset.contactState==='aceptada'?'Solicitud aceptada · contacto abierto':'Solicitud rechazada');await renderContact"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 705,
+      "line": 697,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.querySelectorAll('[data-contact-delete]').forEach(b=>b.addEventListener('click',()=>{const c=visible.find(x=>String(x.id)===String(b.dataset.contactDelete));if(!c)return;const actor=ownProfiles.find(p=>p.id===c.remitente_id||p.id===c.destinatario_id);if(!actor){toast('No se puede identificar tu identidad en esta co"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 707,
+      "line": 699,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudieron cargar los contactos',humanError(error)||'Revisa la conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 717,
+      "line": 750,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "try{const [status,profiles]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles()]);if(!current())return;socialStatus=status;ownProfiles=profiles;if(context.profileId){const requested=ownProfiles.find(p=>p.id===context.socialId);if(!requested)throw new Error('Esta identidad aún no tiene perfil "
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 722,
+      "line": 755,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Guardados','Colección privada: solo tú puedes ver lo que has guardado.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}<div id=\"kombax-saved-list\"><div class=\"loading-card\">Cargando guardados…</div></div></div>`);bindCommon();"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 726,
+      "line": 759,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.innerHTML=rows.length?`<div class=\"kombax-saved-list\">${rows.map(x=>`<article><div><span class=\"page-kicker\">${esc(TYPE_LABEL[x.tipo]||x.tipo)} · ${dtFmt(x.creado_en)} · ${esc(x.audiencia_label||'Público')}</span><button type=\"button\" class=\"kx-saved-author\" data-social-profile-open=\"${esc(x.autor_id)}\">${esc(x.aut"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 729,
+      "line": 762,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudieron cargar los guardados',humanError(error)||'Revisa la conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 733,
+      "line": 766,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Mi red','Contactos y conexiones KOMBAX. Tu red es privada: solo tú y las identidades que gestionas ven esta lista. Ni tu red ni su tamaño se muestran públicamente.',socialHeaderActions(`<button type=\"button\" class=\"btn btn-primary\" id=\"kx-add-n"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 736,
+      "line": 769,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!networkProfiles.length){box.innerHTML=empty('Sin identidad de red disponible','Tu perfil Social debe estar activo para gestionar Mi red. Si acabas de verificar tu afiliación, vuelve a entrar en Social.');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 743,
+      "line": 776,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.innerHTML=`${identityChoice}<div class=\"kx-relations-toolbar\"><button type=\"button\" class=\"btn btn-ghost btn-sm\" id=\"kx-add-network-inline\">${icon('plus',{size:14})} Buscar contactos</button></div>${rows.length?`<div class=\"kx-relations-list\">${rows.map(r=>`<article><header><div><span class=\"page-kicker\">${esc(RELA"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 748,
+      "line": 781,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "b.dataset.kxRelationState==='confirmed'?'Aceptar en mi red':b.dataset.kxRelationState==='rejected'?'Rechazar solicitud':'Eliminar de mi red',"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 751,
+      "line": 784,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{confirmText:b.dataset.kxRelationState==='confirmed'?'Aceptar':'Continuar',danger:b.dataset.kxRelationState!=='confirmed'}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 753,
+      "line": 786,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudo cargar tu red',humanError(error)||'No se pudo comprobar esta conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 757,
+      "line": 790,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labels={allowed:'Permitir / restaurar',review:'Mantener en revisión',hidden:'Ocultar contenido',warning:'Registrar advertencia',suspended:'Suspender perfil',escalated:'Escalar al Owner'};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 758,
+      "line": 791,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:labels[decision]||'Decisión de moderación',subtitle:`${report.objetivo_tipo} · ${report.motivo}. La decisión queda registrada con motivo, evidencia y nivel de confianza.`,fields:[{name:'reason_code',label:'Código de motivo',required:true,value:report.motivo||'policy_review',help:'Minúsculas y guion bajo"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 762,
+      "line": 795,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader(t('social.safety.title'),t('social.safety.subtitle'),socialHeaderActions(),'KOMBAX Social')}${tabBar()}${guardianConsentPanel()}<div class=\"kombax-safety-grid\"><article>${icon('shieldCheck',{size:30})}<strong>${t('social.safety.separation')}</st"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 763,
+      "line": 796,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-minor-consent]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.kombaxSocial.decideMinorConsent(b.dataset.consentId,b.dataset.kxMinorConsent);toast(b.dataset.kxMinorConsent==='approved'?'Acceso Social autorizado':'Solicitud rechazada');await renderKom"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 768,
+      "line": 801,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "consoleBox.innerHTML=`<div class=\"kx-moderation-head\"><div><span class=\"page-kicker\">MODERACIÓN KOMBAX</span><h3>${t('social.safety.queue')}</h3><p>Rol separado del Owner: puede moderar contenido, pero no Finanzas, documentos privados, roles críticos ni configuración.</p></div>${badge(String(reports.length),reports.len"
@@ -21274,987 +21274,987 @@
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 27,
+      "line": 29,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const PROVIDER_LABELS={club:'Club',marca:'Marca',media:'Media / Creador',federacion:'Federación',competidor:'Competidor',profesional:'Profesional'};"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 28,
+      "line": 30,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const LIMIT_LABELS={15:'máximo 15',30:'máximo 30'};"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 40,
+      "line": 42,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "const isInternalShowcaseItem=item=>!isPilotShowcaseItem(item)&&(item?.demo===true||PILOT_SHOWCASE_SLUGS.has(String(item?.slug||''))||/(?:^|-)demo(?:$|-)/i.test(String(item?.slug||''))||/(?:\\[QA(?:\\s+TEST)?\\]|QA[-_ ]TEST|\\bfictici[oa]\\b|\\bde demostraci[oó]n\\b)/i.test([item?.nombre,item?.resumen].join(' '))||!String(item"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 61,
+      "line": 63,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const isProfessionalProvider=brand=>String(brand?.sujeto_tipo||'')==='profesional';"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 68,
+      "line": 70,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(type==='marca')return {audience:'brand',subjectType:'direct_profile',subjectId};"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 73,
+      "line": 75,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!descriptor){toast('Este perfil no utiliza un plan comercial de Showcase.','error');return;}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 77,
+      "line": 79,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "received:{label:'Pendiente de pago',tone:'pending',step:0},payment_confirmed:{label:'Pago confirmado',tone:'paid',step:1},preparing:{label:'Preparando',tone:'preparing',step:2},shipped:{label:'Enviado',tone:'shipped',step:3},delivered:{label:'Entregado',tone:'delivered',step:4},cancelled:{label:'Cancelado',tone:'cancel"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 79,
+      "line": 81,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const orderMeta=status=>ORDER_STATUS[String(status||'')]||{label:String(status||'Pendiente'),tone:'pending',step:0};"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 80,
+      "line": 82,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const orderItemsLabel=o=>(Array.isArray(o?.items)?o.items:[]).map(i=>`${Number(i.quantity||1)}× ${i.name||'Producto'}`).join(' · ')||'Pedido Showcase';"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 84,
+      "line": 86,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "function statusBadge(ok,label,pending='Pendiente'){return `<span class=\"kx-market-status ${ok?'ok':'pending'}\">${ok?icon('checkCircle',{size:14}):icon('clock',{size:14})} ${esc(ok?label:pending)}</span>`;}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 91,
+      "line": 93,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const policyHtml=policies.map(p=>`<article class=\"kx-market-policy ${p.accepted?'accepted':''}\"><header><div><strong>${esc(p.title)}</strong><small>Versión ${esc(p.version)} · ${p.legal_review_status==='approved'?'Revisión jurídica aprobada':'Borrador QA · revisión jurídica pendiente'}</small></div>${statusBadge(p.acce"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 93,
+      "line": 95,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<div class=\"alert ${sellerActive?'success':''}\"><strong>${sellerActive?'Cuenta de vendedor ACTIVA':'Activa tu cuenta de vendedor'}</strong><span>${sellerActive?(commerceAllowed?'Tu identidad comercial está activada y tu plan permite Commerce. Puedes habilitar checkout en los productos.':'Tu identidad comercial está com"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 94,
+      "line": 96,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section class=\"kx-seller-commercial-state\"><h4>Estado comercial</h4><div class=\"kx-market-facts\"><span>Plan <strong>${esc(planCode||'Sin plan detectado')}</strong></span><span>Centro vendedor <strong>Disponible</strong></span><span>Catálogo <strong>Disponible</strong></span><span>Commerce <strong>${commerceAllowed?'Di"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 95,
+      "line": 97,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section id=\"showcase-seller-step-identity\" class=\"kx-seller-verify-section\" tabindex=\"-1\"><h4>1. Identidad comercial</h4><div class=\"kx-market-facts\"><span>Proveedor <strong>${esc(data?.provider?.name||brand.nombre)}</strong></span><span>Tipo <strong>${esc(PROVIDER_LABELS[data?.provider?.type]||data?.provider?.type||'"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 96,
+      "line": 98,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section id=\"showcase-seller-step-application\" class=\"kx-seller-verify-section\" tabindex=\"-1\"><h4>2. Solicitud de vendedor</h4>${app.id?`<div class=\"kx-market-facts\"><span>Estado <strong>${esc(sellerStepLabel(app.status))}</strong></span><span>Razón social <strong>${esc(app.legal_name||'—')}</strong></span><span>NIF/CI"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 97,
+      "line": 99,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section id=\"showcase-seller-step-policies\" class=\"kx-seller-verify-section\" tabindex=\"-1\"><h4>3. Contrato y políticas</h4><div class=\"kx-market-policy-list\">${policyHtml||'<p class=\"muted\">No hay documentos activos.</p>'}</div></section>"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 100,
+      "line": 102,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const modal=openDetail({title:'Centro de vendedor',subtitle:`${brand.nombre} · activación, verificación, Stripe y derechos comerciales`,body,width:'980px',className:'kx-seller-center-modal'});"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 102,
+      "line": 104,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "modal.wrap.querySelector('#seller-application-edit')?.addEventListener('click',()=>openForm({title:'Alta de vendedor KOMBAX Showcase',subtitle:checks.identity_verified?'Reutilizamos la identidad KOMBAX ya verificada. Confirma únicamente los datos comerciales necesarios para vender.':'Puedes preparar los datos comercial"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 103,
+      "line": 105,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'legal_name',label:'Razón social / nombre legal',required:true,value:app.legal_name||base.legal_name||brand.nombre},{name:'tax_id',label:'NIF / CIF / VAT',required:true,value:app.tax_id||base.tax_id||''},{name:'country',label:'País (código ISO)',required:true,value:app.country||'ES',maxLength:2},{name:'registered"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 104,
+      "line": 106,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!checks.identity_verified){const button=modal.wrap.querySelector('#seller-application-edit');if(button)button.textContent='Preparar datos de vendedor';}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 114,
+      "line": 116,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const body=`<div class=\"kx-buyer-terms\"><div class=\"alert\"><strong>Antes de comprar</strong><span>La compraventa se realiza con el vendedor indicado. Stripe procesa el pago. Lee y acepta las condiciones vigentes de KOMBAX Showcase.</span></div>${missing.map(p=>`<article class=\"kx-market-policy\"><header><strong>${esc(p."
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 115,
+      "line": 117,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const modal=openDetail({title:'Condiciones de compra en Showcase',subtitle:'Protección del comprador y condiciones de marketplace',body,width:'850px'});"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 130,
+      "line": 132,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "openForm({title:'Verificación de identidad del comprador',subtitle:'Opcional para compras normales. Puede utilizarse para reforzar confianza, resolver riesgos o atender una comprobación específica. El documento queda privado para verificación KOMBAX.',fields:[{name:'full_name',label:'Nombre legal completo',required:tru"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 136,
+      "line": 138,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return brandHero({area:'showcase',headline:'Muestra. Promociona.',accent:'Destaca.',body:'Escaparate profesional de KOMBAX para presentar perfiles, productos, servicios y oportunidades del mundo del combate.',features:[{icon:'user',label:'Perfiles'},{icon:'package',label:'Productos'},{icon:'professional',label:'Servici"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 140,
+      "line": 142,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return `<div class=\"showcase-controls\"><div class=\"showcase-search\"><input id=\"showcase-query\" type=\"search\" value=\"${esc(currentQuery)}\" placeholder=\"Buscar perfiles, productos, servicios o categorías\"><button class=\"btn btn-primary\" id=\"showcase-search\">Buscar</button></div><div class=\"showcase-categories\"><button ty"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 145,
+      "line": 147,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return `<article class=\"showcase-item ${item.destacado?'featured':''} ${service?'is-service':''}\" data-content-channel=\"showcase\" data-content-id=\"${esc(item.id)}\" data-showcase-detail=\"${esc(item.id)}\" tabindex=\"0\" role=\"button\" aria-label=\"Abrir ${esc(item.nombre)}\">"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 146,
+      "line": 148,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<div class=\"showcase-item-visual\">${image?`<img ${mediaFrameAttrs(item.imagen_presentacion,\"product\")} src=\"${esc(image)}\" alt=\"${esc(item.nombre)}\" loading=\"lazy\">`:`<div>${categoryIcon(item.categoria_slug)}<span>${esc(item.categoria_nombre||'Showcase')}</span></div>`}${item.etiqueta_destacada?`<b>${esc(item.etiqueta_"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 147,
+      "line": 149,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<div class=\"showcase-item-body\"><span class=\"page-kicker\">${esc(item.marca_nombre)} ${item.marca_verificada?icon('shieldCheck',{size:13}):''}</span><h2 ${contentTranslationAttrs({contentId:item.id,contentType:'showcase_product_name',fieldName:'name',sourceLocale:item.source_locale||item.idioma||'',visibility:'public'})"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 179,
+      "line": 181,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "openForm({title:'Reportar producto de Showcase',subtitle:'KOMBAX revisará la oferta y conservará la trazabilidad del expediente. Una denuncia no retira automáticamente el producto salvo riesgo grave justificado.',fields:[{name:'reason',label:'Motivo',type:'select',required:true,options:[{value:'dangerous_product',label"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 188,
+      "line": 190,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch(error){if(error?.name!=='AbortError')toast('No se pudo compartir esta ficha.','error');}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 203,
+      "line": 205,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "subtitle:`${inquiry.marca_nombre||inquiry.account_nombre||'Showcase'} · ${inquiry.estado||'abierta'}`,"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 204,
+      "line": 206,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "width:'800px',body:`<div class=\"kx-showcase-inquiry-thread\" role=\"log\" aria-label=\"Mensajes de la consulta\">${rows.map(m=>`<article class=\"${m.propio?'is-own':''}\"><small>${esc(m.autor_nombre||'Usuario')} · ${esc(dtFmt(m.creado_en))}</small><p>${esc(m.texto||'')}</p></article>`).join('')||empty('Sin mensajes registrado"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 208,
+      "line": 210,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "subtitle:'El mensaje quedará vinculado a esta consulta. Solo las partes autorizadas podrán consultarlo.',"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 209,
+      "line": 211,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "fields:[{name:'mensaje',label:'Mensaje',type:'textarea',required:true,full:true,rows:5,minLength:2,maxLength:1000}],"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 210,
+      "line": 212,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "submitText:'Enviar respuesta',onSubmit:async v=>{await repos.kombaxShowcase.inquirySend(inquiry.id,v.mensaje);toast('Respuesta enviada');setTimeout(()=>Promise.resolve(onUpdated()).catch(setError),400);}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 216,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "setMainHtml(`<div class=\"kombax-showcase-page\">${showcaseBrand()}${pageHeader('Mis consultas de Showcase','Conversaciones vinculadas a productos y servicios.',subviewActions({backId:'showcase-back-catalog',closeId:'showcase-close-catalog',backLabel:'Volver al escaparate'}),'KOMBAX Showcase')}<div id=\"showcase-inquiries"
-    },
-    {
-      "file": "web/js/modules/showcase.js",
       "line": 222,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "box.innerHTML=rows.length?rows.map(i=>`<article><div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.marca_nombre||'Proveedor')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class=\"btn btn-primary btn-sm\" data-kx-open-inqui"
-    },
-    {
-      "file": "web/js/modules/showcase.js",
-      "line": 230,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "const modal=openDetail({title:'Solicitudes de información · Showcase',subtitle:`${brand.nombre||'Proveedor'} · ${rows.length} consultas`,width:'950px',"
+      "sample": "else setMainHtml(`<div class=\"kombax-showcase-page\">${showcaseBrand()}${pageHeader('Mis consultas de Showcase','Conversaciones vinculadas a productos y servicios.',subviewActions({backId:'showcase-back-catalog',closeId:'showcase-close-catalog',backLabel:'Volver al escaparate'}),'KOMBAX Showcase')}<div id=\"showcase-inqu"
     },
     {
       "file": "web/js/modules/showcase.js",
       "line": 231,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "body:`<div class=\"kx-showcase-inquiry-list\">${rows.length?rows.map(i=>`<article><div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.account_nombre||'Cliente')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class=\"btn btn-pr"
-    },
-    {
-      "file": "web/js/modules/showcase.js",
-      "line": 233,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "}catch(error){setError(error);toast('No se han podido cargar las consultas del vendedor.','error');}"
-    },
-    {
-      "file": "web/js/modules/showcase.js",
-      "line": 237,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "if(!state.session?.id){toast('Inicia sesión para solicitar información sobre este producto.','error');return;}"
+      "sample": "box.innerHTML=rows.length?rows.map(i=>`<article><div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.marca_nombre||'Proveedor')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class=\"btn btn-primary btn-sm\" data-kx-open-inqui"
     },
     {
       "file": "web/js/modules/showcase.js",
       "line": 239,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "openForm({title:`Me interesa · ${item.nombre}`,subtitle:`Consulta privada para ${item.marca_nombre||'el proveedor'}. No se generará un pedido ni un cargo.`,"
+      "sample": "const modal=openDetail({title:'Solicitudes de información · Showcase',subtitle:`${brand.nombre||'Proveedor'} · ${rows.length} consultas`,width:'950px',"
     },
     {
       "file": "web/js/modules/showcase.js",
       "line": 240,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
+      "sample": "body:`<div class=\"kx-showcase-inquiry-list\">${rows.length?rows.map(i=>`<article><div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.account_nombre||'Cliente')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class=\"btn btn-pr"
+    },
+    {
+      "file": "web/js/modules/showcase.js",
+      "line": 242,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "}catch(error){setError(error);toast('No se han podido cargar las consultas del vendedor.','error');}"
+    },
+    {
+      "file": "web/js/modules/showcase.js",
+      "line": 246,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "if(!state.session?.id){toast('Inicia sesión para solicitar información sobre este producto.','error');return;}"
+    },
+    {
+      "file": "web/js/modules/showcase.js",
+      "line": 248,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "openForm({title:`Me interesa · ${item.nombre}`,subtitle:`Consulta privada para ${item.marca_nombre||'el proveedor'}. No se generará un pedido ni un cargo.`,"
+    },
+    {
+      "file": "web/js/modules/showcase.js",
+      "line": 249,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
       "sample": "fields:[{name:'mensaje',label:'¿Qué te gustaría saber?',type:'textarea',required:true,full:true,rows:5,minLength:10,maxLength:1000,help:'Entre 10 y 1.000 caracteres. Tu consulta se vinculará a esta ficha.'}],"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 241,
+      "line": 250,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "submitText:'Enviar consulta',onSubmit:async v=>{await repos.kombaxShowcase.inquiryRequest(item.id,v.mensaje);toast('Consulta enviada. Puedes seguirla en «Mis consultas».');await renderShowcaseMyInquiries();}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 255,
+      "line": 264,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "toast('Toda la información disponible está incluida en esta ficha.');"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 260,
+      "line": 269,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const reviewMediaHtml=media=>Array.isArray(media)&&media.length?`<div class=\"kx-review-media\">${media.slice(0,5).map(m=>{const url=safeExternal(typeof m==='string'?m:m?.url);return url?`<a href=\"${esc(url)}\" target=\"_blank\" rel=\"noopener\"><img src=\"${esc(url)}\" alt=\"Foto de reseña\" loading=\"lazy\"></a>`:'';}).join('')}<"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 262,
+      "line": 271,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "openForm({title:current?'Editar valoración':'Valorar producto',subtitle:'Tu reseña ayuda a otros usuarios. Si KOMBAX puede vincularla a un pedido entregado aparecerá como Compra verificada.',width:'680px',submitText:current?'Guardar cambios':'Publicar valoración',fields:["
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 263,
+      "line": 272,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'rating',label:'Puntuación',type:'select',required:true,value:String(current?.rating||5),options:[5,4,3,2,1].map(v=>({value:String(v),label:`${v} ${v===1?'estrella':'estrellas'}`}))},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 266,
+      "line": 275,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "],onSubmit:async values=>{const media=[...(Array.isArray(current?.media)?current.media:[])];for(const key of ['photo1','photo2','photo3'])if(values[key]){const uploaded=await repos.kombaxShowcase.uploadReviewMedia(item.id,values[key]);media.push({url:uploaded.url,type:'image'});}await repos.kombaxShowcase.reviewUpsert("
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 270,
+      "line": 279,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "zone.innerHTML='<div class=\"loading-card\">Cargando valoraciones…</div>';"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 273,
+      "line": 282,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "zone.innerHTML=`<div class=\"kx-review-head\"><div><span class=\"page-kicker\">VALORACIONES DEL PRODUCTO</span><div class=\"kx-rating-score\"><strong>${Number(summary.average||0).toLocaleString(kxLocaleTag(kxGetLocale()),{maximumFractionDigits:2})}</strong><span>${reviewStars(summary.average||0)}</span><small>${Number(summar"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 277,
+      "line": 286,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "zone.querySelectorAll('[data-review-withdraw]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Retirar mi reseña','La valoración dejará de mostrarse. El expediente técnico se conserva para integridad y moderación.',async()=>{await repos.kombaxShowcase.reviewWithdraw(b.dataset.reviewWithdraw);toast('Reseña ret"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 278,
+      "line": 287,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "zone.querySelectorAll('[data-review-report]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Reportar reseña',fields:[{name:'reason',label:'Motivo',type:'select',required:true,options:[{value:'spam',label:'Spam'},{value:'abuse',label:'Contenido ofensivo'},{value:'fraud',label:'Posible fraude'},{value:'priva"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 284,
+      "line": 293,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const trend=evolution.length?`<section class=\"kx-reputation-trend\"><h3>Evolución · últimos 6 meses</h3><div>${evolution.map(x=>`<article><small>${esc(x.month||'')}</small><strong>${Number(x.average||0).toLocaleString(kxLocaleTag(kxGetLocale()),{maximumFractionDigits:2})} ★</strong><span>${Number(x.total??x.reviews??0)}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 285,
+      "line": 294,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const ranking=(topProducts.length||bottomProducts.length)?`<div class=\"kx-reputation-ranking\">${topProducts.length?`<article><small>Productos mejor valorados</small>${topProducts.map((x,i)=>`<div class=\"kx-reputation-rank-row\"><b>${i+1}. ${esc(x.product_name||'—')}</b><span>${Number(x.average||0).toLocaleString(kxLocal"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 286,
+      "line": 295,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const modal=openDetail({title:'Valoraciones · Mi Showcase',subtitle:`${brand.nombre} · reputación del catálogo`,width:'1100px',className:'kx-seller-reviews-modal',body:`<div class=\"kx-seller-dashboard-grid reputation\"><article><small>Puntuación media</small><strong>${Number(summary.average||0).toLocaleString(kxLocaleTa"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 287,
+      "line": 296,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "modal.wrap.querySelectorAll('[data-seller-review-response]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Responder públicamente',fields:[{name:'response',label:'Respuesta del vendedor',type:'textarea',required:true,maxLength:3000,full:true,value:rows.find(r=>r.id===b.dataset.sellerReviewResponse)?.seller"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 288,
+      "line": 297,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "modal.wrap.querySelectorAll('[data-seller-review-report]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Reportar reseña',fields:[{name:'reason',label:'Motivo',required:true},{name:'detail',label:'Detalle',type:'textarea',maxLength:1500,full:true}],submitText:'Reportar',onSubmit:async v=>{await repos.komba"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 307,
+      "line": 316,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const {wrap}=openDetail({title:displayName,subtitle:`${item.marca_nombre} · ${item.categoria_nombre||'Showcase'}`,className:'showcase-detail',body:`<div class=\"showcase-detail-grid\"><div><div class=\"showcase-detail-media\">${image?`<img ${mediaFrameAttrs(item.imagen_presentacion,\"product\")} src=\"${esc(image)}\" alt=\"${es"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 312,
+      "line": 321,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "wrap.querySelector('#showcase-detail-save')?.addEventListener('click',async e=>{const button=e.currentTarget;if(button.dataset.kxBusy==='1')return;button.dataset.kxBusy='1';button.disabled=true;try{await toggleSaved(item);if(button.isConnected)button.textContent=item.guardado?'Quitar de guardados':'Guardar';}finally{if"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 319,
+      "line": 328,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return `<section class=\"kx-founders-promo club\" aria-label=\"Clubes fundadores\"><div class=\"kx-founders-promo-mark\">${icon('dojo',{size:28})}</div><div><span>KOMBAX SHOWCASE · COMUNIDAD</span><strong>CLUBES FUNDADORES</strong><p>Presenta tu club, sus servicios y su identidad deportiva en KOMBAX Showcase junto a los prim"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 344,
+      "line": 353,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!append){cursor=null;done=false;items=[];setMainHtml('<div class=\"loading-card\">Cargando KOMBAX Showcase…</div>');}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 353,
+      "line": 362,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch(error){setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 357,
+      "line": 366,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "setMainHtml(`<div class=\"kombax-showcase-page\">${showcaseBrand()}${pageHeader('Guardados','Tus fichas guardadas para consultarlas más tarde.',subviewActions({backId:'showcase-back-catalog',closeId:'showcase-close-catalog',backLabel:'Volver al escaparate'}),'KOMBAX Showcase')}<div id=\"showcase-saved-list\"><div class=\"lo"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 362,
+      "line": 371,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "box.innerHTML=rows.length?`<div class=\"showcase-saved-list\">${rows.map(x=>`<article><div>${x.imagen_url?`<img ${mediaFrameAttrs(x.imagen_presentacion,\"product\")} src=\"${esc(safeExternal(x.imagen_url))}\" alt=\"\">`:icon('bookmark',{size:24})}</div><section><span class=\"page-kicker\">${esc(x.marca_nombre)}</span><strong ${c"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 364,
+      "line": 373,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch(error){box.innerHTML=empty('No se pudieron cargar tus guardados',humanError(error)||'Inténtalo de nuevo.');}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 368,
+      "line": 377,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "setMainHtml(`<div class=\"kombax-showcase-page\">${showcaseBrand()}${pageHeader('Mis pedidos','Tus compras de KOMBAX Showcase en un único espacio: pago, preparación, envío, entrega e incidencias. El vendedor actualiza la preparación, el envío y la entrega.',subviewActions({backId:'showcase-orders-back',closeId:'showcase-"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 373,
+      "line": 382,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const paint=()=>{const filtered=current==='all'?rows:rows.filter(o=>String(o.status)===current);const counts=Object.fromEntries(Object.keys(ORDER_STATUS).map(k=>[k,rows.filter(o=>o.status===k).length]));box.innerHTML=`${buyerTrustHtml(trust)}<div class=\"alert kx-market-order-responsibility\"><strong>Seguimiento gestiona"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 374,
+      "line": 383,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch(error){box.innerHTML=empty('No se pudieron cargar los pedidos',humanError(error));}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 384,
+      "line": 393,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'slug',label:'Identificador',value:item?.slug||'',help:'Opcional. Si lo dejas vacío, se genera automáticamente a partir del nombre.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 385,
+      "line": 394,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'listing_kind',label:'Tipo de ficha',type:'select',value:initialKind,options:professional?[{value:'professional_service',label:'Servicio profesional · contacto'}]:[{value:'product',label:'Producto · marketplace'},{value:'professional_service',label:'Servicio profesional · contacto'}],help:professional?'Los perfil"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 386,
+      "line": 395,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'categoria_id',label:'Categoría',type:'select',options:categories.map(c=>({value:c.id,label:c.nombre})),value:item?.categoria_id||''},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 387,
+      "line": 396,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'product_type',label:initialKind==='professional_service'?'Tipo de servicio':'Tipo de producto',value:item?.product_type||'',maxLength:80,help:'Clasificación interna para catálogo y estadísticas.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 389,
+      "line": 398,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'descripcion',label:'Descripción completa',type:'textarea',rows:6,maxLength:3000,full:true},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 390,
+      "line": 399,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'imagen_archivo',label:'Subir imagen principal',type:'file',accept:'image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif',full:true,help:'JPG, PNG, WEBP o foto HEIC/HEIF/AVIF del móvil. KOMBAX optimiza la imagen antes de publicarla.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 392,
+      "line": 401,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'quitar_imagen',label:'Eliminar imagen principal actual',type:'checkbox',value:false,full:true,help:'Si eliminas o sustituyes una imagen subida a KOMBAX, su archivo anterior también se limpia del almacenamiento.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 402,
+      "line": 411,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'sku',label:'SKU / referencia',value:item?.sku||'',maxLength:80,help:'Opcional. Ayuda a clasificar y controlar inventario.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 404,
+      "line": 413,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'commerce_enabled',label:'Activar venta directa en KOMBAX',type:'checkbox',value:item?.commerce_enabled===true&&!checkoutLocked,disabled:checkoutLocked,full:true,help:commerceLocked?'Tu Showcase y tu cuenta de vendedor siguen activos. Para cobrar y recibir pedidos activa Commerce desde Mi Showcase.':!sellerAccoun"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 405,
+      "line": 414,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'precio_venta',label:'Precio de venta',type:'number',min:0,step:'0.01',value:item?.precio_venta??'',disabled:commerceLocked,help:commerceLocked?'Disponible al activar Commerce. El precio orientativo de la ficha sí puede seguir mostrándose.':''},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 406,
+      "line": 415,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'stock',label:'Stock disponible',type:'number',min:0,step:'1',value:item?.stock??'',disabled:commerceLocked,help:commerceLocked?'El inventario operativo se habilita con Commerce.':''},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 407,
+      "line": 416,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'fulfillment',label:'Entrega',type:'select',value:item?.fulfillment||'seller_shipping',disabled:commerceLocked,options:[{value:'seller_shipping',label:'Envío por el vendedor'},{value:'seller_pickup',label:'Recogida'},{value:'seller_shipping_or_pickup',label:'Envío o recogida'},{value:'digital',label:'Entrega digi"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 408,
+      "line": 417,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'shipping_policy',label:'Política de envío o recogida',type:'textarea',full:true,maxLength:2000,disabled:commerceLocked},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 409,
+      "line": 418,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'returns_policy',label:'Política de devolución',type:'textarea',full:true,maxLength:2000,disabled:commerceLocked},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 410,
+      "line": 419,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'manufacturer_name',label:'Fabricante',value:item?.manufacturer_name||'',maxLength:240,help:'Cuando corresponda al tipo de producto.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 412,
+      "line": 421,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'eu_responsible_person',label:'Responsable en la UE',value:item?.eu_responsible_person||'',maxLength:500,help:'Solo cuando sea exigible, por ejemplo para determinados productos de fabricante fuera de la UE.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 414,
+      "line": 423,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'product_identifier',label:'Identificador del producto',value:item?.product_identifier||'',maxLength:160},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 415,
+      "line": 424,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'safety_warnings',label:'Advertencias e información de seguridad',type:'textarea',full:true,maxLength:3000},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 416,
+      "line": 425,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'safety_information_url',label:'Información de seguridad (HTTPS)',type:'url',full:true,value:item?.safety_information_url||''},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 417,
+      "line": 426,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'ce_marking_applicable',label:'El marcado CE aplica legalmente a este producto',type:'checkbox',value:item?.ce_marking_applicable===true,full:true,help:'No marques esta opción por defecto: el CE no aplica universalmente.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 419,
+      "line": 428,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'safety_status',label:'Estado de seguridad',type:'select',value:item?.safety_status||'allowed',options:[{value:'allowed',label:'Permitido'},{value:'restricted',label:'Restringido'},{value:'requires_review',label:'Requiere revisión'}]}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 422,
+      "line": 431,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'cta_tipo',label:'Acción principal',type:'select',value:professional?'contact':(item?.cta_tipo||'info'),options:professional?[{value:'contact',label:t(CTA_KEYS.contact)}]:Object.entries(CTA_KEYS).map(([value,key])=>({value,label:t(key)}))},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 423,
+      "line": 432,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'cta_label',label:'Texto personalizado de la acción',maxLength:80,value:item?.cta_label||'',help:'Opcional. Si queda vacío se usa el texto estándar.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 425,
+      "line": 434,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'donde_encontrar_url',label:'Dónde encontrar (HTTPS)',type:'url',full:true},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 429,
+      "line": 438,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "title:item?'Editar ficha de Showcase':'Nueva ficha de Showcase',"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 430,
+      "line": 439,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "subtitle:`${brand.nombre} · ${PROVIDER_LABELS[brand.sujeto_tipo]||'Perfil'} · ${professional?'servicios profesionales sin checkout':LIMIT_LABELS[Number(brand.limite_visible||30)]||`máximo ${Number(brand.limite_visible||30)}`} `,"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 438,
+      "line": 447,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(imagen&&!safeExternal(imagen))throw new Error('La imagen principal debe ser una subida válida o una URL HTTPS.');"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 443,
+      "line": 452,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(url){if(!safeExternal(url))throw new Error(`La imagen adicional ${i} debe usar una URL HTTPS válida.`);galeria.push(url);}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 447,
+      "line": 456,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(required&&!safeExternal(required))throw new Error('La acción principal seleccionada necesita una URL HTTPS válida.');"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 458,
+      "line": 467,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "toast(service?'Servicio guardado. Se publicará como ficha de contacto, sin checkout.':'Producto guardado. Pulsa Publicar para hacerlo visible en Marketplace.');await renderManagement(brand.id);"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 469,
+      "line": 478,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const body=()=>{const filtered=current==='all'?rows:current==='open'?rows.filter(o=>group(o)==='open'):current==='incident'?rows.filter(o=>o.status==='incident'):rows.filter(o=>o.status===current);const count=k=>k==='open'?rows.filter(o=>group(o)==='open').length:k==='all'?rows.length:rows.filter(o=>o.status===k).lengt"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 470,
+      "line": 479,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const bindModal=()=>{modal.wrap.querySelectorAll('[data-seller-filter]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.sellerFilter;modal.wrap.querySelector('.detail-modal-body').innerHTML=body();bindModal();}));modal.wrap.querySelectorAll('[data-order-status]').forEach(b=>b.addEventListener('click',asyn"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 471,
+      "line": 480,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "modal=openDetail({title:'Pedidos del vendedor',subtitle:`${brand.nombre} · preparación, envío y entrega`,width:'1040px',className:'showcase-seller-order-modal',body:body()});bindModal();"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 479,
+      "line": 488,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const modal=openDetail({title:'Showcase · Inventario y estadísticas',subtitle:`${brand.nombre} · ${PROVIDER_LABELS[brand.sujeto_tipo]||'Proveedor'}`,width:'1100px',className:'kx-seller-dashboard-modal',body:`<div class=\"kx-seller-dashboard-grid\">${kpi('Productos',stats.products||0)}${kpi('Servicios',stats.services||0)}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 480,
+      "line": 489,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section class=\"kx-seller-dashboard-section\"><h4>Inventario y catálogo</h4>${inventory.length?`<div class=\"kx-seller-inventory\">${inventory.map(row=>`<article><div><span class=\"page-kicker\">${row.listing_kind==='professional_service'?'SERVICIO':'PRODUCTO'}${row.product_type?` · ${esc(row.product_type)}`:''}</span><stro"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 481,
+      "line": 490,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section class=\"kx-seller-dashboard-section\"><h4>Clasificación</h4><div class=\"kx-seller-type-chips\">${byType.length?byType.map(x=>`<span>${esc(x.type)} <b>${Number(x.count||0)}</b></span>`).join(''):'<span>Sin productos clasificados</span>'}</div></section>"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 482,
+      "line": 491,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section class=\"kx-seller-dashboard-section\"><h4>Productos más vendidos</h4>${top.length?`<div class=\"kx-seller-top\">${top.map((x,i)=>`<article><b>#${i+1}</b><div><strong>${esc(x.name)}</strong><small>${Number(x.units_sold||0)} unidades · ${Number(x.orders||0)} pedidos · ${money((Number(x.gmv_minor)||0)/100)}</small></"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 484,
+      "line": 493,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch(error){setError(error);toast(humanError(error)||'No se pudieron cargar las estadísticas.','error');}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 492,
+      "line": 501,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "openForm({title:`Reembolsar · ${order?.order_number||'Pedido'}`,subtitle:'El vendedor decide la devolución comercial. KOMBAX ejecuta el reembolso sobre su cuenta Stripe Connect y conserva la trazabilidad.',width:'680px',submitText:'Procesar reembolso',fields:["
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 494,
+      "line": 503,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'reason',label:'Motivo',type:'textarea',required:true,full:true,rows:3,maxLength:500,value:'Devolución gestionada por el vendedor'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 495,
+      "line": 504,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'restock',label:'Reintegrar unidades recuperadas al stock',type:'checkbox',value:false,full:true,help:'Un reembolso no repone stock automáticamente.'},"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 496,
+      "line": 505,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'restock_quantity',label:'Unidades recuperadas',type:'number',min:'0',max:String(Number(item.quantity||1)),step:'1',value:0,help:`Máximo ${Number(item.quantity||1)} unidad(es) de este pedido.`}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 498,
+      "line": 507,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const amountMinor=Math.round(Number(v.amount||0)*100);if(amountMinor<1)throw new Error('Indica un importe válido.');"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 509,
+      "line": 518,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const modal=openDetail({title:'Showcase · Centro financiero',subtitle:`${brand.nombre} · ventas, comisiones, reembolsos y liquidaciones Stripe`,width:'1040px',className:'kx-finance-center-modal',actions:`<button type=\"button\" class=\"btn btn-ghost\" id=\"kx-showcase-finance-context-r84\">${esc(t('prepilot.financeContext'))"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 511,
+      "line": 520,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch(error){setError(error);toast(humanError(error)||'No se pudo abrir el Centro financiero.','error');}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 515,
+      "line": 524,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "try{const rows=await repos.kombaxShowcase.communications(brand.id,120);openDetail({title:'Showcase · Comunicaciones',subtitle:`${brand.nombre} · mensajes transaccionales automáticos`,width:'900px',body:Array.isArray(rows)&&rows.length?`<div class=\"kx-commerce-comms\">${rows.map(x=>`<article><div><span class=\"page-kicker"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 531,
+      "line": 540,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "try{const data=await repos.kombaxShowcase.businessIntelligence(brand.id,30);if(data?.locked){openDetail({title:'Business Intelligence · Enterprise',subtitle:'Analítica avanzada de Showcase',body:`<div class=\"empty-state\"><h2>Disponible en Enterprise</h2><p>Tu plan actual es ${esc(data.plan_code||'estándar')}. La operac"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 535,
+      "line": 544,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "openForm({title:`Ajustar stock · ${row?.name||'Producto'}`,subtitle:'El ajuste queda registrado en el ledger de inventario.',fields:[{name:'stock',label:'Nuevo stock',type:'number',required:true,min:'0',step:'1',value:Number(row?.stock||0)},{name:'note',label:'Motivo / nota',type:'textarea',full:true,rows:3,maxLength:5"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 542,
+      "line": 551,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const pricing=(product)=>openForm({title:'Coste y precio · Showcase',subtitle:product.nombre,fields:[{name:'unit_cost',label:t('r89.purchaseAvg'),type:'number',min:0,step:'0.01',value:product.precio_compra_medio??''},{name:'sale_price',label:'Precio de venta',type:'number',min:0,step:'0.01',value:product.precio_venta??"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 545,
+      "line": 554,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const draw=async(reset=false)=>{if(reset){offset=0;movements=[];}const page=await repos.financeContext.inventory('showcase_provider',brand.id,{limit:10,offset});movements.push(...(page?.movements||[]));offset=Number(page?.next_offset||movements.length);const body=`<div class=\"metrics\"><div class=\"metric\"><span>Unidades"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 551,
+      "line": 560,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return openForm({title:`Destacar · ${item?.nombre||'Producto'}`,subtitle:'Posición destacada en Showcase + amplificación automática en KOMBAX Social.',width:'620px',submitText:'Solicitar Destacar',fields:[{name:'days',label:'Duración',type:'select',required:true,value:'7',options:[{value:'7',label:'7 días · 3 €'},{valu"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 581,
+      "line": 590,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "?`<span class=\"kx-market-status ok\">${icon('checkCircle',{size:14})} Cuenta vendedor ACTIVA</span>`"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 582,
+      "line": 591,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": ":`<span class=\"kx-market-status pending\">${icon('clock',{size:14})} Cuenta vendedor por activar</span>`;"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 584,
+      "line": 593,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "?`<span class=\"kx-market-status ok\">${icon('checkCircle',{size:14})} Commerce disponible</span>`"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 588,
+      "line": 597,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": ":`${sellerStatus}${commerceStatus}<button class=\"btn ${sellerAccountActive?'btn-ghost':'btn-primary'}\" id=\"showcase-seller-center\">${sellerAccountActive?'Gestionar cuenta vendedor':'Activar cuenta vendedor'}</button>${catalogPlusEligible?'<button class=\"btn btn-showcase\" id=\"showcase-catalog-plus\">+25 productos · 8 €/3"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 591,
+      "line": 600,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const workspace=sellerCapable?`<section class=\"kx-seller-workspace\" aria-label=\"Mi Showcase · Centro privado de vendedor\"><header><div><span class=\"page-kicker\">MI SHOWCASE · CENTRO DE VENDEDOR</span><h2>${esc(brand.nombre)}</h2><p>Gestiona catálogo, activación de vendedor, estadísticas y, cuando tu plan lo permita, pe"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 594,
+      "line": 603,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const dashboardStrip=`<div class=\"kx-showcase-management-kpis\"><article><small>Productos</small><strong>${Number(stats.products||0)}</strong></article><article><small>Servicios</small><strong>${Number(stats.services||0)}</strong></article><article><small>Activos / capacidad</small><strong>${esc(capacityLabel)}</strong>"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 596,
+      "line": 605,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "?`<div class=\"alert success\"><strong>Showcase de servicios profesionales</strong><span>Este perfil puede publicar servicios y recibir contactos sin alta como vendedor, sin stock y sin checkout. Si en el futuro vende productos físicos, esa función deberá pasar por Marketplace + Centro de vendedor.</span></div>`"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 599,
+      "line": 608,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "?`<div class=\"alert\"><strong>Cuenta de vendedor pendiente</strong><span>Tu plan puede incluir Commerce, pero no podrás aceptar pagos hasta completar verificación de vendedor, condiciones vigentes y Stripe Connect.</span></div>`:'';"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 600,
+      "line": 609,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const title=professional?'Gestión de Showcase':'Mi Showcase';"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 601,
+      "line": 610,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const subtitle=professional?'Publica y clasifica tus servicios profesionales para que otros usuarios puedan encontrarte y contactarte.':brand.sujeto_tipo==='club'&&!commerceAllowed?'Tu espacio privado de vendedor: catálogo y estadísticas siempre disponibles; Commerce se activa aparte cuando necesites cobrar.':'Tu espac"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 602,
+      "line": 611,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "setMainHtml(`<div class=\"kombax-showcase-page\">${showcaseBrand()}${pageHeader(title,subtitle,subviewActions({backId:'showcase-back',closeId:'showcase-close',backLabel:'Volver a Showcase'}),'KOMBAX Showcase')}<div class=\"showcase-management-head\"><label>Espacio gestionado<select id=\"showcase-brand-select\">${managedBrand"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 615,
+      "line": 624,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "try{await repos.commercial.requestActivation(commercialDescriptor.subjectType,commercialDescriptor.subjectId,'SHOWCASE_CATALOG_PLUS_25',{days:30});toast('Solicitud +25 registrada · 8 €/30 días. No se ha realizado ningún cobro automático.');await renderManagement(brand.id);}catch(error){button.disabled=false;toast(human"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 624,
+      "line": 633,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "document.querySelectorAll('[data-seller-tool]').forEach(button=>button.addEventListener('click',()=>{const toolId=button.dataset.sellerTool,reason=button.dataset.lockReason||'';if(toolId==='products'){document.getElementById('showcase-products-section')?.scrollIntoView({behavior:'smooth',block:'start'});return;}if(tool"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 628,
+      "line": 637,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "box.innerHTML=rows.length?`${sellerCatalogControlsHtml()}<div class=\"showcase-manage-list kx-r77-product-list\">${rows.map(x=>{const inv=inventoryMap.get(String(x.id))||x,perf=analyticsMap.get(String(x.id))||{},service=isProfessionalService(x),image=safeExternal(x.imagen_url);return `<article class=\"kx-showcase-product-"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 632,
+      "line": 641,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "box.querySelectorAll('[data-showcase-gallery-frame]').forEach(b=>b.addEventListener('click',()=>{const row=rows.find(x=>x.id===b.dataset.showcaseGalleryFrame),gallery=(Array.isArray(row?.galeria)?row.galeria:[]).map(safeExternal).filter(Boolean).slice(0,3);if(!row||!gallery.length)return;const modal=openDetail({title:`"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 636,
+      "line": 645,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "box.querySelectorAll('[data-showcase-state]').forEach(b=>b.addEventListener('click',async()=>{try{const row=rows.find(x=>x.id===b.dataset.showcaseId);if(b.dataset.showcaseState==='publicado'&&row&&!isProfessionalService(row)){const check=await repos.kombaxShowcase.productComplianceEditor(row.id);if(check?.commerce_read"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 637,
+      "line": 646,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "box.querySelectorAll('[data-showcase-delete]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Eliminar producto','Si la ficha no tiene pedidos, valoraciones ni consultas, se eliminará definitivamente. Si existe historial de ventas, reputación o consultas, KOMBAX retirará el producto y conservará todos sus reg"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 638,
+      "line": 647,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch(error){box.innerHTML=empty('No se pudo cargar la gestión',humanError(error)||'Revisa tus permisos.');}"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 669,
+      "line": 678,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "setMainHtml(`${empty('Mi Showcase aún no está habilitado',state.session?.club_id?t('showcase.privateCenter.unavailableBody'):t('marketing.space.sellerEntry')) }<div class=\"row-actions\" style=\"justify-content:center\"><button type=\"button\" class=\"btn btn-ghost\" id=\"showcase-private-explore\">${esc(t('navigation.products.e"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 679,
+      "line": 688,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "setMainHtml('<div class=\"loading-card\">Cargando KOMBAX Showcase…</div>');"
     },
     {
       "file": "web/js/modules/showcase.js",
-      "line": 681,
+      "line": 690,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "catch(error){setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);return;}"

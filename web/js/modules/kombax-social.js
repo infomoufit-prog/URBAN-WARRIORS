@@ -16,9 +16,10 @@ import { brandHero } from '../ui/brand-hero.js';
 import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js';
 import { openVideoCoverEditor } from '../ui/video-cover.js';
 import { RELATION_LABEL, possibleRelations, requestNetworkConnection } from './social-network.js';
-import { conversationChannelTabs, bindConversationChannelTabs, messagingCover, messagingHeader, chatInitialsAvatar } from '../ui/conversation-ui.js';
+import { bindConversationChannelTabs, messagingCards, messagingChannelHeader, messagingHeader, chatInitialsAvatar } from '../ui/conversation-ui.js';
 import { eventInboxReady, renderEventsInbox } from '../ui/events-inbox-r318.js';
-import { t } from '../i18n/index.js';
+import { eventInboxCopy } from '../i18n/explorers-r316-copy.js';
+import { getLocale,t } from '../i18n/index.js';
 import { contentTranslationAttrs, prewarmUserContentTranslations } from '../i18n/user-content-translation.js';
 import { verificationVisual } from '../core/verification-visual.js';
 import {instagramEnabled,openInstagramIntegration,publishPostToInstagram} from './instagram-integration.js';
@@ -587,7 +588,7 @@ function bindCommon(){
     try{const gateway=await import('./gateway.js');await gateway.openGlobalDiscoverFromSocial();}catch(error){setError(error);}
   }));
   document.querySelectorAll('[data-instagram-post]').forEach(b=>b.addEventListener('click',()=>{const post=posts.find(p=>p.id===b.dataset.instagramPost),identity=ownProfiles.find(p=>p.id===post?.autor_id);if(post&&identity)void publishPostToInstagram(post,identity);}));
-  document.querySelectorAll('[data-social-view]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.socialView;if(next==='contacts'){try{sessionStorage.setItem('kombax_conversation_channel','social')}catch{};location.hash='#conversations';return;}activeView=next;renderKombaxSocial();}));
+  document.querySelectorAll('[data-social-view]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.socialView;if(next==='contacts'){try{sessionStorage.setItem('kombax_conversation_entry','social')}catch{};location.hash='#conversations';return;}activeView=next;renderKombaxSocial();}));
   document.getElementById('kombax-social-publish')?.addEventListener('click',openPublisher);
   document.getElementById('kombax-social-activate')?.addEventListener('click',activateSocial);
   document.getElementById('kx-social-create-profile')?.addEventListener('click',()=>import('./gateway.js').then(m=>m.renderDirectProfileHub({onBack:()=>renderKombaxSocial(),openProfilePicker:true})).catch(setError));
@@ -664,23 +665,14 @@ async function renderProfiles(){
 
 async function renderContacts({standalone=false,context={}}={}){
   if(standalone){try{const requested=sessionStorage.getItem('kombax_conversation_channel');if(['social','showcase'].includes(requested))contactFilter=requested;}catch{};if(contactFilter==='all')contactFilter='social';}
-  const canOrgAssist=Boolean(context.profileId||context.assistProfile?.profileId)||Boolean(state.session?.club_id&&['direccion','coordinacion','secretaria','economia'].includes(String(state.session?.rol||'')));
-  const head=standalone?`${messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:'Volver'}))}${conversationChannelTabs(contactFilter,{showAssist:canOrgAssist,showEvents:eventInboxReady()})}`:`${socialHeader()}${pageHeader('Mensajes KOMBAX','Conversaciones privadas de Social y consultas comerciales de Showcase.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}`;
+  const contextArea=contactFilter==='showcase'?'showcase':'social';
+  const head=standalone?messagingChannelHeader(contextArea,subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')})):`${socialHeader()}${pageHeader('Mensajes KOMBAX','Conversaciones privadas de Social y consultas comerciales de Showcase.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}`;
   const filterTabs=standalone?'':`<div class="kx-message-filters" role="tablist" aria-label="Filtrar mensajes"><button type="button" data-message-filter="social" class="${contactFilter==='social'?'active':''}">${icon('users',{size:15})} Social</button><button type="button" data-message-filter="showcase" class="${contactFilter==='showcase'?'active':''}">${icon('shoppingBag',{size:15})} Showcase</button></div>`;
   const listHtml='<div id="kombax-contact-list"><div class="loading-card">'+esc(t('common.states.loading'))+'</div></div>';
-  const contextArea=contactFilter==='showcase'?'showcase':'social';
   const hint=`<div class="kx-inbox-empty">${icon(contextArea==='showcase'?'shoppingBag':'message',{size:35})}<strong>${esc(t('navigation.inbox.private'))}</strong><p>${esc(t('navigation.inbox.select'))}</p></div>`;
-  setMainHtml(`<div class="${standalone?'kx-conversations-page':'kombax-social-page'}">${head}${filterTabs}${standalone?`${messagingCover(contextArea)}<div class="kx-inbox-work kx-inbox-work-${contextArea}" data-thread-open="false">${listHtml}<section class="kx-inbox-detail" aria-label="${esc(t('navigation.inbox.private'))}"><button type="button" class="btn btn-ghost kx-inbox-back" hidden>${icon('chevronLeft',{size:15})} ${esc(t('navigation.inbox.back'))}</button><div class="kx-inbox-thread">${hint}</div></section></div>`:listHtml}</div>`);
+  setMainHtml(`<div class="${standalone?'kx-conversations-page':'kombax-social-page'}">${head}${filterTabs}${standalone?`<div class="kx-inbox-work kx-inbox-work-${contextArea}" data-thread-open="false">${listHtml}<section class="kx-inbox-detail" aria-label="${esc(t('navigation.inbox.private'))}"><button type="button" class="btn btn-ghost kx-inbox-back" hidden>${icon('chevronLeft',{size:15})} ${esc(t('navigation.inbox.back'))}</button><div class="kx-inbox-thread">${hint}</div></section></div>`:listHtml}</div>`);
 
-  if(standalone){bindConversationChannelTabs(document,{context,onSocial:context.onSocial||(()=>{contactFilter='social';renderContacts({standalone:true,context})}),onShowcase:context.onShowcase||(()=>{contactFilter='showcase';renderContacts({standalone:true,context})}),onEvents:()=>renderKombaxConversations({context,channel:'events'}),onAssist:context.onAssist||(async()=>{
-    const session=state.session, page=document.querySelector('.kx-conversations-page');
-    const {renderKombaxAssistHome}=await import('./customer-operations.js');
-    if(state.session!==session||!page?.isConnected)return;
-    const back=()=>renderContacts({standalone,context});
-    await renderKombaxAssistHome({...context,...context.assistProfile,onBack:back,
-      onSocial:()=>renderKombaxConversations({context,channel:'social'}),
-      onShowcase:()=>renderKombaxConversations({context,channel:'showcase'})});
-  }),onGroupsBack:()=>renderContacts({standalone,context})});bindSubviewActions(document,{backId:'kx-conversations-back',closeId:'kx-conversations-close',onBack:context.onBack||(()=>goBackOrFallback('#social')),onClose:context.onBack||(()=>{location.hash='#dashboard';})});}else bindCommon();
+  if(standalone){bindSubviewActions(document,{backId:'kx-conversations-back',closeId:'kx-conversations-close',onBack:()=>renderMessagingOverview(context),onClose:context.onBack||(()=>{location.hash='#dashboard';})});}else bindCommon();
   const box=document.getElementById('kombax-contact-list');
   const work=standalone?box.closest('.kx-inbox-work'):null;
   const mount=work?.querySelector('.kx-inbox-thread');
@@ -707,10 +699,51 @@ async function renderContacts({standalone=false,context={}}={}){
   }catch(error){box.innerHTML=empty('No se pudieron cargar los contactos',humanError(error)||'Revisa la conexión.');}
 }
 
-export async function renderKombaxConversations({context={},channel=null}={}){
-  let requested=channel;try{requested=requested||sessionStorage.getItem('kombax_conversation_channel');}catch{}
-  if(requested==='events'&&eventInboxReady())return renderEventsInbox({context,onSocial:()=>renderKombaxConversations({context,channel:'social'}),onShowcase:()=>renderKombaxConversations({context,channel:'showcase'})});
-  if(channel==='events')channel='social';
+
+function renderMessagingOverview(context={}){
+  const eventCopy=eventInboxCopy(getLocale());
+  const canOrgAssist=Boolean(context.profileId||context.assistProfile?.profileId)||Boolean(state.session?.club_id&&['direccion','coordinacion','secretaria','economia'].includes(String(state.session?.rol||'')));
+  const back=()=>renderMessagingOverview(context);
+  const links=messagingCards({showEvents:eventInboxReady(),showGroups:Boolean(state.session?.club_id&&!state.session.support_mode),eventCopy:{title:'Events',body:eventCopy[2]}});
+  const assist=canOrgAssist?'<button type="button" class="btn btn-ghost kx-messaging-help" data-kx-conversation-channel="assist">KOMBAX Assist</button>':'';
+  setMainHtml('<div class="kx-conversations-page kx-messaging-home">'+messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')}))+links+assist+'</div>');
+  const page=document.querySelector('.kx-messaging-home'), session=state.session;
+  if(!page)return;
+  if(session?.id&&!session.support_mode&&!context.profileId){
+    const indicator=page.querySelector('[data-kx-messaging-unread="social"]');
+    void repos.kombaxSocial.headerActivity().then(rows=>{
+      if(!indicator||!page.isConnected||state.session!==session)return;
+      const row=Array.isArray(rows)?rows[0]:rows;
+      const raw=row?.message_unread;
+      const count=typeof raw==='number'||(typeof raw==='string'&&/^\d+$/.test(raw))?Number(raw):0;
+      if(Number.isSafeInteger(count)&&count>0){indicator.textContent=t('admin.ownerCommand.unreadCount',{count});indicator.hidden=false;}
+    }).catch(()=>{});
+  }
+  bindConversationChannelTabs(page,{context,onSocial:context.onSocial||(()=>renderKombaxConversations({context,channel:'social'})),onShowcase:context.onShowcase||(()=>renderKombaxConversations({context,channel:'showcase'})),onEvents:()=>renderKombaxConversations({context,channel:'events'}),onGroupsBack:back,onAssist:context.onAssist||(async()=>{
+    const {renderKombaxAssistHome}=await import('./customer-operations.js');
+    if(state.session!==session||!page.isConnected)return;
+    await renderKombaxAssistHome({...context,...context.assistProfile,onBack:back,onSocial:()=>renderKombaxConversations({context,channel:'social'}),onShowcase:()=>renderKombaxConversations({context,channel:'showcase'})});
+  })});
+  bindSubviewActions(page,{backId:'kx-conversations-back',closeId:'kx-conversations-close',onBack:context.onBack||(()=>goBackOrFallback('#dashboard')),onClose:context.onBack||(()=>{location.hash='#dashboard';})});
+}
+
+export async function renderKombaxConversations({context={},channel=null,legacyShowcase=false}={}){
+  if(!channel&&!context.profileId)try {
+    const next=sessionStorage.getItem('kombax_conversation_entry');
+    sessionStorage.removeItem('kombax_conversation_entry');
+    if(next==='social'||next==='showcase')channel=next;
+    else if(sessionStorage.getItem('kombax_social_open_contact'))channel=sessionStorage.getItem('kombax_conversation_channel')==='showcase'?'showcase':'social';
+  }catch{}
+  if(!channel)return renderMessagingOverview(context);
+  if(channel==='events')return eventInboxReady()?renderEventsInbox({context:{...context,onBack:()=>renderMessagingOverview(context)}}):renderMessagingOverview(context);
+  if(channel!=='social'&&channel!=='showcase')return renderMessagingOverview(context);
+
+  if(channel==='showcase'&&!legacyShowcase&&!context.profileId){
+    const session=state.session,node=document.getElementById('main-view')?.lastElementChild;
+    const {renderShowcaseMyInquiries}=await import('./showcase.js');
+    if(!session?.id||state.session!==session||(node&&!node.isConnected))return;
+    return renderShowcaseMyInquiries({messagingBack:()=>renderMessagingOverview(context),onLegacy:()=>renderKombaxConversations({context,channel:'showcase',legacyShowcase:true})});
+  }
   setMainHtml('<div class="loading-card">Abriendo Conversaciones KOMBAX…</div>');
   const session=state.session, loading=document.getElementById('main-view')?.lastElementChild;
   const current=()=>Boolean(session?.id)&&state.session===session&&loading?.isConnected;

@@ -753,7 +753,7 @@
     {
       "guide_id": "communications",
       "title": "Comunicaciones y avisos",
-      "meaning": "Publica información oficial del club para los destinatarios adecuados.",
+      "meaning": "Mensajería reúne los canales disponibles en una sola portada. Social es para conversaciones privadas de la red. Showcase conserva los datos del producto. Events coordina grupos de un evento. Grupos y avisos depende de tu club y de tus permisos.",
       "prerequisites": [
         "Diferencia comunicaciones oficiales de publicaciones sociales.",
         "Utiliza los canales internos para información operativa del club."
@@ -764,15 +764,16 @@
         "Publica y comprueba la notificación resultante."
       ],
       "checks": [
-        "Comprueba la cuenta, el espacio y la identidad activos.",
-        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
-        "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.",
+        "Abre Mensajería y elige el canal.",
+        "Vuelve a la portada o cierra la vista secundaria con la X.",
+        "Si necesitas invitar, verifica primero que gestionas el grupo y que tu cuenta y la de la otra persona cumplen sus requisitos.",
+        "No prometas adjuntos, notas de voz ni entrega de avisos si el canal no los confirma.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
       ],
       "troubleshooting": [
         {
           "question": "No encuentro la opción de comunicaciones y avisos, ¿qué reviso?",
-          "answer": "Comprueba la cuenta, el espacio y la identidad activos. Diferencia comunicaciones oficiales de publicaciones sociales."
+          "answer": "Abre Mensajería y elige el canal. Diferencia comunicaciones oficiales de publicaciones sociales."
         },
         {
           "question": "¿Cómo compruebo el resultado en comunicaciones y avisos?",
@@ -917,8 +918,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "6ea07390bac0f4353407a9851fff835bb9740b167866033680c531aa50f95108",
-          "line": 345
+          "sha256": "e7724347be0985a9e212cb36b3be943de5ca6a316f8ccfd49079de92b4ce71f0",
+          "line": 346
         },
         {
           "path": "web/js/modules/social-network.js",
@@ -962,8 +963,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
-          "line": 87
+          "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
+          "line": 89
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -1011,8 +1012,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
-          "line": 87
+          "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
+          "line": 89
         }
       ],
       "review_status": "source_reviewed",
@@ -1591,8 +1592,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "6ea07390bac0f4353407a9851fff835bb9740b167866033680c531aa50f95108",
-          "line": 345
+          "sha256": "e7724347be0985a9e212cb36b3be943de5ca6a316f8ccfd49079de92b4ce71f0",
+          "line": 346
         }
       ],
       "review_status": "source_reviewed",
@@ -1631,8 +1632,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
-          "line": 87
+          "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
+          "line": 89
         }
       ],
       "review_status": "source_reviewed",
@@ -2090,8 +2091,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
-          "line": 87
+          "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
+          "line": 89
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -2571,8 +2572,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "6ea07390bac0f4353407a9851fff835bb9740b167866033680c531aa50f95108",
-          "line": 345
+          "sha256": "e7724347be0985a9e212cb36b3be943de5ca6a316f8ccfd49079de92b4ce71f0",
+          "line": 346
         }
       ],
       "review_status": "source_reviewed",
@@ -2609,8 +2610,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "6ea07390bac0f4353407a9851fff835bb9740b167866033680c531aa50f95108",
-          "line": 345
+          "sha256": "e7724347be0985a9e212cb36b3be943de5ca6a316f8ccfd49079de92b4ce71f0",
+          "line": 346
         },
         {
           "path": "web/js/modules/social-post-management.js",
@@ -2704,8 +2705,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
-          "line": 87
+          "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
+          "line": 89
         },
         {
           "path": "web/js/modules/showcase-cart.js",
@@ -2757,8 +2758,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1f625e316e35315caee556f37a1a7f03068d4afb0dcf53f2a4efd9f71d0efd87",
-          "line": 87
+          "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
+          "line": 89
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -3028,8 +3029,8 @@
         },
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "6ea07390bac0f4353407a9851fff835bb9740b167866033680c531aa50f95108",
-          "line": 345
+          "sha256": "e7724347be0985a9e212cb36b3be943de5ca6a316f8ccfd49079de92b4ce71f0",
+          "line": 346
         }
       ],
       "review_status": "source_reviewed",
