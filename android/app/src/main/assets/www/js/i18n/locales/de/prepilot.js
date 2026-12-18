@@ -1,7 +1,7 @@
 export default {
   "homeClaim": "EINE PLATTFORM · DEINE KAMPFSPORTWELT",
   "homeTitle": "Dein KOMBAX",
-  "homeLead": "Greife über einen zentralen Einstieg auf alle vier Ökosysteme zu. Die aktive Identität bestimmt den privaten Kontext.",
+  "homeLead": "Greife über einen zentralen Einstieg auf Ökosysteme zu. Die aktive Identität bestimmt den privaten Kontext.",
   "socialTitle": "KOMBAX Social",
   "socialBody": "Globale Community, Beiträge, Profile und Beziehungen.",
   "showcaseTitle": "KOMBAX Showcase",

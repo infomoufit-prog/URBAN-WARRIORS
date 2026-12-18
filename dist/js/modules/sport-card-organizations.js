@@ -1,3 +1,4 @@
+import { state } from '../core/state.js';
 import { backend } from '../core/backend.js';
 import { esc } from '../core/utils.js';
 import { openDetail } from '../ui/components.js';
@@ -7,26 +8,29 @@ const list=x=>Array.isArray(x)?x:[];
 const read=(n,p)=>backend.globalReadRpc(n,p);
 const write=(n,p)=>backend.globalWriteRpc(n,p);
 export async function openSportsOrganizationDrafts(orgId,kind){
- if(!isId(orgId)||!['club','federacion'].includes(kind))return;
+ const actor=state.session;
+ if(!actor?.id||actor.support_mode||!isId(orgId)||!['club','federacion'].includes(kind))return;
  const {wrap}=openDetail({title:c(0),subtitle:c(1),body:'<form data-org-find><label>'+esc(c(2))+' <input type="search" name="q" maxlength="80"></label><button class="btn btn-ghost">'+esc(c(2))+'</button></form><p data-org-status role="status"></p><div data-org-roster class="kx-fed-table"></div>'});
  const mode={p_org:orgId,p_kind:kind};const form=wrap.querySelector('[data-org-find]'),msg=wrap.querySelector('[data-org-status]'),roster=wrap.querySelector('[data-org-roster]');let turn=0;
+ const live=()=>wrap.isConnected&&state.session===actor;
  async function load(query=''){
+  if(!live())return;
   const n=++turn;
   try{
    const rows=list(await read('kx_sport_card_roster_r287',{...mode,p_query:query.slice(0,80)})).filter(row=>isId(row?.id)&&row.can_propose===true&&typeof row.display_name==='string'&&row.display_name.trim());
-   if(!wrap.isConnected||n!==turn)return;
+   if(!live()||n!==turn)return;
    roster.replaceChildren();
    if(!rows.length){msg.textContent=c(3);return;}
    msg.textContent='';
    for(const row of rows){
     const article=document.createElement('article'),label=document.createElement('strong'),b=document.createElement('button');
     label.textContent=row.display_name;b.type='button';b.className='btn btn-primary btn-sm';b.textContent=c(4);
-    b.addEventListener('click',async()=>{if(b.disabled)return;b.disabled=true;
-     try{const id=await write('kx_sport_card_propose_r287',{...mode,p_competitor:row.id,p_name:row.display_name});if(!isId(id))throw Error();msg.textContent=c(5);article.remove();}
-     catch{msg.textContent=c(6);b.disabled=false;}
+    b.addEventListener('click',async()=>{if(b.disabled||!live())return;b.disabled=true;
+     try{const id=await write('kx_sport_card_propose_r287',{...mode,p_competitor:row.id,p_name:row.display_name});if(!isId(id))throw Error();if(live()){msg.textContent=c(5);article.remove();}}
+     catch{if(live()){msg.textContent=c(6);b.disabled=false;}}
     });article.append(label,b);roster.append(article);
    }
-  }catch{if(n===turn&&wrap.isConnected){roster.replaceChildren();msg.textContent=c(6);}}
+  }catch{if(n===turn&&live()){roster.replaceChildren();msg.textContent=c(6);}}
  }
  form.addEventListener('submit',e=>{e.preventDefault();void load(String(new FormData(form).get('q')||'').trim());});
  await load();

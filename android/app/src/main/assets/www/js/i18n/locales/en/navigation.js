@@ -1,4 +1,5 @@
 export default {
+  "inbox": {"socialTitle": "Social chat", "socialBody": "Talk privately with people in your sports network.", "showcaseTitle": "Showcase inquiries", "showcaseBody": "Ask about a product or reply to buyers. The product stays linked to the chat.", "groupsTitle": "Groups and notices", "groupsBody": "Coordinate classes, teams and events. Official notices are separate from chats.", "select": "Choose a conversation to open the chat.", "back": "Back to the list", "private": "Private conversation"},
   "routes": {
     "dashboard": "Home",
     "catalog": "Disciplines and grades",
@@ -54,6 +55,8 @@ export default {
     "myAccount": "My account"
   },
   "products": {
+    "messaging": "Messaging",
+    "messagingSubtitle": "Your chats and notices",
     "myClub": "My Club",
     "exploreEvents": "Explore Events",
     "myEvents": "My Events",

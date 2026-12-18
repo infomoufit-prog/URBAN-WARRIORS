@@ -1,7 +1,7 @@
 export default {
   "homeClaim": "ISANG PLATFORM · BUONG FIGHT WORLD MO",
   "homeTitle": "Iyong KOMBAX",
-  "homeLead": "Buksan ang apat na ecosystem mula sa iisang pasukan. Ang aktibong identity ang nagtatakda ng pribadong context.",
+  "homeLead": "Buksan ang mga ecosystem mula sa iisang pasukan. Ang aktibong identity ang nagtatakda ng pribadong context.",
   "socialTitle": "KOMBAX Social",
   "socialBody": "Pandaigdigang komunidad, mga post, profile, at ugnayan.",
   "showcaseTitle": "KOMBAX Showcase",

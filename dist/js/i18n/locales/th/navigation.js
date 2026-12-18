@@ -1,4 +1,5 @@
 export default {
+  "inbox": {"socialTitle": "แชต Social", "socialBody": "พูดคุยเป็นการส่วนตัวกับเครือข่ายกีฬาของคุณ", "showcaseTitle": "สอบถามใน Showcase", "showcaseBody": "ถามเกี่ยวกับสินค้าหรือตอบผู้ซื้อ โดยสินค้าจะเชื่อมกับแชต", "groupsTitle": "กลุ่มและประกาศ", "groupsBody": "ประสานงานชั้นเรียน ทีม และกิจกรรม โดยแยกประกาศทางการจากแชต", "select": "เลือกการสนทนาเพื่อเปิดแชต", "back": "กลับไปที่รายการ", "private": "การสนทนาส่วนตัว"},
   "routes": {
     "dashboard": "หน้าแรก",
     "catalog": "ประเภทกีฬาและระดับ",
@@ -54,6 +55,8 @@ export default {
     "myAccount": "บัญชีของฉัน"
   },
   "products": {
+    "messaging": "ข้อความ",
+    "messagingSubtitle": "แชตและประกาศ",
     "myClub": "คลับของฉัน",
     "exploreEvents": "สำรวจอีเวนต์",
     "myEvents": "อีเวนต์ของฉัน",

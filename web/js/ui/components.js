@@ -1,5 +1,5 @@
 import {clubAreasHtml,clubAreaNavigationHtml,bindClubAreaNavigation} from './club-area-navigation.js';
-import { personalNavigationHtml, bindPersonalNavigation, clearPersonalWorkspaceNavigation } from './personal-navigation.js';
+import { personalNavigationHtml, bindPersonalNavigation, clearPersonalWorkspaceNavigation, messagingNavHtml } from './personal-navigation.js';
 import {watchContentVisibility} from '../core/content-visibility.js';
 import { esc, humanError, fullName } from '../core/utils.js';
 import { state } from '../core/state.js';
@@ -140,9 +140,10 @@ export function shell(navItems,active,mobileItems=[]){
   const hasPersonal=navItems.some(n=>n.id==='personal-profile');
   const personalId=hasPersonal?'personal-profile':'profile';
   const byId=new Map(navItems.map(item=>[item.id,item]));
-  const globalIds=[personalId,'social','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'];
+  const globalIds=[personalId,'social','conversations','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'];
   const directGlobalIds=[personalId,'social'];
-  const directGlobalHtml=directGlobalIds.map(id=>byId.get(id)).filter(Boolean).map(n=>{
+  const renderDirectGlobal=ids=>ids.map(id=>byId.get(id)).filter(Boolean).map(n=>{
+    if(n.id==='conversations')return messagingNavHtml({active:active===n.id});
     const product=['social','group-messaging','discover'].includes(n.id);
     const caption=n.id==='group-messaging'?String(n.caption||''):n.id==='social'?t('social.features.community'):t('social.discoveryNavSubtitle');
     const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id===personalId?localizeSystemText('Mi espacio'):n.label)}</b>`;
@@ -166,9 +167,7 @@ export function shell(navItems,active,mobileItems=[]){
   // exploreLabel:'Explorar Showcase' privateLabel:'Mi Showcase'
   const eventsAccordion=productAccordion({key:'events',parentId:'kombax-events',privateId:'my-events',exploreLabel:t('navigation.products.exploreEvents'),privateLabel:t('navigation.products.myEvents'),accent:'events-product-nav'});
   const showcaseAccordion=productAccordion({key:'showcase',parentId:'showcase',privateId:'my-showcase',exploreLabel:t('navigation.products.exploreShowcase'),privateLabel:t('navigation.products.myShowcase'),accent:'showcase-product-nav'});
-  const explore=byId.get('discover');
-  const discoveryLink=explore?'<button type="button" class="nav-item kx-directory-shortcut'+(active==='discover'?' active':'')+'" data-nav="discover"'+(active==='discover'?' aria-current="page"':'')+'><span>'+explore.icon+'</span><b>'+esc(explore.label)+'</b><small>'+esc(t('social.discoveryNavSubtitle'))+'</small></button>':'';
-  const globalHtml=`${directGlobalHtml}${eventsAccordion}${showcaseAccordion}${discoveryLink}`;
+  const globalHtml=`${renderDirectGlobal(directGlobalIds)}${eventsAccordion}${showcaseAccordion}${renderDirectGlobal(['discover','conversations'])}`;
   const excluded=new Set([...globalIds,'notifications','platform-admin']);
   const clubItems=navItems.filter(n=>!excluded.has(n.id)).sort((a,b)=>{const sa=sections[a.id]||'myAccount',sb=sections[b.id]||'myAccount';const ds=sectionOrder.indexOf(sa)-sectionOrder.indexOf(sb);return ds||Number(itemOrder[a.id]||999)-Number(itemOrder[b.id]||999);});
   currentClubNavItems=clubItems;

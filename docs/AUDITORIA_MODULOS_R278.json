@@ -277,8 +277,8 @@
     },
     {
       "path": "web/js/modules/club-group-access.js",
-      "sha256": "0891e107ec0c19b2129250f2331af4902161b29df125ddfe0f3ea494a0d1d1e0",
-      "lines": 10,
+      "sha256": "51510926ec93a3dd4bc7fb1035b13974697898a1584ace92cddaf627c0f5427c",
+      "lines": 47,
       "exports": [
         {
           "name": "clubGroupAccess",
@@ -292,23 +292,29 @@
     },
     {
       "path": "web/js/modules/club-groups-pilot.js",
-      "sha256": "abbc2115692e81c4fd78d47f933c7079f5fe9e094774724a93349a4505ca4b19",
-      "lines": 90,
+      "sha256": "29fe371e867784c2f4d2ac767e5042f02b97fbdc169d832e777cfa63f0bfcfc8",
+      "lines": 245,
       "exports": [
         {
           "name": "offerClubGroups",
-          "line": 9
+          "line": 15
         }
       ],
       "repositories": [],
       "imports": [
+        "../ui/conversation-ui.js",
         "../i18n/club-groups-pilot-copy.js",
         "../core/backend.js",
+        "../core/release-readiness.js",
+        "./group-image-client-r313.js",
         "./club-group-access.js",
         "../core/state.js",
         "../ui/components.js",
         "../core/utils.js",
-        "../ui/icons.js"
+        "../ui/icons.js",
+        "../i18n/index.js",
+        "../core/adaptive-poller.js",
+        "../ui/conversation-ui.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -641,8 +647,8 @@
     },
     {
       "path": "web/js/modules/customer-operations.js",
-      "sha256": "43ea45e501789771627e801cf1782745749d51581823cfaf91cab4b5327fde5e",
-      "lines": 556,
+      "sha256": "2f788a5c8a2e46ac424d7a3614ed8f6ac6c59210b39bad19d965349faf14e980",
+      "lines": 561,
       "exports": [
         {
           "name": "openMigrationGuide",
@@ -654,43 +660,43 @@
         },
         {
           "name": "openKombaxMigrations",
-          "line": 411
+          "line": 410
         },
         {
           "name": "openMigrationPreparation",
-          "line": 466
+          "line": 465
         },
         {
           "name": "openCustomerOperationsCenter",
-          "line": 473
+          "line": 472
         },
         {
           "name": "renderKombaxSupportHome",
-          "line": 479
+          "line": 478
         },
         {
           "name": "openKombaxSupportChat",
-          "line": 495
+          "line": 494
         },
         {
           "name": "renderKombaxAssistHome",
-          "line": 530
+          "line": 529
         },
         {
           "name": "renderKombaxMigrationsHome",
-          "line": 544
+          "line": 546
         },
         {
           "name": "migrationAssistBanner",
-          "line": 553
+          "line": 558
         },
         {
           "name": "managementAssistBanner",
-          "line": 554
+          "line": 559
         },
         {
           "name": "bindMigrationAssist",
-          "line": 555
+          "line": 560
         }
       ],
       "repositories": [
@@ -731,16 +737,16 @@
     },
     {
       "path": "web/js/modules/dashboard-catalog.js",
-      "sha256": "6823bf837b718591ba670f4c5c425d13e9cdb4c0aa1b6985ebc87f586bba0e14",
-      "lines": 98,
+      "sha256": "55d4dd3cb9e70b7e6cb97716ce180b44d0253bda8549c928a1ff2e702ece1b4d",
+      "lines": 105,
       "exports": [
         {
           "name": "renderDashboard",
-          "line": 20
+          "line": 21
         },
         {
           "name": "renderCatalog",
-          "line": 84
+          "line": 91
         }
       ],
       "repositories": [
@@ -766,8 +772,10 @@
         "../ui/components.js",
         "../ui/icons.js",
         "./customer-operations.js",
+        "../i18n/sport-organization-copy.js",
         "../i18n/index.js",
-        "../core/workspace-visuals.js"
+        "../core/workspace-visuals.js",
+        "./sport-card-organizations.js"
       ],
       "guide_ids": [
         "start",
@@ -846,6 +854,27 @@
       "guide_ids": [
         "events-create"
       ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/event-participant-chat-r315.js",
+      "sha256": "6f026efdd6d99409fb2d68de2a32091f1f9aa6710e041b73f046a3e0eb233592",
+      "lines": 24,
+      "exports": [
+        {
+          "name": "mountEventParticipantChat",
+          "line": 9
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../ui/conversation-ui.js",
+        "../i18n/explorers-r316-copy.js",
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/release-readiness.js"
+      ],
+      "guide_ids": [],
       "review": "source_indexed_not_live_certification"
     },
     {
@@ -1257,76 +1286,80 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "14ed07d5f0218d1f6859a30d2a56bbeb078273e639149d8cacddaeda86d8ef4f",
-      "lines": 1094,
+      "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+      "lines": 1119,
       "exports": [
         {
           "name": "renderIdentityPresentation",
-          "line": 122
+          "line": 126
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 164
+          "line": 168
         },
         {
           "name": "openProfileAssistArea",
-          "line": 223
+          "line": 227
+        },
+        {
+          "name": "openGatewayPublicExplorer",
+          "line": 250
         },
         {
           "name": "renderKombaxGateway",
-          "line": 262
+          "line": 275
         },
         {
           "name": "renderClubDirectory",
-          "line": 400
+          "line": 414
         },
         {
           "name": "openMyAccount",
-          "line": 433
+          "line": 447
         },
         {
           "name": "openGlobalAuth",
-          "line": 512
+          "line": 526
         },
         {
           "name": "renderGlobalHome",
-          "line": 757
+          "line": 771
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 777
+          "line": 791
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 787
+          "line": 801
         },
         {
           "name": "renderDirectProfiles",
-          "line": 970
+          "line": 984
         },
         {
           "name": "finishAccountEntry",
-          "line": 991
+          "line": 1005
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1007
+          "line": 1021
         },
         {
           "name": "openManagedIdentity",
-          "line": 1016
+          "line": 1030
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1026
+          "line": 1040
         },
         {
           "name": "editManagedIdentity",
-          "line": 1032
+          "line": 1046
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1038
+          "line": 1052
         }
       ],
       "repositories": [
@@ -1358,6 +1391,9 @@
         "pilot.window"
       ],
       "imports": [
+        "../core/public-explorer-continuation.js",
+        "../i18n/explorers-r316-copy.js",
+        "../core/release-readiness.js",
         "../public-product-overview.js",
         "./pwa-install.js",
         "../i18n/r280-gateway-home-copy.js",
@@ -1413,6 +1449,21 @@
         "migrations-import",
         "identity-create"
       ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/group-image-client-r313.js",
+      "sha256": "f79c624584c8394e97f33ab83ca04e369346c881263c63e553bfc53b597a2239",
+      "lines": 47,
+      "exports": [
+        {
+          "name": "createGroupImageView",
+          "line": 5
+        }
+      ],
+      "repositories": [],
+      "imports": [],
+      "guide_ids": [],
       "review": "source_indexed_not_live_certification"
     },
     {
@@ -1709,24 +1760,28 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "d39b523aaebcbf37045ded36210ba199529da7b9ef398e274f99a487d3e194f3",
-      "lines": 1539,
+      "sha256": "24523864320922883718127482a8fb9523e02e89dc0435215234b306aa225e29",
+      "lines": 1543,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 808
+          "line": 809
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 950
+          "line": 951
+        },
+        {
+          "name": "openEvent",
+          "line": 1291
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1519
+          "line": 1521
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1534
+          "line": 1536
         }
       ],
       "repositories": [
@@ -1822,6 +1877,7 @@
       "imports": [
         "../i18n/index.js",
         "../core/release-readiness.js",
+        "./event-participant-chat-r315.js",
         "../i18n/formatters.js",
         "../core/repositories.js",
         "../core/utils.js",
@@ -1856,12 +1912,12 @@
     },
     {
       "path": "web/js/modules/kombax-home.js",
-      "sha256": "a22fc1c83926e4808f49d0e7a45250a940cb47a46d4d07bbc35cfbd3c46bc33a",
-      "lines": 72,
+      "sha256": "2c484622f689a772e3e383f89e9233d1f226d96f1f9a5625db97b4c8a36be65b",
+      "lines": 73,
       "exports": [
         {
           "name": "renderKombaxHome",
-          "line": 42
+          "line": 43
         }
       ],
       "repositories": [],
@@ -1882,20 +1938,20 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "555ed8141cd2b510fc5f1d973f009c64f6778993121f56ae7bae7714fcc82efe",
-      "lines": 753,
+      "sha256": "ee21f9c1285995f4bfa396fe7d1f03729bcd443f7ac6cc22db9158d2cba31ec5",
+      "lines": 785,
       "exports": [
         {
           "name": "openInstagramPostComposer",
-          "line": 344
+          "line": 345
         },
         {
           "name": "renderKombaxConversations",
-          "line": 683
+          "line": 710
         },
         {
           "name": "renderKombaxSocial",
-          "line": 741
+          "line": 773
         }
       ],
       "repositories": [
@@ -1975,12 +2031,14 @@
         "../ui/video-cover.js",
         "./social-network.js",
         "../ui/conversation-ui.js",
+        "../ui/events-inbox-r318.js",
         "../i18n/index.js",
         "../i18n/user-content-translation.js",
         "../core/verification-visual.js",
         "./instagram-integration.js",
         "./gateway.js",
         "./gateway.js",
+        "./customer-operations.js",
         "./owner-content-moderation.js"
       ],
       "guide_ids": [
@@ -2800,6 +2858,29 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/public-explorers-r316.js",
+      "sha256": "8f6b27a2fea0f8f074b4fb0525e1911a8d49767828885f97fcbd33c1ca2f2965",
+      "lines": 17,
+      "exports": [
+        {
+          "name": "mountPublicExplorer",
+          "line": 4
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/utils.js",
+        "../ui/components.js",
+        "../ui/brand-hero.js",
+        "../i18n/index.js",
+        "../i18n/explorers-r316-copy.js"
+      ],
+      "guide_ids": [],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/public-profile.js",
       "sha256": "4d7a68f91f9d5151d50760ca835e036c0d4d2d7642153abb3fe39b6941bcbefb",
       "lines": 361,
@@ -3309,25 +3390,61 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/sport-card-creation.js",
+      "sha256": "0a557864cc1ba51917c5d06601fd243323b2b13ff8cb5c724e7bfe0a81b68902",
+      "lines": 29,
+      "exports": [
+        {
+          "name": "openSportCreation",
+          "line": 12
+        }
+      ],
+      "repositories": [
+        "kombaxProfiles.mine"
+      ],
+      "imports": [
+        "../core/state.js",
+        "../core/repositories.js",
+        "../core/utils.js",
+        "../ui/components.js",
+        "../i18n/sport-creation-copy.js",
+        "./sport-card-organizations.js",
+        "./sport-directory.js"
+      ],
+      "guide_ids": [],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/sport-card-guide-model.js",
+      "sha256": "dfcc249c023b7352d25c1950d353a35fd37bbb9d89c2f24bfe52e506b3df0441",
+      "lines": 7,
+      "exports": [],
+      "repositories": [],
+      "imports": [],
+      "guide_ids": [],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/sport-card-links.js",
-      "sha256": "89f2d14cbc1b45cd68871fb45ee6687ce0115c149c7bd7b52daf19a78a21271e",
-      "lines": 69,
+      "sha256": "f1cef2697e023df21bcbbe1cc65ae47ef951a93c768a5a15cb60d8b8f6a2d025",
+      "lines": 73,
       "exports": [
         {
           "name": "resolveCarnetPortrait",
-          "line": 10
+          "line": 11
         },
         {
           "name": "openCarnetMediaAndLinks",
-          "line": 28
+          "line": 29
         },
         {
           "name": "openCarnetFederationRequests",
-          "line": 62
+          "line": 63
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/explorers-r316-copy.js",
         "../core/backend.js",
         "../core/utils.js",
         "../ui/components.js",
@@ -3338,24 +3455,25 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "1fa044411821cafde73b4361d461410b120b22da88aa2bee00bf9157108ecbb2",
-      "lines": 63,
+      "sha256": "0db94709295c8a4e160835aed58de610bd332e6d8d84141cb26b93d00a702802",
+      "lines": 67,
       "exports": [
         {
           "name": "openSportsOrganizationDrafts",
-          "line": 9
+          "line": 10
         },
         {
           "name": "openSportAthleteOrganizationInbox",
-          "line": 34
+          "line": 38
         },
         {
           "name": "insertSportAffiliations",
-          "line": 56
+          "line": 60
         }
       ],
       "repositories": [],
       "imports": [
+        "../core/state.js",
         "../core/backend.js",
         "../core/utils.js",
         "../ui/components.js",
@@ -3366,41 +3484,37 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "8b4c600e857b3db601f742181e390addfc86e88939a8f303f20b582a2cc9a513",
-      "lines": 152,
+      "sha256": "b30e6801e7044663fab7519f7c20222b6d523b1cb5eb1f1d473bb72b5efea289",
+      "lines": 161,
       "exports": [
         {
-          "name": "sportCard",
-          "line": 37
-        },
-        {
           "name": "openSportDetail",
-          "line": 56
+          "line": 57
         },
         {
           "name": "renderSportDirectory",
-          "line": 60
+          "line": 61
         },
         {
           "name": "mountSportsCatalog",
-          "line": 62
+          "line": 63
         },
         {
           "name": "openSportEditor",
-          "line": 96
+          "line": 103
         },
         {
           "name": "openSportIssuer",
-          "line": 133
+          "line": 140
         },
         {
           "name": "renderSportExamples",
-          "line": 142
+          "line": 149
         }
       ],
       "repositories": [],
       "imports": [
-        "../core/release-readiness.js",
+        "../i18n/sport-creation-copy.js",
         "../i18n/sport-organization-copy.js",
         "../ui/workspace-overview.js",
         "../core/sport-catalog-options.js",
@@ -3415,10 +3529,11 @@
         "./sport-card-organizations.js",
         "./public-profile.js",
         "./kombax-discovery.js",
+        "./sport-card-creation.js",
         "./sport-card-organizations.js",
         "./sport-card-organizations.js",
         "./sport-card-links.js",
-        "./sport-examples.js"
+        "./sport-card-guide-model.js"
       ],
       "guide_ids": [
         "profile-public",
@@ -3682,11 +3797,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "bfade63874ffdd680b95de29fe1587b60299bd379f81a6fa75e9db333330b2bc"
+      "sha256": "4ad45ed9bcbac7640fa87b01a5b6d1ac3926ee8ddd2bf9b91148d5ae534aa47a"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "d5b99bf712aafdfb0f2170b9d0d4c94144e90621674d89796751955105ecf9f7"
+      "sha256": "3061bc5da145503e323a11755e7f393eec4ece2877890985c7d9d1a123bccb13"
     },
     {
       "path": "web/js/ui/usage-help.js",
@@ -3706,7 +3821,7 @@
     },
     {
       "path": "web/js/ui/conversation-ui.js",
-      "sha256": "8145cf8ac6a14a07596692ef8dfd05ad24dc1bae2c28632917190ce9e2a6da42"
+      "sha256": "b80701b707e96e0dc4fc83734121097d8ef71724a22dc160ff560f280a0d925c"
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",

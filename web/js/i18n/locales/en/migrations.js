@@ -1,5 +1,6 @@
 export default {
-  "title": "KOMBAX Migrations",
+  "assistImport": {"permission": "Importing requires a profile with management permissions.", "permissionError": "Could not check permission to import.", "noFiles": "No files have been analyzed yet.", "sheetFaq": "Not necessarily. Explain what each sheet means; Kombax Assist can detect different formats, gaps, and relationships.", "supportFaq": "For imports or management help, use Kombax Assist. For technical, account, or privacy issues, use Kombax Support."},
+  "title": "Import data",
   "history": "History",
   "home": {
     "subtitle": "Migrate data with conversation, documents, analysis and review before confirming.",

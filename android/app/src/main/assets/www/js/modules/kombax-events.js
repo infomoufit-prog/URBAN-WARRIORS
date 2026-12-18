@@ -1,5 +1,6 @@
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import {examplesAllowed} from '../core/release-readiness.js';
+import {mountEventParticipantChat} from './event-participant-chat-r315.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
 import { esc } from '../core/utils.js';
@@ -1287,7 +1288,7 @@ async function openEventCommunityManager(event){
 }
 
 
-async function openEvent(id,{forceRefresh=false}={}){
+export async function openEvent(id,{forceRefresh=false}={}){
   const key=String(id||'');if(!key)return;const openSeq=++eventOpenSeq;setEventCardOpening(key,true);const hasWarmDetail=!forceRefresh&&Boolean(getEventDetailCache(key));let feedbackWrap=null;const feedbackTimer=hasWarmDetail?null:setTimeout(()=>{feedbackWrap=openEventLoading(key,openSeq);},EVENT_OPEN_FEEDBACK_DELAY_MS);let event;
   try{event=await resilientEventRead(()=>resolveEventDetail(key,{forceRefresh}),{retries:1});}
   catch(error){if(feedbackTimer)clearTimeout(feedbackTimer);setEventCardOpening(key,false);if(openSeq===eventOpenSeq)openEventRecovery(key);return;}
@@ -1301,6 +1302,7 @@ async function openEvent(id,{forceRefresh=false}={}){
   const body=`<div class="kx-event-detail kx-event-detail-large ${training?'kx-event-training-detail':''}"><section class="kx-event-detail-hero kx-event-detail-hero-large"><img src="${esc(poster(event))}" alt="Cartel de ${esc(eventName)}" style="${esc(posterFocusStyle(event))}" data-kx-event-poster-motion data-kx-event-poster-open tabindex="0" role="button" aria-label="Ampliar cartel de ${esc(eventName)}"><div class="kx-event-detail-overlay"></div><div class="kx-event-detail-copy"><div class="kx-event-card-status ${status.klass}"><span></span>${esc(status.label)}</div><span>${esc(typeLabel(event.tipo))}</span><h2>${esc(eventName)}</h2><p>${esc(eventSummary)}</p>${channelPills(event)}<div class="kx-event-detail-facts"><strong>${icon('calendar',{size:16})}${esc(rangeLabel(event))}</strong><strong>${icon('mapPin',{size:16})}${esc(place)}</strong><strong>${icon('users',{size:16})}${acceptedCount} ${training?(acceptedCount===1?'ponente':'ponentes'):'participantes'}</strong></div>${training?'':mainEventTeaser(heroEvent)}</div>${heroOrganizationPanel(heroEvent)}${eventManagementMenu(event)}<div class="kx-event-organization-glow" aria-hidden="true"></div></section>${eventPrimaryCtas(event,{canSubmit})}${eventDetailNav(event,{hasMedia:media.length>0,mediaCount:media.length,canManage:event.can_manage})}${trainingOverview(event,participants)}${eventInfoExperience(event)}${competitionSections}<section id="kx-event-fighters">${participantSection(event,participants,preparationRows)}</section><section id="kx-event-organization">${entities.length?`<section class="kx-event-organizations">${entitySections(entities)}</section>`:`<section class="kx-event-foundation-note"><strong>Organización</strong><p>La organización y los colaboradores aparecerán aquí cuando se confirmen.</p></section>`}</section>${media.length||event.can_manage?`<section id="kx-event-highlights">${mediaSection(event,media)}</section>`:''}<section id="kx-event-community" class="kx-event-community"><div class="loading-card">Cargando comunidad del evento…</div></section><section class="kx-event-viral-strip ${training?'training':''}"><div><span>${training?'FORMACIÓN → PRÁCTICA → ÁLBUM → HISTORIA':'DEL CARTEL A LOS RESULTADOS'}</span><strong>${Number(event.engagement?.interesados||0)+Number(event.engagement?.asistiran||0)} personas siguiendo este evento</strong><p>${training?'Programa, plazas, horarios y contenido visual conviven en una ficha adaptada a formación.':'Sigue las novedades, las entradas y los resultados de este evento desde un mismo lugar.'}</p></div><div class="kx-event-viral-pulse" aria-hidden="true"><i></i><b>${esc(phaseLabel(event.fase_temporal)||'LIVE')}</b></div></section><section class="kx-event-phase-note kx-event-product-note"><span>${training?'FORMACIÓN KOMBAX':'EXPERIENCIA KOMBAX EVENTS'}</span><p>${training?'Seminarios, masterclass y formatos formativos comparten Events con una experiencia adaptada a formación.':'Entradas, inscripción, ubicación, Fight Card, álbum y resultados permanecen unidos en la misma ficha del evento.'}</p></section></div>`;
   const detailOptions={title:eventName,subtitle:`${typeLabel(event.tipo)} · ${rangeLabel(event)}`,body,actions,width:'1240px',className:'kx-event-detail-modal kx-event-detail-modal-large'};const opened=feedbackWrap?.isConnected?replaceEventLoadingWithDetail(feedbackWrap,detailOptions):openDetail(detailOptions);if(!opened)return;const {wrap}=opened;
   wrap.classList.add('kx-event-detail-layer');
+  void mountEventParticipantChat(wrap,event.id);
   wrap.querySelectorAll('[data-kx-profile]').forEach(b=>b.addEventListener('click',()=>openKombaxPublicProfile(b.dataset.kxProfile)));
   bindFightImageFallbacks(wrap);bindFightCards(wrap,heroEvent,fights);bindEventAlbum(wrap,event,media);bindEventPosterInteractions(wrap,event);wrap.querySelectorAll('[data-kx-album-manage]').forEach(button=>button.addEventListener('click',()=>openMediaManager(event)));bindEventParticipantDetailActions(wrap,event,eventName);
   wrap.querySelectorAll('[data-kx-detail-jump]').forEach(button=>button.addEventListener('click',()=>wrap.querySelector(`#${button.dataset.kxDetailJump}`)?.scrollIntoView({behavior:'smooth',block:'start'})));
@@ -1537,3 +1539,5 @@ export async function renderKombaxEvents(){
   if(cached.length){renderList();restoreEventsScroll();}
   const contextTask=refreshEventContextData();const discoveryTask=loadDiscovery({append:false});await Promise.allSettled([contextTask,discoveryTask]);restoreEventsScroll();
 }
+
+

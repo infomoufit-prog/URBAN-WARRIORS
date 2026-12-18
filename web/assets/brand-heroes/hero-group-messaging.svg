@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="340" viewBox="0 0 650 340" fill="none" role="img" aria-labelledby="title">
+<title id="title">Tres conversaciones conectadas: clases, equipos y eventos</title>
+<defs>
+ <linearGradient id="frame" x1="106" y1="27" x2="564" y2="307" gradientUnits="userSpaceOnUse"><stop stop-color="#b4fb8c" stop-opacity=".85"/><stop offset=".58" stop-color="#61b799" stop-opacity=".38"/><stop offset="1" stop-color="#303e4d" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="panel" x1="130" y1="46" x2="510" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#254137"/><stop offset=".47" stop-color="#14282b"/><stop offset="1" stop-color="#0e1a24"/></linearGradient>
+ <linearGradient id="rim" x1="206" y1="83" x2="350" y2="247" gradientUnits="userSpaceOnUse"><stop stop-color="#deffb6"/><stop offset="1" stop-color="#74bd7b"/></linearGradient>
+ <radialGradient id="ambient"><stop stop-color="#63d49d" stop-opacity=".26"/><stop offset="1" stop-color="#63d49d" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#90b5ad" stroke-opacity=".12"/></pattern>
+ <clipPath id="grid-mask"><path d="M100 18H630V301H100z"/></clipPath>
+</defs>
+<ellipse cx="371" cy="170" rx="266" ry="159" fill="url(#ambient)"/>
+<g clip-path="url(#grid-mask)" opacity=".55"><path d="M100 18H630V301H100z" fill="url(#grid)"/></g>
+<g opacity=".55" stroke-linecap="round"><path d="M38 236h89l52-20m417-133h-63l-54 39m108 115h-74l-39-29" stroke="#6bba9d" stroke-dasharray="3 7"/><path d="M41 236h0m554-153h0m-8 154h0" stroke="#9be3a9" stroke-width="5"/><path d="M167 35v15m-7-8h14m345 253v14m-7-7h14m64-169v12m-6-6h12" stroke="#87caa8"/></g>
+<g transform="rotate(-8 281 178)">
+ <path d="M141 118c0-22 18-40 40-40h185c22 0 40 18 40 40v84c0 22-18 40-40 40H227l-60 34 8-34c-19-3-34-19-34-40z" fill="#060c13" fill-opacity=".72"/>
+ <path d="M128 107c0-22 18-40 40-40h185c22 0 40 18 40 40v84c0 22-18 40-40 40H214l-60 34 8-34c-19-3-34-19-34-40z" fill="url(#panel)" stroke="url(#frame)" stroke-width="2"/>
+ <path d="M150 107c0-11 9-20 20-20h169" stroke="#cfffa2" stroke-opacity=".18" stroke-linecap="round" stroke-width="2"/>
+ <rect x="179" y="106" width="73" height="73" rx="20" fill="#9dec9b" fill-opacity=".10" stroke="#acec9f" stroke-opacity=".28"/>
+ <g stroke="url(#rim)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M199 127v31m32-31v31m-32-26h32m-32 8h32m-32 8h32"/><path d="M195 157h40"/></g>
+ <path d="M273 128h73m-73 16h52m-52 16h38" stroke="#d4eade" stroke-opacity=".66" stroke-width="4" stroke-linecap="round"/>
+ <path d="M181 195h41m11 0h19" stroke="#78bfa2" stroke-opacity=".59" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="rotate(8 476 104)">
+ <path d="M421 61h108a22 22 0 0 1 22 22v31a22 22 0 0 1-22 22h-53l-22 14 2-14h-35a22 22 0 0 1-22-22V83a22 22 0 0 1 22-22z" fill="#162927" stroke="url(#frame)" stroke-width="1.6"/>
+ <path d="M422 82h31v29h-31zm0 8h31m-25-13v8m18-8v8m-17 13h5m5 0h5" stroke="#c1f3a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M465 91h61m-61 12h42" stroke="#8abfac" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</g>
+<g transform="rotate(5 476 233)">
+ <path d="M384 189h156a27 27 0 0 1 27 27v33a27 27 0 0 1-27 27h-12l5 22-38-22H384a27 27 0 0 1-27-27v-33a27 27 0 0 1 27-27z" fill="#121e2c" stroke="url(#frame)" stroke-width="2"/>
+ <circle cx="399" cy="230" r="20" fill="#9aeaa2" fill-opacity=".12"/>
+ <path d="m391 230 6 6 11-13" stroke="#caff9f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M433 221h87m-87 14h72m-72 13h41" stroke="#c5e1d8" stroke-opacity=".53" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="553" cy="202" r="10" fill="#b4f886" stroke="#1b312f" stroke-width="3"/>
+</g>
+</svg>

@@ -1,5 +1,6 @@
 export default {
-  "title": "KOMBAX Migrations",
+  "assistImport": {"permission": "Kailangan ng profile na may pahintulot sa pamamahala para mag-import.", "permissionError": "Hindi masuri ang pahintulot sa pag-import.", "noFiles": "Wala pang nasuring file.", "sheetFaq": "Hindi kailangan palagi. Ipaliwanag ang bawat sheet; matutukoy ng Kombax Assist ang mga format, puwang, at ugnayan.", "supportFaq": "Gamitin ang Kombax Assist sa pag-import o pamamahala. Para sa teknikal na isyu, account, o privacy, gamitin ang Kombax Support."},
+  "title": "Mag-import ng data",
   "history": "Kasaysayan",
   "home": {
     "subtitle": "Migrate data with conversation, documents, analysis and review before confirming.",

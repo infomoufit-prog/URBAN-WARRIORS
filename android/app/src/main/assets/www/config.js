@@ -21,10 +21,16 @@ window.UW_CONFIG = {
       "nativePush": true,
       "studentInvites": true,
       "terminalReconciliation": true,
-      "counterSales": true
+      "counterSales": true,
+      "groupImages": false,
+      "eventParticipantChat": false,
+      "publicSocialExplorer": false,
+      "publicEventsExplorer": false,
+      "eventWorkspace": false,
+      "eventWorkspaceMedia": false
     },
     "version": "2.0.0-rc.13-r307-additive-1",
-    "build": 20179,
+    "build": 20187,
     "backendVersion": "1.6.0",
     "schemaEpoch": 160,
     "mutationEndpoint": "app_mutate_v160",

@@ -1,4 +1,5 @@
 export default {
+  "inbox": {"socialTitle": "Social chat", "socialBody": "Makipag-usap nang pribado sa iyong sports network.", "showcaseTitle": "Mga tanong sa Showcase", "showcaseBody": "Magtanong tungkol sa produkto o sumagot sa mamimili. Nakaugnay ang produkto sa chat.", "groupsTitle": "Mga grupo at abiso", "groupsBody": "Ayusin ang mga klase, team at event. Hiwalay ang opisyal na abiso.", "select": "Pumili ng usapan para buksan ang chat.", "back": "Bumalik sa listahan", "private": "Pribadong usapan"},
   "routes": {
     "dashboard": "Home",
     "catalog": "Mga disiplina at grado",
@@ -54,6 +55,8 @@ export default {
     "myAccount": "Aking account"
   },
   "products": {
+    "messaging": "Pagmemensahe",
+    "messagingSubtitle": "Mga chat at abiso",
     "myClub": "Aking Club",
     "exploreEvents": "I-explore ang Events",
     "myEvents": "Aking mga Event",

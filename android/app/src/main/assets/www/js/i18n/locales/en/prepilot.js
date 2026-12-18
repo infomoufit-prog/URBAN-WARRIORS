@@ -1,7 +1,7 @@
 export default {
   "homeClaim": "ONE PLATFORM · YOUR FIGHT WORLD",
   "homeTitle": "Your KOMBAX",
-  "homeLead": "Access the four ecosystems from one entry point. The active identity determines your private context.",
+  "homeLead": "Access the ecosystems from one entry point. The active identity determines your private context.",
   "socialTitle": "KOMBAX Social",
   "socialBody": "Global community, posts, profiles and relationships.",
   "showcaseTitle": "KOMBAX Showcase",

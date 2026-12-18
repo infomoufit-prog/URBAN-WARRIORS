@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {PGlite} from '@electric-sql/pglite';
+const project=path.resolve(import.meta.dirname,'../..');
+const db=new PGlite(),id=i=>'00000000-0000-4000-8000-'+String(i).padStart(12,'0');
+const actor={organizador:id(1),equipo:id(2),competidor:id(3),externo:id(4),invitado:id(5),sin_verificar:id(6)},ev=id(50),ev2=id(51),bytes=new Map();
+const mails={organizador:'direccion@example.test',equipo:'alicia@example.test',competidor:'dani@example.test',externo:'otra@example.test',invitado:'nueva@example.test',sin_verificar:'sinverificar@example.test'};
+await db.exec(`create role anon;create role authenticated;create role service_role;create schema auth;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean not null default false);
+create table public.perfiles(id uuid primary key,nombre text,apellidos text);
+create table public.kombax_eventos_publicos(id uuid primary key,estado text,creado_por uuid,nombre text not null default 'Kombax Fight Night local',actualizado_en timestamptz not null default now());
+create table public.kombax_evento_participantes_publicos(id uuid primary key,evento_id uuid,origen text,competidor_social_profile_id uuid,estado_inscripcion text,actualizado_en timestamptz not null default now());
+create table public.kombax_social_perfiles(id uuid primary key,perfil_directo_id uuid,sujeto_tipo text,estado text);
+create table public.perfiles_kombax_directos(id uuid primary key,perfil_id uuid,tipo text,estado text,nombre_publico text);
+create table public.kombax_account_private_r117(perfil_id uuid primary key,fecha_nacimiento date);
+insert into public.kombax_eventos_publicos(id,estado,creado_por) values('${ev}','proximo','${actor.organizador}'),('${ev2}','borrador','${actor.organizador}');
+insert into public.kombax_account_private_r117 values ${Object.values(actor).map(a=>"('"+a+"','1990-01-01')").join(',')};
+insert into auth.users(id,email,email_confirmed_at) values ${Object.entries(actor).map(([k,a])=>"('"+a+"','"+mails[k]+"',"+(k==='sin_verificar'?'null':'now()')+")").join(',')};
+insert into public.perfiles values('${actor.equipo}','Alicia','Equipo'),('${actor.competidor}','Dani','Competidor'),('${actor.invitado}','Alex','Cuenta Kombax');
+insert into public.perfiles_kombax_directos values('${id(60)}','${actor.competidor}','competidor','activo','Dani Competidor');
+insert into public.kombax_social_perfiles values('${id(61)}','${id(60)}','perfil_directo','activo');
+insert into public.kombax_evento_participantes_publicos(id,evento_id,origen,competidor_social_profile_id,estado_inscripcion) values('${id(62)}','${ev}','kombax','${id(61)}','aceptada');`);
+
+await db.exec("create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(id uuid,bucket_id text);alter table storage.objects enable row level security;");
+const src=await fs.readFile(path.join(project,'supabase/deploy/r323_event_coordination_PRODUCTION_REVIEW.sql'),'utf8');
+await db.exec(src);
+const grant=(await db.query("select has_function_privilege('authenticated','public.app_kx_event_workspace_r323(uuid,uuid,text,jsonb)','execute') as member,has_function_privilege('anon','public.app_kx_event_workspace_r323(uuid,uuid,text,jsonb)','execute') as outside,(select count(*)::int from kx_event_work_r321.enabled_events) as active,(select count(*)::int from storage.buckets where not public) as private_buckets")).rows[0];
+assert.deepEqual(grant,{member:true,outside:false,active:0,private_buckets:1});
+let repeatDenied=false;try{await db.exec(src);}catch(e){if(!String(e.message).includes('R323 baseline mismatch'))throw e;repeatDenied=true;await db.exec('rollback');}
+assert.equal(repeatDenied,true);
+console.log('PASS production delta atomic on reviewed fixture, no enabled events, private bucket and repeat rejected');
+await db.close();

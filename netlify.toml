@@ -86,3 +86,12 @@
   for = "/assets/demo-sport/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, nosnippet"
+
+[functions."kx-group-images-r313"]
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp"]
+
+[functions."kx-event-media-r324"]
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp"]
+  included_files = ["server/event-media-r324/vendor/linux-x64/ffmpeg"]

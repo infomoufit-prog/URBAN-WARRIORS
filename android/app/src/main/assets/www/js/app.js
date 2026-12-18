@@ -1,3 +1,4 @@
+import {takePublicExplorerContinuation} from './core/public-explorer-continuation.js';
 import {offerMobilePush} from './ui/mobile-push-offer.js';
 import {syncPushForWorkspace} from './core/context-isolation-20083.js';
 import {releaseReady} from './core/release-readiness.js';
@@ -27,7 +28,7 @@ import { renderEvents } from './modules/events.js';
 import { renderHelpLegal } from './modules/help-legal.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
 import { renderLifecycle } from './modules/lifecycle.js';
-import { renderKombaxGateway, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector } from './modules/gateway.js';
+import { renderKombaxGateway, openGatewayPublicExplorer, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector } from './modules/gateway.js';
 import { renderClubKombaxHub } from './modules/club-kombax-hub.js';
 import { renderPlatformAdminAccess, renderPlatformAdminConsole } from './modules/platform-admin-access.js';
 import { renderWorkScopes } from './modules/work-scopes.js';
@@ -104,6 +105,7 @@ function navFor(session){
   else if(role==='monitor') ids=['dashboard','members','groups','sessions','attendance','tracking','progress','finance','community','events','notifications','help','install','profile'];
   else ids=['dashboard','groups','finance','communications','community','events','material','notifications','requests','help','install','profile'];
   ids.push('discover');
+  if(session?.id&&!session.support_mode)ids.push('conversations');
   if(platformFeatures().social){const communityIndex=ids.indexOf('community');ids.splice(communityIndex>=0?communityIndex+1:ids.length,0,'social');}
   if(platformFeatures().events){
     const socialIndex=ids.indexOf('social');ids.splice(socialIndex>=0?socialIndex+1:ids.length,0,'kombax-events');
@@ -563,6 +565,7 @@ async function boot(){
     if(!readPersonalStudentEntry(location.href)&&session?.club_id&&entryParams.get('sport_id')&&!session.platform_legal_required&&!session.birth_date_required){location.hash='sport-directory';renderClubSessionOrLegal();return;}
     const marketingIdentity=marketingProfiles.has(marketingProfile)?marketingProfile:'';
     const hasTransactionalEntry=Boolean(paymentsEntry||paymentEntry||validConnect);
+    const pendingExplore=session?.scope==="kombax"&&!hasTransactionalEntry&&!readPersonalStudentEntry(location.href)&&!session?.platform_legal_required&&!session?.birth_date_required?takePublicExplorerContinuation():null;const exploreKind=entryParams.get("explore")||pendingExplore?.kind;if(!hasTransactionalEntry&&!readPersonalStudentEntry(location.href)&&!session?.club_id&&!session?.platform_legal_required&&!session?.birth_date_required&&["social","events"].includes(exploreKind)&&window.UW_CONFIG?.release?.backendCapabilities?.[exploreKind==="events"?"publicEventsExplorer":"publicSocialExplorer"]===true){await openGatewayPublicExplorer({kind:exploreKind,selection:entryParams.get("selection")||pendingExplore?.selection,onBack:renderGatewayRoot});return;}
     if(marketingIdentity&&!hasTransactionalEntry&&(!session||session?.scope==='kombax')){
       renderIdentityPresentation(marketingIdentity,{onBack:session?.scope==='kombax'?()=>renderDirectProfileHub({onBack:renderGatewayRoot}):renderGatewayRoot});
     }else if(session?.scope==='kombax'){if(hasTransactionalEntry)renderGlobalHome({onBack:renderGatewayRoot});else {const pendingType=sessionStorage.getItem('kombax_pending_profile_type')||'';if(pendingType)renderDirectProfileHub({onBack:renderGatewayRoot,pendingType});else renderGlobalHome({onBack:renderGatewayRoot});}}else if(session)renderClubSessionOrLegal({startAtHome:false});else renderLogin();
@@ -574,3 +577,5 @@ async function boot(){
 window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route).catch(setError);});
 installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});
 boot();
+
+

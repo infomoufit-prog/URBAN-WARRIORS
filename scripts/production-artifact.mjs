@@ -12,12 +12,16 @@ export function releaseConfig(config,env){
   if(env.KX_TEST_SUPABASE_KEY.startsWith('eyJ')){const payload=JSON.parse(Buffer.from(env.KX_TEST_SUPABASE_KEY.split('.')[1],'base64url'));if(payload.role!=='anon'||payload.ref===productionRef)throw Error('Test anon key required');}
   next.supabase={enabled:true,url:u.origin,anonKey:env.KX_TEST_SUPABASE_KEY};next.release.webUrl=web.origin;
  }
+ const productionSite=env.CONTEXT==='production'&&next.supabase?.url==='https://'+productionRef+'.supabase.co'&&next.release?.webUrl==='https://kombax.es';
+ const workEnabled=(preview&&env.KX_ENABLE_EVENT_WORKSPACE_PREVIEW==='true')||(productionSite&&env.KX_ENABLE_EVENT_WORKSPACE_PRODUCTION==='true');
+ next.release.backendCapabilities={...next.release.backendCapabilities,eventWorkspace:Boolean(workEnabled),eventWorkspaceMedia:Boolean(workEnabled&&env.KX_ENABLE_EVENT_MEDIA_RELEASE==='true')};
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }
 export async function buildProduction(env=process.env){
  const context={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'dist/config.js'),'utf8'),context);
  const config=releaseConfig(context.window.UW_CONFIG,env),target=path.join(root,'publish');
+  if(config.release.backendCapabilities.eventWorkspaceMedia)await fs.access(path.join(root,'server/event-media-r324/vendor/linux-x64/ffmpeg'));
  // Fixed child of this checkout. Only this generated output may be replaced.
  await fs.rm(target,{recursive:true,force:true});await fs.mkdir(target);
  await fs.cp(path.join(root,'dist'),target,{recursive:true,filter:p=>!/(?:^|[\\/])(?:qa|demo-sport|demo-showcase|demo-events)(?:[\\/]|$)/.test(p)});

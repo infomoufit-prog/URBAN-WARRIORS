@@ -11,6 +11,7 @@ import { esc, byName, money, dateFmt, isoDate, humanError } from '../core/utils.
 import { pageHeader, hero, metric, progress, quickRow, card, table, empty, badge, openForm, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { migrationAssistBanner, openMigrationPreparation } from './customer-operations.js';
+import { sportOrgText } from '../i18n/sport-organization-copy.js';
 import { t } from '../i18n/index.js';
 import { WORKSPACE_DEFAULT_BANNER } from '../core/workspace-visuals.js';
 
@@ -20,7 +21,7 @@ const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(el=>el.add
 export async function renderDashboard({onNavigate=null,allowedRoutes=[],onSpaces=null}={}){
   setMainHtml(`<div class="loading-card">${esc(t('admin.dashboard.loading'))}</div>`);
   try{
-    const role=state.session?.rol;const d=await repos.dashboard.load();const today=isoDate();
+    const dashboardSession=state.session;const role=dashboardSession?.rol;const d=await repos.dashboard.load();if(state.session!==dashboardSession)return;const today=isoDate();
     const activeMembers=d.members.filter(x=>x.estado==='activo');const activeGroups=d.groups.filter(x=>x.activo);const pendingFees=d.fees.filter(x=>['pendiente','vencida','parcialmente_pagada'].includes(x.estado));const overdue=d.fees.filter(x=>x.estado==='vencida');
     const pendingAmount=pendingFees.reduce((sum,x)=>sum+Number(x.importe||0),0);const future=d.sessions.filter(x=>String(x.fecha)>=today&&x.estado!=='cancelada').sort((a,b)=>`${a.fecha} ${a.hora_inicio}`.localeCompare(`${b.fecha} ${b.hora_inicio}`));
     const unreadCount=Number(d.notificationSummary?.club_unread_items||0);const pendingPre=d.pre.filter(x=>['enviada','en_revision','pendiente_documentacion','lista_espera'].includes(x.estado));const pendingPayments=d.payments.filter(x=>x.estado_validacion==='pendiente');
@@ -52,6 +53,12 @@ export async function renderDashboard({onNavigate=null,allowedRoutes=[],onSpaces
     const clubBanner=state.session?.club?.banner_url||WORKSPACE_DEFAULT_BANNER;
     document.querySelector('#main-view .hero')?.insertAdjacentHTML('beforebegin',`<section class="kx-workspace-cover ${clubBanner===WORKSPACE_DEFAULT_BANNER?'is-kombax-default':''}"><img class="kx-workspace-banner" src="${esc(clubBanner)}" alt="" decoding="async"></section>`);
     const shortcuts=clubQuickRoutes(state.session,allowedRoutes);
+    const canDraftSportCard=Boolean(dashboardSession?.id&&dashboardSession.club_id&&!dashboardSession.support_mode&&['direccion','secretaria'].includes(role));
+    if(canDraftSportCard){
+      document.querySelector('#main-view .kx-workspace-cover, #main-view .hero')?.insertAdjacentHTML('beforebegin',`<section class="kx-club-quick"><div class="kx-club-quick-grid"><button type="button" class="kx-club-quick-link" data-kx-club-sport-card><span aria-hidden="true">${icon('idCard',{size:19})}</span><strong>${esc(sportOrgText(0))}</strong>${icon('chevronRight',{size:16})}</button></div></section>`);
+      document.querySelector('[data-kx-club-sport-card]')?.addEventListener('click',async e=>{const target=e.currentTarget;const m=await import('./sport-card-organizations.js');if(state.session===dashboardSession&&target.isConnected)await m.openSportsOrganizationDrafts(dashboardSession.club_id,'club');});
+    }
+
     if(shortcuts.length&&onNavigate){
       const label=roleLabel(role);
       const club=state.session?.club?.nombre||'';

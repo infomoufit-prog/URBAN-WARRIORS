@@ -6,8 +6,8 @@
 // historical cache marker: media-r29
 // historical cache marker: media-r28
 // historical cache marker: media-r27
-const BUILD_MARKER='kombax-build-20179';
-const VERSION='kombax-2.0.0-rc13-20179-r307-additive-1';
+const BUILD_MARKER='kombax-build-20187';
+const VERSION='kombax-2.0.0-rc13-20187-r307-additive-1';
 // historical cache marker: media-r36
 // historical cache marker: media-r37
 // historical cache marker: media-r38
@@ -17,7 +17,9 @@ self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==STATIC_CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{
   const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;
+  if(url.pathname==='/.netlify/functions/kx-group-images-r313'){event.respondWith(fetch(req,{cache:'no-store'}));return;}
   // Nunca cachear HTML, JS, CSS o config: evita que una versión antigua oculte correcciones.
   if(req.mode==='navigate'||/\.(?:js|css|html)$/.test(url.pathname)||url.pathname.endsWith('/config.js')||url.pathname.endsWith('/service-worker.js')){event.respondWith(fetch(req,{cache:'no-store'}));return;}
   if(req.destination==='image'||url.pathname.includes('/assets/'))event.respondWith((async()=>{const cache=await caches.open(STATIC_CACHE);const hit=await cache.match(req);if(hit)return hit;const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res;})());
 });
+

@@ -1,5 +1,6 @@
 export default {
-  "title": "KOMBAX Migrations",
+  "assistImport": {"permission": "Für den Import ist ein Profil mit Verwaltungsrechten erforderlich.", "permissionError": "Die Importberechtigung konnte nicht geprüft werden.", "noFiles": "Es wurden noch keine Dateien analysiert.", "sheetFaq": "Nicht unbedingt. Erkläre die Tabellenblätter; Kombax Assist erkennt unterschiedliche Formate, Lücken und Beziehungen.", "supportFaq": "Nutze Kombax Assist für Importe und Verwaltung. Bei Fragen zu Technik, Konto oder Datenschutz hilft der Kombax-Support."},
+  "title": "Daten importieren",
   "history": "Verlauf",
   "home": {
     "subtitle": "Migrate data with conversation, documents, analysis and review before confirming.",

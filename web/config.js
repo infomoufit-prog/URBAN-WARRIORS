@@ -13,9 +13,9 @@ window.UW_CONFIG = {
   },
   release: {
     revision: 'R307',
-    backendCapabilities: { nativePush: true, studentInvites: true, terminalReconciliation: true, counterSales: true },
+    backendCapabilities: { nativePush: true, studentInvites: true, terminalReconciliation: true, counterSales: true, groupImages: false, eventParticipantChat: false, publicSocialExplorer: false, publicEventsExplorer: false },
     version: '2.0.0-rc.13-r307-additive-1',
-    build: 20179,
+    build: 20187,
     backendVersion: '1.6.0',
     schemaEpoch: 160,
     mutationEndpoint: 'app_mutate_v160',
@@ -50,3 +50,5 @@ window.UW_CONFIG = {
 // historical-release-marker: version: '2.0.0-rc.13-r81-tap-to-pay' · r81-tap-to-pay build: 20134
 
 // historical-release-marker: version: '2.0.0-rc.13-r108-finance-guide-poster' · build: 20161
+
+

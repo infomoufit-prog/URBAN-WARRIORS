@@ -30,7 +30,17 @@ const target=path.join(root,'publish');
 if(await fs.stat(target).catch(()=>null)){
  for(const name of ['demo-sport','demo-showcase','demo-events'])assert.equal(await fs.stat(path.join(target,'assets',name)).then(()=>true,()=>false),false);
  const examples=await import(new URL('../publish/js/modules/sport-examples.js',import.meta.url));assert.equal(examples.SPORT_EXAMPLES.length,0);
+ const guide=await import(new URL('../publish/js/modules/sport-card-guide-model.js',import.meta.url));
+ assert.equal(guide.SPORT_CARD_GUIDE.length,3,'there are exactly three teaching cards, outside the live catalogue');
+ for(const [index,row] of guide.SPORT_CARD_GUIDE.entries()){
+  assert.equal(row.example,true);
+  for(const key of ['id','social_id','athlete_id','profile_id','opponent_id'])assert.ok(row[key]==null);
+  assert.equal(row.portrait,'./assets/brand/sport-card-guide/modelo-'+(index+1)+'.png');
+  assert.ok(await fs.stat(path.join(target,row.portrait)));
+ }
+ const directory=await fs.readFile(path.join(target,'js/modules/sport-directory.js'),'utf8');
+ assert.match(directory,/!viewer\?\.id\|\|viewer\.support_mode/);
  const clubs=await import(new URL('../publish/js/core/demo-directory.js',import.meta.url));assert.ok(clubs.DEMO_CLUBS.every(c=>c.demo===false));
  assert.match(await fs.readFile(path.join(target,'_headers'),'utf8'),/Content-Security-Policy/);
 }
-console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded');
+console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded; three isolated teaching cards');

@@ -1,3 +1,6 @@
+import {savePublicExplorerContinuation,clearPublicExplorerContinuation} from '../core/public-explorer-continuation.js';
+import {explorerCopy} from '../i18n/explorers-r316-copy.js';
+import {releaseReady} from '../core/release-readiness.js';
 import {mountPublicProductOverview} from '../public-product-overview.js';
 import {pwaInstallState,requestPwaInstall} from './pwa-install.js';
 import { GATEWAY_HOME_ACTIONS, GATEWAY_HOME_SIGNED_LABEL } from '../i18n/r280-gateway-home-copy.js';
@@ -28,6 +31,7 @@ const GATEWAY_LEGAL_LABELS=Object.freeze({
 const isInternalDirectoryClub=club=>/^\s*(?:qa[-_ ]club|\[qa(?:\s+test)?\])/i.test(String(club?.nombre||''))||/^qa[-_]/i.test(String(club?.slug||''));
 const gatewayLazyModules=new Map();
 function gatewayLazy(path){if(!gatewayLazyModules.has(path))gatewayLazyModules.set(path,import(path).catch(error=>{gatewayLazyModules.delete(path);throw error;}));return gatewayLazyModules.get(path);}
+const renderKombaxConversations=(...args)=>gatewayLazy('./kombax-social.js').then(m=>m.renderKombaxConversations(...args));
 const renderKombaxSocial=(...args)=>gatewayLazy('./kombax-social.js').then(m=>m.renderKombaxSocial(...args));
 const renderShowcase=(...args)=>gatewayLazy('./showcase.js').then(m=>m.renderShowcase(...args));
 const renderMyShowcase=(...args)=>gatewayLazy('./showcase.js').then(m=>m.renderMyShowcase(...args));
@@ -240,7 +244,16 @@ function gatewayExploreSocial(onBack){
     return openGlobalArea(renderKombaxSocial,{onBack,title:'KOMBAX Social'});
   };
   if(state.session?.id)return open();
+  if(releaseReady('publicSocialExplorer'))return openGatewayPublicExplorer({kind:'social',onBack});
   return openGlobalAuth({onBack,onAuthenticated:open,entryMessage:gatewayExploreCopy()[5],onEmailConfirmation:onBack});
+}
+export function openGatewayPublicExplorer({kind,selection=null,onBack=()=>renderKombaxGateway()}={}){
+ const events=kind==='events';if(!['social','events'].includes(kind)||!releaseReady(events?'publicEventsExplorer':'publicSocialExplorer'))return;
+ const valid=id=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id||'');let selected=valid(selection)?selection:null;
+ const update=id=>{selected=valid(id)?id:null;const u=new URL(location.href);u.searchParams.set('explore',kind);if(selected)u.searchParams.set('selection',selected);else u.searchParams.delete('selection');history.replaceState({},'',u);};
+ const back=()=>{clearPublicExplorerContinuation();const u=new URL(location.href);u.searchParams.delete('explore');u.searchParams.delete('selection');history.replaceState({},'',u);return onBack();};
+ const browse=(id=selected)=>{update(id);return openGlobalArea(async()=>{const {mountPublicExplorer}=await gatewayLazy('./public-explorers-r316.js');return mountPublicExplorer({kind,selection:selected,onSelect:update,onAuthenticate:target=>{update(target);savePublicExplorerContinuation(kind,target);if(state.session?.id)return finishAccountEntry({onBack:()=>browse(target),destination:'account'});return openGlobalAuth({onBack:()=>browse(target),onAuthenticated:()=>{clearPublicExplorerContinuation();return browse(target);},onEmailConfirmation:()=>{setTimeout(()=>{const u=new URL(location.href);if(u.searchParams.get('explore')===kind&&u.searchParams.get('selection')===target)void browse(target);},350);},entryMessage:explorerCopy().authReturn});},onContinue:target=>{if(!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required)return;return events?openGlobalArea(async()=>{const m=await gatewayLazy('./kombax-events.js');await m.renderKombaxEvents();await m.openEvent(target);},{onBack:()=>browse(target),title:'KOMBAX Events'}):openGlobalArea(renderKombaxSocial,{onBack:()=>browse(target),title:'KOMBAX Social'});}});},{onBack:back,title:events?explorerCopy().eventTile:explorerCopy().socialTile});};
+ return browse(selected);
 }
 function gatewayExploreShowcase(onBack,preview){
   const open=(selection)=>{
@@ -318,7 +331,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
       <section class="gateway-explore" aria-labelledby="gateway-explore-title"><h2 id="gateway-explore-title">${esc(explore[0])}</h2><div class="gateway-explore-grid">
         ${directoryHref?gatewayExploreTile("gateway-fight-directory",homeActions[4],previewEntry?accessCopy("demo"):homeActions[5],"discover",directoryHref):""}
         ${gatewayExploreTile("gateway-marketplace",explore[1],explore[2],"showcase")}
-        ${gatewayExploreTile("gateway-social-entry",explore[3],explore[4],"social")}
+        ${gatewayExploreTile("gateway-social-entry",explore[3],releaseReady("publicSocialExplorer")?explorerCopy().socialHint:explore[4],"social")}${releaseReady("publicEventsExplorer")?gatewayExploreTile("gateway-events-entry",explorerCopy().eventTile,explorerCopy().eventHint,"events"):""}
       </div></section>
       <div id="gateway-pilot-entry" class="gateway-pilot-entry" hidden></div>
       <div class="gateway-commercial-entry"><button class="btn btn-ghost" id="gateway-pricing" type="button">${t('marketing.gateway.home.pricing')}</button><small>${t('marketing.gateway.home.pricingHint')}</small></div>
@@ -332,6 +345,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   document.getElementById('gateway-club')?.addEventListener('click',onClubDirectory);
   document.getElementById('gateway-marketplace')?.addEventListener('click',()=>gatewayExploreShowcase(back,showcasePreview));
   document.getElementById('gateway-social-entry')?.addEventListener('click',()=>gatewayExploreSocial(back));
+  document.getElementById('gateway-events-entry')?.addEventListener('click',()=>openGatewayPublicExplorer({kind:'events',onBack:back}));
   document.getElementById('gateway-direct')?.addEventListener('click',onDirectProfiles);
   document.getElementById('gateway-account-login')?.addEventListener('click',()=>typeof onAccountAccess==='function'?onAccountAccess():openMyAccount({onBack:back}));
   document.getElementById('gateway-pricing')?.addEventListener('click',()=>renderCommercialDiscovery({onBack:back,onSelectPlan:selection=>startCommercialOnboarding(selection,{onBack:back})}));
@@ -777,9 +791,9 @@ export function renderGlobalHome({onBack=()=>renderDirectProfileHub({onBack:()=>
 export function openGlobalDiscoverFromSocial(){
   return openGlobalArea(()=>renderSportDirectory(),{title:sportDirectoryTitle(),onBack:()=>openGlobalArea(renderKombaxSocial,{onBack:()=>renderGlobalHome(),title:'KOMBAX Social'})});
 }
-async function openGlobalArea(renderer,{onBack,title}){
+async function openGlobalArea(renderer,{onBack,title,messaging=false}){
   const key=title==='KOMBAX Social'?'social':title==='KOMBAX Showcase'?'showcase':title==='KOMBAX Events'?'events':'';if(key)localStorage.setItem('kombax_last_global_view',key);
-  setAppHtml(`<div class="kx-global-module-shell"><header class="kx-global-module-top"><button class="gateway-icon-button" id="kx-global-area-back" type="button" aria-label="${t('marketing.gateway.actions.back')}">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span>${esc(title)}</span></header><main id="main-view" class="main-view"><div class="loading-card">Abriendo ${esc(title)}…</div></main></div>`);
+  setAppHtml(`<div class="kx-global-module-shell"${messaging?' data-kx-messaging-view':''}><header class="kx-global-module-top"><button class="gateway-icon-button" id="kx-global-area-back" type="button" aria-label="${t('marketing.gateway.actions.back')}">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span>${esc(title)}</span></header><main id="main-view" class="main-view"><div class="loading-card">Abriendo ${esc(title)}…</div></main></div>`);
   document.getElementById('kx-global-area-back')?.addEventListener('click',onBack||(()=>renderGlobalHome()));
   try{await renderer();}catch(error){setError(error);}
 }
@@ -1078,6 +1092,13 @@ window.addEventListener('kx-personal-navigate',async event=>{
     const target=event.detail?.target;
     if(target==='logout'){await backend.signOut();location.assign('/');return;}
     if(state.session.scope!=='kombax')await backend.switchGlobal();
+    if(target==='conversations'){
+      const workspace=usageWorkspaceContext();
+      const profileId=workspace?.profileId;
+      const assistProfile=profileId&&workspace.modules.some(m=>m==='assist_management')?{profileId,profileType:workspace.type}:null;
+      const onBack=profileId?()=>openManagedIdentity(profileId):()=>renderGlobalHome();
+      return openGlobalArea(()=>renderKombaxConversations({context:{onBack,assistProfile}}),{title:t('navigation.products.messaging'),onBack,messaging:true});
+    }
     clearPersonalWorkspaceNavigation();
     if(target==='home')return renderGlobalHome();
     if(target==='social')return openGlobalArea(renderKombaxSocial,{onBack:()=>renderGlobalHome(),title:'KOMBAX Social'});
@@ -1092,3 +1113,7 @@ window.addEventListener('kx-personal-navigate',async event=>{
 async function openOrganizationTrial(subjectType,subjectId){
  const module=await gatewayLazy('./organization-billing.js');return module.openOrganizationBilling(subjectType,subjectId);
 }
+
+
+
+

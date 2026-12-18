@@ -1,5 +1,5 @@
 /* Five KOMBAX entrances share the same illuminated icon treatment. */
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]){--kx-nav-rgb:255,83,122}
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]){--kx-nav-rgb:255,83,122}
 .nav-primary[data-nav="discover"]{--kx-nav-rgb:97,255,112;--theme-accent:#61ff70;--theme-glow-strong:#61ff70b0;--kx-red:#61ff70}
 .nav-primary[data-nav="group-messaging"]{--kx-nav-rgb:91,222,182;--theme-accent:#5bdeb6;--theme-glow-strong:#5bdeb699;--kx-red:#5bdeb6}
 .events-product-nav{--kx-nav-rgb:35,211,255}
@@ -7,9 +7,9 @@
 .kx-sidebar-resources{--kx-nav-rgb:104,201,245}
 :is(#club-nav-accordion,.kx-profile-identity-accordion){--kx-nav-rgb:240,82,105}
 
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]),.product-nav-accordion,:is(#club-nav-accordion,.kx-profile-identity-accordion){margin:8px 2px 0}
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]),.product-nav-accordion,:is(#club-nav-accordion,.kx-profile-identity-accordion){margin:8px 2px 0}
 .kx-sidebar-resources{margin:8px 2px 0}
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]),.product-nav-accordion>summary,.kx-sidebar-resources>summary,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary{
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]),.product-nav-accordion>summary,.kx-sidebar-resources>summary,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary{
   min-height:62px;border:1px solid rgba(var(--kx-nav-rgb),.25);border-radius:15px;
   background:linear-gradient(125deg,rgba(var(--kx-nav-rgb),.075),#11141b 52%,#0b0e13);
   box-shadow:inset 0 0 0 1px rgba(var(--kx-nav-rgb),.045),0 0 15px rgba(var(--kx-nav-rgb),.10);
@@ -17,17 +17,17 @@
 }
 .product-nav-accordion,:is(#club-nav-accordion,.kx-profile-identity-accordion){border-color:rgba(var(--kx-nav-rgb),.22);background:#0c0f15;box-shadow:0 0 15px rgba(var(--kx-nav-rgb),.09)}
 .product-nav-accordion>summary,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary{border:0;box-shadow:none;background:linear-gradient(125deg,rgba(var(--kx-nav-rgb),.07),transparent 70%)}
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"])>span:first-child,.product-nav-accordion>summary>.club-nav-icon,.kx-sidebar-resources>summary>.kx-resources-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary>.club-nav-icon{
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"])>span:first-child,.product-nav-accordion>summary>.club-nav-icon,.kx-sidebar-resources>summary>.kx-resources-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary>.club-nav-icon{
   display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;
   color:rgb(var(--kx-nav-rgb));border:1px solid rgba(var(--kx-nav-rgb),.66);
   background:linear-gradient(145deg,rgba(var(--kx-nav-rgb),.19),#101218 72%);
   box-shadow:inset 0 0 13px rgba(var(--kx-nav-rgb),.17),0 0 14px rgba(var(--kx-nav-rgb),.32),0 0 3px rgba(var(--kx-nav-rgb),.85);
   transition:box-shadow .2s,transform .2s,color .2s;
 }
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]):hover,:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]).active,.product-nav-accordion:hover,.product-nav-accordion[open],.kx-sidebar-resources:hover>summary,.kx-sidebar-resources[open]>summary,:is(#club-nav-accordion,.kx-profile-identity-accordion):hover,:is(#club-nav-accordion,.kx-profile-identity-accordion)[open]{border-color:rgba(var(--kx-nav-rgb),.47);box-shadow:inset 0 0 0 1px rgba(var(--kx-nav-rgb),.08),0 0 21px rgba(var(--kx-nav-rgb),.20)}
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]):hover>span:first-child,:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]).active>span:first-child,.product-nav-accordion:hover>summary>.club-nav-icon,.product-nav-accordion[open]>summary>.club-nav-icon,.kx-sidebar-resources:hover>summary>.kx-resources-icon,.kx-sidebar-resources[open]>summary>.kx-resources-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion):hover>summary>.club-nav-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)[open]>summary>.club-nav-icon{transform:translateY(-1px);color:#fff;box-shadow:inset 0 0 16px rgba(var(--kx-nav-rgb),.23),0 0 23px rgba(var(--kx-nav-rgb),.52),0 0 5px rgb(var(--kx-nav-rgb))}
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]):focus-visible,.product-nav-accordion>summary:focus-visible,.kx-sidebar-resources>summary:focus-visible,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary:focus-visible{outline:2px solid rgb(var(--kx-nav-rgb));outline-offset:2px}
-:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"])>span:first-child .uw-icon,.product-nav-accordion>summary>.club-nav-icon .uw-icon,.kx-sidebar-resources>summary>.kx-resources-icon .uw-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary>.club-nav-icon .uw-icon{width:20px;height:20px}
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]):hover,:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]).active,.product-nav-accordion:hover,.product-nav-accordion[open],.kx-sidebar-resources:hover>summary,.kx-sidebar-resources[open]>summary,:is(#club-nav-accordion,.kx-profile-identity-accordion):hover,:is(#club-nav-accordion,.kx-profile-identity-accordion)[open]{border-color:rgba(var(--kx-nav-rgb),.47);box-shadow:inset 0 0 0 1px rgba(var(--kx-nav-rgb),.08),0 0 21px rgba(var(--kx-nav-rgb),.20)}
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]):hover>span:first-child,:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]).active>span:first-child,.product-nav-accordion:hover>summary>.club-nav-icon,.product-nav-accordion[open]>summary>.club-nav-icon,.kx-sidebar-resources:hover>summary>.kx-resources-icon,.kx-sidebar-resources[open]>summary>.kx-resources-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion):hover>summary>.club-nav-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)[open]>summary>.club-nav-icon{transform:translateY(-1px);color:#fff;box-shadow:inset 0 0 16px rgba(var(--kx-nav-rgb),.23),0 0 23px rgba(var(--kx-nav-rgb),.52),0 0 5px rgb(var(--kx-nav-rgb))}
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]):focus-visible,.product-nav-accordion>summary:focus-visible,.kx-sidebar-resources>summary:focus-visible,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary:focus-visible{outline:2px solid rgb(var(--kx-nav-rgb));outline-offset:2px}
+:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"])>span:first-child .uw-icon,.product-nav-accordion>summary>.club-nav-icon .uw-icon,.kx-sidebar-resources>summary>.kx-resources-icon .uw-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary>.club-nav-icon .uw-icon{width:20px;height:20px}
 
 .kx-usage-purpose{margin:3px 0 17px;color:#d8e1eb;font-size:14px;line-height:1.6}
 .kx-usage-chapter ol{margin:0;padding-left:25px}
@@ -40,7 +40,7 @@
 .kx-usage-context p{margin:0;color:#c0cedc;font-size:13px;line-height:1.55}
 .kx-usage-note{margin:16px 0 0}
 @media(max-width:680px){.kx-usage-context{grid-template-columns:1fr}.kx-usage-chapter>div{padding:8px 15px 18px}}
-@media(prefers-reduced-motion:reduce){:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]),.product-nav-accordion,.kx-sidebar-resources>summary,:is(#club-nav-accordion,.kx-profile-identity-accordion),:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"])>span:first-child,.product-nav-accordion>summary>.club-nav-icon,.kx-sidebar-resources>summary>.kx-resources-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary>.club-nav-icon{transition:none}}
+@media(prefers-reduced-motion:reduce){:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"]),.product-nav-accordion,.kx-sidebar-resources>summary,:is(#club-nav-accordion,.kx-profile-identity-accordion),:is(.nav-primary[data-nav="social"],.kx-profile-product-social,.kx-messaging-nav,.nav-primary[data-nav="discover"],.nav-primary[data-nav="group-messaging"])>span:first-child,.product-nav-accordion>summary>.club-nav-icon,.kx-sidebar-resources>summary>.kx-resources-icon,:is(#club-nav-accordion,.kx-profile-identity-accordion)>summary>.club-nav-icon{transition:none}}
 
 /* KOMBAX Fase 4 — Navegación premium contextual de identidades directas. */
 .kx-profile-context-host{width:100%;min-width:0;display:block}
@@ -79,21 +79,21 @@
 
 
 /* One row height and icon/copy/chevron treatment for Kombax product entries. A direct entry remains a button. */
-#sidebar .nav-global .kx-product-direct{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:9px;min-height:62px;padding:9px 10px;text-align:left;align-items:center}
-#sidebar .nav-global .kx-product-direct .club-nav-copy{width:auto;min-width:0;color:inherit;text-align:left;line-height:1.15;display:grid;place-items:start}
-#sidebar .nav-global .kx-product-direct .club-nav-copy b{font-size:13px;font-weight:800;line-height:1.15}
-#sidebar .nav-global .kx-product-direct .club-nav-copy small{color:#a1aab8;font-size:9px;font-weight:600;line-height:1.2}
-#sidebar .nav-global .kx-product-direct .club-nav-chevron{width:auto;font-style:normal}
-#sidebar .nav-global .kx-product-direct.active .club-nav-chevron{color:rgb(var(--kx-nav-rgb))}
+:is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:9px;min-height:62px;padding:9px 10px;text-align:left;align-items:center}
+:is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct .club-nav-copy{width:auto;min-width:0;color:inherit;text-align:left;line-height:1.15;display:grid;place-items:start}
+:is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct .club-nav-copy b{font-size:13px;font-weight:800;line-height:1.15}
+:is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct .club-nav-copy small{color:#a1aab8;font-size:9px;font-weight:600;line-height:1.2}
+:is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct .club-nav-chevron{width:auto;font-style:normal}
+:is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct.active .club-nav-chevron{color:rgb(var(--kx-nav-rgb))}
 
 
 /* Keep neon on the icon; do not make a second illuminated box around the label. */
 @media(min-width:901px){
-  #sidebar .nav-global .kx-product-direct:is([data-nav="social"],[data-nav="discover"]).active{
+  :is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct:is([data-nav="social"],[data-nav="discover"],.kx-messaging-nav).active{
     border-color:rgba(var(--kx-nav-rgb),.38);
     box-shadow:inset 0 0 0 1px rgba(var(--kx-nav-rgb),.05),0 0 15px rgba(var(--kx-nav-rgb),.12)!important;
   }
-  #sidebar .nav-global .kx-product-direct:is([data-nav="social"],[data-nav="discover"])>.club-nav-copy{
+  :is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct:is([data-nav="social"],[data-nav="discover"],.kx-messaging-nav)>.club-nav-copy{
     height:auto;
     color:inherit;
     border:0;
@@ -103,13 +103,17 @@
     transform:none;
     filter:none;
   }
-  #sidebar .nav-global .kx-product-direct:is([data-nav="social"],[data-nav="discover"]).active>:is(span:first-child,.club-nav-copy,.club-nav-chevron){
+  :is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct:is([data-nav="social"],[data-nav="discover"],.kx-messaging-nav).active>:is(span:first-child,.club-nav-copy,.club-nav-chevron){
     filter:none;
   }
-  #sidebar .nav-global .kx-product-direct:is([data-nav="social"],[data-nav="discover"]).active>span:first-child{
+  :is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct:is([data-nav="social"],[data-nav="discover"],.kx-messaging-nav).active>span:first-child{
     box-shadow:inset 0 0 13px rgba(var(--kx-nav-rgb),.19),0 0 15px rgba(var(--kx-nav-rgb),.34),0 0 3px rgba(var(--kx-nav-rgb),.85);
   }
 }
 
 /* Menú piloto: el directorio y la ayuda no compiten con las entradas principales. */
-#sidebar .kx-directory-shortcut{display:flex;align-items:center;gap:8px;min-height:44px;margin:6px 2px 0;padding:7px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#d9e8e2;box-shadow:none}#sidebar .kx-directory-shortcut small{margin-left:auto;color:#b5c5bf;font-size:.67rem}#sidebar .kx-directory-shortcut:is(:hover,.active,:focus-visible){border-color:#46765c;color:#c7f5ce}#sidebar .kx-sidebar-help-footer>summary{min-height:44px;background:transparent;border-color:transparent;box-shadow:none}#sidebar .kx-sidebar-help-footer>summary>.kx-resources-icon{box-shadow:none;width:29px;height:29px}
+#sidebar .kx-sidebar-help-footer>summary{min-height:44px;background:transparent;border-color:transparent;box-shadow:none}#sidebar .kx-sidebar-help-footer>summary>.kx-resources-icon{box-shadow:none;width:29px;height:29px}
+
+/* Same product row in club and account/identity navigation. */
+.nav-primary.kx-messaging-nav{--kx-nav-rgb:189,151,255;--theme-accent:#bd97ff;--theme-glow-strong:#bd97ff99;--kx-red:#bd97ff}
+#kx-personal-sidebar nav>.kx-messaging-nav{width:calc(100% - 4px);color:inherit}

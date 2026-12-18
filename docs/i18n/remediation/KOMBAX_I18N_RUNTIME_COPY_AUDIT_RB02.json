@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:17:15.671Z",
+  "generated_at": "2026-12-18T12:40:48.885Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -37,6 +37,7 @@
     "web/js/core/profile-registry.js",
     "web/js/core/public-directory-config.js",
     "web/js/core/public-directory-model.js",
+    "web/js/core/public-explorer-continuation.js",
     "web/js/core/query-cache.js",
     "web/js/core/release-readiness.js",
     "web/js/core/repositories.js",
@@ -74,6 +75,7 @@
     "web/js/modules/dashboard-catalog.js",
     "web/js/modules/documents.js",
     "web/js/modules/event-connections.js",
+    "web/js/modules/event-participant-chat-r315.js",
     "web/js/modules/events.js",
     "web/js/modules/federation-hub.js",
     "web/js/modules/federation-licenses.js",
@@ -85,6 +87,7 @@
     "web/js/modules/finance-premium.js",
     "web/js/modules/finance.js",
     "web/js/modules/gateway.js",
+    "web/js/modules/group-image-client-r313.js",
     "web/js/modules/groups-members.js",
     "web/js/modules/guides.js",
     "web/js/modules/help-legal.js",
@@ -118,6 +121,7 @@
     "web/js/modules/profile-operations.js",
     "web/js/modules/profile-team.js",
     "web/js/modules/public-directory.js",
+    "web/js/modules/public-explorers-r316.js",
     "web/js/modules/public-profile.js",
     "web/js/modules/pwa-install.js",
     "web/js/modules/resource-center.js",
@@ -130,6 +134,8 @@
     "web/js/modules/social-network.js",
     "web/js/modules/social-post-management.js",
     "web/js/modules/spectator-hub.js",
+    "web/js/modules/sport-card-creation.js",
+    "web/js/modules/sport-card-guide-model.js",
     "web/js/modules/sport-card-links.js",
     "web/js/modules/sport-card-organizations.js",
     "web/js/modules/sport-directory.js",
@@ -146,6 +152,7 @@
     "web/js/ui/club-area-navigation.js",
     "web/js/ui/components.js",
     "web/js/ui/conversation-ui.js",
+    "web/js/ui/events-inbox-r318.js",
     "web/js/ui/icons.js",
     "web/js/ui/managed-profile-navigation.js",
     "web/js/ui/media-framing.js",
@@ -160,11 +167,11 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5452,
-  "covered": 5202,
+  "phrases": 5443,
+  "covered": 5193,
   "unresolved": 250,
   "coverage": 95.41,
-  "skipped": 506,
+  "skipped": 510,
   "files": {
     "web/js/app.js": {
       "total": 134,
@@ -382,6 +389,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/public-explorer-continuation.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/query-cache.js": {
       "total": 0,
       "covered": 0,
@@ -581,10 +594,10 @@
       "coverage": 100
     },
     "web/js/modules/customer-operations.js": {
-      "total": 275,
-      "covered": 213,
+      "total": 266,
+      "covered": 204,
       "skipped": 11,
-      "coverage": 77.45
+      "coverage": 76.69
     },
     "web/js/modules/dashboard-catalog.js": {
       "total": 40,
@@ -599,6 +612,12 @@
       "coverage": 100
     },
     "web/js/modules/event-connections.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/event-participant-chat-r315.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -670,6 +689,12 @@
       "skipped": 7,
       "coverage": 92.88
     },
+    "web/js/modules/group-image-client-r313.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/modules/groups-members.js": {
       "total": 155,
       "covered": 155,
@@ -725,8 +750,8 @@
       "coverage": 100
     },
     "web/js/modules/kombax-social.js": {
-      "total": 261,
-      "covered": 261,
+      "total": 260,
+      "covered": 260,
       "skipped": 12,
       "coverage": 100
     },
@@ -868,6 +893,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/modules/public-explorers-r316.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/modules/public-profile.js": {
       "total": 95,
       "covered": 91,
@@ -940,9 +971,21 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/modules/sport-card-creation.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/modules/sport-card-guide-model.js": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 3,
+      "coverage": 100
+    },
     "web/js/modules/sport-card-links.js": {
-      "total": 30,
-      "covered": 30,
+      "total": 29,
+      "covered": 29,
       "skipped": 2,
       "coverage": 100
     },
@@ -1031,8 +1074,14 @@
       "coverage": 100
     },
     "web/js/ui/conversation-ui.js": {
-      "total": 1,
-      "covered": 1,
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/events-inbox-r318.js": {
+      "total": 0,
+      "covered": 0,
       "skipped": 0,
       "coverage": 100
     },

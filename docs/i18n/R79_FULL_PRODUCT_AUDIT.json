@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T22:17:13.764Z",
-  "candidates": 5675,
-  "covered_r79": 534,
-  "covered_r78": 1200,
-  "covered_legacy_all7": 3673,
+  "generated_at": "2026-12-18T12:40:46.770Z",
+  "candidates": 5665,
+  "covered_r79": 533,
+  "covered_r78": 1199,
+  "covered_legacy_all7": 3665,
   "unresolved": 268,
   "by_file": {
     "web/js/modules/platform-admin.js": 69,

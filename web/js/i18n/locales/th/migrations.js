@@ -1,5 +1,6 @@
 export default {
-  "title": "KOMBAX Migrations",
+  "assistImport": {"permission": "การนำเข้าต้องใช้โปรไฟล์ที่มีสิทธิ์จัดการ", "permissionError": "ตรวจสอบสิทธิ์การนำเข้าไม่ได้", "noFiles": "ยังไม่มีไฟล์ที่ผ่านการวิเคราะห์", "sheetFaq": "ไม่จำเป็นเสมอไป อธิบายแต่ละชีตเพื่อให้ Kombax Assist ตรวจหารูปแบบ ช่องว่าง และความสัมพันธ์ได้", "supportFaq": "ใช้ Kombax Assist สำหรับการนำเข้าหรือการจัดการ หากมีปัญหาด้านเทคนิค บัญชี หรือความเป็นส่วนตัว ให้ใช้ฝ่ายสนับสนุน Kombax"},
+  "title": "นำเข้าข้อมูล",
   "history": "ประวัติ",
   "home": {
     "subtitle": "Migrate data with conversation, documents, analysis and review before confirming.",

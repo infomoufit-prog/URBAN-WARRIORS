@@ -1,4 +1,5 @@
 export default {
+  "inbox": {"socialTitle": "Chat Social", "socialBody": "Fala em privado com a tua rede desportiva.", "showcaseTitle": "Consultas Showcase", "showcaseBody": "Pergunta sobre um produto ou responde a compradores. O produto fica ligado à conversa.", "groupsTitle": "Grupos e avisos", "groupsBody": "Coordena aulas, equipas e eventos. Os avisos oficiais ficam separados.", "select": "Escolhe uma conversa para abrir o chat.", "back": "Voltar à lista", "private": "Conversa privada"},
   "routes": {
     "dashboard": "Início",
     "catalog": "Disciplinas e graduações",
@@ -54,6 +55,8 @@ export default {
     "myAccount": "A minha conta"
   },
   "products": {
+    "messaging": "Mensagens",
+    "messagingSubtitle": "Conversas e avisos",
     "myClub": "O meu Clube",
     "exploreEvents": "Explorar Eventos",
     "myEvents": "Os meus eventos",
