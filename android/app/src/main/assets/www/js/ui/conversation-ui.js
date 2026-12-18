@@ -47,6 +47,7 @@ const MESSAGING_CHANNELS=Object.freeze({
   events:['navigation.routes.events','navigation.inbox.private','calendar'],
   groups:['navigation.inbox.groupsTitle','navigation.inbox.groupsBody','users']
 });
+const CHANNEL_ART=Object.freeze({social:'hero-social.webp',showcase:'hero-showcase.webp',events:'hero-events.webp',groups:'hero-group-messaging.svg'});
 function channelContent(channel,copy={}){
   const [title,body,symbol]=MESSAGING_CHANNELS[channel]||MESSAGING_CHANNELS.social;
   return {title:copy.title||t(title),body:copy.body||t(body),symbol};
@@ -56,12 +57,12 @@ export function messagingCards({showEvents=false,showGroups=false,eventCopy={}}=
   return '<nav class="kx-messaging-grid" aria-label="'+esc(t('navigation.routes.conversations'))+'">'+channels.map(key=>{
     const {title,body,symbol}=channelContent(key,key==='events'?eventCopy:{});
     const attrs=key==='groups'?' data-kx-conversations-club-groups hidden':' data-kx-conversation-channel="'+key+'"';
-    return '<button type="button" class="kx-messaging-tile"'+attrs+'><span class="kx-messaging-tile-icon" aria-hidden="true">'+icon(symbol,{size:21})+'</span><span class="kx-messaging-tile-copy"><strong'+(key==='groups'?' data-group-quick-label':'')+'>'+esc(title)+'</strong><small>'+esc(body)+'</small><small class="kx-messaging-unread" data-kx-messaging-unread="'+key+'" aria-live="polite" hidden></small></span><span class="kx-messaging-tile-arrow" aria-hidden="true">'+icon('chevronRight',{size:17})+'</span></button>';
+    return '<button type="button" class="kx-messaging-tile kx-messaging-art-tile kx-msg-'+key+'"'+attrs+'><img class="kx-messaging-art" src="./assets/brand-heroes/'+CHANNEL_ART[key]+'" width="640" height="320" alt="" decoding="async"><span class="kx-messaging-tile-icon" aria-hidden="true">'+icon(symbol,{size:21})+'</span><span class="kx-messaging-tile-copy"><strong'+(key==='groups'?' data-group-quick-label':'')+'>'+esc(title)+'</strong><small>'+esc(body)+'</small><small class="kx-messaging-unread" data-kx-messaging-unread="'+key+'" aria-live="polite" hidden></small></span><span class="kx-messaging-tile-arrow" aria-hidden="true">'+icon('chevronRight',{size:17})+'</span></button>';
   }).join('')+'</nav>';
 }
 export function messagingChannelHeader(channel,actions='',copy={}){
   const {title,body,symbol}=channelContent(channel,copy);
-  return '<header class="page-head kx-messaging-channel-head"><div class="kx-messaging-channel-copy"><span class="kx-messaging-tile-icon" aria-hidden="true">'+icon(symbol,{size:21})+'</span><div><h1>'+esc(title)+'</h1><p>'+esc(body)+'</p></div></div><div class="page-actions">'+actions+'</div></header>';
+  return '<header class="page-head kx-messaging-channel-head kx-messaging-channel-branded kx-msg-'+(Object.hasOwn(CHANNEL_ART,channel)?channel:'social')+'"><div class="kx-messaging-channel-copy"><span class="kx-messaging-tile-icon" aria-hidden="true">'+icon(symbol,{size:21})+'</span><div><h1>'+esc(title)+'</h1><p>'+esc(body)+'</p></div></div><div class="page-actions">'+actions+'</div></header>';
 }
 
 export function chatInitialsAvatar(name=''){
@@ -70,4 +71,21 @@ export function chatInitialsAvatar(name=''){
 }
 export function eventAnonymousAvatar(){
   const avatar=document.createElement('span');avatar.className='kx-chat-avatar kx-chat-avatar-neutral';avatar.setAttribute('aria-hidden','true');avatar.textContent='•';return avatar;
+}
+export function chatProfileAvatar(name='',src='',{anonymous=false}={}){
+  if(anonymous)return '<span class="kx-chat-avatar kx-chat-avatar-neutral" aria-hidden="true">•</span>';
+  let safe='';
+  try{
+    if(src&&typeof window!=='undefined'){
+      const u=new URL(String(src),window.location.href), here=window.location.origin;
+      const media=window.UW_CONFIG?.supabase?.url;
+      if(!u.username&&!u.password&&((u.origin===here&&/^(https?:)$/.test(u.protocol))||(media&&u.origin===new URL(media).origin&&u.protocol==='https:'&&u.pathname.startsWith('/storage/v1/object/public/kombax-public-media/'))))safe=u.href;
+    }
+  }catch{}
+  return chatInitialsAvatar(name).replace('</span>',(safe?'<img src="'+esc(safe)+'" alt="" referrerpolicy="no-referrer" decoding="async">':'')+'</span>');
+}
+export function threadIdentityCard(channel,{name='',subtitle='',avatar='',iconName='',anonymous=false}={}){
+  const key=Object.hasOwn(CHANNEL_ART,channel)?channel:'social';
+  const {title,symbol}=channelContent(key);
+  return '<div class="kx-thread-card kx-msg-'+key+'"><span class="kx-thread-card-avatar">'+(avatar?chatProfileAvatar(name,avatar,{anonymous}):(key==='social'||key==='showcase'?chatProfileAvatar(name,'',{anonymous}):icon(iconName||symbol,{size:23})))+'</span><div class="kx-thread-card-copy"><small>'+esc(title)+'</small><strong>'+esc(name||title)+'</strong>'+(subtitle?'<span>'+esc(subtitle)+'</span>':'')+'</div><span class="kx-thread-card-mark" aria-hidden="true">'+icon(iconName||symbol,{size:17})+'</span></div>';
 }

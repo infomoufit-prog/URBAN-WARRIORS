@@ -683,8 +683,7 @@ body[class*="theme-"] .toast:not(.toast-error){background:color-mix(in srgb,var(
 
 /* Assist has its own surface below the cover; do not overlay the marketing asset. */
 .gateway-premium>.gateway-assist-feature{margin:clamp(16px,3vw,34px) auto 8px;z-index:1}
-body:has([data-kombax-view="gateway"]>.gateway-assist-feature) .kx-usage-help-launcher{display:none}
-body:has([data-kombax-view="gateway"]>.gateway-assist-feature) .kx-usage-help-panel{bottom:0}
+body:has([data-kombax-view="gateway"]>.gateway-assist-feature) .kx-usage-help{bottom:max(14px,env(safe-area-inset-bottom))}
 @media(max-width:620px){.gateway-hero.gateway-brand-stage>.gateway-footer{grid-row:10}}
 
 /* Help is visible before registration without placing the portrait over the cover. */

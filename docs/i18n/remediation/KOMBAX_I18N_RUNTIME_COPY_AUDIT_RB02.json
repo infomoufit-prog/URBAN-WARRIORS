@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T23:22:18.647Z",
+  "generated_at": "2026-12-18T23:51:47.380Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -168,8 +168,8 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5444,
-  "covered": 5194,
+  "phrases": 5442,
+  "covered": 5192,
   "unresolved": 250,
   "coverage": 95.41,
   "skipped": 512,
@@ -685,10 +685,10 @@
       "coverage": 100
     },
     "web/js/modules/gateway.js": {
-      "total": 295,
-      "covered": 274,
+      "total": 294,
+      "covered": 273,
       "skipped": 7,
-      "coverage": 92.88
+      "coverage": 92.86
     },
     "web/js/modules/group-image-client-r313.js": {
       "total": 0,
@@ -751,8 +751,8 @@
       "coverage": 100
     },
     "web/js/modules/kombax-social.js": {
-      "total": 258,
-      "covered": 258,
+      "total": 257,
+      "covered": 257,
       "skipped": 12,
       "coverage": 100
     },

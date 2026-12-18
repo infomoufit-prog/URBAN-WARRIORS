@@ -2978,7 +2978,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/dashboard-catalog.js` | 105 | start, catalog |
 | `web/js/modules/documents.js` | 76 | documents |
 | `web/js/modules/event-connections.js` | 105 | events-create |
-| `web/js/modules/event-participant-chat-r315.js` | 43 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/event-participant-chat-r315.js` | 41 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/events.js` | 164 | events, member-events |
 | `web/js/modules/federation-hub.js` | 2 | profile-federation |
 | `web/js/modules/federation-licenses.js` | 193 | profile-federation |
@@ -3000,7 +3000,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
 | `web/js/modules/kombax-events.js` | 1543 | events, profile-events, events-explore, events-create |
 | `web/js/modules/kombax-home.js` | 73 | identity-choose |
-| `web/js/modules/kombax-social.js` | 816 | explore-landing, social, member-social, social-explore, social-publish |
+| `web/js/modules/kombax-social.js` | 818 | explore-landing, social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
 | `web/js/modules/managed-profile-hub.js` | 175 | identity-choose |
 | `web/js/modules/media-content-center.js` | 36 | social-media |
@@ -3033,7 +3033,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/showcase-compliance.js` | 50 | showcase, showcase-publish |
 | `web/js/modules/showcase-public.js` | 73 | explore-landing, showcase-explore |
 | `web/js/modules/showcase-seller-journey.js` | 76 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/showcase.js` | 695 | showcase, material, member-showcase, profile-showcase, showcase-explore, showcase-publish |
+| `web/js/modules/showcase.js` | 697 | showcase, material, member-showcase, profile-showcase, showcase-explore, showcase-publish |
 | `web/js/modules/social-network.js` | 75 | social |
 | `web/js/modules/social-post-management.js` | 64 | social-publish, social-media |
 | `web/js/modules/spectator-hub.js` | 2 | profile-public |

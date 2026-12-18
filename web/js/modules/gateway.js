@@ -301,7 +301,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   }[kxGetLocale().split('-')[0]]||['Virtual assistant','Need help?','Ask how to use Kombax for free, no account needed.','Chat with Assist'];
   const installLabel={es:'Instalar Kombax',ca:'Instal·lar Kombax',en:'Install Kombax'}[kxGetLocale().split('-')[0]]||'Install Kombax';
   const showInstall=!pwaInstallState().installed;
-  const quickHelp={es:'Ayuda gratis',ca:'Ajuda gratuïta',en:'Free help'}[kxGetLocale().split('-')[0]]||'Free help';
+  const quickHelp={es:'¿Necesitas ayuda?',ca:'Necessites ajuda?',en:'Need help?'}[kxGetLocale().split('-')[0]]||'Free help';
   const back=()=>renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountAccess,showcasePreview});
   const homeActions=GATEWAY_HOME_ACTIONS[kxGetLocale().split('-')[0]]||GATEWAY_HOME_ACTIONS.es;
   const homeSignedLabel=GATEWAY_HOME_SIGNED_LABEL[kxGetLocale().split('-')[0]]||GATEWAY_HOME_SIGNED_LABEL.es;

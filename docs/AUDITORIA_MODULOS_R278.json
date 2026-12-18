@@ -292,7 +292,7 @@
     },
     {
       "path": "web/js/modules/club-groups-pilot.js",
-      "sha256": "10b8e21191380c57eeb8def06e77a998e0750dc297d4557763287bca85196dea",
+      "sha256": "8115e389bc364b39ef727952ea24c2314fe0bb510f7ce014027ecbaed3d605eb",
       "lines": 286,
       "exports": [
         {
@@ -857,8 +857,8 @@
     },
     {
       "path": "web/js/modules/event-participant-chat-r315.js",
-      "sha256": "3a49e4140678180130e0ec30649a79cee2ef3bdd826407067ffc864a04923f9a",
-      "lines": 43,
+      "sha256": "a9816cc063badd6714fec4a572f5f5dff927bd48a9c489e3db2005335b7c6e19",
+      "lines": 41,
       "exports": [
         {
           "name": "mountEventParticipantChat",
@@ -1289,7 +1289,7 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "d165b427c61b47bc4fbe8a33d83a3a65b2f9ebc324ceaa705af66ec0fa9092f9",
+      "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
       "lines": 1138,
       "exports": [
         {
@@ -1942,8 +1942,8 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "e3416332937602ae1f8bac4caf741c07fe6cf8142468a788a7be084395995aa7",
-      "lines": 816,
+      "sha256": "9867732fe30a05abd7dda643d792ead41fadbcf7ac88820dae637b1060a58eaf",
+      "lines": 818,
       "exports": [
         {
           "name": "openInstagramPostComposer",
@@ -1951,11 +1951,11 @@
         },
         {
           "name": "renderKombaxConversations",
-          "line": 728
+          "line": 730
         },
         {
           "name": "renderKombaxSocial",
-          "line": 804
+          "line": 806
         }
       ],
       "repositories": [
@@ -3196,8 +3196,8 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "f892f515afac1aa27d4bfed0fa1704effe4c1f21559d1719c4e0ee1940cfc287",
-      "lines": 695,
+      "sha256": "117c1415919307ae029f08414bb2e573ec37d3befa5f7038890956b77a09e821",
+      "lines": 697,
       "exports": [
         {
           "name": "openSellerCenter",
@@ -3205,19 +3205,19 @@
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 216
+          "line": 218
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 650
+          "line": 652
         },
         {
           "name": "renderMyShowcase",
-          "line": 655
+          "line": 657
         },
         {
           "name": "renderShowcase",
-          "line": 683
+          "line": 685
         }
       ],
       "repositories": [
@@ -3809,7 +3809,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "45064863d4fd7a3e24a2363aef9c7e80020362526f3f6a822bba003debf46a48"
+      "sha256": "d2785ee4898d32d003b7c625f5b0c6b62bc863809b5a69de2e63136ca656540f"
     },
     {
       "path": "web/js/app.js",
@@ -3833,7 +3833,7 @@
     },
     {
       "path": "web/js/ui/conversation-ui.js",
-      "sha256": "ad4cb8bf23bba7fa6718420c212170f0d439d1b1a8d37a53bcfb50ed49c4251b"
+      "sha256": "3d50340d40d804e9ffe810dd1741f219ee742520035125669be85526f01ef054"
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",

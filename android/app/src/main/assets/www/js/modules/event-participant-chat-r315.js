@@ -1,5 +1,5 @@
 import { icon } from '../ui/icons.js';
-import { eventAnonymousAvatar } from '../ui/conversation-ui.js';
+import { eventAnonymousAvatar, threadIdentityCard } from '../ui/conversation-ui.js';
 import {eventWorkCopy} from '../i18n/event-work-r323-copy.js';
 import {getLocale} from '../i18n/index.js';
 import {explorerCopy} from '../i18n/explorers-r316-copy.js';
@@ -30,10 +30,8 @@ export async function mountEventParticipantChat(wrap,eventId,{api=backend,getSes
  const button=(label,fn,kind='ghost')=>{const b=node('button',label,'btn btn-'+kind);b.type='button';b.onclick=fn;return b;};
  const glyph=(name)=>{const badge=node('span','','kx-event-chat-glyph');badge.setAttribute('aria-hidden','true');badge.innerHTML=icon(name,{size:20});return badge;};
  const header=()=>{
-  const head=node('header','','kx-event-chat-head'),identity=node('div','','kx-event-chat-identity'),labels=node('div');
-  labels.append(node('span','KOMBAX EVENTS','kx-event-chat-brand'),node('h3',copy.chatTitle));
-  if(visibleEventTitle)labels.append(node('p',String(visibleEventTitle).slice(0,180),'kx-event-chat-name'));
-  identity.append(glyph('message'),labels);head.append(identity);return head;
+  const head=node('header','','kx-event-chat-head'),identity=node('div','','kx-event-chat-identity');
+  identity.innerHTML=threadIdentityCard('events',{name:visibleEventTitle||copy.chatTitle,subtitle:copy.chatTitle,iconName:'calendar'});head.append(identity);return head;
  };
  const task=async(fn)=>{if(!live()||busy)return;busy=true;try{await fn();}catch{if(live())reset();}finally{busy=false;}};
  async function refresh(){if(!live())return close();const generation=++seq;const availability=await rpc('availability');if(!live()||generation!==seq)return;if(availability?.available!==true)return reset();joined=availability.opted_in===true;host.hidden=false;const head=header();host.replaceChildren(head);if(!joined){const notice=node('div','','kx-event-chat-consent'),content=node('div');content.append(node('p',copy.chatConsent),button(copy.chatJoin,()=>task(async()=>{await rpc('join',{consentVersion:'coordination-text-v2'});await refresh();}),'primary'));notice.append(glyph('lock'),content);host.append(notice);return;}

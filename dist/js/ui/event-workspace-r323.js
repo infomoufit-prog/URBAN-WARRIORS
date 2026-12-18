@@ -1,3 +1,4 @@
+import { threadIdentityCard, eventAnonymousAvatar } from './conversation-ui.js';
 import {SupabaseClient} from '../core/supabase.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {getLocale,t} from '../i18n/index.js';
@@ -69,7 +70,7 @@ async function load(){
   const add=node('details','','ew-create');add.append(node('summary',C.create),form([label(C.type,type),label(C.name,name),submit(C.create)],async()=>{const r=await work('create',null,{kind:type.value,title:name.value});if(g!==epoch)return;selected=r.id;openRoomInView=true;await load();}));side.append(add);}
  const room=data.rooms?.find(r=>r.id===selected);
  if(!room){pane.append(node('h2',C.choose));return;}
- const head=node('header','','ew-pan-head');const roomTitle=node('h2',room.title);roomTitle.tabIndex=-1;const identity=node('div','','ew-room-identity'),kind=kinds[room.kind]||C.brand;identity.append(node('small',kind.toLocaleLowerCase()===room.title.trim().toLocaleLowerCase()?C.brand:kind,'ew-kicker'),roomTitle);head.append(identity);if(room.accepted)head.append(button(C.refresh,load,'ew-refresh'));pane.append(head);
+ const head=node('header','','ew-pan-head');const roomTitle=node('h2',room.title);roomTitle.tabIndex=-1;const identity=node('div','','ew-room-identity'),kind=kinds[room.kind]||C.brand;identity.innerHTML=threadIdentityCard('events',{name:room.title,subtitle:kind,iconName:room.kind==='collections'?'wallet':room.kind==='team'?'users':'calendar'});roomTitle.className='ew-room-title-sr';identity.append(roomTitle);head.append(identity);if(room.accepted)head.append(button(C.refresh,load,'ew-refresh'));pane.append(head);
  if(openRoomInView){openRoomInView=false;const scroll=matchMedia('(max-width:820px)').matches;requestAnimationFrame(()=>{if(g===epoch&&scroll)roomTitle.focus({preventScroll:true});if(g===epoch&&scroll)pane.scrollIntoView({block:'start'});});}
  if(!room.accepted){pane.append(node('p',C.notice),button(C.accept,async()=>{await work('accept',room.id,{notice:'event-work-v1'});if(g===epoch)await load();},'ew-primary'));return;}
  if(room.kind==='collections')pane.append(node('p',C.billing,'ew-notice'));
@@ -78,7 +79,7 @@ async function load(){
  if(!Array.isArray(posts)){pane.append(node('p',C.notAvailable));return;}
  pane.classList.add('ew-active');const log=node('div','','ew-history');log.setAttribute('role','log');
  if(!posts.length)log.append(node('p',C.empty));
- for(const item of posts){const article=node('article','',item.mine?'ew-own':'');const head=node('small',item.mine?C.you:C.other);const date=new Date(item.created_at);
+ for(const item of posts){const article=node('article','',item.mine?'ew-own':'');const head=node('small',item.mine?C.you:C.other);head.prepend(eventAnonymousAvatar());const date=new Date(item.created_at);
   if(!Number.isNaN(date.valueOf()))head.append(document.createTextNode(' · '+new Intl.DateTimeFormat(getLocale(),{hour:'2-digit',minute:'2-digit'}).format(date)));
   article.append(head);if(item.body)article.append(node('p',item.body));
   if(releaseReady('eventWorkspaceMedia')&&uuid.test(item.media_id||'')&&MIME.has(item.mime)){

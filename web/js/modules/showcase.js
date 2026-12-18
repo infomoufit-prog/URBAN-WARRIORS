@@ -9,7 +9,7 @@ import { esc, money, dtFmt, humanError } from '../core/utils.js';
 import { KOMBAX_BRAND, platformFeatures } from '../core/platform.js';
 import { pageHeader, empty, openForm, openDetail, confirmDialog, toast, setError, setMainHtml, subviewActions, bindSubviewActions } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
-import { messagingChannelHeader } from '../ui/conversation-ui.js';
+import { messagingChannelHeader, threadIdentityCard, chatProfileAvatar } from '../ui/conversation-ui.js';
 import { messagingLegacyLabel } from '../i18n/messaging-overview-copy.js';
 import { openKombaxPublicProfile } from './public-profile.js';
 import { brandHero } from '../ui/brand-hero.js';
@@ -199,11 +199,13 @@ async function toggleSaved(item,force){
 // La consulta de producto pertenece a la cuenta autenticada, no depende de tener
 // un perfil Social habilitado. Todas las consultas se gestionan en este buzón R58.
 async function openShowcaseInquiryThread(inquiry,{onUpdated=()=>{}}={}){
+  const session=state.session;
   const messages=await repos.kombaxShowcase.inquiryMessages(inquiry.id,150);
+  if(!session?.id||state.session!==session)return;
   const rows=Array.isArray(messages)?messages:[];
   const modal=openDetail({title:`Consulta · ${inquiry.producto_nombre||'Showcase'}`,
     subtitle:`${inquiry.marca_nombre||inquiry.account_nombre||'Showcase'} · ${inquiry.estado||'abierta'}`,
-    width:'800px',body:`<div class="kx-showcase-inquiry-thread" role="log" aria-label="Mensajes de la consulta">${rows.map(m=>`<article class="${m.propio?'is-own':''}"><small>${esc(m.autor_nombre||'Usuario')} · ${esc(dtFmt(m.creado_en))}</small><p>${esc(m.texto||'')}</p></article>`).join('')||empty('Sin mensajes registrados')}</div>`,
+    width:'800px',body:`<div class="kx-showcase-inquiry-identity">${threadIdentityCard('showcase',{name:inquiry.marca_nombre||inquiry.account_nombre||'Showcase',avatar:inquiry.marca_avatar_url||inquiry.account_avatar_url,subtitle:inquiry.producto_nombre})}</div><div class="kx-showcase-inquiry-thread" role="log" aria-label="Mensajes de la consulta">${rows.map(m=>`<article class="${m.propio?'is-own':''}"><small>${chatProfileAvatar(m.autor_nombre,m.autor_avatar_url||(m.propio?session.avatar_url:''))}${esc(m.autor_nombre||'Usuario')} · ${esc(dtFmt(m.creado_en))}</small><p>${esc(m.texto||'')}</p></article>`).join('')||empty('Sin mensajes registrados')}</div>`,
     actions:'<button type="button" class="btn btn-primary" data-kx-inquiry-reply>Responder a esta consulta</button>'});
   modal.wrap.querySelector('[data-kx-inquiry-reply]')?.addEventListener('click',()=>openForm({
     title:`Responder · ${inquiry.producto_nombre||'Showcase'}`,
