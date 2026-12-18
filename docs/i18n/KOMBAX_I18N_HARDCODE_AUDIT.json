@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T22:33:53.214Z",
+  "generated_at": "2026-12-18T23:22:22.081Z",
   "policy": "All KOMBAX-generated visible copy must use i18n. User-created content remains original and may be translated on demand in a later feature.",
   "files_scanned": 187,
-  "system_ui_candidates": 3072,
-  "target_block_1_system_ui_candidates": 595,
+  "system_ui_candidates": 3076,
+  "target_block_1_system_ui_candidates": 598,
   "target_files": [
     "web/js/modules/gateway.js",
     "web/js/public-product-overview.js",
@@ -408,7 +408,7 @@
       "target_block_1": false
     },
     "web/js/modules/finance-premium.js": {
-      "system_ui": 57,
+      "system_ui": 60,
       "technical": 8,
       "user_content": 1,
       "target_block_1": true
@@ -756,7 +756,7 @@
       "target_block_1": false
     },
     "web/js/ui/usage-help.js": {
-      "system_ui": 12,
+      "system_ui": 13,
       "technical": 3,
       "user_content": 9,
       "target_block_1": false
@@ -10193,140 +10193,140 @@
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 17,
+      "line": 18,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
-      "sample": "if(canCharge&&['summary','charges'].includes(tab))actions.push(button('new-charge',lang('Nuevo cargo','New charge'),'btn-primary','plus'));"
-    },
-    {
-      "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 18,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "if(tab==='automations')actions.push(button('new-rule',lang('Nueva regla de cargos','New charge rule'),'btn-primary','plus'));"
+      "sample": "if(canCharge&&['summary','charges'].includes(tab))actions.push(button('new-charge',lang('Nuevo cargo pendiente','New charge (unpaid)'),canRegisterPayment?'btn-ghost':'btn-primary','plus'));"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 19,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "if(tab==='payments'&&canHistorical)actions.push(button('finance-history-entry',lang('Registrar histórico','Record historical entry'),'btn-ghost','archive'));"
+      "sample": "if(tab==='automations')actions.push(button('new-rule',lang('Nueva regla de cargos','New charge rule'),'btn-primary','plus'));"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 20,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const status=lang('Requiere revisión','Needs review');"
+      "sample": "if(tab==='payments'&&canHistorical)actions.push(button('finance-history-entry',lang('Registrar histórico','Record historical entry'),'btn-ghost','archive'));"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 25,
+      "line": 21,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const helpTitle=lang('Ayuda y servicios','Help and services');"
+      "sample": "const status=lang('Requiere revisión','Needs review');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 26,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const guide=lang('Guía de Finanzas','Finance guide');"
+      "sample": "const helpTitle=lang('Ayuda y servicios','Help and services');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 27,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const guideCopy=lang('Procedimientos y documentación del club.','Club procedures and documentation.');"
+      "sample": "const guide=lang('Guía de Finanzas','Finance guide');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 28,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const guideOpen=button('finance-guide-canonical',lang('Abrir guía','Open guide'));"
+      "sample": "const guideCopy=lang('Procedimientos y documentación del club.','Club procedures and documentation.');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 29,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const guidePdf=button('finance-guide-download',lang('Descargar PDF','Download PDF'));"
+      "sample": "const guideOpen=button('finance-guide-canonical',lang('Abrir guía','Open guide'));"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 30,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const guideLink=lang('Ver en KOMBAX Guías','View in Kombax Guides');"
+      "sample": "const guidePdf=button('finance-guide-download',lang('Descargar PDF','Download PDF'));"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 31,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const support=lang('Soporte técnico','Technical support');"
+      "sample": "const guideLink=lang('Ver en KOMBAX Guías','View in Kombax Guides');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 33,
+      "line": 32,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "const supportLink=lang('Abrir soporte','Open support');"
+      "sample": "const support=lang('Soporte técnico','Technical support');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
       "line": 34,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
+      "sample": "const supportLink=lang('Abrir soporte','Open support');"
+    },
+    {
+      "file": "web/js/modules/finance-navigation-layout.js",
+      "line": 35,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
       "sample": "const consulting=lang('Consultoría','Consulting');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 36,
+      "line": 37,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const consultingLink=lang('Ver consultoría','View consulting');"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 40,
+      "line": 41,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "export function showPendingFinance(explorerState){const s=explorerState.payments;Object.assign(s,{query:'',scope:'active',status:'pendiente',offset:0});return 'payments';}"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 45,
+      "line": 46,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "['charges','Cargos','Charges','Cuotas y cargos','Fees and charges','payments'],"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 48,
+      "line": 49,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "['methods','Métodos de cobro','Payment methods','Tarjeta y domiciliación','Cards and direct debit','device'],"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 49,
+      "line": 50,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "['automations','Reglas de cargos','Charge rules','Programa cuotas y cargos','Schedule fees and charges','arena'],"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 50,
+      "line": 51,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "['reports','Informes','Reports','PDF y exportación','PDFs and exports','professional']"
     },
     {
       "file": "web/js/modules/finance-navigation-layout.js",
-      "line": 57,
+      "line": 58,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "[local('Día a día','Day to day'),buttons.slice(0,4)],"
@@ -10347,462 +10347,483 @@
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 17,
+      "line": 18,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labelCat=x=>({cuota:'Cuota',matricula:'Matrícula',licencia:'Licencia',material:'Material',competicion:'Competición',evento:'Evento',desplazamiento:'Desplazamiento',otro:'Otro'}[x]||x||'Otro');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 18,
+      "line": 19,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labelAge=x=>({sin_vencer:'Sin vencer','1_15':'1–15 días','16_30':'16–30 días','31_60':'31–60 días','60_plus':'+60 días'}[x]||x||'');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 19,
+      "line": 20,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labelState=x=>({pendiente_abierto:'Pendiente',vencido_abierto:'Vencido',cobrado:'Cobrado',pendiente:'Pendiente',parcialmente_pagada:'Parcial',vencida:'Vencido',pagada:'Pagado',anulada:'Anulado',exenta:'Exento'}[x]||x||'Todos');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 20,
+      "line": 21,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const stripeStatusLabel=x=>({not_configured:'Cobros con tarjeta sin configurar',pending:'Configuración de cobros pendiente',action_required:'Stripe necesita información',verification_pending:'Verificación de Stripe en curso',restricted:'Cobros temporalmente restringidos',active:'Cobros con tarjeta activos'}[x]||'Cobros"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 21,
+      "line": 22,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const stripeState=(enabled,label)=>`<div class=\"fv2-connect-state ${enabled?'ok':'pending'}\"><span>${enabled?'✓':'○'}</span><div><strong>${esc(label)}</strong><small>${enabled?'Activo':'Pendiente'}</small></div></div>`;"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 24,
+      "line": 25,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const {wrap}=openDetail({title:'Cobros con tarjeta',subtitle:stripeStatusLabel(connect.status),width:'640px',className:'fv2-connect-modal',body:`<div class=\"fv2-connect-status-grid\">${stripeState(connect.details_submitted,'Cuenta verificada')}${stripeState(connect.charges_enabled,'Cobros activados')}${stripeState(conne"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 25,
+      "line": 26,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "wrap.querySelector('#stripe-connect-continue')?.addEventListener('click',async e=>{const button=e.currentTarget,errorBox=wrap.querySelector('#stripe-connect-error');button.disabled=true;errorBox.hidden=true;try{const out=await repos.payments.connectOnboarding('club',cid());if(!out?.url)throw new Error('STRIPE_CONNECT_U"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 27,
+      "line": 28,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const REPORT_TYPES=[['vista_actual','Informe de esta vista'],['tesoreria_mensual','Tesorería mensual'],['tesoreria_anual','Tesorería anual'],['cobros','Cobros'],['pendientes','Pendientes'],['vencidos','Vencidos'],['por_grupo','Por grupo'],['por_disciplina','Por disciplina'],['por_categoria','Por categoría'],['por_metod"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 29,
+      "line": 30,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const filters={year:String(new Date().getFullYear()),month:'',socio:'',grupo:'',disciplina:'',categoria:'',estado:'',regla:'',metodo:'',aging:''};"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 75,
+      "line": 76,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "backend.select('socios',`select=id,nombre,apellidos&club_id=eq.${c}&estado=eq.activo&order=apellidos.asc,nombre.asc&limit=1000`),backend.select('grupos',`select=id,nombre&club_id=eq.${c}&activo=eq.true&order=nombre.asc&limit=500`),backend.select('disciplinas',`select=id,nombre&club_id=eq.${c}&activa=eq.true&order=orden"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 76,
+      "line": 77,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function dash(){const n=v=>v||null;return backend.readRpc('app_finance_v2_dashboard_v150',{p_club_id:cid(),p_anio:filters.year?Number(filters.year):null,p_mes:filters.month?Number(filters.month):null,p_socio_id:n(filters.socio),p_grupo_id:n(filters.grupo),p_disciplina_id:n(filters.disciplina),p_categoria:n(filter"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 78,
+      "line": 79,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "function filtersHtml(d){return `<div class=\"fv2-filters\"><label>Año<select id=\"f-year\">${d.years.map(y=>`<option value=\"${y}\" ${String(y)===String(filters.year)?'selected':''}>${y}</option>`).join('')}</select></label><label>Mes<select id=\"f-month\"><option value=\"\">Todos</option>${Array.from({length:12},(_,i)=>`<option"
-    },
-    {
-      "file": "web/js/modules/finance-premium.js",
-      "line": 81,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": true,
-      "sample": "{label:'Cobrado',value:money(s.cobrado||0),note:'Pagos validados',kind:'estado',filter:'cobrado'},"
+      "sample": "function filtersHtml(d){return `<div class=\"fv2-filters\"><label>Año<select id=\"f-year\"><option value=\"\" ${!filters.year?'selected':''}>Todos</option>${d.years.map(y=>`<option value=\"${y}\" ${String(y)===String(filters.year)?'selected':''}>${y}</option>`).join('')}</select></label><label>Mes<select id=\"f-month\"><option v"
     },
     {
       "file": "web/js/modules/finance-premium.js",
       "line": 82,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "{label:'Pendiente',value:money(s.pendiente||0),note:`${debt} alumno${debt===1?'':'s'} con deuda`,kind:'estado',filter:'pendiente_abierto'},"
+      "sample": "{label:'Cobrado',value:money(s.cobrado||0),note:'Pagos validados',kind:'estado',filter:'cobrado'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
       "line": 83,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "{label:'Vencido',value:money(s.vencido||0),note:'Saldo fuera de plazo',kind:'estado',filter:'vencido_abierto'},"
+      "sample": "{label:'Pendiente',value:money(s.pendiente||0),note:`${debt} alumno${debt===1?'':'s'} con deuda`,kind:'estado',filter:'pendiente_abierto'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
       "line": 84,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "{label:'Próx. 30 días',value:money(d.forecast_30d||0),note:'Saldo con vencimiento próximo',kind:'aging',filter:'sin_vencer'},"
+      "sample": "{label:'Vencido',value:money(s.vencido||0),note:'Saldo fuera de plazo',kind:'estado',filter:'vencido_abierto'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
       "line": 85,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "{label:'Morosidad',value:`${Number(d.morosidad_pct||0).toLocaleString(kxLocaleTag(kxGetLocale()),{minimumFractionDigits:1,maximumFractionDigits:1})} %`,note:'Vencido sobre saldo pendiente',kind:'estado',filter:'vencido_abierto'}"
+      "sample": "{label:'Próx. 30 días',value:money(d.forecast_30d||0),note:'Saldo con vencimiento próximo',kind:'aging',filter:'sin_vencer'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
       "line": 86,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": true,
+      "sample": "{label:'Morosidad',value:`${Number(d.morosidad_pct||0).toLocaleString(kxLocaleTag(kxGetLocale()),{minimumFractionDigits:1,maximumFractionDigits:1})} %`,note:'Vencido sobre saldo pendiente',kind:'estado',filter:'vencido_abierto'}"
+    },
+    {
+      "file": "web/js/modules/finance-premium.js",
+      "line": 87,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "];return `<div class=\"fv2-kpis\">${items.map(x=>`<button type=\"button\" class=\"fv2-kpi ${x.filter&&((x.kind==='estado'&&filters.estado===x.filter)||(x.kind==='aging'&&filters.aging===x.filter))?'active':''}\" data-kpi-kind=\"${x.kind}\" data-kpi-filter=\"${esc(x.filter||'')}\"><span>${x.label}</span><strong>${esc(x.value)}</s"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 93,
+      "line": 94,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(filters.categoria)chips.push(labelCat(filters.categoria));if(filters.estado)chips.push(labelState(filters.estado));if(filters.aging)chips.push(labelAge(filters.aging));if(filters.metodo)chips.push(filters.metodo);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 96,
+      "line": 97,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function chart(ms=[]){if(!ms.length)return empty('Sin datos mensuales');const rows=[...ms].sort((a,b)=>String(a.mes).localeCompare(String(b.mes)));const W=Math.max(720,rows.length*82),H=250,left=58,right=18,top=20,bottom=40,plotW=W-left-right,plotH=H-top-bottom,max=Math.max(1,...rows.flatMap(x=>[+x.generado||0,+x.cobra"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 99,
+      "line": 100,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function histogramResponsive(ms=[],maxMonths=12){if(!ms.length)return empty('Sin datos mensuales');const rows=[...ms].sort((a,b)=>String(a.mes).localeCompare(String(b.mes))).slice(-Math.max(1,maxMonths));const compact=maxMonths<=6,W=compact?Math.max(420,rows.length*68):Math.max(760,rows.length*88),H=270,left=58,right=1"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 101,
+      "line": 102,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function aging(a=[]){const keys=['sin_vencer','1_15','16_30','31_60','60_plus'],m=new Map(a.map(x=>[x.bucket,x])),total=keys.reduce((n,k)=>n+Number(m.get(k)?.total||0),0);let offset=0;const circles=keys.map((k,i)=>{const value=Number(m.get(k)?.total||0),pct=total>0?value/total*100:0,active=filters.aging===k,el=`<circle"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 103,
+      "line": 104,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function categoryBreakdown(rows=[]){if(!rows.length)return empty('Sin distribución por categoría');const max=Math.max(1,...rows.map(x=>Number(x.generado||0)));return `<div class=\"fv2-hbars\">${rows.slice(0,8).map((x,i)=>`<button type=\"button\" class=\"fv2-hbar ${filters.categoria===x.categoria?'active':''}\" data-category="
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 106,
+      "line": 107,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function charges(rows=[]){if(!rows.length)return empty('Sin cargos para estos filtros');const rs=rows.map(r=>`<tr class=\"fv2-row\" data-charge=\"${esc(r.cuota_id)}\"><td><strong>${esc(`${r.socio_apellidos||''}, ${r.socio_nombre||''}`)}</strong><br><small>${esc(r.grupos||'')}</small></td><td>${esc(r.concepto||'—')}<br><sma"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 109,
+      "line": 110,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function detail(r,reportsEnabled=false){const actions=[has(state.session,'paymentAdmin')&&Number(r.saldo||0)>0?'<button class=\"btn btn-primary\" id=\"detail-pay\">Registrar cobro</button>':'',reportsEnabled?'<button class=\"btn btn-ghost\" id=\"detail-account\">Estado de cuenta PDF</button>':''].filter(Boolean).join('');openD"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 111,
+      "line": 112,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "function wizard(D){const d={categoria:'cuota',concepto:'',scopeType:'socio',scopeIds:[],importe:'',periodo:monthStart(),vencimiento:nextDue(),observaciones:'',preview:null};let step=0;const names=['Categoría','Concepto','Destinatarios','Importe','Periodo','Vencimiento','Observaciones','Revisión'];const {wrap}=openDetai"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 112,
+      "line": 113,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "function newRule(D){const scopes=[{value:'todos_activos',label:'Todos los alumnos activos'},...D.groups.map(x=>({value:`grupo:${x.id}`,label:`Grupo · ${x.nombre}`})),...D.disciplines.map(x=>({value:`disciplina:${x.id}`,label:`Disciplina · ${x.nombre}`})),...D.members.map(x=>({value:`socio:${x.id}`,label:`Alumno · ${x.a"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 113,
+      "line": 114,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "async function toggleRule(rule){try{await backend.mutate('finance.regla.guardar',{id:rule.id,activa:!rule.activa});toast(rule.activa?'Regla en pausa':'Regla activada');await renderFinancePremium()}catch(e){setError(e)}}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 114,
+      "line": 115,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function simulate(id){try{const x=await backend.readRpc('app_finance_v2_preview_regla_v143',{p_regla_id:id,p_fecha:isoDate(),p_forzar_ciclo_actual:false});openDetail({title:'Simulación de cargos',body:`<p><strong>${x.cargos||0} cargos · ${money(x.total||0)}</strong></p><p>${x.corresponde===false?esc(x.motivo||'Ho"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 115,
+      "line": 116,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function automation(D){const r=D.rules.map(x=>`<tr><td><strong>${esc(x.nombre)}</strong><br><small>${esc(x.concepto)}</small></td><td>${labelCat(x.categoria)}</td><td>${money(x.importe)}</td><td>${esc(x.periodicidad)}</td><td>Día ${x.dia_generacion} / vence ${x.dia_vencimiento}</td><td>${badge(x.activa?'Activa':'En pau"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 117,
+      "line": 118,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!Q)return `<div class=\"fv2-qa\"><strong>Comprobaciones de las reglas no disponibles</strong><p class=\"muted\">Finanzas Premium sigue disponible. La generación automática de cargos seguirá protegida hasta que finalicen las comprobaciones necesarias.</p></div>`;"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 120,
+      "line": 121,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const equivalent=Boolean(last&&prev&&last.estado==='ok'&&prev.estado==='ok'&&last.fecha_proceso===prev.fecha_proceso&&last.fingerprint===prev.fingerprint);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 122,
+      "line": 123,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const runRows=runs.map(x=>`<tr><td>${dateFmt(x.fecha_proceso)}</td><td>${badge(x.estado==='ok'?'Correcta':x.estado==='blocked'?'Bloqueada':x.estado==='error'?'Con incidencia':'Pendiente',x.estado==='ok'?'ok':x.estado==='blocked'||x.estado==='error'?'danger':'warn')}</td><td>${x.reglas||0}</td><td>${x.cargos_simulados||"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 123,
+      "line": 124,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `<section class=\"fv2-qa\"><div class=\"fv2-qa-head\"><div><div class=\"page-kicker\">COMPROBACIÓN DE REGLAS DE CARGOS</div><h3>${live?'Generación de cargos activa':finalReady?'Preparado para activación controlada':approved?'Comprobaciones aprobadas · activación pendiente':'Generación de cargos protegida'}</h3><p clas"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 124,
+      "line": 125,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function runQaShadow(){try{const out=await backend.mutate('finance.qa.shadow.run',{fecha:isoDate()});openDetail({title:'Comprobación completada',subtitle:'No se ha creado ningún cargo real.',body:`<p><strong>Estado:</strong> ${esc(out.estado||'—')}</p><p><strong>Cargos simulados:</strong> ${esc(out.resultado?.car"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 125,
+      "line": 126,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function approveQa(){try{await backend.mutate('finance.qa.aprobar',{});toast('Comprobaciones aprobadas. La generación automática permanece desactivada hasta su activación expresa.');await renderFinancePremium()}catch(e){setError(e)}}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 126,
+      "line": 127,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function revokeQa(){try{await backend.mutate('finance.qa.revocar',{motivo:'Revocación manual desde Finanzas Premium'});toast('Aprobación de comprobaciones revocada');await renderFinancePremium()}catch(e){setError(e)}}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 127,
+      "line": 128,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function payments(rows=[]){const r=rows.map(p=>{const blocked=p.estado_validacion==='pendiente'&&!p.can_validate,restorable=p.lifecycle_estado==='archived'||p.lifecycle_estado==='trash';return `<tr><td>${dateFmt(p.fecha)}</td><td>${esc(`${p.socio_apellidos||''}, ${p.socio_nombre||''}`)}</td><td>${money(p.importe)}</td>"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 128,
+      "line": 129,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function receipts(rows=[]){const r=rows.map(x=>{const restorable=x.lifecycle_estado==='archived'||x.lifecycle_estado==='trash';return `<tr><td><strong>${esc(x.numero||'—')}</strong></td><td>${esc(x.socio_nombre||'—')}</td><td>${esc(x.concepto||x.actividad||'—')}</td><td>${dateFmt(x.fecha_pago)}</td><td>${money(x.import"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 129,
+      "line": 130,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function csv(rows){const h=['Alumno','Concepto','Categoria','Periodo','Importe','Pagado','Pendiente','Vencimiento','Estado','Grupo','Disciplina','Regla','Recibo'];const data=[h,...rows.map(r=>[`${r.socio_nombre||''} ${r.socio_apellidos||''}`.trim(),r.concepto,r.categoria,r.periodo,r.importe,r.pagado_validado,r.saldo,r."
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 135,
+      "line": 136,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "function explorerToolbar(data){const st=explorerState[tab],statusOptions=tab==='payments'?[['','Todos los estados'],['pendiente','Pendientes'],['validado','Validados'],['rechazado','Rechazados']]:tab==='receipts'?[['','Todos'],['activo','Activos'],['anulado','Anulados']]:[['','Todos los tipos'],['pdf_ready','PDF listo'"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 137,
+      "line": 138,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function integrityPanel(i){if(!i)return'';const n=Number(i.blocking||0)+Number(i.warnings||0);return `<div class=\"fv2-integrity ${n?'warn':'ok'}\"><strong>${n?`Integridad financiera · ${n} revisión${n===1?'':'es'}`:'Integridad financiera · sin incidencias'}</strong><span>${Number(i.blocking||0)} bloqueantes · ${Number(i"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 138,
+      "line": 139,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function lifecycleAction(type,id,stateTarget){const label=stateTarget==='archived'?'Archivar':stateTarget==='trash'?'Enviar a papelera':'Restaurar';const sensitive=stateTarget==='trash';if(stateTarget==='active'){return backend.mutate('finance.documento.estado',{entity_type:type,entity_id:id,estado:'active',motivo:null"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 147,
+      "line": 148,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const created=await backend.mutate('finance.informe.crear',{tipo,titulo,filtros,source_report_id:source_report_id||null});"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 149,
+      "line": 150,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "try{await ensureReportPdf(created.report_id)}catch(error){pdfReady=false;console.warn('Snapshot creado; PDF pendiente de regeneración:',error)}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 150,
+      "line": 151,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(pdfReady?`Informe ${created.identificador} generado`:`Snapshot ${created.identificador} guardado; PDF pendiente`);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 158,
+      "line": 159,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!payload?.archivo_path)throw new Error('El PDF todavía no está disponible.');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 163,
+      "line": 164,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function reportHistory(rows=[]){const rs=rows.map(r=>`<tr><td><span class=\"fv2-report-id\">${esc(r.identificador)}</span><br><small>v${esc(r.version)}</small></td><td><strong>${esc(r.titulo)}</strong><br><small>${esc(labelReportType(r.tipo))}</small></td><td>${dateFmt(r.generado_en)}</td><td>${esc(r.dataset_rows)}</td><"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 165,
+      "line": 166,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!F.finance_reports_enabled)return card('Informes Premium',`<div class=\"fv2-report-note\"><strong>Informes todavía desactivados para este club</strong><span>Activa <code>finance_reports_enabled</code> únicamente durante el rollout controlado. Finanzas RC13 y el dashboard Premium siguen funcionando sin esta capa.</span"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 166,
+      "line": 167,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `${card('Generar informe',`<div class=\"fv2-report-note\"><strong>Snapshot histórico inmutable</strong><span>El informe conserva filtros, totales, dataset, branding y actor del momento de generación. Los cambios posteriores no modifican el documento.</span></div><div class=\"fv2-report-actions\"><button class=\"btn b"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 169,
+      "line": 170,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:'Nuevo informe financiero',subtitle:'Se generará desde los datos consolidados y quedará congelado como snapshot histórico.',fields:["
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 171,
+      "line": 172,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'socio',label:'Alumno',type:'select',options:[{value:'',label:'Usar filtro actual / no aplica'},...R.members.map(x=>({value:x.id,label:`${x.apellidos}, ${x.nombre}`}))]},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 174,
+      "line": 175,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:'Categoría',type:'select',options:[{value:'',label:'Usar filtro actual / no aplica'},...['cuota','matricula','licencia','material','competicion','evento','desplazamiento','otro'].map(x=>({value:x,label:labelCat(x)}))]},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 175,
+      "line": 176,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'metodo',label:'Método de pago',type:'select',options:[{value:'',label:'Usar filtro actual / no aplica'},...['transferencia','bizum','efectivo','tarjeta','otro'].map(x=>({value:x,label:x}))]},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 176,
+      "line": 177,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'titulo',label:'Título opcional',full:true}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 177,
+      "line": 178,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "],submitText:'Crear snapshot y PDF',onSubmit:async v=>{const selected={socio:v.socio||filters.socio,grupo:v.grupo||filters.grupo,disciplina:v.disciplina||filters.disciplina,categoria:v.categoria||filters.categoria,metodo:v.metodo||filters.metodo};if(v.tipo==='estado_cuenta'&&!selected.socio)throw new Error('Selecciona "
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 180,
+      "line": 181,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function resetFinanceFilters(){Object.assign(filters,{year:String(new Date().getFullYear()),month:'',socio:'',grupo:'',disciplina:'',categoria:'',estado:'',regla:'',metodo:'',aging:''});offset=0}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 186,
+      "line": 187,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "styles();setMainHtml('<div class=\"loading-card\">Cargando Finanzas Premium…</div>');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 200,
+      "line": 201,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(tab==='summary')content=`<div class=\"fv2-shell\">${kpis(D.summary,D)}${financeFilterTools(R)}${filterContext(R)}<div class=\"fv2-dashboard-grid\">${premiumPanel('HISTOGRAMA','12 meses · generado, cobrado y pendiente','Pulsa una barra, una serie o un mes para filtrar el detalle.',`<div class=\"fv2-desktop-chart\">${histog"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 207,
+      "line": 202,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": true,
+      "sample": "const note=localizeSystemText('Elige un cargo pendiente y pulsa Registrar cobro para anotar el pago recibido.',kxGetLocale());"
+    },
+    {
+      "file": "web/js/modules/finance-premium.js",
+      "line": 203,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": true,
+      "sample": "if(tab==='charges'&&filters.estado==='pendiente_abierto'&&has(state.session,'paymentAdmin'))content='<p class=\"fv2-quick-payment-note\">'+esc(note)+'</p>';"
+    },
+    {
+      "file": "web/js/modules/finance-premium.js",
+      "line": 210,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`${pageHeader(F.finance_reports_enabled?'Finanzas Premium':'Finanzas',nav.heading,nav.actions,'Economía')}${tabs()}${nav.pending}${content}${nav.help}`);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 212,
+      "line": 215,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "for(const [id,k] of [['f-year','year'],['f-month','month'],['f-socio','socio'],['f-grupo','grupo'],['f-disc','disciplina'],['f-cat','categoria'],['f-state','estado'],['f-rule','regla'],['f-method','metodo'],['f-age','aging']])document.getElementById(id)?.addEventListener('change',e=>{filters[k]=e.target.value;offset=0;"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 221,
-      "classification": "TECHNICAL_OR_DIAGNOSTIC",
-      "target_block_1": true,
-      "sample": "document.querySelectorAll('[data-kpi-kind]').forEach(b=>b.addEventListener('click',()=>{const kind=b.dataset.kpiKind,value=b.dataset.kpiFilter||'';if(kind==='clear'){filters.estado='';filters.aging=''}else if(kind==='estado'){filters.estado=filters.estado===value?'':value}else if(kind==='aging'){filters.aging=filters.a"
-    },
-    {
-      "file": "web/js/modules/finance-premium.js",
-      "line": 222,
+      "line": 223,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "document.querySelectorAll('[data-chart-point]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();filters.month=b.dataset.month||'';filters.estado=b.dataset.state||'';offset=0;renderFinancePremium()}));"
-    },
-    {
-      "file": "web/js/modules/finance-premium.js",
-      "line": 224,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": true,
-      "sample": "document.querySelectorAll('[data-hist-month]').forEach(b=>b.addEventListener('click',()=>{filters.month=String(b.dataset.histMonth||'');filters.estado=String(b.dataset.histState||'');offset=0;renderFinancePremium()}));"
+      "sample": "document.getElementById('quick-register-payment')?.addEventListener('click',()=>{if(!has(state.session,'paymentAdmin'))return;resetFinanceFilters();filters.year='';filters.estado='pendiente_abierto';tab='charges';renderFinancePremium()});"
     },
     {
       "file": "web/js/modules/finance-premium.js",
       "line": 225,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
+      "sample": "document.querySelectorAll('[data-kpi-kind]').forEach(b=>b.addEventListener('click',()=>{const kind=b.dataset.kpiKind,value=b.dataset.kpiFilter||'';if(kind==='clear'){filters.estado='';filters.aging=''}else if(kind==='estado'){filters.estado=filters.estado===value?'':value}else if(kind==='aging'){filters.aging=filters.a"
+    },
+    {
+      "file": "web/js/modules/finance-premium.js",
+      "line": 226,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": true,
+      "sample": "document.querySelectorAll('[data-chart-point]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();filters.month=b.dataset.month||'';filters.estado=b.dataset.state||'';offset=0;renderFinancePremium()}));"
+    },
+    {
+      "file": "web/js/modules/finance-premium.js",
+      "line": 228,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": true,
+      "sample": "document.querySelectorAll('[data-hist-month]').forEach(b=>b.addEventListener('click',()=>{filters.month=String(b.dataset.histMonth||'');filters.estado=String(b.dataset.histState||'');offset=0;renderFinancePremium()}));"
+    },
+    {
+      "file": "web/js/modules/finance-premium.js",
+      "line": 229,
+      "classification": "TECHNICAL_OR_DIAGNOSTIC",
+      "target_block_1": true,
       "sample": "document.querySelectorAll('[data-series-state]').forEach(b=>b.addEventListener('click',()=>{const x=b.dataset.seriesState||'';filters.estado=filters.estado===x?'':x;offset=0;renderFinancePremium()}));"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 233,
+      "line": 237,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('new-charge')?.addEventListener('click',()=>wizard(R));document.getElementById('new-rule')?.addEventListener('click',()=>newRule(R));document.getElementById('pending')?.addEventListener('click',()=>{tab=showPendingFinance(explorerState);renderFinancePremium()});document.getElementById('export')?"
@@ -17620,105 +17641,105 @@
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 753,
+      "line": 748,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "try{const [status,profiles]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles()]);if(!current())return;socialStatus=status;ownProfiles=profiles;if(context.profileId){const requested=ownProfiles.find(p=>p.id===context.socialId);if(!requested)throw new Error('Esta identidad aún no tiene perfil "
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 758,
+      "line": 753,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Guardados','Colección privada: solo tú puedes ver lo que has guardado.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}<div id=\"kombax-saved-list\"><div class=\"loading-card\">Cargando guardados…</div></div></div>`);bindCommon();"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 762,
+      "line": 757,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.innerHTML=rows.length?`<div class=\"kombax-saved-list\">${rows.map(x=>`<article><div><span class=\"page-kicker\">${esc(TYPE_LABEL[x.tipo]||x.tipo)} · ${dtFmt(x.creado_en)} · ${esc(x.audiencia_label||'Público')}</span><button type=\"button\" class=\"kx-saved-author\" data-social-profile-open=\"${esc(x.autor_id)}\">${esc(x.aut"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 765,
+      "line": 760,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudieron cargar los guardados',humanError(error)||'Revisa la conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 769,
+      "line": 764,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Mi red','Contactos y conexiones KOMBAX. Tu red es privada: solo tú y las identidades que gestionas ven esta lista. Ni tu red ni su tamaño se muestran públicamente.',socialHeaderActions(`<button type=\"button\" class=\"btn btn-primary\" id=\"kx-add-n"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 772,
+      "line": 767,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!networkProfiles.length){box.innerHTML=empty('Sin identidad de red disponible','Tu perfil Social debe estar activo para gestionar Mi red. Si acabas de verificar tu afiliación, vuelve a entrar en Social.');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 779,
+      "line": 774,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.innerHTML=`${identityChoice}<div class=\"kx-relations-toolbar\"><button type=\"button\" class=\"btn btn-ghost btn-sm\" id=\"kx-add-network-inline\">${icon('plus',{size:14})} Buscar contactos</button></div>${rows.length?`<div class=\"kx-relations-list\">${rows.map(r=>`<article><header><div><span class=\"page-kicker\">${esc(RELA"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 784,
+      "line": 779,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "b.dataset.kxRelationState==='confirmed'?'Aceptar en mi red':b.dataset.kxRelationState==='rejected'?'Rechazar solicitud':'Eliminar de mi red',"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 787,
+      "line": 782,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{confirmText:b.dataset.kxRelationState==='confirmed'?'Aceptar':'Continuar',danger:b.dataset.kxRelationState!=='confirmed'}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 789,
+      "line": 784,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudo cargar tu red',humanError(error)||'No se pudo comprobar esta conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 793,
+      "line": 788,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labels={allowed:'Permitir / restaurar',review:'Mantener en revisión',hidden:'Ocultar contenido',warning:'Registrar advertencia',suspended:'Suspender perfil',escalated:'Escalar al Owner'};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 794,
+      "line": 789,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:labels[decision]||'Decisión de moderación',subtitle:`${report.objetivo_tipo} · ${report.motivo}. La decisión queda registrada con motivo, evidencia y nivel de confianza.`,fields:[{name:'reason_code',label:'Código de motivo',required:true,value:report.motivo||'policy_review',help:'Minúsculas y guion bajo"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 798,
+      "line": 793,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader(t('social.safety.title'),t('social.safety.subtitle'),socialHeaderActions(),'KOMBAX Social')}${tabBar()}${guardianConsentPanel()}<div class=\"kombax-safety-grid\"><article>${icon('shieldCheck',{size:30})}<strong>${t('social.safety.separation')}</st"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 799,
+      "line": 794,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-minor-consent]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.kombaxSocial.decideMinorConsent(b.dataset.consentId,b.dataset.kxMinorConsent);toast(b.dataset.kxMinorConsent==='approved'?'Acceso Social autorizado':'Solicitud rechazada');await renderKom"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 804,
+      "line": 799,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "consoleBox.innerHTML=`<div class=\"kx-moderation-head\"><div><span class=\"page-kicker\">MODERACIÓN KOMBAX</span><h3>${t('social.safety.queue')}</h3><p>Rol separado del Owner: puede moderar contenido, pero no Finanzas, documentos privados, roles críticos ni configuración.</p></div>${badge(String(reports.length),reports.len"
@@ -24011,154 +24032,161 @@
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 31,
+      "line": 23,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "const dockCopy={es:{help:'¿Necesitas ayuda?',left:'Mover a la izquierda',right:'Mover a la derecha'},ca:{help:'Necessites ajuda?',left:\"Mou a l’esquerra\",right:'Mou a la dreta'},en:{help:'Need help?',left:'Move to the left',right:'Move to the right'}};"
+    },
+    {
+      "file": "web/js/ui/usage-help.js",
+      "line": 41,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const profile=snapshot.kind==='profile'&&['marca','federacion','competidor','profesional'].includes(snapshot.type);"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 53,
+      "line": 63,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(club||(snapshot.modules||[]).includes('assist_management'))make('management','Ayuda de gestión','Especialistas e historial de tu espacio.');"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 54,
+      "line": 64,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "make('migration',['competidor','profesional'].includes(snapshot.type)?'Preparar documentos':'Importar datos','Prepara y revisa antes de confirmar.');"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 56,
+      "line": 66,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}catch{/* La guía básica sigue disponible sin acceso de organización. */}"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 72,
+      "line": 82,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "root.innerHTML=`<button type=\"button\" class=\"kx-usage-help-launcher\" aria-controls=\"kx-usage-help-panel\" aria-expanded=\"false\"><span class=\"kx-assist-orbit\" aria-hidden=\"true\"><img src=\"${avatar}\" alt=\"\" decoding=\"async\" width=\"44\" height=\"44\"></span><span class=\"kx-assist-launcher-copy\"><strong>Kombax Assist</strong><"
-    },
-    {
-      "file": "web/js/ui/usage-help.js",
-      "line": 78,
-      "classification": "USER_CONTENT_BOUNDARY",
-      "target_block_1": false,
-      "sample": "try{if(!catalog)catalog=await loadGuideCatalog();if(captured===epoch){suggest();root.querySelector('textarea')?.focus();}}catch{if(captured===epoch)message(L('No se pudo cargar la guía. Puedes contactar con Soporte.'),'assistant');}"
-    },
-    {
-      "file": "web/js/ui/usage-help.js",
-      "line": 83,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "panel.dataset.helpEpoch=String(epoch);panel.hidden=false;panel.innerHTML=`<header><span class=\"kx-assist-orbit\" aria-hidden=\"true\"><img src=\"${avatar}\" alt=\"\" decoding=\"async\" width=\"44\" height=\"44\"></span><div><strong>KOMBAX Assist</strong><small>${esc(context.name||'KOMBAX')} · ${esc(L('Tu ayuda en KOMBAX'))}</small>"
+      "sample": "root.innerHTML=`<button type=\"button\" class=\"kx-usage-help-launcher\" aria-controls=\"kx-usage-help-panel\" aria-expanded=\"false\"><span class=\"kx-assist-orbit\" aria-hidden=\"true\"><img src=\"${avatar}\" alt=\"\" decoding=\"async\" width=\"44\" height=\"44\"></span><span class=\"kx-assist-launcher-copy\"><strong data-assist-launcher-ti"
     },
     {
       "file": "web/js/ui/usage-help.js",
       "line": 88,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
-      "sample": "message(L('Hola. ¿Qué te gustaría saber sobre KOMBAX?'),'assistant');suggest();quotaLine();"
+      "sample": "try{if(!catalog)catalog=await loadGuideCatalog();if(captured===epoch&&opened){suggest();root.querySelector('textarea')?.focus({preventScroll:true});}}catch{if(captured===epoch)message(L('No se pudo cargar la guía. Puedes contactar con Soporte.'),'assistant');}"
     },
     {
       "file": "web/js/ui/usage-help.js",
       "line": 93,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
+      "sample": "panel.dataset.helpEpoch=String(epoch);panel.hidden=false;panel.innerHTML=`<header><span class=\"kx-assist-orbit\" aria-hidden=\"true\"><img src=\"${avatar}\" alt=\"\" decoding=\"async\" width=\"44\" height=\"44\"></span><div><strong>KOMBAX Assist</strong><small>${esc(context.name||'KOMBAX')} · ${esc(L('Tu ayuda en KOMBAX'))}</small>"
+    },
+    {
+      "file": "web/js/ui/usage-help.js",
+      "line": 99,
+      "classification": "USER_CONTENT_BOUNDARY",
+      "target_block_1": false,
+      "sample": "message(L('Hola. ¿Qué te gustaría saber sobre KOMBAX?'),'assistant');suggest();quotaLine();"
+    },
+    {
+      "file": "web/js/ui/usage-help.js",
+      "line": 105,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
       "sample": "article.innerHTML=`<small>${esc(role==='user'?L('Tú'):L('Ayuda KOMBAX'))}</small><div>${esc(text)}</div>${html}`;thread.appendChild(article);thread.scrollTop=thread.scrollHeight;return article;"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 97,
+      "line": 109,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
-      "sample": "const queries=context.kind==='club'?(['alumno','familia'].includes(context.role)?['Mis clases','Mis cuotas','Comunicaciones del club']:['Crear una sesión','Añadir un alumno','Registrar un cargo']):context.kind==='profile'?(['marca','federacion'].includes(context.type)?['Editar foto y banner','Activar servicios','Showca"
+      "sample": "const queries=context.route==='conversations'?['Canales de mensajería','Grupos y avisos','Consultas de Showcase']:context.kind==='club'?(['alumno','familia'].includes(context.role)?['Mis clases','Mis cuotas','Comunicaciones del club']:['Crear una sesión','Añadir un alumno','Registrar un cargo']):context.kind==='profile"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 109,
+      "line": 121,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const article=message(L(topic.title),'assistant',`<ol data-guide-full>${steps}</ol><div data-guide-tutorial hidden></div><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-guide-mode>${esc(L('Guiarme paso a paso'))}</button>${!helpTopicAllowed(topic,context)?`<p>${esc(L('Esta función requiere otro rol. Consulta co"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 112,
+      "line": 124,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const draw=()=>{full.hidden=guided;tutorial.hidden=!guided;mode.textContent=L(guided?'Ver guía completa':'Guiarme paso a paso');if(!guided)return;tutorial.innerHTML=`<small>${esc(L('Paso'))} ${step+1} ${esc(L('de'))} ${topic.steps.length}</small><p>${esc(L(topic.steps[step]))}</p><div><button type=\"button\" class=\"btn b"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 114,
+      "line": 126,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "const button=[...root.querySelectorAll(`[data-help-open=\"${topic.id}\"]`)].at(-1);button?.addEventListener('click',()=>{if(!guideAction(topic))return;close();if(context.kind==='club')window.dispatchEvent(new CustomEvent('kx-club-route',{detail:{route:topic.route}}));else Promise.resolve(openUsageWorkspaceModule(topic.mo"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 125,
+      "line": 137,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=L('Ver guía relacionada');"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 130,
+      "line": 142,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "if(!topic){message(L('Cuéntame un poco más sobre tu duda para poder orientarte.'));return;}"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 135,
+      "line": 147,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "const reply=message(explanation?L(explanation):L('La guía recoge la información disponible sobre esta función. Puedes abrirla aquí para revisarla.'));"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 157,
+      "line": 169,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "}catch{if(captured===epoch)message(L('No he podido consultar la información ahora. Tu pregunta sigue aquí; puedes intentarlo de nuevo.'));}"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 188,
+      "line": 200,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "balance.innerHTML=`<summary>${esc(L('Créditos del mes'))}: ${esc(String(available))} ${esc(L('disponibles'))}</summary><p>${Number.isFinite(monthly)?`${esc(L('Asignación mensual'))}: ${esc(String(monthly))}. `:''}${esc(L('Saldo compartido entre Ayuda, Assist y Migrations de este espacio.'))}</p>`;balance.open=expanded;"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 202,
+      "line": 214,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "if(captured!==epoch)return;const reply=message(response.message||L('No hay respuesta disponible. Contacta con Soporte.'));relatedGuide(reply,helpConversationTopics(catalog||[],requestQuestion,audienceContext(),questionHistory,2));pending=null;await loadQuota();return true;"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 205,
+      "line": 217,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!ticketId){const created=await ops.createTicket({category:'MANAGEMENT',subject:`Ayuda KOMBAX · ${context.name||context.type}`,module:'assist',tenant_ref:ref});if(captured!==epoch)return;ticketId=created.ticket_id;if(!ticketId)throw Error('case_unavailable');}"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 208,
+      "line": 220,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "if(captured!==epoch)return;const reply=message(response.message||L('No hay respuesta disponible. Contacta con Soporte.'));relatedGuide(reply,helpConversationTopics(catalog||[],requestQuestion,audienceContext(),questionHistory,2));pending=null;await loadQuota();return true;"
     },
     {
       "file": "web/js/ui/usage-help.js",
-      "line": 209,
+      "line": 221,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "}catch(error){if(captured===epoch){if(error?.status===502||(error?.status===409&&error.message==='turn_retry_required'))pending=null;if(!quiet)message(L('Ahora mismo no puedo ampliar la respuesta. Puedes seguir con la guía, volver a intentarlo o escribir a Soporte. Tu pregunta sigue aquí.'));}}"

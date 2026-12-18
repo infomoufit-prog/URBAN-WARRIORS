@@ -1753,8 +1753,8 @@
       "concept": "Registrar un pago deja constancia del dinero recibido y de su relación con un cargo. No es lo mismo que crear el cargo ni implica por sí solo un cobro bancario.",
       "purpose": "Sirve para que el club pueda revisar y conciliar lo recibido con lo que estaba pendiente.",
       "rules": [
-        "Comprueba la cuenta, el espacio y la identidad activos.",
-        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados."
+        "En Finanzas, pulsa Registrar cobro y elige un cargo pendiente.",
+        "Confirma el importe y el método del pago recibido; revisa el saldo restante si fue parcial."
       ],
       "explanations": [
         {

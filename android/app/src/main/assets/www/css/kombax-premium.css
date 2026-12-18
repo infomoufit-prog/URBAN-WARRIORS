@@ -1164,7 +1164,7 @@ video.kx-immersive-media-content{width:100%;height:100%}
 .kx-messaging-channel-copy{display:flex;align-items:flex-start;gap:11px;min-width:0}
 .kx-messaging-channel-copy h1{margin:0;color:inherit;font-family:var(--kx-title,inherit);font-size:clamp(1.25rem,3vw,2rem);line-height:1.15;overflow-wrap:anywhere}
 .kx-messaging-channel-copy p{margin:.25rem 0 0;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
-.kx-messaging-help{margin-inline-start:auto;display:block}
+/* Shared Assist launcher styling is in kombax-assist.css. */
 @media(max-width:1100px){.kx-messaging-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.kx-messaging-grid{grid-template-columns:minmax(0,1fr);gap:8px}.kx-messaging-tile{min-height:76px;padding:11px}.kx-messaging-channel-head{flex-wrap:wrap}}
 

@@ -544,7 +544,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:101`, `web/js/modules/finance-premium.js:73`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:56`, `web/js/modules/professional-finance.js:24`.
+Fuentes: `web/js/modules/finance.js:101`, `web/js/modules/finance-premium.js:74`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:56`, `web/js/modules/professional-finance.js:24`.
 
 ## Recibos y justificantes
 
@@ -577,7 +577,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:101`, `web/js/modules/finance-premium.js:73`.
+Fuentes: `web/js/modules/finance.js:101`, `web/js/modules/finance-premium.js:74`.
 
 ## Avisos de cobro
 
@@ -630,6 +630,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, comunica
 ### Comprobación y resolución
 - Abre Mensajería y elige el canal.
 - Vuelve a la portada o cierra la vista secundaria con la X.
+- Pulsa Kombax Assist en Mensajería o ¿Necesitas ayuda? en la navegación: abren la misma guía. En la portada, usa Ayuda gratis.
 - Si necesitas invitar, verifica primero que gestionas el grupo y que tu cuenta y la de la otra persona cumplen sus requisitos.
 - No prometas adjuntos, notas de voz ni entrega de avisos si el canal no los confirma.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
@@ -1795,11 +1796,11 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
+Fuentes: `web/js/modules/finance-premium.js:74`, `web/js/modules/finance.js:101`.
 
 ## Registrar un pago o cobro parcial
 
-Registrar un pago deja constancia del dinero recibido y de su relación con un cargo. No es lo mismo que crear el cargo ni implica por sí solo un cobro bancario.
+Registrar cobro anota un pago que ya recibiste; no mueve dinero ni ejecuta domiciliaciones.
 
 Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia. Tipos: según contexto. Las restricciones adicionales del backend prevalecen.
 
@@ -1814,14 +1815,14 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 5. Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Pagos por validar.
 
 ### Comprobación y resolución
-- Comprueba la cuenta, el espacio y la identidad activos.
-- Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.
-- Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.
+- En Finanzas, pulsa Registrar cobro y elige un cargo pendiente.
+- Confirma el importe y el método del pago recibido; revisa el saldo restante si fue parcial.
+- Para crear un importe que aún deben pagar, usa Nuevo cargo pendiente.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
 
 **No encuentro la opción de registrar un pago o cobro parcial, ¿qué reviso?**
 
-Comprueba la cuenta, el espacio y la identidad activos. El acceso depende del contexto y los permisos.
+En Finanzas, pulsa Registrar cobro y elige un cargo pendiente. El acceso depende del contexto y los permisos.
 
 **¿Cómo compruebo el resultado en registrar un pago o cobro parcial?**
 
@@ -1829,7 +1830,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
+Fuentes: `web/js/modules/finance-premium.js:74`, `web/js/modules/finance.js:101`.
 
 ## Crear o cambiar la tarifa de un alumno
 
@@ -1863,7 +1864,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
+Fuentes: `web/js/modules/finance-premium.js:74`, `web/js/modules/finance.js:101`.
 
 ## Validar pagos comunicados
 
@@ -1896,7 +1897,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
+Fuentes: `web/js/modules/finance-premium.js:74`, `web/js/modules/finance.js:101`.
 
 ## Generar un informe financiero PDF
 
@@ -1929,7 +1930,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:73`, `web/js/modules/finance.js:101`.
+Fuentes: `web/js/modules/finance-premium.js:74`, `web/js/modules/finance.js:101`.
 
 ## Preparar una automatización de cuotas
 
@@ -1963,7 +1964,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:73`.
+Fuentes: `web/js/modules/finance-premium.js:74`.
 
 ## Explorar Social e interactuar
 
@@ -2521,7 +2522,7 @@ Guía y permisos de origen: `charge-create`.
 
 Comprobación: No repitas el cargo si el fallo fue solo de conexión sin revisar primero el listado.
 
-Fuente: `web/js/modules/finance-premium.js:32`.
+Fuente: `web/js/modules/finance-premium.js:33`.
 
 ### Pagos parciales y saldo pendiente
 
@@ -2534,7 +2535,7 @@ Guía y permisos de origen: `payment-record`.
 
 Comprobación: No registres como recibido un dinero que todavía no se ha cobrado.
 
-Fuente: `web/js/modules/finance-premium.js:19`.
+Fuente: `web/js/modules/finance-premium.js:20`.
 
 ### Cambiar una tarifa o un cargo ya emitido
 
@@ -2547,7 +2548,7 @@ Guía y permisos de origen: `tariff-change`.
 
 Comprobación: Un cargo pagado requiere conservar la trazabilidad; no borres el pago para ocultar una corrección.
 
-Fuente: `web/js/modules/finance-premium.js:24`.
+Fuente: `web/js/modules/finance-premium.js:25`.
 
 ### Antigüedad del alumno y cobros anteriores
 
@@ -2573,7 +2574,7 @@ Guía y permisos de origen: `receipts`.
 
 Comprobación: Comprueba el documento generado antes de enviarlo a la familia.
 
-Fuente: `web/js/modules/finance-premium.js:106`.
+Fuente: `web/js/modules/finance-premium.js:107`.
 
 ### Una automatización no equivale a cobrar
 
@@ -2586,7 +2587,7 @@ Guía y permisos de origen: `automation-prepare`.
 
 Comprobación: No prometas una domiciliación automática por haber guardado una regla.
 
-Fuente: `web/js/modules/finance-premium.js:112`.
+Fuente: `web/js/modules/finance-premium.js:113`.
 
 ### Explorar Social sin tener perfil público
 
@@ -2984,9 +2985,9 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/fighter-discovery.js` | 41 | profile-public |
 | `web/js/modules/finance-context.js` | 37 | finance |
 | `web/js/modules/finance-guide.js` | 22 | finance |
-| `web/js/modules/finance-navigation-layout.js` | 61 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/finance-navigation-layout.js` | 62 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
-| `web/js/modules/finance-premium.js` | 243 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
+| `web/js/modules/finance-premium.js` | 247 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
 | `web/js/modules/finance.js` | 231 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
 | `web/js/modules/gateway.js` | 1138 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
 | `web/js/modules/group-image-client-r313.js` | 47 | Sin capítulo directo; revisar inventario |
@@ -2999,7 +3000,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
 | `web/js/modules/kombax-events.js` | 1543 | events, profile-events, events-explore, events-create |
 | `web/js/modules/kombax-home.js` | 73 | identity-choose |
-| `web/js/modules/kombax-social.js` | 821 | explore-landing, social, member-social, social-explore, social-publish |
+| `web/js/modules/kombax-social.js` | 816 | explore-landing, social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
 | `web/js/modules/managed-profile-hub.js` | 175 | identity-choose |
 | `web/js/modules/media-content-center.js` | 36 | social-media |

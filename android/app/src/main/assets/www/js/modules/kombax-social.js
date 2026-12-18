@@ -702,10 +702,9 @@ async function renderContacts({standalone=false,context={}}={}){
 
 function renderMessagingOverview(context={}){
   const eventCopy=eventInboxCopy(getLocale());
-  const canOrgAssist=Boolean(context.profileId||context.assistProfile?.profileId)||Boolean(state.session?.club_id&&['direccion','coordinacion','secretaria','economia'].includes(String(state.session?.rol||'')));
   const back=()=>renderMessagingOverview(context);
   const links=messagingCards({showEvents:eventInboxReady(),showGroups:Boolean(state.session?.club_id&&!state.session.support_mode),eventCopy:{title:'Events',body:eventCopy[2]}});
-  const assist=canOrgAssist?'<button type="button" class="btn btn-ghost kx-messaging-help" data-kx-conversation-channel="assist">KOMBAX Assist</button>':'';
+  const assist='<button type="button" class="kx-messaging-help" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false"><img src="./assets/assist/assistant-avatar.webp" alt="" decoding="async" width="40" height="40"><span><strong>Kombax Assist</strong><small>'+esc(t('navigation.routes.help'))+'</small></span></button>';
   setMainHtml('<div class="kx-conversations-page kx-messaging-home">'+messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')}))+links+assist+'</div>');
   const page=document.querySelector('.kx-messaging-home'), session=state.session;
   if(!page)return;
@@ -722,11 +721,7 @@ function renderMessagingOverview(context={}){
       if(Number.isSafeInteger(count)&&count>0){indicator.textContent=t('admin.ownerCommand.unreadCount',{count});indicator.hidden=false;}
     }).catch(()=>{});
   }
-  bindConversationChannelTabs(page,{context,onSocial:context.onSocial||(()=>renderKombaxConversations({context,channel:'social'})),onShowcase:context.onShowcase||(()=>renderKombaxConversations({context,channel:'showcase'})),onEvents:()=>renderKombaxConversations({context,channel:'events'}),onGroupsBack:back,onAssist:context.onAssist||(async()=>{
-    const {renderKombaxAssistHome}=await import('./customer-operations.js');
-    if(state.session!==session||!page.isConnected)return;
-    await renderKombaxAssistHome({...context,...context.assistProfile,onBack:back,onSocial:()=>renderKombaxConversations({context,channel:'social'}),onShowcase:()=>renderKombaxConversations({context,channel:'showcase'})});
-  })});
+  bindConversationChannelTabs(page,{context,onSocial:context.onSocial||(()=>renderKombaxConversations({context,channel:'social'})),onShowcase:context.onShowcase||(()=>renderKombaxConversations({context,channel:'showcase'})),onEvents:()=>renderKombaxConversations({context,channel:'events'}),onGroupsBack:back});
   bindSubviewActions(page,{backId:'kx-conversations-back',closeId:'kx-conversations-close',onBack:context.onBack||(()=>goBackOrFallback('#dashboard')),onClose:context.onBack||(()=>{location.hash='#dashboard';})});
 }
 

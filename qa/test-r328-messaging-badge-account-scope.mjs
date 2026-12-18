@@ -18,7 +18,7 @@ async function exercise({value, session={id:'a',scope:'kombax'}, context={}, det
  const nop=()=>{};
  script.runInNewContext({
   state,context,document:{querySelector:()=>page},eventInboxCopy:()=>['','',''],getLocale:()=> 'es',
-  eventInboxReady:()=>true,messagingCards:()=>'',setMainHtml:nop,messagingHeader:()=>'',subviewActions:()=>'',bindConversationChannelTabs:nop,
+  eventInboxReady:()=>true,messagingCards:()=>'',esc:s=>s,setMainHtml:nop,messagingHeader:()=>'',subviewActions:()=>'',bindConversationChannelTabs:nop,
   bindSubviewActions:nop,t:(key,vars)=>vars?.count+' sin leer',repos:{kombaxSocial:{headerActivity:()=>{calls.push('social');return pending;}}}
  });
  if(swapped)state.session={id:session.id,scope:'kombax'}; if(detached)page.isConnected=false; if(mutated)state.session.scope='club';

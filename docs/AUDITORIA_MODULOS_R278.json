@@ -1119,8 +1119,8 @@
     },
     {
       "path": "web/js/modules/finance-navigation-layout.js",
-      "sha256": "247c5b067dd44515488fa9ba33d9affd97917ff9d0e9fde3e85165ed45f31042",
-      "lines": 61,
+      "sha256": "2a7376f29f10850bc62000bebac4298c037b678527a301e01428b6fb29bba201",
+      "lines": 62,
       "exports": [
         {
           "name": "financeNavigationView",
@@ -1128,11 +1128,11 @@
         },
         {
           "name": "showPendingFinance",
-          "line": 40
+          "line": 41
         },
         {
           "name": "financeTabs",
-          "line": 52
+          "line": 53
         }
       ],
       "repositories": [],
@@ -1160,16 +1160,16 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-      "lines": 243,
+      "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+      "lines": 247,
       "exports": [
         {
           "name": "shouldUseFinancePremium",
-          "line": 73
+          "line": 74
         },
         {
           "name": "renderFinancePremium",
-          "line": 184
+          "line": 185
         }
       ],
       "repositories": [
@@ -1181,6 +1181,7 @@
       "imports": [
         "./historical-finance.js",
         "../i18n/index.js",
+        "../i18n/legacy-runtime.js",
         "../i18n/formatters.js",
         "../core/backend.js",
         "../core/repositories.js",
@@ -1941,8 +1942,8 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "ebc488dd89b6047c9896ad5b49ec23c7bea487a582b1bf6e50209ebb4bce3fc1",
-      "lines": 821,
+      "sha256": "e3416332937602ae1f8bac4caf741c07fe6cf8142468a788a7be084395995aa7",
+      "lines": 816,
       "exports": [
         {
           "name": "openInstagramPostComposer",
@@ -1950,11 +1951,11 @@
         },
         {
           "name": "renderKombaxConversations",
-          "line": 733
+          "line": 728
         },
         {
           "name": "renderKombaxSocial",
-          "line": 809
+          "line": 804
         }
       ],
       "repositories": [
@@ -2043,7 +2044,6 @@
         "./instagram-integration.js",
         "./gateway.js",
         "./gateway.js",
-        "./customer-operations.js",
         "./showcase.js",
         "./owner-content-moderation.js"
       ],
@@ -3809,7 +3809,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "916cbd15799bf40e3ab5306649f6ce15cc64b21ce13bacab728f37fd18e1839d"
+      "sha256": "45064863d4fd7a3e24a2363aef9c7e80020362526f3f6a822bba003debf46a48"
     },
     {
       "path": "web/js/app.js",
@@ -3817,7 +3817,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "dd9bcb23a913a03ab5ee8584b713ceb5e4418132eae90bcf608ae58047a82993"
+      "sha256": "994c208a4ab23d64ecd410d3330b32d2f7732d152843228fac94ef006b19a8a1"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

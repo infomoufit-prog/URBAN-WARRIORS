@@ -83,3 +83,27 @@ body.kx-assist-public-page .kx-usage-help-panel .btn-primary{background:#a22c51}
 body.kx-assist-public-page .kx-usage-help-panel textarea{box-sizing:border-box}
 body.kx-assist-public-page .kx-usage-help-panel header{position:static}
 body.kx-assist-public-page .d-footer{padding-block-end:85px}
+
+/* Shared guide: one window from the entry, inbox and floating launcher. */
+.kx-usage-help[data-assist-side="left"]{left:max(18px,env(safe-area-inset-left));right:auto}
+.kx-usage-help[data-assist-side="left"] .kx-usage-help-panel{left:0;right:auto}
+.kx-usage-help-panel footer{flex-wrap:wrap;align-items:center;row-gap:2px}
+.kx-usage-help-panel footer button,.kx-usage-help-panel footer a{display:inline-flex;align-items:center;min-height:32px}
+.kx-usage-help-panel .kx-help-dock-action{color:#ffc7dc}
+.kx-messaging-help{display:flex;align-items:center;gap:12px;width:min(100%,360px);min-height:58px;margin:12px 0 0 auto;padding:10px 14px;text-align:start;color:#fff4f8;border:1px solid #91617a;border-radius:16px;background:linear-gradient(120deg,#30202d,#181822 80%);box-shadow:0 6px 21px #09081270;cursor:pointer;font:inherit}
+.kx-messaging-help img{flex:none;border-radius:50%;object-fit:cover}
+.kx-messaging-help span{display:grid;gap:2px;min-width:0}
+.kx-messaging-help small{color:#f1c8d6}
+.kx-messaging-help:hover{border-color:#ff9ab9}
+.kx-messaging-help:focus-visible{outline:2px solid #ff9fbb;outline-offset:3px}
+@media(max-width:700px){.kx-usage-help[data-assist-side="left"]{left:max(12px,env(safe-area-inset-left))}.kx-messaging-help{width:100%;margin-inline-start:0}}
+@media(max-height:560px){.kx-usage-help-panel{overflow-y:auto}.kx-help-thread{min-height:65px}.kx-usage-help-panel form,.kx-usage-help-panel header,.kx-usage-help-panel footer{flex-shrink:0}}
+
+/* The original portrait reacts to actual chat states. */
+.kx-usage-help[data-assist-state="idle"] .kx-assist-orbit img{animation:kxAssistAtRest 8s ease-in-out infinite}
+.kx-usage-help[data-assist-state="thinking"] header .kx-assist-orbit img{animation:kxAssistBreathe 1.15s ease-in-out infinite}
+.kx-usage-help[data-assist-state="thinking"] header .kx-assist-orbit::after{animation:kxAssistHalo 1.15s ease-out infinite}
+.kx-usage-help[data-assist-reply="true"]:not([data-assist-state="thinking"]) header .kx-assist-orbit img{animation:kxAssistReply .9s ease-out both}
+.kx-usage-help[data-assist-reply="true"]:not([data-assist-state="thinking"]) header .kx-assist-orbit::after{animation:kxAssistHalo .9s ease-out both}
+@keyframes kxAssistAtRest{0%,82%,100%{transform:translateY(0) scale(1)}88%{transform:translateY(-1px) scale(1.055)}94%{transform:translateY(0) scale(1.015)}}
+@keyframes kxAssistReply{0%,100%{transform:translateY(0) scale(1)}42%{transform:translateY(-2px) scale(1.085) rotate(2deg)}}

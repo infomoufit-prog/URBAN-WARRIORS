@@ -24,6 +24,7 @@ const services={
  '../core/kombax-quick-access.js':{canUseClubChargeShortcut:()=>false},
  './historical-finance.js':{openHistoricalFinance(){recorded++;}},
  '../i18n/index.js':{getLocale:()=> 'es',t:k=>k==='payments.openCenter'?'Gestionar cobros':k==='payments.title'?'Métodos de cobro':k},
+ '../i18n/legacy-runtime.js':{localizeSystemText:text=>text},
  '../i18n/formatters.js':{localeTag:()=> 'es-ES'},
  '../core/backend.js':{backend:{select:async()=>[],readRpc:async(n,p)=>{calls.push([n,p]);if(n.includes('flags'))return{finance_v2_enabled:true,finance_dashboard_v2_enabled:true,finance_reports_enabled:true};if(n.includes('dashboard'))return{analytics_version:150,summary:{},pending_validation:pending,rows:[],months:[],aging:[],total_rows:0};if(n.includes('integrity'))return{blocking:0,warnings:1};if(n.includes('explorer'))return {rows:[],total:0};return null;},mutate:noWrite,invokeFunction:noWrite}},
  '../core/repositories.js':{repos:{payments:{paymentMethodsStatus:async()=>({status:'active',payouts_enabled:true})},finance:{validate:noWrite}}},
@@ -41,8 +42,12 @@ const m=new vm.SourceTextModule(await fs.readFile(module,'utf8'),{context:cx});
 await m.link(async spec=>{const exports=services[spec];assert.ok(exports,'stub '+spec);return new vm.SyntheticModule(Object.keys(exports),function(){for(const [k,v] of Object.entries(exports))this.setExport(k,v);},{context:cx});});await m.evaluate();
 await m.namespace.renderFinancePremium();
 assert.equal((html.match(/<strong>Métodos de cobro<\/strong>/g)||[]).length,1);
-assert.ok(byId('new-charge')&&!byId('new-rule')&&!byId('report')&&!html.includes('data-kx-payments-center'));
+assert.ok(byId('quick-register-payment')&&byId('new-charge')&&!byId('new-rule')&&!byId('report')&&!html.includes('data-kx-payments-center'));
 assert.equal((html.match(/pagos por validar/g)||[]).length,1);
+await click('quick-register-payment');
+assert.match(html,/Elige un cargo pendiente/);
+assert.ok(calls.some(([n,p])=>n.includes('dashboard')&&p.p_estado==='pendiente_abierto'&&p.p_anio===null&&p.p_offset===0));
+assert.equal(mutations,0,'quick payment only selects the read-only list');
 await click('pending');
 assert.ok(byId('finance-history-entry')&&!byId('new-charge')&&html.includes('Integridad financiera'));
 assert.ok(calls.some(([n,p])=>n.includes('explorer')&&p.p_kind==='pagos'&&p.p_status==='pendiente'&&p.p_offset===0));
@@ -55,7 +60,7 @@ assert.ok(html.includes('href="#guides"')&&html.includes('href="#support"')&&htm
 await click('tab:automations');assert.ok(byId('new-rule')&&!byId('new-charge'));assert.match(html,/Reglas de cargos/);assert.match(html,/Nueva regla de cargos/);
 await click('tab:charges');assert.ok(byId('new-charge'));
 state.session.rol='coordinacion';pending=0;await m.namespace.renderFinancePremium();
-assert.ok(!byId('new-charge')&&!byId('pending'));
+assert.ok(!byId('new-charge')&&!byId('quick-register-payment')&&!byId('pending'));
 await click('tab:payments');assert.ok(!byId('finance-history-entry'));
 assert.match(financeTabs('summary'),/Día a día/);assert.match(financeTabs('summary'),/Herramientas/);assert.match(financeTabs('summary'),/fv2-tab-summary[^>]+aria-current/);
 assert.equal(mutations,0);

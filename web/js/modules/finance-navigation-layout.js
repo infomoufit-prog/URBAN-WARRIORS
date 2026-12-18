@@ -2,7 +2,7 @@ import {featureIcon,icon} from '../ui/icons.js';
 import {esc} from '../core/utils.js';
 import { localizeSystemText } from '../i18n/legacy-runtime.js';
 // Presentation only: does not call financial APIs, modify roles or trigger payment actions.
-export function financeNavigationView(tab, {canCharge=false, canHistorical=false, pending=0, locale='es'}={}){
+export function financeNavigationView(tab, {canCharge=false, canRegisterPayment=false, canHistorical=false, pending=0, locale='es'}={}){
  const es=String(locale).startsWith('es');
  const lang=(s,en)=>{if(es)return s;const out=localizeSystemText(s,String(locale).split('-')[0]);return out===s?en:out;};
  const count=Math.max(0,Math.trunc(Number(pending)||0));
@@ -14,7 +14,8 @@ export function financeNavigationView(tab, {canCharge=false, canHistorical=false
  lang('Cargos, reglas y recibos del club.','Club charges, automation and receipts.');
  const button=(id,txt,cls='btn-ghost',mark='')=>'<button type="button" class="btn '+cls+'" id="'+id+'">'+(mark?icon(mark,{size:16}):'')+esc(txt)+'</button>';
  const actions=[];
- if(canCharge&&['summary','charges'].includes(tab))actions.push(button('new-charge',lang('Nuevo cargo','New charge'),'btn-primary','plus'));
+ if(canRegisterPayment&&['summary','charges'].includes(tab))actions.push(button('quick-register-payment',lang('Registrar cobro','Record payment'),'btn-primary','wallet'));
+ if(canCharge&&['summary','charges'].includes(tab))actions.push(button('new-charge',lang('Nuevo cargo pendiente','New charge (unpaid)'),canRegisterPayment?'btn-ghost':'btn-primary','plus'));
  if(tab==='automations')actions.push(button('new-rule',lang('Nueva regla de cargos','New charge rule'),'btn-primary','plus'));
  if(tab==='payments'&&canHistorical)actions.push(button('finance-history-entry',lang('Registrar histórico','Record historical entry'),'btn-ghost','archive'));
  const status=lang('Requiere revisión','Needs review');

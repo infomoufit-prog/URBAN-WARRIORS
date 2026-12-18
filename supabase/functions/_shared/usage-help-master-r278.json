@@ -623,8 +623,8 @@
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -698,8 +698,8 @@
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         }
       ],
       "review_status": "source_reviewed",
@@ -766,6 +766,7 @@
       "checks": [
         "Abre Mensajería y elige el canal.",
         "Vuelve a la portada o cierra la vista secundaria con la X.",
+        "Pulsa Kombax Assist en Mensajería o ¿Necesitas ayuda? en la navegación: abren la misma guía. En la portada, usa Ayuda gratis.",
         "Si necesitas invitar, verifica primero que gestionas el grupo y que tu cuenta y la de la otra persona cumplen sus requisitos.",
         "No prometas adjuntos, notas de voz ni entrega de avisos si el canal no los confirma.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
@@ -918,7 +919,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "ebc488dd89b6047c9896ad5b49ec23c7bea487a582b1bf6e50209ebb4bce3fc1",
+          "sha256": "e3416332937602ae1f8bac4caf741c07fe6cf8142468a788a7be084395995aa7",
           "line": 346
         },
         {
@@ -1592,7 +1593,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "ebc488dd89b6047c9896ad5b49ec23c7bea487a582b1bf6e50209ebb4bce3fc1",
+          "sha256": "e3416332937602ae1f8bac4caf741c07fe6cf8142468a788a7be084395995aa7",
           "line": 346
         }
       ],
@@ -2318,8 +2319,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2333,7 +2334,7 @@
     {
       "guide_id": "payment-record",
       "title": "Registrar un pago o cobro parcial",
-      "meaning": "Registrar un pago deja constancia del dinero recibido y de su relación con un cargo. No es lo mismo que crear el cargo ni implica por sí solo un cobro bancario.",
+      "meaning": "Registrar cobro anota un pago que ya recibiste; no mueve dinero ni ejecuta domiciliaciones.",
       "prerequisites": [],
       "steps": [
         "En Finanzas, localiza el cargo pendiente del alumno y abre su detalle.",
@@ -2343,15 +2344,15 @@
         "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Pagos por validar."
       ],
       "checks": [
-        "Comprueba la cuenta, el espacio y la identidad activos.",
-        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
-        "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.",
+        "En Finanzas, pulsa Registrar cobro y elige un cargo pendiente.",
+        "Confirma el importe y el método del pago recibido; revisa el saldo restante si fue parcial.",
+        "Para crear un importe que aún deben pagar, usa Nuevo cargo pendiente.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
       ],
       "troubleshooting": [
         {
           "question": "No encuentro la opción de registrar un pago o cobro parcial, ¿qué reviso?",
-          "answer": "Comprueba la cuenta, el espacio y la identidad activos. El acceso depende del contexto y los permisos."
+          "answer": "En Finanzas, pulsa Registrar cobro y elige un cargo pendiente. El acceso depende del contexto y los permisos."
         },
         {
           "question": "¿Cómo compruebo el resultado en registrar un pago o cobro parcial?",
@@ -2362,8 +2363,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2406,8 +2407,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2449,8 +2450,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2492,8 +2493,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2536,8 +2537,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "8716c6ad4e8146805fef0c9d6f1e1ffcb3ebfccafb5a6d20e03c402729473448",
-          "line": 73
+          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+          "line": 74
         }
       ],
       "review_status": "source_reviewed",
@@ -2572,7 +2573,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "ebc488dd89b6047c9896ad5b49ec23c7bea487a582b1bf6e50209ebb4bce3fc1",
+          "sha256": "e3416332937602ae1f8bac4caf741c07fe6cf8142468a788a7be084395995aa7",
           "line": 346
         }
       ],
@@ -2610,7 +2611,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "ebc488dd89b6047c9896ad5b49ec23c7bea487a582b1bf6e50209ebb4bce3fc1",
+          "sha256": "e3416332937602ae1f8bac4caf741c07fe6cf8142468a788a7be084395995aa7",
           "line": 346
         },
         {
@@ -3029,7 +3030,7 @@
         },
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "ebc488dd89b6047c9896ad5b49ec23c7bea487a582b1bf6e50209ebb4bce3fc1",
+          "sha256": "e3416332937602ae1f8bac4caf741c07fe6cf8142468a788a7be084395995aa7",
           "line": 346
         }
       ],
