@@ -1,5 +1,6 @@
 import {savePublicExplorerContinuation,clearPublicExplorerContinuation} from '../core/public-explorer-continuation.js';
 import {explorerCopy} from '../i18n/explorers-r316-copy.js';
+import {exploreSignInCopy} from '../i18n/gateway-explore-r326-copy.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {mountPublicProductOverview} from '../public-product-overview.js';
 import {pwaInstallState,requestPwaInstall} from './pwa-install.js';
@@ -247,18 +248,6 @@ function gatewayExploreSocial(onBack){
   if(releaseReady('publicSocialExplorer'))return openGatewayPublicExplorer({kind:'social',onBack});
   return openGlobalAuth({onBack,onAuthenticated:open,entryMessage:gatewayExploreCopy()[5],onEmailConfirmation:onBack});
 }
-const EXPLORE_SIGNIN_COPY={
-  es:['Descubrir','Entra para buscar peleadores y consultar carnets.','Entra para consultar los eventos y participar.'],
-  ca:['Descobrir','Accedeix per cercar lluitadors i consultar carnets.','Accedeix per consultar els esdeveniments i participar-hi.'],
-  en:['Discover','Sign in to find fighters and view sports cards.','Sign in to browse events and take part.'],
-  fr:['Découvrir','Connectez-vous pour trouver des combattants et leurs fiches.','Connectez-vous pour consulter les événements et y participer.'],
-  de:['Entdecken','Melde dich an, um Kämpfer und Sportprofile zu finden.','Melde dich an, um Veranstaltungen zu sehen und teilzunehmen.'],
-  it:['Scopri','Accedi per trovare atleti e consultare le schede.','Accedi per vedere gli eventi e partecipare.'],
-  pt:['Descobrir','Inicia sessão para encontrar lutadores e consultar fichas.','Inicia sessão para ver eventos e participar.'],
-  fil:['Tumuklas','Mag-sign in para makahanap ng mga atleta at sports card.','Mag-sign in para tingnan at salihan ang mga event.'],
-  th:['ค้นหา','เข้าสู่ระบบเพื่อค้นหานักสู้และดูประวัตินักกีฬา','เข้าสู่ระบบเพื่อดูกิจกรรมและเข้าร่วม']
-};
-const exploreSignInCopy=()=>EXPLORE_SIGNIN_COPY[kxGetLocale().split('-')[0]]||EXPLORE_SIGNIN_COPY.en;
 function gatewayExploreWithAccount(kind,onBack){
  const events=kind==='events',copy=exploreSignInCopy();
  if(events&&releaseReady('publicEventsExplorer'))return openGatewayPublicExplorer({kind,onBack});

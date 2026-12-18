@@ -6,17 +6,17 @@ import { releaseReady } from '../core/release-readiness.js';
 import { getLocale } from '../i18n/index.js';
 import { eventWorkCopy } from '../i18n/event-work-r323-copy.js';
 import { eventInboxCopy } from '../i18n/explorers-r316-copy.js';
-import { setMainHtml, pageHeader, goBackOrFallback } from './components.js';
-import { bindConversationChannelTabs, conversationChannelTabs, messagingCover } from './conversation-ui.js';
+import { setMainHtml, goBackOrFallback } from './components.js';
+import { bindConversationChannelTabs, conversationChannelTabs, messagingCover, messagingHeader } from './conversation-ui.js';
 import { mountEventParticipantChat } from '../modules/event-participant-chat-r315.js';
 
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const eventInboxReady = () => Boolean(state.session?.id&&!state.session.support_mode&&!state.session.platform_legal_required&&!state.session.birth_date_required&&(releaseReady('eventParticipantChat')||releaseReady('eventWorkspace')));
 export async function renderEventsInbox({context={},onSocial,onShowcase}={}){
  if(!eventInboxReady())return;
- const [tab,title,subtitle,loading,emptyLabel,errorLabel,openLabel,consentLabel,backLabel,coverTitle,coverBody]=eventInboxCopy(getLocale());
+ const [,,,loading,emptyLabel,errorLabel,openLabel,consentLabel,backLabel,coverTitle,coverBody]=eventInboxCopy(getLocale());
  const session=state.session, tools=eventWorkCopy(getLocale());
- setMainHtml('<div class="kx-conversations-page kx-events-inbox">'+pageHeader(title,subtitle,'<button type="button" class="btn btn-ghost" id="kx-events-inbox-back" data-event-inbox-back>'+icon('chevronLeft',{size:16})+esc(backLabel)+'</button>')+conversationChannelTabs('events',{showEvents:true,showAssist:false})+messagingCover('events')+'<section class="kx-event-workspace-index" data-events-workspace hidden></section><div class="kx-inbox-event-workspace"><section class="kx-inbox-event-list"></section><div class="kx-inbox-event-pane"></div></div></div>');
+ setMainHtml('<div class="kx-conversations-page kx-events-inbox">'+messagingHeader('<button type="button" class="btn btn-ghost" id="kx-events-inbox-back" data-event-inbox-back>'+icon('chevronLeft',{size:16})+esc(backLabel)+'</button>')+conversationChannelTabs('events',{showEvents:true,showAssist:false})+messagingCover('events')+'<section class="kx-event-workspace-index" data-events-workspace hidden></section><div class="kx-inbox-event-workspace"><section class="kx-inbox-event-list"></section><div class="kx-inbox-event-pane"></div></div></div>');
  const page=document.querySelector('.kx-events-inbox');
  const cover=page?.querySelector('.kx-inbox-cover-events');
  if(cover){cover.querySelector('h2').textContent=coverTitle;cover.querySelector('p').textContent=coverBody;}

@@ -1,7 +1,8 @@
 import { esc } from '../core/utils.js';
 import { state } from '../core/state.js';
 import { icon } from './icons.js';
-import { t } from '../i18n/index.js';
+import { getLocale,t } from '../i18n/index.js';
+import { MESSAGING_OVERVIEW_COPY } from '../i18n/messaging-overview-copy.js';
 
 export const CONVERSATION_CHANNELS=['social','showcase','events','assist'];
 
@@ -32,6 +33,11 @@ export function bindConversationChannelTabs(root=document,{context={},onSocial=n
     if(channel==='social'||channel==='showcase'){location.hash='#conversations';return;}
     if(channel==='assist')location.hash='#assist';
   }));
+}
+
+export function messagingHeader(actions=''){
+  const [title,subtitle]=MESSAGING_OVERVIEW_COPY[getLocale().split('-')[0]]||MESSAGING_OVERVIEW_COPY.en;
+  return '<header class="page-head kx-messaging-overview"><div class="kx-messaging-overview-copy"><span class="kx-messaging-overview-kicker">'+icon('message',{size:16})+' KOMBAX</span><h1>'+esc(title)+'</h1><p>'+esc(subtitle)+'</p></div><div class="page-actions">'+actions+'</div></header>';
 }
 
 const INBOX_CHANNELS=Object.freeze({

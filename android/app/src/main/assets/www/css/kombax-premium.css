@@ -1115,3 +1115,36 @@ video.kx-immersive-media-content{width:100%;height:100%}
 @media(max-width:410px){.kx-event-chat-compose{grid-template-columns:minmax(0,1fr) auto;gap:7px}.kx-event-participant-chat .kx-event-chat-compose .btn.btn-primary{padding-inline:10px}.kx-event-bubble{max-width:94%}}
 
 .kx-event-workspace-index{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;padding:12px;border:1px solid #354c61;border-radius:14px;background:#142234}.kx-event-workspace-index[hidden]{display:none}.kx-event-workspace-index h2{width:100%;margin:0;font-size:1.04rem}.kx-event-workspace-index a{min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+
+/* Mensajería: single product cover, separate from the individual channels. */
+.kx-conversations-page .kx-messaging-overview{
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;
+  align-items:center;gap:12px 22px;min-height:clamp(170px,23vw,238px);padding:clamp(18px,4vw,36px);
+  margin:0 0 14px;border:1px solid #625089;border-radius:22px;background:#141126;color:#f8f6ff;
+  box-shadow:0 14px 36px #06061150;
+}
+.kx-messaging-overview::before,.kx-messaging-overview::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.kx-messaging-overview::before{background:url("../assets/brand-heroes/hero-messaging-kombax.svg") right center/auto 112% no-repeat}
+.kx-messaging-overview::after{background:linear-gradient(90deg,#141126 8%,#141126f7 31%,#141126de 44%,#14112662 72%,#15112316 100%)}
+.kx-messaging-overview-copy{min-width:0;max-width:37rem}
+.kx-messaging-overview .kx-messaging-overview-kicker{
+  display:inline-flex;align-items:center;gap:7px;max-width:100%;margin-bottom:8px;
+  padding:5px 9px;border:1px solid #68548f;border-radius:7px;background:#261d3f;color:#e2d4ff;
+  font-size:.72rem;font-weight:800;letter-spacing:.11em;line-height:1.35;
+}
+.kx-messaging-overview .kx-messaging-overview-kicker svg{flex:none}
+.kx-conversations-page .kx-messaging-overview h1{margin:0;color:#fbf9ff;font-family:var(--kx-title,inherit);line-height:1.04;font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.028em;overflow-wrap:anywhere}
+.kx-conversations-page .kx-messaging-overview p{max-width:40ch;margin:.62rem 0 0;color:#e4ddf2;font-size:clamp(.87rem,2vw,1.02rem);line-height:1.46}
+.kx-messaging-overview>.page-actions{align-self:start;margin:0}
+.kx-messaging-overview>.page-actions button{background:#171227f7;color:#f7f4ff;border:1px solid #7964a2}
+.kx-messaging-overview>.page-actions button:focus-visible{outline:2px solid #d2afff;outline-offset:3px}
+@media(max-width:620px){
+  .kx-conversations-page .kx-messaging-overview{grid-template-columns:minmax(0,1fr);align-content:start;min-height:181px;gap:12px;padding:14px 15px 17px;border-radius:17px}
+  .kx-messaging-overview::before{background-position:right -70px top 2px;background-size:auto 78%}
+  .kx-messaging-overview::after{background:linear-gradient(90deg,#141126 3%,#141126f2 32%,#141126a6 63%,#14112659),linear-gradient(0deg,#141126 11%,#14112685 46%,transparent 84%)}
+  .kx-messaging-overview>.page-actions{grid-row:1;justify-self:end}
+  .kx-conversations-page .kx-messaging-overview p{max-width:32ch}
+}
+@media(forced-colors:active){
+  .kx-messaging-overview::before,.kx-messaging-overview::after{display:none}
+}

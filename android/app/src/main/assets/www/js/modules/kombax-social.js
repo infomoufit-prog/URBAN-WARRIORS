@@ -16,7 +16,7 @@ import { brandHero } from '../ui/brand-hero.js';
 import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js';
 import { openVideoCoverEditor } from '../ui/video-cover.js';
 import { RELATION_LABEL, possibleRelations, requestNetworkConnection } from './social-network.js';
-import { conversationChannelTabs, bindConversationChannelTabs, messagingCover, chatInitialsAvatar } from '../ui/conversation-ui.js';
+import { conversationChannelTabs, bindConversationChannelTabs, messagingCover, messagingHeader, chatInitialsAvatar } from '../ui/conversation-ui.js';
 import { eventInboxReady, renderEventsInbox } from '../ui/events-inbox-r318.js';
 import { t } from '../i18n/index.js';
 import { contentTranslationAttrs, prewarmUserContentTranslations } from '../i18n/user-content-translation.js';
@@ -665,7 +665,7 @@ async function renderProfiles(){
 async function renderContacts({standalone=false,context={}}={}){
   if(standalone){try{const requested=sessionStorage.getItem('kombax_conversation_channel');if(['social','showcase'].includes(requested))contactFilter=requested;}catch{};if(contactFilter==='all')contactFilter='social';}
   const canOrgAssist=Boolean(context.profileId||context.assistProfile?.profileId)||Boolean(state.session?.club_id&&['direccion','coordinacion','secretaria','economia'].includes(String(state.session?.rol||'')));
-  const head=standalone?`${pageHeader('Conversaciones KOMBAX','Mensajes y asistencia en una capa propia. Cada canal conserva sus permisos y su contexto.',subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:'Volver'}),'Conversaciones')}${conversationChannelTabs(contactFilter,{showAssist:canOrgAssist,showEvents:eventInboxReady()})}`:`${socialHeader()}${pageHeader('Mensajes KOMBAX','Conversaciones privadas de Social y consultas comerciales de Showcase.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}`;
+  const head=standalone?`${messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:'Volver'}))}${conversationChannelTabs(contactFilter,{showAssist:canOrgAssist,showEvents:eventInboxReady()})}`:`${socialHeader()}${pageHeader('Mensajes KOMBAX','Conversaciones privadas de Social y consultas comerciales de Showcase.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}`;
   const filterTabs=standalone?'':`<div class="kx-message-filters" role="tablist" aria-label="Filtrar mensajes"><button type="button" data-message-filter="social" class="${contactFilter==='social'?'active':''}">${icon('users',{size:15})} Social</button><button type="button" data-message-filter="showcase" class="${contactFilter==='showcase'?'active':''}">${icon('shoppingBag',{size:15})} Showcase</button></div>`;
   const listHtml='<div id="kombax-contact-list"><div class="loading-card">'+esc(t('common.states.loading'))+'</div></div>';
   const contextArea=contactFilter==='showcase'?'showcase':'social';
