@@ -858,17 +858,20 @@
     },
     {
       "path": "web/js/modules/event-participant-chat-r315.js",
-      "sha256": "6f026efdd6d99409fb2d68de2a32091f1f9aa6710e041b73f046a3e0eb233592",
-      "lines": 24,
+      "sha256": "3a49e4140678180130e0ec30649a79cee2ef3bdd826407067ffc864a04923f9a",
+      "lines": 43,
       "exports": [
         {
           "name": "mountEventParticipantChat",
-          "line": 9
+          "line": 12
         }
       ],
       "repositories": [],
       "imports": [
+        "../ui/icons.js",
         "../ui/conversation-ui.js",
+        "../i18n/event-work-r323-copy.js",
+        "../i18n/index.js",
         "../i18n/explorers-r316-copy.js",
         "../core/backend.js",
         "../core/state.js",
@@ -1286,8 +1289,8 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
-      "lines": 1119,
+      "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
+      "lines": 1149,
       "exports": [
         {
           "name": "renderIdentityPresentation",
@@ -1303,63 +1306,63 @@
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 250
+          "line": 278
         },
         {
           "name": "renderKombaxGateway",
-          "line": 275
+          "line": 303
         },
         {
           "name": "renderClubDirectory",
-          "line": 414
+          "line": 444
         },
         {
           "name": "openMyAccount",
-          "line": 447
+          "line": 477
         },
         {
           "name": "openGlobalAuth",
-          "line": 526
+          "line": 556
         },
         {
           "name": "renderGlobalHome",
-          "line": 771
-        },
-        {
-          "name": "openGlobalDiscoverFromSocial",
-          "line": 791
-        },
-        {
-          "name": "renderDirectProfileHub",
           "line": 801
         },
         {
+          "name": "openGlobalDiscoverFromSocial",
+          "line": 821
+        },
+        {
+          "name": "renderDirectProfileHub",
+          "line": 831
+        },
+        {
           "name": "renderDirectProfiles",
-          "line": 984
+          "line": 1014
         },
         {
           "name": "finishAccountEntry",
-          "line": 1005
+          "line": 1035
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1021
+          "line": 1051
         },
         {
           "name": "openManagedIdentity",
-          "line": 1030
+          "line": 1060
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1040
+          "line": 1070
         },
         {
           "name": "editManagedIdentity",
-          "line": 1046
+          "line": 1076
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1052
+          "line": 1082
         }
       ],
       "repositories": [
@@ -3797,7 +3800,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "4ad45ed9bcbac7640fa87b01a5b6d1ac3926ee8ddd2bf9b91148d5ae534aa47a"
+      "sha256": "d635b092eba983a2ebdcbfe2513db2a0ebbf7f78f651c588a811d358ab5d4efe"
     },
     {
       "path": "web/js/app.js",
@@ -3833,11 +3836,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "f5a63b9defdc26b0e23cf78f7a5ac8f3e7a31c8e8ff69473106cfc4aac455da3"
+      "sha256": "205af58754ff2f1f03fb9ce78d9fae685c35d14ab208abddb1abb3f1fb1a2665"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "f5a63b9defdc26b0e23cf78f7a5ac8f3e7a31c8e8ff69473106cfc4aac455da3"
+      "sha256": "205af58754ff2f1f03fb9ce78d9fae685c35d14ab208abddb1abb3f1fb1a2665"
     }
   ]
 }

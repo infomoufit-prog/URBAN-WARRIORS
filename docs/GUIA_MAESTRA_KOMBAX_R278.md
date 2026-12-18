@@ -2292,20 +2292,21 @@ Fuentes: `web/js/modules/gateway.js:126`, `web/js/modules/professional-documents
 
 ## Explorar Kombax desde la portada
 
-Explorar Kombax agrupa Descubrir, Showcase y Kombax Social. Ver productos de Showcase no exige cuenta; comprar y entrar en Kombax Social sí.
+Explorar Kombax muestra cuatro accesos: Descubrir, Showcase, Kombax Social y Kombax Events. Ver productos de Showcase no exige cuenta; comprar y entrar a las áreas protegidas sí.
 
 Contexto: public. Roles de la guía: todos. Tipos: según contexto. Las restricciones adicionales del backend prevalecen.
 
 ### Requisitos
-- No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla.
+- Que aparezca una tarjeta no activa el directorio público, el catálogo público de eventos, los adjuntos ni los cobros de Stripe.
 - Si hay sesión, el botón de cuenta de la portada es Ir a mi cuenta. No es necesario crear otra cuenta para cambiar de espacio.
 
 ### Procedimiento
 1. En la portada tienes los accesos de Club, Perfil y Explorar Kombax. Debajo de Kombax Assist, abre la explicación «¿Qué es Kombax?». El apartado «Qué puedes hacer» resume Descubrir, clubes, cobros, Events, Showcase, Social, perfiles y federaciones, familias y ayuda.
 2. Pulsa Explorar Showcase para buscar, filtrar y abrir productos sin cuenta. Para comprar o hacer un pedido, inicia sesión o crea una cuenta.
-3. Pulsa Buscar peleadores cuando el directorio público esté disponible. La vista de prueba no contiene inscripciones reales. Solo se muestran fichas autorizadas para esa modalidad de acceso.
-4. Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso al feed, los perfiles privados ni los mensajes.
-5. Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles.
+3. Pulsa Descubrir para buscar peleadores y consultar carnets autorizados. Si el directorio público todavía no está activado, inicia sesión para entrar al espacio Descubrir.
+4. Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.
+5. Pulsa Kombax Events. Si la exploración pública de eventos todavía no está activada, inicia sesión para consultar los eventos y participar.
+6. Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -2314,7 +2315,7 @@ Contexto: public. Roles de la guía: todos. Tipos: según contexto. Las restricc
 
 **No encuentro la opción de explorar kombax desde la portada, ¿qué reviso?**
 
-Comprueba la cuenta, el espacio y la identidad activos. No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla.
+Comprueba la cuenta, el espacio y la identidad activos. Que aparezca una tarjeta no activa el directorio público, el catálogo público de eventos, los adjuntos ni los cobros de Stripe.
 
 **¿Cómo compruebo el resultado en explorar kombax desde la portada?**
 
@@ -2350,7 +2351,7 @@ Guía y permisos de origen: `account-login`.
 
 Comprobación: No compartas la contraseña con el club ni con el chatbot.
 
-Fuente: `web/js/modules/gateway.js:850`.
+Fuente: `web/js/modules/gateway.js:880`.
 
 ### Un correo y varias identidades
 
@@ -2975,7 +2976,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/dashboard-catalog.js` | 105 | start, catalog |
 | `web/js/modules/documents.js` | 76 | documents |
 | `web/js/modules/event-connections.js` | 105 | events-create |
-| `web/js/modules/event-participant-chat-r315.js` | 24 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/event-participant-chat-r315.js` | 43 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/events.js` | 164 | events, member-events |
 | `web/js/modules/federation-hub.js` | 2 | profile-federation |
 | `web/js/modules/federation-licenses.js` | 193 | profile-federation |
@@ -2986,7 +2987,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
 | `web/js/modules/finance-premium.js` | 243 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
 | `web/js/modules/finance.js` | 231 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
-| `web/js/modules/gateway.js` | 1119 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
+| `web/js/modules/gateway.js` | 1149 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
 | `web/js/modules/group-image-client-r313.js` | 47 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/groups-members.js` | 142 | enrollments, students, groups |
 | `web/js/modules/guides.js` | 38 | start |

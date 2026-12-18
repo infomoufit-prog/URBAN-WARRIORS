@@ -151,7 +151,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         },
         {
@@ -1835,7 +1835,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         },
         {
@@ -1882,7 +1882,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         },
         {
@@ -1924,7 +1924,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         },
         {
@@ -2719,7 +2719,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         }
       ],
@@ -2885,7 +2885,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         }
       ],
@@ -2928,7 +2928,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         }
       ],
@@ -2966,7 +2966,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         },
         {
@@ -2981,16 +2981,17 @@
     {
       "guide_id": "explore-landing",
       "title": "Explorar Kombax desde la portada",
-      "meaning": "Explorar Kombax agrupa Descubrir, Showcase y Kombax Social. Ver productos de Showcase no exige cuenta; comprar y entrar en Kombax Social sí.",
+      "meaning": "Explorar Kombax muestra cuatro accesos: Descubrir, Showcase, Kombax Social y Kombax Events. Ver productos de Showcase no exige cuenta; comprar y entrar a las áreas protegidas sí.",
       "prerequisites": [
-        "No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla.",
+        "Que aparezca una tarjeta no activa el directorio público, el catálogo público de eventos, los adjuntos ni los cobros de Stripe.",
         "Si hay sesión, el botón de cuenta de la portada es Ir a mi cuenta. No es necesario crear otra cuenta para cambiar de espacio."
       ],
       "steps": [
         "En la portada tienes los accesos de Club, Perfil y Explorar Kombax. Debajo de Kombax Assist, abre la explicación «¿Qué es Kombax?». El apartado «Qué puedes hacer» resume Descubrir, clubes, cobros, Events, Showcase, Social, perfiles y federaciones, familias y ayuda.",
         "Pulsa Explorar Showcase para buscar, filtrar y abrir productos sin cuenta. Para comprar o hacer un pedido, inicia sesión o crea una cuenta.",
-        "Pulsa Buscar peleadores cuando el directorio público esté disponible. La vista de prueba no contiene inscripciones reales. Solo se muestran fichas autorizadas para esa modalidad de acceso.",
-        "Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso al feed, los perfiles privados ni los mensajes.",
+        "Pulsa Descubrir para buscar peleadores y consultar carnets autorizados. Si el directorio público todavía no está activado, inicia sesión para entrar al espacio Descubrir.",
+        "Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.",
+        "Pulsa Kombax Events. Si la exploración pública de eventos todavía no está activada, inicia sesión para consultar los eventos y participar.",
         "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles."
       ],
       "checks": [
@@ -3001,7 +3002,7 @@
       "troubleshooting": [
         {
           "question": "No encuentro la opción de explorar kombax desde la portada, ¿qué reviso?",
-          "answer": "Comprueba la cuenta, el espacio y la identidad activos. No des por activado el directorio público ni por listo Stripe solo porque exista un acceso en pantalla."
+          "answer": "Comprueba la cuenta, el espacio y la identidad activos. Que aparezca una tarjeta no activa el directorio público, el catálogo público de eventos, los adjuntos ni los cobros de Stripe."
         },
         {
           "question": "¿Cómo compruebo el resultado en explorar kombax desde la portada?",
@@ -3012,7 +3013,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "71a314c7f570aea5fd8d7792e3a8847884ff8c54cb1dcbfb3bcd73f9de7c26b3",
+          "sha256": "b6825ecab3b267ac1cb00ddc511c672702182dce6e3d3085e0243c00dfbcefdf",
           "line": 126
         },
         {

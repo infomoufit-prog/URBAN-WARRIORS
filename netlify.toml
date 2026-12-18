@@ -2,6 +2,10 @@
 [build]
   command = "npm run release:build"
   publish = "publish"
+[context.production.environment]
+  KX_ENABLE_EVENT_WORKSPACE_PRODUCTION = "true"
+  KX_ENABLE_EVENT_MEDIA_RELEASE = "false"
+
 [build.environment]
   NODE_VERSION = "22"
 [[headers]]

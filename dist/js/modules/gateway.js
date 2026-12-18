@@ -247,6 +247,34 @@ function gatewayExploreSocial(onBack){
   if(releaseReady('publicSocialExplorer'))return openGatewayPublicExplorer({kind:'social',onBack});
   return openGlobalAuth({onBack,onAuthenticated:open,entryMessage:gatewayExploreCopy()[5],onEmailConfirmation:onBack});
 }
+const EXPLORE_SIGNIN_COPY={
+  es:['Descubrir','Entra para buscar peleadores y consultar carnets.','Entra para consultar los eventos y participar.'],
+  ca:['Descobrir','Accedeix per cercar lluitadors i consultar carnets.','Accedeix per consultar els esdeveniments i participar-hi.'],
+  en:['Discover','Sign in to find fighters and view sports cards.','Sign in to browse events and take part.'],
+  fr:['Découvrir','Connectez-vous pour trouver des combattants et leurs fiches.','Connectez-vous pour consulter les événements et y participer.'],
+  de:['Entdecken','Melde dich an, um Kämpfer und Sportprofile zu finden.','Melde dich an, um Veranstaltungen zu sehen und teilzunehmen.'],
+  it:['Scopri','Accedi per trovare atleti e consultare le schede.','Accedi per vedere gli eventi e partecipare.'],
+  pt:['Descobrir','Inicia sessão para encontrar lutadores e consultar fichas.','Inicia sessão para ver eventos e participar.'],
+  fil:['Tumuklas','Mag-sign in para makahanap ng mga atleta at sports card.','Mag-sign in para tingnan at salihan ang mga event.'],
+  th:['ค้นหา','เข้าสู่ระบบเพื่อค้นหานักสู้และดูประวัตินักกีฬา','เข้าสู่ระบบเพื่อดูกิจกรรมและเข้าร่วม']
+};
+const exploreSignInCopy=()=>EXPLORE_SIGNIN_COPY[kxGetLocale().split('-')[0]]||EXPLORE_SIGNIN_COPY.en;
+function gatewayExploreWithAccount(kind,onBack){
+ const events=kind==='events',copy=exploreSignInCopy();
+ if(events&&releaseReady('publicEventsExplorer'))return openGatewayPublicExplorer({kind,onBack});
+ const open=()=>{
+  if(!state.session?.id||state.session.support_mode)return;
+  if(state.session.platform_legal_required||state.session.birth_date_required)return finishAccountEntry({onBack,destination:'account'});
+  if(events)return openGlobalArea(renderKombaxEvents,{onBack,title:'KOMBAX Events'});
+  return openGlobalArea(async()=>{
+    const discovery=await gatewayLazy('./kombax-discovery.js');
+    return discovery.renderDiscoverPage({onBack,view:'opportunities'});
+  },{onBack,title:copy[0]});
+ };
+ if(state.session?.id)return open();
+ return openGlobalAuth({onBack,onAuthenticated:open,onEmailConfirmation:onBack,entryMessage:copy[events?2:1]});
+}
+
 export function openGatewayPublicExplorer({kind,selection=null,onBack=()=>renderKombaxGateway()}={}){
  const events=kind==='events';if(!['social','events'].includes(kind)||!releaseReady(events?'publicEventsExplorer':'publicSocialExplorer'))return;
  const valid=id=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id||'');let selected=valid(selection)?selection:null;
@@ -276,6 +304,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   const previewEntry=['127.0.0.1','localhost'].includes(location.hostname)&&(!publicDirectoryEnabled||location.pathname==='/inicio-prueba');
   const directoryHref=previewEntry?'/directorio-deportivo.html?demo=1':publicDirectoryEnabled?'/directorio-deportivo':'';
   const explore=gatewayExploreCopy();
+  const exploreSignIn=exploreSignInCopy();
   const assistIntro={
     es:['Asistente virtual','¿Necesitas ayuda?','Soy Kombax Assist. Pregúntame gratis cómo usar Kombax, sin crear una cuenta.','Hablar con Assist'],
     ca:['Assistent virtual','Necessites ajuda?','Soc Kombax Assist. Pregunta’m gratis com fer servir Kombax, sense crear cap compte.','Parla amb Assist'],
@@ -329,9 +358,9 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
         </button>
       </div>
       <section class="gateway-explore" aria-labelledby="gateway-explore-title"><h2 id="gateway-explore-title">${esc(explore[0])}</h2><div class="gateway-explore-grid">
-        ${directoryHref?gatewayExploreTile("gateway-fight-directory",homeActions[4],previewEntry?accessCopy("demo"):homeActions[5],"discover",directoryHref):""}
+        ${gatewayExploreTile("gateway-fight-directory",exploreSignIn[0],directoryHref?(previewEntry?accessCopy("demo"):homeActions[5]):exploreSignIn[1],"discover",directoryHref)}
         ${gatewayExploreTile("gateway-marketplace",explore[1],explore[2],"showcase")}
-        ${gatewayExploreTile("gateway-social-entry",explore[3],releaseReady("publicSocialExplorer")?explorerCopy().socialHint:explore[4],"social")}${releaseReady("publicEventsExplorer")?gatewayExploreTile("gateway-events-entry",explorerCopy().eventTile,explorerCopy().eventHint,"events"):""}
+        ${gatewayExploreTile("gateway-social-entry",explore[3],releaseReady("publicSocialExplorer")?explorerCopy().socialHint:explore[4],"social")}${gatewayExploreTile("gateway-events-entry",explorerCopy().eventTile,releaseReady("publicEventsExplorer")?explorerCopy().eventHint:exploreSignIn[2],"events")}
       </div></section>
       <div id="gateway-pilot-entry" class="gateway-pilot-entry" hidden></div>
       <div class="gateway-commercial-entry"><button class="btn btn-ghost" id="gateway-pricing" type="button">${t('marketing.gateway.home.pricing')}</button><small>${t('marketing.gateway.home.pricingHint')}</small></div>
@@ -345,7 +374,8 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   document.getElementById('gateway-club')?.addEventListener('click',onClubDirectory);
   document.getElementById('gateway-marketplace')?.addEventListener('click',()=>gatewayExploreShowcase(back,showcasePreview));
   document.getElementById('gateway-social-entry')?.addEventListener('click',()=>gatewayExploreSocial(back));
-  document.getElementById('gateway-events-entry')?.addEventListener('click',()=>openGatewayPublicExplorer({kind:'events',onBack:back}));
+  if(!directoryHref)document.getElementById('gateway-fight-directory')?.addEventListener('click',()=>gatewayExploreWithAccount('discover',back));
+  document.getElementById('gateway-events-entry')?.addEventListener('click',()=>gatewayExploreWithAccount('events',back));
   document.getElementById('gateway-direct')?.addEventListener('click',onDirectProfiles);
   document.getElementById('gateway-account-login')?.addEventListener('click',()=>typeof onAccountAccess==='function'?onAccountAccess():openMyAccount({onBack:back}));
   document.getElementById('gateway-pricing')?.addEventListener('click',()=>renderCommercialDiscovery({onBack:back,onSelectPlan:selection=>startCommercialOnboarding(selection,{onBack:back})}));
