@@ -22,7 +22,7 @@ const magic=(b,m)=>{
  m==='video/mp4'?b.length>=16&&txt(4,4)==='ftyp':
  m==='video/webm'?b.length>=8&&[26,69,223,163].every((v,i)=>b[i]===v):false;
 };
-export function createEventMediaTransport({enabled,eventAllowed,auth,scope,storage,codec,corsOrigin,multipartLimit=LIMIT,maxVideoBytes=MAX}){
+export function createEventMediaTransport({enabled,eventAllowed,auth,scope,storage,codec,corsOrigin,multipartLimit=LIMIT,maxVideoBytes=MAX,reservationRequired=false}){
  const wrap=(response,origin)=>{if(origin&&origin===corsOrigin){response.headers.set('Access-Control-Allow-Origin',origin);response.headers.set('Vary','Origin');}return response;};
  async function run(req){
   if(!enabled)return denied();
@@ -57,9 +57,9 @@ export function createEventMediaTransport({enabled,eventAllowed,auth,scope,stora
    ||(IMG.includes(mime)?frames!==1:!Number.isFinite(seconds)||seconds<=0||seconds>15)
    ||IMG.includes(f.type)!==IMG.includes(mime))return denied(415);
    const id=mediaId(await hash(new TextEncoder().encode([e,r,a,q].join(':'))));
-   const key=e+'/'+r+'/'+id;
+   const key=e+'/'+r+'/'+id; const h=reservationRequired?await hash(bytes):null; if(reservationRequired&&!await scope({e,r,a,op:'reserve',i:id,q,m:mime,n:bytes.length,h}))return denied();
    if(!await storage.putIfAbsent(key,bytes,mime))return denied(409);
-   if(!await scope({e,r,a,op:'commit',i:id,q,m:mime,n:bytes.length}))return denied();
+   if(!await scope({e,r,a,op:reservationRequired?'finalize':'commit',i:id,q,m:mime,n:bytes.length,h}))return denied();
    return Response.json({id,mime},{headers});
   }
   if(req.method==='GET'){

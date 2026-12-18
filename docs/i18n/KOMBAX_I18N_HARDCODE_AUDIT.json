@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:08:15.875Z",
+  "generated_at": "2026-12-18T22:33:53.214Z",
   "policy": "All KOMBAX-generated visible copy must use i18n. User-created content remains original and may be translated on demand in a later feature.",
   "files_scanned": 187,
   "system_ui_candidates": 3072,
@@ -17620,105 +17620,105 @@
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 750,
+      "line": 753,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "try{const [status,profiles]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles()]);if(!current())return;socialStatus=status;ownProfiles=profiles;if(context.profileId){const requested=ownProfiles.find(p=>p.id===context.socialId);if(!requested)throw new Error('Esta identidad aún no tiene perfil "
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 755,
+      "line": 758,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Guardados','Colección privada: solo tú puedes ver lo que has guardado.',socialHeaderActions(),'KOMBAX Social')}${tabBar()}<div id=\"kombax-saved-list\"><div class=\"loading-card\">Cargando guardados…</div></div></div>`);bindCommon();"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 759,
+      "line": 762,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.innerHTML=rows.length?`<div class=\"kombax-saved-list\">${rows.map(x=>`<article><div><span class=\"page-kicker\">${esc(TYPE_LABEL[x.tipo]||x.tipo)} · ${dtFmt(x.creado_en)} · ${esc(x.audiencia_label||'Público')}</span><button type=\"button\" class=\"kx-saved-author\" data-social-profile-open=\"${esc(x.autor_id)}\">${esc(x.aut"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 762,
+      "line": 765,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudieron cargar los guardados',humanError(error)||'Revisa la conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 766,
+      "line": 769,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader('Mi red','Contactos y conexiones KOMBAX. Tu red es privada: solo tú y las identidades que gestionas ven esta lista. Ni tu red ni su tamaño se muestran públicamente.',socialHeaderActions(`<button type=\"button\" class=\"btn btn-primary\" id=\"kx-add-n"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 769,
+      "line": 772,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!networkProfiles.length){box.innerHTML=empty('Sin identidad de red disponible','Tu perfil Social debe estar activo para gestionar Mi red. Si acabas de verificar tu afiliación, vuelve a entrar en Social.');return;}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 776,
+      "line": 779,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "box.innerHTML=`${identityChoice}<div class=\"kx-relations-toolbar\"><button type=\"button\" class=\"btn btn-ghost btn-sm\" id=\"kx-add-network-inline\">${icon('plus',{size:14})} Buscar contactos</button></div>${rows.length?`<div class=\"kx-relations-list\">${rows.map(r=>`<article><header><div><span class=\"page-kicker\">${esc(RELA"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 781,
+      "line": 784,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "b.dataset.kxRelationState==='confirmed'?'Aceptar en mi red':b.dataset.kxRelationState==='rejected'?'Rechazar solicitud':'Eliminar de mi red',"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 784,
+      "line": 787,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{confirmText:b.dataset.kxRelationState==='confirmed'?'Aceptar':'Continuar',danger:b.dataset.kxRelationState!=='confirmed'}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 786,
+      "line": 789,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){box.innerHTML=empty('No se pudo cargar tu red',humanError(error)||'No se pudo comprobar esta conexión.');}"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 790,
+      "line": 793,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labels={allowed:'Permitir / restaurar',review:'Mantener en revisión',hidden:'Ocultar contenido',warning:'Registrar advertencia',suspended:'Suspender perfil',escalated:'Escalar al Owner'};"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 791,
+      "line": 794,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:labels[decision]||'Decisión de moderación',subtitle:`${report.objetivo_tipo} · ${report.motivo}. La decisión queda registrada con motivo, evidencia y nivel de confianza.`,fields:[{name:'reason_code',label:'Código de motivo',required:true,value:report.motivo||'policy_review',help:'Minúsculas y guion bajo"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 795,
+      "line": 798,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`<div class=\"kombax-social-page\">${socialHeader()}${pageHeader(t('social.safety.title'),t('social.safety.subtitle'),socialHeaderActions(),'KOMBAX Social')}${tabBar()}${guardianConsentPanel()}<div class=\"kombax-safety-grid\"><article>${icon('shieldCheck',{size:30})}<strong>${t('social.safety.separation')}</st"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 796,
+      "line": 799,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-minor-consent]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.kombaxSocial.decideMinorConsent(b.dataset.consentId,b.dataset.kxMinorConsent);toast(b.dataset.kxMinorConsent==='approved'?'Acceso Social autorizado':'Solicitud rechazada');await renderKom"
     },
     {
       "file": "web/js/modules/kombax-social.js",
-      "line": 801,
+      "line": 804,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "consoleBox.innerHTML=`<div class=\"kx-moderation-head\"><div><span class=\"page-kicker\">MODERACIÓN KOMBAX</span><h3>${t('social.safety.queue')}</h3><p>Rol separado del Owner: puede moderar contenido, pero no Finanzas, documentos privados, roles críticos ni configuración.</p></div>${badge(String(reports.length),reports.len"

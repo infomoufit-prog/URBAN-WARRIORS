@@ -11,7 +11,7 @@ const png=new Uint8Array(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HA
 const auth=a=>'Bearer user_fixture_token_'+a;
 const json=(x,init)=>Response.json(x,init);
 test('same-origin Netlify media: scope, no public signed URLs, same reference revoked, bound and fails closed',async()=>{
- const events=[],blobs=new Map(),posts=new Set();let second=true;
+ const events=[],blobs=new Map(),posts=new Set(),holds=new Map();let second=true,denyHold=false;
  const fetchImpl=async(url,input)=>{
   events.push({url,auth:input.headers.Authorization});assert.ok(url.startsWith(supabase));
   const pathname=new URL(url).pathname;
@@ -24,7 +24,7 @@ test('same-origin Netlify media: scope, no public signed URLs, same reference re
    const p=JSON.parse(input.body);
    if(p.e!==e||p.r!==room)return json(false);
    if(p.op==='mayUpload')return json(p.a===actor);
-   if(p.op==='commit'){posts.add(p.i);return json(true);}
+   if(p.op==='reserve'){assert.match(pathname,/app_kx_event_media_reserve_r330/);if(denyHold)return json(false);assert.match(p.h,/^[0-9a-f]{64}$/);holds.set(p.i,p.h);return json(true);} if(p.op==='finalize'){assert.equal(holds.get(p.i),p.h);posts.add(p.i);return json(true);}
    if(p.op==='read')return json(posts.has(p.i)&&(p.a===actor||(p.a===viewer&&second)));
   }
   const m=pathname.match(/\/kx-private-event-media-r322\/(.*)$/);
@@ -41,7 +41,7 @@ test('same-origin Netlify media: scope, no public signed URLs, same reference re
  const gateway=eventMediaGateway(env,{fetchImpl,codec});
  assert.equal((await gateway(upload(outsider))).status,404);
  assert.equal((await gateway(new Request(fn,{method:'POST',headers:{Authorization:auth(actor),'Content-Type':'multipart/form-data; boundary=a','Content-Length':String(4*1024*1024+1)},body:'x'}))).status,413);
- const stored=await gateway(upload(actor));assert.equal(stored.status,200);const obj=await stored.json();assert.deepEqual(Object.keys(obj).sort(),['id','mime']);
+ denyHold=true;assert.equal((await gateway(upload(actor))).status,404);assert.equal(blobs.size,0);denyHold=false;const stored=await gateway(upload(actor));assert.equal(stored.status,200);const obj=await stored.json();assert.deepEqual(Object.keys(obj).sort(),['id','mime']);
  const ref=fn+'?eventId='+e+'&room='+room+'&id='+obj.id;
  const read=(who,url=ref)=>new Request(url,{headers:{Authorization:auth(who)}});
  const known=await gateway(read(viewer));assert.equal(known.status,200);assert.equal(known.headers.get('Cache-Control'),'private, no-store');assert.deepEqual(new Uint8Array(await known.arrayBuffer()),png);

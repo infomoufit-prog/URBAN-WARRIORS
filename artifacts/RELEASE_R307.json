@@ -1,12 +1,18 @@
 {
   "revision": "R307",
-  "context": "local-production-build",
+  "context": "production",
   "demoAssets": false,
   "backendCapabilities": {
     "nativePush": true,
     "studentInvites": true,
     "terminalReconciliation": true,
-    "counterSales": true
+    "counterSales": true,
+    "groupImages": false,
+    "eventParticipantChat": false,
+    "publicSocialExplorer": false,
+    "publicEventsExplorer": false,
+    "eventWorkspace": true,
+    "eventWorkspaceMedia": false
   },
   "supabaseHost": "poggsobhtutbuagjiydc.supabase.co"
 }

@@ -40,17 +40,28 @@ export function messagingHeader(actions=''){
   return '<header class="page-head kx-messaging-overview"><div class="kx-messaging-overview-copy"><span class="kx-messaging-overview-kicker">'+icon('message',{size:16})+' KOMBAX</span><h1>'+esc(title)+'</h1><p>'+esc(subtitle)+'</p></div><div class="page-actions">'+actions+'</div></header>';
 }
 
-const INBOX_CHANNELS=Object.freeze({
-  social:{title:'navigation.inbox.socialTitle',body:'navigation.inbox.socialBody',asset:'hero-social.webp',icon:'network',brand:'KOMBAX SOCIAL'},
-  showcase:{title:'navigation.inbox.showcaseTitle',body:'navigation.inbox.showcaseBody',asset:'hero-showcase.webp',icon:'shoppingBag',brand:'KOMBAX SHOWCASE'},
-  events:{title:'navigation.inbox.private',body:'navigation.inbox.private',asset:'hero-events.webp',icon:'calendar',brand:'KOMBAX EVENTS'},
-  groups:{title:'navigation.inbox.groupsTitle',body:'navigation.inbox.groupsBody',asset:'hero-group-messaging.svg',icon:'users',brand:'KOMBAX'}
+
+const MESSAGING_CHANNELS=Object.freeze({
+  social:['navigation.inbox.socialTitle','navigation.inbox.socialBody','network'],
+  showcase:['navigation.inbox.showcaseTitle','navigation.inbox.showcaseBody','shoppingBag'],
+  events:['navigation.routes.events','navigation.inbox.private','calendar'],
+  groups:['navigation.inbox.groupsTitle','navigation.inbox.groupsBody','users']
 });
-export function messagingCover(channel){
-  const key=Object.hasOwn(INBOX_CHANNELS,channel)?channel:'social';
-  const data=INBOX_CHANNELS[key];
-  const image=new URL('../../assets/brand-heroes/'+data.asset,import.meta.url).href;
-  return `<section class="kx-inbox-cover kx-inbox-cover-${key}"><img src="${esc(image)}" alt="" aria-hidden="true" decoding="async"><div class="kx-inbox-cover-copy"><span>${icon(data.icon,{size:17})}${data.brand}</span><h2>${esc(t(data.title))}</h2><p>${esc(t(data.body))}</p></div></section>`;
+function channelContent(channel,copy={}){
+  const [title,body,symbol]=MESSAGING_CHANNELS[channel]||MESSAGING_CHANNELS.social;
+  return {title:copy.title||t(title),body:copy.body||t(body),symbol};
+}
+export function messagingCards({showEvents=false,showGroups=false,eventCopy={}}={}){
+  const channels=['social','showcase',...(showEvents?['events']:[]),...(showGroups?['groups']:[])];
+  return '<nav class="kx-messaging-grid" aria-label="'+esc(t('navigation.routes.conversations'))+'">'+channels.map(key=>{
+    const {title,body,symbol}=channelContent(key,key==='events'?eventCopy:{});
+    const attrs=key==='groups'?' data-kx-conversations-club-groups hidden':' data-kx-conversation-channel="'+key+'"';
+    return '<button type="button" class="kx-messaging-tile"'+attrs+'><span class="kx-messaging-tile-icon" aria-hidden="true">'+icon(symbol,{size:21})+'</span><span class="kx-messaging-tile-copy"><strong'+(key==='groups'?' data-group-quick-label':'')+'>'+esc(title)+'</strong><small>'+esc(body)+'</small><small class="kx-messaging-unread" data-kx-messaging-unread="'+key+'" aria-live="polite" hidden></small></span><span class="kx-messaging-tile-arrow" aria-hidden="true">'+icon('chevronRight',{size:17})+'</span></button>';
+  }).join('')+'</nav>';
+}
+export function messagingChannelHeader(channel,actions='',copy={}){
+  const {title,body,symbol}=channelContent(channel,copy);
+  return '<header class="page-head kx-messaging-channel-head"><div class="kx-messaging-channel-copy"><span class="kx-messaging-tile-icon" aria-hidden="true">'+icon(symbol,{size:21})+'</span><div><h1>'+esc(title)+'</h1><p>'+esc(body)+'</p></div></div><div class="page-actions">'+actions+'</div></header>';
 }
 
 export function chatInitialsAvatar(name=''){

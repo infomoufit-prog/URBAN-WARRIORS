@@ -9,6 +9,8 @@ import { esc, money, dtFmt, humanError } from '../core/utils.js';
 import { KOMBAX_BRAND, platformFeatures } from '../core/platform.js';
 import { pageHeader, empty, openForm, openDetail, confirmDialog, toast, setError, setMainHtml, subviewActions, bindSubviewActions } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
+import { messagingChannelHeader } from '../ui/conversation-ui.js';
+import { messagingLegacyLabel } from '../i18n/messaging-overview-copy.js';
 import { openKombaxPublicProfile } from './public-profile.js';
 import { brandHero } from '../ui/brand-hero.js';
 import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js';
@@ -211,17 +213,24 @@ async function openShowcaseInquiryThread(inquiry,{onUpdated=()=>{}}={}){
   }));
 }
 
-async function renderShowcaseMyInquiries(){
-  activeView='inquiries';
-  setMainHtml(`<div class="kombax-showcase-page">${showcaseBrand()}${pageHeader('Mis consultas de Showcase','Conversaciones vinculadas a productos y servicios.',subviewActions({backId:'showcase-back-catalog',closeId:'showcase-close-catalog',backLabel:'Volver al escaparate'}),'KOMBAX Showcase')}<div id="showcase-inquiries-list" class="loading-card">Cargando consultas…</div></div>`);
-  bindSubviewActions(document,{backId:'showcase-back-catalog',closeId:'showcase-close-catalog',onBack:()=>{activeView='catalog';loadCatalog(false);},onClose:()=>{activeView='catalog';loadCatalog(false);}});
-  const box=document.getElementById('showcase-inquiries-list');
+export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=null}={}){
+  const session=state.session;if(!session?.id||session.support_mode)return;
+  const embedded=typeof messagingBack==='function';if(!embedded)activeView='inquiries';
+  const dismiss=messagingBack||(()=>{activeView='catalog';loadCatalog(false);});
+  const actions=subviewActions({backId:'showcase-back-catalog',closeId:'showcase-close-catalog',backLabel:t('common.actions.back')});
+  if(embedded)setMainHtml('<div class="kx-conversations-page kx-showcase-messaging">'+messagingChannelHeader('showcase',actions)+(onLegacy?'<button type="button" class="btn btn-ghost" id="kx-showcase-legacy">'+esc(messagingLegacyLabel(kxGetLocale()))+'</button>':'')+'<div id="showcase-inquiries-list" class="loading-card">'+esc(t('common.states.loading'))+'</div></div>');
+  else setMainHtml(`<div class="kombax-showcase-page">${showcaseBrand()}${pageHeader('Mis consultas de Showcase','Conversaciones vinculadas a productos y servicios.',subviewActions({backId:'showcase-back-catalog',closeId:'showcase-close-catalog',backLabel:'Volver al escaparate'}),'KOMBAX Showcase')}<div id="showcase-inquiries-list" class="loading-card">Cargando consultas…</div></div>`);
+  bindSubviewActions(document,{backId:'showcase-back-catalog',closeId:'showcase-close-catalog',onBack:dismiss,onClose:dismiss});
+  const box=document.getElementById('showcase-inquiries-list');if(!box)return;
+  document.getElementById('kx-showcase-legacy')?.addEventListener('click',onLegacy);
+  const live=()=>box.isConnected&&state.session===session;
   try{
     const rows=await repos.kombaxShowcase.myInquiries(100);
+    if(!live())return;
     box.className='kx-showcase-inquiry-list';
     box.innerHTML=rows.length?rows.map(i=>`<article><div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.marca_nombre||'Proveedor')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class="btn btn-primary btn-sm" data-kx-open-inquiry="${esc(i.id)}">Abrir consulta</button></article>`).join(''):empty('Todavía no hay consultas','Desde cada producto puedes pulsar «Me interesa» para solicitar información.');
-    box.querySelectorAll('[data-kx-open-inquiry]').forEach(button=>button.addEventListener('click',()=>{const i=rows.find(x=>String(x.id)===String(button.dataset.kxOpenInquiry));if(i)openShowcaseInquiryThread(i,{onUpdated:renderShowcaseMyInquiries}).catch(setError);}));
-  }catch(error){box.className='';box.innerHTML=empty('No se pudieron cargar tus consultas',humanError(error));}
+    box.querySelectorAll('[data-kx-open-inquiry]').forEach(button=>button.addEventListener('click',()=>{const i=rows.find(x=>String(x.id)===String(button.dataset.kxOpenInquiry));if(i&&live())openShowcaseInquiryThread(i,{onUpdated:()=>live()&&renderShowcaseMyInquiries({messagingBack,onLegacy})}).catch(setError);}));
+  }catch(error){if(!live())return;box.className='';box.innerHTML=empty('No se pudieron cargar tus consultas',humanError(error));}
 }
 
 async function openShowcaseProviderInquiries(brand){

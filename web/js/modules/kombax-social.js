@@ -709,10 +709,13 @@ function renderMessagingOverview(context={}){
   setMainHtml('<div class="kx-conversations-page kx-messaging-home">'+messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')}))+links+assist+'</div>');
   const page=document.querySelector('.kx-messaging-home'), session=state.session;
   if(!page)return;
-  if(session?.id&&!session.support_mode&&!context.profileId){
+  // Account-wide unread totals never belong in a club or managed-profile workspace.
+  const accountId=session?.id;
+  const isAccountScope=s=>Boolean(s?.id===accountId&&s?.scope==='kombax'&&!s.club_id&&!s.support_mode&&!context.profileId);
+  if(accountId&&isAccountScope(session)){
     const indicator=page.querySelector('[data-kx-messaging-unread="social"]');
     void repos.kombaxSocial.headerActivity().then(rows=>{
-      if(!indicator||!page.isConnected||state.session!==session)return;
+      if(!indicator||!page.isConnected||state.session!==session||!isAccountScope(state.session))return;
       const row=Array.isArray(rows)?rows[0]:rows;
       const raw=row?.message_unread;
       const count=typeof raw==='number'||(typeof raw==='string'&&/^\d+$/.test(raw))?Number(raw):0;

@@ -2963,8 +2963,8 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/brand-business.js` | 113 | profile-brand |
 | `web/js/modules/brand-hub.js` | 2 | profile-brand |
 | `web/js/modules/club-counter-sales.js` | 66 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/club-group-access.js` | 47 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/club-groups-pilot.js` | 247 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/club-group-access.js` | 54 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/club-groups-pilot.js` | 286 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/club-kombax-hub.js` | 86 | profile |
 | `web/js/modules/club-poster.js` | 23 | profile |
 | `web/js/modules/club-profile.js` | 113 | profile |
@@ -2999,7 +2999,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
 | `web/js/modules/kombax-events.js` | 1543 | events, profile-events, events-explore, events-create |
 | `web/js/modules/kombax-home.js` | 73 | identity-choose |
-| `web/js/modules/kombax-social.js` | 818 | explore-landing, social, member-social, social-explore, social-publish |
+| `web/js/modules/kombax-social.js` | 821 | explore-landing, social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
 | `web/js/modules/managed-profile-hub.js` | 175 | identity-choose |
 | `web/js/modules/media-content-center.js` | 36 | social-media |

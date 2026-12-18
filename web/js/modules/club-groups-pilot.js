@@ -34,9 +34,9 @@ async function show(session,access,onBack){
  }
  const live=()=>root?.isConnected&&state.session===session;
  const call=(...a)=>{if(!live())throw Error('GROUPS_CONTEXT_CHANGED');return access.command(...a);};
- let rooms=[],manager=false,current=null,messages=[],reply=null,requestId=null,pendingBody=null,status='',tab='notices';
+ let rooms=[],invitations=[],manager=false,current=null,messages=[],reply=null,requestId=null,pendingBody=null,status='',tab='notices';
  const button=(action,key,extra='')=>`<button type="button" class="btn btn-ghost btn-sm" data-act="${action}" ${extra}>${esc(L(key))}</button>`;
- let busy=false,privateReady=false;
+ let busy=false,privateReady=false,blockReady=false,blockProbeDone=false;
  const images=createGroupImageView({root,session,enabled:releaseReady('groupImages'),live,label:L,token:async()=>{const auth=await client.fresh();return auth?.user?.id===session.id?auth.access_token:null;},onUploaded:async roomId=>{if(live()&&current===roomId){await load();draw();}}});
  let audioContext=null;
  const prefsKey=id=>['kx-group-alerts-v1',session.id,session.club_id,id].join(':');
@@ -94,6 +94,36 @@ async function show(session,access,onBack){
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
  }
 
+ async function openBlocked(){
+  if(!live()||!blockReady)return;
+  const dialog=document.createElement('dialog');dialog.className='kx-private-roster';
+  const heading=document.createElement('h2');heading.id='kx-private-block-list-heading';heading.textContent=L('privateBlocked');dialog.setAttribute('aria-labelledby',heading.id);
+  const header=document.createElement('header');const x=document.createElement('button');x.type='button';x.className='icon-btn kx-subview-close';x.setAttribute('aria-label',t('common.actions.close'));x.innerHTML=icon('close',{size:18});x.onclick=()=>dialog.close();header.append(heading,x);
+  const scope=document.createElement('p');scope.textContent=L('privateBlockScope');
+  const close=document.createElement('button');close.type='button';close.className='btn btn-ghost';
+  close.textContent=L('cancel');close.onclick=()=>dialog.close();
+  const results=document.createElement('div');const hint=document.createElement('p');hint.setAttribute('role','status');
+  dialog.append(header,scope,hint,results,close);root.append(dialog);
+  const usable=()=>live()&&dialog.isConnected&&dialog.open;
+  const drawBlocked=async()=>{
+   try{
+    const rows=await access.blocked();if(!usable())return;
+    if(!Array.isArray(rows))throw Error('PRIVATE_BLOCK_UNAVAILABLE');
+    results.replaceChildren();
+    if(!rows.length){results.textContent=L('privateBlockEmpty');return;}
+    rows.forEach(row=>{
+     const line=document.createElement('p'),name=document.createElement('span'),unblock=document.createElement('button');
+     name.textContent=row.name||L('privateNoName');unblock.type='button';unblock.className='btn btn-ghost btn-sm';unblock.textContent=L('privateUnblock');
+     unblock.onclick=async()=>{if(!usable()||unblock.disabled)return;unblock.disabled=true;hint.textContent='';
+      try{await access.unblock(row.id);if(usable())await drawBlocked();}
+      catch{if(usable()){hint.textContent=L('fail');unblock.disabled=false;}}};
+     line.append(name,' ',unblock);results.append(line);
+    });
+   }catch{if(usable())hint.textContent=L('fail');}
+  };
+  dialog.addEventListener('close',()=>{dialog.remove();if(live())void task(async()=>{await load();draw();});},{once:true});
+  dialog.showModal();await drawBlocked();
+ }
  async function openRoster(ownerRoom=null){
   if(!live()||!privateReady)return;
   const dialog=document.createElement('dialog');
@@ -162,13 +192,15 @@ async function show(session,access,onBack){
   const room=rooms.find(g=>g.id===current);
   const items=rooms.filter(g=>g.kind===tab);
   const bound=id=>`data-id="${esc(id)}"`;
-  root.innerHTML=`<aside aria-label="${esc(L('title'))}"><div class="kx-live-tabs">${button('notices','notices',`aria-pressed="${tab==='notices'}"`)}${button('group','groups',`aria-pressed="${tab==='group'}"`)}</div>${items.map(g=>`<button class="btn btn-ghost kx-live-room" data-act="room" ${bound(g.id)} aria-pressed="${g.id===current}">${icon(g.kind==='notices'?'bell':'users',{size:17})}${esc(g.name)}</button>`).join('')||`<p>${esc(L('none'))}</p>`}${manager&&tab==='notices'&&!items.length?button('create-notices','noticeNew'):''}${manager&&tab==='group'&&privateReady?button('private-new','privateNew'):''}${manager&&tab==='group'? `<form data-form="group"><label>${esc(L('roomName'))}<input name="name" maxlength="90" required></label><button class="btn btn-primary">${esc(L('clubWide'))}</button></form>`:''}</aside><div class="kx-live-thread"><header><h2>${esc(room?.name||L(tab==='notices'?'notices':'groups'))}</h2>${room?.can_manage_private&&privateReady?button('private-manage','privateManage'):''}${room?button('room-alerts','alertSettings')+button(room.muted?'room-unmute':'room-mute',room.muted?'alertUnmute':'alertMute'):''}${button('refresh','reload')}</header><p data-live-status role="status">${esc(status)}</p>
-  ${room?`<div class="kx-live-messages">${messages.length>=60?button('older','older'):''}${[...messages].reverse().map(m=>`<article class="${m.mine?'own':''}" data-group-message-id="${esc(m.id)}"><small>${chatInitialsAvatar(m.author||'')}${esc(m.author||L('privateMember'))} · ${esc(new Date(m.created_at).toLocaleString())}</small>${m.reply_to?`<small>↳ ${esc(L('replying'))}</small>`:''}<p>${esc(m.body)}</p><details><summary>${esc(L('more'))}</summary><div>${room.restricted?'':button('reply','reply',bound(m.id))}${!m.mine?button(m.liked?'unlike':'like',m.liked?'unlike':'like',bound(m.id))+(room.restricted?'':button('report','report',bound(m.id))+button('block','block',bound(m.id))):''}<span>${Number(m.likes)||0} ♥</span></div></details></article>`).join('')||`<p>${esc(L('empty'))}</p>`}</div>${room.can_post?`<form data-form="message">${reply?`<div>${esc(L('replying'))} ${button('cancel','cancel')}</div>`:''}<label>${esc(L('compose'))}<textarea name="body" rows="2" maxlength="4000" required></textarea></label><button class="btn btn-primary">${esc(L('send'))}</button></form>`:`<p>${esc(L(room.archived_at?'archive':'readonly'))}</p>`}`:''}</div>`;
-  void images.refresh(room,messages);
+  const pending=tab==='group'&&invitations.length?`<section class="kx-live-room-invitations" aria-label="${esc(L('privateInvitations'))}"><h3>${esc(L('privateInvitations'))}</h3>${invitations.map(item=>`<div class="kx-group-invitation"><p>${esc(item.title)}</p>${button('accept-invitation','privateAccept',bound(item.id))}${button('decline-invitation','privateDecline',bound(item.id))}</div>`).join('')}</section>`:'';
+  root.innerHTML=`<aside aria-label="${esc(L('title'))}"><div class="kx-live-tabs">${button('notices','notices',`aria-pressed="${tab==='notices'}"`)}${button('group','groups',`aria-pressed="${tab==='group'}"`)}</div>${pending}${items.map(g=>`<button class="btn btn-ghost kx-live-room" data-act="room" ${bound(g.id)} aria-pressed="${g.id===current}">${icon(g.kind==='notices'?'bell':'users',{size:17})}${esc(g.name)}</button>`).join('')||`<p>${esc(L('none'))}</p>`}${manager&&tab==='notices'&&!items.length?button('create-notices','noticeNew'):''}${manager&&tab==='group'&&privateReady?button('private-new','privateNew'):''}${manager&&tab==='group'? `<form data-form="group"><label>${esc(L('roomName'))}<input name="name" maxlength="90" required></label><button class="btn btn-primary">${esc(L('clubWide'))}</button></form>`:''}</aside><div class="kx-live-thread"><header><h2>${esc(room?.name||L(tab==='notices'?'notices':'groups'))}</h2>${tab==="group"&&blockReady?button('private-blocks','privateBlocked'):''}${room?.can_manage_private&&privateReady?button('private-manage','privateManage'):''}${room?button('room-alerts','alertSettings')+button(room.muted?'room-unmute':'room-mute',room.muted?'alertUnmute':'alertMute'):''}${button('refresh','reload')}</header><p data-live-status role="status">${esc(status)}</p>
+  ${room?`<div class="kx-live-messages">${messages.length>=60?button('older','older'):''}${[...messages].reverse().map(m=>`<article class="${m.mine?'own':''}" data-group-message-id="${esc(m.id)}"><small>${chatInitialsAvatar(m.author||'')}${esc(m.author||L('privateMember'))} · ${esc(new Date(m.created_at).toLocaleString())}</small>${m.reply_to?`<small>↳ ${esc(L('replying'))}</small>`:''}<p>${esc(m.body)}</p><details><summary>${esc(L('more'))}</summary><div>${room.restricted?'':button('reply','reply',bound(m.id))}${!m.mine?button(m.liked?'unlike':'like',m.liked?'unlike':'like',bound(m.id))+(room.restricted?(blockReady?button('block','block',bound(m.id)):''):button('report','report',bound(m.id))+button('block','block',bound(m.id))):''}<span>${Number(m.likes)||0} ♥</span></div></details></article>`).join('')||`<p>${esc(L('empty'))}</p>`}</div>${room.can_post?`<form data-form="message">${reply?`<div>${esc(L('replying'))} ${button('cancel','cancel')}</div>`:''}<label>${esc(L('compose'))}<textarea name="body" rows="2" maxlength="4000" required></textarea></label><button class="btn btn-primary">${esc(L('send'))}</button></form>`:`<p>${esc(L(room.archived_at?'archive':'readonly'))}</p>`}`:''}</div>`;
+  void images.refresh(room?.privateProtocol?null:room,messages);
  }
  async function load(reset=true){
    const data=await call('rooms');
-   rooms=data.rooms||[];manager=data.canManage===true;
+   rooms=data.rooms||[];manager=data.canManage===true;invitations=Array.isArray(data.invitations)?data.invitations:[];
+   if(!blockProbeDone){blockProbeDone=true;blockReady=Array.isArray(await access.blocked().catch(()=>null));}
    current=rooms.find(x=>x.kind===tab&&x.id===current)?.id??rooms.find(x=>x.kind===tab)?.id??null;
    if(reset)messages=current?(await call('history',{roomId:current})).messages:[];
  }
@@ -178,6 +210,13 @@ async function show(session,access,onBack){
   const b=e.target.closest('button[data-act]');if(!b)return;
   const {act,id}=b.dataset;
   task(async()=>{
+   if(act==='private-blocks'){void openBlocked();return;}
+   if(act==='accept-invitation'||act==='decline-invitation'){
+    if(!invitations.some(item=>item.id===id))return;
+    await call(act==='accept-invitation'?'accept_invitation':'decline_invitation',{roomId:id});
+    if(act==='accept-invitation'){current=id;reply=null;requestId=null;pendingBody=null;}
+    status=L('done');await load();draw();return;
+   }
    if(act==='room-alerts'){openAlerts(rooms.find(x=>x.id===current));return;}
    if(act==='room-mute'||act==='room-unmute'){await call(act==='room-mute'?'mute':'unmute',{roomId:current});await load();draw();return;}
    if(act==='private-new'||act==='private-manage'){await openRoster(act==='private-manage'?rooms.find(x=>x.id===current):null);return;}
@@ -199,7 +238,7 @@ async function show(session,access,onBack){
       const accept=await new Promise(resolve=>{d.addEventListener('close',()=>resolve(d.returnValue==='submit'),{once:true});d.showModal();});
       const reason=d.querySelector('select').value;d.remove();if(!accept)return;
       await call('report',{roomId:current,messageId:id,reason});status=L('done');
-   }else if(act==='block'){if(!window.confirm(L('confirmBlock')))return;await call('block',{roomId:current,messageId:id});status=L('done');}
+   }else if(act==='block'){if(!window.confirm(L(rooms.find(room=>room.id===current)?.privateProtocol?'privateBlockScope':'confirmBlock')))return;await call('block',{roomId:current,messageId:id});status=L('done');}
    else if(act==='like'||act==='unlike'){await call(act,{roomId:current,messageId:id});}
    await load();draw();
   });
@@ -231,7 +270,7 @@ async function show(session,access,onBack){
   }
   if(!live()||current!==rid||busy||root.querySelector('dialog[open]')||root.querySelector('textarea')?.value)return 'idle';
   const latest=result.messages||[];
-  if(JSON.stringify(latest)===JSON.stringify(messages)){if(releaseReady('groupImages'))void images.refresh(rooms.find(r=>r.id===rid),messages);return 'idle';}
+  if(JSON.stringify(latest)===JSON.stringify(messages)){if(releaseReady('groupImages')){const activeRoom=rooms.find(r=>r.id===rid);if(activeRoom&&!activeRoom.privateProtocol)void images.refresh(activeRoom,messages);}return 'idle';}
   messages=latest;
   if(latest.some(m=>!m.mine&&!known.has(m.id)))cue(rooms.find(r=>r.id===rid));
   draw();return true;

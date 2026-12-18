@@ -277,8 +277,8 @@
     },
     {
       "path": "web/js/modules/club-group-access.js",
-      "sha256": "51510926ec93a3dd4bc7fb1035b13974697898a1584ace92cddaf627c0f5427c",
-      "lines": 47,
+      "sha256": "96109ddf82013e6b3c51b5f3e54ff1251d6354ff2dc4a7ba5b350079c773487d",
+      "lines": 54,
       "exports": [
         {
           "name": "clubGroupAccess",
@@ -292,8 +292,8 @@
     },
     {
       "path": "web/js/modules/club-groups-pilot.js",
-      "sha256": "deb30d7569a4eb80984ee15707a84bd3846863f623a4dc2e2f23680e0645b1ec",
-      "lines": 247,
+      "sha256": "10b8e21191380c57eeb8def06e77a998e0750dc297d4557763287bca85196dea",
+      "lines": 286,
       "exports": [
         {
           "name": "offerClubGroups",
@@ -1941,8 +1941,8 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "e7724347be0985a9e212cb36b3be943de5ca6a316f8ccfd49079de92b4ce71f0",
-      "lines": 818,
+      "sha256": "ebc488dd89b6047c9896ad5b49ec23c7bea487a582b1bf6e50209ebb4bce3fc1",
+      "lines": 821,
       "exports": [
         {
           "name": "openInstagramPostComposer",
@@ -1950,11 +1950,11 @@
         },
         {
           "name": "renderKombaxConversations",
-          "line": 730
+          "line": 733
         },
         {
           "name": "renderKombaxSocial",
-          "line": 806
+          "line": 809
         }
       ],
       "repositories": [
@@ -3809,7 +3809,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "e2685150e070b3ba82a7946139ab32b3d3f5370fe0f550192e6aa83872c6bf67"
+      "sha256": "916cbd15799bf40e3ab5306649f6ce15cc64b21ce13bacab728f37fd18e1839d"
     },
     {
       "path": "web/js/app.js",

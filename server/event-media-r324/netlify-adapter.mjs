@@ -14,7 +14,7 @@ export function eventMediaGateway(env,{fetchImpl=fetch,codec}={}){
  const on=env.KX_EVENTS_MEDIA_ENABLED==='true'&&validSite&&Boolean(service&&anon&&allowed.size&&codec);
  if(!on)return blocked;
  const fetchPath=(path,opts={})=>fetchImpl(project+path,{...opts,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8500)});
- const authHeaders={apikey:service,Authorization:'Bearer '+service};
+ const authHeaders=service.startsWith('sb_secret_')?{apikey:service}:{apikey:service,Authorization:'Bearer '+service};
  const storagePath=k=>'/storage/v1/object/'+bucket+'/'+k;
  const read=async k=>{
   const res=await fetchPath('/storage/v1/object/authenticated/'+bucket+'/'+k,{headers:authHeaders});
@@ -23,13 +23,13 @@ export function eventMediaGateway(env,{fetchImpl=fetch,codec}={}){
   return {mime,bytes:await boundedBody(res.body,outputLimit)};
  };
  const scope=async x=>{
-  const res=await fetchPath('/rest/v1/rpc/app_kx_event_media_r321',{method:'POST',
+  const reservation=['reserve','finalize'].includes(x.op); const res=await fetchPath('/rest/v1/rpc/'+(reservation?'app_kx_event_media_reserve_r330':'app_kx_event_media_r321'),{method:'POST',
    headers:{...authHeaders,'Content-Type':'application/json'},
-   body:JSON.stringify({e:x.e,r:x.r,a:x.a,op:x.op,i:x.i??null,q:x.q??null,m:x.m??null,n:x.n??null})});
+   body:JSON.stringify({e:x.e,r:x.r,a:x.a,op:x.op,i:x.i??null,q:x.q??null,m:x.m??null,n:x.n??null,...(reservation?{h:x.h}: {})})});
   return res.ok&&await res.json()===true;
  };
  const handler=createEventMediaTransport({enabled:true,multipartLimit:limit,maxVideoBytes:outputLimit,corsOrigin:site,codec,
-  eventAllowed:id=>allowed.has(id.toLowerCase()),scope,
+  eventAllowed:id=>allowed.has(id.toLowerCase()),scope,reservationRequired:true,
   auth:async authorization=>{
    const res=await fetchPath('/auth/v1/user',{headers:{apikey:anon,Authorization:authorization}});
    if(!res.ok)return null;

@@ -36,4 +36,10 @@ if(!healthAfter.includes('build:'+build)||!healthAfter.includes("'x-kombax-build
 }
 if(healthAfter!==healthBefore) await writeFile(healthPath,healthAfter,'utf8');
 
-console.log('KOMBAX public HTML, service worker and health endpoint synced to build '+build);
+const nativePath=resolve(root,'android/app/src/main/java/com/urbanwarriors/app/MainActivity.java');
+const nativeBefore=await readFile(nativePath,'utf8');
+const activeUA=/(settings\.setUserAgentString\([^\r\n]*?KOMBAXApp\/2\.0\.0-rc\.13\/)\d+(?=")/g;
+if([...nativeBefore.matchAll(activeUA)].length!==1)throw new Error('KOMBAX_ANDROID_USER_AGENT_NOT_UNIQUE');
+const nativeAfter=nativeBefore.replace(activeUA,(_m,prefix)=>prefix+build);
+if(nativeAfter!==nativeBefore)await writeFile(nativePath,nativeAfter,'utf8');
+console.log('KOMBAX HTML, PWA, health and active Android user agent synced to build '+build);

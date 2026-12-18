@@ -1337,7 +1337,7 @@ export const repos={
     inquiryRequest:(elemento_id,mensaje)=>backend.globalWriteRpc('app_kombax_showcase_inquiry_request_r58',{p_elemento_id:elemento_id,p_mensaje:String(mensaje||'').trim()}),
     myInquiries:(limit=50)=>backend.globalReadRpc('app_kombax_showcase_my_inquiries_r58',{p_limit:Math.min(100,Math.max(1,Number(limit)||50))}),
     providerInquiries:(marca_id,limit=80)=>backend.globalReadRpc('app_kombax_showcase_provider_inquiries_r58',{p_marca_id:marca_id,p_limit:Math.min(150,Math.max(1,Number(limit)||80))}),
-    inquiryMessages:(inquiry_id,limit=150)=>backend.globalReadRpc('app_kombax_showcase_inquiry_messages_r58',{p_inquiry_id:inquiry_id,p_limit:Math.min(300,Math.max(1,Number(limit)||150))}),
+    inquiryMessages:(inquiry_id,limit=150)=>backend.globalReadRpc('app_kx_showcase_history_r329',{p_inquiry_id:inquiry_id,p_limit:Math.min(300,Math.max(1,Number(limit)||150))}),
     inquirySend:(inquiry_id,mensaje)=>backend.globalWriteRpc('app_kombax_showcase_inquiry_send_r58',{p_inquiry_id:inquiry_id,p_mensaje:String(mensaje||'').trim()}),
     saveCommerce:(item_id,payload)=>backend.globalWriteRpc('app_showcase_commerce_mutate_v259',{p_item_id:item_id,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
     saveListingMeta:(item_id,payload)=>backend.globalWriteRpc('app_showcase_listing_meta_mutate_r628',{p_item_id:item_id,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),

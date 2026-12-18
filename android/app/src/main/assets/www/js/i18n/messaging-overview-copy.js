@@ -10,3 +10,10 @@ export const MESSAGING_OVERVIEW_COPY=Object.freeze({
   fil:['Mga Mensahe','Ang iyong mga usapan sa iisang lugar. May sariling mga tuntunin sa pag-access ang bawat channel.'],
   th:['ข้อความ','รวมการสนทนาไว้ในที่เดียว แต่ละช่องมีสิทธิ์การเข้าถึงของตนเอง']
 });
+
+const LEGACY_SHOWCASE=Object.freeze({
+  es:'Conversaciones anteriores',ca:'Converses anteriors',en:'Previous conversations',
+  fr:'Conversations précédentes',de:'Frühere Unterhaltungen',it:'Conversazioni precedenti',
+  pt:'Conversas anteriores',fil:'Mga naunang usapan',th:'การสนทนาก่อนหน้า'
+});
+export const messagingLegacyLabel=locale=>LEGACY_SHOWCASE[String(locale).split('-')[0]]||LEGACY_SHOWCASE.en;

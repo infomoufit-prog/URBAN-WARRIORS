@@ -1,6 +1,6 @@
 import {SupabaseClient} from '../core/supabase.js';
 import {releaseReady} from '../core/release-readiness.js';
-import {getLocale} from '../i18n/index.js';
+import {getLocale,t} from '../i18n/index.js';
 import {eventWorkCopy} from '../i18n/event-work-r323-copy.js';
 
 const root=document.getElementById('event-workspace-r323'), cfg=window.UW_CONFIG, C=eventWorkCopy(getLocale());
@@ -23,7 +23,8 @@ const submit=(s)=>{const b=node('button',s,'ew-primary');b.type='submit';return 
 const clear=()=>{urls.forEach(URL.revokeObjectURL);urls=[];};
 function shell(){
  clear();root.replaceChildren();const back=node('a',C.back,'ew-back');back.href='./#conversations';
- const hero=node('header','','ew-brand');hero.append(node('strong',C.brand),node('h1',C.title),node('p',C.about));root.append(back,hero,note);
+ const nav=node('div','','ew-exit');const close=node('a','×','ew-back ew-close');close.href=back.href;close.setAttribute('aria-label',t('common.actions.close'));nav.append(back,close);
+ const hero=node('header','','ew-brand');hero.append(node('strong',C.brand),node('h1',C.title),node('p',C.about));root.append(nav,hero,note);
 }
 function work(op,r,p={}){return api.rpc('app_kx_event_workspace_r323',{p_event:event,p_room:r,p_action:op,p});}
 function invite(op,r,p={}){return api.rpc('app_kx_event_invite_r322',{p_event:event||null,p_room:r,p_action:op,p});}
