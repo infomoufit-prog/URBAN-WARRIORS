@@ -22,16 +22,17 @@ function selectProduct(r,{demo=false}={}){
   if(!uuid(r?.id)||!String(r?.nombre||'').trim()||!String(r?.resumen||r?.descripcion||'').trim()||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&isInternal(r)))return null;
   return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda)};
 }
-function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),demo=false}={}){
+function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null}={}){
   const copy=listCopy();
   const host=document.getElementById('main-view');
   if(!host)return;
   host.innerHTML=`<div class="kombax-showcase-page kx-public-showcase">${brandHero({area:'showcase',headline:copy[0],accent:copy[1],body:copy[2]})}<section aria-labelledby="kx-public-shop-title"><h2 id="kx-public-shop-title">${esc(copy[3])}</h2>${demo?`<p class="page-kicker">${esc(copy[16])}</p>`:''}<form class="kx-public-shop-search"><label><span>${esc(copy[4])}</span><input id="kx-public-shop-query" type="search" maxlength="100" placeholder="${esc(copy[4])}"></label><label><span>${esc(copy[6])}</span><select id="kx-public-shop-category"><option value="">${esc(copy[6])}</option></select></label><button class="btn btn-showcase" type="submit">${icon('search',{size:16})} ${esc(copy[5])}</button></form><p data-shop-status role="status"></p><div class="showcase-grid" data-shop-results></div><div class="kx-public-shop-more"></div></section></div>`;
   const field=host.querySelector('#kx-public-shop-query'), category=host.querySelector('#kx-public-shop-category'), form=host.querySelector('form'), status=host.querySelector('[data-shop-status]'), grid=host.querySelector('[data-shop-results]'), more=host.querySelector('.kx-public-shop-more');
-  let serial=0,cursor=null,filters={p_query:'',p_categoria:null},rows=[];
+  let serial=0,detailSerial=0,cursor=null,filters={p_query:'',p_categoria:null},rows=[];
   const displayPrice=(item)=>new Intl.NumberFormat(getLocale(),{style:'currency',currency:item.currency}).format(item.price);
   const image=(item)=>item.image?`<img src="${esc(item.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div>${icon('shoppingBag',{size:32})}<span>${esc(item.category||'Showcase')}</span></div>`;
-  function productDetail(item){
+  async function productDetail(item){
+    const generation=++detailSerial;let fresh;try{const data=await read('app_kombax_showcase_list_v054',{p_query:item.name,p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE});fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo})).find(r=>r?.id===item.id);}catch{}if(!host.isConnected||generation!==detailSerial)return;if(!fresh){status.textContent=copy[10];return;}item=fresh;
     const detail=openDetail({title:item.name,subtitle:item.brand||'Showcase',width:'820px',className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${image(item)}</div><div><span class="page-kicker">${esc(item.category||'Showcase')}</span><p>${esc(item.description)}</p>${item.price===null?'':`<div class="showcase-reference-price"><span>${esc(copy[15])}</span><strong>${esc(displayPrice(item))}</strong></div>`}<p>${esc(copy[17])}</p></div></div>`,actions:`<button type="button" class="btn btn-showcase" id="kx-public-shop-buy">${esc(state.session?.id?copy[9]:copy[8])}</button>`});
     detail.wrap.querySelector('#kx-public-shop-buy')?.addEventListener('click',()=>{detail.close();onPurchase?.({id:item.id,name:item.name});});
   }
@@ -41,7 +42,7 @@ function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),de
   }
   function action(label,fn){more.innerHTML='';const button=document.createElement('button');button.type='button';button.className='btn btn-ghost';button.textContent=label;button.addEventListener('click',fn);more.append(button);}
   async function load(append=false){
-    const request=++serial;
+    const request=++serial;detailSerial++;
     const previous=append?cursor:null;
     more.innerHTML='';
     if(!append){rows=[];cursor=null;grid.innerHTML='';}
@@ -67,7 +68,8 @@ function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),de
   }).catch(()=>{});
   form.addEventListener('submit',e=>{e.preventDefault();filters={p_query:field.value.trim(),p_categoria:category.value||null};void load();});
   category.addEventListener('change',()=>form.requestSubmit());
-  void load();
+  if(entryProduct?.id&&entryProduct?.name){field.value=String(entryProduct.name);filters={p_query:field.value,p_categoria:null};void load().then(()=>{const item=rows.find(x=>x.id===entryProduct.id);if(item)void productDetail(item);});}else void load();
 }
 
 export { mountPublicShowcase, selectProduct };
+

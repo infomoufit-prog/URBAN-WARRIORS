@@ -151,7 +151,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         },
         {
@@ -1837,7 +1837,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         },
         {
@@ -1884,7 +1884,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         },
         {
@@ -1926,7 +1926,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         },
         {
@@ -2716,12 +2716,12 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "61c3ede4d21d7498fa8355efad66b0ae949f10beb7975296523b78fdb3efecdb",
+          "sha256": "da28331c5195aaa8ffed012fbba3da0e3c9ac9a3ce8ae1e3c7dd4a98877cc29e",
           "line": 1
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         }
       ],
@@ -2887,7 +2887,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         }
       ],
@@ -2930,7 +2930,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         }
       ],
@@ -2968,7 +2968,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         },
         {
@@ -3015,17 +3015,17 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
+          "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
           "line": 127
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "61c3ede4d21d7498fa8355efad66b0ae949f10beb7975296523b78fdb3efecdb",
+          "sha256": "da28331c5195aaa8ffed012fbba3da0e3c9ac9a3ce8ae1e3c7dd4a98877cc29e",
           "line": 1
         },
         {
           "path": "web/js/modules/public-directory.js",
-          "sha256": "399c5ae588aeb5b0084fe4aeab723ba903ece90227debf4769428e040d70e44c",
+          "sha256": "41218266049d15d0a2c407445facf45a183ae3cbd65a4864b65cbf524fbb139b",
           "line": 1
         },
         {

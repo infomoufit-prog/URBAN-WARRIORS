@@ -1289,8 +1289,8 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "69aecd99f6cbdd61e5434b78b01b4f0e09a640052f9b4eb5675362b961ae0944",
-      "lines": 1138,
+      "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
+      "lines": 1134,
       "exports": [
         {
           "name": "renderIdentityPresentation",
@@ -2847,8 +2847,8 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "399c5ae588aeb5b0084fe4aeab723ba903ece90227debf4769428e040d70e44c",
-      "lines": 125,
+      "sha256": "41218266049d15d0a2c407445facf45a183ae3cbd65a4864b65cbf524fbb139b",
+      "lines": 126,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -2865,12 +2865,12 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "8f6b27a2fea0f8f074b4fb0525e1911a8d49767828885f97fcbd33c1ca2f2965",
-      "lines": 17,
+      "sha256": "0462d59f6fa4059b2d4d3c65766fe3a26a3bed0d09ef54eb83f6a0b5c5fd3cbd",
+      "lines": 26,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 4
+          "line": 13
         }
       ],
       "repositories": [],
@@ -3136,8 +3136,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "61c3ede4d21d7498fa8355efad66b0ae949f10beb7975296523b78fdb3efecdb",
-      "lines": 73,
+      "sha256": "da28331c5195aaa8ffed012fbba3da0e3c9ac9a3ce8ae1e3c7dd4a98877cc29e",
+      "lines": 74,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -3809,7 +3809,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "d2785ee4898d32d003b7c625f5b0c6b62bc863809b5a69de2e63136ca656540f"
+      "sha256": "654e430eff382902e85f4167b7d887245794aeffc51e551aff984ea51438dcec"
     },
     {
       "path": "web/js/app.js",

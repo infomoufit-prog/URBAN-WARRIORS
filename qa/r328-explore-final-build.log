@@ -1,0 +1,24 @@
+
+> urban-warriors-2.0.0-rc13@2.0.0-rc.13-r307-additive-1 prerelease:build
+> node scripts/provision-ffmpeg-preview.mjs
+
+[Kombax] optional Events native codec skipped
+
+> urban-warriors-2.0.0-rc13@2.0.0-rc.13-r307-additive-1 release:build
+> npm run release:legal-gate && node scripts/release-netlify-r104-3.mjs && node scripts/production-artifact.mjs && node scripts/test-release-safety-r307.mjs
+
+
+> urban-warriors-2.0.0-rc13@2.0.0-rc.13-r307-additive-1 release:legal-gate
+> node scripts/release-legal-gate.mjs
+
+KOMBAX release legal gate: PASS
+KOMBAX HTML, PWA, health and active Android user agent synced to build 20195
+OK build 742 archivos · web = dist = Android
+P2 conocido, sin ocultar: scripts/i18n-r79-full-product-audit.mjs
+P2 conocido, sin ocultar: scripts/test-kombax-20130-r79-i18n-phases-6-10.mjs
+P2 conocido, sin ocultar: scripts/i18n-runtime-copy-audit.mjs
+KOMBAX Netlify pilot gate: 136 PASS, 3 P2 conocidos, 0 fallos nuevos.
+La suite estricta completa sigue disponible mediante npm test y continúa fallando hasta cerrar los P2 documentados.
+PASS compatibility · 455 JavaScript files · 1200 local imports checked for Linux · build 20195 · web/dist/Android identical
+PASS production artifact: publish/ without demo assets; explicit TEST config for previews
+PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded; three isolated teaching cards

@@ -5,7 +5,7 @@ import {localSearch,categoryMatch,weight} from '../core/public-directory-model.j
 const $=s=>document.querySelector(s), form=$('#filters'), cards=$('#cards'), dialog=$('#credential'), body=$('#credential-body'), params=new URLSearchParams(location.search);
 const fixture=['localhost','127.0.0.1'].includes(location.hostname)&&params.get('demo')==='1';
 const requestedLang=(params.get('lang')||'').trim().toLowerCase().split('-')[0];
-let lang=DIRECTORY_LANGS.includes(requestedLang)?requestedLang:'es', topRow=null, rows=[], fCurrent={}, offset=0, seq=0, returnFocus=null;
+let lang=DIRECTORY_LANGS.includes(requestedLang)?requestedLang:'es', topRow=null, rows=[], fCurrent={}, offset=0, seq=0, cardSeq=0, returnFocus=null;
 const pageSize=24;
 const defaults={country:'ES'};
 const directoryText=(key)=>DIRECTORY_COPY[lang][key]??key;
@@ -65,13 +65,13 @@ function renderCard(r){
  const dateFormat=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'});
  const fmtDate=(date)=>/^\d{4}-\d{2}-\d{2}$/.test(date||'')&&Number.isFinite(Date.parse(date))?dateFormat.format(new Date(date)):'';
  body.innerHTML='<header class="c-header"><p class="d-kicker">'+esc(directoryText('card'))+'</p><button class="c-close" type="button" aria-label="'+esc(directoryText('close'))+'">×</button></header>'+
- '<div class="c-main">'+portrait(r)+'<div><div class="d-badges">'+(fixture?badge(directoryText('fictionalExample')):'')+(r.matching_available?badge(directoryText('available')):'')+'</div><h2 id="c-name">'+esc(r.public_name)+'</h2>'+(primary?'<p class="c-division">'+esc(catLabel(primary))+'</p>':'')+'<p>'+esc(locationText(r))+'</p>'+(regions.length&&r.matching_available?'<p>'+esc(directoryText('destination'))+': '+esc(regions.map(t).join(' · '))+'</p>':'')+
+ '<div class="c-main">'+portrait(r)+'<div><div class="d-badges">'+(fixture?badge(directoryText('fictionalExample')):'')+(r.matching_available?badge(directoryText('available')):'')+'</div><h2 id="c-name">'+esc(r.public_name)+'</h2>'+(primary?'<p class="c-division">'+esc(catLabel(primary))+'</p>':'')+'<p>'+esc(locationText(r))+'</p>'+(regions.length&&r.matching_available?'<p>'+esc(directoryText('destination'))+': '+esc(regions.map(directoryText).join(' · '))+'</p>':'')+
  (r.issuer?'<p>'+esc(r.issuer)+(sources.includes(r.representation_source)?' · '+esc(directoryText(r.representation_source)):'')+'</p>':'')+
  '</div></div><div class="c-grid"><section><h3>'+esc(directoryText('classes'))+'</h3>'+(list.length?list.map(c=>'<div class="c-row"><strong>'+esc(dname(c.discipline))+'</strong><span>'+esc([c.mode?directoryText(c.mode):'',weight(c.category_kg,lang)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('noclasses'))+'</p>')+
  '</section><section><h3>'+esc(directoryText('history'))+'</h3>'+(pubs.length?pubs.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([fmtDate(h.date),directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('nodata'))+'</p>')+
  '</section><div class="d-actions"><button type="button" class="d-primary" data-capture>'+esc(directoryText('capture'))+'</button><button type="button" class="d-quick" disabled>'+esc(directoryText('contact'))+'</button><p>'+esc(directoryText('soon'))+'</p></div></div>';
  body.querySelector('.c-close').addEventListener('click',()=>dialog.close());
- body.querySelector('[data-capture]').addEventListener('click',()=>renderCapture(r));
+ body.querySelector('[data-capture]').addEventListener('click',async()=>{const fresh=await readCard(r.slug);if(fresh&&dialog.open&&topRow?.slug===r.slug)renderCapture(fresh);else if(dialog.open)dialog.close();});
 }
 function renderCapture(r){
  const list=r.categories||[], c=list.find(c=>categoryMatch(c,fCurrent))||list[0];
@@ -104,10 +104,11 @@ async function refresh(append=false){
   if(!Array.isArray(out))throw Error('directory');rows=rows.concat(out);offset+=out.length;renderRows(out.length===pageSize);
  }catch{if(op!==seq)return;$('#result-status').textContent=directoryText('error');if(!append)cards.textContent=''}
 }
+async function readCard(slug){try{const result=await rpc('kx_directory_profile_v1',{p_slug:slug});return Array.isArray(result)?result.find(x=>x.slug===slug)||null:null;}catch{return null;}}
 async function openCard(slug){
  if(!/^[a-z0-9][a-z0-9-]{0,89}$/.test(slug??''))return;
- try{const row=rows.find(x=>x.slug===slug)||((await rpc('kx_directory_profile_v1',{p_slug:slug}))||[])[0];
-  if(!row){$('#result-status').textContent=directoryText('missing');return}
+ const op=++cardSeq;try{const row=await readCard(slug);if(op!==cardSeq)return;
+  if(!row){if(dialog.open)dialog.close();$('#result-status').textContent=directoryText('missing');return}
   topRow=row;renderCard(row);if(!dialog.open){returnFocus=document.activeElement;dialog.showModal()}saveUrl(slug);
  }catch{$('#result-status').textContent=directoryText('error')}
 }
@@ -119,7 +120,9 @@ form.addEventListener('reset',()=>setTimeout(()=>{form.elements.country.value='E
 $('#quick').addEventListener('click',()=>{form.elements.mode.value='amateur';form.elements.min.value='68';form.elements.max.value='72';form.requestSubmit()});
 $('#next').addEventListener('click',()=>void refresh(true));
 cards.addEventListener('click',e=>{const a=e.target.closest('a[data-slug]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();void openCard(a.dataset.slug)});
-dialog.addEventListener('close',()=>{topRow=null;saveUrl();returnFocus?.focus()});
+dialog.addEventListener('close',()=>{cardSeq++;topRow=null;saveUrl();returnFocus?.focus()});
 $('#lang').addEventListener('change',()=>{const next=$('#lang').value;if(!DIRECTORY_LANGS.includes(next))return;lang=next;renderLanguage();saveUrl(topRow?.slug);if(topRow)renderCard(topRow);void refresh()});
 await refresh();
 if(params.has('carnet'))void openCard(params.get('carnet'));
+
+

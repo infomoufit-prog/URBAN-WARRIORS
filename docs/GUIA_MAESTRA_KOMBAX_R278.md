@@ -3024,7 +3024,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/profile-operations.js` | 48 | profile-showcase |
 | `web/js/modules/profile-team.js` | 51 | team |
 | `web/js/modules/public-directory.js` | 125 | explore-landing |
-| `web/js/modules/public-explorers-r316.js` | 17 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/public-explorers-r316.js` | 26 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/public-profile.js` | 361 | profile, member-profile, profile-public, social-media |
 | `web/js/modules/pwa-install.js` | 88 | install, member-install |
 | `web/js/modules/resource-center.js` | 145 | start |

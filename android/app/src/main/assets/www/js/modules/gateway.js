@@ -276,14 +276,14 @@ function gatewayExploreShowcase(onBack,preview){
   const open=(selection)=>{
     if(!state.session?.id||state.session?.support_mode)return;
     if(state.session.platform_legal_required||state.session.birth_date_required)return finishAccountEntry({onBack,destination:'account'});
-    return openGlobalArea(()=>renderShowcase({entryProduct:selection}),{onBack:openBrowse,title:'KOMBAX Showcase'});
+    return openGlobalArea(()=>renderShowcase({entryProduct:selection}),{onBack:()=>openBrowse(selection),title:'KOMBAX Showcase'});
   };
-  const openBrowse=()=>openGlobalArea(async()=>{
+  const openBrowse=(entryProduct=null)=>openGlobalArea(async()=>{
     const {mountPublicShowcase}=await gatewayLazy('./showcase-public.js');
     const config=preview&&['127.0.0.1','localhost'].includes(location.hostname)?preview:{};
-    mountPublicShowcase({...config,onPurchase:selection=>{
+    mountPublicShowcase({...config,entryProduct,onPurchase:selection=>{
       if(state.session?.id)return open(selection);
-      return openGlobalAuth({onBack:openBrowse,onAuthenticated:()=>open(selection),onEmailConfirmation:openBrowse});
+      return openGlobalAuth({onBack:()=>openBrowse(selection),onAuthenticated:()=>open(selection),onEmailConfirmation:()=>{setTimeout(()=>openBrowse(selection),350);}});
     }});
   },{onBack,title:'Showcase'});
   return openBrowse();
@@ -1132,6 +1132,8 @@ window.addEventListener('kx-personal-navigate',async event=>{
 async function openOrganizationTrial(subjectType,subjectId){
  const module=await gatewayLazy('./organization-billing.js');return module.openOrganizationBilling(subjectType,subjectId);
 }
+
+
 
 
 

@@ -14,7 +14,8 @@ export function releaseConfig(config,env){
  }
  const productionSite=env.CONTEXT==='production'&&next.supabase?.url==='https://'+productionRef+'.supabase.co'&&next.release?.webUrl==='https://kombax.es';
  const workEnabled=(preview&&env.KX_ENABLE_EVENT_WORKSPACE_PREVIEW==='true')||(productionSite&&env.KX_ENABLE_EVENT_WORKSPACE_PRODUCTION==='true');
- next.release.backendCapabilities={...next.release.backendCapabilities,eventWorkspace:Boolean(workEnabled),eventWorkspaceMedia:Boolean(workEnabled&&env.KX_ENABLE_EVENT_MEDIA_RELEASE==='true')};
+ const publicMode=name=>Boolean(productionSite&&env[name]==='true');
+ next.release.backendCapabilities={...next.release.backendCapabilities,eventWorkspace:Boolean(workEnabled),eventWorkspaceMedia:Boolean(workEnabled&&env.KX_ENABLE_EVENT_MEDIA_RELEASE==='true'),publicSocialExplorer:publicMode('KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION'),publicEventsExplorer:publicMode('KX_ENABLE_PUBLIC_EVENTS_PRODUCTION'),publicFighterDirectory:publicMode('KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION')};
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }
@@ -26,6 +27,8 @@ export async function buildProduction(env=process.env){
  await fs.rm(target,{recursive:true,force:true});await fs.mkdir(target);
  await fs.cp(path.join(root,'dist'),target,{recursive:true,filter:p=>!/(?:^|[\\/])(?:qa|demo-sport|demo-showcase|demo-events)(?:[\\/]|$)/.test(p)});
  await fs.writeFile(path.join(target,'config.js'),'window.UW_CONFIG = '+JSON.stringify(config,null,2)+';\n');
+ const directoryEnabled=config.release.backendCapabilities.publicFighterDirectory;
+ await fs.writeFile(path.join(target,'js/core/public-directory-config.js'),'export const publicDirectoryEnabled='+JSON.stringify(directoryEnabled)+';\nexport const backendUrl='+JSON.stringify(directoryEnabled?config.supabase.url:'')+';\nexport const publishableKey='+JSON.stringify(directoryEnabled?config.supabase.anonKey:'')+';\n');
  await fs.writeFile(path.join(target,'js/modules/sport-examples.js'),'export const SPORT_EXAMPLES=Object.freeze([]);\n');
  await fs.writeFile(path.join(target,'js/core/demo-showcase.js'),'export const DEMO_SHOWCASE_ITEMS=Object.freeze([]);export const DEMO_SHOWCASE_CATEGORIES=Object.freeze([]);\n');
  const clubs={};vm.runInNewContext((await fs.readFile(path.join(root,'web/js/core/demo-directory.js'),'utf8')).replace('export const DEMO_CLUBS','globalThis.clubs'),clubs);
