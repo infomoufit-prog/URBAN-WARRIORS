@@ -32,7 +32,7 @@ window.UW_CONFIG = {
       "publicFighterDirectory": false
     },
     "version": "2.0.0-rc.13-r307-additive-1",
-    "build": 20198,
+    "build": 20199,
     "backendVersion": "1.6.0",
     "schemaEpoch": 160,
     "mutationEndpoint": "app_mutate_v160",

@@ -116,3 +116,7 @@ body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{box-sizing:
 
 /* R330: keep purchase/registration CTA reachable before the observer's next frame. */
 body:has(#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]) .kx-usage-help{display:none!important}
+
+/* R332: overview has an accessible inline entry to the same Assist panel.
+   Hide only its redundant floating launcher so it cannot cover its own entry. */
+body:has(.kx-messaging-home .kx-messaging-help) #kx-usage-help-root .kx-usage-help-launcher{display:none!important}
