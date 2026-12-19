@@ -1289,80 +1289,80 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "34229da4d98c60df0d4ea16c52b34383b729c641921712b22e94149664485f27",
-      "lines": 1134,
+      "sha256": "82ed295f2155258779c56d6cf8c9ac265e29c211801204f8449f36507fec1399",
+      "lines": 1137,
       "exports": [
         {
           "name": "renderIdentityPresentation",
-          "line": 127
+          "line": 128
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 169
+          "line": 170
         },
         {
           "name": "openProfileAssistArea",
-          "line": 228
+          "line": 229
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 267
+          "line": 268
         },
         {
           "name": "renderKombaxGateway",
-          "line": 292
+          "line": 293
         },
         {
           "name": "renderClubDirectory",
-          "line": 433
+          "line": 436
         },
         {
           "name": "openMyAccount",
-          "line": 466
+          "line": 469
         },
         {
           "name": "openGlobalAuth",
-          "line": 545
+          "line": 548
         },
         {
           "name": "renderGlobalHome",
-          "line": 790
+          "line": 793
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 810
+          "line": 813
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 820
+          "line": 823
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1003
+          "line": 1006
         },
         {
           "name": "finishAccountEntry",
-          "line": 1024
+          "line": 1027
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1040
+          "line": 1043
         },
         {
           "name": "openManagedIdentity",
-          "line": 1049
+          "line": 1052
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1059
+          "line": 1062
         },
         {
           "name": "editManagedIdentity",
-          "line": 1065
+          "line": 1068
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1071
+          "line": 1074
         }
       ],
       "repositories": [
@@ -1418,6 +1418,7 @@
         "../core/permissions.js",
         "../ui/media-framing.js",
         "../ui/video-cover.js",
+        "../ui/gateway-intro-video-r329.js",
         "./managed-profile-hub.js",
         "../ui/workspace-overview.js",
         "../ui/personal-navigation.js",
@@ -3809,7 +3810,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "654e430eff382902e85f4167b7d887245794aeffc51e551aff984ea51438dcec"
+      "sha256": "20c27599ec5dc64713856660da31c69e12c9e1022df0637ce6fb99ccb0c37126"
     },
     {
       "path": "web/js/app.js",
@@ -3817,7 +3818,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "994c208a4ab23d64ecd410d3330b32d2f7732d152843228fac94ef006b19a8a1"
+      "sha256": "4f3ef9d6557f758bc312bae7c2fecef8603dd6ba5587cabf2484d8cd00d6a5fc"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

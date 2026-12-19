@@ -107,3 +107,9 @@ body.kx-assist-public-page .d-footer{padding-block-end:85px}
 .kx-usage-help[data-assist-reply="true"]:not([data-assist-state="thinking"]) header .kx-assist-orbit::after{animation:kxAssistHalo .9s ease-out both}
 @keyframes kxAssistAtRest{0%,82%,100%{transform:translateY(0) scale(1)}88%{transform:translateY(-1px) scale(1.055)}94%{transform:translateY(0) scale(1.015)}}
 @keyframes kxAssistReply{0%,100%{transform:translateY(0) scale(1)}42%{transform:translateY(-2px) scale(1.085) rotate(2deg)}}
+
+/* R329 standalone product and legal pages have no fixed bottom application nav. */
+body.kx-assist-public-page[data-assist-surface] .kx-usage-help{bottom:max(14px,env(safe-area-inset-bottom))}
+body.kx-assist-public-page[data-assist-surface] main{padding-block-end:90px}
+body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{box-sizing:border-box}
+@media(max-width:700px){body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{height:min(600px,calc(100dvh - 85px))}}

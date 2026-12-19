@@ -4,10 +4,10 @@ import {getLocale} from '../i18n/index.js';
 import {localizeSystemText} from '../i18n/legacy-runtime.js';
 import {resolveUsageHelpContext,helpSmallTalk,helpQuestionIntent,helpSafeHistory,helpConversationTopics,helpAudienceAllowed,selectHelpTopics,helpTopicAllowed,usageHelpVisible,usageHelpAiEligible,usageHelpContextKey} from '../core/usage-help-knowledge.js';
 import {usageWorkspaceContext,openUsageWorkspaceModule} from './personal-navigation.js';
-let helpLocale=getLocale,publicOnly=false;
+let helpLocale=getLocale,publicOnly=false,publicRoute='public-directory';
 const L=value=>localizeSystemText(value,helpLocale());
 const customerOps=async()=>(await import('../core/repositories.js')).repos.customerOps;
-const avatar='./assets/assist/assistant-avatar.webp';
+const avatar=new URL('../../assets/assist/assistant-avatar.webp',import.meta.url).href;
 const accessCopy={
  es:{guest:'Guía gratis · Sin cuenta',member:'Guía gratis · Asistente IA',publicNote:'Te oriento gratis sobre cómo usar Kombax, sin cuenta. Para consultas avanzadas, inicia sesión.',memberNote:'La guía de uso es gratis. Las consultas avanzadas y las herramientas dependen de tu acceso, permisos y saldo disponible.'},
  ca:{guest:'Guia gratuïta · Sense compte',member:'Guia gratuïta · Assistent IA',publicNote:'Et guio gratis per fer servir Kombax, sense compte. Per a consultes avançades, inicia sessió.',memberNote:'La guia d’ús és gratuïta. Les consultes avançades i les eines depenen del teu accés, permisos i saldo disponible.'},
@@ -66,13 +66,16 @@ async function loadOrgModes(){
  }catch{/* La guía básica sigue disponible sin acceso de organización. */}
 }
 
-function current(){if(publicOnly)return resolveUsageHelpContext(null,null,'public-directory',true);const initial=Boolean(document.querySelector('[data-kx-usage-help-initial],.kx-type-picker,[data-kombax-view="profiles"],[data-kombax-view="identity-intro"],[data-kombax-view="member-family-intro"]'));return resolveUsageHelpContext(state.session,usageWorkspaceContext(),state.route,initial);}
+function activeSurface(){const explorer=document.querySelector('[data-public-explorer]')?.dataset.publicExplorer;if(['events','social'].includes(explorer))return explorer;if(document.querySelector('.kx-conversations-page,[data-kx-messaging-view]'))return 'conversations';if(document.querySelector('.kombax-social-page'))return 'social';if(document.querySelector('.kombax-events-page'))return 'kombax-events';if(document.querySelector('.kombax-showcase-page,.kx-public-showcase'))return 'showcase';if(document.querySelector('.fv2-shell'))return 'finance';if(document.querySelector('[data-kombax-view="directory"]'))return 'public-directory';return state.route;}
+function current(){if(publicOnly)return resolveUsageHelpContext(null,null,publicRoute,true);const initial=Boolean(document.querySelector('[data-kx-usage-help-initial],.kx-type-picker,[data-kombax-view="profiles"],[data-kombax-view="identity-intro"],[data-kombax-view="member-family-intro"]'));return resolveUsageHelpContext(state.session,usageWorkspaceContext(),activeSurface(),initial);}
+// Do not cover sensitive credentials or a payment confirmation; normal module help remains available.
+function sensitiveOverlay(){return Boolean(document.querySelector('#modal-layer input[type="password"],#modal-layer .kx-terminal-pos,#modal-layer [data-kx-pos-result]'))||new URLSearchParams(location.search).has('payment')||new URLSearchParams(location.search).has('payments');}
 function sync(){
- const next=current(),nextKey=usageHelpContextKey(next);context=next;
+ const next=current(),nextKey=usageHelpContextKey(next),routeChanged=context.route!==next.route;context=next;
  if(!usageHelpVisible(context))opened=false;
  if(nextKey!==key){clearReply();key=nextKey;epoch++;quota=null;credits=null;channel='';conversation=[];questionHistory=[];ticketId='';question='';pending=null;busy=false;if(opened){renderPanel();loadQuota();loadOrgModes();}}
  if(!document.getElementById('kx-usage-help-root'))mount();
- root.hidden=!usageHelpVisible(context);
+ root.hidden=!usageHelpVisible(context)||sensitiveOverlay();root.dataset.assistSurface=String(context.route||"");if(root.hidden&&opened){opened=false;clearReply();launcherOrigin?.setAttribute("aria-expanded","false");launcherOrigin=null;}else if(routeChanged&&opened&&!question&&!busy)suggest();
  syncLauncher();syncDock();setAvatarState();
  if(!opened){root.querySelector('#kx-usage-help-panel').hidden=true;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','false');}
 }
@@ -84,7 +87,7 @@ function mount(){
  if(opened)renderPanel();
 }
 function close(){opened=false;clearReply();setAvatarState();root.querySelector('#kx-usage-help-panel').hidden=true;const button=root.querySelector('.kx-usage-help-launcher');button.setAttribute('aria-expanded','false');launcherOrigin?.setAttribute('aria-expanded','false');(launcherOrigin?.isConnected&&launcherOrigin.getClientRects().length?launcherOrigin:button).focus();launcherOrigin=null;}
-async function open(origin){sync();if(!usageHelpVisible(context))return;if(origin){launcherOrigin?.setAttribute('aria-expanded','false');launcherOrigin=origin;origin.setAttribute('aria-expanded','true');}opened=true;setAvatarState();const panel=root.querySelector('#kx-usage-help-panel');if(panel.dataset.helpEpoch!==String(epoch))renderPanel();else panel.hidden=false;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','true');const captured=epoch;quotaLine();
+async function open(origin){sync();if(!usageHelpVisible(context)||root.hidden)return;if(origin){launcherOrigin?.setAttribute('aria-expanded','false');launcherOrigin=origin;origin.setAttribute('aria-expanded','true');}opened=true;setAvatarState();const panel=root.querySelector('#kx-usage-help-panel');if(panel.dataset.helpEpoch!==String(epoch))renderPanel();else panel.hidden=false;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','true');const captured=epoch;quotaLine();root.querySelector("textarea")?.focus({preventScroll:true});
  try{if(!catalog)catalog=await loadGuideCatalog();if(captured===epoch&&opened){suggest();root.querySelector('textarea')?.focus({preventScroll:true});}}catch{if(captured===epoch)message(L('No se pudo cargar la guía. Puedes contactar con Soporte.'),'assistant');}
  loadQuota();loadOrgModes();
 }
@@ -106,7 +109,7 @@ function message(text,role='assistant',html=''){
 }
 function suggest(){
  if(!catalog)return;
- const queries=context.route==='conversations'?['Canales de mensajería','Grupos y avisos','Consultas de Showcase']:context.kind==='club'?(['alumno','familia'].includes(context.role)?['Mis clases','Mis cuotas','Comunicaciones del club']:['Crear una sesión','Añadir un alumno','Registrar un cargo']):context.kind==='profile'?(['marca','federacion'].includes(context.type)?['Editar foto y banner','Activar servicios','Showcase y vendedor']:context.type==='competidor'?['Editar foto y banner','Disponibilidad','Descubrir eventos']:context.type==='profesional'?['Editar foto y banner','Acreditaciones','Activar servicios']:['Editar foto y banner','Explorar Social','Descubrir eventos']):context.userId?['Crear una identidad','Explorar Social','Descubrir eventos']:['Crear una cuenta','Recuperar contraseña','Seleccionar identidad'];
+ const queries=["events","event-workspace","kombax-events"].includes(context.route)?["Descubrir eventos","Crear una cuenta","Recuperar contraseña"]:context.route==="social"?["Explorar Social","Crear una cuenta","Recuperar contraseña"]:context.route==="showcase"?["Explorar Showcase","Crear una cuenta","Recuperar contraseña"]:context.kind==="public"&&context.route==="public-directory"?["Explorar Kombax","Crear una cuenta","Recuperar contraseña"]:context.route==='conversations'?['Canales de mensajería','Grupos y avisos','Consultas de Showcase']:context.kind==='club'?(['alumno','familia'].includes(context.role)?['Mis clases','Mis cuotas','Comunicaciones del club']:['Crear una sesión','Añadir un alumno','Registrar un cargo']):context.kind==='profile'?(['marca','federacion'].includes(context.type)?['Editar foto y banner','Activar servicios','Showcase y vendedor']:context.type==='competidor'?['Editar foto y banner','Disponibilidad','Descubrir eventos']:context.type==='profesional'?['Editar foto y banner','Acreditaciones','Activar servicios']:['Editar foto y banner','Explorar Social','Descubrir eventos']):context.userId?['Crear una identidad','Explorar Social','Descubrir eventos']:['Crear una cuenta','Recuperar contraseña','Seleccionar identidad'];
  const box=root.querySelector('.kx-help-suggestions');box.hidden=Boolean(question);box.innerHTML=queries.map(q=>`<button type="button" class="btn btn-ghost btn-sm" data-help-query="${esc(q)}">${esc(L(q))}</button>`).join('');
  box.querySelectorAll('[data-help-query]').forEach(button=>button.addEventListener('click',()=>{root.querySelector('textarea').value=button.dataset.helpQuery;answer();}));
 }
@@ -148,8 +151,8 @@ function localReply(text,topics){
  relatedGuide(reply,[topic,...topics.slice(1)]);
 }
 async function loadGuideCatalog(){
- let response=await fetch('./assets/guides/usage-help-master-r278.json?v=r278');
- if(!response.ok)response=await fetch('./assets/guides/usage-help-r272.json?v=r275-natural');
+ let response=await fetch(new URL('../../assets/guides/usage-help-master-r278.json?v=r278',import.meta.url));
+ if(!response.ok)response=await fetch(new URL('../../assets/guides/usage-help-r272.json?v=r275-natural',import.meta.url));
  if(!response.ok)throw Error('guide_unavailable');return (await response.json()).guides;
 }
 async function answer(){
@@ -221,8 +224,8 @@ async function askAi({quiet=false}={}){
  }catch(error){if(captured===epoch){if(error?.status===502||(error?.status===409&&error.message==='turn_retry_required'))pending=null;if(!quiet)message(L('Ahora mismo no puedo ampliar la respuesta. Puedes seguir con la guía, volver a intentarlo o escribir a Soporte. Tu pregunta sigue aquí.'));}}
  finally{if(captured===epoch){busy=false;quotaLine();}}
 }
-export function installUsageHelp({clubRoutes=()=>[],locale=getLocale,publicOnly:guestOnly=false}={}){
- if(installed)return;installed=true;getClubRoutes=clubRoutes;helpLocale=locale;publicOnly=guestOnly;
+export function installUsageHelp({clubRoutes=()=>[],locale=getLocale,publicOnly:guestOnly=false,publicSurface:surface='public-directory'}={}){
+ if(installed)return;installed=true;getClubRoutes=clubRoutes;helpLocale=locale;publicOnly=guestOnly;publicRoute=["public-directory","event-workspace","legal"].includes(surface)?surface:"public-directory";
  const start=()=>{sync();const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('#kx-usage-help-root')))return;requestAnimationFrame(sync);});const app=document.getElementById('app');if(app)observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kx-open-assist]');if(trigger)void open(trigger);});window.addEventListener('hashchange',()=>requestAnimationFrame(sync));window.addEventListener('kombax:localechange',()=>{if(opened){renderPanel();loadOrgModes();}syncLauncher();});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 }

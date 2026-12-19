@@ -22,6 +22,7 @@ import { state } from '../core/state.js';
 import { rolesLabel } from '../core/permissions.js';
 import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js';
 import { openVideoCoverEditor } from '../ui/video-cover.js';
+import {gatewayIntroVideoMarkup,installGatewayIntroVideo} from '../ui/gateway-intro-video-r329.js';
 
 const GATEWAY_HERO_IMAGE=new URL('../../assets/brand-heroes/gateway-kombax-community.webp',import.meta.url).href;
 const GATEWAY_LEGAL_LABELS=Object.freeze({
@@ -351,6 +352,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
         ${gatewayExploreTile("gateway-marketplace",explore[1],explore[2],"showcase")}
         ${gatewayExploreTile("gateway-social-entry",explore[3],releaseReady("publicSocialExplorer")?explorerCopy().socialHint:explore[4],"social")}${gatewayExploreTile("gateway-events-entry",explorerCopy().eventTile,releaseReady("publicEventsExplorer")?explorerCopy().eventHint:exploreSignIn[2],"events")}
       </div></section>
+      ${gatewayIntroVideoMarkup()}
       <div id="gateway-pilot-entry" class="gateway-pilot-entry" hidden></div>
       <div class="gateway-commercial-entry"><button class="btn btn-ghost" id="gateway-pricing" type="button">${t('marketing.gateway.home.pricing')}</button><small>${t('marketing.gateway.home.pricingHint')}</small></div>
       <footer class="gateway-footer" aria-label="CONNECT · COMPETE · GROW"><span>CONNECT</span><i></i><span>COMPETE</span><i></i><span>GROW</span><b>Built for combat sports</b><nav class="gateway-footer-legal" aria-label="Legal">${[["./privacy.html",GATEWAY_LEGAL_LABELS[kxGetLocale()]?.[0]||GATEWAY_LEGAL_LABELS.es[0]],["./terms.html",GATEWAY_LEGAL_LABELS[kxGetLocale()]?.[1]||GATEWAY_LEGAL_LABELS.es[1]],[`mailto:${SUPPORT_EMAIL}`,GATEWAY_LEGAL_LABELS[kxGetLocale()]?.[2]||GATEWAY_LEGAL_LABELS.es[2]]].map(([href,label])=>`<a href="${esc(href)}" ${href.startsWith('mailto:')?'':'target="_blank" rel="noopener noreferrer"'}>${esc(label)}</a>`).join('')}</nav></footer>
@@ -359,6 +361,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   </main>`);
   bindLanguageSelectors(document,{onChange:back});
   mountPublicProductOverview(document.querySelector('[data-kombax-view="gateway"]'));
+  installGatewayIntroVideo();
   document.querySelector('[data-kx-public-install]')?.addEventListener('click',event=>void requestPwaInstall({trigger:event.currentTarget}));
   document.getElementById('gateway-club')?.addEventListener('click',onClubDirectory);
   document.getElementById('gateway-marketplace')?.addEventListener('click',()=>gatewayExploreShowcase(back,showcasePreview));
