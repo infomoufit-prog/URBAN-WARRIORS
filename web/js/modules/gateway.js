@@ -1,3 +1,4 @@
+import {validShowcaseId,saveShowcaseContinuation,readShowcaseContinuation,clearShowcaseContinuation,readShowcaseView,saveShowcaseView,clearShowcaseView} from '../core/showcase-continuation-r330.js';
 import {savePublicExplorerContinuation,clearPublicExplorerContinuation} from '../core/public-explorer-continuation.js';
 import {explorerCopy} from '../i18n/explorers-r316-copy.js';
 import {exploreSignInCopy} from '../i18n/gateway-explore-r326-copy.js';
@@ -273,7 +274,37 @@ export function openGatewayPublicExplorer({kind,selection=null,onBack=()=>render
  const browse=(id=selected)=>{update(id);return openGlobalArea(async()=>{const {mountPublicExplorer}=await gatewayLazy('./public-explorers-r316.js');return mountPublicExplorer({kind,selection:selected,onSelect:update,onAuthenticate:target=>{update(target);savePublicExplorerContinuation(kind,target);if(state.session?.id)return finishAccountEntry({onBack:()=>browse(target),destination:'account'});return openGlobalAuth({onBack:()=>browse(target),onAuthenticated:()=>{clearPublicExplorerContinuation();return browse(target);},onEmailConfirmation:()=>{setTimeout(()=>{const u=new URL(location.href);if(u.searchParams.get('explore')===kind&&u.searchParams.get('selection')===target)void browse(target);},350);},entryMessage:explorerCopy().authReturn});},onContinue:target=>{if(!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required)return;return events?openGlobalArea(async()=>{const m=await gatewayLazy('./kombax-events.js');await m.renderKombaxEvents();await m.openEvent(target);},{onBack:()=>browse(target),title:'KOMBAX Events'}):openGlobalArea(renderKombaxSocial,{onBack:()=>browse(target),title:'KOMBAX Social'});}});},{onBack:back,title:events?explorerCopy().eventTile:explorerCopy().socialTile});};
  return browse(selected);
 }
+export function openGatewayShowcaseReturn({entry=null,onBack=()=>renderKombaxGateway(),preview=null}={}){
+  if(!releaseReady('showcaseExactDetail'))return gatewayExploreShowcase(onBack,preview);
+  let selected=validShowcaseId(entry?.id)?entry.id.toLowerCase():null;
+  if(selected&&entry?.expiresAt)saveShowcaseView(selected,entry.expiresAt);
+  const known=id=>{const view=readShowcaseView(),pending=readShowcaseContinuation();return view?.id===id?view:pending?.id===id?pending:null;};
+  const remember=(id,{restored=false}={})=>{if(!validShowcaseId(id))return false;const record=known(id);if(restored&&!record)return false;selected=id;saveShowcaseView(id,record?.expiresAt);return true;};
+  const unavailable=id=>{clearShowcaseContinuation(id);clearShowcaseView(id);if(selected===id)selected=null;};
+  const leave=()=>{if(selected)unavailable(selected);return onBack();};
+  const dismissAuth=id=>{clearShowcaseContinuation(id);};
+  const openAuthenticated=id=>{
+    if(!state.session?.id||state.session.support_mode||!validShowcaseId(id))return;
+    if(state.session.platform_legal_required||state.session.birth_date_required)return finishAccountEntry({onBack:()=>browse(id),destination:'account'});
+    const record=known(id);if(!record){unavailable(id);return browse();}
+    selected=id;saveShowcaseView(id,record.expiresAt);clearShowcaseContinuation(id);
+    return openGlobalArea(()=>renderShowcase({entryProduct:{id,expiresAt:record.expiresAt,onUnavailable:unavailable}}),{onBack:()=>browse(id),title:'KOMBAX Showcase'});
+  };
+  const authenticate=id=>{
+    if(!validShowcaseId(id))return;
+    if(state.session?.id)return openAuthenticated(id);
+    saveShowcaseContinuation(id);const pending=readShowcaseContinuation();saveShowcaseView(id,pending?.expiresAt);
+    return openGlobalAuth({onBack:()=>{dismissAuth(id);return browse(id);},onDismiss:()=>dismissAuth(id),onAuthenticated:()=>openAuthenticated(id),onEmailConfirmation:()=>{setTimeout(()=>{if(known(id)&&document.querySelector('.kx-public-showcase'))void browse(id);},350);}});
+  };
+  const browse=(id=selected)=>openGlobalArea(async()=>{
+    const {mountPublicShowcase}=await gatewayLazy('./showcase-public.js');
+    const config=preview&&['127.0.0.1','localhost'].includes(location.hostname)?preview:{};
+    mountPublicShowcase({...config,exactDetail:true,entryProduct:validShowcaseId(id)?{id}:null,onSelected:remember,onUnavailable:unavailable,onPurchase:selection=>authenticate(selection.id)});
+  },{onBack:leave,title:'KOMBAX Showcase'});
+  return selected&&state.session?.id?openAuthenticated(selected):browse(selected);
+}
 function gatewayExploreShowcase(onBack,preview){
+  if(releaseReady('showcaseExactDetail'))return openGatewayShowcaseReturn({onBack,preview});
   const open=(selection)=>{
     if(!state.session?.id||state.session?.support_mode)return;
     if(state.session.platform_legal_required||state.session.birth_date_required)return finishAccountEntry({onBack,destination:'account'});
@@ -545,7 +576,7 @@ async function openPilotClubActivation({onBack}={}){
   });
 }
 
-export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticated=null,prefillEmail='',entryMessage='',onEmailConfirmation=null}={}){
+export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticated=null,prefillEmail='',entryMessage='',onEmailConfirmation=null,onDismiss=null}={}){
   if(mode==='register'){
     const registerModal=openForm({usageHelpInitial:true,
       title:t('marketing.gateway.auth.registerTitle'),subtitle:entryMessage||t('marketing.accountAccess.freeNote'),
@@ -574,6 +605,7 @@ export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticat
         setTimeout(()=>Promise.resolve(onAuthenticated?onAuthenticated():finishAccountEntry({onBack,pendingType})).catch(setError),350);
       }
     });
+    if(onDismiss)for(const button of registerModal.wrap.querySelectorAll('#modal-close,#modal-cancel,#modal-back'))button.addEventListener('click',onDismiss);
     const grid=registerModal.form.querySelector('.form-grid');
     const legal=document.createElement('div');legal.className='registration-legal-links field full';legal.innerHTML=`<strong>${t('marketing.gateway.auth.readBefore')}</strong><div class="row-actions"><a class="btn btn-ghost btn-sm" href="./terms.html" target="_blank" rel="noopener noreferrer">${t('marketing.gateway.auth.terms')}</a><a class="btn btn-ghost btn-sm" href="./privacy.html" target="_blank" rel="noopener noreferrer">${t('marketing.gateway.auth.privacy')}</a></div><small>${t('marketing.gateway.auth.privacyNote')}</small>`;grid?.appendChild(legal);
     return;
@@ -588,11 +620,12 @@ export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticat
     submitText:t('marketing.gateway.auth.enter'),
     onSubmit:async v=>{await backend.signInGlobal(v.email,v.password);activeAccountPolicy=null;toast(t('marketing.gateway.auth.sessionStarted'));setTimeout(async()=>{try{if(onAuthenticated)await onAuthenticated();else{const continuation=readConfirmedStudentInvitation(client.session?.user);if(continuation){await renderDirectProfileHub({onBack});window.dispatchEvent(new Event('kx-global-password-login'));}else await finishAccountEntry({onBack,destination:v.entry_destination||'direct',pendingType:pendingType||sessionStorage.getItem('kombax_pending_profile_type')||''});}}catch(error){setError(error);}},350);}
   });
+  if(onDismiss)for(const button of authModal.wrap.querySelectorAll('#modal-close,#modal-cancel,#modal-back'))button.addEventListener('click',onDismiss);
   const recover=document.createElement('button');recover.type='button';recover.className='btn btn-ghost';recover.textContent=t('marketing.gateway.auth.forgotPassword');
-  recover.addEventListener('click',()=>openPasswordRecovery({prefillEmail:authModal.form.elements.email?.value||'',onComplete:email=>openGlobalAuth({onBack,pendingType,mode:'login',onAuthenticated,prefillEmail:email,entryMessage,onEmailConfirmation})}));
+  recover.addEventListener('click',()=>openPasswordRecovery({prefillEmail:authModal.form.elements.email?.value||'',onComplete:email=>openGlobalAuth({onBack,pendingType,mode:'login',onAuthenticated,prefillEmail:email,entryMessage,onEmailConfirmation,onDismiss})}));
   authModal.form.querySelector('.modal-actions')?.prepend(recover);
   const register=document.createElement('button');register.type='button';register.className='btn btn-ghost';register.textContent=t('marketing.accountAccess.register');
-  register.addEventListener('click',()=>openGlobalAuth({onBack,pendingType,mode:'register',onAuthenticated,entryMessage,onEmailConfirmation}));
+  register.addEventListener('click',()=>openGlobalAuth({onBack,pendingType,mode:'register',onAuthenticated,entryMessage,onEmailConfirmation,onDismiss}));
   authModal.form.querySelector('.modal-actions')?.prepend(register);
 }
 

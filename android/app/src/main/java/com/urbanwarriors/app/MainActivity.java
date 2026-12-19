@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) settings.setSafeBrowsingEnabled(true);
         settings.setSupportMultipleWindows(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " KOMBAXRevision/r307-additive KOMBAXApp/2.0.0-rc.13/20196");
+        settings.setUserAgentString(settings.getUserAgentString() + " KOMBAXRevision/r307-additive KOMBAXApp/2.0.0-rc.13/20197");
         // historical QA marker preserved: KOMBAXApp/2.0.0-rc.13/20101
 
         webView.addJavascriptInterface(new NativeBridge(), "UrbanWarriorsNative");

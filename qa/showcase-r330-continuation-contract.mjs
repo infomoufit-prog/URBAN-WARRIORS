@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {validShowcaseId,saveShowcaseContinuation,readShowcaseContinuation,clearShowcaseContinuation,saveShowcaseView,readShowcaseView,clearShowcaseView,readShowcaseReturn,showcaseReturnAllowed} from '../web/js/core/showcase-continuation-r330.js';
+const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k),m};};const local=storage(),a=storage(),b=storage();
+const id='00000000-0000-4000-8000-000000000001',other='00000000-0000-4000-8000-000000000002';
+assert.equal(validShowcaseId('https://evil.invalid'),false);saveShowcaseContinuation('https://evil.invalid',local);assert.equal(local.m.size,0);
+saveShowcaseContinuation(id,local);const rec=readShowcaseContinuation(local);assert.deepEqual(Object.keys(rec).sort(),['expiresAt','id']);assert.equal(rec.id,id);
+saveShowcaseView(id,rec.expiresAt,a);assert.equal(readShowcaseReturn(b,local).id,id);clearShowcaseContinuation(other,local);assert.equal(readShowcaseContinuation(local).id,id);clearShowcaseContinuation(id,local);assert.equal(readShowcaseReturn(a,local).id,id);assert.equal(readShowcaseReturn(b,local),null);
+const viewKey=[...a.m.keys()][0];a.setItem(viewKey,JSON.stringify({id,expiresAt:Date.now()-1}));assert.equal(readShowcaseView(a),null);
+a.setItem(viewKey,JSON.stringify({id,expiresAt:Date.now()+1000,credential:'test'}));assert.equal(readShowcaseView(a),null);
+a.setItem(viewKey,JSON.stringify({id,expiresAt:Date.now()+24*60*60*1000}));assert.equal(readShowcaseView(a),null);clearShowcaseView(undefined,a);
+const eligible={pathname:'/',params:new URLSearchParams(),session:null};assert.equal(showcaseReturnAllowed(eligible),true);
+assert.equal(showcaseReturnAllowed({...eligible,pathname:'/admin'}),false);for(const q of ['payment=success','payments=return','explore=events','event=slug','profile=club','club=club','sport_id=1','connect_type=club','access_code=ALU-X','invite=sample','team_role=monitor'])assert.equal(showcaseReturnAllowed({...eligible,params:new URLSearchParams(q)}),false);
+assert.equal(showcaseReturnAllowed({...eligible,session:{id:'qa',scope:'kombax'}}),true);
+for(const session of [{id:'qa',scope:'club'},{id:'qa',scope:'kombax',support_mode:true},{id:'qa',scope:'kombax',club_id:'x'},{id:'qa',scope:'kombax',platform_legal_required:true},{id:'qa',scope:'kombax',birth_date_required:true}])assert.equal(showcaseReturnAllowed({...eligible,session}),false);
+assert.equal(showcaseReturnAllowed({...eligible,invitation:true}),false);assert.equal(showcaseReturnAllowed({...eligible,transactional:true}),false);
+console.log('PASS bounded UUID-only storage, tab-local vs same-browser continuation, 15-minute TTL, tampering, cancellation and entry precedence');

@@ -1315,6 +1315,7 @@ export const repos={
     saveProductCompliance:(product_id,payload)=>backend.globalWriteRpc('app_showcase_product_compliance_mutate_r630',{p_product_id:product_id,p_payload:payload,p_request_id:crypto.randomUUID()}),
     categories:()=>backend.globalReadRpc('app_kombax_showcase_categorias_v042',{}),
     list:async(query='',category='',cursor=null,limit=24)=>enrichShowcaseMedia(await backend.globalReadRpc('app_kombax_showcase_list_v054',{p_query:String(query||'').trim(),p_categoria:category||null,p_cursor:cursor?.created||null,p_cursor_id:cursor?.id||null,p_limit:Math.min(24,Math.max(1,Number(limit)||24))})),
+    exactDetail:async(id)=>{const rows=await backend.globalReadRpc('app_kx_showcase_account_detail_r330',{p_id:id});if(!Array.isArray(rows)||rows.length!==1||rows[0]?.id!==id)return null;const enriched=await enrichShowcaseMedia(rows);const fresh=await backend.publicRpc('app_kx_public_showcase_detail_r330',{p_id:id});return enriched.length===1&&enriched[0]?.id===id&&Array.isArray(fresh)&&fresh.length===1&&fresh[0]?.id===id?enriched[0]:null;},
     saved:async(limit=100)=>enrichShowcaseMedia(await backend.globalReadRpc('app_kombax_showcase_guardados_v054',{p_limit:Math.min(200,Math.max(1,Number(limit)||100))})),
     toggleSaved:(elemento_id,activo=true)=>kombaxShowcaseMutation(activo?'kombax.showcase.guardar':'kombax.showcase.desguardar',{elemento_id}),
     myBrands:()=>backend.globalReadRpc('app_kombax_showcase_mis_espacios_v048',{p_club_id:session()?.club_id||null}),

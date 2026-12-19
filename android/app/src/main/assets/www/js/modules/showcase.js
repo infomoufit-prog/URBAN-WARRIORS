@@ -1,3 +1,5 @@
+import {releaseReady as showcaseReleaseReady} from '../core/release-readiness.js';
+import {validShowcaseId} from '../core/showcase-continuation-r330.js';
 import {productViewToolbar,bindProductView} from '../ui/product-catalog-view.js';
 import {openProductCompliance} from './showcase-compliance.js';
 import { buyerCopy } from '../i18n/showcase-buyer-copy.js';
@@ -300,8 +302,8 @@ async function openSellerReviews(brand){
   }catch(error){setError(error);toast(humanError(error)||'No se pudieron cargar las valoraciones.','error');}
 }
 
-async function openItem(item){
-  repos.kombaxShowcase.track('product_view',{provider_id:item?.marca_id||null,product_id:item?.id||null,source:'showcase'}).catch(()=>{});
+async function openItem(item,{trackView=true,isCurrent=()=>true}={}){
+  if(trackView)repos.kombaxShowcase.track('product_view',{provider_id:item?.marca_id||null,product_id:item?.id||null,source:'showcase'}).catch(()=>{});
   const visit=safeExternal(item.visitar_url),where=safeExternal(item.donde_encontrar_url),contact=safeExternal(item.contacto_url),image=safeExternal(item.imagen_url);
   const gallery=(Array.isArray(item.galeria)?item.galeria:[]).map(safeExternal).filter(Boolean).slice(0,3);
   const galleryHtml=gallery.length?`<div class="showcase-detail-gallery">${gallery.map((u,i)=>`<img ${mediaFrameAttrs(item?.galeria_presentacion?.[String(i)]||{},"product")} src="${esc(u)}" alt="${esc(item.nombre)}" loading="lazy">`).join('')}</div>`:'';
@@ -310,6 +312,7 @@ async function openItem(item){
     translateUserContentValue({contentId:item.id,contentType:'showcase_product_name',fieldName:'name',text:item.nombre||'',sourceLocale:item.source_locale||item.idioma||null,visibility:'public'}),
     translateUserContentValue({contentId:item.id,contentType:'showcase_product_description',fieldName:'description',text:item.descripcion||item.resumen||'',sourceLocale:item.source_locale||item.idioma||null,visibility:'public'})
   ]);
+  if(!isCurrent())return;
   const displayName=nameTranslation?.ok&&nameTranslation?.same_language!==true?String(nameTranslation.translated_text||item.nombre):item.nombre;
   const displayDescription=descriptionTranslation?.ok&&descriptionTranslation?.same_language!==true?String(descriptionTranslation.translated_text||item.descripcion||item.resumen||''):String(item.descripcion||item.resumen||'');
   const commerce=!service&&item.commerce_enabled&&item.precio_venta!=null;
@@ -344,21 +347,21 @@ function bindCatalog(){
   document.getElementById('showcase-orders')?.addEventListener('click',()=>{activeView='orders';renderOrders();});
 }
 
-function renderCatalog(){
+function renderCatalog({trackImpressions=true}={}){
   const headActions=`<div class="row-actions">${hasPrivateClubShowcaseRoute()?'<button type="button" class="btn btn-showcase" id="showcase-manage">'+icon('shoppingBag',{size:17})+' Mi Showcase</button>':''}<button type="button" class="btn btn-showcase" id="showcase-cart">${cartBadgeHtml()}</button><button type="button" class="btn btn-ghost" id="showcase-orders">${esc(buyerCopy(26))}</button><button type="button" class="btn btn-ghost" id="showcase-inquiries">${icon('message',{size:16})} Mis consultas</button><button type="button" class="btn btn-ghost" id="showcase-saved">${icon('bookmark',{size:17})} Guardados</button></div>`;
   setMainHtml(`<div class="kombax-showcase-page">${showcaseBrand()}${pageHeader(t('showcase.page.title'),t('showcase.page.subtitle'),headActions,'KOMBAX Showcase')}${clubFoundersPromo()}${controls()}${productViewToolbar('showcase',state.session)}${items.length?`<div class="showcase-grid" data-catalog-area="showcase">${items.map(cardHtml).join('')}</div>${done?'':`<button class="btn btn-ghost showcase-more" id="showcase-more">${t('showcase.actions.loadMore')}</button>`}`:empty(t('showcase.empty.catalogTitle'),t('showcase.empty.catalogBody'))}</div>`);bindCatalog();
   bindProductView('showcase',state.session);
-  if(state.session)items.forEach(item=>repos.kombaxShowcase.track('product_impression',{provider_id:item?.marca_id||null,product_id:item?.id||null,source:'showcase_catalog'}).catch(()=>{}));
+  if(trackImpressions&&state.session)items.forEach(item=>repos.kombaxShowcase.track('product_impression',{provider_id:item?.marca_id||null,product_id:item?.id||null,source:'showcase_catalog'}).catch(()=>{}));
 }
 
-async function loadCatalog(append=false,{itemId=null}={}){
+async function loadCatalog(append=false,{itemId=null,skipPending=false}={}){
   if(!append){cursor=null;done=false;items=[];setMainHtml('<div class="loading-card">Cargando KOMBAX Showcase…</div>');}
   try{
     const rows=await repos.kombaxShowcase.list(currentQuery,currentCategory,cursor,PAGE_SIZE);
     const publicRows=rows.filter(item=>!isInternalShowcaseItem(item));
-    items=append?[...items,...publicRows]:publicRows;const last=rows.at(-1);if(last)cursor={created:last.publicado_en,id:last.id};done=rows.length<PAGE_SIZE;renderCatalog();
+    items=append?[...items,...publicRows]:publicRows;const last=rows.at(-1);if(last)cursor={created:last.publicado_en,id:last.id};done=rows.length<PAGE_SIZE;renderCatalog({trackImpressions:!skipPending});
     if(!append){
-      let pending=itemId||'';if(!pending)try{pending=sessionStorage.getItem('kombax_showcase_open_item')||'';}catch{}
+      let pending=itemId||'';if(!pending&&!skipPending)try{pending=sessionStorage.getItem('kombax_showcase_open_item')||'';}catch{}
       if(pending){const item=items.find(x=>String(x.id)===String(pending));if(item){try{sessionStorage.removeItem('kombax_showcase_open_item');}catch{};setTimeout(()=>openItem(item),0);}}
     }
   }catch(error){setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);}
@@ -690,6 +693,19 @@ export async function renderShowcase({entryProduct=null}={}){
   setMainHtml('<div class="loading-card">Cargando KOMBAX Showcase…</div>');
   try{categories=await repos.kombaxShowcase.categories();}
   catch(error){setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);return;}
+  if(entryProduct&&showcaseReleaseReady('showcaseExactDetail')&&validShowcaseId(entryProduct.id)){
+    const session=state.session,host=document.getElementById('main-view');currentQuery='';currentCategory='';
+    await loadCatalog(false,{skipPending:true});
+    const marker=host?.lastElementChild,active=()=>Boolean(session?.id)&&state.session===session&&host?.isConnected&&marker?.isConnected&&host.lastElementChild===marker&&(!entryProduct.expiresAt||entryProduct.expiresAt>Date.now());
+    if(!active()||!session?.id||session.support_mode||session.platform_legal_required||session.birth_date_required)return;
+    try{
+      const item=await repos.kombaxShowcase.exactDetail(entryProduct.id);
+      if(!active())return;
+      if(!item||item.id!==entryProduct.id||isInternalShowcaseItem(item)){entryProduct.onUnavailable?.(entryProduct.id);toast(t('showcase.empty.catalogTitle'),'warning');return;}
+      await openItem(item,{trackView:false,isCurrent:active});
+    }catch(error){if(active())setError(error);}
+    return;
+  }
   if(entryProduct){currentQuery=String(entryProduct.name||'').slice(0,160);currentCategory='';}
   return loadCatalog(false,{itemId:entryProduct?.id||null});
 }

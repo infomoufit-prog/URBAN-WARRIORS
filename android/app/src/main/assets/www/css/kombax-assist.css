@@ -113,3 +113,6 @@ body.kx-assist-public-page[data-assist-surface] .kx-usage-help{bottom:max(14px,e
 body.kx-assist-public-page[data-assist-surface] main{padding-block-end:90px}
 body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{box-sizing:border-box}
 @media(max-width:700px){body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{height:min(600px,calc(100dvh - 85px))}}
+
+/* R330: keep purchase/registration CTA reachable before the observer's next frame. */
+body:has(#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]) .kx-usage-help{display:none!important}

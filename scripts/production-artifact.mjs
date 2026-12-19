@@ -15,7 +15,7 @@ export function releaseConfig(config,env){
  const productionSite=env.CONTEXT==='production'&&next.supabase?.url==='https://'+productionRef+'.supabase.co'&&next.release?.webUrl==='https://kombax.es';
  const workEnabled=(preview&&env.KX_ENABLE_EVENT_WORKSPACE_PREVIEW==='true')||(productionSite&&env.KX_ENABLE_EVENT_WORKSPACE_PRODUCTION==='true');
  const publicMode=name=>Boolean(productionSite&&env[name]==='true');
- next.release.backendCapabilities={...next.release.backendCapabilities,eventWorkspace:Boolean(workEnabled),eventWorkspaceMedia:Boolean(workEnabled&&env.KX_ENABLE_EVENT_MEDIA_RELEASE==='true'),publicSocialExplorer:publicMode('KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION'),publicEventsExplorer:publicMode('KX_ENABLE_PUBLIC_EVENTS_PRODUCTION'),publicFighterDirectory:publicMode('KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION')};
+ next.release.backendCapabilities={...next.release.backendCapabilities,eventWorkspace:Boolean(workEnabled),eventWorkspaceMedia:Boolean(workEnabled&&env.KX_ENABLE_EVENT_MEDIA_RELEASE==='true'),publicSocialExplorer:publicMode('KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION'),publicEventsExplorer:publicMode('KX_ENABLE_PUBLIC_EVENTS_PRODUCTION'),publicFighterDirectory:publicMode('KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION'),showcaseExactDetail:publicMode('KX_ENABLE_PUBLIC_SHOWCASE_EXACT_PRODUCTION')};
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }

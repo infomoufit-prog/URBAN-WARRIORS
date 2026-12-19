@@ -1,3 +1,4 @@
+import {readShowcaseReturn,showcaseReturnAllowed} from './core/showcase-continuation-r330.js';
 import {takePublicExplorerContinuation} from './core/public-explorer-continuation.js';
 import {offerMobilePush} from './ui/mobile-push-offer.js';
 import {syncPushForWorkspace} from './core/context-isolation-20083.js';
@@ -28,7 +29,7 @@ import { renderEvents } from './modules/events.js';
 import { renderHelpLegal } from './modules/help-legal.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
 import { renderLifecycle } from './modules/lifecycle.js';
-import { renderKombaxGateway, openGatewayPublicExplorer, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector } from './modules/gateway.js';
+import { renderKombaxGateway, openGatewayPublicExplorer, openGatewayShowcaseReturn, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector } from './modules/gateway.js';
 import { renderClubKombaxHub } from './modules/club-kombax-hub.js';
 import { renderPlatformAdminAccess, renderPlatformAdminConsole } from './modules/platform-admin-access.js';
 import { renderWorkScopes } from './modules/work-scopes.js';
@@ -566,6 +567,10 @@ async function boot(){
     const marketingIdentity=marketingProfiles.has(marketingProfile)?marketingProfile:'';
     const hasTransactionalEntry=Boolean(paymentsEntry||paymentEntry||validConnect);
     const pendingExplore=session?.scope==="kombax"&&!hasTransactionalEntry&&!readPersonalStudentEntry(location.href)&&!session?.platform_legal_required&&!session?.birth_date_required?takePublicExplorerContinuation():null;const exploreKind=entryParams.get("explore")||pendingExplore?.kind;if(!hasTransactionalEntry&&!readPersonalStudentEntry(location.href)&&!session?.club_id&&!session?.platform_legal_required&&!session?.birth_date_required&&["social","events"].includes(exploreKind)&&window.UW_CONFIG?.release?.backendCapabilities?.[exploreKind==="events"?"publicEventsExplorer":"publicSocialExplorer"]===true){await openGatewayPublicExplorer({kind:exploreKind,selection:entryParams.get("selection")||pendingExplore?.selection,onBack:renderGatewayRoot});return;}
+    // Same-browser public destination only; never override club, invitations, payment or explicit links.
+    if(releaseReady('showcaseExactDetail')&&showcaseReturnAllowed({pathname:location.pathname,params:entryParams,session,transactional:hasTransactionalEntry,invitation:Boolean(readPersonalStudentEntry(location.href))})){
+      const showcaseEntry=readShowcaseReturn();if(showcaseEntry){await openGatewayShowcaseReturn({entry:showcaseEntry,onBack:renderGatewayRoot});return;}
+    }
     if(marketingIdentity&&!hasTransactionalEntry&&(!session||session?.scope==='kombax')){
       renderIdentityPresentation(marketingIdentity,{onBack:session?.scope==='kombax'?()=>renderDirectProfileHub({onBack:renderGatewayRoot}):renderGatewayRoot});
     }else if(session?.scope==='kombax'){if(hasTransactionalEntry)renderGlobalHome({onBack:renderGatewayRoot});else {const pendingType=sessionStorage.getItem('kombax_pending_profile_type')||'';if(pendingType)renderDirectProfileHub({onBack:renderGatewayRoot,pendingType});else renderGlobalHome({onBack:renderGatewayRoot});}}else if(session)renderClubSessionOrLegal({startAtHome:false});else renderLogin();

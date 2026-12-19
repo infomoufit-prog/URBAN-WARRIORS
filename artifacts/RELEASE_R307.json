@@ -11,6 +11,7 @@
     "eventParticipantChat": false,
     "publicSocialExplorer": false,
     "publicEventsExplorer": false,
+    "showcaseExactDetail": false,
     "eventWorkspace": false,
     "eventWorkspaceMedia": false,
     "publicFighterDirectory": false

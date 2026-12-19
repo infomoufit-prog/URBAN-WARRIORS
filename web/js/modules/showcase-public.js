@@ -22,7 +22,7 @@ function selectProduct(r,{demo=false}={}){
   if(!uuid(r?.id)||!String(r?.nombre||'').trim()||!String(r?.resumen||r?.descripcion||'').trim()||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&isInternal(r)))return null;
   return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda)};
 }
-function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null}={}){
+function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
   const copy=listCopy();
   const host=document.getElementById('main-view');
   if(!host)return;
@@ -31,8 +31,11 @@ function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),de
   let serial=0,detailSerial=0,cursor=null,filters={p_query:'',p_categoria:null},rows=[];
   const displayPrice=(item)=>new Intl.NumberFormat(getLocale(),{style:'currency',currency:item.currency}).format(item.price);
   const image=(item)=>item.image?`<img src="${esc(item.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div>${icon('shoppingBag',{size:32})}<span>${esc(item.category||'Showcase')}</span></div>`;
-  async function productDetail(item){
-    const generation=++detailSerial;let fresh;try{const data=await read('app_kombax_showcase_list_v054',{p_query:item.name,p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE});fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo})).find(r=>r?.id===item.id);}catch{}if(!host.isConnected||generation!==detailSerial)return;if(!fresh){status.textContent=copy[10];return;}item=fresh;
+  async function productDetail(item,{restored=false}={}){
+    const generation=++detailSerial;let fresh,failed=false;
+    try{const data=exactDetail?await read('app_kx_public_showcase_detail_r330',{p_id:item.id}):await read('app_kombax_showcase_list_v054',{p_query:item.name,p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE});fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo})).find(r=>r?.id===item.id);}catch{failed=true}
+    if(!host.isConnected||!grid.isConnected||generation!==detailSerial)return;
+    if(!fresh){status.textContent=failed?copy[12]:copy[10];if(!failed)onUnavailable(item.id);return;}item=fresh;if(onSelected(item.id,{restored})===false)return;
     const detail=openDetail({title:item.name,subtitle:item.brand||'Showcase',width:'820px',className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${image(item)}</div><div><span class="page-kicker">${esc(item.category||'Showcase')}</span><p>${esc(item.description)}</p>${item.price===null?'':`<div class="showcase-reference-price"><span>${esc(copy[15])}</span><strong>${esc(displayPrice(item))}</strong></div>`}<p>${esc(copy[17])}</p></div></div>`,actions:`<button type="button" class="btn btn-showcase" id="kx-public-shop-buy">${esc(state.session?.id?copy[9]:copy[8])}</button>`});
     detail.wrap.querySelector('#kx-public-shop-buy')?.addEventListener('click',()=>{detail.close();onPurchase?.({id:item.id,name:item.name});});
   }
@@ -68,7 +71,8 @@ function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),de
   }).catch(()=>{});
   form.addEventListener('submit',e=>{e.preventDefault();filters={p_query:field.value.trim(),p_categoria:category.value||null};void load();});
   category.addEventListener('change',()=>form.requestSubmit());
-  if(entryProduct?.id&&entryProduct?.name){field.value=String(entryProduct.name);filters={p_query:field.value,p_categoria:null};void load().then(()=>{const item=rows.find(x=>x.id===entryProduct.id);if(item)void productDetail(item);});}else void load();
+  if(exactDetail&&uuid(entryProduct?.id)){void load().then(()=>{if(grid.isConnected)void productDetail({id:entryProduct.id},{restored:true});});}
+  else if(entryProduct?.id&&entryProduct?.name){field.value=String(entryProduct.name);filters={p_query:field.value,p_categoria:null};void load().then(()=>{const item=rows.find(x=>x.id===entryProduct.id);if(item)void productDetail(item);});}else void load();
 }
 
 export { mountPublicShowcase, selectProduct };

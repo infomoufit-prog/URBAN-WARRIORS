@@ -1,0 +1,44 @@
+audio decoded bytes 8049
+PASS logged actual module + Assist dashboard 1280
+PASS logged actual module + Assist finance 1280
+PASS logged actual module + Assist conversations 1280
+PASS logged actual module + Assist social 1280
+PASS logged actual module + Assist kombax-events 1280
+PASS logged actual module + Assist showcase 1280
+PASS public-only standalone /directorio-deportivo 1280
+PASS public-only standalone /event-workspace.html 1280
+PASS public-only standalone /privacy.html 1280
+PASS public-only standalone /terms.html 1280
+PASS public-only standalone /child-safety.html 1280
+PASS four tiles, video delay/visibility/once, sound controls, single Assist, public and logged sections { width: 1280, height: 900 }
+audio decoded bytes 8049
+PASS logged actual module + Assist dashboard 768
+PASS logged actual module + Assist finance 768
+PASS logged actual module + Assist conversations 768
+PASS logged actual module + Assist social 768
+PASS logged actual module + Assist kombax-events 768
+PASS logged actual module + Assist showcase 768
+PASS public-only standalone /directorio-deportivo 768
+PASS public-only standalone /event-workspace.html 768
+PASS public-only standalone /privacy.html 768
+PASS public-only standalone /terms.html 768
+PASS public-only standalone /child-safety.html 768
+PASS four tiles, video delay/visibility/once, sound controls, single Assist, public and logged sections { width: 768, height: 1024 }
+audio decoded bytes 7557
+PASS logged actual module + Assist dashboard 390
+PASS logged actual module + Assist finance 390
+PASS logged actual module + Assist conversations 390
+PASS logged actual module + Assist social 390
+PASS logged actual module + Assist kombax-events 390
+PASS logged actual module + Assist showcase 390
+PASS public-only standalone /directorio-deportivo 390
+PASS public-only standalone /event-workspace.html 390
+PASS public-only standalone /privacy.html 390
+PASS public-only standalone /terms.html 390
+PASS public-only standalone /child-safety.html 390
+PASS four tiles, video delay/visibility/once, sound controls, single Assist, public and logged sections { width: 390, height: 844 }
+PASS visible autoplay starts only after delay
+PASS manual fallback reduced-motion
+PASS manual fallback save-data
+PASS manual fallback blocked-autoplay
+PASS actual index.html app bootstrap, no backend, single help

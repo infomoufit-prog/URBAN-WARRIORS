@@ -17,8 +17,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 65,
-          "sha256": "82ed295f2155258779c56d6cf8c9ac265e29c211801204f8449f36507fec1399"
+          "line": 69,
+          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da"
         }
       ],
       "review_status": "source_reviewed"
@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 878,
-          "sha256": "82ed295f2155258779c56d6cf8c9ac265e29c211801204f8449f36507fec1399"
+          "line": 1010,
+          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da"
         }
       ],
       "review_status": "source_reviewed"
@@ -567,8 +567,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 1,
-          "sha256": "117c1415919307ae029f08414bb2e573ec37d3befa5f7038890956b77a09e821"
+          "line": 9,
+          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486"
         }
       ],
       "review_status": "source_reviewed"
@@ -611,8 +611,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 29,
-          "sha256": "117c1415919307ae029f08414bb2e573ec37d3befa5f7038890956b77a09e821"
+          "line": 37,
+          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486"
         }
       ],
       "review_status": "source_reviewed"
