@@ -147,8 +147,10 @@ Deno.serve(async(req:Request)=>{
   try{
     const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${resend}`,'content-type':'application/json'},body:JSON.stringify({from,to:[invite.email],subject,html,text}),signal:AbortSignal.timeout(12000)});
     const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(JSON.stringify(out));
-    await updateEmailState('sent',null);
-    return json(200,{ok:true,invitation_id:invitationId,email:invite.email,status:'sent',provider_id:out?.id||null,type:inviteType,user_locale:locale});
+    // Provider acceptance and database tracking are separate outcomes.
+    // Never mark an accepted email as failed merely because tracking failed.
+    const tracked=await updateEmailState('sent',null).then(()=>true).catch(()=>false);
+    return json(200,{ok:true,invitation_id:invitationId,email:invite.email,status:'sent',provider_accepted:true,tracking_recorded:tracked,provider_id:out?.id||null,type:inviteType,user_locale:locale});
   }catch(error){
     const message=(error instanceof Error?error.message:String(error)).slice(0,900);
     await updateEmailState('error',message).catch(()=>{});
