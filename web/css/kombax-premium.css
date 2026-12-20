@@ -1462,3 +1462,6 @@ video.kx-immersive-media-content{width:100%;height:100%}
 .kx-public-entry-actions :focus-visible{outline:2px solid #bdfcdb;outline-offset:3px}
 @media(max-width:740px){.kx-public-entry-r334{flex-direction:column;align-items:stretch}.kx-public-entry-r334>div:first-child,.kx-public-entry-actions{flex:1 1 auto}.kx-public-entry-actions{justify-content:flex-start}.kx-public-entry-actions>*{flex:1 1 150px}}
 @media(max-width:380px){.kx-public-entry-actions>*{flex-basis:100%}}
+
+/* Respect the explorer's visibility state even when the shared button rule sets display:flex. */
+.kx-public-showcase [data-explorer-more][hidden]{display:none!important}
