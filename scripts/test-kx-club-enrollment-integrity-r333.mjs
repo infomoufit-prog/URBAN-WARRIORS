@@ -96,7 +96,7 @@ try{
  // Pilot onboarding: 10 initial approvals, then 5 more, with unique emails.
  // Isolated fixture; this exercises enrollment SQL with the existing invite stub, not SMTP or Stripe.
  const pilotGroup=id(72);
- await q('insert into grupos values($1,$2,true,15)',[pilotGroup,club,discipline]);
+ await q('insert into grupos(id,club_id,disciplina_id,activo,plazas) values($1,$2,$3,true,15)',[pilotGroup,club,discipline]);
  const pilotMembers=new Set(),pilotInvites=new Set();
  const createPilot=async n=>{
   await submit(n,{email:'pilot-'+n+'@example.invalid',kind:'adulto',birth:'1990-01-01'});
