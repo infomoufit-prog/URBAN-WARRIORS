@@ -24,7 +24,7 @@ $function$;
 create or replace function public.app_kx_public_event_assets_r335(p_ids uuid[])
 returns table(id uuid,poster_url text,banner_url text,description text,venue text,organizer text)
 language sql stable security definer set search_path='' as $$
- select e.id,e.cartel_url,e.banner_url,e.descripcion,e.lugar_nombre,e.organizador_nombre
+ select e.id,case when e.cartel_url ~ '^(\./|/)?assets/demo-events/(noche-impacto-barcelona|urban-warriors-jiujitsu-interclub|urban-warriors-muay-thai-seminar)/(poster|banner)\.webp$' or e.cartel_url ~ '^https://poggsobhtutbuagjiydc\.supabase\.co/storage/v1/object/public/(kombax-public-media|club-public-media)/[^?#]+$' then e.cartel_url else null end,case when e.banner_url ~ '^(\./|/)?assets/demo-events/(noche-impacto-barcelona|urban-warriors-jiujitsu-interclub|urban-warriors-muay-thai-seminar)/(poster|banner)\.webp$' or e.banner_url ~ '^https://poggsobhtutbuagjiydc\.supabase\.co/storage/v1/object/public/(kombax-public-media|club-public-media)/[^?#]+$' then e.banner_url else null end,e.descripcion,e.lugar_nombre,e.organizador_nombre
  from public.kombax_eventos_publicos e
  where e.id=any(p_ids) and cardinality(p_ids)<=24
  and exists(select 1 from public.app_kx_public_events_explorer_r316(e.id,'','',1,0));
