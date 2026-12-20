@@ -2874,16 +2874,17 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "6426d968b0543945683e1939b0d9171a36fba3ac054685cfab1ac0c94f307ea0",
-      "lines": 28,
+      "sha256": "896b05e1cc789f05a9fb8075579979511abe2f35dbd78caa83cd151afea5361e",
+      "lines": 35,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 15
+          "line": 22
         }
       ],
       "repositories": [],
       "imports": [
+        "../core/public-event-art-r335.js",
         "../i18n/public-entry-r334-copy.js",
         "../ui/public-entry-r334.js",
         "../core/backend.js",
@@ -3147,8 +3148,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
-      "lines": 81,
+      "sha256": "3844c3458edb9685caee5363af833f1d61c85d31557b54c9a3b6b42b74948396",
+      "lines": 82,
       "exports": [],
       "repositories": [],
       "imports": [
