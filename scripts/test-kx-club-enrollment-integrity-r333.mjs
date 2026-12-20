@@ -93,6 +93,31 @@ try{
  await q('update grupos set plazas=2 where id=$1',[group]);const admitted=await approve(21);
  assert(admitted.socio_id);assert.equal((await pre(21)).estado,'aprobada');
  assert.equal(await v('select count(*)::int v from socio_disciplinas where grupo_id=$1 and activa',[group]),2);
+ // Pilot onboarding: 10 initial approvals, then 5 more, with unique emails.
+ // Isolated fixture; this exercises enrollment SQL with the existing invite stub, not SMTP or Stripe.
+ const pilotGroup=id(72);
+ await q('insert into grupos values($1,$2,true,15)',[pilotGroup,club,discipline]);
+ const pilotMembers=new Set(),pilotInvites=new Set();
+ const createPilot=async n=>{
+  await submit(n,{email:'pilot-'+n+'@example.invalid',kind:'adulto',birth:'1990-01-01'});
+  await q('update preinscripciones set disciplina_id=$1,grupo_id=$2 where id=$3',[discipline,pilotGroup,id(n)]);
+  return approve(n);
+ };
+ for(let n=100;n<115;n++){
+  const result=await createPilot(n);
+  assert(result.socio_id&&result.invitation_id);
+  pilotMembers.add(result.socio_id);pilotInvites.add(result.invitation_id);
+  const retry=await approve(n);
+  assert.equal(retry.socio_id,result.socio_id);assert.equal(retry.invitation_id,result.invitation_id);
+  if(n===109)assert.equal(await v('select count(*)::int v from socio_disciplinas where grupo_id=$1 and activa',[pilotGroup]),10);
+ }
+ assert.equal(pilotMembers.size,15);assert.equal(pilotInvites.size,15);
+ assert.equal(await v('select count(*)::int v from socio_disciplinas where grupo_id=$1 and activa',[pilotGroup]),15);
+ const pilotOverflow=await createPilot(115);
+ assert.equal(pilotOverflow.status,'lista_espera');
+ assert.equal((await pre(115)).target_socio_id_r120,null);
+ assert.equal(await v('select count(*)::int v from socio_disciplinas where grupo_id=$1 and activa',[pilotGroup]),15);
+ console.log('PASS pilot enrollment: 10 + 5 unique members and invitation records, idempotent approval, 16th waitlisted.');
  console.log('PASS R333 full group persists waiting state, no extra member/invite, existing enrollment not counted twice, retry after capacity opens.');
  console.log('PASS R333 exact enrollment links, idempotency, sibling isolation, adult tutor gate, cross-club permissions, replay rejection and preserved requests.');
 }finally{await db.close();}
