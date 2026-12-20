@@ -24,3 +24,14 @@ jobs:
       - run: node scripts/test-auth-recovery-flow-r280.mjs
       - run: node scripts/test-student-personal-invitation-fix16.mjs
       - run: node scripts/test-student-invite-sender-edge.mjs
+      - run: node scripts/test-kx-onboarding-feedback-20261220.mjs
+      - run: node scripts/test-club-finance-activation-fix13.mjs
+      - run: node scripts/test-club-multiple-fees-fix13.mjs
+      - run: node scripts/test-rc13-finance-math.mjs
+      - run: node scripts/test-kombax-phase1-finance-scope.mjs
+      - run: node scripts/test-kombax-20082-finance-regression-matrix.mjs
+      - run: node scripts/test-kombax-20131-r80-stripe-sepa-payments.mjs
+      - run: node scripts/test-release-e-finance.mjs
+      - run: node scripts/test-release-f-material.mjs
+      - run: node scripts/test-rc13-notifications-actionable.mjs
+      - run: node scripts/test-kombax-20063-social-messaging-final.mjs
