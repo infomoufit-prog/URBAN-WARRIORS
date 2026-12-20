@@ -9,4 +9,34 @@ key=false;r=await handler(req());ok(r.status===503,'unconfigured provider return
 r=await handler(req());ok(r.status===200,'provider success');ok(mail.to[0]==='qa@example.invalid','recipient comes from authorized server RPC');ok(mail.html.includes('&lt;QA&gt;'),'escapes HTML name');ok(mail.text.includes('access_type=equipo')&&mail.text.includes('team_role=monitor'),'club link retains approved team role');ok(updates.at(-1).p_estado==='enviado','provider success recorded');
 if(!process.argv.includes('--live')){tracking=false;r=await handler(req());ok(r.status===200,'accepted email remains successful if tracking RPC fails');const accepted=await r.json();ok(accepted.provider_accepted===true&&accepted.tracking_recorded===false,'provider acceptance is not mistaken for database tracking');ok(updates.at(-1).p_estado==='enviado','tracking failure does not mark accepted mail as rejected');tracking=true;}
 provider=false;r=await handler(req());ok(r.status===502,'provider rejection reported');ok(updates.at(-1).p_estado==='error','provider failure recorded');ok(!JSON.stringify(await r.json()).includes('PRIVATE_DATABASE_DETAIL'),'failure has no database details');
+
+if(!process.argv.includes('--live')){
+  let studentHandler, hasProvider=true, hasService=true, claimStatus=200, claimReply={status:'claimed',attempt_id:'mock-attempt'}, finishReply=true, sendStatus=200, expired=false;
+  let providerCalls=0, claimCalls=0, finishCalls=[], idempotencyKey;
+  const studentFetch=async(url,opts)=>{
+    if(url.includes('email_payload'))return new Response(JSON.stringify({tipo:'alumno',estado:'pendiente',email:'qa@example.invalid',nombre:'QA',club_slug:'club-alpha',club_nombre:'Alpha',codigo:'PERSONAL',expira_en:new Date(Date.now()+(expired?-1:1)*3600000).toISOString()}));
+    if(url.includes('student_invite_claim_email_r280')){claimCalls++;assert.equal(opts.headers.authorization,'Bearer mock-service');return new Response(JSON.stringify(claimReply),{status:claimStatus});}
+    if(url.includes('student_invite_finish_email_r280')){finishCalls.push(JSON.parse(opts.body));return new Response(JSON.stringify(finishReply));}
+    if(url.includes('api.resend.com')){providerCalls++;idempotencyKey=opts.headers['Idempotency-Key'];return new Response(JSON.stringify({id:'mock-email'}),{status:sendStatus});}
+    throw Error('Unexpected student mock URL');
+  };
+  vm.runInNewContext(stripTypeScriptTypes(src),{Deno:{env:{get:n=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'mock',SUPABASE_SERVICE_ROLE_KEY:hasService?'mock-service':undefined,KOMBAX_WEB_URL:'https://mail-qa.invalid',RESEND_API_KEY:hasProvider?'mock':undefined}[n])},serve:fn=>studentHandler=fn},fetch:studentFetch,Response,Request,URL,URLSearchParams,AbortSignal,console});
+  const studentCase=async(status,error)=>{const response=await studentHandler(req());const result=await response.json();ok(response.status===status,'student status '+status);ok(result.error===error,'student error '+error);return result;};
+  hasProvider=false;await studentCase(503,'email_not_configured');hasProvider=true;
+  hasService=false;await studentCase(503,'tracking_not_configured');hasService=true;
+  claimStatus=503;await studentCase(503,'tracking_unavailable');claimStatus=200;
+  ok(providerCalls===0,'no email sent on student configuration or claim error');
+  expired=true;await studentCase(409,'invite_expired');expired=false;
+  claimReply={status:'already_sent'};let result=await studentCase(200,undefined);ok(result.deduped===true&&providerCalls===0,'already-sent invitation does not resend');
+  claimReply={status:'delivery_unconfirmed'};await studentCase(409,'delivery_unconfirmed');
+  claimReply={status:'resend_too_soon'};await studentCase(429,'resend_too_soon');
+  claimReply={status:'claimed',attempt_id:'mock-attempt'};result=await studentCase(200,undefined);
+  ok(result.provider_accepted===true&&result.tracking_recorded===true,'student accepted and tracked');
+  ok(idempotencyKey==='kombax-student-invite/mock-attempt','provider idempotency key matches claimed attempt');
+  ok(finishCalls.at(-1).p_outcome==='accepted','successful provider outcome stored');
+  finishReply=false;result=await studentCase(200,undefined);ok(result.provider_accepted===true&&result.tracking_recorded===false,'student delivery acceptance independent of failed persistence');finishReply=true;
+  sendStatus=422;await studentCase(502,'email_send_failed');ok(finishCalls.at(-1).p_outcome==='rejected','definite rejection stored');
+  sendStatus=500;await studentCase(502,'delivery_unconfirmed');ok(finishCalls.at(-1).p_outcome==='uncertain','uncertain provider response prevents unsafe automatic resend');
+}
+
 console.log(`PASS ${n} invitation email handler cases (mock SMTP provider; no email sent)`);
