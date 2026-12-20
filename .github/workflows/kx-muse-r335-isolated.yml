@@ -1,0 +1,22 @@
+name: KOMBAX R335 isolated build and checks
+on:
+  push:
+    branches: [fix/muse-v2-r335-20261220]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-muse-r335-isolated.mjs
+      - run: npm ci
+      - run: npm run release:build
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check supabase/functions/payment-reminder-test-r335/index.ts
