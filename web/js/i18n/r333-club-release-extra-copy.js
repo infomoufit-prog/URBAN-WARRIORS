@@ -1259,6 +1259,519 @@ export const R333_EXTRA_COPY = {
     "In deinem öffentlichen Profil kannst du Fotos und Videos zu deiner Präsentation hinzufügen.",
     "คุณเพิ่มรูปภาพและวิดีโอในหน้าการนำเสนอจากโปรไฟล์สาธารณะได้",
     "Mula sa pampublikong profile, maaari kang magdagdag ng larawan at video sa iyong presentation."
+  ],
+  "Perfil Marca": [
+    "Brand profile",
+    "Profil de marque",
+    "Perfil de marca",
+    "Profilo Marchio",
+    "Markenprofil",
+    "โปรไฟล์แบรนด์",
+    "Brand profile"
+  ],
+  "Plan Marca": [
+    "Brand plan",
+    "Offre Marque",
+    "Plano de Marca",
+    "Piano Marchio",
+    "Markentarif",
+    "แผนแบรนด์",
+    "Brand plan"
+  ],
+  "Perfil Federación": [
+    "Federation profile",
+    "Profil de fédération",
+    "Perfil de federação",
+    "Profilo Federazione",
+    "Verbandsprofil",
+    "โปรไฟล์สหพันธ์",
+    "Federation profile"
+  ],
+  "Plan Federación": [
+    "Federation plan",
+    "Offre Fédération",
+    "Plano de Federação",
+    "Piano Federazione",
+    "Verbandstarif",
+    "แผนสหพันธ์",
+    "Federation plan"
+  ],
+  "Solicitar plan": [
+    "Request plan",
+    "Demander une offre",
+    "Pedir plano",
+    "Richiedi piano",
+    "Tarif beantragen",
+    "ขอสมัครแผน",
+    "Humiling ng plan"
+  ],
+  "Tarifa pública mensual · España": [
+    "Public monthly rate · Spain",
+    "Tarif mensuel public · Espagne",
+    "Tarifa mensal pública · Espanha",
+    "Tariffa mensile pubblica · Spagna",
+    "Öffentlicher Monatstarif · Spanien",
+    "อัตรารายเดือนสาธารณะ · สเปน",
+    "Pampublikong buwanang rate · Spain"
+  ],
+  "Presencia pública e identidad propia. La gestión privada se activa por separado.": [
+    "Public presence and your own identity. Private management is activated separately.",
+    "Présence publique et identité propre. La gestion privée s’active séparément.",
+    "Presença pública e identidade própria. A gestão privada é ativada separadamente.",
+    "Presenza pubblica e identità propria. La gestione privata si attiva separatamente.",
+    "Öffentliche Präsenz und eigene Identität. Die private Verwaltung wird separat aktiviert.",
+    "ตัวตนและการปรากฏต่อสาธารณะ เปิดใช้การจัดการส่วนตัวแยกต่างหาก",
+    "Pampublikong presence at sariling identity. Hiwalay na ina-activate ang private management."
+  ],
+  "Escala para una organización con varias sedes. Las condiciones finales dependen de la estructura.": [
+    "Scale for an organisation with multiple locations. Final terms depend on its structure.",
+    "Adapté à une organisation multisite. Les conditions finales dépendent de sa structure.",
+    "Escala para uma organização com vários locais. As condições finais dependem da estrutura.",
+    "Dimensionato per un’organizzazione con più sedi. Le condizioni finali dipendono dalla struttura.",
+    "Für Organisationen mit mehreren Standorten. Die endgültigen Konditionen hängen von der Struktur ab.",
+    "รองรับองค์กรที่มีหลายสาขา เงื่อนไขสุดท้ายขึ้นอยู่กับโครงสร้าง",
+    "Para sa organisasyong may maraming lokasyon. Nakadepende sa istruktura ang huling kondisyon."
+  ],
+  "Las condiciones comerciales se publicarán cuando estén definidas.": [
+    "Commercial terms will be published when finalised.",
+    "Les conditions commerciales seront publiées lorsqu’elles seront définies.",
+    "As condições comerciais serão publicadas quando estiverem definidas.",
+    "Le condizioni commerciali saranno pubblicate quando saranno definite.",
+    "Die Geschäftsbedingungen werden veröffentlicht, sobald sie feststehen.",
+    "จะเผยแพร่เงื่อนไขทางการค้าเมื่อกำหนดเสร็จแล้ว",
+    "Ilalathala ang commercial terms kapag pinal na."
+  ],
+  "IDENTIDAD PÚBLICA": [
+    "PUBLIC IDENTITY",
+    "IDENTITÉ PUBLIQUE",
+    "IDENTIDADE PÚBLICA",
+    "IDENTITÀ PUBBLICA",
+    "ÖFFENTLICHE IDENTITÄT",
+    "ตัวตนสาธารณะ",
+    "PAMPUBLIKONG IDENTITY"
+  ],
+  "No exige suscripción. La verificación de identidad y los permisos siguen su propio proceso.": [
+    "No subscription required. Identity verification and permissions follow their own process.",
+    "Aucun abonnement requis. La vérification d’identité et les autorisations suivent leur propre processus.",
+    "Não exige subscrição. A verificação de identidade e as permissões seguem um processo próprio.",
+    "Non richiede abbonamento. Verifica dell’identità e permessi seguono un proprio processo.",
+    "Kein Abonnement erforderlich. Identitätsprüfung und Berechtigungen folgen einem eigenen Verfahren.",
+    "ไม่ต้องสมัครสมาชิก การยืนยันตัวตนและสิทธิ์มีขั้นตอนแยกกัน",
+    "Hindi kailangan ng subscription. May sariling proseso ang identity verification at mga pahintulot."
+  ],
+  "Consulta disponibilidad y límites antes de activar.": [
+    "Check availability and limits before activating.",
+    "Consultez la disponibilité et les limites avant d’activer.",
+    "Consulte a disponibilidade e os limites antes de ativar.",
+    "Controlla disponibilità e limiti prima di attivare.",
+    "Prüfe Verfügbarkeit und Grenzen vor der Aktivierung.",
+    "ตรวจสอบความพร้อมและข้อจำกัดก่อนเปิดใช้งาน",
+    "Suriin ang availability at limit bago i-activate."
+  ],
+  "Crear una cuenta y solicitar una identidad pública no exige un plan. La gestión operativa se solicita aparte. Los importes mensuales publicados para España se muestran sin IVA.": [
+    "Creating an account and requesting a public identity do not require a plan. Operational management is requested separately. Monthly prices published for Spain exclude VAT.",
+    "Créer un compte et demander une identité publique ne nécessite aucune offre. La gestion opérationnelle se demande séparément. Les montants mensuels publiés pour l’Espagne sont hors TVA.",
+    "Criar uma conta e pedir uma identidade pública não exige um plano. A gestão operacional é pedida separadamente. Os preços mensais publicados para Espanha são apresentados sem IVA.",
+    "Creare un account e richiedere un’identità pubblica non richiede un piano. La gestione operativa si richiede separatamente. Gli importi mensili pubblicati per la Spagna sono al netto dell’IVA.",
+    "Ein Konto und eine öffentliche Identität erfordern keinen Tarif. Die operative Verwaltung wird separat beantragt. Veröffentlichte Monatsbeträge für Spanien verstehen sich ohne MwSt.",
+    "การสร้างบัญชีและขอตัวตนสาธารณะไม่ต้องมีแผน ขอการจัดการงานแยกต่างหาก ราคาต่อเดือนในสเปนไม่รวม VAT",
+    "Hindi kailangan ng plan sa paggawa ng account at paghingi ng pampublikong identity. Hiwalay ang request para sa operational management. Hindi kasama ang VAT sa buwanang presyo para sa Spain."
+  ],
+  "Vista previa del futuro proceso de contratación. No se guardan datos de tarjeta ni se activa ningún servicio.": [
+    "Preview of the future subscription process. No card details are saved and no service is activated.",
+    "Aperçu du futur processus de souscription. Aucune donnée de carte n’est enregistrée et aucun service n’est activé.",
+    "Pré-visualização do futuro processo de contratação. Não são guardados dados de cartão nem ativados serviços.",
+    "Anteprima del futuro processo di sottoscrizione. Non vengono salvati dati della carta né attivati servizi.",
+    "Vorschau des künftigen Buchungsvorgangs. Es werden keine Kartendaten gespeichert und keine Dienste aktiviert.",
+    "ตัวอย่างกระบวนการสมัครบริการในอนาคต ไม่บันทึกข้อมูลบัตรหรือเปิดใช้บริการใดๆ",
+    "Preview ng magiging subscription process. Walang sine-save na card data at walang ina-activate na serbisyo."
+  ],
+  "Ver simulación de activación": [
+    "View activation simulation",
+    "Voir la simulation d’activation",
+    "Ver simulação de ativação",
+    "Vedi simulazione di attivazione",
+    "Aktivierungssimulation ansehen",
+    "ดูการจำลองการเปิดใช้งาน",
+    "Tingnan ang activation simulation"
+  ],
+  "La simulación no solicita tarjeta ni activa el plan.": [
+    "The simulation does not request a card or activate the plan.",
+    "La simulation ne demande pas de carte et n’active pas l’offre.",
+    "A simulação não pede cartão nem ativa o plano.",
+    "La simulazione non richiede una carta né attiva il piano.",
+    "Die Simulation fordert keine Karte an und aktiviert den Tarif nicht.",
+    "การจำลองไม่ขอข้อมูลบัตรและไม่เปิดใช้แผน",
+    "Hindi humihingi ng card o nag-a-activate ng plan ang simulation."
+  ],
+  "Disponible cuando se publiquen las condiciones definitivas.": [
+    "Available when final terms are published.",
+    "Disponible lorsque les conditions définitives seront publiées.",
+    "Disponível quando as condições definitivas forem publicadas.",
+    "Disponibile quando saranno pubblicate le condizioni definitive.",
+    "Verfügbar, sobald die endgültigen Konditionen veröffentlicht sind.",
+    "พร้อมใช้งานเมื่อเผยแพร่เงื่อนไขสุดท้าย",
+    "Available kapag nailathala na ang pinal na kondisyon."
+  ],
+  "Crear una cuenta KOMBAX es gratuito. Una cuenta puede explorar la plataforma, vincularse a un club y construir una identidad. Ser espectador es una forma de uso, no el nombre de todas las cuentas gratuitas. Los planes corresponden a capacidades operativas de una organización.": [
+    "Creating a KOMBAX account is free. An account can explore the platform, link to a club and build an identity. Being a spectator is a way of using the platform, not the name of every free account. Plans correspond to an organisation’s operational capabilities.",
+    "Créer un compte KOMBAX est gratuit. Un compte peut explorer la plateforme, se rattacher à un club et construire une identité. Être spectateur est un mode d’utilisation, pas le nom de tous les comptes gratuits. Les offres correspondent aux capacités opérationnelles d’une organisation.",
+    "Criar uma conta KOMBAX é gratuito. Uma conta pode explorar a plataforma, associar-se a um clube e construir uma identidade. Ser espetador é uma forma de utilização, não o nome de todas as contas gratuitas. Os planos correspondem às capacidades operacionais de uma organização.",
+    "Creare un account KOMBAX è gratuito. Un account può esplorare la piattaforma, collegarsi a un club e costruire un’identità. Essere spettatore è una modalità d’uso, non il nome di tutti gli account gratuiti. I piani corrispondono alle capacità operative di un’organizzazione.",
+    "Ein KOMBAX-Konto ist kostenlos. Damit kannst du die Plattform erkunden, dich mit einem Verein verbinden und eine Identität aufbauen. Zuschauer zu sein ist eine Nutzungsart, nicht die Bezeichnung aller kostenlosen Konten. Tarife entsprechen den operativen Funktionen einer Organisation.",
+    "สร้างบัญชี KOMBAX ได้ฟรี บัญชีใช้สำรวจแพลตฟอร์ม เชื่อมโยงสโมสร และสร้างตัวตนได้ ผู้ชมเป็นรูปแบบการใช้งาน ไม่ใช่ชื่อของบัญชีฟรีทั้งหมด แผนตรงกับความสามารถด้านการดำเนินงานขององค์กร",
+    "Libre ang paggawa ng KOMBAX account. Maaaring mag-explore ng platform, mag-link sa club at bumuo ng identity ang account. Ang pagiging spectator ay paraan ng paggamit, hindi pangalan ng lahat ng libreng account. Ang mga plan ay para sa operational capabilities ng organisasyon."
+  ],
+  "Identidad y vínculo": [
+    "Identity and link",
+    "Identité et rattachement",
+    "Identidade e associação",
+    "Identità e collegamento",
+    "Identität und Verknüpfung",
+    "ตัวตนและการเชื่อมโยง",
+    "Identity at pag-link"
+  ],
+  "Club, Marca, Federación o miembro de un club.": [
+    "Club, Brand, Federation or club member.",
+    "Club, Marque, Fédération ou membre d’un club.",
+    "Clube, Marca, Federação ou membro de um clube.",
+    "Club, Marchio, Federazione o membro di un club.",
+    "Verein, Marke, Verband oder Vereinsmitglied.",
+    "สโมสร แบรนด์ สหพันธ์ หรือสมาชิกสโมสร",
+    "Club, Brand, Federation o miyembro ng club."
+  ],
+  "El plan activa servicios de gestión según la organización.": [
+    "The plan activates management services according to the organisation.",
+    "L’offre active les services de gestion selon l’organisation.",
+    "O plano ativa serviços de gestão de acordo com a organização.",
+    "Il piano attiva i servizi di gestione in base all’organizzazione.",
+    "Der Tarif aktiviert Verwaltungsdienste entsprechend der Organisation.",
+    "แผนเปิดใช้บริการจัดการตามประเภทองค์กร",
+    "Ina-activate ng plan ang management services ayon sa organisasyon."
+  ],
+  "Puedes explorar Social, Showcase y Events según las reglas de cada espacio. Más adelante podrás solicitar la vinculación con un club o crear una identidad. La gestión operativa requiere permisos de esa organización y, cuando corresponda, un plan.": [
+    "Explore Social, Showcase and Events according to each space’s rules. Later you can request a club link or create an identity. Operational management requires that organisation’s permissions and, where applicable, a plan.",
+    "Explorez Social, Showcase et Events selon les règles de chaque espace. Vous pourrez ensuite demander un rattachement à un club ou créer une identité. La gestion opérationnelle nécessite les autorisations de l’organisation et, le cas échéant, une offre.",
+    "Pode explorar Social, Showcase e Events de acordo com as regras de cada espaço. Mais tarde poderá pedir a associação a um clube ou criar uma identidade. A gestão operacional exige permissões dessa organização e, quando aplicável, um plano.",
+    "Puoi esplorare Social, Showcase ed Events secondo le regole di ogni spazio. In seguito potrai richiedere il collegamento a un club o creare un’identità. La gestione operativa richiede i permessi dell’organizzazione e, quando previsto, un piano.",
+    "Erkunde Social, Showcase und Events nach den Regeln des jeweiligen Bereichs. Später kannst du eine Vereinsverknüpfung beantragen oder eine Identität erstellen. Operative Verwaltung erfordert Berechtigungen der Organisation und gegebenenfalls einen Tarif.",
+    "สำรวจ Social, Showcase และ Events ตามกฎของแต่ละพื้นที่ ภายหลังขอเชื่อมโยงกับสโมสรหรือสร้างตัวตนได้ การจัดการงานต้องมีสิทธิ์ขององค์กรและแผนเมื่อจำเป็น",
+    "Mag-explore ng Social, Showcase at Events ayon sa patakaran ng bawat space. Maaari kang humiling ng club link o gumawa ng identity sa susunod. Kailangan ng pahintulot ng organisasyon at plan kung naaangkop para sa operational management."
+  ],
+  "Condición Founder existente": [
+    "Existing Founder status",
+    "Statut Founder existant",
+    "Condição Founder atual",
+    "Condizione Founder esistente",
+    "Bestehender Founder-Status",
+    "สถานะ Founder เดิม",
+    "Umiiral na Founder status"
+  ],
+  "Tu condición anterior se conserva según sus términos y no se sustituye por el nuevo catálogo público.": [
+    "Your previous status is retained under its terms and is not replaced by the new public catalogue.",
+    "Votre statut antérieur est conservé selon ses conditions et n’est pas remplacé par le nouveau catalogue public.",
+    "A sua condição anterior é mantida segundo os respetivos termos e não é substituída pelo novo catálogo público.",
+    "La tua condizione precedente si conserva secondo i relativi termini e non è sostituita dal nuovo catalogo pubblico.",
+    "Dein bisheriger Status bleibt gemäß seinen Bedingungen erhalten und wird nicht durch den neuen öffentlichen Katalog ersetzt.",
+    "สถานะก่อนหน้าจะคงอยู่ตามเงื่อนไขเดิมและไม่ถูกแทนที่ด้วยแค็ตตาล็อกสาธารณะใหม่",
+    "Mananatili ang dati mong status ayon sa mga termino nito at hindi ito papalitan ng bagong pampublikong katalogo."
+  ],
+  "Después: {VAR}/mes + IVA, si no cancelas. La prueba comenzará solo tras confirmar el método de pago en el flujo real.": [
+    "Then: {VAR}/month + VAT, unless you cancel. The trial starts only after confirming the payment method in the real checkout flow.",
+    "Ensuite : {VAR}/mois + TVA, sauf annulation. L’essai ne commencera qu’après confirmation du moyen de paiement dans le processus réel.",
+    "Depois: {VAR}/mês + IVA, se não cancelar. O teste só começa após confirmar o método de pagamento no fluxo real.",
+    "Poi: {VAR}/mese + IVA, se non annulli. La prova inizierà solo dopo aver confermato il metodo di pagamento nel flusso reale.",
+    "Danach: {VAR}/Monat + MwSt., sofern du nicht kündigst. Die Testphase beginnt erst nach Bestätigung der Zahlungsmethode im echten Zahlungsvorgang.",
+    "หลังจากนั้น: {VAR}/เดือน + VAT หากไม่ยกเลิก การทดลองเริ่มหลังยืนยันวิธีชำระเงินจริงเท่านั้น",
+    "Pagkatapos: {VAR}/buwan + VAT kung hindi ka magkakansela. Magsisimula lamang ang trial matapos kumpirmahin ang paraan ng pagbabayad sa aktuwal na flow."
+  ],
+  "Revisas las capacidades y límites del plan.": [
+    "Review the plan’s capabilities and limits.",
+    "Vérifiez les capacités et les limites de l’offre.",
+    "Reveja as capacidades e os limites do plano.",
+    "Verifica le capacità e i limiti del piano.",
+    "Prüfe Funktionen und Grenzen des Tarifs.",
+    "ตรวจสอบความสามารถและข้อจำกัดของแผน",
+    "Suriin ang capability at limit ng plan."
+  ],
+  "Introduces facturación y tarjeta en el proveedor de pago.": [
+    "Enter billing and card details with the payment provider.",
+    "Saisissez les informations de facturation et de carte auprès du prestataire de paiement.",
+    "Introduza os dados de faturação e do cartão no fornecedor de pagamentos.",
+    "Inserisci i dati di fatturazione e della carta presso il provider di pagamento.",
+    "Gib Rechnungs- und Kartendaten beim Zahlungsanbieter ein.",
+    "กรอกข้อมูลเรียกเก็บเงินและบัตรกับผู้ให้บริการชำระเงิน",
+    "Ilagay ang billing at card details sa payment provider."
+  ],
+  "KOMBAX confirma la verificación y la fecha final de la prueba.": [
+    "KOMBAX confirms verification and the trial end date.",
+    "KOMBAX confirme la vérification et la date de fin de l’essai.",
+    "O KOMBAX confirma a verificação e a data de fim do teste.",
+    "KOMBAX conferma la verifica e la data di fine della prova.",
+    "KOMBAX bestätigt die Verifizierung und das Ende der Testphase.",
+    "KOMBAX ยืนยันการตรวจสอบและวันสิ้นสุดการทดลอง",
+    "Kinukumpirma ng KOMBAX ang verification at petsa ng pagtatapos ng trial."
+  ],
+  "Podrás cancelar antes del primer cobro.": [
+    "You can cancel before the first charge.",
+    "Vous pourrez annuler avant le premier prélèvement.",
+    "Pode cancelar antes da primeira cobrança.",
+    "Potrai annullare prima del primo addebito.",
+    "Du kannst vor der ersten Abbuchung kündigen.",
+    "คุณยกเลิกได้ก่อนเรียกเก็บเงินครั้งแรก",
+    "Maaari kang magkansela bago ang unang singil."
+  ],
+  "Esta pantalla es una simulación. La verificación de tarjeta y la renovación permanecen cerradas hasta conectar la cuenta Stripe de KOMBAX.": [
+    "This screen is a simulation. Card verification and renewal remain disabled until the KOMBAX Stripe account is connected.",
+    "Cet écran est une simulation. La vérification de carte et le renouvellement restent désactivés tant que le compte Stripe de KOMBAX n’est pas connecté.",
+    "Este ecrã é uma simulação. A verificação do cartão e a renovação permanecem desativadas até ligar a conta Stripe do KOMBAX.",
+    "Questa schermata è una simulazione. La verifica della carta e il rinnovo restano disattivati fino al collegamento dell’account Stripe di KOMBAX.",
+    "Dieser Bildschirm ist eine Simulation. Kartenprüfung und Verlängerung bleiben deaktiviert, bis das Stripe-Konto von KOMBAX verbunden ist.",
+    "หน้าจอนี้เป็นการจำลอง การยืนยันบัตรและการต่ออายุยังปิดจนกว่าจะเชื่อมบัญชี Stripe ของ KOMBAX",
+    "Simulation ang screen na ito. Naka-disable ang card verification at renewal hanggang maikonekta ang Stripe account ng KOMBAX."
+  ],
+  "Los clubes aprobados para el piloto acceden por un circuito independiente, sin tarjeta y hasta el 15 de noviembre de 2026.": [
+    "Clubs approved for the pilot use a separate process, without a card and until 15 November 2026.",
+    "Les clubs approuvés pour le pilote suivent un parcours distinct, sans carte et jusqu’au 15 novembre 2026.",
+    "Os clubes aprovados para o piloto acedem por um circuito independente, sem cartão e até 15 de novembro de 2026.",
+    "I club approvati per il pilota accedono tramite un percorso indipendente, senza carta e fino al 15 novembre 2026.",
+    "Für den Pilotbetrieb zugelassene Vereine nutzen einen separaten Ablauf, ohne Karte und bis zum 15. November 2026.",
+    "สโมสรที่ได้รับอนุมัติสำหรับโครงการนำร่องใช้ขั้นตอนแยกต่างหาก ไม่ต้องใช้บัตร และจนถึง 15 พฤศจิกายน 2026",
+    "Ang mga club na aprubado sa pilot ay may hiwalay na proseso, walang card at hanggang Nobyembre 15, 2026."
+  ],
+  "Conversación": [
+    "Conversation",
+    "Discussion",
+    "Conversa",
+    "Conversazione",
+    "Unterhaltung",
+    "การสนทนา",
+    "Pag-uusap"
+  ],
+  "Ej. Solicitud vendedor Moufit": [
+    "E.g. Moufit seller request",
+    "Ex. demande vendeur Moufit",
+    "Ex. pedido de vendedor Moufit",
+    "Es. richiesta venditore Moufit",
+    "Z. B. Moufit-Verkäuferanfrage",
+    "เช่น คำขอผู้ขาย Moufit",
+    "Hal. kahilingan ng nagbebentang Moufit"
+  ],
+  "Describe qué debe revisar, ordenar o preparar…": [
+    "Describe what needs to be reviewed, organised or prepared…",
+    "Décrivez ce qui doit être vérifié, organisé ou préparé…",
+    "Descreva o que deve ser revisto, organizado ou preparado…",
+    "Descrivi cosa occorre verificare, organizzare o preparare…",
+    "Beschreibe, was geprüft, geordnet oder vorbereitet werden soll…",
+    "อธิบายสิ่งที่ต้องตรวจสอบ จัดระเบียบ หรือเตรียม…",
+    "Ilarawan kung ano ang dapat suriin, ayusin o ihanda…"
+  ],
+  "Prepara las respuestas que requieren revisión": [
+    "Prepare responses that require review",
+    "Préparer les réponses à vérifier",
+    "Preparar as respostas que exigem revisão",
+    "Prepara le risposte che richiedono revisione",
+    "Antworten vorbereiten, die geprüft werden müssen",
+    "เตรียมคำตอบที่ต้องตรวจสอบ",
+    "Ihanda ang mga sagot na kailangan ng review"
+  ],
+  "Analista de solo lectura para adopción, fricción, calidad, riesgos y seguimiento del piloto.": [
+    "Read-only analyst for adoption, friction, quality, risks and pilot follow-up.",
+    "Analyste en lecture seule pour l’adoption, les difficultés, la qualité, les risques et le suivi du pilote.",
+    "Analista de leitura apenas para adoção, dificuldades, qualidade, riscos e acompanhamento do piloto.",
+    "Analista in sola lettura per adozione, attriti, qualità, rischi e monitoraggio del pilota.",
+    "Nur-Lese-Analyst für Nutzung, Hürden, Qualität, Risiken und Pilotüberwachung.",
+    "นักวิเคราะห์แบบอ่านอย่างเดียวสำหรับการนำไปใช้ อุปสรรค คุณภาพ ความเสี่ยง และติดตามโครงการนำร่อง",
+    "Read-only analyst para sa adoption, friction, quality, risk at follow-up ng pilot."
+  ],
+  "Resume el estado del piloto": [
+    "Summarise the pilot status",
+    "Résumer l’état du pilote",
+    "Resumir o estado do piloto",
+    "Riassumi lo stato del pilota",
+    "Pilotstatus zusammenfassen",
+    "สรุปสถานะโครงการนำร่อง",
+    "Ibuod ang status ng pilot"
+  ],
+  "Detecta anomalías y bloqueos": [
+    "Detect anomalies and blockers",
+    "Détecter les anomalies et blocages",
+    "Detetar anomalias e bloqueios",
+    "Rileva anomalie e blocchi",
+    "Anomalien und Blockaden erkennen",
+    "ตรวจหาความผิดปกติและอุปสรรค",
+    "Tukuyin ang mga anomalya at blocker"
+  ],
+  "Crear informe diario del piloto": [
+    "Create daily pilot report",
+    "Créer le rapport quotidien du pilote",
+    "Criar relatório diário do piloto",
+    "Crea report giornaliero del pilota",
+    "Täglichen Pilotbericht erstellen",
+    "สร้างรายงานโครงการนำร่องรายวัน",
+    "Gumawa ng araw-araw na pilot report"
+  ],
+  "Crear informe semanal del piloto": [
+    "Create weekly pilot report",
+    "Créer le rapport hebdomadaire du pilote",
+    "Criar relatório semanal do piloto",
+    "Crea report settimanale del pilota",
+    "Wöchentlichen Pilotbericht erstellen",
+    "สร้างรายงานโครงการนำร่องรายสัปดาห์",
+    "Gumawa ng lingguhang pilot report"
+  ],
+  "Crear informe de incidencias": [
+    "Create incident report",
+    "Créer un rapport d’incident",
+    "Criar relatório de incidentes",
+    "Crea report degli incidenti",
+    "Vorfallbericht erstellen",
+    "สร้างรายงานเหตุขัดข้อง",
+    "Gumawa ng incident report"
+  ],
+  "Análisis completado.": [
+    "Analysis completed.",
+    "Analyse terminée.",
+    "Análise concluída.",
+    "Analisi completata.",
+    "Analyse abgeschlossen.",
+    "วิเคราะห์เสร็จแล้ว",
+    "Tapos na ang pagsusuri."
+  ],
+  "Analiza esta solicitud, comprueba los requisitos y recomienda el siguiente paso seguro.": [
+    "Analyse this request, check the requirements and recommend the next safe step.",
+    "Analysez cette demande, vérifiez les exigences et recommandez la prochaine étape sûre.",
+    "Analise este pedido, verifique os requisitos e recomende o próximo passo seguro.",
+    "Analizza questa richiesta, verifica i requisiti e consiglia il prossimo passo sicuro.",
+    "Analysiere diese Anfrage, prüfe die Anforderungen und empfehle den nächsten sicheren Schritt.",
+    "วิเคราะห์คำขอนี้ ตรวจสอบข้อกำหนด และแนะนำขั้นตอนถัดไปที่ปลอดภัย",
+    "Suriin ang kahilingang ito, i-check ang requirements at irekomenda ang susunod na ligtas na hakbang."
+  ],
+  "Analiza este documento para el seguimiento del piloto, clasifica los hallazgos y prepara los próximos pasos.": [
+    "Analyse this document for pilot follow-up, classify the findings and prepare the next steps.",
+    "Analysez ce document pour le suivi du pilote, classez les constats et préparez les prochaines étapes.",
+    "Analise este documento para acompanhar o piloto, classifique as conclusões e prepare os próximos passos.",
+    "Analizza questo documento per il monitoraggio del pilota, classifica i risultati e prepara i prossimi passi.",
+    "Analysiere dieses Dokument für die Pilotüberwachung, klassifiziere die Ergebnisse und bereite die nächsten Schritte vor.",
+    "วิเคราะห์เอกสารนี้เพื่อติดตามโครงการนำร่อง จัดหมวดหมู่สิ่งที่พบและเตรียมขั้นตอนถัดไป",
+    "Suriin ang dokumentong ito para sa pilot follow-up, uriin ang mga natuklasan at ihanda ang susunod na hakbang."
+  ],
+  "Analiza este documento entrante, ordénalo, identifica la acción requerida y prepara una recomendación segura.": [
+    "Analyse this incoming document, organise it, identify the required action and prepare a safe recommendation.",
+    "Analysez ce document entrant, organisez-le, identifiez l’action nécessaire et préparez une recommandation sûre.",
+    "Analise este documento recebido, organize-o, identifique a ação necessária e prepare uma recomendação segura.",
+    "Analizza questo documento in arrivo, ordinalo, identifica l’azione necessaria e prepara una raccomandazione sicura.",
+    "Analysiere dieses eingehende Dokument, ordne es, ermittle die erforderliche Maßnahme und bereite eine sichere Empfehlung vor.",
+    "วิเคราะห์เอกสารขาเข้านี้ จัดระเบียบ ระบุการดำเนินการที่จำเป็น และเตรียมคำแนะนำที่ปลอดภัย",
+    "Suriin ang papasok na dokumento, ayusin ito, tukuyin ang kinakailangang aksyon at maghanda ng ligtas na rekomendasyon."
+  ],
+  "Sube un máximo de 10 documentos por lote.": [
+    "Upload a maximum of 10 documents per batch.",
+    "Téléversez au maximum 10 documents par lot.",
+    "Carregue um máximo de 10 documentos por lote.",
+    "Carica al massimo 10 documenti per lotto.",
+    "Lade maximal 10 Dokumente pro Stapel hoch.",
+    "อัปโหลดเอกสารได้สูงสุด 10 ฉบับต่อชุด",
+    "Mag-upload ng maximum na 10 dokumento bawat batch."
+  ],
+  "Nuevo trabajo de operaciones": [
+    "New operations task",
+    "Nouvelle tâche opérationnelle",
+    "Nova tarefa de operações",
+    "Nuova attività operativa",
+    "Neue operative Aufgabe",
+    "งานดำเนินการใหม่",
+    "Bagong operations task"
+  ],
+  "Nuevo análisis del piloto": [
+    "New pilot analysis",
+    "Nouvelle analyse du pilote",
+    "Nova análise do piloto",
+    "Nuova analisi del pilota",
+    "Neue Pilotanalyse",
+    "การวิเคราะห์โครงการนำร่องใหม่",
+    "Bagong pilot analysis"
+  ],
+  "Guardar conversación": [
+    "Save conversation",
+    "Enregistrer la discussion",
+    "Guardar conversa",
+    "Salva conversazione",
+    "Unterhaltung speichern",
+    "บันทึกการสนทนา",
+    "I-save ang pag-uusap"
+  ],
+  "Pon un nombre claro para localizar después este análisis.": [
+    "Choose a clear name so you can find this analysis later.",
+    "Choisissez un nom clair pour retrouver cette analyse plus tard.",
+    "Escolha um nome claro para localizar esta análise depois.",
+    "Scegli un nome chiaro per ritrovare questa analisi in seguito.",
+    "Wähle einen klaren Namen, um diese Analyse später wiederzufinden.",
+    "ตั้งชื่อที่ชัดเจนเพื่อค้นหาการวิเคราะห์นี้ภายหลัง",
+    "Magbigay ng malinaw na pangalan upang mahanap ang pagsusuring ito sa susunod."
+  ],
+  "Nombre de la conversación": [
+    "Conversation name",
+    "Nom de la discussion",
+    "Nome da conversa",
+    "Nome della conversazione",
+    "Name der Unterhaltung",
+    "ชื่อการสนทนา",
+    "Pangalan ng pag-uusap"
+  ],
+  "Conversación guardada": [
+    "Conversation saved",
+    "Discussion enregistrée",
+    "Conversa guardada",
+    "Conversazione salvata",
+    "Unterhaltung gespeichert",
+    "บันทึกการสนทนาแล้ว",
+    "Na-save ang pag-uusap"
+  ],
+  "Conversación recuperada": [
+    "Conversation restored",
+    "Discussion restaurée",
+    "Conversa recuperada",
+    "Conversazione recuperata",
+    "Unterhaltung wiederhergestellt",
+    "กู้คืนการสนทนาแล้ว",
+    "Na-restore ang pag-uusap"
+  ],
+  "Conversación archivada": [
+    "Conversation archived",
+    "Discussion archivée",
+    "Conversa arquivada",
+    "Conversazione archiviata",
+    "Unterhaltung archiviert",
+    "เก็บการสนทนาในคลังแล้ว",
+    "Na-archive ang pag-uusap"
+  ],
+  "Acceso temporal hasta el cierre del 15 de noviembre de 2026. No solicita tarjeta ni genera un cobro.": [
+    "Temporary access until the 15 November 2026 closing date. No card is requested and no charge is made.",
+    "Accès temporaire jusqu’à la clôture du 15 novembre 2026. Aucune carte demandée et aucun paiement déclenché.",
+    "Acesso temporário até ao encerramento de 15 de novembro de 2026. Não pede cartão nem gera cobrança.",
+    "Accesso temporaneo fino alla chiusura del 15 novembre 2026. Non richiede una carta né genera addebiti.",
+    "Vorübergehender Zugang bis zum Abschluss am 15. November 2026. Keine Karte erforderlich, keine Abbuchung.",
+    "เข้าถึงชั่วคราวจนถึงวันปิด 15 พฤศจิกายน 2026 ไม่ขอข้อมูลบัตรหรือเรียกเก็บเงิน",
+    "Pansamantalang access hanggang sa pagsasara sa Nobyembre 15, 2026. Walang hinihinging card at walang singil."
+  ],
+  "Nivel de acceso durante el piloto": [
+    "Access level during the pilot",
+    "Niveau d’accès pendant le pilote",
+    "Nível de acesso durante o piloto",
+    "Livello di accesso durante il pilota",
+    "Zugriffsstufe während des Pilotbetriebs",
+    "ระดับการเข้าถึงระหว่างโครงการนำร่อง",
+    "Access level habang nasa pilot"
+  ],
+  "Analiza esta solicitud de vendedor y recomienda si está lista, requiere información o debe escalarse.": [
+    "Analyse this seller request and recommend whether it is ready, needs information or should be escalated.",
+    "Analysez cette demande de vendeur et recommandez si elle est prête, nécessite des informations ou doit être transmise.",
+    "Analise este pedido de vendedor e recomende se está pronto, necessita de informação ou deve ser encaminhado.",
+    "Analizza questa richiesta di venditore e consiglia se è pronta, richiede informazioni o va inoltrata.",
+    "Analysiere diesen Verkäuferantrag und empfehle, ob er bereit ist, Informationen benötigt oder eskaliert werden sollte.",
+    "วิเคราะห์คำขอผู้ขายนี้ และแนะนำว่าพร้อมแล้ว ต้องการข้อมูลเพิ่ม หรือควรส่งต่อ",
+    "Suriin ang kahilingan ng nagbebentang ito at irekomenda kung handa na, kailangan ng impormasyon o dapat i-escalate."
   ]
 };
 
