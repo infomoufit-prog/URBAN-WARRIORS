@@ -139,6 +139,21 @@ async function kombaxSocialNetworkMutation(operation,payload={}){
   window.dispatchEvent(new CustomEvent('uw-kombax-activity-changed'));
   return response.data;
 }
+// Keep user-facing media failures specific without leaking tokens, paths or provider details.
+function mediaUploadError(error,label){
+  const code=String(error?.statusCode||error?.status||error?.code||'');
+  const message=String(error?.message||'');
+  if(code==='401'||/jwt expired|invalid jwt|not authenticated/i.test(message))return new Error(label+': sesión caducada. Vuelve a iniciar sesión y reintenta.');
+  if(['403','42501'].includes(code)||/row.level.security|permission denied|unauthorized|forbidden|not allowed/i.test(message))return new Error(label+': la identidad activa no tiene permiso de almacenamiento para este contenido.');
+  if(code==='413'||/too large|maximum.*size|file size/i.test(message))return new Error(label+': el archivo supera el límite de almacenamiento.');
+  if(code==='415'||/mime type|unsupported.*format/i.test(message))return new Error(label+': formato no admitido. Usa JPG, PNG o WEBP para fotos.');
+  if(code==='402')return new Error(label+': el almacenamiento ha alcanzado una limitación del servicio. Contacta con soporte.');
+  return new Error(label+': no se pudo completar la subida'+(/^[0-9A-Z_]{3,20}$/.test(code)?' ('+code+')':'')+'. Comprueba la conexión y vuelve a intentarlo.',{cause:error});
+}
+async function uploadMediaWithDiagnostic(bucket,path,file,label){
+  try{return await backend.upload(bucket,path,file,false);}
+  catch(error){throw mediaUploadError(error,label);}
+}
 async function uploadKombaxSocialMedia(socialId,type,file,{enAlbum=false,audience='publica'}={}){
   if(!session()?.id)throw new Error('Inicia sesión en KOMBAX.');
   if(!socialId)throw new Error('Selecciona la identidad con la que quieres publicar.');
@@ -151,7 +166,7 @@ async function uploadKombaxSocialMedia(socialId,type,file,{enAlbum=false,audienc
   const restricted=String(audience||'publica')!=='publica'&& !['avatar','banner'].includes(normalizedType);
   const bucket=restricted?'kombax-restricted-media':'kombax-public-media';
   const path=`${session().id}/social/${socialId}/${Date.now()}-${token}.${ext}`;
-  await backend.upload(bucket,path,prepared.file,false);
+  await uploadMediaWithDiagnostic(bucket,path,prepared.file,'Multimedia Social');
   try{
     const operation=normalizedType==='avatar'?'kombax.social.media.avatar':normalizedType==='banner'?'kombax.social.media.banner':'kombax.social.media.add';
     const data=await kombaxSocialMutation(operation,{social_profile_id:socialId,tipo:normalizedType,storage_path:path,storage_bucket:bucket,mime_type:prepared.mime||prepared.file.type,bytes:prepared.sizeBytes||prepared.file.size,width:prepared.width||null,height:prepared.height||null,duration_seconds:prepared.duration||null,en_album:restricted?false:enAlbum===true});
@@ -584,7 +599,7 @@ export const repos={
   reminders:{
     load:()=>read('configuracion_avisos_cuota',`select=*&${filterClub()}&limit=1`), history:()=>read('historial_avisos_cuota',`select=*&${filterClub()}&order=fecha_programada.desc&limit=250`),
     save:(p)=>mutation('avisos.configurar',{dias_aviso:p.dias_aviso,hora_envio:p.hora_envio||'10:00',canal_app:p.canal_app!==false,canal_push:p.canal_push!==false,canal_email:p.canal_email===true,agrupar_por_familia:p.agrupar_por_familia!==false,marcar_vencida_dia:Number(p.marcar_vencida_dia||15),zona_horaria:p.zona_horaria||'Europe/Madrid',activo:p.activo!==false}),
-    process:(fecha=isoDate())=>mutation('avisos.procesar',{fecha})
+    process:async()=>{throw new Error('El procesamiento manual real está bloqueado hasta validar el sandbox de avisos.');}
   },
   sessions:{
     list:(limit=180)=>read('sesiones_entrenamiento',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=fecha.desc,hora_inicio.desc&limit=${Math.min(500,Math.max(60,Number(limit)||180))}`),
@@ -901,7 +916,7 @@ export const repos={
       const ext=prepared.file.type==='image/png'?'png':prepared.file.type==='image/webp'?'webp':'jpg';
       const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
       const path=`${session().id}/events/${evento_id}/${kind}-${Date.now()}-${token}.${ext}`;
-      await backend.upload('kombax-public-media',path,prepared.file,false);
+      await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,kind==='banner'?'Portada del evento':'Cartel del evento');
       return {path,url:backend.publicUrl('kombax-public-media',path),width:prepared.width||null,height:prepared.height||null};
     },
     async uploadParticipantPhoto(evento_id,file){
@@ -913,7 +928,7 @@ export const repos={
       const ext=prepared.file.type==='image/png'?'png':prepared.file.type==='image/webp'?'webp':'jpg';
       const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
       const path=`${session().id}/events/${evento_id}/fighters/${Date.now()}-${token}.${ext}`;
-      await backend.upload('kombax-public-media',path,prepared.file,false);
+      await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Retrato de participante');
       return {path,url:backend.publicUrl('kombax-public-media',path),width:prepared.width||null,height:prepared.height||null};
     },
     save:(payload)=>kombaxEventsMutation('event.save',payload),
