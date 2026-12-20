@@ -1,0 +1,43 @@
+name: KOMBAX messaging visual QA
+on:
+  push:
+    branches: ['fix/communications-integrity-20261219']
+    paths:
+      - 'web/css/kombax-premium.css'
+      - 'web/css/kx-live-groups.css'
+      - 'web/css/event-workspace-r323.css'
+      - 'web/js/ui/conversation-ui.js'
+      - 'qa/test-kx-messaging-premium-browser.mjs'
+      - '.github/workflows/kx-messaging-visual-qa.yml'
+permissions:
+  contents: read
+jobs:
+  messaging-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated visual test runtime
+        run: npm install --prefix "$RUNNER_TEMP/kx-visual" --no-audit --no-fund playwright@1.51.1
+      - name: Browser fixture checks
+        shell: bash
+        run: |
+          export KX_PLAYWRIGHT_MODULE="$RUNNER_TEMP/kx-visual/node_modules/playwright/index.mjs"
+          export KX_QA_CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KX_QA_CHROME" ]; then
+            "$RUNNER_TEMP/kx-visual/node_modules/.bin/playwright" install chromium
+          fi
+          node --experimental-vm-modules qa/test-kx-messaging-premium-browser.mjs
+      - name: Screenshots from isolated fixtures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kombax-messaging-premium-visual-qa
+          path: qa-output/messaging-premium/
+          if-no-files-found: warn
+          retention-days: 7
