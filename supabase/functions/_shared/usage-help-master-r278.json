@@ -151,8 +151,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -1839,8 +1839,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         },
         {
           "path": "web/js/modules/account-birth-date.js",
@@ -1886,8 +1886,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -1928,8 +1928,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
@@ -2718,13 +2718,13 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "443bb4b9cf48884d33ece7b350c256a7ee24a61d2ffca2837dd2b88e2d5129fe",
-          "line": 1
+          "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
+          "line": 3
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         }
       ],
       "review_status": "source_reviewed",
@@ -2889,8 +2889,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         }
       ],
       "review_status": "source_reviewed",
@@ -2932,8 +2932,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         }
       ],
       "review_status": "source_reviewed",
@@ -2970,8 +2970,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -3017,18 +3017,18 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-          "line": 134
+          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "line": 136
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "443bb4b9cf48884d33ece7b350c256a7ee24a61d2ffca2837dd2b88e2d5129fe",
-          "line": 1
+          "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
+          "line": 3
         },
         {
           "path": "web/js/modules/public-directory.js",
-          "sha256": "41218266049d15d0a2c407445facf45a183ae3cbd65a4864b65cbf524fbb139b",
-          "line": 1
+          "sha256": "e81e08af29be230c9226867841a56b5d1ef13a8ec36c00d5885a306cb8151663",
+          "line": 2
         },
         {
           "path": "web/js/modules/kombax-social.js",
