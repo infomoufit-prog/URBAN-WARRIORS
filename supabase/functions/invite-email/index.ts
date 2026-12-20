@@ -1,7 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, x-client-info, apikey, content-type','access-control-allow-methods':'POST, OPTIONS'};
-const json=(status:number,body:Record<string,unknown>)=>new Response(JSON.stringify(body),{status,headers:{...CORS,'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'}});
+const json=(status:number,body:Record<string,unknown>)=>{if(status===503)console.warn('KX_INVITE_503',String(body.error||'unknown'));return new Response(JSON.stringify(body),{status,headers:{...CORS,'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'}});};
+// Configuration presence only. Never log any credentials or recipient data.
+console.info('KX_INVITE_CONFIG',JSON.stringify({provider:!!Deno.env.get('RESEND_API_KEY')?.trim(),serviceRole:!!Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim(),anon:!!Deno.env.get('SUPABASE_ANON_KEY')?.trim(),url:!!Deno.env.get('SUPABASE_URL')?.trim()}));
 const esc=(value:unknown)=>String(value??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]||c));
 const SUPPORTED_LOCALES=new Set(['es','en','fr','pt','it','de','th','fil']);
 function normalizeLocale(value:unknown){const raw=String(value||'').trim().toLowerCase().replace('_','-');const base=raw.split('-')[0];return SUPPORTED_LOCALES.has(raw)?raw:SUPPORTED_LOCALES.has(base)?base:'es';}
