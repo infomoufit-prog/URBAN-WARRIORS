@@ -1209,8 +1209,8 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
-      "lines": 231,
+      "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+      "lines": 252,
       "exports": [
         {
           "name": "renderFinance",
@@ -1248,14 +1248,15 @@
         "portal.visibleMembers",
         "reminders.history",
         "reminders.load",
-        "reminders.process",
         "reminders.save",
         "scopes.collect",
         "scopes.context",
         "scopes.finance",
         "tariffs.delete",
         "tariffs.list",
-        "tariffs.save"
+        "tariffs.save",
+        "reminders.test",
+        "reminders.testHistory"
       ],
       "imports": [
         "./historical-finance.js",
@@ -1480,8 +1481,8 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "7d558a02cc20960632387af6a87f84f93d5f6e463849bb2a2723c3d9f457b7ec",
-      "lines": 174,
+      "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a",
+      "lines": 179,
       "exports": [
         {
           "name": "renderGroups",
@@ -1526,7 +1527,8 @@
         "preenrollments.reject",
         "preenrollments.wait",
         "scopes.students",
-        "tariffs.list"
+        "tariffs.list",
+        "preenrollments.reviewState"
       ],
       "imports": [
         "../core/release-readiness.js",
@@ -1772,8 +1774,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "24523864320922883718127482a8fb9523e02e89dc0435215234b306aa225e29",
-      "lines": 1543,
+      "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
+      "lines": 1546,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -3209,8 +3211,8 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
-      "lines": 711,
+      "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
+      "lines": 725,
       "exports": [
         {
           "name": "openSellerCenter",
@@ -3741,8 +3743,8 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
-      "lines": 173,
+      "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
+      "lines": 174,
       "exports": [
         {
           "name": "renderSessions",
