@@ -486,6 +486,7 @@ export const repos={
     delete:(socio_id)=>mutation('alumno.eliminar',{socio_id}), async forceDelete(socio_id){const out=await mutation('alumno.eliminar_forzado',{socio_id});await Promise.all([(out?.document_paths||[]).map(p=>backend.remove('member-documents',p).catch(()=>{})),(out?.payment_paths||[]).map(p=>backend.remove('justificantes-pago',p).catch(()=>{}))].flat());return out;}
   },
   preenrollments:{
+    reviewState:(id,estado)=>backend.writeRpc('app_kombax_preinscripcion_review_r335',{p_id:id,p_club_id:session()?.club_id,p_estado:estado}),
     list:(limit=100)=>read('preinscripciones',`select=*&${filterClub()}&order=creado_en.desc&limit=${Math.min(500,Math.max(20,Number(limit)||100))}`),
     create:(p)=>mutation('preinscripcion.crear',{tipo_solicitud:p.tipo_solicitud||'adulto',nombre:p.nombre,apellidos:p.apellidos,fecha_nacimiento:p.fecha_nacimiento||null,tutor_nombre:p.tutor_nombre||'',tutor_email:p.email_acceso||p.tutor_email||'',telefono:p.telefono||'',disciplina_id:p.disciplina_id||null,grupo_id:p.grupo_id||null,tarifa_id:p.tarifa_id||null,parentesco:p.parentesco||null,observaciones:p.observaciones||null}),
     approve:(id)=>rpcWithFallback(()=>backend.writeRpc('app_kombax_preinscripcion_aprobar_r59',{p_preinscripcion_id:id}),()=>mutation('preinscripcion.aprobar',{preinscripcion_id:id}),'app_kombax_preinscripcion_aprobar_r59'), wait:(id,motivo)=>mutation('preinscripcion.espera',{preinscripcion_id:id,motivo:motivo||null}), reject:(id,motivo)=>mutation('preinscripcion.rechazar',{preinscripcion_id:id,motivo:motivo||''}),
