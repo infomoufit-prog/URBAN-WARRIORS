@@ -1,0 +1,56 @@
+name: KOMBAX public assets R335
+on:
+  push:
+    branches: ['fix/public-assets-r335','fix/r335-public-catalog-verified']
+permissions:
+  contents: read
+jobs:
+  public-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Public RPC permissions and preview boundary
+        run: |
+          node qa/public-assets-r335-contract.mjs
+          node qa/public-entry-policy-r334.mjs
+          node qa/public-explorers-production-contract.mjs
+          node qa/public-directory-r328-contract.mjs
+          node qa/showcase-r330-release-contract.mjs
+          node qa/showcase-r330-sql-contract.mjs
+          node qa/public-explorer-video-ranges.mjs
+  public-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/build.mjs
+      - run: CONTEXT=production KX_ENABLE_PUBLIC_EVENTS_PRODUCTION=true node scripts/production-artifact.mjs
+      - name: Install isolated browser runtime
+        run: npm install --prefix "$RUNNER_TEMP/kx-public" --no-audit --no-fund playwright@1.51.1
+      - name: Test real frontend with local-only synthetic public data
+        run: |
+          export KX_R335_PUBLIC_ART_TEST=1
+          export KX_EXPECTED_BUILD=20199
+          export KX_PLAYWRIGHT_MODULE="$RUNNER_TEMP/kx-public/node_modules/playwright/index.mjs"
+          export KX_QA_CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KX_QA_CHROME" ]; then
+            "$RUNNER_TEMP/kx-public/node_modules/.bin/playwright" install chromium
+            export KX_QA_CHROME="$(node --input-type=module -e "import {chromium} from 'file://$KX_PLAYWRIGHT_MODULE';console.log(chromium.executablePath())")"
+          fi
+          node qa/browser-r330-public-regression.mjs
+          node qa/browser-r330-showcase-return.mjs
