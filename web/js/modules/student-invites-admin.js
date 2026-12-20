@@ -135,6 +135,26 @@ export function openBoundStudentInvite(member,needsTutor,model,reload){
    setTimeout(()=>resultDetail(invitation.id,email,feedback.text,clubId),320);await reload();
   }});
 }
+// Review an already-issued personal invitation without creating or replacing it.
+export async function reviewStudentInvitation({id,memberId,clubId,actorId},reload){
+ const context=()=>{current(clubId);if(state.session?.id!==actorId)throw new Error(t('errors.generic'));};
+ context();
+ const model=await listStudentInvites();context();
+ if(!model.available)throw new Error(t('errors.generic'));
+ const row=model.rows.find(r=>r.id===id&&r.socio_id===memberId);
+ if(!row||!['pending','sent'].includes(row.status)||!alive(row.expires_at))return false;
+ if(row.delivery_status==='unconfirmed'){toast(studentMailFeedback({error:'delivery_unconfirmed'}).text,'warn');return true;}
+ const email=norm(row.email);
+ confirmDialog(row.status==='sent'?'Reenviar el mismo enlace':'Enviar invitación','No se creará otra invitación. Comprueba el destinatario: '+email,async()=>{
+  context();const latest=await listStudentInvites();context();
+  const fresh=latest.available&&latest.rows.find(r=>r.id===id&&r.socio_id===memberId&&norm(r.email)===email);
+  if(!fresh||!['pending','sent'].includes(fresh.status)||!alive(fresh.expires_at))throw new Error(t('errors.generic'));
+  if(fresh.delivery_status==='unconfirmed'){toast(studentMailFeedback({error:'delivery_unconfirmed'}).text,'warn');return;}
+  const feedback=await send(id,fresh.status==='sent'||fresh.delivery_status==='failed');
+  if(state.session?.id===actorId&&state.session?.club_id===clubId){toast(feedback.text,feedback.accepted?'ok':'warn');await reload();}
+ },{confirmText:row.status==='sent'?'Reenviar':'Enviar correo'});
+ return true;
+}
 export function bindStudentInvitePanel(model,members,ageFromDob,reload){
  const clubId=state.session?.club_id;
  const bind=(attr,handler)=>document.querySelectorAll('['+attr+']').forEach(el=>el.addEventListener('click',()=>{const row=model.rows.find(r=>r.id===el.getAttribute(attr));if(row)handler(row)}));
