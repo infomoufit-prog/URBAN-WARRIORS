@@ -165,7 +165,8 @@ async function uploadKombaxSocialMedia(socialId,type,file,{enAlbum=false,audienc
   const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
   const restricted=String(audience||'publica')!=='publica'&& !['avatar','banner'].includes(normalizedType);
   const bucket=restricted?'kombax-restricted-media':'kombax-public-media';
-  const path=`${session().id}/social/${socialId}/${Date.now()}-${token}.${ext}`;
+  // Restricted-media RLS v085 requires four folder segments, including the post scope.
+  const path=`${session().id}/social/${socialId}/${restricted?'post/':''}${Date.now()}-${token}.${ext}`;
   await uploadMediaWithDiagnostic(bucket,path,prepared.file,'Multimedia Social');
   try{
     const operation=normalizedType==='avatar'?'kombax.social.media.avatar':normalizedType==='banner'?'kombax.social.media.banner':'kombax.social.media.add';
