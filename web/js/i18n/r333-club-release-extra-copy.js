@@ -129,7 +129,7 @@ export const R333_EXTRA_COPY = {
   "Imprimir": [
     "Print",
     "Imprimer",
-    "Imprimir",
+    "Imprimir documento",
     "Stampa",
     "Drucken",
     "พิมพ์",
@@ -766,3 +766,13 @@ export const R333_EXTRA_COPY = {
     "Nae-enable ang pag-upload ng tunay na rekord at dokumento pagkatapos ma-verify ang club. Huwag isama ang personal na datos ng mga mag-aaral o menor de edad sa trial na ito."
   ]
 };
+
+const languages=['en','fr','pt','it','de','th','fil'];
+const escapeRegex=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const dynamic=Object.entries(R333_EXTRA_COPY).filter(([s])=>s.includes('{VAR}')).map(([s,values])=>({pattern:new RegExp('^'+s.split('{VAR}').map(escapeRegex).join('(.+?)')+'$','u'),values}));
+export function localizeR333Extra(source,locale){
+ const i=languages.indexOf(locale);if(i<0)return null;
+ if(Object.hasOwn(R333_EXTRA_COPY,source))return R333_EXTRA_COPY[source][i]||null;
+ for(const {pattern,values} of dynamic){const match=pattern.exec(source);if(!match)continue;let n=0;return values[i].replace(/\{VAR\}/g,()=>match[++n]??'');}
+ return null;
+}
