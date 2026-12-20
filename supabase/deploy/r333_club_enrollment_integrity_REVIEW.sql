@@ -402,7 +402,15 @@ begin
     );
   end if;
 
-  v_inv:=public.app_kombax_alumno_invitar_r58(p.club_id,v_socio_id,v_email);
+  -- R280 serializes by recipient and never revokes a different child's pending invitation.
+  begin
+    v_inv:=public.app_kombax_student_invite_get_or_create_bound_r280(p.club_id,v_socio_id,v_email);
+  exception when raise_exception then
+    if sqlerrm<>'STUDENT_INVITATION_ACTIVE_CONFLICT' then raise;end if;
+    update public.preinscripciones set kombax_activacion_estado='pendiente_alta',
+      target_socio_id_r120=v_socio_id where id=p.id;
+    return jsonb_build_object('ok',true,'socio_id',v_socio_id,'activation','invitation_conflict','invitation_required',false);
+  end;
 
   update public.preinscripciones
   set kombax_activacion_estado='invitacion_pendiente',
@@ -412,7 +420,7 @@ begin
 
   return jsonb_build_object(
     'ok',true,'socio_id',v_socio_id,'activation','invitation_pending',
-    'email',v_email,'invitation_id',v_inv->>'id','codigo',v_inv->>'codigo',
+    'email',v_email,'invitation_id',v_inv->>'id',
     'modo',case when p.tipo_solicitud='menor' then 'tutor' else 'alumno' end,
     'invitation_required',true
   );
