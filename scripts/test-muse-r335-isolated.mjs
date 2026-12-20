@@ -16,6 +16,9 @@ assert.match(event,/rol:role/);
 assert.match(finance,/repos\.reminders\.test\(requestId\)/);
 assert.doesNotMatch(finance,/repos\.reminders\.process\(/);
 assert.match(repo,/payment-reminder-test-r335/);
+// Production RLS v085 counts the folders, not the filename.
+const restrictedPathSource=repo.split('\n').find(line=>line.includes("restricted?'post/':''"));
+assert.ok(restrictedPathSource&&restrictedPathSource.includes('/social/'),'restricted post uses an extra directory without changing the public path');
 assert.match(training,/renderAttendance\(preferredSessionId/);
 assert.match(read('web/js/modules/groups-members.js'),/changeReview\('\.document-pre','pendiente_documentacion'\)/);
 assert.match(read('supabase/deploy/r335_preinscripcion_review_REVIEW.sql'),/for update/);
