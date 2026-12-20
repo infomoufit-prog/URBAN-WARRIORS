@@ -2874,16 +2874,21 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "6426d968b0543945683e1939b0d9171a36fba3ac054685cfab1ac0c94f307ea0",
-      "lines": 28,
+      "sha256": "1c54b56886ba6e4e1899a1bba662d1bf4c4c3531c642be23e637d80473dbb507",
+      "lines": 49,
       "exports": [
         {
+          "name": "publicEventAsset",
+          "line": 8
+        },
+        {
           "name": "mountPublicExplorer",
-          "line": 15
+          "line": 35
         }
       ],
       "repositories": [],
       "imports": [
+        "../core/public-event-art-r335.js",
         "../i18n/public-entry-r334-copy.js",
         "../ui/public-entry-r334.js",
         "../core/backend.js",
@@ -3147,8 +3152,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
-      "lines": 81,
+      "sha256": "3844c3458edb9685caee5363af833f1d61c85d31557b54c9a3b6b42b74948396",
+      "lines": 82,
       "exports": [],
       "repositories": [],
       "imports": [
