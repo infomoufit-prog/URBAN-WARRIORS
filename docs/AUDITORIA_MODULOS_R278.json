@@ -1478,8 +1478,8 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "241b9a7095ab0bc6d1e6a88d81c18464d656c5cf2b7a1e5a46225181bb71b68a",
-      "lines": 142,
+      "sha256": "ba1772e0d9b1da2ed66ad938627e3baa6032bf0e2fcc84bea03e392f0f62934a",
+      "lines": 150,
       "exports": [
         {
           "name": "renderGroups",
@@ -3635,8 +3635,8 @@
     },
     {
       "path": "web/js/modules/student-invites-admin.js",
-      "sha256": "f2c90ef92c5b1e332bde7f1144d3cfcafe17b7b7ab345959486e4b700013803c",
-      "lines": 131,
+      "sha256": "757b5b6d1ddabea35cac78b746ab0f4b9e785eff3d87feb361e21706fe63f073",
+      "lines": 149,
       "exports": [
         {
           "name": "listStudentInvites",
@@ -3660,19 +3660,19 @@
         },
         {
           "name": "futureInvite",
-          "line": 62
+          "line": 80
         },
         {
           "name": "openFutureStudentInvite",
-          "line": 81
+          "line": 99
         },
         {
           "name": "openBoundStudentInvite",
-          "line": 98
+          "line": 116
         },
         {
           "name": "bindStudentInvitePanel",
-          "line": 120
+          "line": 138
         }
       ],
       "repositories": [
