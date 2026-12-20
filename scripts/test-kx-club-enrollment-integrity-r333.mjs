@@ -28,10 +28,12 @@ try{
  create table notificaciones(club_id uuid,perfil_id uuid,clave text,tipo text,titulo text,cuerpo text,ruta text,datos jsonb,creada_por uuid);
  create unique index notice_key on notificaciones(club_id,perfil_id,clave) where clave is not null and perfil_id is not null;
  create table invitaciones_club(id uuid primary key default gen_random_uuid(),club_id uuid,socio_id uuid,codigo text,email text,tipo_invitacion text,estado text,expira_en timestamptz,aceptado_por uuid,aceptado_en timestamptz);
- -- Isolated stub of the existing invitation issuer; actual approval and acceptance functions under test.
- create function app_kombax_alumno_invitar_r58(uuid,uuid,text) returns jsonb language plpgsql as $$declare i invitaciones_club;begin
- insert into invitaciones_club(club_id,socio_id,codigo,email,tipo_invitacion,estado,expira_en) values($1,$2,'QA-'||gen_random_uuid(),$3,'alumno','pendiente',now()+interval '1 day') returning * into i;
- return to_jsonb(i);end$$;
+ -- Stub R280's verified contract: one live pending invite per email, no replacement of another child.
+ create function app_kombax_student_invite_get_or_create_bound_r280(uuid,uuid,text) returns jsonb language plpgsql as $declare i invitaciones_club;begin
+ if exists(select 1 from invitaciones_club where club_id=$1 and lower(email)=lower($3) and estado='pendiente' and expira_en>now() and socio_id is distinct from $2) then raise exception 'STUDENT_INVITATION_ACTIVE_CONFLICT';end if;
+ select * into i from invitaciones_club where club_id=$1 and socio_id=$2 and lower(email)=lower($3) and estado='pendiente' and expira_en>now();
+ if i.id is null then insert into invitaciones_club(club_id,socio_id,codigo,email,tipo_invitacion,estado,expira_en) values($1,$2,'QA-'||gen_random_uuid(),$3,'alumno','pendiente',now()+interval '1 day') returning * into i;end if;
+ return jsonb_build_object('id',i.id,'socio_id',i.socio_id);end$;
  `);
  const sql=readFileSync('supabase/deploy/r333_club_enrollment_integrity_REVIEW.sql','utf8');
  // Production fingerprint guard is checked against hosted metadata, not fixtures.
@@ -51,20 +53,20 @@ try{
  await actor(admin);await submit(10);const first=await approve(10);
  assert(first.ok&&first.socio_id&&first.invitation_id);assert.equal((await pre(10)).target_socio_id_r120,first.socio_id);
  const retry=await approve(10);assert.equal(retry.invitation_id,first.invitation_id);assert.equal(await v('select count(*)::int v from invitaciones_club'),1);
- await submit(11);const sibling=await approve(11);assert.notEqual(sibling.socio_id,first.socio_id);
+ await submit(11);const sibling=await approve(11);assert.notEqual(sibling.socio_id,first.socio_id);assert.equal(sibling.activation,'invitation_conflict');assert.equal(await v("select estado v from invitaciones_club where id=$1",[first.invitation_id]),'pendiente');
  await submit(12,{state:'aprobada'});await assert.rejects(approve(12),/KOMBAX_APPROVED_LINK_REVIEW_REQUIRED/);
  await submit(13,{applicant:teen});await assert.rejects(approve(13),/KOMBAX_AUTHORIZED_ADULT_TUTOR_REQUIRED/);
  await submit(14,{applicant:tutor});const linked=await approve(14);assert.equal(linked.activation,'family_linked');assert.equal((await pre(14)).target_socio_id_r120,linked.socio_id);
  await submit(15,{kind:'adulto',applicant:adult,email:'adult@example.invalid',birth:'1990-01-01'});const aa=await approve(15);assert.equal(aa.activation,'already_linked');assert.equal((await pre(15)).target_socio_id_r120,aa.socio_id);
  await submit(16,{clubId:otherClub});await assert.rejects(approve(16),/permiso/);
- await actor(tutor);const result=await accept(first.codigo);assert.equal(result.socio_id,first.socio_id);
+ await actor(tutor);const firstCode=await v('select codigo v from invitaciones_club where id=$1',[first.invitation_id]);const result=await accept(firstCode);assert.equal(result.socio_id,first.socio_id);
  assert.equal((await pre(10)).kombax_activacion_estado,'activa');
- assert.equal((await pre(11)).kombax_activacion_estado,'invitacion_pendiente');
+ assert.equal((await pre(11)).kombax_activacion_estado,'pendiente_alta');
  assert.equal((await pre(12)).kombax_activacion_estado,'pendiente_alta');
  assert.equal(await v('select count(*)::int v from tutores_socios where tutor_perfil_id=$1 and socio_id=$2',[tutor,first.socio_id]),1);
- await assert.rejects(accept(first.codigo),/BOUND_STUDENT_INVITATION_REQUIRED/);
+ await assert.rejects(accept(firstCode),/BOUND_STUDENT_INVITATION_REQUIRED/);
  await actor(admin);await submit(17,{email:'teen@example.invalid'});const denied=await approve(17);
- await actor(teen);await assert.rejects(accept(denied.codigo),/KOMBAX_AUTHORIZED_ADULT_TUTOR_REQUIRED/);
+ await actor(teen);const deniedCode=await v('select codigo v from invitaciones_club where id=$1',[denied.invitation_id]);await assert.rejects(accept(deniedCode),/KOMBAX_AUTHORIZED_ADULT_TUTOR_REQUIRED/);
  assert.equal((await pre(17)).kombax_activacion_estado,'invitacion_pendiente');
  assert.equal(await v("select estado v from invitaciones_club where id=$1",[denied.invitation_id]),'pendiente');
  console.log('PASS R333 exact enrollment links, idempotency, sibling isolation, adult tutor gate, cross-club permissions, replay rejection and preserved requests.');
