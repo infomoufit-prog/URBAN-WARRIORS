@@ -1290,8 +1290,8 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
-      "lines": 1174,
+      "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
+      "lines": 1210,
       "exports": [
         {
           "name": "renderIdentityPresentation",
@@ -1331,43 +1331,43 @@
         },
         {
           "name": "renderGlobalHome",
-          "line": 830
+          "line": 859
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 850
+          "line": 879
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 860
+          "line": 889
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1043
+          "line": 1072
         },
         {
           "name": "finishAccountEntry",
-          "line": 1064
+          "line": 1093
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1080
+          "line": 1109
         },
         {
           "name": "openManagedIdentity",
-          "line": 1089
+          "line": 1118
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1099
+          "line": 1128
         },
         {
           "name": "editManagedIdentity",
-          "line": 1105
+          "line": 1134
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1111
+          "line": 1140
         }
       ],
       "repositories": [
@@ -1381,6 +1381,7 @@
         "kombaxMemberships.pending",
         "kombaxMemberships.requestClaim",
         "kombaxProfiles.album",
+        "kombaxProfiles.applicationDocumentStatus",
         "kombaxProfiles.applications",
         "kombaxProfiles.clubs",
         "kombaxProfiles.mine",
