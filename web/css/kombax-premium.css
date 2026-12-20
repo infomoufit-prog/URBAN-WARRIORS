@@ -1472,3 +1472,9 @@ video.kx-immersive-media-content{width:100%;height:100%}
 .kx-r335-event-gallery{display:grid;gap:14px;margin-bottom:16px}
 .kx-r335-event-gallery img{width:100%;height:auto;max-height:640px;object-fit:contain;background:#111b20;border-radius:12px}
 .kx-r335-demo-label{display:inline-block;margin:4px 0 8px;padding:4px 9px;border:1px solid #8e7448;border-radius:8px;color:#f5d38d;background:#30281a;font-size:.78rem}
+
+/* R335 public event artwork */
+.kx-public-event-art{display:grid;gap:12px;width:100%;margin-bottom:14px;min-width:0}
+.kx-public-event-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#172026}
+.kx-public-event-art img.kx-public-event-poster{width:min(100%,520px);justify-self:center;aspect-ratio:auto;object-fit:contain;max-height:660px}
+.kx-guest-explorer-card{min-width:0;overflow:hidden}
