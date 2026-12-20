@@ -25,6 +25,8 @@ globalThis.fetch=async (url, opts)=>{
  throw Error('Unexpected mocked route');
 };
 const {client,backend}=await import('../web/js/core/backend.js');const {humanError}=await import('../web/js/core/utils.js');
+// This regression asserts Spanish UI copy; do not inherit the CI runner locale.
+const {initializeLocale,getLocale}=await import('../web/js/i18n/index.js');initializeLocale({accountLocale:'es'});assert.equal(getLocale(),'es');
 await client.signIn(' QA@EXAMPLE.INVALID ',' synthetic-password ');assert.equal(client.session.user.id,'qa');
 assert.deepEqual(calls.at(-1).body,{email:'qa@example.invalid',password:' synthetic-password '});
 const stored=localStorage.getItem('uw2_supabase_session');
