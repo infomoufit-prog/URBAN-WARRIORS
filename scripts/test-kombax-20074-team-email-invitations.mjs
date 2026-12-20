@@ -10,5 +10,6 @@ assert.match(backend,/app_kombax_invitacion_validar_v059/);assert.match(backend,
 assert.match(app,/\^EQP-/);assert.match(app,/Invitación personal al equipo/);assert.match(app,/kind:oneTime\?'one_time':'generic'/);assert.match(app,/La invitación no es válida para este correo o ha caducado/);
 assert.match(mig,/lower\(v\.email\)<>v_email/);assert.match(mig,/tipo_invitacion='equipo'/);assert.match(mig,/expira_en<=now\(\)/);
 for(const x of ['RESEND_API_KEY','KOMBAX_INVITE_FROM','app_kombax_invitacion_email_payload_v059','app_kombax_invitacion_email_estado_v059','access-control-allow-origin','Revisar invitación'])assert.ok(edge.includes(x),`invite-email incompleto: ${x}`);
-assert.doesNotMatch(edge,/SUPABASE_SERVICE_ROLE_KEY\s*=|sb_secret_|BEGIN (?:RSA |EC )?PRIVATE KEY/);
+assert.doesNotMatch(edge,/SUPABASE_SERVICE_ROLE_KEY\s*=|sb_secret_[A-Za-z0-9_-]+|BEGIN (?:RSA |EC )?PRIVATE KEY/);
+assert.ok(edge.includes("defaultApiKey('SUPABASE_SECRET_KEYS','sb_secret_')")&&edge.includes("Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')"),'server keys come from environment, not source');
 console.log('KOMBAX 20074 team email invitations: PASS');
