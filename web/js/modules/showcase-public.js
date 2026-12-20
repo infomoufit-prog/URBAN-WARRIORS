@@ -19,10 +19,10 @@ const listCopy=()=>strings[getLocale().split('-')[0]]||strings.en;
 const uuid=value=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(String(value||''));
 const safeImage=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}};
 const currency=value=>/^[A-Z]{3}$/.test(String(value||''))?value:'EUR';
-const isInternal=r=>r?.demo===true||SAMPLE_SLUGS.has(r?.slug)||/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST|\bfictici[oa]\b|\bde demostraci[oó]n\b)/i.test([r?.nombre,r?.resumen].join(' '));
+const isInternal=r=>r?.demo===true||SAMPLE_SLUGS.has(r?.slug)||/(?:^|-)demo(?:$|-)/i.test(r?.slug||'')||/\[DEMO\]/i.test(r?.nombre||'')||/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST|\bfictici[oa]\b|\bde demostraci[oó]n\b)/i.test([r?.nombre,r?.resumen].join(' '));
 function selectProduct(r,{demo=false,publicBrowse=false}={}){
   const publishedDemo=publicBrowse&&r?.demo===true;
-  if(!uuid(r?.id)||!String(r?.nombre||'').trim()||(!publicBrowse&&!String(r?.resumen||r?.descripcion||'').trim())||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&!publishedDemo&&isInternal(r)))return null;
+  if(!uuid(r?.id)||!String(r?.nombre||'').trim()||(!publicBrowse&&(!String(r?.resumen||r?.descripcion||'').trim()&&!safeImage(r?.imagen_url)&&r?.precio_orientativo==null))||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&!publishedDemo&&isInternal(r)))return null;
   return {id:r.id,demo:publishedDemo,canContinue:!publicBrowse||r.can_continue===true,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda)};
 }
 function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
