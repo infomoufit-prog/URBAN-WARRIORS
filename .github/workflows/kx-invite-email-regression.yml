@@ -82,6 +82,26 @@ jobs:
           done
           echo "CONTRACT_FAILURES=$failures"
           test "$failures" -eq 0
+  localization-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run both strict localization audits
+        shell: bash
+        run: |
+          set +e
+          node scripts/i18n-r79-full-product-audit.mjs --strict
+          a=$?
+          node scripts/i18n-runtime-copy-audit.mjs --all --strict
+          b=$?
+          node -e "for(const p of ['docs/i18n/R79_FULL_PRODUCT_AUDIT.json','docs/i18n/remediation/KOMBAX_I18N_RUNTIME_COPY_AUDIT_RB02.json']){const a=JSON.parse(require('node:fs').readFileSync(p,'utf8'));console.log(p+' '+JSON.stringify({unresolved:a.unresolved,rows:a.unresolved_rows||a.unresolved_samples}));}"
+          test "$a" -eq 0 && test "$b" -eq 0
   release-build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
