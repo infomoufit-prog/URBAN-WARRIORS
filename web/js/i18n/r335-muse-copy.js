@@ -323,6 +323,24 @@ export const R335_COPY={
     "Test: {VAR}/3 Kanäle haben angenommen. Prüfe den Verlauf und tatsächlichen Empfang.",
     "ทดสอบ: ช่องทางตอบรับ {VAR}/3 ตรวจสอบประวัติและการรับจริง",
     "Test: {VAR}/3 channel ang tumanggap. Suriin ang kasaysayan at aktuwal na pagtanggap."
+  ],
+  "Documento acreditativo guardado. No es necesario volver a adjuntarlo.": [
+    "Supporting document saved. You do not need to attach it again.",
+    "Justificatif enregistré. Il n’est pas nécessaire de le joindre à nouveau.",
+    "Documento comprovativo guardado. Não é necessário voltar a anexá-lo.",
+    "Documento giustificativo salvato. Non è necessario allegarlo nuovamente.",
+    "Nachweisdokument gespeichert. Es muss nicht erneut angehängt werden.",
+    "บันทึกเอกสารหลักฐานแล้ว ไม่จำเป็นต้องแนบอีกครั้ง",
+    "Nai-save ang supporting document. Hindi na kailangang i-attach muli."
+  ],
+  "No hay documentos acreditativos guardados.": [
+    "No supporting documents have been saved.",
+    "Aucun justificatif n’a été enregistré.",
+    "Não há documentos comprovativos guardados.",
+    "Non ci sono documenti giustificativi salvati.",
+    "Es wurden keine Nachweisdokumente gespeichert.",
+    "ยังไม่มีเอกสารหลักฐานที่บันทึกไว้",
+    "Walang naka-save na supporting document."
   ]
 };
 
