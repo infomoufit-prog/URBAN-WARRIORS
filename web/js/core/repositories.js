@@ -1119,6 +1119,7 @@ export const repos={
     professionalFinanceMutate:(operation,payload={})=>kombaxGlobalMutation('app_kombax_professional_finance_mutate_v199',operation,payload),
     clubs:()=>backend.globalReadRpc('app_kombax_mis_clubes_v097',{}),
     applications:()=>backend.globalReadRpc('app_kombax_mis_solicitudes_v072',{}),
+    applicationDocumentStatus:(id)=>backend.globalReadRpc('app_kx_application_document_status_r335',{p_id:id}),
     album:async(profileId)=>enrichMediaPresentations('profile_media',await backend.globalReadRpc('app_kombax_album_v072',{p_perfil_directo_id:profileId})),
     saveProfile:(payload)=>kombaxProfileMutationR58('kombax.profile.save',payload),
     saveApplication:(payload)=>kombaxProfileMutationR58('kombax.application.save',payload),
