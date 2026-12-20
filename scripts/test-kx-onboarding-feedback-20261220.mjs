@@ -37,3 +37,27 @@ assert(ctx.label({estado:'aprobada',kombax_activacion_estado:'<unsafe>'}).includ
 assert(!ctx.label({estado:'aprobada',kombax_activacion_estado:'<unsafe>'}).includes('<unsafe>'));
 assert(group.includes('${activationStatus(p)}${actions(p)}'));
 console.log('PASS onboarding feedback and activation-status regression checks');
+
+const rs=admin.indexOf('export async function reviewStudentInvitation('),re=admin.indexOf('export function bindStudentInvitePanel(',rs);
+assert(rs>=0&&re>rs);
+const valid={id:'invite',socio_id:'member',email:'qa@example.invalid',status:'pending',delivery_status:'not_sent',expires_at:new Date(Date.now()+3600000).toISOString()};
+let rows=[valid],confirmation=null,sends=[],reloaded=0;
+const reviewCtx={
+ state:{session:{id:'actor',club_id:'club'}},
+ current:id=>assert.equal(id,'club'),t:k=>k,
+ listStudentInvites:async()=>({available:true,rows}),alive:x=>Date.parse(x)>Date.now(),
+ norm:x=>String(x).trim().toLowerCase(),toast:()=>{},studentMailFeedback:feedback,
+ confirmDialog:(title,body,cb)=>{confirmation={title,body,cb}},
+ send:async(id,resend)=>{sends.push({id,resend});return {accepted:true,text:'sent'}}
+};
+vm.runInNewContext(admin.slice(rs,re).replace('export async function','async function')+'\nthis.review=reviewStudentInvitation;',reviewCtx);
+const args={id:'invite',memberId:'member',clubId:'club',actorId:'actor'},reload=async()=>{reloaded++};
+assert.equal(await reviewCtx.review({...args,memberId:'different'},reload),false);
+assert.equal(confirmation,null);assert.equal(sends.length,0);
+rows=[{...valid,delivery_status:'unconfirmed'}];assert.equal(await reviewCtx.review(args,reload),true);assert.equal(confirmation,null);
+rows=[valid];assert.equal(await reviewCtx.review(args,reload),true);assert(confirmation.body.includes(valid.email));assert.equal(sends.length,0);
+rows=[{...valid,email:'different@example.invalid'}];await assert.rejects(confirmation.cb(),/errors.generic/);assert.equal(sends.length,0);
+rows=[valid];reviewCtx.state.session.id='other';await assert.rejects(confirmation.cb(),/errors.generic/);assert.equal(sends.length,0);
+reviewCtx.state.session.id='actor';await confirmation.cb();assert.equal(sends.length,1);assert.equal(sends[0].id,'invite');assert.equal(sends[0].resend,false);assert.equal(reloaded,1);
+assert(group.includes("await review(out.invitation_id,out.socio_id)")&&group.includes("p.target_socio_id_r120"));
+console.log('PASS explicit enrollment invitation confirmation, fresh recipient verification, context isolation and no automatic send.');
