@@ -175,7 +175,7 @@
         "Abre Solicitudes y revisa los datos enviados.",
         "Comprueba identidad, contacto y datos deportivos requeridos.",
         "Aprueba o rechaza según el procedimiento del club.",
-        "Comprueba el estado de Acceso KOMBAX de la solicitud aprobada y, si falta el alta o el correo, revisa la ficha y las invitaciones desde Alumnos."
+        "Comprueba el estado de Acceso KOMBAX de la solicitud aprobada. Usa Revisar invitación en la solicitud si existe una ficha vinculada y comprueba el destinatario antes de enviar."
       ],
       "checks": [
         "Comprueba si la persona ya tiene cuenta antes de crear otra.",
@@ -197,7 +197,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "ba1772e0d9b1da2ed66ad938627e3baa6032bf0e2fcc84bea03e392f0f62934a",
+          "sha256": "aacef902a6a735bbb1fda92b35243542b46480d76d1ea8f44a4f238308c667f0",
           "line": 126
         },
         {
@@ -242,7 +242,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "ba1772e0d9b1da2ed66ad938627e3baa6032bf0e2fcc84bea03e392f0f62934a",
+          "sha256": "aacef902a6a735bbb1fda92b35243542b46480d76d1ea8f44a4f238308c667f0",
           "line": 32
         },
         {
@@ -413,7 +413,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "ba1772e0d9b1da2ed66ad938627e3baa6032bf0e2fcc84bea03e392f0f62934a",
+          "sha256": "aacef902a6a735bbb1fda92b35243542b46480d76d1ea8f44a4f238308c667f0",
           "line": 32
         }
       ],
