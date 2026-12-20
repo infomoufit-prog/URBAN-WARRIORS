@@ -1447,3 +1447,18 @@ video.kx-immersive-media-content{width:100%;height:100%}
   .kx-conversations-page .kx-messaging-art-tile::after,.kx-conversations-page.kx-messaging-home .kx-messaging-overview::after{display:none}
   :is(.kx-contact-thread,.kx-live-group,.kx-event-participant-chat,.kx-showcase-inquiry-list,#event-workspace-r323) :focus-visible{outline-color:Highlight}
 }
+
+
+/* R334: welcoming, non-blocking conversion panel for the public entry surfaces. */
+.kx-public-entry-r334{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,32px);margin:clamp(16px,3vw,28px) 0;padding:clamp(18px,3vw,30px);border:1px solid #55786b;border-radius:20px;background:radial-gradient(ellipse at 0% 0%,#a8f4cd18,transparent 65%),linear-gradient(125deg,#172925,#111b22 70%);box-shadow:0 12px 30px #0004,inset 0 1px #e0ffec12;color:#f2f8f5;min-width:0}
+.kx-public-entry-r334>div:first-child{flex:1 1 270px;min-width:0}
+.kx-public-entry-r334 .page-kicker{display:block;color:#a8f4cd;font-weight:750;font-size:.73rem;letter-spacing:.065em;margin-bottom:8px}
+.kx-public-entry-r334 h3{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.75rem);letter-spacing:-.025em;color:#f6faf8}
+.kx-public-entry-r334 p{margin:0;line-height:1.55;color:#c3d6cc;font-size:.94rem;max-width:60ch}
+.kx-public-entry-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:9px;min-width:0;flex:0 1 320px}
+.kx-public-entry-actions :is(button,a){min-height:44px;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;text-align:center;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.kx-public-entry-actions .btn-primary,.kx-public-entry-actions .d-primary{color:#102119;background:linear-gradient(135deg,#d9fae7,#94e8b9);border:1px solid #a8f4cd;font-weight:750}
+.kx-public-entry-actions :is(.btn-ghost,.d-quick){color:#eaf6ef;background:#182a26;border:1px solid #527669;border-radius:12px;padding:10px 14px}
+.kx-public-entry-actions :focus-visible{outline:2px solid #bdfcdb;outline-offset:3px}
+@media(max-width:740px){.kx-public-entry-r334{flex-direction:column;align-items:stretch}.kx-public-entry-r334>div:first-child,.kx-public-entry-actions{flex:1 1 auto}.kx-public-entry-actions{justify-content:flex-start}.kx-public-entry-actions>*{flex:1 1 150px}}
+@media(max-width:380px){.kx-public-entry-actions>*{flex-basis:100%}}
