@@ -56,9 +56,10 @@ try{
      assert(metrics.body<=metrics.viewport+2,surface+' horizontal overflow at '+width+': '+JSON.stringify(metrics));
      if(surface!=='overview'){
        const [own,other,field,send]=selectors[surface];
-       const values=await page.locator(own).evaluate((el,other)=>{const a=getComputedStyle(el),b=getComputedStyle(document.querySelector(other));return {own:a.alignSelf,other:b.alignSelf,bg:a.backgroundImage,accent:a.getPropertyValue('--kxc-accent').trim()}},other);
-       assert.equal(values.own,'flex-end',surface+' own aligned');
-       assert.equal(values.other,'flex-start',surface+' other aligned');
+       const values=await page.locator(own).evaluate((el,other)=>{const a=getComputedStyle(el),b=getComputedStyle(document.querySelector(other));const ownRect=el.getBoundingClientRect(),otherRect=document.querySelector(other).getBoundingClientRect();return {own:a.alignSelf,other:b.alignSelf,bg:a.backgroundImage,accent:a.getPropertyValue('--kxc-accent').trim(),ownRight:ownRect.right,otherRight:otherRect.right,ownLeft:ownRect.left,otherLeft:otherRect.left}},other);
+       assert.match(values.own,/^(flex|flow)-end$/,surface+' own aligned');
+       assert.match(values.other,/^(flex|flow)-start$/,surface+' other aligned');
+       assert(values.ownRight>values.otherRight+2&&values.ownLeft>values.otherLeft+2,surface+' measured bubble positions '+JSON.stringify(values));
        assert(values.bg.includes('gradient')&&values.accent,surface+' premium style');
        assert((await page.locator(send).boundingBox()).height>=43,surface+' accessible send button');
        if(field)assert.equal(await page.locator(field).evaluate(el=>getComputedStyle(el).fontSize),'16px');
