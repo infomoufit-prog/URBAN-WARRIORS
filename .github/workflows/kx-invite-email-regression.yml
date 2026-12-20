@@ -95,3 +95,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Show exact unresolved localization strings if release audit fails
+        if: failure()
+        run: |
+          node -e "const fs=require('node:fs');const p='docs/i18n/R79_FULL_PRODUCT_AUDIT.json';if(fs.existsSync(p)){const a=JSON.parse(fs.readFileSync(p,'utf8'));console.log('I18N_UNRESOLVED='+JSON.stringify(a.unresolved_rows.slice(0,40)));}"
+      - name: Retain localization audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kombax-release-i18n-audit
+          path: docs/i18n/R79_FULL_PRODUCT_AUDIT.json
+          if-no-files-found: warn
+          retention-days: 7
