@@ -10,6 +10,8 @@ on:
       - 'supabase/auth_templates/**'
       - 'scripts/test-auth-recovery-flow-r280.mjs'
       - 'scripts/test-account-code-gateway-fix16.mjs'
+      - 'scripts/test-kx-club-enrollment-integrity-r333.mjs'
+      - 'supabase/deploy/r333_club_enrollment_integrity_REVIEW.sql'
 permissions:
   contents: read
 jobs:
@@ -35,7 +37,8 @@ jobs:
             scripts/test-account-code-gateway-fix16.mjs \
             scripts/test-club-invite-entry.mjs \
             scripts/test-student-personal-invitation-fix16.mjs \
-            scripts/test-preinscription-lifecycle-fix16.mjs
+            scripts/test-preinscription-lifecycle-fix16.mjs \
+            scripts/test-kx-club-enrollment-integrity-r333.mjs
           do
             echo "::group::$script"
             if node --experimental-vm-modules "$script"; then
