@@ -2375,6 +2375,69 @@ export const R333_EXTRA_COPY = {
     "Warteliste",
     "รายชื่อรอ",
     "Waiting list"
+  ],
+  "{VAR} ejecuciones · {VAR} · {VAR} créditos · {VAR} entradas en caché": [
+    "{VAR} runs · {VAR} · {VAR} credits · {VAR} cached inputs",
+    "{VAR} exécutions · {VAR} · {VAR} crédits · {VAR} entrées en cache",
+    "{VAR} execuções · {VAR} · {VAR} créditos · {VAR} entradas em cache",
+    "{VAR} esecuzioni · {VAR} · {VAR} crediti · {VAR} input in cache",
+    "{VAR} Ausführungen · {VAR} · {VAR} Credits · {VAR} Cache-Eingaben",
+    "{VAR} การดำเนินการ · {VAR} · {VAR} เครดิต · {VAR} อินพุตในแคช",
+    "{VAR} run · {VAR} · {VAR} credit · {VAR} cached input"
+  ],
+  "{VAR} · {VAR} mensajes · {VAR}": [
+    "{VAR} · {VAR} messages · {VAR}",
+    "{VAR} · {VAR} messages · {VAR}",
+    "{VAR} · {VAR} mensagens · {VAR}",
+    "{VAR} · {VAR} messaggi · {VAR}",
+    "{VAR} · {VAR} Nachrichten · {VAR}",
+    "{VAR} · {VAR} ข้อความ · {VAR}",
+    "{VAR} · {VAR} mensahe · {VAR}"
+  ],
+  "{VAR} documento(s)": [
+    "{VAR} document(s)",
+    "{VAR} document(s)",
+    "{VAR} documentos",
+    "{VAR} documenti",
+    "{VAR} Dokument(e)",
+    "{VAR} เอกสาร",
+    "{VAR} dokumento"
+  ],
+  "{VAR} miembros activos · {VAR} vinculados ({VAR}) · {VAR} con tutor": [
+    "{VAR} active members · {VAR} linked ({VAR}) · {VAR} with guardian",
+    "{VAR} membres actifs · {VAR} rattachés ({VAR}) · {VAR} avec tuteur",
+    "{VAR} membros ativos · {VAR} associados ({VAR}) · {VAR} com encarregado",
+    "{VAR} membri attivi · {VAR} collegati ({VAR}) · {VAR} con tutore",
+    "{VAR} aktive Mitglieder · {VAR} verknüpft ({VAR}) · {VAR} mit Sorgeberechtigten",
+    "สมาชิกที่ใช้งาน {VAR} คน · เชื่อมโยง {VAR} คน ({VAR}) · มีผู้ปกครอง {VAR} คน",
+    "{VAR} aktibong miyembro · {VAR} naka-link ({VAR}) · {VAR} may tagapag-alaga"
+  ],
+  "{VAR} créditos": [
+    "{VAR} credits",
+    "{VAR} crédits",
+    "{VAR} créditos de IA",
+    "{VAR} crediti",
+    "{VAR} Credits",
+    "{VAR} เครดิต",
+    "{VAR} credit"
+  ],
+  "{VAR} fichas o archivos · {VAR} preparados · {VAR} necesitan revisión": [
+    "{VAR} records or files · {VAR} ready · {VAR} need review",
+    "{VAR} dossiers ou fichiers · {VAR} prêts · {VAR} à vérifier",
+    "{VAR} fichas ou ficheiros · {VAR} preparados · {VAR} a rever",
+    "{VAR} schede o file · {VAR} pronti · {VAR} da verificare",
+    "{VAR} Datensätze oder Dateien · {VAR} bereit · {VAR} zu prüfen",
+    "{VAR} ระเบียนหรือไฟล์ · พร้อม {VAR} · ต้องตรวจสอบ {VAR}",
+    "{VAR} rekord o file · {VAR} handa · {VAR} kailangan ng review"
+  ],
+  "Competidor verificado": [
+    "Verified competitor",
+    "Compétiteur vérifié",
+    "Competidor verificado oficialmente",
+    "Competitore verificato",
+    "Verifizierter Wettkämpfer",
+    "นักแข่งขันที่ยืนยันแล้ว",
+    "Verified competitor"
   ]
 };
 
