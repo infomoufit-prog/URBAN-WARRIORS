@@ -53,3 +53,20 @@ jobs:
           fi
           node qa/browser-r330-public-regression.mjs
           node qa/browser-r330-showcase-return.mjs
+  release-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Show exact localization diagnostics on failure
+        if: failure()
+        run: |
+          node -e "const fs=require('node:fs');for(const p of ['docs/i18n/R79_FULL_PRODUCT_AUDIT.json','docs/i18n/remediation/KOMBAX_I18N_RUNTIME_COPY_AUDIT_RB02.json'])if(fs.existsSync(p)){const a=JSON.parse(fs.readFileSync(p,'utf8'));console.log(p+' '+JSON.stringify(a.unresolved_rows||a.unresolved_samples));}"
