@@ -11,10 +11,17 @@ export function publicEventAsset(value){
  try{const u=new URL(raw);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.hostname==='poggsobhtutbuagjiydc.supabase.co'&&/^\/storage\/v1\/object\/public\/(?:kombax-public-media|club-public-media)\/[a-z0-9/_\-.]+\.(?:webp|png|jpe?g)$/i.test(u.pathname))return u.href;}catch{}
  return '';
 }
+// Curated, already packaged demo presentation pieces. No private album or participant records.
+const publicPackagedGalleries=Object.freeze({
+ '/assets/demo-events/noche-impacto-barcelona/poster.webp':['fight-card-full.webp','main-event.webp','co-main.webp','undercard.webp','album-promo.webp','press-day.webp','highlights.webp','results.webp','tickets-venue.webp'],
+ '/assets/demo-events/urban-warriors-jiujitsu-interclub/poster.webp':['main-event.webp','registrations.webp','album-official.webp','results-highlights.webp'],
+ '/assets/demo-events/urban-warriors-muay-thai-seminar/poster.webp':['album-01-clinch.webp','album-02-knee-technique.webp']
+});
 const eventVisual=(record,detail=false)=>{
  const poster=publicEventAsset(record.poster_url),banner=publicEventAsset(record.banner_url),title=esc(record.name||'');
  const img=(src,cls)=>src?`<img class="${cls}" src="${esc(src)}" alt="${title}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
- return detail?`<div class="kx-r335-event-gallery">${img(banner,'kx-r335-event-banner')}${poster!==banner?img(poster,'kx-r335-event-poster'):''}</div>`:img(banner||poster,'kx-r335-event-thumb');
+ const pieces=(publicPackagedGalleries[poster]||[]).map(name=>img(poster.slice(0,poster.lastIndexOf('/')+1)+name,'kx-r335-event-album')).join('');
+ return detail?`<div class="kx-r335-event-gallery">${img(banner,'kx-r335-event-banner')}${poster!==banner?img(poster,'kx-r335-event-poster'):''}${pieces?`<div class="kx-r335-event-album-grid">${pieces}</div>`:''}</div>`:img(banner||poster,'kx-r335-event-thumb');
 };
 const addMedia=(mount,record,copy)=>{
  if(!mount||!uuid.test(record?.id||'')||!['photo','video'].includes(record.kind))return;
