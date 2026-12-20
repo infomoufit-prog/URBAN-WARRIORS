@@ -15,3 +15,5 @@ export function publicEntryCopy(locale='es'){const values=copy[String(locale).to
 export const PUBLIC_SOCIAL_PREVIEW_LIMIT=12;
 
 export const publicEventDateCopy=locale=>({es:['Próximo evento','Fecha pasada'],ca:['Proper esdeveniment','Data passada'],en:['Upcoming event','Past date'],fr:['Événement à venir','Date passée'],pt:['Próximo evento','Data passada'],it:['Prossimo evento','Data passata'],de:['Kommende Veranstaltung','Vergangenes Datum'],th:['กิจกรรมที่กำลังจะมาถึง','วันที่ผ่านมา'],fil:['Paparating na event','Lumipas na petsa']})[String(locale).split('-')[0]]||['Upcoming event','Past date'];
+
+export const publicDemoEventCopy=locale=>({es:'Material ilustrativo de demostración',ca:'Material il·lustratiu de demostració',en:'Illustrative demonstration material',fr:'Matériel illustratif de démonstration',pt:'Material ilustrativo de demonstração',it:'Materiale illustrativo dimostrativo',de:'Illustratives Demomaterial',th:'สื่อประกอบการสาธิต',fil:'Materyal na pang-demonstrasyon'})[String(locale).split('-')[0]]||'Illustrative demonstration material';
