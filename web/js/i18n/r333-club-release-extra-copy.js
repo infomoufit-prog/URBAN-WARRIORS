@@ -2443,7 +2443,12 @@ export const R333_EXTRA_COPY = {
 
 const languages=['en','fr','pt','it','de','th','fil'];
 const escapeRegex=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const dynamic=Object.entries(R333_EXTRA_COPY).filter(([s])=>s.includes('{VAR}')).map(([s,values])=>({pattern:new RegExp('^'+s.split('{VAR}').map(escapeRegex).join('(.+?)')+'$','u'),values}));
+// Do not consume a field separator as a placeholder: a shorter metric template must never
+// shadow a different multi-field message. Numeric credit counters are also bounded.
+const dynamic=Object.entries(R333_EXTRA_COPY).filter(([s])=>s.includes('{VAR}')).map(([s,values])=>{
+ const field=s==='{VAR} créditos'?'([0-9][0-9.,\\s]*)':s.includes(' · ')?'([^·]+?)':'(.+?)';
+ return {pattern:new RegExp('^'+s.split('{VAR}').map(escapeRegex).join(field)+'$','u'),values};
+});
 export function localizeR333Extra(source,locale){
  const i=languages.indexOf(locale);if(i<0)return null;
  if(Object.hasOwn(R333_EXTRA_COPY,source))return R333_EXTRA_COPY[source][i]||null;
