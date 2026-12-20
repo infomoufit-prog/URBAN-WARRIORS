@@ -1,7 +1,7 @@
 name: KOMBAX public assets R335
 on:
   push:
-    branches: ['fix/public-assets-r335']
+    branches: ['fix/public-assets-r335','fix/r335-public-catalog-verified']
 permissions:
   contents: read
 jobs:
@@ -39,7 +39,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/build.mjs
-      - run: node scripts/production-artifact.mjs
+      - run: CONTEXT=production KX_ENABLE_PUBLIC_EVENTS_PRODUCTION=true node scripts/production-artifact.mjs
       - name: Install isolated browser runtime
         run: npm install --prefix "$RUNNER_TEMP/kx-public" --no-audit --no-fund playwright@1.51.1
       - name: Test real frontend with local-only synthetic public data
