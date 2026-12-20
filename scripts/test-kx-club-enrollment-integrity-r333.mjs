@@ -39,6 +39,9 @@ try{
  // Production fingerprint guard is checked against hosted metadata, not fixtures.
  const offset=sql.indexOf('CREATE OR REPLACE FUNCTION public.app_aprobar_preinscripcion');
  assert(offset>0);await db.exec(sql.slice(offset));
+ const capacity=readFileSync('supabase/deploy/r333_club_enrollment_capacity_REVIEW.sql','utf8');
+ const capOffset=capacity.indexOf('CREATE OR REPLACE FUNCTION public.app_aprobar_preinscripcion');
+ assert(capOffset>0);await db.exec(capacity.slice(capOffset));
  await q('insert into clubes values($1,true),($2,true)',[club,otherClub]);
  for(const [u,email,birth] of [[admin,'admin@example.invalid','1980-01-01'],[tutor,'family@example.invalid','1985-01-01'],[teen,'teen@example.invalid','2010-12-31'],[adult,'adult@example.invalid','1990-01-01']]){
   await q('insert into auth.users values($1,$2,now(),null)',[u,email]);
@@ -69,5 +72,27 @@ try{
  await actor(teen);const deniedCode=await v('select codigo v from invitaciones_club where id=$1',[denied.invitation_id]);await assert.rejects(accept(deniedCode),/KOMBAX_AUTHORIZED_ADULT_TUTOR_REQUIRED/);
  assert.equal((await pre(17)).kombax_activacion_estado,'invitacion_pendiente');
  assert.equal(await v("select estado v from invitaciones_club where id=$1",[denied.invitation_id]),'pendiente');
+ // Capacity path: a real SQL approval must persist the waitlist without creating a member or invitation.
+ await actor(admin);const discipline=id(70),group=id(71);
+ await q('insert into disciplinas values($1,$2,true)',[discipline,club]);
+ await q('insert into grupos values($1,$2,$3,true,1)',[group,club,discipline]);
+ await submit(20,{email:'seat1@example.invalid',kind:'adulto',birth:'1990-01-01'});
+ await q('update preinscripciones set disciplina_id=$1,grupo_id=$2 where id=$3',[discipline,group,id(20)]);
+ const seat=await approve(20);assert(seat.socio_id);
+ await submit(21,{email:'seat2@example.invalid',kind:'adulto',birth:'1990-01-01'});
+ await q('update preinscripciones set disciplina_id=$1,grupo_id=$2 where id=$3',[discipline,group,id(21)]);
+ const memberCount=await v('select count(*)::int v from socios'),inviteCount=await v('select count(*)::int v from invitaciones_club');
+ const wait=await approve(21);assert.equal(wait.status,'lista_espera');assert.equal(wait.activation,'waitlisted');
+ assert.equal((await pre(21)).estado,'lista_espera');assert.equal((await pre(21)).target_socio_id_r120,null);
+ assert.equal(await v('select count(*)::int v from socios'),memberCount);assert.equal(await v('select count(*)::int v from invitaciones_club'),inviteCount);
+ // Existing enrollment does not consume another place.
+ await submit(22,{email:'seat1@example.invalid',kind:'adulto',birth:'1990-01-01',target:seat.socio_id});
+ await q('update preinscripciones set disciplina_id=$1,grupo_id=$2 where id=$3',[discipline,group,id(22)]);
+ const same=await approve(22);assert.equal(same.socio_id,seat.socio_id);
+ assert.equal(await v('select count(*)::int v from socio_disciplinas where grupo_id=$1 and activa',[group]),1);
+ await q('update grupos set plazas=2 where id=$1',[group]);const admitted=await approve(21);
+ assert(admitted.socio_id);assert.equal((await pre(21)).estado,'aprobada');
+ assert.equal(await v('select count(*)::int v from socio_disciplinas where grupo_id=$1 and activa',[group]),2);
+ console.log('PASS R333 full group persists waiting state, no extra member/invite, existing enrollment not counted twice, retry after capacity opens.');
  console.log('PASS R333 exact enrollment links, idempotency, sibling isolation, adult tutor gate, cross-club permissions, replay rejection and preserved requests.');
 }finally{await db.close();}
