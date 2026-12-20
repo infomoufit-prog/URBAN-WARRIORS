@@ -1,0 +1,26 @@
+name: KOMBAX pilot 15 student enrollment QA
+on:
+  push:
+    branches: ['qa/r335-public-live-contracts']
+    paths:
+      - '.github/workflows/kx-pilot-15-enrollment-qa.yml'
+      - 'scripts/test-kx-club-enrollment-integrity-r333.mjs'
+permissions:
+  contents: read
+jobs:
+  isolated-enrollment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/test-kx-club-enrollment-integrity-r333.mjs
+      - run: node scripts/test-auth-recovery-flow-r280.mjs
+      - run: node scripts/test-student-personal-invitation-fix16.mjs
+      - run: node scripts/test-student-invite-sender-edge.mjs
