@@ -136,7 +136,7 @@ export async function renderEnrollments(){
       const status=String(p.kombax_activacion_estado||'');
       const labels={activa:'Acceso activo',pendiente_email:'Pendiente de correo de acceso',pendiente_alta:'Pendiente de alta en KOMBAX',invitacion_pendiente:'Invitación pendiente de aceptación'};
       const label=labels[status]||'Estado de acceso sin confirmar';
-      const note=status==='pendiente_email'?'Completa el correo desde la ficha del alumno.':status==='pendiente_alta'||status==='invitacion_pendiente'?'Revisa la ficha y las invitaciones desde Alumnos.':'';
+      const note=status==='pendiente_email'?'Completa el correo desde la ficha del alumno.':status==='pendiente_alta'||status==='invitacion_pendiente'?'Revisa la invitación desde esta solicitud.':'';
       return '<small class="muted">Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'</small>';
     };
     const col=(g)=>`<section class="pipeline-col"><h3>${esc(g.label)} · ${items.filter(x=>x.estado===g.key).length}</h3>${items.filter(x=>x.estado===g.key).map(p=>`<div class="pipeline-card"><strong>${esc(p.nombre)} ${esc(p.apellidos)}</strong><small>${esc(p.tipo_solicitud==='menor'?'Menor · acceso tutor':'Adulto')} · ${esc(p.email_acceso||p.tutor_email||'Sin email')}<br>${esc(relations.disciplines.find(d=>d.id===p.disciplina_id)?.nombre||'Sin disciplina')} · ${dateFmt(p.creado_en)}</small>${p.observaciones?`<p class="muted">${esc(p.observaciones)}</p>`:''}${activationStatus(p)}${actions(p)}</div>`).join('')||'<div class="muted" style="font-size:11px;padding:10px 2px">Sin solicitudes</div>'}</section>`;
@@ -160,7 +160,7 @@ export async function renderEnrollments(){
     bind('.approve-pre',async(id,el)=>{el.disabled=true;let out;
       try{out=await repos.preenrollments.approve(id);}catch(e){if(sameContext()){setError(e);el.disabled=false;}return;}
       if(!sameContext())return;
-      if(out?.invitation_id){toast('Preinscripción aprobada. Revisa el destinatario y envía la invitación desde Alumnos.');}
+      if(out?.invitation_id){toast('Preinscripción aprobada. Revisa el destinatario antes de enviar la invitación.');}
       else if(['already_linked','family_linked'].includes(out?.activation)){toast('Preinscripción aprobada · cuenta KOMBAX ya vinculada');}
       else{toast('Preinscripción aprobada');}
       await reload();
