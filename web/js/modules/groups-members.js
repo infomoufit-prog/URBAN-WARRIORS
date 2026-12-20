@@ -1,5 +1,5 @@
 import {releaseReady} from '../core/release-readiness.js';
-import {listStudentInvites,studentInvitesPanel,bindStudentInvitePanel,openFutureStudentInvite,openBoundStudentInvite} from './student-invites-admin.js';
+import {listStudentInvites,studentInvitesPanel,bindStudentInvitePanel,openFutureStudentInvite,openBoundStudentInvite,reviewStudentInvitation} from './student-invites-admin.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import { has } from '../core/permissions.js';
@@ -126,9 +126,11 @@ export async function renderMembers(){
 export async function renderEnrollments(){
   setMainHtml('<div class="loading-card">Cargando preinscripciones…</div>');
   try{
-    const [items,relations]=await Promise.all([repos.preenrollments.list(),loadMemberRelations()]);const can=has(state.session,'enrollmentManage');
+    const clubId=state.session?.club_id,actorId=state.session?.id;
+    const [items,relations]=await Promise.all([repos.preenrollments.list(),loadMemberRelations()]);if(state.session?.club_id!==clubId||state.session?.id!==actorId)return;const can=has(state.session,'enrollmentManage');
+    const canReview=can&&releaseReady('studentInvites')&&['direccion','coordinacion','secretaria'].includes(state.session?.rol);
     const groups=[{key:'enviada',label:'Nuevas'},{key:'en_revision',label:'En revisión'},{key:'pendiente_documentacion',label:'Documentación'},{key:'lista_espera',label:'Lista de espera'},{key:'aprobada',label:'Aprobadas'}];
-    const actions=(p)=>can?`<div class="row-actions">${p.estado==='enviada'?`<button class="btn btn-primary btn-sm approve-pre" data-id="${esc(p.id)}">Aprobar</button><button class="btn btn-ghost btn-sm wait-pre" data-id="${esc(p.id)}">Espera</button><button class="btn btn-ghost btn-sm reject-pre" data-id="${esc(p.id)}">Rechazar</button>`:''}${p.estado!=='aprobada'&&p.estado!=='cancelada'?`<button class="btn btn-ghost btn-sm cancel-pre" data-id="${esc(p.id)}">Cancelar</button>`:''}${['borrador','enviada','rechazada','cancelada'].includes(p.estado)?`<button class="btn btn-danger btn-sm delete-pre" data-id="${esc(p.id)}">Eliminar</button>`:''}</div>`:'';
+    const actions=(p)=>can?`<div class="row-actions">${p.estado==='enviada'?`<button class="btn btn-primary btn-sm approve-pre" data-id="${esc(p.id)}">Aprobar</button><button class="btn btn-ghost btn-sm wait-pre" data-id="${esc(p.id)}">Espera</button><button class="btn btn-ghost btn-sm reject-pre" data-id="${esc(p.id)}">Rechazar</button>`:''}${canReview&&p.estado==='aprobada'&&p.kombax_activacion_estado!=='activa'&&p.target_socio_id_r120?`<button class="btn btn-primary btn-sm review-pre" data-id="${esc(p.id)}">Revisar invitación</button>`:''}${p.estado!=='aprobada'&&p.estado!=='cancelada'?`<button class="btn btn-ghost btn-sm cancel-pre" data-id="${esc(p.id)}">Cancelar</button>`:''}${['borrador','enviada','rechazada','cancelada'].includes(p.estado)?`<button class="btn btn-danger btn-sm delete-pre" data-id="${esc(p.id)}">Eliminar</button>`:''}</div>`:'';
     const activationStatus=(p)=>{
       if(p.estado!=='aprobada')return '';
       const status=String(p.kombax_activacion_estado||'');
@@ -142,7 +144,28 @@ export async function renderEnrollments(){
     setMainHtml(`${pageHeader('Preinscripciones','Pipeline de solicitudes y altas',can?'<button class="btn btn-primary" id="new-pre">Nueva preinscripción</button>':'','Gestión')}<div class="pipeline">${groups.map(col).join('')}</div>${extras.length?card('Otros estados',extras.map(x=>quickRow(icon('userPlus'),`${x.nombre} ${x.apellidos}`,x.estado,actions(x))).join('')):''}`);
     const reload=()=>renderEnrollments();
     document.getElementById('new-pre')?.addEventListener('click',()=>openForm({title:'Nueva preinscripción',subtitle:'Registro progresivo: primero los datos esenciales; disciplina, grupo, tarifa y teléfono pueden completarse después. Menores: tutor responsable.',fields:[{name:'tipo_solicitud',label:'Tipo',type:'select',required:true,value:'adulto',options:[{value:'adulto',label:'Alumno 16+'},{value:'menor',label:'Menor de 16'}]},{name:'nombre',label:'Nombre',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date',required:true},{name:'telefono',label:'Teléfono · opcional'},{name:'email_acceso',label:'Email de acceso / tutor',type:'email',help:'Opcional en una preinscripción administrativa de adulto. Para menores se necesita el email del tutor responsable; si existe una cuenta KOMBAX vinculada, se reutiliza.'},{name:'tutor_nombre',label:'Tutor/a (obligatorio si es menor de 16)'},{name:'parentesco',label:'Parentesco'},{name:'disciplina_id',label:'Disciplina · opcional',type:'select',options:options(relations.disciplines.filter(d=>d.activa)),help:'Puede asignarse después.'},{name:'grupo_id',label:'Grupo · opcional',type:'select',options:options(relations.groups.filter(g=>g.activo)),help:'Puede asignarse después.'},{name:'tarifa_id',label:'Tarifa · opcional',type:'select',options:options(relations.tariffs.filter(t=>t.activa))},{name:'observaciones',label:'Observaciones',type:'textarea',full:true}],onSubmit:async v=>{const email=String(v.email_acceso||'').trim().toLowerCase();if(email&&!/^\S+@\S+\.\S+$/.test(email))throw new Error('Indica un correo electrónico válido.');if(v.tipo_solicitud==='menor'&&!email)throw new Error('Indica el correo del tutor responsable.');const age=ageFromDob(v.fecha_nacimiento);if(age==null)throw new Error('La fecha de nacimiento es obligatoria.');if(v.tipo_solicitud==='adulto'&&age<16)throw new Error('Una persona menor de 16 años debe darse de alta mediante el flujo de tutor.');if(v.tipo_solicitud==='menor'&&age>=16)throw new Error('Una persona de 16 años o más debe usar el alta autónoma de alumno.');if(v.tipo_solicitud==='menor'&&!String(v.tutor_nombre||'').trim())throw new Error('Indica el nombre del tutor responsable.');await repos.preenrollments.create({...v,email_acceso:email});toast('Preinscripción creada · acceso KOMBAX preparado');await reload();}}));
-    bind('.approve-pre',async(id,el)=>{el.disabled=true;try{const out=await repos.preenrollments.approve(id);if(out?.invitation_id){toast('Preinscripción aprobada. Revisa el destinatario y envía la invitación desde Alumnos.');}else if(out?.activation==='already_linked'){toast('Preinscripción aprobada · cuenta KOMBAX ya vinculada');}else{toast('Preinscripción aprobada');}await reload();}catch(e){setError(e);el.disabled=false;}});
+    const sameContext=()=>state.session?.id===actorId&&state.session?.club_id===clubId;
+    const review=async(invitationId,memberId)=>{
+      if(!canReview||!sameContext()||!memberId)return;
+      if(invitationId&&await reviewStudentInvitation({id:invitationId,memberId,clubId,actorId},reload))return;
+      const [members,model]=await Promise.all([repos.members.list(500),listStudentInvites()]);
+      if(!sameContext())return;
+      const member=members.find(x=>x.id===memberId&&x.club_id===clubId);
+      const age=ageFromDob(member?.fecha_nacimiento);
+      if(!member||age==null||!model.available){toast('No se puede invitar desde esta ficha. Revisa su estado y fecha de nacimiento.','error');return;}
+      if(['baja','suspendido'].includes(member.estado)||member.kombax_acceso_estado==='activo'){await reload();return;}
+      openBoundStudentInvite(member,age<16,model,reload);
+    };
+    bind('.review-pre',async id=>{try{const p=items.find(x=>x.id===id);if(p&&p.estado==='aprobada')await review(p.kombax_invitacion_id,p.target_socio_id_r120);}catch(e){if(sameContext())setError(e);}});
+    bind('.approve-pre',async(id,el)=>{el.disabled=true;let out;
+      try{out=await repos.preenrollments.approve(id);}catch(e){if(sameContext()){setError(e);el.disabled=false;}return;}
+      if(!sameContext())return;
+      if(out?.invitation_id){toast('Preinscripción aprobada. Revisa el destinatario y envía la invitación desde Alumnos.');}
+      else if(['already_linked','family_linked'].includes(out?.activation)){toast('Preinscripción aprobada · cuenta KOMBAX ya vinculada');}
+      else{toast('Preinscripción aprobada');}
+      await reload();
+      if(sameContext()&&out?.invitation_id&&out?.socio_id){try{await review(out.invitation_id,out.socio_id);}catch(e){if(sameContext())setError(e);}}
+    });
     const reasonAction=(selector,title,fn,required=false)=>bind(selector,id=>openForm({title,fields:[{name:'motivo',label:'Motivo',type:'textarea',full:true,required}],onSubmit:async v=>{await fn(id,v.motivo);toast('Estado actualizado');await reload();}}));
     reasonAction('.wait-pre','Pasar a lista de espera',repos.preenrollments.wait);reasonAction('.reject-pre','Rechazar preinscripción',repos.preenrollments.reject,true);reasonAction('.cancel-pre','Cancelar preinscripción',repos.preenrollments.cancel,true);
     bind('.delete-pre',id=>confirmDialog('Eliminar solicitud','Solo se permite borrar solicitudes no aprobadas. La acción es definitiva.',async()=>{await repos.preenrollments.delete(id);toast('Solicitud eliminada');await reload();},{confirmText:'Eliminar',danger:true}));
