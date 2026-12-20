@@ -1,5 +1,5 @@
 import {publicEventArt} from '../core/public-event-art-r335.js';
-import {publicEntryCopy,publicEventDateCopy,PUBLIC_SOCIAL_PREVIEW_LIMIT} from '../i18n/public-entry-r334-copy.js';
+import {publicEntryCopy,publicEventDateCopy,publicDemoEventCopy,PUBLIC_SOCIAL_PREVIEW_LIMIT} from '../i18n/public-entry-r334-copy.js';
 import {publicEntryMarkup,bindPublicEntry} from '../ui/public-entry-r334.js';
 import {backend} from '../core/backend.js';import {state} from '../core/state.js';import {esc} from '../core/utils.js';import {openDetail} from '../ui/components.js';import {brandHero} from '../ui/brand-hero.js';import {getLocale} from '../i18n/index.js';
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;const date=v=>{try{return new Date(v).toLocaleString(getLocale());}catch{return '';}};
@@ -21,7 +21,7 @@ const eventVisual=(record,detail=false)=>{
  const poster=publicEventAsset(record.poster_url),banner=publicEventAsset(record.banner_url),title=esc(record.name||'');
  const img=(src,cls)=>src?`<img class="${cls}" src="${esc(src)}" alt="${title}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
  const pieces=(publicPackagedGalleries[poster]||[]).map(name=>img(poster.slice(0,poster.lastIndexOf('/')+1)+name,'kx-r335-event-album')).join('');
- return detail?`<div class="kx-r335-event-gallery">${img(banner,'kx-r335-event-banner')}${poster!==banner?img(poster,'kx-r335-event-poster'):''}${pieces?`<div class="kx-r335-event-album-grid">${pieces}</div>`:''}</div>`:img(banner||poster,'kx-r335-event-thumb');
+ return detail?`<div class="kx-r335-event-gallery">${img(banner,'kx-r335-event-banner')}${poster!==banner?img(poster,'kx-r335-event-poster'):''}${pieces?`<span class="kx-r335-demo-label">${esc(publicDemoEventCopy(getLocale()))}</span><div class="kx-r335-event-album-grid">${pieces}</div>`:''}</div>`:img(banner||poster,'kx-r335-event-thumb');
 };
 const addMedia=(mount,record,copy)=>{
  if(!mount||!uuid.test(record?.id||'')||!['photo','video'].includes(record.kind))return;
