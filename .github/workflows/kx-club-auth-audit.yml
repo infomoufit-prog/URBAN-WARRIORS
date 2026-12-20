@@ -8,6 +8,8 @@ on:
       - 'web/js/core/club-invite-entry.js'
       - 'web/js/core/backend.js'
       - 'supabase/auth_templates/**'
+      - 'scripts/test-auth-recovery-flow-r280.mjs'
+      - 'scripts/test-account-code-gateway-fix16.mjs'
 permissions:
   contents: read
 jobs:
