@@ -26,6 +26,13 @@ export async function buildProduction(env=process.env){
  // Fixed child of this checkout. Only this generated output may be replaced.
  await fs.rm(target,{recursive:true,force:true});await fs.mkdir(target);
  await fs.cp(path.join(root,'dist'),target,{recursive:true,filter:p=>!/(?:^|[\\/])(?:qa|demo-sport|demo-showcase|demo-events)(?:[\\/]|$)/.test(p)});
+ // Copy only the six specifically assigned public event poster/banner assets, not the demo catalog or albums.
+ if(config.release.backendCapabilities.publicEventsExplorer){
+  for(const name of ['noche-impacto-barcelona','urban-warriors-jiujitsu-interclub','urban-warriors-muay-thai-seminar']){
+   const dir=path.join(target,'assets','public-event-art',name);await fs.mkdir(dir,{recursive:true});
+   for(const file of ['poster.webp','banner.webp'])await fs.copyFile(path.join(root,'dist','assets','demo-events',name,file),path.join(dir,file));
+  }
+ }
  await fs.writeFile(path.join(target,'config.js'),'window.UW_CONFIG = '+JSON.stringify(config,null,2)+';\n');
  const directoryEnabled=config.release.backendCapabilities.publicFighterDirectory;
  await fs.writeFile(path.join(target,'js/core/public-directory-config.js'),'export const publicDirectoryEnabled='+JSON.stringify(directoryEnabled)+';\nexport const backendUrl='+JSON.stringify(directoryEnabled?config.supabase.url:'')+';\nexport const publishableKey='+JSON.stringify(directoryEnabled?config.supabase.anonKey:'')+';\n');
