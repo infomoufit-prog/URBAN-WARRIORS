@@ -16,7 +16,7 @@ const fakeFetch=async(url,opts)=>{
   }
   throw Error('Unexpected mocked route');
 };
-vm.runInNewContext(stripTypeScriptTypes(src),{Deno:{serve:fn=>handler=fn,env:{get:k=>({SUPABASE_URL:'https://mock.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',RESEND_API_KEY:'mock-provider'}[k])}},fetch:fakeFetch,Response,Request,URLSearchParams,AbortSignal,console});
+vm.runInNewContext(stripTypeScriptTypes(src),{Deno:{serve:fn=>handler=fn,env:{get:k=>({SUPABASE_URL:'https://mock.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',RESEND_API_KEY:'mock-provider',KOMBAX_WEB_URL:'https://mock.invalid'}[k])}},fetch:fakeFetch,Response,Request,URL,URLSearchParams,AbortSignal,console});
 const send=async(resend)=>{const response=await handler(new Request('https://mock.invalid',{method:'POST',headers:{authorization:'Bearer caller'},body:JSON.stringify({invitation_id:id,resend})}));return {status:response.status,...await response.json()};};
 expiry='2000-12-01T10:00:00Z';assert.equal((await send()).error,'invite_expired');assert.equal(mails.length,0);assert.equal(claims.length,0);expiry='2099-12-01T10:00:00Z';
 let out=await send();assert.equal(out.provider_accepted,true);assert.equal(out.tracking_recorded,true);assert.equal(mails[0].headers['Idempotency-Key'],'kombax-student-invite/mock-attempt');assert.equal(finishes.at(-1).p_outcome,'accepted');

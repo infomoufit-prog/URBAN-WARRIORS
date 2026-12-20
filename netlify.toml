@@ -5,6 +5,11 @@
 [context.production.environment]
   KX_ENABLE_EVENT_WORKSPACE_PRODUCTION = "true"
   KX_ENABLE_EVENT_MEDIA_RELEASE = "false"
+  # Public, read-only discovery; isolated previews remain closed.
+  KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION = "true"
+  KX_ENABLE_PUBLIC_EVENTS_PRODUCTION = "true"
+  KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION = "true"
+  KX_ENABLE_PUBLIC_SHOWCASE_EXACT_PRODUCTION = "true"
 
 [build.environment]
   NODE_VERSION = "22"

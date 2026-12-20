@@ -1289,84 +1289,84 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "cda5bd06ef009061118ac32f1168b470ec7251655888b982e4e9d17424fb00da",
-      "lines": 1170,
+      "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+      "lines": 1174,
       "exports": [
         {
           "name": "renderIdentityPresentation",
-          "line": 129
+          "line": 131
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 171
+          "line": 173
         },
         {
           "name": "openProfileAssistArea",
-          "line": 230
+          "line": 232
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 269
+          "line": 271
         },
         {
           "name": "openGatewayShowcaseReturn",
-          "line": 277
+          "line": 279
         },
         {
           "name": "renderKombaxGateway",
-          "line": 324
+          "line": 326
         },
         {
           "name": "renderClubDirectory",
-          "line": 467
+          "line": 471
         },
         {
           "name": "openMyAccount",
-          "line": 500
+          "line": 504
         },
         {
           "name": "openGlobalAuth",
-          "line": 579
+          "line": 583
         },
         {
           "name": "renderGlobalHome",
-          "line": 826
+          "line": 830
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 846
+          "line": 850
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 856
+          "line": 860
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1039
+          "line": 1043
         },
         {
           "name": "finishAccountEntry",
-          "line": 1060
+          "line": 1064
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1076
+          "line": 1080
         },
         {
           "name": "openManagedIdentity",
-          "line": 1085
+          "line": 1089
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1095
+          "line": 1099
         },
         {
           "name": "editManagedIdentity",
-          "line": 1101
+          "line": 1105
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1107
+          "line": 1111
         }
       ],
       "repositories": [
@@ -1398,6 +1398,8 @@
         "pilot.window"
       ],
       "imports": [
+        "../i18n/public-entry-r334-copy.js",
+        "../ui/public-entry-r334.js",
         "../core/showcase-continuation-r330.js",
         "../core/public-explorer-continuation.js",
         "../i18n/explorers-r316-copy.js",
@@ -1478,8 +1480,8 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "241b9a7095ab0bc6d1e6a88d81c18464d656c5cf2b7a1e5a46225181bb71b68a",
-      "lines": 142,
+      "sha256": "7d558a02cc20960632387af6a87f84f93d5f6e463849bb2a2723c3d9f457b7ec",
+      "lines": 174,
       "exports": [
         {
           "name": "renderGroups",
@@ -2853,11 +2855,12 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "41218266049d15d0a2c407445facf45a183ae3cbd65a4864b65cbf524fbb139b",
-      "lines": 126,
+      "sha256": "e81e08af29be230c9226867841a56b5d1ef13a8ec36c00d5885a306cb8151663",
+      "lines": 131,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../i18n/public-entry-r334-copy.js",
         "../i18n/r280-pilot-public-directory-copy.js",
         "../ui/brand-hero.js",
         "../core/sport-catalog-options.js",
@@ -2871,16 +2874,18 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "0462d59f6fa4059b2d4d3c65766fe3a26a3bed0d09ef54eb83f6a0b5c5fd3cbd",
-      "lines": 26,
+      "sha256": "6426d968b0543945683e1939b0d9171a36fba3ac054685cfab1ac0c94f307ea0",
+      "lines": 28,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 13
+          "line": 15
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/public-entry-r334-copy.js",
+        "../ui/public-entry-r334.js",
         "../core/backend.js",
         "../core/state.js",
         "../core/utils.js",
@@ -3142,11 +3147,13 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "443bb4b9cf48884d33ece7b350c256a7ee24a61d2ffca2837dd2b88e2d5129fe",
-      "lines": 78,
+      "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
+      "lines": 81,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../i18n/public-entry-r334-copy.js",
+        "../ui/public-entry-r334.js",
         "../core/backend.js",
         "../core/state.js",
         "../core/utils.js",
@@ -3635,8 +3642,8 @@
     },
     {
       "path": "web/js/modules/student-invites-admin.js",
-      "sha256": "f2c90ef92c5b1e332bde7f1144d3cfcafe17b7b7ab345959486e4b700013803c",
-      "lines": 131,
+      "sha256": "c416da3a1f88d494510e6b93c91e50214e1b46ef90305b485f5882412108ee9f",
+      "lines": 169,
       "exports": [
         {
           "name": "listStudentInvites",
@@ -3660,19 +3667,23 @@
         },
         {
           "name": "futureInvite",
-          "line": 62
+          "line": 80
         },
         {
           "name": "openFutureStudentInvite",
-          "line": 81
+          "line": 99
         },
         {
           "name": "openBoundStudentInvite",
-          "line": 98
+          "line": 116
+        },
+        {
+          "name": "reviewStudentInvitation",
+          "line": 139
         },
         {
           "name": "bindStudentInvitePanel",
-          "line": 120
+          "line": 158
         }
       ],
       "repositories": [

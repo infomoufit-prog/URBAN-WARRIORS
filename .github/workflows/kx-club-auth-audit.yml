@@ -1,0 +1,53 @@
+name: KOMBAX club authentication audit
+on:
+  push:
+    branches: ['fix/communications-integrity-20261219']
+    paths:
+      - '.github/workflows/kx-club-auth-audit.yml'
+      - 'web/js/modules/auth-recovery.js'
+      - 'web/js/core/club-invite-entry.js'
+      - 'web/js/core/backend.js'
+      - 'supabase/auth_templates/**'
+      - 'scripts/test-auth-recovery-flow-r280.mjs'
+      - 'scripts/test-account-code-gateway-fix16.mjs'
+      - 'scripts/test-kx-club-enrollment-integrity-r333.mjs'
+      - 'supabase/deploy/r333_club_enrollment_integrity_REVIEW.sql'
+permissions:
+  contents: read
+jobs:
+  audit-auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Run existing isolated authentication and enrollment regression checks
+        shell: bash
+        run: |
+          failures=0
+          for script in \
+            scripts/test-auth-recovery-flow-r280.mjs \
+            scripts/test-auth-email-templates-20073.mjs \
+            scripts/test-account-code-gateway-fix16.mjs \
+            scripts/test-club-invite-entry.mjs \
+            scripts/test-student-personal-invitation-fix16.mjs \
+            scripts/test-preinscription-lifecycle-fix16.mjs \
+            scripts/test-kx-club-enrollment-integrity-r333.mjs
+          do
+            echo "::group::$script"
+            if node --experimental-vm-modules "$script"; then
+              echo "CLUB_AUTH_PASS $script"
+            else
+              echo "CLUB_AUTH_FAIL $script"
+              failures=$((failures+1))
+            fi
+            echo "::endgroup::"
+          done
+          echo "CLUB_AUTH_FAILURES=$failures"
+          test "$failures" -eq 0

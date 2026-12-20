@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PGlite} from '@electric-sql/pglite';
+const db=new PGlite();
+try {
+ await db.exec("create role anon;create role authenticated;create role service_role;create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(id bigint primary key,bucket_id text);alter table storage.objects enable row level security;create table public.kombax_eventos_publicos(id uuid default gen_random_uuid(),nombre text,tipo text,municipio text,fecha_inicio timestamptz,fecha_fin timestamptz,estado text,resumen text,visibilidad text,publicado_en timestamptz);");
+ await db.exec(readFileSync('supabase/deploy/r316_public_explorers_STAGED.sql','utf8'));
+ await db.exec(readFileSync('supabase/deploy/r334_public_entry_policy.sql','utf8'));
+ const id=i=>'10000000-0000-4000-8000-'+String(i).padStart(12,'0');
+ for(let i=1;i<=16;i++)await db.query("insert into kx_public_explorer_r316.editorial(id,title,kind,explicit_public,approved,adult_safe_no_personal_data,published_at) values($1,$2,'photo',true,true,true,now()-($3::int*interval '1 minute'))",[id(i),'QA '+i,i]);
+ await db.exec("insert into kx_public_explorer_r316.editorial(title,kind,explicit_public,approved,adult_safe_no_personal_data,published_at) values('private','photo',false,true,true,now()),('unsafe','photo',true,true,false,now()),('unapproved','photo',true,false,true,now());insert into public.kombax_eventos_publicos(nombre,tipo,fecha_inicio,estado,visibilidad,publicado_en) values('public event','open',now()+interval '1 day','publicado','publico',now()),('private event','open',now()+interval '1 day','publicado','privado',now()),('past public event','open',now()-interval '2 days','finalizado','publico',now()-interval '3 days'),('cancelled event','open',now()+interval '1 day','cancelado','publico',now());set role anon");
+ const read=(sql,args=[])=>db.query(sql,args);
+ assert.equal((await read('select * from public.app_kx_public_social_explorer_r316(p_limit=>1000)')).rows.length,12);
+ assert.equal((await read('select * from public.app_kx_public_social_explorer_r316(p_offset=>12)')).rows.length,0);
+ assert.equal((await read('select * from public.app_kx_public_social_explorer_r316(p_offset=>10,p_limit=>24)')).rows.length,2);
+ assert.equal((await read('select * from public.app_kx_public_social_explorer_r316($1)',[id(13)])).rows.length,0);
+ assert.equal((await read('select * from public.app_kx_public_social_explorer_r316($1)',[id(1)])).rows.length,1);
+ assert.deepEqual((await read('select * from public.app_kx_public_events_explorer_r316()')).rows.map(x=>x.name),['public event','past public event']);
+ await assert.rejects(read('select * from kx_public_explorer_r316.editorial'),/permission denied/i);
+ await assert.rejects(read('select * from public.app_kx_public_media_lookup_r316($1)',[id(1)]),/permission denied/i);
+ await db.exec('reset role;set role service_role');
+ assert.equal((await read('select * from public.app_kx_public_media_lookup_r316($1)',[id(1)])).rows.length,1);
+ assert.equal((await read('select * from public.app_kx_public_media_lookup_r316($1)',[id(13)])).rows.length,0);
+ await db.exec('reset role');await db.query('update kx_public_explorer_r316.editorial set withdrawn_at=now() where id=$1',[id(1)]);
+ await db.exec('set role service_role');
+ assert.equal((await read('select * from public.app_kx_public_media_lookup_r316($1)',[id(1)])).rows.length,0);
+ await db.exec("reset role;update kx_public_explorer_r316.modes set enabled=false where kind='social'");
+ await db.exec(readFileSync('supabase/deploy/r334_public_entry_policy.sql','utf8'));
+ await db.exec('set role anon');
+ assert.equal((await read('select * from public.app_kx_public_social_explorer_r316()')).rows.length,0,'explicit opt-out retained');
+ console.log('PASS R334: server preview 12, no pagination or ID bypass, media lookup restricted, private event excluded, withdrawn media denied, explicit disabled switch retained.');
+}finally{await db.close();}
