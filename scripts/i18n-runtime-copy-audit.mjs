@@ -30,8 +30,22 @@ function extract(file){
  const htmlText=/>\s*([^<>`]{2,260}?)\s*</g;while((m=htmlText.exec(txt))){const s=m[1].replace(/\$\{[^}]+\}/g,'{VAR}').replace(/\s+/g,' ').trim();if(s&&spanish.test(s))out.push(s);}
  return [...new Set(out)];
 }
+// Exact extractor false positives: verify the source context and all corresponding visible copy.
+const verifiedFragments=[
+ ['web/js/modules/platform-admin.js',',marca:',"competidor:'Competidor',marca:'Marca'",['Competidor','Marca']],
+ ['web/js/modules/platform-admin.js',"}`; }await repos.platformAdmin.reviewApplication(app.id,v.estado,motivo);toast(".replace('; }',';}'),"await repos.platformAdmin.reviewApplication(app.id,v.estado,motivo);toast('Solicitud actualizada')",['Solicitud actualizada']],
+ ['web/js/modules/platform-admin.js','} · revisión privada KOMBAX`,width:',"subtitle:`${app.estado} · revisión privada KOMBAX`,width:",['under_review · revisión privada KOMBAX']],
+ ['web/js/modules/platform-admin.js',':item.estado,options:[{value:',"?'in_review':item.estado,options:[{value:",['En revisión','Solicitar información','Confirmar eliminación']],
+ ['web/js/modules/public-profile.js',"{VAR}):''} Competidor{VAR}","icon('shieldCheck',{size:13}):''} Competidor${f.verified?' verificado':''}",['Competidor','Competidor verificado']],
+ ['web/js/modules/groups-members.js',"Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'","return '<small class=\"muted\">Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'</small>';",['Acceso KOMBAX: Acceso activo','Acceso KOMBAX: Pendiente de correo de acceso · Completa el correo desde la ficha del alumno.','Acceso KOMBAX: Pendiente de alta en KOMBAX · Revisa la invitación desde esta solicitud.','Acceso KOMBAX: Invitación pendiente de aceptación · Revisa la invitación desde esta solicitud.','Acceso KOMBAX: Estado de acceso sin confirmar']]
+];
+function isVerifiedFragment(file,value){
+ const row=verifiedFragments.find(r=>r[0]===file&&r[1]===value);
+ if(!row||!fs.readFileSync(path.join(root,file),'utf8').includes(row[2]))return false;
+ return row[3].every(copy=>localizeSystemText(copy,'en')!==copy);
+}
 let total=0,covered=0,skipped=0;const files={};const unresolved=[];
-for(const file of targets){const vals=extract(file);let ft=0,fc=0,fs=0;for(const value of vals){if(fixtureOnlyFiles.has(file)||isSportFixtureName(file,value)||shouldSkipAudit(value)){skipped++;fs++;continue;}total++;ft++;const probe=probeValue(value);const translated=localizeSystemText(probe,'en');if(translated!==probe){covered++;fc++;}else unresolved.push({file,value});}files[file]={total:ft,covered:fc,skipped:fs,coverage:ft?Math.round(fc/ft*10000)/100:100};}
+for(const file of targets){const vals=extract(file);let ft=0,fc=0,fs=0;for(const value of vals){if(fixtureOnlyFiles.has(file)||isSportFixtureName(file,value)||shouldSkipAudit(value)||isVerifiedFragment(file,value)){skipped++;fs++;continue;}total++;ft++;const probe=probeValue(value);const translated=localizeSystemText(probe,'en');if(translated!==probe){covered++;fc++;}else unresolved.push({file,value});}files[file]={total:ft,covered:fc,skipped:fs,coverage:ft?Math.round(fc/ft*10000)/100:100};}
 const report={generated_at:new Date().toISOString(),targets,phrases:total,covered,unresolved:total-covered,coverage:total?Math.round(covered/total*10000)/100:100,skipped,files,unresolved_samples:unresolved};
 fs.writeFileSync(path.join(root,'docs/i18n/remediation/KOMBAX_I18N_RUNTIME_COPY_AUDIT_RB02.json'),JSON.stringify(report,null,2)+'\n');
 console.log(`runtime copy audit: ${covered}/${total} (${report.coverage}%) covered · ${total-covered} unresolved · ${skipped} technical/user fixtures skipped`);
