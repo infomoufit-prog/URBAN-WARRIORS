@@ -14,6 +14,11 @@ on:
       - 'qa/public-entry-policy-r334.mjs'
       - 'qa/browser-r330-public-regression.mjs'
       - 'netlify.toml'
+      - 'web/css/kombax-premium.css'
+      - 'qa/browser-r330-showcase-return.mjs'
+      - 'docs/AUDITORIA_MODULOS_R278.json'
+      - 'supabase/functions/_shared/usage-help-master-r278.json'
+      - 'supabase/functions/_shared/usage-help-supplements-r278.json'
 permissions:
   contents: read
 jobs:
