@@ -31,3 +31,20 @@ language sql stable security definer set search_path='' as $$
 $$;
 revoke all on function public.app_kx_public_event_assets_r335(uuid[]) from public,anon,authenticated,service_role;
 grant execute on function public.app_kx_public_event_assets_r335(uuid[]) to anon,authenticated;
+
+-- Minimal guest list; share the exact eligibility predicate with product detail.
+-- Cursor ordering does not depend on paid promotions, so pagination cannot skip older promoted records.
+create or replace function public.app_kx_public_showcase_list_r335(p_query text default '',p_categoria text default null,p_cursor timestamptz default null,p_cursor_id uuid default null,p_limit integer default 24)
+returns table(id uuid,slug text,nombre text,resumen text,descripcion text,imagen_url text,precio_orientativo numeric,moneda text,marca_nombre text,categoria_nombre text,categoria_slug text,publicado_en timestamptz)
+language sql stable security definer set search_path='' as $$
+ select d.id,e.slug,d.nombre,d.resumen,d.descripcion,d.imagen_url,d.precio_orientativo,d.moneda,d.marca_nombre,d.categoria_nombre,d.categoria_slug,e.publicado_en
+ from public.kombax_showcase_elementos e
+ cross join lateral public.app_kx_public_showcase_detail_r330(e.id) d
+ where e.estado='publicado' and e.publicado_en<=now()
+ and (coalesce(btrim(p_query),'')='' or position(lower(left(btrim(p_query),100)) in lower(concat_ws(' ',d.nombre,d.resumen,d.descripcion,d.marca_nombre)))>0)
+ and (coalesce(p_categoria,'')='' or d.categoria_slug=p_categoria)
+ and (p_cursor is null or e.publicado_en<p_cursor or (e.publicado_en=p_cursor and e.id<p_cursor_id))
+ order by e.publicado_en desc,e.id desc limit least(24,greatest(1,coalesce(p_limit,24)));
+$$;
+revoke all on function public.app_kx_public_showcase_list_r335(text,text,timestamptz,uuid,integer) from public,anon,authenticated,service_role;
+grant execute on function public.app_kx_public_showcase_list_r335(text,text,timestamptz,uuid,integer) to anon,authenticated;
