@@ -29,11 +29,11 @@ try{
  create unique index notice_key on notificaciones(club_id,perfil_id,clave) where clave is not null and perfil_id is not null;
  create table invitaciones_club(id uuid primary key default gen_random_uuid(),club_id uuid,socio_id uuid,codigo text,email text,tipo_invitacion text,estado text,expira_en timestamptz,aceptado_por uuid,aceptado_en timestamptz);
  -- Stub R280's verified contract: one live pending invite per email, no replacement of another child.
- create function app_kombax_student_invite_get_or_create_bound_r280(uuid,uuid,text) returns jsonb language plpgsql as $declare i invitaciones_club;begin
+ create function app_kombax_student_invite_get_or_create_bound_r280(uuid,uuid,text) returns jsonb language plpgsql as $$declare i invitaciones_club;begin
  if exists(select 1 from invitaciones_club where club_id=$1 and lower(email)=lower($3) and estado='pendiente' and expira_en>now() and socio_id is distinct from $2) then raise exception 'STUDENT_INVITATION_ACTIVE_CONFLICT';end if;
  select * into i from invitaciones_club where club_id=$1 and socio_id=$2 and lower(email)=lower($3) and estado='pendiente' and expira_en>now();
  if i.id is null then insert into invitaciones_club(club_id,socio_id,codigo,email,tipo_invitacion,estado,expira_en) values($1,$2,'QA-'||gen_random_uuid(),$3,'alumno','pendiente',now()+interval '1 day') returning * into i;end if;
- return jsonb_build_object('id',i.id,'socio_id',i.socio_id);end$;
+ return jsonb_build_object('id',i.id,'socio_id',i.socio_id);end$$;
  `);
  const sql=readFileSync('supabase/deploy/r333_club_enrollment_integrity_REVIEW.sql','utf8');
  // Production fingerprint guard is checked against hosted metadata, not fixtures.
