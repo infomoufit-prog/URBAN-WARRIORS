@@ -10,5 +10,6 @@ for(const x of ['^ALU-','Invitación personal de alumno o familia','validateInvi
 assert.ok(edge.includes("'equipo','alumno'")&&edge.includes('federation_team'),'invite-email mantiene alumno/equipo y amplía Federation team');for(const x of ["access_type:inviteType==='equipo'?'equipo':'alumnos'",'Te han invitado al club','Invitación segura de alumno o familia'])assert.ok(edge.includes(x),`invite-email alumno incompleto: ${x}`);
 for(const x of ["when 'alumno' then 'ALU-'","v_tipo not in ('alumno','equipo')","i.tipo_invitacion='alumno'","lower(v_inv.email)<>v_email"])assert.ok(mig.includes(x),`Backend ALU incompleto: ${x}`);
 for(const x of ["'monitor','alumno'",'invitaciones_pendientes_email_club_tipo_v130','tipo_invitacion'])assert.ok(fix.includes(x),`Migración 130 incompleta: ${x}`);
-assert.doesNotMatch(edge,/SUPABASE_SERVICE_ROLE_KEY\s*=|sb_secret_|BEGIN (?:RSA |EC )?PRIVATE KEY/);
+assert.doesNotMatch(edge,/SUPABASE_SERVICE_ROLE_KEY\s*=|sb_secret_[A-Za-z0-9_-]+|BEGIN (?:RSA |EC )?PRIVATE KEY/);
+assert.ok(edge.includes("defaultApiKey('SUPABASE_SECRET_KEYS','sb_secret_')")&&edge.includes("Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')"),'server keys come from environment, not source');
 console.log('KOMBAX 20075 student email invitations: PASS');
