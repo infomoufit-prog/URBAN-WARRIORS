@@ -737,20 +737,49 @@ function applicationFields(type,profile=null,application=null){
 
 async function saveAndSubmitApplication(type,{profile=null,application=null,onBack}={}){
   if(!profile&&!application&&!requireProfileChoice(type))return;
+  let draftId=application?.id||null,uploadedFileKey=null,uploadedDraftId=null;
+  let activeDocuments=null;
+  const refreshDocumentCount=async()=>{
+    if(!draftId)return;
+    try{const status=await repos.kombaxProfiles.applicationDocumentStatus(draftId);if(Number.isInteger(status?.active_documents))activeDocuments=status.active_documents;}catch{}
+  };
+  await refreshDocumentCount();
+  const fields=applicationFields(type,profile,application);
+  const documentField=fields.find(field=>field.name==='documento');
+  const documentStatusText=()=>activeDocuments===null?'':activeDocuments>0?'Documento acreditativo guardado. No es necesario volver a adjuntarlo.':'No hay documentos acreditativos guardados.';
+  if(documentField&&activeDocuments!==null){
+    documentField.required=type!=='media'&&activeDocuments===0;
+    documentField.help=[documentStatusText(),documentField.help].filter(Boolean).join(' ');
+  }
   openForm({
     title:application?.estado==='needs_information'?'Completar solicitud':`Solicitar perfil ${TYPE_LABEL[type]||type}`,
     subtitle:'La solicitud se estudia antes de conceder la identidad oficial. Pagar nunca concede la insignia automáticamente.',
-    width:'900px',fields:applicationFields(type,profile,application),submitText:'Guardar y enviar',
+    width:'900px',fields,submitText:'Guardar y enviar',
     onSubmit:async v=>{
       if(!v.declaration)throw new Error('Debes confirmar la declaración de identidad y representación.');
       const list=String(v.disciplinas||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);
       const datos_publicos={ubicacion:v.ubicacion||'',ciudad:v.ciudad||'',provincia:v.provincia||'',disciplinas:list,categoria:v.categoria||'',club_declarado:v.club_declarado||'',territorio:v.territorio||'',pais:v.pais||'',web_publica:v.web_publica||'',lema:v.lema||'',descripcion:v.descripcion||'',instagram:v.instagram||'',tiktok:v.tiktok||'',youtube:v.youtube||'',especialidad_principal:v.especialidad_principal||profile?.profesional_especialidad_principal||'',especialidades_secundarias:String(v.especialidades_secundarias||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,4)};
       const datos_verificacion={responsable:v.responsable||'',rol_responsable:v.rol_responsable||'',evidencia:v.evidencia||'',forma_entidad:v.forma_entidad||'',nombre_legal:v.nombre_legal||'',fecha_nacimiento:v.fecha_nacimiento||'',email:v.email||'',razon_social:v.razon_social||'',tax_id:v.tax_id||'',cif:v.cif||'',email_corporativo:v.email_corporativo||'',email_oficial:v.email_oficial||'',telefono:v.telefono||'',direccion:v.direccion||'',registro_entidad:v.registro_entidad||'',plan_codigo:commercialAudienceForType(type)?(v.plan_codigo||selectedCommercialPlan(type).plan_code||''):'',billing_cycle:commercialAudienceForType(type)?(v.billing_cycle||selectedCommercialPlan(type).billing_cycle||'monthly'):''};
-      const saved=await repos.kombaxProfiles.saveApplication({solicitud_id:application?.id||null,tipo:type,perfil_directo_id:profile?.id||null,nombre_publico:v.nombre_publico,datos_publicos,datos_verificacion,declaracion_aceptada:true});
-      const row=saved?.data||saved;const id=row?.id||application?.id;if(!id)throw new Error('No se pudo verificar el identificador de la solicitud guardada.');
-      if(v.documento)await repos.kombaxProfiles.uploadVerificationDocument(id,type==='club'?(v.tipo_acreditacion||'Documento acreditativo'):'acreditacion',v.documento);
+      const saved=await repos.kombaxProfiles.saveApplication({solicitud_id:draftId,tipo:type,perfil_directo_id:profile?.id||null,nombre_publico:v.nombre_publico,datos_publicos,datos_verificacion,declaracion_aceptada:true});
+      const row=saved?.data||saved;const id=row?.id||draftId;if(!id)throw new Error('No se pudo verificar el identificador de la solicitud guardada.');
+      draftId=id;
+      if(v.documento){
+        const fileKey=[v.documento.name,v.documento.size,v.documento.lastModified,v.documento.type].join('|');
+        if(uploadedDraftId!==id||uploadedFileKey!==fileKey){
+          await repos.kombaxProfiles.uploadVerificationDocument(id,type==='club'?(v.tipo_acreditacion||'Documento acreditativo'):'acreditacion',v.documento);
+          uploadedDraftId=id;uploadedFileKey=fileKey;
+        }
+        await refreshDocumentCount();
+      }
       try{await repos.kombaxProfiles.submitApplication(id);}
-      catch(error){toast('Borrador guardado. Revisa los requisitos antes de reenviar.','warning');throw error;}
+      catch(error){
+        // A lost response must not trigger a second submission. Reconcile with the server.
+        const current=await repos.kombaxProfiles.applications().then(rows=>(Array.isArray(rows)?rows:[]).find(x=>x.id===id)).catch(()=>null);
+        if(!current||!['submitted','under_review','verified'].includes(current.estado)){
+          toast('Borrador guardado. Revisa los requisitos antes de reenviar.','warning');
+          throw error;
+        }
+      }
       if(commercialAudienceForType(type))clearCommercialSelection(type);toast('Solicitud enviada a revisión KOMBAX');await renderDirectProfileHub({onBack});
     }
   });
