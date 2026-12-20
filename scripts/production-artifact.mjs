@@ -1,3 +1,4 @@
+import {PUBLIC_EVENT_ART} from '../web/js/core/public-event-art-r335.js';
 import fs from 'node:fs/promises';import path from 'node:path';import vm from 'node:vm';
 const root=path.resolve(import.meta.dirname,'..');
 export const productionRef='poggsobhtutbuagjiydc';
@@ -26,12 +27,11 @@ export async function buildProduction(env=process.env){
  // Fixed child of this checkout. Only this generated output may be replaced.
  await fs.rm(target,{recursive:true,force:true});await fs.mkdir(target);
  await fs.cp(path.join(root,'dist'),target,{recursive:true,filter:p=>!/(?:^|[\\/])(?:qa|demo-sport|demo-showcase|demo-events)(?:[\\/]|$)/.test(p)});
- // Copy only the six specifically assigned public event poster/banner assets, not the demo catalog or albums.
- if(config.release.backendCapabilities.publicEventsExplorer){
-  for(const name of ['noche-impacto-barcelona','urban-warriors-jiujitsu-interclub','urban-warriors-muay-thai-seminar']){
-   const dir=path.join(target,'assets','public-event-art',name);await fs.mkdir(dir,{recursive:true});
-   for(const file of ['poster.webp','banner.webp'])await fs.copyFile(path.join(root,'dist','assets','demo-events',name,file),path.join(dir,file));
-  }
+ // Copy only the approved event presentation files to the public art tree.
+ // The demo directories themselves remain excluded; no broad access to QA assets.
+ for(const [name,files] of Object.entries(PUBLIC_EVENT_ART)){
+  const dir=path.join(target,'assets','public-event-art',name);await fs.mkdir(dir,{recursive:true});
+  for(const file of files)await fs.copyFile(path.join(root,'dist','assets','demo-events',name,file),path.join(dir,file));
  }
  await fs.writeFile(path.join(target,'config.js'),'window.UW_CONFIG = '+JSON.stringify(config,null,2)+';\n');
  const directoryEnabled=config.release.backendCapabilities.publicFighterDirectory;
