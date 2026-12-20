@@ -11,16 +11,16 @@ if(!process.argv.includes('--live')){tracking=false;r=await handler(req());ok(r.
 provider=false;r=await handler(req());ok(r.status===502,'provider rejection reported');ok(updates.at(-1).p_estado==='error','provider failure recorded');ok(!JSON.stringify(await r.json()).includes('PRIVATE_DATABASE_DETAIL'),'failure has no database details');
 
 if(!process.argv.includes('--live')){
-  let studentHandler, hasProvider=true, hasService=true, claimStatus=200, claimReply={status:'claimed',attempt_id:'mock-attempt'}, finishReply=true, sendStatus=200, expired=false;
+  let studentHandler, hasProvider=true, hasService=true, hasAnon=true, modernSecret=false, modernPublishable=false, malformedModern=false, claimStatus=200, claimReply={status:'claimed',attempt_id:'mock-attempt'}, finishReply=true, sendStatus=200, expired=false;
   let providerCalls=0, claimCalls=0, finishCalls=[], idempotencyKey;
   const studentFetch=async(url,opts)=>{
-    if(url.includes('email_payload'))return new Response(JSON.stringify({tipo:'alumno',estado:'pendiente',email:'qa@example.invalid',nombre:'QA',club_slug:'club-alpha',club_nombre:'Alpha',codigo:'PERSONAL',expira_en:new Date(Date.now()+(expired?-1:1)*3600000).toISOString()}));
-    if(url.includes('student_invite_claim_email_r280')){claimCalls++;assert.equal(opts.headers.authorization,'Bearer mock-service');return new Response(JSON.stringify(claimReply),{status:claimStatus});}
-    if(url.includes('student_invite_finish_email_r280')){finishCalls.push(JSON.parse(opts.body));return new Response(JSON.stringify(finishReply));}
+    if(url.includes('email_payload')){assert.equal(opts.headers.authorization,'Bearer mock');assert.equal(opts.headers.apikey,hasAnon?'mock':'sb_publishable_mock');return new Response(JSON.stringify({tipo:'alumno',estado:'pendiente',email:'qa@example.invalid',nombre:'QA',club_slug:'club-alpha',club_nombre:'Alpha',codigo:'PERSONAL',expira_en:new Date(Date.now()+(expired?-1:1)*3600000).toISOString()}));}
+    if(url.includes('student_invite_claim_email_r280')){claimCalls++;assert.equal(opts.headers.apikey,modernSecret?'sb_secret_mock':'mock-service');assert.equal(opts.headers.authorization,modernSecret?undefined:'Bearer mock-service');return new Response(JSON.stringify(claimReply),{status:claimStatus});}
+    if(url.includes('student_invite_finish_email_r280')){assert.equal(opts.headers.apikey,modernSecret?'sb_secret_mock':'mock-service');assert.equal(opts.headers.authorization,modernSecret?undefined:'Bearer mock-service');finishCalls.push(JSON.parse(opts.body));return new Response(JSON.stringify(finishReply));}
     if(url.includes('api.resend.com')){providerCalls++;idempotencyKey=opts.headers['Idempotency-Key'];return new Response(JSON.stringify({id:'mock-email'}),{status:sendStatus});}
     throw Error('Unexpected student mock URL');
   };
-  vm.runInNewContext(stripTypeScriptTypes(src),{Deno:{env:{get:n=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'mock',SUPABASE_SERVICE_ROLE_KEY:hasService?'mock-service':undefined,KOMBAX_WEB_URL:'https://mail-qa.invalid',RESEND_API_KEY:hasProvider?'mock':undefined}[n])},serve:fn=>studentHandler=fn},fetch:studentFetch,Response,Request,URL,URLSearchParams,AbortSignal,console});
+  vm.runInNewContext(stripTypeScriptTypes(src),{Deno:{env:{get:n=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:hasAnon?'mock':undefined,SUPABASE_SERVICE_ROLE_KEY:hasService?'mock-service':undefined,SUPABASE_SECRET_KEYS:malformedModern?'invalid':modernSecret?JSON.stringify({default:'sb_secret_mock'}):undefined,SUPABASE_PUBLISHABLE_KEYS:modernPublishable?JSON.stringify({default:'sb_publishable_mock'}):undefined,KOMBAX_WEB_URL:'https://mail-qa.invalid',RESEND_API_KEY:hasProvider?'mock':undefined}[n])},serve:fn=>studentHandler=fn},fetch:studentFetch,Response,Request,URL,URLSearchParams,AbortSignal,console});
   const studentCase=async(status,error)=>{const response=await studentHandler(req());const result=await response.json();ok(response.status===status,'student status '+status);ok(result.error===error,'student error '+error);return result;};
   hasProvider=false;await studentCase(503,'email_not_configured');hasProvider=true;
   hasService=false;await studentCase(503,'tracking_not_configured');hasService=true;
@@ -37,6 +37,8 @@ if(!process.argv.includes('--live')){
   finishReply=false;result=await studentCase(200,undefined);ok(result.provider_accepted===true&&result.tracking_recorded===false,'student delivery acceptance independent of failed persistence');finishReply=true;
   sendStatus=422;await studentCase(502,'email_send_failed');ok(finishCalls.at(-1).p_outcome==='rejected','definite rejection stored');
   sendStatus=500;await studentCase(502,'delivery_unconfirmed');ok(finishCalls.at(-1).p_outcome==='uncertain','uncertain provider response prevents unsafe automatic resend');
+  sendStatus=200;hasAnon=false;hasService=false;modernSecret=true;modernPublishable=true;result=await studentCase(200,undefined);ok(result.tracking_recorded===true,'modern server secret and publishable keys work without treating secret as JWT');
+  modernSecret=false;modernPublishable=false;hasAnon=true;hasService=true;malformedModern=true;result=await studentCase(200,undefined);ok(result.tracking_recorded===true,'malformed modern key map safely falls back to legacy configuration');
 }
 
 console.log(`PASS ${n} invitation email handler cases (mock SMTP provider; no email sent)`);
