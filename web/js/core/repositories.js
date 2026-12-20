@@ -599,7 +599,9 @@ export const repos={
   reminders:{
     load:()=>read('configuracion_avisos_cuota',`select=*&${filterClub()}&limit=1`), history:()=>read('historial_avisos_cuota',`select=*&${filterClub()}&order=fecha_programada.desc&limit=250`),
     save:(p)=>mutation('avisos.configurar',{dias_aviso:p.dias_aviso,hora_envio:p.hora_envio||'10:00',canal_app:p.canal_app!==false,canal_push:p.canal_push!==false,canal_email:p.canal_email===true,agrupar_por_familia:p.agrupar_por_familia!==false,marcar_vencida_dia:Number(p.marcar_vencida_dia||15),zona_horaria:p.zona_horaria||'Europe/Madrid',activo:p.activo!==false}),
-    process:async()=>{throw new Error('El procesamiento manual real está bloqueado hasta validar el sandbox de avisos.');}
+    process:async()=>{throw new Error('El procesamiento manual real está bloqueado hasta validar el sandbox de avisos.');},
+    test:(requestId)=>{if(!session()?.club_id||!session()?.id)throw new Error('Selecciona el club y la identidad de dirección.');return backend.invokeFunction('payment-reminder-test-r335',{club_id:session().club_id,request_id:requestId},90000);},
+    testHistory:()=>read('kx_reminder_test_runs_r335',`select=id,created_at,kx_reminder_test_delivery_r335(channel,status,provider_reference,error_code,attempted_at,completed_at)&${filterClub()}&order=created_at.desc&limit=20`)
   },
   sessions:{
     list:(limit=180)=>read('sesiones_entrenamiento',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=fecha.desc,hora_inicio.desc&limit=${Math.min(500,Math.max(60,Number(limit)||180))}`),
