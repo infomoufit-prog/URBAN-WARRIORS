@@ -764,6 +764,501 @@ export const R333_EXTRA_COPY = {
     "Das Hochladen echter Schülerakten und Dokumente wird nach Vereinsverifizierung aktiviert. Gib in dieser Testphase keine personenbezogenen Daten von Schülern oder Minderjährigen an.",
     "การอัปโหลดระเบียนและเอกสารจริงจะเปิดหลังยืนยันสโมสร อย่าใส่ข้อมูลส่วนบุคคลของนักเรียนหรือผู้เยาว์ในการทดลองนี้",
     "Nae-enable ang pag-upload ng tunay na rekord at dokumento pagkatapos ma-verify ang club. Huwag isama ang personal na datos ng mga mag-aaral o menor de edad sa trial na ito."
+  ],
+  "Ver cuotas y pagos": [
+    "View fees and payments",
+    "Voir les cotisations et paiements",
+    "Ver quotas e pagamentos efetuados",
+    "Vedi quote e pagamenti",
+    "Beiträge und Zahlungen ansehen",
+    "ดูค่าธรรมเนียมและการชำระเงิน",
+    "Tingnan ang bayarin at pagbabayad"
+  ],
+  "Se ha abierto la guía para que puedas guardarla.": [
+    "The guide is open so you can save it.",
+    "Le guide est ouvert pour que vous puissiez l’enregistrer.",
+    "O guia foi aberto para que o possa guardar.",
+    "La guida è aperta per consentirti di salvarla.",
+    "Der Leitfaden wurde geöffnet, damit du ihn speichern kannst.",
+    "เปิดคู่มือแล้วเพื่อให้คุณบันทึกได้",
+    "Nabuksan ang gabay upang ma-save mo ito."
+  ],
+  "Guía completa de Finanzas": [
+    "Complete finance guide",
+    "Guide complet des finances",
+    "Guia completo de finanças",
+    "Guida completa alla finanza",
+    "Vollständiger Finanzleitfaden",
+    "คู่มือการเงินฉบับสมบูรณ์",
+    "Kumpletong gabay sa pananalapi"
+  ],
+  "Revisa perfil público, logo, alumnos, permisos y estado de Stripe.": [
+    "Review the public profile, logo, students, permissions and Stripe status.",
+    "Vérifiez le profil public, le logo, les élèves, les autorisations et le statut Stripe.",
+    "Reveja o perfil público, o logótipo, os alunos, as permissões e o estado do Stripe.",
+    "Controlla profilo pubblico, logo, allievi, permessi e stato di Stripe.",
+    "Prüfe öffentliches Profil, Logo, Schüler, Berechtigungen und Stripe-Status.",
+    "ตรวจสอบโปรไฟล์สาธารณะ โลโก้ นักเรียน สิทธิ์ และสถานะ Stripe",
+    "Suriin ang pampublikong profile, logo, mag-aaral, pahintulot at status ng Stripe."
+  ],
+  "2 · Crear y cobrar": [
+    "2 · Create and collect payments",
+    "2 · Créer et encaisser",
+    "2 · Criar e receber pagamentos",
+    "2 · Crea e incassa",
+    "2 · Erstellen und Zahlungen einziehen",
+    "2 · สร้างและรับชำระเงิน",
+    "2 · Gumawa at maningil"
+  ],
+  "Compatible con Competidor y Profesional": [
+    "Compatible with Competitor and Professional",
+    "Compatible avec Compétiteur et Professionnel",
+    "Compatível com Competidor e Profissional",
+    "Compatibile con Competitore e Professionista",
+    "Kompatibel mit Wettkämpfer und Profi",
+    "ใช้ร่วมกับโปรไฟล์นักแข่งขันและมืออาชีพได้",
+    "Compatible sa Competitor at Professional"
+  ],
+  "Esta cuenta ya gestiona un Club o tiene un alta de Club pendiente.": [
+    "This account already manages a Club or has a pending Club registration.",
+    "Ce compte gère déjà un club ou a une inscription de club en attente.",
+    "Esta conta já gere um Clube ou tem um registo de Clube pendente.",
+    "Questo account gestisce già un Club o ha una registrazione di Club in sospeso.",
+    "Dieses Konto verwaltet bereits einen Verein oder hat eine offene Vereinsregistrierung.",
+    "บัญชีนี้จัดการสโมสรอยู่แล้วหรือมีการลงทะเบียนสโมสรที่รอดำเนินการ",
+    "Namamahala na ang account na ito sa Club o may nakabinbing pagpaparehistro ng Club."
+  ],
+  "Ya existe este tipo de perfil o una solicitud equivalente en esta cuenta.": [
+    "This profile type or an equivalent request already exists on this account.",
+    "Ce type de profil ou une demande équivalente existe déjà sur ce compte.",
+    "Este tipo de perfil ou um pedido equivalente já existe nesta conta.",
+    "Questo tipo di profilo o una richiesta equivalente esiste già su questo account.",
+    "Dieser Profiltyp oder eine entsprechende Anfrage existiert bereits für dieses Konto.",
+    "บัญชีนี้มีโปรไฟล์ประเภทนี้หรือคำขอที่เทียบเท่าอยู่แล้ว",
+    "Mayroon nang ganitong profile o katumbas na kahilingan sa account na ito."
+  ],
+  "Identidad pública gratuita · plan opcional": [
+    "Free public identity · optional plan",
+    "Identité publique gratuite · offre facultative",
+    "Identidade pública gratuita · plano facultativo",
+    "Identità pubblica gratuita · piano facoltativo",
+    "Kostenlose öffentliche Identität · optionaler Tarif",
+    "ตัวตนสาธารณะฟรี · แผนเสริม",
+    "Libreng pampublikong pagkakakilanlan · opsyonal na plan"
+  ],
+  "Accede con tu cuenta KOMBAX para solicitar la vinculación con un club.": [
+    "Sign in to your KOMBAX account to request a club link.",
+    "Connectez-vous à votre compte KOMBAX pour demander un rattachement à un club.",
+    "Entre na sua conta KOMBAX para pedir a associação a um clube.",
+    "Accedi al tuo account KOMBAX per richiedere il collegamento a un club.",
+    "Melde dich bei deinem KOMBAX-Konto an, um eine Vereinsverknüpfung zu beantragen.",
+    "เข้าสู่บัญชี KOMBAX เพื่อขอเชื่อมโยงกับสโมสร",
+    "Mag-sign in sa KOMBAX account mo upang humiling ng pag-link sa club."
+  ],
+  "Este club todavía no admite solicitudes desde KOMBAX.": [
+    "This club does not yet accept requests through KOMBAX.",
+    "Ce club n’accepte pas encore les demandes via KOMBAX.",
+    "Este clube ainda não aceita pedidos através do KOMBAX.",
+    "Questo club non accetta ancora richieste tramite KOMBAX.",
+    "Dieser Verein nimmt noch keine Anfragen über KOMBAX an.",
+    "สโมสรนี้ยังไม่รับคำขอผ่าน KOMBAX",
+    "Hindi pa tumatanggap ng kahilingan sa KOMBAX ang club na ito."
+  ],
+  "Solicitar vinculación": [
+    "Request a link",
+    "Demander un rattachement",
+    "Pedir associação",
+    "Richiedi collegamento",
+    "Verknüpfung beantragen",
+    "ขอเชื่อมโยง",
+    "Humiling ng pag-link"
+  ],
+  "Mensaje para el club": [
+    "Message to the club",
+    "Message au club",
+    "Mensagem para o clube",
+    "Messaggio per il club",
+    "Nachricht an den Verein",
+    "ข้อความถึงสโมสร",
+    "Mensahe para sa club"
+  ],
+  "No se pudo comprobar la vinculación. Revisa que tu correo esté confirmado.": [
+    "The link could not be verified. Check that your email is confirmed.",
+    "Le rattachement n’a pas pu être vérifié. Vérifiez que votre e-mail est confirmé.",
+    "Não foi possível verificar a associação. Confirme se o seu e-mail está validado.",
+    "Impossibile verificare il collegamento. Controlla che l’e-mail sia confermata.",
+    "Die Verknüpfung konnte nicht geprüft werden. Prüfe, ob deine E-Mail bestätigt ist.",
+    "ไม่สามารถตรวจสอบการเชื่อมโยงได้ ตรวจสอบว่าได้ยืนยันอีเมลแล้ว",
+    "Hindi napatunayan ang pag-link. Tiyaking kumpirmado ang iyong email."
+  ],
+  "¿Tu club aún no aparece?": [
+    "Is your club not listed yet?",
+    "Votre club n’apparaît pas encore ?",
+    "O seu clube ainda não aparece?",
+    "Il tuo club non compare ancora?",
+    "Wird dein Verein noch nicht angezeigt?",
+    "ยังไม่พบสโมสรของคุณใช่ไหม",
+    "Hindi pa ba nakalista ang club mo?"
+  ],
+  "Puedes invitarlo a KOMBAX y solicitar después tu vinculación.": [
+    "You can invite it to KOMBAX and request your link afterwards.",
+    "Vous pouvez l’inviter sur KOMBAX puis demander votre rattachement.",
+    "Pode convidá-lo para o KOMBAX e pedir a associação posteriormente.",
+    "Puoi invitarlo su KOMBAX e richiedere il collegamento in seguito.",
+    "Du kannst ihn zu KOMBAX einladen und anschließend deine Verknüpfung beantragen.",
+    "คุณเชิญสโมสรเข้าสู่ KOMBAX และขอเชื่อมโยงในภายหลังได้",
+    "Maaari mo itong imbitahan sa KOMBAX at humiling ng pag-link pagkatapos."
+  ],
+  "Prepararemos un correo para que tú mismo se lo envíes al club.": [
+    "We will prepare an email for you to send to the club yourself.",
+    "Nous préparerons un e-mail que vous pourrez envoyer vous-même au club.",
+    "Prepararemos um e-mail para que o envie pessoalmente ao clube.",
+    "Prepareremo un’e-mail che potrai inviare personalmente al club.",
+    "Wir bereiten eine E-Mail vor, die du selbst an den Verein senden kannst.",
+    "เราจะเตรียมอีเมลให้คุณส่งถึงสโมสรด้วยตนเอง",
+    "Maghahanda kami ng email na ikaw mismo ang magpapadala sa club."
+  ],
+  "Preparar invitación": [
+    "Prepare invitation",
+    "Préparer une invitation",
+    "Preparar convite",
+    "Prepara invito",
+    "Einladung vorbereiten",
+    "เตรียมคำเชิญ",
+    "Ihanda ang imbitasyon"
+  ],
+  "Invitación a KOMBAX para mi club": [
+    "KOMBAX invitation for my club",
+    "Invitation KOMBAX pour mon club",
+    "Convite KOMBAX para o meu clube",
+    "Invito KOMBAX per il mio club",
+    "KOMBAX-Einladung für meinen Verein",
+    "คำเชิญ KOMBAX สำหรับสโมสรของฉัน",
+    "Imbitasyon sa KOMBAX para sa aking club"
+  ],
+  "Mi perfil de Miembro": [
+    "My Member profile",
+    "Mon profil de membre",
+    "O meu perfil de membro",
+    "Il mio profilo Membro",
+    "Mein Mitgliedsprofil",
+    "โปรไฟล์สมาชิกของฉัน",
+    "Aking Member profile"
+  ],
+  "KOMBAX conservará tu perfil Social, publicaciones y Mi red al activar Competidor.": [
+    "KOMBAX will keep your Social profile, posts and My Network when activating Competitor.",
+    "KOMBAX conservera votre profil Social, vos publications et Mon réseau lors de l’activation de Compétiteur.",
+    "O KOMBAX conservará o seu perfil Social, publicações e A minha rede ao ativar Competidor.",
+    "KOMBAX conserverà il tuo profilo Social, i post e La mia rete quando attivi Competitore.",
+    "KOMBAX behält dein Social-Profil, deine Beiträge und Mein Netzwerk bei der Aktivierung von Wettkämpfer.",
+    "KOMBAX จะเก็บโปรไฟล์ Social โพสต์ และเครือข่ายของคุณไว้เมื่อเปิดใช้งานโปรไฟล์นักแข่งขัน",
+    "Pananatilihin ng KOMBAX ang iyong Social profile, mga post at My Network kapag in-activate ang Competitor."
+  ],
+  "Solo identidad pública gratuita": [
+    "Free public identity only",
+    "Identité publique gratuite uniquement",
+    "Apenas identidade pública gratuita",
+    "Solo identità pubblica gratuita",
+    "Nur kostenlose öffentliche Identität",
+    "เฉพาะตัวตนสาธารณะฟรี",
+    "Libreng pampublikong pagkakakilanlan lamang"
+  ],
+  "Puedes solicitar la identidad pública sin plan. La verificación no realiza ningún cobro ni activa funciones de pago.": [
+    "You can request a public identity without a plan. Verification does not charge or activate paid features.",
+    "Vous pouvez demander une identité publique sans offre. La vérification ne déclenche aucun paiement ni fonction payante.",
+    "Pode pedir uma identidade pública sem plano. A verificação não cobra nem ativa funções pagas.",
+    "Puoi richiedere l’identità pubblica senza piano. La verifica non addebita nulla né attiva funzioni a pagamento.",
+    "Du kannst eine öffentliche Identität ohne Tarif beantragen. Die Verifizierung verursacht keine Kosten und aktiviert keine kostenpflichtigen Funktionen.",
+    "คุณขอตัวตนสาธารณะโดยไม่มีแผนได้ การยืนยันไม่เรียกเก็บเงินหรือเปิดใช้ฟังก์ชันแบบชำระเงิน",
+    "Maaari kang humiling ng pampublikong pagkakakilanlan nang walang plan. Walang singil o pag-activate ng bayad na function sa verification."
+  ],
+  "Solo perfil público gratuito": [
+    "Free public profile only",
+    "Profil public gratuit uniquement",
+    "Apenas perfil público gratuito",
+    "Solo profilo pubblico gratuito",
+    "Nur kostenloses öffentliches Profil",
+    "เฉพาะโปรไฟล์สาธารณะฟรี",
+    "Libreng pampublikong profile lamang"
+  ],
+  "Puedes solicitar el perfil público sin contratar la gestión privada. La verificación del Club no realiza ningún cobro.": [
+    "You can request a public profile without subscribing to private management. Club verification does not charge anything.",
+    "Vous pouvez demander le profil public sans souscrire à la gestion privée. La vérification du club ne déclenche aucun paiement.",
+    "Pode pedir o perfil público sem contratar a gestão privada. A verificação do Clube não gera cobranças.",
+    "Puoi richiedere il profilo pubblico senza sottoscrivere la gestione privata. La verifica del Club non comporta addebiti.",
+    "Du kannst das öffentliche Profil ohne private Verwaltung beantragen. Die Vereinsverifizierung verursacht keine Kosten.",
+    "คุณขอโปรไฟล์สาธารณะโดยไม่สมัครบริการจัดการส่วนตัวได้ การยืนยันสโมสรไม่มีค่าใช้จ่าย",
+    "Maaari kang humiling ng pampublikong profile nang hindi kumukuha ng private management. Walang singil sa club verification."
+  ],
+  "FAMILIAR / TUTOR": [
+    "FAMILY / GUARDIAN",
+    "FAMILLE / TUTEUR",
+    "FAMÍLIA / ENCARREGADO",
+    "FAMILIARE / TUTORE",
+    "FAMILIE / SORGEBERECHTIGTE",
+    "ครอบครัว / ผู้ปกครอง",
+    "PAMILYA / TAGAPAG-ALAGA"
+  ],
+  "No hay nuevos perfiles compatibles pendientes de añadir en esta cuenta.": [
+    "There are no new compatible profiles waiting to be added to this account.",
+    "Aucun nouveau profil compatible n’attend d’être ajouté à ce compte.",
+    "Não existem novos perfis compatíveis por adicionar a esta conta.",
+    "Non ci sono nuovi profili compatibili in attesa di essere aggiunti a questo account.",
+    "Es gibt keine neuen kompatiblen Profile, die diesem Konto hinzugefügt werden können.",
+    "ไม่มีโปรไฟล์ใหม่ที่ใช้ร่วมกันได้รอเพิ่มในบัญชีนี้",
+    "Walang bagong compatible na profile na naghihintay maidagdag sa account na ito."
+  ],
+  "Solicitar perfil Competidor": [
+    "Request Competitor profile",
+    "Demander le profil Compétiteur",
+    "Pedir perfil de Competidor",
+    "Richiedi profilo Competitore",
+    "Wettkämpferprofil beantragen",
+    "ขอโปรไฟล์นักแข่งขัน",
+    "Humiling ng Competitor profile"
+  ],
+  "Crea o utiliza tu cuenta KOMBAX. Tras confirmar el correo, completarás los datos básicos y, mientras la ventana tenga plazas, el sistema activará directamente el Club Piloto Premium.": [
+    "Create or use your KOMBAX account. After confirming your email, complete the basic details and, while places remain available, the system will activate Premium Pilot Club directly.",
+    "Créez ou utilisez votre compte KOMBAX. Après confirmation de l’e-mail, renseignez les données de base et, tant que des places sont disponibles, le système activera directement le Club Pilote Premium.",
+    "Crie ou utilize a sua conta KOMBAX. Após confirmar o e-mail, preencha os dados básicos e, enquanto houver vagas, o sistema ativará diretamente o Clube Piloto Premium.",
+    "Crea o usa il tuo account KOMBAX. Dopo aver confermato l’e-mail, completa i dati di base e, finché ci sono posti, il sistema attiverà direttamente il Club Pilota Premium.",
+    "Erstelle oder nutze dein KOMBAX-Konto. Nach E-Mail-Bestätigung ergänzt du die Basisdaten; solange Plätze verfügbar sind, aktiviert das System den Premium-Pilotverein direkt.",
+    "สร้างหรือใช้บัญชี KOMBAX ของคุณ หลังยืนยันอีเมล ให้กรอกข้อมูลพื้นฐาน หากยังมีที่ว่าง ระบบจะเปิดใช้สโมสรนำร่อง Premium โดยตรง",
+    "Gumawa o gamitin ang KOMBAX account mo. Pagkatapos kumpirmahin ang email, kumpletuhin ang pangunahing detalye at habang may slot pa, direktang ia-activate ng system ang Premium Pilot Club."
+  ],
+  "La plaza y el nivel de acceso requieren confirmación de KOMBAX. No necesitas tarjeta para el piloto.": [
+    "Your place and access level require confirmation from KOMBAX. You do not need a card for the pilot.",
+    "La place et le niveau d’accès nécessitent une confirmation de KOMBAX. Aucune carte n’est nécessaire pour le pilote.",
+    "A vaga e o nível de acesso requerem confirmação do KOMBAX. Não precisa de cartão para o piloto.",
+    "Il posto e il livello di accesso richiedono conferma da KOMBAX. Non serve una carta per il progetto pilota.",
+    "Platz und Zugriffsstufe müssen von KOMBAX bestätigt werden. Für den Pilotbetrieb ist keine Karte erforderlich.",
+    "สิทธิ์เข้าร่วมและระดับการเข้าถึงต้องได้รับการยืนยันจาก KOMBAX ไม่ต้องใช้บัตรสำหรับโครงการนำร่อง",
+    "Kailangan ng kumpirmasyon mula sa KOMBAX para sa slot at access level. Hindi kailangan ng card para sa pilot."
+  ],
+  "Una cuenta, un Perfil Social, varias capacidades": [
+    "One account, one Social profile, multiple capabilities",
+    "Un compte, un profil Social, plusieurs capacités",
+    "Uma conta, um perfil Social, várias capacidades",
+    "Un account, un profilo Social, più capacità",
+    "Ein Konto, ein Social-Profil, mehrere Funktionen",
+    "หนึ่งบัญชี หนึ่งโปรไฟล์ Social หลายความสามารถ",
+    "Isang account, isang Social profile, maraming kakayahan"
+  ],
+  "Tu Perfil Social personal no se duplica. Puedes ser Miembro, Competidor y Profesional con la misma cuenta. Los roles de Club, las verificaciones y las suscripciones de organizaciones se gestionan por separado.": [
+    "Your personal Social profile is not duplicated. You can be a Member, Competitor and Professional with the same account. Club roles, verifications and organisation subscriptions are managed separately.",
+    "Votre profil Social personnel n’est pas dupliqué. Vous pouvez être membre, compétiteur et professionnel avec le même compte. Les rôles du club, les vérifications et les abonnements des organisations sont gérés séparément.",
+    "O seu perfil Social pessoal não é duplicado. Pode ser Membro, Competidor e Profissional com a mesma conta. Os papéis do Clube, verificações e subscrições das organizações são geridos separadamente.",
+    "Il tuo profilo Social personale non viene duplicato. Puoi essere Membro, Competitore e Professionista con lo stesso account. Ruoli del Club, verifiche e abbonamenti delle organizzazioni sono gestiti separatamente.",
+    "Dein persönliches Social-Profil wird nicht dupliziert. Du kannst mit demselben Konto Mitglied, Wettkämpfer und Profi sein. Vereinsrollen, Verifizierungen und Organisationsabos werden separat verwaltet.",
+    "โปรไฟล์ Social ส่วนตัวจะไม่ถูกสร้างซ้ำ คุณเป็นสมาชิก นักแข่งขัน และมืออาชีพด้วยบัญชีเดียวได้ จัดการบทบาทสโมสร การยืนยัน และการสมัครสมาชิกองค์กรแยกกัน",
+    "Hindi dinodoble ang personal na Social profile mo. Maaari kang maging Member, Competitor at Professional sa iisang account. Hiwalay na pinamamahalaan ang mga role ng Club, verification at subscription ng organisasyon."
+  ],
+  "Médico / Sanitario": [
+    "Medical / Healthcare",
+    "Médecin / Santé",
+    "Médico / Saúde",
+    "Medico / Sanitario",
+    "Arzt / Gesundheitswesen",
+    "แพทย์ / บุคลากรสุขภาพ",
+    "Medikal / Pangkalusugan"
+  ],
+  "Publicaciones, álbum y presencia de creador dentro de KOMBAX Social y Showcase.": [
+    "Posts, album and creator presence within KOMBAX Social and Showcase.",
+    "Publications, album et présence de créateur dans KOMBAX Social et Showcase.",
+    "Publicações, álbum e presença de criador no KOMBAX Social e Showcase.",
+    "Post, album e presenza di creator in KOMBAX Social e Showcase.",
+    "Beiträge, Album und Creator-Präsenz in KOMBAX Social und Showcase.",
+    "โพสต์ อัลบั้ม และตัวตนผู้สร้างใน KOMBAX Social และ Showcase",
+    "Mga post, album at creator presence sa KOMBAX Social at Showcase."
+  ],
+  "Mi Showcase · vendedor": [
+    "My Showcase · seller",
+    "Mon Showcase · vendeur",
+    "O meu Showcase · vendedor",
+    "Il mio Showcase · venditore",
+    "Mein Showcase · Verkäufer",
+    "Showcase ของฉัน · ผู้ขาย",
+    "Aking Showcase · nagbebenta"
+  ],
+  "Comparte contenido desde una identidad activa y conecta con tu comunidad. Publicar requiere el vínculo o la verificación correspondiente; explorar perfiles públicos sigue disponible.": [
+    "Share content from an active identity and connect with your community. Posting requires the relevant link or verification; browsing public profiles remains available.",
+    "Partagez du contenu depuis une identité active et connectez-vous à votre communauté. Publier exige le rattachement ou la vérification appropriés ; explorer les profils publics reste possible.",
+    "Partilhe conteúdo a partir de uma identidade ativa e ligue-se à sua comunidade. Publicar exige a associação ou verificação correspondente; explorar perfis públicos continua disponível.",
+    "Condividi contenuti da un’identità attiva e connettiti con la comunità. Pubblicare richiede il collegamento o la verifica corrispondente; esplorare i profili pubblici resta disponibile.",
+    "Teile Inhalte über eine aktive Identität und vernetze dich mit deiner Community. Veröffentlichen erfordert die entsprechende Verknüpfung oder Verifizierung; öffentliche Profile bleiben durchsuchbar.",
+    "แชร์เนื้อหาจากตัวตนที่ใช้งานอยู่และเชื่อมต่อกับชุมชน การโพสต์ต้องมีการเชื่อมโยงหรือการยืนยันที่เกี่ยวข้อง แต่ยังสำรวจโปรไฟล์สาธารณะได้",
+    "Magbahagi ng content mula sa aktibong identity at kumonekta sa komunidad. Kailangan ng kaukulang link o verification para mag-post; maaari pa ring mag-browse ng pampublikong profile."
+  ],
+  "Presenta productos o servicios en un escaparate público. La venta, el carrito y los cobros requieren Commerce y la verificación del vendedor. Una ampliación de catálogo no activa Commerce.": [
+    "Present products or services in a public storefront. Sales, cart and payments require Commerce and seller verification. Expanding the catalogue does not activate Commerce.",
+    "Présentez des produits ou services dans une vitrine publique. La vente, le panier et les paiements exigent Commerce et la vérification du vendeur. Étendre le catalogue n’active pas Commerce.",
+    "Apresente produtos ou serviços numa montra pública. A venda, o carrinho e os pagamentos exigem Commerce e verificação do vendedor. Ampliar o catálogo não ativa Commerce.",
+    "Presenta prodotti o servizi in una vetrina pubblica. Vendita, carrello e pagamenti richiedono Commerce e verifica del venditore. Ampliare il catalogo non attiva Commerce.",
+    "Präsentiere Produkte oder Dienstleistungen in einem öffentlichen Schaufenster. Verkauf, Warenkorb und Zahlungen erfordern Commerce und Verkäuferverifizierung. Eine Katalogerweiterung aktiviert Commerce nicht.",
+    "นำเสนอสินค้าหรือบริการในหน้าร้านสาธารณะ การขาย ตะกร้า และการรับเงินต้องใช้ Commerce และการยืนยันผู้ขาย การขยายแค็ตตาล็อกไม่เปิดใช้ Commerce",
+    "Ipakita ang produkto o serbisyo sa pampublikong storefront. Kailangan ng Commerce at seller verification para sa bentahan, cart at bayad. Hindi ina-activate ng pagpapalawak ng katalogo ang Commerce."
+  ],
+  "Descubre experiencias y prepara eventos desde tu identidad. Publicar un evento, destacarlo y vender entradas son capacidades independientes; Ticketing incluye entradas y control QR.": [
+    "Discover experiences and prepare events from your identity. Publishing, featuring and selling tickets are separate capabilities; Ticketing includes tickets and QR control.",
+    "Découvrez des expériences et préparez des événements depuis votre identité. Publier, mettre en avant et vendre des billets sont des capacités distinctes ; Ticketing comprend les billets et le contrôle QR.",
+    "Descubra experiências e prepare eventos a partir da sua identidade. Publicar, destacar e vender bilhetes são capacidades distintas; Ticketing inclui bilhetes e controlo QR.",
+    "Scopri esperienze e prepara eventi dalla tua identità. Pubblicare, mettere in evidenza e vendere biglietti sono capacità distinte; Ticketing include biglietti e controllo QR.",
+    "Entdecke Erlebnisse und bereite Veranstaltungen über deine Identität vor. Veröffentlichen, Hervorheben und Ticketverkauf sind getrennte Funktionen; Ticketing enthält Tickets und QR-Kontrolle.",
+    "ค้นหาประสบการณ์และเตรียมกิจกรรมจากตัวตนของคุณ การเผยแพร่ โปรโมต และขายตั๋วเป็นความสามารถแยกกัน Ticketing รวมตั๋วและการตรวจสอบ QR",
+    "Tuklasin ang mga karanasan at maghanda ng event mula sa identity mo. Magkahiwalay ang pag-publish, pag-feature at pagbenta ng ticket; kasama sa Ticketing ang ticket at QR control."
+  ],
+  "Consulta licencias profesionales únicamente cuando una federación o entidad competente te haya concedido autorización. Tu perfil no obtiene acceso a datos privados de un club por sí solo.": [
+    "Consult professional licences only when a federation or competent entity has authorised you. Your profile does not automatically grant access to private club data.",
+    "Consultez les licences professionnelles uniquement si une fédération ou une entité compétente vous y a autorisé. Votre profil ne donne pas automatiquement accès aux données privées d’un club.",
+    "Consulte licenças profissionais apenas quando uma federação ou entidade competente lhe conceder autorização. O seu perfil não dá acesso automático a dados privados de um clube.",
+    "Consulta le licenze professionali solo se una federazione o ente competente ti ha autorizzato. Il tuo profilo non consente automaticamente l’accesso ai dati privati di un club.",
+    "Sieh berufliche Lizenzen nur ein, wenn ein Verband oder eine zuständige Stelle dich autorisiert hat. Dein Profil allein gewährt keinen Zugriff auf private Vereinsdaten.",
+    "ดูใบอนุญาตวิชาชีพได้เมื่อสหพันธ์หรือหน่วยงานที่มีอำนาจอนุญาตเท่านั้น โปรไฟล์ไม่ให้สิทธิ์เข้าถึงข้อมูลส่วนตัวของสโมสรโดยอัตโนมัติ",
+    "Tingnan lamang ang mga propesyonal na lisensya kapag pinahintulutan ka ng federation o awtorisadong entidad. Hindi awtomatikong nagbibigay ng access sa pribadong datos ng club ang iyong profile."
+  ],
+  "Esta función requiere una capacidad activa para la identidad seleccionada.": [
+    "This feature requires an active capability for the selected identity.",
+    "Cette fonction nécessite une capacité active pour l’identité sélectionnée.",
+    "Esta função requer uma capacidade ativa para a identidade selecionada.",
+    "Questa funzione richiede una capacità attiva per l’identità selezionata.",
+    "Diese Funktion erfordert eine aktive Berechtigung für die gewählte Identität.",
+    "ฟังก์ชันนี้ต้องใช้ความสามารถที่เปิดใช้งานสำหรับตัวตนที่เลือก",
+    "Kailangan ng aktibong capability para sa napiling identity ang function na ito."
+  ],
+  "Vista previa de la función": [
+    "Feature preview",
+    "Aperçu de la fonction",
+    "Pré-visualização da função",
+    "Anteprima della funzione",
+    "Funktionsvorschau",
+    "ตัวอย่างฟังก์ชัน",
+    "Preview ng function"
+  ],
+  "consulta las capacidades de tu identidad, los límites aplicables y su estado de verificación. Encontrarás pasos y ejemplos en Recursos · Guías.": [
+    "Review your identity’s capabilities, applicable limits and verification status. Find steps and examples in Resources · Guides.",
+    "Consultez les capacités de votre identité, les limites applicables et le statut de vérification. Retrouvez les étapes et exemples dans Ressources · Guides.",
+    "Consulte as capacidades da sua identidade, os limites aplicáveis e o estado de verificação. Encontre passos e exemplos em Recursos · Guias.",
+    "Consulta le capacità della tua identità, i limiti applicabili e lo stato di verifica. Trovi passaggi ed esempi in Risorse · Guide.",
+    "Prüfe die Funktionen deiner Identität, geltende Grenzen und den Verifizierungsstatus. Schritte und Beispiele findest du unter Ressourcen · Leitfäden.",
+    "ตรวจสอบความสามารถของตัวตน ข้อจำกัด และสถานะการยืนยัน ดูขั้นตอนและตัวอย่างในทรัพยากร · คู่มือ",
+    "Suriin ang capability ng identity mo, mga limitasyon at verification status. Makikita ang mga hakbang at halimbawa sa Resources · Guides."
+  ],
+  "Si hay una prueba disponible, aparecerá en Plan y servicios cuando esté habilitada para esta organización.": [
+    "If a trial is available, it will appear in Plan and services when enabled for this organisation.",
+    "Si un essai est disponible, il apparaîtra dans Offre et services lorsqu’il sera activé pour cette organisation.",
+    "Se houver um teste disponível, aparecerá em Plano e serviços quando estiver ativo para esta organização.",
+    "Se è disponibile una prova, apparirà in Piano e servizi quando sarà abilitata per questa organizzazione.",
+    "Falls eine Testphase verfügbar ist, erscheint sie unter Tarif und Dienste, sobald sie für diese Organisation aktiviert ist.",
+    "หากมีการทดลอง จะปรากฏในแผนและบริการเมื่อเปิดใช้สำหรับองค์กรนี้",
+    "Kung may available na trial, lalabas ito sa Plan and services kapag naka-enable para sa organisasyong ito."
+  ],
+  "Publicación multimedia": [
+    "Multimedia post",
+    "Publication multimédia",
+    "Publicação multimédia",
+    "Pubblicazione multimediale",
+    "Multimedia-Beitrag",
+    "โพสต์มัลติมีเดีย",
+    "Multimedia post"
+  ],
+  "Cargando Mi contenido…": [
+    "Loading My content…",
+    "Chargement de Mon contenu…",
+    "A carregar O meu conteúdo…",
+    "Caricamento dei miei contenuti…",
+    "Meine Inhalte werden geladen…",
+    "กำลังโหลดเนื้อหาของฉัน…",
+    "Nilo-load ang Aking content…"
+  ],
+  "Gestiona tus publicaciones y tu material visual con la identidad Media / Creador. El contenido público y los datos privados de tu cuenta permanecen separados.": [
+    "Manage your posts and visual material with the Media / Creator identity. Public content and private account data remain separate.",
+    "Gérez vos publications et visuels avec l’identité Média / Créateur. Le contenu public et les données privées de votre compte restent séparés.",
+    "Gira as suas publicações e material visual com a identidade Media / Criador. O conteúdo público e os dados privados da conta permanecem separados.",
+    "Gestisci post e materiale visivo con l’identità Media / Creator. I contenuti pubblici e i dati privati dell’account rimangono separati.",
+    "Verwalte Beiträge und Bildmaterial mit der Media-/Creator-Identität. Öffentliche Inhalte und private Kontodaten bleiben getrennt.",
+    "จัดการโพสต์และสื่อภาพด้วยตัวตน Media / Creator เนื้อหาสาธารณะและข้อมูลบัญชีส่วนตัวจะแยกจากกัน",
+    "Pamahalaan ang post at visual material gamit ang Media / Creator identity. Mananatiling magkahiwalay ang pampublikong content at pribadong datos ng account."
+  ],
+  "Ver mi perfil público": [
+    "View my public profile",
+    "Voir mon profil public",
+    "Ver o meu perfil público",
+    "Vedi il mio profilo pubblico",
+    "Mein öffentliches Profil ansehen",
+    "ดูโปรไฟล์สาธารณะของฉัน",
+    "Tingnan ang aking pampublikong profile"
+  ],
+  "Abrir Showcase": [
+    "Open Showcase",
+    "Ouvrir Showcase",
+    "Abrir o Showcase",
+    "Apri Showcase",
+    "Showcase öffnen",
+    "เปิด Showcase",
+    "Buksan ang Showcase"
+  ],
+  "Identidad Social pendiente": [
+    "Social identity pending",
+    "Identité Social en attente",
+    "Identidade Social pendente",
+    "Identità Social in sospeso",
+    "Social-Identität ausstehend",
+    "รอเปิดใช้ตัวตน Social",
+    "Nakabinbin ang Social identity"
+  ],
+  "Cuando tu identidad Media / Creador esté activa en Social, aquí aparecerán sus publicaciones. Puedes abrir Social para consultar los pasos de activación.": [
+    "When your Media / Creator identity is active in Social, its posts will appear here. Open Social to see the activation steps.",
+    "Lorsque votre identité Média / Créateur sera active dans Social, ses publications apparaîtront ici. Ouvrez Social pour consulter les étapes d’activation.",
+    "Quando a identidade Media / Criador estiver ativa no Social, as publicações aparecerão aqui. Abra o Social para consultar os passos de ativação.",
+    "Quando l’identità Media / Creator sarà attiva in Social, qui appariranno i suoi post. Apri Social per consultare i passaggi di attivazione.",
+    "Sobald deine Media-/Creator-Identität in Social aktiv ist, erscheinen ihre Beiträge hier. Öffne Social, um die Aktivierungsschritte zu sehen.",
+    "เมื่อเปิดใช้ตัวตน Media / Creator ใน Social โพสต์จะปรากฏที่นี่ เปิด Social เพื่อดูขั้นตอนการเปิดใช้งาน",
+    "Kapag aktibo na sa Social ang Media / Creator identity mo, lalabas dito ang mga post nito. Buksan ang Social para makita ang mga hakbang sa activation."
+  ],
+  "Las 10 publicaciones más recientes · {VAR} visibles": [
+    "The 10 most recent posts · {VAR} visible",
+    "Les 10 publications les plus récentes · {VAR} visibles",
+    "As 10 publicações mais recentes · {VAR} visíveis",
+    "Gli ultimi 10 post · {VAR} visibili",
+    "Die 10 neuesten Beiträge · {VAR} sichtbar",
+    "10 โพสต์ล่าสุด · แสดง {VAR} รายการ",
+    "10 pinakabagong post · {VAR} nakikita"
+  ],
+  "Aún no hay publicaciones visibles": [
+    "No visible posts yet",
+    "Aucune publication visible pour le moment",
+    "Ainda não há publicações visíveis",
+    "Nessun post visibile al momento",
+    "Noch keine sichtbaren Beiträge",
+    "ยังไม่มีโพสต์ที่แสดง",
+    "Wala pang nakikitang post"
+  ],
+  "Crea tu primera publicación desde KOMBAX Social.": [
+    "Create your first post from KOMBAX Social.",
+    "Créez votre première publication depuis KOMBAX Social.",
+    "Crie a sua primeira publicação no KOMBAX Social.",
+    "Crea il tuo primo post da KOMBAX Social.",
+    "Erstelle deinen ersten Beitrag in KOMBAX Social.",
+    "สร้างโพสต์แรกของคุณจาก KOMBAX Social",
+    "Gumawa ng unang post mo mula sa KOMBAX Social."
+  ],
+  "Álbum y material visual": [
+    "Album and visual material",
+    "Album et matériel visuel",
+    "Álbum e material visual",
+    "Album e materiale visivo",
+    "Album und Bildmaterial",
+    "อัลบั้มและสื่อภาพ",
+    "Album at visual material"
+  ],
+  "Desde tu perfil público podrás añadir fotografías y vídeos a tu presentación.": [
+    "From your public profile you can add photos and videos to your presentation.",
+    "Depuis votre profil public, vous pouvez ajouter des photos et vidéos à votre présentation.",
+    "No perfil público pode adicionar fotografias e vídeos à sua apresentação.",
+    "Dal tuo profilo pubblico puoi aggiungere foto e video alla tua presentazione.",
+    "In deinem öffentlichen Profil kannst du Fotos und Videos zu deiner Präsentation hinzufügen.",
+    "คุณเพิ่มรูปภาพและวิดีโอในหน้าการนำเสนอจากโปรไฟล์สาธารณะได้",
+    "Mula sa pampublikong profile, maaari kang magdagdag ng larawan at video sa iyong presentation."
   ]
 };
 
