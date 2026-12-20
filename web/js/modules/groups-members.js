@@ -130,7 +130,7 @@ export async function renderEnrollments(){
     const [items,relations]=await Promise.all([repos.preenrollments.list(),loadMemberRelations()]);if(state.session?.club_id!==clubId||state.session?.id!==actorId)return;const can=has(state.session,'enrollmentManage');
     const canReview=can&&releaseReady('studentInvites')&&['direccion','coordinacion','secretaria'].includes(state.session?.rol);
     const groups=[{key:'enviada',label:'Nuevas'},{key:'en_revision',label:'En revisión'},{key:'pendiente_documentacion',label:'Documentación'},{key:'lista_espera',label:'Lista de espera'},{key:'aprobada',label:'Aprobadas'}];
-    const actions=(p)=>can?`<div class="row-actions">${p.estado==='enviada'?`<button class="btn btn-primary btn-sm approve-pre" data-id="${esc(p.id)}">Aprobar</button><button class="btn btn-ghost btn-sm wait-pre" data-id="${esc(p.id)}">Espera</button><button class="btn btn-ghost btn-sm reject-pre" data-id="${esc(p.id)}">Rechazar</button>`:''}${canReview&&p.estado==='aprobada'&&p.kombax_activacion_estado!=='activa'&&p.target_socio_id_r120?`<button class="btn btn-primary btn-sm review-pre" data-id="${esc(p.id)}">Revisar invitación</button>`:''}${p.estado!=='aprobada'&&p.estado!=='cancelada'?`<button class="btn btn-ghost btn-sm cancel-pre" data-id="${esc(p.id)}">Cancelar</button>`:''}${['borrador','enviada','rechazada','cancelada'].includes(p.estado)?`<button class="btn btn-danger btn-sm delete-pre" data-id="${esc(p.id)}">Eliminar</button>`:''}</div>`:'';
+    const actions=(p)=>can?`<div class="row-actions">${['enviada','lista_espera'].includes(p.estado)?`<button class="btn btn-primary btn-sm approve-pre" data-id="${esc(p.id)}">Aprobar</button><button class="btn btn-ghost btn-sm wait-pre" data-id="${esc(p.id)}">Espera</button><button class="btn btn-ghost btn-sm reject-pre" data-id="${esc(p.id)}">Rechazar</button>`:''}${canReview&&p.estado==='aprobada'&&p.kombax_activacion_estado!=='activa'&&p.target_socio_id_r120?`<button class="btn btn-primary btn-sm review-pre" data-id="${esc(p.id)}">Revisar invitación</button>`:''}${p.estado!=='aprobada'&&p.estado!=='cancelada'?`<button class="btn btn-ghost btn-sm cancel-pre" data-id="${esc(p.id)}">Cancelar</button>`:''}${['borrador','enviada','rechazada','cancelada'].includes(p.estado)?`<button class="btn btn-danger btn-sm delete-pre" data-id="${esc(p.id)}">Eliminar</button>`:''}</div>`:'';
     const activationStatus=(p)=>{
       if(p.estado!=='aprobada')return '';
       const status=String(p.kombax_activacion_estado||'');
@@ -160,6 +160,7 @@ export async function renderEnrollments(){
     bind('.approve-pre',async(id,el)=>{el.disabled=true;let out;
       try{out=await repos.preenrollments.approve(id);}catch(e){if(sameContext()){setError(e);el.disabled=false;}return;}
       if(!sameContext())return;
+      if(out?.status==='lista_espera'){toast('Lista de espera','warn');await reload();return;}
       if(out?.invitation_id){toast('Preinscripción aprobada. Revisa el destinatario antes de enviar la invitación.');}
       else if(['already_linked','family_linked'].includes(out?.activation)){toast('Preinscripción aprobada · cuenta KOMBAX ya vinculada');}
       else{toast('Preinscripción aprobada');}
