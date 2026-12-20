@@ -1,11 +1,14 @@
-name: KOMBAX invitation email regression
+name: KOMBAX communications regression
 on:
   push:
     branches: ['fix/communications-integrity-20261219']
   pull_request:
     paths:
       - 'supabase/functions/invite-email/**'
-      - 'scripts/test-invite-email-handler-fix16.mjs'
+      - 'web/js/modules/student-invites-admin.js'
+      - 'web/js/modules/groups-members.js'
+      - 'scripts/test-*invite*.mjs'
+      - 'scripts/test-kx-onboarding-feedback-20261220.mjs'
       - '.github/workflows/kx-invite-email-regression.yml'
 permissions:
   contents: read
@@ -20,4 +23,75 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/test-invite-email-handler-fix16.mjs
+      - run: |
+          node scripts/test-invite-email-handler-fix16.mjs
+          node scripts/test-student-invite-sender-edge.mjs
+          node scripts/test-kx-onboarding-feedback-20261220.mjs
+  communication-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KX_QA_DEPS: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: |
+          node --check web/js/modules/student-invites-admin.js
+          node --check web/js/modules/groups-members.js
+          node scripts/build.mjs
+      - name: Run isolated communication and activation contracts
+        shell: bash
+        run: |
+          failures=0
+          for script in \
+            scripts/test-club-invite-sender-ui-r280.mjs \
+            scripts/test-student-invite-sender-db.mjs \
+            scripts/test-student-personal-invitation-fix16.mjs \
+            scripts/test-preinscription-lifecycle-fix16.mjs \
+            scripts/test-kombax-phase2-inscripciones-licenses.mjs \
+            scripts/test-kombax-20109-r59-enrollment-activation-accounts.mjs \
+            scripts/test-kombax-20063-social-messaging-final.mjs \
+            scripts/test-rc13-notifications-actionable.mjs \
+            scripts/test-native-push-registration-r306.mjs \
+            scripts/test-kombax-phase1-finance-scope.mjs \
+            qa/test-student-invite-journey-r306.mjs \
+            qa/test-r329-invite-adapter.mjs \
+            qa/test-private-club-rooms-r329.mjs \
+            qa/test-private-blocks-r329.mjs \
+            qa/group-image-bucket-r330.test.mjs \
+            qa/group-image-gateway-r330.test.mjs \
+            qa/test-event-private-media-r322.mjs \
+            qa/test-messaging-channel-identity-20193.mjs \
+            qa/test-r328-messaging-badge-account-scope.mjs \
+            qa/test-showcase-buyer-unread-r329.mjs
+          do
+            echo "::group::$script"
+            if node --experimental-vm-modules "$script"; then
+              echo "CONTRACT PASS $script"
+            else
+              echo "CONTRACT FAIL $script"
+              failures=$((failures+1))
+            fi
+            echo "::endgroup::"
+          done
+          echo "CONTRACT_FAILURES=$failures"
+          test "$failures" -eq 0
+  release-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
