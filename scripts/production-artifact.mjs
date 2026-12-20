@@ -26,11 +26,12 @@ export async function buildProduction(env=process.env){
  // Fixed child of this checkout. Only this generated output may be replaced.
  await fs.rm(target,{recursive:true,force:true});await fs.mkdir(target);
  await fs.cp(path.join(root,'dist'),target,{recursive:true,filter:p=>!/(?:^|[\\/])(?:qa|demo-sport|demo-showcase|demo-events)(?:[\\/]|$)/.test(p)});
- // Copy only the six specifically assigned public event poster/banner assets, not the demo catalog or albums.
+ // Curated public event presentation files only; exclude all unassigned participant portraits and private albums.
  if(config.release.backendCapabilities.publicEventsExplorer){
-  for(const name of ['noche-impacto-barcelona','urban-warriors-jiujitsu-interclub','urban-warriors-muay-thai-seminar']){
+  const publicEventArt={"noche-impacto-barcelona":["poster.webp","banner.webp","fight-card-full.webp","main-event.webp","co-main.webp","undercard.webp","album-promo.webp","press-day.webp","highlights.webp","results.webp","tickets-venue.webp"],"urban-warriors-jiujitsu-interclub":["poster.webp","banner.webp","main-event.webp","registrations.webp","album-official.webp","results-highlights.webp"],"urban-warriors-muay-thai-seminar":["poster.webp","banner.webp","album-01-clinch.webp","album-02-knee-technique.webp"]};
+  for(const [name,files] of Object.entries(publicEventArt)){
    const dir=path.join(target,'assets','public-event-art',name);await fs.mkdir(dir,{recursive:true});
-   for(const file of ['poster.webp','banner.webp'])await fs.copyFile(path.join(root,'dist','assets','demo-events',name,file),path.join(dir,file));
+   for(const file of files)await fs.copyFile(path.join(root,'dist','assets','demo-events',name,file),path.join(dir,file));
   }
  }
  await fs.writeFile(path.join(target,'config.js'),'window.UW_CONFIG = '+JSON.stringify(config,null,2)+';\n');
