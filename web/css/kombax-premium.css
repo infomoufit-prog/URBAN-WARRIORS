@@ -1478,3 +1478,5 @@ video.kx-immersive-media-content{width:100%;height:100%}
 .kx-public-event-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#172026}
 .kx-public-event-art img.kx-public-event-poster{width:min(100%,520px);justify-self:center;aspect-ratio:auto;object-fit:contain;max-height:660px}
 .kx-guest-explorer-card{min-width:0;overflow:hidden}
+
+.kx-r335-event-album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.kx-r335-event-album-grid img{aspect-ratio:4/3;max-height:300px;object-fit:contain}
