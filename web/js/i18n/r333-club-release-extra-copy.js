@@ -2357,6 +2357,24 @@ export const R333_EXTRA_COPY = {
     "Mein Showcase ist noch nicht aktiviert",
     "Showcase ของฉันยังไม่เปิดใช้งาน",
     "Hindi pa naka-enable ang Aking Showcase"
+  ],
+  "{VAR} · revisión privada KOMBAX": [
+    "{VAR} · KOMBAX private review",
+    "{VAR} · vérification privée KOMBAX",
+    "{VAR} · revisão privada do KOMBAX",
+    "{VAR} · revisione privata KOMBAX",
+    "{VAR} · private KOMBAX-Prüfung",
+    "{VAR} · การตรวจสอบส่วนตัวของ KOMBAX",
+    "{VAR} · pribadong KOMBAX review"
+  ],
+  "Lista de espera": [
+    "Waiting list",
+    "Liste d’attente",
+    "Lista de espera de vagas",
+    "Lista d’attesa",
+    "Warteliste",
+    "รายชื่อรอ",
+    "Waiting list"
   ]
 };
 
