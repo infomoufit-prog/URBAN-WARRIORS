@@ -2,8 +2,12 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, x-client-info, apikey, content-type','access-control-allow-methods':'POST, OPTIONS'};
 const json=(status:number,body:Record<string,unknown>)=>{if(status===503)console.warn('KX_INVITE_503',String(body.error||'unknown'));return new Response(JSON.stringify(body),{status,headers:{...CORS,'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'}});};
+// Modern keys are JSON maps by name. Never include a key in logs or source.
+function defaultApiKey(variable:string,prefix:string):string{
+  try{const value=JSON.parse(Deno.env.get(variable)||'{}')?.default;return typeof value==='string'&&value.trim().startsWith(prefix)?value.trim():'';}catch{return '';}
+}
 // Configuration presence only. Never log any credentials or recipient data.
-console.info('KX_INVITE_CONFIG',JSON.stringify({provider:!!Deno.env.get('RESEND_API_KEY')?.trim(),serviceRole:!!Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim(),anon:!!Deno.env.get('SUPABASE_ANON_KEY')?.trim(),url:!!Deno.env.get('SUPABASE_URL')?.trim()}));
+console.info('KX_INVITE_CONFIG',JSON.stringify({provider:!!Deno.env.get('RESEND_API_KEY')?.trim(),serviceRole:!!Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim(),modernSecret:!!defaultApiKey('SUPABASE_SECRET_KEYS','sb_secret_'),anon:!!Deno.env.get('SUPABASE_ANON_KEY')?.trim(),modernPublishable:!!defaultApiKey('SUPABASE_PUBLISHABLE_KEYS','sb_publishable_'),url:!!Deno.env.get('SUPABASE_URL')?.trim()}));
 const esc=(value:unknown)=>String(value??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]||c));
 const SUPPORTED_LOCALES=new Set(['es','en','fr','pt','it','de','th','fil']);
 function normalizeLocale(value:unknown){const raw=String(value||'').trim().toLowerCase().replace('_','-');const base=raw.split('-')[0];return SUPPORTED_LOCALES.has(raw)?raw:SUPPORTED_LOCALES.has(base)?base:'es';}
@@ -31,7 +35,7 @@ const clubRoleLabel=(role:string,locale:string)=>ROLE_COPY[locale]?.[role]||ROLE
 const federationRoleLabel=clubRoleLabel;
 
 async function callerRpc(base:string,key:string,bearer:string,name:string,payload:Record<string,unknown>){
-  const r=await fetch(`${base}/rest/v1/rpc/${name}`,{method:'POST',headers:{apikey:key,authorization:bearer,'content-type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(7000)});
+  const r=await fetch(`${base}/rest/v1/rpc/${name}`,{method:'POST',headers:{apikey:key,...(bearer?{authorization:bearer}:{}),'content-type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(7000)});
   const text=await r.text();let data:any=null;try{data=text?JSON.parse(text):null}catch{data=text}
   if(!r.ok)throw new Error(typeof data==='object'&&data?.message?String(data.message):`RPC ${name} ${r.status}`);
   return data;
@@ -51,8 +55,8 @@ Deno.serve(async(req:Request)=>{
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(invitationId))return json(400,{ok:false,error:'invalid_invitation_id'});
 
   const base=(Deno.env.get('SUPABASE_URL')||'').replace(/\/+$/,'');
-  const key=Deno.env.get('SUPABASE_ANON_KEY')||'';
-  const resend=Deno.env.get('RESEND_API_KEY')||'';
+  const key=Deno.env.get('SUPABASE_ANON_KEY')?.trim()||defaultApiKey('SUPABASE_PUBLISHABLE_KEYS','sb_publishable_');
+  const resend=Deno.env.get('RESEND_API_KEY')?.trim()||'';
   const from=Deno.env.get('KOMBAX_INVITE_FROM')||'KOMBAX <no-reply@kombax.es>';
   const web=(Deno.env.get('KOMBAX_WEB_URL')||(base==='https://poggsobhtutbuagjiydc.supabase.co'?'https://kombax.es':'')).replace(/\/+$/,'');
   try{const u=new URL(web);if(u.username||u.password||u.pathname!=='/'||u.search||u.hash||!(u.protocol==='https:'||u.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(u.hostname)))throw Error();}catch{return json(503,{ok:false,error:'web_not_configured'});}
@@ -73,13 +77,15 @@ Deno.serve(async(req:Request)=>{
     ?callerRpc(base,key,bearer,'app_kombax_federation_invitation_email_state_v200',{p_invitation_id:invitationId,p_status:status,p_error:error})
     :callerRpc(base,key,bearer,'app_kombax_invitacion_email_estado_v059',{p_invitacion_id:invitationId,p_estado:status==='sent'?'enviado':status==='error'?'error':'pendiente',p_error:error});
   if(student&&(!Number.isFinite(Date.parse(String(invite.expira_en||'')))||Date.parse(String(invite.expira_en))<=Date.now()))return json(409,{ok:false,error:'invite_expired'});
-  let attemptId='',serviceKey='';
+  let attemptId='',serviceKey='',serviceBearer='';
   if(student){
     if(!resend)return json(503,{ok:false,error:'email_not_configured'});
-    serviceKey=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'';
+    serviceKey=defaultApiKey('SUPABASE_SECRET_KEYS','sb_secret_')||Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.trim()||'';
+    // New secret keys are API keys, not JWTs. Keep the caller JWT for the preceding user-scoped authorization RPC.
+    serviceBearer=serviceKey.startsWith('sb_secret_')?'':'Bearer '+serviceKey;
     if(!serviceKey)return json(503,{ok:false,error:'tracking_not_configured'});
     let claim:any;
-    try{claim=await callerRpc(base,serviceKey,'Bearer '+serviceKey,'app_kombax_student_invite_claim_email_r280',{p_invitation_id:invitationId,p_resend:body?.resend===true});}
+    try{claim=await callerRpc(base,serviceKey,serviceBearer,'app_kombax_student_invite_claim_email_r280',{p_invitation_id:invitationId,p_resend:body?.resend===true});}
     catch{return json(503,{ok:false,error:'tracking_unavailable'});}
     if(claim?.status==='already_sent')return json(200,{ok:true,invitation_id:invitationId,status:'already_sent',deduped:true,provider_accepted:true,tracking_recorded:true,type:inviteType});
     if(['expired','not_pending','delivery_unconfirmed','retry_requires_confirmation','resend_too_soon'].includes(claim?.status)){
@@ -128,7 +134,7 @@ Deno.serve(async(req:Request)=>{
   ].join('\n\n');
 
   if(student){
-    const finish=async(outcome:string)=>callerRpc(base,serviceKey,'Bearer '+serviceKey,'app_kombax_student_invite_finish_email_r280',{p_invitation_id:invitationId,p_attempt_id:attemptId,p_outcome:outcome}).then(result=>result===true).catch(()=>false);
+    const finish=async(outcome:string)=>callerRpc(base,serviceKey,serviceBearer,'app_kombax_student_invite_finish_email_r280',{p_invitation_id:invitationId,p_attempt_id:attemptId,p_outcome:outcome}).then(result=>result===true).catch(()=>false);
     let response:Response;
     try{
       response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${resend}`,'content-type':'application/json','Idempotency-Key':'kombax-student-invite/'+attemptId},body:JSON.stringify({from,to:[invite.email],subject,html,text}),signal:AbortSignal.timeout(12000)});
@@ -151,7 +157,7 @@ Deno.serve(async(req:Request)=>{
     const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(JSON.stringify(out));
     // Provider acceptance and database tracking are separate outcomes.
     // Never mark an accepted email as failed merely because tracking failed.
-    const tracked=await updateEmailState('sent',null).then(()=>true).catch(()=>false);
+    const tracked=await updateEmailState('sent',null).then(result=>result===true).catch(()=>false);
     return json(200,{ok:true,invitation_id:invitationId,email:invite.email,status:'sent',provider_accepted:true,tracking_recorded:tracked,provider_id:out?.id||null,type:inviteType,user_locale:locale});
   }catch(error){
     const message=(error instanceof Error?error.message:String(error)).slice(0,900);
