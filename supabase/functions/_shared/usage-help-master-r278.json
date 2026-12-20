@@ -151,7 +151,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         },
         {
@@ -1842,7 +1842,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         },
         {
@@ -1889,7 +1889,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         },
         {
@@ -1931,7 +1931,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         },
         {
@@ -2726,7 +2726,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         }
       ],
@@ -2893,7 +2893,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         }
       ],
@@ -2936,7 +2936,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         }
       ],
@@ -2953,7 +2953,8 @@
         "Elige Añadir capacidad o vinculación y el tipo de perfil que necesitas.",
         "Completa la presentación y guarda el borrador; revisa las condiciones y los datos requeridos.",
         "Solicita la verificación cuando corresponda. Crear un perfil no activa una suscripción ni la publicación automáticamente.",
-        "Club, Marca y Federación tienen sus propios perfiles públicos; las capacidades de una persona se gestionan desde su identidad personal."
+        "Club, Marca y Federación tienen sus propios perfiles públicos; las capacidades de una persona se gestionan desde su identidad personal.",
+        "Al reabrir una solicitud, comprueba los documentos acreditativos guardados. Si consta un documento activo, no hace falta volver a adjuntarlo."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2974,7 +2975,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         },
         {
@@ -3021,7 +3022,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
           "line": 136
         },
         {
