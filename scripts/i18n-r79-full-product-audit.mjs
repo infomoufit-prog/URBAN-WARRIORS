@@ -28,7 +28,18 @@ const verifiedCodeFragments=new Map([
  ['} · revisión privada KOMBAX`,width:',"subtitle:`${app.estado} · revisión privada KOMBAX`,width:"] ,
  [':item.estado,options:[{value:',"?'in_review':item.estado,options:[{value:"]
 ]);
-function isVerifiedCodeFragment(rel,value){if(rel!=='web/js/modules/platform-admin.js'||!verifiedCodeFragments.has(value))return false;return fs.readFileSync(path.join(root,rel),'utf8').includes(verifiedCodeFragments.get(value));}
+function isVerifiedCodeFragment(rel,value){
+ if(rel==='web/js/modules/platform-admin.js'&&verifiedCodeFragments.has(value))return fs.readFileSync(path.join(root,rel),'utf8').includes(verifiedCodeFragments.get(value));
+ if(rel==='web/js/modules/groups-members.js'&&value==="Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'"){
+  const source=fs.readFileSync(path.join(root,rel),'utf8');
+  if(!source.includes("return '<small class=\"muted\">Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'</small>';"))return false;
+  // Validate actual rendered text, including the optional note, rather than translating JS syntax.
+  const rendered=['Acceso KOMBAX: Acceso activo','Acceso KOMBAX: Pendiente de correo de acceso · Completa el correo desde la ficha del alumno.','Acceso KOMBAX: Pendiente de alta en KOMBAX · Revisa la invitación desde esta solicitud.','Acceso KOMBAX: Invitación pendiente de aceptación · Revisa la invitación desde esta solicitud.','Acceso KOMBAX: Estado de acceso sin confirmar'];
+  for(const copy of rendered)for(const locale of locales){const translated=localizeSystemText(copy,locale);if(!translated||translated===copy||translated.includes('Acceso KOMBAX:'))return false;}
+  return true;
+ }
+ return false;
+}
 const unresolved=[];let candidates=0,coveredR78=0,coveredR79=0,coveredLegacy=0;
 for(const abs of walk(path.join(root,'web'))){const rel=path.relative(root,abs).replaceAll('\\','/');for(const value of extract(abs)){const n=norm(value);if(isSportFixtureName(rel,n)||isVerifiedCodeFragment(rel,n))continue;candidates++;if(r79.has(n)){coveredR79++;continue;}if(r78.has(n)){coveredR78++;continue;}const p=probe(n);const missing=[];for(const loc of locales){if(localizeSystemText(p,loc)===p)missing.push(loc);}if(!missing.length){coveredLegacy++;continue;}unresolved.push({file:rel,value:n,missing});}}
 const byFile={};for(const row of unresolved){byFile[row.file]=(byFile[row.file]||0)+1;}
