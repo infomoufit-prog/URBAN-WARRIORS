@@ -1772,6 +1772,591 @@ export const R333_EXTRA_COPY = {
     "Analysiere diesen Verkäuferantrag und empfehle, ob er bereit ist, Informationen benötigt oder eskaliert werden sollte.",
     "วิเคราะห์คำขอผู้ขายนี้ และแนะนำว่าพร้อมแล้ว ต้องการข้อมูลเพิ่ม หรือควรส่งต่อ",
     "Suriin ang kahilingan ng nagbebentang ito at irekomenda kung handa na, kailangan ng impormasyon o dapat i-escalate."
+  ],
+  "Créditos medios usados": [
+    "Average credits used",
+    "Crédits moyens utilisés",
+    "Média de créditos utilizados",
+    "Crediti medi utilizzati",
+    "Durchschnittlich verbrauchte Credits",
+    "เครดิตที่ใช้โดยเฉลี่ย",
+    "Average na credit na nagamit"
+  ],
+  "Coste/interacción": [
+    "Cost/interaction",
+    "Coût/interaction",
+    "Custo/interação",
+    "Costo/interazione",
+    "Kosten/Interaktion",
+    "ต้นทุนต่อการโต้ตอบ",
+    "Gastos/interaction"
+  ],
+  "Migraciones medias": [
+    "Average migrations",
+    "Migrations moyennes",
+    "Média de migrações",
+    "Migrazioni medie",
+    "Durchschnittliche Migrationen",
+    "จำนวนการย้ายข้อมูลเฉลี่ย",
+    "Average na migration"
+  ],
+  "Coste/migración": [
+    "Cost/migration",
+    "Coût/migration",
+    "Custo/migração",
+    "Costo/migrazione",
+    "Kosten/Migration",
+    "ต้นทุนต่อการย้ายข้อมูล",
+    "Gastos/migration"
+  ],
+  "Créditos y coste API": [
+    "Credits and API cost",
+    "Crédits et coût API",
+    "Créditos e custo da API",
+    "Crediti e costo API",
+    "Credits und API-Kosten",
+    "เครดิตและต้นทุน API",
+    "Mga credit at gastos sa API"
+  ],
+  "Economía técnica de Assist y Migrations. El contador anterior permanece en paralelo para comparar el piloto.": [
+    "Technical economics of Assist and Migrations. The previous counter remains in parallel for pilot comparison.",
+    "Économie technique d’Assist et Migrations. L’ancien compteur reste actif en parallèle pour comparer le pilote.",
+    "Economia técnica de Assist e Migrations. O contador anterior mantém-se em paralelo para comparar o piloto.",
+    "Economia tecnica di Assist e Migrations. Il contatore precedente rimane in parallelo per confrontare il pilota.",
+    "Technische Kosten von Assist und Migrations. Der bisherige Zähler bleibt zum Pilotvergleich parallel bestehen.",
+    "ต้นทุนทางเทคนิคของ Assist และ Migrations ตัวนับเดิมยังทำงานคู่กันเพื่อเปรียบเทียบโครงการนำร่อง",
+    "Technical economics ng Assist at Migrations. Mananatili ang dating counter para sa paghahambing ng pilot."
+  ],
+  "Créditos consumidos": [
+    "Credits consumed",
+    "Crédits consommés",
+    "Créditos utilizados",
+    "Crediti consumati",
+    "Verbrauchte Credits",
+    "เครดิตที่ใช้ไป",
+    "Mga nagamit na credit"
+  ],
+  "Ahorro estimado por caché": [
+    "Estimated cache savings",
+    "Économies estimées grâce au cache",
+    "Poupança estimada por cache",
+    "Risparmio stimato tramite cache",
+    "Geschätzte Cache-Einsparungen",
+    "การประหยัดโดยประมาณจากแคช",
+    "Tinatayang matitipid sa cache"
+  ],
+  "Aún no hay monederos con actividad.": [
+    "There are no active wallets yet.",
+    "Aucun portefeuille n’a encore d’activité.",
+    "Ainda não há carteiras com atividade.",
+    "Non ci sono ancora portafogli attivi.",
+    "Noch keine Wallets mit Aktivität.",
+    "ยังไม่มีกระเป๋าเงินที่มีการใช้งาน",
+    "Wala pang wallet na may activity."
+  ],
+  "Referencia QA inicial: Basic 500 créditos / ~1,25 € / ~80 interacciones; Premium 1.000 / ~2,50 € / ~160; Enterprise 2.000 / ~5,00 € / ~320. Estas cifras se recalibrarán con el piloto.": [
+    "Initial QA reference: Basic 500 credits / ~€1.25 / ~80 interactions; Premium 1,000 / ~€2.50 / ~160; Enterprise 2,000 / ~€5.00 / ~320. These figures will be recalibrated during the pilot.",
+    "Référence QA initiale : Basic 500 crédits / ~1,25 € / ~80 interactions ; Premium 1 000 / ~2,50 € / ~160 ; Enterprise 2 000 / ~5,00 € / ~320. Ces chiffres seront recalibrés pendant le pilote.",
+    "Referência QA inicial: Basic 500 créditos / ~1,25 € / ~80 interações; Premium 1.000 / ~2,50 € / ~160; Enterprise 2.000 / ~5,00 € / ~320. Estes valores serão recalibrados durante o piloto.",
+    "Riferimento QA iniziale: Basic 500 crediti / ~1,25 € / ~80 interazioni; Premium 1.000 / ~2,50 € / ~160; Enterprise 2.000 / ~5,00 € / ~320. Questi valori saranno ricalibrati durante il pilota.",
+    "Erste QA-Referenz: Basic 500 Credits / ~1,25 € / ~80 Interaktionen; Premium 1.000 / ~2,50 € / ~160; Enterprise 2.000 / ~5,00 € / ~320. Diese Werte werden im Pilotbetrieb neu kalibriert.",
+    "ข้อมูลอ้างอิง QA เบื้องต้น: Basic 500 เครดิต / ~1.25 ยูโร / ~80 การโต้ตอบ; Premium 1,000 / ~2.50 ยูโร / ~160; Enterprise 2,000 / ~5.00 ยูโร / ~320 ตัวเลขจะปรับใหม่ระหว่างโครงการนำร่อง",
+    "Panimulang QA reference: Basic 500 credit / ~€1.25 / ~80 interaction; Premium 1,000 / ~€2.50 / ~160; Enterprise 2,000 / ~€5.00 / ~320. Ire-recalibrate ang mga bilang sa pilot."
+  ],
+  "Conversación preparada": [
+    "Conversation prepared",
+    "Discussion préparée",
+    "Conversa preparada",
+    "Conversazione preparata",
+    "Unterhaltung vorbereitet",
+    "เตรียมการสนทนาแล้ว",
+    "Handa na ang pag-uusap"
+  ],
+  "Escribe una instrucción o utiliza una acción rápida.": [
+    "Write an instruction or use a quick action.",
+    "Écrivez une instruction ou utilisez une action rapide.",
+    "Escreva uma instrução ou utilize uma ação rápida.",
+    "Scrivi un’istruzione o usa un’azione rapida.",
+    "Schreibe eine Anweisung oder nutze eine Schnellaktion.",
+    "เขียนคำสั่งหรือใช้การดำเนินการด่วน",
+    "Magsulat ng instruction o gumamit ng quick action."
+  ],
+  "No se pudo completar esta consulta. Puedes volver a intentarlo.": [
+    "This query could not be completed. You can try again.",
+    "Cette demande n’a pas pu être traitée. Vous pouvez réessayer.",
+    "Não foi possível concluir esta consulta. Pode tentar novamente.",
+    "Impossibile completare questa richiesta. Puoi riprovare.",
+    "Diese Anfrage konnte nicht abgeschlossen werden. Du kannst es erneut versuchen.",
+    "ไม่สามารถดำเนินการคำขอนี้ได้ ลองอีกครั้งได้",
+    "Hindi nakumpleto ang query na ito. Maaari mong subukan muli."
+  ],
+  "Conversaciones y análisis": [
+    "Conversations and analyses",
+    "Discussions et analyses",
+    "Conversas e análises",
+    "Conversazioni e analisi",
+    "Unterhaltungen und Analysen",
+    "การสนทนาและการวิเคราะห์",
+    "Mga pag-uusap at pagsusuri"
+  ],
+  "+ Análisis del piloto": [
+    "+ Pilot analysis",
+    "+ Analyse du pilote",
+    "+ Análise do piloto",
+    "+ Analisi del pilota",
+    "+ Pilotanalyse",
+    "+ วิเคราะห์โครงการนำร่อง",
+    "+ Pilot analysis"
+  ],
+  "No hay conversaciones guardadas todavía.": [
+    "There are no saved conversations yet.",
+    "Aucune discussion enregistrée pour le moment.",
+    "Ainda não há conversas guardadas.",
+    "Non ci sono ancora conversazioni salvate.",
+    "Noch keine gespeicherten Unterhaltungen.",
+    "ยังไม่มีการสนทนาที่บันทึกไว้",
+    "Wala pang naka-save na pag-uusap."
+  ],
+  "Clasifica cada entrada y envíala al agente adecuado. Máximo 10 MB por archivo y 3 documentos por análisis.": [
+    "Classify each item and send it to the appropriate agent. Maximum 10 MB per file and 3 documents per analysis.",
+    "Classez chaque élément et envoyez-le à l’agent approprié. Maximum 10 Mo par fichier et 3 documents par analyse.",
+    "Classifique cada entrada e envie-a ao agente adequado. Máximo de 10 MB por ficheiro e 3 documentos por análise.",
+    "Classifica ogni elemento e invialo all’agente appropriato. Massimo 10 MB per file e 3 documenti per analisi.",
+    "Klassifiziere jeden Eingang und sende ihn an den passenden Agenten. Maximal 10 MB pro Datei und 3 Dokumente pro Analyse.",
+    "จัดหมวดหมู่แต่ละรายการและส่งให้ตัวแทนที่เหมาะสม สูงสุด 10 MB ต่อไฟล์และ 3 เอกสารต่อการวิเคราะห์",
+    "Uriin ang bawat entry at ipadala sa tamang agent. Maximum na 10 MB bawat file at 3 dokumento bawat analysis."
+  ],
+  "Título o referencia": [
+    "Title or reference",
+    "Titre ou référence",
+    "Título ou referência",
+    "Titolo o riferimento",
+    "Titel oder Referenz",
+    "ชื่อเรื่องหรือหมายเลขอ้างอิง",
+    "Pamagat o reference"
+  ],
+  "Los documentos entrantes quedarán clasificados aquí.": [
+    "Incoming documents will be classified here.",
+    "Les documents entrants seront classés ici.",
+    "Os documentos recebidos serão classificados aqui.",
+    "I documenti in arrivo saranno classificati qui.",
+    "Eingehende Dokumente werden hier klassifiziert.",
+    "เอกสารขาเข้าจะถูกจัดหมวดหมู่ที่นี่",
+    "Dito mauuri ang mga papasok na dokumento."
+  ],
+  "Instrucción para {VAR}": [
+    "Instruction for {VAR}",
+    "Instruction pour {VAR}",
+    "Instrução para {VAR}",
+    "Istruzione per {VAR}",
+    "Anweisung für {VAR}",
+    "คำสั่งสำหรับ {VAR}",
+    "Instruction para kay {VAR}"
+  ],
+  "Rápida · uso diario": [
+    "Quick · daily use",
+    "Rapide · usage quotidien",
+    "Rápida · utilização diária",
+    "Rapida · uso quotidiano",
+    "Schnell · tägliche Nutzung",
+    "รวดเร็ว · ใช้ประจำวัน",
+    "Mabilis · araw-araw na paggamit"
+  ],
+  "Acceso exclusivo Owner": [
+    "Owner-only access",
+    "Accès réservé à Owner",
+    "Acesso exclusivo do Owner",
+    "Accesso riservato a Owner",
+    "Zugriff nur für Owner",
+    "การเข้าถึงเฉพาะ Owner",
+    "Access para sa Owner lamang"
+  ],
+  "Autonomía operativa con control": [
+    "Operational autonomy with control",
+    "Autonomie opérationnelle sous contrôle",
+    "Autonomia operacional com controlo",
+    "Autonomia operativa con controllo",
+    "Operative Autonomie mit Kontrolle",
+    "ความเป็นอิสระในการดำเนินงานพร้อมการควบคุม",
+    "Operational autonomy na may kontrol"
+  ],
+  "Los borradores usan datos agregados. Una publicación PDF exige revisión Owner.": [
+    "Drafts use aggregated data. Publishing a PDF requires Owner review.",
+    "Les brouillons utilisent des données agrégées. Publier un PDF exige une vérification Owner.",
+    "Os rascunhos usam dados agregados. Publicar um PDF exige revisão do Owner.",
+    "Le bozze usano dati aggregati. Pubblicare un PDF richiede la revisione Owner.",
+    "Entwürfe nutzen aggregierte Daten. Die PDF-Veröffentlichung erfordert eine Owner-Prüfung.",
+    "ฉบับร่างใช้ข้อมูลรวม การเผยแพร่ PDF ต้องผ่านการตรวจสอบโดย Owner",
+    "Aggregated data ang ginagamit ng draft. Kailangan ng Owner review para mag-publish ng PDF."
+  ],
+  "Todavía no hay informes generados con datos del piloto.": [
+    "No reports have been generated from pilot data yet.",
+    "Aucun rapport n’a encore été généré à partir des données du pilote.",
+    "Ainda não foram gerados relatórios com dados do piloto.",
+    "Non sono ancora stati generati report con i dati del pilota.",
+    "Noch keine Berichte aus Pilotdaten erstellt.",
+    "ยังไม่มีรายงานที่สร้างจากข้อมูลโครงการนำร่อง",
+    "Wala pang report na nabuo mula sa pilot data."
+  ],
+  "Informe creado como borrador para revisión Owner.": [
+    "Report created as a draft for Owner review.",
+    "Rapport créé en brouillon pour vérification Owner.",
+    "Relatório criado como rascunho para revisão do Owner.",
+    "Report creato come bozza per la revisione Owner.",
+    "Bericht als Entwurf für Owner-Prüfung erstellt.",
+    "สร้างรายงานฉบับร่างเพื่อให้ Owner ตรวจสอบแล้ว",
+    "Ginawa ang report bilang draft para sa Owner review."
+  ],
+  "Clubes piloto": [
+    "Pilot clubs",
+    "Clubs pilotes",
+    "Clubes do piloto",
+    "Club pilota",
+    "Pilotvereine",
+    "สโมสรนำร่อง",
+    "Mga pilot club"
+  ],
+  "Eventos públicos": [
+    "Public events",
+    "Événements publics",
+    "Eventos abertos ao público",
+    "Eventi pubblici",
+    "Öffentliche Veranstaltungen",
+    "กิจกรรมสาธารณะ",
+    "Mga pampublikong event"
+  ],
+  "Créditos": [
+    "Credits",
+    "Crédits",
+    "Créditos disponíveis",
+    "Crediti",
+    "Credits",
+    "เครดิต",
+    "Mga credit"
+  ],
+  "No hay clubes pendientes en esta lista.": [
+    "There are no pending clubs in this list.",
+    "Aucun club en attente dans cette liste.",
+    "Não existem clubes pendentes nesta lista.",
+    "Non ci sono club in sospeso in questo elenco.",
+    "Keine ausstehenden Vereine in dieser Liste.",
+    "ไม่มีสโมสรที่รอดำเนินการในรายการนี้",
+    "Walang nakabinbing club sa listahang ito."
+  ],
+  "Página": [
+    "Page",
+    "Page",
+    "Página atual",
+    "Pagina",
+    "Seite",
+    "หน้า",
+    "Pahina"
+  ],
+  "de {VAR} · {VAR} perfiles": [
+    "of {VAR} · {VAR} profiles",
+    "sur {VAR} · {VAR} profils",
+    "de {VAR} · {VAR} perfis",
+    "di {VAR} · {VAR} profili",
+    "von {VAR} · {VAR} Profile",
+    "จาก {VAR} · {VAR} โปรไฟล์",
+    "sa {VAR} · {VAR} profile"
+  ],
+  "VERIFICACIÓN PROFESIONAL · R118": [
+    "PROFESSIONAL VERIFICATION · R118",
+    "VÉRIFICATION PROFESSIONNELLE · R118",
+    "VERIFICAÇÃO PROFISSIONAL · R118",
+    "VERIFICA PROFESSIONALE · R118",
+    "BERUFLICHE VERIFIZIERUNG · R118",
+    "การยืนยันวิชาชีพ · R118",
+    "PROPESYONAL NA VERIFICATION · R118"
+  ],
+  "Cada credencial se revisa de forma independiente. La evidencia es privada y una aprobación solo certifica esta credencial concreta.": [
+    "Each credential is reviewed independently. Evidence is private and approval certifies only that specific credential.",
+    "Chaque accréditation est vérifiée indépendamment. Les justificatifs sont privés et l’approbation ne certifie que cette accréditation précise.",
+    "Cada credencial é revista de forma independente. A prova é privada e uma aprovação certifica apenas essa credencial específica.",
+    "Ogni credenziale è verificata separatamente. La documentazione è privata e l’approvazione certifica solo quella credenziale specifica.",
+    "Jeder Nachweis wird einzeln geprüft. Die Belege sind privat, und eine Genehmigung bestätigt nur diesen konkreten Nachweis.",
+    "ตรวจสอบข้อมูลรับรองแต่ละรายการแยกกัน หลักฐานเป็นส่วนตัว และการอนุมัติรับรองเฉพาะรายการนั้น",
+    "Hiwalay na sinusuri ang bawat kredensyal. Pribado ang ebidensya at ang approval ay para lamang sa partikular na kredensyal."
+  ],
+  "Declaración de autenticidad": [
+    "Declaration of authenticity",
+    "Déclaration d’authenticité",
+    "Declaração de autenticidade",
+    "Dichiarazione di autenticità",
+    "Echtheitserklärung",
+    "คำรับรองความถูกต้อง",
+    "Deklarasyon ng pagiging tunay"
+  ],
+  "Abrir evidencia": [
+    "Open evidence",
+    "Ouvrir les justificatifs",
+    "Abrir comprovativo",
+    "Apri documentazione",
+    "Nachweis öffnen",
+    "เปิดหลักฐาน",
+    "Buksan ang ebidensya"
+  ],
+  "Aprobar certifica únicamente esta acreditación. No valida automáticamente todas las afirmaciones del perfil.": [
+    "Approval certifies only this accreditation. It does not automatically validate every claim in the profile.",
+    "L’approbation certifie uniquement cette accréditation. Elle ne valide pas automatiquement toutes les affirmations du profil.",
+    "A aprovação certifica apenas esta acreditação. Não valida automaticamente todas as afirmações do perfil.",
+    "L’approvazione certifica solo questo accreditamento. Non convalida automaticamente tutte le dichiarazioni del profilo.",
+    "Die Genehmigung bestätigt nur diese Akkreditierung. Sie validiert nicht automatisch alle Angaben im Profil.",
+    "การอนุมัติรับรองเฉพาะการรับรองนี้ ไม่ยืนยันข้อความอ้างทั้งหมดในโปรไฟล์โดยอัตโนมัติ",
+    "Ang approval ay para lamang sa accreditation na ito. Hindi nito awtomatikong vina-validate ang lahat ng claim sa profile."
+  ],
+  "Rechazar / solicitar corrección": [
+    "Reject / request correction",
+    "Refuser / demander une correction",
+    "Rejeitar / pedir correção",
+    "Rifiuta / richiedi correzione",
+    "Ablehnen / Korrektur anfordern",
+    "ปฏิเสธ / ขอแก้ไข",
+    "Tanggihan / humiling ng pagwawasto"
+  ],
+  "SESIÓN OWNER": [
+    "OWNER SESSION",
+    "SESSION OWNER",
+    "SESSÃO OWNER",
+    "SESSIONE OWNER",
+    "OWNER-SITZUNG",
+    "เซสชัน OWNER",
+    "OWNER SESSION"
+  ],
+  "Administración KOMBAX activa": [
+    "KOMBAX administration active",
+    "Administration KOMBAX active",
+    "Administração KOMBAX ativa",
+    "Amministrazione KOMBAX attiva",
+    "KOMBAX-Verwaltung aktiv",
+    "การดูแลระบบ KOMBAX เปิดใช้งานแล้ว",
+    "Aktibo ang KOMBAX administration"
+  ],
+  "Ocultar del perfil público": [
+    "Hide from public profile",
+    "Masquer du profil public",
+    "Ocultar do perfil público",
+    "Nascondi dal profilo pubblico",
+    "Im öffentlichen Profil ausblenden",
+    "ซ่อนจากโปรไฟล์สาธารณะ",
+    "Itago sa pampublikong profile"
+  ],
+  "Publicar credencial verificada": [
+    "Publish verified credential",
+    "Publier l’accréditation vérifiée",
+    "Publicar credencial verificada no perfil",
+    "Pubblica credenziale verificata",
+    "Verifizierten Nachweis veröffentlichen",
+    "เผยแพร่ข้อมูลรับรองที่ยืนยันแล้ว",
+    "I-publish ang verified na kredensyal"
+  ],
+  "Licencia, titulación, colegiación…": [
+    "Licence, qualification, professional registration…",
+    "Licence, diplôme, inscription professionnelle…",
+    "Licença, habilitação, inscrição profissional…",
+    "Licenza, titolo, iscrizione all’albo…",
+    "Lizenz, Abschluss, Berufsregistrierung…",
+    "ใบอนุญาต วุฒิการศึกษา การขึ้นทะเบียนวิชาชีพ…",
+    "Lisensya, kwalipikasyon, professional registration…"
+  ],
+  "Declaro que la información y documentación aportadas son auténticas y autorizo a KOMBAX a utilizarlas para verificar esta credencial.": [
+    "I declare that the information and documents provided are authentic and authorise KOMBAX to use them to verify this credential.",
+    "Je déclare que les informations et documents fournis sont authentiques et j’autorise KOMBAX à les utiliser pour vérifier cette accréditation.",
+    "Declaro que as informações e os documentos fornecidos são autênticos e autorizo o KOMBAX a utilizá-los para verificar esta credencial.",
+    "Dichiaro che le informazioni e la documentazione fornite sono autentiche e autorizzo KOMBAX a utilizzarle per verificare questa credenziale.",
+    "Ich erkläre, dass die bereitgestellten Informationen und Dokumente echt sind, und erlaube KOMBAX, sie zur Prüfung dieses Nachweises zu verwenden.",
+    "ข้าพเจ้ารับรองว่าข้อมูลและเอกสารที่ส่งเป็นของจริง และอนุญาตให้ KOMBAX ใช้ตรวจสอบข้อมูลรับรองนี้",
+    "Idinedeklara kong tunay ang impormasyon at dokumentong ibinigay at pinahihintulutan ko ang KOMBAX na gamitin ang mga ito para i-verify ang kredensyal na ito."
+  ],
+  "Adjunta la evidencia de la acreditación.": [
+    "Attach the accreditation evidence.",
+    "Joignez les justificatifs d’accréditation.",
+    "Anexe a prova da acreditação.",
+    "Allega la documentazione dell’accreditamento.",
+    "Füge den Akkreditierungsnachweis bei.",
+    "แนบหลักฐานการรับรอง",
+    "Ilakip ang ebidensya ng accreditation."
+  ],
+  "Debes aceptar la declaración de autenticidad antes de enviar la credencial.": [
+    "You must accept the declaration of authenticity before submitting the credential.",
+    "Vous devez accepter la déclaration d’authenticité avant d’envoyer l’accréditation.",
+    "Deve aceitar a declaração de autenticidade antes de enviar a credencial.",
+    "Devi accettare la dichiarazione di autenticità prima di inviare la credenziale.",
+    "Du musst die Echtheitserklärung akzeptieren, bevor du den Nachweis einreichst.",
+    "ต้องยอมรับคำรับรองความถูกต้องก่อนส่งข้อมูลรับรอง",
+    "Dapat tanggapin ang deklarasyon ng pagiging tunay bago isumite ang kredensyal."
+  ],
+  "Preparando acreditación…": [
+    "Preparing accreditation…",
+    "Préparation de l’accréditation…",
+    "A preparar a acreditação…",
+    "Preparazione dell’accreditamento…",
+    "Akkreditierung wird vorbereitet…",
+    "กำลังเตรียมการรับรอง…",
+    "Inihahanda ang accreditation…"
+  ],
+  "KOMBAX no devolvió una credencial verificable.": [
+    "KOMBAX did not return a verifiable credential.",
+    "KOMBAX n’a pas renvoyé d’accréditation vérifiable.",
+    "O KOMBAX não devolveu uma credencial verificável.",
+    "KOMBAX non ha restituito una credenziale verificabile.",
+    "KOMBAX hat keinen überprüfbaren Nachweis zurückgegeben.",
+    "KOMBAX ไม่ได้ส่งคืนข้อมูลรับรองที่ตรวจสอบได้",
+    "Walang ibinalik na mabe-verify na kredensyal ang KOMBAX."
+  ],
+  "Enviando a revisión…": [
+    "Submitting for review…",
+    "Envoi pour vérification…",
+    "A enviar para revisão…",
+    "Invio per revisione…",
+    "Wird zur Prüfung eingereicht…",
+    "กำลังส่งเพื่อตรวจสอบ…",
+    "Isinusumite para sa review…"
+  ],
+  "Acreditación enviada a revisión KOMBAX": [
+    "Accreditation submitted for KOMBAX review",
+    "Accréditation envoyée pour vérification KOMBAX",
+    "Acreditação enviada para revisão pelo KOMBAX",
+    "Accreditamento inviato alla revisione KOMBAX",
+    "Akkreditierung zur KOMBAX-Prüfung eingereicht",
+    "ส่งการรับรองให้ KOMBAX ตรวจสอบแล้ว",
+    "Naisumite ang accreditation para sa KOMBAX review"
+  ],
+  "Enviar acreditación a verificación": [
+    "Submit accreditation for verification",
+    "Envoyer l’accréditation pour vérification",
+    "Enviar acreditação para verificação",
+    "Invia accreditamento per verifica",
+    "Akkreditierung zur Verifizierung einreichen",
+    "ส่งการรับรองเพื่อยืนยัน",
+    "Isumite ang accreditation para sa verification"
+  ],
+  "Credencial ocultada del perfil público": [
+    "Credential hidden from public profile",
+    "Accréditation masquée du profil public",
+    "Credencial ocultada do perfil público",
+    "Credenziale nascosta dal profilo pubblico",
+    "Nachweis im öffentlichen Profil ausgeblendet",
+    "ซ่อนข้อมูลรับรองจากโปรไฟล์สาธารณะแล้ว",
+    "Nakatago na ang kredensyal sa pampublikong profile"
+  ],
+  "Declaración de autenticidad registrada": [
+    "Declaration of authenticity recorded",
+    "Déclaration d’authenticité enregistrée",
+    "Declaração de autenticidade registada",
+    "Dichiarazione di autenticità registrata",
+    "Echtheitserklärung erfasst",
+    "บันทึกคำรับรองความถูกต้องแล้ว",
+    "Naitala ang deklarasyon ng pagiging tunay"
+  ],
+  "La acreditación caducada no se publica.": [
+    "Expired accreditation is not published.",
+    "Une accréditation expirée n’est pas publiée.",
+    "A acreditação expirada não é publicada.",
+    "L’accreditamento scaduto non viene pubblicato.",
+    "Abgelaufene Akkreditierung wird nicht veröffentlicht.",
+    "ไม่เผยแพร่การรับรองที่หมดอายุ",
+    "Hindi pina-publish ang expired na accreditation."
+  ],
+  "VERIFICACIÓN DOCUMENTAL": [
+    "DOCUMENT VERIFICATION",
+    "VÉRIFICATION DOCUMENTAIRE",
+    "VERIFICAÇÃO DOCUMENTAL",
+    "VERIFICA DOCUMENTALE",
+    "DOKUMENTENPRÜFUNG",
+    "การตรวจสอบเอกสาร",
+    "DOCUMENT VERIFICATION"
+  ],
+  "El documento se guarda de forma privada. Solo publicaremos los datos de una credencial después de verificarla y cuando tú decidas hacerla visible.": [
+    "The document is stored privately. We will publish credential information only after verifying it and when you choose to make it visible.",
+    "Le document est conservé de manière privée. Nous ne publierons les données d’une accréditation qu’après vérification et lorsque vous choisirez de les rendre visibles.",
+    "O documento é guardado de forma privada. Só publicaremos os dados de uma credencial após a verificar e quando decidir torná-la visível.",
+    "Il documento è conservato privatamente. Pubblicheremo i dati di una credenziale solo dopo la verifica e quando deciderai di renderla visibile.",
+    "Das Dokument wird privat gespeichert. Angaben zu einem Nachweis veröffentlichen wir erst nach der Prüfung und wenn du sie sichtbar machen möchtest.",
+    "เก็บเอกสารเป็นส่วนตัว เราจะเผยแพร่ข้อมูลรับรองหลังตรวจสอบและเมื่อคุณเลือกให้แสดงเท่านั้น",
+    "Pribadong sine-save ang dokumento. Ilalathala lamang ang detalye ng kredensyal pagkatapos ma-verify at kapag pinili mong ipakita ito."
+  ],
+  "Enlace oficial de verificación opcional": [
+    "Optional official verification link",
+    "Lien officiel de vérification facultatif",
+    "Ligação oficial de verificação opcional",
+    "Link ufficiale di verifica facoltativo",
+    "Optionaler offizieller Verifizierungslink",
+    "ลิงก์ยืนยันอย่างเป็นทางการ (ไม่บังคับ)",
+    "Opsyonal na opisyal na verification link"
+  ],
+  "Documento de evidencia": [
+    "Supporting document",
+    "Document justificatif",
+    "Documento comprovativo",
+    "Documento probatorio",
+    "Nachweisdokument",
+    "เอกสารหลักฐาน",
+    "Dokumento ng ebidensya"
+  ],
+  "PDF, JPG, PNG o WEBP · máximo 15 MB · almacenamiento privado.": [
+    "PDF, JPG, PNG or WEBP · maximum 15 MB · private storage.",
+    "PDF, JPG, PNG ou WEBP · 15 Mo maximum · stockage privé.",
+    "PDF, JPG, PNG ou WEBP · máximo de 15 MB · armazenamento privado.",
+    "PDF, JPG, PNG o WEBP · massimo 15 MB · archiviazione privata.",
+    "PDF, JPG, PNG oder WEBP · maximal 15 MB · privater Speicher.",
+    "PDF, JPG, PNG หรือ WEBP · สูงสุด 15 MB · จัดเก็บแบบส่วนตัว",
+    "PDF, JPG, PNG o WEBP · maximum na 15 MB · pribadong storage."
+  ],
+  "Si la credencial se verifica y posteriormente la publico, permitir mostrar también la referencia pública.": [
+    "If the credential is verified and I later publish it, allow the public reference to be displayed as well.",
+    "Si l’accréditation est vérifiée et que je la publie ensuite, autoriser également l’affichage de la référence publique.",
+    "Se a credencial for verificada e depois a publicar, permitir também a apresentação da referência pública.",
+    "Se la credenziale viene verificata e successivamente la pubblico, consenti anche la visualizzazione del riferimento pubblico.",
+    "Wenn der Nachweis verifiziert ist und ich ihn später veröffentliche, darf auch die öffentliche Referenz angezeigt werden.",
+    "หากข้อมูลรับรองได้รับการยืนยันและฉันเผยแพร่ภายหลัง อนุญาตให้แสดงข้อมูลอ้างอิงสาธารณะด้วย",
+    "Kung ma-verify ang kredensyal at i-publish ko ito kalaunan, payagan ding ipakita ang pampublikong reference."
+  ],
+  "Acreditación": [
+    "Accreditation",
+    "Accréditation",
+    "Acreditação",
+    "Accreditamento",
+    "Akkreditierung",
+    "การรับรอง",
+    "Accreditation"
+  ],
+  "Una sola identidad pública. Las capacidades y credenciales se verifican por separado.": [
+    "One public identity. Capabilities and credentials are verified separately.",
+    "Une seule identité publique. Les capacités et accréditations sont vérifiées séparément.",
+    "Uma única identidade pública. As capacidades e credenciais são verificadas separadamente.",
+    "Una sola identità pubblica. Capacità e credenziali sono verificate separatamente.",
+    "Eine einzige öffentliche Identität. Funktionen und Nachweise werden separat verifiziert.",
+    "ตัวตนสาธารณะเดียว ความสามารถและข้อมูลรับรองได้รับการยืนยันแยกกัน",
+    "Iisang pampublikong identity. Hiwalay na vina-verify ang mga capability at kredensyal."
+  ],
+  "Opcional. Si lo dejas vacío, se genera automáticamente a partir del nombre.": [
+    "Optional. If left blank, it is generated automatically from the name.",
+    "Facultatif. Si le champ est vide, il est généré automatiquement à partir du nom.",
+    "Opcional. Se deixar em branco, é gerado automaticamente a partir do nome.",
+    "Facoltativo. Se lasciato vuoto, viene generato automaticamente dal nome.",
+    "Optional. Wenn das Feld leer bleibt, wird es automatisch aus dem Namen erzeugt.",
+    "ไม่บังคับ หากเว้นว่าง ระบบจะสร้างจากชื่อโดยอัตโนมัติ",
+    "Opsyonal. Kapag iniwang blangko, awtomatikong gagawin mula sa pangalan."
+  ],
+  "JPG, PNG, WEBP o foto HEIC/HEIF/AVIF del móvil. KOMBAX optimiza la imagen antes de publicarla.": [
+    "JPG, PNG, WEBP or a mobile HEIC/HEIF/AVIF photo. KOMBAX optimises the image before publishing.",
+    "JPG, PNG, WEBP ou photo mobile HEIC/HEIF/AVIF. KOMBAX optimise l’image avant publication.",
+    "JPG, PNG, WEBP ou foto HEIC/HEIF/AVIF do telemóvel. O KOMBAX otimiza a imagem antes de a publicar.",
+    "JPG, PNG, WEBP o foto HEIC/HEIF/AVIF dal cellulare. KOMBAX ottimizza l’immagine prima di pubblicarla.",
+    "JPG, PNG, WEBP oder HEIC/HEIF/AVIF-Handyfoto. KOMBAX optimiert das Bild vor der Veröffentlichung.",
+    "JPG, PNG, WEBP หรือภาพ HEIC/HEIF/AVIF จากมือถือ KOMBAX ปรับภาพให้เหมาะสมก่อนเผยแพร่",
+    "JPG, PNG, WEBP o HEIC/HEIF/AVIF na larawan mula sa mobile. Ino-optimize ng KOMBAX ang larawan bago i-publish."
+  ],
+  "Mi Showcase aún no está habilitado": [
+    "My Showcase is not enabled yet",
+    "Mon Showcase n’est pas encore activé",
+    "O meu Showcase ainda não está ativo",
+    "Il mio Showcase non è ancora abilitato",
+    "Mein Showcase ist noch nicht aktiviert",
+    "Showcase ของฉันยังไม่เปิดใช้งาน",
+    "Hindi pa naka-enable ang Aking Showcase"
   ]
 };
 
