@@ -13,3 +13,5 @@ const copy={
 const keys=['free','discover','showcase','social','events','title','register','login','profile','body','continue','contactGate','purchaseGate','socialPreview','socialEmpty','purchase','contact','privacy'];
 export function publicEntryCopy(locale='es'){const values=copy[String(locale).toLowerCase().split('-')[0]]||copy.en;return Object.fromEntries(keys.map((key,i)=>[key,values[i]]));}
 export const PUBLIC_SOCIAL_PREVIEW_LIMIT=12;
+
+export const publicEventDateCopy=locale=>({es:['Próximo evento','Fecha pasada'],ca:['Proper esdeveniment','Data passada'],en:['Upcoming event','Past date'],fr:['Événement à venir','Date passée'],pt:['Próximo evento','Data passada'],it:['Prossimo evento','Data passata'],de:['Kommende Veranstaltung','Vergangenes Datum'],th:['กิจกรรมที่กำลังจะมาถึง','วันที่ผ่านมา'],fil:['Paparating na event','Lumipas na petsa']})[String(locale).split('-')[0]]||['Upcoming event','Past date'];
