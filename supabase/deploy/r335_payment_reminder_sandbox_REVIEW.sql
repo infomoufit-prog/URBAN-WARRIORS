@@ -30,6 +30,14 @@ drop policy if exists kx_reminder_test_delivery_own_r335 on public.kx_reminder_t
 create policy kx_reminder_test_delivery_own_r335 on public.kx_reminder_test_delivery_r335 for select to authenticated using (
  exists(select 1 from public.kx_reminder_test_runs_r335 r where r.id=run_id)
 );
+-- Even other administrators of the same club cannot see a recipient's test notification via table reads.
+drop policy if exists kx_reminder_test_notice_recipient_r335 on public.notificaciones;
+create policy kx_reminder_test_notice_recipient_r335 on public.notificaciones as restrictive for all to authenticated
+using (tipo<>'aviso_cobro_test' or perfil_id=(select auth.uid()))
+with check (tipo<>'aviso_cobro_test' or perfil_id=(select auth.uid()));
+drop policy if exists kx_reminder_test_notice_service_insert_r335 on public.notificaciones;
+create policy kx_reminder_test_notice_service_insert_r335 on public.notificaciones as restrictive for insert to authenticated
+with check (tipo<>'aviso_cobro_test');
 -- Internal service-only RPCs; the Edge Function authenticates the bearer and never accepts a recipient.
 create or replace function public.app_kx_reminder_test_begin_internal_r335(p_run_id uuid,p_club_id uuid,p_admin_id uuid)
 returns boolean language plpgsql security invoker set search_path='' as $$
