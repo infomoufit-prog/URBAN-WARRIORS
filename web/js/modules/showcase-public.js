@@ -22,7 +22,7 @@ const currency=value=>/^[A-Z]{3}$/.test(String(value||''))?value:'EUR';
 const isInternal=r=>r?.demo===true||SAMPLE_SLUGS.has(r?.slug)||/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST|\bfictici[oa]\b|\bde demostraci[oó]n\b)/i.test([r?.nombre,r?.resumen].join(' '));
 function selectProduct(r,{demo=false,publicDemoCatalog=false}={}){
   const publicDemo=publicDemoCatalog&&r?.demo===true&&r?.can_continue===false&&!/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST)/i.test([r?.slug,r?.nombre,r?.resumen].join(' '));
-  if(!uuid(r?.id)||!String(r?.nombre||'').trim()||!String(r?.resumen||r?.descripcion||'').trim()||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&!publicDemo&&isInternal(r)))return null;
+  if(!uuid(r?.id)||!String(r?.nombre||'').trim()||(!publicDemo&&!String(r?.resumen||r?.descripcion||'').trim())||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&!publicDemo&&isInternal(r)))return null;
   return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda),demo:publicDemo,canContinue:!publicDemo&&r.can_continue!==false};
 }
 function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
