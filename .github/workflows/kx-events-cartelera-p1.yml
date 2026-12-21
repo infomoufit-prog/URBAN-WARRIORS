@@ -48,3 +48,4 @@ jobs:
             export KX_QA_CHROME="$(node --input-type=module -e "import {chromium} from 'file://$KX_PLAYWRIGHT_MODULE';console.log(chromium.executablePath())")"
           fi
           node qa/browser-attendance-premium.mjs
+          node qa/browser-sport-id.mjs
