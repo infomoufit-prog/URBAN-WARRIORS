@@ -2878,12 +2878,12 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "6426d968b0543945683e1939b0d9171a36fba3ac054685cfab1ac0c94f307ea0",
-      "lines": 28,
+      "sha256": "d281ea351f2348dfbd0501d4a6d85d7e4b8675f99fdec48749de216445e1b4da",
+      "lines": 41,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 15
+          "line": 25
         }
       ],
       "repositories": [],
@@ -3151,8 +3151,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
-      "lines": 81,
+      "sha256": "6f1e68bf73d87a8379dd38378c6290424a3cc36411327cfb23a1f31cfab7018f",
+      "lines": 94,
       "exports": [],
       "repositories": [],
       "imports": [
