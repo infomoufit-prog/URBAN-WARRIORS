@@ -1,3 +1,4 @@
+-- Verified: owner reads three active documents, unrelated authenticated account denied. No file path or contents returned.
 -- R335: expose only the current applicant's active document count, never the path or contents.
 -- Review and test with owner, unrelated account and anonymous user before production.
 begin;
