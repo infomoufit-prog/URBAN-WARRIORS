@@ -1465,3 +1465,34 @@ video.kx-immersive-media-content{width:100%;height:100%}
 
 /* Respect the explorer's visibility state even when the shared button rule sets display:flex. */
 .kx-public-showcase [data-explorer-more][hidden]{display:none!important}
+
+
+/* Attendance premium: scoped to the attendance route, no global button overrides. */
+.kx-attendance-premium{--att-accent:#82e0aa;--att-ink:#eaf3ef;--att-muted:#aab9b1;display:grid;gap:12px;min-width:0;color:var(--att-ink);padding-bottom:24px}
+.kx-attendance-premium *{box-sizing:border-box;min-width:0}
+.kx-attendance-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kx-attendance-head h1{font:800 clamp(1.6rem,3vw,2.2rem)/1.1 var(--kx-title,inherit);margin:0;letter-spacing:-.03em}
+.kx-attendance-head p{margin:5px 0 0;color:var(--att-muted);font-size:.87rem}
+.kx-att-help{background:#15231c;border:1px solid #41604d;color:var(--att-ink);border-radius:11px;padding:8px 12px;min-height:44px;font:inherit;font-size:.82rem;cursor:pointer}
+.kx-att-session{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.65fr);gap:18px;align-items:center;padding:16px;border:1px solid #365543;border-radius:16px;background:radial-gradient(ellipse at 100% 0,#223d2c 0,transparent 58%),linear-gradient(145deg,#161e1a,#0c1010)}
+.kx-att-session-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.kx-att-session-badges span{font-size:.69rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 9px;border:1px solid #45544c;border-radius:20px;color:var(--att-muted)}
+.kx-att-session-badges .kx-att-next{border-color:#5ca77a;background:#254431;color:#c6ffdb}
+.kx-att-session-title{display:grid;gap:4px;overflow-wrap:anywhere}.kx-att-session-title strong{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.15}.kx-att-session-title span{font-size:.9rem;color:var(--att-muted)}
+.kx-att-select{display:grid;gap:7px;font-size:.8rem;color:var(--att-muted)}.kx-att-select select{width:100%;min-height:46px;color:var(--att-ink);background:#101713;border:1px solid #54725f;border-radius:10px;padding:8px;font-size:.88rem}
+.kx-att-note{margin:0 0 12px;padding:10px 12px;border:1px solid #43584e;border-left:3px solid #83c7a2;background:#17231e;border-radius:10px;color:#d0e4d7;font-size:.86rem;line-height:1.45}
+.kx-att-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.kx-att-metrics>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;background:#151c18;border:1px solid #35443a;border-radius:12px}.kx-att-metrics span{color:var(--att-muted);font-size:.8rem;overflow-wrap:anywhere}.kx-att-metrics strong{color:var(--att-accent);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.kx-att-list{display:grid;gap:9px}.kx-att-member{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(180px,.9fr) minmax(0,1.8fr);align-items:center;gap:12px;padding:12px;border:1px solid #323e36;border-radius:14px;background:linear-gradient(140deg,#171d1a,#101412);overflow-anchor:none}
+.kx-att-person{display:flex;gap:10px;align-items:center}.kx-att-person strong{font-size:.97rem;overflow-wrap:anywhere;line-height:1.3}.kx-att-avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:#24372c;color:#b1ebc7;border:1px solid #42634d;border-radius:11px;text-transform:uppercase;font-size:.8rem;font-weight:800}
+.kx-att-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.kx-att-facts>div{display:grid;align-content:start;gap:5px}.kx-att-facts small{color:var(--att-muted);font-size:.72rem}
+.kx-att-pill{display:block;min-height:32px;padding:6px 8px;line-height:1.3;border-radius:8px;background:#242a27;border:1px solid #46514a;color:#c4cec8;font-size:.76rem;overflow-wrap:anywhere;align-content:center}
+.kx-att-pill[data-state="presente"]{background:#193627;color:#b3f5cb;border-color:#487b58}.kx-att-pill[data-state="ausente"]{background:#382627;color:#ffcbcb;border-color:#855357}.kx-att-pill[data-state="retraso"]{background:#362d1b;color:#ffe0a2;border-color:#80683b}.kx-att-pill[data-state="ausencia_justificada"]{background:#20343a;color:#b7e9f4;border-color:#497b89}
+.kx-att-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:6px}
+.kx-attendance-premium .kx-att-action{appearance:none;display:flex;justify-content:center;align-items:center;min-height:44px;border:1px solid #546459;border-radius:9px;background:#202924;color:#edf5ef;font:inherit;font-size:.78rem;font-weight:650;line-height:1.2;text-align:center;padding:6px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.kx-attendance-premium .kx-att-action[data-status="checkin"]:not(:disabled){background:#27513b;color:#d5ffe6;border-color:#609a72}
+.kx-attendance-premium .kx-att-action[aria-pressed="true"]:not(:disabled){background:#254632;border-color:#8bddab;color:#d2ffe3;box-shadow:inset 0 0 0 1px #8bddab}
+.kx-attendance-premium .kx-att-action:disabled,.kx-attendance-premium .kx-att-action[aria-disabled="true"]{background:#1b201d!important;color:#819087!important;border-color:#343d37!important;box-shadow:none!important;opacity:.72!important;cursor:not-allowed!important;filter:none!important;transform:none!important}
+.kx-attendance-premium :is(button,select):focus-visible{outline:2px solid #9de9ba;outline-offset:3px}
+body:has(.kx-attendance-premium) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])) .kx-assist-launcher-shell{display:none!important}
+@media(max-width:1100px){.kx-att-member{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kx-att-actions{grid-column:1/-1}}
+@media(max-width:620px){.kx-att-session{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px}.kx-att-member{grid-template-columns:minmax(0,1fr);gap:9px;padding:11px}.kx-att-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-att-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-att-action[data-status="checkin"]{grid-column:1/-1}.kx-attendance-head{align-items:flex-start}.kx-att-metrics>div{padding:9px}.kx-attendance-premium{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}

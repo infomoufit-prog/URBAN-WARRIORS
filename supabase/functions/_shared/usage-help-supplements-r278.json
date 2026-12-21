@@ -281,8 +281,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 15,
-          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f"
+          "line": 16,
+          "sha256": "a26faec4c51ea5cf0a856434114c56fde3298295283cf4c042659a085b1f8f54"
         }
       ],
       "review_status": "source_reviewed"
@@ -303,8 +303,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 126,
-          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f"
+          "line": 127,
+          "sha256": "a26faec4c51ea5cf0a856434114c56fde3298295283cf4c042659a085b1f8f54"
         }
       ],
       "review_status": "source_reviewed"

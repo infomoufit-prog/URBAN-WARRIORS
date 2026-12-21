@@ -456,8 +456,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
-          "line": 14
+          "sha256": "a26faec4c51ea5cf0a856434114c56fde3298295283cf4c042659a085b1f8f54",
+          "line": 15
         },
         {
           "path": "web/js/modules/private-training.js",
@@ -502,8 +502,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
-          "line": 14
+          "sha256": "a26faec4c51ea5cf0a856434114c56fde3298295283cf4c042659a085b1f8f54",
+          "line": 15
         }
       ],
       "review_status": "source_reviewed",
@@ -542,8 +542,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
-          "line": 14
+          "sha256": "a26faec4c51ea5cf0a856434114c56fde3298295283cf4c042659a085b1f8f54",
+          "line": 15
         }
       ],
       "review_status": "source_reviewed",
@@ -582,8 +582,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
-          "line": 14
+          "sha256": "a26faec4c51ea5cf0a856434114c56fde3298295283cf4c042659a085b1f8f54",
+          "line": 15
         }
       ],
       "review_status": "source_reviewed",

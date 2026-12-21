@@ -411,7 +411,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/training.js:13`, `web/js/modules/private-training.js:8`.
+Fuentes: `web/js/modules/training.js:15`, `web/js/modules/private-training.js:8`.
 
 ## Asistencia y check-in
 
@@ -444,7 +444,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/training.js:13`.
+Fuentes: `web/js/modules/training.js:15`.
 
 ## Seguimiento
 
@@ -477,7 +477,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/training.js:13`.
+Fuentes: `web/js/modules/training.js:15`.
 
 ## Progreso y evaluaciones
 
@@ -510,7 +510,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/training.js:13`.
+Fuentes: `web/js/modules/training.js:15`.
 
 ## Finanzas, cuotas y cobros
 
@@ -2496,7 +2496,7 @@ Guía y permisos de origen: `sessions`.
 
 Comprobación: Comprueba si ya existe la sesión para evitar duplicados.
 
-Fuente: `web/js/modules/training.js:14`.
+Fuente: `web/js/modules/training.js:16`.
 
 ### Registrar asistencia al alumno correcto
 
@@ -2509,7 +2509,7 @@ Guía y permisos de origen: `attendance`.
 
 Comprobación: Comprueba fecha, grupo y alumno si no aparece alguien.
 
-Fuente: `web/js/modules/training.js:125`.
+Fuente: `web/js/modules/training.js:127`.
 
 ### Varias cuotas o cargos para una familia
 
@@ -3046,5 +3046,5 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/sports-profile.js` | 102 | member-profile |
 | `web/js/modules/student-invites-admin.js` | 131 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/support-privacy.js` | 75 | privacy |
-| `web/js/modules/training.js` | 173 | sessions, attendance, tracking, progress |
+| `web/js/modules/training.js` | 223 | sessions, attendance, tracking, progress |
 | `web/js/modules/work-scopes.js` | 53 | scopes |

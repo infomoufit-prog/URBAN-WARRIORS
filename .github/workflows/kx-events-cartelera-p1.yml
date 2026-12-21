@@ -20,4 +20,6 @@ jobs:
       - run: node --check web/js/modules/kombax-events.js
       - run: node scripts/test-events-cartelera-p1.mjs
       - run: node scripts/test-tester-r337.mjs
+      - run: node --check web/js/modules/training.js
+      - run: node scripts/test-attendance-premium.mjs
       - run: npm run release:build

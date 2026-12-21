@@ -3754,24 +3754,24 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
-      "lines": 176,
+      "sha256": "a26faec4c51ea5cf0a856434114c56fde3298295283cf4c042659a085b1f8f54",
+      "lines": 223,
       "exports": [
         {
           "name": "renderSessions",
-          "line": 14
+          "line": 15
         },
         {
           "name": "renderAttendance",
-          "line": 130
+          "line": 131
         },
         {
           "name": "renderTracking",
-          "line": 153
+          "line": 200
         },
         {
           "name": "renderProgress",
-          "line": 165
+          "line": 212
         }
       ],
       "repositories": [
@@ -3794,6 +3794,7 @@
         "tracking.save"
       ],
       "imports": [
+        "../i18n/index.js",
         "../core/repositories.js",
         "../core/state.js",
         "../core/tester-fixes-r337.js",
