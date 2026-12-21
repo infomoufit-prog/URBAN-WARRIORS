@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const src=readFileSync(new URL('../web/js/modules/kombax-events.js',import.meta.url),'utf8');
+const load=src.slice(src.indexOf('async function loadDiscovery('),src.indexOf('function eventDiscoveryRecovery('));
+const fixtures=[{id:'velada',slug:'demo-velada-ficticia-kombax-c7bd5b2',nombre:'DEMO — Velada Ficticia Kombax',tipo:'velada',estado:'publicado'},{id:'seminario',slug:'demo-prueba-chus-evento-tester-moufit',nombre:'DEMO — Seminario Ficticio Kombax',tipo:'seminario',estado:'publicado'},{id:'normal',slug:'moufit',nombre:'Evento Moufit',estado:'publicado'}];
+const sandbox={repos:{kombaxEvents:{listPage:async()=>({items:fixtures,has_more:false}),promoted:async()=>[]}},discoveryRequest:()=>({query:'',tipo:'',estado:'',phase:''}),renderList:()=>{},discoveryRequestSeq:0,discoveryCursor:null,discoveryHasMore:false,discoveryLoading:false,discoveryError:null,cached:[],console};
+vm.createContext(sandbox);await vm.runInContext(load+'\nloadDiscovery()',sandbox);assert.equal(Array.from(sandbox.cached,e=>e.id).join(','),'velada,seminario,normal');
+sandbox.repos.kombaxEvents.listPage=async()=>({items:[fixtures[0]],has_more:false});await vm.runInContext('loadDiscovery()',sandbox);assert.equal(Array.from(sandbox.cached,e=>e.id).join(','),'velada');
+sandbox.repos.kombaxEvents.promoted=async()=>[fixtures[0]];await vm.runInContext('loadDiscovery()',sandbox);assert.equal(sandbox.cached.length,1);
+assert.doesNotMatch(src,/isInternalDemoEvent/);assert.match(src,/detailBySlug\(slug\);if\(!event\)/);assert.match(src,/eventManagementDenied\(fresh\)/);assert.match(src,/Destacar es promoción opcional/);assert.match(src,/readPublicVisibility\(backend,'events',event.id\)/);console.log('PASS Cartelera P1: server-authorized demo events, no paid promotion requirement, deduplication, contextual ACL messaging');

@@ -9,7 +9,7 @@ import { esc } from '../core/utils.js';
 import { setMainHtml, setAppHtml, openDetail, openForm, toast, closeModal } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { brandHero } from '../ui/brand-hero.js';
-import { KOMBAX_BRAND, platformFeatures } from '../core/platform.js';
+import { KOMBAX_BRAND } from '../core/platform.js';
 import { openKombaxPublicProfile } from './public-profile.js';
 import { state } from '../core/state.js';
 import { generateEventGraphic, shareGraphic, shareUrl, qrSvg } from './kombax-event-visuals.js';
@@ -46,16 +46,7 @@ const ROLE_OPTIONS=[['organizador','Organizador'],['coorganizador','Coorganizado
 let filters={query:'',tipo:'',estado:''};
 let cached=[];
 const EVENT_DISCOVERY_PAGE_SIZE=24;
-const PILOT_REFERENCE_EVENT_SLUGS=new Set([
-  'noche-de-impacto-barcelona-demo',
-  'urban-warriors-interclub-jiu-jitsu-palafolls-demo',
-  'urban-warriors-seminario-pro-muay-thai-adrian-serrano-demo'
-]);
-const isInternalDemoEvent=event=>{
-  if(platformFeatures().demoDirectory)return false;
-  if(PILOT_REFERENCE_EVENT_SLUGS.has(String(event?.slug||'')))return true;
-  return /(?:^|-)demo(?:$|-)/i.test(String(event?.slug||''))||/^\s*(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST)/i.test(String(event?.nombre||''));
-};
+// Discovery and public detail use the server's audience/editorial ACL. A slug or a QA label is not an access policy.
 function eventActionUrl(value){
   const safe=safeExternal(value);if(!safe)return '';
   try{const url=new URL(safe);return url.pathname==='/'&&!url.search&&!url.hash?'':safe;}catch{return '';}
@@ -97,6 +88,17 @@ function prefetchEventDetail(id){const key=String(id||'');if(!key||getEventDetai
 function eventDiscoveryRenderKey(){return JSON.stringify([discoveryRequest(),discoveryHasMore,discoveryCursor,Boolean(discoveryError),cached]);}
 function setEventCardOpening(id,busy){const key=String(id||'');document.querySelectorAll('.kx-event-card-large').forEach(card=>{if(String(card.dataset.kxEvent||'')!==key)return;card.classList.toggle('is-opening',busy);card.setAttribute('aria-busy',busy?'true':'false');card.querySelectorAll('.kx-event-open').forEach(button=>{button.disabled=busy;button.setAttribute('aria-busy',busy?'true':'false');});});}
 let organizerContexts=[];let invitations=[];let demoAutoInstallStarted=false;let urbanJiuJitsuAutoInstallStarted=false;
+function eventManagementDenied(event){
+  const name=String(event?.organizador_nombre||'').trim();
+  const organizer=name?'Organiza: '+name+'. ':'';
+  if(state.session?.club_id&&event?.creador_tipo==='perfil_directo')return organizer+'Este evento pertenece a un perfil directo, no al club activo. Abre Mis espacios / selector de identidad y cambia al perfil organizador (por ejemplo, Competidor). Si el club debe gestionarlo, solicita una invitación de coorganización y acéptala desde el club.';
+  return organizer+'La identidad activa no tiene permisos de gestión para este evento. En Mis espacios / selector de identidad elige la identidad organizadora o una coorganizadora autorizada.';
+}
+function organizerUnavailableMessage(context){
+  const name=context?.nombre_publico||state.session?.club?.nombre||'Identidad activa';
+  const reason=String(context?.motivo||'').trim();
+  return name+': '+(reason||'la organización de eventos públicos no está habilitada para esta identidad o no se ha podido verificar.')+' Cambia a una identidad organizadora habilitada desde Mis espacios / selector de identidad, o revisa los permisos del club.';
+}
 function organizerContextForEvent(event=null){
   const enabled=organizerContexts.filter(context=>context.puede_organizar===true);if(!enabled.length)return null;
   if(!event)return enabled[0];
@@ -240,7 +242,7 @@ function eventCommercialDescriptor(context){
 }
 function openOrganizerPlanGate(context){
   const descriptor=eventCommercialDescriptor(context);
-  if(!descriptor){toast(context?.motivo||'Esta identidad todavía no tiene habilitada la organización de eventos públicos.','error');return;}
+  if(!descriptor){toast(organizerUnavailableMessage(context),'error');return;}
   const {wrap}=openDetail({title:'Organización de Events no incluida',subtitle:context?.nombre_publico||descriptor.label,width:'680px',body:`<div class="kx-commercial-gate"><strong>${esc(context?.motivo||'Revisa el plan y las capacidades de esta identidad.')}</strong><p>KOMBAX te muestra el plan exacto en lugar de dejarte ante una función bloqueada. Publicar un evento, Destacar y Ticketing son capacidades separadas.</p><small>Consultar o elegir un plan no realiza ningún cobro automático.</small></div>`,actions:'<button type="button" class="btn btn-primary" id="kx-events-open-plan">Ver plan y servicios</button><button type="button" class="btn btn-ghost" id="kx-events-plan-close">Cerrar</button>'});
   wrap.querySelector('#kx-events-plan-close')?.addEventListener('click',closeModal);
   wrap.querySelector('#kx-events-open-plan')?.addEventListener('click',()=>{closeModal();renderPlanServices({audience:descriptor.audience,subjectType:descriptor.subjectType,subjectId:descriptor.subjectId,onBack:()=>renderKombaxEvents()});});
@@ -332,9 +334,9 @@ async function loadDiscovery({append=false}={}){
       !append&&!request.query&&!request.tipo&&!request.estado&&!request.phase?repos.kombaxEvents.promoted(6):Promise.resolve([])
     ]);
     if(seq!==discoveryRequestSeq)return;
-    const rows=(Array.isArray(page?.items)?page.items:[]).filter(event=>!isInternalDemoEvent(event));
+    const rows=Array.isArray(page?.items)?page.items:[];
     if(append){const seen=new Set(cached.map(x=>String(x.id)));cached=[...cached,...rows.filter(x=>!seen.has(String(x.id)))];}
-    else{const promotedRows=(Array.isArray(promoted)?promoted:[]).filter(event=>!isInternalDemoEvent(event));const seen=new Set(promotedRows.map(x=>String(x.id)));cached=[...promotedRows,...rows.filter(x=>!seen.has(String(x.id)))];}
+    else{const promotedRows=Array.isArray(promoted)?promoted:[];const seen=new Set(promotedRows.map(x=>String(x.id)));cached=[...promotedRows,...rows.filter(x=>!seen.has(String(x.id)))];}
     discoveryCursor=page?.next_cursor||null;discoveryHasMore=page?.has_more===true;discoveryError=null;
   }catch(error){if(seq===discoveryRequestSeq){discoveryError=error;discoveryHasMore=false;/* Preserve already rendered cards instead of blanking Events. */}}
   finally{if(seq===discoveryRequestSeq){discoveryLoading=false;renderList();}}
@@ -978,7 +980,7 @@ async function renderEventOperationsCenter(eventId,seed=null){
       repos.kombaxEvents.communityManage(eventId,40).catch(()=>null),
       repos.kombaxEvents.analytics(eventId,30).catch(()=>null)
     ]);
-    if(!event?.can_manage)throw new Error('No tienes permisos para gestionar este evento.');
+    if(!event?.can_manage)throw new Error(eventManagementDenied(event||seed));
     const row=(Array.isArray(managedRows)?managedRows:[]).find(x=>String(x.id)===String(eventId))||seed||event;
     const status=Array.isArray(rawStatus)?rawStatus[0]||{}:rawStatus||{},commercial=status.commercial||{},addon=commercial.events_ticketing||{};
     const addonActive=addon.status==='active'||row.ticketing_active===true,configured=event.ticketing_enabled===true&&event.ticketing_mode==='kombax',contractsReady=commercial.contracts_ready===true||row.contracts_ready===true,stripeReady=commercial.stripe_ready===true||(status.connect_status==='active'&&status.charges_enabled!==false&&status.payouts_enabled!==false),ticketingOps=addonActive&&configured,checkoutReady=ticketingOps&&contractsReady&&stripeReady;
@@ -1146,7 +1148,7 @@ async function openEventVisibilityManager(event){
       {value:'selected_clubs',label:'Clubes seleccionados'},
       {value:'federation',label:'Federación / afiliados'},
       {value:'invitation',label:'Por invitación'}
-    ],help:'Esto controla quién descubre la ficha. No publica pesos privados ni cambia qué bloques del evento compartes.'},
+    ],help:'Público + estado publicado permite aparecer en Cartelera y Explorar sin contratar Destacar. La fecha, los filtros y la disponibilidad del servidor determinan los resultados. No publica pesos privados ni cambia los bloques compartidos.'},
     {name:'target_club_id',label:'Club destinatario',type:'select',options:[{value:'',label:'Selecciona un club'},...clubs.map(x=>({value:x.club_id,label:x.nombre_publico}))]},
     {name:'target_federation_social_id',label:'Federación destinataria',type:'select',options:[{value:'',label:'Selecciona una Federación'},...federations.map(x=>({value:x.id,label:x.nombre_publico}))]}
   ];
@@ -1156,7 +1158,7 @@ async function openEventVisibilityManager(event){
     if(mode==='club'&&!values.target_club_id)throw new Error('Selecciona el club destinatario.');
     if(mode==='federation'&&!values.target_federation_social_id)throw new Error('Selecciona la Federación destinataria.');
     const out=await repos.kombaxEvents.setVisibility(event.id,{mode,target_club_id:mode==='club'?values.target_club_id:null,target_federation_social_id:mode==='federation'?values.target_federation_social_id:null,club_ids:mode==='selected_clubs'?[...selected]:[]});
-    toast(`Visibilidad actualizada · ${out?.label||'KOMBAX Events'}`);event.visibility_mode=out?.mode||mode;event.visibility_label=out?.label||'';invalidateEventDetail(event.id);void loadDiscovery({append:false}).catch(()=>{});
+    if(mode==='public'){const visibility=await readPublicVisibility(backend,'events',event.id);toast(publicationFeedback('events',visibility),visibility.visible?'ok':'warning');}else toast(`Visibilidad actualizada · ${out?.label||'KOMBAX Events'}`);event.visibility_mode=out?.mode||mode;event.visibility_label=out?.label||'';invalidateEventDetail(event.id);void loadDiscovery({append:false}).catch(()=>{});
   }});
   const modeEl=modal.form.elements.mode,clubEl=modal.form.elements.target_club_id,fedEl=modal.form.elements.target_federation_social_id;
   modal.form.querySelector('.form-grid')?.insertAdjacentHTML('beforeend',`<section class="kx-event-visibility-clubs" id="kx-event-visibility-clubs"><div class="kx-audience-picker-head"><div><strong>Clubes seleccionados</strong><small>Solo estos clubes descubrirán el evento. Máximo 50.</small></div><span id="kx-event-selected-count">${selected.size} seleccionados</span></div><label class="field full"><span>Filtrar clubes</span><input id="kx-event-club-filter" type="search" placeholder="Nombre del club"></label><div class="kx-audience-club-results" id="kx-event-club-results">${clubs.length?clubs.map(x=>`<label class="kx-audience-club-option" data-kx-event-club-name="${esc(String(x.nombre_publico||'').toLowerCase())}"><input type="checkbox" data-kx-event-club="${esc(x.club_id)}" ${selected.has(String(x.club_id))?'checked':''}><span><strong>${esc(x.nombre_publico)}</strong><small>Club KOMBAX${x.verificado?' · Verificado':''}</small></span></label>`).join(''):'<p>No hay clubes disponibles en el directorio.</p>'}</div></section>`);
@@ -1427,7 +1429,7 @@ function builderStep({id,index,title,desc,state='Pendiente',done=false,action='A
 async function openEventBuilder(eventRef,{focus=''}={}){
   const id=typeof eventRef==='string'?eventRef:eventRef?.id;if(!id){toast('No se pudo identificar el evento.','error');return;}
   const fresh=await repos.kombaxEvents.detail(id).catch(()=>typeof eventRef==='object'?eventRef:null);if(!fresh){toast('No se pudo cargar el constructor del evento. Reabre la ficha e inténtalo de nuevo.','error');return;}
-  if(!fresh.can_manage){toast('No tienes permisos de gestión para este evento.','error');return;}
+  if(!fresh.can_manage){toast(eventManagementDenied(fresh),'error');return;}
   const training=isTrainingEvent(fresh),participants=Array.isArray(fresh.participants)?fresh.participants:[],accepted=participants.filter(x=>x.estado_inscripcion==='aceptada'),acceptedCount=Number(fresh.participants_accepted_count??accepted.length);
   const fights=(Array.isArray(fresh.fights)?fresh.fights:[]).filter(x=>x.estado!=='cancelado');const media=activeEventMedia({...fresh,can_manage:true},Array.isArray(fresh.media)?fresh.media:[]);const entities=Array.isArray(fresh.entities)?fresh.entities:[];
   const photos=media.filter(isEventPhoto).length,videos=media.filter(isEventVideo).length,hasFightCardPoster=fightCardPosters({...fresh,can_manage:true},media).length>0;
@@ -1443,7 +1445,9 @@ async function openEventBuilder(eventRef,{focus=''}={}){
   ].join('');
   const ready=training?peopleDone:(fightsDone&&peopleDone);
   const legacyCreatorMarker='EVENT CREATOR · R25';
-  const body=`<div class="kx-event-builder ${training?'training':''}"><section class="kx-event-builder-hero" data-kx-creator-lineage="${legacyCreatorMarker}"><div><span>${training?'CONSTRUCTOR DE FORMACIÓN':'CONSTRUCTOR DE EVENTO'} · ${training?'PROGRAMA Y ÁLBUM':'FIGHT CARD Y EXPERIENCIA'}</span><h2>${esc(publicText(fresh.nombre,'Nuevo KOMBAX Evento'))}</h2><p>${training?'El constructor adapta campos y estructura a seminarios, masterclass, clinic, stage y campus sin crear un sistema paralelo.':'Construye el evento completo desde un único panel. Cada módulo conserva el mismo evento y su información sin duplicar pantallas ni pasos.'}</p></div><div class="kx-builder-progress" style="--kx-progress:${pct}%"><b>${pct}%</b><span>Preparación</span><i></i></div></section><div class="kx-event-builder-steps">${steps}</div><section class="kx-event-builder-review"><div><span>REVISIÓN</span><strong>${ready?(training?'La estructura formativa ya está preparada.':'La estructura deportiva ya está preparada.'):'Puedes seguir guardando el evento como borrador.'}</strong><p>${training?'La ficha prioriza ponentes, programa, horarios, acceso y álbum; no fuerza Main Event ni Fight Card.':'Main Event, Co-Main, cartelera estructurada y póster general conviven sin obligar a subir retratos individuales para todos los peleadores.'}</p></div><div><button type="button" class="btn btn-primary" id="kx-builder-preview">Ver evento</button><button type="button" class="btn btn-ghost" id="kx-builder-album">Subir fotos / vídeos</button></div></section></div>`;
+  const publicStatus=await readPublicVisibility(backend,'events',fresh.id);
+  const publicStatusText=publicationFeedback('events',publicStatus);
+  const body=`<div class="kx-event-builder ${training?'training':''}"><section class="kx-event-builder-hero" data-kx-creator-lineage="${legacyCreatorMarker}"><div><span>${training?'CONSTRUCTOR DE FORMACIÓN':'CONSTRUCTOR DE EVENTO'} · ${training?'PROGRAMA Y ÁLBUM':'FIGHT CARD Y EXPERIENCIA'}</span><h2>${esc(publicText(fresh.nombre,'Nuevo KOMBAX Evento'))}</h2><p>${training?'El constructor adapta campos y estructura a seminarios, masterclass, clinic, stage y campus sin crear un sistema paralelo.':'Construye el evento completo desde un único panel. Cada módulo conserva el mismo evento y su información sin duplicar pantallas ni pasos.'}</p></div><div class="kx-builder-progress" style="--kx-progress:${pct}%"><b>${pct}%</b><span>Preparación</span><i></i></div></section><div class="kx-event-builder-steps">${steps}</div><section class="kx-event-builder-review"><div><span>REVISIÓN</span><strong>${ready?(training?'La estructura formativa ya está preparada.':'La estructura deportiva ya está preparada.'):'Puedes seguir guardando el evento como borrador.'}</strong><p>${training?'La ficha prioriza ponentes, programa, horarios, acceso y álbum; no fuerza Main Event ni Fight Card.':'Main Event, Co-Main, cartelera estructurada y póster general conviven sin obligar a subir retratos individuales para todos los peleadores.'}</p><p>${esc(publicStatusText)} Destacar es promoción opcional, no un requisito de Cartelera.</p></div><div><button type="button" class="btn btn-primary" id="kx-builder-preview">Ver evento</button><button type="button" class="btn btn-ghost" id="kx-builder-album">Subir fotos / vídeos</button></div></section></div>`;
   const {wrap}=openDetail({title:'Constructor del evento',subtitle:`${training?'Formación':'Competición'} · Clubes y federaciones autorizadas · mismo dominio KOMBAX Events`,body,width:'1180px',className:'kx-event-builder-modal'});
   const act=action=>{if(action==='base')openEventEditor(fresh,{returnToBuilder:true});else if(action==='cover')openEventEditor(fresh,{visualFirst:true,returnToBuilder:true});else if(action==='organization')openPartnerManager(fresh,{returnToBuilder:true});else if(action==='participants')openParticipantManager(fresh,{returnToBuilder:true});else if(action==='fights'&&!training)openFightCardManager(fresh,{returnToBuilder:true});else if(action==='album')openMediaManager(fresh,{returnToBuilder:true});};
   wrap.querySelectorAll('[data-kx-builder-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.kxBuilderAction)));
@@ -1472,7 +1476,7 @@ function wireEventVisualEditor(modal,event,{visualFirst=false}={}){
 function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false}={}){
   // Retain the saved identity in this editor if a later visual upload fails.
   let pendingEventId=event?.id||null;
-  const enabled=organizerContexts.filter(x=>x.puede_organizar===true);if(!enabled.length){toast('Esta identidad todavía no tiene habilitada la organización de eventos públicos.','error');return;}
+  const enabled=organizerContexts.filter(x=>x.puede_organizar===true);if(event?.can_manage===false){toast(eventManagementDenied(event),'error');return;}if(!enabled.length){toast(organizerUnavailableMessage(organizerContexts[0]),'error');return;}
   const current=organizerContextForEvent(event)||enabled[0];
   const fields=[
     {name:'sujeto',label:'Organiza como',type:'select',required:true,options:enabled.map(x=>({value:`${x.sujeto_tipo}:${x.sujeto_id}`,label:`${x.nombre_publico} · ${x.perfil_tipo}`})),full:true,disabled:Boolean(event)},
@@ -1485,7 +1489,7 @@ function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false}={}
     {name:'inscripciones_abren_en',label:'Inscripciones · apertura',type:'datetime-local'},{name:'inscripciones_cierran_en',label:'Inscripciones · cierre',type:'datetime-local'},{name:'inscripcion_precio_desde',label:'Inscripción · precio desde (€)',type:'number',min:'0',step:'0.01'},{name:'inscripcion_url',label:'Inscripción externa (HTTPS)',type:'url',full:true,help:'Opcional. KOMBAX puede mantener además la inscripción interna de participantes cuando el evento lo permite.'},{name:'inscripciones_info',label:'Inscripciones · información',type:'textarea',maxLength:700,full:true},
     {name:'tickets_abren_en',label:'Entradas · apertura de venta',type:'datetime-local'},{name:'tickets_cierran_en',label:'Entradas · cierre de venta',type:'datetime-local'},{name:'ticket_precio_desde',label:'Entradas · precio desde (€)',type:'number',min:'0',step:'0.01'},{name:'tickets_proveedor',label:'Entradas · proveedor / plataforma',maxLength:120,placeholder:'Ej. plataforma oficial, taquilla, promotor'},{name:'tickets_url',label:'Entradas · enlace de compra (HTTPS)',type:'url',full:true,help:'Solo para venta externa. Para vender dentro de KOMBAX usa Gestionar evento → Entradas y cobros.'},{name:'entradas_info',label:'Entradas · información',type:'textarea',maxLength:700,full:true},
     {name:'streaming_url',label:'Streaming / emisión oficial (HTTPS)',type:'url',full:true},{name:'web_oficial_url',label:'Web oficial del evento (HTTPS)',type:'url',full:true},
-    {name:'tema_visual',label:'Personalidad visual',type:'select',options:[{value:'fight',label:'KOMBAX Fight'},{value:'arena',label:'KOMBAX Arena'},{value:'federation',label:'KOMBAX Federation'},{value:'seminar',label:'KOMBAX Seminar'}]},{name:'visibilidad',label:'Visibilidad inicial',type:'select',options:[{value:'publico',label:'Público · web + KOMBAX'},{value:'kombax',label:'Todo KOMBAX'},{value:'invitacion',label:'Por invitación / avanzada'}],help:'Después de guardar puedes afinarla en Gestionar evento → Visibilidad: Mi red, un club, clubes seleccionados o una Federación.'},
+    {name:'tema_visual',label:'Personalidad visual',type:'select',options:[{value:'fight',label:'KOMBAX Fight'},{value:'arena',label:'KOMBAX Arena'},{value:'federation',label:'KOMBAX Federation'},{value:'seminar',label:'KOMBAX Seminar'}]},{name:'visibilidad',label:'Visibilidad inicial',type:'select',options:[{value:'publico',label:'Público · web + KOMBAX'},{value:'kombax',label:'Todo KOMBAX'},{value:'invitacion',label:'Por invitación / avanzada'}],help:'Público + estado publicado permite aparecer en Cartelera y Explorar sin pagar Destacar. Puedes afinar la audiencia en Gestionar evento → Visibilidad.'},
     {name:'cartel_file',label:'Subir cartel',type:'file',accept:'image/jpeg,image/png,image/webp',full:true,help:'JPG, PNG o WEBP. Puedes reencuadrarlo antes de guardar.'},{name:'cartel_url',label:'Cartel principal (HTTPS)',type:'url',full:true,help:'También puedes pegar una URL HTTPS existente.'},
     {name:'cartel_focus_x',label:'Cartel · encuadre horizontal',type:'range',min:'0',max:'100',step:'1'},{name:'cartel_focus_y',label:'Cartel · encuadre vertical',type:'range',min:'0',max:'100',step:'1'},
     {name:'banner_file',label:'Subir banner panorámico',type:'file',accept:'image/jpeg,image/png,image/webp',full:true,help:'La imagen se optimiza y se publica en el almacenamiento público KOMBAX.'},{name:'banner_url',label:'Banner panorámico (HTTPS)',type:'url',full:true,help:'Si no existe banner, KOMBAX utiliza el cartel.'},
@@ -1525,7 +1529,7 @@ async function openPartnerManager(event,{returnToBuilder=false}={}){let fresh=aw
 export async function renderPublicKombaxEventLanding(slug,fightId=null){
   setAppHtml(`<main class="kx-public-event-landing"><div class="loading-card">Cargando evento KOMBAX…</div></main>`);
   try{
-    const event=await repos.kombaxEvents.detailBySlug(slug);if(!event||isInternalDemoEvent(event))throw new Error('Este evento no está disponible públicamente.');
+    const event=await repos.kombaxEvents.detailBySlug(slug);if(!event)throw new Error('Este evento no está disponible públicamente.');
     const fights=Array.isArray(event.fights)?event.fights:[];const fight=fights.find(x=>String(x.id)===String(fightId||''))||pickMainFight(event,fights)||null;const place=venueLine(event);const status=eventStatus(event);const official=fights.filter(x=>x.resultado_estado==='oficial').length;const participants=(event.participants||[]).filter(x=>x.estado_inscripcion==='aceptada');
     const training=isTrainingEvent(event),visibleMedia=activeEventMedia(event,event.media||[]),photoCount=visibleMedia.filter(isEventPhoto).length,acceptedCount=participants.length;
     const featured=training?'':(fight?`<section class="kx-public-featured-fight"><span>${fight.resultado_estado==='oficial'?'RESULTADO OFICIAL':'FIGHT CARD DESTACADA'}</span>${fightCard(fight)}</section>`:mainEventFeature(event,fights));

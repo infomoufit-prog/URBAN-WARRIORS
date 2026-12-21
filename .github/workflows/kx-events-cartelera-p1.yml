@@ -1,0 +1,23 @@
+name: KOMBAX Events P1 regression
+on:
+  push:
+    branches: ['qa-events-cartelera-p1']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --check web/js/modules/kombax-events.js
+      - run: node scripts/test-events-cartelera-p1.mjs
+      - run: node scripts/test-tester-r337.mjs
+      - run: npm run release:build
