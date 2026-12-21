@@ -22,6 +22,9 @@ jobs:
       - run: node scripts/test-tester-r337.mjs
       - run: node --check web/js/modules/training.js
       - run: node scripts/test-attendance-premium.mjs
+      - run: node --check web/js/ui/sport-id.js
+      - run: node --check web/js/ui/sport-id-verify.js
+      - run: node scripts/test-sport-id.mjs
       - run: npm run release:build
 
   attendance-browser:

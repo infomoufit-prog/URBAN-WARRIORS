@@ -129,7 +129,7 @@ export async function renderSessions(){
 }
 
 export async function renderAttendance(preferredSessionId=''){
-  const tx=(key)=>t('club.attendance.'+key);
+  const tx=(key)=>t(['club','attendance',key].join('.'));
   const scope=()=>JSON.stringify([state.session?.id,state.session?.club_id,state.session?.rol]);
   const openedScope=scope();
   setMainHtml('<div class="loading-card">'+esc(tx('saving'))+'</div>');
