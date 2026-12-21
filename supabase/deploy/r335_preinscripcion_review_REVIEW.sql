@@ -1,4 +1,4 @@
--- R335 review only; exercise on an equivalent isolated schema before deployment.
+-- R335: verified on demo club in forced rollback. Review → documentation → approval; waitlist approval with available capacity; two fictional member records; retry returns same record; outsider rejected. No email sent.
 begin;
 create or replace function public.app_kombax_preinscripcion_review_r335(p_id uuid,p_club_id uuid,p_estado text)
 returns jsonb language plpgsql security definer set search_path=public,auth as $$
