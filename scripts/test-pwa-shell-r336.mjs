@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import vm from 'node:vm';
+const base=new URL('../',import.meta.url);
+const read=p=>fs.readFile(new URL(p,base),'utf8');
+const [css,html,worker,notify]=await Promise.all(['web/css/kombax-pwa-shell-r336.css','web/index.html','web/service-worker.js','supabase/functions/notification-dispatch/index.ts'].map(read));
+assert.match(css,/flex-direction:column!important/);assert.match(css,/grid-template-rows:auto auto/);assert.match(css,/notification-count:not\(\[hidden\]\)/);
+assert.match(html,/app\.css\?v=\d+-assist-r297-reglas-pwa-r336/);assert.match(html,/kombax-pwa-shell-r336\.css\?v=\d+-pwa-r336/);
+const entries=new Map();let failing=false,wrongType=false;const cache={match:async r=>entries.get(r.url)?.clone(),put:async(r,s)=>entries.set(r.url,s.clone())};const events={};
+const origin='https://kombax.test';
+const ctx={URL,Request,Response,caches:{open:async()=>cache,keys:async()=>[],delete:async()=>true},fetch:async r=>{if(failing)throw Error('offline');return new Response(wrongType?'<!doctype html>':'body{}',{headers:{'content-type':wrongType?'text/html':'text/css'}})},self:{location:{origin},registration:{scope:origin+'/'},addEventListener:(n,f)=>events[n]=f,skipWaiting:async()=>{},clients:{claim:async()=>{}}}};
+vm.runInNewContext(worker,ctx);
+const request=new Request(origin+'/css/app.css?v=20199-assist-r297-reglas-pwa-r336');
+const fetchThrough=r=>{let response;events.fetch({request:r,respondWith:p=>response=p});return response};
+assert.equal(await (await fetchThrough(request)).text(),'body{}');failing=true;assert.equal(await (await fetchThrough(request)).text(),'body{}');await assert.rejects(fetchThrough(new Request(origin+'/css/app.css?v=other')));
+failing=false;wrongType=true;assert.equal(await (await fetchThrough(request)).text(),'body{}');
+assert.match(notify,/notification\.club_id==null&&!validUuid\(notification\.perfil_id\)/);assert.match(notify,/conflicts\.has\(d\.token\)/);
+console.log('PASS R336: shell fallback, exact CSS cache, wrong-MIME rejection, notification guards');
