@@ -144,4 +144,49 @@ grant execute on function kx_sport_id_private.badges(uuid[],uuid) to anon,authen
 create or replace function public.kx_sport_id_badges_v1(p_social uuid[],p_athlete uuid) returns jsonb language sql stable security invoker set search_path='' as $$select kx_sport_id_private.badges(p_social,p_athlete)$$;
 revoke all on function public.kx_sport_id_badges_v1(uuid[],uuid) from public,anon,authenticated;
 grant execute on function public.kx_sport_id_badges_v1(uuid[],uuid) to anon,authenticated;
+-- Owner review through the existing authenticated platform administration session.
+create or replace function kx_sport_id_private.owner_queue(p_limit integer,p_offset integer,p_filter text,p_query text) returns jsonb
+language plpgsql stable security definer set search_path='' as $$
+declare result jsonb;
+begin
+ if auth.uid() is null or not public.app_kombax_es_platform_admin_v055() or not exists(select 1 from public.kombax_platform_admins where perfil_id=auth.uid() and activo and nivel='owner') then raise exception 'PLATFORM_ADMIN_REQUIRED'; end if;
+ if coalesce(p_filter,'pending') not in ('pending','active','revoked','all') then raise exception 'SPORT_ID_INVALID'; end if;
+ select jsonb_build_object('items',coalesce(jsonb_agg(to_jsonb(q) order by q.updated_at desc,q.id),'[]'::jsonb)) into result from (
+ select c.id,c.name,c.role,c.tier,c.requested_tier,c.state,c.discipline,c.club,c.federation,c.issued_at,c.expires_at,c.updated_at,
+ (p.verificacion_estado='verificado' and p.estado='activo' and p.moderacion_estado='normal') as profile_verified,
+ coalesce((select jsonb_agg(to_jsonb(r)) from (select decision,reason,reviewed_at from kx_sport_id_private.reviews where card_id=c.id order by reviewed_at desc limit 5) r),'[]'::jsonb) as reviews
+ from kx_sport_id_private.cards c left join public.perfiles_kombax_directos p on p.id=c.profile_id and p.perfil_id=c.account_id
+ where (coalesce(p_filter,'pending')='all' or (p_filter='active' and c.state='active' and c.expires_at>now()) or (p_filter='revoked' and c.state='revoked') or (coalesce(p_filter,'pending')='pending' and c.state='active' and c.expires_at>now() and c.tier<>c.requested_tier))
+ and (trim(coalesce(p_query,''))='' or strpos(lower(c.name),lower(left(trim(p_query),100)))>0 or strpos(lower(c.id::text),lower(left(trim(p_query),100)))>0)
+ order by c.updated_at desc,c.id limit least(100,greatest(1,coalesce(p_limit,30))) offset greatest(0,coalesce(p_offset,0))
+ ) q;
+ return result;
+end $$;
+create or replace function kx_sport_id_private.owner_review(p_card uuid,p_expected_updated_at timestamptz,p_decision text,p_reason text) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare c kx_sport_id_private.cards%rowtype;
+begin
+ if auth.uid() is null or not public.app_kombax_es_platform_admin_v055() or not exists(select 1 from public.kombax_platform_admins where perfil_id=auth.uid() and activo and nivel='owner') then raise exception 'PLATFORM_ADMIN_REQUIRED'; end if;
+ if p_decision is null or p_decision not in ('approve','reject','downgrade','revoke') or length(trim(coalesce(p_reason,''))) not between 5 and 500 then raise exception 'SPORT_ID_INVALID'; end if;
+ select * into c from kx_sport_id_private.cards where id=p_card for update;
+ if not found or c.state<>'active' then raise exception 'SPORT_ID_UNAVAILABLE'; end if;
+ if c.account_id=auth.uid() then raise exception 'SPORT_ID_SELF_REVIEW_DENIED'; end if;
+ if c.updated_at is distinct from p_expected_updated_at then raise exception 'SPORT_ID_STALE_REVIEW'; end if;
+ if p_decision in ('approve','reject') and (c.expires_at<=now() or c.tier=c.requested_tier) then raise exception 'SPORT_ID_UNAVAILABLE'; end if;
+ if p_decision='approve' and (c.requested_tier not in ('advanced','pro') or not exists(select 1 from public.perfiles_kombax_directos where id=c.profile_id and perfil_id=c.account_id and estado='activo' and moderacion_estado='normal' and verificacion_estado='verificado' and tipo in ('competidor','profesional')) or not exists(select 1 from public.kombax_account_private_r117 where perfil_id=c.account_id and fecha_nacimiento <= (current_date-interval '18 years')::date)) then raise exception 'SPORT_ID_VERIFICATION_REQUIRED'; end if;
+ update kx_sport_id_private.cards set
+ tier=case when p_decision='approve' then requested_tier when p_decision='downgrade' then 'sport' else tier end,
+ requested_tier=case when p_decision='downgrade' then 'sport' when p_decision='reject' then tier else requested_tier end,
+ state=case when p_decision='revoke' then 'revoked' else state end,
+ token=case when p_decision='reject' then token else gen_random_uuid() end,updated_at=clock_timestamp()
+ where id=p_card returning * into c;
+ insert into kx_sport_id_private.reviews(card_id,decision,reason,reviewed_by) values(c.id,p_decision,trim(p_reason),auth.uid());
+ return jsonb_build_object('id',c.id,'tier',c.tier,'requested_tier',c.requested_tier,'state',c.state,'updated_at',c.updated_at);
+end $$;
+revoke all on function kx_sport_id_private.owner_queue(integer,integer,text,text),kx_sport_id_private.owner_review(uuid,timestamptz,text,text) from public,anon,authenticated;
+grant execute on function kx_sport_id_private.owner_queue(integer,integer,text,text),kx_sport_id_private.owner_review(uuid,timestamptz,text,text) to authenticated;
+create or replace function public.kx_sport_id_owner_queue_v1(p_limit integer,p_offset integer,p_filter text,p_query text) returns jsonb language sql stable security invoker set search_path='' as $$select kx_sport_id_private.owner_queue(p_limit,p_offset,p_filter,p_query)$$;
+create or replace function public.kx_sport_id_owner_review_v1(p_card uuid,p_expected_updated_at timestamptz,p_decision text,p_reason text) returns jsonb language sql security invoker set search_path='' as $$select kx_sport_id_private.owner_review(p_card,p_expected_updated_at,p_decision,p_reason)$$;
+revoke all on function public.kx_sport_id_owner_queue_v1(integer,integer,text,text),public.kx_sport_id_owner_review_v1(uuid,timestamptz,text,text) from public,anon,authenticated;
+grant execute on function public.kx_sport_id_owner_queue_v1(integer,integer,text,text),public.kx_sport_id_owner_review_v1(uuid,timestamptz,text,text) to authenticated;
 commit;
