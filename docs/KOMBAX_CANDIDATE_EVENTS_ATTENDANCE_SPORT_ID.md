@@ -7,6 +7,9 @@
 - SQL aditivo en `supabase/deploy/sport_id_v1_REVIEW.sql`; no activar migraciones históricas.
 - El paquete contiene fuentes, lockfile, configuración Netlify, SQL, QA y los outputs generados dist/publish/Android.
 
+- Directorio: alta explícita por el competidor adulto verificado, con datos opcionales y retirada. No se copian perfiles existentes ni se activan indexación o matching.
+- SQL aditivo `supabase/deploy/directory_self_consent_v1_REVIEW.sql` incluido; se valida en transacciones revertidas antes de aplicarlo.
+
 ## Alcance público de la compilación
 Los cuatro flags de lectura pública de Netlify se reproducen en CI. No se modifica la visibilidad de contenido privado ni se concede acceso a compras, chats, entradas o datos sensibles por esta operación.
 
