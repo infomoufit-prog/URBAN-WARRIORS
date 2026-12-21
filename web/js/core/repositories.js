@@ -152,7 +152,7 @@ function mediaUploadError(error,label){
 }
 async function uploadMediaWithDiagnostic(bucket,path,file,label){
   try{return await backend.upload(bucket,path,file,false);}
-  catch(error){throw mediaUploadError(error,label);}
+  catch(error){const diagnostic=mediaUploadError(error,label);diagnostic.code='KX_MEDIA_UPLOAD';throw diagnostic;}
 }
 async function uploadKombaxSocialMedia(socialId,type,file,{enAlbum=false,audience='publica'}={}){
   if(!session()?.id)throw new Error('Inicia sesión en KOMBAX.');
@@ -368,7 +368,7 @@ async function uploadKombaxProfileMedia(profileId,type,file){
   const ext=(prepared.file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
   const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
   const path=`${session().id}/${profileId}/${Date.now()}-${token}.${ext}`;
-  await backend.upload('kombax-public-media',path,prepared.file,false);
+  await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Multimedia Social');
   try{
     const data=await kombaxGlobalMutation('app_kombax_media_mutate_v072','kombax.media.add',{perfil_directo_id:profileId,tipo:type,storage_path:path,mime_type:prepared.mime||prepared.file.type,bytes:prepared.sizeBytes||prepared.file.size,width:prepared.width||null,height:prepared.height||null,duration_seconds:prepared.duration||null});
     let mediaPresentation=data?.media_presentation||{};
@@ -391,7 +391,7 @@ async function uploadKombaxClubMedia(clubId,type,file){
   const ext=(prepared.file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
   const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
   const path=`${session().id}/club/${clubId}/${Date.now()}-${token}.${ext}`;
-  await backend.upload('kombax-public-media',path,prepared.file,false);
+  await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Multimedia Social');
   try{
     const data=await kombaxGlobalMutation('app_kombax_club_media_mutate_v046','kombax.club.media.add',{club_id:clubId,tipo:normalizedType,storage_path:path,mime_type:prepared.mime||prepared.file.type,bytes:prepared.sizeBytes||prepared.file.size,width:prepared.width||null,height:prepared.height||null,duration_seconds:prepared.duration||null});
     let mediaPresentation=data?.media_presentation||{};
