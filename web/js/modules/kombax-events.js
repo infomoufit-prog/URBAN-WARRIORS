@@ -3,6 +3,8 @@ import {examplesAllowed} from '../core/release-readiness.js';
 import {mountEventParticipantChat} from './event-participant-chat-r315.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
+import { backend } from '../core/backend.js';
+import { readPublicVisibility,publicationFeedback } from '../core/public-visibility-r337.js';
 import { esc } from '../core/utils.js';
 import { setMainHtml, setAppHtml, openDetail, openForm, toast, closeModal } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
@@ -1511,7 +1513,7 @@ function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false}={}
     if(event&&values.estado==='cancelado'&&event.estado!=='cancelado'){const plan=await repos.commercialCompliance.cancelEventPlan(saved.id,String(values.cancellation_reason||'').trim());toast(`Evento cancelado. ${Number(plan?.refunds_pending||0)} pedido(s) quedan pendientes de reembolso por la cuenta Stripe del organizador.`,'ok');}
     if(values.cartel_album===true&&safeExternal(cartelUrl))await repos.kombaxEvents.addMediaReference(saved.id,{source_kind:'poster',source_id:saved.id,titulo:'Cartel oficial',momento:'previo'});
     if(values.banner_album===true&&safeExternal(bannerUrl))await repos.kombaxEvents.addMediaReference(saved.id,{source_kind:'banner',source_id:saved.id,titulo:'Banner oficial',momento:'previo'});
-    invalidateEventDetail(saved?.id);toast(event?'Evento actualizado.':(isTrainingEvent(saved)?'Evento creado. Continuamos con ponentes, programa y álbum.':'Evento creado. Continuamos con participantes, Fight Card y álbum.'));void loadDiscovery({append:false}).catch(()=>{});setTimeout(()=>saved?.id&&(returnToBuilder||!event?openEventBuilder(saved.id):openEvent(saved.id,{forceRefresh:true})),120);
+    invalidateEventDetail(saved?.id);if(saved?.id&&values.visibilidad==='publico'&&['publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','finalizado'].includes(values.estado)){const visibility=await readPublicVisibility(backend,'events',saved.id);toast(publicationFeedback('events',visibility),visibility.visible?'ok':'warning');}else toast(event?'Evento actualizado.':(isTrainingEvent(saved)?'Evento creado. Continuamos con ponentes, programa y álbum.':'Evento creado. Continuamos con participantes, Fight Card y álbum.'));void loadDiscovery({append:false}).catch(()=>{});setTimeout(()=>saved?.id&&(returnToBuilder||!event?openEventBuilder(saved.id):openEvent(saved.id,{forceRefresh:true})),120);
   }});
   wireEventVisualEditor(modal,event,{visualFirst});
 }

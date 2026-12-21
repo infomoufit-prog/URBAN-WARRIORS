@@ -291,12 +291,12 @@ export function openForm({title,subtitle='',fields=[],initial={},submitText=t('c
   setTimeout(()=>form.querySelector('input:not([type=hidden]),select,textarea')?.focus(),0);
   return {wrap,form};
 }
-export function openDetail({title='',subtitle='',body='',actions='',width='860px',className=''}){
+export function openDetail({title='',subtitle='',body='',actions='',width='860px',className='',closeMode='all'}){
   suspendActiveModal();
   const wrap=document.createElement('div');wrap.className='modal-layer';wrap.id='modal-layer';
   wrap.innerHTML=`<div class="modal detail-modal ${esc(className)}" style="--modal-width:${esc(width)}"><div class="modal-head"><div><h2>${esc(title)}</h2>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div><div class="modal-head-actions"><button type="button" class="btn btn-ghost btn-sm modal-back" id="modal-back">${icon('chevronLeft',{size:15})}<span>${esc(t('common.actions.back'))}</span></button><button type="button" class="icon-btn" id="modal-close" aria-label="${esc(t('common.actions.close'))}">${icon('close')}</button></div></div><div class="detail-modal-body">${body}</div>${actions?`<div class="modal-actions detail-actions">${actions}</div>`:''}</div>`;
   document.body.appendChild(wrap);
-  const back=()=>popModal();const close=()=>closeModal();wrap.querySelector('#modal-back')?.addEventListener('click',back);wrap.querySelector('#modal-close')?.addEventListener('click',close);wrap.addEventListener('click',e=>{if(e.target===wrap)back()});
+  const back=()=>popModal();const close=()=>closeMode==='back'?popModal():closeModal();wrap.querySelector('#modal-back')?.addEventListener('click',back);wrap.querySelector('#modal-close')?.addEventListener('click',close);wrap.addEventListener('click',e=>{if(e.target===wrap)back()});
   return {wrap,close,back};
 }
 export function closeModal(){const layer=activeModalLayer();if(layer){layer.dispatchEvent(new CustomEvent('kx:modal-before-close'));layer.remove();}while(modalStack.length){const suspended=modalStack.pop();suspended?.dispatchEvent?.(new CustomEvent('kx:modal-before-close'));suspended?.remove?.();}}

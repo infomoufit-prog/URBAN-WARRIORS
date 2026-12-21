@@ -53,7 +53,7 @@ const receiptDocument=(r)=>{
   return `<article class="professional-receipt ${r.anulado_en?'is-annulled':''}">
     <header><div class="receipt-brand"><img src="${esc(receiptLogo(club))}" alt="${esc(club.nombre)}"><div><small>${t('finance.labels.paymentReceipt')}</small><h2>${esc(club.nombre)}</h2><p>${issuerMeta.map(esc).join(' · ')}</p></div></div><div class="receipt-number"><span>${status}</span><strong>${esc(r.numero||'—')}</strong><small>${t('finance.labels.issued')} ${dateFmt(r.emitido_en||r.fecha_pago)}</small></div></header>
     <div class="receipt-watermark">${esc(String(club.nombre||'KOMBAX').slice(0,2).toUpperCase())}</div>
-    <section class="receipt-grid">${rows.map(([k,v])=>`<div><span>${esc(k)}</span><strong>${esc(v??'—')}</strong></div>`).join('')}</section>
+    <dl class="receipt-grid kx-receipt-fields">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v??'—')}</dd></div>`).join('')}</dl>
     ${r.anulado_en?`<div class="receipt-annul-note"><strong>${t('finance.labels.annulledReceipt')}</strong><span>${esc(r.motivo_anulacion||t('finance.labels.noReason'))}</span></div>`:''}
     <footer><span>${t('finance.receipt.identifiable',{number:esc(r.numero||'—')})}</span><span>${esc(club.email||club.web||club.nombre||'')}</span></footer>
   </article>`;
