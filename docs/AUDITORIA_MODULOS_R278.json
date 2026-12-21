@@ -3833,11 +3833,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "1d186aa0e05169c268fca796f123a0ff33257836d38d76ed7fa1a57f18e74a22"
+      "sha256": "0de07ed9d0a84446b1f193d155aa2286743722fc91586a0850e136b4a45131fa"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "50c292e87aea6965f03828a78ab6ec2c40cea6f21c0777e73524b02ec59ebe26"
+      "sha256": "6913b81dd9290fa9b83e7bc9a8daafc6cabfbaf5f7a57eeba1cec4aa59ee7e1d"
     },
     {
       "path": "web/js/ui/usage-help.js",
