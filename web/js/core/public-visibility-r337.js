@@ -4,7 +4,8 @@ export async function readPublicVisibility(api,kind,id){
   if(!valid(id)||!['showcase','events'].includes(kind))return {visible:false,verified:false};
   try{
     const rows=kind==='showcase'?await api.publicRpc('app_kx_public_showcase_browse_r335',{p_id:id,p_query:'',p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:1}):await api.publicRpc('app_kx_public_event_visuals_r335',{p_id:id,p_query:'',p_type:'',p_limit:1,p_offset:0});
-    const row=Array.isArray(rows)?rows.find(x=>x?.id===id):null;
+    if(!Array.isArray(rows))return {visible:false,verified:false};
+    const row=rows.find(x=>x?.id===id);
     return {visible:Boolean(row),verified:true,actionable:kind==='showcase'&&row?.can_continue===true&&row?.demo!==true};
   }catch{return {visible:false,verified:false};}
 }

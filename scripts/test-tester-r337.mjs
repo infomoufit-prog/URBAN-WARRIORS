@@ -28,6 +28,7 @@ const id='00000000-0000-4000-8000-000000000001';
 assert.deepEqual(await readPublicVisibility({publicRpc:async()=>[{id,demo:true,can_continue:false}]},'showcase',id),{visible:true,verified:true,actionable:false});
 assert.equal((await readPublicVisibility({publicRpc:async()=>[]},'events',id)).visible,false);
 assert.equal((await readPublicVisibility({publicRpc:async()=>{throw Error('offline')}},'showcase',id)).verified,false);
+assert.equal((await readPublicVisibility({publicRpc:async()=>null},'showcase',id)).verified,false);
 assert.match(publicationFeedback('showcase',{visible:true,verified:true,actionable:false}),/informativo/);
 for(const slug of ['noche-impacto-barcelona','urban-warriors-jiujitsu-interclub','urban-warriors-muay-thai-seminar'])for(const kind of ['poster','banner'])assert.ok(existsSync(new URL('../web/assets/public-event-art/'+slug+'/'+kind+'.webp',import.meta.url)));
 const cart=readFileSync(new URL('../web/js/modules/showcase-cart.js',import.meta.url),'utf8');assert.match(cart,/querySelector\('\.detail-modal-body'\)/);assert.match(cart,/closeMode:'back'/);assert.match(cart,/showcase-cart-close/);

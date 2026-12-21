@@ -371,7 +371,7 @@ async function loadCatalog(append=false,{itemId=null,skipPending=false}={}){
       let pending=itemId||'';if(!pending&&!skipPending)try{pending=sessionStorage.getItem('kombax_showcase_open_item')||'';}catch{}
       if(pending){const item=items.find(x=>String(x.id)===String(pending));if(item){try{sessionStorage.removeItem('kombax_showcase_open_item');}catch{};setTimeout(()=>openItem(item),0);}}
     }
-  }catch(error){setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);}
+  }catch(error){if(generation!==catalogGeneration||activeView!=='catalog')return;setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);}
 }
 
 async function renderSaved(){
