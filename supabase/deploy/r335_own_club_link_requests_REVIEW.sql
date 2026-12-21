@@ -1,3 +1,4 @@
+-- Verified: request owner sees existing pending request; unrelated authenticated account sees no rows.
 -- R335: applicant-only readback for existing club link requests.
 -- No change to membership, request transitions, or notification side effects.
 begin;
