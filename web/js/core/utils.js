@@ -77,7 +77,6 @@ function humanErrorSpanish(error) {
   if(/EVENT_SELLER_STRIPE_NOT_READY/i.test(raw))return 'Entradas: el sistema de cobro del organizador no está activo. El checkout gratuito necesita un flujo independiente.';
   if(/EVENT_KOMBAX_TICKETING_NOT_ENABLED/i.test(raw))return 'Entradas: activa el ticketing KOMBAX del evento.';
   if(/EVENT_CANCELLED/i.test(raw))return 'Evento: no se pueden emitir entradas de un evento cancelado.';
-  if(/42501|row.level security|permission denied/i.test(raw))return 'Permisos: la identidad activa no está autorizada para esta acción. Comprueba el espacio, el rol y el estado del recurso.';
   if(/EVENT_PUBLICATION_PLAN_OR_ACTIVATION_REQUIRED/i.test(raw))return 'Para publicar este evento, activa un plan de organización o una publicación puntual. Puedes guardarlo como borrador.';
   if(/EVENT_MONTHLY_PUBLICATION_LIMIT_REACHED/i.test(raw))return 'Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Puedes guardar el evento como borrador.';
   if(/EVENT_WORKSPACE_MANAGEMENT_FORBIDDEN|EVENT_ORGANIZER_FORBIDDEN|EVENT_ORGANIZER_NOT_ALLOWED/i.test(raw))return 'No tienes permiso para gestionar eventos con la identidad activa. Selecciona una identidad organizadora autorizada.';
@@ -156,6 +155,7 @@ function humanErrorSpanish(error) {
   if(/KOMBAX_EVIDENCE_PATH_INVALID/i.test(raw))return 'No se pudo vincular correctamente la foto privada del pesaje.';
   if(/not authorized|unauthorized|forbidden|permission denied|platform_admin_required/i.test(raw))return 'No tienes permiso para realizar esta acción.';
   if(/not found|does not exist|no rows|404/i.test(raw)&&!SAFE_SPANISH_PREFIX.test(raw))return 'El contenido solicitado ya no está disponible.';
+  if(/42501|row.level security|permission denied/i.test(raw))return 'Permisos: la identidad activa no está autorizada para esta acción. Comprueba el espacio, el rol y el estado del recurso.';
   if(TECHNICAL_ERROR_PATTERN.test(raw))return 'No se ha podido completar la operación. Inténtalo de nuevo.';
   if(raw&&raw.length<=240&&SAFE_SPANISH_PREFIX.test(raw))return raw.replace(/^Error:\s*/,'');
   return 'No se ha podido completar la operación. Inténtalo de nuevo.';
