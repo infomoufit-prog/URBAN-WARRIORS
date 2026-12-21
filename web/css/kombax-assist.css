@@ -117,15 +117,28 @@ body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{box-sizing:
 /* R330: keep purchase/registration CTA reachable before the observer's next frame. */
 body:has(#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]) .kx-usage-help{display:none!important}
 
-/* R332: overview has an accessible inline entry to the same Assist panel.
-   Hide only its redundant floating launcher so it cannot cover its own entry. */
-body:has(.kx-messaging-home .kx-messaging-help) #kx-usage-help-root .kx-usage-help-launcher{display:none!important}
-
-/* R335: never cover active form/modal controls on compact screens. Keep Help available via its normal navigation entry. */
+/* R338: a persistent, explicit help invitation. The dismiss control is a sibling, not a nested button. */
+#kx-usage-help-root .kx-assist-launcher-shell{display:flex;align-items:center;width:max-content;max-width:calc(100vw - 28px);min-height:54px;box-sizing:border-box;border:1px solid #da7393;border-radius:40px;padding:3px;background:linear-gradient(112deg,#30202d,#1b1a25 75%);box-shadow:0 6px 21px #09081270,0 0 15px #e6527929;transition:border-color .22s ease,background .22s ease}
+#kx-usage-help-root .kx-assist-launcher-shell:hover,#kx-usage-help-root .kx-assist-launcher-shell:focus-within{border-color:#ff9ab9}
+#kx-usage-help-root .kx-usage-help-launcher{display:flex;align-items:center;justify-content:flex-start;gap:0;min-width:0;width:auto;height:auto;min-height:46px;max-width:100%;padding:1px 5px;border:0;background:transparent;box-shadow:none;border-radius:36px;color:#fff;text-align:start}
+#kx-usage-help-root .kx-usage-help-launcher .kx-assist-orbit{--orbit-size:40px;flex-shrink:0}
+#kx-usage-help-root .kx-assist-launcher-copy{display:grid;min-width:0;max-inline-size:min(196px,calc(100vw - 142px));margin-inline-start:10px;overflow:hidden;opacity:1;transform:translateX(0);white-space:normal;clip-path:none;position:static;width:auto;height:auto;transition:max-inline-size .3s cubic-bezier(.2,.8,.2,1),margin-inline-start .3s ease,opacity .18s ease,transform .25s ease}
+#kx-usage-help-root .kx-assist-launcher-copy strong{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-launcher-copy small{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-dismiss-label{display:grid;place-items:center;flex:0 0 auto;inline-size:44px;min-inline-size:0;block-size:44px;margin:0 0 0 1px;padding:0;border:0;border-radius:50%;background:transparent;color:#f8cbda;cursor:pointer;font:400 23px/1 system-ui;overflow:hidden;opacity:1;visibility:visible;transition:inline-size .3s cubic-bezier(.2,.8,.2,1),margin .3s ease,opacity .16s ease,visibility 0s}
+#kx-usage-help-root .kx-assist-dismiss-label:hover{background:#ffffff14;color:#fff}
+#kx-usage-help-root[data-assist-label="collapsed"] .kx-assist-launcher-copy{max-inline-size:0;margin-inline-start:0;opacity:0;transform:translateX(7px);pointer-events:none}
+#kx-usage-help-root[data-assist-side="left"][data-assist-label="collapsed"] .kx-assist-launcher-copy{transform:translateX(-7px)}
+#kx-usage-help-root[data-assist-label="collapsed"] .kx-assist-dismiss-label{inline-size:0;margin:0;opacity:0;visibility:hidden;pointer-events:none;transition:inline-size .3s cubic-bezier(.2,.8,.2,1),margin .3s ease,opacity .16s ease,visibility 0s .3s}
+#kx-usage-help-root[data-assist-label="collapsed"] .kx-usage-help-launcher{justify-content:center;min-height:46px}
+#kx-usage-help-root .kx-usage-help-panel{bottom:calc(100% + 10px)}
 @media(max-width:700px){
+ #kx-usage-help-root .kx-assist-launcher-shell{max-width:calc(100vw - 24px)}
+ #kx-usage-help-root .kx-assist-launcher-copy{max-inline-size:min(176px,calc(100vw - 142px));margin-inline-start:7px}
+ #kx-usage-help-root .kx-assist-launcher-copy strong{font-size:13px}
+ /* Keep submit controls reachable on active compact forms. The ordinary screens never auto-collapse. */
  body:has(.modal-wrap:not([hidden])) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])),
  body:has(.modal-overlay:not([hidden])) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])),
  body:has(#modal-form) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])){display:none!important}
- .kx-usage-help-launcher:not([aria-expanded="true"]){width:49px;min-width:49px;height:49px;padding:5px;justify-content:center;gap:0}
- .kx-usage-help-launcher:not([aria-expanded="true"]) .kx-assist-launcher-copy,.kx-usage-help-launcher:not([aria-expanded="true"]) .kx-assist-launcher-arrow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+@media(prefers-reduced-motion:reduce){#kx-usage-help-root .kx-assist-launcher-shell,#kx-usage-help-root .kx-assist-launcher-copy,#kx-usage-help-root .kx-assist-dismiss-label{transition:none!important}}

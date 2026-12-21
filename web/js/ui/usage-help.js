@@ -15,12 +15,17 @@ const accessCopy={
 };
 const copy=()=>accessCopy[helpLocale().split('-')[0]]||accessCopy.en;
 function syncLauncher(){
- const hint=root?.querySelector('[data-assist-launcher-hint]');
+ if(!root)return;
+ const hint=root.querySelector('[data-assist-launcher-hint]');
  const label='Kombax Assist · '+copy()[context.userId?'member':'guest'];
  const title=root?.querySelector('[data-assist-launcher-title]');if(title&&title.textContent!==dockText().help)title.textContent=dockText().help;
  if(hint&&hint.textContent!==label)hint.textContent=label;
+ const launcher=root.querySelector('.kx-usage-help-launcher'),dismiss=root.querySelector('[data-assist-dismiss-label]');
+ const help=dockText().help,closeLabel=dockText().dismiss;
+ launcher?.setAttribute('aria-label',help+' · '+label);launcher?.setAttribute('title',help);
+ dismiss?.setAttribute('aria-label',closeLabel);dismiss?.setAttribute('title',closeLabel);
 }
-const dockCopy={es:{help:'¿Necesitas ayuda?',left:'Mover a la izquierda',right:'Mover a la derecha'},ca:{help:'Necessites ajuda?',left:"Mou a l’esquerra",right:'Mou a la dreta'},en:{help:'Need help?',left:'Move to the left',right:'Move to the right'}};
+const dockCopy={es:{help:'¿Necesitas ayuda?',dismiss:'Recoger el mensaje de ayuda',left:'Mover a la izquierda',right:'Mover a la derecha'},ca:{help:'Necessites ajuda?',dismiss:'Recull el missatge d’ajuda',left:"Mou a l’esquerra",right:'Mou a la dreta'},en:{help:'Need help?',dismiss:'Collapse the help message',left:'Move to the left',right:'Move to the right'},fr:{help:'Besoin d’aide ?',dismiss:'Réduire le message d’aide',left:'Déplacer à gauche',right:'Déplacer à droite'},pt:{help:'Precisa de ajuda?',dismiss:'Recolher a mensagem de ajuda',left:'Mover para a esquerda',right:'Mover para a direita'},it:{help:'Hai bisogno di aiuto?',dismiss:'Riduci il messaggio di aiuto',left:'Sposta a sinistra',right:'Sposta a destra'},de:{help:'Brauchst du Hilfe?',dismiss:'Hilfetext einklappen',left:'Nach links verschieben',right:'Nach rechts verschieben'},th:{help:'ต้องการความช่วยเหลือไหม?',dismiss:'ย่อข้อความช่วยเหลือ',left:'ย้ายไปทางซ้าย',right:'ย้ายไปทางขวา'},fil:{help:'Kailangan mo ba ng tulong?',dismiss:'I-collapse ang mensahe ng tulong',left:'Ilipat sa kaliwa',right:'Ilipat sa kanan'}};
 const dockText=()=>dockCopy[helpLocale().split('-')[0]]||dockCopy.en;
 const dockPreference='kombax.assist.dock.v1';
 function readDock(){try{return localStorage.getItem(dockPreference)==='left'?'left':'right';}catch{return 'right';}}
@@ -28,6 +33,15 @@ let dockSide=readDock();
 function syncDock(){if(!root)return;root.dataset.assistSide=dockSide;const toggle=root.querySelector('[data-help-dock]');if(toggle)toggle.textContent=dockText()[dockSide==='left'?'right':'left'];}
 function moveDock(){dockSide=dockSide==='left'?'right':'left';try{localStorage.setItem(dockPreference,dockSide);}catch{}syncDock();}
 let launcherOrigin=null,replyTimer=0;
+// Dismissal is local to the current screen; it never disables Assist or opens a chat.
+function setLauncherLabel(expanded,{focus=false}={}){
+ if(!root)return;
+ root.dataset.assistLabel=expanded?'expanded':'collapsed';
+ const dismiss=root.querySelector('[data-assist-dismiss-label]'),copy=root.querySelector('.kx-assist-launcher-copy'),launcher=root.querySelector('.kx-usage-help-launcher');
+ if(dismiss){dismiss.disabled=!expanded;dismiss.tabIndex=expanded?0:-1;dismiss.setAttribute('aria-hidden',String(!expanded));}
+ copy?.setAttribute('aria-hidden',String(!expanded));
+ if(focus)launcher?.focus({preventScroll:true});
+}
 function signalReply(){if(!root||!opened||!question)return;clearTimeout(replyTimer);root.dataset.assistReply='true';const currentRoot=root;replyTimer=setTimeout(()=>{if(root===currentRoot)delete currentRoot.dataset.assistReply;},1150);}
 function clearReply(){clearTimeout(replyTimer);if(root)delete root.dataset.assistReply;}
 let installed=false,root=null,context={},key='',epoch=0,opened=false,catalog=null,quota=null,credits=null,ticketId='',question='',pending=null,busy=false,channel='',conversation=[],questionHistory=[],getClubRoutes=()=>[];
@@ -71,10 +85,11 @@ function current(){if(publicOnly)return resolveUsageHelpContext(null,null,public
 // Do not cover sensitive credentials or a payment confirmation; normal module help remains available.
 function sensitiveOverlay(){return Boolean(document.querySelector('#modal-layer input[type="password"],#modal-layer .kx-terminal-pos,#modal-layer [data-kx-pos-result],#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]'))||new URLSearchParams(location.search).has('payment')||new URLSearchParams(location.search).has('payments');}
 function sync(){
- const next=current(),nextKey=usageHelpContextKey(next),routeChanged=context.route!==next.route;context=next;
+ const next=current(),nextKey=usageHelpContextKey(next),routeChanged=context.route!==next.route,identityChanged=nextKey!==key;context=next;
  if(!usageHelpVisible(context))opened=false;
  if(nextKey!==key){clearReply();key=nextKey;epoch++;quota=null;credits=null;channel='';conversation=[];questionHistory=[];ticketId='';question='';pending=null;busy=false;if(opened){renderPanel();loadQuota();loadOrgModes();}}
  if(!document.getElementById('kx-usage-help-root'))mount();
+ if(routeChanged||identityChanged)setLauncherLabel(true);
  root.hidden=!usageHelpVisible(context)||sensitiveOverlay();root.dataset.assistSurface=String(context.route||"");if(root.hidden&&opened){opened=false;clearReply();launcherOrigin?.setAttribute("aria-expanded","false");launcherOrigin=null;}else if(routeChanged&&opened&&!question&&!busy)suggest();
  syncLauncher();syncDock();setAvatarState();
  if(!opened){root.querySelector('#kx-usage-help-panel').hidden=true;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','false');}
@@ -82,8 +97,10 @@ function sync(){
 function setAvatarState(){if(root)root.dataset.assistState=opened?(busy?'thinking':'open'):'idle';}
 function mount(){
  root=document.createElement('div');root.id='kx-usage-help-root';root.className='kx-usage-help';setAvatarState();
- root.innerHTML=`<button type="button" class="kx-usage-help-launcher" aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span><span class="kx-assist-launcher-arrow" aria-hidden="true">›</span></button><section id="kx-usage-help-panel" class="kx-usage-help-panel" role="dialog" aria-modal="false" aria-label="${esc(L('Ayuda KOMBAX'))}" hidden></section>`;
- document.body.appendChild(root);root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{opened?close():open(root.querySelector('.kx-usage-help-launcher'));});
+ root.innerHTML=`<div class="kx-assist-launcher-shell"><button type="button" class="kx-usage-help-launcher" aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span></button><button type="button" class="kx-assist-dismiss-label" data-assist-dismiss-label aria-label="${esc(dockText().dismiss)}">×</button></div><section id="kx-usage-help-panel" class="kx-usage-help-panel" role="dialog" aria-modal="false" aria-label="${esc(L('Ayuda KOMBAX'))}" hidden></section>`;
+ document.body.appendChild(root);setLauncherLabel(true);
+ root.querySelector('[data-assist-dismiss-label]').addEventListener('click',()=>setLauncherLabel(false,{focus:true}));
+ root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{opened?close():open(root.querySelector('.kx-usage-help-launcher'));});
  if(opened)renderPanel();
 }
 function close(){opened=false;clearReply();setAvatarState();root.querySelector('#kx-usage-help-panel').hidden=true;const button=root.querySelector('.kx-usage-help-launcher');button.setAttribute('aria-expanded','false');launcherOrigin?.setAttribute('aria-expanded','false');(launcherOrigin?.isConnected&&launcherOrigin.getClientRects().length?launcherOrigin:button).focus();launcherOrigin=null;}

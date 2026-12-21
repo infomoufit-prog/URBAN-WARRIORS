@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),js=read('web/js/ui/usage-help.js'),css=read('web/css/kombax-assist.css');
+const start=js.indexOf('function setLauncherLabel('),end=js.indexOf('function signalReply(',start);assert.ok(start>0&&end>start);
+const attrs=new Map(),copyAttrs=new Map();let focus=0;
+const dismiss={disabled:false,tabIndex:0,setAttribute:(k,v)=>attrs.set(k,v)},copy={setAttribute:(k,v)=>copyAttrs.set(k,v)},launcher={focus:({preventScroll})=>{assert.equal(preventScroll,true);focus++}};
+const root={dataset:{},querySelector:s=>({'[data-assist-dismiss-label]':dismiss,'.kx-assist-launcher-copy':copy,'.kx-usage-help-launcher':launcher})[s]};
+const setLabel=vm.runInNewContext(js.slice(start,end)+';setLauncherLabel',{root});
+setLabel(true);assert.equal(root.dataset.assistLabel,'expanded');assert.equal(dismiss.disabled,false);assert.equal(dismiss.tabIndex,0);assert.equal(copyAttrs.get('aria-hidden'),'false');
+setLabel(false,{focus:true});assert.equal(root.dataset.assistLabel,'collapsed');assert.equal(dismiss.disabled,true);assert.equal(dismiss.tabIndex,-1);assert.equal(attrs.get('aria-hidden'),'true');assert.equal(focus,1);
+setLabel(true);assert.equal(root.dataset.assistLabel,'expanded');assert.equal(dismiss.disabled,false);
+assert.match(js,/if\(routeChanged\|\|identityChanged\)setLauncherLabel\(true\)/);assert.match(js,/<\/button><button type="button" class="kx-assist-dismiss-label"/);
+assert.match(js,/setAttribute\('aria-label',help\+' · '\+label\)/);assert.match(js,/dismiss-label'\)\.addEventListener\('click',\(\)=>setLauncherLabel\(false,\{focus:true\}\)\)/);
+assert.match(css,/data-assist-label="collapsed"\] \.kx-assist-launcher-copy/);assert.match(css,/max-inline-size \.3s/);assert.match(css,/prefers-reduced-motion:reduce/);
+assert.doesNotMatch(css,/\.kx-usage-help-launcher:not\(\[aria-expanded="true"\]\) \.kx-assist-launcher-copy/);
+assert.doesNotMatch(css,/\.kx-messaging-home \.kx-messaging-help\) #kx-usage-help-root \.kx-usage-help-launcher\{display:none/);
+console.log('PASS R338 explicit dismiss, avatar focus, navigation reset, separate controls, persistent label and reduced motion');
