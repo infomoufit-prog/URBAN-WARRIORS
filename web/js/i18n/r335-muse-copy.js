@@ -341,6 +341,105 @@ export const R335_COPY={
     "Es wurden keine Nachweisdokumente gespeichert.",
     "ยังไม่มีเอกสารหลักฐานที่บันทึกไว้",
     "Walang naka-save na supporting document."
+  ],
+  "Para publicar este evento, activa un plan de organización o una publicación puntual. Puedes guardarlo como borrador.": [
+    "To publish this event, activate an organizer plan or a one-time publication. You can save it as a draft.",
+    "Pour publier cet événement, activez une offre organisateur ou une publication ponctuelle. Vous pouvez l’enregistrer en brouillon.",
+    "Para publicar este evento, ative um plano de organização ou uma publicação pontual. Pode guardá-lo como rascunho.",
+    "Per pubblicare questo evento, attiva un piano organizzatore o una pubblicazione singola. Puoi salvarlo come bozza.",
+    "Aktiviere einen Veranstaltertarif oder eine Einzelveröffentlichung. Du kannst die Veranstaltung als Entwurf speichern.",
+    "หากต้องการเผยแพร่กิจกรรมนี้ ให้เปิดใช้แผนผู้จัดหรือการเผยแพร่แบบครั้งเดียว คุณสามารถบันทึกเป็นฉบับร่างได้",
+    "Para i-publish ang event, i-activate ang organizer plan o isang beses na publication. Maaari itong i-save bilang draft."
+  ],
+  "Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Puedes guardar el evento como borrador.": [
+    "You have reached your plan’s monthly event publication limit. You can save the event as a draft.",
+    "Vous avez atteint la limite mensuelle de publications d’événements de votre offre. Vous pouvez enregistrer l’événement en brouillon.",
+    "Atingiu o limite mensal de publicações de eventos do seu plano. Pode guardar o evento como rascunho.",
+    "Hai raggiunto il limite mensile di pubblicazioni eventi del tuo piano. Puoi salvare l’evento come bozza.",
+    "Du hast das monatliche Veranstaltungslimit deines Tarifs erreicht. Du kannst die Veranstaltung als Entwurf speichern.",
+    "คุณถึงขีดจำกัดการเผยแพร่กิจกรรมรายเดือนของแผนแล้ว สามารถบันทึกกิจกรรมเป็นฉบับร่างได้",
+    "Naabot mo na ang buwanang limitasyon ng event publication sa iyong plan. Maaari mong i-save ang event bilang draft."
+  ],
+  "No tienes permiso para gestionar eventos con la identidad activa. Selecciona una identidad organizadora autorizada.": [
+    "The active identity does not have permission to manage events. Select an authorized organizer identity.",
+    "L’identité active n’est pas autorisée à gérer des événements. Sélectionnez une identité organisatrice autorisée.",
+    "A identidade ativa não tem permissão para gerir eventos. Selecione uma identidade organizadora autorizada.",
+    "L’identità attiva non è autorizzata a gestire eventi. Seleziona un’identità organizzatrice autorizzata.",
+    "Die aktive Identität darf keine Veranstaltungen verwalten. Wähle eine autorisierte Veranstalteridentität.",
+    "ตัวตนที่ใช้งานไม่มีสิทธิ์จัดการกิจกรรม เลือกตัวตนผู้จัดที่ได้รับอนุญาต",
+    "Walang pahintulot ang aktibong identity na mamahala ng event. Pumili ng awtorisadong organizer identity."
+  ],
+  "Ya existe otra solicitud de vinculación pendiente con este club. Revisa esa solicitud antes de enviar otra.": [
+    "Another link request with this club is already pending. Review it before sending another.",
+    "Une autre demande de rattachement à ce club est déjà en attente. Consultez-la avant d’en envoyer une autre.",
+    "Já existe outro pedido de vinculação pendente com este clube. Consulte-o antes de enviar outro.",
+    "Esiste già un’altra richiesta di collegamento in sospeso con questo club. Controllala prima di inviarne un’altra.",
+    "Eine andere Verknüpfungsanfrage für diesen Verein ist bereits offen. Prüfe sie, bevor du eine neue sendest.",
+    "มีคำขอเชื่อมโยงกับสโมสรนี้ที่รอดำเนินการอยู่แล้ว ตรวจสอบก่อนส่งคำขอใหม่",
+    "May nakabinbin nang ibang kahilingan sa pag-link sa club na ito. Suriin iyon bago magpadala ng bago."
+  ],
+  "Confirma tu fecha de nacimiento. La vinculación autónoma como miembro requiere 16 años o más.": [
+    "Confirm your date of birth. Independent member linking requires age 16 or older.",
+    "Confirmez votre date de naissance. Le rattachement autonome en tant que membre exige au moins 16 ans.",
+    "Confirme a sua data de nascimento. A vinculação autónoma como membro exige pelo menos 16 anos.",
+    "Conferma la data di nascita. Il collegamento autonomo come membro richiede almeno 16 anni.",
+    "Bestätige dein Geburtsdatum. Die eigenständige Mitgliedsverknüpfung ist ab 16 Jahren möglich.",
+    "ยืนยันวันเกิดของคุณ การเชื่อมโยงสมาชิกด้วยตนเองต้องมีอายุ 16 ปีขึ้นไป",
+    "Kumpirmahin ang petsa ng kapanganakan. Kailangang 16 taong gulang pataas para mag-link nang mag-isa bilang miyembro."
+  ],
+  "Confirma tu fecha de nacimiento. La vinculación como tutor requiere 18 años o más.": [
+    "Confirm your date of birth. Linking as a guardian requires age 18 or older.",
+    "Confirmez votre date de naissance. Le rattachement comme tuteur exige au moins 18 ans.",
+    "Confirme a sua data de nascimento. A vinculação como tutor exige pelo menos 18 anos.",
+    "Conferma la data di nascita. Il collegamento come tutore richiede almeno 18 anni.",
+    "Bestätige dein Geburtsdatum. Die Verknüpfung als Erziehungsberechtigter ist ab 18 Jahren möglich.",
+    "ยืนยันวันเกิดของคุณ การเชื่อมโยงในฐานะผู้ปกครองต้องมีอายุ 18 ปีขึ้นไป",
+    "Kumpirmahin ang petsa ng kapanganakan. Kailangang 18 taong gulang pataas para mag-link bilang guardian."
+  ],
+  "Este club no admite solicitudes de vinculación en este momento.": [
+    "This club is not accepting link requests at this time.",
+    "Ce club n’accepte pas les demandes de rattachement pour le moment.",
+    "Este clube não aceita pedidos de vinculação neste momento.",
+    "Al momento questo club non accetta richieste di collegamento.",
+    "Dieser Verein nimmt derzeit keine Verknüpfungsanfragen an.",
+    "ขณะนี้สโมสรไม่รับคำขอเชื่อมโยง",
+    "Hindi tumatanggap ng link request ang club na ito sa ngayon."
+  ],
+  "El mensaje de vinculación debe tener entre 2 y 1000 caracteres.": [
+    "The link request message must be between 2 and 1000 characters.",
+    "Le message de rattachement doit contenir entre 2 et 1000 caractères.",
+    "A mensagem de vinculação deve ter entre 2 e 1000 caracteres.",
+    "Il messaggio di collegamento deve contenere da 2 a 1000 caratteri.",
+    "Die Verknüpfungsnachricht muss 2 bis 1000 Zeichen enthalten.",
+    "ข้อความคำขอเชื่อมโยงต้องมี 2 ถึง 1000 ตัวอักษร",
+    "Ang mensahe ng link request ay dapat may 2 hanggang 1000 character."
+  ],
+  "No tienes permiso para consultar o adjuntar documentos de esta solicitud.": [
+    "You do not have permission to view or attach documents to this application.",
+    "Vous n’êtes pas autorisé à consulter ou joindre des documents à cette demande.",
+    "Não tem permissão para consultar ou anexar documentos a este pedido.",
+    "Non hai il permesso di consultare o allegare documenti a questa richiesta.",
+    "Du darfst keine Dokumente zu diesem Antrag ansehen oder anhängen.",
+    "คุณไม่มีสิทธิ์ดูหรือแนบเอกสารในคำขอนี้",
+    "Wala kang pahintulot na tingnan o mag-attach ng mga dokumento sa kahilingang ito."
+  ],
+  "No se pudo vincular el documento privado con la solicitud. Vuelve a seleccionar el archivo.": [
+    "The private document could not be linked to the application. Select the file again.",
+    "Impossible de rattacher le document privé à la demande. Sélectionnez à nouveau le fichier.",
+    "Não foi possível vincular o documento privado ao pedido. Selecione novamente o ficheiro.",
+    "Impossibile collegare il documento privato alla richiesta. Seleziona di nuovo il file.",
+    "Das private Dokument konnte dem Antrag nicht zugeordnet werden. Wähle die Datei erneut aus.",
+    "ไม่สามารถเชื่อมโยงเอกสารส่วนตัวกับคำขอได้ เลือกไฟล์ใหม่",
+    "Hindi ma-link ang pribadong dokumento sa kahilingan. Piliin muli ang file."
+  ],
+  "La identidad activa no tiene permiso para subir este archivo. Revisa el perfil seleccionado.": [
+    "The active identity cannot upload this file. Check the selected profile.",
+    "L’identité active ne peut pas téléverser ce fichier. Vérifiez le profil sélectionné.",
+    "A identidade ativa não pode carregar este ficheiro. Verifique o perfil selecionado.",
+    "L’identità attiva non può caricare questo file. Controlla il profilo selezionato.",
+    "Die aktive Identität darf diese Datei nicht hochladen. Prüfe das ausgewählte Profil.",
+    "ตัวตนที่ใช้งานไม่มีสิทธิ์อัปโหลดไฟล์นี้ ตรวจสอบโปรไฟล์ที่เลือก",
+    "Hindi makapag-upload ng file ang aktibong identity. Suriin ang napiling profile."
   ]
 };
 
