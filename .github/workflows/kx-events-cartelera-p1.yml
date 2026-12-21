@@ -27,7 +27,25 @@ jobs:
       - run: node scripts/test-sport-id.mjs
       - run: node --check web/js/ui/sport-id-owner.js
       - run: node scripts/test-sport-id-owner.mjs
-      - run: npm run release:build
+      - name: Build cumulative production candidate (no deployment)
+        env:
+          CONTEXT: production
+          KX_ENABLE_EVENT_WORKSPACE_PRODUCTION: "true"
+          KX_ENABLE_EVENT_MEDIA_RELEASE: "false"
+          KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION: "true"
+          KX_ENABLE_PUBLIC_EVENTS_PRODUCTION: "true"
+          KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION: "true"
+          KX_ENABLE_PUBLIC_SHOWCASE_EXACT_PRODUCTION: "true"
+        run: npm run release:build
+      - name: Package cumulative source and compiled output
+        run: python3 scripts/package-cumulative-candidate.py
+      - name: Upload cumulative candidate and SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: KOMBAX-cumulative-candidate-${{ github.sha }}
+          path: candidate-output/
+          if-no-files-found: error
+          retention-days: 30
 
   attendance-browser:
     runs-on: ubuntu-latest
