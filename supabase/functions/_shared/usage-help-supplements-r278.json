@@ -656,7 +656,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 3,
-          "sha256": "2cb80f0d393525ae5cb85cdff1725f5d343bba6cfa2007858dfb2353d6f2e403"
+          "sha256": "ca1818dcf0b3c4dfd5b1e4365c96282c478518c36e5ce4ce60be92c4d6c20175"
         }
       ],
       "review_status": "source_reviewed"
@@ -699,8 +699,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 115,
-          "sha256": "2cb80f0d393525ae5cb85cdff1725f5d343bba6cfa2007858dfb2353d6f2e403"
+          "line": 117,
+          "sha256": "ca1818dcf0b3c4dfd5b1e4365c96282c478518c36e5ce4ce60be92c4d6c20175"
         }
       ],
       "review_status": "source_reviewed"

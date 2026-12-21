@@ -678,7 +678,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/events.js:146`, `web/js/modules/kombax-events.js:809`.
+Fuentes: `web/js/modules/events.js:146`, `web/js/modules/kombax-events.js:813`.
 
 ## Comunidad del Club
 
@@ -1666,7 +1666,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:809`, `web/js/modules/professional-operations.js:34`, `web/js/modules/competition-preparation.js:73`, `web/js/modules/kombax-event-visuals.js:17`.
+Fuentes: `web/js/modules/kombax-events.js:813`, `web/js/modules/professional-operations.js:34`, `web/js/modules/competition-preparation.js:73`, `web/js/modules/kombax-event-visuals.js:17`.
 
 ## Campañas y colaboraciones de marca
 
@@ -2158,7 +2158,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:809`.
+Fuentes: `web/js/modules/kombax-events.js:813`.
 
 ## Preparar un evento y su ticketing
 
@@ -2191,7 +2191,7 @@ No anuncies venta habilitada hasta que el estado de activación lo confirme.
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:809`, `web/js/modules/event-connections.js:67`.
+Fuentes: `web/js/modules/kombax-events.js:813`, `web/js/modules/event-connections.js:67`.
 
 ## Consultar datos con Assist
 
@@ -2743,7 +2743,7 @@ Guía y permisos de origen: `events-create`.
 
 Comprobación: No publiques datos de acceso o códigos de una entrada en Social.
 
-Fuente: `web/js/modules/kombax-events.js:113`.
+Fuente: `web/js/modules/kombax-events.js:117`.
 
 ### Acreditaciones profesionales y visibilidad
 
@@ -2998,7 +2998,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/instagram-integration.js` | 64 | social-publish |
 | `web/js/modules/kombax-discovery.js` | 147 | profile-public |
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
-| `web/js/modules/kombax-events.js` | 1543 | events, profile-events, events-explore, events-create |
+| `web/js/modules/kombax-events.js` | 1551 | events, profile-events, events-explore, events-create |
 | `web/js/modules/kombax-home.js` | 73 | identity-choose |
 | `web/js/modules/kombax-social.js` | 818 | explore-landing, social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
