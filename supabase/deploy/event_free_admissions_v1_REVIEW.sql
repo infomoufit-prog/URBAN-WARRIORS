@@ -29,13 +29,13 @@ create or replace function kx_free_event_private.ready(p_event uuid) returns boo
  where e.id=p_event and e.estado in ('publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','en_curso') and e.visibilidad='publico'
  and e.publicado_en<=now() and e.fecha_inicio is not null and coalesce(e.fecha_fin,e.fecha_inicio+interval '1 day')>now()
  and not e.ticketing_enabled and e.ticketing_mode='none' and nullif(btrim(coalesce(e.tickets_url,'')),'') is null
- and e.aforo>0 and exists(select 1 from public.app_kx_public_events_explorer_r316(p_id=>e.id,p_limit=>1))
+ and e.aforo>0 and coalesce((select v.mode from public.kombax_event_visibility_v236 v where v.event_id=e.id),'public')='public'
  and coalesce((kombax_compliance.organizer_status_r630(e.id)->>'verified')::boolean,false)
  and kombax_compliance.event_compliance_ready_r630(e.id)
  and not exists(select 1 from kombax_payments.event_ticket_orders o where o.event_id=e.id))
 $$;
 create or replace function kx_free_event_private.info(p_event uuid) returns jsonb language sql stable security definer set search_path='' as $$
- select case when s.enabled and kx_free_event_private.ready(s.event_id) and e.fecha_inicio>now() then jsonb_build_object('enabled',true,'label',s.label,'remaining',greatest(0,least(s.capacity,e.aforo)-(select count(*) from kx_free_event_private.admissions a where a.event_id=s.event_id and a.status in ('active','used')))) else null end
+ select case when s.enabled and kx_free_event_private.ready(s.event_id) and e.fecha_inicio>now() and exists(select 1 from public.app_kx_public_events_explorer_r316(p_id=>e.id,p_limit=>1)) then jsonb_build_object('enabled',true,'label',s.label,'remaining',greatest(0,least(s.capacity,e.aforo)-(select count(*) from kx_free_event_private.admissions a where a.event_id=s.event_id and a.status in ('active','used')))) else null end
  from kx_free_event_private.settings s join public.kombax_eventos_publicos e on e.id=s.event_id where s.event_id=p_event
 $$;
 create or replace function kx_free_event_private.manager(p_event uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
@@ -86,7 +86,7 @@ create or replace function kx_free_event_private.mine() returns jsonb language p
 begin
  if auth.uid() is null then raise exception 'AUTH_REQUIRED';end if;
  return (select coalesce(jsonb_agg(to_jsonb(x) order by x.start_at desc),'[]'::jsonb) from (
- select a.id,a.event_id,a.token,a.status,e.nombre as event_name,e.fecha_inicio as start_at,s.label,
+ select a.id,a.event_id,a.token,a.status,case when public.app_kombax_event_can_view_v236(e.id) then e.nombre else null end as event_name,case when public.app_kombax_event_can_view_v236(e.id) then e.fecha_inicio else null end as start_at,s.label,
  (a.status='active' and kx_free_event_private.ready(a.event_id)) as valid
  from kx_free_event_private.admissions a join kx_free_event_private.settings s on s.event_id=a.event_id
  join public.kombax_eventos_publicos e on e.id=a.event_id where a.holder_id=auth.uid() order by e.fecha_inicio desc limit 150
@@ -110,6 +110,7 @@ begin
  if not found then return jsonb_build_object('outcome','invalid');end if;
  if a.status='used' then return jsonb_build_object('outcome','already_used','used_at',a.used_at);end if;
  if a.status='cancelled' or not kx_free_event_private.ready(p_event) then return jsonb_build_object('outcome','cancelled');end if;
+ if exists(select 1 from public.kombax_eventos_publicos where id=p_event and fecha_inicio>now()+interval '24 hours') then return jsonb_build_object('outcome','invalid','reason','FREE_CHECKIN_NOT_OPEN');end if;
  update kx_free_event_private.admissions set status='used',used_at=now(),used_by=auth.uid(),updated_at=now() where id=a.id;
  return jsonb_build_object('outcome','valid','ticket_code','FREE-'||upper(left(replace(a.id::text,'-',''),12)),'used_at',now());
 end $$;
