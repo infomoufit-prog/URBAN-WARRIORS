@@ -67,6 +67,7 @@ function humanErrorSpanish(error) {
   if(Object.hasOwn(CLASS_FORM_ERRORS,error?.code))return CLASS_FORM_ERRORS[error.code];
   if(error?.code==='AUTH_EXPIRED')return 'Tu sesión ha caducado. Vuelve a iniciar sesión.';
   const raw=technicalError(error).trim();
+  if(error?.code==='KX_MEDIA_UPLOAD'&&/^(Portada del evento|Cartel del evento|Retrato de participante|Multimedia Social):/.test(raw)&&raw.length<=240)return raw;
   if(/EVENT_PUBLICATION_PLAN_OR_ACTIVATION_REQUIRED/i.test(raw))return 'Para publicar este evento, activa un plan de organización o una publicación puntual. Puedes guardarlo como borrador.';
   if(/EVENT_MONTHLY_PUBLICATION_LIMIT_REACHED/i.test(raw))return 'Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Puedes guardar el evento como borrador.';
   if(/EVENT_WORKSPACE_MANAGEMENT_FORBIDDEN|EVENT_ORGANIZER_FORBIDDEN|EVENT_ORGANIZER_NOT_ALLOWED/i.test(raw))return 'No tienes permiso para gestionar eventos con la identidad activa. Selecciona una identidad organizadora autorizada.';
