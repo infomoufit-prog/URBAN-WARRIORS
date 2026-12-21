@@ -129,3 +129,12 @@ body:has(.kx-messaging-home .kx-messaging-help) #kx-usage-help-root .kx-usage-he
  .kx-usage-help-launcher:not([aria-expanded="true"]){width:49px;min-width:49px;height:49px;padding:5px;justify-content:center;gap:0}
  .kx-usage-help-launcher:not([aria-expanded="true"]) .kx-assist-launcher-copy,.kx-usage-help-launcher:not([aria-expanded="true"]) .kx-assist-launcher-arrow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+
+/* R336: keep the closed floating control below dialogs and reserve reachable
+   scroll space for the final actions on narrow application screens. */
+@media(max-width:700px){
+ .kx-usage-help:not(:has(.kx-usage-help-launcher[aria-expanded="true"])){z-index:90}
+ body:has(.bottom-nav,.kx-personal-bottom) main{scroll-padding-bottom:calc(145px + env(safe-area-inset-bottom))}
+ body:has(.bottom-nav,.kx-personal-bottom) main:has(~ .bottom-nav),body:has(.bottom-nav,.kx-personal-bottom) #main-view{padding-bottom:max(145px,calc(145px + env(safe-area-inset-bottom)))}
+ body:has(dialog[open]) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])){display:none!important}
+}
