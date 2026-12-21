@@ -1290,8 +1290,8 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "7ad46999ab169207a733a4d7e75c572acb59b9886ff31645108c63b6c7af5c88",
-      "lines": 1210,
+      "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
+      "lines": 1219,
       "exports": [
         {
           "name": "renderIdentityPresentation",
@@ -1319,55 +1319,55 @@
         },
         {
           "name": "renderClubDirectory",
-          "line": 471
+          "line": 477
         },
         {
           "name": "openMyAccount",
-          "line": 504
+          "line": 510
         },
         {
           "name": "openGlobalAuth",
-          "line": 583
+          "line": 589
         },
         {
           "name": "renderGlobalHome",
-          "line": 859
+          "line": 865
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 879
+          "line": 885
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 889
+          "line": 895
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1072
+          "line": 1081
         },
         {
           "name": "finishAccountEntry",
-          "line": 1093
+          "line": 1102
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1109
-        },
-        {
-          "name": "openManagedIdentity",
           "line": 1118
         },
         {
+          "name": "openManagedIdentity",
+          "line": 1127
+        },
+        {
           "name": "openManagedIdentityMedia",
-          "line": 1128
+          "line": 1137
         },
         {
           "name": "editManagedIdentity",
-          "line": 1134
+          "line": 1143
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1140
+          "line": 1149
         }
       ],
       "repositories": [
@@ -1378,6 +1378,7 @@
         "kombaxIdentity.memberPublicProfile",
         "kombaxMemberships.active",
         "kombaxMemberships.contactClub",
+        "kombaxMemberships.myLinkRequests",
         "kombaxMemberships.pending",
         "kombaxMemberships.requestClaim",
         "kombaxProfiles.album",
@@ -3341,8 +3342,8 @@
     },
     {
       "path": "web/js/modules/social-network.js",
-      "sha256": "61e68890041a87ff6b9dea36296c74bcbff0377b2a69b53b235ef6b0a2c3e85b",
-      "lines": 75,
+      "sha256": "0a8e9ba106f5b976beaea83e604fa8067b7e7b7392c894f619e0de38fe2dab2b",
+      "lines": 78,
       "exports": [
         {
           "name": "possibleRelations",
