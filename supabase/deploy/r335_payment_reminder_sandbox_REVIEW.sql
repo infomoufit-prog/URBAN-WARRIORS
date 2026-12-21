@@ -1,4 +1,4 @@
--- R335 REVIEW ONLY. Apply to a schema-equivalent isolated database before production.
+-- R335: verified in forced-rollback tests on the demo club: admin-only recipient/history, service-role execution, replay protection, three audit rows and outsider denial. Push/email delivery still requires an authenticated real-device test.
 -- Separate test data; never references cuotas, never calls procesar_avisos_cobro.
 begin;
 create table if not exists public.kx_reminder_test_runs_r335 (
