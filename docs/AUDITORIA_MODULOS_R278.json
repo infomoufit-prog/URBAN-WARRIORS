@@ -3157,12 +3157,13 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "56ef474f4e9f910d0d27e56ebb5559c1fb7d4a8a15e6401e7b35289063039bdb",
-      "lines": 95,
+      "sha256": "f5bd11a3e91cdf17cc99311693b9f2fb7f9f1654479b84f28852a8942da23480",
+      "lines": 96,
       "exports": [],
       "repositories": [],
       "imports": [
         "../i18n/public-entry-r334-copy.js",
+        "../i18n/r339-release-copy.js",
         "../ui/public-entry-r334.js",
         "../core/backend.js",
         "../core/state.js",
@@ -3850,7 +3851,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "e2430387b60e5dc908f42bd9a5661f1342a4a26691f47e153fade7f86ebca73a"
+      "sha256": "8efb448287a0464a16961674cf91d8a3bf6dc367bcda5aa781769a7c3c9d2e54"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

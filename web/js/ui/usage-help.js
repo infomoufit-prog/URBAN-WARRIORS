@@ -25,7 +25,7 @@ function syncLauncher(){
  launcher?.setAttribute('aria-label',help+' · '+label);launcher?.setAttribute('title',help);
  dismiss?.setAttribute('aria-label',closeLabel);dismiss?.setAttribute('title',closeLabel);
 }
-const dockCopy={es:{help:'¿Necesitas ayuda?',dismiss:'Recoger el mensaje de ayuda',left:'Mover a la izquierda',right:'Mover a la derecha'},ca:{help:'Necessites ajuda?',dismiss:'Recull el missatge d’ajuda',left:"Mou a l’esquerra",right:'Mou a la dreta'},en:{help:'Need help?',dismiss:'Collapse the help message',left:'Move to the left',right:'Move to the right'},fr:{help:'Besoin d’aide ?',dismiss:'Réduire le message d’aide',left:'Déplacer à gauche',right:'Déplacer à droite'},pt:{help:'Precisa de ajuda?',dismiss:'Recolher a mensagem de ajuda',left:'Mover para a esquerda',right:'Mover para a direita'},it:{help:'Hai bisogno di aiuto?',dismiss:'Riduci il messaggio di aiuto',left:'Sposta a sinistra',right:'Sposta a destra'},de:{help:'Brauchst du Hilfe?',dismiss:'Hilfetext einklappen',left:'Nach links verschieben',right:'Nach rechts verschieben'},th:{help:'ต้องการความช่วยเหลือไหม?',dismiss:'ย่อข้อความช่วยเหลือ',left:'ย้ายไปทางซ้าย',right:'ย้ายไปทางขวา'},fil:{help:'Kailangan mo ba ng tulong?',dismiss:'I-collapse ang mensahe ng tulong',left:'Ilipat sa kaliwa',right:'Ilipat sa kanan'}};
+import {ASSIST_DOCK_COPY as dockCopy} from '../i18n/r339-release-copy.js';
 const dockText=()=>dockCopy[helpLocale().split('-')[0]]||dockCopy.en;
 const dockPreference='kombax.assist.dock.v1';
 function readDock(){try{return localStorage.getItem(dockPreference)==='left'?'left':'right';}catch{return 'right';}}

@@ -2724,8 +2724,8 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "56ef474f4e9f910d0d27e56ebb5559c1fb7d4a8a15e6401e7b35289063039bdb",
-          "line": 3
+          "sha256": "f5bd11a3e91cdf17cc99311693b9f2fb7f9f1654479b84f28852a8942da23480",
+          "line": 4
         },
         {
           "path": "web/js/modules/gateway.js",
@@ -3031,8 +3031,8 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "56ef474f4e9f910d0d27e56ebb5559c1fb7d4a8a15e6401e7b35289063039bdb",
-          "line": 3
+          "sha256": "f5bd11a3e91cdf17cc99311693b9f2fb7f9f1654479b84f28852a8942da23480",
+          "line": 4
         },
         {
           "path": "web/js/modules/public-directory.js",

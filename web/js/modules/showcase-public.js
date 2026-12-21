@@ -1,4 +1,5 @@
 import {publicEntryCopy} from '../i18n/public-entry-r334-copy.js';
+import {showcasePublicExtra} from '../i18n/r339-release-copy.js';
 import {publicEntryMarkup,bindPublicEntry} from '../ui/public-entry-r334.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
@@ -27,7 +28,7 @@ function selectProduct(r,{demo=false,publicDemoCatalog=false}={}){
 }
 function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
   const copy=listCopy(),entry=publicEntryCopy(getLocale());
-  const locale=getLocale().split('-')[0],extra=locale==='es'?{clear:'Limpiar filtros',found:'productos encontrados en esta vista',none:q=>`Sin resultados para «${q}». Prueba otra búsqueda.`,info:'Ficha informativa · compra no disponible',demo:'Demostración · sin compra'}:locale==='ca'?{clear:'Neteja filtres',found:'productes trobats en aquesta vista',none:q=>`Sense resultats per a «${q}». Prova una altra cerca.`,info:'Fitxa informativa · compra no disponible',demo:'Demostració · sense compra'}:{clear:'Clear filters',found:'products in this view',none:q=>`No results for “${q}”. Try another search.`,info:'Information only · purchase unavailable',demo:'Demo · not for sale'};
+  const extra=showcasePublicExtra(getLocale());
   const host=document.getElementById('main-view');
   if(!host)return;
   host.innerHTML=`<div class="kombax-showcase-page kx-public-showcase kx-public-premium-r337" data-explore-area="showcase">${brandHero({area:'showcase',headline:copy[0],accent:copy[1],body:entry.showcase})}<section class="kx-public-catalog-panel" aria-labelledby="kx-public-shop-title"><div class="kx-public-catalog-heading"><div><span class="page-kicker">${esc(entry.free)}</span><h2 id="kx-public-shop-title">${esc(copy[3])}</h2></div><button type="button" class="btn btn-ghost" data-shop-clear>${esc(extra.clear)}</button></div>${demo?`<p class="page-kicker">${esc(copy[16])}</p>`:''}<form class="kx-public-shop-search"><label><span>${esc(copy[4])}</span><input id="kx-public-shop-query" type="search" maxlength="100" placeholder="${esc(copy[4])}"></label><label><span>${esc(copy[6])}</span><select id="kx-public-shop-category"><option value="">${esc(copy[6])}</option></select></label><button class="btn btn-showcase" type="submit">${icon('search',{size:16})} ${esc(copy[5])}</button></form><p data-shop-status role="status"></p><div class="showcase-grid" data-shop-results></div><div class="kx-public-shop-more"></div></section>${publicEntryMarkup({area:'showcase',signedIn:Boolean(state.session?.id)})}</div>`;
