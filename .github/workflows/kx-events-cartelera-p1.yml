@@ -27,6 +27,8 @@ jobs:
       - run: node scripts/test-sport-id.mjs
       - run: node --check web/js/ui/sport-id-owner.js
       - run: node scripts/test-sport-id-owner.mjs
+      - run: node --check web/js/ui/public-directory-consent.js
+      - run: node scripts/test-directory-self-consent.mjs
       - name: Build cumulative production candidate (no deployment)
         env:
           CONTEXT: production

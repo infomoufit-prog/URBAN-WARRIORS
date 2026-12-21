@@ -3531,7 +3531,7 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "4db375e14575bb3c1853d10039a85bd09dba4474ecdf982f205cb3b65453d87c",
+      "sha256": "a1e367bdf48d21fe1b0b5517a53b1725d796b76cf1ddafb6af491965825d31fb",
       "lines": 161,
       "exports": [
         {
@@ -3578,6 +3578,7 @@
         "./public-profile.js",
         "./kombax-discovery.js",
         "./sport-card-creation.js",
+        "../ui/public-directory-consent.js",
         "../ui/sport-id.js",
         "./sport-card-organizations.js",
         "./sport-card-organizations.js",
