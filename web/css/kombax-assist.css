@@ -122,23 +122,27 @@ body:has(#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]) .kx-
 #kx-usage-help-root .kx-assist-launcher-shell:hover,#kx-usage-help-root .kx-assist-launcher-shell:focus-within{border-color:#ff9ab9}
 #kx-usage-help-root .kx-usage-help-launcher{display:flex;align-items:center;justify-content:flex-start;gap:0;min-width:0;width:auto;height:auto;min-height:46px;max-width:100%;padding:1px 5px;border:0;background:transparent;box-shadow:none;border-radius:36px;color:#fff;text-align:start}
 #kx-usage-help-root .kx-usage-help-launcher .kx-assist-orbit{--orbit-size:40px;flex-shrink:0}
-#kx-usage-help-root .kx-assist-launcher-copy{display:grid;min-width:0;max-inline-size:min(196px,calc(100vw - 142px));margin-inline-start:10px;overflow:hidden;opacity:1;transform:translateX(0);white-space:normal;clip-path:none;position:static;width:auto;height:auto;transition:max-inline-size .3s cubic-bezier(.2,.8,.2,1),margin-inline-start .3s ease,opacity .18s ease,transform .25s ease}
+#kx-usage-help-root .kx-assist-launcher-copy{display:grid;min-width:0;max-inline-size:min(196px,calc(100vw - 142px));max-block-size:64px;margin-inline-start:10px;overflow:hidden;opacity:1;transform:translateX(0);white-space:normal;clip-path:none;position:static;width:auto;height:auto;transition:max-inline-size .3s cubic-bezier(.2,.8,.2,1),max-block-size .3s ease,margin-inline-start .3s ease,opacity .18s ease,transform .25s ease}
 #kx-usage-help-root .kx-assist-launcher-copy strong{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
 #kx-usage-help-root .kx-assist-launcher-copy small{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
 #kx-usage-help-root .kx-assist-dismiss-label{display:grid;place-items:center;flex:0 0 auto;inline-size:44px;min-inline-size:0;block-size:44px;margin:0 0 0 1px;padding:0;border:0;border-radius:50%;background:transparent;color:#f8cbda;cursor:pointer;font:400 23px/1 system-ui;overflow:hidden;opacity:1;visibility:visible;transition:inline-size .3s cubic-bezier(.2,.8,.2,1),margin .3s ease,opacity .16s ease,visibility 0s}
 #kx-usage-help-root .kx-assist-dismiss-label:hover{background:#ffffff14;color:#fff}
-#kx-usage-help-root[data-assist-label="collapsed"] .kx-assist-launcher-copy{max-inline-size:0;margin-inline-start:0;opacity:0;transform:translateX(7px);pointer-events:none}
+#kx-usage-help-root[data-assist-label="collapsed"]  .kx-assist-launcher-copy{max-inline-size:0;max-block-size:0;margin-inline-start:0;opacity:0;transform:translateX(7px);pointer-events:none}
 #kx-usage-help-root[data-assist-side="left"][data-assist-label="collapsed"] .kx-assist-launcher-copy{transform:translateX(-7px)}
 #kx-usage-help-root[data-assist-label="collapsed"] .kx-assist-dismiss-label{inline-size:0;margin:0;opacity:0;visibility:hidden;pointer-events:none;transition:inline-size .3s cubic-bezier(.2,.8,.2,1),margin .3s ease,opacity .16s ease,visibility 0s .3s}
 #kx-usage-help-root[data-assist-label="collapsed"] .kx-usage-help-launcher{justify-content:center;min-height:46px}
 #kx-usage-help-root .kx-usage-help-panel{bottom:calc(100% + 10px)}
+#kx-usage-help-root[data-assist-inline="true"] .kx-assist-launcher-shell{display:none!important}
+#modal-layer .kx-assist-modal-entry{display:flex;flex:0 0 auto;justify-content:flex-end;box-sizing:border-box;padding:4px 14px;border-bottom:1px solid #ffffff0f;min-width:0}
+#modal-layer .kx-assist-modal-entry>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:100%;padding:5px 10px;border:1px solid #da739355;border-radius:22px;background:#30202d;color:#fff3f7;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;line-height:1.2;white-space:normal;text-align:start}
+#modal-layer .kx-assist-modal-entry>button>img{display:block;width:26px;height:26px;flex:0 0 26px;object-fit:cover;border-radius:50%}
+#modal-layer .kx-assist-modal-entry>button:focus-visible{outline:2px solid #55e2ff;outline-offset:2px}
 @media(max-width:700px){
  #kx-usage-help-root .kx-assist-launcher-shell{max-width:calc(100vw - 24px)}
  #kx-usage-help-root .kx-assist-launcher-copy{max-inline-size:min(176px,calc(100vw - 142px));margin-inline-start:7px}
  #kx-usage-help-root .kx-assist-launcher-copy strong{font-size:13px}
- /* Keep submit controls reachable on active compact forms. The ordinary screens never auto-collapse. */
- body:has(.modal-wrap:not([hidden])) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])),
- body:has(.modal-overlay:not([hidden])) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])),
- body:has(#modal-form) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])){display:none!important}
+ /* The ordinary form/cart modal contains its own help entry. Unknown overlay types retain their safety guard. */
+ body:has(.modal-wrap:not([hidden])) #kx-usage-help-root:not([data-assist-inline="true"]):not(:has(.kx-usage-help-launcher[aria-expanded="true"])),
+ body:has(.modal-overlay:not([hidden])) #kx-usage-help-root:not([data-assist-inline="true"]):not(:has(.kx-usage-help-launcher[aria-expanded="true"])){display:none!important}
 }
 @media(prefers-reduced-motion:reduce){#kx-usage-help-root .kx-assist-launcher-shell,#kx-usage-help-root .kx-assist-launcher-copy,#kx-usage-help-root .kx-assist-dismiss-label{transition:none!important}}
