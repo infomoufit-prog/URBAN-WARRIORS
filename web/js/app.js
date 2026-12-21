@@ -543,7 +543,7 @@ async function boot(){
   const publicEventSlug=String(entryParams.get('event')||'').trim();
   const marketingProfile=String(entryParams.get('profile')||entryParams.get('discover')||'').trim().toLowerCase();
   const marketingProfiles=new Set(['club','marca','federacion','competidor','profesional','media','espectador']);
-  if(publicEventSlug){await renderPublicKombaxEventLanding(publicEventSlug,entryParams.get('fight')||null);if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r297-reglas`).catch(()=>{});return;}
+  if(publicEventSlug){await renderPublicKombaxEventLanding(publicEventSlug,entryParams.get('fight')||null);if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r336-shell`).catch(()=>{});return;}
   if(entryParams.get('club')){try{const slug=selectClubSlug(entryParams.get('club'));const matches=await client.rpc('app_buscar_clubes_kombax_v040',{p_query:slug,p_limit:5}).catch(()=>[]),club=(matches||[]).find(x=>x.slug===slug);if(club)selectClubSlug(slug,club);}catch(error){console.warn('Enlace de club no válido:',error)}}
   // The shared PWA install controller registers the prompt before boot for every identity.
   window.addEventListener('uw-native-push-token',event=>{void syncPushForWorkspace(event.detail);});
@@ -577,7 +577,7 @@ async function boot(){
     const invitationEntry=readPersonalStudentEntry(location.href);if(session&&invitationEntry&&!hasTransactionalEntry)setTimeout(()=>openPersonalStudentEntry(invitationEntry),50);
     if(connectNotice||paymentNotice){history.replaceState({},'',`${location.pathname}${location.hash||''}`);setTimeout(()=>toast(connectNotice||paymentNotice,paymentEntry==='cancelled'?'error':'ok'),80);}
   }catch(e){console.error(e);renderLogin();if(e?.code==='AUTH_EXPIRED')toast(humanError(e),'error');}
-  if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r297-reglas`).catch(e=>console.warn('Service worker:',e));
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r336-shell`).catch(e=>console.warn('Service worker:',e));
 }
 window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route).catch(setError);});
 installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});

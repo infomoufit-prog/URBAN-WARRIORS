@@ -12,15 +12,30 @@ const VERSION='kombax-2.0.0-rc13-20199-r307-additive-1';
 // historical cache marker: media-r37
 // historical cache marker: media-r38
 // historical cache marker: media-r39
-const STATIC_CACHE=`${VERSION}-profiles-r120-fix15-media-r45-pwa-r270-r307`; // historical cache marker: media-r40; media-r41; media-r42; media-r43; media-r44
-self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==STATIC_CACHE)await caches.delete(key);await self.clients.claim();})()));
+const STATIC_CACHE=`${VERSION}-profiles-r120-fix15-media-r45-pwa-r270-r307-pwa-r336`; // historical cache marker: media-r40; media-r41; media-r42; media-r43; media-r44
+const cssBuild=BUILD_MARKER.replace('kombax-build-','');
+const essentialCss=[`css/app.css?v=${cssBuild}-assist-r297-reglas-pwa-r336`,`css/kombax-pwa-shell-r336.css?v=${cssBuild}-pwa-r336`];
+const isCssResponse=res=>res.ok&&/^text\/css\b/i.test(res.headers.get('content-type')||'');
+async function loadVersionedCss(request){
+  const cache=await caches.open(STATIC_CACHE);
+  try{
+    const response=await fetch(request,{cache:'no-store'});
+    if(isCssResponse(response)){try{await cache.put(request,response.clone())}catch{}return response;}
+    const cached=await cache.match(request);return cached&&isCssResponse(cached)?cached:response;
+  }catch(error){const cached=await cache.match(request);if(cached&&isCssResponse(cached))return cached;throw error;}
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  await Promise.allSettled(essentialCss.map(path=>loadVersionedCss(new Request(new URL(path,self.registration.scope)))));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('kombax-')&&key!==STATIC_CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{
   const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;
   if(url.pathname==='/.netlify/functions/kx-group-images-r313'){event.respondWith(fetch(req,{cache:'no-store'}));return;}
   // Preserve native range semantics for the intro MP4; never cache partial video responses.
   if(url.pathname.endsWith('/assets/brand/kombax-intro-r329.mp4')){event.respondWith(fetch(req));return;}
-  // Nunca cachear HTML, JS, CSS o config: evita que una versión antigua oculte correcciones.
+  // Only versioned CSS has a network-first fallback for its exact URL; never cache HTML or scripts.
+  if(url.pathname.endsWith('.css')&&url.searchParams.has('v')){event.respondWith(loadVersionedCss(req));return;}
   if(req.mode==='navigate'||/\.(?:js|css|html)$/.test(url.pathname)||url.pathname.endsWith('/config.js')||url.pathname.endsWith('/service-worker.js')){event.respondWith(fetch(req,{cache:'no-store'}));return;}
   if(req.destination==='image'||url.pathname.includes('/assets/'))event.respondWith((async()=>{const cache=await caches.open(STATIC_CACHE);const hit=await cache.match(req);if(hit)return hit;const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res;})());
 });

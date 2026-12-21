@@ -2,6 +2,9 @@
 [build]
   command = "npm run release:build"
   publish = "publish"
+[context.deploy-preview]
+  # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
+  command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
 [context.production.environment]
   KX_ENABLE_EVENT_WORKSPACE_PRODUCTION = "true"
   KX_ENABLE_EVENT_MEDIA_RELEASE = "false"
@@ -38,6 +41,10 @@
     Cache-Control = "no-cache, no-store, must-revalidate"
 [[headers]]
   for = "/config.js"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+[[headers]]
+  for = "/css/*"
   [headers.values]
     Cache-Control = "no-cache, no-store, must-revalidate"
 [[headers]]

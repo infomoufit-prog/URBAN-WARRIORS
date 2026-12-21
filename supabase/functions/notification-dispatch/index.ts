@@ -69,6 +69,7 @@ const SESSION_COPY:Record<string,{title:string;body:string}>={
 function normalizeLocale(value:unknown){const raw=String(value||'').trim().toLowerCase().replace('_','-');const base=raw.split('-')[0];return SUPPORTED_LOCALES.has(raw)?raw:SUPPORTED_LOCALES.has(base)?base:'es'}
 function systemNotificationCopy(notification: Json, clubName='KOMBAX',locale='es'){
   const type=String(notification.tipo||''),resolved=normalizeLocale(locale)
+  if(notification.club_id==null)return {title:'KOMBAX',body:'Tienes una nueva notificación en KOMBAX.'}
   if(FINANCE_TYPES.has(type))return {title:clubName,body:FINANCE_COPY[resolved]||FINANCE_COPY.es}
   if(SESSION_TYPES.has(type)){const copy=SESSION_COPY[resolved]||SESSION_COPY.es;return {title:`${clubName} · ${copy.title}`,body:copy.body}}
   // Admin/user-authored notification copy remains in its original language.
@@ -126,6 +127,8 @@ Deno.serve(async (request) => {
     let sent=0,errors=0
     const due=(notifications||[]).filter(n=>!n.programada_para||new Date(n.programada_para).getTime()<=Date.now())
     for(const notification of due){
+      if(notification.club_id!=null&&!validUuid(notification.club_id))continue
+      if(notification.club_id==null&&!validUuid(notification.perfil_id))continue
       const recipientIds=new Set<string>()
       if(notification.perfil_id){
         if(notification.club_id){
@@ -133,7 +136,7 @@ Deno.serve(async (request) => {
           if(membership?.length)recipientIds.add(notification.perfil_id)
         }else recipientIds.add(notification.perfil_id)
       }
-      if(!notification.perfil_id&&(notification.rol_destino||notification.audiencia==='todos')){
+      if(notification.club_id&&!notification.perfil_id&&(notification.rol_destino||notification.audiencia==='todos')){
         let memberQuery=supabase.from('miembros_club').select('perfil_id').eq('club_id',notification.club_id).eq('activo',true)
         if(notification.rol_destino)memberQuery=memberQuery.eq('rol',notification.rol_destino)
         const {data:members,error}=await memberQuery;if(error)throw error;for(const m of members||[])recipientIds.add(m.perfil_id)
@@ -145,7 +148,29 @@ Deno.serve(async (request) => {
         catch(error){console.warn('preferred_locale lookup unavailable; using es fallback',error)}
       }
       let tokens:{id:string;token:string;perfil_id:string}[]=[]
-      if(ids.length){let deviceQuery=supabase.from('dispositivos_push').select('id,token,perfil_id').eq('activo',true).in('perfil_id',ids);if(notification.club_id)deviceQuery=deviceQuery.eq('club_id',notification.club_id);const {data:devices,error}=await deviceQuery;if(error)throw error;tokens=(devices||[]).filter((device,index,all)=>all.findIndex(candidate=>candidate.token===device.token)===index)}
+      if(ids.length){
+        let deviceQuery=supabase.from('dispositivos_push').select('id,token,club_id,perfil_id').eq('activo',true).in('perfil_id',ids)
+        if(notification.club_id)deviceQuery=deviceQuery.eq('club_id',notification.club_id)
+        const {data:devices,error}=await deviceQuery;if(error)throw error
+        let candidates=devices||[]
+        if(notification.club_id==null){
+          const clubIds=[...new Set(candidates.map(d=>String(d.club_id)).filter(id=>clubNames.has(id)))]
+          if(clubIds.length){
+            const {data:memberships,error:membershipError}=await supabase.from('miembros_club').select('club_id').eq('perfil_id',notification.perfil_id).eq('activo',true).in('club_id',clubIds)
+            if(membershipError)throw membershipError
+            const allowedClubs=new Set((memberships||[]).map(m=>String(m.club_id)))
+            candidates=candidates.filter(d=>allowedClubs.has(String(d.club_id)))
+            const candidateTokens=[...new Set(candidates.map(d=>d.token))]
+            if(candidateTokens.length){
+              const {data:owners,error:ownersError}=await supabase.from('dispositivos_push').select('token,perfil_id').eq('activo',true).in('token',candidateTokens)
+              if(ownersError)throw ownersError
+              const conflicts=new Set((owners||[]).filter(d=>String(d.perfil_id)!==String(notification.perfil_id)).map(d=>d.token))
+              candidates=candidates.filter(d=>!conflicts.has(d.token))
+            }
+          }else candidates=[]
+        }
+        tokens=candidates.filter((device,index,all)=>all.findIndex(candidate=>candidate.token===device.token)===index)
+      }
       let delivered=false;const itemErrors:string[]=[]
       for(const device of tokens){try{await sendFcm(account,accessToken,device.token,notification as Json,clubNames.get(String(notification.club_id))||'KOMBAX',localeByProfile.get(String(device.perfil_id))||'es');delivered=true;sent++}catch(error){errors++;const message=error instanceof Error?error.message:String(error);itemErrors.push(message);if(/UNREGISTERED|registration-token-not-registered|not found/i.test(message))await supabase.from('dispositivos_push').update({activo:false}).eq('id',device.id)}}
       await supabase.from('notificaciones').update({push_enviado_en:delivered?new Date().toISOString():null,push_intentos:Number(notification.push_intentos||0)+1,push_error:itemErrors.length?itemErrors.join(' | ').slice(0,2000):(tokens.length?null:'no_active_push_devices')}).eq('id',notification.id)

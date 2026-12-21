@@ -1,0 +1,52 @@
+/* R336: independent shell layout; preserve premium component styling. */
+@media screen {
+  #app :is(.app-shell,.kx-personal-shell) *,#app :is(.app-shell,.kx-personal-shell) *::before,#app :is(.app-shell,.kx-personal-shell) *::after{box-sizing:border-box}
+  #app :is(.app-shell,.content-shell,.kx-personal-shell,.kx-personal-content){min-width:0;max-width:100%}
+  #app .app-shell #sidebar,#app .kx-personal-shell #kx-personal-sidebar{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;box-sizing:border-box;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain}
+  #app :is(#sidebar,#kx-personal-sidebar)>*{min-width:0;max-width:100%;flex:0 0 auto!important}
+  #app #sidebar>.brand-block{display:flex;flex-direction:row;align-items:center;gap:12px;padding:8px 8px 16px}
+  #app #sidebar>.brand-block>div:last-child{min-width:0;overflow-wrap:anywhere}
+  #app #sidebar>.brand-block :is(strong,small){display:block}
+  #app #sidebar>.brand-block :is(img,.club-brand-fallback){width:48px;height:48px;flex:0 0 48px;object-fit:contain;border-radius:12px}
+  #app :is(#sidebar .nav-list,#kx-personal-sidebar nav){display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%;gap:8px}
+  #app #sidebar .nav-global{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;width:100%}
+  #app :is(#sidebar,#kx-personal-sidebar) :is(.nav-item,.kx-personal-nav-item,.kx-workspace-selector,[data-kx-workspace-select],[data-kx-account-quick]){min-width:0;max-width:100%;height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+  #app :is(#sidebar,#kx-personal-sidebar) :is(.kx-workspace-selector,[data-kx-workspace-select],[data-kx-personal-nav='workspace'],[data-kx-account-quick]){width:100%;display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:10px 12px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:#15191f;color:#f8fafc;text-align:left;font:inherit}
+  #app #sidebar .sidebar-foot{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px}
+  #app #sidebar .sidebar-foot .btn{grid-column:1/-1;width:100%}
+  #app .app-shell .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;box-sizing:border-box;position:sticky;top:0;z-index:80;background:#080a0e}
+  #app .app-shell .topbar-identity{min-width:0;overflow:hidden}
+  #app .app-shell .topbar-identity strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #app .app-shell .topbar-actions{display:flex;flex-direction:row;align-items:center;min-width:0;gap:6px}
+  #app .app-shell .topbar-actions>:is(.notification-button,.topbar-avatar,.club-context-button,.kx-club-space-topbar){appearance:none;display:inline-flex;position:relative;align-items:center;justify-content:center;flex:0 0 auto;min-height:36px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:#14181e;color:#eef1f4;padding:0;line-height:1}
+  #app .app-shell .topbar-actions>.notification-button{width:40px;height:40px}
+  #app .app-shell .topbar-actions>.notification-button.has-unread{color:#ff405b;border-color:#ff405b55}
+  #app .app-shell .topbar-actions .notification-count:not([hidden]){position:absolute;top:-3px;right:-3px;display:grid;place-items:center;min-width:16px;height:16px;border-radius:10px;background:#c90032;color:#fff;padding:0 3px;font-size:10px;font-weight:800;line-height:1}
+  #app .app-shell .topbar-actions>.topbar-avatar{width:38px;height:38px;overflow:hidden}
+  #app .app-shell .session-avatar img:not([hidden]){display:block;width:100%;height:100%;object-fit:cover}
+  #app .app-shell .session-avatar.has-photo>span{display:none}
+  #app :is(.app-shell,.kx-personal-shell) [hidden]{display:none!important}
+}
+@media screen and (max-width:820px){
+  #app .app-shell{display:block;min-height:100dvh;padding-left:0!important}
+  #app .app-shell #sidebar{width:min(88vw,326px)!important;max-width:calc(100vw - 24px)!important;padding:calc(68px + var(--uw-safe-top,env(safe-area-inset-top,0px))) 12px calc(18px + var(--uw-safe-bottom,env(safe-area-inset-bottom,0px)))!important}
+  #app .app-shell .topbar{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:6px;min-height:0!important;height:auto!important;padding:calc(8px + var(--uw-safe-top,env(safe-area-inset-top,0px))) max(12px,env(safe-area-inset-right,0px)) 9px max(12px,env(safe-area-inset-left,0px))!important}
+  #app .app-shell .topbar-identity{display:flex;flex-direction:column;justify-content:center;min-height:42px;padding-left:56px}
+  #app .app-shell .topbar-identity strong{max-width:100%;font-size:13px}
+  #app .app-shell .topbar-actions{width:100%;flex-wrap:wrap!important;justify-content:flex-end;gap:6px;row-gap:7px}
+  #app .app-shell .topbar-actions>.kombax-shell-mark,#app .app-shell .topbar-action-marker{display:none}
+  #app .app-shell .topbar-actions>:is(.club-context-button,.kx-club-space-topbar){width:36px;height:36px;min-width:36px;padding:0!important}
+  #app .app-shell .topbar-actions>:is(.club-context-button,.kx-club-space-topbar)>span{display:none}
+  #app .app-shell .topbar-actions .kx-language-selector{flex:0 1 auto;min-width:0;max-width:105px}
+  #app .app-shell .topbar-actions .kx-language-selector>span{display:none}
+  #app .app-shell .topbar-actions .kx-language-selector select{width:auto;min-width:0;max-width:105px;min-height:36px}
+  #app .kx-personal-shell{display:block;min-height:100dvh}
+  #app .kx-personal-shell #kx-personal-sidebar{display:none!important;position:fixed;inset:0 auto 0 0;width:min(88vw,326px);max-width:calc(100vw - 24px);height:100dvh;z-index:151}
+  #app .kx-personal-shell.menu-open #kx-personal-sidebar{display:flex!important}
+}
+@media screen and (max-width:375px){
+  #app .app-shell .topbar-actions{gap:4px}
+  #app .app-shell .topbar-actions>.notification-button{width:36px;height:36px;min-width:36px}
+  #app .app-shell .topbar-actions>.topbar-avatar{width:36px;height:36px;min-width:36px}
+  #app .app-shell .topbar-actions .kx-language-selector select{max-width:88px;font-size:11px}
+}
