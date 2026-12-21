@@ -1,4 +1,19 @@
 export default {
+  "cartelera": {
+    "organizer": "Tagapag-organisa: {{name}}.",
+    "directDenied": "Ang event na ito ay pag-aari ng direktang profile, hindi ng aktibong club. Buksan ang Aking mga space / identity selector at lumipat sa profile ng organizer (halimbawa, Competitor). Kung kailangang pamahalaan ito ng club, humiling ng imbitasyon bilang co-organizer at tanggapin ito mula sa club.",
+    "managementDenied": "Walang pahintulot ang aktibong identity na pamahalaan ang event na ito. Sa Aking mga space / identity selector, piliin ang organizer o awtorisadong co-organizer.",
+    "activeIdentity": "Aktibong identity",
+    "unavailable": "Hindi naka-enable ang pag-organisa ng pampublikong event para sa identity na ito o hindi ito na-verify.",
+    "switchIdentity": "Lumipat sa naka-enable na organizer identity sa Aking mga space / identity selector, o suriin ang mga pahintulot ng club.",
+    "visibilityHelp": "Pinapayagan ng pampublikong audience at published status ang paglabas sa listahan ng Events at Explore nang walang bayad na promosyon. Ang petsa, mga filter at availability ng server ang tumutukoy sa mga resulta. Hindi nagbabago ang pribadong timbang at mga ibinahaging seksyon.",
+    "editorHelp": "Pinapayagan ng pampublikong audience at published status ang paglabas sa Events at Explore nang walang bayad na promosyon. Ayusin ang audience sa Manage event → Visibility.",
+    "promotionOptional": "Opsyonal ang pag-feature bilang promosyon, hindi ito kailangan para mailista.",
+    "notPublic": "Hindi naka-publish ang event para sa pampublikong audience. Suriin ang status at visibility upang lumabas sa Explore nang walang registration.",
+    "checkPending": "Hindi na-verify ang pampublikong visibility. Subukan muli.",
+    "publicConfirmed": "Nakikita ang event sa Explore nang walang registration.",
+    "publicMissing": "Naka-save ang event ngunit wala sa pampublikong query. Suriin ang publication, petsa at visibility."
+  },
   "title": "KOMBAX Events",
   "explore": "Tuklasin ang Events",
   "myEvents": "Aking mga Event",

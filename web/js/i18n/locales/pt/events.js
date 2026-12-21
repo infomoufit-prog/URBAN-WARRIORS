@@ -1,4 +1,19 @@
 export default {
+  "cartelera": {
+    "organizer": "Organizador: {{name}}.",
+    "directDenied": "Este evento pertence a um perfil direto, não ao clube ativo. Abra Os meus espaços / o seletor de identidade e mude para o perfil organizador (por exemplo, Competidor). Se o clube precisar de o gerir, solicite um convite de coorganização e aceite-o a partir do clube.",
+    "managementDenied": "A identidade ativa não pode gerir este evento. Em Os meus espaços / no seletor de identidade, escolha o organizador ou um coorganizador autorizado.",
+    "activeIdentity": "Identidade ativa",
+    "unavailable": "A organização de eventos públicos não está ativa para esta identidade ou não pôde ser verificada.",
+    "switchIdentity": "Mude para uma identidade organizadora habilitada em Os meus espaços / no seletor de identidade, ou reveja as permissões do clube.",
+    "visibilityHelp": "A audiência pública e o estado publicado permitem aparecer no cartaz e em Explorar sem promoção paga. As datas, os filtros e a disponibilidade do servidor determinam os resultados. Os pesos privados e as secções partilhadas não mudam.",
+    "editorHelp": "A audiência pública e o estado publicado permitem aparecer no cartaz e em Explorar sem promoção paga. Ajuste a audiência em Gerir evento → Visibilidade.",
+    "promotionOptional": "Destacar é uma promoção opcional, não um requisito do cartaz.",
+    "notPublic": "O evento não está publicado para uma audiência pública. Reveja o estado e a visibilidade para aparecer em Explorar sem registo.",
+    "checkPending": "Não foi possível verificar a visibilidade pública. Tente novamente.",
+    "publicConfirmed": "Evento visível em Explorar sem registo.",
+    "publicMissing": "O evento foi guardado, mas não aparece na consulta pública. Reveja a publicação, a data e a visibilidade."
+  },
   "title": "KOMBAX Events",
   "explore": "Explorar Eventos",
   "myEvents": "Os meus eventos",

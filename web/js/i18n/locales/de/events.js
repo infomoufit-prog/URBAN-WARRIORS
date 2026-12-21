@@ -1,4 +1,19 @@
 export default {
+  "cartelera": {
+    "organizer": "Veranstalter: {{name}}.",
+    "directDenied": "Diese Veranstaltung gehört zu einem direkten Profil, nicht zum aktiven Verein. Öffne Meine Bereiche / die Identitätsauswahl und wechsle zum Veranstalterprofil (z. B. Wettkämpfer). Soll der Verein sie verwalten, fordere eine Einladung zur Mitorganisation an und nimm sie im Verein an.",
+    "managementDenied": "Die aktive Identität darf diese Veranstaltung nicht verwalten. Wähle in Meine Bereiche / der Identitätsauswahl den Veranstalter oder einen berechtigten Mitveranstalter.",
+    "activeIdentity": "Aktive Identität",
+    "unavailable": "Die Organisation öffentlicher Veranstaltungen ist für diese Identität nicht aktiviert oder konnte nicht geprüft werden.",
+    "switchIdentity": "Wechsle in Meine Bereiche / der Identitätsauswahl zu einer berechtigten Veranstalteridentität oder prüfe die Vereinsberechtigungen.",
+    "visibilityHelp": "Öffentliche Zielgruppe und veröffentlichter Status ermöglichen die Anzeige im Programm und unter Entdecken ohne bezahlte Werbung. Datum, Filter und Serververfügbarkeit bestimmen die Ergebnisse. Private Gewichte und freigegebene Abschnitte bleiben unverändert.",
+    "editorHelp": "Öffentliche Zielgruppe und veröffentlichter Status ermöglichen die Anzeige im Programm und unter Entdecken ohne bezahlte Werbung. Passe die Zielgruppe unter Veranstaltung verwalten → Sichtbarkeit an.",
+    "promotionOptional": "Hervorheben ist optionale Werbung und keine Voraussetzung für die Listung.",
+    "notPublic": "Die Veranstaltung ist nicht für ein öffentliches Publikum veröffentlicht. Prüfe Status und Sichtbarkeit, damit sie unter Entdecken ohne Registrierung erscheint.",
+    "checkPending": "Die öffentliche Sichtbarkeit konnte nicht geprüft werden. Versuche es erneut.",
+    "publicConfirmed": "Veranstaltung unter Entdecken ohne Registrierung sichtbar.",
+    "publicMissing": "Die Veranstaltung ist gespeichert, fehlt aber in der öffentlichen Abfrage. Prüfe Veröffentlichung, Datum und Sichtbarkeit."
+  },
   "title": "KOMBAX Events",
   "explore": "Events entdecken",
   "myEvents": "Meine Events",

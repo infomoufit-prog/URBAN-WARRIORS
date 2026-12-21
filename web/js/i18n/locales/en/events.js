@@ -1,4 +1,19 @@
 export default {
+  "cartelera": {
+    "organizer": "Organizer: {{name}}.",
+    "directDenied": "This event belongs to a direct profile, not the active club. Open My spaces / the identity selector and switch to the organizer profile (for example, Competitor). If the club needs to manage it, request a co-organizer invitation and accept it from the club.",
+    "managementDenied": "The active identity cannot manage this event. In My spaces / the identity selector, choose the organizer or an authorized co-organizer.",
+    "activeIdentity": "Active identity",
+    "unavailable": "Public event organization is not enabled for this identity or could not be verified.",
+    "switchIdentity": "Switch to an enabled organizer identity from My spaces / the identity selector, or review the club permissions.",
+    "visibilityHelp": "Public audience and published status allow listing in Events and Explore without paid promotion. Dates, filters and server availability determine results. Private weights and shared sections are unchanged.",
+    "editorHelp": "Public audience and published status allow listing in Events and Explore without paid promotion. Refine the audience under Manage event → Visibility.",
+    "promotionOptional": "Featuring is optional promotion, not a listing requirement.",
+    "notPublic": "This event is not published to a public audience. Check status and visibility to appear in Explore without registration.",
+    "checkPending": "Public visibility could not be verified. Try checking again.",
+    "publicConfirmed": "Event visible in Explore without registration.",
+    "publicMissing": "The event is saved but absent from the public query. Check publication, date and visibility."
+  },
   "title": "KOMBAX Events",
   "explore": "Explore Events",
   "myEvents": "My Events",

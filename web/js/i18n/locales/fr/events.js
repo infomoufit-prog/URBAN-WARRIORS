@@ -1,4 +1,19 @@
 export default {
+  "cartelera": {
+    "organizer": "Organisateur : {{name}}.",
+    "directDenied": "Cet événement appartient à un profil direct, et non au club actif. Dans Mes espaces / le sélecteur d’identité, choisissez le profil organisateur (par exemple Compétiteur). Si le club doit le gérer, demandez une invitation de coorganisation et acceptez-la depuis le club.",
+    "managementDenied": "L’identité active ne peut pas gérer cet événement. Dans Mes espaces / le sélecteur d’identité, choisissez l’organisateur ou un coorganisateur autorisé.",
+    "activeIdentity": "Identité active",
+    "unavailable": "L’organisation d’événements publics n’est pas activée pour cette identité ou n’a pas pu être vérifiée.",
+    "switchIdentity": "Choisissez une identité organisatrice autorisée dans Mes espaces / le sélecteur d’identité, ou vérifiez les permissions du club.",
+    "visibilityHelp": "Une audience publique et un état publié permettent de figurer dans le programme et Explorer sans promotion payante. Les dates, filtres et la disponibilité du serveur déterminent les résultats. Les poids privés et les sections partagées restent inchangés.",
+    "editorHelp": "Une audience publique et un état publié permettent de figurer dans le programme et Explorer sans promotion payante. Affinez l’audience dans Gérer l’événement → Visibilité.",
+    "promotionOptional": "La mise en avant est une promotion facultative, pas une condition de présence au programme.",
+    "notPublic": "Cet événement n’est pas publié pour une audience publique. Vérifiez son état et sa visibilité pour figurer dans Explorer sans inscription.",
+    "checkPending": "La visibilité publique n’a pas pu être vérifiée. Réessayez.",
+    "publicConfirmed": "Événement visible dans Explorer sans inscription.",
+    "publicMissing": "L’événement est enregistré mais absent de la requête publique. Vérifiez la publication, la date et la visibilité."
+  },
   "title": "KOMBAX Events",
   "explore": "Explorer les événements",
   "myEvents": "Mes événements",

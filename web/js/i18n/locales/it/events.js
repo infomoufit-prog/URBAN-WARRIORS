@@ -1,4 +1,19 @@
 export default {
+  "cartelera": {
+    "organizer": "Organizzatore: {{name}}.",
+    "directDenied": "Questo evento appartiene a un profilo diretto, non al club attivo. Apri I miei spazi / il selettore di identità e passa al profilo organizzatore (ad esempio Competitore). Se il club deve gestirlo, richiedi un invito alla coorganizzazione e accettalo dal club.",
+    "managementDenied": "L’identità attiva non può gestire questo evento. In I miei spazi / nel selettore di identità, scegli l’organizzatore o un coorganizzatore autorizzato.",
+    "activeIdentity": "Identità attiva",
+    "unavailable": "L’organizzazione di eventi pubblici non è abilitata per questa identità o non è stato possibile verificarla.",
+    "switchIdentity": "Passa a un’identità organizzatrice abilitata da I miei spazi / dal selettore di identità, oppure verifica i permessi del club.",
+    "visibilityHelp": "Pubblico e stato pubblicato consentono di apparire nel programma e in Esplora senza promozioni a pagamento. Date, filtri e disponibilità del server determinano i risultati. Pesi privati e sezioni condivise restano invariati.",
+    "editorHelp": "Pubblico e stato pubblicato consentono di apparire nel programma e in Esplora senza promozioni a pagamento. Modifica il pubblico in Gestisci evento → Visibilità.",
+    "promotionOptional": "Mettere in evidenza è una promozione facoltativa, non un requisito del programma.",
+    "notPublic": "L’evento non è pubblicato per un pubblico aperto. Controlla stato e visibilità per apparire in Esplora senza registrazione.",
+    "checkPending": "Non è stato possibile verificare la visibilità pubblica. Riprova.",
+    "publicConfirmed": "Evento visibile in Esplora senza registrazione.",
+    "publicMissing": "L’evento è salvato ma assente dalla ricerca pubblica. Controlla pubblicazione, data e visibilità."
+  },
   "title": "KOMBAX Events",
   "explore": "Esplora eventi",
   "myEvents": "I miei eventi",
