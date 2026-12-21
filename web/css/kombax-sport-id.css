@@ -1,0 +1,37 @@
+/* KOMBAX Sport ID, print and public verification. The existing sports record is unchanged. */
+.kx-sid-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.kx-sid-workspace *,.kx-sid-face *{box-sizing:border-box;min-width:0}
+.kx-sid-faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:center}
+.kx-sid-face{--sid-accent:#a8e943;--sid-deep:#374b1d;box-sizing:border-box;position:relative;overflow:hidden;width:100%;aspect-ratio:54/85.6;border:1px solid var(--sid-accent);border-radius:8px;background:linear-gradient(145deg,#293034,#101416 65%,#080b0c);color:#fff;font:600 clamp(7px,.9vw,11px)/1.2 Arial,sans-serif;display:flex;flex-direction:column;gap:.45em;padding:1.05em;isolation:isolate;box-shadow:0 6px 20px #0005}
+.kx-sid-face[data-tier="advanced"],.kx-sid-badge[data-tier="advanced"]{--sid-accent:#c7d4df;--sid-deep:#445460}
+.kx-sid-face[data-tier="pro"],.kx-sid-badge[data-tier="pro"]{--sid-accent:#ebc77f;--sid-deep:#64502b}
+.kx-sid-face::before,.kx-sid-face::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.kx-sid-face::before{inset:0;background:linear-gradient(140deg,transparent 71%,var(--sid-deep) 71%,var(--sid-accent) 72%,var(--sid-deep) 76%,transparent 76%),repeating-linear-gradient(130deg,#ffffff06 0 1px,transparent 1px 5px)}
+.kx-sid-face::after{top:0;left:0;width:38%;height:2.8%;background:var(--sid-accent);clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+.kx-sid-brand{display:flex;gap:.55em;align-items:center;margin-bottom:.3em;height:3.1em}
+.kx-sid-symbol{width:3.1em;height:3.1em;object-fit:contain;flex:0 0 auto}
+.kx-sid-brand strong{font-size:1.7em;font-style:italic;letter-spacing:.03em}
+.kx-sid-heading{font-size:1.2em;letter-spacing:.1em;color:var(--sid-accent);text-transform:uppercase;font-weight:800;line-height:1.15}
+.kx-sid-role{background:var(--sid-accent);color:#101411;align-self:start;padding:.32em .6em;border-radius:3px;text-transform:uppercase;font-size:.81em;line-height:1.05;max-width:100%;overflow-wrap:anywhere}
+.kx-sid-person{display:grid;grid-template-columns:38% minmax(0,1fr);gap:.65em;align-items:center;margin:.45em 0;min-height:0}
+.kx-sid-portrait{aspect-ratio:3/4;border:1px solid var(--sid-accent);border-radius:4px;overflow:hidden;background:#323b3e}
+.kx-sid-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.kx-sid-portrait-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%}.kx-sid-portrait-placeholder i{width:40%;aspect-ratio:1;border-radius:50%;background:#7c8b8d}.kx-sid-portrait-placeholder b{width:70%;height:38%;border-radius:50% 50% 0 0;background:#7c8b8d}
+.kx-sid-holder small,.kx-sid-fields small,.kx-sid-validity span{display:block;color:#a9b5b7;font-size:.75em;text-transform:uppercase}
+.kx-sid-holder h2{color:#fff;font-size:1.27em;line-height:1.12;margin:.25em 0;overflow-wrap:anywhere;max-height:4.5em;overflow:hidden}
+.kx-sid-holder>span{display:block;color:var(--sid-accent);font-size:.77em;font-weight:800;overflow-wrap:anywhere}
+.kx-sid-fields{display:grid;gap:.4em;min-height:0}.kx-sid-fields>div{border-bottom:1px solid #ffffff25;padding-bottom:.3em}
+.kx-sid-fields b{display:block;font-size:.84em;overflow-wrap:anywhere;max-height:2.4em;overflow:hidden}
+.kx-sid-validity{display:flex;gap:.3em;justify-content:space-between;margin-top:auto;border-top:1px solid var(--sid-accent);padding-top:.45em;font-size:.78em}
+.kx-sid-foot{margin-top:.25em;text-align:center;letter-spacing:.08em;font-weight:800;font-size:.72em;color:#e5efee}
+.kx-sid-back .kx-sid-brand{justify-content:center}.kx-sid-back .kx-sid-heading{text-align:center}
+.kx-sid-back p{font-size:.83em;color:#e1e8e8;line-height:1.32;margin:.15em 0;text-align:center;overflow-wrap:anywhere}
+.kx-sid-qr{width:56%;aspect-ratio:1;align-self:center;background:#fff;border-radius:4px;display:grid;place-items:center;margin:.3em 0;overflow:hidden;color:#383838;text-align:center;font-size:.78em;padding:.1em}
+.kx-sid-qr svg{display:block;width:100%;height:100%;border-radius:0}
+.kx-sid-number{text-align:center;font-size:.8em;letter-spacing:.05em}
+.kx-sid-disclaimer{margin-top:auto;border-top:1px solid var(--sid-accent);padding-top:.4em;font-size:.72em;color:#d9e1e0;line-height:1.25;text-align:center}
+.kx-sid-watermark{position:absolute;top:51%;left:0;right:0;transform:rotate(-25deg);text-align:center;z-index:2;background:#06090dcf;color:#fff;font-weight:900;font-size:1.35em;padding:.35em;pointer-events:none;letter-spacing:.04em}
+.kx-sid-form{display:grid;gap:10px}.kx-sid-form>label{display:grid;gap:5px;color:#dfe9e7;font-size:.83rem}.kx-sid-form input:not([type=checkbox]),.kx-sid-form select{min-height:44px;width:100%;border:1px solid #506459;border-radius:10px;background:#141c18;color:#fff;padding:9px;min-width:0}.kx-sid-form small,.kx-sid-policy,.kx-sid-form [role=status]{font-size:.78rem;color:#bac6bf;line-height:1.45;margin:0}.kx-sid-form .kx-sid-check{display:flex;align-items:flex-start;gap:9px}.kx-sid-form .kx-sid-check input{flex:0 0 auto;min-width:18px;min-height:18px}.kx-sid-actions{display:flex;gap:8px;flex-wrap:wrap}.kx-sid-actions button{min-height:44px;flex:1 1 135px;white-space:normal}.kx-sid-badge{--sid-accent:#a8e943;--sid-deep:#374b1d;display:inline-flex;align-items:center;max-width:100%;margin:5px 0;padding:5px 9px;border:1px solid var(--sid-accent);border-radius:7px;background:var(--sid-deep);color:var(--sid-accent);font-size:.72rem;font-weight:800;letter-spacing:.04em}.kx-sid-badge:empty{display:none}
+.kx-sid-verify-body{margin:0;min-height:100vh;background:#0d1210;color:#e5eeea;font:16px/1.5 system-ui,sans-serif;padding:24px;box-sizing:border-box}.kx-sid-verify{max-width:520px;margin:6vh auto;padding:24px;border:1px solid #52715b;border-radius:18px;background:#15201a}.kx-sid-verify header{display:flex;align-items:center;gap:10px}.kx-sid-verify header img{width:42px;height:42px;object-fit:contain}.kx-sid-verify h1{font-size:1.45rem}.kx-sid-verify a{color:#a8e943}.kx-sid-verify [role=status]{overflow-wrap:anywhere}.kx-sid-verify [data-valid=true]{color:#a8e943}.kx-sid-verify [data-valid=false]{color:#f5d0ae}
+@media(max-width:780px){.kx-sid-workspace{grid-template-columns:minmax(0,1fr)}.kx-sid-faces{max-width:460px;margin-inline:auto}.kx-sid-face{font-size:clamp(7px,2.1vw,10px)}}
+@media(max-width:360px){.kx-sid-faces{grid-template-columns:minmax(0,210px)}.kx-sid-face{font-size:10px}}
