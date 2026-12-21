@@ -45,10 +45,12 @@ jobs:
             "$RUNNER_TEMP/kx-r339/node_modules/.bin/playwright" install chromium
             export KX_QA_CHROME="$(node --input-type=module -e "import {chromium} from 'file://$KX_PLAYWRIGHT_MODULE';console.log(chromium.executablePath())")"
           fi
-          node --experimental-vm-modules qa/test-kx-messaging-premium-browser.mjs
-          node qa/browser-r330-public-regression.mjs
-          node qa/browser-r330-assist-regression.mjs
-          node qa/browser-r339-public-teaching.mjs
+          status=0
+          node --experimental-vm-modules qa/test-kx-messaging-premium-browser.mjs || status=1
+          node qa/browser-r330-public-regression.mjs || status=1
+          node qa/browser-r330-assist-regression.mjs || status=1
+          node qa/browser-r339-public-teaching.mjs || status=1
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
