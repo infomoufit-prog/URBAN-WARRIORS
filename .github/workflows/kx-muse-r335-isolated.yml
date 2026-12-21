@@ -14,16 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-muse-r335-isolated.mjs
-      - name: Resolve patched sharp lockfile in an isolated temporary directory
-        run: |
-          mkdir -p "$RUNNER_TEMP/r335-dependencies"
-          cp package.json package-lock.json "$RUNNER_TEMP/r335-dependencies/"
-          cd "$RUNNER_TEMP/r335-dependencies"
-          npm install --package-lock-only --ignore-scripts --save-exact sharp@0.35.6
-          node -e "const fs=require('fs'); const s=fs.readFileSync('package-lock.json','utf8'); console.log('R335_LOCK_START'); for (const l of s.split('\\n')) console.log('LOCK '+l); console.log('R335_LOCK_END')"
       - run: npm ci
-      - run: npm audit --json
-        continue-on-error: true
+      - run: npm audit --audit-level=high
       - run: npm run release:build
       - uses: denoland/setup-deno@v2
         with:
