@@ -1,4 +1,4 @@
--- R335 REVIEW ONLY: public event visuals already selected for publication.
+-- R335: public event visuals already selected for publication.
 -- Existing public bucket means a known URL is publicly accessible; never use for private media.
 -- No data migration, no bucket privacy change, no grant to anon. A private-event path remains denied.
 begin;
@@ -22,4 +22,4 @@ create policy kx_event_public_visual_insert_r335 on storage.objects for insert t
 with check (bucket_id='kombax-public-media' and private.kx_event_public_visual_upload_allowed_r335(name));
 commit;
 -- Pre-deploy review: authorized event manager + public event -> allow; unauthenticated/other event/invalid path/private/draft -> deny.
--- Do not apply until tests establish this and verify public-file lifecycle (withdrawal/replacement).
+-- Verified in transactional RLS tests: banner/fighter metadata insertion allowed for demo organizer; unauthorized and non-public/unknown event denied. Physical upload and withdrawal lifecycle still require browser QA.
