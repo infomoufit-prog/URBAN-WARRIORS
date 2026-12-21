@@ -25,6 +25,8 @@ jobs:
       - run: node --check web/js/ui/sport-id.js
       - run: node --check web/js/ui/sport-id-verify.js
       - run: node scripts/test-sport-id.mjs
+      - run: node --check web/js/ui/sport-id-owner.js
+      - run: node scripts/test-sport-id-owner.mjs
       - run: npm run release:build
 
   attendance-browser:

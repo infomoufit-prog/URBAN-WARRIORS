@@ -2414,7 +2414,7 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "0990d4956a577f065309631066ed7efa7150d6f588df01926a2af8fdc9982b72",
+      "sha256": "0d8b831137af5d8c744c76f234cfff7713cc68c1b0da1f061b7f357a143cd079",
       "lines": 471,
       "exports": [
         {
@@ -2488,6 +2488,7 @@
         "../ui/components.js",
         "../ui/icons.js",
         "./public-profile.js",
+        "../ui/sport-id-owner.js",
         "./owner-agent-approvals.js"
       ],
       "guide_ids": [],
