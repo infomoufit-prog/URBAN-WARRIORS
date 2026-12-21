@@ -23,3 +23,25 @@ jobs:
       - run: node --check web/js/modules/training.js
       - run: node scripts/test-attendance-premium.mjs
       - run: npm run release:build
+
+  attendance-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/kx-att" --no-audit --no-fund playwright@1.51.1
+      - name: Attendance isolated browser
+        shell: bash
+        run: |
+          export KX_PLAYWRIGHT_MODULE="$RUNNER_TEMP/kx-att/node_modules/playwright/index.mjs"
+          export KX_QA_CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KX_QA_CHROME" ]; then
+            "$RUNNER_TEMP/kx-att/node_modules/.bin/playwright" install chromium
+            export KX_QA_CHROME="$(node --input-type=module -e "import {chromium} from 'file://$KX_PLAYWRIGHT_MODULE';console.log(chromium.executablePath())")"
+          fi
+          node qa/browser-attendance-premium.mjs
