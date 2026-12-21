@@ -1160,16 +1160,16 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
+      "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
       "lines": 247,
       "exports": [
         {
           "name": "shouldUseFinancePremium",
-          "line": 74
+          "line": 75
         },
         {
           "name": "renderFinancePremium",
-          "line": 185
+          "line": 186
         }
       ],
       "repositories": [
@@ -1191,6 +1191,7 @@
         "../core/utils.js",
         "../ui/components.js",
         "./finance.js",
+        "../core/tester-fixes-r337.js",
         "./payments-center.js",
         "./finance-guide.js",
         "./finance-navigation-layout.js"
@@ -1209,8 +1210,8 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
-      "lines": 252,
+      "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
+      "lines": 251,
       "exports": [
         {
           "name": "renderFinance",
@@ -1249,14 +1250,14 @@
         "reminders.history",
         "reminders.load",
         "reminders.save",
+        "reminders.test",
+        "reminders.testHistory",
         "scopes.collect",
         "scopes.context",
         "scopes.finance",
         "tariffs.delete",
         "tariffs.list",
-        "tariffs.save",
-        "reminders.test",
-        "reminders.testHistory"
+        "tariffs.save"
       ],
       "imports": [
         "./historical-finance.js",
@@ -1776,28 +1777,28 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
-      "lines": 1546,
+      "sha256": "2cb80f0d393525ae5cb85cdff1725f5d343bba6cfa2007858dfb2353d6f2e403",
+      "lines": 1545,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 809
+          "line": 811
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 951
+          "line": 953
         },
         {
           "name": "openEvent",
-          "line": 1291
+          "line": 1293
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1521
+          "line": 1525
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1536
+          "line": 1540
         }
       ],
       "repositories": [
@@ -1896,6 +1897,8 @@
         "./event-participant-chat-r315.js",
         "../i18n/formatters.js",
         "../core/repositories.js",
+        "../core/backend.js",
+        "../core/public-visibility-r337.js",
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
@@ -2878,12 +2881,12 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "d281ea351f2348dfbd0501d4a6d85d7e4b8675f99fdec48749de216445e1b4da",
-      "lines": 41,
+      "sha256": "b21673fa3d07f17a8a15287c84d4e5441b5f678d37b5b58d43b059d3f9180652",
+      "lines": 33,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 25
+          "line": 20
         }
       ],
       "repositories": [],
@@ -2896,7 +2899,8 @@
         "../ui/components.js",
         "../ui/brand-hero.js",
         "../i18n/index.js",
-        "../i18n/explorers-r316-copy.js"
+        "../i18n/explorers-r316-copy.js",
+        "../core/public-event-art-r337.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -3066,8 +3070,8 @@
     },
     {
       "path": "web/js/modules/showcase-cart.js",
-      "sha256": "821e49b8b0db6d3b1aa36cd772e7531dbe43ca3f30d241c423d9640305c82887",
-      "lines": 72,
+      "sha256": "b37632c8d0e9674f5bf4f4dc3028457860bf75566d203ce270ab1f84dab6448c",
+      "lines": 73,
       "exports": [
         {
           "name": "productVariants",
@@ -3120,16 +3124,16 @@
     },
     {
       "path": "web/js/modules/showcase-compliance.js",
-      "sha256": "4aa70e1c43b210190f82cd644ead18dd82c2ec52225f2b8fe66d773eb742c84e",
-      "lines": 50,
+      "sha256": "a0e5f6c8dc4a121a0d307ded6533a596b9eeaac3c6586de26148993b62702b5a",
+      "lines": 52,
       "exports": [
         {
           "name": "reviewProductCompliance",
-          "line": 4
+          "line": 6
         },
         {
           "name": "openProductCompliance",
-          "line": 19
+          "line": 21
         }
       ],
       "repositories": [
@@ -3141,6 +3145,8 @@
       ],
       "imports": [
         "../core/repositories.js",
+        "../core/backend.js",
+        "../core/public-visibility-r337.js",
         "../ui/components.js"
       ],
       "guide_ids": [
@@ -3151,8 +3157,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "6f1e68bf73d87a8379dd38378c6290424a3cc36411327cfb23a1f31cfab7018f",
-      "lines": 94,
+      "sha256": "56ef474f4e9f910d0d27e56ebb5559c1fb7d4a8a15e6401e7b35289063039bdb",
+      "lines": 95,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -3213,28 +3219,28 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
-      "lines": 725,
+      "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab",
+      "lines": 730,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 91
+          "line": 94
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 220
+          "line": 223
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 655
+          "line": 673
         },
         {
           "name": "renderMyShowcase",
-          "line": 660
+          "line": 678
         },
         {
           "name": "renderShowcase",
-          "line": 688
+          "line": 706
         }
       ],
       "repositories": [
@@ -3311,6 +3317,8 @@
         "../i18n/index.js",
         "../i18n/formatters.js",
         "../core/repositories.js",
+        "../core/backend.js",
+        "../core/public-visibility-r337.js",
         "../core/utils.js",
         "../core/platform.js",
         "../ui/components.js",
@@ -3745,24 +3753,24 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
-      "lines": 174,
+      "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
+      "lines": 176,
       "exports": [
         {
           "name": "renderSessions",
-          "line": 13
+          "line": 14
         },
         {
           "name": "renderAttendance",
-          "line": 129
+          "line": 130
         },
         {
           "name": "renderTracking",
-          "line": 150
+          "line": 153
         },
         {
           "name": "renderProgress",
-          "line": 162
+          "line": 165
         }
       ],
       "repositories": [
@@ -3787,6 +3795,7 @@
       "imports": [
         "../core/repositories.js",
         "../core/state.js",
+        "../core/tester-fixes-r337.js",
         "../core/permissions.js",
         "../core/utils.js",
         "../ui/components.js"
@@ -3833,15 +3842,15 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "0de07ed9d0a84446b1f193d155aa2286743722fc91586a0850e136b4a45131fa"
+      "sha256": "fae5610b97fc4776bbde9481c5e261cddb1490cbd16d439a5a93a374c679f641"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "6913b81dd9290fa9b83e7bc9a8daafc6cabfbaf5f7a57eeba1cec4aa59ee7e1d"
+      "sha256": "a20c01fa3367f21548e81835c60c914ad0e324576b400f9a798adb4da362c801"
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "79fd7a34f1c58146a887476200efd704ee59a4e8f6bbf03a273440d68cdf3276"
+      "sha256": "e2430387b60e5dc908f42bd9a5661f1342a4a26691f47e153fade7f86ebca73a"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
@@ -3869,11 +3878,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "205af58754ff2f1f03fb9ce78d9fae685c35d14ab208abddb1abb3f1fb1a2665"
+      "sha256": "aa08c5d0aca0071290dd5f770b215ac07fcb494f6a246d5f3f3a6dcfc282533b"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "205af58754ff2f1f03fb9ce78d9fae685c35d14ab208abddb1abb3f1fb1a2665"
+      "sha256": "aa08c5d0aca0071290dd5f770b215ac07fcb494f6a246d5f3f3a6dcfc282533b"
     }
   ]
 }

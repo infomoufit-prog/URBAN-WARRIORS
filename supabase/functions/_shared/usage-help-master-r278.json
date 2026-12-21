@@ -456,8 +456,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
-          "line": 13
+          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
+          "line": 14
         },
         {
           "path": "web/js/modules/private-training.js",
@@ -477,7 +477,7 @@
         "El historial alimenta seguimiento y métricas del club."
       ],
       "steps": [
-        "Abre Asistencia y selecciona la sesión correspondiente.",
+        "Abre Asistencia. Se selecciona la próxima sesión por fecha y hora del club, o una sesión en curso; puedes consultar el historial. No marques presencia, ausencia sin justificar, retraso ni check-in antes de que comience. La ausencia justificada sí puede registrarse por adelantado.",
         "Marca la presencia de los alumnos autorizados.",
         "Guarda y revisa el resultado antes de salir.",
         "Tras guardar, comprueba el estado en la misma sesión seleccionada."
@@ -502,8 +502,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
-          "line": 13
+          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -542,8 +542,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
-          "line": 13
+          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -582,8 +582,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
-          "line": 13
+          "sha256": "7f3d3aac03d09174ccee81b88c3ca34cf61c8652b2725da5970784caaea9cb8f",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -623,13 +623,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 101
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -698,13 +698,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 101
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         }
       ],
       "review_status": "source_reviewed",
@@ -749,7 +749,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 219
         }
       ],
@@ -841,8 +841,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
-          "line": 809
+          "sha256": "2cb80f0d393525ae5cb85cdff1725f5d343bba6cfa2007858dfb2353d6f2e403",
+          "line": 811
         }
       ],
       "review_status": "source_reviewed",
@@ -971,13 +971,13 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
-          "line": 97
+          "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab",
+          "line": 100
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
-          "sha256": "4aa70e1c43b210190f82cd644ead18dd82c2ec52225f2b8fe66d773eb742c84e",
-          "line": 4
+          "sha256": "a0e5f6c8dc4a121a0d307ded6533a596b9eeaac3c6586de26148993b62702b5a",
+          "line": 6
         }
       ],
       "review_status": "source_reviewed",
@@ -1020,8 +1020,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
-          "line": 97
+          "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -1641,8 +1641,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
-          "line": 97
+          "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -2100,8 +2100,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
-          "line": 97
+          "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab",
+          "line": 100
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -2142,8 +2142,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
-          "line": 809
+          "sha256": "2cb80f0d393525ae5cb85cdff1725f5d343bba6cfa2007858dfb2353d6f2e403",
+          "line": 811
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -2327,12 +2327,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 101
         }
       ],
@@ -2371,12 +2371,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 101
         }
       ],
@@ -2415,12 +2415,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 101
         }
       ],
@@ -2458,12 +2458,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 101
         }
       ],
@@ -2501,12 +2501,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
           "line": 101
         }
       ],
@@ -2545,8 +2545,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "741e7b33d416a2ec5cda1f637e530e6b4841a05be49726067774dbe6ce24c316",
-          "line": 74
+          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
+          "line": 75
         }
       ],
       "review_status": "source_reviewed",
@@ -2714,17 +2714,17 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
-          "line": 97
+          "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab",
+          "line": 100
         },
         {
           "path": "web/js/modules/showcase-cart.js",
-          "sha256": "821e49b8b0db6d3b1aa36cd772e7531dbe43ca3f30d241c423d9640305c82887",
+          "sha256": "b37632c8d0e9674f5bf4f4dc3028457860bf75566d203ce270ab1f84dab6448c",
           "line": 19
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "6f1e68bf73d87a8379dd38378c6290424a3cc36411327cfb23a1f31cfab7018f",
+          "sha256": "56ef474f4e9f910d0d27e56ebb5559c1fb7d4a8a15e6401e7b35289063039bdb",
           "line": 3
         },
         {
@@ -2747,7 +2747,8 @@
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
         "Un perfil público gratuito no habilita por sí solo la venta ni el cobro.",
-        "En Mi Showcase revisa los avisos sobre fichas internas de prueba o sin descripción; el catálogo público y los requisitos de cobro son distintos."
+        "En Mi Showcase revisa los avisos sobre fichas internas de prueba o sin descripción; el catálogo público y los requisitos de cobro son distintos.",
+        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos."
       ],
       "checks": [
         "Comprueba la identidad vendedora seleccionada.",
@@ -2768,13 +2769,13 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
-          "line": 97
+          "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab",
+          "line": 100
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
-          "sha256": "4aa70e1c43b210190f82cd644ead18dd82c2ec52225f2b8fe66d773eb742c84e",
-          "line": 4
+          "sha256": "a0e5f6c8dc4a121a0d307ded6533a596b9eeaac3c6586de26148993b62702b5a",
+          "line": 6
         }
       ],
       "review_status": "source_reviewed",
@@ -2810,8 +2811,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
-          "line": 809
+          "sha256": "2cb80f0d393525ae5cb85cdff1725f5d343bba6cfa2007858dfb2353d6f2e403",
+          "line": 811
         }
       ],
       "review_status": "source_reviewed",
@@ -2848,8 +2849,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
-          "line": 809
+          "sha256": "2cb80f0d393525ae5cb85cdff1725f5d343bba6cfa2007858dfb2353d6f2e403",
+          "line": 811
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -3002,9 +3003,9 @@
         "En la portada tienes los accesos de Club, Perfil y Explorar Kombax. Debajo de Kombax Assist, abre la explicación «¿Qué es Kombax?». El apartado «Qué puedes hacer» resume Descubrir, clubes, cobros, Events, Showcase, Social, perfiles y federaciones, familias y ayuda.",
         "Pulsa Explorar Showcase para buscar, filtrar y abrir productos sin cuenta. Para comprar o hacer un pedido, inicia sesión o crea una cuenta.",
         "Pulsa Descubrir para buscar peleadores y consultar carnets autorizados. Si el directorio público todavía no está activado, inicia sesión para entrar al espacio Descubrir.",
-        "Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.",
+        "Pulsa Kombax Social para consultar las publicaciones públicas aprobadas cuando la exploración esté habilitada. Para participar, debes iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.",
         "Pulsa Kombax Events. Si la exploración pública de eventos todavía no está activada, inicia sesión para consultar los eventos y participar.",
-        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles."
+        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles. El botón muestra «¿Necesitas ayuda?». La X recoge solo el texto; pulsa el avatar para abrir el chat. Al cambiar de pantalla se recupera el mensaje."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3030,7 +3031,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "6f1e68bf73d87a8379dd38378c6290424a3cc36411327cfb23a1f31cfab7018f",
+          "sha256": "56ef474f4e9f910d0d27e56ebb5559c1fb7d4a8a15e6401e7b35289063039bdb",
           "line": 3
         },
         {
