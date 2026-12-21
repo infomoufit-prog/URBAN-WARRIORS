@@ -440,6 +440,69 @@ export const R335_COPY={
     "Die aktive Identität darf diese Datei nicht hochladen. Prüfe das ausgewählte Profil.",
     "ตัวตนที่ใช้งานไม่มีสิทธิ์อัปโหลดไฟล์นี้ ตรวจสอบโปรไฟล์ที่เลือก",
     "Hindi makapag-upload ng file ang aktibong identity. Suriin ang napiling profile."
+  ],
+  "Solicitud de vinculación pendiente": [
+    "Pending link request",
+    "Demande de rattachement en attente",
+    "Pedido de vinculação pendente",
+    "Richiesta di collegamento in sospeso",
+    "Offene Verknüpfungsanfrage",
+    "คำขอเชื่อมโยงที่รอดำเนินการ",
+    "Nakabinbing link request"
+  ],
+  "Tu solicitud ya está registrada. El club debe revisarla antes de concederte acceso.": [
+    "Your request is already registered. The club must review it before granting access.",
+    "Votre demande est déjà enregistrée. Le club doit l’examiner avant de vous accorder l’accès.",
+    "O pedido já está registado. O clube deve analisá-lo antes de conceder acesso.",
+    "La richiesta è già registrata. Il club deve esaminarla prima di concederti l’accesso.",
+    "Deine Anfrage ist bereits registriert. Der Verein muss sie prüfen, bevor er dir Zugang gewährt.",
+    "คำขอของคุณได้รับการบันทึกแล้ว สโมสรต้องตรวจสอบก่อนอนุญาตให้เข้าถึง",
+    "Nakarehistro na ang kahilingan mo. Kailangang suriin ito ng club bago magbigay ng access."
+  ],
+  "No se pudo confirmar la solicitud. Revisa Solicitudes antes de volver a enviarla.": [
+    "The request could not be confirmed. Check Requests before sending it again.",
+    "La demande n’a pas pu être confirmée. Consultez les demandes avant de la renvoyer.",
+    "Não foi possível confirmar o pedido. Consulte os pedidos antes de o reenviar.",
+    "Non è stato possibile confermare la richiesta. Controlla le richieste prima di inviarla di nuovo.",
+    "Die Anfrage konnte nicht bestätigt werden. Prüfe deine Anfragen vor dem erneuten Senden.",
+    "ไม่สามารถยืนยันคำขอได้ ตรวจสอบคำขอก่อนส่งอีกครั้ง",
+    "Hindi makumpirma ang kahilingan. Suriin ang Requests bago ipadala muli."
+  ],
+  "VINCULACIÓN CON CLUB": [
+    "CLUB LINK",
+    "RATTACHEMENT AU CLUB",
+    "VINCULAÇÃO AO CLUBE",
+    "COLLEGAMENTO AL CLUB",
+    "VEREINSVERKNÜPFUNG",
+    "การเชื่อมโยงกับสโมสร",
+    "PAG-LINK SA CLUB"
+  ],
+  "Respondida": [
+    "Answered",
+    "Répondue",
+    "Respondido",
+    "Risposta",
+    "Beantwortet",
+    "ตอบกลับแล้ว",
+    "Nasagot"
+  ],
+  "Cerrada": [
+    "Closed",
+    "Fermée",
+    "Encerrado",
+    "Chiusa",
+    "Geschlossen",
+    "ปิดแล้ว",
+    "Sarado"
+  ],
+  "No se pudo consultar el estado de las vinculaciones.": [
+    "The link request status could not be retrieved.",
+    "Impossible de consulter l’état des rattachements.",
+    "Não foi possível consultar o estado das vinculações.",
+    "Impossibile consultare lo stato dei collegamenti.",
+    "Der Status der Verknüpfungsanfragen konnte nicht abgerufen werden.",
+    "ไม่สามารถดูสถานะคำขอเชื่อมโยงได้",
+    "Hindi makuha ang status ng mga link request."
   ]
 };
 
