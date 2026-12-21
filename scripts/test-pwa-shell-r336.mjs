@@ -3,7 +3,7 @@ const base=new URL('../',import.meta.url);
 const read=p=>fs.readFile(new URL(p,base),'utf8');
 const [css,html,worker,notify]=await Promise.all(['web/css/kombax-pwa-shell-r336.css','web/index.html','web/service-worker.js','supabase/functions/notification-dispatch/index.ts'].map(read));
 assert.match(css,/flex-direction:column!important/);assert.match(css,/grid-template-rows:auto auto/);assert.match(css,/notification-count:not\(\[hidden\]\)/);
-assert.match(html,/app\.css\?v=\d+-assist-r297-reglas-pwa-r338/);assert.match(html,/kombax-pwa-shell-r336\.css\?v=\d+-pwa-r338/);
+assert.match(html,/app\.css\?v=\d+-assist-r297-reglas-pwa-r338/);assert.match(html,/kombax-pwa-shell-r336\.css\?v=\d+-pwa-r338/);assert.match(html,/kombax-assist\.css\?v=\d+-assist-r338/);assert.match(worker,/kombax-assist\.css\?v=\$\{cssBuild\}-assist-r338/);
 const entries=new Map();let failing=false,wrongType=false;const cache={match:async r=>entries.get(r.url)?.clone(),put:async(r,s)=>entries.set(r.url,s.clone())};const events={};
 const origin='https://kombax.test';
 const ctx={URL,Request,Response,caches:{open:async()=>cache,keys:async()=>[],delete:async()=>true},fetch:async r=>{if(failing)throw Error('offline');return new Response(wrongType?'<!doctype html>':'body{}',{headers:{'content-type':wrongType?'text/html':'text/css'}})},self:{location:{origin},registration:{scope:origin+'/'},addEventListener:(n,f)=>events[n]=f,skipWaiting:async()=>{},clients:{claim:async()=>{}}}};

@@ -114,8 +114,9 @@ body.kx-assist-public-page[data-assist-surface] main{padding-block-end:90px}
 body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{box-sizing:border-box}
 @media(max-width:700px){body.kx-assist-public-page[data-assist-surface] .kx-usage-help-panel{height:min(600px,calc(100dvh - 85px))}}
 
-/* R330: keep purchase/registration CTA reachable before the observer's next frame. */
-body:has(#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]) .kx-usage-help{display:none!important}
+/* R338: protect sensitive controls immediately; ordinary details get in-flow help instead of a floating overlay. */
+body:has(#modal-layer input[type="password"],#modal-layer input[autocomplete="one-time-code"],#modal-layer input[autocomplete^="cc-"],#modal-layer .kx-terminal-pos,#modal-layer [data-kx-pos-result],#modal-layer .kx-social-immersive-modal) .kx-usage-help{display:none!important}
+body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(:has(.kx-usage-help-launcher[aria-expanded="true"])) .kx-assist-launcher-shell{visibility:hidden}
 
 /* R338: a persistent, explicit help invitation. The dismiss control is a sibling, not a nested button. */
 #kx-usage-help-root .kx-assist-launcher-shell{display:flex;align-items:center;width:max-content;max-width:calc(100vw - 28px);min-height:54px;box-sizing:border-box;border:1px solid #da7393;border-radius:40px;padding:3px;background:linear-gradient(112deg,#30202d,#1b1a25 75%);box-shadow:0 6px 21px #09081270,0 0 15px #e6527929;transition:border-color .22s ease,background .22s ease}
@@ -127,7 +128,7 @@ body:has(#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]) .kx-
 #kx-usage-help-root .kx-assist-launcher-copy small{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
 #kx-usage-help-root .kx-assist-dismiss-label{display:grid;place-items:center;flex:0 0 auto;inline-size:44px;min-inline-size:0;block-size:44px;margin:0 0 0 1px;padding:0;border:0;border-radius:50%;background:transparent;color:#f8cbda;cursor:pointer;font:400 23px/1 system-ui;overflow:hidden;opacity:1;visibility:visible;transition:inline-size .3s cubic-bezier(.2,.8,.2,1),margin .3s ease,opacity .16s ease,visibility 0s}
 #kx-usage-help-root .kx-assist-dismiss-label:hover{background:#ffffff14;color:#fff}
-#kx-usage-help-root[data-assist-label="collapsed"]  .kx-assist-launcher-copy{max-inline-size:0;max-block-size:0;margin-inline-start:0;opacity:0;transform:translateX(7px);pointer-events:none}
+#kx-usage-help-root[data-assist-label="collapsed"] .kx-assist-launcher-copy{max-inline-size:0;max-block-size:0;margin-inline-start:0;opacity:0;transform:translateX(7px);pointer-events:none}
 #kx-usage-help-root[data-assist-side="left"][data-assist-label="collapsed"] .kx-assist-launcher-copy{transform:translateX(-7px)}
 #kx-usage-help-root[data-assist-label="collapsed"] .kx-assist-dismiss-label{inline-size:0;margin:0;opacity:0;visibility:hidden;pointer-events:none;transition:inline-size .3s cubic-bezier(.2,.8,.2,1),margin .3s ease,opacity .16s ease,visibility 0s .3s}
 #kx-usage-help-root[data-assist-label="collapsed"] .kx-usage-help-launcher{justify-content:center;min-height:46px}
