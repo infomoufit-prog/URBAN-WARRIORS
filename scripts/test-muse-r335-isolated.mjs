@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-for(const p of ['web/js/modules/kombax-events.js','web/js/modules/finance.js','web/js/modules/showcase.js','web/js/modules/training.js','web/js/modules/groups-members.js','web/js/core/repositories.js']){
+for(const p of ['web/js/modules/kombax-events.js','web/js/modules/finance.js','web/js/modules/showcase.js','web/js/modules/showcase-public.js','web/js/modules/public-explorers-r316.js','web/js/modules/training.js','web/js/modules/groups-members.js','web/js/core/repositories.js']){
  execFileSync(process.execPath,['--check',p],{stdio:'inherit'});
 }
 const event=read('web/js/modules/kombax-events.js');
@@ -26,4 +26,15 @@ assert.match(edge,/auth\.getUser/);
 assert.doesNotMatch(edge,/procesar_avisos_cobro/);
 assert.match(migration,/aviso_cobro_test/);
 assert.match(storage,/app_kombax_evento_puede_gestionar_v160/);
+const shop=read('web/js/modules/showcase-public.js');
+const start=shop.indexOf('const SAMPLE_SLUGS='),end=shop.indexOf('function mountPublicShowcase(');
+const select=new Function(shop.slice(start,end)+';return selectProduct;')();
+const fixture={id:'dfe8ff76-ae17-4e31-8b76-123456789012',nombre:'Producto demostración',demo:true,can_continue:false};
+assert.equal(select(fixture,{publicDemoCatalog:true}).canContinue,false);
+assert.equal(select(fixture),null);
+assert.equal(select({...fixture,can_continue:true},{publicDemoCatalog:true}),null);
+assert.equal(select({...fixture,nombre:'[QA TEST] privado'},{publicDemoCatalog:true}),null);
+assert.equal(select({...fixture,descripcion:'Ficha',sujeto_tipo:'profesional'},{publicDemoCatalog:true}),null);
+assert.match(shop,/actions:item.canContinue\?/);
+assert.match(shop,/if\(!item.canContinue\)return/);
 console.log('R335 syntax and static contracts passed; no network calls, real payments, SQL execution or provider delivery.');
