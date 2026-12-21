@@ -1209,8 +1209,8 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
-      "lines": 231,
+      "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+      "lines": 252,
       "exports": [
         {
           "name": "renderFinance",
@@ -1248,14 +1248,15 @@
         "portal.visibleMembers",
         "reminders.history",
         "reminders.load",
-        "reminders.process",
         "reminders.save",
         "scopes.collect",
         "scopes.context",
         "scopes.finance",
         "tariffs.delete",
         "tariffs.list",
-        "tariffs.save"
+        "tariffs.save",
+        "reminders.test",
+        "reminders.testHistory"
       ],
       "imports": [
         "./historical-finance.js",
@@ -1289,8 +1290,8 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
-      "lines": 1174,
+      "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
+      "lines": 1219,
       "exports": [
         {
           "name": "renderIdentityPresentation",
@@ -1318,55 +1319,55 @@
         },
         {
           "name": "renderClubDirectory",
-          "line": 471
+          "line": 477
         },
         {
           "name": "openMyAccount",
-          "line": 504
+          "line": 510
         },
         {
           "name": "openGlobalAuth",
-          "line": 583
+          "line": 589
         },
         {
           "name": "renderGlobalHome",
-          "line": 830
+          "line": 865
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 850
+          "line": 885
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 860
+          "line": 895
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1043
+          "line": 1081
         },
         {
           "name": "finishAccountEntry",
-          "line": 1064
+          "line": 1102
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1080
+          "line": 1118
         },
         {
           "name": "openManagedIdentity",
-          "line": 1089
+          "line": 1127
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1099
+          "line": 1137
         },
         {
           "name": "editManagedIdentity",
-          "line": 1105
+          "line": 1143
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1111
+          "line": 1149
         }
       ],
       "repositories": [
@@ -1377,9 +1378,11 @@
         "kombaxIdentity.memberPublicProfile",
         "kombaxMemberships.active",
         "kombaxMemberships.contactClub",
+        "kombaxMemberships.myLinkRequests",
         "kombaxMemberships.pending",
         "kombaxMemberships.requestClaim",
         "kombaxProfiles.album",
+        "kombaxProfiles.applicationDocumentStatus",
         "kombaxProfiles.applications",
         "kombaxProfiles.clubs",
         "kombaxProfiles.mine",
@@ -1480,8 +1483,8 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "7d558a02cc20960632387af6a87f84f93d5f6e463849bb2a2723c3d9f457b7ec",
-      "lines": 174,
+      "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a",
+      "lines": 179,
       "exports": [
         {
           "name": "renderGroups",
@@ -1526,7 +1529,8 @@
         "preenrollments.reject",
         "preenrollments.wait",
         "scopes.students",
-        "tariffs.list"
+        "tariffs.list",
+        "preenrollments.reviewState"
       ],
       "imports": [
         "../core/release-readiness.js",
@@ -1772,8 +1776,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "24523864320922883718127482a8fb9523e02e89dc0435215234b306aa225e29",
-      "lines": 1543,
+      "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
+      "lines": 1546,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -2874,12 +2878,12 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "6426d968b0543945683e1939b0d9171a36fba3ac054685cfab1ac0c94f307ea0",
-      "lines": 28,
+      "sha256": "d281ea351f2348dfbd0501d4a6d85d7e4b8675f99fdec48749de216445e1b4da",
+      "lines": 41,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 15
+          "line": 25
         }
       ],
       "repositories": [],
@@ -3147,8 +3151,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
-      "lines": 81,
+      "sha256": "6f1e68bf73d87a8379dd38378c6290424a3cc36411327cfb23a1f31cfab7018f",
+      "lines": 94,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -3209,8 +3213,8 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
-      "lines": 711,
+      "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
+      "lines": 725,
       "exports": [
         {
           "name": "openSellerCenter",
@@ -3338,8 +3342,8 @@
     },
     {
       "path": "web/js/modules/social-network.js",
-      "sha256": "61e68890041a87ff6b9dea36296c74bcbff0377b2a69b53b235ef6b0a2c3e85b",
-      "lines": 75,
+      "sha256": "0a8e9ba106f5b976beaea83e604fa8067b7e7b7392c894f619e0de38fe2dab2b",
+      "lines": 78,
       "exports": [
         {
           "name": "possibleRelations",
@@ -3741,8 +3745,8 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
-      "lines": 173,
+      "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
+      "lines": 174,
       "exports": [
         {
           "name": "renderSessions",

@@ -1,3 +1,4 @@
+import {localizeR335} from './r335-muse-copy.js';
 import {localizeR333Extra} from './r333-club-release-extra-copy.js';
 import {localizeClubOnboardingR333} from './club-onboarding-r333-copy.js';
 import { localizePilotReleaseCopy } from './r280-pilot-release-runtime.js';
@@ -154,6 +155,7 @@ export function localizeSystemText(value,locale=getLocale()){
   const raw=String(value??'');if(!raw||locale==='es')return raw;
   const leading=raw.match(/^\s*/)?.[0]||'',trailing=raw.match(/\s*$/)?.[0]||'';
   const source=normalize(raw);if(!source)return raw;
+  const extraR335=localizeR335(source,locale);if(extraR335)return leading+extraR335+trailing;
   const extraR333=localizeR333Extra(source,locale);if(extraR333)return leading+extraR333+trailing;
   const clubR333=localizeClubOnboardingR333(source,locale);if(clubR333)return leading+clubR333+trailing;
   const pilotValue=localizePilotReleaseCopy(source,locale);if(pilotValue)return leading+pilotValue+trailing;

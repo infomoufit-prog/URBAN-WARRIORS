@@ -139,6 +139,21 @@ async function kombaxSocialNetworkMutation(operation,payload={}){
   window.dispatchEvent(new CustomEvent('uw-kombax-activity-changed'));
   return response.data;
 }
+// Keep user-facing media failures specific without leaking tokens, paths or provider details.
+function mediaUploadError(error,label){
+  const code=String(error?.statusCode||error?.status||error?.code||'');
+  const message=String(error?.message||'');
+  if(code==='401'||/jwt expired|invalid jwt|not authenticated/i.test(message))return new Error(label+': sesión caducada. Vuelve a iniciar sesión y reintenta.');
+  if(['403','42501'].includes(code)||/row.level.security|permission denied|unauthorized|forbidden|not allowed/i.test(message))return new Error(label+': la identidad activa no tiene permiso de almacenamiento para este contenido.');
+  if(code==='413'||/too large|maximum.*size|file size/i.test(message))return new Error(label+': el archivo supera el límite de almacenamiento.');
+  if(code==='415'||/mime type|unsupported.*format/i.test(message))return new Error(label+': formato no admitido. Usa JPG, PNG o WEBP para fotos.');
+  if(code==='402')return new Error(label+': el almacenamiento ha alcanzado una limitación del servicio. Contacta con soporte.');
+  return new Error(label+': no se pudo completar la subida'+(/^[0-9A-Z_]{3,20}$/.test(code)?' ('+code+')':'')+'. Comprueba la conexión y vuelve a intentarlo.',{cause:error});
+}
+async function uploadMediaWithDiagnostic(bucket,path,file,label){
+  try{return await backend.upload(bucket,path,file,false);}
+  catch(error){const diagnostic=mediaUploadError(error,label);diagnostic.code='KX_MEDIA_UPLOAD';throw diagnostic;}
+}
 async function uploadKombaxSocialMedia(socialId,type,file,{enAlbum=false,audience='publica'}={}){
   if(!session()?.id)throw new Error('Inicia sesión en KOMBAX.');
   if(!socialId)throw new Error('Selecciona la identidad con la que quieres publicar.');
@@ -150,8 +165,9 @@ async function uploadKombaxSocialMedia(socialId,type,file,{enAlbum=false,audienc
   const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
   const restricted=String(audience||'publica')!=='publica'&& !['avatar','banner'].includes(normalizedType);
   const bucket=restricted?'kombax-restricted-media':'kombax-public-media';
-  const path=`${session().id}/social/${socialId}/${Date.now()}-${token}.${ext}`;
-  await backend.upload(bucket,path,prepared.file,false);
+  // Restricted-media RLS v085 requires four folder segments, including the post scope.
+  const path=`${session().id}/social/${socialId}/${restricted?'post/':''}${Date.now()}-${token}.${ext}`;
+  await uploadMediaWithDiagnostic(bucket,path,prepared.file,'Multimedia Social');
   try{
     const operation=normalizedType==='avatar'?'kombax.social.media.avatar':normalizedType==='banner'?'kombax.social.media.banner':'kombax.social.media.add';
     const data=await kombaxSocialMutation(operation,{social_profile_id:socialId,tipo:normalizedType,storage_path:path,storage_bucket:bucket,mime_type:prepared.mime||prepared.file.type,bytes:prepared.sizeBytes||prepared.file.size,width:prepared.width||null,height:prepared.height||null,duration_seconds:prepared.duration||null,en_album:restricted?false:enAlbum===true});
@@ -352,7 +368,7 @@ async function uploadKombaxProfileMedia(profileId,type,file){
   const ext=(prepared.file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
   const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
   const path=`${session().id}/${profileId}/${Date.now()}-${token}.${ext}`;
-  await backend.upload('kombax-public-media',path,prepared.file,false);
+  await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Multimedia Social');
   try{
     const data=await kombaxGlobalMutation('app_kombax_media_mutate_v072','kombax.media.add',{perfil_directo_id:profileId,tipo:type,storage_path:path,mime_type:prepared.mime||prepared.file.type,bytes:prepared.sizeBytes||prepared.file.size,width:prepared.width||null,height:prepared.height||null,duration_seconds:prepared.duration||null});
     let mediaPresentation=data?.media_presentation||{};
@@ -375,7 +391,7 @@ async function uploadKombaxClubMedia(clubId,type,file){
   const ext=(prepared.file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
   const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
   const path=`${session().id}/club/${clubId}/${Date.now()}-${token}.${ext}`;
-  await backend.upload('kombax-public-media',path,prepared.file,false);
+  await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Multimedia Social');
   try{
     const data=await kombaxGlobalMutation('app_kombax_club_media_mutate_v046','kombax.club.media.add',{club_id:clubId,tipo:normalizedType,storage_path:path,mime_type:prepared.mime||prepared.file.type,bytes:prepared.sizeBytes||prepared.file.size,width:prepared.width||null,height:prepared.height||null,duration_seconds:prepared.duration||null});
     let mediaPresentation=data?.media_presentation||{};
@@ -471,6 +487,7 @@ export const repos={
     delete:(socio_id)=>mutation('alumno.eliminar',{socio_id}), async forceDelete(socio_id){const out=await mutation('alumno.eliminar_forzado',{socio_id});await Promise.all([(out?.document_paths||[]).map(p=>backend.remove('member-documents',p).catch(()=>{})),(out?.payment_paths||[]).map(p=>backend.remove('justificantes-pago',p).catch(()=>{}))].flat());return out;}
   },
   preenrollments:{
+    reviewState:(id,estado)=>backend.writeRpc('app_kombax_preinscripcion_review_r335',{p_id:id,p_club_id:session()?.club_id,p_estado:estado}),
     list:(limit=100)=>read('preinscripciones',`select=*&${filterClub()}&order=creado_en.desc&limit=${Math.min(500,Math.max(20,Number(limit)||100))}`),
     create:(p)=>mutation('preinscripcion.crear',{tipo_solicitud:p.tipo_solicitud||'adulto',nombre:p.nombre,apellidos:p.apellidos,fecha_nacimiento:p.fecha_nacimiento||null,tutor_nombre:p.tutor_nombre||'',tutor_email:p.email_acceso||p.tutor_email||'',telefono:p.telefono||'',disciplina_id:p.disciplina_id||null,grupo_id:p.grupo_id||null,tarifa_id:p.tarifa_id||null,parentesco:p.parentesco||null,observaciones:p.observaciones||null}),
     approve:(id)=>rpcWithFallback(()=>backend.writeRpc('app_kombax_preinscripcion_aprobar_r59',{p_preinscripcion_id:id}),()=>mutation('preinscripcion.aprobar',{preinscripcion_id:id}),'app_kombax_preinscripcion_aprobar_r59'), wait:(id,motivo)=>mutation('preinscripcion.espera',{preinscripcion_id:id,motivo:motivo||null}), reject:(id,motivo)=>mutation('preinscripcion.rechazar',{preinscripcion_id:id,motivo:motivo||''}),
@@ -584,7 +601,9 @@ export const repos={
   reminders:{
     load:()=>read('configuracion_avisos_cuota',`select=*&${filterClub()}&limit=1`), history:()=>read('historial_avisos_cuota',`select=*&${filterClub()}&order=fecha_programada.desc&limit=250`),
     save:(p)=>mutation('avisos.configurar',{dias_aviso:p.dias_aviso,hora_envio:p.hora_envio||'10:00',canal_app:p.canal_app!==false,canal_push:p.canal_push!==false,canal_email:p.canal_email===true,agrupar_por_familia:p.agrupar_por_familia!==false,marcar_vencida_dia:Number(p.marcar_vencida_dia||15),zona_horaria:p.zona_horaria||'Europe/Madrid',activo:p.activo!==false}),
-    process:(fecha=isoDate())=>mutation('avisos.procesar',{fecha})
+    process:async()=>{throw new Error('El procesamiento manual real está bloqueado hasta validar el sandbox de avisos.');},
+    test:(requestId)=>{if(!session()?.club_id||!session()?.id)throw new Error('Selecciona el club y la identidad de dirección.');return backend.invokeFunction('payment-reminder-test-r335',{club_id:session().club_id,request_id:requestId},90000);},
+    testHistory:()=>read('kx_reminder_test_runs_r335',`select=id,created_at,kx_reminder_test_delivery_r335(channel,status,provider_reference,error_code,attempted_at,completed_at)&${filterClub()}&order=created_at.desc&limit=20`)
   },
   sessions:{
     list:(limit=180)=>read('sesiones_entrenamiento',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=fecha.desc,hora_inicio.desc&limit=${Math.min(500,Math.max(60,Number(limit)||180))}`),
@@ -901,7 +920,7 @@ export const repos={
       const ext=prepared.file.type==='image/png'?'png':prepared.file.type==='image/webp'?'webp':'jpg';
       const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
       const path=`${session().id}/events/${evento_id}/${kind}-${Date.now()}-${token}.${ext}`;
-      await backend.upload('kombax-public-media',path,prepared.file,false);
+      await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,kind==='banner'?'Portada del evento':'Cartel del evento');
       return {path,url:backend.publicUrl('kombax-public-media',path),width:prepared.width||null,height:prepared.height||null};
     },
     async uploadParticipantPhoto(evento_id,file){
@@ -913,7 +932,7 @@ export const repos={
       const ext=prepared.file.type==='image/png'?'png':prepared.file.type==='image/webp'?'webp':'jpg';
       const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
       const path=`${session().id}/events/${evento_id}/fighters/${Date.now()}-${token}.${ext}`;
-      await backend.upload('kombax-public-media',path,prepared.file,false);
+      await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Retrato de participante');
       return {path,url:backend.publicUrl('kombax-public-media',path),width:prepared.width||null,height:prepared.height||null};
     },
     save:(payload)=>kombaxEventsMutation('event.save',payload),
@@ -1100,6 +1119,7 @@ export const repos={
     professionalFinanceMutate:(operation,payload={})=>kombaxGlobalMutation('app_kombax_professional_finance_mutate_v199',operation,payload),
     clubs:()=>backend.globalReadRpc('app_kombax_mis_clubes_v097',{}),
     applications:()=>backend.globalReadRpc('app_kombax_mis_solicitudes_v072',{}),
+    applicationDocumentStatus:(id)=>backend.globalReadRpc('app_kx_application_document_status_r335',{p_id:id}),
     album:async(profileId)=>enrichMediaPresentations('profile_media',await backend.globalReadRpc('app_kombax_album_v072',{p_perfil_directo_id:profileId})),
     saveProfile:(payload)=>kombaxProfileMutationR58('kombax.profile.save',payload),
     saveApplication:(payload)=>kombaxProfileMutationR58('kombax.application.save',payload),
@@ -1118,6 +1138,7 @@ export const repos={
   kombaxMemberships:{
     active:()=>backend.globalReadRpc('app_kombax_mis_membresias_r58',{}),
     pending:()=>backend.globalReadRpc('app_kombax_membresias_pendientes_r58',{}),
+    myLinkRequests:()=>backend.globalReadRpc('app_kx_my_club_link_requests_r335',{}),
     requestClaim:(socio_id)=>backend.globalWriteRpc('app_kombax_membresia_solicitar_r58',{p_socio_id:socio_id}),
     contactClub:(club_id,mensaje,request_kind='member',target_socio_id=null)=>rpcWithFallback(()=>backend.globalWriteRpc('app_kombax_club_link_request_r307',{p_club_id:club_id,p_request_kind:request_kind,p_mensaje:String(mensaje||'').trim(),p_target_socio_id:target_socio_id||null}),()=>backend.globalWriteRpc('app_kombax_club_link_request_r117',{p_club_id:club_id,p_request_kind:request_kind,p_mensaje:String(mensaje||'').trim(),p_target_socio_id:target_socio_id||null}),'app_kombax_club_link_request_r307'),
     resolveClubLink:(thread_id,approve=true,socio_id=null)=>rpcWithFallback(()=>backend.globalWriteRpc('app_kombax_club_link_resolve_r307',{p_thread_id:thread_id,p_approve:approve===true,p_socio_id:socio_id||null}),()=>backend.globalWriteRpc('app_kombax_club_link_resolve_r117',{p_thread_id:thread_id,p_approve:approve===true,p_socio_id:socio_id||null}),'app_kombax_club_link_resolve_r307')

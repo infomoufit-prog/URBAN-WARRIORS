@@ -129,7 +129,8 @@
       "steps": [
         "Desde Alumnos consulta o cambia el código de alumnos/familias.",
         "Desde Equipo consulta o cambia el código de miembros del equipo.",
-        "Coloca el código de alumnos junto al QR del cartel de descarga."
+        "Coloca el código de alumnos junto al QR del cartel de descarga.",
+        "Consulta Solicitudes en tu cuenta para comprobar si una vinculación sigue pendiente; no envíes otra mientras el club la revisa."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -151,7 +152,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         },
         {
@@ -174,6 +175,7 @@
       "steps": [
         "Abre Solicitudes y revisa los datos enviados.",
         "Comprueba identidad, contacto y datos deportivos requeridos.",
+        "Si está habilitada la revisión, dirección o secretaría puede pasar una solicitud nueva a En revisión, después a Documentación y devolverla a revisión cuando corresponda.",
         "Aprueba o rechaza según el procedimiento del club.",
         "Comprueba el estado de Acceso KOMBAX de la solicitud aprobada. Usa Revisar invitación en la solicitud si existe una ficha vinculada y comprueba el destinatario antes de enviar.",
         "Si el grupo está completo, la solicitud queda en lista de espera. Vuelve a aprobarla cuando haya plazas disponibles."
@@ -198,7 +200,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "7d558a02cc20960632387af6a87f84f93d5f6e463849bb2a2723c3d9f457b7ec",
+          "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a",
           "line": 126
         },
         {
@@ -243,7 +245,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "7d558a02cc20960632387af6a87f84f93d5f6e463849bb2a2723c3d9f457b7ec",
+          "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a",
           "line": 32
         },
         {
@@ -414,7 +416,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "7d558a02cc20960632387af6a87f84f93d5f6e463849bb2a2723c3d9f457b7ec",
+          "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a",
           "line": 32
         }
       ],
@@ -454,7 +456,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
+          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
           "line": 13
         },
         {
@@ -477,7 +479,8 @@
       "steps": [
         "Abre Asistencia y selecciona la sesión correspondiente.",
         "Marca la presencia de los alumnos autorizados.",
-        "Guarda y revisa el resultado antes de salir."
+        "Guarda y revisa el resultado antes de salir.",
+        "Tras guardar, comprueba el estado en la misma sesión seleccionada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -499,7 +502,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
+          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
           "line": 13
         }
       ],
@@ -539,7 +542,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
+          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
           "line": 13
         }
       ],
@@ -579,7 +582,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "f64b2a700b6ad754a343490879ba39eb6367fe84db3a7ad82af3b4c0352f38b9",
+          "sha256": "055134c6e307a86f021dcc0d53686c8d9dc9d45bc4d0fc9d4a3f4d463c46749a",
           "line": 13
         }
       ],
@@ -620,7 +623,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
           "line": 101
         },
         {
@@ -695,7 +698,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
           "line": 101
         },
         {
@@ -716,9 +719,10 @@
         "Evita duplicar comunicaciones innecesarias."
       ],
       "steps": [
-        "Filtra los pagos pendientes.",
-        "Revisa destinatario y contexto antes de enviar.",
-        "Registra el aviso y consulta su estado."
+        "Abre Avisos de cobro y revisa la configuración y el historial de avisos reales.",
+        "Abre Vista previa: no genera cargos ni envía avisos.",
+        "Si está disponible el sandbox, un director autorizado puede enviarse una prueba ficticia exclusivamente a sí mismo y revisar los tres canales en el historial separado.",
+        "No uses el procesamiento real manual: permanece bloqueado. Un estado aceptado por proveedor no confirma recepción."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -745,8 +749,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
-          "line": 101
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
+          "line": 219
         }
       ],
       "review_status": "source_reviewed",
@@ -837,7 +841,7 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "24523864320922883718127482a8fb9523e02e89dc0435215234b306aa225e29",
+          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
           "line": 809
         }
       ],
@@ -899,7 +903,8 @@
       "steps": [
         "Activa una identidad Social elegible y selecciona con quién actúas.",
         "Publica únicamente contenido relacionado con artes marciales y deportes de contacto; añade foto/vídeo o contenido del álbum si quieres.",
-        "Usa el corazón para Me gusta público; Me interesa/No me interesa es una preferencia privada para personalizar tu feed. Comenta, responde, guarda y abre perfiles desde nombre/avatar."
+        "Usa el corazón para Me gusta público; Me interesa/No me interesa es una preferencia privada para personalizar tu feed. Comenta, responde, guarda y abre perfiles desde nombre/avatar.",
+        "En Mi red, una conexión pendiente debe aparecer como solicitud hasta que se acepte."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -926,7 +931,7 @@
         },
         {
           "path": "web/js/modules/social-network.js",
-          "sha256": "61e68890041a87ff6b9dea36296c74bcbff0377b2a69b53b235ef6b0a2c3e85b",
+          "sha256": "0a8e9ba106f5b976beaea83e604fa8067b7e7b7392c894f619e0de38fe2dab2b",
           "line": 17
         }
       ],
@@ -966,7 +971,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
+          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
           "line": 97
         },
         {
@@ -1015,7 +1020,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
+          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
           "line": 97
         }
       ],
@@ -1573,7 +1578,8 @@
       "steps": [
         "Desde Mi perfil comprueba si puedes activar KOMBAX Social.",
         "Acepta sus normas específicas y crea tu identidad pública voluntariamente.",
-        "En Social puedes publicar, reaccionar, comentar, guardar y abrir perfiles públicos."
+        "En Social puedes publicar, reaccionar, comentar, guardar y abrir perfiles públicos.",
+        "En Mi red, una conexión pendiente debe aparecer como solicitud hasta que se acepte."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1635,7 +1641,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
+          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
           "line": 97
         }
       ],
@@ -1839,7 +1845,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         },
         {
@@ -1886,7 +1892,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         },
         {
@@ -1928,7 +1934,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         },
         {
@@ -2094,7 +2100,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
+          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
           "line": 97
         },
         {
@@ -2136,7 +2142,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "24523864320922883718127482a8fb9523e02e89dc0435215234b306aa225e29",
+          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
           "line": 809
         },
         {
@@ -2326,7 +2332,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
           "line": 101
         }
       ],
@@ -2370,7 +2376,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
           "line": 101
         }
       ],
@@ -2414,7 +2420,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
           "line": 101
         }
       ],
@@ -2457,7 +2463,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
           "line": 101
         }
       ],
@@ -2500,7 +2506,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "1a9e1ceb81ddaef22f4d7d4027b7935b1ce9eb8fc668e43b1d21311999117803",
+          "sha256": "21a69f78f19ad30be27a0fc73bd25e817f905a725db4c5bf93244fb374b82921",
           "line": 101
         }
       ],
@@ -2708,7 +2714,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
+          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
           "line": 97
         },
         {
@@ -2718,12 +2724,12 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
+          "sha256": "6f1e68bf73d87a8379dd38378c6290424a3cc36411327cfb23a1f31cfab7018f",
           "line": 3
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         }
       ],
@@ -2740,7 +2746,8 @@
         "Comprueba que la verificación y el servicio correspondiente están habilitados para esa operación.",
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
-        "Un perfil público gratuito no habilita por sí solo la venta ni el cobro."
+        "Un perfil público gratuito no habilita por sí solo la venta ni el cobro.",
+        "En Mi Showcase revisa los avisos sobre fichas internas de prueba o sin descripción; el catálogo público y los requisitos de cobro son distintos."
       ],
       "checks": [
         "Comprueba la identidad vendedora seleccionada.",
@@ -2761,7 +2768,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "7691647d31a4d8e35e4555b1e5ce1833333a75d1716be06e4c57877c881a7486",
+          "sha256": "e95af7e86eacff428ed9c8de6cbd19c4fd3accbff40849e94c994a7f61ea612b",
           "line": 97
         },
         {
@@ -2803,7 +2810,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "24523864320922883718127482a8fb9523e02e89dc0435215234b306aa225e29",
+          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
           "line": 809
         }
       ],
@@ -2841,7 +2848,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "24523864320922883718127482a8fb9523e02e89dc0435215234b306aa225e29",
+          "sha256": "c868c2d727f5ca59d27e7952b3672bb209819004772e840e9862311efb6d0d0c",
           "line": 809
         },
         {
@@ -2889,7 +2896,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         }
       ],
@@ -2932,7 +2939,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         }
       ],
@@ -2949,7 +2956,8 @@
         "Elige Añadir capacidad o vinculación y el tipo de perfil que necesitas.",
         "Completa la presentación y guarda el borrador; revisa las condiciones y los datos requeridos.",
         "Solicita la verificación cuando corresponda. Crear un perfil no activa una suscripción ni la publicación automáticamente.",
-        "Club, Marca y Federación tienen sus propios perfiles públicos; las capacidades de una persona se gestionan desde su identidad personal."
+        "Club, Marca y Federación tienen sus propios perfiles públicos; las capacidades de una persona se gestionan desde su identidad personal.",
+        "Al reabrir una solicitud, comprueba los documentos acreditativos guardados. Si consta un documento activo, no hace falta volver a adjuntarlo."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2970,7 +2978,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         },
         {
@@ -3017,12 +3025,12 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "8411809a406be6b4d449210022a02f72761245dd007ac3574bc9c26f7192e22f",
+          "sha256": "d535ed7242b0aff8e803d9f150ede97a9510954fcbcf10b37d9a30e5c0b11724",
           "line": 136
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "71d362c2dcac73a7bdb9ca97fbcbb7d5473aa28139fa95fd07d951d386bd6372",
+          "sha256": "6f1e68bf73d87a8379dd38378c6290424a3cc36411327cfb23a1f31cfab7018f",
           "line": 3
         },
         {

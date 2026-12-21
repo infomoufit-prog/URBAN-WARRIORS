@@ -46,7 +46,7 @@ export async function requestNetworkConnection(target,{onSent}={}){
     if(!senders.length){toast(t('social.network.noIdentity'),'error');return null;}
     const existing=await existingRelation(target.id,senders);
     if(existing?.estado==='confirmed'){toast(t('social.network.alreadyInNetwork',{profile:target.nombre_publico||t('social.empty.unavailableTitle')}));return existing;}
-    if(existing?.estado==='pending'){toast(t('social.network.alreadyPending'));return existing;}
+    if(existing?.estado==='pending'){toast(t('social.network.alreadyPending'));await onSent?.();return existing;}
     const targetType=target?.perfil_tipo||target?.sujeto_tipo||'';
     const modal=openForm({
       title:`${t('social.actions.addNetwork')} · ${target.nombre_publico||t('social.empty.unavailableTitle')}`,
@@ -58,9 +58,11 @@ export async function requestNetworkConnection(target,{onSent}={}){
       ],
       submitText:t('social.actions.addNetwork'),
       onSubmit:async v=>{
-        await repos.kombaxSocial.requestRelation(v.origen,target.id,v.tipo||'conexion_kombax',v.nota||'');
-        toast(t('social.actions.addNetwork'));
-        await onSent?.();
+        const response=await repos.kombaxSocial.requestRelation(v.origen,target.id,v.tipo||'conexion_kombax',v.nota||'');
+        const relation=response?.data||response;
+        if(!relation?.id||!['pending','confirmed'].includes(relation.estado))throw new Error(t('social.network.prepareFailed'));
+        if(relation.estado==='pending'){toast(t('social.network.alreadyPending'));await onSent?.();}
+        else toast(t('social.network.alreadyInNetwork',{profile:target.nombre_publico||t('social.empty.unavailableTitle')}));
       }
     });
     const source=modal.form.elements.origen,type=modal.form.elements.tipo;
