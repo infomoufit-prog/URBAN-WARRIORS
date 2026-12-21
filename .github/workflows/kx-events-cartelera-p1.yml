@@ -73,3 +73,4 @@ jobs:
           fi
           node qa/browser-attendance-premium.mjs
           node qa/browser-sport-id.mjs
+          node qa/browser-free-admissions.mjs

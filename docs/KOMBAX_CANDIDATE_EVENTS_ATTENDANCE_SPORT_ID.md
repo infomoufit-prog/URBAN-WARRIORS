@@ -10,6 +10,8 @@
 - Directorio: alta explícita por el competidor adulto verificado, con datos opcionales y retirada. No se copian perfiles existentes ni se activan indexación o matching.
 - SQL aditivo `supabase/deploy/directory_self_consent_v1_REVIEW.sql` incluido; se valida en transacciones revertidas antes de aplicarlo.
 
+- Events: admisiones gratuitas separadas de Stripe, reserva de una plaza por cuenta adulta, aforo atómico, QR, anulación y control de acceso. No se combinan con inventario de pago; se conserva el control de cumplimiento del evento. SQL `supabase/deploy/event_free_admissions_v1_REVIEW.sql` incluido.
+
 ## Alcance público de la compilación
 Los cuatro flags de lectura pública de Netlify se reproducen en CI. No se modifica la visibilidad de contenido privado ni se concede acceso a compras, chats, entradas o datos sensibles por esta operación.
 

@@ -15,7 +15,7 @@ assert all(caps.get(k) is True for k in public_modes), "Production public read-o
 assert config["release"]["webUrl"] == "https://kombax.es"
 assert config["supabase"]["url"] == "https://poggsobhtutbuagjiydc.supabase.co"
 assert all(config["features"].get(k) is False for k in ["demoDirectory", "showcaseDemo", "localExamples"])
-for path in ["publish/sport-id.html", "publish/js/ui/sport-id-owner.js", "publish/js/ui/public-directory-consent.js", "supabase/deploy/directory_self_consent_v1_REVIEW.sql", "publish/js/ui/sport-id.js", "publish/js/modules/kombax-events.js", "publish/js/modules/training.js", "publish/directorio-deportivo.html", "publish/_headers", "package-lock.json", "supabase/deploy/sport_id_v1_REVIEW.sql", "netlify.toml"]:
+for path in ["publish/sport-id.html", "publish/js/ui/sport-id-owner.js", "publish/js/ui/public-directory-consent.js", "publish/js/ui/free-event-admissions.js", "supabase/deploy/event_free_admissions_v1_REVIEW.sql", "supabase/deploy/directory_self_consent_v1_REVIEW.sql", "publish/js/ui/sport-id.js", "publish/js/modules/kombax-events.js", "publish/js/modules/training.js", "publish/directorio-deportivo.html", "publish/_headers", "package-lock.json", "supabase/deploy/sport_id_v1_REVIEW.sql", "netlify.toml"]:
     assert (ROOT / path).is_file(), path
 
 out = ROOT / "candidate-output"
@@ -58,6 +58,7 @@ with (out / name).open("rb") as f:
     "eventWorkspaceMedia": caps.get("eventWorkspaceMedia"),
     "sportIdBackend": "review SQL included; not applied by this workflow",
     "directoryBackend": "consent SQL included; not applied by this workflow",
+    "freeAdmissionBackend": "no-payment admission SQL included; not applied by this workflow",
     "deployment": "none; candidate for review",
     "archiveCheck": "zip CRC integrity passed; no untracked environment files included"
 }, indent=2) + "\n", encoding="utf-8")

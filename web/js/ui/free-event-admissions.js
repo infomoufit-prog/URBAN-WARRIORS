@@ -38,7 +38,7 @@ export async function mountFreeEventAdmissions(root,event){
   const remaining=Math.max(0,Number(s.remaining)||0);
   section.innerHTML='<strong>'+esc(C('title'))+' · 0 €</strong><p>'+esc(s.label)+'</p><p>'+esc(C('remaining'))+': '+remaining+'</p><small>'+esc(C('onePerAccount'))+'</small><div class="row-actions">'+(id?'<button type="button" class="btn btn-primary" data-kx-free-reserve '+(remaining?'':'disabled')+'>'+esc(remaining?C('reserve'):C('soldOut'))+'</button>':'<button type="button" class="btn btn-ghost" data-kx-free-login>'+esc(C('login'))+'</button>')+'</div>';
   const anchor=root.querySelector('#kx-event-info');if(anchor)anchor.insertAdjacentElement('afterend',section);else (root.querySelector('.detail-modal-body')||root).append(section);
-  section.querySelector('[data-kx-free-login]')?.addEventListener('click',()=>{const enter=root.querySelector('#kx-public-enter');if(enter)enter.click();else toast(C('login'),'warning');});
+  section.querySelector('[data-kx-free-login]')?.addEventListener('click',()=>{const enter=root.querySelector('#kx-public-enter,[data-explorer-engage]');if(enter)enter.click();else toast(C('login'),'warning');});
   section.querySelector('[data-kx-free-reserve]')?.addEventListener('click',()=>{if(!live(id))return;openForm({title:C('reserve'),subtitle:event.nombre+' · 0 €',fields:[{name:'confirm',type:'checkbox',label:C('confirmReserve'),required:true,value:false}],submitText:C('reserve'),onSubmit:async v=>{if(!live(id)||v.confirm!==true)throw Error(C('confirmReserve'));try{const x=await w('kx_free_event_reserve_v1',event.id);if(!sportIdUuid(x?.token))throw Error(C('unavailable'));toast(C('reservedMessage'));if(root.isConnected){section.remove();void mountFreeEventAdmissions(root,event);}}catch(e){throw Error(freeError(e));}}});});
  }catch{/* No free availability is shown when its authoritative lookup fails. */}
 }
@@ -54,7 +54,7 @@ export async function mountFreeEventWallet(root){
  try{const rows=await backend.globalReadRpc('kx_free_event_mine_v1',{});if(!root.isConnected||!live(id)||!Array.isArray(rows)||!rows.length)return;
  root.querySelector('[data-kx-free-wallet]')?.remove();
  const section=document.createElement('section');section.dataset.kxFreeWallet='1';section.innerHTML='<h3>'+esc(C('title'))+'</h3>'+rows.filter(r=>sportIdUuid(r.id)).map(ticketMarkup).join('');
- (root.querySelector('.detail-modal-body')||root).prepend(section);
+ const body=root.querySelector('.detail-modal-body')||root;body.querySelector('.empty-state')?.remove();body.prepend(section);
  section.querySelectorAll('[data-kx-free-print]').forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===b.dataset.kxFreePrint);if(r&&live(id))void printFree(r,id);});
  section.querySelectorAll('[data-kx-free-cancel]').forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===b.dataset.kxFreeCancel);if(!r||!live(id))return;openForm({title:C('cancel'),subtitle:C('cancelNote'),fields:[{name:'confirm',type:'checkbox',label:C('cancel'),required:true,value:false}],submitText:C('cancel'),onSubmit:async v=>{if(!live(id)||v.confirm!==true)throw Error(C('cancelNote'));await w('kx_free_event_cancel_v1',r.event_id);section.remove();void mountFreeEventWallet(root);toast(C('cancelled'));}});});
  }catch(e){if(live(id))toast(freeError(e),'warning');}

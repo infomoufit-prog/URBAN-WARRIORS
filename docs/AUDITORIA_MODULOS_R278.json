@@ -1779,7 +1779,7 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "092a6a98c8d115946ef1d81c0d0f90db6aa1f6ebbdc3516cfd7685a2bfb2092c",
+      "sha256": "840ebda2631e29ad3604d981944c7c8490d7bfac7dd892120e6d455eeefb0530",
       "lines": 1551,
       "exports": [
         {
@@ -2891,7 +2891,7 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "b21673fa3d07f17a8a15287c84d4e5441b5f678d37b5b58d43b059d3f9180652",
+      "sha256": "7170e8a75bc154ae53ca305297aa8884be816bb4a8d45ba4d989ba0642fb4477",
       "lines": 33,
       "exports": [
         {
@@ -2910,7 +2910,8 @@
         "../ui/brand-hero.js",
         "../i18n/index.js",
         "../i18n/explorers-r316-copy.js",
-        "../core/public-event-art-r337.js"
+        "../core/public-event-art-r337.js",
+        "../ui/free-event-admissions.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
