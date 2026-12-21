@@ -2,6 +2,8 @@
 [build]
   command = "npm run release:build"
   publish = "publish"
+[context.qa-r339-release]
+  ignore = "exit 0"
 [context.deploy-preview]
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
