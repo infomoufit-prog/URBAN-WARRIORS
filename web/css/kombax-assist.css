@@ -120,3 +120,12 @@ body:has(#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]) .kx-
 /* R332: overview has an accessible inline entry to the same Assist panel.
    Hide only its redundant floating launcher so it cannot cover its own entry. */
 body:has(.kx-messaging-home .kx-messaging-help) #kx-usage-help-root .kx-usage-help-launcher{display:none!important}
+
+/* R335: never cover active form/modal controls on compact screens. Keep Help available via its normal navigation entry. */
+@media(max-width:700px){
+ body:has(.modal-wrap:not([hidden])) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])),
+ body:has(.modal-overlay:not([hidden])) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])),
+ body:has(#modal-form) #kx-usage-help-root:not(:has(.kx-usage-help-launcher[aria-expanded="true"])){display:none!important}
+ .kx-usage-help-launcher:not([aria-expanded="true"]){width:49px;min-width:49px;height:49px;padding:5px;justify-content:center;gap:0}
+ .kx-usage-help-launcher:not([aria-expanded="true"]) .kx-assist-launcher-copy,.kx-usage-help-launcher:not([aria-expanded="true"]) .kx-assist-launcher-arrow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
