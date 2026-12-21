@@ -1,3 +1,4 @@
+-- Applied in production, migration history version 20261221013342. Archive only; do not replay automatically.
 DO $migration$
 DECLARE
  v_def text;

@@ -1,0 +1,25 @@
+name: KOMBAX R336 PWA and release verification
+on:
+  push:
+    branches: ['hotfix/r336-pwa-shell-notifications']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-pwa-shell-r336.mjs
+      - run: node scripts/test-muse-r335-isolated.mjs
+      - run: npm ci
+      - run: npm run release:build
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check --node-modules-dir=auto supabase/functions/notification-dispatch/index.ts
