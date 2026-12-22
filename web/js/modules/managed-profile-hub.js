@@ -1,3 +1,4 @@
+import { brandHero } from '../ui/brand-hero.js';
 import { state } from '../core/state.js'; 
 import { renderProfileConversations } from './profile-conversations.js';
 import { workspaceCopy } from '../ui/workspace-overview.js';
@@ -160,7 +161,7 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
     const openIdentityProfile=()=>{
       const canSport=!state.session?.support_mode&&['competidor','profesional','espectador','media'].includes(profile.tipo);
       const actions=[['public', 'Perfil público', 'user', Boolean(profile.social_profile_id)],['edit','Editar perfil y fotografía','user',presentation.can_edit===true],['digital','Carnet deportivo digital','idCard',profile.tipo==='competidor'&&modules.includes('sport_card')&&moduleAllowed('sport_card',caps,profile)],['physical','KOMBAX Sport ID · '+t('profile.sportId.print'),'idCard',canSport],['privacy','Privacidad y soporte','shield',true]];
-      const modal=openDetail({title:'Mi perfil',subtitle:profile.nombre_publico||meta.title,width:'980px',body:`<section class="kx-identity-profile-panel"><header><span>IDENTIDAD ACTIVA</span><h2>${esc(profile.nombre_publico||meta.title)}</h2><p>${esc(meta.title)}</p></header><div class="kx-managed-grid">${actions.filter(a=>a[3]).map(([id,label,glyph])=>`<button type="button" class="kx-managed-module actionable" data-kx-identity-action="${esc(id)}">${icon(glyph,{size:20})}<span>${esc(label)}</span>${icon('chevronRight',{size:18})}</button>`).join('')}</div></section>`});
+      const modal=openDetail({title:'Mi perfil',subtitle:profile.nombre_publico||meta.title,width:'980px',body:`<section class="kx-identity-profile-panel">${brandHero({area:'profile',headline:'Mi perfil',body:profile.nombre_publico||meta.title})}<header><span>IDENTIDAD ACTIVA</span><h2>${esc(profile.nombre_publico||meta.title)}</h2><p>${esc(meta.title)}</p></header><div class="kx-managed-grid">${actions.filter(a=>a[3]).map(([id,label,glyph])=>`<button type="button" class="kx-managed-module actionable" data-kx-identity-action="${esc(id)}">${icon(glyph,{size:20})}<span>${esc(label)}</span>${icon('chevronRight',{size:18})}</button>`).join('')}</div></section>`});
       modal.wrap.querySelectorAll('[data-kx-identity-action]').forEach(button=>button.addEventListener('click',()=>{
         const action=button.dataset.kxIdentityAction;modal.close?.();
         if(action==='public'&&profile.social_profile_id)return openKombaxPublicProfile(profile.social_profile_id);
