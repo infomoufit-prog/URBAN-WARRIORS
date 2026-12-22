@@ -160,14 +160,15 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
     }
     const openIdentityProfile=()=>{
       const canSport=!state.session?.support_mode&&['competidor','profesional','espectador','media'].includes(profile.tipo);
-      const actions=[['public', 'Perfil público', 'user', Boolean(profile.social_profile_id)],['edit','Editar perfil y fotografía','user',presentation.can_edit===true],['digital','Carnet deportivo digital','idCard',profile.tipo==='competidor'&&modules.includes('sport_card')&&moduleAllowed('sport_card',caps,profile)],['physical','KOMBAX Sport ID · '+t('profile.sportId.print'),'idCard',canSport],['privacy','Privacidad y soporte','shield',true]];
+      const actions=[['public', 'Perfil público', 'user', Boolean(profile.social_profile_id)&&moduleAllowed('public_profile',caps,profile)],['edit','Editar perfil y fotografía','user',presentation.can_edit===true],['digital','Carnet deportivo digital','idCard',profile.tipo==='competidor'&&modules.includes('sport_card')&&moduleAllowed('sport_card',caps,profile)],['physical','KOMBAX Sport ID · '+t('profile.sportId.print'),'idCard',canSport],['social','Publicaciones y álbum','network',Boolean(profile.social_profile_id)&&moduleAllowed('public_profile',caps,profile)],['privacy','Privacidad y soporte','shield',true]];
       const modal=openDetail({title:'Mi perfil',subtitle:profile.nombre_publico||meta.title,width:'980px',body:`<section class="kx-identity-profile-panel">${brandHero({area:'profile',headline:'Mi perfil',body:profile.nombre_publico||meta.title})}<header><span>IDENTIDAD ACTIVA</span><h2>${esc(profile.nombre_publico||meta.title)}</h2><p>${esc(meta.title)}</p></header><div class="kx-managed-grid">${actions.filter(a=>a[3]).map(([id,label,glyph])=>`<button type="button" class="kx-managed-module actionable" data-kx-identity-action="${esc(id)}">${icon(glyph,{size:20})}<span>${esc(label)}</span>${icon('chevronRight',{size:18})}</button>`).join('')}</div></section>`});
       modal.wrap.querySelectorAll('[data-kx-identity-action]').forEach(button=>button.addEventListener('click',()=>{
-        const action=button.dataset.kxIdentityAction;modal.close?.();
-        if(action==='public'&&profile.social_profile_id)return openKombaxPublicProfile(profile.social_profile_id);
+        const action=button.dataset.kxIdentityAction;closeModal();
+        if(action==='public'&&profile.social_profile_id&&moduleAllowed('public_profile',caps,profile))return openKombaxPublicProfile(profile.social_profile_id);
         if(action==='edit'&&presentation.can_edit===true)return editWorkspacePresentation(profile,{onRefresh:refreshWorkspace});
         if(action==='digital'&&profile.tipo==='competidor')return openSportEditor(profile);
         if(action==='physical'&&canSport)return import('../ui/sport-id.js').then(m=>m.openSportId({profileId:profile.id})).catch(setError);
+        if(action==='social'&&profile.social_profile_id&&moduleAllowed('public_profile',caps,profile))return openKombaxPublicProfile(profile.social_profile_id);
         if(action==='privacy')return openPrivacy();
       }));
     };
