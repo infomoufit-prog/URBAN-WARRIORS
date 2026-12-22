@@ -1,3 +1,4 @@
+import { brandHero } from '../ui/brand-hero.js';
 import {mountMemberEnrollmentPicker} from '../ui/member-enrollment-picker.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
@@ -188,7 +189,7 @@ export async function renderPortalProfile(){
     }
 
     const activation=isStudent?`${socialGeneralCardHtml(socialStatus)}<div class="alert"><strong>Tu perfil KOMBAX será tu única ficha pública</strong><span>Al activarlo, banner, avatar, información deportiva, álbum y publicaciones vivirán en la misma identidad Social. Tu expediente del club seguirá privado.</span></div>`:'';
-    setMainHtml(`${isStudent?'':profileSwitcher(d.members,member.id)}${pageHeader(isStudent?'Mi perfil':'Mi cuenta y familiares',`${member.nombre} ${member.apellidos||''}`,'','Cuenta')}${activation}${privateHtml}`);
+    setMainHtml(`${brandHero({area:"profile",headline:isStudent?"Mi perfil":"Mi cuenta y familiares",body:"Espacio privado"})}${isStudent?'':profileSwitcher(d.members,member.id)}${pageHeader(isStudent?'Mi perfil':'Mi cuenta y familiares',`${member.nombre} ${member.apellidos||''}`,'','Cuenta')}${activation}${privateHtml}`);
     if(!isStudent)memberBind(d.members,renderPortalProfile);
     document.getElementById('view-general-community-rules')?.addEventListener('click',()=>showGeneralCommunityRules(socialRules));
     document.getElementById('activate-general-community')?.addEventListener('click',()=>openForm({title:'Activar KOMBAX Social',subtitle:'Tu perfil KOMBAX será tu única ficha pública. El expediente administrativo del club permanece privado.',width:'650px',fields:[{name:'acepta_normas',label:'He leído y acepto las Normas de KOMBAX Social.',type:'checkbox',value:false,required:true,full:true},{name:'acepta_privacidad',label:'Entiendo qué información será pública y qué datos del club seguirán siendo privados.',type:'checkbox',value:false,required:true,full:true}],submitText:'Activar mi perfil KOMBAX',onSubmit:async v=>{if(!v.acepta_normas||!v.acepta_privacidad)throw new Error('Debes aceptar las normas y la privacidad antes de activar el servicio.');await repos.socialGeneral.activate(v);toast('Perfil KOMBAX activado');await renderPortalProfile();}}));
