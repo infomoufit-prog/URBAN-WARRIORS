@@ -211,3 +211,11 @@
 #kx-discover-surface .kx-brand-hero-discover h1 em{color:var(--kx-hero-accent)}
 #kx-discover-surface .kx-brand-hero-discover .kx-brand-hero-lockup strong{color:#61ff70}
 
+
+/* Identity experience: additive official hero variants. */
+.kx-brand-hero-spaces{--kx-hero-accent:#b56cff;--kx-hero-rgb:181,108,255;--kx-hero-photo-position:76% center;--kx-smoke-a:url('../assets/brand-heroes/smoke-alpha-neutral.webp');--kx-smoke-c:var(--kx-smoke-a)}
+.kx-brand-hero-profile{--kx-hero-accent:#e3e9f2;--kx-hero-rgb:227,233,242;--kx-hero-photo-position:76% center;--kx-smoke-a:url('../assets/brand-heroes/smoke-alpha-neutral.webp');--kx-smoke-c:var(--kx-smoke-a)}
+.kx-brand-hero-spaces,.kx-brand-hero-profile{min-height:clamp(240px,30vw,370px);margin:12px 0 20px}
+.kx-context-profile-link{color:#e3e9f2!important}.kx-context-profile-link svg{color:#e3e9f2;filter:drop-shadow(0 0 5px #e3e9f266)}
+.kx-personal-nav-item[data-kx-personal-nav="workspace"] .kx-personal-nav-icon{color:#b56cff;filter:drop-shadow(0 0 5px #b56cff66)}
+@media(max-width:600px){.kx-brand-hero-spaces,.kx-brand-hero-profile{min-height:320px}.kx-brand-hero-spaces .kx-brand-hero-copy,.kx-brand-hero-profile .kx-brand-hero-copy{min-height:320px;padding:145px 20px 20px}.kx-brand-hero-spaces .kx-brand-hero-photo,.kx-brand-hero-profile .kx-brand-hero-photo{object-position:76% center!important}}
