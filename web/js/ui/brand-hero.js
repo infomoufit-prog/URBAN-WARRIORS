@@ -7,7 +7,9 @@ const AREA_META=Object.freeze({
   social:{label:'SOCIAL',claim:'CONNECT · COMPETE · GROW',image:asset('../../assets/brand-heroes/hero-social.webp'),tone:'red'},
   discover:{label:'DESCUBRIR',claim:'DEPORTES DE COMBATE',image:asset('../../assets/brand-heroes/hero-discover-r281.webp'),tone:'neon-green'},
   events:{label:'EVENTS',claim:'FROM HYPE TO HISTORY',image:asset('../../assets/brand-heroes/hero-events.webp'),tone:'cyan'},
-  showcase:{label:'SHOWCASE',claim:'MUESTRA · PROMOCIONA · DESTACA',image:asset('../../assets/brand-heroes/hero-showcase.webp'),tone:'gold'}
+  showcase:{label:'SHOWCASE',claim:'MUESTRA · PROMOCIONA · DESTACA',image:asset('../../assets/brand-heroes/hero-showcase.webp'),tone:'gold'},
+  spaces:{label:'MIS ESPACIOS',claim:'KOMBAX',image:asset('../../assets/brand-heroes/hero-spaces.svg'),tone:'violet'},
+  profile:{label:'MI PERFIL',claim:'KOMBAX',image:asset('../../assets/brand-heroes/hero-profile.svg'),tone:'silver'}
 });
 
 export function brandHero({area='social',headline='',accent='',body='',features=[],actions=''}={}){
