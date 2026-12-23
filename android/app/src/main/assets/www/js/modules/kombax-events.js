@@ -1,4 +1,5 @@
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
+import {buyerAgeCopy} from '../i18n/core-buyer-age-copy.js';
 import {examplesAllowed} from '../core/release-readiness.js';
 import {mountEventParticipantChat} from './event-participant-chat-r315.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
@@ -859,7 +860,7 @@ export async function openEventTicketCategories(event){
 
 async function buyEventTickets(event){
   if(!state.session){toast('Entra en KOMBAX para comprar entradas.','error');return;}
-  try{const age=await repos.commercialCompliance.purchaseEligibility();if(age?.eligible===false){toast('La compra de entradas en KOMBAX Events está disponible únicamente para personas de 18 años o más.','error');return;}}catch(error){toast(error?.message||'No se pudo comprobar la elegibilidad de compra.','error');return;}
+  try{const age=await repos.commercialCompliance.purchaseEligibility();if(age?.eligible===false){if(age.status==='age_unverified'){const m=await import('./showcase.js');await m.showPrivateBuyerAgeReview();}else toast(age.status==='age_conflict'?buyerAgeCopy('conflict'):t('commerce.adultsOnly'),'error');return;}}catch(error){toast(error?.message||'No se pudo comprobar la elegibilidad de compra.','error');return;}
   if(!internalTicketing(event)||ticketStatus(event)!=='venta'){toast(ticketStatus(event)==='agotadas'?'Las entradas están agotadas.':'La venta de entradas no está disponible.','error');return;}
   // R266 is the source of truth. An unavailable catalogue must not silently downgrade VIP to general.
   let categories;

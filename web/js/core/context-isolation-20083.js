@@ -5,6 +5,7 @@ import { backend } from './backend.js';
 import { state } from './state.js';
 import { repos } from './repositories.js';
 import {chooseDefaultIdentity} from './identity-context.js';
+import {accountContextKey,createContextClock,accountContextChanged} from './account-context.js';
 
 // KOMBAX 20.083 — private workspace isolation.
 // Public feed/directory stay global by product design. Private identities, network and chat become club-context scoped.
@@ -29,8 +30,9 @@ const original={
 const isClubWorkspace=()=>Boolean(state.session?.club_id)&&state.session?.scope!=='kombax'&&state.session?.scope!=='platform-admin';
 const clubId=()=>state.session?.club_id||null;
 let profileCache={token:'',rows:[],at:0};
-const token=()=>`${state.session?.id||'guest'}:${clubId()||'global'}:${state.session?.scope||'club'}:${state.session?.rol||''}`;
-const selectedSocioKey=()=>`uw2_selected_socio:${state.session?.id||'guest'}:${clubId()||'global'}`;
+const token=()=>accountContextKey(state.session);
+const contextClock=createContextClock(token);
+const selectedSocioKey=()=>`uw2_selected_socio:${state.session?.id||'guest'}:${clubId()||'global'}:${state.session?.rol||'none'}:${state.session?.support_entity_session_id||'self'}`;
 
 // 20.083: the previously global selected-student key could survive logout/club changes.
 // Keep this UI state tenant-scoped as user + club and discard the legacy global key.
@@ -50,13 +52,14 @@ export const syncPushForWorkspace=createNativePushSync({
  register:(clubId,token)=>registerNativePush({ready:()=>releaseReady('nativePush'),writeRpc:(...a)=>backend.writeRpc(...a),mutate:(...a)=>backend.mutate(...a)},clubId,token)
 });
 
-function resetContextCache(){profileCache={token:'',rows:[],at:0};}
+function resetContextCache(){contextClock.invalidate();profileCache={token:'',rows:[],at:0};}
 
 async function workspaceProfiles({force=false}={}){
   if(!isClubWorkspace())return original.myProfiles();
-  const t=token();
+  const ticket=contextClock.snapshot(),t=ticket.key;
   if(!force&&profileCache.token===t&&Date.now()-profileCache.at<15000)return profileCache.rows;
   const rows=await repos.kombaxSocial.identityCatalog(clubId(),true);
+  contextClock.assert(ticket);
   profileCache={token:t,rows:Array.isArray(rows)?rows:[],at:Date.now()};
   return profileCache.rows;
 }
@@ -169,6 +172,7 @@ function checkContext(){
   try{sessionStorage.removeItem('kombax_social_open_contact');sessionStorage.removeItem('kombax_social_view');}catch{}
   window.dispatchEvent(new CustomEvent('uw-kombax-private-context-changed',{detail:{token:next}}));
 }
+window.addEventListener(accountContextChanged,checkContext);
 window.addEventListener('hashchange',checkContext);
 window.addEventListener('popstate',checkContext);
 window.addEventListener('uw-kombax-activity-changed',checkContext);

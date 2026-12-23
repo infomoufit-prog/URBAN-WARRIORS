@@ -1,0 +1,21 @@
+const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=process.cwd();
+(async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+ const ctx=await browser.newContext({serviceWorkers:'block'});await ctx.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.fulfill({status:200,body:'[]',contentType:'application/json'});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html><script src="/config.js"></script><body><div id="app"></div></body></html>'});const f=path.resolve(root,'web','.'+u.pathname);if(!f.startsWith(path.resolve(root,'web')+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':undefined});});
+ const first=await ctx.newPage(),second=await ctx.newPage();
+ const setup=async page=>{await page.goto('http://127.0.0.1:4189/');await page.evaluate(async()=>{const {state}=await import('/js/core/state.js');const identities=await import('/js/core/identity-context.js');state.session={id:'qa-account',scope:'kombax',rol:'kombax'};window.qa={state,identities,profiles:[{id:'brand',sujeto_tipo:'marca',publication_enabled:true},{id:'competitor',sujeto_tipo:'competidor',is_personal:true,publication_enabled:true}]};});};
+ const selected=page=>page.evaluate(()=>window.qa.identities.getActiveIdentity(window.qa.profiles)?.id||null);
+ await setup(first);await first.evaluate(()=>window.qa.identities.setActiveIdentity('brand'));await setup(second);assert.equal(await selected(second),'brand');await second.evaluate(()=>window.qa.identities.setActiveIdentity('competitor'));assert.equal(await selected(first),'brand');assert.equal(await selected(second),'competitor');await setup(first);assert.equal(await selected(first),'brand');
+ await first.evaluate(()=>window.qa.profiles=window.qa.profiles.filter(p=>p.id!=='brand'));assert.equal(await selected(first),null);assert.equal(await selected(second),'competitor');
+ await first.evaluate(()=>{window.qa.state.session={id:'qa-account',scope:'owner-support',support_mode:true,support_entity_id:'entity',support_entity_session_id:'grant-one',rol:'kombax'};window.qa.identities.setActiveIdentity('competitor');window.qa.state.session={id:'qa-account',scope:'kombax',rol:'kombax'};});assert.equal(await selected(first),null);
+ await second.evaluate(()=>window.qa.identities.selectPersonalExploration());assert.equal(await selected(second),null);assert.equal(await selected(first),null);
+ await first.evaluate(async()=>{const {repos}=await import('/js/core/repositories.js'),{renderKombaxSocial}=await import('/js/modules/kombax-social.js');
+  document.getElementById('app').innerHTML='<main id="main-view"></main>';
+  repos.kombaxSocial.status=async()=>({});repos.kombaxSocial.myProfiles=async()=>[];repos.kombaxSocial.networkProfiles=async()=>[];repos.kombaxSocial.minorConsentStatus=async()=>({mine:[],approvals:[]});repos.kombaxSocial.promotions=async()=>[];
+  repos.kombaxSocial.feed=async()=>{await new Promise(r=>setTimeout(r,150));return [];};
+  const pending=renderKombaxSocial();await new Promise(r=>setTimeout(r,40));window.qa.state.session={id:'qa-different',scope:'kombax',rol:'kombax'};document.getElementById('main-view').innerHTML='<p id="different-view">New context</p>';await pending;});
+ assert.equal(await first.locator('#different-view').count(),1);
+ console.log('PASS stale Social feed cannot overwrite another context');
+ console.log('PASS two real browser tabs, shared account storage, independent actor and reload, revocation fail closed, support isolation (local fixture)');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

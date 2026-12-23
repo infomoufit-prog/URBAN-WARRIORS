@@ -6,8 +6,8 @@
 // historical cache marker: media-r29
 // historical cache marker: media-r28
 // historical cache marker: media-r27
-const BUILD_MARKER='kombax-build-20200';
-const VERSION='kombax-2.0.0-rc13-20200-r307-sport-id-20261222';
+const BUILD_MARKER='kombax-build-20201';
+const VERSION='kombax-2.0.0-rc13-20201-r307-core-2027-20261223';
 // historical cache marker: media-r36
 // historical cache marker: media-r37
 // historical cache marker: media-r38

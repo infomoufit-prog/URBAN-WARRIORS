@@ -128,3 +128,6 @@
 .kx-messaging-channel-branded .page-actions>button:not([hidden]){min-height:44px;white-space:nowrap;max-width:100%;flex-shrink:0}
 @media(max-width:600px){.gateway-brand-stage .gateway-explore-grid{gap:9px}.gateway-brand-stage .gateway-explore-grid .gateway-discover-strip{min-height:158px!important;padding:11px!important;grid-template-columns:minmax(0,1fr) 16px!important;gap:5px!important}.gateway-brand-stage .gateway-explore-grid .gateway-discover-copy strong{font-size:15px}.gateway-brand-stage .gateway-explore-grid .gateway-discover-copy small{font-size:11px}.kx-messaging-channel-branded{flex-wrap:wrap!important}.kx-messaging-channel-branded .page-actions{justify-content:flex-start!important;width:100%}}
 @media(max-width:350px){.gateway-brand-stage .gateway-explore-grid{grid-template-columns:minmax(0,1fr)}.gateway-brand-stage .gateway-explore-grid .gateway-discover-strip{min-height:132px!important}}
+/* The decorative club watermark must not contribute a horizontal scroll area.
+   Keep the same artwork/faded treatment inside the actual drawer bounds. */
+#app .app-shell #sidebar::before{inset-inline-end:0;right:0}

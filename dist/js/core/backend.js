@@ -8,6 +8,7 @@ import { selectedClubSlug, selectClubSlug, clearSelectedClub } from './platform.
 import { invalidateCache } from './query-cache.js';
 import { getLocale, t } from '../i18n/index.js';
 import { validateBirthDate } from './account-birth-date.js';
+import {accountContextKey,createContextClock,accountContextChanged} from './account-context.js';
 
 const APP_SESSION='uw2_app_session';
 const cfg=window.UW_CONFIG;
@@ -20,7 +21,8 @@ const PLATFORM_PRIVACY_VERSION='1.1.0-piloto';
 let activeReads=0;
 const readQueue=[];
 const contractCache=new Map();
-const readContext=()=>`${state.session?.id||client.session?.user?.id||'anonymous'}:${state.session?.club_id||'global'}`;
+const readContext=()=>accountContextKey(state.session,client.session?.user?.id);
+const readClock=createContextClock(readContext);
 const stableArgs=args=>JSON.stringify(Object.keys(args||{}).sort().reduce((out,key)=>(out[key]=args[key],out),{}));
 async function withReadSlot(loader){
   if(activeReads>=READ_CONCURRENCY)await new Promise(resolve=>readQueue.push(resolve));
@@ -29,16 +31,18 @@ async function withReadSlot(loader){
   finally{activeReads=Math.max(0,activeReads-1);readQueue.shift()?.();}
 }
 function dedupeRead(key,loader){
-  const scoped=`${readContext()}:${key}`,existing=readInflight.get(scoped);if(existing)return existing;
-  let promise;promise=Promise.resolve().then(()=>withReadSlot(loader)).finally(()=>{if(readInflight.get(scoped)===promise)readInflight.delete(scoped)});
+  const ticket=readClock.snapshot(),scoped=JSON.stringify([ticket.key,ticket.generation,key]),existing=readInflight.get(scoped);if(existing)return existing;
+  let promise;promise=Promise.resolve().then(()=>withReadSlot(()=>{readClock.assert(ticket);return loader();})).then(value=>{readClock.assert(ticket);return value;}).finally(()=>{if(readInflight.get(scoped)===promise)readInflight.delete(scoped)});
   readInflight.set(scoped,promise);return promise;
 }
-function contractKey(session){return `${session?.id||'anonymous'}:${session?.club_id||'global'}:${cfg.release.backendVersion}:${cfg.release.schemaEpoch}:${cfg.release.mutationEndpoint}`}
+function contractKey(session){return JSON.stringify([accountContextKey(session),cfg.release.backendVersion,cfg.release.schemaEpoch,cfg.release.mutationEndpoint])}
 function clearContractCache(){contractCache.clear();}
 
 function persistSession(session){
+  const before=accountContextKey(state.session);
   state.session=session||null;
   if(session)localStorage.setItem(APP_SESSION,JSON.stringify(session)); else localStorage.removeItem(APP_SESSION);
+  if(before!==accountContextKey(state.session)){readClock.invalidate();readInflight.clear();if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent(accountContextChanged));}
 }
 function readAppSession(){try{return JSON.parse(localStorage.getItem(APP_SESSION)||'null')}catch{return null}}
 const isTransientNetworkError=error=>/failed to fetch|networkerror|network request failed|load failed|internet|tiempo de espera|timeout/i.test(String(error?.message||''));
@@ -137,12 +141,13 @@ async function identityFromAuth(authUser,requestedSlug=''){
   const userId=authUser.id;
   let memberships;
   try{
-    memberships=await client.select('miembros_club',`select=club_id,rol,coordinacion,clubes(id,nombre,slug,lema,logo_url,portada_url,logo_presentation,portada_presentation,color_primario,color_secundario,theme_id,branding_version)&perfil_id=eq.${qs(userId)}&activo=eq.true`);
+    memberships=await client.select('miembros_club',`select=club_id,rol,coordinacion,clubes(id,nombre,slug,lema,logo_url,portada_url,logo_presentation,portada_presentation,color_primario,color_secundario,theme_id,branding_version,activo)&perfil_id=eq.${qs(userId)}&activo=eq.true`);
   }catch(error){
     // Compatibilidad temporal si RC9 se abre antes de aplicar la migración 021.
-    memberships=await client.select('miembros_club',`select=club_id,rol,clubes(id,nombre,slug,lema,logo_url,portada_url,logo_presentation,portada_presentation,color_primario,color_secundario)&perfil_id=eq.${qs(userId)}&activo=eq.true`);
+    memberships=await client.select('miembros_club',`select=club_id,rol,clubes(id,nombre,slug,lema,logo_url,portada_url,logo_presentation,portada_presentation,color_primario,color_secundario,activo)&perfil_id=eq.${qs(userId)}&activo=eq.true`);
   }
-  if(!memberships?.length)throw new Error('El usuario no pertenece a ningún club activo.');
+  memberships=(memberships||[]).filter(m=>m.clubes?.activo!==false);
+  if(!memberships.length)throw new Error('El usuario no pertenece a ningún club activo.');
   const priority=['direccion','secretaria','economia','comunicacion','monitor','familia','alumno'];
   memberships.sort((a,b)=>priority.indexOf(a.rol)-priority.indexOf(b.rol));
   const requested=String(requestedSlug||'').trim().toLowerCase();
@@ -560,11 +565,14 @@ export const backend={
   },
   async accountClubs(){
     if(!client.session?.access_token||!state.session?.id)throw new AuthExpiredError();
-    const rows=await client.select('miembros_club',`select=club_id,rol,coordinacion,clubes(id,nombre,slug,logo_url)&perfil_id=eq.${qs(state.session.id)}&activo=eq.true`);
+    const ticket=readClock.snapshot();
+    const rows=await client.select('miembros_club',`select=club_id,rol,coordinacion,clubes(id,nombre,slug,logo_url,activo)&perfil_id=eq.${qs(state.session.id)}&activo=eq.true`);
+    readClock.assert(ticket);
     const approved=await client.rpc('app_kombax_mis_membresias_r58',{}).catch(()=>[]);
     const age=await accountBirthDateStatusSafe();
+    readClock.assert(ticket);
     const clubs=new Map();
-    for(const row of rows||[]){if(!row.clubes?.slug)continue;if(['familia','alumno'].includes(row.rol)&&!(Array.isArray(approved)&&approved.some(m=>m.club_id===row.club_id&&m.estado==='activo'&&m.modo===(row.rol==='familia'?'tutor':'alumno'))&&(row.rol!=='familia'||Number(age?.age)>=18)))continue;const item=clubs.get(row.club_id)||{club_id:row.club_id,club:row.clubes,roles:[]};if(!item.roles.includes(row.rol))item.roles.push(row.rol);if(row.coordinacion&&!item.roles.includes('coordinacion')&&!item.roles.includes('direccion'))item.roles.push('coordinacion');clubs.set(row.club_id,item);}
+    for(const row of rows||[]){if(!row.clubes?.slug||row.clubes.activo===false)continue;if(['familia','alumno'].includes(row.rol)&&!(Array.isArray(approved)&&approved.some(m=>m.club_id===row.club_id&&m.estado==='activo'&&m.modo===(row.rol==='familia'?'tutor':'alumno'))&&(row.rol!=='familia'||Number(age?.age)>=18)))continue;const item=clubs.get(row.club_id)||{club_id:row.club_id,club:row.clubes,roles:[]};if(!item.roles.includes(row.rol))item.roles.push(row.rol);if(row.coordinacion&&!item.roles.includes('coordinacion')&&!item.roles.includes('direccion'))item.roles.push('coordinacion');clubs.set(row.club_id,item);}
     return [...clubs.values()];
   },
   async switchGlobal(){

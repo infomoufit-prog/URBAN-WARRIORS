@@ -3,6 +3,8 @@ import { brandHero } from '../ui/brand-hero.js';
 import {mountMemberEnrollmentPicker} from '../ui/member-enrollment-picker.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
+import {accountContextKey} from '../core/account-context.js';
+import {selectApprovedMember,isOwnStudent} from '../core/private-membership-context.js';
 import { esc, dateFmt, money, isoDate, weekRange, sortSessionsForWeek, humanError } from '../core/utils.js';
 import { pageHeader, hero, metric, card, empty, badge, openForm, openDetail, toast, setError, setMainHtml, profileSwitcher, progress, quickRow, table } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
@@ -39,41 +41,47 @@ const PORTAL_DOC_TYPES=[
   {value:'otro',label:'Otro documento'}
 ];
 const options=(rows,label=(r)=>r.nombre)=>rows.map(r=>({value:r.id,label:label(r)}));
-const activeMember=(members)=>{
-  if(!members.length)return null;
-  let selected=members.find(x=>String(x.id)===String(state.selectedSocioId));
-  if(!selected){selected=members[0];state.selectSocio(selected.id)}
+const portalScope=()=>accountContextKey(state.session);
+function portalLoadingGuard(){
+ const loading=document.querySelector('#main-view .loading-card'),scope=portalScope();
+ const current=()=>Boolean(loading?.isConnected&&scope===portalScope());
+ return {current,assert(){if(!current())throw new Error('KOMBAX_CONTEXT_CHANGED');}};
+}
+const activeMember=(members,guard)=>{
+  guard.assert();const selected=selectApprovedMember(members,state.selectedSocioId);
+  if(String(state.selectedSocioId||'')!==String(selected?.id||''))state.selectSocio(selected?.id||null);
   return selected;
 };
-const memberBind=(members,rerender)=>document.querySelectorAll('[data-profile-id]').forEach(b=>b.addEventListener('click',()=>{state.selectSocio(b.dataset.profileId);rerender();}));
-async function downloadPortalDocument(doc){const blob=await repos.documents.download(doc.storage_path);const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=doc.nombre||'documento';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);}
+const memberBind=(members,rerender)=>{const scope=portalScope();document.querySelectorAll('#main-view [data-profile-id]').forEach(b=>b.addEventListener('click',()=>{if(scope!==portalScope())return;const member=selectApprovedMember(members,b.dataset.profileId,{explicit:true});if(member){state.selectSocio(member.id);rerender();}}));};
+const memberActionGuard=member=>{const scope=portalScope(),id=String(member?.id||'');return ()=>{if(scope!==portalScope()||(id&&id!==String(state.selectedSocioId||'')))throw new Error('KOMBAX_CONTEXT_CHANGED');};};
+async function downloadPortalDocument(doc,assertMember){const blob=await repos.documents.download(doc.storage_path);assertMember();const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=doc.nombre||'documento';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);}
 
-async function loadPortalBase(){
-  const members=await repos.portal.visibleMembers();
+async function loadPortalBase(guard){
+  const members=await repos.portal.visibleMembers();guard.assert();
   const socioIds=members.map(x=>x.id);
   const [enrollments,disciplines,grades,groups]=await Promise.all([repos.portal.enrollments({socioIds}),repos.catalog.disciplines(),repos.catalog.grades(),repos.groups.list()]);
-  const member=activeMember(members);return {members,member,socioIds,enrollments,disciplines,grades,groups};
+  const member=activeMember(members,guard);return {members,member,socioIds,enrollments,disciplines,grades,groups};
 }
-async function loadPortalDashboard(){
-  const base=await loadPortalBase();
+async function loadPortalDashboard(guard){
+  const base=await loadPortalBase(guard);guard.assert();
   const [sessions,reservations,rawProgress,fees,graduations,summaryRows]=await Promise.all([repos.portal.sessions(),repos.portal.reservations({socioIds:base.socioIds}),repos.progress.list(),repos.portal.fees({socioIds:base.socioIds}),repos.portal.graduations({socioIds:base.socioIds}),repos.notifications.headerSummary().catch(()=>[])]);
   const allowed=new Set(base.socioIds.map(String));
   const progressRows=(rawProgress||[]).filter(x=>allowed.has(String(x.socio_id)));
   const notificationSummary=Array.isArray(summaryRows)?(summaryRows[0]||{}):(summaryRows||{});
   return {...base,sessions,reservations,progressRows,fees,graduations,notificationSummary};
 }
-async function loadPortalSchedule(){
-  const base=await loadPortalBase();
+async function loadPortalSchedule(guard){
+  const base=await loadPortalBase(guard);guard.assert();
   const [schedules,sessions,reservations]=await Promise.all([repos.portal.schedules(),repos.portal.sessions(),repos.portal.reservations({socioIds:base.socioIds})]);
   return {...base,schedules,sessions,reservations};
 }
-async function loadPortalProfile(){
-  const members=await repos.portal.visibleMembers();
+async function loadPortalProfile(guard){
+  const members=await repos.portal.visibleMembers();guard.assert();
   const socioIds=members.map(x=>x.id);
   const [grades,rawProgress,tracking,documents,graduations]=await Promise.all([repos.catalog.grades(),repos.progress.list(),repos.portal.tracking({socioIds}),repos.portal.documents({socioIds}),repos.portal.graduations({socioIds})]);
   const allowed=new Set(socioIds.map(String));
   const progressRows=(rawProgress||[]).filter(x=>allowed.has(String(x.socio_id)));
-  const member=activeMember(members);return {members,member,grades,progressRows,tracking,documents,graduations};
+  const member=activeMember(members,guard);return {members,member,grades,progressRows,tracking,documents,graduations};
 }
 function enrollmentSummary(d,member){
   if(!member)return {links:[],primary:null,discipline:null,group:null,grade:null};
@@ -87,8 +95,10 @@ function feeState(d,member){const list=d.fees.filter(x=>x.socio_id===member?.id)
 
 export async function renderPortalDashboard(){
   setMainHtml('<div class="loading-card">Preparando tu espacio…</div>');
+  const guard=portalLoadingGuard();
   try{
-    const d=await loadPortalDashboard();if(!d.member){setMainHtml(`${pageHeader('Mi espacio','Tu actividad en tu club')}${empty('Todavía no hay un alumno vinculado','Cuando el club apruebe tu inscripción aparecerá aquí. Puedes enviar una nueva solicitud desde Solicitudes.')}`);return;}
+    const d=await loadPortalDashboard(guard);guard.assert();if(!d.member){setMainHtml(`${pageHeader('Mi espacio','Tu actividad en tu club')}${empty('Todavía no hay un alumno vinculado','Cuando el club apruebe tu inscripción aparecerá aquí. Puedes enviar una nueva solicitud desde Solicitudes.')}`);return;}
+    const assertMember=memberActionGuard(d.member);
     const rel=enrollmentSummary(d,d.member);const pr=d.progressRows.find(x=>x.socio_id===d.member.id)||{};const total=Number(pr.asistencias_registradas||0),present=Number(pr.asistencias_presentes||0),pct=total?Math.round(present/total*100):0;const ns=nextSession(d,rel.links.map(x=>x.grupo_id).filter(Boolean));const fee=feeState(d,d.member);const unread=Number(d.notificationSummary?.club_unread_items||0);
     const actions=`<button class="btn btn-primary" data-nav="groups">Ver horarios</button><button class="btn btn-ghost" data-nav="finance">Mensualidades</button>`;
     setMainHtml(`${profileSwitcher(d.members,d.member.id)}
@@ -100,22 +110,25 @@ export async function renderPortalDashboard(){
       <div class="grid-2">${card('Progreso',`<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:10px"><div><small class="muted">ASISTENCIA</small><div style="font-size:30px;font-weight:900;margin-top:5px">${pct}%</div></div><div style="text-align:right"><small class="muted">${present} presentes de ${total}</small></div></div>${progress(pct)}<div class="timeline" style="margin-top:20px">${d.graduations.filter(x=>x.socio_id===d.member.id).slice(0,4).map(g=>`<div class="timeline-item"><strong>Graduación · ${esc(d.grades.find(x=>x.id===g.grado_id)?.nombre||'Nuevo grado')}</strong><small>${dateFmt(g.fecha)}</small></div>`).join('')||'<div class="timeline-item"><strong>Tu evolución empieza aquí</strong><small>Las graduaciones aparecerán en este espacio.</small></div>'}</div>`)}
       ${card('Próxima actividad',ns?quickRow(icon('clock'),rel.group?.nombre||'Clase',`${dateFmt(ns.fecha)} · ${String(ns.hora_inicio||'').slice(0,5)}${ns.hora_fin?`–${String(ns.hora_fin).slice(0,5)}`:''}`,(()=>{const r=d.reservations.find(x=>x.sesion_id===ns.id&&x.socio_id===d.member.id);const reservation=r?.estado==='confirmada'?`${badge('Asistencia confirmada','ok')}<button class="btn btn-ghost btn-sm" data-action="portal-cancel-next" data-id="${esc(ns.id)}">Cancelar asistencia</button>`:`<button class="btn btn-primary btn-sm" data-action="portal-reserve-next" data-id="${esc(ns.id)}">Confirmar asistencia</button>`;const checkin=String(ns.fecha)===isoDate()?'<button class="btn btn-ghost btn-sm" data-action="portal-checkin">Check-in</button>':'';return `<div class="row-actions">${reservation}${checkin}</div>`;})()):empty('Sin clases próximas','Cuando haya una sesión programada para tus grupos aparecerá aquí.'))}</div>`);
     memberBind(d.members,renderPortalDashboard);bindInternalNav();document.querySelectorAll('[data-action="portal-checkin"]').forEach(b=>b.addEventListener('click',()=>openCheckin(d,d.member)));
-    document.querySelector('[data-action="portal-reserve-next"]')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{await repos.portal.reserveSession(b.dataset.id,d.member.id);toast('Asistencia confirmada');await renderPortalDashboard();}catch(error){setError(error);b.disabled=false;}});
-    document.querySelector('[data-action="portal-cancel-next"]')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{await repos.portal.cancelSessionReservation(b.dataset.id,d.member.id);toast('Asistencia cancelada');await renderPortalDashboard();}catch(error){setError(error);b.disabled=false;}});
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Mi espacio')} ${empty('No se pudo cargar tu espacio',humanError(e))}`)}
+    document.querySelector('[data-action="portal-reserve-next"]')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{assertMember();await repos.portal.reserveSession(b.dataset.id,d.member.id);toast('Asistencia confirmada');await renderPortalDashboard();}catch(error){setError(error);b.disabled=false;}});
+    document.querySelector('[data-action="portal-cancel-next"]')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{assertMember();await repos.portal.cancelSessionReservation(b.dataset.id,d.member.id);toast('Asistencia cancelada');await renderPortalDashboard();}catch(error){setError(error);b.disabled=false;}});
+  }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Mi espacio')} ${empty('No se pudo cargar tu espacio',humanError(e))}`)}
 }
 
 function bindInternalNav(){document.querySelectorAll('#main-view [data-nav]').forEach(b=>b.addEventListener('click',()=>document.querySelector(`.nav-item[data-nav="${b.dataset.nav}"]`)?.click()||document.querySelector(`.bottom-nav [data-nav="${b.dataset.nav}"]`)?.click()));}
 function openCheckin(d,member){
+  const assertMember=memberActionGuard(member);
   const rel=enrollmentSummary(d,member);const today=d.sessions.filter(x=>x.fecha===isoDate()&&rel.links.some(l=>l.grupo_id===x.grupo_id)&&x.estado!=='cancelada');
   if(!today.length){toast('No hay una clase disponible hoy para este alumno','error');return;}
-  openForm({title:'Registrar acceso',subtitle:`${member.nombre} · check-in del día`,fields:[{name:'sesion_id',label:'Clase',type:'select',required:true,options:today.map(s=>({value:s.id,label:`${d.groups.find(g=>g.id===s.grupo_id)?.nombre||'Clase'} · ${String(s.hora_inicio||'').slice(0,5)}`}))},{name:'codigo',label:'Código de acceso',help:'Déjalo vacío si esta clase no requiere código.'}],submitText:'Registrar acceso',onSubmit:async v=>{await repos.portal.checkin(v.sesion_id,member.id,v.codigo||'');toast('Acceso registrado');await renderPortalDashboard();}});
+  openForm({title:'Registrar acceso',subtitle:`${member.nombre} · check-in del día`,fields:[{name:'sesion_id',label:'Clase',type:'select',required:true,options:today.map(s=>({value:s.id,label:`${d.groups.find(g=>g.id===s.grupo_id)?.nombre||'Clase'} · ${String(s.hora_inicio||'').slice(0,5)}`}))},{name:'codigo',label:'Código de acceso',help:'Déjalo vacío si esta clase no requiere código.'}],submitText:'Registrar acceso',onSubmit:async v=>{assertMember();await repos.portal.checkin(v.sesion_id,member.id,v.codigo||'');toast('Acceso registrado');await renderPortalDashboard();}});
 }
 
 export async function renderPortalSchedule(){
   setMainHtml('<div class="loading-card">Cargando horarios…</div>');
+  const guard=portalLoadingGuard();
   try{
-    const d=await loadPortalSchedule();if(!d.member){setMainHtml(`${pageHeader('Horarios')} ${empty('Sin alumno vinculado')}`);return;}
+    const d=await loadPortalSchedule(guard);guard.assert();if(!d.member){setMainHtml(`${pageHeader('Horarios')} ${empty('Sin alumno vinculado')}`);return;}
+    const assertMember=memberActionGuard(d.member);
     const rel=enrollmentSummary(d,d.member);const gids=new Set(rel.links.map(x=>x.grupo_id));const sched=d.schedules.filter(x=>gids.has(x.grupo_id));const range=weekRange(portalWeekOffset);const sessions=sortSessionsForWeek(d.sessions.filter(x=>gids.has(x.grupo_id)&&String(x.fecha)>=range.start&&String(x.fecha)<=range.end&&x.estado!=='cancelada'),portalWeekOffset);
     const scheduleRows=sched.map(h=>`<tr><td><strong>${esc(d.groups.find(g=>g.id===h.grupo_id)?.nombre||'Grupo')}</strong></td><td>${esc(DAYS[h.dia_semana]||'—')}</td><td>${esc(String(h.hora_inicio||'').slice(0,5))}–${esc(String(h.hora_fin||'').slice(0,5))}</td></tr>`);
     const now=new Date();const nowKey=`${String(now.getFullYear()).padStart(4,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
@@ -129,18 +142,19 @@ export async function renderPortalSchedule(){
     setMainHtml(`${profileSwitcher(d.members,d.member.id)}${pageHeader('Horarios y asistencia','Consulta tus clases por semana, confirma a cuál asistirás y realiza el check-in al llegar','<button class="btn btn-primary" id="checkin-now">Registrar acceso</button>','Mi actividad')}${card('Horario habitual',scheduleRows.length?table(['Grupo','Día','Hora'],scheduleRows):empty('Sin horario asignado'))}${nextCard}${weekSummary}${card('Sesiones de la semana',sessionRows||empty('Sin sesiones esta semana','Tu próxima sesión seguirá visible arriba. Usa Semana anterior / siguiente para consultar otras semanas.'),weekActions)}`);
     memberBind(d.members,renderPortalSchedule);document.getElementById('checkin-now')?.addEventListener('click',()=>openCheckin(d,d.member));
     document.getElementById('portal-week-prev')?.addEventListener('click',()=>{portalWeekOffset-=1;renderPortalSchedule();});document.getElementById('portal-week-current')?.addEventListener('click',()=>{portalWeekOffset=0;renderPortalSchedule();});document.getElementById('portal-week-next')?.addEventListener('click',()=>{portalWeekOffset+=1;renderPortalSchedule();});
-    document.querySelectorAll('.reserve-session').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{const out=await repos.portal.reserveSession(b.dataset.id,d.member.id);toast(`Asistencia confirmada${out?.confirmados!=null?` · ${out.confirmados} confirmados`:''}`);await renderPortalSchedule();}catch(e){setError(e);b.disabled=false;}}));
-    document.querySelectorAll('.cancel-reservation').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.portal.cancelSessionReservation(b.dataset.id,d.member.id);toast('Asistencia cancelada');await renderPortalSchedule();}catch(e){setError(e);b.disabled=false;}}));
-    document.querySelectorAll('.check-session').forEach(b=>b.addEventListener('click',()=>openForm({title:'Check-in',subtitle:d.groups.find(g=>g.id===d.sessions.find(s=>s.id===b.dataset.id)?.grupo_id)?.nombre||'',fields:[{name:'codigo',label:'Código de acceso'}],submitText:'Registrar',onSubmit:async v=>{await repos.portal.checkin(b.dataset.id,d.member.id,v.codigo||'');toast('Acceso registrado');await renderPortalSchedule();}})));
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Horarios')} ${empty('No se pudieron cargar los horarios',humanError(e))}`)}
+    document.querySelectorAll('.reserve-session').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{assertMember();const out=await repos.portal.reserveSession(b.dataset.id,d.member.id);toast(`Asistencia confirmada${out?.confirmados!=null?` · ${out.confirmados} confirmados`:''}`);await renderPortalSchedule();}catch(e){setError(e);b.disabled=false;}}));
+    document.querySelectorAll('.cancel-reservation').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{assertMember();await repos.portal.cancelSessionReservation(b.dataset.id,d.member.id);toast('Asistencia cancelada');await renderPortalSchedule();}catch(e){setError(e);b.disabled=false;}}));
+    document.querySelectorAll('.check-session').forEach(b=>b.addEventListener('click',()=>openForm({title:'Check-in',subtitle:d.groups.find(g=>g.id===d.sessions.find(s=>s.id===b.dataset.id)?.grupo_id)?.nombre||'',fields:[{name:'codigo',label:'Código de acceso'}],submitText:'Registrar',onSubmit:async v=>{assertMember();await repos.portal.checkin(b.dataset.id,d.member.id,v.codigo||'');toast('Acceso registrado');await renderPortalSchedule();}})));
+  }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Horarios')} ${empty('No se pudieron cargar los horarios',humanError(e))}`)}
 }
 
 export async function renderPortalRequests(){
   setMainHtml('<div class="loading-card">Cargando solicitudes…</div>');
+  const guard=portalLoadingGuard();
   try{
-    const members=await repos.portal.visibleMembers();
+    const members=await repos.portal.visibleMembers();guard.assert();
     const socioIds=members.map(x=>x.id);
-    const [disciplines,groups,tariffs,enrollments,notifs]=await Promise.all([repos.catalog.disciplines(),repos.groups.list(),repos.tariffs.list(),repos.portal.enrollments({socioIds}),repos.portal.notifications()]);const member=activeMember(members);const family=state.session?.rol==='familia';
+    const [disciplines,groups,tariffs,enrollments,notifs]=await Promise.all([repos.catalog.disciplines(),repos.groups.list(),repos.tariffs.list(),repos.portal.enrollments({socioIds}),repos.portal.notifications()]);const member=activeMember(members,guard);const assertMember=memberActionGuard(member);const family=state.session?.rol==='familia';
     const active=enrollments.filter(x=>x.activa).map(x=>{const m=members.find(s=>s.id===x.socio_id);return quickRow(icon('checkCircle'),`${m?.nombre||'Alumno'} · ${disciplines.find(d=>d.id===x.disciplina_id)?.nombre||'Disciplina'}`,groups.find(g=>g.id===x.grupo_id)?.nombre||'Sin grupo',badge('Activa','ok'))}).join('');
     const requestNotifs=notifs.filter(n=>n.tipo==='inscripcion').slice(0,12).map(n=>quickRow(icon('userPlus'),n.titulo,n.cuerpo||'',badge(n.leida?'Revisada':'Nueva',n.leida?'neutral':'warn'))).join('');
     setMainHtml(`${members.length?profileSwitcher(members,member?.id):''}${pageHeader('Solicitudes','Amplía tu actividad o añade un menor',`${member?'<button class="btn btn-primary" id="request-sport">Solicitar disciplina o grupo</button>':''}${family?'<button class="btn btn-ghost" id="request-minor">Añadir menor</button>':''}`,'Mi cuenta')}${card('Matrículas activas',active||empty('Sin matrículas activas'))}${card('Estado y avisos de solicitudes',requestNotifs||empty('Sin novedades','Las resoluciones y cambios de estado de las solicitudes se muestran mediante notificaciones del club.'))}`);
@@ -149,23 +163,26 @@ export async function renderPortalRequests(){
     document.getElementById('request-sport')?.addEventListener('click',()=>{
       if(!member)return;let selection=()=>[];
       const modal=openForm({title:'Solicitar disciplinas y grupos',subtitle:`${member.nombre} ${member.apellidos||''} · solo para este alumno. Cada solicitud requiere aprobación del club.`,fields:[{name:'tarifa_id',label:'Tarifa',type:'select',options:options(tariffs.filter(t=>t.activa))}],submitText:'Enviar solicitudes',onSubmit:async v=>{
-        const chosen=selection();if(!chosen.length)throw new Error('Marca al menos un nuevo grupo.');
+        assertMember();const chosen=selection();if(!chosen.length)throw new Error('Marca al menos un nuevo grupo.');
         await repos.portal.requestEnrollmentBatch(member.id,chosen,v.tarifa_id);toast('Solicitudes enviadas al club para este alumno');await renderPortalRequests();
       }});
       selection=mountMemberEnrollmentPicker(modal.form,{disciplines,groups,enrollments,memberId:member.id});
     });
-    document.getElementById('request-minor')?.addEventListener('click',()=>openForm({title:'Añadir menor',subtitle:'La solicitud quedará pendiente de aprobación por el club.',fields:[{name:'nombre',label:'Nombre del menor',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date'},{name:'parentesco',label:'Parentesco',required:true},{name:'telefono',label:'Teléfono de contacto',required:true,value:state.session?.telefono||''},...relationFields,{name:'observaciones',label:'Observaciones',type:'textarea',full:true}],submitText:'Enviar solicitud',onSubmit:async v=>{await repos.portal.requestMinor({...v,tutor_nombre:`${state.session?.nombre||''} ${state.session?.apellidos||''}`.trim(),tutor_email:state.session?.email||''});toast('Solicitud del menor enviada');await renderPortalRequests();}}));
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Solicitudes')} ${empty('No se pudieron cargar las solicitudes',humanError(e))}`)}
+    document.getElementById('request-minor')?.addEventListener('click',()=>openForm({title:'Añadir menor',subtitle:'La solicitud quedará pendiente de aprobación por el club.',fields:[{name:'nombre',label:'Nombre del menor',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date'},{name:'parentesco',label:'Parentesco',required:true},{name:'telefono',label:'Teléfono de contacto',required:true,value:state.session?.telefono||''},...relationFields,{name:'observaciones',label:'Observaciones',type:'textarea',full:true}],submitText:'Enviar solicitud',onSubmit:async v=>{assertMember();await repos.portal.requestMinor({...v,tutor_nombre:`${state.session?.nombre||''} ${state.session?.apellidos||''}`.trim(),tutor_email:state.session?.email||''});toast('Solicitud del menor enviada');await renderPortalRequests();}}));
+  }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Solicitudes')} ${empty('No se pudieron cargar las solicitudes',humanError(e))}`)}
 }
 
 export async function renderPortalProfile(){
   setMainHtml('<div class="loading-card">Cargando Mi perfil…</div>');
+  const guard=portalLoadingGuard();
   try{
-    const d=await loadPortalProfile();if(!d.member){setMainHtml(`${pageHeader('Mi perfil')} ${empty('Sin alumno vinculado')}`);return;}
+    const d=await loadPortalProfile(guard);guard.assert();if(!d.member){setMainHtml(`${pageHeader('Mi perfil')} ${empty('Sin alumno vinculado')}`);return;}
     const member=d.member,pr=d.progressRows.find(x=>x.socio_id===member.id)||{},total=Number(pr.asistencias_registradas||0),present=Number(pr.asistencias_presentes||0),pct=total?Math.round(present/total*100):0;
     const docs=d.documents.filter(x=>x.socio_id===member.id&&x.estado!=='archivado'&&x.estado!=='sustituido'),tracks=d.tracking.filter(x=>x.socio_id===member.id&&x.visibilidad==='familia'),grads=d.graduations.filter(x=>x.socio_id===member.id);
-    const isStudent=Boolean(member.perfil_id&&String(member.perfil_id)===String(state.session?.id));
+    const isStudent=isOwnStudent(state.session,member);
     const [avatarUrl,socialStatus,socialRules]=await Promise.all([state.session?.avatar_path?repos.settings.avatarUrl(state.session.avatar_path).catch(()=> ''):Promise.resolve(''),isStudent?repos.socialGeneral.status().catch(()=>null):Promise.resolve(null),isStudent?repos.socialGeneral.rules().catch(()=>null):Promise.resolve(null)]);
+    guard.assert();
+    const assertMember=memberActionGuard(member);
     const ai=String(`${state.session?.nombre||''} ${state.session?.apellidos||''}`).split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]?.toUpperCase()).join('')||'UW';
     const personalIdHtml=isStudent&&!state.session?.support_mode?card('KOMBAX Sport ID',quickRow(icon('idCard'),'KOMBAX Sport ID',t('profile.sportId.intro'),`<button type="button" class="btn btn-primary btn-sm" id="portal-sport-id">${esc(t('profile.sportId.print'))}</button>`)):'';
     const privateHtml=`${personalIdHtml}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
@@ -177,25 +194,25 @@ export async function renderPortalProfile(){
     </section>`;
     const bindPrivate=async root=>{
       if(isStudent&&!state.session?.support_mode)root.querySelector('#portal-sport-id')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId()).catch(setError));
-      root.querySelectorAll('.open-doc').forEach(b=>b.addEventListener('click',async()=>{try{const doc=docs.find(x=>x.id===b.dataset.id);const u=await repos.documents.url(doc.storage_path);window.open(u,'_blank','noopener,noreferrer')}catch(e){setError(e)}}));
-      root.querySelectorAll('.download-portal-doc').forEach(b=>b.addEventListener('click',async()=>{try{const doc=docs.find(x=>x.id===b.dataset.id);await downloadPortalDocument(doc);toast('Descarga iniciada')}catch(e){setError(e)}}));
+      root.querySelectorAll('.open-doc').forEach(b=>b.addEventListener('click',async()=>{try{assertMember();const doc=docs.find(x=>x.id===b.dataset.id);const u=await repos.documents.url(doc.storage_path);assertMember();window.open(u,'_blank','noopener,noreferrer')}catch(e){setError(e)}}));
+      root.querySelectorAll('.download-portal-doc').forEach(b=>b.addEventListener('click',async()=>{try{assertMember();const doc=docs.find(x=>x.id===b.dataset.id);await downloadPortalDocument(doc,assertMember);toast('Descarga iniciada')}catch(e){setError(e)}}));
       root.querySelector('#portal-change-password')?.addEventListener('click',()=>openAuthenticatedPasswordChange({onComplete:()=>location.reload()}));
       root.querySelector('#portal-preparation')?.addEventListener('click',()=>renderCompetitionPreparation({socioId:member.id,clubId:member.club_id,title:'Mis competiciones',onBack:renderPortalProfile}));
-      root.querySelector('#portal-avatar')?.addEventListener('click',()=>openForm({title:'Foto privada de acceso',fields:[{name:'avatar',label:'Imagen',type:'file',accept:'image/jpeg,image/png,image/webp',required:true,help:'JPG, PNG o WEBP · máximo 5 MB. No sustituye automáticamente tu avatar público KOMBAX.'}],submitText:'Guardar foto',onSubmit:async v=>{const out=await repos.settings.uploadAvatar(v.avatar);state.session.avatar_path=out?.avatar_path||'';localStorage.setItem('uw2_app_session',JSON.stringify(state.session));window.dispatchEvent(new CustomEvent('uw-profile-avatar-changed'));toast('Foto privada actualizada');await renderPortalProfile();}}));
-      root.querySelector('#portal-avatar-frame')?.addEventListener('click',()=>openMediaFramingEditor({title:'Ajustar foto privada',subtitle:'Elige el encuadre que se usará en tu perfil y accesos del club.',src:avatarUrl,initial:state.session?.avatar_presentation,preset:'avatar',onSave:async presentation=>{await repos.mediaFraming.set('private_avatar',state.session.id,presentation);state.session.avatar_presentation=presentation;localStorage.setItem('uw2_app_session',JSON.stringify(state.session));window.dispatchEvent(new CustomEvent('uw-profile-avatar-changed'));await renderPortalProfile();}}));
-      root.querySelector('#portal-avatar-remove')?.addEventListener('click',async()=>{try{await repos.settings.removeAvatar();state.session.avatar_path='';localStorage.setItem('uw2_app_session',JSON.stringify(state.session));window.dispatchEvent(new CustomEvent('uw-profile-avatar-changed'));toast('Foto privada eliminada');await renderPortalProfile();}catch(e){setError(e)}});
-      root.querySelector('#upload-portal-doc')?.addEventListener('click',()=>openForm({title:'Adjuntar documento',subtitle:`${member.nombre} ${member.apellidos||''} · se guardará en su expediente privado`,fields:[{name:'archivo',label:'Archivo',type:'file',required:true,accept:'application/pdf,image/jpeg,image/png,image/webp',help:'PDF, JPG, PNG o WEBP · máximo 10 MB.'},{name:'tipo',label:'Tipo de documento',type:'select',required:true,options:PORTAL_DOC_TYPES},{name:'nombre',label:'Nombre del documento',placeholder:'Ej. Inscripción firmada 2026'},{name:'fecha_documento',label:'Fecha del documento',type:'date'},{name:'firmado',label:'Documento firmado',type:'checkbox',value:false},{name:'observaciones',label:'Observaciones',type:'textarea',full:true,rows:3}],submitText:'Subir al expediente',onSubmit:async v=>{await repos.documents.upload(member.id,v.archivo,{tipo:v.tipo,nombre:v.nombre||v.archivo?.name||'Documento',fecha_documento:v.fecha_documento||null,firmado:v.firmado===true,observaciones:v.observaciones||'',visible_familia:true});toast('Documento subido al expediente');await renderPortalProfile();}}));
+      root.querySelector('#portal-avatar')?.addEventListener('click',()=>openForm({title:'Foto privada de acceso',fields:[{name:'avatar',label:'Imagen',type:'file',accept:'image/jpeg,image/png,image/webp',required:true,help:'JPG, PNG o WEBP · máximo 5 MB. No sustituye automáticamente tu avatar público KOMBAX.'}],submitText:'Guardar foto',onSubmit:async v=>{assertMember();const out=await repos.settings.uploadAvatar(v.avatar);assertMember();state.session.avatar_path=out?.avatar_path||'';localStorage.setItem('uw2_app_session',JSON.stringify(state.session));window.dispatchEvent(new CustomEvent('uw-profile-avatar-changed'));toast('Foto privada actualizada');await renderPortalProfile();}}));
+      root.querySelector('#portal-avatar-frame')?.addEventListener('click',()=>openMediaFramingEditor({title:'Ajustar foto privada',subtitle:'Elige el encuadre que se usará en tu perfil y accesos del club.',src:avatarUrl,initial:state.session?.avatar_presentation,preset:'avatar',onSave:async presentation=>{assertMember();await repos.mediaFraming.set('private_avatar',state.session.id,presentation);assertMember();state.session.avatar_presentation=presentation;localStorage.setItem('uw2_app_session',JSON.stringify(state.session));window.dispatchEvent(new CustomEvent('uw-profile-avatar-changed'));await renderPortalProfile();}}));
+      root.querySelector('#portal-avatar-remove')?.addEventListener('click',async()=>{try{assertMember();await repos.settings.removeAvatar();assertMember();state.session.avatar_path='';localStorage.setItem('uw2_app_session',JSON.stringify(state.session));window.dispatchEvent(new CustomEvent('uw-profile-avatar-changed'));toast('Foto privada eliminada');await renderPortalProfile();}catch(e){setError(e)}});
+      root.querySelector('#upload-portal-doc')?.addEventListener('click',()=>openForm({title:'Adjuntar documento',subtitle:`${member.nombre} ${member.apellidos||''} · se guardará en su expediente privado`,fields:[{name:'archivo',label:'Archivo',type:'file',required:true,accept:'application/pdf,image/jpeg,image/png,image/webp',help:'PDF, JPG, PNG o WEBP · máximo 10 MB.'},{name:'tipo',label:'Tipo de documento',type:'select',required:true,options:PORTAL_DOC_TYPES},{name:'nombre',label:'Nombre del documento',placeholder:'Ej. Inscripción firmada 2026'},{name:'fecha_documento',label:'Fecha del documento',type:'date'},{name:'firmado',label:'Documento firmado',type:'checkbox',value:false},{name:'observaciones',label:'Observaciones',type:'textarea',full:true,rows:3}],submitText:'Subir al expediente',onSubmit:async v=>{assertMember();await repos.documents.upload(member.id,v.archivo,{tipo:v.tipo,nombre:v.nombre||v.archivo?.name||'Documento',fecha_documento:v.fecha_documento||null,firmado:v.firmado===true,observaciones:v.observaciones||'',visible_familia:true});toast('Documento subido al expediente');await renderPortalProfile();}}));
     };
 
     if(isStudent&&socialStatus?.status==='activa'&&socialStatus?.social_profile_id){
-      await renderOwnKombaxProfilePage(socialStatus.social_profile_id,{extraHtml:privateHtml,bindExtra:bindPrivate,identityHero:true});return;
+      await renderOwnKombaxProfilePage(socialStatus.social_profile_id,{extraHtml:privateHtml,bindExtra:bindPrivate,identityHero:true,isCurrent:guard.current,onRefresh:renderPortalProfile});return;
     }
 
     const activation=isStudent?`${socialGeneralCardHtml(socialStatus)}<div class="alert"><strong>Tu perfil KOMBAX será tu única ficha pública</strong><span>Al activarlo, banner, avatar, información deportiva, álbum y publicaciones vivirán en la misma identidad Social. Tu expediente del club seguirá privado.</span></div>`:'';
     setMainHtml(`${brandHero({area:"profile",headline:isStudent?t("navigation.routes.profile"):t("marketing.space.title"),body:t("marketing.space.profile")})}${isStudent?'':profileSwitcher(d.members,member.id)}${pageHeader(isStudent?'Mi perfil':'Mi cuenta y familiares',`${member.nombre} ${member.apellidos||''}`,'','Cuenta')}${activation}${privateHtml}`);
     if(!isStudent)memberBind(d.members,renderPortalProfile);
     document.getElementById('view-general-community-rules')?.addEventListener('click',()=>showGeneralCommunityRules(socialRules));
-    document.getElementById('activate-general-community')?.addEventListener('click',()=>openForm({title:'Activar KOMBAX Social',subtitle:'Tu perfil KOMBAX será tu única ficha pública. El expediente administrativo del club permanece privado.',width:'650px',fields:[{name:'acepta_normas',label:'He leído y acepto las Normas de KOMBAX Social.',type:'checkbox',value:false,required:true,full:true},{name:'acepta_privacidad',label:'Entiendo qué información será pública y qué datos del club seguirán siendo privados.',type:'checkbox',value:false,required:true,full:true}],submitText:'Activar mi perfil KOMBAX',onSubmit:async v=>{if(!v.acepta_normas||!v.acepta_privacidad)throw new Error('Debes aceptar las normas y la privacidad antes de activar el servicio.');await repos.socialGeneral.activate(v);toast('Perfil KOMBAX activado');await renderPortalProfile();}}));
+    document.getElementById('activate-general-community')?.addEventListener('click',()=>openForm({title:'Activar KOMBAX Social',subtitle:'Tu perfil KOMBAX será tu única ficha pública. El expediente administrativo del club permanece privado.',width:'650px',fields:[{name:'acepta_normas',label:'He leído y acepto las Normas de KOMBAX Social.',type:'checkbox',value:false,required:true,full:true},{name:'acepta_privacidad',label:'Entiendo qué información será pública y qué datos del club seguirán siendo privados.',type:'checkbox',value:false,required:true,full:true}],submitText:'Activar mi perfil KOMBAX',onSubmit:async v=>{assertMember();if(!v.acepta_normas||!v.acepta_privacidad)throw new Error('Debes aceptar las normas y la privacidad antes de activar el servicio.');await repos.socialGeneral.activate(v);toast('Perfil KOMBAX activado');await renderPortalProfile();}}));
     await bindPrivate(document.getElementById('main-view'));
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Mi perfil')} ${empty('No se pudo cargar Mi perfil',humanError(e))}`)}
+  }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Mi perfil')} ${empty('No se pudo cargar Mi perfil',humanError(e))}`)}
 }

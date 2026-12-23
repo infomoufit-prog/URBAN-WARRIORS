@@ -31,8 +31,8 @@ window.UW_CONFIG = {
       "eventWorkspaceMedia": false,
       "publicFighterDirectory": true
     },
-    "version": "2.0.0-rc.13-r307-sport-id-20261222",
-    "build": 20200,
+    "version": "2.0.0-rc.13-r307-core-2027-20261223",
+    "build": 20201,
     "backendVersion": "1.6.0",
     "schemaEpoch": 160,
     "mutationEndpoint": "app_mutate_v160",

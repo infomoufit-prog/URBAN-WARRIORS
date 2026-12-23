@@ -1,12 +1,14 @@
 import {renderDiscoverPage} from './kombax-discovery.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
+import {accountContextKey} from '../core/account-context.js';
 import { backend } from '../core/backend.js';
 import { esc, dtFmt, humanError } from '../core/utils.js';
 import { KOMBAX_BRAND } from '../core/platform.js';
 import { pageHeader, empty, badge, openForm, openDetail, openImmersiveMedia, closeModal, confirmDialog, toast, setError, setMainHtml, subviewActions, bindSubviewActions, goBackOrFallback } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
-import { chooseDefaultIdentity, setActiveIdentity, identityLabel } from '../core/identity-context.js';
+import { chooseDefaultIdentity, setActiveIdentity, identityLabel, personalExplorationSelected, PERSONAL_EXPLORATION_ID } from '../core/identity-context.js';
+import {neutralCommentCopy as nc} from '../i18n/core-neutral-copy.js';
 import {identityIsActive,identityChoices,publicationIdentity,identityGroupId,combineIdentityRecords} from '../core/social-identity-resolution.js';
 import {socialProfileInvitation} from '../ui/social-profile-invitation.js';
 import { openKombaxPublicProfile } from './public-profile.js';
@@ -85,14 +87,16 @@ function tabBar(){
   </div>`;
 }
 
-function activeIdentity(){return ownProfiles.find(x=>String(x.id)===String(activeIdentityId))||chooseDefaultIdentity(ownProfiles)||null;}
+function activeIdentity(){if(personalExplorationSelected())return null;return ownProfiles.find(x=>String(x.id)===String(activeIdentityId))||chooseDefaultIdentity(ownProfiles)||null;}
 const publishProfiles=()=>identityChoices(ownProfiles.filter(p=>p.publication_enabled===true&&(p.perfil_tipo||p.sujeto_tipo)!=='espectador'),activeIdentityId);
 function activePublishIdentity(){return publicationIdentity(ownProfiles,activeIdentity()?.id);}
 function identitySwitcher(){
-  if(!ownProfiles.length)return '';
-  const current=activeIdentity();
-  const choices=identityChoices(ownProfiles,current?.id);
-  return `<section class="kx-identity-context" data-legacy-label="ACTUAR COMO"><div>${icon('idCard',{size:22})}<div><small>${t('social.identity.active')}</small><strong>${esc(identityLabel(current))}</strong></div></div>${choices.length>1?`<label><span>${t('social.identity.change')}</span><select id="kx-active-identity">${choices.map(x=>`<option value="${esc(x.id)}" ${x.id===current?.id?'selected':''}>${esc(identityLabel(x))}</option>`).join('')}</select></label>`:''}</section>`;
+  const personalAllowed=Boolean(state.session?.id)&&!state.session?.club_id&&!state.session?.support_mode;
+  if(!ownProfiles.length&&!personalAllowed)return '';
+  const current=activeIdentity(),choices=identityChoices(ownProfiles,current?.id);
+  const personalLabel=t('marketing.gateway.actions.continueSpectator');
+  const personalOption=personalAllowed?`<option value="${PERSONAL_EXPLORATION_ID}" ${!current?'selected':''}>${esc(personalLabel)}</option>`:!current?`<option value="" selected disabled>${esc(t('social.identity.change'))}</option>`:'';
+  return `<section class="kx-identity-context" data-legacy-label="ACTUAR COMO"><div>${icon('idCard',{size:22})}<div><small>${t('social.identity.active')}</small><strong>${esc(!current&&personalAllowed?personalLabel:identityLabel(current))}</strong></div></div>${(choices.length+(personalAllowed?1:0)>1||(!current&&choices.length>0))?`<label><span>${t('social.identity.change')}</span><select id="kx-active-identity">${personalOption}${choices.map(x=>`<option value="${esc(x.id)}" ${x.id===current?.id?'selected':''}>${esc(identityLabel(x))}</option>`).join('')}</select></label>`:''}</section>`;
 }
 function socialInfoTrigger(){
   return `<button type="button" class="icon-btn kx-social-info-trigger" id="kx-social-info" aria-label="${esc(t('social.info.title'))}" title="${esc(t('social.info.title'))}">${icon('info',{size:20})}</button>`;
@@ -108,6 +112,7 @@ function openSocialInfoPanel(){
 }
 
 function activationPanel(){
+  if(personalExplorationSelected()&&ownProfiles.length)return '';
   if(!ownProfiles.length)return socialProfileInvitation(ownProfiles,{signedIn:Boolean(state.session?.id)});
   if((activeIdentity()?.perfil_tipo||activeIdentity()?.sujeto_tipo)==='espectador')return '';
   if(identityIsActive(activeIdentity(),socialStatus))return '';
@@ -161,9 +166,10 @@ function quotaAction(){
   return `${socialQuotaMarkup(activeQuota,{compact:true})}${atLimit?'<button type="button" class="btn btn-ghost btn-sm" id="kx-social-manage-posts">Gestionar publicaciones</button>':''}`;
 }
 
-async function refreshActiveQuota(){const current=activeIdentity();activeQuota=current?await repos.kombaxSocial.quota(current.id).catch(()=>null):null;return activeQuota;}
+async function refreshActiveQuota(){const current=activeIdentity(),scope=accountContextKey(state.session);const quota=current?await repos.kombaxSocial.quota(current.id).catch(()=>null):null;if(scope!==accountContextKey(state.session)||current?.id!==activeIdentity()?.id)return null;activeQuota=quota;return activeQuota;}
 
 function quickComposer(){
+  if(personalExplorationSelected())return '';
   const current=activePublishIdentity();
   if(!current){
     if(!ownProfiles.length)return '';
@@ -507,26 +513,30 @@ async function renderInlineComments(postId,replyParentId=null){
   panel.hidden=false;panel.innerHTML='<div class="loading-card">Cargando comentarios…</div>';
   document.querySelectorAll('[data-social-comments]').forEach(b=>b.setAttribute('aria-expanded',String(String(b.dataset.socialComments)===String(postId))));
   try{
-    const rows=await repos.kombaxSocial.comments(postId,160);
+    const accountMode=Boolean(state.session?.id)&&!state.session?.club_id&&!state.session?.support_mode&&(personalExplorationSelected()||!ownProfiles.length);
+    const [rows,neutralEligibility]=await Promise.all([repos.kombaxSocial.comments(postId,160),accountMode&&post.audiencia==='publica'&&post.comentarios_estado==='open'?repos.kombaxSocial.neutralCommentEligible().catch(()=>false):false]);
+    if(!panel.isConnected)return;
+    const neutralEligible=neutralEligibility===true;
     const count=document.querySelector(`[data-social-comments-count="${CSS.escape(String(postId))}"]`);if(count)count.textContent=String(rows.length);
     const replies=new Map();rows.filter(x=>x.parent_id).forEach(x=>{const arr=replies.get(x.parent_id)||[];arr.push(x);replies.set(x.parent_id,arr);});
     const roots=rows.filter(x=>!x.parent_id);
     const replyTarget=replyParentId?rows.find(x=>String(x.id)===String(replyParentId)):null;
     const allowedProfiles=identityChoices((post.comentarios_estado==='verified_only'?ownProfiles.filter(p=>p.verificado===true):ownProfiles).filter(p=>p.network_enabled===true),activeIdentityId);
-    const one=c=>`<article class="kx-comment ${c.parent_id?'reply':''}"><button type="button" class="kombax-social-avatar kx-comment-author-open" data-social-profile-open="${esc(c.autor_id)}" aria-label="Ver perfil público de ${esc(c.autor_nombre)}">${c.autor_avatar_url||c.autor_avatar_path?`<img src="${esc(c.autor_avatar_url||mediaUrl(c.autor_avatar_path))}" alt="">`:`<span>${esc(initials(c.autor_nombre))}</span>`}</button><div><header><button type="button" class="kx-comment-author-name" data-social-profile-open="${esc(c.autor_id)}">${esc(c.autor_nombre)} ${verified(c.autor_verificado,c.autor_tipo)}</button><small>${dtFmt(c.creado_en)}</small></header><p ${contentTranslationAttrs({contentId:c.id,contentType:'social_comment',fieldName:'text',sourceLocale:c.source_locale||c.idioma||'',visibility:'public'})}>${esc(c.texto)}</p><footer>${!c.parent_id&&post.comentarios_estado!=='closed'&&allowedProfiles.length?`<button class="btn btn-ghost btn-sm" data-kx-reply="${esc(c.id)}">Responder</button>`:''}${c.propio?`<button class="btn btn-ghost btn-sm" data-kx-comment-remove="${esc(c.id)}">Eliminar</button>`:`<button class="btn btn-ghost btn-sm" data-kx-comment-report="${esc(c.id)}">${icon('alert',{size:14})} Denunciar</button>`}</footer></div></article>`;
+    const one=c=>`<article class="kx-comment ${c.parent_id?'reply':''}">${c.autor_id?'<button type="button" class="kombax-social-avatar kx-comment-author-open" data-social-profile-open="'+esc(c.autor_id)+'" aria-label="'+esc(nc('profileOpen')+' '+c.autor_nombre)+'">':'<span class="kombax-social-avatar" aria-hidden="true">'}${c.autor_avatar_url||c.autor_avatar_path?`<img src="${esc(c.autor_avatar_url||mediaUrl(c.autor_avatar_path))}" alt="">`:`<span>${esc(initials(c.autor_nombre))}</span>`}${c.autor_id?'</button>':'</span>'}<div><header>${c.autor_id?`<button type="button" class="kx-comment-author-name" data-social-profile-open="${esc(c.autor_id)}">${esc(c.autor_nombre)} ${verified(c.autor_verificado,c.autor_tipo)}</button>`:`<strong class="kx-comment-author-name">${esc(nc('spectator'))}</strong>`}<small>${dtFmt(c.creado_en)}</small></header><p ${contentTranslationAttrs({contentId:c.id,contentType:'social_comment',fieldName:'text',sourceLocale:c.source_locale||c.idioma||'',visibility:'public'})}>${esc(c.texto)}</p><footer>${!c.parent_id&&post.comentarios_estado!=='closed'&&(allowedProfiles.length||neutralEligible)?`<button class="btn btn-ghost btn-sm" data-kx-reply="${esc(c.id)}">Responder</button>`:''}${c.propio?`<button class="btn btn-ghost btn-sm" data-kx-comment-remove="${esc(c.id)}" ${!c.autor_id?'data-account-comment="true"':''}>Eliminar</button>`:`<button class="btn btn-ghost btn-sm" data-kx-comment-report="${esc(c.id)}">${icon('alert',{size:14})} Denunciar</button>`}${!c.autor_id&&!c.propio?`<button class="btn btn-ghost btn-sm" data-kx-neutral-block="${esc(c.id)}">${esc(nc('blockTitle'))}</button>`:''}</footer></div></article>`;
     const body=roots.map(c=>`${one(c)}${(replies.get(c.id)||[]).map(one).join('')}`).join('')||'<div class="empty"><strong>Sin comentarios</strong><p>Sé el primero en participar respetando las normas.</p></div>';
     let composer='';
     if(post.comentarios_estado==='closed')composer='<div class="kx-inline-comment-locked">Comentarios cerrados por el autor.</div>';
-    else if(!allowedProfiles.length)composer=`<div class="kx-inline-comment-locked">${post.comentarios_estado==='verified_only'?'Esta publicación solo admite comentarios de perfiles verificados.':'Necesitas un perfil autorizado para comentar.'}</div>`;
-    else composer=`<form class="kx-inline-comment-composer" data-kx-comment-form="${esc(postId)}" data-parent-id="${esc(replyParentId||'')}"><div class="kx-inline-comment-context">${replyTarget?`<span>Respondiendo a <strong>${esc(replyTarget.autor_nombre)}</strong></span><button type="button" class="btn btn-ghost btn-sm" data-kx-reply-cancel>Cancelar respuesta</button>`:'<span>Escribe un comentario en esta publicación</span>'}</div><div class="kx-inline-comment-controls"><select name="autor" aria-label="Comentar como">${allowedProfiles.map(x=>`<option value="${esc(x.id)}" ${x.id===(activeIdentity()?.id||allowedProfiles[0]?.id)?'selected':''}>${esc(x.nombre_publico)}</option>`).join('')}</select><textarea name="texto" maxlength="800" rows="2" required placeholder="${replyTarget?'Escribe tu respuesta…':'Escribe un comentario…'}" aria-label="Comentario"></textarea><button type="submit" class="btn btn-primary">${replyTarget?'Responder':'Enviar'}</button></div><small>Máximo 800 caracteres.</small></form>`;
+    else if(!allowedProfiles.length&&!neutralEligible)composer=`<div class="kx-inline-comment-locked">${post.comentarios_estado==='verified_only'?'Esta publicación solo admite comentarios de perfiles verificados.':'Necesitas un perfil autorizado para comentar.'}</div>`;
+    else composer=`<form class="kx-inline-comment-composer" data-kx-comment-form="${esc(postId)}" data-parent-id="${esc(replyParentId||'')}"><div class="kx-inline-comment-context">${replyTarget?`<span>Respondiendo a <strong>${esc(replyTarget.autor_nombre)}</strong></span><button type="button" class="btn btn-ghost btn-sm" data-kx-reply-cancel>Cancelar respuesta</button>`:'<span>Escribe un comentario en esta publicación</span>'}</div><div class="kx-inline-comment-controls"><select name="autor" aria-label="Comentar como" required>${neutralEligible?`<option value="${PERSONAL_EXPLORATION_ID}" selected>${esc(t('marketing.gateway.actions.continueSpectator'))}</option>`:personalExplorationSelected()?'<option value="" selected disabled>Elige la identidad</option>':''}${allowedProfiles.map(x=>`<option value="${esc(x.id)}" ${!personalExplorationSelected()&&x.id===(activeIdentity()?.id||allowedProfiles[0]?.id)?'selected':''}>${esc(x.nombre_publico)}</option>`).join('')}</select><textarea name="texto" maxlength="800" rows="2" required placeholder="${replyTarget?'Escribe tu respuesta…':'Escribe un comentario…'}" aria-label="Comentario"></textarea><button type="submit" class="btn btn-primary">${replyTarget?'Responder':'Enviar'}</button></div><small>Máximo 800 caracteres.</small></form>`;
     panel.innerHTML=`<div class="kx-inline-comments-head"><strong>Comentarios</strong><button type="button" class="btn btn-ghost btn-sm" data-kx-comments-collapse>Cerrar</button></div><div class="kx-comments">${body}</div>${composer}`;
     panel.querySelector('[data-kx-comments-collapse]')?.addEventListener('click',()=>toggleInlineComments(postId));
     panel.querySelectorAll('[data-social-profile-open]').forEach(el=>el.addEventListener('click',()=>openKombaxPublicProfile(el.dataset.socialProfileOpen).catch(setError)));
     panel.querySelectorAll('[data-kx-reply]').forEach(b=>b.addEventListener('click',()=>renderInlineComments(postId,b.dataset.kxReply)));
     panel.querySelector('[data-kx-reply-cancel]')?.addEventListener('click',()=>renderInlineComments(postId,null));
     panel.querySelectorAll('[data-kx-comment-report]').forEach(b=>b.addEventListener('click',()=>openReport('comentario',b.dataset.kxCommentReport)));
-    panel.querySelectorAll('[data-kx-comment-remove]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Eliminar comentario','Se retirará del contenido visible conservando trazabilidad.',async()=>{await repos.kombaxSocial.removeComment(b.dataset.kxCommentRemove);toast('Comentario retirado');await renderInlineComments(postId,null);},{confirmText:'Eliminar',danger:true})));
-    panel.querySelector('[data-kx-comment-form]')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),text=String(form.elements.texto?.value||'').trim(),author=form.elements.autor?.value;if(!text||!author)return;button.disabled=true;try{const created=await repos.kombaxSocial.comment(postId,author,text,form.dataset.parentId||null);const commentId=created?.id||created?.comment_id||created?.data?.id;if(commentId)void prewarmUserContentTranslations({contentId:commentId,contentType:'social_comment',fieldName:'body',text,visibility:'public'});toast(form.dataset.parentId?'Respuesta publicada':'Comentario publicado');await renderInlineComments(postId,null);}catch(error){button.disabled=false;setError(error);}});
+    panel.querySelectorAll('[data-kx-comment-remove]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Eliminar comentario','Se retirará del contenido visible conservando trazabilidad.',async()=>{await (b.dataset.accountComment==='true'?repos.kombaxSocial.neutralCommentRemove(b.dataset.kxCommentRemove):repos.kombaxSocial.removeComment(b.dataset.kxCommentRemove));toast('Comentario retirado');await renderInlineComments(postId,null);},{confirmText:'Eliminar',danger:true})));
+    panel.querySelectorAll('[data-kx-neutral-block]').forEach(b=>b.addEventListener('click',()=>confirmDialog(nc('blockTitle'),nc('blockBody'),async()=>{await repos.kombaxSocial.neutralCommentBlock(b.dataset.kxNeutralBlock);await renderInlineComments(postId,null);},{confirmText:nc('block')})));
+    panel.querySelector('[data-kx-comment-form]')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),text=String(form.elements.texto?.value||'').trim(),author=form.elements.autor?.value;if(!text||!author)return;button.disabled=true;try{const created=await (author===PERSONAL_EXPLORATION_ID?repos.kombaxSocial.neutralComment(postId,text,form.dataset.parentId||null):repos.kombaxSocial.comment(postId,author,text,form.dataset.parentId||null));const commentId=created?.id||created?.comment_id||created?.data?.id;if(commentId)void prewarmUserContentTranslations({contentId:commentId,contentType:'social_comment',fieldName:'body',text,visibility:'public'});toast(form.dataset.parentId?'Respuesta publicada':'Comentario publicado');await renderInlineComments(postId,null);}catch(error){button.disabled=false;setError(error);}});
   }catch(error){panel.innerHTML=empty('No se pudieron cargar los comentarios',humanError(error)||'Revisa la conexión.');}
 }
 
@@ -626,24 +636,33 @@ function bindFeed(){
   if(expandedCommentPostId)renderInlineComments(expandedCommentPostId,null).catch(setError);
 }
 
+let currentFeedRequest=null,socialRenderGeneration=0,socialViewScope=null;
+function socialScope(){return accountContextKey(state.session);}
 async function loadFeed(append=false){
-  if(loading)return;loading=true;
+  const anchor=document.getElementById('main-view')?.lastElementChild,scope=socialScope();
+  if(!anchor?.isConnected||scope!==socialViewScope||!anchor.matches('.kombax-social-page,[data-kx-social-loading]'))return;
+  if(currentFeedRequest?.scope===scope&&currentFeedRequest.anchor===anchor)return;
+  const request={scope,anchor};currentFeedRequest=request;loading=true;
+  const current=()=>currentFeedRequest===request&&scope===socialScope()&&anchor.isConnected;
   try{
-    if(!append){posts=[];cursor=null;done=false;socialPromotions=[];await refreshActiveQuota();}
+    const requestCursor=append?cursor:null;
+    if(!append){await refreshActiveQuota();if(!current())return;}
     const [raw,promotions]=await Promise.all([
-      repos.kombaxSocial.feed(cursor,PAGE_SIZE),
+      repos.kombaxSocial.feed(requestCursor,PAGE_SIZE),
       append?Promise.resolve(socialPromotions):repos.kombaxSocial.promotions(2)
     ]);
-    if(!append){socialPromotions=Array.isArray(promotions)?promotions:[];}
+    if(!current())return;
     const page=await Promise.all((raw||[]).map(async p=>{if(!p.media_path)return p;try{const media_url=await repos.kombaxSocial.mediaAccessUrl(p.media_path,p.media_bucket||'kombax-public-media');const coverPath=String(p.media_presentation?.cover_storage_path||'');let media_cover_url='';if(p.media_tipo==='video'&&coverPath)media_cover_url=await repos.kombaxSocial.mediaAccessUrl(coverPath,p.media_presentation?.cover_storage_bucket||p.media_bucket||'kombax-public-media').catch(()=> '');return {...p,media_url,media_cover_url};}catch{return {...p,media_url:'',media_cover_url:''}}}));
+    if(!current())return;
+    if(!append){socialPromotions=Array.isArray(promotions)?promotions:[];cursor=null;}
     posts=append?[...posts,...page]:page;
     const last=page.at(-1);if(last)cursor={score:last.relevance_score??null,created:last.creado_en,id:last.id};done=page.length<PAGE_SIZE;
     renderFeedView();
-    if(!append&&posts.length>=2&&socialPromotions.length){
+    if(!append&&posts.length>=2&&socialPromotions.length&&scope===socialScope()){
       const visiblePromotions=socialPromotions.slice(0,posts.length>=6?2:1);
       await Promise.all(visiblePromotions.map(p=>repos.kombaxSocial.promotionImpression(p.campaign_id).catch(()=>null)));
     }
-  }catch(error){setError(error);setMainHtml(`${socialHeader()}${pageHeader('KOMBAX Social','No se pudo cargar KOMBAX Social.','','Red profesional global')}<section class="card">${socialUnavailable(error)}</section>`);}finally{loading=false;}
+  }catch(error){if(!current())return;setError(error);setMainHtml(`${socialHeader()}${pageHeader('KOMBAX Social','No se pudo cargar KOMBAX Social.','','Red profesional global')}<section class="card">${socialUnavailable(error)}</section>`);}finally{if(currentFeedRequest===request){loading=false;currentFeedRequest=null;}}
 }
 
 function renderFeedView(){
@@ -794,19 +813,53 @@ function moderationAction(report,decision){
 async function renderSafety(){
   setMainHtml(`<div class="kombax-social-page">${socialHeader()}${pageHeader(t('social.safety.title'),t('social.safety.subtitle'),socialHeaderActions(),'KOMBAX Social')}${tabBar()}${guardianConsentPanel()}<div class="kombax-safety-grid"><article>${icon('shieldCheck',{size:30})}<strong>${t('social.safety.separation')}</strong><p>KOMBAX Social no muestra expedientes, cuotas, asistencia, teléfonos, correos, domicilios ni relaciones familiares.</p></article><article>${icon('message',{size:30})}<strong>${t('social.safety.contact')}</strong><p>El chat solo se habilita tras aceptar una solicitud con motivo previo. El historial permanece abierto y es solo texto: sin imágenes, vídeos, audios ni archivos en esta fase.</p></article><article>${icon('users',{size:30})}<strong>${t('social.safety.minors')}</strong><p>Los perfiles personales menores de 18 requieren consentimiento de un tutor vinculado para activar Social. El contacto privado permanece bloqueado hasta los 18 años.</p></article><article>${icon('alert',{size:30})}<strong>${t('social.safety.moderation')}</strong><p>Publicaciones, comentarios, perfiles y mensajes concretos pueden denunciarse. También existe el motivo “fuera de temática” para contenido ajeno a artes marciales/deportes de contacto. Las decisiones de moderación conservan trazabilidad sin alterar la membresía del club.</p></article></div><section id="kx-moderation-console"></section></div>`);bindCommon();
   document.querySelectorAll('[data-kx-minor-consent]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.kombaxSocial.decideMinorConsent(b.dataset.consentId,b.dataset.kxMinorConsent);toast(b.dataset.kxMinorConsent==='approved'?'Acceso Social autorizado':'Solicitud rechazada');await renderKombaxSocial();}catch(error){b.disabled=false;setError(error);}}));
+  const safetyPage=document.querySelector('.kombax-social-page');
+  if(safetyPage&&!state.session?.club_id&&!state.session?.support_mode){
+    try{
+      const blocks=await repos.kombaxSocial.neutralCommentBlocks();
+      if(safetyPage.isConnected&&Array.isArray(blocks)&&blocks.length){
+        const section=document.createElement('section');section.className='kx-social-rules-card';
+        section.innerHTML=`<h3>${esc(nc('blocked'))}</h3>${blocks.map(b=>`<div class="row-actions"><span>${esc(nc('spectator'))} · ${esc(dtFmt(b.created_at))}</span><button type="button" class="btn btn-ghost btn-sm" data-neutral-unblock="${esc(b.block_id)}">${esc(nc('unblock'))}</button></div>`).join('')}`;
+        safetyPage.append(section);section.querySelectorAll('[data-neutral-unblock]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await repos.kombaxSocial.neutralCommentUnblock(b.dataset.neutralUnblock);await renderSafety();}catch(e){b.disabled=false;setError(e);}});
+      }
+    }catch{/* Old backend: no neutral-block management, preserve existing safety view. */}
+  }
   const consoleBox=document.getElementById('kx-moderation-console');
   let reports=[];
   try{reports=await repos.kombaxSocial.moderationQueue(120);}catch{return;}
   if(!Array.isArray(reports))return;
   consoleBox.innerHTML=`<div class="kx-moderation-head"><div><span class="page-kicker">MODERACIÓN KOMBAX</span><h3>${t('social.safety.queue')}</h3><p>Rol separado del Owner: puede moderar contenido, pero no Finanzas, documentos privados, roles críticos ni configuración.</p></div>${badge(String(reports.length),reports.length?'warn':'ok')}</div>${reports.length?`<div class="kx-moderation-list">${reports.map(r=>`<article><header><div><span class="page-kicker">${esc(String(r.objetivo_tipo||'').toUpperCase())} · ${esc(r.motivo)}</span><strong>${esc(r.autor_objetivo||'Contenido denunciado')}</strong></div>${badge(r.last_decision||r.estado,'warn')}</header><p>${esc(r.objetivo_resumen||'Sin resumen disponible')}</p>${r.detalle?`<blockquote>${esc(r.detalle)}</blockquote>`:''}<small>${dtFmt(r.creado_en)}${r.last_confidence!=null?` · confianza ${esc(r.last_confidence)}`:''}</small><div class="row-actions"><button class="btn btn-ghost btn-sm" data-kx-moderate="${esc(r.id)}" data-kx-decision="review">Revisar</button>${['publicacion','comentario','mensaje'].includes(r.objetivo_tipo)?`<button class="btn btn-primary btn-sm" data-kx-moderate="${esc(r.id)}" data-kx-decision="hidden">Ocultar</button><button class="btn btn-ghost btn-sm" data-kx-moderate="${esc(r.id)}" data-kx-decision="allowed">Restaurar / permitir</button>`:''}<button class="btn btn-ghost btn-sm" data-kx-moderate="${esc(r.id)}" data-kx-decision="warning">Advertir</button>${r.objetivo_tipo==='perfil'?`<button class="btn btn-danger btn-sm" data-kx-moderate="${esc(r.id)}" data-kx-decision="suspended">Suspender</button>`:''}<button class="btn btn-ghost btn-sm" data-kx-moderate="${esc(r.id)}" data-kx-decision="escalated">Escalar al Owner</button></div></article>`).join('')}</div>`:empty(t('social.safety.queueDone'),t('social.safety.queueEmpty'))}`;
   consoleBox.querySelectorAll('[data-kx-moderate]').forEach(b=>b.addEventListener('click',()=>{const report=reports.find(r=>String(r.id)===String(b.dataset.kxModerate));if(report)moderationAction(report,b.dataset.kxDecision);}));
+  for(const report of reports.filter(r=>r.objetivo_tipo==='comentario')){
+    void repos.kombaxSocial.neutralCommentReviewStatus(report.id).then(status=>{
+      if(!consoleBox.isConnected||status?.eligible!==true)return;
+      const anchor=[...consoleBox.querySelectorAll('[data-kx-moderate]')].find(b=>String(b.dataset.kxModerate)===String(report.id));
+      if(!anchor)return;
+      const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=status.suspended?nc('restore'):nc('suspend');
+      anchor.after(button);
+      button.onclick=()=>openForm({title:button.textContent,subtitle:nc('reviewSubtitle'),fields:[{name:'reason',label:'Motivo de moderación',type:'textarea',required:true,minLength:3,maxLength:1000,full:true}],submitText:button.textContent,onSubmit:async v=>{await repos.kombaxSocial.neutralCommentReview(report.id,!status.suspended,v.reason);toast(nc('reviewSaved'));await renderSafety();}});
+    }).catch(()=>{});
+  }
   const visual=document.createElement('button');visual.type='button';visual.className='btn btn-primary';visual.textContent=t('admin.moderation.title');visual.addEventListener('click',async()=>{const module=await import('./owner-content-moderation.js');await module.renderOwnerContentModeration();});consoleBox.prepend(visual);
 }
 
 export async function renderKombaxSocial(){
-  setMainHtml(`<div class="loading-card">${t('common.states.loading')} KOMBAX Social…</div>`);
-  try{[socialStatus,ownProfiles,networkProfiles,minorConsentStatus]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles(),repos.kombaxSocial.networkProfiles().catch(()=>repos.kombaxSocial.myProfiles()),repos.kombaxSocial.minorConsentStatus().catch(()=>({mine:[],approvals:[]}))]);audiencesByProfile=new Map();await Promise.all(ownProfiles.map(async p=>{const rows=await repos.kombaxSocial.audiences(p.id).catch(()=>[]);audiencesByProfile.set(String(p.id),rows?.length?rows:[{audiencia:'publica',target_social_id:null,target_club_id:null,label:t('social.audience.publicAll'),descripcion:t('social.audience.publicDescription'),predeterminada:true}]);}));const preferred=chooseDefaultIdentity(ownProfiles);activeIdentityId=preferred?.id||'';await refreshActiveQuota();const requested=sessionStorage.getItem('kombax_social_view');if(requested&&['feed','profiles','discovery','saved','relations','contacts','safety'].includes(requested)){activeView=requested;sessionStorage.removeItem('kombax_social_view');}}
-  catch(error){setError(error);setMainHtml(`${pageHeader(t('social.empty.unavailableTitle'),t('social.empty.unavailableBody'),'','KOMBAX Social')}${socialUnavailable(error)}`);return;}
+  const generation=++socialRenderGeneration,scope=socialScope();
+  currentFeedRequest=null;socialViewScope=scope;loading=false;feedObserver?.disconnect?.();feedObserver=null;
+  setMainHtml(`<div class="loading-card" data-kx-social-loading>${t('common.states.loading')} KOMBAX Social…</div>`);
+  const anchor=document.getElementById('main-view')?.lastElementChild;
+  const current=()=>generation===socialRenderGeneration&&scope===socialScope()&&anchor?.isConnected;
+  try{
+    const [status,profiles,network,consent]=await Promise.all([repos.kombaxSocial.status(),repos.kombaxSocial.myProfiles(),repos.kombaxSocial.networkProfiles().catch(()=>repos.kombaxSocial.myProfiles()),repos.kombaxSocial.minorConsentStatus().catch(()=>({mine:[],approvals:[]}))]);
+    if(!current())return;
+    const audiences=new Map();await Promise.all(profiles.map(async p=>{const rows=await repos.kombaxSocial.audiences(p.id).catch(()=>[]);audiences.set(String(p.id),rows?.length?rows:[{audiencia:'publica',target_social_id:null,target_club_id:null,label:t('social.audience.publicAll'),descripcion:t('social.audience.publicDescription'),predeterminada:true}]);}));
+    if(!current())return;
+    const preferred=chooseDefaultIdentity(profiles),quota=preferred?await repos.kombaxSocial.quota(preferred.id).catch(()=>null):null;
+    if(!current())return;
+    socialStatus=status;ownProfiles=profiles;networkProfiles=network;minorConsentStatus=consent;audiencesByProfile=audiences;activeIdentityId=preferred?.id||'';activeQuota=quota;
+    const requested=sessionStorage.getItem('kombax_social_view');if(requested&&['feed','profiles','discovery','saved','relations','contacts','safety'].includes(requested)){activeView=requested;sessionStorage.removeItem('kombax_social_view');}
+  }catch(error){if(!current())return;setError(error);setMainHtml(`${pageHeader(t('social.empty.unavailableTitle'),t('social.empty.unavailableBody'),'','KOMBAX Social')}${socialUnavailable(error)}`);return;}
+
   if(activeView==='profiles')return renderProfiles();
   if(activeView==='discovery')return renderDiscoverPage();
   if(activeView==='saved')return renderSaved();

@@ -1,4 +1,6 @@
 import { backend } from './backend.js';
+import {accountContextKey} from './account-context.js';
+import {approvedPortalIds,scopedPortalMembers} from './private-membership-context.js';
 import { getLocale } from '../i18n/index.js';
 // Contrato histórico app_kombax_perfil_mutate_v043 · legacy cerrado desde 20.044; repositorio activo usa v072.
 // Compatibilidad estática 20.044: app_kombax_mis_perfiles_v072 · app_kombax_perfil_mutate_v072. R28 enruta perfil/mutación por v196.
@@ -707,14 +709,19 @@ export const repos={
   },
   portal:{
     async visibleMembers(){
-      const current=session();if(!current?.id||!current?.club_id)return [];
-      const [own,links]=await Promise.all([
-        read('socios',`select=*&${filterClub()}&perfil_id=eq.${enc(current.id)}&order=apellidos,nombre&limit=50`),
-        read('tutores_socios',`select=socio_id&${filterClub()}&tutor_perfil_id=eq.${enc(current.id)}&limit=200`)
-      ]);
-      const ids=[...new Set((links||[]).map(row=>row.socio_id).filter(Boolean))];
-      const tutored=ids.length?await read('socios',`select=*&${filterClub()}&id=in.(${ids.map(enc).join(',')})&order=apellidos,nombre&limit=200`):[];
-      return current.rol==='familia'?tutored:current.rol==='alumno'?(own||[]):[];
+      const current=session();if(!current?.id||!current?.club_id||!['familia','alumno'].includes(current.rol))return [];
+      const context=accountContextKey(current),assertScope=()=>{if(context!==accountContextKey(session()))throw new Error('KOMBAX_CONTEXT_CHANGED');};
+      const approved=await backend.globalReadRpc('app_kombax_mis_membresias_r58',{});assertScope();
+      const ids=approvedPortalIds(current,approved);if(!ids.length)return [];
+      // Query only authorized students for the exact club and selected role; RLS still enforces the real relationship.
+      const members=[];for(let i=0;i<ids.length;i+=50){
+        assertScope();let batchIds=ids.slice(i,i+50);
+        if(current.rol==='familia'){const activeLinks=await read('tutores_socios',`select=socio_id&club_id=eq.${enc(current.club_id)}&tutor_perfil_id=eq.${enc(current.id)}&socio_id=in.(${batchIds.map(enc).join(',')})&limit=50`);assertScope();const stillLinked=new Set((activeLinks||[]).map(x=>String(x.socio_id)));batchIds=batchIds.filter(id=>stillLinked.has(id));}
+        if(!batchIds.length)continue;
+        const own=current.rol==='alumno'?`&perfil_id=eq.${enc(current.id)}`:'';
+        const batch=await read('socios',`select=*&club_id=eq.${enc(current.club_id)}&id=in.(${batchIds.map(enc).join(',')})${own}&order=apellidos,nombre&limit=50`);assertScope();members.push(...(batch||[]));
+      }
+      return scopedPortalMembers(current,ids,members);
     },
     enrollments:({socioIds=null}={})=>read('socio_disciplinas',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&order=fecha_inicio.desc&limit=400`),
     graduations:({socioIds=null}={})=>read('graduaciones',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&order=fecha.desc&limit=200`),
@@ -1320,6 +1327,15 @@ export const repos={
     moderate:(reporte_id,estado,resolucion='',accion='ninguna')=>kombaxSocialMutation('kombax.social.moderar',{reporte_id,estado,resolucion,accion}),
     moderationDecide:(reporte_id,decision_state,reason_code,reason_text,confidence=null,evidence={})=>backend.globalWriteRpc('app_kombax_moderation_decide_v114',{p_reporte_id:reporte_id,p_decision_state:decision_state,p_reason_code:reason_code,p_reason_text:reason_text,p_confidence:confidence,p_evidence:evidence}),
     save:(publicacion_id,activo=true)=>kombaxSocialMutation('kombax.social.guardar',{publicacion_id,activo:activo===true}),
+    // Optional staged KOMBAX Core RPCs: server enforces age, audience and private authorship.
+    neutralCommentEligible:()=>backend.globalReadRpc('app_kx_core_neutral_comment_eligible',{}),
+    neutralComment:(p_post_id,p_text,p_parent_id=null)=>backend.globalWriteRpc('app_kx_core_neutral_comment_create',{p_post_id,p_text,p_parent_id,p_request_id:crypto.randomUUID()}),
+    neutralCommentRemove:p_comment_id=>backend.globalWriteRpc('app_kx_core_neutral_comment_remove',{p_comment_id}),
+    neutralCommentBlock:(p_comment_id,p_block=true)=>backend.globalWriteRpc('app_kx_core_neutral_comment_block',{p_comment_id,p_block}),
+    neutralCommentBlocks:()=>backend.globalReadRpc('app_kx_core_neutral_comment_blocks',{}),
+    neutralCommentUnblock:p_block_id=>backend.globalWriteRpc('app_kx_core_neutral_comment_unblock',{p_block_id}),
+    neutralCommentReviewStatus:p_report_id=>backend.globalReadRpc('app_kx_core_neutral_comment_review_status',{p_report_id}),
+    neutralCommentReview:(p_report_id,p_suspend,p_reason)=>backend.globalWriteRpc('app_kx_core_neutral_comment_review',{p_report_id,p_suspend,p_reason}),
     comments:(publicacion_id,limit=100)=>backend.globalReadRpc('app_kombax_social_comentarios_v083',{p_publicacion_id:publicacion_id,p_limit:Math.min(200,Math.max(1,Number(limit)||100))}),
     comment:(publicacion_id,autor_social_id,texto,parent_id=null)=>kombaxSocialMutation('kombax.social.comentar',{publicacion_id,autor_social_id,texto,parent_id}),
     removeComment:(comentario_id,motivo='')=>kombaxSocialMutation('kombax.social.comentario.eliminar',{comentario_id,motivo}),
@@ -1554,7 +1570,7 @@ export const repos={
     marketplace:(days=30)=>backend.globalReadRpc('app_kombax_marketplace_owner_dashboard_r627',{p_days:Math.min(365,Math.max(7,Number(days)||30))}),
     marketplaceSellerReview:(application_id,status,note='')=>backend.globalWriteRpc('app_kombax_marketplace_owner_seller_review_r627',{p_application_id:application_id,p_status:status,p_note:String(note||'').trim(),p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
     marketplaceBuyerDetail:(identity_request_id)=>backend.globalReadRpc('app_kombax_marketplace_owner_buyer_detail_r627',{p_identity_request_id:identity_request_id}),
-    marketplaceBuyerReview:(identity_request_id,status,note='')=>backend.globalWriteRpc('app_kombax_marketplace_owner_buyer_review_r627',{p_identity_request_id:identity_request_id,p_status:status,p_note:String(note||'').trim(),p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
+    marketplaceBuyerReview:(identity_request_id,status,note='',verifiedDob=null)=>{const args={p_identity_request_id:identity_request_id,p_status:status,p_note:String(note||'').trim(),p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`};const review=()=>backend.globalWriteRpc('app_kx_core_buyer_review_with_age',{...args,p_verified_dob:verifiedDob||null});return verifiedDob?review():rpcWithFallback(review,()=>backend.globalWriteRpc('app_kombax_marketplace_owner_buyer_review_r627',args),'app_kx_core_buyer_review_with_age');},
     commercialServices:(limit=100)=>backend.globalReadRpc('app_kombax_commercial_owner_dashboard_r628',{p_limit:Math.min(200,Math.max(1,Number(limit)||100))}),
     commercialServiceReview:(access_id,status,note='')=>backend.globalWriteRpc('app_kombax_commercial_owner_service_mutate_r628',{p_access_id:access_id,p_status:status,p_note:String(note||'').trim(),p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
     commercialRequests:(limit=100)=>backend.globalReadRpc('app_kombax_commercial_owner_requests_r642',{p_limit:Math.min(200,Math.max(1,Number(limit)||100))}),

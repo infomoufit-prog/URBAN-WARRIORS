@@ -1,12 +1,13 @@
 import {accountSpacesTitle} from '../i18n/r283-workspace-copy.js';
 import { esc } from '../core/utils.js';
 import { state } from '../core/state.js';
+import {accountContextKey,accountContextChanged} from '../core/account-context.js';
 import { t } from '../i18n/index.js';
 import { icon } from './icons.js';
 import { requestPwaInstall } from '../modules/pwa-install.js';
 let workspaceNavigation=null;
 export function clearPersonalWorkspaceNavigation(){workspaceNavigation=null;}
-export function setPersonalWorkspaceNavigation(value){workspaceNavigation={...value,userId:state.session?.id};syncPersonalWorkspaceNavigation(document);}
+export function setPersonalWorkspaceNavigation(value){workspaceNavigation={...value,userId:state.session?.id,contextKey:accountContextKey(state.session)};syncPersonalWorkspaceNavigation(document);}
 export function syncPersonalWorkspaceNavigation(root){
   if(!activeWorkspace())return;
   const nav=root.querySelector('.kx-personal-sidebar nav');
@@ -17,7 +18,8 @@ export function syncPersonalWorkspaceNavigation(root){
   });
   root.querySelectorAll('[data-kx-workspace-select]').forEach((button,index)=>{if(index)button.remove();});
 }
-function activeWorkspace(){if(workspaceNavigation?.userId!==state.session?.id)workspaceNavigation=null;return workspaceNavigation;}
+function activeWorkspace(){if(workspaceNavigation?.userId!==state.session?.id||workspaceNavigation?.contextKey!==accountContextKey(state.session))workspaceNavigation=null;return workspaceNavigation;}
+if(typeof window!=='undefined')window.addEventListener(accountContextChanged,()=>activeWorkspace());
 export function bindWorkspaceNavigation(root){
   const ctx=activeWorkspace();
   const selector=root.querySelector('[data-kx-workspace-select]');

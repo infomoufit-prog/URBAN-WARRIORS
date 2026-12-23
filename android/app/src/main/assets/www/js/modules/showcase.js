@@ -3,6 +3,7 @@ import {validShowcaseId} from '../core/showcase-continuation-r330.js';
 import {productViewToolbar,bindProductView} from '../ui/product-catalog-view.js';
 import {openProductCompliance} from './showcase-compliance.js';
 import { buyerCopy } from '../i18n/showcase-buyer-copy.js';
+import {buyerAgeCopy} from '../i18n/core-buyer-age-copy.js';
 import { buyerTrustHtml, bindBuyerTrust, buyerIdentityState } from './showcase-buyer-center.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
@@ -132,12 +133,19 @@ async function ensureBuyerMarketplaceTerms(){
   });
 }
 
-async function openBuyerIdentityVerification(onDone){
+async function openBuyerIdentityVerification(onDone,{forAge=false}={}){
   const trust=await repos.marketplace.buyerTrust();const current=trust?.identity_request||{};if(!buyerIdentityState(trust).action){await onDone?.();return;}
-  openForm({title:'Verificación de identidad del comprador',subtitle:'Opcional para compras normales. Puede utilizarse para reforzar confianza, resolver riesgos o atender una comprobación específica. El documento queda privado para verificación KOMBAX.',fields:[{name:'full_name',label:'Nombre legal completo',required:true,value:current.full_name||''},{name:'country',label:'País (código ISO)',required:true,value:current.country||'ES',maxLength:2},{name:'reason',label:'Motivo / contexto (opcional)',type:'textarea',maxLength:800,full:true,value:current.reason||''},{name:'document_type',label:'Tipo de documento',type:'select',value:'identity',options:[{value:'identity',label:'Identidad'},{value:'residence',label:'Residencia'},{value:'other',label:'Otro'}]},{name:'document',label:'Documento privado',type:'file',accept:'.pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp',required:current.status!=='needs_information',full:true,help:'PDF/JPG/PNG/WEBP · máximo 15 MB.'}],submitText:'Enviar para revisión',onSubmit:async v=>{const out=await repos.marketplace.buyerIdentitySubmit({full_name:v.full_name,country:v.country,reason:v.reason});const requestId=out?.data?.id||current.id;if(v.document&&requestId)await repos.marketplace.uploadBuyerIdentityDocument(requestId,v.document_type,v.document);toast('Solicitud de identidad enviada');await onDone?.();}});
+  openForm({title:forAge?buyerAgeCopy('title'):'Verificación de identidad del comprador',subtitle:forAge?buyerAgeCopy('body'):'Opcional para compras normales. Puede utilizarse para reforzar confianza, resolver riesgos o atender una comprobación específica. El documento queda privado para verificación KOMBAX.',fields:[{name:'full_name',label:'Nombre legal completo',required:true,value:current.full_name||''},{name:'country',label:'País (código ISO)',required:true,value:current.country||'ES',maxLength:2},{name:'reason',label:'Motivo / contexto (opcional)',type:'textarea',maxLength:800,full:true,value:current.reason||''},{name:'document_type',label:'Tipo de documento',type:'select',value:'identity',options:forAge?[{value:'identity',label:'Identidad'}]:[{value:'identity',label:'Identidad'},{value:'residence',label:'Residencia'},{value:'other',label:'Otro'}]},{name:'document',label:'Documento privado',type:'file',accept:'.pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp',required:current.status!=='needs_information',full:true,help:'PDF/JPG/PNG/WEBP · máximo 15 MB.'}],submitText:'Enviar para revisión',onSubmit:async v=>{const out=await repos.marketplace.buyerIdentitySubmit({full_name:v.full_name,country:v.country,reason:v.reason});const requestId=out?.data?.id||current.id;if(v.document&&requestId)await repos.marketplace.uploadBuyerIdentityDocument(requestId,v.document_type,v.document);toast('Solicitud de identidad enviada');await onDone?.();}});
 }
 
 
+
+export async function showPrivateBuyerAgeReview(){
+  const trust=await repos.marketplace.buyerTrust();
+  if(!buyerIdentityState(trust).action){toast(buyerAgeCopy('pending'),'warning');return;}
+  const modal=openDetail({title:buyerAgeCopy('title'),body:`<p>${esc(buyerAgeCopy('body'))}</p>`,actions:`<button type="button" class="btn btn-primary" data-kx-buyer-age-review>${esc(buyerAgeCopy('open'))}</button>`});
+  modal.wrap.querySelector('[data-kx-buyer-age-review]')?.addEventListener('click',()=>{modal.close();void openBuyerIdentityVerification(null,{forAge:true});});
+}
 
 function showcaseBrand(){
   return brandHero({area:'showcase',headline:'Muestra. Promociona.',accent:'Destaca.',body:'Escaparate profesional de KOMBAX para presentar perfiles, productos, servicios y oportunidades del mundo del combate.',features:[{icon:'user',label:'Perfiles'},{icon:'package',label:'Productos'},{icon:'professional',label:'Servicios'},{icon:'sparkles',label:'Oportunidades'}]});
@@ -156,7 +164,7 @@ function cardHtml(item){
 }
 
 async function buyerCanCheckout(){
-  try{const age=await repos.commercialCompliance.purchaseEligibility();if(age?.eligible===false){toast(t('commerce.adultsOnly'),'error');return false;}return await ensureBuyerMarketplaceTerms();}
+  try{const age=await repos.commercialCompliance.purchaseEligibility();if(age?.eligible===false){if(age.status==='age_unverified')await showPrivateBuyerAgeReview();else toast(age.status==='age_conflict'?buyerAgeCopy('conflict'):t('commerce.adultsOnly'),'error');return false;}return await ensureBuyerMarketplaceTerms();}
   catch(error){setError(error);return false;}
 }
 async function checkoutCartRows(rows){

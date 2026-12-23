@@ -235,3 +235,15 @@
 @media(max-width:600px){[data-kombax-view="profile-hub"] .kx-account-section-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.kx-identity-profile-panel .kx-managed-grid{grid-template-columns:minmax(0,1fr)}}
 
 [data-kombax-view="profile-hub"] .kx-account-section-shortcuts .btn>span{min-width:0;overflow-wrap:anywhere}
+/* KOMBAX Account Center: violet belongs to account management; other product tones stay intact. */
+[data-kombax-view="profile-hub"] .gateway-eyebrow,[data-kombax-view="profile-hub"] .kx-profile-owned header span{color:#cfa5ff}
+[data-kombax-view="profile-hub"] .btn-primary{background:linear-gradient(135deg,#b56cff,#d8b7ff);border-color:#b56cff;color:#10091e;box-shadow:0 6px 20px #b56cff24;font-weight:850}
+[data-kombax-view="profile-hub"] .btn-primary:hover{background:#d8b7ff;color:#10091e}
+[data-kombax-view="profile-hub"] :is(button,summary):focus-visible{outline:2px solid #b56cff;outline-offset:3px}
+[data-kx-identity-services] .kx-identity-service-details{min-width:0;margin:16px 0;padding:14px;border:1px solid #b56cff55;border-radius:16px;background:linear-gradient(135deg,#b56cff0c,#101318)}
+[data-kx-identity-services] summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;color:#f0e2ff;list-style:none}
+[data-kx-identity-services] summary::-webkit-details-marker{display:none}
+[data-kx-identity-services] summary>span{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;border-radius:12px;background:#b56cff20;color:#e5cfff;border:1px solid #b56cff55}
+[data-kx-identity-services] .kx-profile-owned{border-color:#b56cff33;min-width:0;overflow-wrap:anywhere}
+[data-kx-identity-services] .kx-profile-owned h3{margin:0 0 6px}
+[data-kx-identity-services] [aria-busy="true"]{opacity:.7}

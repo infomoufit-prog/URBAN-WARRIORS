@@ -1,4 +1,5 @@
 import {esc} from '../core/utils.js';
+import {workspaceContextKind} from '../core/workspace-access.js';
 import {roleLabel} from '../core/permissions.js';
 import {getLocale,t} from '../i18n/index.js';
 import {icon} from './icons.js';
@@ -7,8 +8,8 @@ import {workspaceCopy,workspaceTypeMeta} from '../i18n/r283-workspace-copy.js';
 export {workspaceCopy};
 const isEs=()=>getLocale().startsWith('es');
 const familyRoles=new Set(['familia','alumno']);
-const lookupGroup=x=>x.kind==='club'?(familyRoles.has(x.role)?'family':'clubs'):['marca','federacion','club'].includes(x.type)?'marks':'people';
-const groups=['clubs','marks','people','family'];
+const lookupGroup=x=>({club_management:'clubs',organization_profile:'marks',personal_profile:'people',family:'family',member:'members'})[workspaceContextKind(x)]||'people';
+const groups=['clubs','marks','people','members','family'];
 export function workspaceGroupTargets(targets=[]){
  const by=new Map(groups.map(key=>[key,[]]));
  for(const [index,x] of targets.entries())by.get(lookupGroup(x)).push({index,target:x});

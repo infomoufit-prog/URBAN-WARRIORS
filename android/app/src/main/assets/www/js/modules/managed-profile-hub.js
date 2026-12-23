@@ -1,5 +1,6 @@
 import { brandHero } from '../ui/brand-hero.js';
-import { state } from '../core/state.js'; 
+import { state } from '../core/state.js';
+import {accountContextKey} from '../core/account-context.js';
 import { renderProfileConversations } from './profile-conversations.js';
 import { workspaceCopy } from '../ui/workspace-overview.js';
 import { t } from '../i18n/index.js';
@@ -82,16 +83,17 @@ function federationConnectPanel(connect){return connect?paymentCenterSummaryHtml
 
 let managedRenderGeneration=0;
 export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowcase,onEvents,onProfessionalOps,onDiscover}={}){
-  const renderGeneration=++managedRenderGeneration,viewerId=state.session?.id;
+  const renderGeneration=++managedRenderGeneration,viewerId=state.session?.id,viewerContext=accountContextKey(state.session);
+  const currentRender=()=>renderGeneration===managedRenderGeneration&&viewerId===state.session?.id&&viewerContext===accountContextKey(state.session)&&document.querySelector('[data-kx-managed-loading="'+renderGeneration+'"]');
   clearPersonalWorkspaceNavigation();
-  setAppHtml('<main class="kx-managed-hub"><div class="loading-card">Abriendo entorno del perfil…</div></main>');
+  setAppHtml(`<main class="kx-managed-hub" data-kx-managed-loading="${renderGeneration}"><div class="loading-card">Abriendo entorno del perfil…</div></main>`);
   try{
     const workspace=await repos.kombaxProfiles.workspace(profileId);const profile=workspace?.profile||{};const meta=HUB_META[profile.tipo]||HUB_META.competidor;
     const caps=capabilitySet(workspace?.capabilities);const connectType=profile.tipo==='federacion'?'federation':profile.tipo==='profesional'&&caps.has('events.public.organize')?'event_organizer':null;
     const connect=connectType?await repos.payments.paymentMethodsStatus(connectType,profile.id).catch(()=>null):null;
     const modules=mergeModules(workspace?.modules,requiredIdentityModules(profile.tipo,caps));const boundaries=workspace?.boundaries||{};
     const [presentation,summary]=await Promise.all([workspacePresentation(profile).catch(()=>({unavailable:true})),loadWorkspaceSummary(profile,workspace)]);
-    if(renderGeneration!==managedRenderGeneration||viewerId!==state.session?.id)return;
+    if(!currentRender())return;
     if(!profile.id||String(profile.id)!==String(profileId))throw new Error(t('profile.contextual.unavailable'));
     // Never leave an earlier identity selected when this workspace has no social profile.
     setActiveIdentity(profile.social_profile_id||null);
@@ -188,7 +190,7 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
     const group=document.querySelector('.kx-profile-context-nav');
     setPersonalWorkspaceNavigation({profileId:profile.id,profileType:profile.tipo,verified:profile.verificacion_estado==='verificado',helpModules:modules.filter(m=>moduleAllowed(m,caps,profile)),name:profile.nombre_publico,title:meta.title,avatar:presentation.avatar,navigationHtml:group?.outerHTML||'',onModule:openModule,onSelect:()=>import('./gateway.js').then(m=>m.openWorkspaceIdentitySelector()).catch(setError)});
     bindWorkspaceNavigation(document.getElementById('app'));
-  }catch(error){if(renderGeneration!==managedRenderGeneration||viewerId!==state.session?.id)return;clearPersonalWorkspaceNavigation();setError(error);onBack?.();}
+  }catch(error){if(renderGeneration!==managedRenderGeneration||viewerId!==state.session?.id||viewerContext!==accountContextKey(state.session))return;if(!document.querySelector('.kx-managed-hub'))return;clearPersonalWorkspaceNavigation();setError(error);onBack?.();}
 }
 
 export function managedHubTitle(type){return HUB_META[type]?.title||'Mi perfil KOMBAX';}

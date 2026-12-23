@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {activeMembershipRows,approvedPortalIds,scopedPortalMembers,selectApprovedMember,isOwnStudent} from '../web/js/core/private-membership-context.js';
+import fs from 'node:fs';
+const family={id:'a',club_id:'clubA',rol:'familia'}, student={...family,rol:'alumno'};
+const relation=(socio_id,modo='tutor',club_id='clubA',estado='activo')=>({socio_id,modo,club_id,estado});
+const links=[relation('child1'),relation('child2'),relation('child1'),relation('other', 'tutor','clubB'),relation('revoked','tutor','clubA','revocado'),relation('own','alumno'),relation('unlinked','unknown')];
+assert.equal(activeMembershipRows(links).length,4);
+assert.deepEqual(approvedPortalIds(family,links),['child1','child2']);assert.deepEqual(approvedPortalIds(student,links),['own']);assert.deepEqual(approvedPortalIds({...family,rol:'direccion'},links),[]);assert.deepEqual(approvedPortalIds(family,null),[]);
+const record=(id,club_id='clubA',perfil_id='other',estado='activo',kombax_acceso_estado='activo')=>({id,club_id,perfil_id,estado,kombax_acceso_estado});
+const rows=[record('child1'),record('child2'),record('child2'),record('own','clubA','a'),record('unlinked'),record('child1','clubB'),record('revoked','clubA','other','inactivo')];
+const members=scopedPortalMembers(family,approvedPortalIds(family,links),rows);assert.deepEqual(members.map(m=>m.id),['child1','child2']);assert.deepEqual(scopedPortalMembers(student,['own'],rows).map(m=>m.id),['own']);assert.deepEqual(scopedPortalMembers(student,['child1'],rows),[]);assert.deepEqual(scopedPortalMembers(family,['child1'],[record('child1','clubA','other','activo','pendiente')]),[]);
+assert.equal(selectApprovedMember(members,'child2',{explicit:true}).id,'child2');assert.equal(selectApprovedMember(members,'unlinked',{explicit:true}),null);assert.equal(selectApprovedMember(members,'unlinked').id,'child1');assert.equal(selectApprovedMember([],null),null);
+assert.equal(isOwnStudent(family,{perfil_id:'a'}),false);assert.equal(isOwnStudent(student,{perfil_id:'a'}),true);assert.equal(isOwnStudent(student,{perfil_id:'other'}),false);
+const src=n=>fs.readFileSync(new URL('../web/js/'+n,import.meta.url),'utf8');const gateway=src('modules/gateway.js'),portal=src('modules/portal.js'),repo=src('core/repositories.js'),isolation=src('core/context-isolation-20083.js');
+assert.match(gateway,/data-kx-membership-socio/);assert.match(gateway,/selectApprovedMember\(await repos.portal.visibleMembers\(\),target.socioId,\{explicit:true\}\)/);assert.match(gateway,/state.selectSocio\(selected.id\)/);assert.match(repo,/globalReadRpc\('app_kombax_mis_membresias_r58',\{\}\);assertScope\(\)/);assert.match(repo,/scopedPortalMembers\(current,ids,members\)/);assert.match(portal,/const isStudent=isOwnStudent\(state.session,member\)/);assert.match(portal,/const guard=portalLoadingGuard\(\)/);assert.match(portal,/assertMember\(\);await repos.documents.upload\(member.id/);assert.match(isolation,/state.session\?\.rol\|\|'none'/);assert.match(isolation,/support_entity_session_id/);
+console.log('PASS KOMBAX Core private membership: exact child, approved role, club isolation, revoked and pending links, private actions');
