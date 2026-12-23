@@ -1,3 +1,4 @@
+import {brandHero} from '../ui/brand-hero.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 // Compatibilidad de regresión 20047 (no ejecutable): UI comunica límite histórico de máximo 15 s por vídeo. R50/R51: límite activo = 60 s.
@@ -348,14 +349,14 @@ export async function openKombaxPublicProfile(socialId){
   }catch(error){setError(error);return null;}
 }
 
-export async function renderOwnKombaxProfilePage(socialId,{extraHtml='',bindExtra}={}){
+export async function renderOwnKombaxProfilePage(socialId,{extraHtml='',bindExtra,identityHero=false}={}){
   try{
     const p=await repos.kombaxSocial.publicProfile(socialId);if(!p?.id)throw new Error('Tu perfil KOMBAX no está disponible.');const usage=await repos.kombaxSocial.quota(p.id).catch(()=>null);const type=p.perfil_tipo||p.sujeto_tipo;
     p.person_facets=await repos.discovery.personFacets(p.id).catch(()=>null);
     await enrichPersonalCapabilities(p);
     if(type==='marca'&&p.perfil_directo_id)p.brand_business=await repos.brandBusiness.publicProfile(p.perfil_directo_id).catch(()=>null);
-    const refresh=()=>renderOwnKombaxProfilePage(p.id,{extraHtml,bindExtra});
-    setMainHtml(`${profileArticle(p,{usage})}${extraHtml}`);
+    const refresh=()=>renderOwnKombaxProfilePage(p.id,{extraHtml,bindExtra,identityHero});
+    setMainHtml(`${identityHero?brandHero({area:'profile',headline:t('navigation.routes.profile'),body:p.nombre_publico||'KOMBAX'}):''}${profileArticle(p,{usage})}${extraHtml}`);
     const root=document.getElementById('main-view');if(root){bindProfileActions(root,p,{onRefresh:refresh,legal:true});await bindExtra?.(root,p,refresh);}return p;
   }catch(error){setError(error);setMainHtml(`${pageHeader('Mi perfil')}<div class="empty"><strong>No se pudo abrir tu perfil KOMBAX</strong><p>${esc(humanError(error)||'Inténtalo de nuevo.')}</p></div>`);return null;}
 }

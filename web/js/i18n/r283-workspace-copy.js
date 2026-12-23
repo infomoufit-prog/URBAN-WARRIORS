@@ -4,3 +4,6 @@ const types={marca:['Marca','Brand','brandMark'],federacion:['Federación','Fede
 const isEs=()=>getLocale().startsWith('es');
 export const workspaceCopy=key=>(isEs()?names.es:names.en)[key]||key;
 export const workspaceTypeMeta=type=>types[type]||['Perfil','Profile','identity'];
+// Account management, distinct from a single active workspace.
+const accountSpaceTitles=Object.freeze({es:'Mis espacios',en:'My spaces',fr:'Mes espaces',pt:'Meus espaços',it:'I miei spazi',de:'Meine Bereiche',th:'พื้นที่ของฉัน',fil:'Mga workspace ko'});
+export const accountSpacesTitle=()=>accountSpaceTitles[getLocale().split('-')[0]]||accountSpaceTitles.en;

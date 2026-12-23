@@ -7,6 +7,8 @@ import { buyerTrustHtml, bindBuyerTrust, buyerIdentityState } from './showcase-b
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
+import { backend } from '../core/backend.js';
+import { readPublicVisibility, publicationFeedback } from '../core/public-visibility-r337.js';
 import { esc, money, dtFmt, humanError } from '../core/utils.js';
 import { KOMBAX_BRAND, platformFeatures } from '../core/platform.js';
 import { pageHeader, empty, openForm, openDetail, confirmDialog, toast, setError, setMainHtml, subviewActions, bindSubviewActions } from '../ui/components.js';
@@ -36,6 +38,7 @@ let managedBrands=[];
 let cursor=null;
 let done=false;
 let currentQuery='';
+let catalogGeneration=0;
 let currentCategory='';
 let activeView='catalog';
 let managementLimit=60;
@@ -141,7 +144,7 @@ function showcaseBrand(){
 }
 
 function controls(){
-  return `<div class="showcase-controls"><div class="showcase-search"><input id="showcase-query" type="search" value="${esc(currentQuery)}" placeholder="Buscar perfiles, productos, servicios o categorías"><button class="btn btn-primary" id="showcase-search">Buscar</button></div><div class="showcase-categories"><button type="button" data-showcase-category="" class="${currentCategory?'':'active'}">Todo</button>${categories.map(c=>`<button type="button" data-showcase-category="${esc(c.slug)}" class="${currentCategory===c.slug?'active':''}">${esc(c.nombre)}</button>`).join('')}</div></div>`;
+  return `<div class="showcase-controls"><div class="showcase-search"><input id="showcase-query" type="search" value="${esc(currentQuery)}" placeholder="Buscar perfiles, productos, servicios o categorías"><button class="btn btn-primary" id="showcase-search">Buscar</button>${currentQuery||currentCategory?'<button type="button" class="btn btn-ghost" id="showcase-search-clear">Limpiar filtros</button>':''}</div><div class="showcase-categories"><button type="button" data-showcase-category="" class="${currentCategory?'':'active'}">Todo</button>${categories.map(c=>`<button type="button" data-showcase-category="${esc(c.slug)}" class="${currentCategory===c.slug?'active':''}">${esc(c.nombre)}</button>`).join('')}</div></div>`;
 }
 
 function cardHtml(item){
@@ -334,8 +337,9 @@ function clubFoundersPromo(){
 }
 
 function bindCatalog(){
-  document.getElementById('showcase-search')?.addEventListener('click',()=>{currentQuery=document.getElementById('showcase-query')?.value||'';loadCatalog(false);});
-  document.getElementById('showcase-query')?.addEventListener('keydown',e=>{if(e.key==='Enter'){currentQuery=e.currentTarget.value;loadCatalog(false);}});
+  document.getElementById('showcase-search-clear')?.addEventListener('click',()=>{currentQuery='';currentCategory='';loadCatalog(false);});
+  document.getElementById('showcase-search')?.addEventListener('click',()=>{currentQuery=String(document.getElementById('showcase-query')?.value||'').trim();loadCatalog(false);});
+  document.getElementById('showcase-query')?.addEventListener('keydown',e=>{if(e.key==='Enter'){currentQuery=String(e.currentTarget.value||'').trim();loadCatalog(false);}});
   document.querySelectorAll('[data-showcase-category]').forEach(b=>b.addEventListener('click',()=>{currentCategory=b.dataset.showcaseCategory||'';loadCatalog(false);}));
   document.querySelectorAll('[data-showcase-detail]').forEach(card=>{const open=()=>{const item=items.find(x=>String(x.id)===String(card.dataset.showcaseDetail));if(item)openItem(item);};card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
   document.querySelectorAll('[data-showcase-save]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const item=items.find(x=>String(x.id)===String(b.dataset.showcaseSave));if(item)toggleSaved(item);}));
@@ -349,22 +353,25 @@ function bindCatalog(){
 
 function renderCatalog({trackImpressions=true}={}){
   const headActions=`<div class="row-actions">${hasPrivateClubShowcaseRoute()?'<button type="button" class="btn btn-showcase" id="showcase-manage">'+icon('shoppingBag',{size:17})+' Mi Showcase</button>':''}<button type="button" class="btn btn-showcase" id="showcase-cart">${cartBadgeHtml()}</button><button type="button" class="btn btn-ghost" id="showcase-orders">${esc(buyerCopy(26))}</button><button type="button" class="btn btn-ghost" id="showcase-inquiries">${icon('message',{size:16})} Mis consultas</button><button type="button" class="btn btn-ghost" id="showcase-saved">${icon('bookmark',{size:17})} Guardados</button></div>`;
-  setMainHtml(`<div class="kombax-showcase-page">${showcaseBrand()}${pageHeader(t('showcase.page.title'),t('showcase.page.subtitle'),headActions,'KOMBAX Showcase')}${clubFoundersPromo()}${controls()}${productViewToolbar('showcase',state.session)}${items.length?`<div class="showcase-grid" data-catalog-area="showcase">${items.map(cardHtml).join('')}</div>${done?'':`<button class="btn btn-ghost showcase-more" id="showcase-more">${t('showcase.actions.loadMore')}</button>`}`:empty(t('showcase.empty.catalogTitle'),t('showcase.empty.catalogBody'))}</div>`);bindCatalog();
+  setMainHtml(`<div class="kombax-showcase-page">${showcaseBrand()}${pageHeader(t('showcase.page.title'),t('showcase.page.subtitle'),headActions,'KOMBAX Showcase')}${clubFoundersPromo()}${controls()}${productViewToolbar('showcase',state.session)}${items.length?`<div class="showcase-grid" data-catalog-area="showcase">${items.map(cardHtml).join('')}</div>${done?'':`<button class="btn btn-ghost showcase-more" id="showcase-more">${t('showcase.actions.loadMore')}</button>`}`:empty(currentQuery?`Sin resultados para «${currentQuery}»`:t('showcase.empty.catalogTitle'),currentQuery||currentCategory?'Prueba otra búsqueda o limpia los filtros.':t('showcase.empty.catalogBody'))}</div>`);bindCatalog();
   bindProductView('showcase',state.session);
   if(trackImpressions&&state.session)items.forEach(item=>repos.kombaxShowcase.track('product_impression',{provider_id:item?.marca_id||null,product_id:item?.id||null,source:'showcase_catalog'}).catch(()=>{}));
 }
 
 async function loadCatalog(append=false,{itemId=null,skipPending=false}={}){
+  const generation=++catalogGeneration;
   if(!append){cursor=null;done=false;items=[];setMainHtml('<div class="loading-card">Cargando KOMBAX Showcase…</div>');}
   try{
+    const host=document.getElementById('main-view'),marker=host?.lastElementChild;
     const rows=await repos.kombaxShowcase.list(currentQuery,currentCategory,cursor,PAGE_SIZE);
+    if(generation!==catalogGeneration||!host?.isConnected||host.lastElementChild!==marker)return;
     const publicRows=rows.filter(item=>!isInternalShowcaseItem(item));
     items=append?[...items,...publicRows]:publicRows;const last=rows.at(-1);if(last)cursor={created:last.publicado_en,id:last.id};done=rows.length<PAGE_SIZE;renderCatalog({trackImpressions:!skipPending});
     if(!append){
       let pending=itemId||'';if(!pending&&!skipPending)try{pending=sessionStorage.getItem('kombax_showcase_open_item')||'';}catch{}
       if(pending){const item=items.find(x=>String(x.id)===String(pending));if(item){try{sessionStorage.removeItem('kombax_showcase_open_item');}catch{};setTimeout(()=>openItem(item),0);}}
     }
-  }catch(error){setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);}
+  }catch(error){if(generation!==catalogGeneration||activeView!=='catalog')return;setError(error);setMainHtml(`${showcaseBrand()}${empty('Showcase no disponible',humanError(error)||'No se ha podido cargar el escaparate. Inténtalo de nuevo.')}`);}
 }
 
 async function renderSaved(){
@@ -640,6 +647,17 @@ async function renderManagement(selectedBrandId=''){
   try{
     const rows=await repos.kombaxShowcase.myItems(brand.id,managementLimit),inventoryMap=new Map((dashboard?.inventory||[]).map(x=>[String(x.id),x])),analyticsMap=new Map((analytics?.products||[]).map(x=>[String(x.id),x]));
     box.innerHTML=rows.length?`${sellerCatalogControlsHtml()}<div class="showcase-manage-list kx-r77-product-list">${rows.map(x=>{const inv=inventoryMap.get(String(x.id))||x,perf=analyticsMap.get(String(x.id))||{},service=isProfessionalService(x),image=safeExternal(x.imagen_url);return `<article class="kx-showcase-product-row" data-kx-catalog-state="${esc(x.estado)}" data-kx-catalog-search="${esc([x.nombre,x.sku].filter(Boolean).join(' '))}"><div class="kx-showcase-product-thumb">${image?`<img ${mediaFrameAttrs(x.imagen_presentacion||{},'product')} src="${esc(image)}" alt="${esc(x.nombre)}">`:`<span>${icon(service?'users':'package',{size:26})}</span>`}</div><div class="kx-showcase-product-info"><span class="page-kicker">${service?t('showcase.products.service'):t('showcase.products.product')} · ${esc(x.estado)}${x.destacado?` · ${esc(t('showcase.products.featured'))}`:''}</span><strong>${esc(x.nombre)}</strong><small>${esc(x.product_type||x.categoria_nombre||t('showcase.analytics.uncategorized'))} · ${service?t('showcase.products.contactOnly'):`${stockStatusLabel(inv.stock_status)}${x.sku?` · SKU ${esc(x.sku)}`:''}`} · ${dtFmt(x.actualizado_en)}</small></div><div class="kx-showcase-product-performance"><span><small>${esc(t('showcase.analytics.units'))}</small><b>${Number(perf.units??inv.units_sold??0)}</b></span><span><small>${esc(t('showcase.analytics.views'))}</small><b>${Number(perf.views||0)}</b></span><span><small>${esc(t('showcase.analytics.revenue'))}</small><b>${money((Number(perf.revenue_minor??inv.gmv_minor)||0)/100)}</b></span><span><small>${esc(t('showcase.analytics.stock'))}</small><b>${service?'—':(x.stock??inv.stock??'—')}</b></span></div><div class="row-actions">${x.imagen_url?`<button class="btn btn-ghost btn-sm" data-showcase-frame="${esc(x.id)}">${esc(t('showcase.products.adjustImage'))}</button>`:''}${Array.isArray(x.galeria)&&x.galeria.filter(Boolean).length?`<button class="btn btn-ghost btn-sm" data-showcase-gallery-frame="${esc(x.id)}">${esc(t('showcase.products.adjustGallery'))}</button>`:''}<button class="btn btn-ghost btn-sm" data-showcase-edit="${esc(x.id)}">${esc(t('common.actions.edit'))}</button>${x.estado==='publicado'&&!service?`<button class="btn btn-showcase btn-sm" data-showcase-promote="${esc(x.id)}">${esc(t('showcase.products.promote'))}</button>`:''}${x.estado==='publicado'?`<button class="btn btn-ghost btn-sm" data-showcase-state="archivado" data-showcase-id="${esc(x.id)}">${esc(t('showcase.products.archive'))}</button>`:x.estado==='retirado'?`<span class="kx-retired-label">${esc(t('showcase.products.retiredHistory'))}</span>`:`<button class="btn btn-primary btn-sm" data-showcase-state="publicado" data-showcase-id="${esc(x.id)}">${esc(x.estado==='fuera_capacidad'?t('showcase.products.reactivate'):t('showcase.products.publish'))}</button>`}<button class="btn btn-danger btn-sm" data-showcase-delete="${esc(x.id)}">${icon('trash',{size:14})} ${esc(t('common.actions.delete'))}</button></div></article>`;}).join('')}</div>${rows.length>=managementLimit&&managementLimit<200?`<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-showcase-management">${esc(t('showcase.products.loadOlder'))}</button></div>`:''}`:empty(t('showcase.products.emptyTitle'),professional?t('showcase.products.emptyProfessional'):t('showcase.products.emptyProduct'));
+    // A published database row can still be excluded from the public explorer.
+    // Explain the current catalogue filter without changing moderation or commerce eligibility.
+    for(const row of rows.filter(x=>x.estado==='publicado')){
+      const el=[...box.querySelectorAll('[data-showcase-edit]')].find(button=>button.dataset.showcaseEdit===String(row.id))?.closest('.kx-showcase-product-row')?.querySelector('.kx-showcase-product-info');
+      if(!el)continue;
+      const reasons=[];
+      if(!String(row.resumen||row.descripcion||'').trim())reasons.push('Añade un resumen o una descripción.');
+      if(isInternalShowcaseItem(row)&&!reasons.length)reasons.push('La ficha está identificada como demostración o contenido interno; por seguridad no se incluye en el catálogo público.');
+      if(!reasons.length&&!row.commerce_enabled)reasons.push('Catálogo informativo: la venta directa está desactivada. Activar Stripe no es requisito para consultar una ficha pública elegible.');
+      if(reasons.length){const message=document.createElement('small');message.className='kx-catalog-visibility-note';message.textContent=reasons.join(' ');el.append(message);}
+    }
     bindSellerCatalogControls(box);
     box.querySelector('#load-more-showcase-management')?.addEventListener('click',()=>{managementLimit=Math.min(200,managementLimit+60);renderManagement(brand.id);});
     box.querySelectorAll('[data-showcase-frame]').forEach(b=>b.addEventListener('click',()=>{const row=rows.find(x=>x.id===b.dataset.showcaseFrame),src=safeExternal(row?.imagen_url);if(!row||!src)return;openMediaFramingEditor({title:`Ajustar · ${row.nombre}`,subtitle:'Conserva el original y elige el encuadre.',src,initial:row.imagen_presentacion,preset:'product',onSave:async presentation=>{await repos.mediaFraming.set('showcase_item',row.id,presentation);row.imagen_presentacion=presentation;setTimeout(()=>renderManagement(brand.id),80);}});}));
@@ -647,7 +665,7 @@ async function renderManagement(selectedBrandId=''){
     box.querySelectorAll('[data-showcase-edit]').forEach(button=>{const row=rows.find(x=>x.id===button.dataset.showcaseEdit);if(!row||isProfessionalService(row))return;const control=document.createElement('button');control.type='button';control.className='btn btn-ghost btn-sm';control.textContent='Ficha de seguridad';control.addEventListener('click',()=>openProductCompliance(row,{onSaved:()=>renderManagement(brand.id)}).catch(setError));button.insertAdjacentElement('afterend',control);});
     box.querySelectorAll('[data-showcase-edit]').forEach(b=>b.addEventListener('click',()=>itemEditor(brand,rows.find(x=>x.id===b.dataset.showcaseEdit),{commerceAllowed,sellerAccountActive})));
     box.querySelectorAll('[data-showcase-promote]').forEach(b=>b.addEventListener('click',()=>{const row=rows.find(x=>x.id===b.dataset.showcasePromote);if(row)requestShowcasePromotion(row);}));
-    box.querySelectorAll('[data-showcase-state]').forEach(b=>b.addEventListener('click',async()=>{try{const row=rows.find(x=>x.id===b.dataset.showcaseId);if(b.dataset.showcaseState==='publicado'&&row&&!isProfessionalService(row)){const check=await repos.kombaxShowcase.productComplianceEditor(row.id);if(check?.commerce_ready!==true){await openProductCompliance(row,{publish:true,onSaved:()=>renderManagement(brand.id)});return;}}confirmDialog(b.dataset.showcaseState==='publicado'?'Publicar ficha':'Archivar ficha',b.dataset.showcaseState==='publicado'?'La información será visible en Showcase.':'La ficha dejará de mostrarse sin eliminar su historial.',async()=>{await repos.kombaxShowcase.itemState(b.dataset.showcaseId,b.dataset.showcaseState);toast(b.dataset.showcaseState==='publicado'?'Ficha publicada':'Ficha archivada');await renderManagement(brand.id);},{confirmText:b.dataset.showcaseState==='publicado'?'Publicar':'Archivar'});}catch(error){setError(error);}}));
+    box.querySelectorAll('[data-showcase-state]').forEach(b=>b.addEventListener('click',async()=>{try{const row=rows.find(x=>x.id===b.dataset.showcaseId);if(b.dataset.showcaseState==='publicado'&&row&&!isProfessionalService(row)){const check=await repos.kombaxShowcase.productComplianceEditor(row.id);if(check?.commerce_ready!==true){await openProductCompliance(row,{publish:true,onSaved:()=>renderManagement(brand.id)});return;}}confirmDialog(b.dataset.showcaseState==='publicado'?'Publicar ficha':'Archivar ficha',b.dataset.showcaseState==='publicado'?'La información será visible en Showcase.':'La ficha dejará de mostrarse sin eliminar su historial.',async()=>{await repos.kombaxShowcase.itemState(b.dataset.showcaseId,b.dataset.showcaseState);if(b.dataset.showcaseState==='publicado'){const visibility=await readPublicVisibility(backend,'showcase',b.dataset.showcaseId);toast(publicationFeedback('showcase',visibility),visibility.visible?'ok':'warning');}else toast('Ficha archivada');await renderManagement(brand.id);},{confirmText:b.dataset.showcaseState==='publicado'?'Publicar':'Archivar'});}catch(error){setError(error);}}));
     box.querySelectorAll('[data-showcase-delete]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Eliminar producto','Si la ficha no tiene pedidos, valoraciones ni consultas, se eliminará definitivamente. Si existe historial de ventas, reputación o consultas, KOMBAX retirará el producto y conservará todos sus registros y mensajes.',async()=>{const out=await repos.kombaxShowcase.deleteItem(b.dataset.showcaseDelete);toast(out?.retired?'Producto retirado. Se conserva su historial y reputación.':'Producto eliminado definitivamente.');await renderManagement(brand.id);},{confirmText:'Eliminar / retirar',danger:true})));
   }catch(error){box.innerHTML=empty('No se pudo cargar la gestión',humanError(error)||'Revisa tus permisos.');}
 }
@@ -689,6 +707,7 @@ export async function renderShowcase({entryProduct=null}={}){
   // Public exploration is intentionally independent from any private Seller Center state.
   // Never provision or resolve private workspaces just because the user opens the public catalog.
   activeView='catalog';
+  if(!entryProduct){currentQuery='';currentCategory='';}
   managedBrands=[];
   setMainHtml('<div class="loading-card">Cargando KOMBAX Showcase…</div>');
   try{categories=await repos.kombaxShowcase.categories();}

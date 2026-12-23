@@ -17,8 +17,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 71,
-          "sha256": "7558b3cc1ec62fe76c335f88c4dd98227074f74fe1a4e0132e2d83718b99c2cc"
+          "line": 68,
+          "sha256": "122df2776e793ac83266100998946dc84f2f178e643bf6a72dd4fb25331aedff"
         }
       ],
       "review_status": "source_reviewed"
@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 1052,
-          "sha256": "7558b3cc1ec62fe76c335f88c4dd98227074f74fe1a4e0132e2d83718b99c2cc"
+          "line": 950,
+          "sha256": "122df2776e793ac83266100998946dc84f2f178e643bf6a72dd4fb25331aedff"
         }
       ],
       "review_status": "source_reviewed"
@@ -61,8 +61,8 @@
       "sources": [
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 2,
-          "sha256": "7591bde02935e3f317e482e3c27541c70a1d408633194160aa783c095dfc613b"
+          "line": 3,
+          "sha256": "145f977eda77f6bbf33c05fee07e3d46b6b22c25e2d5cb67201d062d1faad729"
         }
       ],
       "review_status": "source_reviewed"
@@ -105,8 +105,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 89,
-          "sha256": "bfed392135265961290fb8b5c7aadb324ba6dea241124d30109af93b2a41ffb7"
+          "line": 91,
+          "sha256": "6203cedb96e4f9832404156e50f03ae2f052a7ea3cc82d4de33fb0c8ebd80f16"
         }
       ],
       "review_status": "source_reviewed"
@@ -127,8 +127,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 15,
-          "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a"
+          "line": 16,
+          "sha256": "78326aa460da730a1fc130cd25af8bdc5b066a52293a59e550052b1daed0bd77"
         }
       ],
       "review_status": "source_reviewed"
@@ -149,8 +149,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 23,
-          "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a"
+          "line": 24,
+          "sha256": "78326aa460da730a1fc130cd25af8bdc5b066a52293a59e550052b1daed0bd77"
         }
       ],
       "review_status": "source_reviewed"
@@ -171,8 +171,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 25,
-          "sha256": "542c7756ae61510c3c98f31fe8388b28ddedfd311f3bb5837d5c6be466a43d7a"
+          "line": 26,
+          "sha256": "78326aa460da730a1fc130cd25af8bdc5b066a52293a59e550052b1daed0bd77"
         }
       ],
       "review_status": "source_reviewed"
@@ -523,8 +523,8 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "line": 32,
-          "sha256": "29018b953d7c970826a696da5f85de7fd9fb70c7f2892b69687b2b1835e361e4"
+          "line": 33,
+          "sha256": "afbf52682ad31e041fcb980862d4d65c44406223335067482ffd3090bae46cd8"
         }
       ],
       "review_status": "source_reviewed"
@@ -567,7 +567,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 9,
+          "line": 3,
           "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab"
         }
       ],
@@ -611,7 +611,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 39,
+          "line": 33,
           "sha256": "7fc0157577eead07bc536571840e1078b5da236c1fe0fe1389421b992c2f3aab"
         }
       ],
@@ -656,7 +656,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 3,
-          "sha256": "840ebda2631e29ad3604d981944c7c8490d7bfac7dd892120e6d455eeefb0530"
+          "sha256": "0322da0a92fb28e44e8b01be41f3b4f7dcd09b43dbced2fe16524d807861b7f5"
         }
       ],
       "review_status": "source_reviewed"
@@ -699,8 +699,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 117,
-          "sha256": "840ebda2631e29ad3604d981944c7c8490d7bfac7dd892120e6d455eeefb0530"
+          "line": 118,
+          "sha256": "0322da0a92fb28e44e8b01be41f3b4f7dcd09b43dbced2fe16524d807861b7f5"
         }
       ],
       "review_status": "source_reviewed"

@@ -1,3 +1,4 @@
+import {publicEntryCopy} from '../i18n/public-entry-r334-copy.js';
 import {DIRECTORY_COPY,DIRECTORY_LANGS,DIRECTORY_LANG_NAMES} from '../i18n/r280-pilot-public-directory-copy.js';
 import {brandHero} from '../ui/brand-hero.js';
 import {SPORT_COUNTRIES,DISCIPLINE_GROUPS} from '../core/sport-catalog-options.js';
@@ -24,6 +25,10 @@ function renderLanguage(){
  document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=directoryText(n.dataset.copy));
  document.querySelectorAll('[data-placeholder]').forEach(n=>n.placeholder=directoryText(n.dataset.placeholder));
  $('#kx-discover-surface').innerHTML=brandHero({area:'discover',headline:directoryText('title1'),accent:directoryText('title2'),body:directoryText('intro'),features:[{icon:'idCard',label:directoryText('badgeSpain')},{icon:'search',label:directoryText('badgeWorld')}]});
+ const entry=publicEntryCopy(lang);
+ let panel=document.getElementById('directory-public-entry-r334');
+ if(!panel){panel=document.createElement('aside');panel.id='directory-public-entry-r334';panel.className='kx-public-entry-r334';document.querySelector('.d-directory').after(panel);}
+ panel.innerHTML='<div><span class="page-kicker">'+esc(entry.free)+'</span><h3>'+esc(entry.title)+'</h3><p>'+esc(entry.body)+'</p></div><div class="kx-public-entry-actions"><a class="d-primary" href="/?profile=competidor">'+esc(entry.profile)+'</a><a class="d-quick" href="/">'+esc(entry.login)+'</a></div>';
  const selector=document.getElementById('lang');selector.setAttribute('aria-label',directoryText('language'));selector.value=lang;
  populate('country',SPORT_COUNTRIES.map(c=>[c,countryLabel(c)]).sort((a,b)=>a[1].localeCompare(b[1],lang)));
  populate('discipline',[...new Set(Object.values(DISCIPLINE_GROUPS).flat())].map(d=>[d,dname(d)]).sort((a,b)=>a[1].localeCompare(b[1],lang)));

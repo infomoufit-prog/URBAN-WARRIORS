@@ -1,3 +1,7 @@
+import {accountSpacesTitle} from '../i18n/r283-workspace-copy.js';
+import { brandHero } from '../ui/brand-hero.js';
+import {publicEntryCopy} from '../i18n/public-entry-r334-copy.js';
+import {publicEntryMarkup,bindPublicEntry} from '../ui/public-entry-r334.js';
 import {validShowcaseId,saveShowcaseContinuation,readShowcaseContinuation,clearShowcaseContinuation,readShowcaseView,saveShowcaseView,clearShowcaseView} from '../core/showcase-continuation-r330.js';
 import {savePublicExplorerContinuation,clearPublicExplorerContinuation} from '../core/public-explorer-continuation.js';
 import {explorerCopy} from '../i18n/explorers-r316-copy.js';
@@ -271,7 +275,7 @@ export function openGatewayPublicExplorer({kind,selection=null,onBack=()=>render
  const valid=id=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id||'');let selected=valid(selection)?selection:null;
  const update=id=>{selected=valid(id)?id:null;const u=new URL(location.href);u.searchParams.set('explore',kind);if(selected)u.searchParams.set('selection',selected);else u.searchParams.delete('selection');history.replaceState({},'',u);};
  const back=()=>{clearPublicExplorerContinuation();const u=new URL(location.href);u.searchParams.delete('explore');u.searchParams.delete('selection');history.replaceState({},'',u);return onBack();};
- const browse=(id=selected)=>{update(id);return openGlobalArea(async()=>{const {mountPublicExplorer}=await gatewayLazy('./public-explorers-r316.js');return mountPublicExplorer({kind,selection:selected,onSelect:update,onAuthenticate:target=>{update(target);savePublicExplorerContinuation(kind,target);if(state.session?.id)return finishAccountEntry({onBack:()=>browse(target),destination:'account'});return openGlobalAuth({onBack:()=>browse(target),onAuthenticated:()=>{clearPublicExplorerContinuation();return browse(target);},onEmailConfirmation:()=>{setTimeout(()=>{const u=new URL(location.href);if(u.searchParams.get('explore')===kind&&u.searchParams.get('selection')===target)void browse(target);},350);},entryMessage:explorerCopy().authReturn});},onContinue:target=>{if(!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required)return;return events?openGlobalArea(async()=>{const m=await gatewayLazy('./kombax-events.js');await m.renderKombaxEvents();await m.openEvent(target);},{onBack:()=>browse(target),title:'KOMBAX Events'}):openGlobalArea(renderKombaxSocial,{onBack:()=>browse(target),title:'KOMBAX Social'});}});},{onBack:back,title:events?explorerCopy().eventTile:explorerCopy().socialTile});};
+ const browse=(id=selected)=>{update(id);return openGlobalArea(async()=>{const {mountPublicExplorer}=await gatewayLazy('./public-explorers-r316.js');return mountPublicExplorer({kind,selection:selected,onSelect:update,onAuthenticate:(target,mode='login')=>{update(target);savePublicExplorerContinuation(kind,target);if(state.session?.id)return finishAccountEntry({onBack:()=>browse(target),destination:'account'});return openGlobalAuth({mode,onBack:()=>browse(target),onAuthenticated:()=>{clearPublicExplorerContinuation();return browse(target);},onEmailConfirmation:()=>{setTimeout(()=>{const u=new URL(location.href);if(u.searchParams.get('explore')===kind&&u.searchParams.get('selection')===target)void browse(target);},350);},entryMessage:explorerCopy().authReturn});},onProfile:()=>renderDirectProfiles({onBack:()=>browse(selected)}),onContinue:target=>{if(!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required)return;return events?openGlobalArea(async()=>{const m=await gatewayLazy('./kombax-events.js');await m.renderKombaxEvents();if(valid(target))await m.openEvent(target);},{onBack:()=>browse(target),title:'KOMBAX Events'}):openGlobalArea(renderKombaxSocial,{onBack:()=>browse(target),title:'KOMBAX Social'});}});},{onBack:back,title:events?explorerCopy().eventTile:explorerCopy().socialTile});};
  return browse(selected);
 }
 export function openGatewayShowcaseReturn({entry=null,onBack=()=>renderKombaxGateway(),preview=null}={}){
@@ -299,7 +303,7 @@ export function openGatewayShowcaseReturn({entry=null,onBack=()=>renderKombaxGat
   const browse=(id=selected)=>openGlobalArea(async()=>{
     const {mountPublicShowcase}=await gatewayLazy('./showcase-public.js');
     const config=preview&&['127.0.0.1','localhost'].includes(location.hostname)?preview:{};
-    mountPublicShowcase({...config,exactDetail:true,entryProduct:validShowcaseId(id)?{id}:null,onSelected:remember,onUnavailable:unavailable,onPurchase:selection=>authenticate(selection.id)});
+    mountPublicShowcase({...config,exactDetail:true,entryProduct:validShowcaseId(id)?{id}:null,onSelected:remember,onUnavailable:unavailable,onPurchase:selection=>authenticate(selection.id),onAccount:mode=>openGlobalAuth({mode,onBack:()=>browse(selected),onAuthenticated:()=>openGlobalArea(renderShowcase,{onBack:()=>browse(selected),title:'KOMBAX Showcase'}),onEmailConfirmation:()=>browse(selected)}),onProfile:()=>renderDirectProfiles({onBack:()=>browse(selected)})});
   },{onBack:leave,title:'KOMBAX Showcase'});
   return selected&&state.session?.id?openAuthenticated(selected):browse(selected);
 }
@@ -313,7 +317,7 @@ function gatewayExploreShowcase(onBack,preview){
   const openBrowse=(entryProduct=null)=>openGlobalArea(async()=>{
     const {mountPublicShowcase}=await gatewayLazy('./showcase-public.js');
     const config=preview&&['127.0.0.1','localhost'].includes(location.hostname)?preview:{};
-    mountPublicShowcase({...config,entryProduct,onPurchase:selection=>{
+    mountPublicShowcase({...config,entryProduct,onAccount:mode=>openGlobalAuth({mode,onBack:()=>openBrowse(entryProduct),onAuthenticated:()=>openGlobalArea(renderShowcase,{onBack:()=>openBrowse(entryProduct),title:'KOMBAX Showcase'}),onEmailConfirmation:()=>openBrowse(entryProduct)}),onProfile:()=>renderDirectProfiles({onBack:()=>openBrowse(entryProduct)}),onPurchase:selection=>{
       if(state.session?.id)return open(selection);
       return openGlobalAuth({onBack:()=>openBrowse(selection),onAuthenticated:()=>open(selection),onEmailConfirmation:()=>{setTimeout(()=>openBrowse(selection),350);}});
     }});
@@ -325,6 +329,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   const previewEntry=['127.0.0.1','localhost'].includes(location.hostname)&&(!publicDirectoryEnabled||location.pathname==='/inicio-prueba');
   const directoryHref=previewEntry?'/directorio-deportivo.html?demo=1':publicDirectoryEnabled?'/directorio-deportivo':'';
   const explore=gatewayExploreCopy();
+  const publicCopy=publicEntryCopy(kxGetLocale());
   const exploreSignIn=exploreSignInCopy();
   const assistIntro={
     es:['Asistente virtual','¿Necesitas ayuda?','Soy Kombax Assist. Pregúntame gratis cómo usar Kombax, sin crear una cuenta.','Hablar con Assist'],
@@ -379,10 +384,10 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
         </button>
       </div>
       <section class="gateway-explore" aria-labelledby="gateway-explore-title"><h2 id="gateway-explore-title">${esc(explore[0])}</h2><div class="gateway-explore-grid">
-        ${gatewayExploreTile("gateway-fight-directory",exploreSignIn[0],directoryHref?(previewEntry?accessCopy("demo"):homeActions[5]):exploreSignIn[1],"discover",directoryHref)}
-        ${gatewayExploreTile("gateway-marketplace",explore[1],explore[2],"showcase")}
-        ${gatewayExploreTile("gateway-social-entry",explore[3],releaseReady("publicSocialExplorer")?explorerCopy().socialHint:explore[4],"social")}${gatewayExploreTile("gateway-events-entry",explorerCopy().eventTile,releaseReady("publicEventsExplorer")?explorerCopy().eventHint:exploreSignIn[2],"events")}
-      </div></section>
+        ${gatewayExploreTile("gateway-fight-directory",exploreSignIn[0],directoryHref?(previewEntry?accessCopy("demo"):publicCopy.discover):exploreSignIn[1],"discover",directoryHref)}
+        ${gatewayExploreTile("gateway-marketplace",explore[1],publicCopy.showcase,"showcase")}
+        ${gatewayExploreTile("gateway-social-entry",explore[3],releaseReady("publicSocialExplorer")?publicCopy.social:explore[4],"social")}${gatewayExploreTile("gateway-events-entry",explorerCopy().eventTile,releaseReady("publicEventsExplorer")?publicCopy.events:exploreSignIn[2],"events")}
+      </div>${publicEntryMarkup({area:'home',signedIn:Boolean(state.session?.id)})}</section>
       ${gatewayIntroVideoMarkup()}
       <div id="gateway-pilot-entry" class="gateway-pilot-entry" hidden></div>
       <div class="gateway-commercial-entry"><button class="btn btn-ghost" id="gateway-pricing" type="button">${t('marketing.gateway.home.pricing')}</button><small>${t('marketing.gateway.home.pricingHint')}</small></div>
@@ -391,6 +396,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
     <section class="gateway-assist-feature" aria-labelledby="gateway-assist-title"><span class="gateway-assist-portrait" aria-hidden="true"><img src="./assets/assist/assistant-avatar.webp" alt="" width="58" height="58" decoding="async"></span><div class="gateway-assist-copy"><span>${esc(assistIntro[0])}</span><h2 id="gateway-assist-title">${esc(assistIntro[1])}</h2><p>${esc(assistIntro[2])}</p></div><button type="button" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false">${icon("message",{size:16})} ${esc(assistIntro[3])}</button></section>
   </main>`);
   bindLanguageSelectors(document,{onChange:back});
+  bindPublicEntry(document.querySelector('[data-kombax-view="gateway"]'),{onAccount:mode=>openGlobalAuth({mode,onBack:back,onAuthenticated:()=>finishAccountEntry({onBack:back,destination:'account'}),onEmailConfirmation:back}),onProfile:()=>typeof onDirectProfiles==='function'?onDirectProfiles():renderDirectProfiles({onBack:back})});
   mountPublicProductOverview(document.querySelector('[data-kombax-view="gateway"]'));
   installGatewayIntroVideo();
   document.querySelector('[data-kx-public-install]')?.addEventListener('click',event=>void requestPwaInstall({trigger:event.currentTarget}));
@@ -429,7 +435,7 @@ async function openMemberClubLink(club,{onBack,onSelect,onAdminAccess}){
   const clubId=club.club_id||club.id;
   if(!clubId){toast('Este club todavía no admite solicitudes desde KOMBAX.','warning');return;}
   try{
-    const [pending,memberships]=await Promise.all([repos.kombaxMemberships.pending(),repos.kombaxMemberships.active()]);
+    const [pending,memberships,ownLinks]=await Promise.all([repos.kombaxMemberships.pending(),repos.kombaxMemberships.active(),repos.kombaxMemberships.myLinkRequests().catch(()=>null)]);
     const activeRows=(Array.isArray(memberships)?memberships:[]).filter(row=>String(row.club_id)===String(clubId)&&row.estado==='activo');
     const participantLinked=activeRows.some(row=>row.modo==='alumno');
     const familyLinked=activeRows.some(row=>row.modo==='tutor');
@@ -439,6 +445,11 @@ async function openMemberClubLink(club,{onBack,onSelect,onAdminAccess}){
         const result=await repos.kombaxMemberships.requestClaim(match.socio_id);
         toast(result?.already_linked?'Esta ficha ya está vinculada a tu cuenta.':result?.already_pending?'Ya existe una solicitud pendiente para esta ficha.':'Solicitud de vinculación enviada para revisión del club.');
       },{confirmText:'Solicitar vinculación'});
+      return;
+    }
+    const pendingLink=Array.isArray(ownLinks)?ownLinks.find(row=>String(row.club_id)===String(clubId)&&row.estado==='abierta'):null;
+    if(pendingLink){
+      openDetail({title:'Solicitud de vinculación pendiente',subtitle:club.nombre||'',body:'<p>Tu solicitud ya está registrada. El club debe revisarla antes de concederte acceso.</p>'});
       return;
     }
     const requestOptions=participantLinked
@@ -457,6 +468,7 @@ async function openMemberClubLink(club,{onBack,onSelect,onAdminAccess}){
       onSubmit:async values=>{
         const kind=participantLinked?'family':values.request_kind||'member';
         const result=await repos.kombaxMemberships.contactClub(clubId,values.mensaje,kind);
+        if(result?.ok!==true||(!result?.thread_id&&result?.already_linked!==true))throw new Error('No se pudo confirmar la solicitud. Revisa Solicitudes antes de volver a enviarla.');
         toast(result?.already_linked?'Ya tienes el acceso de participante activo.':result?.already_pending?'Ya existe una solicitud pendiente para este club.':'Solicitud recibida. El club revisará tu vinculación; no necesitas otra cuenta ni código.');
         closeModal();
       }
@@ -733,20 +745,49 @@ function applicationFields(type,profile=null,application=null){
 
 async function saveAndSubmitApplication(type,{profile=null,application=null,onBack}={}){
   if(!profile&&!application&&!requireProfileChoice(type))return;
+  let draftId=application?.id||null,uploadedFileKey=null,uploadedDraftId=null;
+  let activeDocuments=null;
+  const refreshDocumentCount=async()=>{
+    if(!draftId)return;
+    try{const status=await repos.kombaxProfiles.applicationDocumentStatus(draftId);if(Number.isInteger(status?.active_documents))activeDocuments=status.active_documents;}catch{}
+  };
+  await refreshDocumentCount();
+  const fields=applicationFields(type,profile,application);
+  const documentField=fields.find(field=>field.name==='documento');
+  const documentStatusText=()=>activeDocuments===null?'':activeDocuments>0?'Documento acreditativo guardado. No es necesario volver a adjuntarlo.':'No hay documentos acreditativos guardados.';
+  if(documentField&&activeDocuments!==null){
+    documentField.required=type!=='media'&&activeDocuments===0;
+    documentField.help=[documentStatusText(),documentField.help].filter(Boolean).join(' ');
+  }
   openForm({
     title:application?.estado==='needs_information'?'Completar solicitud':`Solicitar perfil ${TYPE_LABEL[type]||type}`,
     subtitle:'La solicitud se estudia antes de conceder la identidad oficial. Pagar nunca concede la insignia automáticamente.',
-    width:'900px',fields:applicationFields(type,profile,application),submitText:'Guardar y enviar',
+    width:'900px',fields,submitText:'Guardar y enviar',
     onSubmit:async v=>{
       if(!v.declaration)throw new Error('Debes confirmar la declaración de identidad y representación.');
       const list=String(v.disciplinas||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,12);
       const datos_publicos={ubicacion:v.ubicacion||'',ciudad:v.ciudad||'',provincia:v.provincia||'',disciplinas:list,categoria:v.categoria||'',club_declarado:v.club_declarado||'',territorio:v.territorio||'',pais:v.pais||'',web_publica:v.web_publica||'',lema:v.lema||'',descripcion:v.descripcion||'',instagram:v.instagram||'',tiktok:v.tiktok||'',youtube:v.youtube||'',especialidad_principal:v.especialidad_principal||profile?.profesional_especialidad_principal||'',especialidades_secundarias:String(v.especialidades_secundarias||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,4)};
       const datos_verificacion={responsable:v.responsable||'',rol_responsable:v.rol_responsable||'',evidencia:v.evidencia||'',forma_entidad:v.forma_entidad||'',nombre_legal:v.nombre_legal||'',fecha_nacimiento:v.fecha_nacimiento||'',email:v.email||'',razon_social:v.razon_social||'',tax_id:v.tax_id||'',cif:v.cif||'',email_corporativo:v.email_corporativo||'',email_oficial:v.email_oficial||'',telefono:v.telefono||'',direccion:v.direccion||'',registro_entidad:v.registro_entidad||'',plan_codigo:commercialAudienceForType(type)?(v.plan_codigo||selectedCommercialPlan(type).plan_code||''):'',billing_cycle:commercialAudienceForType(type)?(v.billing_cycle||selectedCommercialPlan(type).billing_cycle||'monthly'):''};
-      const saved=await repos.kombaxProfiles.saveApplication({solicitud_id:application?.id||null,tipo:type,perfil_directo_id:profile?.id||null,nombre_publico:v.nombre_publico,datos_publicos,datos_verificacion,declaracion_aceptada:true});
-      const row=saved?.data||saved;const id=row?.id||application?.id;if(!id)throw new Error('No se pudo verificar el identificador de la solicitud guardada.');
-      if(v.documento)await repos.kombaxProfiles.uploadVerificationDocument(id,type==='club'?(v.tipo_acreditacion||'Documento acreditativo'):'acreditacion',v.documento);
+      const saved=await repos.kombaxProfiles.saveApplication({solicitud_id:draftId,tipo:type,perfil_directo_id:profile?.id||null,nombre_publico:v.nombre_publico,datos_publicos,datos_verificacion,declaracion_aceptada:true});
+      const row=saved?.data||saved;const id=row?.id||draftId;if(!id)throw new Error('No se pudo verificar el identificador de la solicitud guardada.');
+      draftId=id;
+      if(v.documento){
+        const fileKey=[v.documento.name,v.documento.size,v.documento.lastModified,v.documento.type].join('|');
+        if(uploadedDraftId!==id||uploadedFileKey!==fileKey){
+          await repos.kombaxProfiles.uploadVerificationDocument(id,type==='club'?(v.tipo_acreditacion||'Documento acreditativo'):'acreditacion',v.documento);
+          uploadedDraftId=id;uploadedFileKey=fileKey;
+        }
+        await refreshDocumentCount();
+      }
       try{await repos.kombaxProfiles.submitApplication(id);}
-      catch(error){toast('Borrador guardado. Revisa los requisitos antes de reenviar.','warning');throw error;}
+      catch(error){
+        // A lost response must not trigger a second submission. Reconcile with the server.
+        const current=await repos.kombaxProfiles.applications().then(rows=>(Array.isArray(rows)?rows:[]).find(x=>x.id===id)).catch(()=>null);
+        if(!current||!['submitted','under_review','verified'].includes(current.estado)){
+          toast('Borrador guardado. Revisa los requisitos antes de reenviar.','warning');
+          throw error;
+        }
+      }
       if(commercialAudienceForType(type))clearCommercialSelection(type);toast('Solicitud enviada a revisión KOMBAX');await renderDirectProfileHub({onBack});
     }
   });
@@ -872,6 +913,9 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
   try{
     const [rawProfiles,rawApplications,socialProfiles,rawManagedClubs,memberships,memberPublicRaw,teamMemberships]=await Promise.all([repos.kombaxProfiles.mine(),repos.kombaxProfiles.applications(),repos.kombaxSocial.myProfiles().catch(()=>[]),repos.kombaxProfiles.clubs().catch(()=>[]),repos.kombaxMemberships.active(),repos.kombaxIdentity.memberPublicProfile().catch(()=>({})),state.session?.support_mode?[]:backend.accountClubs()]);
     const supportDirect=state.session?.support_mode===true&&state.session?.support_entity_type&&state.session.support_entity_type!=='club';
+    const ownLinkRequests=state.session?.support_mode?[]:await repos.kombaxMemberships.myLinkRequests().catch(()=>null);
+    const linkRows=Array.isArray(ownLinkRequests)?ownLinkRequests:[];
+    const linkState={abierta:'Pendiente',respondida:'Respondida',cerrada:'Cerrada'};
     const profiles=supportDirect?(rawProfiles||[]).filter(x=>String(x.id)===String(state.session.support_entity_id)):(rawProfiles||[]);
     const applications=supportDirect?(rawApplications||[]).filter(x=>String(x.perfil_directo_id)===String(state.session.support_entity_id)):(rawApplications||[]);
     const managedClubs=supportDirect?[]:(rawManagedClubs||[]);
@@ -902,22 +946,23 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
       <section class="gateway-directory premium-surface">
         <div class="gateway-directory-top"><button class="gateway-icon-button" id="kx-hub-back" type="button" aria-label="${t('marketing.gateway.actions.back')}">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<button class="btn btn-ghost btn-sm" id="kx-hub-home" type="button">${icon('home',{size:16})} Inicio</button><span class="gateway-directory-step">${supportDirect?'MODO SOPORTE KOMBAX':esc(t('marketing.space.title'))}</span></div>
         ${supportDirect?`<div class="kx-support-mode-banner embedded"><div>${icon('shieldCheck',{size:18})}<span><strong>MODO SOPORTE KOMBAX</strong><small>${esc(state.session?.support_name||'Perfil')} · ${esc(state.session?.support_reason||'Acceso administrativo auditado')}</small></span></div><button class="btn btn-ghost btn-sm" id="support-mode-exit" type="button">Salir del modo soporte</button></div>`:''}
-        <header class="kx-hub-header"><div><span class="gateway-eyebrow">${supportDirect?'SOPORTE ADMINISTRATIVO':freeUnconfiguredAccount?'CUENTA KOMBAX GRATUITA':memberMemberships.length?'MIEMBRO / PRACTICANTE · CUENTA GRATUITA':familyMemberships.length?'FAMILIAR / TUTOR · CUENTA GRATUITA':'IDENTIDAD GLOBAL'}</span><h1>${esc(supportDirect?(state.session?.support_name||'Perfil KOMBAX'):t('marketing.space.title'))}</h1><p>${supportDirect?'Gestionas esta identidad con tu cuenta Owner real. No se cambia la propiedad ni se añade tu cuenta a su equipo.':freeUnconfiguredAccount?'Tu cuenta gratuita ya puede explorar KOMBAX. Crear la cuenta no te asigna automáticamente un perfil. Puedes explorar Showcase y comprar productos habilitados si cumples los requisitos de compra; elige un perfil o solicita una vinculación solo cuando quieras añadir esas funciones.':memberMemberships.length?'Tu club ha confirmado tu membresía. La publicación Social como Miembro solo se habilita desde esta relación real y activa.':familyMemberships.length?'Tu vínculo familiar/tutor está activo. Puedes navegar, comprar y gestionar la relación con el club, sin obtener automáticamente publicación Social como Miembro.':t('marketing.accountAccess.chooseSpace')}</p></div>${supportDirect?'':`<div class="kx-account-actions" data-account-section="settings"><span>${esc(state.session?.email||'')}</span><button class="btn btn-ghost btn-sm" id="kx-global-change-password">Cambiar contraseña</button><button class="btn btn-ghost btn-sm" id="kx-global-logout">Cerrar sesión</button></div>`}</header>
+        ${supportDirect?'':brandHero({area:'spaces',headline:accountSpacesTitle(),body:t('marketing.accountAccess.chooseSpace')})}
+        <header class="kx-hub-header"><div><span class="gateway-eyebrow">${supportDirect?'SOPORTE ADMINISTRATIVO':freeUnconfiguredAccount?'CUENTA KOMBAX GRATUITA':memberMemberships.length?'MIEMBRO / PRACTICANTE · CUENTA GRATUITA':familyMemberships.length?'FAMILIAR / TUTOR · CUENTA GRATUITA':'IDENTIDAD GLOBAL'}</span><h1>${esc(supportDirect?(state.session?.support_name||'Perfil KOMBAX'):accountSpacesTitle())}</h1><p>${supportDirect?'Gestionas esta identidad con tu cuenta Owner real. No se cambia la propiedad ni se añade tu cuenta a su equipo.':freeUnconfiguredAccount?'Tu cuenta gratuita ya puede explorar KOMBAX. Crear la cuenta no te asigna automáticamente un perfil. Puedes explorar Showcase y comprar productos habilitados si cumples los requisitos de compra; elige un perfil o solicita una vinculación solo cuando quieras añadir esas funciones.':memberMemberships.length?'Tu club ha confirmado tu membresía. La publicación Social como Miembro solo se habilita desde esta relación real y activa.':familyMemberships.length?'Tu vínculo familiar/tutor está activo. Puedes navegar, comprar y gestionar la relación con el club, sin obtener automáticamente publicación Social como Miembro.':t('marketing.accountAccess.chooseSpace')}</p></div>${supportDirect?'':`<div class="kx-account-actions" data-account-section="settings"><span>${esc(state.session?.email||'')}</span><button class="btn btn-ghost btn-sm" id="kx-global-change-password">Cambiar contraseña</button><button class="btn btn-ghost btn-sm" id="kx-global-logout">Cerrar sesión</button></div>`}</header>
         ${freeUnconfiguredAccount?`<section class="premium-empty" data-profile-onboarding><strong>${esc(t('marketing.space.profile'))}</strong><p>${esc(t('marketing.space.noProfile'))}</p><p>El perfil Espectador es gratuito: permite comentar, dar «me gusta» y guardar, sin publicar. Si eliges otro tipo de perfil, publicar requiere su validación; Miembro necesita vinculación aprobada a un club. Tú decides cuándo crear tu perfil.</p></section>`:''}
-        ${supportDirect?'':`<div class="kx-hub-actions ${freeUnconfiguredAccount?'spectator-minimal':''}">${activeAccountPolicy.canCreate?`<button class="btn btn-primary" id="kx-new-profile">Solicitar un perfil</button>`:''}<button class="btn btn-ghost" id="kx-open-social">KOMBAX Social</button><button class="btn btn-ghost" id="kx-open-showcase">Showcase</button><button class="btn btn-ghost" id="kx-open-events">Events</button><button class="btn btn-ghost" id="kx-open-resources">${esc(t('prepilot.resources'))}</button><button class="btn btn-ghost" id="kx-open-plans">Planes y precios</button><button class="btn btn-ghost" id="kx-account-privacy">Privacidad y eliminación</button><button class="btn btn-ghost" id="kx-account-support">Privacidad y soporte</button></div>`}
+        ${supportDirect?'':`<div class="kx-hub-actions ${freeUnconfiguredAccount?'spectator-minimal':''}">${activeAccountPolicy.canCreate?`<button class="btn btn-primary" id="kx-new-profile">Solicitar un perfil</button>`:''}<button class="btn btn-ghost" id="kx-open-social">KOMBAX Social</button><button class="btn btn-ghost" id="kx-open-showcase">Showcase</button><button class="btn btn-ghost" id="kx-open-events">Events</button><button class="btn btn-ghost" id="kx-open-resources">${esc(t('prepilot.resources'))}</button><button type="button" class="btn btn-ghost" id="kx-sport-id" title="${esc(t('profile.sportId.intro'))}">KOMBAX Sport ID · ${esc(t('profile.sportId.print'))}</button><button class="btn btn-ghost" id="kx-open-plans">Planes y precios</button><button class="btn btn-ghost" id="kx-account-privacy">Privacidad y eliminación</button><button class="btn btn-ghost" id="kx-account-support">Privacidad y soporte</button></div>`}
         ${supportDirect?'':`<section class="kx-hub-section" data-account-section="services"><div class="kx-section-title"><h2>${esc(t('marketing.space.servicesTitle'))}</h2></div><div class="kx-profile-owned-grid"><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesEvents'))}</h3><p>${esc(t('marketing.space.servicesEventsBody'))}</p><button class="btn btn-primary" type="button" id="kx-services-events">${esc(t('marketing.space.servicesEventsAction'))}</button></article><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesTickets'))}</h3><p>${esc(t('marketing.space.servicesTicketsBody'))}</p><button class="btn btn-ghost" type="button" id="kx-services-ticketing">${esc(t('marketing.space.servicesEventsAction'))}</button></article><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesSeller'))}</h3><p>${esc(t('marketing.space.servicesSellerBody'))}</p><button class="btn btn-ghost" type="button" id="kx-services-seller">Showcase</button></article><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesSubscriptions'))}</h3><p>${esc(t('marketing.space.servicesSubscriptionsBody'))}</p><button class="btn btn-ghost" type="button" id="kx-services-plans">${esc(t('marketing.space.servicesPlans'))}</button></article></div><p>${esc(t('marketing.space.servicesPilot'))}</p></section>`}
         ${supportDirect?'':'<div id="kx-fed-account-invitations"></div>'}
         <section class="kx-hub-section" data-account-section="clubs"><div class="kx-section-title"><h2>${t('marketing.accountAccess.clubs')}</h2><button class="btn btn-ghost btn-sm" id="kx-account-join-club" type="button">${t('marketing.accountAccess.join')}</button></div><div class="kx-profile-owned-grid">${teamCards}${membershipCards}${(managedClubs||[]).map(c=>`<article class="kx-profile-owned kx-club-identity"><header><div class="direct-profile-icon">${c.logo_url?`<img src="${esc(c.logo_url)}" alt="" loading="lazy">`:featureIcon('club',{size:44})}</div><div><span>${esc(rolesLabel((teamMemberships||[]).find(m=>String(m.club_id)===String(c.club_id))?.roles||[c.coordinacion?'coordinacion':c.rol||'direccion']))}</span><strong>${esc(c.nombre_publico)}</strong><small>${esc([c.ciudad,c.provincia,c.pais].filter(Boolean).join(' · ')||'Perfil oficial de club')}</small></div><b class="kx-state ${c.activo?'ok':'warn'}">${c.activo?'Activo':'Inactivo'}</b></header><p>${esc(c.descripcion||c.lema||'Completa el perfil público de tu Club desde su entorno de gestión.')}</p><div class="kx-profile-tags">${(c.disciplinas||[]).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join('')}<span>Club KOMBAX</span></div><footer><button class="btn btn-primary btn-sm" data-kx-club-enter="${esc(c.club_id)}">Gestionar club</button><button class="btn btn-ghost btn-sm" data-kx-org-services="${esc(c.club_id)}" data-subject-type="club">${esc(t('marketing.space.club'))}</button>${c.social_profile_id?`<button class="btn btn-ghost btn-sm" data-kx-club-public="${esc(c.club_id)}">Ver perfil público</button>`:''}<button class="btn btn-ghost btn-sm" data-kx-club-security="${esc(c.club_id)}">Seguridad y acceso</button><button class="btn btn-ghost btn-sm" data-kx-club-support="${esc(c.club_id)}">Privacidad y soporte</button></footer></article>`).join('')}</div>${teamClubs.length||membershipRows.length||managedClubs.length?'':`<div class="premium-empty compact"><p>${t('marketing.accountAccess.noClubs')}</p></div>`}</section>
         <section class="kx-hub-section" data-account-section="organizations"><div class="kx-section-title"><h2>${esc(t('marketing.space.organizations'))}</h2></div><div class="kx-profile-owned-grid">${profiles.filter(p=>!['competidor','profesional','espectador'].includes(p.tipo)).map(p=>`<article class="kx-profile-owned" data-workspace-profile="${esc(p.id)}"><header><div class="direct-profile-icon">${featureIcon(directTypes.find(x=>x.id===p.tipo)?.icon||'identity',{size:44})}</div><div><span>${esc(TYPE_LABEL[p.tipo]||p.tipo)}</span><strong>${esc(p.nombre_publico)}</strong><small>${esc(p.ubicacion||'Sin ubicación pública')}</small></div><b class="kx-state ${esc(workflowTone(p.workflow_estado))}">${esc(WORKFLOW_LABEL[p.workflow_estado]||p.workflow_estado)}</b></header><p>${esc(p.descripcion||'Completa la presentación pública de este perfil.')}</p><div class="kx-profile-tags">${(p.disciplinas||[]).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join('')}<span>${esc(p.verificacion_estado==='verificado'?(p.servicio_estado==='activa'||p.servicio_estado==='prueba'?'Insignia activa':'Verificado · pendiente de servicio'):'Sin insignia')}</span></div><footer><button class="btn btn-primary btn-sm" data-kx-profile-open-hub="${esc(p.id)}">Abrir ${esc(managedHubTitle(p.tipo))}</button>${['federacion','marca'].includes(p.tipo)?`<button class="btn btn-ghost btn-sm" data-kx-org-services="${esc(p.id)}" data-subject-type="direct_profile">${esc(t('marketing.space.servicesSubscriptions'))}</button>`:''}${p.social_profile_id?`<button class="btn btn-ghost btn-sm" data-kx-profile-public="${esc(p.id)}">Ver perfil público</button>`:''}<button class="btn btn-ghost btn-sm" data-kx-profile-edit="${esc(p.id)}">Editar</button>${supportDirect?'':`<button class="btn btn-ghost btn-sm" data-kx-profile-security="${esc(p.id)}">Seguridad y acceso</button>`}${supportDirect?'':`<button class="btn btn-ghost btn-sm" data-kx-profile-support="${esc(p.id)}">Privacidad y soporte</button>`}${p.tipo==='espectador'?`<button class="btn btn-ghost btn-sm" data-kx-profile-album="${esc(p.id)}">Foto y banner</button>`:['activa','prueba'].includes(p.servicio_estado)?`<button class="btn btn-ghost btn-sm" data-kx-profile-album="${esc(p.id)}">Álbum</button>`:''}${p.tipo!=='espectador'&&p.verificacion_estado!=='verificado'&&!applications.some(a=>a.perfil_directo_id===p.id&&['submitted','under_review','verified'].includes(a.estado))?`<button class="btn btn-primary btn-sm" data-kx-profile-verify="${esc(p.id)}">Solicitar verificación</button>`:''}</footer></article>`).join('')}</div></section>
         <section class="kx-hub-section" data-account-section="profiles"><div class="kx-section-title"><h2>${t('marketing.space.profile')}</h2></div><div class="kx-profile-owned-grid">${spaceModel.hasPersonalProfile?`<article class="kx-canonical-profile" data-personal-profile><strong>${esc(t('marketing.space.publicProfile'))}</strong><h3>${esc(spaceModel.name||state.session?.nombre||'KOMBAX')}</h3><p>${esc(t('marketing.space.oneProfile'))}</p>${spaceModel.socialId?`<button class="btn btn-primary" type="button" data-kx-canonical-public="${esc(spaceModel.socialId)}">${esc(t('marketing.space.publicProfile'))}</button>`:''}<div class="kx-profile-tags">${spaceModel.facets.map(type=>`<span>${esc(TYPE_LABEL[type]||type)}</span>`).join('')}</div></article>`:`<article class="premium-empty" data-no-public-profile><p>${esc(t('marketing.space.noProfile'))}</p><button class="btn btn-primary" id="kx-create-public-profile" type="button">${esc(t('marketing.space.create'))}</button></article>`}${memberPublicCard?`<div class="kx-member-capability">${memberPublicCard}</div>`:''}${profiles.filter(p=>['competidor','profesional','espectador'].includes(p.tipo)).map(p=>`<article class="kx-profile-owned" data-workspace-profile="${esc(p.id)}"><header><div class="direct-profile-icon">${featureIcon(directTypes.find(x=>x.id===p.tipo)?.icon||'identity',{size:44})}</div><div><span>${esc(TYPE_LABEL[p.tipo]||p.tipo)} · ${esc(t('marketing.space.facets'))}</span><strong>${esc(p.nombre_publico)}</strong><small>${esc(p.ubicacion||'Sin ubicación pública')}</small></div><b class="kx-state ${esc(workflowTone(p.workflow_estado))}">${esc(WORKFLOW_LABEL[p.workflow_estado]||p.workflow_estado)}</b></header><p>${esc(p.descripcion||'Completa la presentación pública de este perfil.')}</p><div class="kx-profile-tags">${(p.disciplinas||[]).slice(0,4).map(x=>`<span>${esc(x)}</span>`).join('')}<span>${esc(p.verificacion_estado==='verificado'?(p.servicio_estado==='activa'||p.servicio_estado==='prueba'?'Insignia activa':'Verificado · pendiente de servicio'):'Sin insignia')}</span></div><footer><button class="btn btn-primary btn-sm" data-kx-profile-open-hub="${esc(p.id)}">Abrir ${esc(managedHubTitle(p.tipo))}</button>${['federacion','marca'].includes(p.tipo)?`<button class="btn btn-ghost btn-sm" data-kx-org-services="${esc(p.id)}" data-subject-type="direct_profile">${esc(t('marketing.space.servicesSubscriptions'))}</button>`:''}<button class="btn btn-ghost btn-sm" data-kx-profile-edit="${esc(p.id)}">Editar</button>${supportDirect?'':`<button class="btn btn-ghost btn-sm" data-kx-profile-security="${esc(p.id)}">Seguridad y acceso</button>`}${supportDirect?'':`<button class="btn btn-ghost btn-sm" data-kx-profile-support="${esc(p.id)}">Privacidad y soporte</button>`}${p.tipo==='espectador'?`<button class="btn btn-ghost btn-sm" data-kx-profile-album="${esc(p.id)}">Foto y banner</button>`:['activa','prueba'].includes(p.servicio_estado)?`<button class="btn btn-ghost btn-sm" data-kx-profile-album="${esc(p.id)}">Álbum</button>`:''}${p.tipo!=='espectador'&&p.verificacion_estado!=='verificado'&&!applications.some(a=>a.perfil_directo_id===p.id&&['submitted','under_review','verified'].includes(a.estado))?`<button class="btn btn-primary btn-sm" data-kx-profile-verify="${esc(p.id)}">Solicitar verificación</button>`:''}</footer></article>`).join('')}</div>${memberPublicCard||profiles.length?'':`<div class="premium-empty compact"><p>${t('marketing.accountAccess.noProfiles')}</p></div>`}</section>
-        <section class="kx-hub-section" data-account-section="verification"><div class="kx-section-title"><div><span>REVISIÓN</span><h2>Solicitudes</h2></div><small>${applications.length} solicitud${applications.length===1?'':'es'}</small></div>${applications.length?`<div class="kx-application-grid">${applications.map(a=>applicationCard(a,profileById.get(a.perfil_directo_id),onBack)).join('')}</div>`:'<div class="premium-empty compact"><strong>Sin solicitudes</strong><p>Las verificaciones enviadas aparecerán aquí con su estado.</p></div>'}</section>
+        <section class="kx-hub-section" data-account-section="verification"><div class="kx-section-title"><div><span>REVISIÓN</span><h2>Solicitudes</h2></div><small>${applications.length+linkRows.length} solicitud${applications.length+linkRows.length===1?'':'es'}</small></div>${linkRows.length?`<div class="kx-application-grid">${linkRows.map(l=>`<article class="kx-application-card"><header><div><span>VINCULACIÓN CON CLUB</span><strong>${esc(l.club_name)}</strong></div><b class="kx-state ${l.estado==='abierta'?'warn':'neutral'}">${esc(linkState[l.estado]||l.estado)}</b></header><p>${esc(l.request_kind==='family'?'Familiar / Tutor':'Miembro / Practicante')}</p></article>`).join('')}</div>`:''}${ownLinkRequests===null?'<p class="muted">No se pudo consultar el estado de las vinculaciones.</p>':''}${applications.length?`<div class="kx-application-grid">${applications.map(a=>applicationCard(a,profileById.get(a.perfil_directo_id),onBack)).join('')}</div>`:linkRows.length?'':'<div class="premium-empty compact"><strong>Sin solicitudes</strong><p>Las verificaciones enviadas aparecerán aquí con su estado.</p></div>'}</section>
         <div class="gateway-safety-note"><span class="gateway-safety-icon">${icon('shieldCheck',{size:22})}</span><div><strong>Verificación separada del autorregistro</strong><p>Crear una cuenta o un perfil nunca concede una insignia, un club ni permisos sensibles. La revisión es explícita y trazable.</p></div></div>
       </section>
     </main>`);
     document.getElementById('kx-hub-back')?.addEventListener('click',onBack);
     if(managedClubs.length||teamClubs.length||membershipRows.length){const clubNav=document.querySelector('[data-kx-personal-nav="organizations"]');const clubLabel=clubNav?.querySelector('span:last-child');if(clubLabel)clubLabel.textContent=t('marketing.space.club');}
     const openHome=()=>renderGlobalHome({onBack:()=>renderDirectProfileHub({onBack,pendingType}),pendingType});
-    document.getElementById('kx-hub-home')?.addEventListener('click',openHome);
+    document.getElementById('kx-hub-home')?.addEventListener('click',openHome);document.getElementById('kx-sport-id')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId()).catch(setError));
     document.getElementById('support-mode-exit')?.addEventListener('click',onBack);
     document.getElementById('kx-global-change-password')?.addEventListener('click',()=>openAuthenticatedPasswordChange({onComplete:()=>renderDirectProfiles({onBack})}));
     document.getElementById('kx-global-logout')?.addEventListener('click',async()=>{await backend.signOut();toast('Sesión cerrada');renderDirectProfiles({onBack});});
@@ -985,6 +1030,7 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
       root?.querySelector('[data-kx-space-manage]')?.addEventListener('click',()=>{const target=document.querySelector('.kx-workspace-filters input')||document.getElementById('kx-new-profile');target?.scrollIntoView({block:'center'});target?.focus({preventScroll:true});});
     }
     mountWorkspaceSearch({profiles,preferenceById,onRefresh:()=>renderDirectProfileHub({onBack})});
+    if(!supportDirect&&!state.session?.support_mode)organizeAccountSections();
     const newlyCreatedId=sessionStorage.getItem('kombax_new_profile_id');
     const newlyCreated=newlyCreatedId?profileById.get(newlyCreatedId):null;
     if(newlyCreated&&commercialAudienceForType(newlyCreated.tipo)&&selectedCommercialPlan(newlyCreated.tipo).plan_code){
@@ -1125,6 +1171,43 @@ export async function openWorkspaceIdentitySelector({targets=null,onSelect=null}
     modal.wrap.querySelector('[data-workspace-account]')?.addEventListener('click',()=>{closeModal();openMyAccount({direct:true,onBack:()=>renderGlobalHome()});});
     modal.wrap.querySelector('[data-workspace-request]')?.addEventListener('click',()=>{closeModal();openMyAccount({direct:true,openProfilePicker:true,onBack:()=>renderGlobalHome()});});
   }catch(error){setError(error);}
+}
+
+// Move existing nodes instead of replacing their content or listeners. The account
+// continues to expose all current services, verification and support operations.
+function organizeAccountSections(){
+  const root=document.querySelector('[data-kombax-view="profile-hub"] .gateway-directory');
+  const header=root?.querySelector('.kx-hub-header'), filters=root?.querySelector('.kx-workspace-filters');
+  if(!root||!header)return;
+  const sectionKeys=[
+    ['clubs','marketing.accountAccess.clubs','club'],
+    ['organizations','marketing.space.organizations','users'],
+    ['profiles','marketing.space.profile','user'],
+    ['verification','navigation.routes.enrollments','shieldCheck'],
+    ['services','marketing.space.services','sparkles'],
+    ['settings','marketing.space.settings','settings']
+  ];
+  const entries=sectionKeys.map(([key,label,glyph])=>({key,label,glyph,node:root.querySelector('[data-account-section="'+key+'"]')})).filter(x=>x.node);
+  // Keep the invitations slot with identities, before verification. Never detach
+  // account actions (settings are inside the header) or any support/billing node.
+  let previous=filters||root.querySelector('.kx-space-overview')||header;
+  const invitations=root.querySelector('#kx-fed-account-invitations');
+  for(const entry of entries){
+    if(entry.node===header||header.contains(entry.node))continue;
+    if(entry.key==='verification'&&invitations){previous.after(invitations);previous=invitations;}
+    previous.after(entry.node);previous=entry.node;
+  }
+  const shortcuts=document.createElement('nav');
+  shortcuts.className='kx-account-section-shortcuts';
+  shortcuts.setAttribute('aria-label',accountSpacesTitle());
+  shortcuts.innerHTML=entries.map(({key,label,glyph})=>'<button type="button" class="btn btn-ghost btn-sm" data-kx-account-jump="'+esc(key)+'">'+icon(glyph,{size:17})+'<span>'+esc(t(label))+'</span></button>').join('');
+  header.after(shortcuts);
+  shortcuts.querySelectorAll('[data-kx-account-jump]').forEach(button=>button.onclick=()=>{
+    const target=entries.find(x=>x.key===button.dataset.kxAccountJump)?.node;
+    if(!target)return;
+    target.scrollIntoView({block:'start'});
+    target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+  });
 }
 
 function mountWorkspaceSearch({profiles,preferenceById,onRefresh}){

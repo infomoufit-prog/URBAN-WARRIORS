@@ -1,5 +1,7 @@
+import { t } from '../i18n/index.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
+import { selectAttendanceSessions, canRecordAttendance, attendanceStateLabel, attendanceStartKey, localAttendanceClock } from '../core/tester-fixes-r337.js';
 import { has } from '../core/permissions.js';
 import { esc, dateFmt, isoDate, weekRange, sortSessionsForWeek, humanError } from '../core/utils.js';
 import { pageHeader, card, table, empty, badge, openForm, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
@@ -126,25 +128,73 @@ export async function renderSessions(){
   }catch(e){setError(e);setMainHtml(`${pageHeader('Sesiones')} ${empty('No se pudieron cargar las sesiones',humanError(e))}`)}
 }
 
-export async function renderAttendance(){
-  setMainHtml('<div class="loading-card">Cargando asistencia…</div>');
+export async function renderAttendance(preferredSessionId=''){
+  const tx=(key)=>t(['club','attendance',key].join('.'));
+  const scope=()=>JSON.stringify([state.session?.id,state.session?.club_id,state.session?.rol]);
+  const openedScope=scope();
+  setMainHtml('<div class="loading-card">'+esc(tx('saving'))+'</div>');
   try{
-    const [sessions,groups,members,enrollments,attendance,reservations]=await Promise.all([repos.sessions.list(),repos.groups.list(),repos.members.list(),repos.members.enrollments(),repos.sessions.attendance(),repos.sessions.reservations()]);
-    const today=isoDate();const historicalSessions=sessions.filter(x=>String(x.fecha)<=today).sort((a,b)=>`${b.fecha} ${b.hora_inicio||''}`.localeCompare(`${a.fecha} ${a.hora_inicio||''}`));const activeSessions=(historicalSessions.length?historicalSessions:sessions).slice(0,60);const canAttendance=has(state.session,'attendance'),canCheckin=has(state.session,'checkin');
-    const sessionOptions=activeSessions.map(s=>({value:s.id,label:`${String(s.fecha).slice(0,10)} · ${groups.find(g=>g.id===s.grupo_id)?.nombre||'Grupo'} · ${String(s.hora_inicio||'').slice(0,5)}`}));
-    const selected=activeSessions[0]?.id||'';
-    setMainHtml(`${pageHeader('Asistencia','Confirmación previa + presencia real mediante check-in')}${card('Selecciona sesión',`<div class="field"><label>Sesión</label><select id="attendance-session"><option value="">Selecciona</option>${sessionOptions.map(o=>`<option value="${esc(o.value)}" ${o.value===selected?'selected':''}>${esc(o.label)}</option>`).join('')}</select></div><div id="attendance-board" style="margin-top:16px"></div>`)}`);
-    const board=document.getElementById('attendance-board');
+    const [sessions,groups,members,enrollments,initialAttendance,reservations]=await Promise.all([repos.sessions.list(),repos.groups.list(),repos.members.list(),repos.members.enrollments(),repos.sessions.attendance(),repos.sessions.reservations()]);
+    if(scope()!==openedScope||state.route!=='attendance')return;
+    let attendance=initialAttendance.slice();
+    const zone=state.session?.club?.zona_horaria||state.session?.zona_horaria||'Europe/Madrid';
+    const {options:activeSessions,selected}=selectAttendanceSessions(sessions,preferredSessionId,new Date(),zone);
+    const canAttendance=has(state.session,'attendance'),canCheckin=has(state.session,'checkin');
+    const statusKeys={presente:'present',ausente:'absent',retraso:'late',ausencia_justificada:'excused',pendiente:'pending'};
+    const label=st=>statusKeys[st]?tx(statusKeys[st]):attendanceStateLabel(st);
+    const cancelled=ses=>['cancelada','cancelado'].includes(ses?.estado);
+    const upcoming=activeSessions.find(s=>!cancelled(s)&&attendanceStartKey(s)>=localAttendanceClock(new Date(),zone));
+    const sessionOptions=activeSessions.map(s=>({value:s.id,label:`${String(s.fecha).slice(0,10)} · ${groups.find(g=>g.id===s.grupo_id)?.nombre||'—'} · ${String(s.hora_inicio||'').slice(0,5)}`}));
+    setMainHtml(`<section class="kx-attendance-premium"><header class="kx-attendance-head"><div><h1>${esc(tx('title'))}</h1><p>${esc(tx('subtitle'))}</p></div><button type="button" class="kx-att-help" data-kx-open-assist>${esc(tx('help'))} · Kombax Assist</button></header><section class="kx-att-session"><div id="attendance-summary"></div><label class="kx-att-select" for="attendance-session"><span>${esc(tx('session'))}</span><select id="attendance-session"><option value="">${esc(tx('select'))}</option>${sessionOptions.map(o=>`<option value="${esc(o.value)}" ${o.value===selected?'selected':''}>${esc(o.label)}</option>`).join('')}</select></label></section><div id="attendance-board"></div></section>`);
+    const board=document.getElementById('attendance-board'),summary=document.getElementById('attendance-summary'),selector=document.getElementById('attendance-session');
+    const alive=()=>board.isConnected&&scope()===openedScope&&state.route==='attendance';
+    const pending=new Set(),key=(sid,mid)=>JSON.stringify([sid,mid]);
+    const record=(sid,mid)=>attendance.find(a=>a.sesion_id===sid&&a.socio_id===mid);
+    const replaceRecord=(sid,mid,st)=>{attendance=attendance.filter(a=>a.sesion_id!==sid||a.socio_id!==mid);attendance.unshift({sesion_id:sid,socio_id:mid,estado:st});};
+    const states=['presente','ausente','retraso','ausencia_justificada'];
+    const actionAllowed=(ses,st)=>st==='checkin'?canCheckin&&has(state.session,'checkin')&&canRecordAttendance(ses,'presente',new Date(),zone):canAttendance&&has(state.session,'attendance')&&canRecordAttendance(ses,st,new Date(),zone);
+    const buttonHtml=(ses,mid,st,current)=>`<button type="button" class="kx-att-action ${st==='checkin'?'do-checkin':'set-att'}" data-id="${esc(mid)}" data-status="${st}" ${st==='checkin'?'':`aria-pressed="${st===current}"`} ${(!actionAllowed(ses,st)||pending.has(key(ses.id,mid)))?'disabled aria-disabled="true"':''}>${esc(st==='checkin'?tx('checkin'):label(st))}</button>`;
+    function updateCard(sid,mid){
+      if(!alive()||selector.value!==sid)return;
+      const row=[...board.querySelectorAll('[data-att-member]')].find(el=>el.dataset.attMember===mid);
+      const ses=sessions.find(s=>s.id===sid);if(!row||!ses)return;
+      const st=record(sid,mid)?.estado||'pendiente',busy=pending.has(key(sid,mid));
+      const badgeEl=row.querySelector('[data-att-state]');badgeEl.dataset.state=statusKeys[st]?st:'pendiente';badgeEl.textContent=label(st);
+      row.setAttribute('aria-busy',String(busy));
+      row.querySelectorAll('button[data-status]').forEach(b=>{const action=b.dataset.status;b.disabled=busy||!actionAllowed(ses,action);b.setAttribute('aria-disabled',String(b.disabled));if(action!=='checkin')b.setAttribute('aria-pressed',String(action===st));});
+    }
+    function assertAction(ses,st){
+      if(!alive())throw new Error(tx('contextChanged'));
+      if(!actionAllowed(ses,st))throw new Error(tx(st==='checkin'?!has(state.session,'checkin')?'noPermission':'blockedHint':!has(state.session,'attendance')?'noPermission':'blockedHint'));
+    }
+    async function save(ses,mid,st,payload={}){
+      assertAction(ses,st);
+      const sid=ses.id,k=key(sid,mid);if(pending.has(k))return;
+      pending.add(k);updateCard(sid,mid);
+      try{
+        if(st==='checkin'){
+          await repos.sessions.checkin({sesion_id:sid,socio_id:mid,...payload});
+          if(!alive())return;
+          try{const rows=await repos.sessions.attendance(800);if(!alive())return;const actual=rows.find(a=>a.sesion_id===sid&&a.socio_id===mid);if(!actual){toast(tx('checkinUnconfirmed'),'warning');return;}replaceRecord(sid,mid,actual.estado);toast(tx('checkinSaved'));}
+          catch{if(alive())toast(tx('checkinUnconfirmed'),'warning');}
+        }else{
+          await repos.sessions.saveAttendance({sesion_id:sid,socio_id:mid,estado:st});
+          if(!alive())return;replaceRecord(sid,mid,st);toast(tx('saved'));
+        }
+      }finally{pending.delete(k);updateCard(sid,mid);}
+    }
     const draw=(sid)=>{
-      const ses=sessions.find(s=>s.id===sid);if(!ses){board.innerHTML=empty('Selecciona una sesión');return;}
+      const ses=sessions.find(s=>s.id===sid);if(!ses){summary.innerHTML='';board.innerHTML=empty(tx('noSession'));return;}
+      const future=!cancelled(ses)&&!canRecordAttendance(ses,'presente',new Date(),zone);
       const ids=new Set(enrollments.filter(e=>e.grupo_id===ses.grupo_id&&e.activa).map(e=>e.socio_id));const list=members.filter(m=>ids.has(m.id));const confirmedCount=reservations.filter(r=>r.sesion_id===sid&&r.estado==='confirmada').length;const g=groups.find(x=>x.id===ses.grupo_id);
-      const rows=list.map(m=>{const a=attendance.find(x=>x.sesion_id===sid&&x.socio_id===m.id);const r=reservations.find(x=>x.sesion_id===sid&&x.socio_id===m.id);return `<tr><td><strong>${esc(m.apellidos)}, ${esc(m.nombre)}</strong></td><td>${badge(r?.estado==='confirmada'?'Confirmada':r?.estado==='cancelada'?'Cancelada':'Sin confirmar',r?.estado==='confirmada'?'ok':r?.estado==='cancelada'?'danger':'neutral')}</td><td>${badge(a?.estado||'pendiente',a?.estado==='presente'?'ok':a?.estado==='ausente'?'danger':a?.estado==='retraso'?'warn':'neutral')}</td><td><div class="row-actions">${canAttendance?['presente','ausente','ausencia_justificada','retraso'].map(st=>`<button class="btn btn-ghost btn-sm set-att" data-id="${esc(m.id)}" data-status="${st}">${esc(st)}</button>`).join(''):''}${canCheckin?`<button class="btn btn-primary btn-sm do-checkin" data-id="${esc(m.id)}">Check-in</button>`:''}</div></td></tr>`});
-      board.innerHTML=`<div class="metrics" style="margin-bottom:14px"><div class="metric"><span>Confirmados</span><strong>${confirmedCount}${g?.plazas?`/${g.plazas}`:''}</strong><small>han indicado que asistirán</small></div><div class="metric"><span>Matriculados</span><strong>${list.length}</strong><small>en el grupo</small></div></div>${rows.length?table(['Alumno','Reserva','Asistencia','Acciones'],rows):empty('Sin alumnos matriculados en este grupo')}`;
-      board.querySelectorAll('.set-att').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.sessions.saveAttendance({sesion_id:sid,socio_id:b.dataset.id,estado:b.dataset.status});toast('Asistencia guardada');await renderAttendance();}catch(e){setError(e);b.disabled=false;}}));
-      board.querySelectorAll('.do-checkin').forEach(b=>b.addEventListener('click',()=>openForm({title:'Registrar check-in',fields:[{name:'codigo',label:'Código (si aplica)'},{name:'metodo',label:'Método',type:'select',value:'manual',options:['manual','codigo','qr','nfc'].map(x=>({value:x,label:x}))}],onSubmit:async v=>{await repos.sessions.checkin({sesion_id:sid,socio_id:b.dataset.id,...v});toast('Check-in registrado');await renderAttendance();}})));
+      summary.innerHTML=`<div class="kx-att-session-badges">${upcoming?.id===sid?`<span class="kx-att-next">${esc(tx('next'))}</span>`:''}<span>${esc(tx(cancelled(ses)?'cancelled':future?'future':'current'))}</span></div><div class="kx-att-session-title"><strong>${esc(g?.nombre||'—')}</strong><span>${esc(dateFmt(ses.fecha))} · ${esc(String(ses.hora_inicio||'').slice(0,5))}${ses.hora_fin?' – '+esc(String(ses.hora_fin).slice(0,5)):''}</span></div>`;
+      const rows=list.map(m=>{const st=record(sid,m.id)?.estado||'pendiente',r=reservations.find(x=>x.sesion_id===sid&&x.socio_id===m.id);const rLabel=r?.estado==='confirmada'?tx('confirmed'):r?.estado==='cancelada'?tx('cancelled'):tx('unconfirmed');return `<article class="kx-att-member" data-att-member="${esc(m.id)}" aria-busy="${pending.has(key(sid,m.id))}"><div class="kx-att-person"><span class="kx-att-avatar" aria-hidden="true">${esc(String(m.nombre||'').slice(0,1)+String(m.apellidos||'').slice(0,1))}</span><strong>${esc([m.nombre,m.apellidos].filter(Boolean).join(' '))}</strong></div><div class="kx-att-facts"><div><small>${esc(tx('reservation'))}</small><span class="kx-att-pill" data-state="${r?.estado==='confirmada'?'presente':r?.estado==='cancelada'?'ausente':'pendiente'}">${esc(rLabel)}</span></div><div><small>${esc(tx('status'))}</small><span class="kx-att-pill" data-att-state data-state="${statusKeys[st]?st:'pendiente'}" aria-live="polite">${esc(label(st))}</span></div></div><div class="kx-att-actions">${canAttendance?states.map(st=>buttonHtml(ses,m.id,st,record(sid,m.id)?.estado)).join(''):''}${canCheckin?buttonHtml(ses,m.id,'checkin'):''}</div></article>`;});
+      board.innerHTML=`${future||cancelled(ses)?`<p class="kx-att-note" role="status">${esc(tx(cancelled(ses)?'cancelledHint':'futureHint'))}</p>`:''}<div class="kx-att-metrics"><div><span>${esc(tx('confirmed'))}</span><strong>${confirmedCount}${g?.plazas?'/'+esc(g.plazas):''}</strong></div><div><span>${esc(tx('enrolled'))}</span><strong>${list.length}</strong></div></div><div class="kx-att-list">${rows.length?rows.join(''):empty(tx('noMembers'))}</div>`;
+      board.querySelectorAll('.set-att').forEach(b=>b.addEventListener('click',async()=>{try{await save(ses,b.dataset.id,b.dataset.status);}catch(e){if(alive())toast(humanError(e),'error');}}));
+      board.querySelectorAll('.do-checkin').forEach(b=>b.addEventListener('click',()=>{try{assertAction(ses,'checkin');openForm({title:tx('checkinTitle'),fields:[{name:'codigo',label:tx('code')},{name:'metodo',label:tx('method'),type:'select',value:'manual',options:[['manual','manual'],['codigo','codeMethod'],['qr','qr'],['nfc','nfc']].map(([value,label])=>({value,label:tx(label)}))}],onSubmit:v=>save(ses,b.dataset.id,'checkin',v)});}catch(e){if(alive())toast(humanError(e),'error');}}));
     };
-    document.getElementById('attendance-session')?.addEventListener('change',e=>draw(e.target.value));draw(selected);
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Asistencia')} ${empty('No se pudo cargar la asistencia',humanError(e))}`)}
+    selector.addEventListener('change',e=>draw(e.target.value));draw(selected);
+  }catch(e){if(scope()===openedScope&&state.route==='attendance'){setError(e);setMainHtml(`${pageHeader('Asistencia')} ${empty('No se pudo cargar la asistencia',humanError(e))}`);}}
 }
 
 export async function renderTracking(){

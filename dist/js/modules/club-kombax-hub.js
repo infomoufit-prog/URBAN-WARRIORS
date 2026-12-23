@@ -1,3 +1,4 @@
+import { brandHero } from '../ui/brand-hero.js';
 import { state } from '../core/state.js';
 import { repos } from '../core/repositories.js';
 import { esc } from '../core/utils.js';
@@ -35,7 +36,7 @@ export async function renderClubKombaxHub(){
   try{[publicProfile,social,album]=await Promise.all([repos.clubPublic.one(state.session.club_id).catch(()=>null),clubSocialProfile().catch(()=>null),repos.clubPublic.album(state.session.club_id).catch(()=>[])]);}catch{}
   const photos=(album||[]).filter(x=>x.tipo==='photo'&&x.estado!=='removed').length,videos=(album||[]).filter(x=>x.tipo==='video'&&x.estado!=='removed').length;
   const acting=social?`${social.nombre_publico||club.nombre} · Club`:`${publicProfile?.nombre_publico||club.nombre} · Club`;
-  setMainHtml(`<div class="kx-club-hub">
+  setMainHtml(`<div class="kx-club-hub">${brandHero({area:"profile",headline:"Mi perfil · Club",body:club.nombre_publico||club.nombre||""})}
     ${pageHeader('Perfil del Club','Gestiona la presencia pública de tu club y mantén separada la información interna.','','KOMBAX')}
     <section class="kx-acting-banner"><div>${icon('shieldCheck',{size:24})}</div><div><small>ESTÁS GESTIONANDO</small><strong>${esc(acting)}</strong><span>Las acciones públicas se atribuyen al Club; KOMBAX registra internamente qué miembro del equipo las realiza.</span></div></section>
     ${migrationAssistBanner()}

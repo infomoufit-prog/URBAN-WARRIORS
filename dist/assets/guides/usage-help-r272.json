@@ -104,15 +104,17 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "alumnos ficha socio datos perfil menor tutor",
+      "keywords": "alumnos ficha socio datos perfil menor tutor sport id carnet físico imprimible",
       "steps": [
         "Busca al alumno por nombre o grupo.",
         "Abre su ficha para consultar datos y contexto deportivo.",
-        "Edita únicamente los campos permitidos por tu rol."
+        "Edita únicamente los campos permitidos por tu rol.",
+        "Si tu rol permite emitir Sport ID, abre Alumnos y elige KOMBAX Sport ID; verifica los alumnos elegibles antes de emitir un carnet de nivel 1."
       ],
       "rules": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
-        "Los datos familiares, administrativos y económicos están separados por permisos."
+        "Los datos familiares, administrativos y económicos están separados por permisos.",
+        "El servidor exige 16 años cumplidos, cuenta propia vinculada, alumno activo del club y permisos del emisor. Los niveles superiores corresponden exclusivamente a Owner."
       ],
       "scope": "club",
       "memberOnly": false
@@ -251,7 +253,7 @@
       ],
       "keywords": "asistencia presencia ausencia checkin clase sesión",
       "steps": [
-        "Abre Asistencia y selecciona la sesión correspondiente.",
+        "Abre Asistencia. Se selecciona la próxima sesión por fecha y hora del club, o una sesión en curso; puedes consultar el historial. No marques presencia, ausencia sin justificar, retraso ni check-in antes de que comience. La ausencia justificada sí puede registrarse por adelantado.",
         "Marca la presencia de los alumnos autorizados.",
         "Guarda y revisa el resultado antes de salir."
       ],
@@ -909,17 +911,19 @@
       "roles": [
         "alumno"
       ],
-      "keywords": "perfil kombax banner avatar bio evolución deportiva álbum social identidad alumno",
+      "keywords": "perfil kombax banner avatar bio evolución deportiva álbum social identidad alumno sport id carnet físico imprimir qr",
       "steps": [
         "Abre Mi perfil.",
         "Si KOMBAX Social aún no está activo, completa la activación voluntaria cuando seas elegible.",
         "Edita desde la misma ficha tu banner, avatar, presentación e información deportiva pública.",
-        "Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública."
+        "Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública.",
+        "Desde Mi perfil o Mis espacios, abre KOMBAX Sport ID para solicitar o imprimir la acreditación física si tienes 16 años cumplidos."
       ],
       "rules": [
         "Mi perfil y tu perfil KOMBAX Social son la misma identidad pública; no existe un segundo perfil deportivo visible.",
         "La foto privada de acceso, documentos, cuotas, asistencia y expediente del club permanecen en una capa privada separada.",
-        "Ser Miembro no equivale a Competidor verificado ni concede una insignia KOMBAX."
+        "Ser Miembro no equivale a Competidor verificado ni concede una insignia KOMBAX.",
+        "La acreditación imprimible es diferente del carnet deportivo digital. Entre 16 y 17 años el nombre no se comparte automáticamente; los niveles superiores requieren aprobación."
       ],
       "scope": "club",
       "memberOnly": true
@@ -993,10 +997,11 @@
       "summary": "Seleccionar mi identidad",
       "keywords": "cambiar identidad varios perfiles cuenta espacio marca club federación",
       "steps": [
-        "Abre Seleccionar identidad o Gestionar mi cuenta e identidades.",
+        "Abre Mis espacios o Cambiar de espacio para seleccionar la identidad autorizada.",
         "Elige el club, la marca, la federación o tu identidad personal.",
         "Comprueba el nombre del espacio antes de realizar una acción.",
-        "Cada identidad conserva sus permisos, equipo y servicios."
+        "Cada identidad conserva sus permisos, equipo y servicios.",
+        "Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas."
       ],
       "rules": [],
       "roles": [
@@ -1431,7 +1436,8 @@
         "Comprueba que la verificación y el servicio correspondiente están habilitados para esa operación.",
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
-        "Un perfil público gratuito no habilita por sí solo la venta ni el cobro."
+        "Un perfil público gratuito no habilita por sí solo la venta ni el cobro.",
+        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1566,9 +1572,9 @@
         "En la portada tienes los accesos de Club, Perfil y Explorar Kombax. Debajo de Kombax Assist, abre la explicación «¿Qué es Kombax?». El apartado «Qué puedes hacer» resume Descubrir, clubes, cobros, Events, Showcase, Social, perfiles y federaciones, familias y ayuda.",
         "Pulsa Explorar Showcase para buscar, filtrar y abrir productos sin cuenta. Para comprar o hacer un pedido, inicia sesión o crea una cuenta.",
         "Pulsa Descubrir para buscar peleadores y consultar carnets autorizados. Si el directorio público todavía no está activado, inicia sesión para entrar al espacio Descubrir.",
-        "Pulsa Kombax Social para iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.",
+        "Pulsa Kombax Social para consultar las publicaciones públicas aprobadas cuando la exploración esté habilitada. Para participar, debes iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.",
         "Pulsa Kombax Events. Si la exploración pública de eventos todavía no está activada, inicia sesión para consultar los eventos y participar.",
-        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles."
+        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles. El botón muestra «¿Necesitas ayuda?». La X recoge solo el texto; pulsa el avatar para abrir el chat. Al cambiar de pantalla se recupera el mensaje."
       ],
       "rules": [
         "Que aparezca una tarjeta no activa el directorio público, el catálogo público de eventos, los adjuntos ni los cobros de Stripe.",

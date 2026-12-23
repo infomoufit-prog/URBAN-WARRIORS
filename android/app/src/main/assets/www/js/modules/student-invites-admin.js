@@ -47,17 +47,35 @@ export function validateSenderEmail(form,needsTutor){
  if(needsTutor&&form.confirmed_tutor!==true)throw new Error('Confirma que el correo pertenece al tutor autorizado.');
  return email;
 }
-export function studentMailFeedback(out){
+export function studentMailFeedback(out,error=null){
  if(out?.ok===true){
   if(out.tracking_pending===true||out.tracking_updated===false||out.tracking_recorded===false||out.status==='sent_tracking_pending'||out.status==='accepted_tracking_pending')return {accepted:true,uncertain:true,text:'El proveedor aceptó el correo, pero el historial aún no se ha actualizado. No lo reenvíes por ahora.'};
   if(out.status==='already_sent'||out.deduped===true)return {accepted:true,uncertain:false,text:'La invitación ya se había enviado. No se envió otro correo.'};
   if(out.status==='sent'||out.status==='provider_accepted')return {accepted:true,uncertain:false,text:'Correo enviado. El destinatario aún debe aceptar la invitación.'};
  }
+ const messages={
+  email_not_configured:{uncertain:false,text:'No se ha enviado el correo. El proveedor de correo no está configurado. [email_not_configured]'},
+  tracking_not_configured:{uncertain:false,text:'No se ha enviado el correo. Falta configurar el seguimiento seguro. [tracking_not_configured]'},
+  tracking_unavailable:{uncertain:true,text:'No se ha iniciado el envío: el seguimiento seguro no está disponible. Revisa la invitación antes de reenviar. [tracking_unavailable]'},
+  web_not_configured:{uncertain:false,text:'No se ha enviado el correo. El enlace de acceso no está configurado. [web_not_configured]'},
+  backend_not_configured:{uncertain:false,text:'No se ha enviado el correo. El servicio de invitaciones no está configurado. [backend_not_configured]'},
+  delivery_unconfirmed:{uncertain:true,text:'El envío no está confirmado. No reenvíes hasta revisar el historial.'},
+  invite_expired:{uncertain:false,text:'La invitación ha caducado. Crea una nueva desde el listado.'},
+  invite_not_pending:{uncertain:false,text:'La invitación ya no está pendiente. Actualiza el listado.'},
+  retry_requires_confirmation:{uncertain:false,text:'El intento anterior fue rechazado. Confirma el reenvío desde el listado.'},
+  resend_too_soon:{uncertain:false,text:'Espera dos minutos antes de volver a reenviar.'},
+  email_send_failed:{uncertain:false,text:'El proveedor rechazó el correo. Revisa el destinatario y el estado antes de reenviar.'},
+  invite_not_authorized:{uncertain:false,text:'No tienes permiso para enviar esta invitación desde el espacio actual.'}
+ };
+ // Show only known codes; raw provider or database errors can contain private details.
+ const raw=[out?.error,error?.code,error?.message].filter(Boolean).join(' ');
+ const code=Object.keys(messages).find(key=>raw.split(/[^a-z0-9_]+/i).includes(key));
+ if(code)return {accepted:false,...messages[code]};
  return {accepted:false,uncertain:true,text:'No se pudo confirmar el envío. Revisa el estado antes de reenviar.'};
 }
 async function send(id,resend=false){
  try{return studentMailFeedback(await repos.users.sendStudentInvitation(id,{resend}));}
- catch{return studentMailFeedback(null)}
+ catch(error){return studentMailFeedback(null,error)}
 }
 export async function futureInvite(clubId,email,nombre){
  current(clubId);
@@ -116,6 +134,26 @@ export function openBoundStudentInvite(member,needsTutor,model,reload){
    const feedback=await send(invitation.id);
    setTimeout(()=>resultDetail(invitation.id,email,feedback.text,clubId),320);await reload();
   }});
+}
+// Review an already-issued personal invitation without creating or replacing it.
+export async function reviewStudentInvitation({id,memberId,clubId,actorId},reload){
+ const context=()=>{current(clubId);if(state.session?.id!==actorId)throw new Error(t('errors.generic'));};
+ context();
+ const model=await listStudentInvites();context();
+ if(!model.available)throw new Error(t('errors.generic'));
+ const row=model.rows.find(r=>r.id===id&&r.socio_id===memberId);
+ if(!row||!['pending','sent'].includes(row.status)||!alive(row.expires_at))return false;
+ if(row.delivery_status==='unconfirmed'){toast(studentMailFeedback({error:'delivery_unconfirmed'}).text,'warn');return true;}
+ const email=norm(row.email);
+ confirmDialog(row.status==='sent'?'Reenviar el mismo enlace':'Enviar invitación','No se creará otra invitación. Comprueba el destinatario: '+email,async()=>{
+  context();const latest=await listStudentInvites();context();
+  const fresh=latest.available&&latest.rows.find(r=>r.id===id&&r.socio_id===memberId&&norm(r.email)===email);
+  if(!fresh||!['pending','sent'].includes(fresh.status)||!alive(fresh.expires_at))throw new Error(t('errors.generic'));
+  if(fresh.delivery_status==='unconfirmed'){toast(studentMailFeedback({error:'delivery_unconfirmed'}).text,'warn');return;}
+  const feedback=await send(id,fresh.status==='sent'||fresh.delivery_status==='failed');
+  if(state.session?.id===actorId&&state.session?.club_id===clubId){toast(feedback.text,feedback.accepted?'ok':'warn');await reload();}
+ },{confirmText:row.status==='sent'?'Reenviar':'Enviar correo'});
+ return true;
 }
 export function bindStudentInvitePanel(model,members,ageFromDob,reload){
  const clubId=state.session?.club_id;

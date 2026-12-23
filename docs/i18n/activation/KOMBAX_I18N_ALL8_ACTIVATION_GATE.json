@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T23:51:44.974Z",
+  "generated_at": "2026-12-23T00:44:08.373Z",
   "status": "PASS",
   "enabled_locales": [
     "es",
@@ -13,49 +13,49 @@
   ],
   "catalog": {
     "es": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "en": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "fr": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "pt": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "it": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "de": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "th": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "fil": {
-      "keys": 1899,
+      "keys": 2077,
       "coverage": 100,
       "empty": 0,
       "placeholder_mismatches": 0

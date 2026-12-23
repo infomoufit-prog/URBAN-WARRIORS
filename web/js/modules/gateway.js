@@ -1,3 +1,4 @@
+import {accountSpacesTitle} from '../i18n/r283-workspace-copy.js';
 import { brandHero } from '../ui/brand-hero.js';
 import {publicEntryCopy} from '../i18n/public-entry-r334-copy.js';
 import {publicEntryMarkup,bindPublicEntry} from '../ui/public-entry-r334.js';
@@ -945,8 +946,8 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
       <section class="gateway-directory premium-surface">
         <div class="gateway-directory-top"><button class="gateway-icon-button" id="kx-hub-back" type="button" aria-label="${t('marketing.gateway.actions.back')}">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<button class="btn btn-ghost btn-sm" id="kx-hub-home" type="button">${icon('home',{size:16})} Inicio</button><span class="gateway-directory-step">${supportDirect?'MODO SOPORTE KOMBAX':esc(t('marketing.space.title'))}</span></div>
         ${supportDirect?`<div class="kx-support-mode-banner embedded"><div>${icon('shieldCheck',{size:18})}<span><strong>MODO SOPORTE KOMBAX</strong><small>${esc(state.session?.support_name||'Perfil')} · ${esc(state.session?.support_reason||'Acceso administrativo auditado')}</small></span></div><button class="btn btn-ghost btn-sm" id="support-mode-exit" type="button">Salir del modo soporte</button></div>`:''}
-        ${supportDirect?'':brandHero({area:'spaces',headline:t('marketing.space.title'),body:t('marketing.accountAccess.chooseSpace')})}
-        <header class="kx-hub-header"><div><span class="gateway-eyebrow">${supportDirect?'SOPORTE ADMINISTRATIVO':freeUnconfiguredAccount?'CUENTA KOMBAX GRATUITA':memberMemberships.length?'MIEMBRO / PRACTICANTE · CUENTA GRATUITA':familyMemberships.length?'FAMILIAR / TUTOR · CUENTA GRATUITA':'IDENTIDAD GLOBAL'}</span><h1>${esc(supportDirect?(state.session?.support_name||'Perfil KOMBAX'):t('marketing.space.title'))}</h1><p>${supportDirect?'Gestionas esta identidad con tu cuenta Owner real. No se cambia la propiedad ni se añade tu cuenta a su equipo.':freeUnconfiguredAccount?'Tu cuenta gratuita ya puede explorar KOMBAX. Crear la cuenta no te asigna automáticamente un perfil. Puedes explorar Showcase y comprar productos habilitados si cumples los requisitos de compra; elige un perfil o solicita una vinculación solo cuando quieras añadir esas funciones.':memberMemberships.length?'Tu club ha confirmado tu membresía. La publicación Social como Miembro solo se habilita desde esta relación real y activa.':familyMemberships.length?'Tu vínculo familiar/tutor está activo. Puedes navegar, comprar y gestionar la relación con el club, sin obtener automáticamente publicación Social como Miembro.':t('marketing.accountAccess.chooseSpace')}</p></div>${supportDirect?'':`<div class="kx-account-actions" data-account-section="settings"><span>${esc(state.session?.email||'')}</span><button class="btn btn-ghost btn-sm" id="kx-global-change-password">Cambiar contraseña</button><button class="btn btn-ghost btn-sm" id="kx-global-logout">Cerrar sesión</button></div>`}</header>
+        ${supportDirect?'':brandHero({area:'spaces',headline:accountSpacesTitle(),body:t('marketing.accountAccess.chooseSpace')})}
+        <header class="kx-hub-header"><div><span class="gateway-eyebrow">${supportDirect?'SOPORTE ADMINISTRATIVO':freeUnconfiguredAccount?'CUENTA KOMBAX GRATUITA':memberMemberships.length?'MIEMBRO / PRACTICANTE · CUENTA GRATUITA':familyMemberships.length?'FAMILIAR / TUTOR · CUENTA GRATUITA':'IDENTIDAD GLOBAL'}</span><h1>${esc(supportDirect?(state.session?.support_name||'Perfil KOMBAX'):accountSpacesTitle())}</h1><p>${supportDirect?'Gestionas esta identidad con tu cuenta Owner real. No se cambia la propiedad ni se añade tu cuenta a su equipo.':freeUnconfiguredAccount?'Tu cuenta gratuita ya puede explorar KOMBAX. Crear la cuenta no te asigna automáticamente un perfil. Puedes explorar Showcase y comprar productos habilitados si cumples los requisitos de compra; elige un perfil o solicita una vinculación solo cuando quieras añadir esas funciones.':memberMemberships.length?'Tu club ha confirmado tu membresía. La publicación Social como Miembro solo se habilita desde esta relación real y activa.':familyMemberships.length?'Tu vínculo familiar/tutor está activo. Puedes navegar, comprar y gestionar la relación con el club, sin obtener automáticamente publicación Social como Miembro.':t('marketing.accountAccess.chooseSpace')}</p></div>${supportDirect?'':`<div class="kx-account-actions" data-account-section="settings"><span>${esc(state.session?.email||'')}</span><button class="btn btn-ghost btn-sm" id="kx-global-change-password">Cambiar contraseña</button><button class="btn btn-ghost btn-sm" id="kx-global-logout">Cerrar sesión</button></div>`}</header>
         ${freeUnconfiguredAccount?`<section class="premium-empty" data-profile-onboarding><strong>${esc(t('marketing.space.profile'))}</strong><p>${esc(t('marketing.space.noProfile'))}</p><p>El perfil Espectador es gratuito: permite comentar, dar «me gusta» y guardar, sin publicar. Si eliges otro tipo de perfil, publicar requiere su validación; Miembro necesita vinculación aprobada a un club. Tú decides cuándo crear tu perfil.</p></section>`:''}
         ${supportDirect?'':`<div class="kx-hub-actions ${freeUnconfiguredAccount?'spectator-minimal':''}">${activeAccountPolicy.canCreate?`<button class="btn btn-primary" id="kx-new-profile">Solicitar un perfil</button>`:''}<button class="btn btn-ghost" id="kx-open-social">KOMBAX Social</button><button class="btn btn-ghost" id="kx-open-showcase">Showcase</button><button class="btn btn-ghost" id="kx-open-events">Events</button><button class="btn btn-ghost" id="kx-open-resources">${esc(t('prepilot.resources'))}</button><button type="button" class="btn btn-ghost" id="kx-sport-id" title="${esc(t('profile.sportId.intro'))}">KOMBAX Sport ID · ${esc(t('profile.sportId.print'))}</button><button class="btn btn-ghost" id="kx-open-plans">Planes y precios</button><button class="btn btn-ghost" id="kx-account-privacy">Privacidad y eliminación</button><button class="btn btn-ghost" id="kx-account-support">Privacidad y soporte</button></div>`}
         ${supportDirect?'':`<section class="kx-hub-section" data-account-section="services"><div class="kx-section-title"><h2>${esc(t('marketing.space.servicesTitle'))}</h2></div><div class="kx-profile-owned-grid"><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesEvents'))}</h3><p>${esc(t('marketing.space.servicesEventsBody'))}</p><button class="btn btn-primary" type="button" id="kx-services-events">${esc(t('marketing.space.servicesEventsAction'))}</button></article><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesTickets'))}</h3><p>${esc(t('marketing.space.servicesTicketsBody'))}</p><button class="btn btn-ghost" type="button" id="kx-services-ticketing">${esc(t('marketing.space.servicesEventsAction'))}</button></article><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesSeller'))}</h3><p>${esc(t('marketing.space.servicesSellerBody'))}</p><button class="btn btn-ghost" type="button" id="kx-services-seller">Showcase</button></article><article class="kx-profile-owned"><h3>${esc(t('marketing.space.servicesSubscriptions'))}</h3><p>${esc(t('marketing.space.servicesSubscriptionsBody'))}</p><button class="btn btn-ghost" type="button" id="kx-services-plans">${esc(t('marketing.space.servicesPlans'))}</button></article></div><p>${esc(t('marketing.space.servicesPilot'))}</p></section>`}
@@ -1029,6 +1030,7 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
       root?.querySelector('[data-kx-space-manage]')?.addEventListener('click',()=>{const target=document.querySelector('.kx-workspace-filters input')||document.getElementById('kx-new-profile');target?.scrollIntoView({block:'center'});target?.focus({preventScroll:true});});
     }
     mountWorkspaceSearch({profiles,preferenceById,onRefresh:()=>renderDirectProfileHub({onBack})});
+    if(!supportDirect&&!state.session?.support_mode)organizeAccountSections();
     const newlyCreatedId=sessionStorage.getItem('kombax_new_profile_id');
     const newlyCreated=newlyCreatedId?profileById.get(newlyCreatedId):null;
     if(newlyCreated&&commercialAudienceForType(newlyCreated.tipo)&&selectedCommercialPlan(newlyCreated.tipo).plan_code){
@@ -1169,6 +1171,43 @@ export async function openWorkspaceIdentitySelector({targets=null,onSelect=null}
     modal.wrap.querySelector('[data-workspace-account]')?.addEventListener('click',()=>{closeModal();openMyAccount({direct:true,onBack:()=>renderGlobalHome()});});
     modal.wrap.querySelector('[data-workspace-request]')?.addEventListener('click',()=>{closeModal();openMyAccount({direct:true,openProfilePicker:true,onBack:()=>renderGlobalHome()});});
   }catch(error){setError(error);}
+}
+
+// Move existing nodes instead of replacing their content or listeners. The account
+// continues to expose all current services, verification and support operations.
+function organizeAccountSections(){
+  const root=document.querySelector('[data-kombax-view="profile-hub"] .gateway-directory');
+  const header=root?.querySelector('.kx-hub-header'), filters=root?.querySelector('.kx-workspace-filters');
+  if(!root||!header)return;
+  const sectionKeys=[
+    ['clubs','marketing.accountAccess.clubs','club'],
+    ['organizations','marketing.space.organizations','users'],
+    ['profiles','marketing.space.profile','user'],
+    ['verification','navigation.routes.enrollments','shieldCheck'],
+    ['services','marketing.space.services','sparkles'],
+    ['settings','marketing.space.settings','settings']
+  ];
+  const entries=sectionKeys.map(([key,label,glyph])=>({key,label,glyph,node:root.querySelector('[data-account-section="'+key+'"]')})).filter(x=>x.node);
+  // Keep the invitations slot with identities, before verification. Never detach
+  // account actions (settings are inside the header) or any support/billing node.
+  let previous=filters||root.querySelector('.kx-space-overview')||header;
+  const invitations=root.querySelector('#kx-fed-account-invitations');
+  for(const entry of entries){
+    if(entry.node===header||header.contains(entry.node))continue;
+    if(entry.key==='verification'&&invitations){previous.after(invitations);previous=invitations;}
+    previous.after(entry.node);previous=entry.node;
+  }
+  const shortcuts=document.createElement('nav');
+  shortcuts.className='kx-account-section-shortcuts';
+  shortcuts.setAttribute('aria-label',accountSpacesTitle());
+  shortcuts.innerHTML=entries.map(({key,label,glyph})=>'<button type="button" class="btn btn-ghost btn-sm" data-kx-account-jump="'+esc(key)+'">'+icon(glyph,{size:17})+'<span>'+esc(t(label))+'</span></button>').join('');
+  header.after(shortcuts);
+  shortcuts.querySelectorAll('[data-kx-account-jump]').forEach(button=>button.onclick=()=>{
+    const target=entries.find(x=>x.key===button.dataset.kxAccountJump)?.node;
+    if(!target)return;
+    target.scrollIntoView({block:'start'});
+    target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+  });
 }
 
 function mountWorkspaceSearch({profiles,preferenceById,onRefresh}){

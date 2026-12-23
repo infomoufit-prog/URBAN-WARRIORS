@@ -1,3 +1,4 @@
+import {brandHero} from '../ui/brand-hero.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 // Compatibilidad de regresión 20047 (no ejecutable): UI comunica límite histórico de máximo 15 s por vídeo. R50/R51: límite activo = 60 s.
@@ -129,7 +130,7 @@ function profileArticle(p,{usage=null}={}){
   const banner=resolveIdentityMedia(p,'banner');const type=p.perfil_tipo||p.sujeto_tipo;const profileTheme=type==='club'?themeDefinition(p.theme_id):null;const verification=verificationVisual(type,p.verificado);
   return `<article class="kx-public-profile ${verification==='competitor'?'is-verified-competitor':''} ${verification==='member'?'is-member':''} ${profileTheme?esc(profileTheme.className):''}" ${profileTheme?`data-club-theme="${esc(profileTheme.id)}"`:''}>
     <div class="kx-public-profile-hero">${banner?`<img class="kx-public-banner" src="${esc(banner)}" alt="" style="${esc(bannerPositionStyle(p))}">`:'<div class="kx-public-banner fallback"></div>'}${verification==='competitor'?`<span class="kx-competitor-hero-badge" aria-label="${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}">${icon('shieldCheck',{size:17})}<span>${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}</span></span>`:''}${p.own?`<button type="button" class="kx-profile-manage-trigger" id="kx-public-manage-profile" aria-label="${esc(t('profile.public.manageProfile'))}">${icon('settings',{size:17})}<span>${t('profile.public.manage')}</span></button>`:''}<div class="kx-public-avatar">${avatar(p)}</div></div>
-    <div class="kx-public-title"><div><span class="page-kicker">${esc(identityTypeLabel[type]||type||'KOMBAX')}</span><h3>${esc(p.nombre_publico)}</h3>${verification==='organization'?`<span class="kx-organization-verified">${icon('shieldCheck',{size:15})}${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}</span>`:''}${p.bio?`<p ${contentTranslationAttrs({contentId:p.id,contentType:'public_profile_bio',fieldName:'bio',sourceLocale:p.source_locale||p.idioma||'',visibility:'public'})}>${esc(p.bio)}</p>`:''}</div></div>
+    <div class="kx-public-title"><div><span class="page-kicker">${esc(identityTypeLabel[type]||type||'KOMBAX')}</span><h3>${esc(p.nombre_publico)}</h3><div data-kx-sid-social="${esc(p.id)}"></div>${p.own&&!state.session?.support_mode?'<button type="button" class="btn btn-ghost btn-sm" data-kx-open-personal-sport-id>KOMBAX Sport ID</button>':''}${verification==='organization'?`<span class="kx-organization-verified">${icon('shieldCheck',{size:15})}${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}</span>`:''}${p.bio?`<p ${contentTranslationAttrs({contentId:p.id,contentType:'public_profile_bio',fieldName:'bio',sourceLocale:p.source_locale||p.idioma||'',visibility:'public'})}>${esc(p.bio)}</p>`:''}</div></div>
     ${core(p)}
     ${p.member_variant&&type!=='miembro'?core({...p.member_variant,album:p.album}):''}
     ${personFacetsSection(p)}
@@ -300,7 +301,7 @@ function openPublicAlbum(p){
 }
 
 function bindProfileActions(root,p,{onRefresh,legal=false}={}){
-  bindPublicAlbum(root,p);bindProfilePostMedia(root);
+  bindPublicAlbum(root,p);bindProfilePostMedia(root);void import('../ui/sport-id.js').then(m=>m.fillSportIdBadges(root)).catch(()=>{});root.querySelector('[data-kx-open-personal-sport-id]')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId({profileId:p.perfil_directo_id||null})).catch(()=>{}));
   root.querySelector('#kx-public-manage-profile')?.addEventListener('click',()=>openProfileManagement(p,{onRefresh,legal}));
   root.querySelector('#kx-public-album-more')?.addEventListener('click',()=>openPublicAlbum(p));
   root.querySelector('#kx-public-network')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{await requestNetworkConnection(p,{onSent:()=>{b.textContent='Solicitud enviada';}});}finally{if(b.isConnected&&b.textContent!=='Solicitud enviada')b.disabled=false;}});
@@ -348,14 +349,14 @@ export async function openKombaxPublicProfile(socialId){
   }catch(error){setError(error);return null;}
 }
 
-export async function renderOwnKombaxProfilePage(socialId,{extraHtml='',bindExtra}={}){
+export async function renderOwnKombaxProfilePage(socialId,{extraHtml='',bindExtra,identityHero=false}={}){
   try{
     const p=await repos.kombaxSocial.publicProfile(socialId);if(!p?.id)throw new Error('Tu perfil KOMBAX no está disponible.');const usage=await repos.kombaxSocial.quota(p.id).catch(()=>null);const type=p.perfil_tipo||p.sujeto_tipo;
     p.person_facets=await repos.discovery.personFacets(p.id).catch(()=>null);
     await enrichPersonalCapabilities(p);
     if(type==='marca'&&p.perfil_directo_id)p.brand_business=await repos.brandBusiness.publicProfile(p.perfil_directo_id).catch(()=>null);
-    const refresh=()=>renderOwnKombaxProfilePage(p.id,{extraHtml,bindExtra});
-    setMainHtml(`${profileArticle(p,{usage})}${extraHtml}`);
+    const refresh=()=>renderOwnKombaxProfilePage(p.id,{extraHtml,bindExtra,identityHero});
+    setMainHtml(`${identityHero?brandHero({area:'profile',headline:t('navigation.routes.profile'),body:p.nombre_publico||'KOMBAX'}):''}${profileArticle(p,{usage})}${extraHtml}`);
     const root=document.getElementById('main-view');if(root){bindProfileActions(root,p,{onRefresh:refresh,legal:true});await bindExtra?.(root,p,refresh);}return p;
   }catch(error){setError(error);setMainHtml(`${pageHeader('Mi perfil')}<div class="empty"><strong>No se pudo abrir tu perfil KOMBAX</strong><p>${esc(humanError(error)||'Inténtalo de nuevo.')}</p></div>`);return null;}
 }

@@ -1,3 +1,6 @@
+import {publicEntryCopy} from '../i18n/public-entry-r334-copy.js';
+import {showcasePublicExtra} from '../i18n/r339-release-copy.js';
+import {publicEntryMarkup,bindPublicEntry} from '../ui/public-entry-r334.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
 import { esc } from '../core/utils.js';
@@ -15,32 +18,47 @@ en:['Explore combat','gear','Find products from clubs and brands. Browse without
 };
 const listCopy=()=>strings[getLocale().split('-')[0]]||strings.en;
 const uuid=value=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(String(value||''));
-const safeImage=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}};
+const safeImage=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password&&!/\/storage\/v1\/object\/(sign|authenticated)\//i.test(u.pathname)&&!u.searchParams.has('token')?u.href:'';}catch{return '';}};
 const currency=value=>/^[A-Z]{3}$/.test(String(value||''))?value:'EUR';
 const isInternal=r=>r?.demo===true||SAMPLE_SLUGS.has(r?.slug)||/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST|\bfictici[oa]\b|\bde demostraci[oó]n\b)/i.test([r?.nombre,r?.resumen].join(' '));
-function selectProduct(r,{demo=false}={}){
-  if(!uuid(r?.id)||!String(r?.nombre||'').trim()||!String(r?.resumen||r?.descripcion||'').trim()||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&isInternal(r)))return null;
-  return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda)};
+function selectProduct(r,{demo=false,publicDemoCatalog=false}={}){
+  const publicDemo=publicDemoCatalog&&r?.demo===true&&r?.can_continue===false&&!/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST)/i.test([r?.slug,r?.nombre,r?.resumen].join(' '));
+  if(!uuid(r?.id)||!String(r?.nombre||'').trim()||(!publicDemo&&!String(r?.resumen||r?.descripcion||'').trim())||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&!publicDemo&&isInternal(r)))return null;
+  return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda),demo:publicDemo,canContinue:!publicDemo&&(publicDemoCatalog?r.can_continue===true:r.can_continue!==false)};
 }
-function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
-  const copy=listCopy();
+function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
+  const copy=listCopy(),entry=publicEntryCopy(getLocale());
+  const extra=showcasePublicExtra(getLocale());
   const host=document.getElementById('main-view');
   if(!host)return;
-  host.innerHTML=`<div class="kombax-showcase-page kx-public-showcase">${brandHero({area:'showcase',headline:copy[0],accent:copy[1],body:copy[2]})}<section aria-labelledby="kx-public-shop-title"><h2 id="kx-public-shop-title">${esc(copy[3])}</h2>${demo?`<p class="page-kicker">${esc(copy[16])}</p>`:''}<form class="kx-public-shop-search"><label><span>${esc(copy[4])}</span><input id="kx-public-shop-query" type="search" maxlength="100" placeholder="${esc(copy[4])}"></label><label><span>${esc(copy[6])}</span><select id="kx-public-shop-category"><option value="">${esc(copy[6])}</option></select></label><button class="btn btn-showcase" type="submit">${icon('search',{size:16})} ${esc(copy[5])}</button></form><p data-shop-status role="status"></p><div class="showcase-grid" data-shop-results></div><div class="kx-public-shop-more"></div></section></div>`;
-  const field=host.querySelector('#kx-public-shop-query'), category=host.querySelector('#kx-public-shop-category'), form=host.querySelector('form'), status=host.querySelector('[data-shop-status]'), grid=host.querySelector('[data-shop-results]'), more=host.querySelector('.kx-public-shop-more');
+  host.innerHTML=`<div class="kombax-showcase-page kx-public-showcase kx-public-premium-r337" data-explore-area="showcase">${brandHero({area:'showcase',headline:copy[0],accent:copy[1],body:entry.showcase})}<section class="kx-public-catalog-panel" aria-labelledby="kx-public-shop-title"><div class="kx-public-catalog-heading"><div><span class="page-kicker">${esc(entry.free)}</span><h2 id="kx-public-shop-title">${esc(copy[3])}</h2></div><button type="button" class="btn btn-ghost" data-shop-clear>${esc(extra.clear)}</button></div>${demo?`<p class="page-kicker">${esc(copy[16])}</p>`:''}<form class="kx-public-shop-search"><label><span>${esc(copy[4])}</span><input id="kx-public-shop-query" type="search" maxlength="100" placeholder="${esc(copy[4])}"></label><label><span>${esc(copy[6])}</span><select id="kx-public-shop-category"><option value="">${esc(copy[6])}</option></select></label><button class="btn btn-showcase" type="submit">${icon('search',{size:16})} ${esc(copy[5])}</button></form><p data-shop-status role="status"></p><div class="showcase-grid" data-shop-results></div><div class="kx-public-shop-more"></div></section>${publicEntryMarkup({area:'showcase',signedIn:Boolean(state.session?.id)})}</div>`;
+  bindPublicEntry(host,{onAccount,onProfile});
+  const field=host.querySelector('#kx-public-shop-query'), category=host.querySelector('#kx-public-shop-category'), form=host.querySelector('.kx-public-shop-search'), status=host.querySelector('[data-shop-status]'), grid=host.querySelector('[data-shop-results]'), more=host.querySelector('.kx-public-shop-more');
+  host.querySelector('[data-shop-clear]').addEventListener('click',()=>{field.value='';category.value='';filters={p_query:'',p_categoria:null};void load();});
   let serial=0,detailSerial=0,cursor=null,filters={p_query:'',p_categoria:null},rows=[];
+  // Production browse returns explicitly marked, non-actionable demos. Legacy/local
+  // fallback keeps the previous strict exclusion; no client override of a server denial.
+  const browse=async(args,detail=false)=>{
+    if(!demo){
+      try{return {data:await read('app_kx_public_showcase_browse_r335',{p_id:args.p_id||null,p_query:args.p_query||'',p_categoria:args.p_categoria||null,p_cursor:args.p_cursor||null,p_cursor_id:args.p_cursor_id||null,p_limit:args.p_limit||PAGE_SIZE}),publicDemoCatalog:true};}
+      catch(error){if(!/PGRST202|42883|could not find the function|does not exist/i.test([error?.code,error?.message].join(' ')))throw error;}
+    }
+    const {p_id,...legacyArgs}=args;
+    return {data:detail&&exactDetail?await read('app_kx_public_showcase_detail_r330',{p_id}):await read('app_kombax_showcase_list_v054',legacyArgs),publicDemoCatalog:false};
+  };
   const displayPrice=(item)=>new Intl.NumberFormat(getLocale(),{style:'currency',currency:item.currency}).format(item.price);
   const image=(item)=>item.image?`<img src="${esc(item.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div>${icon('shoppingBag',{size:32})}<span>${esc(item.category||'Showcase')}</span></div>`;
   async function productDetail(item,{restored=false}={}){
     const generation=++detailSerial;let fresh,failed=false;
-    try{const data=exactDetail?await read('app_kx_public_showcase_detail_r330',{p_id:item.id}):await read('app_kombax_showcase_list_v054',{p_query:item.name,p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE});fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo})).find(r=>r?.id===item.id);}catch{failed=true}
+    try{const {data,publicDemoCatalog}=await browse({p_id:item.id,p_query:item.name||'',p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE},true);fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo,publicDemoCatalog})).find(r=>r?.id===item.id);}catch{failed=true}
     if(!host.isConnected||!grid.isConnected||generation!==detailSerial)return;
-    if(!fresh){status.textContent=failed?copy[12]:copy[10];if(!failed)onUnavailable(item.id);return;}item=fresh;if(onSelected(item.id,{restored})===false)return;
-    const detail=openDetail({title:item.name,subtitle:item.brand||'Showcase',width:'820px',className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${image(item)}</div><div><span class="page-kicker">${esc(item.category||'Showcase')}</span><p>${esc(item.description)}</p>${item.price===null?'':`<div class="showcase-reference-price"><span>${esc(copy[15])}</span><strong>${esc(displayPrice(item))}</strong></div>`}<p>${esc(copy[17])}</p></div></div>`,actions:`<button type="button" class="btn btn-showcase" id="kx-public-shop-buy">${esc(state.session?.id?copy[9]:copy[8])}</button>`});
-    detail.wrap.querySelector('#kx-public-shop-buy')?.addEventListener('click',()=>{detail.close();onPurchase?.({id:item.id,name:item.name});});
+    if(!fresh){status.textContent=failed?copy[12]:copy[10];if(!failed)onUnavailable(item.id);return;}item=fresh;if(item.canContinue&&onSelected(item.id,{restored})===false)return;
+    const detail=openDetail({title:item.name,subtitle:item.brand||'Showcase',width:'820px',className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${image(item)}</div><div><span class="page-kicker">${esc(item.category||'Showcase')}</span><p>${esc(item.description)}</p>${item.price===null?'':`<div class="showcase-reference-price"><span>${esc(copy[15])}</span><strong>${esc(displayPrice(item))}</strong></div>`}<p>${esc(item.canContinue?copy[17]:item.demo?extra.demo:extra.info)}</p></div></div>`,actions:item.canContinue?`<button type="button" class="btn btn-showcase" id="kx-public-shop-buy">${esc(state.session?.id?entry.purchase:entry.purchaseGate)}</button><button type="button" class="btn btn-ghost" id="kx-public-shop-contact">${esc(state.session?.id?entry.contact:entry.contactGate)}</button>`:''});
+    if(!item.canContinue)return;
+    for(const action of ['buy','contact'])detail.wrap.querySelector('#kx-public-shop-'+action)?.addEventListener('click',()=>{detail.close();onPurchase?.({id:item.id,name:item.name});});
   }
   function draw(){
-    grid.innerHTML=rows.map(item=>`<article class="showcase-item"><div class="showcase-item-visual">${image(item)}</div><div class="showcase-item-body"><span class="page-kicker">${esc(item.brand)}</span><h3>${esc(item.name)}</h3><p>${esc(item.summary)}</p>${item.price===null?'':`<p><strong>${esc(displayPrice(item))}</strong> <small>${esc(copy[15])}</small></p>`}<button type="button" class="btn btn-ghost" data-public-product="${esc(item.id)}" aria-label="${esc(copy[7]+': '+item.name)}">${esc(copy[7])} ${icon('arrowUpRight',{size:14})}</button></div></article>`).join('');
+    grid.innerHTML=rows.map(item=>`<article class="showcase-item"><div class="showcase-item-visual">${image(item)}</div><div class="showcase-item-body"><span class="page-kicker">${esc(item.brand)}${item.demo?` · ${esc(copy[16])}`:''}</span><h3>${esc(item.name)}</h3><p>${esc(item.summary)}</p>${item.price===null?'':`<p><strong>${esc(displayPrice(item))}</strong> <small>${esc(copy[15])}</small></p>`}${item.canContinue?'':`<small class="kx-public-item-state">${esc(item.demo?extra.demo:extra.info)}</small>`}<button type="button" class="btn ${item.canContinue?'btn-showcase':'btn-ghost'}" data-public-product="${esc(item.id)}" aria-label="${esc(copy[7]+': '+item.name)}">${esc(copy[7])} ${icon('arrowUpRight',{size:14})}</button></div></article>`).join('');
     grid.querySelectorAll('[data-public-product]').forEach(button=>button.addEventListener('click',()=>{const item=rows.find(x=>x.id===button.dataset.publicProduct);if(item)productDetail(item);}));
   }
   function action(label,fn){more.innerHTML='';const button=document.createElement('button');button.type='button';button.className='btn btn-ghost';button.textContent=label;button.addEventListener('click',fn);more.append(button);}
@@ -51,14 +69,14 @@ function mountPublicShowcase({onPurchase,read=backend.publicRpc.bind(backend),de
     if(!append){rows=[];cursor=null;grid.innerHTML='';}
     status.textContent=copy[11];
     try{
-      const data=await read('app_kombax_showcase_list_v054',{...filters,p_cursor:previous?.date||null,p_cursor_id:previous?.id||null,p_limit:PAGE_SIZE});
+      const {data,publicDemoCatalog}=await browse({...filters,p_cursor:previous?.date||null,p_cursor_id:previous?.id||null,p_limit:PAGE_SIZE});
       if(request!==serial||!host.isConnected)return;
       if(!Array.isArray(data))throw new Error('Invalid public catalog');
       const last=data.at(-1);
       cursor=data.length===PAGE_SIZE&&uuid(last?.id)&&last.publicado_en?{id:last.id,date:last.publicado_en}:null;
       const seen=new Set(rows.map(item=>item.id));
-      for(const row of data){const item=selectProduct(row,{demo});if(item&&!seen.has(item.id)){seen.add(item.id);rows.push(item);}}
-      status.textContent=rows.length?'':copy[10];
+      for(const row of data){const item=selectProduct(row,{demo,publicDemoCatalog});if(item&&!seen.has(item.id)){seen.add(item.id);rows.push(item);}}
+      status.textContent=rows.length?`${rows.length} ${extra.found}`:filters.p_query?extra.none(filters.p_query):copy[10];
       draw();if(cursor&&(cursor.id!==previous?.id||cursor.date!==previous?.date))action(copy[14],()=>void load(true));
     }catch{if(request!==serial||!host.isConnected)return;status.textContent=copy[12];action(copy[13],()=>void load(append));}
   }

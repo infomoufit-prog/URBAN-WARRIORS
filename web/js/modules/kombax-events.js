@@ -4,6 +4,7 @@ import {mountEventParticipantChat} from './event-participant-chat-r315.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
 import { backend } from '../core/backend.js';
+import { eventDisplayImage } from '../core/public-event-art-r337.js';
 import { readPublicVisibility,publicationFeedback } from '../core/public-visibility-r337.js';
 import { esc } from '../core/utils.js';
 import { setMainHtml, setAppHtml, openDetail, openForm, toast, closeModal } from '../ui/components.js';
@@ -149,7 +150,7 @@ const URBAN_WARRIORS_JIUJITSU_DEMO_ASSETS=Object.freeze([
   {id:'b226ce6a-3fa9-58c2-9d25-5b5c3d2af4b8',file:'results-highlights.webp',titulo:'Resultados & highlights · plantilla postevento',momento:'posterior',destacado:true,orden:15}
 ]);
 
-const safeImage=value=>{let v=String(value||'').trim();if(/^https:\/\/(?:www\.)?kombax\.es\/assets\/demo-events\//i.test(v))v=v.replace(/^https:\/\/(?:www\.)?kombax\.es\//i,'./');return /^(https?:\/\/|\.\/|\/)/i.test(v)?v:''};
+const safeImage=value=>eventDisplayImage(value,{allowExamples:examplesAllowed()});
 const safeExternal=value=>/^https:\/\/[^\s]+$/i.test(String(value||'').trim())?String(value).trim():'';
 const localPoster=(theme='fight')=>`./assets/events/templates/event-poster-${['arena','federation','seminar'].includes(theme)?theme:'fight'}.svg`;
 const typeLabel=value=>TYPE_LABEL[value]||'Evento deportivo';
@@ -350,6 +351,7 @@ function renderList({force=false}={}){
   if(list.length)host.innerHTML=list.map(eventCard).join('');
   else if(discoveryError&&!filtered)host.innerHTML=eventDiscoveryRecovery();
   else host.innerHTML=visualEmpty({filtered});
+  bindFightImageFallbacks(host);bindEventCoverFallbacks(host);
   host.querySelector('#kx-events-retry')?.addEventListener('click',()=>void loadDiscovery({append:false}));
   host.querySelector('#kx-events-reset-filters')?.addEventListener('click',()=>{resetEventFilters();void loadDiscovery({append:false});});
   host.querySelectorAll('.kx-event-open').forEach(button=>button.addEventListener('click',()=>openEvent(button.dataset.kxEvent)));
@@ -449,7 +451,7 @@ const resolvedFighterPhoto=(value,name)=>{
   const local=URBAN_DEMO_FIGHTER_LOCAL[String(name||'').trim()]||SEMINAR_DEMO_PARTICIPANT_LOCAL[String(name||'').trim()];
   // Demo/pilot portraits are packaged with the build. Prefer the packaged binary in every runtime
   // so a stale or unavailable remote demo URL can never break Fight Cards, Main Event or participants.
-  if(local)return local;
+  if(local&&examplesAllowed())return local;
   return safeImage(value)||fighterFallback;
 };
 const fighterPhoto=p=>resolvedFighterPhoto(p?.foto_url,p?.nombre_publico);
@@ -660,7 +662,14 @@ function openEventPosterViewer(event,src=poster(event)){
   const keys=e=>{if(e.key==='Escape')close();};
   overlay.querySelector('.kx-event-poster-lightbox-close')?.addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});document.addEventListener('keydown',keys);requestAnimationFrame(()=>overlay.classList.add('is-open'));
 }
+function bindEventCoverFallbacks(root){
+  root.querySelectorAll('[data-kx-event-poster-motion]').forEach(img=>{
+    const fallback=()=>{if(img.dataset.kxCoverFallback==='1')return;img.dataset.kxCoverFallback='1';img.src=localPoster('fight');};
+    if(img.complete&&img.naturalWidth===0)fallback();else img.addEventListener('error',fallback,{once:true});
+  });
+}
 function bindEventPosterInteractions(root,event){
+  bindEventCoverFallbacks(root);
   root.querySelectorAll('[data-kx-event-poster-open]').forEach(node=>{
     const open=e=>{if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;if(e.type==='keydown')e.preventDefault();openEventPosterViewer(event,node.currentSrc||node.src||poster(event));};
     node.addEventListener('click',open);node.addEventListener('keydown',open);
@@ -1299,7 +1308,7 @@ export async function openEvent(id,{forceRefresh=false}={}){
   if(feedbackTimer)clearTimeout(feedbackTimer);setEventCardOpening(key,false);if(openSeq!==eventOpenSeq)return;if(feedbackWrap&&!feedbackWrap.isConnected)return;if(!event){openEventRecovery(key,{missing:true});return;}
   if(state.session)repos.kombaxEvents.track('event_view',event.id,'events').catch(()=>{});
   let ticketAccess=null;if(state.session&&internalTicketing(event)){try{ticketAccess=await repos.kombaxEvents.ticketAccessStatus(event.id);}catch{ticketAccess=null;}}
-  const place=venueLine(event),entities=Array.isArray(event.entities)?event.entities:[],participants=Array.isArray(event.participants)?event.participants:[],fights=Array.isArray(event.fights)?event.fights:[];let media=Array.isArray(event.media)?event.media:[];if(event.slug===URBAN_WARRIORS_JIUJITSU_DEMO_SLUG){const demoMedia=demoUrbanAlbumMedia(event,fights);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}if(event.slug===URBAN_WARRIORS_MUAY_THAI_SEMINAR_SLUG){const demoMedia=demoUrbanMuayThaiSeminarMedia(event);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}const actors=participationContexts();const canSubmit=registrationStatus(event)==='abiertas'&&actors.length>0;const status=eventStatus(event);const eventName=publicText(event.nombre,'KOMBAX Evento');const eventSummary=publicText(event.resumen||event.descripcion||'');const heroEvent={...event,entities,fights,main_event:pickMainFight(event,fights)||event.main_event};
+  const place=venueLine(event),entities=Array.isArray(event.entities)?event.entities:[],participants=Array.isArray(event.participants)?event.participants:[],fights=Array.isArray(event.fights)?event.fights:[];let media=Array.isArray(event.media)?event.media:[];if(examplesAllowed()&&event.slug===URBAN_WARRIORS_JIUJITSU_DEMO_SLUG){const demoMedia=demoUrbanAlbumMedia(event,fights);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}if(examplesAllowed()&&event.slug===URBAN_WARRIORS_MUAY_THAI_SEMINAR_SLUG){const demoMedia=demoUrbanMuayThaiSeminarMedia(event);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}const actors=participationContexts();const canSubmit=registrationStatus(event)==='abiertas'&&actors.length>0;const status=eventStatus(event);const eventName=publicText(event.nombre,'KOMBAX Evento');const eventSummary=publicText(event.resumen||event.descripcion||'');const heroEvent={...event,entities,fights,main_event:pickMainFight(event,fights)||event.main_event};
   const actions=`<button type="button" class="btn btn-ghost" id="kx-event-interest">${icon('heart',{size:15})} <span data-kx-event-interest-label>${event.engagement?.mi_estado?'Guardado':'Me interesa'}</span></button><button type="button" class="btn btn-ghost" id="kx-event-share">${icon('arrowUpRight',{size:15})} Compartir</button><button type="button" class="btn btn-ghost" id="kx-event-qr">QR</button><button type="button" class="btn btn-ghost" id="kx-event-report">Reportar</button>${ticketAccess?.can_checkin?`<button type="button" class="btn btn-primary" id="kx-event-access-scan">${icon('checkin',{size:15})} Escanear QR</button>`:''}${!event.can_manage?`<button type="button" class="btn btn-ghost" id="kx-event-visual">${icon('sparkles',{size:15})} Visual</button>`:''}`;
   const training=isTrainingEvent(event),acceptedCount=Number(event.participants_accepted_count??participants.filter(x=>x.estado_inscripcion==='aceptada').length);const preparationRows=[];
   const competitionSections=training?'':`${mainEventFeature(heroEvent,fights)}<section id="kx-event-fight-card">${fightsSection(event,fights,media)}</section>`;
@@ -1464,7 +1473,7 @@ function wireEventVisualEditor(modal,event,{visualFirst=false}={}){
   panel.innerHTML=`<div class="kx-event-visual-editor-head"><div><span>PORTADA VISUAL</span><strong>Arrastra la imagen para decidir qué parte debe quedar visible.</strong><small>El encuadre se guarda para que la cartelera y la página del evento respeten la composición elegida.</small></div><div class="kx-event-visual-tabs"><button type="button" class="active" data-kx-visual-kind="banner">Banner</button><button type="button" data-kx-visual-kind="cartel">Cartel</button></div></div><div class="kx-event-editor-stage" data-kx-event-editor-stage><img alt="Vista previa del evento"><div class="kx-event-editor-safe"><span>ZONA SEGURA</span></div><div class="kx-event-editor-drag-hint">Arrastra para reencuadrar</div></div><div class="kx-event-focus-readout"><span>Horizontal <b data-kx-focus-x>50%</b></span><span>Vertical <b data-kx-focus-y>50%</b></span><button type="button" class="btn btn-ghost btn-sm" data-kx-focus-reset>Restablecer encuadre</button></div>`;
   actions.before(panel);
   const stage=panel.querySelector('[data-kx-event-editor-stage]'),image=stage.querySelector('img');let kind='banner';let moving=false;const previews={banner:'',cartel:''};
-  const input=n=>form.elements[n];const currentUrl=k=>{const file=input(`${k}_file`)?.files?.[0];if(file){if(!previews[k])previews[k]=URL.createObjectURL(file);return previews[k];}return visualUrl(input(`${k}_url`)?.value)||visualUrl(k==='banner'?event?.banner_url:event?.cartel_url)||localPoster(event?.tema_visual)};
+  const input=n=>form.elements[n];const currentUrl=k=>{const file=input(`${k}_file`)?.files?.[0];if(file){if(!previews[k])previews[k]=URL.createObjectURL(file);return previews[k];}return safeImage(input(`${k}_url`)?.value)||safeImage(k==='banner'?event?.banner_url:event?.cartel_url)||localPoster(event?.tema_visual)};
   const values=k=>({x:focusPct(input(`${k}_focus_x`)?.value),y:focusPct(input(`${k}_focus_y`)?.value)});
   const render=()=>{const f=values(kind);image.src=currentUrl(kind);image.style.objectPosition=`${f.x}% ${f.y}%`;panel.querySelector('[data-kx-focus-x]').textContent=`${Math.round(f.x)}%`;panel.querySelector('[data-kx-focus-y]').textContent=`${Math.round(f.y)}%`;panel.querySelectorAll('[data-kx-visual-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kxVisualKind===kind));};
   const setFocus=(x,y)=>{if(input(`${kind}_focus_x`))input(`${kind}_focus_x`).value=String(Math.round(focusPct(x)));if(input(`${kind}_focus_y`))input(`${kind}_focus_y`).value=String(Math.round(focusPct(y)));render();};

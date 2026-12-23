@@ -15,12 +15,17 @@ const accessCopy={
 };
 const copy=()=>accessCopy[helpLocale().split('-')[0]]||accessCopy.en;
 function syncLauncher(){
- const hint=root?.querySelector('[data-assist-launcher-hint]');
+ if(!root)return;
+ const hint=root.querySelector('[data-assist-launcher-hint]');
  const label='Kombax Assist · '+copy()[context.userId?'member':'guest'];
  const title=root?.querySelector('[data-assist-launcher-title]');if(title&&title.textContent!==dockText().help)title.textContent=dockText().help;
  if(hint&&hint.textContent!==label)hint.textContent=label;
+ const launcher=root.querySelector('.kx-usage-help-launcher'),dismiss=root.querySelector('[data-assist-dismiss-label]');
+ const help=dockText().help,closeLabel=dockText().dismiss;
+ launcher?.setAttribute('aria-label',help+' · '+label);launcher?.setAttribute('title',help);
+ dismiss?.setAttribute('aria-label',closeLabel);dismiss?.setAttribute('title',closeLabel);
 }
-const dockCopy={es:{help:'¿Necesitas ayuda?',left:'Mover a la izquierda',right:'Mover a la derecha'},ca:{help:'Necessites ajuda?',left:"Mou a l’esquerra",right:'Mou a la dreta'},en:{help:'Need help?',left:'Move to the left',right:'Move to the right'}};
+import {ASSIST_DOCK_COPY as dockCopy} from '../i18n/r339-release-copy.js';
 const dockText=()=>dockCopy[helpLocale().split('-')[0]]||dockCopy.en;
 const dockPreference='kombax.assist.dock.v1';
 function readDock(){try{return localStorage.getItem(dockPreference)==='left'?'left':'right';}catch{return 'right';}}
@@ -28,6 +33,15 @@ let dockSide=readDock();
 function syncDock(){if(!root)return;root.dataset.assistSide=dockSide;const toggle=root.querySelector('[data-help-dock]');if(toggle)toggle.textContent=dockText()[dockSide==='left'?'right':'left'];}
 function moveDock(){dockSide=dockSide==='left'?'right':'left';try{localStorage.setItem(dockPreference,dockSide);}catch{}syncDock();}
 let launcherOrigin=null,replyTimer=0;
+// Dismissal is local to the current screen; it never disables Assist or opens a chat.
+function setLauncherLabel(expanded,{focus=false}={}){
+ if(!root)return;
+ root.dataset.assistLabel=expanded?'expanded':'collapsed';
+ const dismiss=root.querySelector('[data-assist-dismiss-label]'),copy=root.querySelector('.kx-assist-launcher-copy'),launcher=root.querySelector('.kx-usage-help-launcher');
+ if(dismiss){dismiss.disabled=!expanded;dismiss.tabIndex=expanded?0:-1;dismiss.setAttribute('aria-hidden',String(!expanded));}
+ copy?.setAttribute('aria-hidden',String(!expanded));
+ if(focus)launcher?.focus({preventScroll:true});
+}
 function signalReply(){if(!root||!opened||!question)return;clearTimeout(replyTimer);root.dataset.assistReply='true';const currentRoot=root;replyTimer=setTimeout(()=>{if(root===currentRoot)delete currentRoot.dataset.assistReply;},1150);}
 function clearReply(){clearTimeout(replyTimer);if(root)delete root.dataset.assistReply;}
 let installed=false,root=null,context={},key='',epoch=0,opened=false,catalog=null,quota=null,credits=null,ticketId='',question='',pending=null,busy=false,channel='',conversation=[],questionHistory=[],getClubRoutes=()=>[];
@@ -69,21 +83,33 @@ async function loadOrgModes(){
 function activeSurface(){const explorer=document.querySelector('[data-public-explorer]')?.dataset.publicExplorer;if(['events','social'].includes(explorer))return explorer;if(document.querySelector('.kx-conversations-page,[data-kx-messaging-view]'))return 'conversations';if(document.querySelector('.kombax-social-page'))return 'social';if(document.querySelector('.kombax-events-page'))return 'kombax-events';if(document.querySelector('.kombax-showcase-page,.kx-public-showcase'))return 'showcase';if(document.querySelector('.fv2-shell'))return 'finance';if(document.querySelector('[data-kombax-view="directory"]'))return 'public-directory';return state.route;}
 function current(){if(publicOnly)return resolveUsageHelpContext(null,null,publicRoute,true);const initial=Boolean(document.querySelector('[data-kx-usage-help-initial],.kx-type-picker,[data-kombax-view="profiles"],[data-kombax-view="identity-intro"],[data-kombax-view="member-family-intro"]'));return resolveUsageHelpContext(state.session,usageWorkspaceContext(),activeSurface(),initial);}
 // Do not cover sensitive credentials or a payment confirmation; normal module help remains available.
-function sensitiveOverlay(){return Boolean(document.querySelector('#modal-layer input[type="password"],#modal-layer .kx-terminal-pos,#modal-layer [data-kx-pos-result],#modal-layer .showcase-detail,#modal-layer [data-explorer-engage]'))||new URLSearchParams(location.search).has('payment')||new URLSearchParams(location.search).has('payments');}
+function sensitiveOverlay(){return Boolean(document.querySelector('#modal-layer input[type="password"],#modal-layer input[autocomplete="one-time-code"],#modal-layer input[autocomplete^="cc-"],#modal-layer .kx-terminal-pos,#modal-layer [data-kx-pos-result],#modal-layer .kx-social-immersive-modal'))||new URLSearchParams(location.search).has('payment')||new URLSearchParams(location.search).has('payments');}
+function syncModalHelp(blocked){
+ const modal=document.getElementById('modal-layer'),header=modal?.querySelector('.modal-head');
+ const existing=modal?.querySelector('[data-assist-modal-entry]');
+ if(blocked||!header){existing?.remove();delete root.dataset.assistInline;return;}
+ let row=existing;
+ if(!row){row=document.createElement('div');row.className='kx-assist-modal-entry';row.dataset.assistModalEntry='true';const button=document.createElement('button');button.type='button';button.dataset.kxOpenAssist='';button.setAttribute('aria-controls','kx-usage-help-panel');button.setAttribute('aria-expanded','false');const image=document.createElement('img');image.src=avatar;image.alt='';image.width=26;image.height=26;const label=document.createElement('span');button.append(image,label);row.append(button);header.insertAdjacentElement('afterend',row);}
+ const label=row.querySelector('span');if(label.textContent!==dockText().help)label.textContent=dockText().help;
+ root.dataset.assistInline='true';
+}
 function sync(){
- const next=current(),nextKey=usageHelpContextKey(next),routeChanged=context.route!==next.route;context=next;
+ const next=current(),nextKey=usageHelpContextKey(next),routeChanged=context.route!==next.route,identityChanged=nextKey!==key;context=next;
  if(!usageHelpVisible(context))opened=false;
  if(nextKey!==key){clearReply();key=nextKey;epoch++;quota=null;credits=null;channel='';conversation=[];questionHistory=[];ticketId='';question='';pending=null;busy=false;if(opened){renderPanel();loadQuota();loadOrgModes();}}
  if(!document.getElementById('kx-usage-help-root'))mount();
- root.hidden=!usageHelpVisible(context)||sensitiveOverlay();root.dataset.assistSurface=String(context.route||"");if(root.hidden&&opened){opened=false;clearReply();launcherOrigin?.setAttribute("aria-expanded","false");launcherOrigin=null;}else if(routeChanged&&opened&&!question&&!busy)suggest();
+ if(routeChanged||identityChanged)setLauncherLabel(true);
+ const blocked=!usageHelpVisible(context)||sensitiveOverlay();root.hidden=blocked;syncModalHelp(blocked);root.dataset.assistSurface=String(context.route||"");if(root.hidden&&opened){opened=false;clearReply();launcherOrigin?.setAttribute("aria-expanded","false");launcherOrigin=null;}else if(routeChanged&&opened&&!question&&!busy)suggest();
  syncLauncher();syncDock();setAvatarState();
  if(!opened){root.querySelector('#kx-usage-help-panel').hidden=true;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','false');}
 }
 function setAvatarState(){if(root)root.dataset.assistState=opened?(busy?'thinking':'open'):'idle';}
 function mount(){
  root=document.createElement('div');root.id='kx-usage-help-root';root.className='kx-usage-help';setAvatarState();
- root.innerHTML=`<button type="button" class="kx-usage-help-launcher" aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span><span class="kx-assist-launcher-arrow" aria-hidden="true">›</span></button><section id="kx-usage-help-panel" class="kx-usage-help-panel" role="dialog" aria-modal="false" aria-label="${esc(L('Ayuda KOMBAX'))}" hidden></section>`;
- document.body.appendChild(root);root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{opened?close():open(root.querySelector('.kx-usage-help-launcher'));});
+ root.innerHTML=`<div class="kx-assist-launcher-shell"><button type="button" class="kx-usage-help-launcher" aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span></button><button type="button" class="kx-assist-dismiss-label" data-assist-dismiss-label aria-label="${esc(dockText().dismiss)}">×</button></div><section id="kx-usage-help-panel" class="kx-usage-help-panel" role="dialog" aria-modal="false" aria-label="${esc(L('Ayuda KOMBAX'))}" hidden></section>`;
+ document.body.appendChild(root);setLauncherLabel(true);
+ root.querySelector('[data-assist-dismiss-label]').addEventListener('click',()=>setLauncherLabel(false,{focus:true}));
+ root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{opened?close():open(root.querySelector('.kx-usage-help-launcher'));});
  if(opened)renderPanel();
 }
 function close(){opened=false;clearReply();setAvatarState();root.querySelector('#kx-usage-help-panel').hidden=true;const button=root.querySelector('.kx-usage-help-launcher');button.setAttribute('aria-expanded','false');launcherOrigin?.setAttribute('aria-expanded','false');(launcherOrigin?.isConnected&&launcherOrigin.getClientRects().length?launcherOrigin:button).focus();launcherOrigin=null;}
@@ -226,6 +252,6 @@ async function askAi({quiet=false}={}){
 }
 export function installUsageHelp({clubRoutes=()=>[],locale=getLocale,publicOnly:guestOnly=false,publicSurface:surface='public-directory'}={}){
  if(installed)return;installed=true;getClubRoutes=clubRoutes;helpLocale=locale;publicOnly=guestOnly;publicRoute=["public-directory","event-workspace","legal"].includes(surface)?surface:"public-directory";
- const start=()=>{sync();const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('#kx-usage-help-root')))return;requestAnimationFrame(sync);});const app=document.getElementById('app');if(app)observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kx-open-assist]');if(trigger)void open(trigger);});window.addEventListener('hashchange',()=>requestAnimationFrame(sync));window.addEventListener('kombax:localechange',()=>{if(opened){renderPanel();loadOrgModes();}syncLauncher();});};
+ const start=()=>{sync();const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('#kx-usage-help-root')))return;requestAnimationFrame(sync);});const app=document.getElementById('app');if(app)observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kx-open-assist]');if(trigger)void open(trigger);});window.addEventListener('hashchange',()=>requestAnimationFrame(sync));window.addEventListener('kombax:localechange',()=>{if(opened){renderPanel();loadOrgModes();}syncLauncher();if(root)syncModalHelp(root.hidden);});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 }

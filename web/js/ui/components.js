@@ -140,14 +140,14 @@ export function shell(navItems,active,mobileItems=[]){
   const hasPersonal=navItems.some(n=>n.id==='personal-profile');
   const personalId=hasPersonal?'personal-profile':'profile';
   const byId=new Map(navItems.map(item=>[item.id,item]));
-  const globalIds=[personalId,'social','conversations','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'];
-  const directGlobalIds=[personalId,'social'];
+  const globalIds=[...new Set(['profile',personalId,'social','conversations','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'])];
+  const directGlobalIds=[...new Set(['profile',personalId,'social'])];
   const renderDirectGlobal=ids=>ids.map(id=>byId.get(id)).filter(Boolean).map(n=>{
     if(n.id==='conversations')return messagingNavHtml({active:active===n.id});
     const product=['social','group-messaging','discover'].includes(n.id);
     const caption=n.id==='group-messaging'?String(n.caption||''):n.id==='social'?t('social.features.community'):t('social.discoveryNavSubtitle');
-    const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id===personalId?localizeSystemText('Mi espacio'):n.label)}</b>`;
-    return `<button type="button" class="nav-item nav-primary ${product?'kx-product-direct':''} ${active===n.id?'active':''}" data-nav="${esc(n.id)}"${active===n.id?' aria-current="page"':''}>${body}</button>`;
+    const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id==='profile'?(hasPersonal?t('navigation.contextual.clubProfile'):t('navigation.routes.profile')):n.id===personalId?localizeSystemText('Mi espacio'):n.label)}</b>`;
+    return `<button type="button" class="nav-item nav-primary ${product?'kx-product-direct':''} ${n.id==='profile'?'kx-context-profile-link':''} ${active===n.id?'active':''}" data-nav="${esc(n.id)}"${active===n.id?' aria-current="page"':''}>${body}</button>`;
   }).join('');
   const productAccordion=({key,parentId,privateId,exploreLabel,privateLabel,accent})=>{
     const parent=byId.get(parentId);if(!parent)return '';

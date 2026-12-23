@@ -1,4 +1,6 @@
 import {repos} from '../core/repositories.js';
+import {backend} from '../core/backend.js';
+import {readPublicVisibility,publicationFeedback} from '../core/public-visibility-r337.js';
 import {openForm,toast} from '../ui/components.js';
 
 export async function reviewProductCompliance(item,{onSaved=()=>{}}={}){
@@ -36,7 +38,7 @@ export async function openProductCompliance(item,{publish=false,onSaved=()=>{}}=
   const docs=[...documents,...links.filter(url=>!documents.some(d=>d?.url===url)).map(url=>({url,source:'seller_declared_link'}))];
   if(rule.documentation_required&&!docs.length)throw new Error('Añade la documentación requerida para este producto');
   const out=await repos.kombaxShowcase.saveProductCompliance(item.id,{...p,...values,compliance_documents:docs});
-  if(publish&&out?.commerce_ready===true){await repos.kombaxShowcase.itemState(item.id,'publicado');toast('Ficha publicada');}
+  if(publish&&out?.commerce_ready===true){await repos.kombaxShowcase.itemState(item.id,'publicado');const visibility=await readPublicVisibility(backend,'showcase',item.id);toast(publicationFeedback('showcase',visibility),visibility.visible?'ok':'warning');}
   else toast(out?.data?.moderation_state==='pending_review'?'Ficha enviada a revisión':out?.commerce_ready===true?'Ficha de seguridad guardada':'Ficha guardada; completa los datos requeridos');
   await onSaved();
  }});

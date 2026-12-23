@@ -104,15 +104,17 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "alumnos ficha socio datos perfil menor tutor",
+      "keywords": "alumnos ficha socio datos perfil menor tutor sport id carnet físico imprimible",
       "steps": [
         "Busca al alumno por nombre o grupo.",
         "Abre su ficha para consultar datos y contexto deportivo.",
-        "Edita únicamente los campos permitidos por tu rol."
+        "Edita únicamente los campos permitidos por tu rol.",
+        "Si tu rol permite emitir Sport ID, abre Alumnos y elige KOMBAX Sport ID; verifica los alumnos elegibles antes de emitir un carnet de nivel 1."
       ],
       "rules": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
-        "Los datos familiares, administrativos y económicos están separados por permisos."
+        "Los datos familiares, administrativos y económicos están separados por permisos.",
+        "El servidor exige 16 años cumplidos, cuenta propia vinculada, alumno activo del club y permisos del emisor. Los niveles superiores corresponden exclusivamente a Owner."
       ],
       "scope": "club",
       "memberOnly": false
@@ -909,17 +911,19 @@
       "roles": [
         "alumno"
       ],
-      "keywords": "perfil kombax banner avatar bio evolución deportiva álbum social identidad alumno",
+      "keywords": "perfil kombax banner avatar bio evolución deportiva álbum social identidad alumno sport id carnet físico imprimir qr",
       "steps": [
         "Abre Mi perfil.",
         "Si KOMBAX Social aún no está activo, completa la activación voluntaria cuando seas elegible.",
         "Edita desde la misma ficha tu banner, avatar, presentación e información deportiva pública.",
-        "Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública."
+        "Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública.",
+        "Desde Mi perfil o Mis espacios, abre KOMBAX Sport ID para solicitar o imprimir la acreditación física si tienes 16 años cumplidos."
       ],
       "rules": [
         "Mi perfil y tu perfil KOMBAX Social son la misma identidad pública; no existe un segundo perfil deportivo visible.",
         "La foto privada de acceso, documentos, cuotas, asistencia y expediente del club permanecen en una capa privada separada.",
-        "Ser Miembro no equivale a Competidor verificado ni concede una insignia KOMBAX."
+        "Ser Miembro no equivale a Competidor verificado ni concede una insignia KOMBAX.",
+        "La acreditación imprimible es diferente del carnet deportivo digital. Entre 16 y 17 años el nombre no se comparte automáticamente; los niveles superiores requieren aprobación."
       ],
       "scope": "club",
       "memberOnly": true
@@ -993,10 +997,11 @@
       "summary": "Seleccionar mi identidad",
       "keywords": "cambiar identidad varios perfiles cuenta espacio marca club federación",
       "steps": [
-        "Abre Seleccionar identidad o Gestionar mi cuenta e identidades.",
+        "Abre Mis espacios o Cambiar de espacio para seleccionar la identidad autorizada.",
         "Elige el club, la marca, la federación o tu identidad personal.",
         "Comprueba el nombre del espacio antes de realizar una acción.",
-        "Cada identidad conserva sus permisos, equipo y servicios."
+        "Cada identidad conserva sus permisos, equipo y servicios.",
+        "Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas."
       ],
       "rules": [],
       "roles": [

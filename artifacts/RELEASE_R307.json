@@ -1,6 +1,6 @@
 {
   "revision": "R307",
-  "context": "local-production-build",
+  "context": "production",
   "demoAssets": false,
   "backendCapabilities": {
     "nativePush": true,
@@ -9,12 +9,12 @@
     "counterSales": true,
     "groupImages": false,
     "eventParticipantChat": false,
-    "publicSocialExplorer": false,
-    "publicEventsExplorer": false,
-    "showcaseExactDetail": false,
-    "eventWorkspace": false,
+    "publicSocialExplorer": true,
+    "publicEventsExplorer": true,
+    "showcaseExactDetail": true,
+    "eventWorkspace": true,
     "eventWorkspaceMedia": false,
-    "publicFighterDirectory": false
+    "publicFighterDirectory": true
   },
   "supabaseHost": "poggsobhtutbuagjiydc.supabase.co"
 }

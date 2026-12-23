@@ -17,3 +17,12 @@ export function sportIdRolesFor(profile,{athlete=false}={}){
 export function sportIdMayRequestHigher(profile){return ['competidor','profesional'].includes(profile?.tipo)&&profile.estado==='activo'&&profile.verificacion_estado==='verificado';}
 export function sportIdActive(card,now=Date.now()){return !!(card&&sportIdUuid(card.id)&&sportIdUuid(card.token)&&SPORT_ID_TIERS.includes(card.tier)&&card.state==='active'&&Date.parse(card.expires_at)>now);}
 export function sportIdBadgeHtml(data){if(!data||!SPORT_ID_TIERS.includes(data.tier))return '';return '<span class="kx-sid-badge" data-tier="'+esc(data.tier)+'">'+esc(sportIdTierName(data.tier))+'</span>';}
+export function sportIdClubEligibleRows(result){
+ const out=new Map();
+ for(const r of Array.isArray(result?.items)?result.items:[]){
+  if(!r||!sportIdUuid(r.socio_id)||r.state!=='eligible'||typeof r.name!=='string'||!r.name.trim()||out.has(r.socio_id))continue;
+  out.set(r.socio_id,{socio_id:r.socio_id,name:r.name,state:'eligible'});
+ }
+ return [...out.values()];
+}
+export const sportIdClubIssueResult=(card,now)=>sportIdActive(card,now)&&card.tier==='sport'&&card.role==='athlete'&&card.requested_tier==='sport'&&card.share_name===false&&card.show_badge===false;

@@ -20,7 +20,7 @@ export function installGatewayIntroVideo(root=document.querySelector('[data-kx-i
  function consider(){
   if(disposed||!root.isConnected||automaticConsumed)return;
   if(reduced()){automaticConsumed=true;return;}
-  if(performance.now()<deadline||!visible||document.hidden)return;
+  const remaining=deadline-performance.now();if(remaining>0){clearTimeout(timer);timer=setTimeout(consider,Math.ceil(remaining)+1);return;}if(!visible||document.hidden)return;
   void start(true);
  }
  const onVisibility=()=>{if(document.hidden&&autoPlaying)video.pause();else consider();};
@@ -35,7 +35,7 @@ export function installGatewayIntroVideo(root=document.querySelector('[data-kx-i
   observer.observe(video);
  }else automaticConsumed=true;
  document.addEventListener('visibilitychange',onVisibility);
- timer=setTimeout(consider,Math.max(0,deadline-performance.now()));
+ timer=setTimeout(consider,Math.max(0,Math.ceil(deadline-performance.now()))+1);
  const removal=new MutationObserver(()=>{if(!root.isConnected)dispose();});removal.observe(document.body,{subtree:true,childList:true});
  function dispose(){if(disposed)return;disposed=true;clearTimeout(timer);observer?.disconnect();removal.disconnect();document.removeEventListener('visibilitychange',onVisibility);if(!video.paused)video.pause();if(disposePrevious===dispose)disposePrevious=null;}
  disposePrevious=dispose;update();

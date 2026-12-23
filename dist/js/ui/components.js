@@ -140,14 +140,14 @@ export function shell(navItems,active,mobileItems=[]){
   const hasPersonal=navItems.some(n=>n.id==='personal-profile');
   const personalId=hasPersonal?'personal-profile':'profile';
   const byId=new Map(navItems.map(item=>[item.id,item]));
-  const globalIds=[personalId,'social','conversations','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'];
-  const directGlobalIds=[personalId,'social'];
+  const globalIds=[...new Set(['profile',personalId,'social','conversations','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'])];
+  const directGlobalIds=[...new Set(['profile',personalId,'social'])];
   const renderDirectGlobal=ids=>ids.map(id=>byId.get(id)).filter(Boolean).map(n=>{
     if(n.id==='conversations')return messagingNavHtml({active:active===n.id});
     const product=['social','group-messaging','discover'].includes(n.id);
     const caption=n.id==='group-messaging'?String(n.caption||''):n.id==='social'?t('social.features.community'):t('social.discoveryNavSubtitle');
-    const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id===personalId?localizeSystemText('Mi espacio'):n.label)}</b>`;
-    return `<button type="button" class="nav-item nav-primary ${product?'kx-product-direct':''} ${active===n.id?'active':''}" data-nav="${esc(n.id)}"${active===n.id?' aria-current="page"':''}>${body}</button>`;
+    const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id==='profile'?(hasPersonal?t('navigation.contextual.clubProfile'):t('navigation.routes.profile')):n.id===personalId?localizeSystemText('Mi espacio'):n.label)}</b>`;
+    return `<button type="button" class="nav-item nav-primary ${product?'kx-product-direct':''} ${n.id==='profile'?'kx-context-profile-link':''} ${active===n.id?'active':''}" data-nav="${esc(n.id)}"${active===n.id?' aria-current="page"':''}>${body}</button>`;
   }).join('');
   const productAccordion=({key,parentId,privateId,exploreLabel,privateLabel,accent})=>{
     const parent=byId.get(parentId);if(!parent)return '';
@@ -291,12 +291,12 @@ export function openForm({title,subtitle='',fields=[],initial={},submitText=t('c
   setTimeout(()=>form.querySelector('input:not([type=hidden]),select,textarea')?.focus(),0);
   return {wrap,form};
 }
-export function openDetail({title='',subtitle='',body='',actions='',width='860px',className=''}){
+export function openDetail({title='',subtitle='',body='',actions='',width='860px',className='',closeMode='all'}){
   suspendActiveModal();
   const wrap=document.createElement('div');wrap.className='modal-layer';wrap.id='modal-layer';
   wrap.innerHTML=`<div class="modal detail-modal ${esc(className)}" style="--modal-width:${esc(width)}"><div class="modal-head"><div><h2>${esc(title)}</h2>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div><div class="modal-head-actions"><button type="button" class="btn btn-ghost btn-sm modal-back" id="modal-back">${icon('chevronLeft',{size:15})}<span>${esc(t('common.actions.back'))}</span></button><button type="button" class="icon-btn" id="modal-close" aria-label="${esc(t('common.actions.close'))}">${icon('close')}</button></div></div><div class="detail-modal-body">${body}</div>${actions?`<div class="modal-actions detail-actions">${actions}</div>`:''}</div>`;
   document.body.appendChild(wrap);
-  const back=()=>popModal();const close=()=>closeModal();wrap.querySelector('#modal-back')?.addEventListener('click',back);wrap.querySelector('#modal-close')?.addEventListener('click',close);wrap.addEventListener('click',e=>{if(e.target===wrap)back()});
+  const back=()=>popModal();const close=()=>closeMode==='back'?popModal():closeModal();wrap.querySelector('#modal-back')?.addEventListener('click',back);wrap.querySelector('#modal-close')?.addEventListener('click',close);wrap.addEventListener('click',e=>{if(e.target===wrap)back()});
   return {wrap,close,back};
 }
 export function closeModal(){const layer=activeModalLayer();if(layer){layer.dispatchEvent(new CustomEvent('kx:modal-before-close'));layer.remove();}while(modalStack.length){const suspended=modalStack.pop();suspended?.dispatchEvent?.(new CustomEvent('kx:modal-before-close'));suspended?.remove?.();}}
