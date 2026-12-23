@@ -88,7 +88,6 @@
 
 
 /* Keep neon on the icon; do not make a second illuminated box around the label. */
-@media(min-width:901px){
   :is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct:is([data-nav="social"],[data-nav="discover"],.kx-messaging-nav).active{
     border-color:rgba(var(--kx-nav-rgb),.38);
     box-shadow:inset 0 0 0 1px rgba(var(--kx-nav-rgb),.05),0 0 15px rgba(var(--kx-nav-rgb),.12)!important;
@@ -109,7 +108,6 @@
   :is(#sidebar .nav-global,#kx-personal-sidebar nav) .kx-product-direct:is([data-nav="social"],[data-nav="discover"],.kx-messaging-nav).active>span:first-child{
     box-shadow:inset 0 0 13px rgba(var(--kx-nav-rgb),.19),0 0 15px rgba(var(--kx-nav-rgb),.34),0 0 3px rgba(var(--kx-nav-rgb),.85);
   }
-}
 
 /* Menú piloto: el directorio y la ayuda no compiten con las entradas principales. */
 #sidebar .kx-sidebar-help-footer>summary{min-height:44px;background:transparent;border-color:transparent;box-shadow:none}#sidebar .kx-sidebar-help-footer>summary>.kx-resources-icon{box-shadow:none;width:29px;height:29px}

@@ -1,6 +1,6 @@
 // Visible areas are a presentation of existing authorized routes, not an ACL.
 export const CLUB_AREAS=Object.freeze([
- {id:'home',label:'Inicio',icon:'home',routes:['dashboard']},
+ {id:'home',label:'Inicio',icon:'home',routes:['workspace','dashboard']},
  {id:'people',label:'Personas',icon:'users',routes:['members','enrollments','requests']},
  {id:'training',label:'Entrenamiento',icon:'calendar',routes:['sessions','groups','catalog','attendance','progress','tracking','events']},
  {id:'finance',label:'Finanzas',icon:'wallet',routes:['finance','reminders']},

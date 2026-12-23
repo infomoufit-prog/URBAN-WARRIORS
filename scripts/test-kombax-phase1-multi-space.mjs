@@ -37,7 +37,7 @@ test('cuentas diferentes preservan preferencias separadas',()=>{const map=new Ma
 test('localStorage inaccesible no bloquea la cuenta',()=>{const blocked={getItem(){throw Error('disabled')},setItem(){throw Error('disabled')}};assert.equal(readClubSpacePreference(id,a,blocked),'');assert.doesNotThrow(()=>writeClubSpacePreference(id,a,'familia',blocked))});
 test('etiquetas de contextos familiares y entrenador',()=>{assert.ok(CLUB_SPACE_LABELS.familia.includes('tutor'));assert.equal(CLUB_SPACE_LABELS.monitor,'Monitor')});
 const app=readFileSync('web/js/app.js','utf8'),ui=readFileSync('web/js/ui/components.js','utf8'),backend=readFileSync('web/js/core/backend.js','utf8'),repo=readFileSync('web/js/core/repositories.js','utf8');
-test('selector móvil y sidebar funcional',()=>{assert.match(ui,/data-kx-club-space-select/g);assert.match(app,/querySelectorAll\('\[data-kx-club-space-select\]'\)/)});
+test('selector único de cuenta desde menú y avatar, conserva roles',()=>{assert.match(ui,/data-kx-account-center data-kx-account-quick/);assert.match(app,/querySelectorAll\('\[data-kx-account-quick\]'\)/);const gateway=readFileSync('web/js/modules/gateway.js','utf8');assert.match(gateway,/availableClubSpaces\(before.memberships/);assert.match(gateway,/roles:currentRoles/)});
 test('cambio de espacio a través de backend',()=>assert.match(app,/await backend\.selectClubSpace\(desired\)/));
 test('preferencia validada por membresías vivas al autenticar',()=>assert.match(backend,/resolveClubSpaceRole\(\{id:userId/));
 test('espacio tutor limita consulta a hijos vinculados',()=>{assert.match(repo,/tutor_perfil_id=eq\.\$\{enc\(current\.id\)\}/);assert.match(repo,/perfil_id=eq\.\$\{enc\(current\.id\)\}/)});

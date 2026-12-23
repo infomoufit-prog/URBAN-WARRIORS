@@ -179,7 +179,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:137`, `web/js/modules/auth-recovery.js:46`.
+Fuentes: `web/js/modules/gateway.js:138`, `web/js/modules/auth-recovery.js:46`.
 
 ## Solicitudes de inscripción
 
@@ -1478,7 +1478,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:137`, `web/js/modules/account-birth-date.js:8`, `web/js/modules/platform-legal.js:5`.
+Fuentes: `web/js/modules/gateway.js:138`, `web/js/modules/account-birth-date.js:8`, `web/js/modules/platform-legal.js:5`.
 
 ## Entrar y recuperar la contraseña
 
@@ -1510,7 +1510,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:137`, `web/js/modules/auth-recovery.js:46`.
+Fuentes: `web/js/modules/gateway.js:138`, `web/js/modules/auth-recovery.js:46`.
 
 ## Seleccionar mi identidad
 
@@ -1543,7 +1543,7 @@ Una capacidad personal adicional no debe generar otra persona duplicada.
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:137`, `web/js/modules/managed-profile-hub.js:85`, `web/js/modules/kombax-home.js:43`.
+Fuentes: `web/js/modules/gateway.js:138`, `web/js/modules/managed-profile-hub.js:84`, `web/js/modules/kombax-home.js:44`.
 
 ## Consultar y activar servicios
 
@@ -2098,7 +2098,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:95`, `web/js/modules/showcase-cart.js:19`, `web/js/modules/showcase-public.js:1`, `web/js/modules/gateway.js:137`.
+Fuentes: `web/js/modules/showcase.js:95`, `web/js/modules/showcase-cart.js:19`, `web/js/modules/showcase-public.js:1`, `web/js/modules/gateway.js:138`.
 
 ## Publicar o retirar un producto
 
@@ -2230,7 +2230,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:316`, `web/js/modules/gateway.js:137`.
+Fuentes: `web/js/modules/customer-operations.js:316`, `web/js/modules/gateway.js:138`.
 
 ## Importar datos con Migrations
 
@@ -2263,7 +2263,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:316`, `web/js/modules/gateway.js:137`.
+Fuentes: `web/js/modules/customer-operations.js:316`, `web/js/modules/gateway.js:138`.
 
 ## Crear una identidad o perfil público
 
@@ -2296,7 +2296,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:137`, `web/js/modules/professional-documents.js:6`.
+Fuentes: `web/js/modules/gateway.js:138`, `web/js/modules/professional-documents.js:6`.
 
 ## Explorar Kombax desde la portada
 
@@ -2331,7 +2331,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:137`, `web/js/modules/showcase-public.js:1`, `web/js/modules/public-directory.js:1`, `web/js/modules/kombax-social.js:352`.
+Fuentes: `web/js/modules/gateway.js:138`, `web/js/modules/showcase-public.js:1`, `web/js/modules/public-directory.js:1`, `web/js/modules/kombax-social.js:352`.
 
 ## Casos especializados de atención
 
@@ -2346,7 +2346,7 @@ Guía y permisos de origen: `account-create`.
 
 Comprobación: No crees otra cuenta solo para añadir una identidad.
 
-Fuente: `web/js/modules/gateway.js:72`.
+Fuente: `web/js/modules/gateway.js:73`.
 
 ### Acceder con una cuenta ya creada
 
@@ -2359,7 +2359,7 @@ Guía y permisos de origen: `account-login`.
 
 Comprobación: No compartas la contraseña con el club ni con el chatbot.
 
-Fuente: `web/js/modules/gateway.js:959`.
+Fuente: `web/js/modules/gateway.js:960`.
 
 ### Un correo y varias identidades
 
@@ -2995,7 +2995,7 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
 | `web/js/modules/finance-premium.js` | 248 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
 | `web/js/modules/finance.js` | 251 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
-| `web/js/modules/gateway.js` | 1287 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
+| `web/js/modules/gateway.js` | 1327 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
 | `web/js/modules/group-image-client-r313.js` | 47 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/groups-members.js` | 180 | enrollments, students, groups |
 | `web/js/modules/guides.js` | 38 | start |
@@ -3005,10 +3005,10 @@ Se han indexado 91 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/kombax-discovery.js` | 147 | profile-public |
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
 | `web/js/modules/kombax-events.js` | 1561 | events, profile-events, events-explore, events-create |
-| `web/js/modules/kombax-home.js` | 73 | identity-choose |
+| `web/js/modules/kombax-home.js` | 75 | identity-choose |
 | `web/js/modules/kombax-social.js` | 871 | explore-landing, social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
-| `web/js/modules/managed-profile-hub.js` | 198 | identity-choose |
+| `web/js/modules/managed-profile-hub.js` | 196 | identity-choose |
 | `web/js/modules/media-content-center.js` | 36 | social-media |
 | `web/js/modules/moderation-notices.js` | 11 | privacy |
 | `web/js/modules/organization-billing.js` | 62 | service-activate |

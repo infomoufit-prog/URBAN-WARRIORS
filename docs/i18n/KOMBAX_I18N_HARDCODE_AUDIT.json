@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T21:40:52.502Z",
+  "generated_at": "2026-12-23T22:45:05.076Z",
   "policy": "All KOMBAX-generated visible copy must use i18n. User-created content remains original and may be translated on demand in a later feature.",
   "files_scanned": 204,
-  "system_ui_candidates": 3142,
-  "target_block_1_system_ui_candidates": 610,
+  "system_ui_candidates": 3139,
+  "target_block_1_system_ui_candidates": 607,
   "target_files": [
     "web/js/modules/gateway.js",
     "web/js/public-product-overview.js",
@@ -450,7 +450,7 @@
       "target_block_1": true
     },
     "web/js/modules/gateway.js": {
-      "system_ui": 175,
+      "system_ui": 173,
       "technical": 13,
       "user_content": 4,
       "target_block_1": true
@@ -523,7 +523,7 @@
     },
     "web/js/modules/managed-profile-hub.js": {
       "system_ui": 33,
-      "technical": 11,
+      "technical": 10,
       "user_content": 0,
       "target_block_1": false
     },
@@ -738,7 +738,7 @@
       "target_block_1": false
     },
     "web/js/ui/components.js": {
-      "system_ui": 10,
+      "system_ui": 9,
       "technical": 0,
       "user_content": 0,
       "target_block_1": true
@@ -1254,651 +1254,651 @@
     },
     {
       "file": "web/js/app.js",
-      "line": 79,
+      "line": 80,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const isPortal=()=>['familia','alumno'].includes(state.session?.rol);"
     },
     {
       "file": "web/js/app.js",
-      "line": 95,
+      "line": 96,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "'my-licenses':()=>renderSelfLicenses(null,{embedded:true,contextLabel:'MI CUENTA',onBack:()=>navigate('dashboard')})"
     },
     {
       "file": "web/js/app.js",
-      "line": 124,
+      "line": 125,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return [...new Set(ids)].map(id=>({id,label:role==='monitor'&&id==='dashboard'?t('navigation.contextual.today'):role==='monitor'&&id==='members'?t('navigation.contextual.myStudents'):role==='monitor'&&id==='groups'?t('navigation.contextual.myGroups'):role==='monitor'&&id==='finance'?t('navigation.contextual.myWallet'):"
     },
     {
       "file": "web/js/app.js",
-      "line": 155,
+      "line": 157,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(announce&&unreadItems)toast(unreadGroups===1?`Tienes ${unreadItems} aviso${unreadItems===1?'':'s'} en 1 grupo pendiente`:`Tienes ${unreadItems} avisos en ${unreadGroups} grupos pendientes`);"
     },
     {
       "file": "web/js/app.js",
-      "line": 157,
+      "line": 159,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const title=String(data.club_latest_title||'Nueva notificación');toast(`Nueva notificación: ${title}`);"
     },
     {
       "file": "web/js/app.js",
-      "line": 158,
+      "line": 160,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if('Notification' in window&&Notification.permission==='granted'&&document.hidden){try{new Notification(title,{body:String(data.club_latest_body||'Tienes una nueva notificación.'),icon:'./assets/icons/icon-192.png'})}catch{}}"
     },
     {
       "file": "web/js/app.js",
-      "line": 171,
+      "line": 174,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const body=`<div class=\"kx-header-activity\"><section><div class=\"kx-header-activity-icon\">${icon('network',{size:22})}</div><div><small>MI RED KOMBAX</small><strong>${Number(k.relation_requests||0)} solicitud${Number(k.relation_requests||0)===1?'':'es'} pendiente${Number(k.relation_requests||0)===1?'':'s'}</strong><p>S"
     },
     {
       "file": "web/js/app.js",
-      "line": 215,
+      "line": 219,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "renderShell();toast(`Modo soporte · ${name||club.nombre}`);return;"
     },
     {
       "file": "web/js/app.js",
-      "line": 218,
+      "line": 222,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "renderDirectProfileHub({onBack:exitOwnerSupportMode});toast(`Modo soporte · ${state.session.support_name}`);"
     },
     {
       "file": "web/js/app.js",
-      "line": 244,
+      "line": 248,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const {wrap}=openDetail({title:'Mis espacios en el club',subtitle:'Una sola cuenta. Elige la función desde la que quieres navegar; tus permisos siguen controlados por el club.',body:`<div class=\"club-context-list\">${roles.map(role=>`<button type=\"button\" data-club-space-role=\"${esc(role)}\" class=\"club-context-row ${rol"
     },
     {
       "file": "web/js/app.js",
-      "line": 259,
+      "line": 263,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const {wrap}=openDetail({title:'Cambiar de club',subtitle:'La identidad es la misma; datos, permisos, tema y caché cambian con el contexto.',body:`<div class=\"club-context-list\">${clubs.map(club=>`<button type=\"button\" data-club-context=\"${esc(club.slug)}\" class=\"club-context-row ${club.id===state.session.club_id?'acti"
     },
     {
       "file": "web/js/app.js",
-      "line": 265,
+      "line": 269,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const setSidebarOpen=open=>{const next=Boolean(open);sidebar?.classList.toggle('open',next);shell?.classList.toggle('sidebar-open',next);menuButton?.setAttribute('aria-expanded',String(next));menuButton?.setAttribute('aria-label',next?'Cerrar menú':'Abrir menú');scrim?.classList.toggle('open',next);};"
     },
     {
       "file": "web/js/app.js",
-      "line": 298,
+      "line": 302,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "if(/no pertenece|no está vinculada|no perteneces/i.test(String(error?.message||''))){selectClubSlug(club.slug,club);openInvitationChoice();}else setError(error);"
     },
     {
       "file": "web/js/app.js",
-      "line": 326,
+      "line": 330,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const kombaxMark=`<div class=\"kombax-cobrand\" aria-label=\"Tecnología ${esc(KOMBAX_BRAND.name)}\"><img src=\"${esc(KOMBAX_BRAND.symbol)}\" alt=\"\"><span><strong>${esc(KOMBAX_BRAND.name)}</strong><small>${esc(KOMBAX_BRAND.tagline)}</small></span></div>`;"
     },
     {
       "file": "web/js/app.js",
-      "line": 330,
+      "line": 334,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "toggle?.addEventListener('click',()=>{const visible=password.type==='text';password.type=visible?'password':'text';toggle.setAttribute('aria-label',visible?'Mostrar contraseña':'Ocultar contraseña');toggle.innerHTML=icon(visible?'eye':'eyeOff',{size:18});password.focus();});"
     },
     {
       "file": "web/js/app.js",
-      "line": 342,
+      "line": 346,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!out?.available||!out.club?.id)throw new Error('Club no disponible.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 346,
+      "line": 350,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "closeModal();const wrap=document.createElement('div');wrap.className='modal-layer';wrap.id='modal-layer';wrap.innerHTML=`<div class=\"modal\" style=\"--modal-width:760px\"><div class=\"modal-head\"><div><div class=\"registration-platform-mark\"><img src=\"${esc(KOMBAX_BRAND.symbol)}\" alt=\"\"><span>Tecnología KOMBAX</span></div><"
     },
     {
       "file": "web/js/app.js",
-      "line": 349,
+      "line": 353,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const d=document.createElement('dialog');d.className='legal-dialog';d.innerHTML=`<div class=\"legal-dialog-head\"><div><strong>${esc(({condiciones_uso:'Condiciones de uso',privacidad:'Política de privacidad',comunidad:'Normas de Comunidad del Club',derechos_imagen:'Autorización de imagen'})[doc.tipo]||doc.tipo)}</strong>"
     },
     {
       "file": "web/js/app.js",
-      "line": 352,
+      "line": 356,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const c=await publicCatalog();const tutor=type==='tutor';const byType=Object.fromEntries((c.legal||[]).map(x=>[x.tipo,x]));"
     },
     {
       "file": "web/js/app.js",
-      "line": 353,
+      "line": 357,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const modal=openForm({title:tutor?'Solicitar acceso familiar':'Solicitar acceso de alumno',subtitle:'Una cuenta personal y una solicitud al club. Los datos de la ficha y normas del club se completan tras la aprobación.',width:'900px',fields:["
     },
     {
       "file": "web/js/app.js",
-      "line": 354,
+      "line": 358,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'email',label:'Email de acceso',type:'email',required:true,value:invite?.email||''},{name:'password',label:'Contraseña',type:'password',required:true},{name:'adulto_nombre',label:tutor?'Nombre del adulto':'Nombre',required:true},{name:'adulto_apellidos',label:tutor?'Apellidos del adulto':'Apellidos',required:true"
     },
     {
       "file": "web/js/app.js",
-      "line": 355,
+      "line": 359,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'terms',label:'He leído y acepto las Condiciones de uso.',type:'checkbox',value:false,required:true,full:true},{name:'privacy',label:'He leído la Política de privacidad.',type:'checkbox',value:false,required:true,full:true},{name:'image_rights',label:tutor?'Autorizo, de forma opcional, el uso de la imagen del men"
     },
     {
       "file": "web/js/app.js",
-      "line": 356,
+      "line": 360,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "],submitText:'Crear cuenta y enviar solicitud',onSubmit:async v=>{"
     },
     {
       "file": "web/js/app.js",
-      "line": 357,
+      "line": 361,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!v.terms||!v.privacy)throw new Error('Debes aceptar las Condiciones de uso y confirmar que has leído la Política de privacidad.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 358,
+      "line": 362,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "validateBirthDate(v.adulto_fecha_nacimiento,{minAge:tutor?18:16,minimumMessage:tutor?'La cuenta de padre, madre o tutor requiere una persona adulta de 18 años o más.':'El autorregistro como alumno está disponible a partir de los 16 años. Si eres menor de 16, utiliza el alta mediante tutor o contacta con el club.'});"
     },
     {
       "file": "web/js/app.js",
-      "line": 359,
+      "line": 363,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const legal_acceptances=[{tipo:'condiciones_uso',version:byType.condiciones_uso?.version||'2.0.0',aceptado:true},{tipo:'privacidad',version:byType.privacidad?.version||'2.0.0',aceptado:true},{tipo:'derechos_imagen',version:byType.derechos_imagen?.version||'2.0.0',aceptado:v.image_rights===true}];"
     },
     {
       "file": "web/js/app.js",
-      "line": 360,
+      "line": 364,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const r=await backend.registerAccount({...v,tipo_cuenta:type,legal_acceptances,invite_code:invite?.code||null,club_slug:invite?.club_slug||selectedClubSlug()});if(r.confirmationRequired){toast('Confirma tu correo y vuelve a Acceder a mi cuenta. La solicitud se enviará al club correcto.');renderGatewayRoot();}else{toast"
     },
     {
       "file": "web/js/app.js",
-      "line": 362,
+      "line": 366,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "modal.wrap.querySelector('.modal-head>div')?.insertAdjacentHTML('afterbegin',`<div class=\"registration-platform-mark\"><img src=\"${esc(KOMBAX_BRAND.symbol)}\" alt=\"\"><span>Tecnología KOMBAX</span></div>`);"
     },
     {
       "file": "web/js/app.js",
-      "line": 363,
+      "line": 367,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const grid=modal.form.querySelector('.form-grid');const legalBox=document.createElement('div');legalBox.className='registration-legal-links field full';legalBox.innerHTML=`<strong>Lee antes de aceptar</strong><div class=\"row-actions\">${['condiciones_uso','privacidad','comunidad','derechos_imagen'].filter(k=>byType[k])."
     },
     {
       "file": "web/js/app.js",
-      "line": 368,
+      "line": 372,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(type==='alumno'||type==='alumnos'||type==='familia')return openStudentAccessCode(prefill);"
     },
     {
       "file": "web/js/app.js",
-      "line": 370,
+      "line": 374,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "closeModal();const wrap=document.createElement('div');wrap.className='modal-layer';wrap.id='modal-layer';wrap.innerHTML=`<div class=\"modal\" style=\"--modal-width:720px\"><div class=\"modal-head\"><div><h2>Tengo un código del club</h2><p>Introduce el código corto que te ha facilitado el club o que aparece junto a su QR.</p>"
     },
     {
       "file": "web/js/app.js",
-      "line": 374,
+      "line": 378,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!slug)throw new Error('Primero abre el QR o selecciona el club al que quieres acceder.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 380,
+      "line": 384,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const title='Invitación personal de alumno o familia';"
     },
     {
       "file": "web/js/app.js",
-      "line": 381,
+      "line": 385,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const emailField={name:'email',label:'Correo electrónico invitado',type:'email',required:true,value:authenticated?before.email||'':normalizeInvitationEmail(prefillEmail),disabled:authenticated};"
     },
     {
       "file": "web/js/app.js",
-      "line": 382,
+      "line": 386,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const form=openForm({title,subtitle:'Introduce el mismo correo al que el club envió esta invitación.',fields:["
     },
     {
       "file": "web/js/app.js",
-      "line": 383,
+      "line": 387,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "emailField,...(authenticated?[]:[{name:'mode',label:'Cuenta KOMBAX',type:'select',required:true,value:'existing',options:[{value:'existing',label:'Ya tengo cuenta'},{value:'new',label:'Crear una cuenta nueva'}]}]),"
     },
     {
       "file": "web/js/app.js",
-      "line": 384,
+      "line": 388,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "...(!authenticated?[{name:'password',label:'Contraseña',type:'password',required:true},{name:'name',label:'Nombre (solo cuenta nueva)'},{name:'surname',label:'Apellidos (solo cuenta nueva)'},{name:'dob',label:'Fecha de nacimiento (solo cuenta nueva)',type:'date'}]:[]),"
     },
     {
       "file": "web/js/app.js",
-      "line": 386,
+      "line": 390,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'privacy',label:'He leído la Política de Privacidad de KOMBAX.',type:'checkbox',required:true,full:true}"
     },
     {
       "file": "web/js/app.js",
-      "line": 387,
+      "line": 391,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "],submitText:'Continuar',onSubmit:async v=>{"
-    },
-    {
-      "file": "web/js/app.js",
-      "line": 388,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "if(!v.terms||!v.privacy)throw new Error('Lee y acepta los documentos de KOMBAX antes de continuar.');"
     },
     {
       "file": "web/js/app.js",
       "line": 392,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "if(first?.valid!==true)throw new Error('La invitación no es válida para este correo o ha caducado.');"
+      "sample": "if(!v.terms||!v.privacy)throw new Error('Lee y acepta los documentos de KOMBAX antes de continuar.');"
     },
     {
       "file": "web/js/app.js",
       "line": 396,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
+      "sample": "if(first?.valid!==true)throw new Error('La invitación no es válida para este correo o ha caducado.');"
+    },
+    {
+      "file": "web/js/app.js",
+      "line": 400,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
       "sample": "const birth=validateBirthDate(v.dob,{minAge:16,minimumMessage:'La cuenta independiente requiere al menos 16 años. Si no, solicita acceso a un tutor.'});"
     },
     {
       "file": "web/js/app.js",
-      "line": 398,
+      "line": 402,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(created.confirmationRequired){toast('Confirma tu correo e inicia sesión en KOMBAX para retomar la invitación.');return;}"
     },
     {
       "file": "web/js/app.js",
-      "line": 407,
+      "line": 411,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(validateStudentEntryDetails(info,entry.slug)!==kind)throw new Error('La invitación ha cambiado. Abre otra vez el enlace.');"
-    },
-    {
-      "file": "web/js/app.js",
-      "line": 417,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "const recovery=document.createElement('button');recovery.type='button';recovery.className='btn btn-ghost';recovery.textContent='He olvidado mi contraseña';"
     },
     {
       "file": "web/js/app.js",
       "line": 421,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
+      "sample": "const recovery=document.createElement('button');recovery.type='button';recovery.className='btn btn-ghost';recovery.textContent='He olvidado mi contraseña';"
+    },
+    {
+      "file": "web/js/app.js",
+      "line": 425,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
       "sample": "form.form.querySelector('.form-grid')?.insertAdjacentHTML('beforeend','<div class=\"field full\"><a href=\"./terms.html\" target=\"_blank\" rel=\"noopener noreferrer\">Condiciones de uso</a> · <a href=\"./privacy.html\" target=\"_blank\" rel=\"noopener noreferrer\">Política de privacidad</a></div>');"
     },
     {
       "file": "web/js/app.js",
-      "line": 435,
+      "line": 439,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const form=openForm({title:future?'Solicitar alta en el club':'Activar mi ficha del club',subtitle:future?'El club revisará tu solicitud antes de concederte acceso.':'Activarás tu ficha existente sin crear otra.',fields:future?["
     },
     {
       "file": "web/js/app.js",
-      "line": 436,
+      "line": 440,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'kind',label:'Tipo de acceso',type:'select',value:'adulto',required:true,options:[{value:'adulto',label:'Alumno/a de 16 años o más'},{value:'tutor',label:'Padre, madre o tutor'}]},"
     },
     {
       "file": "web/js/app.js",
-      "line": 440,
+      "line": 444,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "]:[],submitText:future?'Enviar solicitud':'Activar mi ficha',onSubmit:async v=>{"
     },
     {
       "file": "web/js/app.js",
-      "line": 443,
+      "line": 447,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(validateStudentEntryDetails(info,entry.slug)!==kind)throw new Error('La invitación ha cambiado. Abre otra vez el enlace.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 445,
+      "line": 449,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const tutor=v.kind==='tutor';"
     },
     {
       "file": "web/js/app.js",
-      "line": 446,
+      "line": 450,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const birth=validateBirthDate(v.dob,{minAge:tutor?18:16});"
     },
     {
       "file": "web/js/app.js",
-      "line": 447,
+      "line": 451,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(tutor&&(!String(v.childName||'').trim()||!String(v.childSurname||'').trim()||!v.childDob))throw new Error('Completa los datos del menor para solicitar acceso familiar.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 449,
+      "line": 453,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "club_slug:entry.slug,invite_code:entry.code,tipo_cuenta:tutor?'tutor':'adulto',adulto_nombre:v.name,adulto_apellidos:v.surname,fecha_nacimiento_adulto:birth.value,"
     },
     {
       "file": "web/js/app.js",
-      "line": 450,
+      "line": 454,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "...(tutor?{menor_nombre:v.childName,menor_apellidos:v.childSurname,fecha_nacimiento_menor:v.childDob}:{})"
     },
     {
       "file": "web/js/app.js",
-      "line": 454,
+      "line": 458,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(result?.ok!==true||result.club_id!==info.club_id)throw new Error('No se pudo confirmar la activación de la ficha.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 455,
+      "line": 459,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const role=result.modo==='tutor'?'familia':'alumno';"
     },
     {
       "file": "web/js/app.js",
-      "line": 462,
+      "line": 466,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "toast(future?'Solicitud enviada. El club debe aprobarla.':'Ficha del club activada.','ok');"
     },
     {
       "file": "web/js/app.js",
-      "line": 466,
+      "line": 470,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!future)form.form.querySelector('.form-grid').textContent='Confirma que quieres vincular esta ficha a tu cuenta.';"
     },
     {
       "file": "web/js/app.js",
-      "line": 473,
+      "line": 477,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "openForm({title:'Código para alumnos y familias',subtitle:'Escribe el código de 4 o 5 dígitos del club.',width:'720px',fields:["
     },
     {
       "file": "web/js/app.js",
-      "line": 474,
+      "line": 478,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'code',label:'Código del club',required:true,value:rawPrefill,placeholder:'12345',inputmode:'numeric'},"
     },
     {
       "file": "web/js/app.js",
-      "line": 475,
+      "line": 479,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'modo',label:'¿Quién se registra?',type:'select',required:true,value:'adulto',options:[{value:'adulto',label:'Alumno/a de 16 años o más'},{value:'tutor',label:'Padre, madre o tutor de un menor'}]}"
     },
     {
       "file": "web/js/app.js",
-      "line": 476,
+      "line": 480,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "],submitText:'Continuar',onSubmit:async v=>{"
     },
     {
       "file": "web/js/app.js",
-      "line": 478,
+      "line": 482,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!/^\\d{4,5}$/.test(code))throw new Error('El código debe tener 4 o 5 dígitos.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 488,
+      "line": 492,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'code',label:oneTime?'Código personal de invitación':'Código de equipo',required:true,value:rawPrefill,placeholder:oneTime?'EQP-XXXXXXXXXX':'54321',disabled:oneTime,help:oneTime?'Código de un solo uso vinculado al correo invitado.':'Código general del equipo.'},"
     },
     {
       "file": "web/js/app.js",
-      "line": 490,
+      "line": 494,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'modo',label:'¿Ya tienes una cuenta KOMBAX?',type:'select',required:true,value:'existente',options:[{value:'existente',label:'Sí, ya tengo cuenta'},{value:'nueva',label:'No, crear cuenta ahora'}]},"
     },
     {
       "file": "web/js/app.js",
-      "line": 491,
+      "line": 495,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'email',label:'Email',type:'email',required:true},{name:'password',label:'Contraseña',type:'password',required:true,help:'Mínimo 8 caracteres.'},"
     },
     {
       "file": "web/js/app.js",
-      "line": 492,
+      "line": 496,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'nombre',label:'Nombre (solo cuenta nueva)'},{name:'apellidos',label:'Apellidos (solo cuenta nueva)'},{name:'fecha_nacimiento',label:'Fecha de nacimiento (solo cuenta nueva)',type:'date',help:'Obligatoria para crear una cuenta KOMBAX nueva. Dato privado.'},"
     },
     {
       "file": "web/js/app.js",
-      "line": 493,
+      "line": 497,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'terms',label:'He leído y acepto las Condiciones de uso de KOMBAX.',type:'checkbox',value:false,required:true,full:true},"
     },
     {
       "file": "web/js/app.js",
-      "line": 494,
+      "line": 498,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{name:'privacy',label:'He leído la Política de Privacidad global de KOMBAX.',type:'checkbox',value:false,required:true,full:true}"
     },
     {
       "file": "web/js/app.js",
-      "line": 497,
+      "line": 501,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "title:oneTime?'Invitación personal al equipo':validRequested?`Invitación al equipo · ${teamInviteRoleLabel(validRequested)}`:'Código para miembros del equipo',"
     },
     {
       "file": "web/js/app.js",
-      "line": 498,
+      "line": 502,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "subtitle:oneTime?'Esta invitación está vinculada al correo indicado por el club. KOMBAX comprobará que inicias sesión o te registras con ese mismo email antes de activar el acceso.':validRequested?`Esta invitación se ha preparado para solicitar acceso como ${teamInviteRoleLabel(validRequested)}. No concede permisos aut"
     },
     {
       "file": "web/js/app.js",
-      "line": 499,
+      "line": 503,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "width:'760px',fields,submitText:oneTime?'Aceptar invitación':'Enviar solicitud',"
     },
     {
       "file": "web/js/app.js",
-      "line": 501,
+      "line": 505,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const code=oneTime?rawPrefill:String(v.code||'').trim();if(oneTime&&!/^EQP-[A-Z0-9]{10}$/i.test(code))throw new Error('El código personal de invitación no es válido.');if(!oneTime&&!/^\\d{4,5}$/.test(code))throw new Error('El código debe tener 4 o 5 dígitos.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 502,
+      "line": 506,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(v.modo==='nueva'&&String(v.password||'').length<8)throw new Error('La contraseña debe tener al menos 8 caracteres.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 503,
+      "line": 507,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!v.terms||!v.privacy)throw new Error('Debes aceptar las Condiciones de uso y confirmar que has leído la Política de Privacidad de KOMBAX.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 505,
+      "line": 509,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(oneTime){inviteInfo=await backend.validateTeamInvitation(code,v.email);if(!inviteInfo?.valid)throw new Error('La invitación no es válida para este correo o ha caducado.');role=String(inviteInfo.rol||'').toLowerCase();slug=String(inviteInfo.club_slug||slug);}"
     },
     {
       "file": "web/js/app.js",
-      "line": 506,
+      "line": 510,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "else if(!TEAM_INVITE_ROLES.some(x=>x.value===role))throw new Error('Selecciona el rol para el que has recibido la invitación.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 509,
+      "line": 513,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(oneTime){await backend.acceptTeamInvitation(code);toast(`Invitación aceptada como ${teamInviteRoleLabel(role)}.`,'ok');}"
     },
     {
       "file": "web/js/app.js",
-      "line": 510,
+      "line": 514,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "else{await backend.requestTeamAccess(slug,code,v.email,role);toast(`Solicitud enviada para ${teamInviteRoleLabel(role)}. El club debe aprobarla.`,'ok');}"
     },
     {
       "file": "web/js/app.js",
-      "line": 513,
+      "line": 517,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(!String(v.nombre||'').trim()||!String(v.apellidos||'').trim())throw new Error('Indica nombre y apellidos para crear la cuenta.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 514,
+      "line": 518,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const birth=validateBirthDate(v.fecha_nacimiento,{minAge:16,minimumMessage:'La cuenta KOMBAX independiente está disponible a partir de los 16 años.'});"
     },
     {
       "file": "web/js/app.js",
-      "line": 518,
+      "line": 522,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "toast(oneTime?'Cuenta creada. Confirma tu email y después inicia sesión; KOMBAX completará la invitación personal con ese mismo correo.':'Cuenta creada. Confirma tu email y después inicia sesión; KOMBAX enviará entonces la solicitud al club.');"
     },
     {
       "file": "web/js/app.js",
-      "line": 521,
+      "line": 525,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "toast(oneTime?`Cuenta creada e invitación aceptada como ${teamInviteRoleLabel(role)}.`:`Cuenta creada y solicitud enviada para ${teamInviteRoleLabel(role)}.`,'ok');"
     },
     {
       "file": "web/js/app.js",
-      "line": 526,
+      "line": 530,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const grid=teamModal.form.querySelector('.form-grid');const legal=document.createElement('div');legal.className='registration-legal-links field full';legal.innerHTML='<strong>Documentos KOMBAX</strong><div class=\"row-actions\"><a class=\"btn btn-ghost btn-sm\" href=\"./terms.html\" target=\"_blank\" rel=\"noopener noreferrer\">"
     },
     {
       "file": "web/js/app.js",
-      "line": 529,
+      "line": 533,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "closeModal();const wrap=document.createElement('div');wrap.className='modal-layer';wrap.id='modal-layer';wrap.innerHTML=`<div class=\"modal\" style=\"--modal-width:680px\"><div class=\"modal-head\"><div><h2>Instalar KOMBAX</h2><p>Lleva tu portal de club contigo en el móvil.</p></div><button class=\"icon-btn\" id=\"modal-close\" "
     },
     {
       "file": "web/js/app.js",
-      "line": 545,
+      "line": 549,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const marketingProfiles=new Set(['club','marca','federacion','competidor','profesional','media','espectador']);"
     },
     {
       "file": "web/js/app.js",
-      "line": 547,
+      "line": 551,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "if(entryParams.get('club')){try{const slug=selectClubSlug(entryParams.get('club'));const matches=await client.rpc('app_buscar_clubes_kombax_v040',{p_query:slug,p_limit:5}).catch(()=>[]),club=(matches||[]).find(x=>x.slug===slug);if(club)selectClubSlug(slug,club);}catch(error){console.warn('Enlace de club no válido:',err"
     },
     {
       "file": "web/js/app.js",
-      "line": 559,
+      "line": 563,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "catch(error){console.warn('Stripe Connect refresh:',error);connectNotice='No se pudo renovar el enlace de Stripe. Abre de nuevo la activación desde KOMBAX.';}"
     },
     {
       "file": "web/js/app.js",
-      "line": 561,
+      "line": 565,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "try{const status=await repos.payments.connectStatus(connectType,connectId);connectNotice=status?.status==='active'?'Stripe Connect está activo y preparado para cobros.':'Stripe ha guardado la información. La verificación todavía puede estar pendiente.';}"
     },
     {
       "file": "web/js/app.js",
-      "line": 562,
+      "line": 566,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "catch(error){console.warn('Stripe Connect return:',error);connectNotice='Has vuelto de Stripe. Revisa el estado de la cuenta desde KOMBAX.';}"
     },
     {
       "file": "web/js/app.js",
-      "line": 564,
+      "line": 568,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(session&&paymentEntry==='success')paymentNotice=paymentKind==='event_ticket'?'Pago recibido. Stripe está confirmando la operación; tus entradas aparecerán en KOMBAX Events → Mis entradas.':paymentKind==='showcase_order'?'Pago recibido. Puedes seguir la preparación y el envío desde KOMBAX Showcase → Mis pedidos.':'Pa"
     },
     {
       "file": "web/js/app.js",
-      "line": 565,
+      "line": 569,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "else if(session&&paymentEntry==='cancelled')paymentNotice='Pago cancelado. No se ha confirmado la operación.';"
@@ -11614,1344 +11614,1330 @@
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 37,
+      "line": 38,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "es:['Privacidad','Condiciones','Contacto'],en:['Privacy','Terms','Contact'],fr:['Confidentialité','Conditions','Contact'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 81,
+      "line": 82,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "id:'miembro_familia',label:'Miembro / Familiar',icon:'identity',accent:'#5B8CFF',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 82,
+      "line": 83,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "description:'Vincula tu cuenta con un club como practicante/miembro o familiar/tutor. La publicación Social como Miembro solo se habilita cuando el club confirma la membresía.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 83,
+      "line": 84,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "benefits:['Buscar o invitar a mi club','Membresía aprobada por el club','Compatible con Competidor y Profesional']"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 85,
+      "line": 86,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const ONBOARDING_PROFILE_ORDER=Object.freeze(['espectador','miembro_familia','competidor','club','federacion','marca','profesional','media']);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 94,
+      "line": 95,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(type==='club'?'Esta cuenta ya gestiona un Club o tiene un alta de Club pendiente.':'Ya existe este tipo de perfil o una solicitud equivalente en esta cuenta.','warning');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 111,
+      "line": 112,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const COMMERCIAL_TYPE_AUDIENCE=Object.freeze({club:'club',marca:'brand',federacion:'federation'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 120,
+      "line": 121,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const identityI18nKey=type=>({club:'club',marca:'brand',federacion:'federation',competidor:'fighter',profesional:'professional',media:'media',espectador:'spectator'}[type]||type);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 122,
+      "line": 123,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "club:{icon:'club',commercial:true},marca:{icon:'brand',commercial:true},federacion:{icon:'federation',commercial:true},competidor:{icon:'fighter',commercial:false},profesional:{icon:'professional',commercial:false},media:{icon:'sparkles',commercial:false},espectador:{icon:'spectator',commercial:false}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 140,
+      "line": 141,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const action=type==='espectador'?t('marketing.gateway.actions.continueSpectator'):profile?t('marketing.gateway.actions.continueProfile'):isCommercial?`Crear identidad ${item.label} gratuita`:t('marketing.gateway.actions.createProfile',{profile:item.label});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 145,
+      "line": 146,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-identity-intro-hero\"><div class=\"kx-identity-intro-icon\">${featureIcon(item.icon||'identity',{size:76})}</div><div><span>${esc(item.eyebrow||item.label)}</span><h1>${esc(item.headline||item.label)}</h1><p>${esc(item.lead||item.description||'')}</p><div class=\"kx-identity-intro-tags\"><b>${t('marketing"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 183,
+      "line": 184,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"kx-member-family-back\" type=\"button\" aria-label=\"${t('marketing.gateway.actions.back')}\">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span class=\"gateway-directory-step\">MIEMBRO / FAMILIAR</span></div>"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 184,
+      "line": 185,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-identity-intro-hero\"><div class=\"kx-identity-intro-icon\">${featureIcon('identity',{size:76})}</div><div><span>PERFIL PÚBLICO + VINCULACIÓN CON CLUB</span><h1>Miembro, practicante o familiar</h1><p>Tu cuenta KOMBAX es gratuita. Como Miembro/Practicante puedes crear tu perfil público aunque tu club tod"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 185,
+      "line": 186,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-identity-intro-body\"><div class=\"kx-identity-intro-panel\"><span>QUÉ PUEDES HACER DESDE EL PRINCIPIO</span><ul><li>Crear y compartir tu perfil público de Miembro/Practicante.</li><li>Añadir foto de perfil, banner, bio e información deportiva.</li><li>Subir fotos y vídeos a tu álbum: forman parte de tu"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 186,
+      "line": 187,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-identity-intro-actions\"><button class=\"btn btn-primary\" id=\"kx-member-public-profile\" type=\"button\">Crear / abrir mi perfil público</button><button class=\"btn btn-ghost\" id=\"kx-member-family-link\" type=\"button\">Buscar y vincular mi club</button><button class=\"btn btn-ghost\" id=\"kx-member-family-competito"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 192,
+      "line": 193,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('kx-member-family-competitor')?.addEventListener('click',()=>renderIdentityPresentation('competidor',{onBack:()=>renderMemberFamilyPresentation({onBack})}));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 206,
+      "line": 207,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "usageHelpInitial:true,title:'Crear mi perfil público',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 207,
+      "line": 208,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:'No necesitas pertenecer a un club. El perfil y el álbum son independientes del permiso para publicar en el feed.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 210,
+      "line": 211,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date',required:true,full:true,help:'Se usa de forma privada para aplicar las reglas de edad. Si eres menor de 18 años, el chat directo y las compras sujetas a mayoría de edad seguirán bloqueados.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 211,
+      "line": 212,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'acepta_normas',label:'Acepto las normas de uso del espacio público KOMBAX',type:'checkbox',required:true,value:false,full:true},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 212,
+      "line": 213,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'acepta_privacidad',label:'He leído la información de privacidad aplicable al perfil público',type:'checkbox',required:true,value:false,full:true}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 214,
+      "line": 215,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "submitText:'Crear perfil público',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 216,
+      "line": 217,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!v.acepta_normas||!v.acepta_privacidad)throw new Error('Debes aceptar las normas y la información de privacidad.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 219,
+      "line": 220,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "closeModal();toast('Perfil público de Miembro/Practicante creado. La publicación Social seguirá bloqueada hasta que un club confirme tu membresía.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 229,
+      "line": 230,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "es:['Explorar Kombax','Explorar Showcase','Mira productos sin cuenta.','Kombax Social','Entra con tu cuenta.','Inicia sesión o crea una cuenta para entrar en Kombax Social.'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 230,
+      "line": 231,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "ca:['Explora Kombax','Explora Showcase','Mira productes sense compte.','Kombax Social','Accedeix amb el teu compte.','Inicia sessió o crea un compte per entrar a Kombax Social.'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 240,
+      "line": 241,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "if(!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required||workspace?.profileId!==profileId||workspace?.type!==profileType||!['marca','federacion','competidor','profesional'].includes(profileType))return;"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 339,
+      "line": 340,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "es:['Asistente virtual','¿Necesitas ayuda?','Soy Kombax Assist. Pregúntame gratis cómo usar Kombax, sin crear una cuenta.','Hablar con Assist'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 340,
+      "line": 341,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "ca:['Assistent virtual','Necessites ajuda?','Soc Kombax Assist. Pregunta’m gratis com fer servir Kombax, sense crear cap compte.','Parla amb Assist'],"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 345,
+      "line": 346,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const quickHelp={es:'¿Necesitas ayuda?',ca:'Necessites ajuda?',en:'Need help?'}[kxGetLocale().split('-')[0]]||'Free help';"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 435,
+      "line": 436,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast('Accede con tu cuenta KOMBAX para solicitar la vinculación con un club.','warning');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 440,
+      "line": 441,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!clubId){toast('Este club todavía no admite solicitudes desde KOMBAX.','warning');return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 443,
+      "line": 444,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const activeRows=(Array.isArray(memberships)?memberships:[]).filter(row=>String(row.club_id)===String(clubId)&&row.estado==='activo');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 444,
+      "line": 445,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const participantLinked=activeRows.some(row=>row.modo==='alumno');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 445,
+      "line": 446,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const familyLinked=activeRows.some(row=>row.modo==='tutor');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 448,
+      "line": 449,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "confirmDialog('Vincular mi ficha existente',`Hemos encontrado una ficha en ${club.nombre} asociada a tu correo confirmado. El club debe verificar y aprobar la vinculación. No crearemos otra ficha.`,async()=>{"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 450,
+      "line": 451,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(result?.already_linked?'Esta ficha ya está vinculada a tu cuenta.':result?.already_pending?'Ya existe una solicitud pendiente para esta ficha.':'Solicitud de vinculación enviada para revisión del club.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 451,
+      "line": 452,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "},{confirmText:'Solicitar vinculación'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 454,
+      "line": 455,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const pendingLink=Array.isArray(ownLinks)?ownLinks.find(row=>String(row.club_id)===String(clubId)&&row.estado==='abierta'):null;"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 456,
+      "line": 457,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openDetail({title:'Solicitud de vinculación pendiente',subtitle:club.nombre||'',body:'<p>Tu solicitud ya está registrada. El club debe revisarla antes de concederte acceso.</p>'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 460,
+      "line": 461,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "?[{value:'family',label:'Familiar / Tutor (otro espacio)'}]"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 461,
+      "line": 462,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": ":[{value:'member',label:'Miembro / Practicante'},{value:'family',label:'Familiar / Tutor'}];"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 463,
+      "line": 464,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:participantLinked?`Añadir mi espacio familiar en ${club.nombre}`:`Solicitar vinculación con ${club.nombre}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 465,
+      "line": 466,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "?'Tu acceso como participante ya está aprobado. Puedes solicitar también un vínculo familiar para gestionar a tus hijos, sin otra cuenta.'"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 466,
+      "line": 467,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": ":familyLinked?'Tu relación familiar sigue activa. También puedes solicitar acceso como participante desde esta cuenta.':'No necesitas código. El club revisará tu solicitud antes de darte acceso. Si ya existe tu ficha, se vinculará sin duplicarla.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 469,
+      "line": 470,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'mensaje',label:'Mensaje para el club',type:'textarea',rows:4,required:true,full:true,value:participantLinked?'Ya participo en el club y solicito también acceso como padre, madre o tutor. Por favor, revisad mi relación familiar.':'Solicito vincular mi cuenta KOMBAX con el club. Por favor, revisad y autorizad mi a"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 471,
+      "line": 472,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "submitText:'Enviar solicitud al club',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 474,
+      "line": 475,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "const result=await repos.kombaxMemberships.contactClub(clubId,values.mensaje,kind);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 475,
+      "line": 476,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(result?.ok!==true||(!result?.thread_id&&result?.already_linked!==true))throw new Error('No se pudo confirmar la solicitud. Revisa Solicitudes antes de volver a enviarla.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 476,
+      "line": 477,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(result?.already_linked?'Ya tienes el acceso de participante activo.':result?.already_pending?'Ya existe una solicitud pendiente para este club.':'Solicitud recibida. El club revisará tu vinculación; no necesitas otra cuenta ni código.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 480,
+      "line": 481,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "}catch(error){setError(error);toast('No se pudo comprobar la vinculación. Revisa que tu correo esté confirmado.','error');}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 496,
+      "line": 497,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-club-onboarding-cta\"><div><strong>${mode==='member'?'¿Tu club aún no aparece?':t('marketing.gateway.directory.notYet')}</strong><span>${mode==='member'?'Puedes invitarlo a KOMBAX y solicitar después tu vinculación.':t('marketing.gateway.directory.notYetBody')}</span></div><button class=\"btn btn-ghost\" id"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 506,
+      "line": 507,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:'Invitar a mi club',subtitle:'Prepararemos un correo para que tú mismo se lo envíes al club.',fields:[{name:'email',label:'Correo del club',type:'email',required:true},{name:'nombre',label:'Nombre del club',required:true}],submitText:'Preparar invitación',onSubmit:async values=>{const subject='Invitació"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 551,
+      "line": 552,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "host.innerHTML=`<button type=\"button\" class=\"gateway-path kx-pilot-club-path\" id=\"gateway-pilot-club\"><span class=\"gateway-path-icon\">${featureIcon('club',{size:54})}</span><span class=\"gateway-path-copy\"><em>VENTANA TEMPORAL · ${metricPilotSlots(pilot)}</em><strong>Alta como Club Piloto</strong><small>Alta directa sin"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 555,
+      "line": 556,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function metricPilotSlots(pilot){const remaining=Math.max(0,Number(pilot?.slots_remaining||0));return `${remaining} ${remaining===1?'plaza disponible':'plazas disponibles'}`;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 559,
+      "line": 560,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const {wrap}=openDetail({title:'Alta Club Piloto',subtitle:'Alta directa durante la ventana temporal del piloto.',width:'640px',body:'<div class=\"gateway-auth-explain\"><strong>No necesitas código de invitación</strong><p>Crea o utiliza tu cuenta KOMBAX. Tras confirmar el correo, completarás los datos básicos y, mientra"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 566,
+      "line": 567,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!pilot?.open||Number(pilot?.slots_remaining||0)<=0){clearPilotPending();toast('La ventana de alta Club Piloto está cerrada o ya no quedan plazas.','warning');return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 568,
+      "line": 569,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(state.session?.platform_legal_required===true){setPilotPending();toast('Revisa primero las Condiciones y la Política de Privacidad de KOMBAX.','warning');renderDirectProfileHub({onBack,pendingType:'club'});return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 570,
+      "line": 571,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:'Alta Club Piloto',subtitle:'Alta directa · sin código de invitación · Premium piloto · sin documentación inicial.',width:'820px',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 573,
+      "line": 574,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'lema',label:'Lema público',maxLength:180},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 574,
+      "line": 575,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'descripcion',label:'Presentación pública',type:'textarea',rows:4,maxLength:1200,full:true},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 575,
+      "line": 576,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública · opcional',help:'Puedes completarla después desde el perfil del Club.'},{name:'ciudad',label:'Ciudad'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 576,
+      "line": 577,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'provincia',label:'Provincia / región'},{name:'pais',label:'País',value:'España'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 577,
+      "line": 578,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'disciplinas',label:'Disciplinas · opcional',full:true,help:'Separadas por comas; máximo 12. Puedes configurarlas después.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 578,
+      "line": 579,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'telefono',label:'Teléfono de contacto del Club · opcional',help:'Puedes completarlo después.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 579,
+      "line": 580,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'web_publica',label:'Web pública HTTPS',type:'url',full:true},{name:'instagram',label:'Instagram público',full:true,placeholder:'@username · https://www.instagram.com/username/'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 580,
+      "line": 581,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'declaration',label:'Confirmo que los datos introducidos son correctos y que solicito activar este Club en el programa piloto KOMBAX',type:'checkbox',required:true,value:false,full:true}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 582,
+      "line": 583,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "submitText:'Activar Club Piloto',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 588,
+      "line": 589,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "await backend.restore().catch(()=>null);closeModal();toast('Club Piloto activado. Premium piloto y vinculación de miembros disponibles.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 609,
+      "line": 610,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const birth=validateBirthDate(v.fecha_nacimiento,{minAge:16,minimumMessage:'La cuenta KOMBAX independiente está disponible a partir de los 16 años. Si eres menor, utiliza el acceso familiar/tutor.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 634,
+      "line": 635,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "...(!pendingType&&!onAuthenticated?[{name:'entry_destination',label:'¿Dónde quieres entrar?',type:'select',required:true,value:destination,options:[{value:'direct',label:'Entrar a un perfil o club'},{value:'explore',label:t('marketing.gateway.actions.continueSpectator')},{value:'account',label:'Gestionar mi cuenta e id"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 663,
+      "line": 664,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'nombre_publico',label:type==='marca'?'Nombre oficial':type==='federacion'?'Nombre institucional':'Nombre público',required:true,minLength:2,maxLength:160,full:true,value:profile.nombre_publico||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 664,
+      "line": 665,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'descripcion',label:'Presentación pública',type:'textarea',rows:5,maxLength:1600,full:true,value:profile.descripcion||'',help:'No incluyas teléfono, email, domicilio, fecha de nacimiento ni documentación privada.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 665,
+      "line": 666,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública',value:profile.ubicacion||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 666,
+      "line": 667,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'disciplinas',label:'Disciplinas',value:(profile.disciplinas||[]).join(', '),help:'Separadas por comas; máximo 12.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 667,
+      "line": 668,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:type==='competidor'?'Categoría / nivel':'Especialidad / categoría',value:profile.categoria||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 668,
+      "line": 669,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'club_declarado',label:type==='competidor'?'Club deportivo declarado':'Entidad o vínculo principal',value:profile.club_declarado||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 669,
+      "line": 670,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'web_publica',label:'Web pública HTTPS',type:'url',full:true,value:profile.web_publica||''}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 671,
+      "line": 672,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='competidor'&&memberProfiles.length)fields.splice(2,0,{name:'miembro_social_id',label:'Mi perfil de Miembro',type:'select',required:true,value:memberProfiles.find(x=>String(x.identidad_social_id||'')===String(profile.origen_identidad_social_id||''))?.id||memberProfiles[0].id,options:memberProfiles.map(x=>({va"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 672,
+      "line": 673,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='profesional'){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 673,
+      "line": 674,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(1,0,{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',required:!profile.id,value:'',help:'Perfil Profesional: alta autónoma 18+. Nunca se muestra públicamente.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 674,
+      "line": 675,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(2,0,{name:'especialidad_principal',label:'Especialidad principal · opcional',type:'select',value:profile.profesional_especialidad_principal||'',options:[{value:'',label:'Completar más adelante'},...PROFESSIONAL_SPECIALTIES.map(x=>({value:x.code,label:x.name}))],full:true,help:'El Perfil Social puede crear"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 675,
+      "line": 676,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(3,0,{name:'especialidades_secundarias',label:'Especialidades secundarias',value:(profile.profesional_especialidades_secundarias||[]).join(', '),full:true,help:'Opcional. Usa códigos separados por comas; máximo 4 y nunca repitas la principal.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 678,
+      "line": 679,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "fields.splice(1,0,{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',required:!profile.id,value:'',help:'Espectador: alta autónoma 16+. Perfil público básico, sin álbum ni publicación Social.'});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 686,
+      "line": 687,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const fields=[{name:'nombre_publico',label:type==='club'?'Nombre del club':`Nombre público de ${TYPE_LABEL[type]||type}`,required:true,minLength:2,maxLength:160,full:true,value:application?.nombre_publico||profile?.nombre_publico||''}];"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 687,
+      "line": 688,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='competidor')fields.push("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 688,
+      "line": 689,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública',value:data.ubicacion||profile?.ubicacion||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 690,
+      "line": 691,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:'Categoría / nivel',value:data.categoria||profile?.categoria||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 693,
+      "line": 694,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',value:verify.fecha_nacimiento||'',help:profile?.origen_identidad_social_id?'Si vienes de un Club, prevalece la edad verificada por el Club.':'Alta autónoma de Competidor: 16+.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 694,
+      "line": 695,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'email',label:'Email de verificación · privado',type:'email',required:true,value:verify.email||''}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 696,
+      "line": 697,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='marca')fields.push("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 697,
+      "line": 698,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:'Categoría comercial',required:true,value:data.categoria||profile?.categoria||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 699,
+      "line": 700,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'razon_social',label:'Razón social · privada',required:true,value:verify.razon_social||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 706,
+      "line": 707,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'pais',label:'País',required:true,value:data.pais||''},{name:'territorio',label:'Territorio / ámbito',required:true,value:data.territorio||profile?.ubicacion||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 711,
+      "line": 712,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'registro_entidad',label:'Registro / número oficial · privado',required:true,value:verify.registro_entidad||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 714,
+      "line": 715,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='marca'||type==='federacion'){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 717,
+      "line": 718,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'plan_codigo',label:'Plan opcional',type:'select',value:verify.plan_codigo||selected.plan_code||'',options:[{value:'',label:'Solo identidad pública gratuita'},...commercialPlanOptions(type)],full:true,help:'Puedes solicitar la identidad pública sin plan. La verificación no realiza ningún cobro ni activa funciones"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 721,
+      "line": 722,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='profesional')fields.push("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 722,
+      "line": 723,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'especialidad_principal',label:'Especialidad profesional',type:'select',required:true,value:data.especialidad_principal||profile?.profesional_especialidad_principal||'entrenador',options:PROFESSIONAL_SPECIALTIES.map(x=>({value:x.code,label:x.name})),full:true},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 725,
+      "line": 726,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'fecha_nacimiento',label:'Fecha de nacimiento · privada',type:'date',value:verify.fecha_nacimiento||'',help:'Debe acreditar 18+; si ya se validó en el perfil puede dejarse sin cambios.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 726,
+      "line": 727,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'email',label:'Email profesional · privado',type:'email',required:true,value:verify.email||''}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 729,
+      "line": 730,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'lema',label:'Lema público',maxLength:180,value:data.lema||''},{name:'descripcion',label:'Presentación pública',type:'textarea',rows:4,maxLength:1200,full:true,value:data.descripcion||'',help:'Será la presentación inicial del perfil público del Club.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 730,
+      "line": 731,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'ubicacion',label:'Ubicación pública',required:true,value:data.ubicacion||''},{name:'ciudad',label:'Ciudad',value:data.ciudad||''},{name:'provincia',label:'Provincia / región',value:data.provincia||''},{name:'pais',label:'País',required:true,value:data.pais||'España'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 731,
+      "line": 732,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'disciplinas',label:'Disciplina(s)',required:true,value:Array.isArray(data.disciplinas)?data.disciplinas.join(', '):String(data.disciplinas||''),help:'Separadas por comas; máximo 12.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 732,
+      "line": 733,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'web_publica',label:'Web HTTPS',type:'url',value:data.web_publica||''},{name:'instagram',label:'Instagram público',value:data.instagram||''},{name:'tiktok',label:'TikTok público',value:data.tiktok||''},{name:'youtube',label:'YouTube público',value:data.youtube||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 733,
+      "line": 734,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'forma_entidad',label:'Tipo de club / entidad · privado',type:'select',value:verify.forma_entidad||'club_deportivo',options:[{value:'club_deportivo',label:'Club deportivo'},{value:'asociacion',label:'Asociación'},{value:'autonomo',label:'Profesional / autónomo'},{value:'gimnasio',label:'Gimnasio / centro deportiv"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 734,
+      "line": 735,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'nombre_legal',label:'Nombre legal · privado',required:true,value:verify.nombre_legal||''},{name:'cif',label:'CIF / identificación fiscal · privado',value:verify.cif||verify.tax_id||'',help:'Opcional en la verificación inicial. No todos los clubes operan con la misma forma jurídica.'},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 735,
+      "line": 736,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'email_oficial',label:'Email oficial · privado',type:'email',required:true,value:verify.email_oficial||''},{name:'telefono',label:'Teléfono oficial · privado',required:true,value:verify.telefono||''},{name:'direccion',label:'Dirección administrativa o zona de actividad · privada',value:verify.direccion||'',full:t"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 736,
+      "line": 737,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'responsable',label:'Responsable del club',required:true,value:verify.responsable||''},{name:'rol_responsable',label:'Cargo / relación con el club',required:true,value:verify.rol_responsable||''},"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 737,
+      "line": 738,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'plan_codigo',label:'Plan opcional',type:'select',value:verify.plan_codigo||selectedCommercialPlan('club').plan_code||'',options:[{value:'',label:'Solo perfil público gratuito'},...commercialPlanOptions('club')],full:true,help:'Puedes solicitar el perfil público sin contratar la gestión privada. La verificación d"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 740,
+      "line": 741,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(type==='club')fields.push({name:'tipo_acreditacion',label:'Tipo de acreditación',type:'select',required:true,value:'Documento del club / centro',options:[{value:'Licencia / acreditación federativa',label:'Licencia / acreditación federativa'},{value:'Registro de club o asociación',label:'Registro de club o asociación"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 743,
+      "line": 744,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'evidencia',label:type==='club'?'Cómo podemos comprobar que el club existe y que puedes representarlo':mediaVerification?'Portfolio / referencias / actividad verificable':'Cómo podemos verificar esta identidad',type:'textarea',rows:4,maxLength:1200,required:true,full:true,value:verify.evidencia||'',help:type==='c"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 744,
+      "line": 745,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'documento',label:type==='club'?'Documento acreditativo privado':mediaVerification?'Documento adicional · opcional':'Documento acreditativo',type:'file',accept:'.pdf,image/jpeg,image/png,image/webp',required:!mediaVerification&&!application,full:true,help:type==='club'?'Necesario para enviar una solicitud nueva. "
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 745,
+      "line": 746,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'declaration',label:'Declaro que la información es correcta y que estoy autorizado para representar esta identidad',type:'checkbox',value:application?.declaracion_aceptada===true,required:true,full:true}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 761,
+      "line": 762,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const documentStatusText=()=>activeDocuments===null?'':activeDocuments>0?'Documento acreditativo guardado. No es necesario volver a adjuntarlo.':'No hay documentos acreditativos guardados.';"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 767,
+      "line": 768,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:application?.estado==='needs_information'?'Completar solicitud':`Solicitar perfil ${TYPE_LABEL[type]||type}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 768,
+      "line": 769,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:'La solicitud se estudia antes de conceder la identidad oficial. Pagar nunca concede la insignia automáticamente.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 769,
+      "line": 770,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "width:'900px',fields,submitText:'Guardar y enviar',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 771,
+      "line": 772,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!v.declaration)throw new Error('Debes confirmar la declaración de identidad y representación.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 776,
+      "line": 777,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const row=saved?.data||saved;const id=row?.id||draftId;if(!id)throw new Error('No se pudo verificar el identificador de la solicitud guardada.');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 790,
+      "line": 791,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "if(!current||!['submitted','under_review','verified'].includes(current.estado)){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 795,
+      "line": 796,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(commercialAudienceForType(type))clearCommercialSelection(type);toast('Solicitud enviada a revisión KOMBAX');await renderDirectProfileHub({onBack});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 803,
+      "line": 804,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "usageHelpInitial:!profile,title:profile?'Editar perfil KOMBAX':`Preparar solicitud ${TYPE_LABEL[type]||type}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 804,
+      "line": 805,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:type==='competidor'?'Tu cuenta personal puede solicitar Competidor de forma autónoma. No necesitas un Club; si ya eres Miembro puedes conservar publicaciones y Mi red. La habilitación requiere revisión o autorización de piloto; se mantienen las condiciones de Social.':type==='espectador'?'Perfil público básico"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 805,
+      "line": 806,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "width:'840px',initial:profile||{},fields:profileFields(type,profile||{},memberProfiles),submitText:'Guardar borrador',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 809,
+      "line": 810,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const saved=result?.data||result;toast(profile?'Perfil actualizado':saved?.verificacion_version==='pilot-owner-authorized-fix18'?'Perfil Competidor habilitado para el piloto':'Borrador de solicitud creado');if(!profile&&saved?.id&&commercialAudienceForType(type)&&selectedCommercialPlan(type).plan_code)sessionStorage.se"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 818,
+      "line": 819,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const photos=spectator?[]:rows.filter(x=>x.tipo==='photo'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 819,
+      "line": 820,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const videos=spectator?[]:rows.filter(x=>x.tipo==='video'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 820,
+      "line": 821,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const avatar=rows.find(x=>x.tipo==='avatar'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 821,
+      "line": 822,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const banner=rows.find(x=>x.tipo==='banner'&&x.estado!=='removed');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 824,
+      "line": 825,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const tile=m=>`<article class=\"kx-album-tile\">${m.tipo==='video'?`<div class=\"kx-album-video-shell\"><video ${mediaFrameAttrs(m.media_presentation,'album')} src=\"${esc(mediaUrl(m))}\" ${mediaPoster(m)?`poster=\"${esc(mediaPoster(m))}\"`:''} preload=\"metadata\" controls playsinline></video><button type=\"button\" class=\"kx-pro"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 826,
+      "line": 827,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:spectator?`Foto y banner · ${profile.nombre_publico}`:`Álbum · ${profile.nombre_publico}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 827,
+      "line": 828,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:spectator?'El perfil Espectador no dispone de álbum ni de publicación Social.':`${photos.length}/10 fotos · ${videos.length}/3 vídeos · vídeo máximo 60 s`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 829,
+      "line": 830,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "body:`<div class=\"kx-album-hero\">${avatar?`<div><img ${mediaFrameAttrs(avatar.media_presentation,'avatar').replace('class=\"kx-media-frame-img\"','class=\"kx-media-frame-img kx-avatar-preview\"')} src=\"${esc(mediaUrl(avatar))}\" alt=\"\"><button class=\"btn btn-ghost btn-sm\" data-kx-media-frame=\"${esc(avatar.id)}\" data-kx-fram"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 830,
+      "line": 831,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "actions:'<button class=\"btn btn-ghost\" id=\"kx-album-close\">Cerrar</button>'"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 836,
+      "line": 837,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "title:`Subir ${type==='photo'?'foto':type==='video'?'vídeo':type}`,"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 837,
+      "line": 838,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "subtitle:type==='video'?'El vídeo se valida antes de guardar: máximo 60 segundos en MP4/HD recomendado.':'Las imágenes se optimizan antes de almacenarse.',"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 843,
+      "line": 844,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-direct-media-open]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxDirectMediaOpen));if(!media)return;openImmersiveMedia({src:mediaUrl(media),type:'image',alt:`Foto del perfil ${profile.nombre_publico}`});}));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 844,
+      "line": 845,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-direct-video-open]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxDirectVideoOpen));if(!media)return;openImmersiveMedia({src:mediaUrl(media),type:'video',poster:mediaPoster(media),alt:`Vídeo del perfil ${profile.nomb"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 845,
+      "line": 846,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-media-frame]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxMediaFrame));if(!media)return;const preset=button.dataset.kxFramePreset||(['photo','video'].includes(media.tipo)?'album':media.tipo);openMediaFramingEditor("
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 846,
+      "line": 847,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "wrap.querySelectorAll('[data-kx-direct-video-cover]').forEach(button=>button.addEventListener('click',()=>{const media=rows.find(x=>String(x.id)===String(button.dataset.kxDirectVideoCover));if(!media||media.tipo!=='video')return;openVideoCoverEditor({src:mediaUrl(media),initial:media.media_presentation,title:'Portada d"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 849,
+      "line": 850,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "confirmDialog('Eliminar multimedia','Dejará de mostrarse en el perfil. El registro mantiene trazabilidad.',async()=>{await repos.kombaxProfiles.removeMedia(media);toast('Multimedia eliminada');closeModal();await onChanged?.();await openAlbum(profile,{onBack,onChanged});},{confirmText:'Eliminar',danger:true});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 854,
+      "line": 855,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const stateLabel=WORKFLOW_LABEL[app.estado]||app.estado;"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 855,
+      "line": 856,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const statusCopy=reviewStatusCopy(app.estado);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 857,
+      "line": 858,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const pilotInfo=app.tipo==='club'&&app.datos_verificacion?.pilot_requested===true?'<div class=\"kx-review-status neutral\"><strong>Piloto solicitado</strong><span>La plaza y el nivel de acceso requieren confirmación de KOMBAX. No necesitas tarjeta para el piloto.</span></div>':'';"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 858,
+      "line": 859,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "return `<article class=\"kx-application-card\"><header><div><span>VERIFICACIÓN</span><strong>${esc(TYPE_LABEL[app.tipo]||app.tipo)}</strong></div><b class=\"kx-state ${esc(workflowTone(app.estado))}\">${esc(stateLabel)}</b></header><p>${esc(app.nombre_publico)}</p>${pilotInfo}${planInfo}${statusCopy?`<div class=\"kx-review-"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 863,
+      "line": 864,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const rows=await repos.accountDeletion.list().catch(()=>[]);const open=rows.filter(x=>['requested','in_review','needs_information','confirmed'].includes(x.estado));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 864,
+      "line": 865,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const modal=openDetail({title:'Eliminar cuenta KOMBAX',subtitle:'Solicitud trazable de datos y cuenta',width:'720px',body:`<div class=\"kx-deletion-center\"><div class=\"alert alert-warning\"><strong>No se borra trazabilidad legal de forma indiscriminada</strong><span>La solicitud afecta a tu cuenta y datos eliminables. Lo"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 865,
+      "line": 866,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "modal.wrap.querySelector('#kx-delete-request')?.addEventListener('click',()=>openForm({title:'Solicitar eliminación',subtitle:'Puedes indicar un motivo opcional.',fields:[{name:'motivo',label:'Motivo',type:'textarea',rows:4,full:true,maxLength:1200}],submitText:'Enviar solicitud',onSubmit:async v=>{await repos.accountD"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 866,
+      "line": 867,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "modal.wrap.querySelectorAll('[data-kx-delete-cancel]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Cancelar solicitud','La solicitud dejará de tramitarse.',async()=>{await repos.accountDeletion.cancel(b.dataset.kxDeleteCancel);toast('Solicitud cancelada');closeModal();setTimeout(openGlobalDeletionCenter,18"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 909,
+      "line": 910,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setAppHtml(`<main class=\"kombax-gateway direct-mode gateway-premium\" data-kombax-view=\"platform-legal-required\"><div class=\"gateway-ambient\" aria-hidden=\"true\"><i></i><i></i><i></i></div><section class=\"gateway-directory premium-surface\"><div class=\"gateway-directory-top\">${mark({compact:true})}<span class=\"gateway-dir"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 915,
+      "line": 916,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setAppHtml(`<main class=\"kombax-gateway direct-mode gateway-premium\" data-kombax-view=\"profile-hub\"><div class=\"gateway-ambient\" aria-hidden=\"true\"><i></i><i></i><i></i></div><section class=\"gateway-directory premium-surface\"><div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"kx-hub-back\" type=\""
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 926,
+      "line": 927,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const linkState={abierta:'Pendiente',respondida:'Respondida',cerrada:'Cerrada'};"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 931,
+      "line": 932,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const memberProfilesBase=supportDirect?[]:(socialProfiles||[]).filter(x=>x.sujeto_tipo==='miembro');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 942,
+      "line": 943,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const memberMemberships=membershipRows.filter(x=>x.modo==='alumno'&&x.estado==='activo');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 943,
+      "line": 944,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const familyMemberships=membershipRows.filter(x=>x.modo==='tutor'&&x.estado==='activo');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 945,
+      "line": 946,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "const teamClubs=supportDirect?[]:(teamMemberships||[]).filter(c=>!knownClubs.has(String(c.club_id))).map(c=>({...c,roles:(c.roles||[]).filter(role=>!['familia','alumno'].includes(role))})).filter(c=>c.roles.length);"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 950,
+      "line": 951,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const membershipCards=membershipRows.map(m=>`<article class=\"kx-profile-owned kx-member-identity\"><header><div class=\"direct-profile-icon\">${featureIcon('identity',{size:44})}</div><div><span>${m.modo==='alumno'?'MIEMBRO / PRACTICANTE':'FAMILIAR / TUTOR'}</span><strong>${esc(m.modo==='alumno'?`${m.alumno_nombre||''} ${"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 951,
+      "line": 952,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const memberPublicCard=memberPublicProfile?`<article class=\"kx-profile-owned kx-member-public-identity\"><header><div class=\"direct-profile-icon\">${featureIcon('identity',{size:44})}</div><div><span>PERFIL PÚBLICO · MIEMBRO / PRACTICANTE</span><strong>${esc(memberPublicProfile.nombre_publico||state.session?.nombre||'Mi "
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 956,
+      "line": 957,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"kx-hub-back\" type=\"button\" aria-label=\"${t('marketing.gateway.actions.back')}\">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<button class=\"btn btn-ghost btn-sm\" id=\"kx-hub-home\" type=\"button\">${icon('home',{size:16})} Inicio</"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 957,
+      "line": 958,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${supportDirect?`<div class=\"kx-support-mode-banner embedded\"><div>${icon('shieldCheck',{size:18})}<span><strong>MODO SOPORTE KOMBAX</strong><small>${esc(state.session?.support_name||'Perfil')} · ${esc(state.session?.support_reason||'Acceso administrativo auditado')}</small></span></div><button class=\"btn btn-ghost btn"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 959,
+      "line": 960,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<header class=\"kx-hub-header\"><div><span class=\"gateway-eyebrow\">${supportDirect?'SOPORTE ADMINISTRATIVO':freeUnconfiguredAccount?'CUENTA KOMBAX GRATUITA':!identityCount&&!teamClubs.length&&memberMemberships.length?'MIEMBRO / PRACTICANTE · CUENTA GRATUITA':!identityCount&&!teamClubs.length&&familyMemberships.length?'FA"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 960,
+      "line": 961,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${freeUnconfiguredAccount?`<section class=\"premium-empty\" data-profile-onboarding><strong>${esc(t('marketing.space.profile'))}</strong><p>${esc(t('marketing.space.noProfile'))}</p><p>El perfil Espectador es gratuito: permite comentar, dar «me gusta» y guardar, sin publicar. Si eliges otro tipo de perfil, publicar requi"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 961,
+      "line": 962,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "${supportDirect?'':`<div class=\"kx-hub-actions ${freeUnconfiguredAccount?'spectator-minimal':''}\">${activeAccountPolicy.canCreate?`<button class=\"btn btn-primary\" id=\"kx-new-profile\">Solicitar un perfil</button>`:''}<button class=\"btn btn-ghost\" id=\"kx-open-social\">KOMBAX Social</button><button class=\"btn btn-ghost\" id"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 964,
+      "line": 965,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"clubs\"><div class=\"kx-section-title\"><h2>${t('marketing.accountAccess.clubs')}</h2><button class=\"btn btn-ghost btn-sm\" id=\"kx-account-join-club\" type=\"button\">${t('marketing.accountAccess.join')}</button></div><div class=\"kx-profile-owned-grid\">${teamCards}${member"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 965,
+      "line": 966,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"organizations\"><div class=\"kx-section-title\"><h2>${esc(t('marketing.space.organizations'))}</h2></div><div class=\"kx-profile-owned-grid\">${profiles.filter(p=>!['competidor','profesional','espectador'].includes(p.tipo)).map(p=>`<article class=\"kx-profile-owned\" data-"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 966,
+      "line": 967,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"profiles\"><div class=\"kx-section-title\"><h2>${t('marketing.space.profile')}</h2></div><div class=\"kx-profile-owned-grid\">${spaceModel.hasPersonalProfile?`<article class=\"kx-canonical-profile\" data-personal-profile><strong>${esc(t('marketing.space.publicProfile'))}</"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 967,
+      "line": 968,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<section class=\"kx-hub-section\" data-account-section=\"verification\"><div class=\"kx-section-title\"><div><span>REVISIÓN</span><h2>Solicitudes</h2></div><small>${applications.length+linkRows.length} solicitud${applications.length+linkRows.length===1?'':'es'}</small></div>${linkRows.length?`<div class=\"kx-application-grid\""
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 968,
+      "line": 969,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-safety-note\"><span class=\"gateway-safety-icon\">${icon('shieldCheck',{size:22})}</span><div><strong>Verificación separada del autorregistro</strong><p>Crear una cuenta o un perfil nunca concede una insignia, un club ni permisos sensibles. La revisión es explícita y trazable.</p></div></div>"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 977,
+      "line": 978,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('kx-global-logout')?.addEventListener('click',async()=>{await backend.signOut();toast('Sesión cerrada');renderDirectProfiles({onBack});});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 982,
+      "line": 983,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "else toast('Puedes consultar en Mi cuenta tus perfiles y solicitudes existentes.','warning');"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 997,
+      "line": 998,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "document.getElementById('kx-services-seller')?.addEventListener('click',()=>openWorkspaceIdentitySelector({targets:accountWorkspaceTargets({profiles:profiles.filter(p=>['marca','federacion','profesional','media','competidor'].includes(p.tipo)),clubs:teamMemberships||[],settings:workspaceSettings||[]}),onSelect:async ta"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1010,
+      "line": 1011,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('kx-account-support')?.addEventListener('click',()=>openSupportPrivacyCenter({subjectType:'account',subjectId:state.session?.id,title:'Privacidad y soporte de mi cuenta',canAuthorize:true}));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1016,
+      "line": 1017,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-profile-support]').forEach(b=>b.addEventListener('click',()=>openSupportPrivacyCenter({subjectType:'direct_profile',subjectId:b.dataset.kxProfileSupport,title:'Privacidad y soporte del perfil',canAuthorize:true})));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1020,
+      "line": 1021,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-club-support]').forEach(b=>b.addEventListener('click',()=>openSupportPrivacyCenter({subjectType:'club',subjectId:b.dataset.kxClubSupport,title:'Privacidad y soporte del club',canAuthorize:true})));"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1026,
+      "line": 1027,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const role=mode==='tutor'?'familia':mode==='alumno'?'alumno':b.dataset.kxMembershipRole||null;"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1036,
+      "line": 1037,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kx-application-withdraw]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Retirar solicitud','La solicitud dejará de revisarse. El historial no se falsifica ni se elimina.',async()=>{await repos.kombaxProfiles.withdrawApplication(b.dataset.kxApplicationWithdraw);toast('Solicit"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1056,
+      "line": 1057,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "}else if(pendingType&&directTypes.some(t=>t.id===pendingType&&!t.disabled&&!t.baseOnly)&&['competidor','marca','federacion','profesional','media','espectador'].includes(pendingType)){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1058,
+      "line": 1059,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "}else if(pendingType==='club'&&!applications.some(a=>a.tipo==='club'&&['submitted','under_review','needs_information'].includes(a.estado))){"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1078,
+      "line": 1079,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const type=({club:'club',brand:'marca',federation:'federacion'})[selection?.audience];"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1087,
+      "line": 1088,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!available.length){toast('No hay nuevos perfiles compatibles pendientes de añadir en esta cuenta.','warning');return;}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1088,
+      "line": 1089,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const {wrap}=openDetail({title:'Solicitar un perfil',subtitle:'Elige qué quieres hacer con tu cuenta. Abrir una opción no crea un perfil ni envía una solicitud.',width:'740px',className:'kx-profile-request-modal',body:profileRequestOptionsHtml(available,{isOrganization:t=>Boolean(commercialAudienceForType(t))})});"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1104,
+      "line": 1105,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-directory-top\"><button class=\"gateway-icon-button\" id=\"direct-back\" type=\"button\" aria-label=\"${t('marketing.gateway.actions.back')}\">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span class=\"gateway-directory-step\">CUENTA GRATUITA KOMBAX</span></div>"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1105,
+      "line": 1106,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"kx-direct-auth-row\"><button class=\"btn btn-primary\" id=\"kx-free-account\">Crear cuenta gratuita</button><button class=\"btn btn-ghost\" id=\"kx-existing-account\">Ya tengo cuenta KOMBAX</button></div><header><span class=\"gateway-eyebrow\">IDENTIDAD KOMBAX</span><h1>${esc(t('marketing.space.manage'))}</h1><p>Crea "
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1106,
+      "line": 1107,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"direct-profile-grid\">${onboardingTypes.map(t=>`<button class=\"direct-profile-card ${t.disabled?'is-disabled':''}\" type=\"button\" style=\"--profile-accent:${t.accent}\" data-profile-type=\"${esc(t.id)}\" ${t.disabled?'disabled':''}><div class=\"direct-profile-icon\">${featureIcon(t.icon,{size:58})}</div><div class="
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1107,
+      "line": 1108,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "<div class=\"gateway-safety-note\"><span class=\"gateway-safety-icon\">${icon('shieldCheck',{size:22})}</span><div><strong>Una cuenta, un Perfil Social, varias capacidades</strong><p>Tu Perfil Social personal no se duplica. Puedes ser Miembro, Competidor y Profesional con la misma cuenta. Los roles de Club, las verificacio"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1121,
+      "line": 1122,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(state.session?.signup_link_error){toast('No se pudo confirmar la solicitud. Revisa la vinculación desde Mis espacios.','warning');return renderDirectProfileHub({onBack,pendingType});}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1122,
+      "line": 1123,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(state.session?.signup_link_pending){toast('Solicitud de vinculación registrada. El club debe aprobar el acceso.');return renderDirectProfileHub({onBack,pendingType});}"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1188,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": true,
-      "sample": "body:`${buttons||'<p>'+esc(workspaceCopy('none'))+'</p>'}<p data-workspace-open-error role=\"alert\" hidden></p>`,actions:`${onSelect?'':`<button class=\"btn btn-ghost\" type=\"button\" data-workspace-explore>${esc(t('marketing.gateway.actions.continueSpectator'))}</button>`}<button class=\"btn btn-ghost\" type=\"button\" data-w"
-    },
-    {
-      "file": "web/js/modules/gateway.js",
-      "line": 1243,
+      "line": 1283,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const box=document.createElement('section');box.className='kx-workspace-filters';box.innerHTML=`<label>Buscar identidades o clubes<input type=\"search\" data-workspace-search placeholder=\"Nombre del perfil o club\"></label><label>Tipo<select data-workspace-type><option value=\"\">Todos</option>${[...new Set(['club',...profi"
     },
     {
       "file": "web/js/modules/gateway.js",
-      "line": 1246,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": true,
-      "sample": "if(services){const details=document.createElement('details');details.className='kx-account-services';details.innerHTML='<summary>Servicios y suscripciones de mi cuenta</summary><div class=\"kx-account-services-panel\"></div>';const panel=details.querySelector('.kx-account-services-panel');while(services.firstChild)panel."
-    },
-    {
-      "file": "web/js/modules/gateway.js",
-      "line": 1248,
+      "line": 1287,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(profile){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Gestionar identidad';button.dataset.workspaceAdministration=profile.id;button.addEventListener('click',()=>openProfileAdministration(profile,{onRefresh}));card.querySelector('footer"
@@ -17235,7 +17221,7 @@
     },
     {
       "file": "web/js/modules/kombax-home.js",
-      "line": 69,
+      "line": 71,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(standalone)setAppHtml(`<main class=\"kx-standalone-home\"><header class=\"kx-standalone-home-nav\"><button type=\"button\" class=\"btn btn-ghost\" id=\"kx-standalone-home-back\" aria-label=\"Volver\">${icon('chevronLeft',{size:16})} Volver</button><button type=\"button\" class=\"icon-btn\" id=\"kx-standalone-home-close\" aria-label=\""
@@ -18306,308 +18292,301 @@
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 33,
+      "line": 32,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "federacion:{title:'Mi Federación',eyebrow:'ENTORNO INSTITUCIONAL',icon:'federation',description:'Calendario, Events, comunicación y relaciones públicas federativas sin acceso automático a la zona privada de los clubes.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 34,
+      "line": 33,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "marca:{title:'Mi Marca',eyebrow:'BUSINESS HUB',icon:'brand',description:'Identidad corporativa, catálogo, campañas, colaboraciones, patrocinios, Events y equipo comercial dentro del ecosistema KOMBAX.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 35,
+      "line": 34,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "profesional:{title:'Mi actividad',eyebrow:'ENTORNO PROFESIONAL',icon:'professional',description:'Servicios, agenda y herramientas profesionales habilitadas por especialidad y capacidades.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 36,
+      "line": 35,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "competidor:{title:'Mi Competidor',eyebrow:'IDENTIDAD DEPORTIVA',icon:'fighter',description:'Trayectoria, Events, Fight Cards y Social. Competidor sigue separado del Perfil Profesional.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 37,
+      "line": 36,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "media:{title:'Mi contenido',eyebrow:'MEDIA / CREADOR',icon:'sparkles',description:'Publicaciones, álbum y presencia de creador dentro de KOMBAX Social y Showcase.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 38,
+      "line": 37,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "espectador:{title:'Mi perfil',eyebrow:'EXPERIENCIA ESPECTADOR',icon:'spectator',description:'Perfil público básico, foto y banner, además de guardados, intereses y avisos. Espectador no dispone de álbum ni publica en el feed Social.'}"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 41,
+      "line": 40,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const MODULE_LABELS={sport_card:'Ficha deportiva',conversations:'Conversaciones',organization_finance:'Finanzas de mi organización',operational_planning:'Centro de actividad',organizer_events:'Mis eventos · producción y ticketing',content_center:'Mi contenido',seller_center:'Mi Showcase · vendedor',professional_operati"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 46,
+      "line": 45,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "if(module==='seller_center')return ['marca','federacion','media','competidor','profesional'].includes(profile?.tipo);"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 47,
+      "line": 46,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "if(module==='social')return !['suspendido','cerrado'].includes(profile.estado); // Reading Social is free; publishing remains server-authorized."
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 56,
+      "line": 55,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "social:{title:'KOMBAX Social',body:'Comparte contenido desde una identidad activa y conecta con tu comunidad. Publicar requiere el vínculo o la verificación correspondiente; explorar perfiles públicos sigue disponible.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 57,
+      "line": 56,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "showcase:{title:'KOMBAX Showcase',body:'Presenta productos o servicios en un escaparate público. La venta, el carrito y los cobros requieren Commerce y la verificación del vendedor. Una ampliación de catálogo no activa Commerce.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 58,
+      "line": 57,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "seller_center:{title:'Mi Showcase · vendedor',body:'Prepara los datos de vendedor de esta identidad. Enviar la solicitud requiere la verificación base; vender y cobrar requiere además autorización de vendedor y Commerce activo.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 59,
+      "line": 58,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "events:{title:'KOMBAX Events',body:'Descubre experiencias y prepara eventos desde tu identidad. Publicar un evento, destacarlo y vender entradas son capacidades independientes; Ticketing incluye entradas y control QR.'},"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 60,
+      "line": 59,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "authorized_licenses:{title:'Licencias autorizadas',body:'Consulta licencias profesionales únicamente cuando una federación o entidad competente te haya concedido autorización. Tu perfil no obtiene acceso a datos privados de un club por sí solo.'}"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 61,
+      "line": 60,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "}[module]||{title:MODULE_LABELS[module]||module,body:'Esta función requiere una capacidad activa para la identidad seleccionada.'};"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 62,
+      "line": 61,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const modal=openDetail({title:details.title,subtitle:'Vista previa de la función',width:'720px',body:`<div class=\"kx-module-preview\"><p>${esc(details.body)}</p><p><strong>Para usarla:</strong> consulta las capacidades de tu identidad, los límites aplicables y su estado de verificación. Encontrarás pasos y ejemplos en R"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 69,
+      "line": 68,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return `<div class=\"kx-managed-specialty\"><span>Especialidad profesional</span><strong>${esc(p.principal)}</strong><small>${esc(secondary.replace(/^ · /,''))}</small></div>`;"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 72,
+      "line": 71,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const chats=['competidor','profesional','marca','federacion'].includes(type)?['conversations']:[];"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 74,
+      "line": 73,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(type==='marca')return [...chats,'seller_center','organization_finance','operational_planning','social','showcase','events','plans_services','assist_management','migration_guide','brand_business','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','brand_team'];"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 75,
+      "line": 74,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(type==='profesional')return [...chats,'showcase','seller_center',...(caps.has('events.public.organize')?['operational_planning','organizer_events']:[]),'social','events','discovery_availability','my_licenses','brand_opportunities','authorized_licenses',...(caps.has('events.public.organize')?['payments']:[])];"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 76,
+      "line": 75,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(type==='competidor')return [...chats,'sport_card','social','events','discovery_availability','my_licenses','preparation','fight_opportunities','brand_opportunities','seller_center'];"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 81,
+      "line": 80,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "function accountLicenseTool(type){return ['federacion','marca','media','espectador'].includes(type);}"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 89,
+      "line": 88,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "setAppHtml(`<main class=\"kx-managed-hub\" data-kx-managed-loading=\"${renderGeneration}\"><div class=\"loading-card\">Abriendo entorno del perfil…</div></main>`);"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 91,
+      "line": 90,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const workspace=await repos.kombaxProfiles.workspace(profileId);const profile=workspace?.profile||{};const meta=HUB_META[profile.tipo]||HUB_META.competidor;"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 92,
+      "line": 91,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const caps=capabilitySet(workspace?.capabilities);const connectType=profile.tipo==='federacion'?'federation':profile.tipo==='profesional'&&caps.has('events.public.organize')?'event_organizer':null;"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 102,
+      "line": 101,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<header class=\"kx-managed-top\"><button class=\"gateway-icon-button\" id=\"kx-managed-back\" type=\"button\" aria-label=\"Volver\">${icon('chevronLeft',{size:22})}</button><div class=\"kx-managed-title\"><span>${esc(meta.eyebrow)}</span><strong>${esc(meta.title)}</strong></div><button class=\"btn btn-ghost btn-sm\" id=\"kx-managed-h"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 103,
+      "line": 102,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section class=\"kx-workspace-cover ${presentation.defaultBanner?'is-kombax-default':''}\">${presentation.banner?`<img src=\"${esc(presentation.banner)}\" alt=\"\" class=\"kx-workspace-banner\">`:\"\"}<div class=\"kx-workspace-cover-actions\"><span>ESPACIO ADMINISTRATIVO · ${esc(meta.title)}</span>${presentation.can_edit?`<button "
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 104,
+      "line": 103,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "${profile.tipo==='profesional'?specialtyCopy(workspace):''}"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 105,
+      "line": 104,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "${['federacion','marca'].includes(profile.tipo)?managementAssistBanner({context:{profileId:profile.id,profileType:profile.tipo}}):''}${['federacion','marca'].includes(profile.tipo)?migrationAssistBanner({context:{profileId:profile.id,profileType:profile.tipo}}):''}"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 107,
+      "line": 106,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "${profile.tipo==='federacion'?'<div class=\"kx-managed-boundary\"><strong>Frontera de privacidad federativa</strong><p>La afiliación o relación con un club no concede acceso a alumnos, finanzas, asistencia, documentos privados, comunidad interna ni datos de menores.</p></div>':''}"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 108,
+      "line": 107,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "${profile.tipo==='espectador'?'<div class=\"kx-managed-boundary\"><strong>Perfil público básico</strong><p>Espectador puede tener foto, banner e información pública y consumir/guardar contenido. No dispone de álbum ni publica en el feed Social.</p></div>':''}"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 109,
+      "line": 108,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "${workspaceSummaryHtml(summary,profile)}${!state.session?.support_mode&&['competidor','profesional','espectador','media'].includes(profile.tipo)?`<div class=\"row-actions\"><button type=\"button\" class=\"btn btn-ghost\" id=\"kx-managed-sport-id\" title=\"${esc(t('profile.sportId.intro'))}\">KOMBAX Sport ID · ${esc(t('profile.sp"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 110,
+      "line": 109,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "${accountLicenseTool(profile.tipo)?`<section class=\"kx-managed-account-tools\"><div><span>MI CUENTA</span><strong>Documentación personal</strong><small>Esta herramienta pertenece a tu cuenta personal; no concede permisos federativos a ${esc(meta.title)}.</small></div><button class=\"kx-managed-module actionable\" data-mod"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 111,
+      "line": 110,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "<section class=\"kx-managed-security\"><div><strong>Aislamiento activo</strong><p>Este espacio conserva su equipo y sus permisos. Puedes gestionar tus otras identidades desde tu cuenta.</p></div><button class=\"btn btn-ghost\" id=\"kx-managed-resources\">${esc(t('prepilot.resources'))}</button><button class=\"btn btn-ghost\" i"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 124,
+      "line": 123,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(presentation.can_archive||presentation.can_delete){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent='Gestionar identidad';button.addEventListener('click',()=>openProfileAdministration(profile,{onRefresh:refreshWorkspace}));document.querySel"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 125,
+      "line": 124,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "if(['marca','federacion','profesional','competidor','media'].includes(profile.tipo)){"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 140,
+      "line": 139,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const openPrivacy=()=>openSupportPrivacyCenter({subjectType:'direct_profile',subjectId:profile.id,title:`Privacidad y soporte · ${profile.nombre_publico||meta.title}`,canAuthorize:true});"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 150,
+      "line": 149,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const canManageTeam=['marca','federacion','profesional','competidor','media'].includes(profile.tipo);"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 165,
-      "classification": "TECHNICAL_OR_DIAGNOSTIC",
-      "target_block_1": false,
-      "sample": "nav.querySelectorAll('[data-kx-personal-nav]').forEach(b=>{if(!['workspace','logout'].includes(b.dataset.kxPersonalNav))b.remove();else if(b.dataset.kxPersonalNav==='workspace')b.querySelector('span:last-child').textContent='Gestionar mi cuenta e identidades';});"
-    },
-    {
-      "file": "web/js/modules/managed-profile-hub.js",
-      "line": 169,
+      "line": 167,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const canSport=!state.session?.support_mode&&['competidor','profesional','espectador','media'].includes(profile.tipo);"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 170,
+      "line": 168,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const actions=[['public', t('profile.contextual.publicProfile'), 'user', Boolean(profile.social_profile_id)&&moduleAllowed('public_profile',caps,profile)],['edit',t('profile.contextual.editPhoto'),'user',presentation.can_edit===true],['digital',t('profile.contextual.digitalCard'),'idCard',profile.tipo==='competidor'&&m"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 176,
+      "line": 174,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(action==='digital'&&profile.tipo==='competidor')return openSportEditor(profile);"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 186,
+      "line": 184,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "if(mod==='sport_card'&&profile.tipo==='competidor')return openSportEditor(profile);if(mod==='profile_team'&&['marca','federacion','profesional','competidor','media'].includes(profile.tipo))return openProfileTeam(profile);if(mod==='conversations')return renderProfileConversations(profile.id,{onBack:refreshWorkspace});if"
     },
     {
       "file": "web/js/modules/managed-profile-hub.js",
-      "line": 196,
+      "line": 194,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "export function managedHubTitle(type){return HUB_META[type]?.title||'Mi perfil KOMBAX';}"
@@ -24347,52 +24326,45 @@
     },
     {
       "file": "web/js/ui/components.js",
-      "line": 44,
+      "line": 45,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "nav.innerHTML=`<button type=\"button\" class=\"btn btn-ghost kx-subview-back\" aria-label=\"Volver\">${icon('chevronLeft',{size:16})} Volver</button><button type=\"button\" class=\"icon-btn kx-subview-close\" aria-label=\"Cerrar\" title=\"Cerrar\">${icon('close',{size:18})}</button>`;"
     },
     {
       "file": "web/js/ui/components.js",
-      "line": 48,
+      "line": 49,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(header&&!header.querySelector('.kx-subview-back,[aria-label=\"Volver\"],button[id$=\"-back\"]')){"
     },
     {
       "file": "web/js/ui/components.js",
-      "line": 50,
+      "line": 51,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const back=document.createElement('button');back.type='button';back.className='btn btn-ghost kx-auto-page-back kx-subview-back';back.setAttribute('aria-label','Volver');back.innerHTML=`${icon('chevronLeft',{size:16})}<span>Volver</span>`;"
     },
     {
       "file": "web/js/ui/components.js",
-      "line": 53,
+      "line": 54,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const close=document.createElement('button');close.type='button';close.className='icon-btn kx-auto-page-close kx-subview-close';close.setAttribute('aria-label','Cerrar');close.setAttribute('title','Cerrar');close.innerHTML=icon('close',{size:18});"
     },
     {
       "file": "web/js/ui/components.js",
-      "line": 61,
+      "line": 62,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const back=header.querySelector('.kx-subview-back,[aria-label=\"Volver\"],button[id$=\"-back\"],button[id*=\"-back-\"]');"
     },
     {
       "file": "web/js/ui/components.js",
-      "line": 63,
+      "line": 64,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(header.querySelector('.kx-subview-close,.kx-auto-subview-close,[aria-label=\"Cerrar\"],button[id$=\"-close\"]'))continue;"
-    },
-    {
-      "file": "web/js/ui/components.js",
-      "line": 88,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": true,
-      "sample": "sidebar.insertAdjacentHTML('afterbegin',`<button class=\"nav-item nav-primary\" type=\"button\" data-kx-personal-nav=\"workspace\">${icon('home')}<b>Gestionar mi cuenta e identidades</b></button>`);"
     },
     {
       "file": "web/js/ui/components.js",
@@ -24406,7 +24378,7 @@
       "line": 213,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "<header class=\"topbar\"><div class=\"topbar-identity\"><strong>${esc(s?.club?.nombre||t('common.app.clubFallback'))}</strong><small>${esc(rolesLabel([s?.rol]))}</small></div><div class=\"topbar-actions\">${multiClubSpace?`<button type=\"button\" class=\"btn btn-ghost btn-sm kx-club-space-topbar\" data-kx-club-space-select title"
+      "sample": "<header class=\"topbar\"><div class=\"topbar-identity\"><strong>${esc(s?.club?.nombre||t('common.app.clubFallback'))}</strong><small>${esc(rolesLabel([s?.rol]))}</small></div><div class=\"topbar-actions\">${multiClubSpace&&s?.support_mode?`<button type=\"button\" class=\"btn btn-ghost btn-sm kx-club-space-topbar\" data-kx-club-s"
     },
     {
       "file": "web/js/ui/components.js",
@@ -24417,112 +24389,112 @@
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 10,
+      "line": 11,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "competidor:["
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 15,
+      "line": 16,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{title:'Gestión federativa',icon:'federation',items:['federation_admin','federates','licenses','affiliated_clubs','federation_team']},"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 16,
+      "line": 17,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{title:'Administración y planificación',icon:'clipboard',items:['operational_planning','organization_finance','payments','assist_management','migration_guide','plans_services']},"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 17,
+      "line": 18,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{title:'Comunicación y relaciones',icon:'network',items:['conversations','communications','documents','profile_team']}"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 19,
+      "line": 20,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "profesional:["
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 20,
+      "line": 21,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{title:'Actividad profesional',icon:'professional',items:['professional_operations','professional_finance','discovery_availability','schedule','services']},"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 22,
+      "line": 23,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{title:'Producción de eventos',icon:'calendar',items:['operational_planning','organizer_events','payments']}"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 24,
+      "line": 25,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "marca:["
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 25,
+      "line": 26,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{title:'Negocio y catálogo',icon:'brandMark',items:['brand_business','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','brand_team']},"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 26,
+      "line": 27,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "{title:'Gestión de la marca',icon:'wallet',items:['operational_planning','organization_finance','payments','assist_management','migration_guide','plans_services','profile_team']},"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 66,
+      "line": 67,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const result={id:m,available:!!permitted&&!!ready,reason:!permitted?'Según capacidades':!ready?'Vista previa':''};"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 80,
+      "line": 81,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,actionable=new Set(),canManageTeam=false,canOpen=()=>true,labels={},meta={},resourceLabel='Recursos',resourceSubtitle='Guías'}={}){"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 83,
+      "line": 84,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const label=m=>m==='profile_team'?'Equipo y permisos':m==='privacy_support'?'Privacidad y soporte':labels[m]||m;"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 89,
+      "line": 90,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const privateModules=(ids)=>ids.filter(m=>source.has(m)).map(m=>({id:m,available:allowed(m)&&actionable.has(m)&&canOpen(m),reason:allowed(m)?'Vista previa':'Según capacidades'}));"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 90,
+      "line": 91,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "const product=(m,accent,symbol,children=[])=>source.has(m)?`<details class=\"club-nav-accordion product-nav-accordion ${accent}\"><summary><span class=\"club-nav-icon\">${icon(symbol,{size:20})}</span><span class=\"club-nav-copy\"><b>${esc(label(m))}</b></span><span class=\"club-nav-chevron\">${icon('chevronRight',{size:17})}<"
     },
     {
       "file": "web/js/ui/managed-profile-navigation.js",
-      "line": 92,
+      "line": 93,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return `<div class=\"kx-profile-context-nav kx-premium-profile-nav\" data-nav-type=\"${esc(model.type)}\" role=\"group\" aria-label=\"Navegación de ${esc(meta.title||'mi identidad')}\">"
@@ -24613,7 +24585,7 @@
     },
     {
       "file": "web/js/ui/personal-navigation.js",
-      "line": 47,
+      "line": 56,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "return `<div class=\"kx-personal-shell\"><aside class=\"kx-personal-sidebar\" id=\"kx-personal-sidebar\" aria-label=\"${esc(t('marketing.space.title'))}\"><div class=\"kx-personal-brand\"><span class=\"kx-personal-brand-symbol\" aria-hidden=\"true\">${ctx?.avatar?`<img class=\"kx-workspace-avatar\" src=\"${esc(ctx.avatar)}\" alt=\"\">`:ic"

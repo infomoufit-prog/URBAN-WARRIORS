@@ -6,6 +6,7 @@ import {releaseReady} from './core/release-readiness.js';
 import {installUsageHelp} from './ui/usage-help.js';
 import { backend, client } from './core/backend.js';
 import { state } from './core/state.js';
+import {accountContextKey,accountContextChanged} from './core/account-context.js';
 import { repos } from './core/repositories.js';
 import { humanError, esc } from './core/utils.js';
 import { validateBirthDate } from './core/account-birth-date.js';
@@ -88,7 +89,7 @@ const routes={
   discovery:()=>renderSportDirectory(),
   discover:()=>renderSportDirectory(),
   'sport-directory':()=>renderSportDirectory({detail:new URLSearchParams(location.search).get('sport_id')}),
-  dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard({onNavigate:id=>id==='create-charge'?navigate('finance',{openNewCharge:true}):navigate(id),allowedRoutes:navFor(state.session).map(x=>x.id),onSpaces:()=>openWorkspaceIdentitySelector()}),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
+  dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard({onNavigate:id=>id==='create-charge'?navigate('finance',{openNewCharge:true}):navigate(id),allowedRoutes:navFor(state.session).map(x=>x.id),onSpaces:null}),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
   sessions:renderSessions,attendance:renderAttendance,progress:renderProgress,finance:renderFinance,reminders:renderReminders,communications:renderCommunications,
   tracking:renderTracking,material:renderMaterial,documents:renderDocuments,notifications:renderNotifications,users:renderUsers,settings:renderSettings,requests:renderPortalRequests,install:renderInstall,profile:()=>isPortal()?renderPortalProfile():(['direccion','coordinacion'].includes(state.session?.rol)?renderClubKombaxHub():renderProfile), 'personal-profile':renderProfile,'platform-admin':renderPlatformAdmin,scopes:renderWorkScopes,community:renderCommunity,social:renderKombaxSocial,conversations:renderKombaxConversations,showcase:renderShowcase,'my-showcase':renderMyShowcase,'kombax-events':renderKombaxEvents,'my-events':renderMyEventsCenter,events:renderEvents,archive:renderLifecycle,assist:renderKombaxAssistHome,migrations:renderKombaxMigrationsHome,'plans-services':()=>renderPlanServices({audience:'club',subjectType:'club',subjectId:state.session?.club_id}),support:renderKombaxSupportHome,help:renderHelpLegal,
   'federation-admin':()=>renderClubFederationAdmin(state.session?.club_id,{onBack:()=>navigate('dashboard')}),
@@ -124,7 +125,7 @@ function navFor(session){
   return [...new Set(ids)].map(id=>({id,label:role==='monitor'&&id==='dashboard'?t('navigation.contextual.today'):role==='monitor'&&id==='members'?t('navigation.contextual.myStudents'):role==='monitor'&&id==='groups'?t('navigation.contextual.myGroups'):role==='monitor'&&id==='finance'?t('navigation.contextual.myWallet'):role==='alumno'&&id==='help'?t('navigation.contextual.myManual'):isPortal()&&id==='groups'?t('navigation.contextual.schedules'):isPortal()&&id==='finance'?t('navigation.contextual.fees'):(role==='direccion'||role==='coordinacion')&&id==='profile'?t('navigation.contextual.clubProfile'):id==='assist'?'KOMBAX Assist':navLabel(id),icon:navIcon(id)}));
 }
 function mobileNavFor(session){
-  const profileId=['direccion','coordinacion'].includes(session?.rol)?'personal-profile':'profile';
+  const profileId='profile';
   const ids=[profileId];
   if(platformFeatures().social)ids.push('social');
   if(platformFeatures().events)ids.push('kombax-events');
@@ -141,11 +142,12 @@ let knownLatestNotificationAt='';
 let kombaxHeaderActivity={kombax_pending:0,relation_requests:0,contact_requests:0,message_unread:0};
 
 async function refreshHeaderSummary({announce=true}={}){
-  if(!state.session)return 'idle';
+  if(!state.session?.club_id)return 'idle';
+  const notificationContext=accountContextKey(state.session);
   const wasPrimed=notificationPrimed;
   const beforeSignature=`${state.unreadNotificationCount||0}:${state.unreadKombaxCount||0}:${state.unreadMessageCount||0}:${knownLatestNotificationId}:${knownLatestNotificationAt}`;
   try{
-    const rows=await repos.notifications.headerSummary();const data=Array.isArray(rows)?(rows[0]||{}):(rows||{});
+    const rows=await repos.notifications.headerSummary();if(notificationContext!==accountContextKey(state.session))return 'idle';const data=Array.isArray(rows)?(rows[0]||{}):(rows||{});
     const unreadGroups=Number(data.club_unread_groups||0),unreadItems=Number(data.club_unread_items||0);
     kombaxHeaderActivity={kombax_pending:Number(data.kombax_pending||0),relation_requests:Number(data.relation_requests||0),contact_requests:Number(data.contact_requests||0),message_unread:Number(data.message_unread||0)};
     state.unreadNotificationCount=unreadGroups;state.unreadKombaxCount=kombaxHeaderActivity.kombax_pending;state.unreadMessageCount=kombaxHeaderActivity.message_unread;
@@ -161,6 +163,7 @@ async function refreshHeaderSummary({announce=true}={}){
     const afterSignature=`${state.unreadNotificationCount||0}:${state.unreadKombaxCount||0}:${state.unreadMessageCount||0}:${knownLatestNotificationId}:${knownLatestNotificationAt}`;
     return wasPrimed&&beforeSignature===afterSignature?'idle':true;
   }catch(error){
+    if(notificationContext!==accountContextKey(state.session))return 'idle';
     if(error?.code==='AUTH_EXPIRED'){state.unreadNotificationCount=0;state.unreadKombaxCount=0;state.unreadMessageCount=0;setNotificationBadge(0);setKombaxNotificationBadge(0);setMessageBadge(0);return true;}
     console.warn('Resumen de actividad:',humanError(error));return false;
   }
@@ -183,6 +186,7 @@ async function hydrateSessionAvatar(){
 }
 
 function stopNotificationMonitor(){if(notificationPoller){notificationPoller.stop();notificationPoller=null;}notificationPrimed=false;knownLatestNotificationId='';knownLatestNotificationAt='';}
+window.addEventListener(accountContextChanged,()=>{if(!state.session?.club_id){stopNotificationMonitor();kombaxHeaderActivity={kombax_pending:0,relation_requests:0,contact_requests:0,message_unread:0};}});
 function startNotificationMonitor(){
   stopNotificationMonitor();
   notificationPoller=createAdaptivePoller(()=>refreshHeaderSummary({announce:true}),{activeMs:15000,hiddenMs:0,maxMs:120000,idleMaxMs:30000,idleAfter:2,jitterRatio:.1});
@@ -270,7 +274,7 @@ function bindShellNavigation(){
   productNavs.forEach(nav=>nav.addEventListener('toggle',()=>{try{localStorage.setItem(`uw2_${nav.dataset.productNav}_nav_open`,nav.open?'1':'0')}catch{}}));
   scrim?.addEventListener('click',()=>setSidebarOpen(false));
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sidebar?.classList.contains('open'))setSidebarOpen(false)},{once:false});
-  document.querySelectorAll('[data-kx-account-quick]').forEach(button=>button.addEventListener('click',()=>openAccountSpace({direct:true})));
+  document.querySelectorAll('[data-kx-account-quick]').forEach(button=>button.addEventListener('click',()=>{setSidebarOpen(false);void openWorkspaceIdentitySelector({onPersonalProfile:['direccion','coordinacion'].includes(state.session?.rol)?()=>navigate('personal-profile'):null});}));
   document.getElementById('logout-btn')?.addEventListener('click',async()=>{stopNotificationMonitor();await backend.signOut();renderLogin();});
   document.getElementById('support-mode-exit')?.addEventListener('click',exitOwnerSupportMode);
   document.getElementById('club-context-button')?.addEventListener('click',openClubSwitcher);

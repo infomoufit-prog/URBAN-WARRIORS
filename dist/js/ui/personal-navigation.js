@@ -1,4 +1,4 @@
-import {accountSpacesTitle} from '../i18n/r283-workspace-copy.js';
+import {accountSpacesTitle,accountCenterCopy} from '../i18n/r283-workspace-copy.js';
 import { esc } from '../core/utils.js';
 import { state } from '../core/state.js';
 import {accountContextKey,accountContextChanged} from '../core/account-context.js';
@@ -13,17 +13,25 @@ export function syncPersonalWorkspaceNavigation(root){
   const nav=root.querySelector('.kx-personal-sidebar nav');
   nav?.querySelectorAll('[data-kx-team-inbox],[data-kx-moderation-notices]').forEach(button=>button.remove());
   nav?.querySelectorAll('[data-kx-personal-nav]').forEach(button=>{
-    if(!['workspace','logout'].includes(button.dataset.kxPersonalNav))button.remove();
-    else if(button.dataset.kxPersonalNav==='workspace')button.querySelector('span:last-child').textContent=accountSpacesTitle();
+    if(button.dataset.kxPersonalNav!=='logout')button.remove();
   });
-  root.querySelectorAll('[data-kx-workspace-select]').forEach((button,index)=>{if(index)button.remove();});
+  root.querySelectorAll('.kx-personal-sidebar [data-kx-workspace-select]').forEach((button,index)=>{if(index)button.remove();});
+  const messages=nav?.querySelector('[data-kx-open-messaging]'), resources=nav?.querySelector('.kx-profile-context-nav .kx-sidebar-resources');if(messages&&resources)resources.before(messages);
 }
 function activeWorkspace(){if(workspaceNavigation?.userId!==state.session?.id||workspaceNavigation?.contextKey!==accountContextKey(state.session))workspaceNavigation=null;return workspaceNavigation;}
 if(typeof window!=='undefined')window.addEventListener(accountContextChanged,()=>activeWorkspace());
 export function bindWorkspaceNavigation(root){
   const ctx=activeWorkspace();
-  const selector=root.querySelector('[data-kx-workspace-select]');
-  if(selector&&!selector.dataset.kxWorkspaceSelectorBound){selector.dataset.kxWorkspaceSelectorBound='true';selector.addEventListener('click',()=>{const current=activeWorkspace();return current?.onSelect?current.onSelect():import('../modules/gateway.js').then(m=>m.openWorkspaceIdentitySelector());});}
+  root.querySelectorAll('[data-kx-workspace-select],[data-kx-account-header]').forEach(selector=>{
+    if(selector.dataset.kxWorkspaceSelectorBound)return;
+    selector.dataset.kxWorkspaceSelectorBound='true';
+    selector.addEventListener('click',()=>{
+      root.querySelector('.kx-personal-shell')?.classList.remove('menu-open');
+      root.querySelector('#kx-personal-menu')?.setAttribute('aria-expanded','false');
+      const current=activeWorkspace();
+      return current?.onSelect?current.onSelect():import('../modules/gateway.js').then(m=>m.openWorkspaceIdentitySelector());
+    });
+  });
   if(!ctx)return;
   root.querySelectorAll('.kx-personal-sidebar [data-module],[data-kx-profile-resource]').forEach(b=>{
     if(b.dataset.kxModuleBound)return;b.dataset.kxModuleBound='true';
@@ -41,10 +49,11 @@ export function messagingNavHtml({personal=false,active=false}={}){
 }
 export function personalNavigationHtml(content){
   const ctx=activeWorkspace();
-  const targets=[['home',t('marketing.space.explore')],['workspace',accountSpacesTitle()],['profile',t('marketing.space.profile')],['organizations',t('marketing.space.organizations')],['services',t('marketing.space.services')],['settings',t('marketing.space.settings')]];
-  const symbols={home:'home',workspace:'layers',profile:'user',organizations:'users',services:'sparkles',settings:'settings'};
-  if(ctx){targets.splice(0,targets.length,['workspace',accountSpacesTitle()]);}
-  return `<div class="kx-personal-shell"><aside class="kx-personal-sidebar" id="kx-personal-sidebar" aria-label="${esc(t('marketing.space.title'))}"><div class="kx-personal-brand"><span class="kx-personal-brand-symbol" aria-hidden="true">${ctx?.avatar?`<img class="kx-workspace-avatar" src="${esc(ctx.avatar)}" alt="">`:icon('layers',{size:24})}</span><div><strong>${esc(ctx?.name||'KOMBAX')}</strong><small>${esc(ctx?.title||t('marketing.space.title'))}</small></div><button type="button" class="icon-btn kx-personal-close" data-kx-personal-menu-close aria-label="${esc(t('common.accessibility.closeMenu'))}">${icon('close')}</button></div><small class="kx-personal-account">${esc(state.session?.nombre||state.session?.email||'')}</small>${ctx?'<button type="button" class="btn btn-ghost kx-workspace-selector" data-kx-workspace-select>Cambiar de espacio</button>':''}<nav>${state.session?.id&&!state.session.support_mode?messagingNavHtml({personal:true,active:content.includes('data-kx-messaging-view')}):''}${ctx?.navigationHtml||''}${targets.map(([target,label])=>`<button class="btn btn-ghost kx-personal-nav-item" type="button" data-kx-personal-nav="${target}"><span class="kx-personal-nav-icon" aria-hidden="true">${icon(symbols[target],{size:19})}</span><span>${esc(label)}</span></button>`).join('')}${!ctx?`<button type="button" class="btn btn-ghost kx-personal-nav-item" data-kx-moderation-notices><span class="kx-personal-nav-icon" aria-hidden="true">${icon('bell',{size:19})}</span><span>${esc(t('admin.moderation.notices'))}</span></button>`:''}<button type="button" class="btn btn-ghost kx-personal-nav-item kx-pwa-install-nav" data-kx-install-app><span class="kx-personal-nav-icon" aria-hidden="true">${icon('download',{size:19})}</span><span>${esc(t('navigation.routes.install'))}</span></button><button type="button" class="btn btn-ghost kx-personal-nav-item kx-personal-logout" data-kx-personal-nav="logout"><span class="kx-personal-nav-icon" aria-hidden="true">${icon('logOut',{size:19})}</span><span>Cerrar sesión</span></button></nav></aside><button type="button" class="kx-personal-scrim" data-kx-personal-menu-close aria-label="${esc(t('common.accessibility.closeMenu'))}" tabindex="-1"></button><section class="kx-personal-content"><header class="kx-personal-mobile"><button class="btn btn-ghost" id="kx-personal-menu" type="button" aria-controls="kx-personal-sidebar" aria-expanded="false">${icon('menu',{size:20})}<span>${esc(t('marketing.space.menu'))}</span></button><span>${esc(t('marketing.space.title'))}</span><button class="btn btn-ghost btn-sm kx-personal-install-mobile" type="button" data-kx-install-app aria-label="Instalar KOMBAX">${icon('download',{size:17})}<span>Instalar</span></button></header>${content}</section></div>`;
+  const targets=ctx?[]:[['home',accountCenterCopy('home')],['discover',t('social.tabs.discover')],['social','KOMBAX Social'],['events','KOMBAX Events'],['showcase','KOMBAX Showcase']];
+  const symbols={home:'home',discover:'search',social:'network',events:'calendar',showcase:'shoppingBag'};
+  const title=content.includes('data-kombax-view="profile-hub"')?accountSpacesTitle():ctx?.title||accountCenterCopy('personalActivity');
+  const initials=String(state.session?.nombre||'K').trim().split(/\s+/).slice(0,2).map(p=>p[0]||'').join('').toUpperCase()||'K';
+  return `<div class="kx-personal-shell"><aside class="kx-personal-sidebar" id="kx-personal-sidebar" aria-label="${esc(t('marketing.space.title'))}"><div class="kx-personal-brand"><span class="kx-personal-brand-symbol" aria-hidden="true">${ctx?.avatar?`<img class="kx-workspace-avatar" src="${esc(ctx.avatar)}" alt="">`:icon('layers',{size:24})}</span><div><strong>${esc(ctx?.name||'KOMBAX')}</strong><small>${esc(ctx?.title||accountCenterCopy('account'))}</small></div><button type="button" class="icon-btn kx-personal-close" data-kx-personal-menu-close aria-label="${esc(t('common.accessibility.closeMenu'))}">${icon('close')}</button></div><small class="kx-personal-account">${esc(state.session?.nombre||state.session?.email||'')}</small>${state.session?.id&&!state.session.support_mode?`<button type="button" class="btn btn-ghost kx-workspace-selector kx-account-center-entry" data-kx-workspace-select>${icon('layers',{size:19})}<span>${esc(accountSpacesTitle())}</span>${icon('chevronRight',{size:17})}</button>`:''}<nav>${ctx?.navigationHtml||''}${targets.map(([target,label])=>`<button class="btn btn-ghost kx-personal-nav-item" type="button" data-kx-personal-nav="${target}"><span class="kx-personal-nav-icon" aria-hidden="true">${icon(symbols[target],{size:19})}</span><span>${esc(label)}</span></button>`).join('')}${state.session?.id&&!state.session.support_mode?messagingNavHtml({personal:true,active:content.includes('data-kx-messaging-view')}):''}${!ctx?`<button type="button" class="btn btn-ghost kx-personal-nav-item" data-kx-moderation-notices><span class="kx-personal-nav-icon" aria-hidden="true">${icon('bell',{size:19})}</span><span>${esc(t('admin.moderation.notices'))}</span></button>`:''}<button type="button" class="btn btn-ghost kx-personal-nav-item kx-pwa-install-nav" data-kx-install-app><span class="kx-personal-nav-icon" aria-hidden="true">${icon('download',{size:19})}</span><span>${esc(t('navigation.routes.install'))}</span></button><button type="button" class="btn btn-ghost kx-personal-nav-item kx-personal-logout" data-kx-personal-nav="logout"><span class="kx-personal-nav-icon" aria-hidden="true">${icon('logOut',{size:19})}</span><span>Cerrar sesión</span></button></nav></aside><button type="button" class="kx-personal-scrim" data-kx-personal-menu-close aria-label="${esc(t('common.accessibility.closeMenu'))}" tabindex="-1"></button><section class="kx-personal-content"><header class="kx-personal-mobile"><button class="btn btn-ghost" id="kx-personal-menu" type="button" aria-controls="kx-personal-sidebar" aria-expanded="false">${icon('menu',{size:20})}<span>${esc(t('marketing.space.menu'))}</span></button><span>${esc(title)}</span>${state.session?.id&&!state.session.support_mode?`<button type="button" class="kx-personal-account-avatar kx-space-switch" data-kx-account-header aria-label="${esc(accountCenterCopy('account'))}" title="${esc(accountCenterCopy('account'))}"><span>${esc(initials)}</span></button>`:''}<button class="btn btn-ghost btn-sm kx-personal-install-mobile" type="button" data-kx-install-app aria-label="Instalar KOMBAX">${icon('download',{size:17})}<span>Instalar</span></button></header>${content}</section></div>`;
 }
 export function bindPersonalNavigation(root){
   syncPersonalWorkspaceNavigation(root);

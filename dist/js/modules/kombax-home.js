@@ -3,6 +3,7 @@ import { esc } from '../core/utils.js';
 import { setAppHtml, setMainHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { KOMBAX_BRAND } from '../core/platform.js';
+import {accountSpacesTitle,accountCenterCopy} from '../i18n/r283-workspace-copy.js';
 import { accessCopy } from '../i18n/r281-access-copy.js';
 import { t } from '../i18n/index.js';
 import { sportDirectoryTitle } from './sport-directory.js';
@@ -42,12 +43,13 @@ function resourceCard({id,title,body,image,iconName,tone}){
 }
 export async function renderKombaxHome({onNavigate=()=>{},standalone=false,contextName='',onBack=()=>{}}={}){
   const name=contextName||contextLabel();
+  const spaceTitle=state.session?.club_id?t('navigation.products.myClub'):contextName?name:accountSpacesTitle();
   const cards=[
     {id:'social',title:t('prepilot.socialTitle'),body:t('prepilot.socialBody'),icon:'network',tone:'social',image:HOME_ASSETS.social},
     {id:'showcase',title:t('prepilot.showcaseTitle'),body:t('prepilot.showcaseBody'),icon:'spotlight',tone:'showcase',image:HOME_ASSETS.showcase},
     {id:'kombax-events',title:t('prepilot.eventsTitle'),body:t('prepilot.eventsBody'),icon:'arena',tone:'events',image:HOME_ASSETS.events},
     {id:'discover',title:sportDirectoryTitle(),body:accessCopy('discover'),icon:'search',tone:'discover',image:HOME_ASSETS.discover},
-    {id:'workspace',title:`${t('prepilot.spaceTitle')} · ${name}`,body:t('prepilot.spaceBody'),icon:'home',tone:'space',image:HOME_ASSETS.workspace}
+    {id:'workspace',title:state.session?.club_id?`${spaceTitle} · ${name}`:spaceTitle,body:t('prepilot.spaceBody'),icon:'home',tone:'space',image:HOME_ASSETS.workspace}
   ];
   const html=`<section class="kx-prepilot-home">
     <section class="kx-prepilot-home-stage" style="--kx-home-stage-image:url('${esc(HOME_ASSETS.stage)}')">

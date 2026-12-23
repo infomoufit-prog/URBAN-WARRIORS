@@ -2,7 +2,6 @@ import { brandHero } from '../ui/brand-hero.js';
 import { state } from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
 import { renderProfileConversations } from './profile-conversations.js';
-import { workspaceCopy } from '../ui/workspace-overview.js';
 import { t } from '../i18n/index.js';
 import { clearPersonalWorkspaceNavigation, setPersonalWorkspaceNavigation, bindWorkspaceNavigation } from '../ui/personal-navigation.js';
 import { setActiveIdentity } from '../core/identity-context.js';
@@ -136,7 +135,7 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
       if(['guides','consulting','training'].includes(target))return renderResourceCenter({standalone:true,onBack:openHome});
     }});
     document.getElementById('kx-managed-home')?.addEventListener('click',openHome);
-    if(!state.session?.support_mode){const switchButton=document.createElement('button');switchButton.type='button';switchButton.className='btn btn-ghost btn-sm kx-space-switch';switchButton.textContent=workspaceCopy('picker');switchButton.addEventListener('click',()=>import('./gateway.js').then(m=>m.openWorkspaceIdentitySelector()));document.querySelector('.kx-managed-top')?.appendChild(switchButton);}
+
     const openPrivacy=()=>openSupportPrivacyCenter({subjectType:'direct_profile',subjectId:profile.id,title:`Privacidad y soporte · ${profile.nombre_publico||meta.title}`,canAuthorize:true});
     document.getElementById('kx-managed-privacy')?.addEventListener('click',openPrivacy);
     document.getElementById('kx-managed-resources')?.addEventListener('click',()=>renderResourceCenter({standalone:true,onBack:()=>renderManagedProfileHub(profileId,{onBack,onSocial,onShowcase,onEvents,onProfessionalOps,onDiscover})}));
@@ -162,8 +161,7 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
       });
 
       nav.prepend(group);
-      nav.querySelectorAll('[data-kx-personal-nav]').forEach(b=>{if(!['workspace','logout'].includes(b.dataset.kxPersonalNav))b.remove();else if(b.dataset.kxPersonalNav==='workspace')b.querySelector('span:last-child').textContent='Gestionar mi cuenta e identidades';});
-      const selector=document.createElement('button');selector.type='button';selector.className='btn btn-ghost kx-workspace-selector';selector.dataset.kxWorkspaceSelect='';selector.textContent='Cambiar de espacio';document.querySelector('.kx-personal-account')?.after(selector);
+      nav.querySelectorAll('[data-kx-personal-nav]').forEach(b=>{if(b.dataset.kxPersonalNav!=='logout')b.remove();});
     }
     const openIdentityProfile=()=>{
       const canSport=!state.session?.support_mode&&['competidor','profesional','espectador','media'].includes(profile.tipo);

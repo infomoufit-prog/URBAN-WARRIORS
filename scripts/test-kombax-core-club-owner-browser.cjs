@@ -10,7 +10,7 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
    const {state}=await import('/js/core/state.js'),{repos}=await import('/js/core/repositories.js'),{backend}=await import('/js/core/backend.js'),{shell,setAppHtml}=await import('/js/ui/components.js'),{navFor,mobileNavFor,bindShellNavigation}=await import('/js/app.js');
    const {renderPlatformAdmin}=await import('/js/modules/platform-admin.js');
    const club={id:'qa-club',slug:'qa-club',nombre:'Club QA',activo:true};
-   backend.globalReadRpc=async()=>[];backend.setPreferredLocale=async()=>{};backend.accountClubs=async()=>[];repos.notifications.headerSummary=async()=>[];
+   backend.globalReadRpc=async()=>[];backend.setPreferredLocale=async()=>{};backend.accountClubs=async()=>[];repos.kombaxProfiles.mine=async()=>[];repos.kombaxProfiles.workspaceSettings=async()=>[];repos.kombaxSocial.myProfiles=async()=>[];repos.notifications.headerSummary=async()=>[];
    for(const n of Object.keys(repos.platformAdmin))if(typeof repos.platformAdmin[n]==='function')repos.platformAdmin[n]=async()=>null;
    repos.platformAdmin.dashboard=async()=>({counts:{},clubs:[],recent_audit:[],pending_verifications:[],open_reports:[]});repos.platformAdmin.clientIncidents=async()=>[];repos.platformAdmin.profiles=async()=>[];repos.platformAdmin.deletionQueue=async()=>[];
    window.qa={state,club,renderPlatformAdmin,draw:role=>{state.session={id:'qa-'+role,club_id:club.id,club,rol:role,active_club_role:role,roles:[role],nombre:'QA '+role,scope:'club',memberships:[{club_id:club.id,rol:role}],birth_date_age:35};state.route='dashboard';const nav=navFor(state.session);setAppHtml(shell(nav,'dashboard',mobileNavFor(state.session)));bindShellNavigation();return nav.map(x=>x.id)}};
@@ -19,7 +19,20 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
    const navIds=await page.evaluate(role=>window.qa.draw(role),role);const side=page.locator('#sidebar');assert.ok(navIds.includes('profile'));assert.ok(navIds.includes('discover'));assert.ok(navIds.includes('conversations'));
    const drawer=await side.evaluate(n=>n.getBoundingClientRect().left < -1);if(drawer){await page.locator('#menu-btn').click();await page.waitForFunction(()=>document.getElementById('sidebar')?.getBoundingClientRect().left>=-1);}
    assert.equal(await side.locator('[data-nav="conversations"]').count(),1);
-   assert.ok(await side.locator('[data-nav="profile"]').count()>=1);
+   assert.equal(await side.locator('[data-nav="profile"]').count(),1);
+   assert.equal(await side.locator('[data-kx-account-center]').count(),1);
+   if(role==='direccion'&&process.env.KOMBAX_QA_SCREENSHOTS)await page.screenshot({path:path.join(process.env.KOMBAX_QA_SCREENSHOTS,`club-${width}-initial.png`)});
+   assert.equal(await side.locator('[data-nav="personal-profile"],[data-kx-personal-nav="workspace"],[data-kx-workspace-select]').count(),0);
+   assert.equal(await side.locator('[data-nav="dashboard"]').count(),1);
+   assert.equal(await side.locator('[data-nav="workspace"]').count(),1);
+   assert.equal(await page.locator('.bottom-nav [data-nav="profile"]').count(),1);
+   await side.locator('[data-kx-account-center]').click();await page.waitForSelector('.kx-account-quick-panel');
+   assert.equal(await page.locator('[data-account-action="account"]').count(),1);assert.equal(await page.locator('[data-account-action="owner"]').count(),0);
+   assert.equal(await page.locator('[data-workspace-target][aria-current="true"]').count(),1);if(role==='direccion'&&process.env.KOMBAX_QA_SCREENSHOTS)await page.screenshot({path:path.join(process.env.KOMBAX_QA_SCREENSHOTS,`quick-${width}.png`)});
+   assert.equal(await page.locator('[data-account-action="personal"]').count(),['direccion','coordinacion'].includes(role)?1:0);
+   if(role==='direccion'){await page.locator('[data-account-action="personal"]').click();await page.locator('#main-view h1').waitFor();assert.match(await page.locator('#main-view h1').innerText(),/Mi perfil/i);}
+   else await page.evaluate(async()=>{(await import('/js/ui/components.js')).closeModal()});
+   if(drawer)await page.locator('#menu-btn').click();
    for(const id of ['events-nav-accordion','showcase-nav-accordion','club-nav-accordion']){const d=side.locator('#'+id);if(await d.count()&&await d.getAttribute('open')===null)await d.locator('summary').click();}
    {const shown=await side.evaluate(n=>({client:n.clientWidth,scroll:n.scrollWidth,buttons:[...n.querySelectorAll('button,summary')].filter(e=>e.getClientRects().length).map(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,txt:e.textContent.trim().slice(0,40)}))}));assert.ok(shown.scroll<=shown.client+2,JSON.stringify({role,width,shown}));assert.ok(shown.buttons.every(x=>x.w>0&&x.h>=25));}
    if(['alumno','familia'].includes(role)){for(const denied of ['members','users','scopes','settings'])assert.equal(navIds.includes(denied),false,`${role} should not see ${denied}`);}

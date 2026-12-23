@@ -151,8 +151,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -1841,8 +1841,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         },
         {
           "path": "web/js/modules/account-birth-date.js",
@@ -1888,8 +1888,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -1931,18 +1931,18 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "112d409fdd38fd381c7624df69a697254d2e4b757c63dad13aa9087c52ebc7f7",
-          "line": 85
+          "sha256": "65a3b28904f1c502efb7ceaf114e2fa2d1037b4eec7343417964ea30603a66b9",
+          "line": 84
         },
         {
           "path": "web/js/modules/kombax-home.js",
-          "sha256": "2c484622f689a772e3e383f89e9233d1f226d96f1f9a5625db97b4c8a36be65b",
-          "line": 43
+          "sha256": "752a32326785842b1920b0dfe5dbafd800e9a33bc2a7886592f861ecb4a3e4f5",
+          "line": 44
         }
       ],
       "review_status": "source_reviewed",
@@ -2726,8 +2726,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         }
       ],
       "review_status": "source_reviewed",
@@ -2893,8 +2893,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         }
       ],
       "review_status": "source_reviewed",
@@ -2936,8 +2936,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         }
       ],
       "review_status": "source_reviewed",
@@ -2974,8 +2974,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -3021,8 +3021,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-          "line": 137
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+          "line": 138
         },
         {
           "path": "web/js/modules/showcase-public.js",

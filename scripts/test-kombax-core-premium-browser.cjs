@@ -21,9 +21,10 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
    window.qa={state,profiles,renderDirectProfileHub,renderManagedProfileHub,route:[]};
    await renderDirectProfileHub({onBack:()=>{}});
   });
-  await page.waitForSelector('.kx-hub-header');assert.equal(await page.locator('.kx-space-overview').count(),1);assert.equal(await page.locator('.kx-account-section-shortcuts button').count(),6);assert.ok(await page.locator('[data-kx-membership-socio]').count()===2);await page.waitForSelector('[data-kx-identity-services]');
+  await page.waitForSelector('.kx-hub-header');assert.equal(await page.locator('.kx-space-overview').count(),1);assert.equal(await page.locator('.kx-account-panel').count(),5);assert.equal(await page.locator('.kx-account-panel[open]').count(),0);assert.equal(await page.locator('.kx-space-group-compact[open]').count(),0);if(process.env.KOMBAX_QA_SCREENSHOTS)await page.screenshot({path:path.join(process.env.KOMBAX_QA_SCREENSHOTS,`account-${width}-initial.png`),fullPage:true});assert.ok(await page.locator('[data-kx-membership-socio]').count()===2);await page.waitForSelector('[data-kx-identity-services]',{state:'attached'});
   const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
   await noOverflow();
+  await page.locator('[data-account-panel="billing"] summary').first().click();assert.equal(await page.locator('.kx-account-panel[open]').count(),1);await page.locator('[data-account-panel="identities"] summary').first().click();assert.equal(await page.locator('.kx-account-panel[open]').count(),1);assert.equal(await page.locator('[data-kx-membership-socio]').count(),2);await page.locator('[data-account-panel="billing"] summary').first().click();
   const serviceDetails=page.locator('.kx-identity-service-details');if(await serviceDetails.getAttribute('open')===null)await serviceDetails.locator('summary').click();
   await page.locator('[data-service-check="0"]').click();await page.waitForFunction(()=>document.querySelector('[data-service-status="0"]')?.textContent.includes('club'));
   if(process.env.KOMBAX_QA_SCREENSHOTS)await page.screenshot({path:path.join(process.env.KOMBAX_QA_SCREENSHOTS,`account-${width}.png`),fullPage:true});
@@ -32,7 +33,7 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
    await page.evaluate(async type=>{window.qa.route=[];await window.qa.renderManagedProfileHub('qa-'+type,{onBack:()=>{},onSocial:()=>window.qa.route.push('social'),onShowcase:()=>window.qa.route.push('showcase'),onEvents:()=>window.qa.route.push('events'),onProfessionalOps:()=>{}})},type);
    await page.waitForSelector(`.kx-managed-hub[data-profile-type="${type}"]`);await noOverflow();
    if(width<821)await page.locator('#kx-personal-menu').click();
-   const nav=page.locator('#kx-personal-sidebar');assert.equal(await nav.locator('[data-kx-workspace-select]').count(),1);assert.equal(await nav.locator('[data-module="identity_profile"]').count(),1);assert.equal(await nav.locator('[data-kx-open-messaging]').count(),1);
+   const nav=page.locator('#kx-personal-sidebar');assert.equal(await nav.locator('[data-kx-workspace-select]').count(),1);assert.equal(await nav.locator('[data-module="identity_profile"]').count(),1);assert.equal(await nav.locator('[data-kx-open-messaging]').count(),1);assert.equal(await nav.locator('[data-module="public_profile"],[data-kx-personal-nav="workspace"]').count(),0);assert.equal(await page.locator('[data-kx-account-header]').count(),1);
    await nav.locator('[data-module="identity_profile"]').click();await page.waitForSelector('.kx-identity-profile-panel');assert.match(await page.locator('.kx-identity-profile-panel').innerText(),/QA|KOMBAX/i);await page.evaluate(async()=>{const {closeModal}=await import('/js/ui/components.js');closeModal()});
    if(width<821)await page.locator('#kx-personal-menu').click();
    for(const kind of ['events','showcase']){const detail=nav.locator(`details.${kind}-product-nav`);if(await detail.count())await detail.locator('summary').click();}

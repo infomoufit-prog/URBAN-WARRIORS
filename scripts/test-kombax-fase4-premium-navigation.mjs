@@ -19,8 +19,8 @@ for(const type of managedIdentityNavigationTypes){
  ok(tabs(s,'social')===1,`${type}: Social no duplicado`);
  ok(tabs(s,'showcase')===1,`${type}: Showcase no duplicado`);
  ok(tabs(s,'events')===1,`${type}: Events no duplicado`);
- ok(tabs(s,'public_profile')===1,`${type}: acceso a perfil público`);
- ok(s.indexOf('data-module="public_profile"')<s.indexOf('data-module="social"'),`${type}: perfil antes de Social`);
+ ok(tabs(s,'public_profile')===0&&tabs(s,'identity_profile')===1,`${type}: un solo Mi perfil contextual, sin duplicado público en el menú`);
+ ok(s.indexOf('data-module="identity_profile"')<s.indexOf('data-module="social"'),`${type}: perfil antes de Social`);
  ok(s.indexOf('kx-sidebar-resources')<s.indexOf('kx-premium-nav-caption'),`${type}: productos y recursos antes del área propia`);
  ok(!/kx-premium-nav-group[^>]*\sopen(?:\s|>)/.test(s),`${type}: herramientas plegadas inicialmente`);
  ok(s.includes('Explorar Showcase'),`${type}: catálogo público diferenciado de vendedor`);
@@ -47,6 +47,7 @@ ok(modell.items.find(x=>x.id==='preparation').reason==='Según capacidades','Vis
 const hub=fs.readFileSync(new URL('../web/js/modules/managed-profile-hub.js',import.meta.url),'utf8');
 ok(hub.includes("import { managedNavigationHtml } from '../ui/managed-profile-navigation.js';"),'Integración en Hub');
 ok(hub.includes("mod==='profile_team'"),'Acción de equipo conectada');
+ok(hub.includes("['public', t('profile.contextual.publicProfile')")&&hub.includes("action==='public'&&profile.social_profile_id")&&hub.includes("openKombaxPublicProfile(profile.social_profile_id)"),'Perfil público preservado dentro de Mi perfil con control de permisos');
 ok(hub.includes('!moduleAllowed(mod,caps,profile)'), 'Validación de capacidades previa a rutas');
 ok(hub.includes('module===\'professional_finance\''),'Finance profesional condicionada');
 ok(hub.includes("onShowcase('explore',profile.id)"),'Showcase público abre exploración, no la tienda de gestión');

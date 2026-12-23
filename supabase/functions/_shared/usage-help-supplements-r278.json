@@ -17,8 +17,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 72,
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b"
+          "line": 73,
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca"
         }
       ],
       "review_status": "source_reviewed"
@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 959,
-          "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b"
+          "line": 960,
+          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca"
         }
       ],
       "review_status": "source_reviewed"
@@ -62,7 +62,7 @@
         {
           "path": "web/js/modules/managed-profile-hub.js",
           "line": 4,
-          "sha256": "112d409fdd38fd381c7624df69a697254d2e4b757c63dad13aa9087c52ebc7f7"
+          "sha256": "65a3b28904f1c502efb7ceaf114e2fa2d1037b4eec7343417964ea30603a66b9"
         }
       ],
       "review_status": "source_reviewed"

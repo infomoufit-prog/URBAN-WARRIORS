@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:40:51.791Z",
+  "generated_at": "2026-12-23T22:45:04.481Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -184,8 +184,8 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5487,
-  "covered": 5487,
+  "phrases": 5483,
+  "covered": 5483,
   "unresolved": 0,
   "coverage": 100,
   "skipped": 527,
@@ -755,8 +755,8 @@
       "coverage": 100
     },
     "web/js/modules/gateway.js": {
-      "total": 300,
-      "covered": 300,
+      "total": 298,
+      "covered": 298,
       "skipped": 8,
       "coverage": 100
     },
@@ -833,8 +833,8 @@
       "coverage": 100
     },
     "web/js/modules/managed-profile-hub.js": {
-      "total": 50,
-      "covered": 50,
+      "total": 49,
+      "covered": 49,
       "skipped": 3,
       "coverage": 100
     },
@@ -1139,8 +1139,8 @@
       "coverage": 100
     },
     "web/js/ui/components.js": {
-      "total": 5,
-      "covered": 5,
+      "total": 4,
+      "covered": 4,
       "skipped": 5,
       "coverage": 100
     },

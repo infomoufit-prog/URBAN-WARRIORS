@@ -4,165 +4,165 @@
   "files": [
     {
       "path": "web/js/app.js",
-      "sha256": "a20c01fa3367f21548e81835c60c914ad0e324576b400f9a798adb4da362c801",
+      "sha256": "ac4bb1e0865771462b26d535ee819a2fe5d6603ccded12f1c99c0d5eb0d705af",
       "functions": [
         {
           "name": "lazyModule",
-          "line": 63
+          "line": 64
         },
         {
           "name": "navFor",
-          "line": 100
+          "line": 101
         },
         {
           "name": "mobileNavFor",
-          "line": 126
+          "line": 127
         },
         {
           "name": "refreshHeaderSummary",
-          "line": 143
+          "line": 144
         },
         {
           "name": "openSocialView",
-          "line": 168
+          "line": 171
         },
         {
           "name": "openKombaxActivity",
-          "line": 169
+          "line": 172
         },
         {
           "name": "hydrateSessionAvatar",
-          "line": 176
+          "line": 179
         },
         {
           "name": "stopNotificationMonitor",
-          "line": 185
+          "line": 188
         },
         {
           "name": "startNotificationMonitor",
-          "line": 186
+          "line": 190
         },
         {
           "name": "refreshMobilePushOffer",
-          "line": 192
+          "line": 196
         },
         {
           "name": "exitOwnerSupportMode",
-          "line": 198
+          "line": 202
         },
         {
           "name": "enterOwnerSupportMode",
-          "line": 206
+          "line": 210
         },
         {
           "name": "navigate",
-          "line": 222
+          "line": 226
         },
         {
           "name": "openClubSpaceSelector",
-          "line": 239
+          "line": 243
         },
         {
           "name": "openClubSwitcher",
-          "line": 256
+          "line": 260
         },
         {
           "name": "bindShellNavigation",
-          "line": 262
+          "line": 266
         },
         {
           "name": "renderShell",
-          "line": 281
+          "line": 285
         },
         {
           "name": "openAccountSpace",
-          "line": 286
+          "line": 290
         },
         {
           "name": "openClubEntry",
-          "line": 293
+          "line": 297
         },
         {
           "name": "renderGatewayRoot",
-          "line": 303
-        },
-        {
-          "name": "renderClubSessionOrLegal",
           "line": 307
         },
         {
+          "name": "renderClubSessionOrLegal",
+          "line": 311
+        },
+        {
           "name": "renderLogin",
-          "line": 317
+          "line": 321
         },
         {
           "name": "renderClubLogin",
-          "line": 323
+          "line": 327
         },
         {
           "name": "ageYears",
-          "line": 339
+          "line": 343
         },
         {
           "name": "publicCatalog",
-          "line": 340
+          "line": 344
         },
         {
           "name": "openRegistrationChoice",
-          "line": 345
+          "line": 349
         },
         {
           "name": "showPublicLegal",
-          "line": 348
+          "line": 352
         },
         {
           "name": "openRegistration",
-          "line": 350
+          "line": 354
         },
         {
           "name": "openInvitationChoice",
-          "line": 366
+          "line": 370
         },
         {
           "name": "accessClubSlug",
-          "line": 372
+          "line": 376
         },
         {
           "name": "openPersonalStudentEntry",
-          "line": 377
+          "line": 381
         },
         {
           "name": "resumeConfirmedStudentInvitation",
-          "line": 424
+          "line": 428
         },
         {
           "name": "confirmPersonalStudentEntry",
-          "line": 433
+          "line": 437
         },
         {
           "name": "openStudentAccessCode",
-          "line": 470
+          "line": 474
         },
         {
           "name": "openTeamAccessCode",
-          "line": 483
+          "line": 487
         },
         {
           "name": "openPublicInstall",
-          "line": 528
+          "line": 532
         },
         {
           "name": "boot",
-          "line": 535
+          "line": 539
         }
       ],
       "rpc_references": [
         {
           "name": "app_kombax_registro_catalogo_publico_v087",
-          "line": 341
+          "line": 345
         },
         {
           "name": "app_buscar_clubes_kombax_v040",
-          "line": 547
+          "line": 551
         }
       ]
     },
@@ -506,7 +506,7 @@
     },
     {
       "path": "web/js/core/club-navigation.js",
-      "sha256": "874c33340fbbf7d698e6b265fe4d76052f1fa89eb848e9d082ae6bfc3e5700fa",
+      "sha256": "f77276a0ee8dbb1540c2a40f8e7b9e154ada5cacd3a3c993bda8826dd5a4db0c",
       "functions": [
         {
           "name": "clubAreas",
@@ -5921,7 +5921,7 @@
     },
     {
       "path": "web/js/i18n/r283-workspace-copy.js",
-      "sha256": "a2744df93c81648be9249fd15ceda3eb711b169e32a5cc7e0098c65e4c5a9c9f",
+      "sha256": "b1380b601ef11643fcccec982ec4454382a375588478245cf0ae3b923e729dd8",
       "functions": [],
       "rpc_references": []
     },
@@ -7636,253 +7636,257 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
+      "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
       "functions": [
         {
           "name": "gatewayLazy",
-          "line": 43
+          "line": 44
         },
         {
           "name": "onboardingProfileTypes",
-          "line": 86
+          "line": 87
         },
         {
           "name": "requireProfileChoice",
-          "line": 92
+          "line": 93
         },
         {
           "name": "rememberCommercialSelection",
-          "line": 114
-        },
-        {
-          "name": "clearCommercialSelection",
           "line": 115
         },
         {
-          "name": "selectedCommercialPlan",
+          "name": "clearCommercialSelection",
           "line": 116
         },
         {
+          "name": "selectedCommercialPlan",
+          "line": 117
+        },
+        {
           "name": "identityPresentation",
-          "line": 131
+          "line": 132
         },
         {
           "name": "renderIdentityPresentation",
-          "line": 137
+          "line": 138
         },
         {
           "name": "bindHiddenAdminTrigger",
-          "line": 167
+          "line": 168
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 179
+          "line": 180
         },
         {
           "name": "openMemberPublicProfileSetup",
-          "line": 196
+          "line": 197
         },
         {
           "name": "gatewayExploreTile",
-          "line": 234
+          "line": 235
         },
         {
           "name": "openProfileAssistArea",
-          "line": 238
+          "line": 239
         },
         {
           "name": "gatewayExploreSocial",
-          "line": 251
+          "line": 252
         },
         {
           "name": "gatewayExploreWithAccount",
-          "line": 261
+          "line": 262
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 277
+          "line": 278
         },
         {
           "name": "openGatewayShowcaseReturn",
-          "line": 285
+          "line": 286
         },
         {
           "name": "gatewayExploreShowcase",
-          "line": 314
+          "line": 315
         },
         {
           "name": "renderKombaxGateway",
-          "line": 332
+          "line": 333
         },
         {
           "name": "searchClubs",
-          "line": 418
+          "line": 419
         },
         {
           "name": "demoDetail",
-          "line": 428
+          "line": 429
         },
         {
           "name": "openMemberClubLink",
-          "line": 433
+          "line": 434
         },
         {
           "name": "renderClubDirectory",
-          "line": 483
+          "line": 484
         },
         {
           "name": "openMyAccount",
-          "line": 516
+          "line": 517
         },
         {
           "name": "globalAuthenticated",
-          "line": 534
+          "line": 535
         },
         {
           "name": "pilotPending",
-          "line": 536
+          "line": 537
         },
         {
           "name": "setPilotPending",
-          "line": 539
+          "line": 540
         },
         {
           "name": "clearPilotPending",
-          "line": 542
+          "line": 543
         },
         {
           "name": "hydratePilotClubEntry",
-          "line": 546
+          "line": 547
         },
         {
           "name": "metricPilotSlots",
-          "line": 555
+          "line": 556
         },
         {
           "name": "pilotAuthChoice",
-          "line": 557
+          "line": 558
         },
         {
           "name": "openPilotClubActivation",
-          "line": 564
+          "line": 565
         },
         {
           "name": "openGlobalAuth",
-          "line": 595
+          "line": 596
         },
         {
           "name": "authChoice",
-          "line": 648
+          "line": 649
         },
         {
           "name": "profileFields",
-          "line": 661
+          "line": 662
         },
         {
           "name": "applicationFields",
-          "line": 683
+          "line": 684
         },
         {
           "name": "saveAndSubmitApplication",
-          "line": 750
+          "line": 751
         },
         {
           "name": "profileEditor",
-          "line": 800
+          "line": 801
         },
         {
           "name": "openAlbum",
-          "line": 815
+          "line": 816
         },
         {
           "name": "applicationCard",
-          "line": 853
+          "line": 854
         },
         {
           "name": "openGlobalDeletionCenter",
-          "line": 861
+          "line": 862
         },
         {
           "name": "renderGlobalHome",
-          "line": 871
+          "line": 872
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 891
+          "line": 892
         },
         {
           "name": "openGlobalArea",
-          "line": 894
+          "line": 895
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 901
+          "line": 902
         },
         {
           "name": "chooseCommercialPlan",
-          "line": 1065
+          "line": 1066
         },
         {
           "name": "chooseClubPlan",
-          "line": 1076
-        },
-        {
-          "name": "startCommercialOnboarding",
           "line": 1077
         },
         {
+          "name": "startCommercialOnboarding",
+          "line": 1078
+        },
+        {
           "name": "chooseProfileType",
-          "line": 1085
+          "line": 1086
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1098
+          "line": 1099
         },
         {
           "name": "finishAccountEntry",
-          "line": 1119
+          "line": 1120
         },
         {
           "name": "enterPersonalExploration",
-          "line": 1137
+          "line": 1138
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1145
+          "line": 1146
         },
         {
           "name": "openManagedIdentity",
-          "line": 1158
+          "line": 1159
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1168
+          "line": 1169
         },
         {
           "name": "editManagedIdentity",
-          "line": 1174
+          "line": 1175
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1180
+          "line": 1181
+        },
+        {
+          "name": "revealAccountSection",
+          "line": 1229
         },
         {
           "name": "organizeAccountSections",
-          "line": 1206
+          "line": 1237
         },
         {
           "name": "mountWorkspaceSearch",
-          "line": 1241
+          "line": 1281
         },
         {
           "name": "openOrganizationTrial",
-          "line": 1279
+          "line": 1319
         }
       ],
       "rpc_references": [
         {
           "name": "app_buscar_clubes_kombax_v040",
-          "line": 420
+          "line": 421
         }
       ]
     },
@@ -8883,23 +8887,23 @@
     },
     {
       "path": "web/js/modules/kombax-home.js",
-      "sha256": "2c484622f689a772e3e383f89e9233d1f226d96f1f9a5625db97b4c8a36be65b",
+      "sha256": "752a32326785842b1920b0dfe5dbafd800e9a33bc2a7886592f861ecb4a3e4f5",
       "functions": [
         {
           "name": "contextLabel",
-          "line": 23
+          "line": 24
         },
         {
           "name": "primaryCard",
-          "line": 27
+          "line": 28
         },
         {
           "name": "resourceCard",
-          "line": 37
+          "line": 38
         },
         {
           "name": "renderKombaxHome",
-          "line": 43
+          "line": 44
         }
       ],
       "rpc_references": []
@@ -9148,47 +9152,47 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "112d409fdd38fd381c7624df69a697254d2e4b757c63dad13aa9087c52ebc7f7",
+      "sha256": "65a3b28904f1c502efb7ceaf114e2fa2d1037b4eec7343417964ea30603a66b9",
       "functions": [
         {
           "name": "capabilitySet",
-          "line": 44
+          "line": 43
         },
         {
           "name": "moduleAllowed",
-          "line": 45
+          "line": 44
         },
         {
           "name": "openBlockedModulePreview",
-          "line": 54
+          "line": 53
         },
         {
           "name": "specialtyCopy",
-          "line": 66
+          "line": 65
         },
         {
           "name": "requiredIdentityModules",
-          "line": 71
+          "line": 70
         },
         {
           "name": "mergeModules",
-          "line": 80
+          "line": 79
         },
         {
           "name": "accountLicenseTool",
-          "line": 81
+          "line": 80
         },
         {
           "name": "federationConnectPanel",
-          "line": 82
+          "line": 81
         },
         {
           "name": "renderManagedProfileHub",
-          "line": 85
+          "line": 84
         },
         {
           "name": "managedHubTitle",
-          "line": 196
+          "line": 194
         }
       ],
       "rpc_references": []
@@ -11132,7 +11136,7 @@
     },
     {
       "path": "web/js/ui/club-area-navigation.js",
-      "sha256": "3e0bc6a3163ab4f205b41307654cf02e1f845f1e754c9ee839ac6a6a295b6c4e",
+      "sha256": "95bdc40f875d9e7870b56430a147e0f9ee256e9b1b9d22178a6b7bb02237a06c",
       "functions": [
         {
           "name": "clubAreasHtml",
@@ -11151,35 +11155,35 @@
     },
     {
       "path": "web/js/ui/components.js",
-      "sha256": "d9f83c80c7f844c62c1e00311136282259cc3b465ba66379084941f9e9fda0b8",
+      "sha256": "7929993908a0f18d3f8bc3127d09d5550a9d588eddb2e13ef4fb509d8ca4b3ab",
       "functions": [
         {
           "name": "activeModalLayer",
-          "line": 22
-        },
-        {
-          "name": "suspendActiveModal",
           "line": 23
         },
         {
+          "name": "suspendActiveModal",
+          "line": 24
+        },
+        {
           "name": "restorePreviousModal",
-          "line": 27
+          "line": 28
         },
         {
           "name": "popModal",
-          "line": 33
+          "line": 34
         },
         {
           "name": "enhanceSubviewExitControls",
-          "line": 37
+          "line": 38
         },
         {
           "name": "syncBodyTheme",
-          "line": 69
+          "line": 70
         },
         {
           "name": "setAppHtml",
-          "line": 76
+          "line": 77
         },
         {
           "name": "setMainHtml",
@@ -11495,34 +11499,34 @@
     },
     {
       "path": "web/js/ui/icons.js",
-      "sha256": "c2aa97110386d146a275d89b517fc0c1715f6381e27367d109353f5efc6372a0",
+      "sha256": "3bd03e3db988852be7ac2a204ac5a679e294d41799695b43587cd1d65fa4b8ef",
       "functions": [
         {
           "name": "icon",
-          "line": 79
+          "line": 80
         },
         {
           "name": "featureIcon",
-          "line": 103
+          "line": 104
         },
         {
           "name": "kombaxProductIcon",
-          "line": 111
+          "line": 112
         }
       ],
       "rpc_references": []
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",
-      "sha256": "d2f2c4409383578245d36234592a594dd9ba9b9fd93bcb987a60877ba90ec4e4",
+      "sha256": "10e67d6a32f795eff090afae41c49a5af981e959d38520835305e6c780a8acf8",
       "functions": [
         {
           "name": "managedNavigationModel",
-          "line": 54
+          "line": 55
         },
         {
           "name": "managedNavigationHtml",
-          "line": 80
+          "line": 81
         }
       ],
       "rpc_references": []
@@ -11598,7 +11602,7 @@
     },
     {
       "path": "web/js/ui/personal-navigation.js",
-      "sha256": "a47f40f075961bf25cf424ef981e05078bbb33a6c7fb38ec39a914c3b29380bd",
+      "sha256": "726c10de4ac8294aa5213fe4c78f62e6ba2ead0b0e7f04ff0a1044beae18dd5a",
       "functions": [
         {
           "name": "clearPersonalWorkspaceNavigation",
@@ -11622,23 +11626,23 @@
         },
         {
           "name": "messagingNavHtml",
-          "line": 39
+          "line": 47
         },
         {
           "name": "personalNavigationHtml",
-          "line": 42
+          "line": 50
         },
         {
           "name": "bindPersonalNavigation",
-          "line": 49
+          "line": 58
         },
         {
           "name": "usageWorkspaceContext",
-          "line": 78
+          "line": 87
         },
         {
           "name": "openUsageWorkspaceModule",
-          "line": 79
+          "line": 88
         }
       ],
       "rpc_references": []
@@ -11952,7 +11956,7 @@
     },
     {
       "path": "web/js/ui/workspace-overview.js",
-      "sha256": "10ab3e5e811c274d17ae4483544825898717f4f89a9c8d93c4f8c2b307df7ebf",
+      "sha256": "01dd5f352a6d4a3a9985a78b18e8ee517658da2b0f30dc41eacaeeb888c9a01c",
       "functions": [
         {
           "name": "workspaceGroupTargets",
@@ -11964,18 +11968,18 @@
         },
         {
           "name": "workspaceOverviewHtml",
-          "line": 28
+          "line": 33
         },
         {
           "name": "bindWorkspaceOverview",
-          "line": 31
+          "line": 36
         }
       ],
       "rpc_references": []
     }
   ],
   "file_count": 478,
-  "named_function_count": 1612,
+  "named_function_count": 1613,
   "rpc_reference_count": 607,
   "unique_rpc_names": [
     "api_cost_eur",

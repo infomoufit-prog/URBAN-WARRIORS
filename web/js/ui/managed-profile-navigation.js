@@ -1,4 +1,5 @@
 import {t} from '../i18n/index.js';
+import {accountCenterCopy} from '../i18n/r283-workspace-copy.js';
 /**
  * KOMBAX Fase 4. Navegación coherente para identidades directas.
  * Este módulo solo presenta rutas ya existentes. La autoridad continúa en Supabase.
@@ -90,15 +91,14 @@ export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,ac
   const product=(m,accent,symbol,children=[])=>source.has(m)?`<details class="club-nav-accordion product-nav-accordion ${accent}"><summary><span class="club-nav-icon">${icon(symbol,{size:20})}</span><span class="club-nav-copy"><b>${esc(label(m))}</b></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="club-nav-panel product-nav-panel">${[{id:m,explore:m==='showcase',available:allowed(m)&&canOpen(m),reason:allowed(m)?'Vista previa':'Según capacidades'},...privateModules(children)].map(button).join('')}</div></details>`:'';
   const summary=(section,index)=>`<details class="club-nav-accordion kx-premium-nav-group ${index===0?'kx-profile-identity-accordion':''}" ><summary><span class="club-nav-icon">${icon(section.icon,{size:19})}</span><span class="club-nav-copy"><b>${esc(section.title)}</b><small>${esc(section.items.length)} herramientas</small></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="club-nav-panel kx-premium-nav-panel">${section.items.map(button).join('')}</div></details>`;
   return `<div class="kx-profile-context-nav kx-premium-profile-nav" data-nav-type="${esc(model.type)}" role="group" aria-label="Navegación de ${esc(meta.title||'mi identidad')}">
-    <button class="nav-item nav-primary kx-premium-nav-home" type="button" data-module="overview">${icon('home',{size:20})}<b>Inicio · Mi espacio</b></button>
+    <button class="nav-item nav-primary kx-premium-nav-home" type="button" data-module="explore">${icon('home',{size:20})}<b>${esc(accountCenterCopy('home'))}</b></button>
     <button class="nav-item nav-primary kx-premium-nav-link kx-context-profile-link" type="button" data-module="identity_profile"><span aria-hidden="true">${icon('user',{size:20})}</span><b>${esc(t('navigation.routes.profile'))}</b></button>
-    ${source.has('public_profile')?button({id:'public_profile',available:allowed('public_profile')&&canOpen('public_profile'),reason:'Vista previa'}):''}
     ${source.has('social')?`<button type="button" class="nav-item nav-primary kx-profile-product-social" data-module="social"><span>${icon('network',{size:20})}</span><b>KOMBAX Social</b></button>`:''}
     ${product('events','events-product-nav','arena',['organizer_events'])}
     ${product('showcase','showcase-product-nav','spotlight',['seller_center'])}
     <details class="kx-sidebar-resources"><summary><span class="kx-resources-icon">${icon('sparkles',{size:20})}</span><span class="kx-resources-label"><b>${esc(resourceLabel)}</b><small>${esc(resourceSubtitle)}</small></span><span class="kx-resources-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="kx-sidebar-resources-panel"><button type="button" data-kx-profile-resource>${esc(resourceLabel)}</button></div></details>
     <div class="kx-premium-nav-caption"><span>${esc(meta.eyebrow||'MI ESPACIO')}</span><strong>${esc(meta.title||'Mi perfil')}</strong><small>${esc(profile.nombre_publico||meta.title||'')}</small></div>
+    <button class="nav-item nav-primary kx-premium-nav-link" type="button" data-module="overview">${icon('layers',{size:20})}<b>${esc(meta.title||'Mi actividad')}</b></button>
     ${model.sections.map(summary).join('')}
-    <button class="nav-item kx-premium-nav-explore" type="button" data-module="explore">${icon('compass',{size:20})}<b>Explorar KOMBAX</b></button>
   </div>`;
 }

@@ -1292,88 +1292,88 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "611c97ef5dbdf770606e9bf6e6556a3de2bb50f5cc61c1f85a36d4013fbc150b",
-      "lines": 1287,
+      "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca",
+      "lines": 1327,
       "exports": [
         {
           "name": "renderIdentityPresentation",
-          "line": 137
+          "line": 138
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 179
+          "line": 180
         },
         {
           "name": "openProfileAssistArea",
-          "line": 238
+          "line": 239
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 277
+          "line": 278
         },
         {
           "name": "openGatewayShowcaseReturn",
-          "line": 285
+          "line": 286
         },
         {
           "name": "renderKombaxGateway",
-          "line": 332
+          "line": 333
         },
         {
           "name": "renderClubDirectory",
-          "line": 483
+          "line": 484
         },
         {
           "name": "openMyAccount",
-          "line": 516
+          "line": 517
         },
         {
           "name": "openGlobalAuth",
-          "line": 595
+          "line": 596
         },
         {
           "name": "renderGlobalHome",
-          "line": 871
+          "line": 872
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 891
+          "line": 892
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 901
+          "line": 902
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1098
+          "line": 1099
         },
         {
           "name": "finishAccountEntry",
-          "line": 1119
+          "line": 1120
         },
         {
           "name": "enterPersonalExploration",
-          "line": 1137
+          "line": 1138
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1145
+          "line": 1146
         },
         {
           "name": "openManagedIdentity",
-          "line": 1158
+          "line": 1159
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1168
+          "line": 1169
         },
         {
           "name": "editManagedIdentity",
-          "line": 1174
+          "line": 1175
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1180
+          "line": 1181
         }
       ],
       "repositories": [
@@ -1409,6 +1409,7 @@
       ],
       "imports": [
         "../i18n/r283-workspace-copy.js",
+        "../core/club-workspaces.js",
         "../ui/brand-hero.js",
         "../i18n/public-entry-r334-copy.js",
         "../ui/public-entry-r334.js",
@@ -1465,7 +1466,8 @@
         "./kombax-home.js",
         "../core/personal-space.js",
         "./sport-directory.js",
-        "../ui/sport-id.js"
+        "../ui/sport-id.js",
+        "./platform-admin-access.js"
       ],
       "guide_ids": [
         "explore-landing",
@@ -1956,12 +1958,12 @@
     },
     {
       "path": "web/js/modules/kombax-home.js",
-      "sha256": "2c484622f689a772e3e383f89e9233d1f226d96f1f9a5625db97b4c8a36be65b",
-      "lines": 73,
+      "sha256": "752a32326785842b1920b0dfe5dbafd800e9a33bc2a7886592f861ecb4a3e4f5",
+      "lines": 75,
       "exports": [
         {
           "name": "renderKombaxHome",
-          "line": 43
+          "line": 44
         }
       ],
       "repositories": [],
@@ -1971,6 +1973,7 @@
         "../ui/components.js",
         "../ui/icons.js",
         "../core/platform.js",
+        "../i18n/r283-workspace-copy.js",
         "../i18n/r281-access-copy.js",
         "../i18n/index.js",
         "./sport-directory.js"
@@ -2137,16 +2140,16 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "112d409fdd38fd381c7624df69a697254d2e4b757c63dad13aa9087c52ebc7f7",
-      "lines": 198,
+      "sha256": "65a3b28904f1c502efb7ceaf114e2fa2d1037b4eec7343417964ea30603a66b9",
+      "lines": 196,
       "exports": [
         {
           "name": "renderManagedProfileHub",
-          "line": 85
+          "line": 84
         },
         {
           "name": "managedHubTitle",
-          "line": 196
+          "line": 194
         }
       ],
       "repositories": [
@@ -2158,7 +2161,6 @@
         "../core/state.js",
         "../core/account-context.js",
         "./profile-conversations.js",
-        "../ui/workspace-overview.js",
         "../i18n/index.js",
         "../ui/personal-navigation.js",
         "../core/identity-context.js",
@@ -2186,7 +2188,6 @@
         "./profile-administration.js",
         "./sport-directory.js",
         "../ui/sport-id.js",
-        "./gateway.js",
         "../ui/sport-id.js",
         "./kombax-events.js",
         "./showcase.js",
@@ -3910,11 +3911,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "99ec33971e45151cf606d560446a902f0198204234454e9b30635e18636255fb"
+      "sha256": "fcc85571db61e02c247aa3db69cb51700cab5566dfd85c179460e62387513440"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "a20c01fa3367f21548e81835c60c914ad0e324576b400f9a798adb4da362c801"
+      "sha256": "ac4bb1e0865771462b26d535ee819a2fe5d6603ccded12f1c99c0d5eb0d705af"
     },
     {
       "path": "web/js/ui/usage-help.js",
@@ -3938,11 +3939,11 @@
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",
-      "sha256": "d2f2c4409383578245d36234592a594dd9ba9b9fd93bcb987a60877ba90ec4e4"
+      "sha256": "10e67d6a32f795eff090afae41c49a5af981e959d38520835305e6c780a8acf8"
     },
     {
       "path": "web/js/ui/workspace-overview.js",
-      "sha256": "10ab3e5e811c274d17ae4483544825898717f4f89a9c8d93c4f8c2b307df7ebf"
+      "sha256": "01dd5f352a6d4a3a9985a78b18e8ee517658da2b0f30dc41eacaeeb888c9a01c"
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",

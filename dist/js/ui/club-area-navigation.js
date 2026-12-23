@@ -3,7 +3,7 @@ import {esc} from '../core/utils.js';
 import {localizeSystemText} from '../i18n/legacy-runtime.js';
 import {icon} from './icons.js';
 export function clubAreasHtml(navItems,active){
- return clubAreas(navItems).map(area=>`<button type="button" class="nav-item nav-club-item ${area.items.some(x=>x.id===active)?'active':''}" data-club-area="${esc(area.id)}" data-club-routes="${esc(area.items.map(x=>x.id).join(' '))}" data-nav="${esc(area.items[0].id)}"><span>${icon(area.icon)}</span><b>${esc(localizeSystemText(area.label))}</b></button>`).join('');
+ return clubAreas(navItems).map(area=>`<button type="button" class="nav-item nav-club-item ${area.items.some(x=>x.id===active)?'active':''}" data-club-area="${esc(area.id)}" data-club-routes="${esc(area.items.map(x=>x.id).join(' '))}" data-nav="${esc(area.items[0].id)}"><span>${icon(area.icon)}</span><b>${esc(area.id==='home'&&area.items[0]?.id==='workspace'?area.items[0].label:localizeSystemText(area.label))}</b></button>`).join('');
 }
 export function clubAreaNavigationHtml(navItems,route){
  const area=clubAreaForRoute(navItems,route);if(!area||area.items.length<2)return '';
