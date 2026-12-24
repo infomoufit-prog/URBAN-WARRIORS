@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T19:34:12.098Z",
+  "generated_at": "2026-12-24T19:53:38.641Z",
   "policy": "All KOMBAX-generated visible copy must use i18n. User-created content remains original and may be translated on demand in a later feature.",
-  "files_scanned": 231,
+  "files_scanned": 232,
   "system_ui_candidates": 3184,
   "target_block_1_system_ui_candidates": 607,
   "target_files": [
@@ -245,6 +245,12 @@
       "user_content": 0,
       "target_block_1": false
     },
+    "web/js/core/private-pdf-viewer.js": {
+      "system_ui": 2,
+      "technical": 0,
+      "user_content": 0,
+      "target_block_1": false
+    },
     "web/js/core/profile-registry.js": {
       "system_ui": 12,
       "technical": 0,
@@ -372,7 +378,7 @@
       "target_block_1": false
     },
     "web/js/modules/billing-documents.js": {
-      "system_ui": 4,
+      "system_ui": 3,
       "technical": 0,
       "user_content": 0,
       "target_block_1": false
@@ -474,7 +480,7 @@
       "target_block_1": false
     },
     "web/js/modules/finance-expenses.js": {
-      "system_ui": 17,
+      "system_ui": 16,
       "technical": 1,
       "user_content": 0,
       "target_block_1": false
@@ -3498,6 +3504,20 @@
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "export function isOwnStudent(session,member){return session?.rol==='alumno'&&Boolean(member?.perfil_id)&&id(member.perfil_id)===id(session.id);}"
+    },
+    {
+      "file": "web/js/core/private-pdf-viewer.js",
+      "line": 8,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "const actions=element('div',null,'row-actions'),download=element('a',L('Descargar PDF'),'btn btn-primary');"
+    },
+    {
+      "file": "web/js/core/private-pdf-viewer.js",
+      "line": 10,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "const status=element('p',L('Cargando vista PDF…'));status.setAttribute('role','status');"
     },
     {
       "file": "web/js/core/profile-registry.js",
@@ -6805,7 +6825,7 @@
     },
     {
       "file": "web/js/modules/billing-documents.js",
-      "line": 29,
+      "line": 30,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const categoryOptions=[['*','default'],['cuota','fee'],['matricula','enrollment'],['licencia','license'],['material','material'],['competicion','competition'],['evento','event'],['desplazamiento','travel'],['otro','other']];"
@@ -6815,18 +6835,11 @@
       "line": 46,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "return {title:C(invoice?'draft':'receipt'),notice:invoice?C('draftNotice'):L('Justificante de pago, no factura fiscal'),sections:[{fields:[...fields.map(([k,v])=>[k==='number'?L('Número de documento'):C(k),v]),...additional]}]};"
+      "sample": "const label=k=>k==='number'?L('Número de documento'):C(k);"
     },
     {
       "file": "web/js/modules/billing-documents.js",
-      "line": 48,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "export function billingSnapshotHtml(d){const logo=typeof d.logo==='string'&&/^\\/assets\\/[A-Za-z0-9/_.-]+$/.test(d.logo)&&!d.logo.includes('..')?d.logo:'';const items=[['number',d.number],['series',d.series],['name',d.issuer_name],...(d.show_cif===true&&d.cif?[['cif',d.cif]]:[]),['address',d.address],['recipient',d.reci"
-    },
-    {
-      "file": "web/js/modules/billing-documents.js",
-      "line": 53,
+      "line": 62,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const render=async(k,overrides={})=>{kind=k;const s=++sequence;clearPreview();out.replaceChildren();status.textContent='';try{ctx.assert();const p=await backend.globalReadRpc('app_kx_billing_doc_preview_v1',{p_club_id:ctx.club,p_cuota_id:feeId,p_kind:k,p_overrides:overrides});ctx.assert();if(!wrap.isConnected||s!==sequ"
@@ -10879,129 +10892,122 @@
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 9,
+      "line": 11,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "export function expenseButton(){return canExpenses()?`<button type=\"button\" class=\"btn btn-ghost\" id=\"kx-expense-center\">${esc(L('Gastos y fiscalidad'))}</button>`:''}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 13,
+      "line": 15,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "function guard(c){if(!c.valid())throw Error(L('El espacio activo ha cambiado. Abre Finanzas de nuevo.'))}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 21,
+      "line": 23,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "[L('Periodo'),data.from,data.to],[L('Cuotas/pagos validados recibidos'),s.income_received],[L('Gasto registrado (facturas)'),s.expense_recorded],[L('Gasto pagado'),s.expense_paid],[L('Diferencia de flujos registrados'),s.cash_balance],[L('IVA soportado (no deducibilidad determinada)'),s.vat_received],"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 25,
+      "line": 27,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const renderRows=rows=>rows.map(x=>`<article class=\"card\"><strong data-user-content>${esc(x.provider)} · ${esc(x.provider_tax_id||'—')} · ${esc(x.invoice_number)}</strong><p data-user-content>${esc(x.date)} · ${esc(x.concept)}${x.project?\" · \"+esc(x.project):\"\"}</p><p>${esc(L('Base'))} ${money(x.base)} · ${esc(L('IVA')"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 27,
+      "line": 29,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "async function documents(c){return (await read(c,'app_kx_entity_docs_list',{p_query:'',p_status:'vigente'})).filter(x=>['facturas','gastos'].includes(x.category)&&x.estado==='vigente')}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 29,
+      "line": 31,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "async function expenseForm(c,refresh){const docs=await documents(c);if(!docs.length){toast(L('Sube antes la factura en Administración → Archivo documental, categoría Facturas o Gastos.'),'error');return}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 30,
+      "line": 32,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const {wrap}=guardedDetail(c,{title:L('Registrar factura de proveedor'),subtitle:L('Solo anota un gasto; no ordena pagos ni transferencias.'),body:`<form class=\"form-grid\">${field(L('Fecha factura'),'date','date',isoDate(),'required')}${field(L('Proveedor'),'provider','text','','required maxlength=\"180\"')}${field(L('CI"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 33,
+      "line": 35,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "async function paidForm(c,row,refresh){const docs=await documents(c);const {wrap}=guardedDetail(c,{title:L('Registrar pago del proveedor'),subtitle:L('Confirma solo un pago ya realizado; no se mueve dinero.'),body:`<form class=\"form-grid\">${field(L('Fecha de pago'),'paid_date','date',isoDate(),'required')}<label>${esc("
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 34,
+      "line": 36,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "async function fiscalForm(c,refresh){const f=await read(c,'app_kx_finance_fiscal_v1');const {wrap}=guardedDetail(c,{title:L('Datos fiscales de la entidad'),subtitle:L('Privados de Dirección. No se envían a terceros ni modifican Stripe.'),body:`<form class=\"form-grid\">${field(L('Razón social'),'legal_name','text',f.lega"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 35,
+      "line": 37,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "function reportHtml(data){const s=data.summary;return `<h2>${esc(L('Balance de movimientos registrados'))}</h2><p>${esc(data.from)} – ${esc(data.to)}</p><p>${esc(L('Pagos validados por fecha:'))} ${money(s.income_received)} · ${esc(L('Gastos anotados por fecha factura:'))} ${money(s.expense_recorded)} · ${esc(L('Pagos "
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 37,
+      "line": 39,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const s=data.summary,metric=(label,v)=>[L(label),financePdfMoney(v)],summary=[metric('Cuotas/pagos validados recibidos',s.income_received),metric('Gasto registrado (facturas)',s.expense_recorded),metric('Gasto pagado',s.expense_paid),metric('Diferencia de flujos registrados',s.cash_balance),metric('IVA soportado (no de"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 38,
+      "line": 40,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "return {cover:true,title:L('KOMBAX · Gastos'),subtitle:clubName+' · '+financePdfDate(data.from)+' – '+financePdfDate(data.to),notice:L('Informe privado de gestión')+' · '+L('No equivale al IVA deducible ni a un libro fiscal oficial. No incluye ingresos de sistemas externos ni movimientos no registrados.'),provenance:L("
+      "sample": "return {cover:true,brand:{name:clubName,logo},title:L('KOMBAX · Gastos'),subtitle:clubName+' · '+financePdfDate(data.from)+' – '+financePdfDate(data.to),notice:L('Informe privado de gestión')+' · '+L('No equivale al IVA deducible ni a un libro fiscal oficial. No incluye ingresos de sistemas externos ni movimientos no r"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 39,
+      "line": 41,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "sections:[{title:L('Presupuesto y ejecución anual')+' · '+year,fields:budget.map(x=>[x.project||L('Sin proyecto'),L('Presupuesto')+': '+(x.budget==null?'—':financePdfMoney(x.budget))+' · '+L('Ejecutado')+': '+financePdfMoney(x.executed)+' · '+L('Disponible')+': '+(x.remaining==null?'—':financePdfMoney(x.remaining))])}]"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 42,
+      "line": 44,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "async function budgetForm(c,year,refresh){const {wrap}=guardedDetail(c,{title:L('Presupuesto anual por proyecto'),subtitle:L('Importe previsto, no supone movimientos de dinero.'),body:`<form class=\"form-grid\">${field(L('Año'),'year','number',year,'required min=\"2000\" max=\"2200\"')}${field(L('Proyecto (opcional)'),'proje"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 43,
+      "line": 45,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const budgetHtml=(rows,year)=>`<h3>${esc(L('Presupuesto y ejecución anual'))} · ${esc(year)}</h3><p>${esc(L('Ejecutado = gastos registrados por fecha de factura del año completo.'))}</p>${rows.length?rows.map(r=>`<article class=\"card\"><strong data-user-content>${esc(r.project||L('Sin proyecto'))}</strong><p>${esc(L('Pr"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 46,
+      "line": 48,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const {wrap}=guardedDetail(c,{title:L('Gastos y fiscalidad'),subtitle:L('Facturas, pagos anotados y balance por periodo'),width:'960px',body:`${saved?`<p role=\"status\">${esc(L('Registro guardado'))}</p>`:''}<form id=\"kx-fin-period\" class=\"form-grid\">${field(L('Desde'),'from','date',from,'required')}${field(L('Hasta'),'"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 52,
+      "line": 54,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "act('#kx-expense-csv',()=>{const url=URL.createObjectURL(new Blob([expenseCsv(data)+'\\r\\n'+[[L('Año'),L('Proyecto'),L('Presupuesto'),L('Ejecutado'),L('Disponible')],...budget.map(r=>[year,r.project,r.budget,r.executed,r.remaining])].map(r=>r.map(csvCell).join(';')).join('\\r\\n')],{type:'text/csv;charset=utf-8'}));const "
-    },
-    {
-      "file": "web/js/modules/finance-expenses.js",
-      "line": 62,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "const {wrap}=guardedDetail(c,{title:'PDF · '+String(identifier||'KOMBAX'),body:`<div class=\"row-actions\"><a class=\"btn btn-primary\" href=\"${esc(url)}\" target=\"_blank\" rel=\"noopener noreferrer\">PDF ↗</a><a class=\"btn btn-ghost\" href=\"${esc(url)}\" download=\"${esc(String(identifier||'kombax-informe').replace(/[^a-zA-Z0-9."
     },
     {
       "file": "web/js/modules/finance-guide.js",

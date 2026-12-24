@@ -630,7 +630,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         },
         {
@@ -645,8 +645,8 @@
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "c15aa8f1e7577b0285d79fc359dcad6b42c28de8b7252b30781cd972fefde190",
-          "line": 9
+          "sha256": "183ac8d4e942a3228e779e827b896b7ea93751d6241919413c2107b36521f082",
+          "line": 11
         },
         {
           "path": "web/js/modules/finance-context.js",
@@ -716,7 +716,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         },
         {
@@ -726,8 +726,8 @@
         },
         {
           "path": "web/js/modules/billing-documents.js",
-          "sha256": "3c9e111f7a357e278a967176c4507cf1aacb487f503b5ba30c09c036d879df86",
-          "line": 35
+          "sha256": "8466883f36302ace53eb596a27bb8dfdc79f78ab5aad3902a85b3c0252c4ad8e",
+          "line": 36
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -776,7 +776,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         }
       ],
@@ -2389,7 +2389,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         }
       ],
@@ -2433,7 +2433,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         }
       ],
@@ -2477,7 +2477,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         }
       ],
@@ -2520,7 +2520,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         }
       ],
@@ -2543,7 +2543,7 @@
       ],
       "checks": [
         "Selecciona las fechas y comprueba el club o entidad activa.",
-        "Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF.",
+        "Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público.",
         "El informe administrativo no certifica por sí mismo el IVA ni el cumplimiento fiscal.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
       ],
@@ -2566,13 +2566,13 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "ac2b6a1d133f670b6655ec0b6c3dd30f0c08609eab4bab25e2bb2b00ecb68f2a",
+          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
           "line": 121
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "c15aa8f1e7577b0285d79fc359dcad6b42c28de8b7252b30781cd972fefde190",
-          "line": 9
+          "sha256": "183ac8d4e942a3228e779e827b896b7ea93751d6241919413c2107b36521f082",
+          "line": 11
         }
       ],
       "review_status": "source_reviewed",
@@ -2987,8 +2987,8 @@
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "c15aa8f1e7577b0285d79fc359dcad6b42c28de8b7252b30781cd972fefde190",
-          "line": 9
+          "sha256": "183ac8d4e942a3228e779e827b896b7ea93751d6241919413c2107b36521f082",
+          "line": 11
         }
       ],
       "review_status": "source_reviewed",

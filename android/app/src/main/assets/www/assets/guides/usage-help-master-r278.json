@@ -1924,7 +1924,7 @@
       "concept": "El saldo pendiente y la deuda vencida no son equivalentes. Los informes privados resumen ingresos registrados, gastos y presupuesto del periodo autorizado.",
       "rules": [
         "Selecciona las fechas y comprueba el club o entidad activa.",
-        "Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF."
+        "Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público."
       ],
       "explanations": []
     },

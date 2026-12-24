@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T19:34:11.276Z",
+  "generated_at": "2026-12-24T19:53:37.905Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -47,6 +47,7 @@
     "web/js/core/portal-session-display.js",
     "web/js/core/private-finance-pdf.js",
     "web/js/core/private-membership-context.js",
+    "web/js/core/private-pdf-viewer.js",
     "web/js/core/profile-registry.js",
     "web/js/core/public-directory-config.js",
     "web/js/core/public-directory-model.js",
@@ -209,11 +210,11 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5551,
-  "covered": 5551,
+  "phrases": 5553,
+  "covered": 5553,
   "unresolved": 0,
   "coverage": 100,
-  "skipped": 556,
+  "skipped": 555,
   "files": {
     "web/js/app.js": {
       "total": 134,
@@ -491,6 +492,12 @@
       "skipped": 1,
       "coverage": 100
     },
+    "web/js/core/private-pdf-viewer.js": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/profile-registry.js": {
       "total": 18,
       "covered": 18,
@@ -692,7 +699,7 @@
     "web/js/modules/billing-documents.js": {
       "total": 3,
       "covered": 3,
-      "skipped": 3,
+      "skipped": 2,
       "coverage": 100
     },
     "web/js/modules/brand-business.js": {

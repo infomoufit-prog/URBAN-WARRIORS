@@ -556,7 +556,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:78`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-expenses.js:9`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:57`, `web/js/modules/professional-finance.js:24`.
+Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:78`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-expenses.js:11`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:57`, `web/js/modules/professional-finance.js:24`.
 
 ## Recibos y justificantes
 
@@ -595,7 +595,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:78`, `web/js/modules/billing-documents.js:35`, `web/js/modules/profile-operations.js:48`.
+Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:78`, `web/js/modules/billing-documents.js:36`, `web/js/modules/profile-operations.js:48`.
 
 ## Avisos de cobro
 
@@ -1959,7 +1959,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 
 ### Comprobación y resolución
 - Selecciona las fechas y comprueba el club o entidad activa.
-- Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF.
+- Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público.
 - El informe administrativo no certifica por sí mismo el IVA ni el cumplimiento fiscal.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
 
@@ -1973,7 +1973,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:78`, `web/js/modules/finance.js:121`, `web/js/modules/finance-expenses.js:9`.
+Fuentes: `web/js/modules/finance-premium.js:78`, `web/js/modules/finance.js:121`, `web/js/modules/finance-expenses.js:11`.
 
 ## Preparar una automatización de cuotas
 
@@ -2284,7 +2284,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`, `web/js/modules/entity-documents.js:14`, `web/js/modules/finance-expenses.js:9`.
+Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`, `web/js/modules/entity-documents.js:14`, `web/js/modules/finance-expenses.js:11`.
 
 ## Importar datos con Migrations
 
@@ -3025,7 +3025,7 @@ Se han indexado 95 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/account-security.js` | 32 | privacy |
 | `web/js/modules/admin.js` | 203 | team, settings |
 | `web/js/modules/auth-recovery.js` | 60 | access, account-login |
-| `web/js/modules/billing-documents.js` | 58 | receipts |
+| `web/js/modules/billing-documents.js` | 67 | receipts |
 | `web/js/modules/brand-business.js` | 113 | profile-brand |
 | `web/js/modules/brand-hub.js` | 2 | profile-brand |
 | `web/js/modules/club-counter-sales.js` | 66 | Sin capítulo directo; revisar inventario |
@@ -3050,7 +3050,7 @@ Se han indexado 95 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/federation-licenses.js` | 193 | profile-federation |
 | `web/js/modules/fighter-discovery.js` | 41 | profile-public |
 | `web/js/modules/finance-context.js` | 37 | finance |
-| `web/js/modules/finance-expenses.js` | 64 | finance, finance-report, assist-data |
+| `web/js/modules/finance-expenses.js` | 68 | finance, finance-report, assist-data |
 | `web/js/modules/finance-guide.js` | 22 | finance |
 | `web/js/modules/finance-navigation-layout.js` | 62 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
