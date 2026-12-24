@@ -630,13 +630,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -645,8 +645,8 @@
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "183ac8d4e942a3228e779e827b896b7ea93751d6241919413c2107b36521f082",
-          "line": 11
+          "sha256": "ecf577dbf7f6be195d6b5ba67c9aba761752da411b91440565537bafb29aef9b",
+          "line": 12
         },
         {
           "path": "web/js/modules/finance-context.js",
@@ -697,7 +697,7 @@
         "La factura en borrador no está emitida. La facturación fiscal SIF no está activada."
       ],
       "checks": [
-        "Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar.",
+        "Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo descargable es A5 horizontal; el borrador de factura A4 puede tener hasta 50 conceptos con importe bruto e IVA individual, y el servidor impide que la suma difiera del cargo validado.",
         "Descarga el documento ya autorizado; no inventes un pago ni reemitas documentos históricos.",
         "La factura fiscal mediante SIF no está habilitada por generar un PDF; utiliza el procedimiento fiscal autorizado.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
@@ -705,7 +705,7 @@
       "troubleshooting": [
         {
           "question": "No encuentro la opción de recibos y justificantes, ¿qué reviso?",
-          "answer": "Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo debe corresponder a un cobro real y mantener trazabilidad."
+          "answer": "Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo descargable es A5 horizontal; el borrador de factura A4 puede tener hasta 50 conceptos con importe bruto e IVA individual, y el servidor impide que la suma difiera del cargo validado. El recibo debe corresponder a un cobro real y mantener trazabilidad."
         },
         {
           "question": "¿Cómo compruebo el resultado en recibos y justificantes?",
@@ -716,18 +716,18 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         },
         {
           "path": "web/js/modules/billing-documents.js",
-          "sha256": "8466883f36302ace53eb596a27bb8dfdc79f78ab5aad3902a85b3c0252c4ad8e",
-          "line": 36
+          "sha256": "a01e04f17cbc1af247352fe5ee53acb9ba7406f2fefafffe6dac34290f519b6c",
+          "line": 38
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -776,7 +776,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         }
       ],
@@ -2384,12 +2384,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         }
       ],
@@ -2428,12 +2428,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         }
       ],
@@ -2472,12 +2472,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         }
       ],
@@ -2515,12 +2515,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         }
       ],
@@ -2543,7 +2543,7 @@
       ],
       "checks": [
         "Selecciona las fechas y comprueba el club o entidad activa.",
-        "Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público.",
+        "Escoge Resumen ejecutivo para indicadores y gráficos agregados, o Informe detallado para tablas y trazabilidad de la misma consulta o versión de informe; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público.",
         "El informe administrativo no certifica por sí mismo el IVA ni el cumplimiento fiscal.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
       ],
@@ -2561,18 +2561,18 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
           "line": 121
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "183ac8d4e942a3228e779e827b896b7ea93751d6241919413c2107b36521f082",
-          "line": 11
+          "sha256": "ecf577dbf7f6be195d6b5ba67c9aba761752da411b91440565537bafb29aef9b",
+          "line": 12
         }
       ],
       "review_status": "source_reviewed",
@@ -2610,8 +2610,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-          "line": 78
+          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+          "line": 82
         }
       ],
       "review_status": "source_reviewed",
@@ -2987,8 +2987,8 @@
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "183ac8d4e942a3228e779e827b896b7ea93751d6241919413c2107b36521f082",
-          "line": 11
+          "sha256": "ecf577dbf7f6be195d6b5ba67c9aba761752da411b91440565537bafb29aef9b",
+          "line": 12
         }
       ],
       "review_status": "source_reviewed",

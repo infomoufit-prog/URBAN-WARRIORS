@@ -30,6 +30,7 @@ let legacy=await readFile(new URL('../supabase/migration_archive/R306_no_ejecuta
 await db.exec(legacy.split('-- Compatibilidad')[0]+'commit;');
 await db.exec(await readFile(new URL('../supabase/deploy/core_2027_finance_expenses_REVIEW.sql',import.meta.url),'utf8'));
 await db.exec(await readFile(new URL('../supabase/deploy/core_2027_optional_billing_documents_REVIEW.sql',import.meta.url),'utf8'));
+await db.exec(await readFile(new URL('../supabase/deploy/core_2027_billing_invoice_lines_REVIEW.sql',import.meta.url),'utf8'));
 const as=async a=>db.exec(`reset role;set app.actor='${a}';set role authenticated`);
 const get=async (sql,args=[])=>Object.values((await db.query(sql,args)).rows[0])[0];
 const fee=async n=>{let q=id(n);await db.exec(`reset role;insert into cuotas(id,club_id,socio_id,estado,importe,periodo,origen,categoria_financiera,concepto) values('${q}','${A}','${member}','pendiente',15,'2026-01-01','cuota','cuota','Material');insert into pagos(id,club_id,cuota_id,estado_validacion,importe,fecha,metodo) values('${id(n+100)}','${A}','${q}','validado',15,'2026-01-01','efectivo');update cuotas set estado='pagada' where id='${q}';`);return q};
@@ -51,6 +52,39 @@ await as(actor);await get('select app_kx_billing_doc_policy_save_v1($1,$2,$3,tru
 assert.equal(await get('select kx_billing_docs_private.receipt_expected($1)',[off]),false);
 await as(actor);const inv=await preview(manual,'invoice',{recipient_name:'Persona',recipient_nif:'DEMO',recipient_address:'Calle test'});assert.equal(inv.formal_available,false);assert.equal(inv.can_issue,true);
 const draft=await get('select app_kx_billing_doc_invoice_draft_v1($1,$2,$3,true)',[A,manual,JSON.stringify({recipient_name:'Persona',recipient_nif:'DEMO',recipient_address:'Calle test',_revision:inv.revision})]);assert.equal(draft.status,'draft');assert.equal(draft.document.number,null);
+// Multi-concept drafts: only the authorised paid fee may be apportioned.
+const fields={recipient_name:'Persona',recipient_nif:'DEMO',recipient_address:'Calle test'};
+const inputLines=[{concept:'  Primera clase  ',total:10,vat_rate:21},{concept:'Material',total:5,vat_rate:4}];
+const multi={...fields,lines:inputLines};
+const mp=await preview(manual,'invoice',multi);
+assert.equal(mp.can_issue,true);assert.equal(mp.formal_available,false);assert.equal(mp.document.vat_rate,null);
+assert.deepEqual(mp.document.lines,[{concept:'Primera clase',total:10,vat_rate:21,base:8.26,vat:1.74},{concept:'Material',total:5,vat_rate:4,base:4.81,vat:0.19}]);
+assert.equal(mp.document.base,13.07);assert.equal(mp.document.vat,1.93);assert.equal(mp.document.total,15);assert.equal(mp.document.number,null);
+const issueLines=o=>get('select app_kx_billing_doc_invoice_draft_v1($1,$2,$3,true)',[A,manual,JSON.stringify(o)]);
+await assert.rejects(issueLines({...multi,_revision:inv.revision}),/STALE/);
+await assert.rejects(issueLines({...multi,lines:[{concept:'Changed',total:10,vat_rate:21},inputLines[1]],_revision:mp.revision}),/STALE/);
+const md=await issueLines({...multi,_revision:mp.revision});assert.equal(md.status,'draft');assert.equal(md.document.formal_available,false);
+assert.deepEqual(md.document.lines,mp.document.lines);
+assert.equal((await issueLines({...multi,_revision:mp.revision})).id,md.id);
+assert.equal((await preview(manual,'invoice',fields)).revision,inv.revision);
+await db.exec('reset role');assert.deepEqual(await get('select document from kx_billing_docs_private.invoice_drafts where id=$1',[md.id]),md.document);
+assert.equal(await get('select count(*)::int from kx_billing_docs_private.invoice_drafts where cuota_id=$1',[manual]),2);
+assert.equal(await get('select count(*)::int from public.pagos where cuota_id=$1',[manual]),1);
+assert.equal(await get('select sum(importe) from public.pagos where cuota_id=$1',[manual]).then(Number),15);
+await as(actor);
+assert.deepEqual((await preview(manual,'invoice',{...fields,lines:[{concept:'A',total:7,vat_rate:0},{concept:'B',total:8,vat_rate:0}]})).document.vat_rate,0);
+for(const lines of [null,{},[],Array.from({length:51},()=>({concept:'A',total:1,vat_rate:21})),[null],[{concept:'A',total:15}],[{concept:'A',total:15,vat_rate:'21'}],[{concept:'A',total:'15',vat_rate:21}],[{concept:'A',total:15,vat_rate:21,base:0}],[{concept:'A',total:15,vat_rate:21,unknown:1}],[{concept:'  ',total:15,vat_rate:0}],[{concept:'A',total:-15,vat_rate:0}],[{concept:'A',total:0,vat_rate:0}],[{concept:'A',total:14.999,vat_rate:0}],[{concept:'A',total:15,vat_rate:101}],[{concept:'A',total:15,vat_rate:-1}],[{concept:'A',total:15,vat_rate:21.001}],[{concept:'A',total:14,vat_rate:21}],[{concept:'A',total:10,vat_rate:21},{concept:'B',total:6,vat_rate:21}]])await assert.rejects(preview(manual,'invoice',{...fields,lines}),/BILLING_DOC_LINES_(INVALID|TOTAL_MISMATCH)/);
+await assert.rejects(preview(manual,'invoice',{...multi,total:15}),/FIELDS_INVALID/);
+await assert.rejects(preview(manual,'receipt',{lines:inputLines}),/INVOICE_ONLY/);
+await assert.rejects(get('select app_kx_billing_doc_receipt_issue_v1($1,$2,$3,true)',[A,manual,JSON.stringify(multi)]),/INVOICE_ONLY/);
+await as(other);await assert.rejects(get('select app_kx_billing_doc_preview_v1($1,$2,$3,$4)',[B,manual,'invoice',JSON.stringify(multi)]),/NOT_FOUND/);await assert.rejects(preview(manual,'invoice',multi),/FORBIDDEN/);
+await as(student);await assert.rejects(preview(manual,'invoice',multi),/FORBIDDEN/);
+await assert.rejects(issueLines({...multi,_revision:mp.revision}),/FORBIDDEN/);
+await db.exec('reset role');await db.exec(`update pagos set estado_validacion='pendiente' where cuota_id='${manual}';`);
+await as(actor);assert.equal((await preview(manual,'invoice',multi)).can_issue,false);
+await assert.rejects(issueLines({...multi,_revision:mp.revision}),/NOT_ISSUABLE/);
+await db.exec('reset role');await db.exec(`update pagos set estado_validacion='validado' where cuota_id='${manual}';`);
+
 await as(student);assert.equal((await get('select app_kx_billing_doc_receipt_snapshot_v1($1,$2)',[A,issued.id])).cif,null);await assert.rejects(preview(manual),/FORBIDDEN/);
 await as(other);await assert.rejects(get('select app_kx_billing_doc_receipt_snapshot_v1($1,$2)',[A,issued.id]),/FORBIDDEN/);
 await db.exec('reset role;set role anon');await assert.rejects(get('select app_kx_billing_doc_policy_v1($1)',[A]),/permission denied/);
@@ -73,4 +107,4 @@ const integrity=await get('select public.app_finance_v2_integrity_v155($1)',[A])
 assert.deepEqual(integrity.issues.filter(x=>x.code==='PAID_WITHOUT_RECEIPT').map(x=>x.entity_id),[auto]);
 await db.exec('reset role');const qa=await get('select private.finance_qa_anomalies_v146($1)',[A]);assert.equal(qa.blocking.paid_charge_without_active_receipt,1);
 assert.equal((await get('select public.app_diagnostico_recibos_v160($1)',[A])).pagadas_sin_recibo,1);
-await db.close();console.log('PASS optional receipts legacy, off/manual/auto, durable decision, hidden CIF immutable, stale preview, non-fiscal draft, cross-tenant denial');
+await db.close();console.log('PASS optional receipts legacy, off/manual/auto, durable decision, hidden CIF immutable, stale preview, non-fiscal simple and multiline drafts, canonical line VAT, immutable snapshots, stale/invalid input and cross-tenant denial');

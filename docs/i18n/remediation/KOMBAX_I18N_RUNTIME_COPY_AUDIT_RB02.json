@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T19:53:37.905Z",
+  "generated_at": "2026-12-24T20:11:38.493Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -30,6 +30,7 @@
     "web/js/core/finance-corrections.js",
     "web/js/core/finance-math.js",
     "web/js/core/finance-member-scope.js",
+    "web/js/core/finance-report-formats.js",
     "web/js/core/identity-context.js",
     "web/js/core/identity-services.js",
     "web/js/core/internal-club-license.js",
@@ -210,8 +211,8 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5553,
-  "covered": 5553,
+  "phrases": 5555,
+  "covered": 5555,
   "unresolved": 0,
   "coverage": 100,
   "skipped": 555,
@@ -387,6 +388,12 @@
     "web/js/core/finance-member-scope.js": {
       "total": 2,
       "covered": 2,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/finance-report-formats.js": {
+      "total": 1,
+      "covered": 1,
       "skipped": 0,
       "coverage": 100
     },
@@ -697,8 +704,8 @@
       "coverage": 100
     },
     "web/js/modules/billing-documents.js": {
-      "total": 3,
-      "covered": 3,
+      "total": 5,
+      "covered": 5,
       "skipped": 2,
       "coverage": 100
     },
@@ -847,8 +854,8 @@
       "coverage": 100
     },
     "web/js/modules/finance-expenses.js": {
-      "total": 37,
-      "covered": 37,
+      "total": 36,
+      "covered": 36,
       "skipped": 1,
       "coverage": 100
     },

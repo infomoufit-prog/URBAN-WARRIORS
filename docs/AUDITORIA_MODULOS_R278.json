@@ -187,36 +187,38 @@
     },
     {
       "path": "web/js/modules/billing-documents.js",
-      "sha256": "8466883f36302ace53eb596a27bb8dfdc79f78ab5aad3902a85b3c0252c4ad8e",
-      "lines": 67,
+      "sha256": "a01e04f17cbc1af247352fe5ee53acb9ba7406f2fefafffe6dac34290f519b6c",
+      "lines": 90,
       "exports": [
         {
           "name": "openBillingPolicy",
-          "line": 36
+          "line": 38
         },
         {
           "name": "billingPdfInput",
-          "line": 47
+          "line": 49
         },
         {
           "name": "billingSnapshotHtml",
-          "line": 54
+          "line": 57
         },
         {
           "name": "openBillingReview",
-          "line": 58
+          "line": 81
         },
         {
           "name": "bindBillingDocs",
-          "line": 66
+          "line": 89
         },
         {
           "name": "readBillingReceiptSnapshot",
-          "line": 67
+          "line": 90
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/formatters.js",
+        "../i18n/index.js",
         "../core/private-pdf-viewer.js",
         "../core/backend.js",
         "../core/state.js",
@@ -1196,32 +1198,33 @@
     },
     {
       "path": "web/js/modules/finance-expenses.js",
-      "sha256": "183ac8d4e942a3228e779e827b896b7ea93751d6241919413c2107b36521f082",
-      "lines": 68,
+      "sha256": "ecf577dbf7f6be195d6b5ba67c9aba761752da411b91440565537bafb29aef9b",
+      "lines": 77,
       "exports": [
         {
           "name": "expenseButton",
-          "line": 11
-        },
-        {
-          "name": "bindExpenseButton",
           "line": 12
         },
         {
+          "name": "bindExpenseButton",
+          "line": 13
+        },
+        {
           "name": "expenseCsv",
-          "line": 22
+          "line": 23
         },
         {
           "name": "expenseReportPdfInput",
-          "line": 38
+          "line": 39
         },
         {
           "name": "openFinanceReportPreview",
-          "line": 59
+          "line": 68
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/finance-report-formats-copy.js",
         "../core/private-pdf-viewer.js",
         "../core/private-finance-pdf.js",
         "../i18n/finance-expenses-copy.js",
@@ -1314,16 +1317,20 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "89c2c6ac46a077675d59872d1ba507ed1639dbe66b89f0a789eb7b253de68978",
-      "lines": 258,
+      "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
+      "lines": 271,
       "exports": [
         {
           "name": "shouldUseFinancePremium",
-          "line": 78
+          "line": 82
+        },
+        {
+          "name": "openReportPdf",
+          "line": 163
         },
         {
           "name": "renderFinancePremium",
-          "line": 194
+          "line": 207
         }
       ],
       "repositories": [
@@ -1333,6 +1340,10 @@
         "payments.paymentMethodsStatus"
       ],
       "imports": [
+        "../core/private-finance-pdf.js",
+        "../core/finance-report-formats.js",
+        "../i18n/finance-report-formats-copy.js",
+        "../core/account-context.js",
         "../i18n/finance-expenses-copy.js",
         "./billing-documents.js",
         "./finance-expenses.js",
@@ -1367,7 +1378,7 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "b8cccdba50fcd0a6d93602096cac41a497daf3305ca052a6625b9ede7515b0f5",
+      "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
       "lines": 273,
       "exports": [
         {

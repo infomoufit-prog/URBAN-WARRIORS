@@ -556,7 +556,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:78`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-expenses.js:11`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:57`, `web/js/modules/professional-finance.js:24`.
+Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:82`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-expenses.js:12`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:57`, `web/js/modules/professional-finance.js:24`.
 
 ## Recibos y justificantes
 
@@ -580,14 +580,14 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 9. La factura en borrador no está emitida. La facturación fiscal SIF no está activada.
 
 ### Comprobación y resolución
-- Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar.
+- Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo descargable es A5 horizontal; el borrador de factura A4 puede tener hasta 50 conceptos con importe bruto e IVA individual, y el servidor impide que la suma difiera del cargo validado.
 - Descarga el documento ya autorizado; no inventes un pago ni reemitas documentos históricos.
 - La factura fiscal mediante SIF no está habilitada por generar un PDF; utiliza el procedimiento fiscal autorizado.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
 
 **No encuentro la opción de recibos y justificantes, ¿qué reviso?**
 
-Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo debe corresponder a un cobro real y mantener trazabilidad.
+Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo descargable es A5 horizontal; el borrador de factura A4 puede tener hasta 50 conceptos con importe bruto e IVA individual, y el servidor impide que la suma difiera del cargo validado. El recibo debe corresponder a un cobro real y mantener trazabilidad.
 
 **¿Cómo compruebo el resultado en recibos y justificantes?**
 
@@ -595,7 +595,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:78`, `web/js/modules/billing-documents.js:36`, `web/js/modules/profile-operations.js:48`.
+Fuentes: `web/js/modules/finance.js:121`, `web/js/modules/finance-premium.js:82`, `web/js/modules/billing-documents.js:38`, `web/js/modules/profile-operations.js:48`.
 
 ## Avisos de cobro
 
@@ -1836,7 +1836,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:78`, `web/js/modules/finance.js:121`.
+Fuentes: `web/js/modules/finance-premium.js:82`, `web/js/modules/finance.js:121`.
 
 ## Registrar un pago o cobro parcial
 
@@ -1870,7 +1870,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:78`, `web/js/modules/finance.js:121`.
+Fuentes: `web/js/modules/finance-premium.js:82`, `web/js/modules/finance.js:121`.
 
 ## Crear o cambiar la tarifa de un alumno
 
@@ -1904,7 +1904,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:78`, `web/js/modules/finance.js:121`.
+Fuentes: `web/js/modules/finance-premium.js:82`, `web/js/modules/finance.js:121`.
 
 ## Validar pagos comunicados
 
@@ -1937,7 +1937,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:78`, `web/js/modules/finance.js:121`.
+Fuentes: `web/js/modules/finance-premium.js:82`, `web/js/modules/finance.js:121`.
 
 ## Generar un informe financiero PDF
 
@@ -1959,7 +1959,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 
 ### Comprobación y resolución
 - Selecciona las fechas y comprueba el club o entidad activa.
-- Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público.
+- Escoge Resumen ejecutivo para indicadores y gráficos agregados, o Informe detallado para tablas y trazabilidad de la misma consulta o versión de informe; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público.
 - El informe administrativo no certifica por sí mismo el IVA ni el cumplimiento fiscal.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
 
@@ -1973,7 +1973,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:78`, `web/js/modules/finance.js:121`, `web/js/modules/finance-expenses.js:11`.
+Fuentes: `web/js/modules/finance-premium.js:82`, `web/js/modules/finance.js:121`, `web/js/modules/finance-expenses.js:12`.
 
 ## Preparar una automatización de cuotas
 
@@ -2007,7 +2007,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:78`.
+Fuentes: `web/js/modules/finance-premium.js:82`.
 
 ## Explorar Social e interactuar
 
@@ -2284,7 +2284,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`, `web/js/modules/entity-documents.js:14`, `web/js/modules/finance-expenses.js:11`.
+Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`, `web/js/modules/entity-documents.js:14`, `web/js/modules/finance-expenses.js:12`.
 
 ## Importar datos con Migrations
 
@@ -2586,7 +2586,7 @@ Guía y permisos de origen: `charge-create`.
 
 Comprobación: No repitas el cargo si el fallo fue solo de conexión sin revisar primero el listado.
 
-Fuente: `web/js/modules/finance-premium.js:37`.
+Fuente: `web/js/modules/finance-premium.js:41`.
 
 ### Pagos parciales y saldo pendiente
 
@@ -2599,7 +2599,7 @@ Guía y permisos de origen: `payment-record`.
 
 Comprobación: No registres como recibido un dinero que todavía no se ha cobrado.
 
-Fuente: `web/js/modules/finance-premium.js:24`.
+Fuente: `web/js/modules/finance-premium.js:28`.
 
 ### Cambiar una tarifa o un cargo ya emitido
 
@@ -2612,7 +2612,7 @@ Guía y permisos de origen: `tariff-change`.
 
 Comprobación: Un cargo pagado requiere conservar la trazabilidad; no borres el pago para ocultar una corrección.
 
-Fuente: `web/js/modules/finance-premium.js:29`.
+Fuente: `web/js/modules/finance-premium.js:33`.
 
 ### Antigüedad del alumno y cobros anteriores
 
@@ -2638,7 +2638,7 @@ Guía y permisos de origen: `receipts`.
 
 Comprobación: Comprueba el documento generado antes de enviarlo a la familia.
 
-Fuente: `web/js/modules/finance-premium.js:111`.
+Fuente: `web/js/modules/finance-premium.js:115`.
 
 ### Una automatización no equivale a cobrar
 
@@ -2651,7 +2651,7 @@ Guía y permisos de origen: `automation-prepare`.
 
 Comprobación: No prometas una domiciliación automática por haber guardado una regla.
 
-Fuente: `web/js/modules/finance-premium.js:117`.
+Fuente: `web/js/modules/finance-premium.js:121`.
 
 ### Explorar Social sin tener perfil público
 
@@ -3025,7 +3025,7 @@ Se han indexado 95 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/account-security.js` | 32 | privacy |
 | `web/js/modules/admin.js` | 203 | team, settings |
 | `web/js/modules/auth-recovery.js` | 60 | access, account-login |
-| `web/js/modules/billing-documents.js` | 67 | receipts |
+| `web/js/modules/billing-documents.js` | 90 | receipts |
 | `web/js/modules/brand-business.js` | 113 | profile-brand |
 | `web/js/modules/brand-hub.js` | 2 | profile-brand |
 | `web/js/modules/club-counter-sales.js` | 66 | Sin capítulo directo; revisar inventario |
@@ -3050,11 +3050,11 @@ Se han indexado 95 módulos, sus exportaciones, llamadas a repositorios y depend
 | `web/js/modules/federation-licenses.js` | 193 | profile-federation |
 | `web/js/modules/fighter-discovery.js` | 41 | profile-public |
 | `web/js/modules/finance-context.js` | 37 | finance |
-| `web/js/modules/finance-expenses.js` | 68 | finance, finance-report, assist-data |
+| `web/js/modules/finance-expenses.js` | 77 | finance, finance-report, assist-data |
 | `web/js/modules/finance-guide.js` | 22 | finance |
 | `web/js/modules/finance-navigation-layout.js` | 62 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
-| `web/js/modules/finance-premium.js` | 258 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
+| `web/js/modules/finance-premium.js` | 271 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
 | `web/js/modules/finance.js` | 273 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
 | `web/js/modules/gateway.js` | 1404 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
 | `web/js/modules/group-image-client-r313.js` | 47 | Sin capítulo directo; revisar inventario |

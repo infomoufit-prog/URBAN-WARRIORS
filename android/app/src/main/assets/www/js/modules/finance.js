@@ -70,7 +70,7 @@ const printReceipt=(r,html=receiptDocument(r))=>{
   if(!popup)throw new Error(t('finance.receipt.printBlocked'));
   try{popup.opener=null}catch{}
   popup.document.open();
-  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t('finance.receipt.title',{number:esc(r.numero||'')})}</title><link rel="stylesheet" href="${new URL('./css/app.css',location.href).href}"></head><body class="receipt-print-page">${html}<script>addEventListener('load',()=>setTimeout(()=>print(),180));<\/script></body></html>`);
+  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t('finance.receipt.title',{number:esc(r.numero||'')})}</title><link rel="stylesheet" href="${new URL('./css/app.css',location.href).href}"><style>@page{size:A5 landscape;margin:8mm}@media print{.receipt-print-page .professional-receipt{padding:0}.receipt-print-page .professional-receipt dl{grid-template-columns:repeat(3,minmax(0,1fr));break-inside:auto}.receipt-print-page .professional-receipt dl>div{padding:6px;break-inside:avoid}.receipt-print-page .professional-receipt header{display:flex;padding-bottom:8px}.receipt-print-page .receipt-brand img{width:45px;height:45px}.receipt-print-page .receipt-total{margin:8px 0;padding:10px}.receipt-print-page .professional-receipt footer{margin-top:8px;padding-top:6px}}</style></head><body class="receipt-print-page">${html}<script>addEventListener('load',()=>setTimeout(()=>print(),180));<\/script></body></html>`);
   popup.document.close();
 };
 export const openReceipt=async(r)=>{

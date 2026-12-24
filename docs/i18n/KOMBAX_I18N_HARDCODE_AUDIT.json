@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-24T19:53:38.641Z",
+  "generated_at": "2026-12-24T20:11:39.255Z",
   "policy": "All KOMBAX-generated visible copy must use i18n. User-created content remains original and may be translated on demand in a later feature.",
-  "files_scanned": 232,
-  "system_ui_candidates": 3184,
+  "files_scanned": 233,
+  "system_ui_candidates": 3187,
   "target_block_1_system_ui_candidates": 607,
   "target_files": [
     "web/js/modules/gateway.js",
@@ -169,6 +169,12 @@
     },
     "web/js/core/finance-member-scope.js": {
       "system_ui": 2,
+      "technical": 0,
+      "user_content": 0,
+      "target_block_1": false
+    },
+    "web/js/core/finance-report-formats.js": {
+      "system_ui": 1,
       "technical": 0,
       "user_content": 0,
       "target_block_1": false
@@ -378,7 +384,7 @@
       "target_block_1": false
     },
     "web/js/modules/billing-documents.js": {
-      "system_ui": 3,
+      "system_ui": 4,
       "technical": 0,
       "user_content": 0,
       "target_block_1": false
@@ -480,7 +486,7 @@
       "target_block_1": false
     },
     "web/js/modules/finance-expenses.js": {
-      "system_ui": 16,
+      "system_ui": 17,
       "technical": 1,
       "user_content": 0,
       "target_block_1": false
@@ -3084,6 +3090,13 @@
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(ids.length!==memberIds.length&&memberIds.some(id=>!UUID.test(String(id||''))))throw new Error('Identificador de alumno inválido.');"
+    },
+    {
+      "file": "web/js/core/finance-report-formats.js",
+      "line": 12,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "const metrics=[['generated','generado'],['collected','cobrado'],['pending','pendiente'],['overdue','vencido']];"
     },
     {
       "file": "web/js/core/identity-context.js",
@@ -6825,21 +6838,28 @@
     },
     {
       "file": "web/js/modules/billing-documents.js",
-      "line": 30,
+      "line": 32,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const categoryOptions=[['*','default'],['cuota','fee'],['matricula','enrollment'],['licencia','license'],['material','material'],['competicion','competition'],['evento','event'],['desplazamiento','travel'],['otro','other']];"
     },
     {
       "file": "web/js/modules/billing-documents.js",
-      "line": 46,
+      "line": 48,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const label=k=>k==='number'?L('Número de documento'):C(k);"
     },
     {
       "file": "web/js/modules/billing-documents.js",
-      "line": 62,
+      "line": 71,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "const add=document.createElement('button');add.type='button';add.className='btn btn-ghost';add.id='billing-add-line';add.textContent=L('Añadir concepto');"
+    },
+    {
+      "file": "web/js/modules/billing-documents.js",
+      "line": 85,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const render=async(k,overrides={})=>{kind=k;const s=++sequence;clearPreview();out.replaceChildren();status.textContent='';try{ctx.assert();const p=await backend.globalReadRpc('app_kx_billing_doc_preview_v1',{p_club_id:ctx.club,p_cuota_id:feeId,p_kind:k,p_overrides:overrides});ctx.assert();if(!wrap.isConnected||s!==sequ"
@@ -10892,119 +10912,126 @@
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 11,
+      "line": 12,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "export function expenseButton(){return canExpenses()?`<button type=\"button\" class=\"btn btn-ghost\" id=\"kx-expense-center\">${esc(L('Gastos y fiscalidad'))}</button>`:''}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 15,
+      "line": 16,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "function guard(c){if(!c.valid())throw Error(L('El espacio activo ha cambiado. Abre Finanzas de nuevo.'))}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 23,
+      "line": 24,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "[L('Periodo'),data.from,data.to],[L('Cuotas/pagos validados recibidos'),s.income_received],[L('Gasto registrado (facturas)'),s.expense_recorded],[L('Gasto pagado'),s.expense_paid],[L('Diferencia de flujos registrados'),s.cash_balance],[L('IVA soportado (no deducibilidad determinada)'),s.vat_received],"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 27,
+      "line": 28,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const renderRows=rows=>rows.map(x=>`<article class=\"card\"><strong data-user-content>${esc(x.provider)} · ${esc(x.provider_tax_id||'—')} · ${esc(x.invoice_number)}</strong><p data-user-content>${esc(x.date)} · ${esc(x.concept)}${x.project?\" · \"+esc(x.project):\"\"}</p><p>${esc(L('Base'))} ${money(x.base)} · ${esc(L('IVA')"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 29,
+      "line": 30,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": false,
       "sample": "async function documents(c){return (await read(c,'app_kx_entity_docs_list',{p_query:'',p_status:'vigente'})).filter(x=>['facturas','gastos'].includes(x.category)&&x.estado==='vigente')}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 31,
+      "line": 32,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "async function expenseForm(c,refresh){const docs=await documents(c);if(!docs.length){toast(L('Sube antes la factura en Administración → Archivo documental, categoría Facturas o Gastos.'),'error');return}"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 32,
+      "line": 33,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const {wrap}=guardedDetail(c,{title:L('Registrar factura de proveedor'),subtitle:L('Solo anota un gasto; no ordena pagos ni transferencias.'),body:`<form class=\"form-grid\">${field(L('Fecha factura'),'date','date',isoDate(),'required')}${field(L('Proveedor'),'provider','text','','required maxlength=\"180\"')}${field(L('CI"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 35,
+      "line": 36,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "async function paidForm(c,row,refresh){const docs=await documents(c);const {wrap}=guardedDetail(c,{title:L('Registrar pago del proveedor'),subtitle:L('Confirma solo un pago ya realizado; no se mueve dinero.'),body:`<form class=\"form-grid\">${field(L('Fecha de pago'),'paid_date','date',isoDate(),'required')}<label>${esc("
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 36,
+      "line": 37,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "async function fiscalForm(c,refresh){const f=await read(c,'app_kx_finance_fiscal_v1');const {wrap}=guardedDetail(c,{title:L('Datos fiscales de la entidad'),subtitle:L('Privados de Dirección. No se envían a terceros ni modifican Stripe.'),body:`<form class=\"form-grid\">${field(L('Razón social'),'legal_name','text',f.lega"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 37,
+      "line": 38,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "function reportHtml(data){const s=data.summary;return `<h2>${esc(L('Balance de movimientos registrados'))}</h2><p>${esc(data.from)} – ${esc(data.to)}</p><p>${esc(L('Pagos validados por fecha:'))} ${money(s.income_received)} · ${esc(L('Gastos anotados por fecha factura:'))} ${money(s.expense_recorded)} · ${esc(L('Pagos "
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 39,
+      "line": 41,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "const s=data.summary,metric=(label,v)=>[L(label),financePdfMoney(v)],summary=[metric('Cuotas/pagos validados recibidos',s.income_received),metric('Gasto registrado (facturas)',s.expense_recorded),metric('Gasto pagado',s.expense_paid),metric('Diferencia de flujos registrados',s.cash_balance),metric('IVA soportado (no de"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 40,
+      "line": 42,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "return {cover:true,brand:{name:clubName,logo},title:L('KOMBAX · Gastos'),subtitle:clubName+' · '+financePdfDate(data.from)+' – '+financePdfDate(data.to),notice:L('Informe privado de gestión')+' · '+L('No equivale al IVA deducible ni a un libro fiscal oficial. No incluye ingresos de sistemas externos ni movimientos no r"
+      "sample": "const shared={cover:format==='detailed',brand:{name:clubName,logo},title:F(format)+' · '+L('KOMBAX · Gastos'),subtitle:clubName+' · '+financePdfDate(data.from)+' – '+financePdfDate(data.to),notice:L('Informe privado de gestión')+' · '+L('No equivale al IVA deducible ni a un libro fiscal oficial. No incluye ingresos de "
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 41,
+      "line": 46,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
-      "sample": "sections:[{title:L('Presupuesto y ejecución anual')+' · '+year,fields:budget.map(x=>[x.project||L('Sin proyecto'),L('Presupuesto')+': '+(x.budget==null?'—':financePdfMoney(x.budget))+' · '+L('Ejecutado')+': '+financePdfMoney(x.executed)+' · '+L('Disponible')+': '+(x.remaining==null?'—':financePdfMoney(x.remaining))])}]"
-    },
-    {
-      "file": "web/js/modules/finance-expenses.js",
-      "line": 44,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "async function budgetForm(c,year,refresh){const {wrap}=guardedDetail(c,{title:L('Presupuesto anual por proyecto'),subtitle:L('Importe previsto, no supone movimientos de dinero.'),body:`<form class=\"form-grid\">${field(L('Año'),'year','number',year,'required min=\"2000\" max=\"2200\"')}${field(L('Proyecto (opcional)'),'proje"
-    },
-    {
-      "file": "web/js/modules/finance-expenses.js",
-      "line": 45,
-      "classification": "SYSTEM_UI_CANDIDATE",
-      "target_block_1": false,
-      "sample": "const budgetHtml=(rows,year)=>`<h3>${esc(L('Presupuesto y ejecución anual'))} · ${esc(year)}</h3><p>${esc(L('Ejecutado = gastos registrados por fecha de factura del año completo.'))}</p>${rows.length?rows.map(r=>`<article class=\"card\"><strong data-user-content>${esc(r.project||L('Sin proyecto'))}</strong><p>${esc(L('Pr"
+      "sample": "return {...shared,notice:shared.notice+' · '+F('executiveExpenses'),sections:budget.length?[{title:L('Presupuesto y ejecución anual')+' · '+year,fields:[[L('Presupuesto'),complete?financePdfMoney(sum('budget')):'—'],[L('Ejecutado'),financePdfMoney(sum('executed'))],[L('Disponible'),complete?financePdfMoney(sum('remaini"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
       "line": 48,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
+      "sample": "return {...shared,sections:[{title:L('Presupuesto y ejecución anual')+' · '+year,fields:budget.map(x=>[x.project||L('Sin proyecto'),L('Presupuesto')+': '+(x.budget==null?'—':financePdfMoney(x.budget))+' · '+L('Ejecutado')+': '+financePdfMoney(x.executed)+' · '+L('Disponible')+': '+(x.remaining==null?'—':financePdfMoney"
+    },
+    {
+      "file": "web/js/modules/finance-expenses.js",
+      "line": 51,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "async function budgetForm(c,year,refresh){const {wrap}=guardedDetail(c,{title:L('Presupuesto anual por proyecto'),subtitle:L('Importe previsto, no supone movimientos de dinero.'),body:`<form class=\"form-grid\">${field(L('Año'),'year','number',year,'required min=\"2000\" max=\"2200\"')}${field(L('Proyecto (opcional)'),'proje"
+    },
+    {
+      "file": "web/js/modules/finance-expenses.js",
+      "line": 52,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
+      "sample": "const budgetHtml=(rows,year)=>`<h3>${esc(L('Presupuesto y ejecución anual'))} · ${esc(year)}</h3><p>${esc(L('Ejecutado = gastos registrados por fecha de factura del año completo.'))}</p>${rows.length?rows.map(r=>`<article class=\"card\"><strong data-user-content>${esc(r.project||L('Sin proyecto'))}</strong><p>${esc(L('Pr"
+    },
+    {
+      "file": "web/js/modules/finance-expenses.js",
+      "line": 55,
+      "classification": "SYSTEM_UI_CANDIDATE",
+      "target_block_1": false,
       "sample": "const {wrap}=guardedDetail(c,{title:L('Gastos y fiscalidad'),subtitle:L('Facturas, pagos anotados y balance por periodo'),width:'960px',body:`${saved?`<p role=\"status\">${esc(L('Registro guardado'))}</p>`:''}<form id=\"kx-fin-period\" class=\"form-grid\">${field(L('Desde'),'from','date',from,'required')}${field(L('Hasta'),'"
     },
     {
       "file": "web/js/modules/finance-expenses.js",
-      "line": 54,
+      "line": 61,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "act('#kx-expense-csv',()=>{const url=URL.createObjectURL(new Blob([expenseCsv(data)+'\\r\\n'+[[L('Año'),L('Proyecto'),L('Presupuesto'),L('Ejecutado'),L('Disponible')],...budget.map(r=>[year,r.project,r.budget,r.executed,r.remaining])].map(r=>r.map(csvCell).join(';')).join('\\r\\n')],{type:'text/csv;charset=utf-8'}));const "
@@ -11186,483 +11213,483 @@
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 22,
+      "line": 26,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labelCat=x=>({cuota:'Cuota',matricula:'Matrícula',licencia:'Licencia',material:'Material',competicion:'Competición',evento:'Evento',desplazamiento:'Desplazamiento',otro:'Otro'}[x]||x||'Otro');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 23,
+      "line": 27,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labelAge=x=>({sin_vencer:financeLabel('Pendiente de vencimiento'),'1_15':'1–15 días','16_30':'16–30 días','31_60':'31–60 días','60_plus':'+60 días'}[x]||x||'');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 24,
+      "line": 28,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const labelState=x=>({pendiente_abierto:'Pendiente',vencido_abierto:'Vencido',cobrado:'Cobrado',pendiente:'Pendiente',parcialmente_pagada:'Parcial',vencida:'Vencido',pagada:'Pagado',anulada:'Anulado',exenta:'Exento'}[x]||x||'Todos');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 25,
+      "line": 29,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const stripeStatusLabel=x=>({not_configured:'Cobros con tarjeta sin configurar',pending:'Configuración de cobros pendiente',action_required:'Stripe necesita información',verification_pending:'Verificación de Stripe en curso',restricted:'Cobros temporalmente restringidos',active:'Cobros con tarjeta activos'}[x]||'Cobros"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 26,
+      "line": 30,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const stripeState=(enabled,label)=>`<div class=\"fv2-connect-state ${enabled?'ok':'pending'}\"><span>${enabled?'✓':'○'}</span><div><strong>${esc(label)}</strong><small>${enabled?'Activo':'Pendiente'}</small></div></div>`;"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 29,
+      "line": 33,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const {wrap}=openDetail({title:'Cobros con tarjeta',subtitle:stripeStatusLabel(connect.status),width:'640px',className:'fv2-connect-modal',body:`<div class=\"fv2-connect-status-grid\">${stripeState(connect.details_submitted,'Cuenta verificada')}${stripeState(connect.charges_enabled,'Cobros activados')}${stripeState(conne"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 30,
+      "line": 34,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": true,
       "sample": "wrap.querySelector('#stripe-connect-continue')?.addEventListener('click',async e=>{const button=e.currentTarget,errorBox=wrap.querySelector('#stripe-connect-error');button.disabled=true;errorBox.hidden=true;try{const out=await repos.payments.connectOnboarding('club',cid());if(!out?.url)throw new Error('STRIPE_CONNECT_U"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 32,
+      "line": 36,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const REPORT_TYPES=[['vista_actual','Informe de esta vista'],['tesoreria_mensual','Tesorería mensual'],['tesoreria_anual','Tesorería anual'],['cobros','Cobros'],['pendientes','Pendientes'],['vencidos','Vencidos'],['por_grupo','Por grupo'],['por_disciplina','Por disciplina'],['por_categoria','Por categoría'],['por_metod"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 34,
+      "line": 38,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const filters={year:String(new Date().getFullYear()),month:'',socio:'',grupo:'',disciplina:'',categoria:'',estado:'',regla:'',metodo:'',aging:''};"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 80,
+      "line": 84,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "backend.select('socios',`select=id,nombre,apellidos&club_id=eq.${c}&estado=eq.activo&order=apellidos.asc,nombre.asc&limit=1000`),backend.select('grupos',`select=id,nombre&club_id=eq.${c}&activo=eq.true&order=nombre.asc&limit=500`),backend.select('disciplinas',`select=id,nombre&club_id=eq.${c}&activa=eq.true&order=orden"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 81,
+      "line": 85,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function dash(){const n=v=>v||null;return backend.readRpc('app_finance_v2_dashboard_v150',{p_club_id:cid(),p_anio:filters.year?Number(filters.year):null,p_mes:filters.month?Number(filters.month):null,p_socio_id:n(filters.socio),p_grupo_id:n(filters.grupo),p_disciplina_id:n(filters.disciplina),p_categoria:n(filter"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 83,
+      "line": 87,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function filtersHtml(d){return `<div class=\"fv2-filters\"><label>Año<select id=\"f-year\"><option value=\"\" ${!filters.year?'selected':''}>Todos</option>${d.years.map(y=>`<option value=\"${y}\" ${String(y)===String(filters.year)?'selected':''}>${y}</option>`).join('')}</select></label><label>Mes<select id=\"f-month\"><option v"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 86,
+      "line": 90,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{label:'Cobrado',value:money(s.cobrado||0),note:'Pagos validados',kind:'estado',filter:'cobrado'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 87,
+      "line": 91,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{label:'Pendiente',value:money(s.pendiente||0),note:financeLabel('Alumnos con saldo pendiente')+': '+debt,kind:'estado',filter:'pendiente_abierto'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 88,
+      "line": 92,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{label:'Vencido',value:money(s.vencido||0),note:'Saldo fuera de plazo',kind:'estado',filter:'vencido_abierto'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 89,
+      "line": 93,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{label:'Próx. 30 días',value:money(d.forecast_30d||0),note:'Saldo con vencimiento próximo',kind:'aging',filter:'sin_vencer'},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 90,
+      "line": 94,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{label:'Morosidad',value:`${Number(d.morosidad_pct||0).toLocaleString(kxLocaleTag(kxGetLocale()),{minimumFractionDigits:1,maximumFractionDigits:1})} %`,note:'Vencido sobre saldo pendiente',kind:'estado',filter:'vencido_abierto'}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 91,
+      "line": 95,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "];return `<div class=\"fv2-kpis\">${items.map(x=>`<button type=\"button\" class=\"fv2-kpi ${x.filter&&((x.kind==='estado'&&filters.estado===x.filter)||(x.kind==='aging'&&filters.aging===x.filter))?'active':''}\" data-kpi-kind=\"${x.kind}\" data-kpi-filter=\"${esc(x.filter||'')}\"><span>${x.label}</span><strong>${esc(x.value)}</s"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 98,
+      "line": 102,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(filters.categoria)chips.push(labelCat(filters.categoria));if(filters.estado)chips.push(labelState(filters.estado));if(filters.aging)chips.push(labelAge(filters.aging));if(filters.metodo)chips.push(filters.metodo);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 101,
+      "line": 105,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function chart(ms=[]){if(!ms.length)return empty('Sin datos mensuales');const rows=[...ms].sort((a,b)=>String(a.mes).localeCompare(String(b.mes)));const W=Math.max(720,rows.length*82),H=250,left=58,right=18,top=20,bottom=40,plotW=W-left-right,plotH=H-top-bottom,max=Math.max(1,...rows.flatMap(x=>[+x.generado||0,+x.cobra"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 104,
+      "line": 108,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function histogramResponsive(ms=[],maxMonths=12){if(!ms.length)return empty('Sin datos mensuales');const rows=[...ms].sort((a,b)=>String(a.mes).localeCompare(String(b.mes))).slice(-Math.max(1,maxMonths));const compact=maxMonths<=6,W=compact?Math.max(420,rows.length*68):Math.max(760,rows.length*88),H=270,left=58,right=1"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 106,
+      "line": 110,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function aging(a=[]){const keys=['sin_vencer','1_15','16_30','31_60','60_plus'],m=new Map(a.map(x=>[x.bucket,x])),total=keys.reduce((n,k)=>n+Number(m.get(k)?.total||0),0);let offset=0;const circles=keys.map((k,i)=>{const value=Number(m.get(k)?.total||0),pct=total>0?value/total*100:0,active=filters.aging===k,el=`<circle"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 108,
+      "line": 112,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function categoryBreakdown(rows=[]){if(!rows.length)return empty('Sin distribución por categoría');const max=Math.max(1,...rows.map(x=>Number(x.generado||0)));return `<div class=\"fv2-hbars\">${rows.slice(0,8).map((x,i)=>`<button type=\"button\" class=\"fv2-hbar ${filters.categoria===x.categoria?'active':''}\" data-category="
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 111,
+      "line": 115,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function charges(rows=[]){if(!rows.length)return empty('Sin cargos para estos filtros');const rs=rows.map(r=>`<tr class=\"fv2-row\" data-charge=\"${esc(r.cuota_id)}\"><td><strong>${esc(`${r.socio_apellidos||''}, ${r.socio_nombre||''}`)}</strong><br><small>${esc(r.grupos||'')}</small></td><td>${esc(r.concepto||'—')}<br><sma"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 114,
+      "line": 118,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function detail(r,reportsEnabled=false){const actions=[has(state.session,'paymentAdmin')&&Number(r.saldo||0)>0?'<button class=\"btn btn-primary\" id=\"detail-pay\">Registrar cobro</button>':'',reportsEnabled?'<button class=\"btn btn-ghost\" id=\"detail-account\">Estado de cuenta PDF</button>':'',Number(r.saldo||0)<=0&&r.estado"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 116,
+      "line": 120,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "function wizard(D){const d={categoria:'cuota',concepto:'',scopeType:'socio',scopeIds:[],importe:'',periodo:monthStart(),vencimiento:nextDue(),observaciones:'',preview:null};let step=0;const names=['Categoría','Concepto','Destinatarios','Importe','Periodo','Vencimiento','Observaciones','Revisión'];const {wrap}=openDetai"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 117,
+      "line": 121,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "function newRule(D){const scopes=[{value:'todos_activos',label:'Todos los alumnos activos'},...D.groups.map(x=>({value:`grupo:${x.id}`,label:`Grupo · ${x.nombre}`})),...D.disciplines.map(x=>({value:`disciplina:${x.id}`,label:`Disciplina · ${x.nombre}`})),...D.members.map(x=>({value:`socio:${x.id}`,label:`Alumno · ${x.a"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 118,
+      "line": 122,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "async function toggleRule(rule){try{await backend.mutate('finance.regla.guardar',{id:rule.id,activa:!rule.activa});toast(rule.activa?'Regla en pausa':'Regla activada');await renderFinancePremium()}catch(e){setError(e)}}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 119,
+      "line": 123,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function simulate(id){try{const x=await backend.readRpc('app_finance_v2_preview_regla_v143',{p_regla_id:id,p_fecha:isoDate(),p_forzar_ciclo_actual:false});openDetail({title:'Simulación de cargos',body:`<p><strong>${x.cargos||0} cargos · ${money(x.total||0)}</strong></p><p>${x.corresponde===false?esc(x.motivo||'Ho"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 120,
+      "line": 124,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function automation(D){const r=D.rules.map(x=>`<tr><td><strong>${esc(x.nombre)}</strong><br><small>${esc(x.concepto)}</small></td><td>${labelCat(x.categoria)}</td><td>${money(x.importe)}</td><td>${esc(x.periodicidad)}</td><td>Día ${x.dia_generacion} / vence ${x.dia_vencimiento}</td><td>${badge(x.activa?'Activa':'En pau"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 122,
+      "line": 126,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!Q)return `<div class=\"fv2-qa\"><strong>Comprobaciones de las reglas no disponibles</strong><p class=\"muted\">Finanzas Premium sigue disponible. La generación automática de cargos seguirá protegida hasta que finalicen las comprobaciones necesarias.</p></div>`;"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 125,
+      "line": 129,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const equivalent=Boolean(last&&prev&&last.estado==='ok'&&prev.estado==='ok'&&last.fecha_proceso===prev.fecha_proceso&&last.fingerprint===prev.fingerprint);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 127,
+      "line": 131,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const runRows=runs.map(x=>`<tr><td>${dateFmt(x.fecha_proceso)}</td><td>${badge(x.estado==='ok'?'Correcta':x.estado==='blocked'?'Bloqueada':x.estado==='error'?'Con incidencia':'Pendiente',x.estado==='ok'?'ok':x.estado==='blocked'||x.estado==='error'?'danger':'warn')}</td><td>${x.reglas||0}</td><td>${x.cargos_simulados||"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 128,
+      "line": 132,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "return `<section class=\"fv2-qa\"><div class=\"fv2-qa-head\"><div><div class=\"page-kicker\">COMPROBACIÓN DE REGLAS DE CARGOS</div><h3>${live?'Generación de cargos activa':finalReady?'Preparado para activación controlada':approved?'Comprobaciones aprobadas · activación pendiente':'Generación de cargos protegida'}</h3><p clas"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 129,
+      "line": 133,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function runQaShadow(){try{const out=await backend.mutate('finance.qa.shadow.run',{fecha:isoDate()});openDetail({title:'Comprobación completada',subtitle:'No se ha creado ningún cargo real.',body:`<p><strong>Estado:</strong> ${esc(out.estado||'—')}</p><p><strong>Cargos simulados:</strong> ${esc(out.resultado?.car"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 130,
+      "line": 134,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function approveQa(){try{await backend.mutate('finance.qa.aprobar',{});toast('Comprobaciones aprobadas. La generación automática permanece desactivada hasta su activación expresa.');await renderFinancePremium()}catch(e){setError(e)}}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 131,
+      "line": 135,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "async function revokeQa(){try{await backend.mutate('finance.qa.revocar',{motivo:'Revocación manual desde Finanzas Premium'});toast('Aprobación de comprobaciones revocada');await renderFinancePremium()}catch(e){setError(e)}}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 132,
+      "line": 136,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function payments(rows=[]){const r=rows.map(p=>{const blocked=p.estado_validacion==='pendiente'&&!p.can_validate,restorable=p.lifecycle_estado==='archived'||p.lifecycle_estado==='trash';return `<tr><td>${dateFmt(p.fecha)}</td><td>${esc(`${p.socio_apellidos||''}, ${p.socio_nombre||''}`)}</td><td>${money(p.importe)}</td>"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 133,
+      "line": 137,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function receipts(rows=[]){const r=rows.map(x=>{const restorable=x.lifecycle_estado==='archived'||x.lifecycle_estado==='trash';return `<tr><td><strong>${esc(x.numero||'—')}</strong></td><td>${esc(x.socio_nombre||'—')}</td><td>${esc(x.concepto||x.actividad||'—')}</td><td>${dateFmt(x.fecha_pago)}</td><td>${money(x.import"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 134,
+      "line": 138,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function csv(rows){const h=['Alumno','Concepto','Categoria','Periodo','Importe','Pagado','Pendiente','Vencimiento','Estado','Grupo','Disciplina','Regla','Recibo'];const data=[h,...rows.map(r=>[`${r.socio_nombre||''} ${r.socio_apellidos||''}`.trim(),r.concepto,r.categoria,r.periodo,r.importe,r.pagado_validado,r.saldo,r."
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 140,
+      "line": 144,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "function explorerToolbar(data){const st=explorerState[tab],statusOptions=tab==='payments'?[['','Todos los estados'],['pendiente','Pendientes'],['validado','Validados'],['rechazado','Rechazados']]:tab==='receipts'?[['','Todos'],['activo','Activos'],['anulado','Anulados']]:[['','Todos los tipos'],['pdf_ready','PDF listo'"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 142,
+      "line": 146,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function integrityPanel(i){if(!i)return'';const n=Number(i.blocking||0)+Number(i.warnings||0);return `<div class=\"fv2-integrity ${n?'warn':'ok'}\"><strong>${n?`Integridad financiera · ${n} revisión${n===1?'':'es'}`:'Integridad financiera · sin incidencias'}</strong><span>${Number(i.blocking||0)} bloqueantes · ${Number(i"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 143,
+      "line": 147,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function lifecycleAction(type,id,stateTarget){const label=stateTarget==='archived'?'Archivar':stateTarget==='trash'?'Enviar a papelera':'Restaurar';const sensitive=stateTarget==='trash';if(stateTarget==='active'){return backend.mutate('finance.documento.estado',{entity_type:type,entity_id:id,estado:'active',motivo:null"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 152,
+      "line": 156,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const created=await backend.mutate('finance.informe.crear',{tipo,titulo,filtros,source_report_id:source_report_id||null});"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 154,
+      "line": 158,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "try{await ensureReportPdf(created.report_id)}catch(error){pdfReady=false;console.warn('Snapshot creado; PDF pendiente de regeneración:',error)}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 155,
+      "line": 159,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "toast(pdfReady?`Informe ${created.identificador} generado`:`Snapshot ${created.identificador} guardado; PDF pendiente`);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 166,
+      "line": 180,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!payload?.archivo_path)throw new Error('El PDF todavía no está disponible.');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 173,
+      "line": 186,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function reportHistory(rows=[]){const rs=rows.map(r=>`<tr><td><span class=\"fv2-report-id\">${esc(r.identificador)}</span><br><small>v${esc(r.version)}</small></td><td><strong>${esc(r.titulo)}</strong><br><small>${esc(labelReportType(r.tipo))}</small></td><td>${dateFmt(r.generado_en)}</td><td>${esc(r.dataset_rows)}</td><"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 175,
+      "line": 188,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(!F.finance_reports_enabled)return card('Informes Premium',`<div class=\"fv2-report-note\"><strong>Informes todavía desactivados para este club</strong><span>Activa <code>finance_reports_enabled</code> únicamente durante el rollout controlado. Finanzas RC13 y el dashboard Premium siguen funcionando sin esta capa.</span"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 176,
+      "line": 189,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
-      "sample": "return `${card('Generar informe',`<div class=\"fv2-report-note\"><strong>Snapshot histórico inmutable</strong><span>El informe conserva filtros, totales, dataset, branding y actor del momento de generación. Los cambios posteriores no modifican el documento.</span></div><div class=\"fv2-report-actions\"><button class=\"btn b"
+      "sample": "return `${card('Generar informe',`<div class=\"fv2-report-note\"><strong>Snapshot histórico inmutable</strong><span>El informe conserva filtros, totales, dataset, branding y actor del momento de generación. Los cambios posteriores no modifican el documento.</span><span>${esc(formatCopy('formatNotice'))}</span></div><div "
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 179,
+      "line": 192,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "openForm({title:'Nuevo informe financiero',subtitle:'Se generará desde los datos consolidados y quedará congelado como snapshot histórico.',fields:["
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 181,
+      "line": 194,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'socio',label:'Alumno',type:'select',options:[{value:'',label:'Usar filtro actual / no aplica'},...R.members.map(x=>({value:x.id,label:`${x.apellidos}, ${x.nombre}`}))]},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 184,
+      "line": 197,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'categoria',label:'Categoría',type:'select',options:[{value:'',label:'Usar filtro actual / no aplica'},...['cuota','matricula','licencia','material','competicion','evento','desplazamiento','otro'].map(x=>({value:x,label:labelCat(x)}))]},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 185,
+      "line": 198,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'metodo',label:'Método de pago',type:'select',options:[{value:'',label:'Usar filtro actual / no aplica'},...['transferencia','bizum','efectivo','tarjeta','otro'].map(x=>({value:x,label:x}))]},"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 186,
+      "line": 199,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "{name:'titulo',label:'Título opcional',full:true}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 187,
+      "line": 200,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "],submitText:'Crear snapshot y PDF',onSubmit:async v=>{const selected={socio:v.socio||filters.socio,grupo:v.grupo||filters.grupo,disciplina:v.disciplina||filters.disciplina,categoria:v.categoria||filters.categoria,metodo:v.metodo||filters.metodo};if(v.tipo==='estado_cuenta'&&!selected.socio)throw new Error('Selecciona "
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 190,
+      "line": 203,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "function resetFinanceFilters(){Object.assign(filters,{year:String(new Date().getFullYear()),month:'',socio:'',grupo:'',disciplina:'',categoria:'',estado:'',regla:'',metodo:'',aging:''});offset=0}"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 196,
+      "line": 209,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "styles();setMainHtml('<div class=\"loading-card\">Cargando Finanzas Premium…</div>');"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 210,
+      "line": 223,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(tab==='summary')content=`<div class=\"fv2-shell\">${kpis(D.summary,D)}${financeFilterTools(R)}${filterContext(R)}<div class=\"fv2-dashboard-grid\">${premiumPanel('HISTOGRAMA','12 meses · generado, cobrado y pendiente','Pulsa una barra, una serie o un mes para filtrar el detalle.',`<div class=\"fv2-desktop-chart\">${histog"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 211,
+      "line": 224,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "const note=localizeSystemText('Elige un cargo pendiente y pulsa Registrar cobro para anotar el pago recibido.',kxGetLocale());"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 212,
+      "line": 225,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "if(tab==='charges'&&filters.estado==='pendiente_abierto'&&has(state.session,'paymentAdmin'))content='<p class=\"fv2-quick-payment-note\">'+esc(note)+'</p>';"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 219,
+      "line": 232,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "setMainHtml(`${pageHeader(F.finance_reports_enabled?'Finanzas Premium':'Finanzas',nav.heading,nav.actions+expenseButton()+billingDocButton(),'Economía')}${tabs()}${nav.pending}${content}${nav.help}`);"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 226,
+      "line": 239,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "for(const [id,k] of [['f-year','year'],['f-month','month'],['f-socio','socio'],['f-grupo','grupo'],['f-disc','disciplina'],['f-cat','categoria'],['f-state','estado'],['f-rule','regla'],['f-method','metodo'],['f-age','aging']])document.getElementById(id)?.addEventListener('change',e=>{filters[k]=e.target.value;offset=0;"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 234,
+      "line": 247,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('quick-register-payment')?.addEventListener('click',()=>{if(!has(state.session,'paymentAdmin'))return;resetFinanceFilters();filters.year='';filters.estado='pendiente_abierto';tab='charges';renderFinancePremium()});"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 236,
+      "line": 249,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-kpi-kind]').forEach(b=>b.addEventListener('click',()=>{const kind=b.dataset.kpiKind,value=b.dataset.kpiFilter||'';if(kind==='clear'){filters.estado='';filters.aging=''}else if(kind==='estado'){filters.estado=filters.estado===value?'':value}else if(kind==='aging'){filters.aging=filters.a"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 237,
+      "line": 250,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-chart-point]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();filters.month=b.dataset.month||'';filters.estado=b.dataset.state||'';offset=0;renderFinancePremium()}));"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 239,
+      "line": 252,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-hist-month]').forEach(b=>b.addEventListener('click',()=>{filters.month=String(b.dataset.histMonth||'');filters.estado=String(b.dataset.histState||'');offset=0;renderFinancePremium()}));"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 240,
+      "line": 253,
       "classification": "TECHNICAL_OR_DIAGNOSTIC",
       "target_block_1": true,
       "sample": "document.querySelectorAll('[data-series-state]').forEach(b=>b.addEventListener('click',()=>{const x=b.dataset.seriesState||'';filters.estado=filters.estado===x?'':x;offset=0;renderFinancePremium()}));"
     },
     {
       "file": "web/js/modules/finance-premium.js",
-      "line": 248,
+      "line": 261,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": true,
       "sample": "document.getElementById('new-charge')?.addEventListener('click',()=>wizard(R));document.getElementById('new-rule')?.addEventListener('click',()=>newRule(R));document.getElementById('pending')?.addEventListener('click',()=>{tab=showPendingFinance(explorerState);renderFinancePremium()});document.getElementById('export')?"

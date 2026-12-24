@@ -588,7 +588,7 @@
       "rules": [
         "El recibo debe corresponder a un cobro real y mantener trazabilidad.",
         "La visibilidad depende del rol y relación con el alumno.",
-        "Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar.",
+        "Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo descargable es A5 horizontal; el borrador de factura A4 puede tener hasta 50 conceptos con importe bruto e IVA individual, y el servidor impide que la suma difiera del cargo validado.",
         "Descarga el documento ya autorizado; no inventes un pago ni reemitas documentos históricos."
       ],
       "scope": "club",
@@ -1924,7 +1924,7 @@
       "concept": "El saldo pendiente y la deuda vencida no son equivalentes. Los informes privados resumen ingresos registrados, gastos y presupuesto del periodo autorizado.",
       "rules": [
         "Selecciona las fechas y comprueba el club o entidad activa.",
-        "Revisa portada, gráficos, tablas y trazabilidad antes de descargar el PDF; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público."
+        "Escoge Resumen ejecutivo para indicadores y gráficos agregados, o Informe detallado para tablas y trazabilidad de la misma consulta o versión de informe; el visor interno muestra una página a la vez con Anterior y Siguiente. Si no puede mostrarla, usa Descargar PDF para abrir el archivo original sin hacerlo público."
       ],
       "explanations": []
     },
