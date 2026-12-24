@@ -31,8 +31,8 @@ window.UW_CONFIG = {
       "eventWorkspaceMedia": false,
       "publicFighterDirectory": true
     },
-    "version": "2.0.0-rc.13-r307-muse-audit-recovery-20261224",
-    "build": 20204,
+    "version": "2.0.0-rc.13-r307-voluntary-documents-20261224",
+    "build": 20206,
     "backendVersion": "1.6.0",
     "schemaEpoch": 160,
     "mutationEndpoint": "app_mutate_v160",

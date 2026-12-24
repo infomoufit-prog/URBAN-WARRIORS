@@ -911,6 +911,7 @@ video.kx-immersive-media-content{width:100%;height:100%}
 .kx-space-overview h2,.kx-space-group h3{margin:0;color:#f1f3f5;font-family:var(--kx-title,inherit);line-height:1.2}
 .kx-space-overview h2{font-size:clamp(1.25rem,2.7vw,1.8rem)}
 .kx-space-overview p,.kx-space-empty{color:#b4bdc7;margin:.35rem 0 0}
+.kx-space-account-owner{min-width:0;max-width:100%;overflow-wrap:anywhere;color:#b4bdc7;font-size:.88rem}.kx-space-account-owner strong{color:#e3e9f2}
 .kx-space-quick{display:flex;flex-wrap:wrap;gap:7px}.kx-space-quick [data-kx-space-discover]{color:#a7f6af}
 .kx-space-group+.kx-space-group{margin-top:16px}
 .kx-space-group h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin-bottom:8px}

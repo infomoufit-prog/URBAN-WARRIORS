@@ -41,6 +41,6 @@ if(await fs.stat(target).catch(()=>null)){
  const directory=await fs.readFile(path.join(target,'js/modules/sport-directory.js'),'utf8');
  assert.match(directory,/!viewer\?\.id\|\|viewer\.support_mode/);
  const clubs=await import(new URL('../publish/js/core/demo-directory.js',import.meta.url));assert.ok(clubs.DEMO_CLUBS.every(c=>c.demo===false));
- assert.match(await fs.readFile(path.join(target,'_headers'),'utf8'),/Content-Security-Policy/);
+ const csp=await fs.readFile(path.join(target,'_headers'),'utf8');assert.match(csp,/Content-Security-Policy/);assert.match(csp,/frame-src 'self' blob:;/);assert.match(csp,/object-src 'none';/);
 }
 console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded; three isolated teaching cards');

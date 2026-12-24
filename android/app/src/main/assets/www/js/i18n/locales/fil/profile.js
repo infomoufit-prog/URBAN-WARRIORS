@@ -5,7 +5,9 @@ export default {
     "editPhoto": "I-edit ang profile at larawan",
     "digitalCard": "Digital na kard sa palakasan",
     "postsAlbum": "Mga post at album",
-    "privacySupport": "Privacy at suporta"
+    "privacySupport": "Privacy at suporta",
+    "supportAuthorization": "Pahintulutan ang suporta",
+    "clubVisibility": "Visibility ng pampublikong pahina ng club"
   },
   "sportId": {
     "directoryTitle": "Pampublikong directory",
@@ -59,6 +61,11 @@ export default {
     "shareName": "Ipakita ang pangalan ko sa mag-scan ng QR",
     "shareBadge": "Ipakita ang tier ko sa mga naka-link na pampublikong sports profile",
     "adultPolicy": "Available ang pisikal na card mula sa edad na 16. Sa edad 16–17, hindi inilalathala ang pangalan o badge.",
+    "digitalIdentity": "Digital na profile sa sports",
+    "digitalStatus": "Katayuan",
+    "digitalVisible": "Available sa session na ito",
+    "digitalValidity": "May sariling bisa ang mga lisensya",
+    "digitalAccess": "QR ng access sa profile: kailangan ng pahintulot sa pagbasa. Hindi patunay ng pisikal na Sport ID.",
     "digitalWithdraw": "Bawiin ang digital card",
     "digitalRestore": "Ibalik ang digital card",
     "digitalWithdrawn": "Binawi na ang card. Nananatili ang pribadong kasaysayan at mga lisensya.",
@@ -74,6 +81,9 @@ export default {
     "clubPolicy": "Para lamang sa aktibong mag-aaral na edad 16 pataas at may sariling naka-link na account. Hindi maaaring magpalit ng level o muling mag-activate ng card.",
     "clubConfirm": "Kinukumpirma ko ang pagkakakilanlan at awtorisado akong mag-isyu ng card ng napiling mag-aaral.",
     "clubUnavailable": "Hindi nakumpirma ang kwalipikasyon o pag-isyu. I-refresh ang listahan; walang credential na napatunayan.",
+    "ageMissing": "Dapat may nakatalang petsa ng kapanganakan ang account at 16 taong gulang na.",
+    "loadFailed": "Hindi makonsulta ang Sport ID. I-refresh ang session at subukan muli; walang card na naibigay.",
+    "clubEligibilityDetails": "Tiyaking magkatugma ang petsa ng kapanganakan sa account at tala ng estudyante, kumpirmado ang email at walang umiiral na card (kahit binawi). Hindi sapat ang guardian link.",
     "clubEmpty": "Walang kwalipikadong mag-aaral na walang card.",
     "clubIssued": "Naisyu ang level 1 card.",
     "clubAlready": "May card na. Hindi ito binago.",

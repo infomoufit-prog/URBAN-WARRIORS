@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {PGlite} from '@electric-sql/pglite';
+import {readFile} from 'node:fs/promises';
+const db=new PGlite();
+const A='00000000-0000-0000-0000-000000000001',B='00000000-0000-0000-0000-000000000002',D='00000000-0000-0000-0000-000000000003',E='00000000-0000-0000-0000-000000000004',S='00000000-0000-0000-0000-000000000005',F='00000000-0000-0000-0000-000000000006',O='00000000-0000-0000-0000-000000000007';
+await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key,deleted_at timestamptz,banned_until timestamptz,is_anonymous boolean);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('app.actor',true),'')::uuid$$;create table clubes(id uuid primary key,activo boolean);create table miembros_club(club_id uuid,perfil_id uuid,activo boolean,rol text);create schema kx_entity_docs_private;
+insert into clubes values('${A}',true),('${B}',true);insert into auth.users values('${D}',null,null,false),('${E}',null,null,false),('${S}',null,null,false),('${F}',null,null,false),('${O}',null,null,false);
+insert into miembros_club values('${A}','${D}',true,'direccion'),('${A}','${E}',true,'economia'),('${A}','${S}',true,'secretaria'),('${A}','${F}',true,'alumno'),('${B}','${O}',true,'direccion');`);
+const archive=await readFile(new URL('../supabase/deploy/core_2027_entity_documents_REVIEW.sql',import.meta.url),'utf8');
+// Use the exact entity archive permission function, no copies of its policy.
+await db.exec(archive.slice(archive.indexOf('create or replace function kx_entity_docs_private.allowed'),archive.indexOf('create or replace function public.app_kx_entity_docs_list')));
+await db.exec(await readFile(new URL('../supabase/deploy/core_2027_grant_checklists_REVIEW.sql',import.meta.url),'utf8'));
+await db.exec('set role authenticated');
+const actor=x=>db.exec(`set app.actor='${x}'`);
+const list=async(c=A,s='active')=>(await db.query('select public.app_kx_grant_templates_list_v1($1,$2) data',[c,s])).rows[0].data;
+const save=async(c=A,id=null,v=null,name='Call 2027',req=[{category:'facturas',term:'alquiler',deadline:'2027-01-30',responsible:'economia'}],confirm=true)=>(await db.query('select public.app_kx_grant_templates_save_v1($1,$2,$3,$4,$5::jsonb,$6) data',[c,id,v,name,JSON.stringify(req),confirm])).rows[0].data;
+const life=async(c,id,v,action,confirm=true)=>(await db.query('select public.app_kx_grant_templates_state_v1($1,$2,$3,$4,$5) data',[c,id,v,action,confirm])).rows[0].data;
+await actor(D);await assert.rejects(save(A,null,null,'Call',undefined,false),/INVALID/);let first=await save();assert.equal(first.version,1);assert.equal((await list())[0].name,'Call 2027');
+await assert.rejects(save(A,first.id,0),/STALE/);
+first=await save(A,first.id,1,'Call revised');assert.equal(first.version,2);
+await assert.rejects(save(A,null,null,'Call revised'),/unique|duplicate/i);
+await assert.rejects(save(A,null,null,'Bad',[{category:'facturas',term:'rent',responsible:'Person name'}]),/INVALID/);
+await assert.rejects(save(A,null,null,'Bad',[{category:'facturas',term:'rent',document_id:'secret'}]),/INVALID/);
+await assert.rejects(save(A,null,null,'Bad',[{category:'facturas',term:'rent'},{category:'facturas',term:'Rent'}]),/DUPLICATE_REQUIREMENT/);
+await assert.rejects(save(A,null,null,'Bad',[{category:'facturas',term:'rent',deadline:'2027-02-31'}]));
+const restricted=await save(A,null,null,'Federations',[{category:'federativas',term:'licence'}]);
+await actor(E);assert.equal((await list()).length,1);await assert.rejects(save(A,restricted.id,1,'Stolen'),/FORBIDDEN/);await assert.rejects(save(A,null,null,'Bad',[{category:'otro',term:'x'}]),/FORBIDDEN/);
+await assert.rejects(life(A,first.id,2,'archive',false),/INVALID/);
+let v=await life(A,first.id,2,'archive');assert.equal(v.version,3);assert.equal((await list(A,'archived')).length,1);
+await assert.rejects(save(A,first.id,3),/STALE/);await assert.rejects(life(A,first.id,2,'restore'),/STALE/);
+v=await life(A,first.id,3,'restore');assert.equal(v.state,'active');assert.equal(v.version,4);
+for(const who of [S,F]){await actor(who);await assert.rejects(list(),/FORBIDDEN/);await assert.rejects(save(),/FORBIDDEN/)}
+await actor(O);assert.equal((await list(B)).length,0);await assert.rejects(list(A),/FORBIDDEN/);await assert.rejects(life(B,first.id,4,'archive'),/FORBIDDEN/);await assert.rejects(db.query('select * from kx_grants_private.templates'),/permission denied/);
+await db.exec('reset role;set role anon');await assert.rejects(list(),/permission denied/);await db.exec('reset role');
+assert.equal((await db.query('select count(*)::int n from kx_grants_private.audit')).rows[0].n,5);
+await db.close();console.log('PASS isolated grant checklist: exact archive permissions, confirmed writes, validation, version, archive/restore, audit, cross-club and anon denied');

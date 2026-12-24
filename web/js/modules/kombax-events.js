@@ -1,5 +1,8 @@
-import {eventLifecycleCopy as lc} from '../i18n/event-lifecycle-copy.js';
+import {eventLifecycleCopy as lc,eventLifecycleError} from '../i18n/event-lifecycle-copy.js';
 import {usageWorkspaceContext} from '../ui/personal-navigation.js';
+import {creationScope,sameCreationScope} from '../core/assist-actions.js';
+import {accountContextChanged} from '../core/account-context.js';
+import {assistActionCopy as actionCopy} from '../i18n/assist-actions-copy.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import {buyerAgeCopy} from '../i18n/core-buyer-age-copy.js';
 import {examplesAllowed} from '../core/release-readiness.js';
@@ -969,7 +972,7 @@ const lifecycleContext=()=>{const club=state.session?.club_id,role=state.session
 const stillLifecycleContext=ctx=>JSON.stringify(lifecycleContext())===JSON.stringify(ctx);
 function openLifecycle(event,context){
  const operation=event.lifecycle_action;if(!['retire','cancel'].includes(operation)||!stillLifecycleContext(context))return;
- openForm({title:lc(operation),subtitle:lc(operation+'Body'),submitText:lc('confirm'),fields:operation==='cancel'?[{name:'reason',label:lc('reason'),type:'textarea',required:true,maxLength:1000,full:true}]:[],onSubmit:async values=>{
+ openForm({title:lc(operation),subtitle:lc(operation+'Body'),submitText:lc('confirm'),formatError:eventLifecycleError,fields:operation==='cancel'?[{name:'reason',label:lc('reason'),type:'textarea',required:true,maxLength:1000,full:true}]:[],onSubmit:async values=>{
  if(!stillLifecycleContext(context))throw Error('EVENT_CONTEXT_CHANGED');
  await repos.kombaxEvents.lifecycle(event.id,context,operation,values?.reason||'');
  invalidateEventDetail(event.id);toast(lc('done'));if(stillLifecycleContext(context))void renderMyEventsCenter();
@@ -1497,11 +1500,23 @@ function wireEventVisualEditor(modal,event,{visualFirst=false}={}){
   stage.addEventListener('pointerdown',e=>{moving=true;stage.setPointerCapture?.(e.pointerId);stage.classList.add('dragging')});stage.addEventListener('pointermove',e=>{if(!moving)return;const r=stage.getBoundingClientRect();setFocus(((e.clientX-r.left)/r.width)*100,((e.clientY-r.top)/r.height)*100)});const stop=e=>{moving=false;stage.classList.remove('dragging');try{stage.releasePointerCapture?.(e.pointerId)}catch{}};stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);
   panel.querySelector('[data-kx-focus-reset]')?.addEventListener('click',()=>setFocus(50,50));render();if(visualFirst)setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}),50);
 }
-function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false}={}){
+// Assist only prepares an unpublished, exact-organizer draft using the existing
+// event editor and mutation. Re-read server organizer grants before opening/save.
+export async function openAssistEventDraft(scope,current){
+ const valid=()=>current()&&sameCreationScope(scope,creationScope(state.session,scope.tenantRef,'event',usageWorkspaceContext()));
+ if(!valid())return false;
+ const rows=await repos.kombaxEvents.organizerContexts();
+ if(!valid())return false;
+ const organizer=(Array.isArray(rows)?rows:[]).find(row=>row.sujeto_tipo===scope.type&&String(row.sujeto_id)===String(scope.id)&&row.puede_organizar===true);
+ if(!organizer){toast(actionCopy('denied'),'warning');return false;}
+ return Boolean(openEventEditor(null,{assistScope:scope,assistOrganizer:organizer}));
+}
+function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false,assistScope=null,assistOrganizer=null}={}){
   // Retain the saved identity in this editor if a later visual upload fails.
   let pendingEventId=event?.id||null;
-  const enabled=organizerContexts.filter(x=>x.puede_organizar===true);if(event?.estado==='cancelado'){toast(lc('cancelledTicket'),'error');return;}if(event?.can_manage===false){toast(eventManagementDenied(event),'error');return;}if(!enabled.length){toast(organizerUnavailableMessage(organizerContexts[0]),'error');return;}
-  const current=organizerContextForEvent(event)||enabled[0];
+  const enabled=assistScope?[assistOrganizer]:organizerContexts.filter(x=>x.puede_organizar===true);if(event?.estado==='cancelado'){toast(lc('cancelledTicket'),'error');return;}if(event?.can_manage===false){toast(eventManagementDenied(event),'error');return;}if(!enabled.length){toast(organizerUnavailableMessage(organizerContexts[0]),'error');return;}
+  const current=assistScope?assistOrganizer:(organizerContextForEvent(event)||enabled[0]);
+  let stale=false;const currentAssist=()=>!assistScope||(!stale&&sameCreationScope(assistScope,creationScope(state.session,assistScope.tenantRef,'event',usageWorkspaceContext())));
   const fields=[
     {name:'sujeto',label:'Organiza como',type:'select',required:true,options:enabled.map(x=>({value:`${x.sujeto_tipo}:${x.sujeto_id}`,label:`${x.nombre_publico} · ${x.perfil_tipo}`})),full:true,disabled:Boolean(event)},
     {name:'nombre',label:'Nombre del evento',required:true,maxLength:180,full:true},{name:'tipo',label:'Tipo',type:'select',required:true,options:TYPES.filter(([v])=>v).map(([value,label])=>({value,label}))},
@@ -1527,7 +1542,9 @@ function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false}={}
     tickets_abren_en:localDateTime(event?.tickets_abren_en),tickets_cierran_en:localDateTime(event?.tickets_cierran_en),ticket_precio_desde:event?.ticket_precio_desde??'',tickets_proveedor:publicText(event?.tickets_proveedor||''),tickets_url:event?.tickets_url||'',entradas_info:publicText(event?.entradas_info||''),
     streaming_url:event?.streaming_url||'',web_oficial_url:event?.web_oficial_url||'',tema_visual:event?.tema_visual||'fight',visibilidad:event?.visibilidad||'publico',cancellation_reason:'',cartel_url:safeExternal(event?.cartel_url)||'',banner_url:safeExternal(event?.banner_url)||'',cartel_focus_x:focusPct(event?.cartel_focus_x),cartel_focus_y:focusPct(event?.cartel_focus_y),banner_focus_x:focusPct(event?.banner_focus_x),banner_focus_y:focusPct(event?.banner_focus_y),cartel_album:false,banner_album:false
   };
-  const modal=openForm({title:event?'Editar evento público':'Crear KOMBAX Evento',subtitle:`Experiencia pública de gran formato · contexto aislado: ${state.session?.club?.nombre||'identidad actual'}. El mismo editor controla portada, entradas, inscripciones y presentación.`,width:'1040px',submitText:event?'Guardar cambios':'Crear evento',fields,initial,onSubmit:async values=>{
+  const assistFields=assistScope?fields.filter(f=>['nombre','tipo','resumen','descripcion','fecha_inicio','fecha_fin','lugar_nombre','municipio','provincia','pais'].includes(f.name)):fields;
+  const modal=openForm({title:assistScope?actionCopy('event'):event?'Editar evento público':'Crear KOMBAX Evento',subtitle:assistScope?actionCopy('eventInfo')+' · '+assistScope.name:`Experiencia pública de gran formato · contexto aislado: ${state.session?.club?.nombre||'identidad actual'}. El mismo editor controla portada, entradas, inscripciones y presentación.`,width:'1040px',submitText:event?'Guardar cambios':assistScope?t('common.actions.save'):'Crear evento',fields:assistFields,initial,onSubmit:async values=>{
+    if(assistScope){if(!currentAssist())throw Error('KOMBAX_CONTEXT_CHANGED');const rows=await repos.kombaxEvents.organizerContexts();if(!currentAssist()||!Array.isArray(rows)||!rows.some(row=>row.sujeto_tipo===assistScope.type&&String(row.sujeto_id)===String(assistScope.id)&&row.puede_organizar===true))throw Error('KOMBAX_CONTEXT_CHANGED');values={...initial,...values,sujeto:assistScope.type+':'+assistScope.id,estado:'borrador',visibilidad:'invitacion',cartel_file:null,banner_file:null,cartel_album:false,banner_album:false};}
     const [selectedSubjectType,selectedSubjectId]=String(values.sujeto||'').split(':');
     const sujeto_tipo=selectedSubjectType||current.sujeto_tipo;const sujeto_id=selectedSubjectId||current.sujeto_id;
     if(!sujeto_tipo||!sujeto_id)throw new Error('No se pudo resolver la identidad organizadora activa.');
@@ -1537,12 +1554,14 @@ function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false}={}
     if(values.cartel_file){const uploaded=await repos.kombaxEvents.uploadVisual(saved.id,'cartel',values.cartel_file);cartelUrl=uploaded.url;changed=true;}
     if(values.banner_file){const uploaded=await repos.kombaxEvents.uploadVisual(saved.id,'banner',values.banner_file);bannerUrl=uploaded.url;changed=true;}
     if(changed)saved=await repos.kombaxEvents.save({...basePayload,id:saved.id,cartel_url:cartelUrl,banner_url:bannerUrl});
-    if(saved?.id)void Promise.all([prewarmUserContentTranslations({contentId:saved.id,contentType:'event_name',fieldName:'name',text:values.nombre||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_summary',fieldName:'summary',text:values.resumen||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'description',text:values.descripcion||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'access_info',text:values.acceso_info||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'registration_info',text:values.inscripciones_info||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'ticket_info',text:values.entradas_info||'',visibility:'public'})]);
+    if(saved?.id&&!assistScope)void Promise.all([prewarmUserContentTranslations({contentId:saved.id,contentType:'event_name',fieldName:'name',text:values.nombre||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_summary',fieldName:'summary',text:values.resumen||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'description',text:values.descripcion||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'access_info',text:values.acceso_info||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'registration_info',text:values.inscripciones_info||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'ticket_info',text:values.entradas_info||'',visibility:'public'})]);
     if(values.cartel_album===true&&safeExternal(cartelUrl))await repos.kombaxEvents.addMediaReference(saved.id,{source_kind:'poster',source_id:saved.id,titulo:'Cartel oficial',momento:'previo'});
     if(values.banner_album===true&&safeExternal(bannerUrl))await repos.kombaxEvents.addMediaReference(saved.id,{source_kind:'banner',source_id:saved.id,titulo:'Banner oficial',momento:'previo'});
-    invalidateEventDetail(saved?.id);if(saved?.id&&values.visibilidad==='publico'&&['publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','finalizado'].includes(values.estado)){const visibility=await readPublicVisibility(backend,'events',saved.id);toast(publicationFeedback('events',visibility),visibility.visible?'ok':'warning');}else toast(event?'Evento actualizado.':(isTrainingEvent(saved)?'Evento creado. Continuamos con ponentes, programa y álbum.':'Evento creado. Continuamos con participantes, Fight Card y álbum.'));void loadDiscovery({append:false}).catch(()=>{});setTimeout(()=>saved?.id&&(returnToBuilder||!event?openEventBuilder(saved.id):openEvent(saved.id,{forceRefresh:true})),120);
+    invalidateEventDetail(saved?.id);if(assistScope){toast(t('common.actions.saved'));if(currentAssist())void renderMyEventsCenter();return;}if(saved?.id&&values.visibilidad==='publico'&&['publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','finalizado'].includes(values.estado)){const visibility=await readPublicVisibility(backend,'events',saved.id);toast(publicationFeedback('events',visibility),visibility.visible?'ok':'warning');}else toast(event?'Evento actualizado.':(isTrainingEvent(saved)?'Evento creado. Continuamos con ponentes, programa y álbum.':'Evento creado. Continuamos con participantes, Fight Card y álbum.'));void loadDiscovery({append:false}).catch(()=>{});setTimeout(()=>saved?.id&&(returnToBuilder||!event?openEventBuilder(saved.id):openEvent(saved.id,{forceRefresh:true})),120);
   }});
-  wireEventVisualEditor(modal,event,{visualFirst});
+  if(assistScope){modal.wrap.querySelector('.modal-head p')?.setAttribute('data-user-content','');const invalidate=()=>{stale=true;};window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});}
+  else wireEventVisualEditor(modal,event,{visualFirst});
+  return modal;
 }
 
 function roleSelect(){return `<select id="kx-partner-role">${ROLE_OPTIONS.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>`;}

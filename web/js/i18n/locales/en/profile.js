@@ -5,7 +5,9 @@ export default {
     "editPhoto": "Edit profile and photo",
     "digitalCard": "Digital sports card",
     "postsAlbum": "Posts and album",
-    "privacySupport": "Privacy and support"
+    "privacySupport": "Privacy and support",
+    "supportAuthorization": "Authorize support",
+    "clubVisibility": "Public club page visibility"
   },
   "sportId": {
     "directoryTitle": "Public directory",
@@ -59,6 +61,11 @@ export default {
     "shareName": "Show my name to anyone scanning the QR",
     "shareBadge": "Show my tier on linked public sports profiles",
     "adultPolicy": "Physical cards are available from age 16. At ages 16–17, names and badges are not published.",
+    "digitalIdentity": "Digital sports profile",
+    "digitalStatus": "Status",
+    "digitalVisible": "Available to this session",
+    "digitalValidity": "Licenses have their own validity",
+    "digitalAccess": "Profile access QR: reading permissions required. Does not verify physical Sport ID.",
     "digitalWithdraw": "Withdraw digital card",
     "digitalRestore": "Restore digital card",
     "digitalWithdrawn": "Digital card withdrawn. Private history and licences are retained.",
@@ -74,6 +81,9 @@ export default {
     "clubPolicy": "Only active students aged 16+ with their own linked account. No level changes or card reactivation.",
     "clubConfirm": "I confirm the identity and am authorised to issue the selected student’s card.",
     "clubUnavailable": "Eligibility or issuance could not be confirmed. Refresh the list; no credential has been verified.",
+    "ageMissing": "The account must have a recorded date of birth and be at least 16 years old.",
+    "loadFailed": "Could not check the Sport ID service. Refresh your session and try again; no card has been issued.",
+    "clubEligibilityDetails": "Also check matching dates of birth in account and student record, confirmed email, and absence of an existing card (including revoked cards). Guardian links do not qualify.",
     "clubEmpty": "No eligible students without a card.",
     "clubIssued": "Level 1 card issued.",
     "clubAlready": "A card already exists. It has not been changed.",

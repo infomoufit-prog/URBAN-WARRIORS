@@ -5,7 +5,9 @@ export default {
     "editPhoto": "Modifica profilo e foto",
     "digitalCard": "Tessera sportiva digitale",
     "postsAlbum": "Pubblicazioni e album",
-    "privacySupport": "Privacy e assistenza"
+    "privacySupport": "Privacy e assistenza",
+    "supportAuthorization": "Autorizza assistenza",
+    "clubVisibility": "Visibilità della scheda pubblica"
   },
   "sportId": {
     "directoryTitle": "Directory pubblica",
@@ -59,6 +61,11 @@ export default {
     "shareName": "Mostra il mio nome a chi scansiona il QR",
     "shareBadge": "Mostra il mio livello sui profili sportivi pubblici collegati",
     "adultPolicy": "Il tesserino fisico è disponibile dai 16 anni compiuti. A 16–17 anni, nome e distintivo non vengono pubblicati.",
+    "digitalIdentity": "Scheda sportiva digitale",
+    "digitalStatus": "Stato",
+    "digitalVisible": "Disponibile per questa sessione",
+    "digitalValidity": "Le licenze hanno validità propria",
+    "digitalAccess": "QR di accesso alla scheda: richiede permessi di lettura. Non attesta Sport ID fisico.",
     "digitalWithdraw": "Ritirare tessera digitale",
     "digitalRestore": "Ripristinare tessera digitale",
     "digitalWithdrawn": "Tessera ritirata. Storico privato e licenze conservati.",
@@ -74,6 +81,9 @@ export default {
     "clubPolicy": "Solo allievi attivi dai 16 anni, con il proprio account collegato. Nessun cambio di livello o riattivazione.",
     "clubConfirm": "Confermo l’identità e sono autorizzato a emettere il tesserino dell’allievo selezionato.",
     "clubUnavailable": "Impossibile confermare idoneità o emissione. Aggiorna l’elenco; nessuna credenziale è stata verificata.",
+    "ageMissing": "L’account deve avere una data di nascita registrata e almeno 16 anni compiuti.",
+    "loadFailed": "Impossibile consultare Sport ID. Aggiorna la sessione e riprova; nessuna tessera è stata emessa.",
+    "clubEligibilityDetails": "Verifica anche la corrispondenza delle date di nascita nel profilo e nella scheda allievo, email confermata e assenza di tessera esistente (anche revocata). Il collegamento tutore non basta.",
     "clubEmpty": "Nessun allievo idoneo senza tesserino.",
     "clubIssued": "Tesserino di livello 1 emesso.",
     "clubAlready": "Esiste già un tesserino. Non è stato modificato.",

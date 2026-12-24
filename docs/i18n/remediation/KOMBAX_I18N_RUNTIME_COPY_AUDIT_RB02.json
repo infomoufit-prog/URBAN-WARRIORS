@@ -1,11 +1,14 @@
 {
-  "generated_at": "2026-12-24T09:35:52.630Z",
+  "generated_at": "2026-12-24T14:19:13.277Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
     "web/js/core/account-context.js",
     "web/js/core/account-profile-policy.js",
     "web/js/core/adaptive-poller.js",
+    "web/js/core/assist-actions.js",
+    "web/js/core/assist-billing-docs.js",
+    "web/js/core/assist-grounded.js",
     "web/js/core/assist-specialists.js",
     "web/js/core/backend.js",
     "web/js/core/capability-resolver.js",
@@ -18,6 +21,7 @@
     "web/js/core/context-isolation-20083.js",
     "web/js/core/demo-directory.js",
     "web/js/core/demo-showcase.js",
+    "web/js/core/entity-pdf-text.js",
     "web/js/core/finance-adapter.js",
     "web/js/core/finance-corrections.js",
     "web/js/core/finance-math.js",
@@ -68,6 +72,7 @@
     "web/js/modules/account-security.js",
     "web/js/modules/admin.js",
     "web/js/modules/auth-recovery.js",
+    "web/js/modules/billing-documents.js",
     "web/js/modules/brand-business.js",
     "web/js/modules/brand-hub.js",
     "web/js/modules/club-counter-sales.js",
@@ -84,6 +89,7 @@
     "web/js/modules/customer-operations.js",
     "web/js/modules/dashboard-catalog.js",
     "web/js/modules/documents.js",
+    "web/js/modules/entity-documents.js",
     "web/js/modules/event-connections.js",
     "web/js/modules/event-participant-chat-r315.js",
     "web/js/modules/events.js",
@@ -91,6 +97,7 @@
     "web/js/modules/federation-licenses.js",
     "web/js/modules/fighter-discovery.js",
     "web/js/modules/finance-context.js",
+    "web/js/modules/finance-expenses.js",
     "web/js/modules/finance-guide.js",
     "web/js/modules/finance-navigation-layout.js",
     "web/js/modules/finance-premium-bootstrap.js",
@@ -158,14 +165,20 @@
     "web/js/public-product-overview.js",
     "web/js/ui/account-mode-fields.js",
     "web/js/ui/analytics-reports-r77.js",
+    "web/js/ui/assist-actions.js",
+    "web/js/ui/assist-billing-docs.js",
+    "web/js/ui/assist-grounded-tools.js",
     "web/js/ui/brand-hero.js",
     "web/js/ui/club-area-navigation.js",
     "web/js/ui/components.js",
     "web/js/ui/conversation-ui.js",
+    "web/js/ui/entity-pdf-index.js",
     "web/js/ui/event-workspace-r323.js",
     "web/js/ui/events-inbox-r318.js",
     "web/js/ui/free-event-admissions.js",
     "web/js/ui/gateway-intro-video-r329.js",
+    "web/js/ui/grant-checklist-templates.js",
+    "web/js/ui/grant-report-package.js",
     "web/js/ui/icons.js",
     "web/js/ui/managed-profile-navigation.js",
     "web/js/ui/media-framing.js",
@@ -185,11 +198,11 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5481,
-  "covered": 5481,
+  "phrases": 5549,
+  "covered": 5549,
   "unresolved": 0,
   "coverage": 100,
-  "skipped": 531,
+  "skipped": 544,
   "files": {
     "web/js/app.js": {
       "total": 134,
@@ -219,6 +232,24 @@
       "total": 0,
       "covered": 0,
       "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/assist-actions.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/assist-billing-docs.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 3,
+      "coverage": 100
+    },
+    "web/js/core/assist-grounded.js": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 1,
       "coverage": 100
     },
     "web/js/core/assist-specialists.js": {
@@ -291,6 +322,12 @@
       "total": 0,
       "covered": 0,
       "skipped": 13,
+      "coverage": 100
+    },
+    "web/js/core/entity-pdf-text.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/core/finance-adapter.js": {
@@ -593,6 +630,12 @@
       "skipped": 1,
       "coverage": 100
     },
+    "web/js/modules/billing-documents.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
     "web/js/modules/brand-business.js": {
       "total": 115,
       "covered": 115,
@@ -672,8 +715,8 @@
       "coverage": 100
     },
     "web/js/modules/customer-operations.js": {
-      "total": 266,
-      "covered": 266,
+      "total": 265,
+      "covered": 265,
       "skipped": 11,
       "coverage": 100
     },
@@ -684,9 +727,15 @@
       "coverage": 100
     },
     "web/js/modules/documents.js": {
-      "total": 38,
-      "covered": 38,
+      "total": 41,
+      "covered": 41,
       "skipped": 7,
+      "coverage": 100
+    },
+    "web/js/modules/entity-documents.js": {
+      "total": 27,
+      "covered": 27,
+      "skipped": 8,
       "coverage": 100
     },
     "web/js/modules/event-connections.js": {
@@ -731,6 +780,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/modules/finance-expenses.js": {
+      "total": 36,
+      "covered": 36,
+      "skipped": 1,
+      "coverage": 100
+    },
     "web/js/modules/finance-guide.js": {
       "total": 6,
       "covered": 6,
@@ -764,7 +819,7 @@
     "web/js/modules/gateway.js": {
       "total": 299,
       "covered": 299,
-      "skipped": 9,
+      "skipped": 8,
       "coverage": 100
     },
     "web/js/modules/group-image-client-r313.js": {
@@ -840,8 +895,8 @@
       "coverage": 100
     },
     "web/js/modules/managed-profile-hub.js": {
-      "total": 49,
-      "covered": 49,
+      "total": 50,
+      "covered": 50,
       "skipped": 3,
       "coverage": 100
     },
@@ -876,8 +931,8 @@
       "coverage": 100
     },
     "web/js/modules/payments-center.js": {
-      "total": 0,
-      "covered": 0,
+      "total": 1,
+      "covered": 1,
       "skipped": 0,
       "coverage": 100
     },
@@ -1133,6 +1188,24 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/assist-actions.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/assist-billing-docs.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/assist-grounded-tools.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/brand-hero.js": {
       "total": 1,
       "covered": 1,
@@ -1157,6 +1230,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/entity-pdf-index.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/event-workspace-r323.js": {
       "total": 0,
       "covered": 0,
@@ -1176,6 +1255,18 @@
       "coverage": 100
     },
     "web/js/ui/gateway-intro-video-r329.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/grant-checklist-templates.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/grant-report-package.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,

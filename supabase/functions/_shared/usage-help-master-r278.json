@@ -40,7 +40,7 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         },
         {
@@ -151,7 +151,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         },
         {
@@ -196,12 +196,12 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "78326aa460da730a1fc130cd25af8bdc5b066a52293a59e550052b1daed0bd77",
-          "line": 33
+          "sha256": "6afea83fa9a97750a6ce8aba85844747b3bd74a00cafcd5d4cc3642f448834fd",
+          "line": 34
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -243,12 +243,12 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "78326aa460da730a1fc130cd25af8bdc5b066a52293a59e550052b1daed0bd77",
-          "line": 33
+          "sha256": "6afea83fa9a97750a6ce8aba85844747b3bd74a00cafcd5d4cc3642f448834fd",
+          "line": 34
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -414,8 +414,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "78326aa460da730a1fc130cd25af8bdc5b066a52293a59e550052b1daed0bd77",
-          "line": 33
+          "sha256": "6afea83fa9a97750a6ce8aba85844747b3bd74a00cafcd5d4cc3642f448834fd",
+          "line": 34
         }
       ],
       "review_status": "source_reviewed",
@@ -598,7 +598,10 @@
       "steps": [
         "En Finanzas, usa Día a día para Resumen, Cargos, Pagos o Recibos. Abre Filtros de cargos para filtrar por periodo, alumno o estado. Métodos de cobro, Reglas de cargos e Informes están en Herramientas. Las reglas programan la creación de cargos; no cobran por sí solas.",
         "Registra o revisa el cobro según tu permiso.",
-        "Comprueba que el estado final coincide con el movimiento realizado."
+        "Comprueba que el estado final coincide con el movimiento realizado.",
+        "En Gastos y fiscalidad, una factura de proveedor se registra con su documento interno; el justificante de pago acredita un pago ya realizado y no mueve dinero.",
+        "Comprueba periodo, gastos registrados, pagos acreditados y saldo de caja. Un recibo de cuotas no equivale por sí mismo a una factura fiscal. Los datos fiscales de la entidad son de acceso restringido.",
+        "El pago registrado y la emisión de documento son independientes; la falta voluntaria de recibo no supone un fallo financiero, mientras que los recibos automáticos realmente ausentes siguen apareciendo en las comprobaciones."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -620,18 +623,23 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
         },
         {
           "path": "web/js/modules/historical-finance.js",
           "sha256": "d9ff891d2a74cf1924c91191f48cd7b33aeb0e66c915e9cfcef743e216f86274",
           "line": 6
+        },
+        {
+          "path": "web/js/modules/finance-expenses.js",
+          "sha256": "3fcd17c790e2979d3abd54f1aeb1f2469c83bcf1cc5ba731d502c4a7d55a1893",
+          "line": 8
         },
         {
           "path": "web/js/modules/finance-context.js",
@@ -650,8 +658,8 @@
         },
         {
           "path": "web/js/modules/payments-center.js",
-          "sha256": "6ffa50b0745360d38a19207fdcb8038a586335eb64450ef3dc88ddcd3c52eddc",
-          "line": 56
+          "sha256": "33a91b2716eec6b0a58e5a04bcfab8f2f0efbb55139e29d55999cfae5c1c1594",
+          "line": 57
         },
         {
           "path": "web/js/modules/professional-finance.js",
@@ -673,7 +681,10 @@
       "steps": [
         "Localiza el cobro o mensualidad correspondiente.",
         "Abre el recibo completo desde la acción disponible.",
-        "Imprime o conserva el justificante desde la vista preparada."
+        "Imprime o conserva el justificante desde la vista preparada.",
+        "En Finanzas, configura Documentos de cobro por categoría: los recibos informativos pueden emitirse automáticamente, a petición manual o no emitirse. Cambiar la política no borra el historial ni altera los pagos.",
+        "Antes de emitir manualmente, revisa el cargo pagado y los datos del documento. El CIF/NIF se oculta del recibo informativo cuando así lo ha configurado la entidad. La factura formal requiere cumplimiento fiscal verificado; el borrador no es una factura emitida.",
+        "Una Marca o Federación verificada puede configurar justificantes informativos manuales para ingresos administrativos registrados en su propia identidad. No se certifica el cobro bancario o Stripe ni se emite factura fiscal; revisa la fuente antes de emitir."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -695,13 +706,23 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
+        },
+        {
+          "path": "web/js/modules/billing-documents.js",
+          "sha256": "b33bd230ee58af0983c83ab7fe0427aae00ac69f5fb2af1a96b30bb2ca5e7042",
+          "line": 33
+        },
+        {
+          "path": "web/js/modules/profile-operations.js",
+          "sha256": "b28fde36c7482d047911090f35137baa5a93394728047f4034c1db4156112098",
+          "line": 48
         }
       ],
       "review_status": "source_reviewed",
@@ -740,13 +761,13 @@
       "sources": [
         {
           "path": "web/js/modules/comms-material.js",
-          "sha256": "8fbee5aba40978c5527428f7b14d7b45abe7a2cac56ad8b294207f4bdb42a4a2",
-          "line": 67
+          "sha256": "fb271c8bfc3f781888da56b850fc40fa0b56fe720dee76d2fa325bf13631dfe1",
+          "line": 74
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
         }
       ],
       "review_status": "source_reviewed",
@@ -763,7 +784,8 @@
       "steps": [
         "Crea la comunicación y define el contenido.",
         "Selecciona audiencia o contexto cuando corresponda.",
-        "Publica y comprueba la notificación resultante."
+        "Publica y comprueba la notificación resultante.",
+        "Al pedir un aviso desde Assist, revisa el editor nativo; se conserva como borrador hasta una acción autorizada distinta de publicación."
       ],
       "checks": [
         "Abre Mensajería y elige el canal.",
@@ -787,8 +809,8 @@
       "sources": [
         {
           "path": "web/js/modules/comms-material.js",
-          "sha256": "8fbee5aba40978c5527428f7b14d7b45abe7a2cac56ad8b294207f4bdb42a4a2",
-          "line": 67
+          "sha256": "fb271c8bfc3f781888da56b850fc40fa0b56fe720dee76d2fa325bf13631dfe1",
+          "line": 74
         },
         {
           "path": "web/js/modules/profile-conversations.js",
@@ -837,8 +859,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "23c923c7dfca3263890c1b497d114de985e09d97a377911a27a62cf0401f6c27",
-          "line": 826
+          "sha256": "5e00d01bf3af8337b876fdbc0be5aee57a796ca2aad58b9285a4e81e407b2727",
+          "line": 829
         }
       ],
       "review_status": "source_reviewed",
@@ -1010,8 +1032,8 @@
       "sources": [
         {
           "path": "web/js/modules/comms-material.js",
-          "sha256": "8fbee5aba40978c5527428f7b14d7b45abe7a2cac56ad8b294207f4bdb42a4a2",
-          "line": 67
+          "sha256": "fb271c8bfc3f781888da56b850fc40fa0b56fe720dee76d2fa325bf13631dfe1",
+          "line": 74
         },
         {
           "path": "web/js/modules/showcase.js",
@@ -1032,7 +1054,12 @@
       "steps": [
         "Abre Archivo documental.",
         "Sube o localiza el archivo correspondiente.",
-        "Comprueba que solo tenga acceso quien realmente lo necesita."
+        "Comprueba que solo tenga acceso quien realmente lo necesita.",
+        "En Archivo documental, Documentos de entidad permite registrar facturas, gastos, fiscalidad, federativas y subvenciones sin elegir alumno. Son internos y están separados del expediente personal.",
+        "Dirección puede copiar explícitamente un documento antiguo de tipo Otro después de verificar que pertenece a la entidad; el original se conserva.",
+        "Elige Vigentes, Archivados o Sustituidos para revisar el historial; restaurar devuelve un archivo archivado al listado autorizado. Las descargas necesitan el permiso actual del club.",
+        "En la identidad verificada de Marca o Federación, utiliza el archivo privado de esa identidad; los documentos no se mezclan con clubes afiliados. La capacidad se comprueba en servidor y el titular debe seguir autorizado.",
+        "En el archivo del club, el texto seleccionable de un PDF se extrae localmente, se revisa antes de guardar y se puede retirar del índice. Los escaneos sin texto requieren OCR todavía no habilitado."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1054,13 +1081,18 @@
       "sources": [
         {
           "path": "web/js/modules/documents.js",
-          "sha256": "a790537c92d5d08f2613c9383a388ee3cc0a18e0633947b404142ac4896be077",
-          "line": 36
+          "sha256": "54ca28aee31886c2bdf55ba1d2afee7c3b5f666ca7daff5f569f8428d164c800",
+          "line": 38
         },
         {
           "path": "web/js/modules/professional-documents.js",
           "sha256": "e9aa86bb92ae2c2f8dcf0d8e25a7be6a400106bd0e95068bcac36deba22daab4",
           "line": 6
+        },
+        {
+          "path": "web/js/modules/entity-documents.js",
+          "sha256": "517366bb437431922936c8f02d0b6e6606eb0ee061a43dc62c138e3d4e7fb3da",
+          "line": 13
         }
       ],
       "review_status": "source_reviewed",
@@ -1138,7 +1170,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -1314,7 +1346,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -1354,7 +1386,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -1394,7 +1426,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -1434,8 +1466,8 @@
       "sources": [
         {
           "path": "web/js/modules/comms-material.js",
-          "sha256": "8fbee5aba40978c5527428f7b14d7b45abe7a2cac56ad8b294207f4bdb42a4a2",
-          "line": 67
+          "sha256": "fb271c8bfc3f781888da56b850fc40fa0b56fe720dee76d2fa325bf13631dfe1",
+          "line": 74
         }
       ],
       "review_status": "source_reviewed",
@@ -1514,8 +1546,8 @@
       "sources": [
         {
           "path": "web/js/modules/comms-material.js",
-          "sha256": "8fbee5aba40978c5527428f7b14d7b45abe7a2cac56ad8b294207f4bdb42a4a2",
-          "line": 67
+          "sha256": "fb271c8bfc3f781888da56b850fc40fa0b56fe720dee76d2fa325bf13631dfe1",
+          "line": 74
         }
       ],
       "review_status": "source_reviewed",
@@ -1675,7 +1707,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -1715,7 +1747,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569",
+          "sha256": "41c231ba7bd3969e871395d05c9eb08c299146192eac60d1594cfa4642aa5487",
           "line": 96
         }
       ],
@@ -1841,7 +1873,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         },
         {
@@ -1888,7 +1920,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         },
         {
@@ -1910,7 +1942,8 @@
         "Elige el club, la marca, la federación o tu identidad personal.",
         "Comprueba el nombre del espacio antes de realizar una acción.",
         "Cada identidad conserva sus permisos, equipo y servicios.",
-        "Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas."
+        "Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas.",
+        "Mi actividad personal es un espacio de cuenta que no requiere crear un perfil público. Mis espacios sirve para cambiar; Gestionar cuenta sirve para gestionar identidades."
       ],
       "checks": [
         "Comprueba la identidad activa antes de publicar o contratar.",
@@ -1931,13 +1964,13 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "ba29b8e8f175b30f34b903c65d8d24a741694d662eff30e790d5c58271bc19bf",
-          "line": 84
+          "sha256": "2d4fec7ecae487bf96c66db66cab27ab1471efe930a7c2c074a6ba3e46e8e8ba",
+          "line": 88
         },
         {
           "path": "web/js/modules/kombax-home.js",
@@ -2055,8 +2088,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "15aafc97e85847928704a71e4d21d1c7355d6dc912cc4c0d7ffc51cda7f6744c",
-          "line": 57
+          "sha256": "29764f75c64e330bc61d660e5b7f8c04e470b7bd08695b37bddb183b05453f09",
+          "line": 60
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -2102,8 +2135,8 @@
         },
         {
           "path": "web/js/modules/profile-operations.js",
-          "sha256": "5466009d52565c80096af2b34af1e26872609c087c052b3249ed701a713a948e",
-          "line": 11
+          "sha256": "b28fde36c7482d047911090f35137baa5a93394728047f4034c1db4156112098",
+          "line": 48
         }
       ],
       "review_status": "source_reviewed",
@@ -2139,8 +2172,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "23c923c7dfca3263890c1b497d114de985e09d97a377911a27a62cf0401f6c27",
-          "line": 826
+          "sha256": "5e00d01bf3af8337b876fdbc0be5aee57a796ca2aad58b9285a4e81e407b2727",
+          "line": 829
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -2243,8 +2276,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "15aafc97e85847928704a71e4d21d1c7355d6dc912cc4c0d7ffc51cda7f6744c",
-          "line": 57
+          "sha256": "29764f75c64e330bc61d660e5b7f8c04e470b7bd08695b37bddb183b05453f09",
+          "line": 60
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -2324,13 +2357,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
         }
       ],
       "review_status": "source_reviewed",
@@ -2368,13 +2401,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
         }
       ],
       "review_status": "source_reviewed",
@@ -2412,13 +2445,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
         }
       ],
       "review_status": "source_reviewed",
@@ -2455,13 +2488,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
         }
       ],
       "review_status": "source_reviewed",
@@ -2476,7 +2509,9 @@
         "En Finanzas, abre Informes o pulsa Generar informe.",
         "Escoge el tipo de informe y los filtros de periodo, alumno, grupo o disciplina que necesites.",
         "Revisa los datos incluidos y genera el informe con tu permiso autorizado.",
-        "Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo."
+        "Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo.",
+        "Con gastos y fiscalidad, revisa el resumen de tesorería y presupuesto frente a gasto registrado antes de exportar. No equivale a una declaración tributaria oficial.",
+        "En Assist, el paquete de convocatoria vincula el checklist guardado con documentos válidos y un resumen de gastos/presupuesto del año elegido; los importes corresponden al año del club, no a una imputación contable oficial específica de la subvención."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2498,13 +2533,18 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "07a6a3b73caa49141869ed882b26ffb4c2fbd4c6adf1215789a1fff331ee7546",
-          "line": 101
+          "sha256": "8425354e4169a06bcb9504e7aaadf395264c20efa38c416ee79177dbd420d830",
+          "line": 114
+        },
+        {
+          "path": "web/js/modules/finance-expenses.js",
+          "sha256": "3fcd17c790e2979d3abd54f1aeb1f2469c83bcf1cc5ba731d502c4a7d55a1893",
+          "line": 8
         }
       ],
       "review_status": "source_reviewed",
@@ -2542,8 +2582,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "709cdd57bed329708ad9dd5fb54549fe059ba245d31970718d620f7f7e8b878c",
-          "line": 75
+          "sha256": "81b37328c45128fa371748dcc6fd742175441be50dbe3f0d010a4447ff4e7a35",
+          "line": 77
         }
       ],
       "review_status": "source_reviewed",
@@ -2726,7 +2766,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         }
       ],
@@ -2807,8 +2847,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "23c923c7dfca3263890c1b497d114de985e09d97a377911a27a62cf0401f6c27",
-          "line": 826
+          "sha256": "5e00d01bf3af8337b876fdbc0be5aee57a796ca2aad58b9285a4e81e407b2727",
+          "line": 829
         }
       ],
       "review_status": "source_reviewed",
@@ -2824,7 +2864,8 @@
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
         "La publicación del evento y el ticketing requieren sus capacidades o activaciones correspondientes.",
         "Configura aforo, entradas y el logo del ticket cuando la función esté habilitada; revisa la vista previa.",
-        "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe."
+        "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe.",
+        "Al pedir crear un evento desde Assist, se prepara el formulario del organizador exacto. Se guarda como borrador no público mediante la confirmación del formulario, sin vender entradas."
       ],
       "checks": [
         "Revisa organizador, fechas, aforo y las activaciones que correspondan.",
@@ -2845,8 +2886,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "23c923c7dfca3263890c1b497d114de985e09d97a377911a27a62cf0401f6c27",
-          "line": 826
+          "sha256": "5e00d01bf3af8337b876fdbc0be5aee57a796ca2aad58b9285a4e81e407b2727",
+          "line": 829
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -2866,7 +2907,15 @@
         "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
         "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
         "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
-        "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan."
+        "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan.",
+        "Las herramientas de lectura de Assist consultan Archivo documental y Finanzas del club activo cuando el rol lo permite; muestran la fuente y el resultado real, sin enviarlo a un proveedor de IA.",
+        "Selecciona categoría y periodo, prepara un paquete local con índice o comprueba los requisitos de una convocatoria. Los documentos antiguos de alumnos no se convierten automáticamente en documentos fiscales; primero revisa su clasificación.",
+        "En un club autorizado, la búsqueda documental de Assist consulta metadatos y texto PDF revisado. El contenido no se envía al proveedor de IA, y no se debe confundir un texto revisado con la validación oficial del documento.",
+        "En Marca o Federación verificada, Assist consulta únicamente los documentos del titular de la identidad activa, por metadatos; no consulta saldos de clubes afiliados.",
+        "Assist puede preparar la apertura de los formularios existentes de clase, alumno, evento y aviso. Revisa primero la identidad, el rol y la solicitud; confirma la apertura y completa o revisa los campos en el formulario nativo. Eventos y avisos nacen como borradores en este flujo, no se publican ni invitan automáticamente.",
+        "En un club autorizado, Mis convocatorias permite guardar requisitos por llamada de subvención, con rol responsable y plazo. Revisa el resultado y elige expresamente el año de Finanzas antes de preparar el ZIP local de referencias, justificantes válidos y resumen financiero. No se envía al organismo ni equivale a una certificación oficial.",
+        "Cuando se pide un recibo o factura, Assist comprueba la política del tipo de cargo del club autorizado y deriva a la revisión de Finanzas; no emite ni envía documentos automáticamente. El alumno o familia consulta sus documentos ya emitidos; no se le muestran datos fiscales internos del club.",
+        "En Marca o Federación, la política de justificante se comprueba para la identidad activa y categoría elegida; Assist lleva al registro financiero autorizado, nunca emite o envía por sí mismo y no muestra el CIF privado."
       ],
       "checks": [
         "No interpretes datos ausentes como deuda cero.",
@@ -2888,13 +2937,23 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "2f788a5c8a2e46ac424d7a3614ed8f6ac6c59210b39bad19d965349faf14e980",
-          "line": 316
+          "sha256": "5ccfbb9ec76a32324791bb992c233ce894370b452d2cb23b545fde1492b62176",
+          "line": 339
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
+        },
+        {
+          "path": "web/js/modules/entity-documents.js",
+          "sha256": "517366bb437431922936c8f02d0b6e6606eb0ee061a43dc62c138e3d4e7fb3da",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/finance-expenses.js",
+          "sha256": "3fcd17c790e2979d3abd54f1aeb1f2469c83bcf1cc5ba731d502c4a7d55a1893",
+          "line": 8
         }
       ],
       "review_status": "source_reviewed",
@@ -2909,7 +2968,9 @@
         "Pulsa ¿Necesitas ayuda? → Importar datos desde un espacio autorizado.",
         "Selecciona Iniciar migración para crear el caso y adjunta los archivos admitidos en ese flujo, no en la guía general.",
         "Revisa las columnas, posibles duplicados y datos pendientes. Corrige las incidencias antes de confirmar la importación.",
-        "Comprueba el resultado en el módulo de destino. Una vista previa no confirma la incorporación."
+        "Comprueba el resultado en el módulo de destino. Una vista previa no confirma la incorporación.",
+        "Confirma expresamente cualquier propuesta de cambio de campo; conserva el dato revisado cuando no estés de acuerdo. La previsualización no importa nada.",
+        "La prevalidación de importación de alumnos compara las filas elegidas con los registros actuales del propio club. Si hay una posible coincidencia, revisa la fila antes de continuar; no se fusiona ni se invita automáticamente."
       ],
       "checks": [
         "Comprueba columnas, disciplinas, grupos y registros duplicados antes de confirmar.",
@@ -2931,12 +2992,12 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "2f788a5c8a2e46ac424d7a3614ed8f6ac6c59210b39bad19d965349faf14e980",
-          "line": 316
+          "sha256": "5ccfbb9ec76a32324791bb992c233ce894370b452d2cb23b545fde1492b62176",
+          "line": 339
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         }
       ],
@@ -2974,7 +3035,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         },
         {
@@ -3021,7 +3082,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5",
+          "sha256": "f31a46ecde7dc3dd1d2bd27c0ba2a4f6764c5b545933bc60012a6b272d0a31f8",
           "line": 140
         },
         {

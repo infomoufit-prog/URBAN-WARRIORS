@@ -5,7 +5,9 @@ export default {
     "editPhoto": "Modifier le profil et la photo",
     "digitalCard": "Carte sportive numérique",
     "postsAlbum": "Publications et album",
-    "privacySupport": "Confidentialité et assistance"
+    "privacySupport": "Confidentialité et assistance",
+    "supportAuthorization": "Autoriser l’assistance",
+    "clubVisibility": "Visibilité de la fiche publique"
   },
   "sportId": {
     "directoryTitle": "Annuaire public",
@@ -59,6 +61,11 @@ export default {
     "shareName": "Afficher mon nom aux personnes qui scannent le QR",
     "shareBadge": "Afficher mon niveau sur les profils sportifs publics liés",
     "adultPolicy": "Le carnet physique est accessible dès 16 ans révolus. À 16–17 ans, le nom et le badge ne sont pas publiés.",
+    "digitalIdentity": "Fiche sportive numérique",
+    "digitalStatus": "État",
+    "digitalVisible": "Disponible pour cette session",
+    "digitalValidity": "Chaque licence a sa propre validité",
+    "digitalAccess": "QR d’accès à la fiche : droits de lecture requis. Ne vérifie pas le Sport ID physique.",
     "digitalWithdraw": "Retirer la carte numérique",
     "digitalRestore": "Restaurer la carte numérique",
     "digitalWithdrawn": "Carte retirée. Historique privé et licences conservés.",
@@ -74,6 +81,9 @@ export default {
     "clubPolicy": "Seuls les élèves actifs de 16 ans ou plus avec leur propre compte lié. Aucun changement de niveau ni réactivation.",
     "clubConfirm": "Je confirme l’identité et suis autorisé à émettre le carnet de l’élève choisi.",
     "clubUnavailable": "Impossible de confirmer l’éligibilité ou l’émission. Actualisez la liste ; aucun carnet n’a été vérifié.",
+    "ageMissing": "Le compte doit avoir une date de naissance enregistrée et avoir au moins 16 ans.",
+    "loadFailed": "Impossible de consulter Sport ID. Actualisez la session et réessayez ; aucune carte n’a été émise.",
+    "clubEligibilityDetails": "Vérifiez aussi la date de naissance identique dans le compte et le dossier élève, le courriel confirmé et l’absence de carte existante (même révoquée). Un lien de tuteur ne suffit pas.",
     "clubEmpty": "Aucun élève éligible sans carnet.",
     "clubIssued": "Carnet de niveau 1 émis.",
     "clubAlready": "Un carnet existe déjà. Il n’a pas été modifié.",

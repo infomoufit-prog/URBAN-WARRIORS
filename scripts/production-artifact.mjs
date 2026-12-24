@@ -34,7 +34,7 @@ export async function buildProduction(env=process.env){
  const clubs={};vm.runInNewContext((await fs.readFile(path.join(root,'web/js/core/demo-directory.js'),'utf8')).replace('export const DEMO_CLUBS','globalThis.clubs'),clubs);
  await fs.writeFile(path.join(target,'js/core/demo-directory.js'),'export const DEMO_CLUBS=Object.freeze('+JSON.stringify(clubs.clubs.filter(c=>c.demo===false))+');\n');
  const api=new URL(config.supabase.url).origin,ws=api.replace('https:','wss:');
- const csp=`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ${api} ${ws}; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests`;
+ const csp=`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ${api} ${ws}; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests`;
  await fs.writeFile(path.join(target,'_headers'),`/*\n  Content-Security-Policy: ${csp}\n${['deploy-preview','branch-deploy'].includes(env.CONTEXT)?'  X-Robots-Tag: noindex, nofollow\n':''}`);
  await fs.writeFile(path.join(target,'_release-r307.json'),JSON.stringify({revision:'R307',build:config.release.build}));
  const android=path.resolve(root,'android/app/src/main/assets/www');

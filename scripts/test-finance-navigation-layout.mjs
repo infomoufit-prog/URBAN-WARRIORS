@@ -21,6 +21,9 @@ const safe=s=>String(s??'').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const noWrite=()=>{mutations++;throw Error('Money/API write blocked by fixture');};
 const paymentHtml='<section data-kx-payments-center><h2>Tarjeta, SEPA y presencial</h2><button data-kx-connect>Stripe</button><button data-kx-payments-guide>Guía</button><button data-kx-payments-assist>Assist</button></section>';
 const services={
+ './billing-documents.js':{billingDocButton:()=>'',billingReviewButton:()=>'',bindBillingDocs(){}},
+ './finance-expenses.js':{expenseButton:()=>'',bindExpenseButton(){},openFinanceReportPreview(){}},
+ '../core/tester-fixes-r337.js':{chargeDisplayAmounts:r=>r},
  '../core/kombax-quick-access.js':{canUseClubChargeShortcut:()=>false},
  './historical-finance.js':{openHistoricalFinance(){recorded++;}},
  '../i18n/index.js':{getLocale:()=> 'es',t:k=>k==='payments.openCenter'?'Gestionar cobros':k==='payments.title'?'Métodos de cobro':k},

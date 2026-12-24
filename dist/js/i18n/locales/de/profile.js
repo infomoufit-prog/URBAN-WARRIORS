@@ -5,7 +5,9 @@ export default {
     "editPhoto": "Profil und Foto bearbeiten",
     "digitalCard": "Digitaler Sportausweis",
     "postsAlbum": "Beiträge und Album",
-    "privacySupport": "Datenschutz und Hilfe"
+    "privacySupport": "Datenschutz und Hilfe",
+    "supportAuthorization": "Support autorisieren",
+    "clubVisibility": "Sichtbarkeit des öffentlichen Vereinsprofils"
   },
   "sportId": {
     "directoryTitle": "Öffentliches Verzeichnis",
@@ -59,6 +61,11 @@ export default {
     "shareName": "Meinen Namen beim Scannen des QR-Codes anzeigen",
     "shareBadge": "Meine Stufe in verknüpften öffentlichen Sportprofilen anzeigen",
     "adultPolicy": "Der physische Ausweis ist ab dem vollendeten 16. Lebensjahr verfügbar. Mit 16–17 werden Name und Abzeichen nicht veröffentlicht.",
+    "digitalIdentity": "Digitales Sportprofil",
+    "digitalStatus": "Status",
+    "digitalVisible": "Für diese Sitzung verfügbar",
+    "digitalValidity": "Lizenzen haben eine eigene Gültigkeit",
+    "digitalAccess": "QR-Profilzugang: Leserechte erforderlich. Kein Nachweis der physischen Sport ID.",
     "digitalWithdraw": "Digitalen Ausweis zurückziehen",
     "digitalRestore": "Digitalen Ausweis wiederherstellen",
     "digitalWithdrawn": "Ausweis zurückgezogen. Privater Verlauf und Lizenzen bleiben erhalten.",
@@ -74,6 +81,9 @@ export default {
     "clubPolicy": "Nur aktive Mitglieder ab 16 mit eigenem verknüpftem Konto. Keine Stufenwechsel oder Reaktivierung.",
     "clubConfirm": "Ich bestätige die Identität und bin berechtigt, den Ausweis auszustellen.",
     "clubUnavailable": "Berechtigung oder Ausstellung konnte nicht bestätigt werden. Aktualisieren Sie die Liste; kein Ausweis wurde verifiziert.",
+    "ageMissing": "Im Konto muss ein Geburtsdatum hinterlegt sein und das Mindestalter von 16 Jahren erreicht sein.",
+    "loadFailed": "Sport ID konnte nicht abgerufen werden. Aktualisiere die Sitzung und versuche es erneut; es wurde keine Karte ausgestellt.",
+    "clubEligibilityDetails": "Prüfe auch übereinstimmende Geburtsdaten in Konto und Schülerakte, bestätigte E-Mail und dass keine Karte vorhanden ist (auch keine widerrufene). Eine Vormund-Verknüpfung genügt nicht.",
     "clubEmpty": "Keine berechtigten Mitglieder ohne Ausweis.",
     "clubIssued": "Ausweis der Stufe 1 ausgestellt.",
     "clubAlready": "Ein Ausweis existiert bereits. Er wurde nicht geändert.",

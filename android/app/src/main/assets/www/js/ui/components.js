@@ -269,7 +269,7 @@ function fieldHtml(f,val){
   return `<div class="field ${f.full?'full':''}">${label}<input id="f-${name}" name="${name}" type="${esc(f.type||'text')}" value="${esc(value)}" ${req} ${disabled} ${f.min!=null?`min="${esc(f.min)}"`:''} ${f.max!=null?`max="${esc(f.max)}"`:''} ${f.step!=null?`step="${esc(f.step)}"`:''} ${f.minLength!=null?`minlength="${esc(f.minLength)}"`:''} ${f.maxLength!=null?`maxlength="${esc(f.maxLength)}"`:''} placeholder="${esc(f.placeholder||'')}">${f.help?`<small>${esc(f.help)}</small>`:''}</div>`;
 }
 
-export function openForm({title,subtitle='',fields=[],initial={},submitText=t('common.actions.save'),onSubmit,width='720px',usageHelpInitial=false}){
+export function openForm({title,subtitle='',fields=[],initial={},submitText=t('common.actions.save'),onSubmit,width='720px',usageHelpInitial=false,formatError=humanError}){
   suspendActiveModal();
   const wrap=document.createElement('div');wrap.className='modal-layer';wrap.id='modal-layer';if(usageHelpInitial)wrap.dataset.kxUsageHelpInitial='true';
   wrap.innerHTML=`<div class="modal" style="--modal-width:${esc(width)}"><div class="modal-head"><div><h2>${esc(title)}</h2>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div><div class="modal-head-actions"><button type="button" class="btn btn-ghost btn-sm modal-back" id="modal-back">${icon('chevronLeft',{size:15})}<span>${esc(t('common.actions.back'))}</span></button><button type="button" class="icon-btn" id="modal-close" aria-label="${esc(t('common.actions.close'))}">${icon('close')}</button></div></div><form id="modal-form" novalidate><div class="modal-error" id="modal-error" hidden></div><div class="form-grid">${fields.map(f=>fieldHtml(f,initial[f.name])).join('')}</div><div class="modal-actions"><button type="button" class="btn btn-ghost" id="modal-cancel">${esc(t('common.actions.cancel'))}</button><button type="submit" class="btn btn-primary" id="modal-submit">${esc(submitText)}</button></div></form></div>`;
@@ -286,7 +286,7 @@ export function openForm({title,subtitle='',fields=[],initial={},submitText=t('c
     for(const f of fields){if(f.type==='checkbox')values[f.name]=form.elements[f.name].checked;else if(f.type==='file')values[f.name]=form.elements[f.name].files?.[0]||null;else values[f.name]=fd.get(f.name);}
     button.disabled=true; const original=button.textContent; button.textContent=t('common.actions.saving');
     try{await onSubmit(values,{form,button});button.textContent=t('common.actions.saved');await new Promise(r=>setTimeout(r,260));close();}
-    catch(error){button.disabled=false;button.textContent=original;errorBox.hidden=false;errorBox.textContent=humanError(error);console.error(error);}
+    catch(error){button.disabled=false;button.textContent=original;errorBox.hidden=false;errorBox.textContent=formatError(error);console.error(error);}
   });
   setTimeout(()=>form.querySelector('input:not([type=hidden]),select,textarea')?.focus(),0);
   return {wrap,form};

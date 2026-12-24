@@ -1,8 +1,13 @@
+import { billingDocButton, billingReviewButton, bindBillingDocs, billingSnapshotHtml, readBillingReceiptSnapshot } from './billing-documents.js';
+import {billingCopy} from '../i18n/billing-doc-copy.js';
+import {financeExpenseCopy as financeExpenseLabel} from '../i18n/finance-expenses-copy.js';
+import { expenseButton, bindExpenseButton } from './finance-expenses.js';
 import {openHistoricalFinance} from './historical-finance.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
+import {accountContextKey,accountContextChanged} from '../core/account-context.js';
 import { has } from '../core/permissions.js';
 import { esc, money, dateFmt, monthStart, isoDate, humanError } from '../core/utils.js';
 import { pageHeader, card, table, empty, badge, openForm, openDetail, confirmDialog, toast, setError, setMainHtml, metric } from '../ui/components.js';
@@ -55,23 +60,31 @@ const receiptDocument=(r)=>{
     <div class="receipt-watermark">${esc(String(club.nombre||'KOMBAX').slice(0,2).toUpperCase())}</div>
     <dl class="receipt-grid kx-receipt-fields">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v??'—')}</dd></div>`).join('')}</dl>
     ${r.anulado_en?`<div class="receipt-annul-note"><strong>${t('finance.labels.annulledReceipt')}</strong><span>${esc(r.motivo_anulacion||t('finance.labels.noReason'))}</span></div>`:''}
-    <footer><span>${t('finance.receipt.identifiable',{number:esc(r.numero||'—')})}</span><span>${esc(club.email||club.web||club.nombre||'')}</span></footer>
+    <footer><span>${t('finance.receipt.identifiable',{number:esc(r.numero||'—')})} · ${esc(financeExpenseLabel('Justificante de pago, no factura fiscal'))}</span><span>${esc(club.email||club.web||club.nombre||'')}</span></footer>
   </article>`;
 };
 
-const printReceipt=(r)=>{
+const printReceipt=(r,html=receiptDocument(r))=>{
   const popup=window.open('','_blank','width=860,height=960');
   if(!popup)throw new Error(t('finance.receipt.printBlocked'));
   try{popup.opener=null}catch{}
   popup.document.open();
-  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t('finance.receipt.title',{number:esc(r.numero||'')})}</title><link rel="stylesheet" href="${new URL('./css/app.css',location.href).href}"></head><body class="receipt-print-page">${receiptDocument(r)}<script>addEventListener('load',()=>setTimeout(()=>print(),180));<\/script></body></html>`);
+  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t('finance.receipt.title',{number:esc(r.numero||'')})}</title><link rel="stylesheet" href="${new URL('./css/app.css',location.href).href}"></head><body class="receipt-print-page">${html}<script>addEventListener('load',()=>setTimeout(()=>print(),180));<\/script></body></html>`);
   popup.document.close();
 };
-export const openReceipt=(r)=>{
-  if(!r)return;
-  const {wrap}=openDetail({title:t('finance.receipt.title',{number:r.numero||''}),subtitle:t('finance.receipt.subtitle'),className:'receipt-modal',body:receiptDocument(r),actions:`<button class="btn btn-ghost" id="share-receipt" type="button">${t('finance.actions.shareData')}</button><button class="btn btn-primary" id="print-receipt" type="button">${t('finance.actions.printSavePdf')}</button>`});
-  wrap.querySelector('#print-receipt')?.addEventListener('click',()=>{try{printReceipt(r)}catch(e){setError(e)}});
-  wrap.querySelector('#share-receipt')?.addEventListener('click',async()=>{const text=`Recibo ${r.numero} · ${r.socio_nombre} · ${money(r.importe)} · ${dateFmt(r.fecha_pago)}`;try{if(navigator.share)await navigator.share({title:`Recibo ${r.numero}`,text});else{await navigator.clipboard.writeText(text);toast(t('finance.actions.paymentCopied'));}}catch(e){if(e?.name!=='AbortError')setError(e)}});
+export const openReceipt=async(r)=>{
+  if(!r?.id)return;
+  const contextKey=accountContextKey(state.session);
+  let snapshot;try{snapshot=await readBillingReceiptSnapshot(r);}catch(error){setError(new Error(billingCopy('error')));return;}
+  if(contextKey!==accountContextKey(state.session))return;
+  const html=snapshot!==null?billingSnapshotHtml(snapshot)+(r.anulado_en?`<div class="receipt-annul-note"><strong>${t('finance.labels.annulledReceipt')}</strong><span>${esc(r.motivo_anulacion||t('finance.labels.noReason'))}</span></div>`:'')+`<footer>${esc(financeExpenseLabel('Justificante de pago, no factura fiscal'))}</footer>`:receiptDocument(r);
+  const {wrap}=openDetail({title:t('finance.receipt.title',{number:r.numero||''}),subtitle:t('finance.receipt.subtitle'),className:'receipt-modal',body:html,actions:`<button class="btn btn-ghost" id="share-receipt" type="button">${t('finance.actions.shareData')}</button><button class="btn btn-primary" id="print-receipt" type="button">${t('finance.actions.printSavePdf')}</button>`});
+  const invalidate=()=>wrap.remove();
+  window.addEventListener(accountContextChanged,invalidate,{once:true});
+  wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
+  const assertContext=()=>{if(contextKey!==accountContextKey(state.session)||!wrap.isConnected)throw Error(billingCopy('changed'));};
+  wrap.querySelector('#print-receipt')?.addEventListener('click',()=>{try{assertContext();printReceipt(r,html)}catch(e){setError(e)}});
+  wrap.querySelector('#share-receipt')?.addEventListener('click',async()=>{const text=`Recibo ${r.numero} · ${r.socio_nombre} · ${money(r.importe)} · ${dateFmt(r.fecha_pago)}`;try{assertContext();if(navigator.share)await navigator.share({title:`Recibo ${r.numero}`,text});else{await navigator.clipboard.writeText(text);toast(t('finance.actions.paymentCopied'));}}catch(e){if(e?.name!=='AbortError')setError(e)}});
 };
 async function renderMonitorFinance(){
   setMainHtml(`<div class="loading-card">${t('common.states.loadingWallet')}</div>`);
@@ -139,7 +152,7 @@ export async function renderFinance(){
     const visibleReceipts=contextFiltered?receipts.filter(r=>visibleFeeIds.has(r.cuota_id)):receipts;
     const visiblePendingValidation=visiblePayments.filter(p=>p.estado_validacion==='pendiente');
     const balanceByFee=new Map(account.map(a=>[a.cuota_id,Number(a.saldo??a.importe??0)]));
-    const feeRows=visibleFees.slice(0,300).map(f=>{const m=members.find(x=>x.id===f.socio_id);const balance=['anulada','cancelada'].includes(f.estado)?0:(balanceByFee.get(f.id)??Number(f.importe||0));return `<tr><td><strong>${esc(m?`${m.apellidos}, ${m.nombre}`:'—')}</strong></td><td><strong>${esc(publicConcept(f.concepto))}</strong></td><td>${badge(isHistoricalFinanceFee(f)?'Histórico':originLabel(f.origen),'neutral')}</td><td>${esc(String(f.periodo||'').slice(0,7))}</td><td>${money(f.importe)}</td><td><strong>${money(balance)}</strong></td><td>${dateFmt(f.vencimiento)}</td><td>${badge(f.estado,f.estado==='pagada'?'ok':f.estado==='vencida'?'danger':f.estado==='parcialmente_pagada'?'warn':'neutral')}</td><td><div class="row-actions">${canAdminPay&&!['pagada','anulada','cancelada'].includes(f.estado)?`<button class="btn btn-primary btn-sm admin-pay" data-id="${esc(f.id)}">Cobrar</button>${connect?.sepa_enabled&&connect?.sepa_capability_status==='active'?`<button class="btn btn-ghost btn-sm sepa-charge" data-id="${esc(f.id)}">${esc(t('payments.chargeSepa'))}</button>`:''}`:''}${!canAdminPay&&!['pagada','anulada','cancelada'].includes(f.estado)?`<button class="btn btn-primary btn-sm communicate-pay" data-id="${esc(f.id)}">Comunicar pago</button>`:''}${has(state.session,'reminders')&&!['pagada','anulada','cancelada'].includes(f.estado)?(f.avisos_pausados?`<button class="btn btn-ghost btn-sm resume-fee" data-id="${esc(f.id)}">Reactivar avisos</button>`:`<button class="btn btn-ghost btn-sm pause-fee" data-id="${esc(f.id)}">Pausar avisos</button>`):''}${feeCanVoid(f)?`<button class="btn btn-danger btn-sm void-fee" data-id="${esc(f.id)}">Anular cargo erróneo</button>`:''}</div></td></tr>`});
+    const feeRows=visibleFees.slice(0,300).map(f=>{const m=members.find(x=>x.id===f.socio_id);const balance=['anulada','cancelada'].includes(f.estado)?0:(balanceByFee.get(f.id)??Number(f.importe||0));return `<tr><td><strong>${esc(m?`${m.apellidos}, ${m.nombre}`:'—')}</strong></td><td><strong>${esc(publicConcept(f.concepto))}</strong></td><td>${badge(isHistoricalFinanceFee(f)?'Histórico':originLabel(f.origen),'neutral')}</td><td>${esc(String(f.periodo||'').slice(0,7))}</td><td>${money(f.importe)}</td><td><strong>${money(balance)}</strong></td><td>${dateFmt(f.vencimiento)}</td><td>${badge(f.estado,f.estado==='pagada'?'ok':f.estado==='vencida'?'danger':f.estado==='parcialmente_pagada'?'warn':'neutral')}</td><td><div class="row-actions">${canAdminPay&&!['pagada','anulada','cancelada'].includes(f.estado)?`<button class="btn btn-primary btn-sm admin-pay" data-id="${esc(f.id)}">Cobrar</button>${connect?.sepa_enabled&&connect?.sepa_capability_status==='active'?`<button class="btn btn-ghost btn-sm sepa-charge" data-id="${esc(f.id)}">${esc(t('payments.chargeSepa'))}</button>`:''}`:''}${!canAdminPay&&!['pagada','anulada','cancelada'].includes(f.estado)?`<button class="btn btn-primary btn-sm communicate-pay" data-id="${esc(f.id)}">Comunicar pago</button>`:''}${has(state.session,'reminders')&&!['pagada','anulada','cancelada'].includes(f.estado)?(f.avisos_pausados?`<button class="btn btn-ghost btn-sm resume-fee" data-id="${esc(f.id)}">Reactivar avisos</button>`:`<button class="btn btn-ghost btn-sm pause-fee" data-id="${esc(f.id)}">Pausar avisos</button>`):''}${canAdminPay&&f.estado==='pagada'?billingReviewButton(f.id):''}${feeCanVoid(f)?`<button class="btn btn-danger btn-sm void-fee" data-id="${esc(f.id)}">Anular cargo erróneo</button>`:''}</div></td></tr>`});
     const paymentRows=visiblePayments.slice(0,300).map(p=>{const m=members.find(x=>x.id===p.socio_id);return `<tr><td>${dateFmt(p.fecha)}</td><td>${esc(m?`${m.apellidos}, ${m.nombre}`:'—')}</td><td>${money(p.importe)}</td><td>${esc(p.metodo)}</td><td>${badge(p.estado_validacion,p.estado_validacion==='validado'?'ok':p.estado_validacion==='rechazado'?'danger':'warn')}</td><td><div class="row-actions">${p.justificante_url?`<button class="btn btn-ghost btn-sm view-proof" data-id="${esc(p.id)}">Justificante</button>`:''}${canAdminPay&&p.estado_validacion==='pendiente'?`<button class="btn btn-primary btn-sm validate-pay" data-id="${esc(p.id)}">Validar</button> <button class="btn btn-ghost btn-sm reject-pay" data-id="${esc(p.id)}">Rechazar</button>`:''}</div></td></tr>`});
     const receiptRows=visibleReceipts.slice(0,300).map(r=>`<tr><td><strong>${esc(r.numero)}</strong><br><small>${r.anulado_en?'ANULADO':''}</small></td><td>${esc(r.socio_nombre)}</td><td>${esc(publicConcept(r.concepto||r.actividad))}</td><td>${badge(originLabel(r.origen),"neutral")}</td><td>${dateFmt(r.fecha_pago)}</td><td>${esc(String(r.periodo||'').slice(0,7))}</td><td>${money(r.importe)}</td><td>${badge(r.anulado_en?'Anulado':'Cobrado',r.anulado_en?'danger':'ok')}<br><small>${esc(r.motivo_anulacion||r.metodo||'—')}</small></td><td><div class="row-actions"><button class="btn btn-primary btn-sm view-receipt" data-id="${esc(r.id)}">Ver recibo</button>${canAdminPay&&!r.anulado_en?`<button class="btn btn-ghost btn-sm annul-receipt" data-id="${esc(r.id)}">Anular</button>`:''}</div></td></tr>`);
     const accountRows=account.slice(0,500).map(a=>{const m=members.find(x=>x.id===a.socio_id);const saldo=Number(a.saldo||0);return `<tr><td><strong>${esc(m?`${m.apellidos}, ${m.nombre}`:'—')}</strong></td><td>${esc(String(a.periodo||'').slice(0,7))}</td><td>${esc(publicConcept(a.concepto))}</td><td>${badge(originLabel(a.origen),'neutral')}</td><td>${money(a.importe)}</td><td>${money(a.pagado_validado)}</td><td><strong>${money(saldo)}</strong></td><td>${badge(a.estado,a.estado==='pagada'||saldo<=0?'ok':a.estado==='vencida'?'danger':'warn')}</td><td>${a.recibo_numero?`<strong>${esc(a.recibo_numero)}</strong>${a.recibo_anulado_en?'<br><small>ANULADO</small>':''}`:'—'}</td></tr>`});
@@ -151,7 +164,7 @@ export async function renderFinance(){
         ${card('Conceptos pendientes',conceptRows.length?table(['Concepto','Origen','Importe','Pagado','Pendiente','Vence','Estado','Acción'],conceptRows):empty('Todo al día','No tienes conceptos pendientes.'))}
         ${card('Historial básico',accountRows.length?table(['Alumno','Periodo','Concepto','Origen','Importe','Pagado','Saldo','Estado','Recibo'],accountRows):empty('Sin movimientos','Cuando el club genere un cargo aparecerá aquí.'))}
         ${card('Pagos comunicados',paymentRows.length?table(['Fecha','Alumno','Importe','Método','Validación','Acciones'],paymentRows):empty('Aún no has comunicado pagos'))}
-        ${card('Recibos',receiptRows.length?table(['Número','Alumno','Concepto','Origen','Pago','Periodo','Importe','Estado','Acciones'],receiptRows):empty('Los recibos aparecerán cuando el cargo quede completamente pagado'))}`);
+        ${card('Recibos',receiptRows.length?table(['Número','Alumno','Concepto','Origen','Pago','Periodo','Importe','Estado','Acciones'],receiptRows):empty(billingCopy('noReceipt')))}`);
     }else{
       const filteredSummary=summarizeFinance(detail);
       const filteredMonths=groupFinance(detail,'mes');
@@ -163,7 +176,7 @@ export async function renderFinance(){
       const monthlyRows=filteredMonths.map(x=>`<tr><td>${esc(monthLabel(x.value))}</td><td>${money(x.total_generado)}</td><td>${money(x.total_cobrado)}</td><td>${money(x.total_pendiente)}</td><td>${money(x.total_vencido)}</td><td>${Number(x.porcentaje_cobro||0).toFixed(2)} %</td></tr>`);
       const annualRows=annual.map(x=>`<tr><td>${esc(x.anio)}</td><td>${money(x.total_generado)}</td><td>${money(x.total_cobrado)}</td><td>${money(x.total_pendiente)}</td><td>${money(x.total_vencido)}</td><td>${esc(x.porcentaje_cobro)} %</td><td>${esc(x.alumnos_con_deuda)}</td></tr>`);
       const connectCard=paymentCenterSummaryHtml(connect||{}, {subjectType:'club',title:t('payments.title'),compact:true});
-      setMainHtml(`${pageHeader('Finanzas','Tarifas, cuotas, pagos, recibos y estado de cuenta',actions,'Economía')}
+      setMainHtml(`${pageHeader('Finanzas','Tarifas, cuotas, pagos, recibos y estado de cuenta',actions+expenseButton()+billingDocButton(),'Economía')}
         ${connectCard}
         ${filterOptions}
         <div class="metrics">${metric('Generado',money(filteredSummary.total_generado),scopeLabel)}${metric('Cobrado',money(filteredSummary.total_cobrado),scopeLabel)}${metric('Pendiente',money(filteredSummary.total_pendiente),scopeLabel)}${metric('Vencido',money(filteredSummary.total_vencido),scopeLabel)}${metric('% cobro',`${Number(filteredSummary.porcentaje_cobro||0).toFixed(2)} %`,scopeLabel)}${metric('Alumnos con deuda',filteredSummary.alumnos_con_deuda,scopeLabel)}</div>
@@ -178,6 +191,8 @@ export async function renderFinance(){
         ${card('Recibos',receiptRows.length?table(['Número','Alumno','Concepto','Origen','Pago','Periodo','Importe','Estado','Acciones'],receiptRows):empty('Sin recibos'))}`);
     }
 
+    bindExpenseButton();
+    if(!portal)bindBillingDocs(renderFinance);
     mountFinanceGuide({premium:!portal});
     if(!portal)bindPaymentCenter(document.querySelector('#main-view'),{subjectType:'club',subjectId:state.session.club_id,onRefresh:renderFinance,assistContext:{clubId:state.session.club_id,onBack:renderFinance}});
     document.getElementById('finance-context-r84')?.addEventListener('click',()=>openFinanceContext({subjectType:'club',subjectId:state.session.club_id}));

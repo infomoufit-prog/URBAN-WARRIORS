@@ -330,7 +330,10 @@
       "steps": [
         "En Finanzas, usa Día a día para Resumen, Cargos, Pagos o Recibos. Abre Filtros de cargos para filtrar por periodo, alumno o estado. Métodos de cobro, Reglas de cargos e Informes están en Herramientas. Las reglas programan la creación de cargos; no cobran por sí solas.",
         "Registra o revisa el cobro según tu permiso.",
-        "Comprueba que el estado final coincide con el movimiento realizado."
+        "Comprueba que el estado final coincide con el movimiento realizado.",
+        "En Gastos y fiscalidad, una factura de proveedor se registra con su documento interno; el justificante de pago acredita un pago ya realizado y no mueve dinero.",
+        "Comprueba periodo, gastos registrados, pagos acreditados y saldo de caja. Un recibo de cuotas no equivale por sí mismo a una factura fiscal. Los datos fiscales de la entidad son de acceso restringido.",
+        "El pago registrado y la emisión de documento son independientes; la falta voluntaria de recibo no supone un fallo financiero, mientras que los recibos automáticos realmente ausentes siguen apareciendo en las comprobaciones."
       ],
       "rules": [
         "Los roles ven distinta profundidad financiera.",
@@ -361,7 +364,10 @@
       "steps": [
         "Localiza el cobro o mensualidad correspondiente.",
         "Abre el recibo completo desde la acción disponible.",
-        "Imprime o conserva el justificante desde la vista preparada."
+        "Imprime o conserva el justificante desde la vista preparada.",
+        "En Finanzas, configura Documentos de cobro por categoría: los recibos informativos pueden emitirse automáticamente, a petición manual o no emitirse. Cambiar la política no borra el historial ni altera los pagos.",
+        "Antes de emitir manualmente, revisa el cargo pagado y los datos del documento. El CIF/NIF se oculta del recibo informativo cuando así lo ha configurado la entidad. La factura formal requiere cumplimiento fiscal verificado; el borrador no es una factura emitida.",
+        "Una Marca o Federación verificada puede configurar justificantes informativos manuales para ingresos administrativos registrados en su propia identidad. No se certifica el cobro bancario o Stripe ni se emite factura fiscal; revisa la fuente antes de emitir."
       ],
       "rules": [
         "El recibo debe corresponder a un cobro real y mantener trazabilidad.",
@@ -411,7 +417,8 @@
       "steps": [
         "Crea la comunicación y define el contenido.",
         "Selecciona audiencia o contexto cuando corresponda.",
-        "Publica y comprueba la notificación resultante."
+        "Publica y comprueba la notificación resultante.",
+        "Al pedir un aviso desde Assist, revisa el editor nativo; se conserva como borrador hasta una acción autorizada distinta de publicación."
       ],
       "rules": [
         "Diferencia comunicaciones oficiales de publicaciones sociales.",
@@ -550,7 +557,12 @@
       "steps": [
         "Abre Archivo documental.",
         "Sube o localiza el archivo correspondiente.",
-        "Comprueba que solo tenga acceso quien realmente lo necesita."
+        "Comprueba que solo tenga acceso quien realmente lo necesita.",
+        "En Archivo documental, Documentos de entidad permite registrar facturas, gastos, fiscalidad, federativas y subvenciones sin elegir alumno. Son internos y están separados del expediente personal.",
+        "Dirección puede copiar explícitamente un documento antiguo de tipo Otro después de verificar que pertenece a la entidad; el original se conserva.",
+        "Elige Vigentes, Archivados o Sustituidos para revisar el historial; restaurar devuelve un archivo archivado al listado autorizado. Las descargas necesitan el permiso actual del club.",
+        "En la identidad verificada de Marca o Federación, utiliza el archivo privado de esa identidad; los documentos no se mezclan con clubes afiliados. La capacidad se comprueba en servidor y el titular debe seguir autorizado.",
+        "En el archivo del club, el texto seleccionable de un PDF se extrae localmente, se revisa antes de guardar y se puede retirar del índice. Los escaneos sin texto requieren OCR todavía no habilitado."
       ],
       "rules": [
         "El acceso documental está restringido a roles administrativos autorizados."
@@ -1001,7 +1013,8 @@
         "Elige el club, la marca, la federación o tu identidad personal.",
         "Comprueba el nombre del espacio antes de realizar una acción.",
         "Cada identidad conserva sus permisos, equipo y servicios.",
-        "Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas."
+        "Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas.",
+        "Mi actividad personal es un espacio de cuenta que no requiere crear un perfil público. Mis espacios sirve para cambiar; Gestionar cuenta sirve para gestionar identidades."
       ],
       "rules": [],
       "roles": [
@@ -1291,7 +1304,9 @@
         "En Finanzas, abre Informes o pulsa Generar informe.",
         "Escoge el tipo de informe y los filtros de periodo, alumno, grupo o disciplina que necesites.",
         "Revisa los datos incluidos y genera el informe con tu permiso autorizado.",
-        "Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo."
+        "Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo.",
+        "Con gastos y fiscalidad, revisa el resumen de tesorería y presupuesto frente a gasto registrado antes de exportar. No equivale a una declaración tributaria oficial.",
+        "En Assist, el paquete de convocatoria vincula el checklist guardado con documentos válidos y un resumen de gastos/presupuesto del año elegido; los importes corresponden al año del club, no a una imputación contable oficial específica de la subvención."
       ],
       "source": {
         "file": "web/js/modules/finance-premium.js",
@@ -1478,7 +1493,8 @@
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
         "La publicación del evento y el ticketing requieren sus capacidades o activaciones correspondientes.",
         "Configura aforo, entradas y el logo del ticket cuando la función esté habilitada; revisa la vista previa.",
-        "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe."
+        "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe.",
+        "Al pedir crear un evento desde Assist, se prepara el formulario del organizador exacto. Se guarda como borrador no público mediante la confirmación del formulario, sin vender entradas."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1497,7 +1513,15 @@
         "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
         "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
         "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
-        "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan."
+        "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan.",
+        "Las herramientas de lectura de Assist consultan Archivo documental y Finanzas del club activo cuando el rol lo permite; muestran la fuente y el resultado real, sin enviarlo a un proveedor de IA.",
+        "Selecciona categoría y periodo, prepara un paquete local con índice o comprueba los requisitos de una convocatoria. Los documentos antiguos de alumnos no se convierten automáticamente en documentos fiscales; primero revisa su clasificación.",
+        "En un club autorizado, la búsqueda documental de Assist consulta metadatos y texto PDF revisado. El contenido no se envía al proveedor de IA, y no se debe confundir un texto revisado con la validación oficial del documento.",
+        "En Marca o Federación verificada, Assist consulta únicamente los documentos del titular de la identidad activa, por metadatos; no consulta saldos de clubes afiliados.",
+        "Assist puede preparar la apertura de los formularios existentes de clase, alumno, evento y aviso. Revisa primero la identidad, el rol y la solicitud; confirma la apertura y completa o revisa los campos en el formulario nativo. Eventos y avisos nacen como borradores en este flujo, no se publican ni invitan automáticamente.",
+        "En un club autorizado, Mis convocatorias permite guardar requisitos por llamada de subvención, con rol responsable y plazo. Revisa el resultado y elige expresamente el año de Finanzas antes de preparar el ZIP local de referencias, justificantes válidos y resumen financiero. No se envía al organismo ni equivale a una certificación oficial.",
+        "Cuando se pide un recibo o factura, Assist comprueba la política del tipo de cargo del club autorizado y deriva a la revisión de Finanzas; no emite ni envía documentos automáticamente. El alumno o familia consulta sus documentos ya emitidos; no se le muestran datos fiscales internos del club.",
+        "En Marca o Federación, la política de justificante se comprueba para la identidad activa y categoría elegida; Assist lleva al registro financiero autorizado, nunca emite o envía por sí mismo y no muestra el CIF privado."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1524,7 +1548,9 @@
         "Pulsa ¿Necesitas ayuda? → Importar datos desde un espacio autorizado.",
         "Selecciona Iniciar migración para crear el caso y adjunta los archivos admitidos en ese flujo, no en la guía general.",
         "Revisa las columnas, posibles duplicados y datos pendientes. Corrige las incidencias antes de confirmar la importación.",
-        "Comprueba el resultado en el módulo de destino. Una vista previa no confirma la incorporación."
+        "Comprueba el resultado en el módulo de destino. Una vista previa no confirma la incorporación.",
+        "Confirma expresamente cualquier propuesta de cambio de campo; conserva el dato revisado cuando no estés de acuerdo. La previsualización no importa nada.",
+        "La prevalidación de importación de alumnos compara las filas elegidas con los registros actuales del propio club. Si hay una posible coincidencia, revisa la fila antes de continuar; no se fusiona ni se invita automáticamente."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

@@ -8,6 +8,7 @@ import {installUsageHelp} from './ui/usage-help.js';
 import { backend, client } from './core/backend.js';
 import { state } from './core/state.js';
 import {accountContextKey,accountContextChanged} from './core/account-context.js';
+import {CREATE_FORMS,creationScope,sameCreationScope} from './core/assist-actions.js';
 import { repos } from './core/repositories.js';
 import { humanError, esc } from './core/utils.js';
 import { validateBirthDate } from './core/account-birth-date.js';
@@ -240,6 +241,29 @@ async function navigate(id,{replace=false,openNewCharge=false}={}){
     }catch(error){if(state.session!==source||state.route!==id)return;}
   }
   await routes[id]();
+}
+// Only opens a normal authorized form after an explicit local preview. The
+// Saving in the native form is the independent write confirmation, not this route.
+export async function navigateAssistCreation(expected){
+  const {usageWorkspaceContext}=await import('./ui/personal-navigation.js');
+  const spec=CREATE_FORMS[expected?.kind];if(!spec)return false;
+  let changed=false;const onChange=()=>{changed=true;};window.addEventListener(accountContextChanged,onChange);
+  const current=()=>!changed&&sameCreationScope(expected,creationScope(state.session,expected.tenantRef,expected.kind,usageWorkspaceContext()));
+  try{
+    if(!current())return false;
+    if(expected.type==='perfil_directo'){
+      if(expected.kind!=='event')return false;
+      const events=await import('./modules/kombax-events.js');if(!current())return false;
+      await events.renderMyEventsCenter();if(!current())return false;
+      return events.openAssistEventDraft(expected,current);
+    }
+    await navigate(spec.route);
+    if(!current()||state.route!==spec.route)return false;
+    if(expected.kind==='event')return (await import('./modules/kombax-events.js')).openAssistEventDraft(expected,current);
+    if(expected.kind==='notice')return (await import('./modules/comms-material.js')).openAssistNoticeDraft(expected,current);
+    const button=document.getElementById(spec.button);if(!button||button.disabled||!current())return false;
+    button.click();return Boolean(document.querySelector('#modal-layer #modal-form'));
+  }finally{window.removeEventListener(accountContextChanged,onChange);}
 }
 function openClubSpaceSelector(){
   const session=state.session;

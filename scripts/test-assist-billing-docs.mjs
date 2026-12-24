@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {assistBillingIntent,billingAssistScope,selectBillingPolicy,profileBillingAssistScope,selectProfileBillingPolicy} from '../web/js/core/assist-billing-docs.js';
+import {billingAssistCopy as C} from '../web/js/i18n/assist-billing-copy.js';
+import {setLocale} from '../web/js/i18n/index.js';
+const id='11111111-1111-1111-1111-111111111111',s={id:'a',club_id:id,rol:'direccion'},scope=billingAssistScope(s,'club:'+id);
+for(const [q,kind] of [['Emite un recibo','receipt'],['Genera una factura','invoice'],['receipt','receipt'],['Rechnung','invoice'],['ricevuta','receipt'],['ใบแจ้งหนี้','invoice'],['resibo','receipt']])assert.equal(assistBillingIntent(q).kind,kind);
+assert.equal(assistBillingIntent('Busca facturas de proveedor'),null);
+assert.equal(assistBillingIntent('Busca factura alquiler'),null);
+assert.equal(assistBillingIntent('Busca mi factura').kind,'invoice');
+assert(assistBillingIntent('Cobra y emite recibo').blocked);
+assert.equal(billingAssistScope(s,'club:foreign'),null);
+assert.equal(billingAssistScope({...s,support_mode:true},'club:'+id),null);
+assert(!billingAssistScope({...s,rol:'alumno'},'club:'+id).manager);
+const p={club_id:id,category:'cuota',receipt_mode:'off',invoice_enabled:true,delivery_mode:'manual',template:{show_cif:false,cif:'NO-RENDER'},invoice_formal_available:false};
+assert.deepEqual(selectBillingPolicy(p,scope,'cuota'),{receipt:'off',invoice:true,delivery:'manual',showCif:false});
+assert.equal(selectBillingPolicy({...p,template:{}},scope,'cuota').showCif,null);
+assert.throws(()=>selectBillingPolicy({...p,club_id:'foreign'},scope,'cuota'));
+for(const locale of ['es','en','fr','pt','it','de','th','fil']){setLocale(locale,{persist:false});assert.notEqual(C('deliveryAuto'),'deliveryAuto');assert.notEqual(C('invoiceOn'),'invoiceOn');}
+const profileSession={id:'a',scope:'kombax'},w={profileId:id,type:'marca',verified:true,modules:['organization_finance']};const ps=profileBillingAssistScope(profileSession,'profile:'+id,w);assert(ps.profile);assert.equal(profileBillingAssistScope(profileSession,'profile:foreign',w),null);assert.equal(profileBillingAssistScope(profileSession,'profile:'+id,{...w,verified:false}),null);assert.equal(profileBillingAssistScope({...profileSession,support_mode:true},'profile:'+id,w),null);assert.deepEqual(selectProfileBillingPolicy({profile_id:id,category:'*',enabled:true,show_cif:false,can_write:true,formal_available:false,cif:'NO-RENDER'},ps,'*'),{receipt:'manual',showCif:false,canWrite:true});assert.throws(()=>selectProfileBillingPolicy({profile_id:'foreign'},ps,'*'));
+console.log('PASS billing intent and scope, archive preservation, safe policy projection, eight languages');

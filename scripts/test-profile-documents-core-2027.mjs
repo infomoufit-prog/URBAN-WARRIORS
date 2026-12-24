@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PGlite} from '@electric-sql/pglite';
+const db=new PGlite(),q=(s,p=[])=>db.query(s,p);
+const owner='11111111-1111-4111-8111-111111111111',delegate='22222222-2222-4222-8222-222222222222',club='33333333-3333-4333-8333-333333333333',brand='44444444-4444-4444-8444-444444444444',federation='55555555-5555-4555-8555-555555555555',other='66666666-6666-4666-8666-666666666666',draft='77777777-7777-4777-8777-777777777777',archived='88888888-8888-4888-8888-888888888888';
+await db.exec(`create role anon;create role authenticated;create schema auth;create schema storage;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.uid',true),'')::uuid $$;
+create table auth.users(id uuid primary key,deleted_at timestamptz,is_anonymous boolean,banned_until timestamptz);
+create table public.clubes(id uuid primary key,activo boolean);
+create table public.miembros_club(club_id uuid,perfil_id uuid,rol text,activo boolean);
+create table public.perfiles_kombax_directos(id uuid primary key,perfil_id uuid,tipo text,estado text,verificacion_estado text,workflow_estado text,moderacion_estado text);
+create table public.kombax_profile_workspace_fix14(profile_id uuid,archived boolean);
+-- Deliberately overbroad helper models delegated/admin support grants; exact owner still mandatory.
+create function public.app_kombax_puede_gestionar_perfil_v070(uuid,text) returns boolean language sql stable as $$ select true $$;
+create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+create table storage.objects(bucket_id text,name text,metadata jsonb);
+alter table storage.objects enable row level security; grant usage on schema storage to authenticated,anon;
+grant select,insert,update,delete on storage.objects to authenticated,anon;
+create policy unsafe_legacy_test on storage.objects for all to authenticated,anon using(true) with check(true);
+create table public.documentos_socios(id uuid,club_id uuid,estado text,ciclo_estado text,reemplazado_por uuid,archivado_en timestamptz,archivado_por uuid,socio_id uuid,tipo text,mime_type text,tamano_bytes bigint,storage_path text,nombre text);
+create table public.contenido_ciclo_auditoria(club_id uuid,recurso_tipo text,recurso_id uuid,accion text,estado_anterior text,estado_nuevo text,motivo text,realizado_por uuid);
+insert into auth.users values('${owner}',null,false,null),('${delegate}',null,false,null);
+insert into public.clubes values('${club}',true);
+insert into public.miembros_club values('${club}','${owner}','direccion',true),('${club}','${delegate}','direccion',true);
+insert into public.perfiles_kombax_directos values
+('${brand}','${owner}','marca','activo','verificado','verified','normal'),
+('${federation}','${owner}','federacion','activo','verificado','verified','normal'),
+('${other}','${delegate}','marca','activo','verificado','verified','normal'),
+('${draft}','${owner}','marca','borrador','no_iniciada','draft','normal'),
+('${archived}','${owner}','federacion','activo','verificado','verified','normal');
+insert into public.kombax_profile_workspace_fix14 values('${archived}',true);
+`);
+for(const f of ['core_2027_entity_documents_REVIEW.sql','core_2027_profile_documents_REVIEW.sql'])await db.exec(readFileSync('supabase/deploy/'+f,'utf8'));
+await q("select set_config('app.uid',$1,false)",[owner]);
+const call=async(name,args)=> (await q('select public.'+name+'('+args.map((_,i)=>'$'+(i+1)).join(',')+') as data',args)).rows[0].data;
+const allowed=id=>call('app_kx_profile_docs_allowed',[id]);
+const list=(id,status='vigente')=>call('app_kx_profile_docs_list',[id,'',status]);
+assert.equal(await allowed(brand),true);assert.equal(await allowed(federation),true);
+assert.equal(await allowed(other),false);assert.equal(await allowed(draft),false);assert.equal(await allowed(archived),false);assert.equal(await allowed(club),false);
+const doc=await call('app_kx_profile_docs_reserve',[brand,'Factura marca','facturas','{}','factura.pdf','application/pdf',123,null]);
+assert.equal((await list(brand)).length,0);
+await assert.rejects(call('app_kx_profile_docs_finalize',[brand,doc.id]),/DOCUMENT_UPLOAD_NOT_VERIFIED/);
+await q('insert into storage.objects values($1,$2,$3)', ['kx-profile-documents',doc.storage_path,JSON.stringify({mimetype:'application/pdf',size:123})]);
+assert.equal((await call('app_kx_profile_docs_finalize',[brand,doc.id])).estado,'vigente');
+assert.equal((await list(brand)).length,1);assert.equal((await list(federation)).length,0);
+assert.equal((await call('app_kx_entity_docs_list',[club,'','vigente'])).length,0);
+await assert.rejects(call('app_kx_profile_docs_access',[federation,doc.id,'download']),/DOCUMENT_ACCESS_DENIED/);
+await assert.rejects(call('app_kx_entity_docs_access',[club,doc.id,'download']),/DOCUMENT_ACCESS_DENIED/);
+assert.equal((await call('app_kx_profile_docs_state',[brand,doc.id,'archive'])).estado,'archivado');
+assert.equal((await list(brand,'archivado')).length,1);assert.equal((await call('app_kx_profile_docs_state',[brand,doc.id,'restore'])).estado,'vigente');
+await db.exec('set role authenticated');
+assert.equal((await q("select count(*)::int as n from storage.objects where bucket_id='kx-profile-documents'")).rows[0].n,0);
+await db.exec('reset role');
+await call('app_kx_profile_docs_access',[brand,doc.id,'download']);
+await db.exec('set role authenticated');
+assert.equal((await q("select count(*)::int as n from storage.objects where bucket_id='kx-profile-documents'")).rows[0].n,1);
+assert.equal((await q("delete from storage.objects where bucket_id='kx-profile-documents'")).affectedRows,0);
+await db.exec('reset role');
+await db.exec('set role anon');
+assert.equal((await q("select count(*)::int as n from storage.objects where bucket_id='kx-profile-documents'")).rows[0].n,0);
+await db.exec('reset role');
+await q("select set_config('app.uid',$1,false)",[delegate]);
+assert.equal(await allowed(brand),false);await assert.rejects(list(brand),/DOCUMENT_ACCESS_DENIED/);
+assert.equal(await call('app_kx_profile_docs_storage_allowed',[doc.storage_path,'read']),false);
+await q("update public.perfiles_kombax_directos set perfil_id=$1 where id=$2",[delegate,brand]);
+assert.equal(await allowed(brand),true);assert.equal((await list(brand)).length,0);await assert.rejects(call('app_kx_profile_docs_access',[brand,doc.id,'download']),/DOCUMENT_ACCESS_DENIED/);
+await q("update public.perfiles_kombax_directos set perfil_id=$1 where id=$2",[owner,brand]);
+await q("select set_config('app.uid',$1,false)",[owner]);
+await q("update public.perfiles_kombax_directos set moderacion_estado='suspendido' where id=$1",[brand]);
+assert.equal(await allowed(brand),false);await assert.rejects(list(brand),/DOCUMENT_ACCESS_DENIED/);
+assert.equal(await call('app_kx_profile_docs_storage_allowed',[doc.storage_path,'read']),false);
+await q("update auth.users set banned_until=now()+interval '1 day' where id=$1",[owner]);
+assert.equal(await allowed(federation),false);
+assert.equal((await q("select has_function_privilege('anon','public.app_kx_profile_docs_list(uuid,text,text)','execute') as allowed")).rows[0].allowed,false);
+assert.equal((await q("select public from storage.buckets where id='kx-profile-documents'")).rows[0].public,false);
+console.log('PASS profile archive: exact brand/federation owned/active/verified; separate club bucket; no delegated or support bypass; archived/draft/moderated/banned/anon denial; upload, archive/restore and Storage RLS');
+await db.close();

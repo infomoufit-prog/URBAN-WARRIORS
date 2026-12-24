@@ -5,7 +5,9 @@ export default {
     "editPhoto": "Editar perfil e fotografia",
     "digitalCard": "Cartão desportivo digital",
     "postsAlbum": "Publicações e álbum",
-    "privacySupport": "Privacidade e suporte"
+    "privacySupport": "Privacidade e suporte",
+    "supportAuthorization": "Autorizar suporte",
+    "clubVisibility": "Visibilidade da ficha pública"
   },
   "sportId": {
     "directoryTitle": "Diretório público",
@@ -59,6 +61,11 @@ export default {
     "shareName": "Mostrar o meu nome a quem ler o QR",
     "shareBadge": "Mostrar o meu nível nos perfis desportivos públicos associados",
     "adultPolicy": "O cartão físico está disponível a partir dos 16 anos completos. Aos 16–17 anos, o nome e o distintivo não são publicados.",
+    "digitalIdentity": "Ficha desportiva digital",
+    "digitalStatus": "Estado",
+    "digitalVisible": "Disponível nesta sessão",
+    "digitalValidity": "As licenças têm validade própria",
+    "digitalAccess": "QR de acesso à ficha: exige permissões de leitura. Não certifica Sport ID físico.",
     "digitalWithdraw": "Retirar cartão digital",
     "digitalRestore": "Restaurar cartão digital",
     "digitalWithdrawn": "Cartão retirado. Histórico privado e licenças preservados.",
@@ -74,6 +81,9 @@ export default {
     "clubPolicy": "Apenas alunos ativos a partir dos 16 anos com conta própria associada. Não altera níveis nem reativa cartões.",
     "clubConfirm": "Confirmo a identidade e tenho autorização para emitir o cartão do aluno selecionado.",
     "clubUnavailable": "Não foi possível confirmar a elegibilidade ou a emissão. Atualize a lista; nenhuma credencial foi verificada.",
+    "ageMissing": "A conta deve ter data de nascimento registada e pelo menos 16 anos completos.",
+    "loadFailed": "Não foi possível consultar Sport ID. Atualize a sessão e tente novamente; nenhum cartão foi emitido.",
+    "clubEligibilityDetails": "Confirme também datas de nascimento coincidentes na conta e ficha do aluno, email confirmado e ausência de cartão existente (incluindo revogado). Uma ligação de tutor não basta.",
     "clubEmpty": "Não há alunos elegíveis sem cartão.",
     "clubIssued": "Cartão de nível 1 emitido.",
     "clubAlready": "Já existe um cartão. Não foi alterado.",

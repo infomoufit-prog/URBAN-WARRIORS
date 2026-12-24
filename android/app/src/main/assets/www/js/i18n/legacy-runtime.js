@@ -1,3 +1,5 @@
+import {localizeEntityDocuments} from './entity-documents-copy.js';
+import {localizeFinanceExpense} from './finance-expenses-copy.js';
 import {localizeR339} from './r339-release-copy.js';
 import {localizeR335} from './r335-muse-copy.js';
 import {localizeR333Extra} from './r333-club-release-extra-copy.js';
@@ -156,6 +158,7 @@ export function localizeSystemText(value,locale=getLocale()){
   const raw=String(value??'');if(!raw||locale==='es')return raw;
   const leading=raw.match(/^\s*/)?.[0]||'',trailing=raw.match(/\s*$/)?.[0]||'';
   const source=normalize(raw);if(!source)return raw;
+  const extraEntityDocs=localizeEntityDocuments(source,locale);if(extraEntityDocs)return leading+extraEntityDocs+trailing;
   const extraR339=localizeR339(source,locale);if(extraR339)return leading+extraR339+trailing;
   const extraR335=localizeR335(source,locale);if(extraR335)return leading+extraR335+trailing;
   const extraR333=localizeR333Extra(source,locale);if(extraR333)return leading+extraR333+trailing;
@@ -175,6 +178,7 @@ export function localizeSystemText(value,locale=getLocale()){
   const r78=readR78Cached(locale);const r78Exact=r78.exact.get(source);if(r78Exact)return `${leading}${r78Exact}${trailing}`;
   const r78Dynamic=applyR78Dynamic(source,locale);if(r78Dynamic)return `${leading}${r78Dynamic}${trailing}`;
   const map=catalogMap(locale);const exact=map.get(source);if(exact)return `${leading}${exact}${trailing}`;
+  const financeExpenseValue=localizeFinanceExpense(source,locale);if(financeExpenseValue)return `${leading}${financeExpenseValue}${trailing}`;
   const translateFragment=(fragment)=>r79Exact(fragment,locale)||r78.exact.get(normalize(fragment))||map.get(normalize(fragment))||fragment;
   const dynamic=localizeLegacyDynamic(source,locale,translateFragment);
   if(dynamic&&dynamic!==source)return `${leading}${dynamic}${trailing}`;

@@ -14,7 +14,7 @@ const SECTIONS={
   ],
   federacion:[
     {title:'Gestión federativa',icon:'federation',items:['federation_admin','federates','licenses','affiliated_clubs','federation_team']},
-    {title:'Administración y planificación',icon:'clipboard',items:['operational_planning','organization_finance','payments','assist_management','migration_guide','plans_services']},
+    {title:'Administración y planificación',icon:'clipboard',items:['operational_planning','organization_finance','profile_archive','payments','assist_management','migration_guide','plans_services']},
     {title:'Comunicación y relaciones',icon:'network',items:['conversations','communications','documents','profile_team']}
   ],
   profesional:[
@@ -24,7 +24,7 @@ const SECTIONS={
   ],
   marca:[
     {title:'Negocio y catálogo',icon:'brandMark',items:['brand_business','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','brand_team']},
-    {title:'Gestión de la marca',icon:'wallet',items:['operational_planning','organization_finance','payments','assist_management','migration_guide','plans_services','profile_team']},
+    {title:'Gestión de la marca',icon:'wallet',items:['operational_planning','organization_finance','profile_archive','payments','assist_management','migration_guide','plans_services','profile_team']},
     {title:'Relaciones',icon:'message',items:['conversations']}
   ],
   media:[
@@ -38,7 +38,7 @@ const SECTIONS={
 
 const DEFAULT_ICONS={
   public_profile:'user',conversations:'message',organization_finance:'wallet',operational_planning:'clipboard',
-  seller_center:'shoppingBag',professional_operations:'professional',professional_finance:'wallet',
+  profile_archive:'folder',seller_center:'shoppingBag',professional_operations:'professional',professional_finance:'wallet',
   representation_requests:'users',federation_admin:'federation',federates:'users',licenses:'idCard',
   federation_team:'users',my_licenses:'idCard',account_licenses:'idCard',authorized_licenses:'shieldCheck',
   affiliated_clubs:'dojo',payments:'wallet',plans_services:'layers',assist_management:'sparkles',

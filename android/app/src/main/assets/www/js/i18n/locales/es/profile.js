@@ -5,7 +5,9 @@ export default {
     "editPhoto": "Editar perfil y fotografía",
     "digitalCard": "Carnet deportivo digital",
     "postsAlbum": "Publicaciones y álbum",
-    "privacySupport": "Privacidad y soporte"
+    "privacySupport": "Privacidad y soporte",
+    "supportAuthorization": "Autorizar soporte",
+    "clubVisibility": "Visibilidad de ficha pública"
   },
   "sportId": {
     "directoryTitle": "Directorio público",
@@ -59,6 +61,11 @@ export default {
     "shareName": "Mostrar mi nombre a quien escanee el QR",
     "shareBadge": "Mostrar mi nivel en los perfiles deportivos públicos vinculados",
     "adultPolicy": "Carnet físico desde los 16 años cumplidos. Entre los 16 y 17 años no se publican el nombre ni la insignia.",
+    "digitalIdentity": "Ficha deportiva digital",
+    "digitalStatus": "Estado",
+    "digitalVisible": "Disponible para esta sesión",
+    "digitalValidity": "Las licencias tienen su propia vigencia",
+    "digitalAccess": "QR de acceso a la ficha: requiere permisos de lectura. No acredita Sport ID físico.",
     "digitalWithdraw": "Retirar carnet digital",
     "digitalRestore": "Recuperar carnet digital",
     "digitalWithdrawn": "Carnet digital retirado. Se conserva el historial privado y las licencias.",
@@ -74,6 +81,9 @@ export default {
     "clubPolicy": "Solo alumnos activos con cuenta propia vinculada, desde los 16 años. No permite cambiar niveles ni reactivar carnets.",
     "clubConfirm": "Confirmo la identidad y estoy autorizado a emitir el carnet del alumno seleccionado.",
     "clubUnavailable": "No se pudo confirmar la elegibilidad o emisión. Actualiza la lista; no se ha verificado una credencial.",
+    "ageMissing": "La cuenta debe tener una fecha de nacimiento registrada y confirmar que tiene 16 años cumplidos.",
+    "loadFailed": "No se pudo consultar el servicio de Sport ID. Actualiza la sesión e inténtalo de nuevo; no se ha emitido ningún carnet.",
+    "clubEligibilityDetails": "Comprueba además la coincidencia de fecha de nacimiento en cuenta y ficha del alumno, el correo confirmado y que no exista ya un carnet (incluido uno revocado). No sirve una vinculación de tutor.",
     "clubEmpty": "No hay alumnos elegibles sin carnet.",
     "clubIssued": "Carnet de nivel 1 emitido.",
     "clubAlready": "Ya existe un carnet. No se ha modificado.",

@@ -6,8 +6,9 @@ import { t } from '../i18n/index.js';
 import { icon } from './icons.js';
 import { requestPwaInstall } from '../modules/pwa-install.js';
 let workspaceNavigation=null;
-export function clearPersonalWorkspaceNavigation(){workspaceNavigation=null;}
-export function setPersonalWorkspaceNavigation(value){workspaceNavigation={...value,userId:state.session?.id,contextKey:accountContextKey(state.session)};syncPersonalWorkspaceNavigation(document);}
+export const workspaceIdentityChanged='kx-workspace-identity-changed';
+export function clearPersonalWorkspaceNavigation(){const prior=workspaceNavigation?.profileId;workspaceNavigation=null;if(prior)window.dispatchEvent(new Event(workspaceIdentityChanged));}
+export function setPersonalWorkspaceNavigation(value){const prior=workspaceNavigation?.profileId;workspaceNavigation={...value,userId:state.session?.id,contextKey:accountContextKey(state.session)};if(prior!==value?.profileId)window.dispatchEvent(new Event(workspaceIdentityChanged));syncPersonalWorkspaceNavigation(document);}
 export function syncPersonalWorkspaceNavigation(root){
   if(!activeWorkspace())return;
   const nav=root.querySelector('.kx-personal-sidebar nav');
@@ -18,6 +19,7 @@ export function syncPersonalWorkspaceNavigation(root){
   root.querySelectorAll('.kx-personal-sidebar [data-kx-workspace-select]').forEach((button,index)=>{if(index)button.remove();});
   const messages=nav?.querySelector('[data-kx-open-messaging]'), resources=nav?.querySelector('.kx-profile-context-nav .kx-sidebar-resources');if(messages&&resources)resources.before(messages);
 }
+export function isManagedWorkspaceActive(profileId){return !!profileId&&String(activeWorkspace()?.profileId||'')===String(profileId);}
 function activeWorkspace(){if(workspaceNavigation?.userId!==state.session?.id||workspaceNavigation?.contextKey!==accountContextKey(state.session))workspaceNavigation=null;return workspaceNavigation;}
 if(typeof window!=='undefined')window.addEventListener(accountContextChanged,()=>activeWorkspace());
 export function bindWorkspaceNavigation(root){

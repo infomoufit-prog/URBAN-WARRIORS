@@ -1,6 +1,9 @@
 import {productViewToolbar,bindProductView} from '../ui/product-catalog-view.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
+import {accountContextKey,accountContextChanged} from '../core/account-context.js';
+import {creationScope,sameCreationScope} from '../core/assist-actions.js';
+import {assistActionCopy as actionCopy} from '../i18n/assist-actions-copy.js';
 import { has } from '../core/permissions.js';
 import { esc, dateFmt, dtFmt, money, humanError } from '../core/utils.js';
 import { pageHeader, quickRow, card, table, empty, badge, openForm, openDetail, closeModal, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
@@ -57,13 +60,21 @@ const commFields=[
   {name:'quitar_imagen',label:'Quitar imagen actual',type:'checkbox',value:false},
   {name:'cuerpo',label:'Contenido',type:'textarea',full:true,required:true,rows:8}
 ];
-function openCommunicationForm(x={estado:'borrador',tipo:'noticia',audiencia:'todos'},reload=()=>{}){
-  openForm({title:x.id?'Editar publicación':'Nueva publicación',subtitle:x.imagen_url?'Puedes conservar, sustituir o eliminar la imagen actual.':'Publica una noticia, evento, clase o cartel con imagen.',fields:commFields,initial:{...x,quitar_imagen:false},onSubmit:async v=>{
+function openCommunicationForm(x={estado:'borrador',tipo:'noticia',audiencia:'todos'},reload=()=>{},assistScope=null){
+  const openedIn=accountContextKey(state.session);let stale=false;const invalidate=()=>{stale=true;};const current=()=>!stale&&openedIn===accountContextKey(state.session)&&has(state.session,'communication')&&(!assistScope||sameCreationScope(assistScope,creationScope(state.session,assistScope.tenantRef,'notice')));
+  const fields=assistScope?commFields.filter(f=>!['imagen','quitar_imagen','estado'].includes(f.name)):commFields;
+  const modal=openForm({title:assistScope?actionCopy('notice'):x.id?'Editar publicación':'Nueva publicación',subtitle:assistScope?actionCopy('noticeInfo'):x.imagen_url?'Puedes conservar, sustituir o eliminar la imagen actual.':'Publica una noticia, evento, clase o cartel con imagen.',fields,initial:{...x,quitar_imagen:false},onSubmit:async v=>{
+    if(!current())throw Error('KOMBAX_CONTEXT_CHANGED');if(assistScope)v.estado='borrador';
     const oldImage=x.imagen_url||'';let imageUrl=v.quitar_imagen?'':oldImage;let uploaded='';
-    try{if(v.imagen){uploaded=await repos.communications.uploadImage(v.imagen);imageUrl=uploaded;}const saved=await repos.communications.save({...x,...v,imagen_url:imageUrl,id:x.id||null});const savedId=saved?.id||x.id;if(savedId)void Promise.all([prewarmUserContentTranslations({contentId:savedId,contentType:'communication_message',fieldName:'title',text:v.titulo||'',visibility:'public'}),prewarmUserContentTranslations({contentId:savedId,contentType:'communication_message',fieldName:'body',text:v.cuerpo||'',visibility:'public'})]);if(oldImage&&oldImage!==imageUrl)await repos.communications.removeImage(oldImage).catch(()=>{});window.dispatchEvent(new CustomEvent('uw-notifications-changed'));toast(v.estado==='publicada'?'Publicación guardada y notificada':v.estado==='programada'?'Publicación programada':'Publicación guardada');await reload();return saved;}catch(e){if(uploaded)await repos.communications.removeImage(uploaded).catch(()=>{});throw e;}
+    try{if(v.imagen){uploaded=await repos.communications.uploadImage(v.imagen);imageUrl=uploaded;}if(!current())throw Error('KOMBAX_CONTEXT_CHANGED');const saved=await repos.communications.save({...x,...v,imagen_url:imageUrl,id:x.id||null});const savedId=saved?.id||x.id;if(savedId&&!assistScope)void Promise.all([prewarmUserContentTranslations({contentId:savedId,contentType:'communication_message',fieldName:'title',text:v.titulo||'',visibility:'public'}),prewarmUserContentTranslations({contentId:savedId,contentType:'communication_message',fieldName:'body',text:v.cuerpo||'',visibility:'public'})]);if(oldImage&&oldImage!==imageUrl)await repos.communications.removeImage(oldImage).catch(()=>{});window.dispatchEvent(new CustomEvent('uw-notifications-changed'));toast(v.estado==='publicada'?'Publicación guardada y notificada':v.estado==='programada'?'Publicación programada':'Publicación guardada');await reload();return saved;}catch(e){if(uploaded)await repos.communications.removeImage(uploaded).catch(()=>{});throw e;}
   },width:'840px'});
+  window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
 }
 
+export function openAssistNoticeDraft(scope,current){
+ if(!current()||!document.getElementById('new-comm')||!sameCreationScope(scope,creationScope(state.session,scope.tenantRef,'notice')))return false;
+ openCommunicationForm({estado:'borrador',tipo:'noticia',audiencia:'todos'},renderCommunications,scope);return true;
+}
 export async function renderCommunications(){
   setMainHtml('<div class="loading-card">Cargando comunicaciones…</div>');
   try{

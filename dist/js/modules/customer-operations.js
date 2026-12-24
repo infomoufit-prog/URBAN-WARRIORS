@@ -1,3 +1,12 @@
+import {assistBillingIntent} from '../core/assist-billing-docs.js';
+import {mountBillingAssist} from '../ui/assist-billing-docs.js';
+import {assistGroundedCopy as C,assistMigrationCopy as M} from '../i18n/assist-grounded-copy.js';
+import {backend} from '../core/backend.js';
+import {accountContextKey,accountContextChanged} from '../core/account-context.js';
+import {assistReadIntent} from '../core/assist-grounded.js';
+import {assistCreationIntent} from '../core/assist-actions.js';
+import {mountAssistCreation} from '../ui/assist-actions.js';
+import {mountAssistTools} from '../ui/assist-grounded-tools.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import { esc, dtFmt, humanError } from '../core/utils.js';
@@ -15,6 +24,7 @@ const CHILD_SAFETY_EMAIL='childsafety@kombax.es';
 const migrationAccept='.pdf,.xlsx,.xls,.csv,.jpg,.jpeg,.png,.webp';
 const CLUB_ORG_ASSIST_ROLES=new Set(['direccion','coordinacion','secretaria','economia']);
 const migrationDrafts=new Map();
+let assistContextGeneration=0;window.addEventListener(accountContextChanged,()=>assistContextGeneration++);
 
 function clubOrgTenantRef(){
   const clubId=String(state.session?.club_id||'').trim();
@@ -105,7 +115,7 @@ function migrationReviewPanel(data={},catalog={}){
   const groupOption=(discipline='',selected='')=>`<select data-field="group_id" data-options="${esc(JSON.stringify(Object.fromEntries(catalog.groups.map(x=>[x.id,x.disciplina_id]))))}"><option value="">Seleccionar…</option>${catalog.groups.filter(x=>x?.activo!==false).map(x=>`<option value="${esc(x.id)}" ${String(x.id)===String(selected)?'selected':''}>${esc(x.nombre||'')}</option>`).join('')}</select>`;
   const catalogKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const uniqueMatch=(items,label)=>{const key=catalogKey(label);if(!key)return '';const matches=items.filter(x=>catalogKey(x.nombre||x.name)===key);return matches.length===1?String(matches[0].id):'';};
-  const cards=rows.slice(0,200).map((r,i)=>{const f=r.fields||{},kind=['student','charge','payment'].includes(r.kind)?r.kind:'student';const disciplineId=String(f.discipline_id||uniqueMatch(catalog.disciplines,f.discipline_name)||'');const eligibleGroups=catalog.groups.filter(x=>x?.activo!==false&&String(x.disciplina_id)===disciplineId);const groupId=String(f.group_id||uniqueMatch(eligibleGroups,f.group_name)||(eligibleGroups.length===1?eligibleGroups[0].id:'')||'');return `<article class="kx-migration-review-row" data-migration-row="${i}" data-source-ref="${esc(r.source_ref||'')}" data-kind="${kind}"><header><label><input type="checkbox" data-import-selected checked> Incluir fila</label><b>${kind==='student'?'Alumno':kind==='charge'?'Cargo':'Pago'}</b><small>${esc(r.file_name)} · Ref. ${esc(r.source_ref||'')}</small></header><div class="kx-migration-fields">${kind==='student'?`<label>Nombre<input data-field="name" value="${esc(f.name||'')}" autocomplete="off"></label><label>Apellidos<input data-field="surname" value="${esc(f.surname||'')}" autocomplete="off"></label><label>Fecha de nacimiento<input data-field="birth_date" type="date" value="${esc(f.birth_date||'')}"></label><label>Correo<input data-field="email" type="email" value="${esc(f.email||'')}"></label><label>Teléfono<input data-field="phone" value="${esc(f.phone||'')}"></label><label>Tutor/a<input data-field="guardian_name" value="${esc(f.guardian_name||'')}"></label><label>Disciplina<select data-field="discipline_id">${option(catalog.disciplines,disciplineId)}</select></label><label>Grupo${groupOption(disciplineId,groupId)}</label><label>Tarifa<select data-field="tariff_id">${option(catalog.tariffs,f.tariff_id)}</select></label>`:kind==='charge'?`<label>Alumno de esta migración<input data-field="student_source_ref" value="${esc(f.student_source_ref||'')}" placeholder="Referencia de la fila del alumno"></label><label>Periodo<input data-field="period" type="date" value="${esc(f.period||'')}"></label><label>Vencimiento<input data-field="due_date" type="date" value="${esc(f.due_date||'')}"></label><label>Importe<input data-field="amount" type="number" min="0" step="0.01" value="${esc(f.amount??'')}"></label><label>Concepto<input data-field="concept" value="${esc(f.concept||'')}"></label>`:`<label>Cargo de esta migración<input data-field="charge_source_ref" value="${esc(f.charge_source_ref||'')}" placeholder="Referencia de la fila del cargo"></label><label>Fecha<input data-field="date" type="date" value="${esc(f.date||'')}"></label><label>Importe<input data-field="amount" type="number" min="0.01" step="0.01" value="${esc(f.amount??'')}"></label><label>Método<select data-field="method">${['','transferencia','bizum','efectivo','tarjeta','sepa','terminal','otro'].map(x=>`<option ${x===String(f.method||'')?'selected':''} value="${x}">${x||'Seleccionar…'}</option>`).join('')}</select></label><label>Referencia<input data-field="reference" value="${esc(f.reference||'')}"></label>`}</div>${(r.issues||[]).length?`<p class="warning">${esc(r.issues.join(' · '))}</p>`:''}</article>`;}).join('');
+  const cards=rows.slice(0,200).map((r,i)=>{const f=r.fields||{},kind=['student','charge','payment'].includes(r.kind)?r.kind:'student';const disciplineId=String(f.discipline_id||uniqueMatch(catalog.disciplines,f.discipline_name)||'');const eligibleGroups=catalog.groups.filter(x=>x?.activo!==false&&String(x.disciplina_id)===disciplineId);const groupId=String(f.group_id||uniqueMatch(eligibleGroups,f.group_name)||'');return `<article class="kx-migration-review-row" data-migration-row="${i}" data-source-ref="${esc(r.source_ref||'')}" data-kind="${kind}"><header><label><input type="checkbox" data-import-selected checked> Incluir fila</label><b>${kind==='student'?'Alumno':kind==='charge'?'Cargo':'Pago'}</b><small>${esc(r.file_name)} · Ref. ${esc(r.source_ref||'')}</small></header><div class="kx-migration-fields">${kind==='student'?`<label>Nombre<input data-field="name" value="${esc(f.name||'')}" autocomplete="off"></label><label>Apellidos<input data-field="surname" value="${esc(f.surname||'')}" autocomplete="off"></label><label>Fecha de nacimiento<input data-field="birth_date" type="date" value="${esc(f.birth_date||'')}"></label><label>Correo<input data-field="email" type="email" value="${esc(f.email||'')}"></label><label>Teléfono<input data-field="phone" value="${esc(f.phone||'')}"></label><label>Tutor/a<input data-field="guardian_name" value="${esc(f.guardian_name||'')}"></label><label>Disciplina<select data-field="discipline_id">${option(catalog.disciplines,disciplineId)}</select></label><label>Grupo${groupOption(disciplineId,groupId)}</label><label>Tarifa<select data-field="tariff_id">${option(catalog.tariffs,f.tariff_id)}</select></label>`:kind==='charge'?`<label>Alumno de esta migración<input data-field="student_source_ref" value="${esc(f.student_source_ref||'')}" placeholder="Referencia de la fila del alumno"></label><label>Periodo<input data-field="period" type="date" value="${esc(f.period||'')}"></label><label>Vencimiento<input data-field="due_date" type="date" value="${esc(f.due_date||'')}"></label><label>Importe<input data-field="amount" type="number" min="0" step="0.01" value="${esc(f.amount??'')}"></label><label>Concepto<input data-field="concept" value="${esc(f.concept||'')}"></label>`:`<label>Cargo de esta migración<input data-field="charge_source_ref" value="${esc(f.charge_source_ref||'')}" placeholder="Referencia de la fila del cargo"></label><label>Fecha<input data-field="date" type="date" value="${esc(f.date||'')}"></label><label>Importe<input data-field="amount" type="number" min="0.01" step="0.01" value="${esc(f.amount??'')}"></label><label>Método<select data-field="method">${['','transferencia','bizum','efectivo','tarjeta','sepa','terminal','otro'].map(x=>`<option ${x===String(f.method||'')?'selected':''} value="${x}">${x||'Seleccionar…'}</option>`).join('')}</select></label><label>Referencia<input data-field="reference" value="${esc(f.reference||'')}"></label>`}</div>${(r.issues||[]).length?`<p class="warning">${esc(r.issues.join(' · '))}</p>`:''}</article>`;}).join('');
   return `<section class="kx-migration-review"><div><h3>Datos identificados por KOMBAX Assist</h3><p>${rows.length} fila(s). Completa solo las preguntas pendientes; el agente preparará la importación cuando los datos esenciales estén listos.</p></div><div id="kx-migration-questions" class="kx-migration-questions" role="status" aria-live="polite"></div><div id="kx-migration-updates"></div><div id="kx-migration-result"></div><div class="kx-migration-review-list">${cards}</div><button class="btn btn-primary" id="kx-migration-import">Sí, incorporar estos datos</button><small>Hasta 200 filas por operación. Los alumnos entran como prealta, las cuotas quedan pendientes y los pagos requieren validación. No se actualizan fichas existentes.</small></section>`;
 }
 function selectedMigrationRecords(wrap){
@@ -152,20 +162,25 @@ function restoreMigrationDraft(wrap,ticketId){
 function applyMigrationFieldUpdates(wrap,updates=[]){
   if(!Array.isArray(updates)||!updates.length)return 0;
   const normalized=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  let applied=0;
-  for(const update of updates){
+  const status=wrap.querySelector('#kx-migration-updates');if(!status)return 0;
+  status.replaceChildren();let proposed=0;
+  for(const update of updates.slice(0,200)){
     const card=[...wrap.querySelectorAll('[data-migration-row]')].find(row=>row.dataset.sourceRef===String(update?.source_ref||''));if(!card)continue;
-    for(const [field,value] of Object.entries(update.fields||{}).sort(([a],[b])=>Number(a==='group_name')-Number(b==='group_name'))){
+    for(const [field,value] of Object.entries(update.fields||{})){
       const targetField=field==='discipline_name'?'discipline_id':field==='group_name'?'group_id':field==='tariff_name'?'tariff_id':field;
-      const input=card.querySelector(`[data-field="${targetField}"]`);if(!input||value==null)continue;
-      if(input.options){const option=[...input.options].find(option=>field.endsWith('_name')?normalized(option.textContent)===normalized(value):option.value===String(value));if(!option)continue;input.value=option.value;if(field==='discipline_name'){const group=card.querySelector('[data-field="group_id"]');if(group){group.value='';const map=JSON.parse(group.dataset.options||'{}');[...group.options].forEach((item,index)=>{item.hidden=index>0&&map[item.value]!==input.value;});}}}
-      else input.value=String(value);
-      applied++;
+      const input=[...card.querySelectorAll('[data-field]')].find(x=>x.dataset.field===targetField);if(!input||value==null)continue;
+      let next=String(value),display=next;
+      if(input.options){const options=[...input.options].filter(option=>field.endsWith('_name')?normalized(option.textContent)===normalized(value):option.value===next);if(options.length!==1)continue;next=options[0].value;display=options[0].textContent;}
+      if(input.value===next)continue;
+      const row=document.createElement('article');row.dataset.migrationProposal='pending';const caption=document.createElement('p');
+      caption.textContent=`${M('proposal')} · ${card.dataset.sourceRef} · ${targetField}: ${M('current')} «${input.value||M('empty')}» → «${display}». ${M('notChanged')}`;
+      const accept=document.createElement('button'),keep=document.createElement('button');accept.type=keep.type='button';accept.className=keep.className='btn btn-ghost btn-sm';accept.textContent=M('accept');keep.textContent=M('keep');const old=input.value;
+      accept.onclick=()=>{if(!input.isConnected||input.value!==old){caption.textContent=M('changed');accept.disabled=true;return;}if(input.options&&![...input.options].some(o=>o.value===next&&!o.hidden)){caption.textContent=M('invalid');accept.disabled=true;return;}input.value=next;input.dispatchEvent(new Event('change',{bubbles:true}));row.dataset.migrationProposal='resolved';accept.disabled=keep.disabled=true;updateMigrationGuidance(wrap);};
+      keep.onclick=()=>{row.dataset.migrationProposal='resolved';accept.disabled=keep.disabled=true;updateMigrationGuidance(wrap);};
+      row.append(caption,accept,keep);status.append(row);proposed++;
     }
   }
-  updateMigrationGuidance(wrap);
-  const status=wrap.querySelector('#kx-migration-updates');if(status&&applied)status.innerHTML=`<p class="kx-migration-ai-updates" role="status">El agente ha propuesto ${applied} dato(s) a partir de tu respuesta. Comprueba los campos resaltados antes de autorizar la incorporación.</p>`;
-  return applied;
+  updateMigrationGuidance(wrap);return proposed;
 }
 function migrationQuestions(records=[],wrap=null){
   const questions=[],studentRefs=new Set(records.filter(r=>r.kind==='student').map(r=>r.source_ref)),charges=new Map(records.filter(r=>r.kind==='charge').map(r=>[r.source_ref,r]));
@@ -188,6 +203,7 @@ function migrationQuestions(records=[],wrap=null){
       ask(!f.method,'¿cuál fue el método de pago?');
     }
   }
+  if(wrap?.querySelector('[data-migration-proposal="pending"]'))questions.push(M('review'));
   return questions;
 }
 function migrationFollowups(records=[]){
@@ -255,6 +271,13 @@ async function refreshChat(wrap,ticketId,{migration=false,support=false,tenantRe
 async function sendChat(wrap,ticketId,{migration=false,support=false,specialty=DEFAULT_ASSIST_SPECIALIST,forcedMessage='',tenantRefValue='',context={}}={}){
   const textarea=wrap.querySelector('#kx-assist-input'),send=wrap.querySelector('#kx-assist-send'),status=wrap.querySelector('#kx-assist-status'),message=String(forcedMessage||textarea?.value||'').trim();if(!message)return;
   if(wrap.dataset.kxChatSending==='1')return null;
+  const billingIntent=!support&&!migration?assistBillingIntent(message):null;
+  if(billingIntent){const container=wrap.querySelector('#kx-assist-thread');if(container){container.querySelector('.kx-assist-welcome')?.remove();const article=document.createElement('article');container.append(article);mountBillingAssist(article,tenantRefValue,{intent:billingIntent});if(textarea&&!forcedMessage)textarea.value='';container.scrollTop=container.scrollHeight;}return null;}
+  const createIntent=!support&&!migration?assistCreationIntent(message):null;
+  if(createIntent){const container=wrap.querySelector('#kx-assist-thread');if(container){container.querySelector('.kx-assist-welcome')?.remove();const article=document.createElement('article');container.append(article);mountAssistCreation(article,tenantRefValue,{intent:createIntent,request:message});if(textarea&&!forcedMessage)textarea.value='';container.scrollTop=container.scrollHeight;}return null;}
+  const readIntent=!support&&!migration?assistReadIntent(message):'';
+  if(readIntent){const container=wrap.querySelector('#kx-assist-thread');if(container){container.querySelector('.kx-assist-welcome')?.remove();const article=document.createElement('article');container.append(article);mountAssistTools(article,tenantRefValue,{intent:readIntent,question:message});if(textarea&&!forcedMessage)textarea.value='';container.scrollTop=container.scrollHeight;}return null;}
+  if(!support&&!window.confirm(C('paidConfirm')))return null;
   wrap.dataset.kxChatSending='1';
   const thread=wrap.querySelector('#kx-assist-thread');
   if(thread){
@@ -392,6 +415,8 @@ export async function openKombaxAssist(ticketId=null,context={},specialty=DEFAUL
     if(title)title.textContent=specialist.title;
     if(description)description.textContent=specialist.description;
   }
+  const groundedHost=root.querySelector('.kx-assist-quick-prompts');
+  if(groundedHost){const b=document.createElement('button');b.type='button';b.textContent=C('directTools');b.onclick=()=>{const thread=root.querySelector('#kx-assist-thread');if(thread){mountAssistTools(thread,ref);thread.scrollTop=thread.scrollHeight;}};groundedHost.append(b);}
   const specialtyBadge=root.querySelector('.kx-assist-management-chat .kx-assist-context');
   if(specialtyBadge){const badge=document.createElement('small');badge.textContent=`Especialidad activa: ${specialist.label}`;specialtyBadge.append(badge);}
   const recommended=root.querySelector('.kx-assist-management-chat [data-kx-assist-prompt]');
@@ -421,19 +446,29 @@ export async function openKombaxMigrations(ticketId=null,context={}){
   root.dataset.kxMigrationCanImport=ref.startsWith('club:')?'true':'false';
   migrationWrap.dataset.kxMigrationCanImport=ref.startsWith('club:')?'true':'false';
   bindMigrationUpload(root,ticketId,ref);await refreshChat(root,ticketId,{migration:true,tenantRefValue:ref});
-  migrationWrap?.addEventListener('click',e=>{
+  migrationWrap?.addEventListener('click',async e=>{
     const destination=e.target.closest('[data-kx-import-check]');
     if(destination){location.hash=destination.dataset.kxImportCheck==='students'?'#members':'#finance';return;}
     const button=e.target.closest('#kx-migration-import');if(!button)return;
     const {records,questions}=updateMigrationGuidance(migrationWrap);
     if(!records.length){toast('Selecciona al menos un registro.','error');return;}
     if(questions.length){toast('Completa primero los datos que pregunta KOMBAX Assist.','error');migrationWrap.querySelector('#kx-migration-questions')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    const migrationContext=accountContextKey(state.session),migrationGeneration=assistContextGeneration;
+    try{
+      button.disabled=true;
+      const check=await backend.globalReadRpc('app_kx_migration_conflicts_v1',{p_ticket_id:ticketId,p_records:records});
+      if(!migrationWrap.isConnected||migrationContext!==accountContextKey(state.session)||migrationGeneration!==assistContextGeneration)return;
+      if(check?.ok!==true||!Array.isArray(check.conflicts))throw Error('KX_MIGRATION_PREFLIGHT_INVALID');
+      if(check.conflicts.length){const target=migrationWrap.querySelector('#kx-migration-updates');if(target){const p=document.createElement('p');p.className='warning';p.textContent=M('duplicates')+' '+check.conflicts.map(c=>c.source_ref).join(' · ');target.prepend(p);}return;}
+    }catch{toast(M('preflightFailure')+' KX_MIGRATION_PREFLIGHT','error');return;}finally{button.disabled=false;}
+    if(!migrationWrap.isConnected||migrationContext!==accountContextKey(state.session)||migrationGeneration!==assistContextGeneration)return;
     const counts=records.reduce((sum,row)=>(sum[row.kind]=(sum[row.kind]||0)+1,sum),{});
-    const detail=`¿Autorizas a KOMBAX Assist a incorporar ${counts.student||0} alumnos como prealta, ${counts.charge||0} cuotas pendientes y ${counts.payment||0} pagos pendientes de validación en este club? Los duplicados se omitirán. Revisa después las fichas y los cobros.`;
+    const detail=`¿Autorizas a KOMBAX Assist a incorporar ${counts.student||0} alumnos como prealta, ${counts.charge||0} cuotas pendientes y ${counts.payment||0} pagos pendientes de validación en este club? Los duplicados detectados por el servidor no se modificarán y aparecerán en el resumen. No se envían invitaciones ni se realizan cobros. Revisa después las fichas y los cobros.`;
     confirmDialog('Autorizar incorporación de datos',detail,async()=>{
       button.disabled=true;
       try{
-        const result=await repos.customerOps.migrationImport(ticketId,crypto.randomUUID(),records);
+        if(!migrationWrap.isConnected||migrationContext!==accountContextKey(state.session)||migrationGeneration!==assistContextGeneration)throw Error('KX_MIGRATION_CONTEXT_CHANGED');
+        const result=await backend.globalWriteRpc('app_kx_migration_import_checked_v1',{p_ticket_id:ticketId,p_request_id:crypto.randomUUID(),p_records:records});
         if(result?.ok!==true)throw new Error('No se confirmó la importación.');
         await refreshChat(root,ticketId,{migration:true,tenantRefValue:ref});
         const summary=`Incorporación terminada: ${result.students||0} alumnos, ${result.charges||0} cuotas y ${result.payments_pending_review||0} pagos pendientes de validación. ${result.skipped_duplicates||0} duplicado(s) omitido(s). Ve a Alumnos y Finanzas para comprobarlos.`;

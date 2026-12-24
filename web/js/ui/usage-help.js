@@ -1,3 +1,8 @@
+import {assistBillingIntent} from '../core/assist-billing-docs.js';
+import {mountBillingAssist} from './assist-billing-docs.js';
+import {assistGroundedCopy as C} from '../i18n/assist-grounded-copy.js';
+import {assistReadIntent} from '../core/assist-grounded.js';
+import {mountAssistTools} from './assist-grounded-tools.js';
 import {state} from '../core/state.js';
 import {esc} from '../core/utils.js';
 import {getLocale} from '../i18n/index.js';
@@ -199,6 +204,10 @@ async function answer(){
  const captured=epoch;questionHistory=helpSafeHistory(conversation);question=text;message(question,'user');input.value='';root.querySelector('.kx-help-suggestions').hidden=true;busy=true;quotaLine();
  try{
   await new Promise(resolve=>requestAnimationFrame(resolve));
+  const billingIntent=assistBillingIntent(question);
+  if(billingIntent){if(captured===epoch){const article=message(C('localRead'));mountBillingAssist(article,context.tenantRef,{intent:billingIntent});}return;}
+  const readIntent=context.userId?assistReadIntent(question):'';
+  if(readIntent){if(captured===epoch){const article=message(C('localRead'));mountAssistTools(article,context.tenantRef,{intent:readIntent,question,identityLabel:context.name});}return;}
   const greeting=helpSmallTalk(question);if(greeting){if(captured===epoch)message(L(greeting));return;}
   // Resolve entitlement before choosing AI or guide. A catalog hit no longer bypasses conversation.
   if(context.userId)await loadQuota();if(captured!==epoch)return;
@@ -206,7 +215,7 @@ async function answer(){
   if(captured!==epoch)return;
   const topics=helpConversationTopics(catalog||[],question,audienceContext(),questionHistory,4);
   busy=false;quotaLine();
-  if(canUseAi()){const answered=await askAi({quiet:true});if(captured!==epoch||answered)return;}
+  if(canUseAi()&&(channel!=='paid'||window.confirm(C('paidConfirm')))){const answered=await askAi({quiet:true});if(captured!==epoch||answered)return;}
   localReply(question,topics);
  }catch{if(captured===epoch)message(L('No he podido consultar la información ahora. Tu pregunta sigue aquí; puedes intentarlo de nuevo.'));}
  finally{if(captured===epoch){busy=false;quotaLine();}}

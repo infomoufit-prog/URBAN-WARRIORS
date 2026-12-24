@@ -553,7 +553,11 @@ export const repos={
   payments:{
     connectStatus:(subject_type,subject_id)=>backend.invokeFunction('stripe-connect',{action:'status',subject_type,subject_id},25000),
     connectOnboarding:(subject_type,subject_id)=>backend.invokeFunction('stripe-connect',{action:'onboarding',subject_type,subject_id},35000),
-    paymentMethodsStatus:(subject_type,subject_id)=>backend.globalReadRpc('app_stripe_payment_methods_status_r81',{p_subject_type:subject_type,p_subject_id:subject_id}),
+    paymentMethodsStatus:async(subject_type,subject_id)=>{
+      const status=await backend.globalReadRpc('app_stripe_payment_methods_status_r81',{p_subject_type:subject_type,p_subject_id:subject_id});
+      const mode=await backend.invokeFunction('stripe-environment',{subject_type,subject_id},2000).catch(()=>null);
+      return {...status,livemode:mode?.source==='configured_connect_api_mode'&&typeof mode.livemode==='boolean'?mode.livemode:null};
+    },
     paymentMethodToggle:(subject_type,subject_id,method,enabled)=>backend.globalWriteRpc('app_stripe_payment_method_toggle_r80',{p_subject_type:subject_type,p_subject_id:subject_id,p_method:method,p_enabled:!!enabled}),
     payerOptions:(club_id)=>backend.globalReadRpc('app_stripe_payer_options_r80',{p_club_id:club_id}),
     sepaSetup:(fee_id)=>backend.invokeFunction('stripe-sepa',{action:'setup',fee_id,request_id:crypto.randomUUID()},35000),
@@ -1613,8 +1617,8 @@ export const repos={
       const path=`${session().club_id}/${socioId}/${Date.now()}-${crypto.randomUUID?.()||Math.random().toString(36).slice(2)}.${ext}`;
       await backend.upload('member-documents',path,file,false);
       try{
-        const created=await mutation('documento.registrar',{socio_id:socioId,nombre:meta.nombre||file.name,tipo:meta.tipo||'otro',storage_path:path,mime_type:file.type||null,tamano_bytes:file.size,visible_familia:meta.visible_familia!==false});
-        await mutation('documento.actualizar',{documento_id:created.id,nombre:meta.nombre||file.name,tipo:meta.tipo||'otro',fecha_documento:meta.fecha_documento||null,observaciones:meta.observaciones||null,firmado:meta.firmado===true,visible_familia:meta.visible_familia!==false});
+        const created=await mutation('documento.registrar',{socio_id:socioId,nombre:meta.nombre||file.name,tipo:meta.tipo||'otro',storage_path:path,mime_type:file.type||null,tamano_bytes:file.size,visible_familia:meta.visible_familia===true});
+        await mutation('documento.actualizar',{documento_id:created.id,nombre:meta.nombre||file.name,tipo:meta.tipo||'otro',fecha_documento:meta.fecha_documento||null,observaciones:meta.observaciones||null,firmado:meta.firmado===true,visible_familia:meta.visible_familia===true});
         if(meta.reemplaza_id){await mutation('documento.archivar',{documento_id:meta.reemplaza_id,estado:'sustituido',reemplazado_por:created.id});}
         return created;
       }catch(e){await backend.remove('member-documents',path).catch(()=>{});throw e;}
