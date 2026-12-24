@@ -10,7 +10,8 @@ const copy={
  fil:['Alisin ang draft','Kanselahin ang event','Inaalis ang draft na hindi pa inilalathala at pinapanatili ang kasaysayan.','Isinasara ang access at itinatala ang refund; walang paglilipat ng pera.','Dahilan','Kumpirmahin','Naitala ang operasyon','Nakansela ang event · hindi valid ang QR','Nakabinbin ang refund','Walang poster']
 };
 const keys=['retire','cancel','retireBody','cancelBody','reason','confirm','done','cancelledTicket','refundPending','noPoster'];
-export const eventLifecycleCopy=key=>(copy[getLocale().split('-')[0]]||copy.en)[keys.indexOf(key)]||key;
+const editorialCopies={es:['Publicado en KOMBAX','Excluido de Descubrir'],en:['Published in KOMBAX','Excluded from Discover'],fr:['Publié dans KOMBAX','Exclu de Découvrir'],pt:['Publicado no KOMBAX','Excluído de Descobrir'],it:['Pubblicato su KOMBAX','Escluso da Scopri'],de:['In KOMBAX veröffentlicht','Nicht in Entdecken'],th:['เผยแพร่ใน KOMBAX','ไม่แสดงใน Discover'],fil:['Nailathala sa KOMBAX','Hindi kasama sa Discover']};
+export const eventLifecycleCopy=key=>{const locale=getLocale().split('-')[0],index=['publishedKombax','excludedDiscover'].indexOf(key);return index>=0?(editorialCopies[locale]||editorialCopies.en)[index]:(copy[locale]||copy.en)[keys.indexOf(key)]||key;};
 
 // Lifecycle RPC failures must describe the next safe action rather than disclose internal errors.
 const lifecycleErrors={

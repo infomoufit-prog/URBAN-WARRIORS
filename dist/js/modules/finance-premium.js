@@ -1,3 +1,4 @@
+import {financeExpenseCopy as financeLabel} from '../i18n/finance-expenses-copy.js';
 import { billingDocButton, billingReviewButton, bindBillingDocs } from './billing-documents.js';
 import { expenseButton, bindExpenseButton, openFinanceReportPreview } from './finance-expenses.js';
 import {openHistoricalFinance} from './historical-finance.js';
@@ -19,7 +20,7 @@ import { financeNavigationView, financeTabs, showPendingFinance } from './financ
 
 const cid=()=>state.session?.club_id, enc=v=>encodeURIComponent(String(v??'')), PAGE=20, EXPLORER_PAGE=20;
 const labelCat=x=>({cuota:'Cuota',matricula:'Matrícula',licencia:'Licencia',material:'Material',competicion:'Competición',evento:'Evento',desplazamiento:'Desplazamiento',otro:'Otro'}[x]||x||'Otro');
-const labelAge=x=>({sin_vencer:'Sin vencer','1_15':'1–15 días','16_30':'16–30 días','31_60':'31–60 días','60_plus':'+60 días'}[x]||x||'');
+const labelAge=x=>({sin_vencer:financeLabel('Pendiente de vencimiento'),'1_15':'1–15 días','16_30':'16–30 días','31_60':'31–60 días','60_plus':'+60 días'}[x]||x||'');
 const labelState=x=>({pendiente_abierto:'Pendiente',vencido_abierto:'Vencido',cobrado:'Cobrado',pendiente:'Pendiente',parcialmente_pagada:'Parcial',vencida:'Vencido',pagada:'Pagado',anulada:'Anulado',exenta:'Exento'}[x]||x||'Todos');
 const stripeStatusLabel=x=>({not_configured:'Cobros con tarjeta sin configurar',pending:'Configuración de cobros pendiente',action_required:'Stripe necesita información',verification_pending:'Verificación de Stripe en curso',restricted:'Cobros temporalmente restringidos',active:'Cobros con tarjeta activos'}[x]||'Cobros con tarjeta sin configurar');
 const stripeState=(enabled,label)=>`<div class="fv2-connect-state ${enabled?'ok':'pending'}"><span>${enabled?'✓':'○'}</span><div><strong>${esc(label)}</strong><small>${enabled?'Activo':'Pendiente'}</small></div></div>`;
@@ -83,7 +84,7 @@ function filtersHtml(d){return `<div class="fv2-filters"><label>Año<select id="
 function kpis(s={},d={}){const debt=Number(s.alumnos_con_deuda||0);const items=[
   {label:'Generado',value:money(s.generado||0),note:'Cargos del periodo',kind:'clear'},
   {label:'Cobrado',value:money(s.cobrado||0),note:'Pagos validados',kind:'estado',filter:'cobrado'},
-  {label:'Pendiente',value:money(s.pendiente||0),note:`${debt} alumno${debt===1?'':'s'} con deuda`,kind:'estado',filter:'pendiente_abierto'},
+  {label:'Pendiente',value:money(s.pendiente||0),note:financeLabel('Alumnos con saldo pendiente')+': '+debt,kind:'estado',filter:'pendiente_abierto'},
   {label:'Vencido',value:money(s.vencido||0),note:'Saldo fuera de plazo',kind:'estado',filter:'vencido_abierto'},
   {label:'Próx. 30 días',value:money(d.forecast_30d||0),note:'Saldo con vencimiento próximo',kind:'aging',filter:'sin_vencer'},
   {label:'Morosidad',value:`${Number(d.morosidad_pct||0).toLocaleString(kxLocaleTag(kxGetLocale()),{minimumFractionDigits:1,maximumFractionDigits:1})} %`,note:'Vencido sobre saldo pendiente',kind:'estado',filter:'vencido_abierto'}
@@ -206,7 +207,7 @@ export async function renderFinancePremium({openNewCharge=false,restoreNav=false
     const nav=financeNavigationView(tab,{canCharge:roles().some(r=>['direccion','secretaria','economia'].includes(r)),canRegisterPayment:has(state.session,'paymentAdmin'),canHistorical:has(state.session,'paymentAdmin'),pending:D.pending_validation,locale:kxGetLocale()});
 
     let content='';
-    if(tab==='summary')content=`<div class="fv2-shell">${kpis(D.summary,D)}${financeFilterTools(R)}${filterContext(R)}<div class="fv2-dashboard-grid">${premiumPanel('HISTOGRAMA','12 meses · generado, cobrado y pendiente','Pulsa una barra, una serie o un mes para filtrar el detalle.',`<div class="fv2-desktop-chart">${histogram(D.months)}</div><div class="fv2-mobile-chart">${histogramResponsive(D.months,6)}</div>`)}${premiumPanel('RIESGO','Antigüedad de deuda','Distribución clicable del saldo pendiente.',aging(D.aging))}</div><div class="fv2-breakdowns">${premiumPanel('COMPOSICIÓN','Cargos por categoría','Cada barra filtra el dashboard completo.',categoryBreakdown(D.categories||[]))}${premiumPanel('ACTIVIDAD','Distribución por grupo / disciplina','Atribución según afiliación activa actual.',dimensionBreakdown(D))}</div>${card(`Detalle reciente · ${D.total_rows||0} cargos`,charges((D.rows||[]).slice(0,10))+`<div class="fv2-actions" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="view-all-charges">Ver todos los cargos</button></div>`)}</div>`;
+    if(tab==='summary')content=`<div class="fv2-shell">${kpis(D.summary,D)}${financeFilterTools(R)}${filterContext(R)}<div class="fv2-dashboard-grid">${premiumPanel('HISTOGRAMA','12 meses · generado, cobrado y pendiente','Pulsa una barra, una serie o un mes para filtrar el detalle.',`<div class="fv2-desktop-chart">${histogram(D.months)}</div><div class="fv2-mobile-chart">${histogramResponsive(D.months,6)}</div>`)}${premiumPanel('RIESGO',financeLabel('Vencimientos del saldo pendiente'),'Distribución clicable del saldo pendiente.',aging(D.aging))}</div><div class="fv2-breakdowns">${premiumPanel('COMPOSICIÓN','Cargos por categoría','Cada barra filtra el dashboard completo.',categoryBreakdown(D.categories||[]))}${premiumPanel('ACTIVIDAD','Distribución por grupo / disciplina','Atribución según afiliación activa actual.',dimensionBreakdown(D))}</div>${card(`Detalle reciente · ${D.total_rows||0} cargos`,charges((D.rows||[]).slice(0,10))+`<div class="fv2-actions" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="view-all-charges">Ver todos los cargos</button></div>`)}</div>`;
     const note=localizeSystemText('Elige un cargo pendiente y pulsa Registrar cobro para anotar el pago recibido.',kxGetLocale());
     if(tab==='charges'&&filters.estado==='pendiente_abierto'&&has(state.session,'paymentAdmin'))content='<p class="fv2-quick-payment-note">'+esc(note)+'</p>';
     if(tab==='charges')content+=`${financeFilterTools(R)}${filterContext(R)}${card(`Cargos · ${D.total_rows||0}`,charges(D.rows)+pagination(D))}`;

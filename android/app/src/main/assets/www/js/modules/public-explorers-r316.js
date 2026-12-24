@@ -6,7 +6,7 @@ import {explorerCopy as L} from '../i18n/explorers-r316-copy.js';
 import {publicEventVisual as eventVisual} from '../core/public-event-art-r337.js';
 const addEventVisual=(mount,record,preferPoster=false)=>{
  const src=eventVisual(record,{preferPoster});if(!mount||!src)return;
- const image=document.createElement('img');image.src=src;image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.remove(),{once:true});mount.append(image);
+ const image=document.createElement('img');image.src=src;image.alt='';image.loading='lazy';if(preferPoster||!record.banner_url||src===eventVisual(record,{preferPoster:true}))image.style.objectFit='contain';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.remove(),{once:true});mount.append(image);
 };
 const addMedia=(mount,record,copy)=>{
  if(!mount||!uuid.test(record?.id||'')||!['photo','video'].includes(record.kind))return;

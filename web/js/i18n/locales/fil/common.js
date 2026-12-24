@@ -61,6 +61,7 @@ export default {
     "comingSoon": "Magiging available sa susunod na translation release"
   },
   "translation": {
+    "detectLanguage": "Tukuyin ang wika",
     "seeTranslation": "Tingnan ang salin",
     "viewOriginal": "Tingnan ang orihinal",
     "translating": "Isinasalin…",

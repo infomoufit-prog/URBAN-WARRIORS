@@ -14,6 +14,7 @@ insert into miembros_club values('${A}','${C}',true,'direccion'),('${A}','${D}',
 insert into kx_entity_docs_private.documents values('${E}','${A}','vigente','facturas'),('${F}','${B}','vigente','gastos'),('${D}','${A}','vigente','gastos');
 insert into pagos values('${A}','validado',25,'2026-01-03'),('${A}','pendiente',15,'2026-01-04'),('${B}','validado',125,'2026-01-03');`);
 await db.exec(await readFile(new URL('../supabase/deploy/core_2027_finance_expenses_REVIEW.sql',import.meta.url),'utf8'));
+await db.exec(await readFile(new URL('../supabase/deploy/core_2027_finance_report_supplier_tax_REVIEW.sql',import.meta.url),'utf8'));
 await db.exec(`set role authenticated;set app.actor='${C}'`);
 const p={date:'2026-01-03',provider:'Proveedor aislado',provider_tax_id:'DEMO',invoice_number:'DEMO-1',concept:'Fixture',base:'10.00',vat:'2.10',document_id:E};
 const create=x=>db.query('select public.app_kx_finance_expense_create_v1($1,$2::jsonb) as id',[A,JSON.stringify(x)]);
@@ -27,7 +28,7 @@ await assert.rejects(db.query('select public.app_kx_finance_expense_paid_v1($1,$
 const balance=async club=>(await db.query('select public.app_kx_finance_expenses_v1($1,$2,$3) as data',[club,'2026-01-01','2026-12-31'])).rows[0].data;
 const result=await balance(A);
 assert.deepEqual(result.summary,{income_received:25,expense_recorded:12.1,expense_paid:12.1,cash_balance:12.9,vat_received:2.1});
-assert.equal(result.rows.length,1);
+assert.equal(result.rows.length,1);assert.equal(result.rows[0].provider_tax_id,'DEMO');
 await db.query('select public.app_kx_finance_budget_save_v1($1,2026,$2,100)',[A,'']);
 assert.deepEqual((await db.query('select public.app_kx_finance_budget_v1($1,2026) data',[A])).rows[0].data,[{project:'',budget:100,executed:12.1,remaining:87.9}]); await assert.rejects(balance(B),/FORBIDDEN/);
 await db.query('select public.app_kx_finance_fiscal_save_v1($1,$2::jsonb)',[A,JSON.stringify({legal_name:'Fixture',tax_id:'DEMO',fiscal_address:'Fixture'})]);

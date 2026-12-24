@@ -28,6 +28,7 @@ for(const CONTEXT of ['deploy-preview','branch-deploy']){
 }
 const target=path.join(root,'publish');
 if(await fs.stat(target).catch(()=>null)){
+ assert.equal(await fs.stat(path.join(target,'qa','activation-demo.html')).then(()=>true,()=>false),false,'local demo walkthrough must not be published');
  for(const name of ['demo-sport','demo-showcase','demo-events'])assert.equal(await fs.stat(path.join(target,'assets',name)).then(()=>true,()=>false),false);
  const examples=await import(new URL('../publish/js/modules/sport-examples.js',import.meta.url));assert.equal(examples.SPORT_EXAMPLES.length,0);
  const guide=await import(new URL('../publish/js/modules/sport-card-guide-model.js',import.meta.url));

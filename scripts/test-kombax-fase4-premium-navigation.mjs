@@ -10,7 +10,7 @@ function html(type,modules,options={}){
 }
 function tabs(markup,id){return (markup.match(new RegExp(`data-module="${id}"`,'g'))||[]).length;}
 for(const type of managedIdentityNavigationTypes){
- const s=html(type,['public_profile','social','events','showcase']);
+ const s=html(type,['public_profile','social','events','showcase','discover']);
  ok(s.includes('kx-premium-profile-nav'),`${type}: navegación premium`);
  ok(s.includes(`data-nav-type="${type}"`),`${type}: entorno visual propio`);
  ok(tabs(s,'overview')===1,`${type}: inicio único`);
@@ -18,10 +18,12 @@ for(const type of managedIdentityNavigationTypes){
  ok(tabs(s,'explore')===1,`${type}: explorar disponible`);
  ok(tabs(s,'social')===1,`${type}: Social no duplicado`);
  ok(tabs(s,'showcase')===1,`${type}: Showcase no duplicado`);
+ ok(s.indexOf('data-module="social"')<s.indexOf('events-product-nav')&&s.indexOf('events-product-nav')<s.indexOf('showcase-product-nav')&&s.indexOf('showcase-product-nav')<s.indexOf('data-module="discover"'),`${type}: orden compartido Club`);
+ ok(s.includes('kx-product-direct kx-profile-product-discover'),`${type}: Descubrir con tarjeta LED`);
  ok(tabs(s,'events')===1,`${type}: Events no duplicado`);
  ok(tabs(s,'public_profile')===0&&tabs(s,'identity_profile')===1,`${type}: un solo Mi perfil contextual, sin duplicado público en el menú`);
  ok(s.indexOf('data-module="identity_profile"')<s.indexOf('data-module="social"'),`${type}: perfil antes de Social`);
- ok(s.indexOf('kx-sidebar-resources')<s.indexOf('kx-premium-nav-caption'),`${type}: productos y recursos antes del área propia`);
+ ok(s.indexOf('kx-sidebar-resources')>s.indexOf('kx-premium-nav-caption'),`${type}: productos antes del área propia y ayuda al final`);
  ok(!/kx-premium-nav-group[^>]*\sopen(?:\s|>)/.test(s),`${type}: herramientas plegadas inicialmente`);
  ok(s.includes('Explorar Showcase'),`${type}: catálogo público diferenciado de vendedor`);
 }

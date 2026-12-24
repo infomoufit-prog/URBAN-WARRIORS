@@ -64,6 +64,7 @@ export default {
     "comingSoon": "Available in an upcoming translation release"
   },
   "translation": {
+    "detectLanguage": "Detect language",
     "seeTranslation": "See translation",
     "viewOriginal": "View original",
     "translating": "Translating…",

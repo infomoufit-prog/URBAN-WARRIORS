@@ -1,3 +1,6 @@
+import {attachmentScope,inspectMigrationFiles,migrationAttachmentHandoff,migrationAccept,csvStudentReview} from '../core/assist-attachments.js';
+import {attachmentPreparationCopy,localCsvReviewCopy} from '../i18n/assist-guide-privacy-copy.js';
+import {usageWorkspaceContext} from '../ui/personal-navigation.js';
 import {assistBillingIntent} from '../core/assist-billing-docs.js';
 import {mountBillingAssist} from '../ui/assist-billing-docs.js';
 import {assistGroundedCopy as C,assistMigrationCopy as M} from '../i18n/assist-grounded-copy.js';
@@ -13,7 +16,7 @@ import { esc, dtFmt, humanError } from '../core/utils.js';
 import { openDetail, toast, setMainHtml, pageHeader, confirmDialog, closeModal, subviewActions, bindSubviewActions, goBackOrFallback } from '../ui/components.js';
 import { conversationChannelTabs, bindConversationChannelTabs } from '../ui/conversation-ui.js';
 import { ASSIST_SPECIALISTS, DEFAULT_ASSIST_SPECIALIST, assistSpecialist, specialistFromSubject } from '../core/assist-specialists.js';
-import { t, formatDate, formatNumber } from '../i18n/index.js';
+import { t, formatDate, formatNumber,getLocale } from '../i18n/index.js';
 
 const STATUS={OPEN:'Solicitud recibida',AI_REVIEW:'Analizando',WAITING_USER:'Necesita revisión',AI_RESOLVED:'Listo para confirmar',GUIDED_SESSION:'Chat activado',ESCALATED:'Revisión especializada',HUMAN_REVIEW:'Revisión humana',RESOLVED:'Completado',CLOSED:'Cerrado'};
 const CATEGORY_LABEL={MANAGEMENT:'Asistencia de gestión',GENERAL:'Soporte KOMBAX',MIGRATION:'Migración de datos',ONBOARDING:'Configuración inicial',INCIDENT:'Incidencia técnica',SECURITY:'Seguridad',DATA_LOSS:'Pérdida de datos',CRITICAL_PERMISSIONS:'Permisos críticos'};
@@ -21,7 +24,7 @@ const SUPPORT_EMAIL='soporte@kombax.es';
 const PRIVACY_EMAIL='privacidad@kombax.es';
 const SECURITY_EMAIL='seguridad@kombax.es';
 const CHILD_SAFETY_EMAIL='childsafety@kombax.es';
-const migrationAccept='.pdf,.xlsx,.xls,.csv,.jpg,.jpeg,.png,.webp';
+const A=i=>attachmentPreparationCopy(i,getLocale());
 const CLUB_ORG_ASSIST_ROLES=new Set(['direccion','coordinacion','secretaria','economia']);
 const migrationDrafts=new Map();
 let assistContextGeneration=0;window.addEventListener(accountContextChanged,()=>assistContextGeneration++);
@@ -242,6 +245,9 @@ function assistErrorMessage(error,{support=false}={}){
 }
 async function refreshChat(wrap,ticketId,{migration=false,support=false,tenantRefValue=''}={}){
   const ref=tenantRefValue||clubOrgTenantRef();
+  const origin=wrap.querySelector('#kx-assist-thread'),generation=assistContextGeneration,key=accountContextKey(state.session),scope=migration?attachmentScope(state.session,usageWorkspaceContext(),ref):null;
+  const check=()=>{if(!origin?.isConnected||origin!==wrap.querySelector('#kx-assist-thread')||generation!==assistContextGeneration||key!==accountContextKey(state.session)||(migration&&(!scope||scope!==attachmentScope(state.session,usageWorkspaceContext(),ref))))throw Error('KX_ASSIST_CONTEXT_CHANGED');};
+  check();
   const [messages,dashboard,preview,supportStatus,migrationJob]=await Promise.all([
     repos.customerOps.messages(ticketId,100).catch(()=>[]),
     !support&&ref?repos.customerOps.dashboard(ref).catch(()=>null):Promise.resolve(null),
@@ -249,10 +255,10 @@ async function refreshChat(wrap,ticketId,{migration=false,support=false,tenantRe
     support?repos.customerOps.supportGuidedStatus(ticketId).catch(()=>null):Promise.resolve(null),
     migration?repos.customerOps.migrationJob(ticketId).catch(()=>null):Promise.resolve(null)
   ]);
-  const thread=wrap.querySelector('#kx-assist-thread');if(thread){thread.innerHTML=messageBubbles(messages,{migration,support});thread.scrollTop=thread.scrollHeight;}
+  check();const thread=origin;if(thread){thread.innerHTML=messageBubbles(messages,{migration,support});thread.scrollTop=thread.scrollHeight;}
   const interactionCount=messages.filter(x=>String(x.role||'').toUpperCase()==='USER').length;
   const creditSnapshot=!support&&ref&&interactionCount>0&&interactionCount%5===0?await repos.customerOps.aiCredits(ref).catch(()=>null):null;
-  const creditSlot=wrap.querySelector('#kx-ai-credit-slot');if(creditSlot&&creditSnapshot)creditSlot.innerHTML=creditControl(creditSnapshot);
+  check();const creditSlot=wrap.querySelector('#kx-ai-credit-slot');if(creditSlot&&creditSnapshot)creditSlot.innerHTML=creditControl(creditSnapshot);
   const quota=wrap.querySelector('#kx-assist-live-quota');
   if(quota){
     const used=messages.filter(x=>String(x.role||'').toUpperCase()==='USER').length;
@@ -264,7 +270,7 @@ async function refreshChat(wrap,ticketId,{migration=false,support=false,tenantRe
   }
   let migrationData=null,catalog={};
   if(migration){[migrationData,catalog]=await Promise.all([repos.customerOps.migrationRecords(ticketId).catch(()=>null),repos.customerOps.migrationCatalog(tenantRefValue||clubOrgTenantRef()).then(c=>({disciplines:c.disciplines||[],groups:c.groups||[],tariffs:c.tariffs||[]}))]);}
-  const migrationBox=wrap.querySelector('#kx-migration-live');if(migrationBox&&preview){captureMigrationDraft(wrap,ticketId);migrationBox.innerHTML=`${migrationFileRows(preview)}${migrationReviewPanel(migrationData,catalog)}`;decorateMigrationRelations(wrap);restoreMigrationDraft(wrap,ticketId);syncMigrationGroupOptions(wrap);updateMigrationGuidance(wrap);}
+  check();const migrationBox=wrap.querySelector('#kx-migration-live');if(migrationBox&&preview){captureMigrationDraft(wrap,ticketId);migrationBox.innerHTML=`${migrationFileRows(preview)}${migrationReviewPanel(migrationData,catalog)}`;decorateMigrationRelations(wrap);restoreMigrationDraft(wrap,ticketId);syncMigrationGroupOptions(wrap);updateMigrationGuidance(wrap);}
   const jobBox=wrap.querySelector('#kx-ai-migration-job');if(jobBox&&migrationJob){const used=asNumber(migrationJob.credits_used),pending=asNumber(migrationJob.pending),max=asNumber(migrationJob.next_reservation_max);jobBox.innerHTML=`<strong>${asNumber(migrationJob.files)} fichas o archivos · ${asNumber(migrationJob.ready)} preparados · ${asNumber(migrationJob.needs_review)} necesitan revisión</strong><p>${formatNumber(used,{maximumFractionDigits:2})} Créditos IA utilizados en este trabajo${pending?` · Para el siguiente análisis se reservan hasta ${Math.ceil(max)} créditos; se liberará lo no utilizado.`:''}</p>`;}
   return {messages,dashboard,preview,supportStatus,migrationJob};
 }
@@ -277,7 +283,10 @@ async function sendChat(wrap,ticketId,{migration=false,support=false,specialty=D
   if(createIntent){const container=wrap.querySelector('#kx-assist-thread');if(container){container.querySelector('.kx-assist-welcome')?.remove();const article=document.createElement('article');container.append(article);mountAssistCreation(article,tenantRefValue,{intent:createIntent,request:message});if(textarea&&!forcedMessage)textarea.value='';container.scrollTop=container.scrollHeight;}return null;}
   const readIntent=!support&&!migration?assistReadIntent(message):'';
   if(readIntent){const container=wrap.querySelector('#kx-assist-thread');if(container){container.querySelector('.kx-assist-welcome')?.remove();const article=document.createElement('article');container.append(article);mountAssistTools(article,tenantRefValue,{intent:readIntent,question:message});if(textarea&&!forcedMessage)textarea.value='';container.scrollTop=container.scrollHeight;}return null;}
-  if(!support&&!window.confirm(C('paidConfirm')))return null;
+  if(!support&&!window.confirm(migration?A(16):C('paidConfirm')))return null;
+  const requestContext=accountContextKey(state.session),requestGeneration=assistContextGeneration,requestThread=wrap.querySelector('#kx-assist-thread'),requestScope=migration?attachmentScope(state.session,usageWorkspaceContext(),tenantRefValue):null;
+  const requestCurrent=()=>requestThread?.isConnected&&requestThread===wrap.querySelector('#kx-assist-thread')&&requestContext===accountContextKey(state.session)&&requestGeneration===assistContextGeneration&&(!migration||(requestScope&&requestScope===attachmentScope(state.session,usageWorkspaceContext(),tenantRefValue)));
+  if(!requestCurrent())return null;
   wrap.dataset.kxChatSending='1';
   const thread=wrap.querySelector('#kx-assist-thread');
   if(thread){
@@ -289,7 +298,9 @@ async function sendChat(wrap,ticketId,{migration=false,support=false,specialty=D
   if(textarea&&!forcedMessage)textarea.value='';if(send)send.disabled=true;if(textarea)textarea.disabled=true;
   if(status)status.textContent=support?'Revisando el caso técnico…':migration?'Analizando el siguiente paso de la migración…':'Revisando la gestión autorizada…';
   try{
+    if(!requestCurrent())return null;
     const out=await repos.customerOps.chat(ticketId,message,specialty);
+    if(!requestCurrent())return null;
     await refreshChat(wrap,ticketId,{migration,support,tenantRefValue});
     if(migration&&Array.isArray(out?.field_updates)){applyMigrationFieldUpdates(wrap,out.field_updates);captureMigrationDraft(wrap,ticketId);}
     if(!support&&!migration&&out?.action?.type==='stripe_connect_onboarding'){
@@ -300,34 +311,62 @@ async function sendChat(wrap,ticketId,{migration=false,support=false,specialty=D
     if(status)status.textContent=support?`Respuesta de soporte guiado preparada${out?.turns_remaining!=null?` · ${out.turns_remaining} mensaje(s) disponibles`:''}. Si el caso requiere intervención directa, Soporte KOMBAX gestionará internamente la escalada.`:migration?'Análisis actualizado. Completa las preguntas pendientes y autoriza la incorporación cuando todo esté listo.':`Respuesta preparada${out?.turns_remaining!=null?` · ${out.turns_remaining} mensaje(s) disponibles en esta conversación`:''}.`;
     return out;
   }catch(error){
+    if(!requestCurrent())return null;
     if(textarea&&!forcedMessage&&!textarea.value.trim())textarea.value=message;
     if(status)status.textContent=assistErrorMessage(error,{support});toast(assistErrorMessage(error,{support}),'error');
     await refreshChat(wrap,ticketId,{migration,support,tenantRefValue}).catch(()=>{});
     return null;
   }finally{delete wrap.dataset.kxChatSending;if(send)send.disabled=false;if(textarea)textarea.disabled=false;textarea?.focus();}
 }
-function validateMigrationFiles(files=[]){const allowed=new Set(['application/pdf','text/csv','application/csv','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','image/jpeg','image/png','image/webp']);return files.find(f=>f.size>10*1024*1024||(!allowed.has(f.type)&&!(/\.(pdf|xlsx?|csv|jpe?g|png|webp)$/i.test(f.name))))||null}
-function bindMigrationUpload(wrap,ticketId,tenantRefValue){
-  const input=wrap.querySelector('#kx-migration-files'),selection=wrap.querySelector('#kx-migration-selection'),button=wrap.querySelector('#kx-migration-upload');
-  input?.addEventListener('change',()=>{const files=[...(input.files||[])],invalid=validateMigrationFiles(files);selection.textContent=invalid?`Archivo no admitido: ${invalid.name}`:files.length?`${files.length} archivo(s) listos para añadir a esta migración.`:'Puedes subir Excel, CSV, PDF, fichas escaneadas o imágenes.';button.disabled=!files.length||Boolean(invalid);});
-  button?.addEventListener('click',async()=>{
-    button.disabled=true;const files=[...(input.files||[])];
+function bindMigrationUpload(wrap,ticketId,tenantRefValue,initialFiles=[]){
+  const input=wrap.querySelector('#kx-migration-files'),selection=wrap.querySelector('#kx-migration-selection'),button=wrap.querySelector('#kx-migration-upload');if(!input||!button)return;
+  const scope=attachmentScope(state.session,usageWorkspaceContext(),tenantRefValue),generation=assistContextGeneration;
+  const current=()=>Boolean(scope)&&input.isConnected&&generation===assistContextGeneration&&attachmentScope(state.session,usageWorkspaceContext(),tenantRefValue)===scope;
+  let revision=0,staged=null,running=false;
+  const L=i=>localCsvReviewCopy(i,getLocale());
+  const localAllowed=tenantRefValue.startsWith('club:')&&['direccion','secretaria'].includes(state.session?.rol);
+  const localButton=document.createElement('button');localButton.type='button';localButton.className='btn btn-ghost btn-sm';localButton.textContent=L(0);localButton.disabled=true;
+  const localBox=document.createElement('section');localBox.hidden=true;localBox.setAttribute('aria-live','polite');
+  if(localAllowed){button.after(localButton);selection.after(localBox);}
+  let localRows=null;
+  const clearLocal=()=>{localRows=null;localBox.replaceChildren();localBox.hidden=true;localButton.disabled=true;};
+  const renderLocal=(hits=null)=>{
+    localBox.hidden=false;localBox.replaceChildren();
+    const info=document.createElement('p');info.textContent=L(1)+' '+localRows.length+' · '+L(2);localBox.append(info);
+    const list=document.createElement('ol');for(const r of localRows){const li=document.createElement('li');li.textContent=r.name+' '+r.surname+' · '+(r.duplicate?L(3):hits?.has(r.row)?L(4):hits?L(5):L(6));list.append(li);}localBox.append(list);
+    const check=document.createElement('button');check.type='button';check.className='btn btn-primary btn-sm';check.textContent=L(7);localBox.append(check);
+    check.onclick=async()=>{if(!current()||running||!localRows||!window.confirm(L(8))||!current())return;const rev=revision;check.disabled=true;
+      try{const response=await backend.globalReadRpc('app_kx_local_csv_duplicate_preview_v1',{p_ticket_id:ticketId,p_rows:localRows.map(({name,surname,email})=>({name,surname,email}))});if(!current()||rev!==revision||!localRows)return;
+       if(response?.ok!==true||!Array.isArray(response.conflict_rows)||!response.conflict_rows.every(i=>Number.isInteger(i)&&i>=1&&i<=localRows.length))throw Error('CSV_REVIEW_INVALID');
+       renderLocal(new Set(response.conflict_rows));
+      }catch{if(current()&&rev===revision){check.disabled=false;const p=document.createElement('p');p.textContent=L(9);localBox.append(p);}}
+    };
+  };
+  localButton.onclick=()=>{if(current()&&localRows&&!running)renderLocal();};
+  const lifecycle=new AbortController();window.addEventListener(accountContextChanged,clearLocal,{signal:lifecycle.signal});
+  const observer=new MutationObserver(()=>{if(!input.isConnected){clearLocal();observer.disconnect();lifecycle.abort();}});observer.observe(document.body,{childList:true,subtree:true});
+
+  const clear=document.createElement('button');clear.type='button';clear.className='btn btn-ghost btn-sm';clear.textContent=A(5);button.after(clear);
+  const select=async files=>{const rev=++revision;staged=null;clearLocal();button.disabled=true;const check=await inspectMigrationFiles(files);if(!current()||rev!==revision)return;
+   if(!check.ok){selection.textContent=A({format:7,size:8,count:9}[check.reason]||7);return;}
+   staged=check.files;selection.textContent=A(13)+' '+check.rows.map(r=>r.name+' · '+Math.ceil(r.size/1024)+' KB').join(' · ');button.disabled=false;
+   if(localAllowed&&staged.length===1&&check.rows[0].type==='csv'&&staged[0].size<=2*1024*1024){const rows=csvStudentReview(await staged[0].text());if(!current()||rev!==revision)return;localRows=rows;localButton.disabled=!rows;}
+  };
+  clear.onclick=()=>{if(running)return;revision++;staged=null;clearLocal();input.value='';selection.textContent=A(3);button.disabled=true;};
+  input.addEventListener('change',()=>void select(input.files));if(initialFiles.length)void select(initialFiles);
+  button.addEventListener('click',async()=>{
+    if(!current()||running||!staged?.length||!window.confirm(A(15))||!current())return;
+    running=true;button.disabled=true;input.disabled=true;clear.disabled=true;const files=[...staged];
     try{
       selection.textContent=`Subiendo 0 de ${files.length}…`;
-      await repos.customerOps.stageMigrationFiles(ticketId,files,({done,total,file})=>{selection.textContent=`${done} de ${total} archivo(s) recibidos${file?` · ${file}`:''}`});
-      toast(`${files.length} archivo(s) añadidos a KOMBAX Assist`);input.value='';
-      let state=await refreshChat(wrap,ticketId,{migration:true,tenantRefValue});
-      selection.textContent='Archivos guardados. Analizando automáticamente; después podrás revisar y confirmar las filas.';
-      for(let batch=0;batch<24;batch++){
-        const before=Math.max(0,asNumber(state.preview?.files_total)-asNumber(state.preview?.files_analyzed));if(!before)break;
-        const result=await sendChat(wrap,ticketId,{migration:true,tenantRefValue,forcedMessage:'Analiza los archivos pendientes. Extrae los datos sin inventarlos y señala qué debo revisar antes de incorporarlos.'});
-        state=await refreshChat(wrap,ticketId,{migration:true,tenantRefValue});
-        const after=Math.max(0,asNumber(state.preview?.files_total)-asNumber(state.preview?.files_analyzed));
-        if(!result||after>=before)break;
-      }
-      const pending=Math.max(0,asNumber(state.preview?.files_total)-asNumber(state.preview?.files_analyzed));
-      selection.textContent=pending?`${pending} archivo(s) pendientes. Pulsa «Analizar siguiente lote» para reintentar.`:'Análisis terminado. Revisa las filas y confirma la importación cuando estén correctas.';
-    }catch(e){button.disabled=false;selection.textContent='La carga no se completó. Los archivos confirmados antes del error permanecen vinculados a esta migración.';toast(humanError(e),'error')}
+      await repos.customerOps.stageMigrationFiles(ticketId,files,({done,total,file})=>{if(current())selection.textContent=`${done} de ${total} archivo(s) recibidos${file?` · ${file}`:''}`;},current);
+      if(!current())return;toast(`${files.length} archivo(s) añadidos a KOMBAX Assist`);input.value='';staged=null;clearLocal();
+      await refreshChat(wrap,ticketId,{migration:true,tenantRefValue});if(!current())return;
+      // Staging is only private storage. No automatic provider analysis: the
+      // separate native Analyze button requests its own explicit consent.
+      selection.textContent=A(17);
+    }catch(e){if(current()){selection.textContent='La carga no se completó. Los archivos confirmados antes del error permanecen vinculados a esta migración.';toast(humanError(e),'error');}}
+    finally{running=false;if(current()){input.disabled=false;clear.disabled=false;button.disabled=!staged?.length;}}
   });
 }
 
@@ -434,10 +473,17 @@ export async function openKombaxAssist(ticketId=null,context={},specialty=DEFAUL
 
 export async function openKombaxMigrations(ticketId=null,context={}){
   const ref=orgTenantRef(context);if(!ref||!canMigrationContext(context)){toast(t('migrations.assistImport.permission'),'error');return;}
+  const scope=attachmentScope(state.session,usageWorkspaceContext(),ref),startGeneration=assistContextGeneration;
+  const current=()=>scope&&startGeneration===assistContextGeneration&&scope===attachmentScope(state.session,usageWorkspaceContext(),ref);
+  if(!current()){toast(t('migrations.assistImport.permission'),'error');return;}
   const credits=await repos.customerOps.aiCredits(ref).catch(()=>null);
-  try{const access=await repos.customerOps.guideAccess(ref);if(access?.allowed!==true){toast(t('migrations.assistImport.permission'),'error');return;}}catch{toast(t('migrations.assistImport.permissionError'),'error');return;}
-  if(!ticketId){const out=await createTicket('MIGRATION','Migración de datos','migration',context);ticketId=out.ticket_id;}
+  if(!current())return;
+  try{const access=await repos.customerOps.guideAccess(ref);if(!current())return;if(access?.allowed!==true){toast(t('migrations.assistImport.permission'),'error');return;}}catch{toast(t('migrations.assistImport.permissionError'),'error');return;}
+  if(!current())return;
+  if(!ticketId){const out=await createTicket('MIGRATION','Migración de datos','migration',context);if(!current())return;ticketId=out.ticket_id;}
   else{const tickets=await repos.customerOps.tickets(ref,100);if(!tickets.some(t=>String(t.ticket_id)===String(ticketId)&&isMigrationTicket(t))){toast('No se pudo validar esta migración dentro de la organización actual.','error');return;}}
+  if(!current())return;
+  const initialFiles=credits?.trial?[]:migrationAttachmentHandoff.take(scope);
   setMainHtml(`<div class="kx-ai-chat-layer kx-migrations-chat-page">${pageHeader('KOMBAX Assist','Migración asistida · documentos, análisis, revisión y confirmación.',subviewActions({backId:'kx-migration-back',closeId:'kx-migration-close',backLabel:'Volver'}),'Importar datos')}${conversationChannelTabs('assist')}<section class="kx-ai-chat-head migrations"><div class="kx-ai-chat-identity">${assistantAvatar()}<div><span>${t('migrations.title')}</span><h2>Asistente de migración</h2><p>Tus datos entran en KOMBAX. Tu histórico no se pierde.</p></div></div><div id="kx-ai-credit-slot" class="kx-ai-credit-slot">${creditControl(credits)}</div><div class="kx-assist-context"><span>MIGRACIÓN ${esc(ticketId)}</span><b id="kx-assist-live-quota">0 / 12 mensajes en esta conversación</b></div></section><div class="kx-assist-chat kx-migrations-chat" data-ticket="${esc(ticketId)}"><section class="kx-migration-direct-upload"><div><strong>Añadir documentos</strong><p>Excel, CSV, PDF, fichas escaneadas o imágenes. Puedes añadirlos ahora o durante la conversación.</p></div><label class="kx-upload-zone"><strong>Seleccionar archivos</strong><small>PDF, XLSX, XLS, CSV, JPG, JPEG, PNG o WEBP · máximo 10 MB por archivo</small><input id="kx-migration-files" type="file" multiple accept="${migrationAccept}"></label><div id="kx-migration-selection" class="muted">Puedes empezar escribiendo o subir documentos directamente.</div><div class="row-actions"><button class="btn btn-primary" id="kx-migration-upload" disabled>Subir a esta migración</button></div></section><section id="kx-ai-migration-job" class="kx-ai-migration-job" aria-live="polite"></section><div id="kx-migration-live"><div class="loading-card">Cargando estado de la migración…</div></div><div id="kx-assist-thread" class="kx-assist-thread kx-assist-thread-page"><div class="loading-card">Cargando conversación…</div></div><div id="kx-assist-status" class="kx-assist-status">Sube tus archivos y revisa los datos directamente. Una sola confirmación antes de incorporarlos.</div><div class="kx-assist-composer kx-assist-composer-sticky"><textarea id="kx-assist-input" rows="2" maxlength="4000" placeholder="Ej.: Tengo un Excel de alumnos y varias fichas PDF. ¿Cómo empezamos?"></textarea><button class="btn btn-primary" id="kx-assist-send">${t('assist.thread.send')}</button></div><div class="row-actions kx-migration-chat-actions"><button class="btn btn-ghost" id="kx-assist-analyze">${t('migrations.thread.analyzeNext')}</button><button class="btn btn-ghost" id="kx-assist-human">${t('migrations.thread.humanReview')}</button><button class="btn btn-ghost" id="kx-open-guide">${t('migrations.home.guide')}</button><button class="btn btn-ghost" id="kx-delete-current-ticket">${t('migrations.thread.delete')}</button></div><div class="kx-migration-steps"><span>${t('migrations.steps.received')}</span><span>${t('migrations.steps.analysis')}</span><span>${t('migrations.steps.review')}</span><span>${t('migrations.steps.preview')}</span><span>${t('migrations.steps.confirmation')}</span></div></div></div>`);
   const root=document.querySelector('main')||document;
   if(credits?.trial){const upload=root.querySelector('.kx-migration-direct-upload');if(upload)upload.innerHTML='<div><strong>Prueba con datos de demostración</strong><p>La carga de fichas y documentos reales se habilita al verificar el club. No incluyas datos personales de alumnos ni menores en esta prueba.</p></div>';const input=root.querySelector('#kx-assist-input'),send=root.querySelector('#kx-assist-send');if(input){input.readOnly=true;input.placeholder='Utiliza la consulta de demostración.';}if(send)send.disabled=true;root.querySelector('#kx-assist-analyze')?.remove();root.querySelector('#kx-migration-live')?.insertAdjacentHTML('beforebegin','<button type="button" class="btn btn-ghost" id="kx-trial-migration-prompt">¿Cómo reviso una migración de ejemplo antes de confirmar?</button>');}
@@ -445,7 +491,7 @@ export async function openKombaxMigrations(ticketId=null,context={}){
   const migrationWrap=root.querySelector('.kx-assist-chat');
   root.dataset.kxMigrationCanImport=ref.startsWith('club:')?'true':'false';
   migrationWrap.dataset.kxMigrationCanImport=ref.startsWith('club:')?'true':'false';
-  bindMigrationUpload(root,ticketId,ref);await refreshChat(root,ticketId,{migration:true,tenantRefValue:ref});
+  bindMigrationUpload(root,ticketId,ref,initialFiles);await refreshChat(root,ticketId,{migration:true,tenantRefValue:ref});
   migrationWrap?.addEventListener('click',async e=>{
     const destination=e.target.closest('[data-kx-import-check]');
     if(destination){location.hash=destination.dataset.kxImportCheck==='students'?'#members':'#finance';return;}
@@ -587,7 +633,7 @@ export async function renderKombaxMigrationsHome(context={}){
     const [rows,dashboard,access,credits]=await Promise.all([repos.customerOps.tickets(ref,50),repos.customerOps.dashboard(ref),repos.customerOps.guideAccess(ref),repos.customerOps.aiCredits(ref).catch(()=>null)]);if(access?.allowed!==true)throw new Error('KOMBAX_MIGRATION_ACCESS_REQUIRED');
     if(!current())return;
     setMainHtml(`<div class="kx-assist-page kx-migrations-page">${pageHeader(t('assist.title'),t('migrations.home.subtitle'),subviewActions({backId:'kx-migrations-home-back',closeId:'kx-migrations-home-close',backLabel:'Volver'}),'Importar datos')}${conversationChannelTabs('assist')}<section class="kx-ai-product-hero migrations"><img src="./assets/assist/hero-migrations.webp" alt="${t('migrations.title')}" decoding="async"><div class="kx-ai-product-hero-copy"><span>${t('migrations.home.heroKicker')}</span><h2>${t('migrations.home.heroTitle')}</h2><p>${t('migrations.home.heroBody')}</p><div class="row-actions"><button class="btn btn-primary" id="kx-page-migration-start" ${(credits?asNumber(credits.available)<=0:migrationQuota(dashboard).remaining<=0)?'disabled':''}>${t('migrations.home.start')}</button><button class="btn btn-ghost" id="kx-page-migration-guide">${t('migrations.home.guide')}</button></div></div></section><section class="card"><div class="section-title"><div><span>${t('migrations.home.my')}</span><h3>${t('migrations.home.continue')}</h3></div>${rows.some(isMigrationTicket)?`<button class="btn btn-ghost btn-sm" id="kx-clear-migrations">${t('migrations.home.clearHistory')}</button>`:''}</div><div class="kx-ticket-list">${ticketRows(rows,{mode:'migration'})}</div></section><div class="kx-assist-economy-copy"><strong>Mismo caso, varias cargas.</strong><p>Puedes añadir más documentos a la misma migración y reutilizar el análisis ya realizado dentro de los límites del plan.</p><strong>Sin importación automática.</strong><p>Los posibles duplicados, datos incompletos y conflictos se revisan antes de la <b>Confirmación obligatoria</b> final.</p></div></div>`);
-    const root=document.querySelector('main')||document;if(['profesional','competidor'].includes(context.profileType))root.querySelector('.kx-ai-product-hero')?.insertAdjacentHTML('afterend','<section class="card"><strong>Prepara tu documentación</strong><p>Revisa diplomas, acreditaciones y trayectoria con el asistente. Este espacio no importa alumnos ni cobros, ni concede verificaciones automáticamente.</p></section>');root.querySelector('.kx-ai-product-hero')?.insertAdjacentHTML('beforebegin',aiCreditsCard(credits));bindConversationChannelTabs(root,{context,onSocial:context.onSocial,onShowcase:context.onShowcase,onAssist:context.onAssist||(()=>renderKombaxAssistHome(context)),onGroupsBack:()=>renderKombaxMigrationsHome(context)});root.querySelector('#kx-page-migration-start')?.addEventListener('click',()=>openKombaxMigrations(null,context).catch(e=>toast(assistErrorMessage(e),'error')));root.querySelector('#kx-page-migration-guide')?.addEventListener('click',()=>openMigrationGuide(context));bindCenter(root,context);bindSubviewActions(root,{backId:'kx-migrations-home-back',closeId:'kx-migrations-home-close',onBack:()=>context.onBack?context.onBack():goBackOrFallback('#dashboard'),onClose:context.onBack||(()=>{location.hash='#dashboard';})});
+    const root=document.querySelector('main')||document;if(['profesional','competidor'].includes(context.profileType))root.querySelector('.kx-ai-product-hero')?.insertAdjacentHTML('afterend','<section class="card"><strong>Prepara tu documentación</strong><p>Revisa diplomas, acreditaciones y trayectoria con el asistente. Este espacio no importa alumnos ni cobros, ni concede verificaciones automáticamente.</p></section>');root.querySelector('.kx-ai-product-hero')?.insertAdjacentHTML('beforebegin',aiCreditsCard(credits));const pendingScope=attachmentScope(state.session,usageWorkspaceContext(),ref),pendingFiles=migrationAttachmentHandoff.peek(pendingScope);if(pendingFiles.length){const notice=document.createElement('p');notice.className='card';notice.textContent=A(11)+' '+pendingFiles.length;root.querySelector('.kx-ai-product-hero')?.after(notice);}bindConversationChannelTabs(root,{context,onSocial:context.onSocial,onShowcase:context.onShowcase,onAssist:context.onAssist||(()=>renderKombaxAssistHome(context)),onGroupsBack:()=>renderKombaxMigrationsHome(context)});root.querySelector('#kx-page-migration-start')?.addEventListener('click',()=>openKombaxMigrations(null,context).catch(e=>toast(assistErrorMessage(e),'error')));root.querySelector('#kx-page-migration-guide')?.addEventListener('click',()=>openMigrationGuide(context));bindCenter(root,context);bindSubviewActions(root,{backId:'kx-migrations-home-back',closeId:'kx-migrations-home-close',onBack:()=>context.onBack?context.onBack():goBackOrFallback('#dashboard'),onClose:context.onBack||(()=>{location.hash='#dashboard';})});
   }catch(e){if(!current())return;setMainHtml(`${pageHeader('KOMBAX Assist')}<div class="empty-card"><strong>No se pudo cargar KOMBAX Assist</strong><p>${esc(assistErrorMessage(e))}</p></div>`)}
 }
 export function migrationAssistBanner({title='¿Ya tienes tus datos en otro sistema?',body=t('migrations.home.heroBody'),context={}}={}){const ref=orgTenantRef(context);if(!ref||!canMigrationContext(context))return '';return `<section class="kx-migration-banner"><div><span>${t('migrations.title')}</span><strong>${esc(title)}</strong><p>${esc(body)}</p></div><button type="button" class="btn btn-primary" data-kx-migration-assist>Abrir migración</button></section>`}

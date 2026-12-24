@@ -2,12 +2,14 @@ import {renderDiscoverPage} from './kombax-discovery.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
+import {resolveClubFeedScope} from '../core/social-club-feed-scope.js';
 import { backend } from '../core/backend.js';
 import { esc, dtFmt, humanError } from '../core/utils.js';
 import { KOMBAX_BRAND } from '../core/platform.js';
 import { pageHeader, empty, badge, openForm, openDetail, openImmersiveMedia, closeModal, confirmDialog, toast, setError, setMainHtml, subviewActions, bindSubviewActions, goBackOrFallback } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { chooseDefaultIdentity, setActiveIdentity, identityLabel, personalExplorationSelected, PERSONAL_EXPLORATION_ID } from '../core/identity-context.js';
+import {clubFeedCopy as fc} from '../i18n/social-club-feed-copy.js';
 import {neutralCommentCopy as nc} from '../i18n/core-neutral-copy.js';
 import {identityIsActive,identityChoices,publicationIdentity,identityGroupId,combineIdentityRecords} from '../core/social-identity-resolution.js';
 import {socialProfileInvitation} from '../ui/social-profile-invitation.js';
@@ -36,6 +38,7 @@ window.addEventListener('uw-kombax-social-profile-media-changed',()=>{if(documen
 
 const CONTACT_LABEL={entrenamiento:t('social.contact.training'),competicion:t('social.contact.competition'),evento:t('social.contact.event'),colaboracion:t('social.contact.collaboration'),patrocinio:t('social.contact.sponsorship'),informacion:t('social.contact.information'),otro:t('social.contact.other')};
 let activeView='feed';
+let feedSelection='all', feedSelectionKey='', feedContextKey='';
 let posts=[];
 let socialPromotions=[];
 let cursor=null;
@@ -90,6 +93,33 @@ function tabBar(){
 function activeIdentity(){if(personalExplorationSelected())return null;return ownProfiles.find(x=>String(x.id)===String(activeIdentityId))||chooseDefaultIdentity(ownProfiles)||null;}
 const publishProfiles=()=>identityChoices(ownProfiles.filter(p=>p.publication_enabled===true&&(p.perfil_tipo||p.sujeto_tipo)!=='espectador'),activeIdentityId);
 function activePublishIdentity(){return publicationIdentity(ownProfiles,activeIdentity()?.id);}
+// Club-only feed is a server-side filter on the exact active actor and club.
+function clubFeedScope(){
+  return resolveClubFeedScope(state.session,activeIdentity());
+}
+function clubScopeKey(scope){return JSON.stringify([socialScope(),scope?.clubId||'',scope?.socialId||'']);}
+function syncFeedSelection(){
+  const scope=clubFeedScope(),context=socialScope();
+  if(context!==feedContextKey){feedContextKey=context;feedSelection='all';}
+  // Revoked or changed actor within one account context must not silently broaden
+  // or retarget a club-feed request. The user must explicitly select a scope.
+  if(feedSelection==='all')feedSelectionKey=clubScopeKey(scope);
+  return scope;
+}
+function feedScopeSelector(){
+  if(!clubFeedScope()&&feedSelection!=='club')return '';
+  const available=clubFeedScope();
+  return `<div class="kx-message-filters" role="group"><button type="button" class="${feedSelection==='all'?'active':''}" aria-pressed="${feedSelection==='all'}" data-kx-feed-scope="all">${esc(fc('all'))}</button>${available?`<button type="button" class="${feedSelection==='club'?'active':''}" aria-pressed="${feedSelection==='club'}" data-kx-feed-scope="club">${esc(fc('club'))}${activeIdentity()?.club_nombre?' · '+esc(activeIdentity().club_nombre):''}</button>`:''}</div>`;
+}
+function bindFeedScope(){
+  document.querySelectorAll('[data-kx-feed-scope]').forEach(button=>button.addEventListener('click',()=>{
+    const choice=button.dataset.kxFeedScope;
+    const scope=clubFeedScope(),key=clubScopeKey(scope);
+    if(!['club','all'].includes(choice)||(choice==='club'&&!scope)||(choice===feedSelection&&key===feedSelectionKey))return;
+    feedSelection=choice;feedSelectionKey=key;posts=[];cursor=null;socialPromotions=[];done=false;
+    renderKombaxSocial().catch(setError);
+  }));
+}
 function identitySwitcher(){
   const personalAllowed=Boolean(state.session?.id)&&!state.session?.club_id&&!state.session?.support_mode;
   if(!ownProfiles.length&&!personalAllowed)return '';
@@ -104,7 +134,7 @@ function socialInfoTrigger(){
 function socialHeaderActions(primary=''){return `${primary||''}<a class="btn btn-ghost" href="#discover" data-social-open-discover>${icon('search',{size:17})} ${t('social.discoveryCta')}</a>${socialInfoTrigger()}`;}
 function openSocialInfoPanel(){
   const modal=openDetail({title:t('social.info.title'),subtitle:t('social.info.subtitle'),body:`<div class="kx-social-info-panel">${identitySwitcher()}${socialTopicPolicyNotice()}${socialRulesCard()}</div>`,actions:'',width:'680px',className:'kx-social-info-modal'});
-  modal.wrap.querySelector('#kx-active-identity')?.addEventListener('change',e=>{activeIdentityId=e.target.value;setActiveIdentity(activeIdentityId);closeModal();renderKombaxSocial();});
+  modal.wrap.querySelector('#kx-active-identity')?.addEventListener('change',e=>{feedSelection='all';activeIdentityId=e.target.value;setActiveIdentity(activeIdentityId);closeModal();renderKombaxSocial();});
   if(activeIdentity()){
     const button=document.createElement('button');button.type='button';button.className='btn btn-ghost';button.textContent='Instagram · Conexión de esta identidad';
     button.addEventListener('click',()=>openInstagramIntegration(activePublishIdentity()||activeIdentity()));modal.wrap.querySelector('.kx-social-info-panel')?.append(button);
@@ -232,6 +262,7 @@ function eventLinkCard(link){
 }
 
 function feedCards(){
+  if(!posts.length&&feedSelection==='club')return empty(fc('empty'),'');
   if(!posts.length)return `${empty('Todavía no hay publicaciones','Los clubes, miembros y perfiles KOMBAX autorizados pueden compartir aquí su actividad pública.')}${done?'':'<span id="kombax-social-sentinel" class="kx-feed-sentinel" aria-hidden="true"></span>'}`;
   return `<div class="kombax-social-feed">${posts.map((p,index)=>`<article class="kombax-social-post" data-content-channel="social" data-content-id="${esc(p.id)}">
     <header class="kx-social-post-head"><div class="kx-social-author-open" data-social-profile-open="${esc(p.autor_id)}" tabindex="0" role="button" aria-label="Ver perfil público de ${esc(p.autor_nombre)}"><div class="kombax-social-avatar">${profileAvatar(p)}</div><div class="kx-social-author-copy"><strong>${esc(p.autor_nombre)} ${verified(p.autor_verificado,p.autor_tipo)}</strong><small>${dtFmt(p.creado_en)} · ${esc(PUBLIC_TYPE_LABEL[p.autor_tipo]||PROFILE_LABEL[p.autor_tipo]||p.autor_tipo)}</small>${affiliationChip(p)}<span class="kx-social-profile-cue">Ver perfil</span></div></div><details class="kx-post-menu"><summary aria-label="Opciones de la publicación">${icon('more',{size:20})}</summary><div class="kx-post-menu-popover">
@@ -242,7 +273,7 @@ function feedCards(){
       ${!isOwn(p.autor_id)?`<button type="button" data-social-report-post="${esc(p.id)}">${icon('alert',{size:16})} Denunciar</button><button type="button" data-social-block="${esc(p.autor_id)}" data-social-name="${esc(p.autor_nombre)}">${icon('shield',{size:16})} Bloquear perfil</button>`:`<button type="button" data-social-visibility="${esc(p.id)}">${icon('eye',{size:16})} Visibilidad</button><button type="button" data-social-delete="${esc(p.id)}">${icon('trash',{size:16})} Eliminar publicación</button>`}
     </div></details></header>
     <div class="kx-social-post-meta">${audienceChip(p)}${badge(TYPE_LABEL[p.tipo]||p.tipo,p.tipo==='oportunidad'?'warn':'neutral')}</div>
-    <p class="kx-social-post-text" ${contentTranslationAttrs({contentId:p.id,contentType:'social_post',fieldName:'text',sourceLocale:p.source_locale||p.idioma||'',visibility:'public'})}>${esc(p.texto).replace(/\n/g,'<br>')}</p>${postMedia(p)}${eventLinkCard(p.event_link)}
+    <p class="kx-social-post-text" ${contentTranslationAttrs({contentId:p.id,contentType:'social_post',fieldName:'text',sourceLocale:p.source_locale||p.idioma||'',visibility:p.audiencia==='publica'?'public':'tenant'})}>${esc(p.texto).replace(/\n/g,'<br>')}</p>${postMedia(p)}${eventLinkCard(p.event_link)}
     <div class="kx-social-engagement-summary"><span class="kx-social-like-count">${icon('heart',{size:14})}<b>${Number(p.likes_count||0)}</b> ${Number(p.likes_count||0)===1?'Me gusta':'Me gusta'}</span><button type="button" data-social-comments="${esc(p.id)}" aria-expanded="${expandedCommentPostId===String(p.id)?'true':'false'}"><span data-social-comments-count="${esc(p.id)}">${Number(p.comentarios_count||0)}</span> comentarios</button></div>
     ${!isOwn(p.autor_id)?`<footer class="kx-social-primary-actions">
       <button type="button" class="social-like ${p.liked_by_me?'active':''}" data-social-like="${esc(p.id)}" data-active="${p.liked_by_me?'true':'false'}" aria-pressed="${p.liked_by_me?'true':'false'}">${icon('heart',{size:19})}<span>Me gusta</span></button>
@@ -642,14 +673,16 @@ async function loadFeed(append=false){
   const anchor=document.getElementById('main-view')?.lastElementChild,scope=socialScope();
   if(!anchor?.isConnected||scope!==socialViewScope||!anchor.matches('.kombax-social-page,[data-kx-social-loading]'))return;
   if(currentFeedRequest?.scope===scope&&currentFeedRequest.anchor===anchor)return;
-  const request={scope,anchor};currentFeedRequest=request;loading=true;
-  const current=()=>currentFeedRequest===request&&scope===socialScope()&&anchor.isConnected;
+  const selected=feedSelection,activeClubScope=clubFeedScope(),clubScope=selected==='club'&&clubScopeKey(activeClubScope)===feedSelectionKey?activeClubScope:null;
+  const request={scope,anchor,selected};currentFeedRequest=request;loading=true;
+  const current=()=>currentFeedRequest===request&&scope===socialScope()&&selected===feedSelection&&anchor.isConnected;
   try{
+    if(selected==='club'&&!clubScope)throw new Error('CLUB_SOCIAL_SCOPE_REQUIRED');
     const requestCursor=append?cursor:null;
     if(!append){await refreshActiveQuota();if(!current())return;}
     const [raw,promotions]=await Promise.all([
-      repos.kombaxSocial.feed(requestCursor,PAGE_SIZE),
-      append?Promise.resolve(socialPromotions):repos.kombaxSocial.promotions(2)
+      repos.kombaxSocial.feed(requestCursor,PAGE_SIZE,clubScope),
+      clubScope?Promise.resolve([]):append?Promise.resolve(socialPromotions):repos.kombaxSocial.promotions(2)
     ]);
     if(!current())return;
     const page=await Promise.all((raw||[]).map(async p=>{if(!p.media_path)return p;try{const media_url=await repos.kombaxSocial.mediaAccessUrl(p.media_path,p.media_bucket||'kombax-public-media');const coverPath=String(p.media_presentation?.cover_storage_path||'');let media_cover_url='';if(p.media_tipo==='video'&&coverPath)media_cover_url=await repos.kombaxSocial.mediaAccessUrl(coverPath,p.media_presentation?.cover_storage_bucket||p.media_bucket||'kombax-public-media').catch(()=> '');return {...p,media_url,media_cover_url};}catch{return {...p,media_url:'',media_cover_url:''}}}));
@@ -662,12 +695,12 @@ async function loadFeed(append=false){
       const visiblePromotions=socialPromotions.slice(0,posts.length>=6?2:1);
       await Promise.all(visiblePromotions.map(p=>repos.kombaxSocial.promotionImpression(p.campaign_id).catch(()=>null)));
     }
-  }catch(error){if(!current())return;setError(error);setMainHtml(`${socialHeader()}${pageHeader('KOMBAX Social','No se pudo cargar KOMBAX Social.','','Red profesional global')}<section class="card">${socialUnavailable(error)}</section>`);}finally{if(currentFeedRequest===request){loading=false;currentFeedRequest=null;}}
+  }catch(error){if(!current())return;if(selected==='club'){posts=[];cursor=null;socialPromotions=[];done=true;setMainHtml(`<div class="kombax-social-page">${socialHeader()}${identitySwitcher()}${tabBar()}${feedScopeSelector()}<section class="card">${empty(fc('error'),'')}</section></div>`);bindCommon();bindFeedScope();return;}setError(error);setMainHtml(`${socialHeader()}${pageHeader('KOMBAX Social','No se pudo cargar KOMBAX Social.','','Red profesional global')}<section class="card">${socialUnavailable(error)}</section>`);}finally{if(currentFeedRequest===request){loading=false;currentFeedRequest=null;}}
 }
 
 function renderFeedView(){
-  setMainHtml(`<div class="kombax-social-page">${socialHeader()}${pageHeader('Actualidad profesional','Los perfiles son públicos. Las publicaciones son públicas por defecto y, si el autor lo elige, pueden limitarse a su club o federación sin convertir el perfil en privado.',socialHeaderActions(activePublishIdentity()?'<button type="button" class="btn btn-primary" id="kombax-social-publish">+ Publicar con multimedia</button>':''),'KOMBAX Social')}${identitySwitcher()}${tabBar()}${competitorFoundersPromo()}${activationPanel()}${quickComposer()}${feedCards()}</div>`);bindCommon();bindFeed();
-  document.getElementById('kx-active-identity')?.addEventListener('change',e=>{activeIdentityId=e.target.value;setActiveIdentity(activeIdentityId);renderKombaxSocial().catch(setError);});
+  setMainHtml(`<div class="kombax-social-page">${socialHeader()}${pageHeader('Actualidad profesional','Los perfiles son públicos. Las publicaciones son públicas por defecto y, si el autor lo elige, pueden limitarse a su club o federación sin convertir el perfil en privado.',socialHeaderActions(activePublishIdentity()?'<button type="button" class="btn btn-primary" id="kombax-social-publish">+ Publicar con multimedia</button>':''),'KOMBAX Social')}${identitySwitcher()}${tabBar()}${competitorFoundersPromo()}${activationPanel()}${quickComposer()}${feedScopeSelector()}${feedCards()}</div>`);bindCommon();bindFeedScope();bindFeed();
+  document.getElementById('kx-active-identity')?.addEventListener('change',e=>{feedSelection='all';activeIdentityId=e.target.value;setActiveIdentity(activeIdentityId);renderKombaxSocial().catch(setError);});
 }
 
 async function renderProfiles(){
@@ -856,7 +889,7 @@ export async function renderKombaxSocial(){
     if(!current())return;
     const preferred=chooseDefaultIdentity(profiles),quota=preferred?await repos.kombaxSocial.quota(preferred.id).catch(()=>null):null;
     if(!current())return;
-    socialStatus=status;ownProfiles=profiles;networkProfiles=network;minorConsentStatus=consent;audiencesByProfile=audiences;activeIdentityId=preferred?.id||'';activeQuota=quota;
+    socialStatus=status;ownProfiles=profiles;networkProfiles=network;minorConsentStatus=consent;audiencesByProfile=audiences;activeIdentityId=preferred?.id||'';activeQuota=quota;syncFeedSelection();
     const requested=sessionStorage.getItem('kombax_social_view');if(requested&&['feed','profiles','discovery','saved','relations','contacts','safety'].includes(requested)){activeView=requested;sessionStorage.removeItem('kombax_social_view');}
   }catch(error){if(!current())return;setError(error);setMainHtml(`${pageHeader(t('social.empty.unavailableTitle'),t('social.empty.unavailableBody'),'','KOMBAX Social')}${socialUnavailable(error)}`);return;}
 

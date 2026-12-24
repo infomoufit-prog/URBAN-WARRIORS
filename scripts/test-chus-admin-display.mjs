@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {maskContactEmail} from '../web/js/core/admin-display-privacy.js';
+import {releaseBuildLabel} from '../web/js/core/release-build-label.js';
+import {portalSessionPhase} from '../web/js/core/portal-session-display.js';
+assert.equal(maskContactEmail('prueba@example.invalid'),'p•••@example.invalid');
+assert.equal(maskContactEmail('invalid'),'•••');
+assert.equal(maskContactEmail(''),'');
+assert.equal(releaseBuildLabel({release:{build:20207}}),'KOMBAX 20207');assert.equal(releaseBuildLabel({release:{build:'invalid'}}),'');
+const now='2026-12-24 13:15',base={fecha:'2026-12-24',hora_inicio:'12:00',hora_fin:'13:00',estado:'programada'};
+assert.equal(portalSessionPhase(base,now),'finalizada');
+assert.equal(portalSessionPhase({...base,hora_fin:'14:00'},now),'en_curso');
+assert.equal(portalSessionPhase({...base,fecha:'2026-12-25'},now),'programada');
+assert.equal(portalSessionPhase({...base,fecha:'2026-12-25',estado:'completada'},now),'finalizada');
+assert.equal(portalSessionPhase({...base,estado:'cancelada'},now),'cancelada');
+console.log('PASS Chus display privacy and session state, no data mutations');

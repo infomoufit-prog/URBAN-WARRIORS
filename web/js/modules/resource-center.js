@@ -1,3 +1,4 @@
+import {releaseBuildLabel} from '../core/release-build-label.js';
 import { esc, humanError } from '../core/utils.js';
 import { setMainHtml, setAppHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
@@ -78,7 +79,7 @@ function frame(model,active){
   const territories=[...collections.territories].sort((a,b)=>a.territory.localeCompare(b.territory,'es'));
   const languageNote=getLocale()==='es'?'':'<p class="kx-center-language-note">'+esc(t('prepilot.rcSpanishContentNotice'))+'</p>';
   return '<section class="kx-resource-center"><header class="kx-center-hero"><div><span>'+esc(t('prepilot.resources'))+'</span><h1>'+esc(t('prepilot.rcHeroTitle'))+'</h1>'
-    +'<p>'+esc(t('prepilot.rcHeroLead'))+'</p></div>'
+    +'<p>'+esc(t('prepilot.rcHeroLead'))+'</p>'+(releaseBuildLabel()?'<small class="kx-release-build">'+esc(releaseBuildLabel())+'</small>':'')+'</div>'
     +'<div class="kx-center-hero-mark" aria-hidden="true">'+icon('sparkles',{size:38})+'</div></header>'+languageNote
     +'<div class="kx-center-stack">'
     +section('usage',esc(t('prepilot.rcLearn')),esc(t('prepilot.rcGuideCount',{count:usage.guides.length})),

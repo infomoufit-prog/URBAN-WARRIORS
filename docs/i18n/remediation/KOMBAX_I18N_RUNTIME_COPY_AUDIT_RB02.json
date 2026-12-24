@@ -1,14 +1,18 @@
 {
-  "generated_at": "2026-12-24T14:19:13.277Z",
+  "generated_at": "2026-12-24T19:34:11.276Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
     "web/js/core/account-context.js",
     "web/js/core/account-profile-policy.js",
+    "web/js/core/activation-checklist.js",
     "web/js/core/adaptive-poller.js",
+    "web/js/core/admin-display-privacy.js",
     "web/js/core/assist-actions.js",
+    "web/js/core/assist-attachments.js",
     "web/js/core/assist-billing-docs.js",
     "web/js/core/assist-grounded.js",
+    "web/js/core/assist-guide-memory.js",
     "web/js/core/assist-specialists.js",
     "web/js/core/backend.js",
     "web/js/core/capability-resolver.js",
@@ -40,6 +44,8 @@
     "web/js/core/permissions.js",
     "web/js/core/personal-space.js",
     "web/js/core/platform.js",
+    "web/js/core/portal-session-display.js",
+    "web/js/core/private-finance-pdf.js",
     "web/js/core/private-membership-context.js",
     "web/js/core/profile-registry.js",
     "web/js/core/public-directory-config.js",
@@ -49,10 +55,12 @@
     "web/js/core/public-sport-models-r339.js",
     "web/js/core/public-visibility-r337.js",
     "web/js/core/query-cache.js",
+    "web/js/core/release-build-label.js",
     "web/js/core/release-readiness.js",
     "web/js/core/repositories.js",
     "web/js/core/security-go-live-20084.js",
     "web/js/core/showcase-continuation-r330.js",
+    "web/js/core/social-club-feed-scope.js",
     "web/js/core/social-identity-resolution.js",
     "web/js/core/sport-catalog-options.js",
     "web/js/core/sport-id-model.js",
@@ -155,6 +163,7 @@
     "web/js/modules/sport-card-guide-model.js",
     "web/js/modules/sport-card-links.js",
     "web/js/modules/sport-card-organizations.js",
+    "web/js/modules/sport-digital-print.js",
     "web/js/modules/sport-directory.js",
     "web/js/modules/sport-examples.js",
     "web/js/modules/sports-profile.js",
@@ -164,10 +173,12 @@
     "web/js/modules/work-scopes.js",
     "web/js/public-product-overview.js",
     "web/js/ui/account-mode-fields.js",
+    "web/js/ui/activation-checklist.js",
     "web/js/ui/analytics-reports-r77.js",
     "web/js/ui/assist-actions.js",
     "web/js/ui/assist-billing-docs.js",
     "web/js/ui/assist-grounded-tools.js",
+    "web/js/ui/assist-owner-learning.js",
     "web/js/ui/brand-hero.js",
     "web/js/ui/club-area-navigation.js",
     "web/js/ui/components.js",
@@ -198,11 +209,11 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5549,
-  "covered": 5549,
+  "phrases": 5551,
+  "covered": 5551,
   "unresolved": 0,
   "coverage": 100,
-  "skipped": 544,
+  "skipped": 556,
   "files": {
     "web/js/app.js": {
       "total": 134,
@@ -228,7 +239,19 @@
       "skipped": 4,
       "coverage": 100
     },
+    "web/js/core/activation-checklist.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 2,
+      "coverage": 100
+    },
     "web/js/core/adaptive-poller.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/admin-display-privacy.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -238,6 +261,12 @@
       "total": 0,
       "covered": 0,
       "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/assist-attachments.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 4,
       "coverage": 100
     },
     "web/js/core/assist-billing-docs.js": {
@@ -250,6 +279,12 @@
       "total": 1,
       "covered": 1,
       "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/core/assist-guide-memory.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/core/assist-specialists.js": {
@@ -438,6 +473,18 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/portal-session-display.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 2,
+      "coverage": 100
+    },
+    "web/js/core/private-finance-pdf.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/private-membership-context.js": {
       "total": 1,
       "covered": 1,
@@ -492,6 +539,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/release-build-label.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/release-readiness.js": {
       "total": 0,
       "covered": 0,
@@ -513,6 +566,12 @@
     "web/js/core/showcase-continuation-r330.js": {
       "total": 0,
       "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/social-club-feed-scope.js": {
+      "total": 1,
+      "covered": 1,
       "skipped": 0,
       "coverage": 100
     },
@@ -631,9 +690,9 @@
       "coverage": 100
     },
     "web/js/modules/billing-documents.js": {
-      "total": 0,
-      "covered": 0,
-      "skipped": 1,
+      "total": 3,
+      "covered": 3,
+      "skipped": 3,
       "coverage": 100
     },
     "web/js/modules/brand-business.js": {
@@ -715,8 +774,8 @@
       "coverage": 100
     },
     "web/js/modules/customer-operations.js": {
-      "total": 265,
-      "covered": 265,
+      "total": 261,
+      "covered": 261,
       "skipped": 11,
       "coverage": 100
     },
@@ -735,7 +794,7 @@
     "web/js/modules/entity-documents.js": {
       "total": 27,
       "covered": 27,
-      "skipped": 8,
+      "skipped": 10,
       "coverage": 100
     },
     "web/js/modules/event-connections.js": {
@@ -781,8 +840,8 @@
       "coverage": 100
     },
     "web/js/modules/finance-expenses.js": {
-      "total": 36,
-      "covered": 36,
+      "total": 37,
+      "covered": 37,
       "skipped": 1,
       "coverage": 100
     },
@@ -805,14 +864,14 @@
       "coverage": 100
     },
     "web/js/modules/finance-premium.js": {
-      "total": 106,
-      "covered": 106,
+      "total": 108,
+      "covered": 108,
       "skipped": 26,
       "coverage": 100
     },
     "web/js/modules/finance.js": {
-      "total": 94,
-      "covered": 94,
+      "total": 95,
+      "covered": 95,
       "skipped": 9,
       "coverage": 100
     },
@@ -961,8 +1020,8 @@
       "coverage": 100
     },
     "web/js/modules/portal.js": {
-      "total": 105,
-      "covered": 105,
+      "total": 104,
+      "covered": 104,
       "skipped": 11,
       "coverage": 100
     },
@@ -1128,6 +1187,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/modules/sport-digital-print.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/modules/sport-directory.js": {
       "total": 58,
       "covered": 58,
@@ -1182,6 +1247,12 @@
       "skipped": 1,
       "coverage": 100
     },
+    "web/js/ui/activation-checklist.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/analytics-reports-r77.js": {
       "total": 0,
       "covered": 0,
@@ -1201,6 +1272,12 @@
       "coverage": 100
     },
     "web/js/ui/assist-grounded-tools.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/assist-owner-learning.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -1363,8 +1440,8 @@
       "coverage": 100
     },
     "web/js/ui/usage-help.js": {
-      "total": 41,
-      "covered": 41,
+      "total": 40,
+      "covered": 40,
       "skipped": 5,
       "coverage": 100
     },

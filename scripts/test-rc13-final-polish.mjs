@@ -22,7 +22,7 @@ const ordered=sortSessionsForWeek([
 assert(ordered.join(',')==='future-near,future-later,past-near,past-old','esta semana muestra primero la próxima sesión y después las siguientes; el histórico queda detrás');
 assert(training.includes('weekRange(sessionWeekOffset)')&&training.includes("id=\"session-week-prev\"")&&training.includes("card('Sesiones de la semana'"),'gestión de Sesiones trabaja por semana con navegación anterior/actual/siguiente');
 assert(portal.includes('weekRange(portalWeekOffset)')&&portal.includes("id=\"portal-week-next\"")&&portal.includes("card('Sesiones de la semana'"),'portal de alumno/familia consulta sesiones por semana sin descargar visualmente todo el horizonte');
-assert(portal.includes("badge('Sesión pasada','neutral')")&&portal.includes('sessionKey>=nowKey'),'portal no permite confirmar/cancelar una sesión que ya pasó');
+assert(portal.includes("badge('Finalizada','neutral')")&&portal.includes("phase!=='programada'"),'portal no permite confirmar/cancelar una sesión que ya pasó');
 assert(portal.includes("card('Próxima sesión'")&&portal.includes("sessionAttendanceAction(next)")&&portal.includes("Tu próxima sesión seguirá visible arriba"),'portal mantiene visible y accionable la próxima sesión aunque pertenezca a la semana siguiente');
 assert(portal.includes('portal-reserve-next')&&portal.includes('portal-cancel-next'),'dashboard permite confirmar o cancelar asistencia directamente sobre la próxima clase');
 
