@@ -1,3 +1,4 @@
+import {migrationAggregate} from '../supabase/functions/_shared/migration-aggregate.mjs';
 import {USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap} from '../supabase/functions/_shared/usage-help-guide.ts';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,10 +14,11 @@ const fetch=async(url,opts={})=>{
  if(url.includes('api.openai.com')){captured=JSON.parse(opts.body);return new Response(JSON.stringify({id:'response-test',usage:{input_tokens:30,output_tokens:30},output_text:category==='MIGRATION'?JSON.stringify({assistant_message:'Datos listos para revisar.',file_analyses:context.files.map(f=>({file_id:f.file_id,summary:'Ficha',needs_review:false,preview:{records:[{source_ref:f.file_id+':1',kind:'student',fields:{name:'QA',surname:'Test',discipline_name:'Boxeo',group_name:'Boxeo mañana'},needs_review:false}]}})),field_updates:[]}):'Club Alpha: revisa las solicitudes en Mi Club.'}));}
  if(url.endsWith('/app_kombax_assist_turn_reserve_v227'))return new Response(JSON.stringify(reserve?{ok:true,turn_id:'turn-a'}:{ok:false,reason:'limit'}));
  if(url.endsWith('/app_kombax_assist_turn_internal_v227'))return new Response(JSON.stringify({...context,category,files:category==='MIGRATION'?context.files:[]}));
- if(url.endsWith('/app_kombax_migration_records_v271'))return new Response('{"files":[]}');
+ if(url.endsWith('/app_kombax_migration_records_v271'))throw Error('private persisted records must not be fetched');
+ if(url.endsWith('/app_kombax_migration_preview_v228'))return new Response('{"files_total":2,"files_pending":2,"detected_records":0,"files":[{"original_name":"PRIVATE_RECORD"}]}');
  return new Response('{"ok":true}');
 };
-vm.runInNewContext(js,{USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:n=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'qa',SUPABASE_SERVICE_ROLE_KEY:'qa-secret',OPENAI_API_KEY:'mock-only'}[n])},serve:fn=>handler=fn},fetch,Response,Request,URL,AbortSignal,Uint8Array,btoa,console});
+vm.runInNewContext(js,{migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:n=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'qa',SUPABASE_SERVICE_ROLE_KEY:'qa-secret',OPENAI_API_KEY:'mock-only'}[n])},serve:fn=>handler=fn},fetch,Response,Request,URL,AbortSignal,Uint8Array,btoa,console});
 const request=(extra={})=>new Request('https://edge.invalid',{method:'POST',headers:{authorization:'Bearer qa','content-type':'application/json'},body:JSON.stringify({ticket_id:'ticket-a',message:'Revisa mis datos',client_request_id:'request-a',tenant_ref:'club-b',identity_context:{entity_name:'Club Beta'},...extra})});
 let checks=0;const ok=(v,msg)=>{assert.ok(v,msg);checks++;};
 let response=await handler(request());let out=await response.json();ok(response.status===200,'migration completed');ok(out.files_processed===2,'both files processed');ok(maxReads===2,'downloads run concurrently');ok(captured.model==='test-existing-model','model remains server selected');ok(captured.input[0].content[0].text.includes('Club Alpha')&&!captured.input[0].content[0].text.includes('Club Beta'),'client cannot inject another tenant context');ok(captured.instructions.includes('No pidas autorización en assistant_message'),'single interface confirmation');ok(captured.instructions.includes('No repitas datos ni confirmaciones'),'avoid repeated questions');ok(captured.instructions.includes('No inventes asociaciones'),'preserve ambiguous data handling');ok(captured.store===false,'no provider conversation storage');ok(calls.some(x=>x.endsWith('/app_kombax_assist_turn_complete_v103')),'usage accounting preserved');

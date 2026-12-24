@@ -1,15 +1,25 @@
+import {attachmentScope,inspectMigrationFiles,migrationAttachmentHandoff,migrationAccept} from '../core/assist-attachments.js';
+import {attachmentPreparationCopy,attachmentPreviewCopy,assistModeCopy} from '../i18n/assist-guide-privacy-copy.js';
+import {assistCreationIntent} from '../core/assist-actions.js';
+import {mountAssistCreation} from './assist-actions.js';
+import {createAssistGuideMemory,guideAiQuestion,guideAiConsentCopy} from '../core/assist-guide-memory.js';
 import {assistBillingIntent} from '../core/assist-billing-docs.js';
 import {mountBillingAssist} from './assist-billing-docs.js';
 import {assistGroundedCopy as C} from '../i18n/assist-grounded-copy.js';
 import {assistReadIntent} from '../core/assist-grounded.js';
 import {mountAssistTools} from './assist-grounded-tools.js';
 import {state} from '../core/state.js';
+import {roleLabel} from '../core/permissions.js';
+import {identityTypeLabel} from '../core/identity-context.js';
+import {accountContextChanged} from '../core/account-context.js';
 import {esc} from '../core/utils.js';
 import {getLocale} from '../i18n/index.js';
 import {localizeSystemText} from '../i18n/legacy-runtime.js';
 import {resolveUsageHelpContext,helpSmallTalk,helpQuestionIntent,helpSafeHistory,helpConversationTopics,helpAudienceAllowed,selectHelpTopics,helpTopicAllowed,usageHelpVisible,usageHelpAiEligible,usageHelpContextKey} from '../core/usage-help-knowledge.js';
 import {usageWorkspaceContext,openUsageWorkspaceModule} from './personal-navigation.js';
 let helpLocale=getLocale,publicOnly=false,publicRoute='public-directory';
+const Mode=i=>assistModeCopy(i,helpLocale());
+const A=i=>attachmentPreparationCopy(i,helpLocale());
 const L=value=>localizeSystemText(value,helpLocale());
 const customerOps=async()=>(await import('../core/repositories.js')).repos.customerOps;
 const avatar=new URL('../../assets/assist/assistant-avatar.webp',import.meta.url).href;
@@ -38,7 +48,11 @@ let dockSide=readDock();
 function syncDock(){if(!root)return;root.dataset.assistSide=dockSide;const toggle=root.querySelector('[data-help-dock]');if(toggle)toggle.textContent=dockText()[dockSide==='left'?'right':'left'];}
 function moveDock(){dockSide=dockSide==='left'?'right':'left';try{localStorage.setItem(dockPreference,dockSide);}catch{}syncDock();}
 let launcherOrigin=null,replyTimer=0;
-// Dismissal is local to the current screen; it never disables Assist or opens a chat.
+// Keep a dismissed invitation quiet across navigation and ordinary reloads.
+const launcherDismissKey='kombax.assist.launcher.dismissed.v1';
+let launcherDismissed=false;
+try{launcherDismissed=sessionStorage.getItem(launcherDismissKey)==='1';}catch{}
+function dismissLauncher(){launcherDismissed=true;try{sessionStorage.setItem(launcherDismissKey,'1');}catch{}setLauncherLabel(false,{focus:true});}
 function setLauncherLabel(expanded,{focus=false}={}){
  if(!root)return;
  root.dataset.assistLabel=expanded?'expanded':'collapsed';
@@ -49,6 +63,8 @@ function setLauncherLabel(expanded,{focus=false}={}){
 }
 function signalReply(){if(!root||!opened||!question)return;clearTimeout(replyTimer);root.dataset.assistReply='true';const currentRoot=root;replyTimer=setTimeout(()=>{if(root===currentRoot)delete currentRoot.dataset.assistReply;},1150);}
 function clearReply(){clearTimeout(replyTimer);if(root)delete root.dataset.assistReply;}
+const guideMemory=createAssistGuideMemory();
+let aiGuideQuestion='',guideMode='local';
 let installed=false,root=null,context={},key='',epoch=0,opened=false,catalog=null,quota=null,credits=null,ticketId='',question='',pending=null,busy=false,channel='',conversation=[],questionHistory=[],getClubRoutes=()=>[];
 
 
@@ -56,6 +72,7 @@ async function loadOrgModes(){
  const captured=epoch,snapshot=context;
  const holder=root.querySelector('[data-help-org-modes]');if(!holder)return;
  holder.hidden=true;holder.replaceChildren();
+ const attachment=root.querySelector('[data-help-attachments]');if(attachment)attachment.hidden=true;
  const club=snapshot.kind==='club'&&['direccion','coordinacion','secretaria','economia'].includes(snapshot.role);
  const profile=snapshot.kind==='profile'&&['marca','federacion','competidor','profesional'].includes(snapshot.type);
  if(!snapshot.userId||!snapshot.tenantRef||(!club&&!profile))return;
@@ -82,6 +99,7 @@ async function loadOrgModes(){
   if(club||(snapshot.modules||[]).includes('assist_management'))make('management','Ayuda de gestión','Especialistas e historial de tu espacio.');
   make('migration',['competidor','profesional'].includes(snapshot.type)?'Preparar documentos':'Importar datos','Prepara y revisa antes de confirmar.');
   holder.hidden=!holder.childElementCount;
+  if(attachment&&attachmentScope(state.session,usageWorkspaceContext(),snapshot.tenantRef))attachment.hidden=false;
  }catch{/* La guía básica sigue disponible sin acceso de organización. */}
 }
 
@@ -112,10 +130,10 @@ function syncPlacement(){
 function sync(){
  const next=current(),nextKey=usageHelpContextKey(next),routeChanged=context.route!==next.route,identityChanged=nextKey!==key;context=next;
  if(!usageHelpVisible(context))opened=false;
- if(nextKey!==key){clearReply();key=nextKey;epoch++;quota=null;credits=null;channel='';conversation=[];questionHistory=[];ticketId='';question='';pending=null;busy=false;if(opened){renderPanel();loadQuota();loadOrgModes();}}
+ if(nextKey!==key){guideMemory.sync(next);aiGuideQuestion='';guideMode='local';clearReply();key=nextKey;epoch++;quota=null;credits=null;channel='';conversation=[];questionHistory=[];ticketId='';question='';pending=null;busy=false;if(opened){renderPanel();loadQuota();loadOrgModes();}}
  if(!root)mount();
  syncPlacement();
- if(routeChanged||identityChanged)setLauncherLabel(true);
+ if(routeChanged||identityChanged)setLauncherLabel(!launcherDismissed);
  if((routeChanged||identityChanged)&&opened){opened=false;clearReply();launcherOrigin?.setAttribute('aria-expanded','false');launcherOrigin=null;}
  const blocked=!usageHelpVisible(context)||sensitiveOverlay();root.hidden=blocked;syncModalHelp(blocked);root.dataset.assistSurface=String(context.route||"");if(root.hidden&&opened){opened=false;clearReply();launcherOrigin?.setAttribute("aria-expanded","false");launcherOrigin=null;}else if(routeChanged&&opened&&!question&&!busy)suggest();
  syncLauncher();syncDock();setAvatarState();
@@ -125,8 +143,8 @@ function setAvatarState(){if(root)root.dataset.assistState=opened?(busy?'thinkin
 function mount(){
  root=document.createElement('div');root.id='kx-usage-help-root';root.className='kx-usage-help';setAvatarState();
  root.innerHTML=`<div class="kx-assist-launcher-shell"><button type="button" class="kx-usage-help-launcher" aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span></button><button type="button" class="kx-assist-dismiss-label" data-assist-dismiss-label aria-label="${esc(dockText().dismiss)}">×</button></div><section id="kx-usage-help-panel" class="kx-usage-help-panel" role="dialog" aria-modal="false" aria-label="${esc(L('Ayuda KOMBAX'))}" hidden></section>`;
- document.body.appendChild(root);setLauncherLabel(true);
- root.querySelector('[data-assist-dismiss-label]').addEventListener('click',()=>setLauncherLabel(false,{focus:true}));
+ document.body.appendChild(root);setLauncherLabel(!launcherDismissed);
+ root.querySelector('[data-assist-dismiss-label]').addEventListener('click',dismissLauncher);
  root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{opened?close():open(root.querySelector('.kx-usage-help-launcher'));});
  if(opened)renderPanel();
 }
@@ -137,13 +155,37 @@ async function open(origin){sync();if(!usageHelpVisible(context)||root.hidden)re
 }
 function renderPanel(){
  const panel=root?.querySelector('#kx-usage-help-panel');if(!panel)return;
- panel.dataset.helpEpoch=String(epoch);panel.hidden=false;panel.innerHTML=`<header><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><div><strong>KOMBAX Assist</strong><small>${esc(context.name||'KOMBAX')} · ${esc(L('Tu ayuda en KOMBAX'))}</small></div><button type="button" class="icon-btn" data-help-close aria-label="${esc(L('Cerrar'))}">×</button></header><p class="kx-help-provider">${esc(copy()[context.userId?'memberNote':'publicNote'])}</p><div class="kx-help-org-modes" data-help-org-modes hidden></div><div class="kx-help-thread" role="log" aria-live="polite" aria-relevant="additions"></div><p class="kx-help-status" data-help-status role="status" aria-live="polite" hidden></p><div class="kx-help-suggestions"></div><form><label for="kx-help-question">${esc(L('Escribe tu pregunta'))}</label><textarea id="kx-help-question" rows="2" maxlength="1500" enterkeyhint="send" aria-describedby="kx-help-keyboard" required placeholder="${esc(L('Por ejemplo: ¿qué es una cuota?'))}"></textarea><small id="kx-help-keyboard">${esc(L('Enter para enviar · Mayús+Enter para otra línea'))}</small><small class="kx-help-followup-hint">${esc(L('¿Te falta algo? Dime qué parte necesitas aclarar o escribe «necesito más ayuda».'))}</small><div><button type="submit" class="btn btn-primary">${esc(L('Enviar'))}</button></div></form><footer><button type="button" data-help-new>${esc(L('Nueva conversación'))}</button><button type="button" class="kx-help-dock-action" data-help-dock></button><a href="mailto:soporte@kombax.es">${esc(L('Contactar con Soporte'))}</a></footer>`;
+ panel.dataset.helpEpoch=String(epoch);panel.hidden=false;panel.innerHTML=`<header><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><div><strong>KOMBAX Assist</strong><div class="kx-help-identity-chips"><small data-user-content>${esc(context.name||'KOMBAX')}</small>${context.role?`<small>${esc(roleLabel(context.role))}</small>`:context.type&&context.type!=='club'?`<small>${esc(L(identityTypeLabel[context.type]||context.type))}</small>`:''}</div></div><button type="button" class="icon-btn" data-help-close aria-label="${esc(L('Cerrar'))}">×</button></header><p class="kx-help-provider">${esc(copy()[context.userId?'memberNote':'publicNote'])}</p><div class="kx-help-mode-selector" data-help-response-modes role="group" aria-label="${esc(Mode(5))}" ${context.userId?'':'hidden'}><button type="button" class="btn btn-ghost btn-sm" data-help-response-local aria-pressed="true">${esc(Mode(0))}</button><button type="button" class="btn btn-ghost btn-sm" data-help-response-ai aria-pressed="false" disabled>${esc(Mode(1))}</button><small data-help-mode-description>${esc(Mode(3))}</small></div><div class="kx-help-org-modes" data-help-org-modes hidden></div><details data-help-attachments class="kx-help-attachments" hidden><summary>${esc(A(0))}</summary><p>${esc(A(1))}</p><small>${esc(A(2))}</small><label class="kx-help-file-picker">${esc(A(3))}<input data-help-files type="file" multiple accept="${migrationAccept}"></label><p data-help-file-status role="status"></p><ul data-help-file-list></ul><div class="kx-help-file-actions"><button type="button" class="btn btn-primary" data-help-file-prepare disabled>${esc(A(4))}</button><button type="button" class="btn btn-ghost" data-help-file-clear>${esc(A(5))}</button></div><small>${esc(A(14))}</small></details><div class="kx-help-thread" role="log" aria-live="polite" aria-relevant="additions"></div><p class="kx-help-status" data-help-status role="status" aria-live="polite" hidden></p><div class="kx-help-suggestions"></div><form><label for="kx-help-question">${esc(L('Escribe tu pregunta'))}</label><textarea id="kx-help-question" rows="2" maxlength="1500" enterkeyhint="send" aria-describedby="kx-help-keyboard" required placeholder="${esc(L('Por ejemplo: ¿qué es una cuota?'))}"></textarea><small id="kx-help-keyboard">${esc(L('Enter para enviar · Mayús+Enter para otra línea'))}</small><small class="kx-help-followup-hint">${esc(L('¿Te falta algo? Dime qué parte necesitas aclarar o escribe «necesito más ayuda».'))}</small><div class="kx-help-composer-actions"><button type="submit" class="btn btn-primary">${esc(L('Enviar'))}</button></div></form><footer><button type="button" data-help-new>${esc(L('Nueva conversación'))}</button><button type="button" class="kx-help-dock-action" data-help-dock></button><a href="mailto:soporte@kombax.es">${esc(L('Contactar con Soporte'))}</a></footer>`;
+ bindHelpAttachments(panel);
+ panel.querySelector('[data-help-response-local]').onclick=()=>{if(!busy){guideMode='local';quotaLine();}};
+ panel.querySelector('[data-help-response-ai]').onclick=()=>{if(!busy&&canUseAi()){guideMode='ai';quotaLine();}};
  panel.querySelector('[data-help-dock]').addEventListener('click',moveDock);syncDock();
  panel.querySelector('[data-help-close]').addEventListener('click',close);panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close();}};
  panel.querySelector('textarea').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing&&event.keyCode!==229){event.preventDefault();if(!busy)panel.querySelector('form').requestSubmit();}});
  panel.querySelector('form').addEventListener('submit',e=>{e.preventDefault();answer();});
- panel.querySelector('[data-help-new]').addEventListener('click',()=>{if(busy)return;ticketId='';pending=null;question='';conversation=[];questionHistory=[];renderPanel();suggest();quotaLine();loadOrgModes();});
+ panel.querySelector('[data-help-new]').addEventListener('click',()=>{if(busy)return;ticketId='';pending=null;question='';conversation=[];questionHistory=[];aiGuideQuestion='';guideMode='local';guideMemory.forget(context);renderPanel();suggest();quotaLine();loadOrgModes();});
  message(L('Hola. ¿Qué te gustaría saber sobre KOMBAX?'),'assistant');suggest();quotaLine();
+}
+function bindHelpAttachments(panel){
+ const input=panel.querySelector('[data-help-files]'),prepare=panel.querySelector('[data-help-file-prepare]'),status=panel.querySelector('[data-help-file-status]'),list=panel.querySelector('[data-help-file-list]'),clear=panel.querySelector('[data-help-file-clear]');
+ if(!input)return;let checked=null,revision=0;
+ const attachedScope=()=>attachmentScope(state.session,usageWorkspaceContext(),context.tenantRef);
+ const currentScope=attachedScope(),captured=epoch;
+ const current=()=>panel.isConnected&&opened&&captured===epoch&&currentScope&&attachedScope()===currentScope;
+ clear.onclick=()=>{revision++;checked=null;input.value='';prepare.disabled=true;list.replaceChildren();status.textContent='';};
+ input.onchange=async()=>{const rev=++revision;checked=null;prepare.disabled=true;list.replaceChildren();status.textContent='';
+  const inspect=await inspectMigrationFiles(input.files);if(rev!==revision||!current())return;
+  if(!inspect.ok){status.textContent=A({format:7,size:8,count:9}[inspect.reason]||7);return;}
+  checked=inspect;for(const row of inspect.rows){const li=document.createElement('li');li.textContent=row.name+' · '+Math.ceil(row.size/1024)+' KB';li.dataset.userContent='';if(row.summary){const info=document.createElement('small');const P=i=>attachmentPreviewCopy(i,helpLocale());const summary=row.summary;info.textContent=[A(18)+': '+summary.rows,summary.duplicates===null?'':P(0)+': '+summary.duplicates,summary.missingNames===null?'':P(1)+': '+summary.missingNames,!summary.studentColumns?P(2):'',P(3)].filter(Boolean).join(' · ');li.append(info);}list.append(li);}status.textContent=A(6);prepare.disabled=false;
+ };
+ prepare.onclick=async()=>{if(!current()||!checked)return;prepare.disabled=true;const snapshot=context;const ref=snapshot.tenantRef;
+  try{const permission=await (await customerOps()).guideAccess(ref);if(!current()||permission?.allowed!==true)throw Error('KX_ATTACH_DENIED');
+   if(!migrationAttachmentHandoff.put(currentScope,checked))throw Error('KX_ATTACH_DENIED');
+   clear.click();close();
+   if(snapshot.kind==='club')window.dispatchEvent(new CustomEvent('kx-club-route',{detail:{route:'migrations'}}));
+   else{const gateway=await import('../modules/gateway.js');if(attachedScope()!==currentScope)throw Error('KX_ATTACH_DENIED');await gateway.openProfileAssistArea({profileId:ref.slice(8),profileType:snapshot.type,mode:'migration'});}
+  }catch{migrationAttachmentHandoff.clear();if(current()){status.textContent=A(10);prepare.disabled=!checked;}}
+ };
 }
 function message(text,role='assistant',html=''){
  if(role==='assistant')signalReply();else if(role==='user')clearReply();
@@ -178,7 +220,7 @@ function showChoices(topics){
  article.insertAdjacentHTML('beforeend',`<details class="kx-help-related"><summary>${esc(L('Otras opciones relacionadas'))}</summary><div class="kx-help-choices">${topics.slice(0,3).map(topic=>`<button type="button" class="btn btn-ghost btn-sm" data-help-topic="${esc(topic.id)}">${esc(L(topic.title))}</button>`).join('')}</div></details>`);
  article.querySelectorAll('[data-help-topic]').forEach(button=>button.addEventListener('click',()=>{const topic=topics.find(x=>x.id===button.dataset.helpTopic);if(!topic||busy)return;question=topic.title;message(L(topic.title),'user');showTopic(topic);quotaLine();}));
 }
-function audienceContext(){return {...context,...(quota?.audience||{}),paid:channel==='paid',premium:channel==='paid'&&quota?.audience?.premium===true};}
+function audienceContext(){return {...context,...(quota?.audience||{}),kind:context.kind,role:context.role,type:context.type,userId:context.userId,tenantRef:context.tenantRef,paid:channel==='paid',premium:channel==='paid'&&quota?.audience?.premium===true};}
 function relatedGuide(article,topics){
  const topic=topics.find(t=>helpAudienceAllowed(t,audienceContext()));if(!topic)return;
  const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=L('Ver guía relacionada');
@@ -206,6 +248,8 @@ async function answer(){
   await new Promise(resolve=>requestAnimationFrame(resolve));
   const billingIntent=assistBillingIntent(question);
   if(billingIntent){if(captured===epoch){const article=message(C('localRead'));mountBillingAssist(article,context.tenantRef,{intent:billingIntent});}return;}
+  const creationIntent=assistCreationIntent(question);
+  if(creationIntent){if(captured===epoch){const article=message(C('localRead'));mountAssistCreation(article,context.tenantRef,{intent:creationIntent,request:question});}return;}
   const readIntent=context.userId?assistReadIntent(question):'';
   if(readIntent){if(captured===epoch){const article=message(C('localRead'));mountAssistTools(article,context.tenantRef,{intent:readIntent,question,identityLabel:context.name});}return;}
   const greeting=helpSmallTalk(question);if(greeting){if(captured===epoch)message(L(greeting));return;}
@@ -213,9 +257,14 @@ async function answer(){
   if(context.userId)await loadQuota();if(captured!==epoch)return;
   if(!catalog){try{catalog=await loadGuideCatalog();}catch{}}
   if(captured!==epoch)return;
-  const topics=helpConversationTopics(catalog||[],question,audienceContext(),questionHistory,4);
+  const audience=audienceContext();
+  const remembered=guideMemory.recall(context,catalog||[],audience);
+  const hintHistory=questionHistory.length?questionHistory:remembered?[{role:'user',content:remembered.title}]:[];
+  const topics=helpConversationTopics(catalog||[],question,audience,hintHistory,4);
+  if(topics[0])guideMemory.remember(context,topics[0],catalog||[],audience);
+  aiGuideQuestion=guideAiQuestion(topics[0],catalog||[],audience,helpQuestionIntent(question),helpLocale());
   busy=false;quotaLine();
-  if(canUseAi()&&(channel!=='paid'||window.confirm(C('paidConfirm')))){const answered=await askAi({quiet:true});if(captured!==epoch||answered)return;}
+  if(guideMode==='ai'&&canUseAi()&&aiGuideQuestion&&window.confirm([guideAiConsentCopy(helpLocale(),channel==='paid'),aiGuideQuestion].join('\n\n'))){const answered=await askAi({quiet:true});if(captured!==epoch||answered)return;}
   localReply(question,topics);
  }catch{if(captured===epoch)message(L('No he podido consultar la información ahora. Tu pregunta sigue aquí; puedes intentarlo de nuevo.'));}
  finally{if(captured===epoch){busy=false;quotaLine();}}
@@ -251,29 +300,31 @@ function quotaLine(){
   balance.innerHTML=`<summary>${esc(L('Créditos del mes'))}: ${esc(String(available))} ${esc(L('disponibles'))}</summary><p>${Number.isFinite(monthly)?`${esc(L('Asignación mensual'))}: ${esc(String(monthly))}. `:''}${esc(L('Saldo compartido entre Ayuda, Assist y Migrations de este espacio.'))}</p>`;balance.open=expanded;
  }else balance?.remove();
 
+ const local=root.querySelector('[data-help-response-local]'),ai=root.querySelector('[data-help-response-ai]'),modeDescription=root.querySelector('[data-help-mode-description]');
+ if(local&&ai&&modeDescription){const allowed=canUseAi();if(!allowed&&!busy)guideMode='local';local.disabled=busy;ai.disabled=busy||!allowed;local.setAttribute('aria-pressed',String(guideMode==='local'));ai.setAttribute('aria-pressed',String(guideMode==='ai'));ai.textContent=Mode(channel==='free'?2:1);modeDescription.textContent=Mode(guideMode==='ai'?4:3);}
  root.querySelector('form button[type="submit"]').disabled=busy;root.querySelector('[data-help-new]').disabled=busy;
 }
 async function askAi({quiet=false}={}){
- if(busy||!question||!context.userId)return;
+ if(busy||!question||!aiGuideQuestion||!context.userId)return;
  if(!canUseAi())return false;
- const captured=epoch,ref=context.tenantRef,requestQuestion=question;busy=true;quotaLine();
+ const captured=epoch,ref=context.tenantRef,requestQuestion=aiGuideQuestion;busy=true;quotaLine();
  try{
   const ops=await customerOps();if(captured!==epoch||usageHelpContextKey(current())!==key)return;
   if(!pending||pending.question!==requestQuestion)pending={question:requestQuestion,id:crypto.randomUUID()};
   if(channel==='free'){
-   const response=await ops.freeHelpChat(requestQuestion,pending.id,ref,questionHistory);
+   const response=await ops.freeHelpChat(requestQuestion,pending.id,ref,[]);
    if(captured!==epoch)return;const reply=message(response.message||L('No hay respuesta disponible. Contacta con Soporte.'));relatedGuide(reply,helpConversationTopics(catalog||[],requestQuestion,audienceContext(),questionHistory,2));pending=null;await loadQuota();return true;
   }
   if(channel!=='paid')return;
-  if(!ticketId){const created=await ops.createTicket({category:'MANAGEMENT',subject:`Ayuda KOMBAX · ${context.name||context.type}`,module:'assist',tenant_ref:ref});if(captured!==epoch)return;ticketId=created.ticket_id;if(!ticketId)throw Error('case_unavailable');}
+  if(!ticketId){const created=await ops.createTicket({category:'MANAGEMENT',subject:'Ayuda KOMBAX',module:'assist',tenant_ref:ref});if(captured!==epoch)return;ticketId=created.ticket_id;if(!ticketId)throw Error('case_unavailable');}
   if(!pending||pending.question!==requestQuestion)pending={question:requestQuestion,id:crypto.randomUUID()};
-  const response=await ops.chat(ticketId,requestQuestion,'usage',pending.id,questionHistory);
+  const response=await ops.chat(ticketId,requestQuestion,'usage',pending.id,[]);
   if(captured!==epoch)return;const reply=message(response.message||L('No hay respuesta disponible. Contacta con Soporte.'));relatedGuide(reply,helpConversationTopics(catalog||[],requestQuestion,audienceContext(),questionHistory,2));pending=null;await loadQuota();return true;
  }catch(error){if(captured===epoch){if(error?.status===502||(error?.status===409&&error.message==='turn_retry_required'))pending=null;if(!quiet)message(L('Ahora mismo no puedo ampliar la respuesta. Puedes seguir con la guía, volver a intentarlo o escribir a Soporte. Tu pregunta sigue aquí.'));}}
  finally{if(captured===epoch){busy=false;quotaLine();}}
 }
 export function installUsageHelp({clubRoutes=()=>[],locale=getLocale,publicOnly:guestOnly=false,publicSurface:surface='public-directory'}={}){
  if(installed)return;installed=true;getClubRoutes=clubRoutes;helpLocale=locale;publicOnly=guestOnly;publicRoute=["public-directory","event-workspace","legal"].includes(surface)?surface:"public-directory";
- const start=()=>{sync();const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('#kx-usage-help-root')))return;requestAnimationFrame(sync);});const app=document.getElementById('app');if(app)observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kx-open-assist]');if(trigger)void open(trigger);});window.addEventListener('hashchange',()=>requestAnimationFrame(sync));window.addEventListener('kombax:localechange',()=>{if(opened){renderPanel();loadOrgModes();}syncLauncher();if(root)syncModalHelp(root.hidden);});};
+ const start=()=>{sync();const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('#kx-usage-help-root')))return;requestAnimationFrame(sync);});const app=document.getElementById('app');if(app)observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kx-open-assist]');if(trigger)void open(trigger);});window.addEventListener('hashchange',()=>requestAnimationFrame(sync));window.addEventListener(accountContextChanged,sync);window.addEventListener('kombax:localechange',()=>{if(opened){renderPanel();loadOrgModes();}syncLauncher();if(root)syncModalHelp(root.hidden);});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 }

@@ -74,8 +74,8 @@ export default {
     "myGroups": "Meine Gruppen",
     "myWallet": "Meine Geldbörse",
     "myManual": "Schnellhilfe",
-    "schedules": "Zeitpläne",
-    "fees": "Beiträge",
+    "schedules": "Meine Kurse",
+    "fees": "Meine Zahlungen",
     "clubProfile": "Clubprofil"
   },
   quickHelp:{memberIntro:"Finde eine Kontofunktion und öffne sie direkt. Die vollständigen Anleitungen stehen unter KOMBAX Ressourcen.",clubIntro:"Finde eine Vereinsaufgabe, lies die wichtigsten Schritte und öffne die Funktion. Die vollständigen Anleitungen stehen unter KOMBAX Ressourcen.",memberSubtitle:"Kurze Schritte und direkte Links für dein Profil",clubSubtitle:"Direkte Links zu den Portalfunktionen",loading:"Schnellhilfe wird geladen…",guidesIntro:"Die vollständigen Anleitungen für dein Profil stehen unter KOMBAX Ressourcen. Die Schnellhilfe führt zu einer bestimmten Funktion; Support und Datenschutz findest du ebenfalls hier."}

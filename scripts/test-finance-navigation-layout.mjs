@@ -22,6 +22,11 @@ const noWrite=()=>{mutations++;throw Error('Money/API write blocked by fixture')
 const paymentHtml='<section data-kx-payments-center><h2>Tarjeta, SEPA y presencial</h2><button data-kx-connect>Stripe</button><button data-kx-payments-guide>Guía</button><button data-kx-payments-assist>Assist</button></section>';
 const services={
  './billing-documents.js':{billingDocButton:()=>'',billingReviewButton:()=>'',bindBillingDocs(){}},
+ '../core/private-finance-pdf.js':{financePdf:noWrite},
+ '../core/finance-report-formats.js':{executiveReportInput:noWrite},
+ '../i18n/finance-report-formats-copy.js':{financeReportFormatCopy:k=>k},
+ '../i18n/finance-expenses-copy.js':{financeExpenseCopy:k=>k},
+ '../core/account-context.js':{accountContextKey:s=>JSON.stringify(s),accountContextChanged:'kombax-account-context-changed'},
  './finance-expenses.js':{expenseButton:()=>'',bindExpenseButton(){},openFinanceReportPreview(){}},
  '../core/tester-fixes-r337.js':{chargeDisplayAmounts:r=>r},
  '../core/kombax-quick-access.js':{canUseClubChargeShortcut:()=>false},

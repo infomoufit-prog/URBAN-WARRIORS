@@ -37,7 +37,7 @@ export async function fillSportIdBadges(root){
  const athlete=nodes.map(n=>n.dataset.kxSidAthlete).find(sportIdUuid)||null;
  try{const data=await backend.publicRpc('kx_sport_id_badges_v1',{p_social:ids,p_athlete:athlete});for(const n of nodes){if(!n.isConnected)continue;const id=n.dataset.kxSidSocial||n.dataset.kxSidAthlete;n.innerHTML=sportIdBadgeHtml(data?.[id]);}}catch{/* Feature remains hidden until server is enabled. */}
 }
-async function printCard(card,photo,isCurrent){
+async function printCard(card,photo,isCurrent,loadCurrent=null){
  const popup=window.open('','_blank','width=850,height=1040');
  if(!popup){toast(C('popup'),'warning');return;}
  popup.opener=null;
@@ -45,16 +45,25 @@ async function printCard(card,photo,isCurrent){
   const verifyCurrent=async()=>{
    if(!isCurrent()||!sportIdActive(card))throw Error(C('invalid'));
    const verified=await backend.publicRpc('kx_sport_id_verify_v1',{p_token:card.token});
-   if(!isCurrent()||!sportIdActive(card)||!verified?.valid||verified.tier!==card.tier||verified.number!==sportIdNumber(card.id)||verified.role!==card.role)throw Error(C('invalid'));
+   if(loadCurrent){const current=await loadCurrent();if(!current||current.id!==card.id||current.token!==card.token||current.updated_at!==card.updated_at||!sportIdActive(current))throw Error(C('invalid'));}
+   if(!isCurrent()||!sportIdActive(card)||!verified?.valid||verified.tier!==card.tier||verified.number!==sportIdNumber(card.id)||verified.role!==card.role||Date.parse(verified.expires_at)!==Date.parse(card.expires_at))throw Error(C('invalid'));
   };
   await verifyCurrent();
+  const response=await fetch(styleUrl(),{credentials:'same-origin',signal:AbortSignal.timeout(6000)});
+  if(!response.ok)throw Error(C('notAvailable'));
+  const css=await response.text();if(!css.trim()||css.length>100000)throw Error(C('notAvailable'));
+  const imageResponse=await fetch(logoUrl(),{credentials:'same-origin',signal:AbortSignal.timeout(6000)});
+  if(!imageResponse.ok)throw Error(C('notAvailable'));const imageBlob=await imageResponse.blob();
+  if(!/^image\/(svg\+xml|webp|png|jpeg)$/i.test(imageBlob.type)||imageBlob.size>524288)throw Error(C('notAvailable'));
+  const logoData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(imageBlob);});
   const d=popup.document;d.open();
-  d.write('<!doctype html><html lang="'+esc(document.documentElement.lang||'es')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>KOMBAX Sport ID</title><link rel="stylesheet" href="'+esc(styleUrl())+'"><style>@page{size:A4 portrait;margin:12mm}body{margin:0;background:#fff;color:#161616;font:14px Arial,sans-serif}.kx-sid-print-sheet{padding:10mm;display:grid;gap:8mm;justify-content:center}.kx-sid-print-sheet .kx-sid-faces{display:grid;grid-template-columns:repeat(2,54mm);gap:10mm}.kx-sid-print-sheet .kx-sid-face{width:54mm;height:85.6mm;font-size:2.6mm;break-inside:avoid}.kx-sid-print-sheet .kx-sid-face{outline:1px dashed #737373;outline-offset:1mm}.kx-sid-print-help{text-align:center}.kx-sid-print-button{padding:10px 20px;cursor:pointer}@media print{.kx-sid-print-help,.kx-sid-print-button{display:none!important}.kx-sid-print-sheet{padding:0}.kx-sid-face{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="kx-sid-print-sheet"><p class="kx-sid-print-help">'+esc(C('printHint'))+'</p>'+sportIdFaces(card,{photo})+'<button class="kx-sid-print-button" type="button">'+esc(C('print'))+'</button></main></body></html>');d.close();
+  d.write('<!doctype html><html lang="'+esc(document.documentElement.lang||'es')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>KOMBAX Sport ID</title><style>@page{size:A4 portrait;margin:12mm}body{margin:0;background:#fff;color:#161616;font:14px Arial,sans-serif}.kx-sid-print-sheet{padding:10mm;display:grid;gap:8mm;justify-content:center}.kx-sid-print-sheet .kx-sid-faces{display:grid;grid-template-columns:repeat(2,54mm);gap:10mm}.kx-sid-print-sheet .kx-sid-face{width:54mm;height:85.6mm;font-size:2.6mm;break-inside:avoid}.kx-sid-print-sheet .kx-sid-face{outline:1px dashed #737373;outline-offset:1mm}.kx-sid-print-help{text-align:center}.kx-sid-print-button{padding:10px 20px;cursor:pointer}@media print{.kx-sid-print-help,.kx-sid-print-button{display:none!important}.kx-sid-print-sheet{padding:0}.kx-sid-face{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="kx-sid-print-sheet"><p class="kx-sid-print-help">'+esc(C('printHint'))+'</p>'+sportIdFaces(card,{photo})+'<button class="kx-sid-print-button" type="button">'+esc(C('print'))+'</button></main></body></html>');d.close();
+  const sheet=d.createElement('style');sheet.textContent=css;d.head.insertBefore(sheet,d.querySelector('style'));for(const img of d.querySelectorAll('.kx-sid-symbol'))img.src=logoData;
   const printButton=d.querySelector('button');
   printButton.disabled=true;
   printButton.onclick=async()=>{printButton.disabled=true;try{await verifyCurrent();popup.print();}catch(e){try{popup.close();}catch{}toast(humanError(e)||C('invalid'),'error');}finally{printButton.disabled=false;}};
   await Promise.all([...d.images].map(img=>img.decode?.().catch(()=>{})));
-  const sheet=d.querySelector('link[rel=stylesheet]');if(!sheet.sheet)await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error(C('notAvailable'))),5000);sheet.addEventListener('load',()=>{clearTimeout(timeout);resolve();},{once:true});sheet.addEventListener('error',()=>{clearTimeout(timeout);reject(Error(C('notAvailable')));},{once:true});if(sheet.sheet){clearTimeout(timeout);resolve();}});await d.fonts?.ready;await verifyCurrent();printButton.disabled=false;popup.focus();popup.print();
+  await verifyCurrent();printButton.disabled=false;popup.focus();popup.print();
  }catch(e){try{popup.close();}catch{}toast(humanError(e)||C('invalid'),'error');}
 }
 export async function openSportId({profileId=null,studentContext=false}={}){
@@ -92,18 +101,18 @@ export async function openSportId({profileId=null,studentContext=false}={}){
  form.addEventListener('change',e=>{if(e.target.name!=='photo'&&e.target.name!=='profile')draw();});
  control('photo').addEventListener('change',async()=>{const seq=++photoSeq;try{const file=control('photo').files[0];const next=file?await localPhoto(file):'';if(live()&&seq===photoSeq){photo=next;draw();}}catch(e){if(live()&&seq===photoSeq){photo='';control('photo').value='';draw(humanError(e)||C('photoError'));}}});
  form.addEventListener('submit',async e=>{e.preventDefault();if(!live()||busy||!available||card?.state==='revoked'||!form.reportValidity())return;const d=draft();busy=true;draw(C('loading'));try{const out=await backend.globalWriteRpc('kx_sport_id_request_v1',{p_profile:d.profile_id,p_role:d.role,p_tier:d.requested_tier,p_discipline:d.discipline,p_club:d.club,p_federation:d.federation,p_share_name:d.share_name,p_show_badge:d.show_badge});if(!live())return;if(!sportIdUuid(out?.id)||!sportIdUuid(out?.token))throw Error(C('notAvailable'));card=out;syncPrivacy();refreshRoles(card.role);toast(C('saved'));}catch(e){if(live()){const msg=String(e?.message||'');status.textContent=msg.includes('SPORT_ID_ADULT_REQUIRED')?C('ageMissing')+' '+C('adultPolicy'):msg.includes('SPORT_ID_VERIFICATION_REQUIRED')?C('tierPolicy'):humanError(e);return;}}finally{busy=false;if(live())draw(status.textContent===C('loading')?'':status.textContent);}});
- print.addEventListener('click',()=>{if(live()&&!busy&&same(draft())&&sportIdActive(card)){const issued=card;void printCard(issued,photo,()=>live()&&!busy&&card===issued&&same(draft()));}});
+ print.addEventListener('click',()=>{if(live()&&!busy&&same(draft())&&sportIdActive(card)){const issued=card;void printCard(issued,photo,()=>live()&&!busy&&card===issued&&same(draft()),()=>backend.globalReadRpc('kx_sport_id_mine_v1',{}));}});
  draw();
 }
 
 // Club issuance is deliberately separate from personal requests. Only server-supplied
 // eligible members can be selected; the issue RPC authenticates and rechecks every rule.
 export async function openClubSportId(){
- const session=state.session,clubId=session?.club_id,actor=session?.id;
+ const session=state.session,clubId=session?.club_id,actor=session?.id,role=session?.rol,space=readWorkspaceLocation();
  if(!sportIdUuid(clubId)||!sportIdUuid(actor)||session.support_mode||!has(session,'member'))return;
  ensureStyle();
  const {wrap}=openDetail({title:'KOMBAX Sport ID',subtitle:C('clubIssueIntro'),width:'980px',body:'<div class="kx-sid-workspace"><div data-kx-sid-preview></div><div data-kx-sid-form><p role="status">'+esc(C('loading'))+'</p></div></div>'});
- const live=()=>wrap.isConnected&&state.session?.id===actor&&state.session.club_id===clubId&&!state.session.support_mode&&has(state.session,'member');
+ const live=()=>wrap.isConnected&&state.session?.id===actor&&state.session.club_id===clubId&&!state.session.support_mode&&has(state.session,'member')&&state.session.rol===role&&readWorkspaceLocation()===space;
  const preview=wrap.querySelector('[data-kx-sid-preview]'),host=wrap.querySelector('[data-kx-sid-form]');
  let rows=[];
  try{
@@ -136,6 +145,6 @@ export async function openClubSportId(){
   }catch(e){if(live())draw(String(e?.message||'').includes('SPORT_ID_ALREADY_EXISTS')?C('clubAlready'):C('clubUnavailable'));return;}
   finally{busy=false;if(live())draw(status.textContent===C('loading')?'':status.textContent);}
  };
- print.onclick=()=>{if(live()&&!busy&&sportIdActive(card))void printCard(card,photo,live);};
+ print.onclick=()=>{if(live()&&!busy&&sportIdActive(card)){const issued=card,socio=student.value;void printCard(issued,photo,live,async()=>{const allowed=await backend.globalReadRpc('kx_sport_id_club_print_check_v1',{p_club:clubId,p_socio:socio,p_card:issued.id,p_token:issued.token});return allowed===true?issued:null;});}};
  draw();
 }

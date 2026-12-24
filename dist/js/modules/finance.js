@@ -1,4 +1,5 @@
-import { billingDocButton, billingReviewButton, bindBillingDocs, billingSnapshotHtml, readBillingReceiptSnapshot } from './billing-documents.js';
+import { billingDocButton, billingReviewButton, bindBillingDocs, billingSnapshotHtml, billingPdfInput, readBillingReceiptSnapshot } from './billing-documents.js';
+import {downloadFinancePdf} from '../core/private-finance-pdf.js';
 import {billingCopy} from '../i18n/billing-doc-copy.js';
 import {financeExpenseCopy as financeExpenseLabel} from '../i18n/finance-expenses-copy.js';
 import { expenseButton, bindExpenseButton } from './finance-expenses.js';
@@ -69,7 +70,7 @@ const printReceipt=(r,html=receiptDocument(r))=>{
   if(!popup)throw new Error(t('finance.receipt.printBlocked'));
   try{popup.opener=null}catch{}
   popup.document.open();
-  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t('finance.receipt.title',{number:esc(r.numero||'')})}</title><link rel="stylesheet" href="${new URL('./css/app.css',location.href).href}"></head><body class="receipt-print-page">${html}<script>addEventListener('load',()=>setTimeout(()=>print(),180));<\/script></body></html>`);
+  popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t('finance.receipt.title',{number:esc(r.numero||'')})}</title><link rel="stylesheet" href="${new URL('./css/app.css',location.href).href}"><style>@page{size:A5 landscape;margin:8mm}@media print{.receipt-print-page .professional-receipt{padding:0}.receipt-print-page .professional-receipt dl{grid-template-columns:repeat(3,minmax(0,1fr));break-inside:auto}.receipt-print-page .professional-receipt dl>div{padding:6px;break-inside:avoid}.receipt-print-page .professional-receipt header{display:flex;padding-bottom:8px}.receipt-print-page .receipt-brand img{width:45px;height:45px}.receipt-print-page .receipt-total{margin:8px 0;padding:10px}.receipt-print-page .professional-receipt footer{margin-top:8px;padding-top:6px}}</style></head><body class="receipt-print-page">${html}<script>addEventListener('load',()=>setTimeout(()=>print(),180));<\/script></body></html>`);
   popup.document.close();
 };
 export const openReceipt=async(r)=>{
@@ -77,12 +78,18 @@ export const openReceipt=async(r)=>{
   const contextKey=accountContextKey(state.session);
   let snapshot;try{snapshot=await readBillingReceiptSnapshot(r);}catch(error){setError(new Error(billingCopy('error')));return;}
   if(contextKey!==accountContextKey(state.session))return;
-  const html=snapshot!==null?billingSnapshotHtml(snapshot)+(r.anulado_en?`<div class="receipt-annul-note"><strong>${t('finance.labels.annulledReceipt')}</strong><span>${esc(r.motivo_anulacion||t('finance.labels.noReason'))}</span></div>`:'')+`<footer>${esc(financeExpenseLabel('Justificante de pago, no factura fiscal'))}</footer>`:receiptDocument(r);
-  const {wrap}=openDetail({title:t('finance.receipt.title',{number:r.numero||''}),subtitle:t('finance.receipt.subtitle'),className:'receipt-modal',body:html,actions:`<button class="btn btn-ghost" id="share-receipt" type="button">${t('finance.actions.shareData')}</button><button class="btn btn-primary" id="print-receipt" type="button">${t('finance.actions.printSavePdf')}</button>`});
+  const html=snapshot!==null?billingSnapshotHtml(snapshot,{logo:receiptLogo(receiptIssuer(r)),annulled:!!r.anulado_en})+(r.anulado_en?`<div class="receipt-annul-note"><strong>${t('finance.labels.annulledReceipt')}</strong><span>${esc(r.motivo_anulacion||t('finance.labels.noReason'))}</span></div>`:'')+`<footer>${esc(financeExpenseLabel('Justificante de pago, no factura fiscal'))}</footer>`:receiptDocument(r);
+  const {wrap}=openDetail({title:t('finance.receipt.title',{number:r.numero||''}),subtitle:t('finance.receipt.subtitle'),className:'receipt-modal',body:html,actions:`<button class="btn btn-ghost" id="share-receipt" type="button">${t('finance.actions.shareData')}</button><button class="btn btn-ghost" id="download-receipt" type="button">${esc(financeExpenseLabel('Descargar PDF'))}</button><button class="btn btn-primary" id="print-receipt" type="button">${t('finance.actions.printSavePdf')}</button>`});
   const invalidate=()=>wrap.remove();
   window.addEventListener(accountContextChanged,invalidate,{once:true});
   wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
   const assertContext=()=>{if(contextKey!==accountContextKey(state.session)||!wrap.isConnected)throw Error(billingCopy('changed'));};
+  wrap.querySelector('#download-receipt')?.addEventListener('click',async()=>{try{
+    assertContext();const fresh=await readBillingReceiptSnapshot(r);assertContext();
+    const issuer=receiptIssuer(r);const legacy={number:r.numero,issuer_name:issuer.nombre,cif:issuer.cif,show_cif:!!issuer.cif,address:issuer.direccion,recipient_name:r.socio_nombre,concept:publicConcept(r.concepto||r.actividad),date:r.fecha_pago,method:r.metodo,total:r.importe};
+    const extra=[[t('finance.labels.paidBy'),r.pagado_por],[t('finance.labels.period'),String(r.periodo||'').slice(0,7)],[t('finance.labels.reference'),r.referencia],...(r.anulado_en?[[t('finance.labels.annulledReceipt'),r.motivo_anulacion||t('finance.labels.noReason')]]:[])];
+    await downloadFinancePdf(billingPdfInput(fresh??legacy,'receipt',extra,receiptLogo(issuer)),'kombax-receipt-'+String(r.numero||r.id)+'.pdf',assertContext);
+  }catch(e){setError(e)}});
   wrap.querySelector('#print-receipt')?.addEventListener('click',()=>{try{assertContext();printReceipt(r,html)}catch(e){setError(e)}});
   wrap.querySelector('#share-receipt')?.addEventListener('click',async()=>{const text=`Recibo ${r.numero} · ${r.socio_nombre} · ${money(r.importe)} · ${dateFmt(r.fecha_pago)}`;try{assertContext();if(navigator.share)await navigator.share({title:`Recibo ${r.numero}`,text});else{await navigator.clipboard.writeText(text);toast(t('finance.actions.paymentCopied'));}}catch(e){if(e?.name!=='AbortError')setError(e)}});
 };

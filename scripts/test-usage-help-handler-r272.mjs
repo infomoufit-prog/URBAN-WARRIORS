@@ -1,3 +1,4 @@
+import {migrationAggregate} from '../supabase/functions/_shared/migration-aggregate.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -19,7 +20,7 @@ const fetch=async(url,options={})=>{
  if(url.includes('/storage/'))throw Error('HELP_MUST_NOT_READ_FILES');
  return Response.json({ok:true});
 };
-vm.runInNewContext(stripTypeScriptTypes(source),{USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:key=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:'mock-provider-only'}[key])},serve:fn=>handler=fn},fetch,Response,Request,URL,AbortSignal,Uint8Array,btoa,console});
+vm.runInNewContext(stripTypeScriptTypes(source),{migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:key=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:'mock-provider-only'}[key])},serve:fn=>handler=fn},fetch,Response,Request,URL,AbortSignal,Uint8Array,btoa,console});
 const request=(body={})=>new Request('https://qa.invalid/functions/v1/kombax-assist-r38',{method:'POST',headers:{authorization:'Bearer mock-user','content-type':'application/json'},body:JSON.stringify({ticket_id:'qa-ticket',message:'¿Cómo creo una sesión?',specialty:'usage',client_request_id:'qa-idempotency',user_locale:'es',...body})});
 let checks=0;const check=(name,fn)=>{fn();checks++;};
 let featureResponse=await handler(request({action:'usage_status'}));const feature=await featureResponse.json();check('help feature is advertised only through authenticated endpoint',()=>assert.equal(feature.usage_help,'r272'));check('status check never reserves an allowance',()=>assert.ok(!calls.some(x=>x.url.endsWith('/app_kombax_assist_turn_reserve_v227'))));

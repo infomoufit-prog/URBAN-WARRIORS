@@ -21,7 +21,7 @@ ok(events.includes('function invalidateEventDetail(id)'),'existe invalidación c
 ok((events.match(/invalidateEventDetail\(/g)||[]).length>=12,'mutaciones principales invalidan el detalle obsoleto');
 ok(events.includes("openEvent(saved.id,{forceRefresh:true})")&&events.includes("openEvent(fresh.id,{forceRefresh:true})"),'guardar y previsualizar fuerzan detalle fresco');
 ok(events.includes("void loadDiscovery({append:false}).catch(()=>{})")&&events.includes('setTimeout(()=>saved?.id'),'la transición post-guardado ya no espera a reconstruir toda la cartelera');
-ok(events.includes('const current=organizerContextForEvent(event)||enabled[0]'),'editor resuelve contexto organizador activo de forma explícita');
+ok(events.includes('const enabled=assistScope?[assistOrganizer]:eligibleOrganizerContexts(event)')&&events.includes('const current=assistScope?assistOrganizer:enabled[0]')&&events.includes('sameId(entity.social_profile_id,context.social_profile_id)'),'editor resuelve contexto organizador activo de forma explícita');
 ok(events.includes("context.sujeto_tipo==='club'&&sameId(context.sujeto_id,workspaceId)"),'un evento gestionado desde Club prioriza el workspace exacto');
 ok(events.includes('const sujeto_tipo=selectedSubjectType||current.sujeto_tipo')&&events.includes('const sujeto_id=selectedSubjectId||current.sujeto_id'),'edición conserva identidad organizadora aunque el select disabled no entre en FormData');
 ok(events.includes("if(!sujeto_tipo||!sujeto_id)throw new Error('No se pudo resolver la identidad organizadora activa.')"),'no se envía event.save sin sujeto válido');

@@ -1,3 +1,5 @@
+import {releaseBuildLabel} from '../core/release-build-label.js';
+import {maskContactEmail} from '../core/admin-display-privacy.js';
 import {esc} from '../core/utils.js';
 import {workspaceContextKind} from '../core/workspace-access.js';
 import {roleLabel} from '../core/permissions.js';
@@ -35,8 +37,8 @@ export function withPersonalWorkspace(targets=[]){
  return [{key:'personal',kind:'personal',type:'espectador',name:accountCenterCopy('personalActivity')},...targets.filter(x=>x.key!=='personal')];
 }
 export function workspaceOwnerHtml(account={}){
- const label=[account.nombre,account.apellidos].filter(Boolean).join(' ').trim()||account.email||accountCenterCopy('account');
- return `<p class="kx-space-account-owner"><strong>${esc(accountCenterCopy('account'))}</strong> · ${esc(label)}</p>`;
+ const label=[account.nombre,account.apellidos].filter(Boolean).join(' ').trim()||maskContactEmail(account.email)||accountCenterCopy('account');
+ return `<p class="kx-space-account-owner"><strong>${esc(accountCenterCopy('account'))}</strong> · ${esc(label)}${releaseBuildLabel()?` <small class="kx-release-build">${esc(releaseBuildLabel())}</small>`:''}</p>`;
 }
 export function workspaceOverviewHtml({targets=[],selected=null,unavailable=false,account={}}={}){
  return `<section class="kx-space-overview" aria-labelledby="kx-space-title"><header><div><h2 id="kx-space-title">${esc(workspaceCopy('title'))}</h2><p>${esc(workspaceCopy('lead'))}</p>${workspaceOwnerHtml(account)}</div><div class="kx-space-quick"><button type="button" class="btn btn-ghost btn-sm" data-kx-space-discover>${icon('search',{size:16})} ${esc(workspaceCopy('discover'))}</button><button type="button" class="btn btn-ghost btn-sm" data-kx-space-manage>${esc(workspaceCopy('manage'))}</button></div></header>${workspaceCardsHtml(targets,{selected,selectedCopy:'active',compact:true})||`<p class="kx-space-empty">${esc(workspaceCopy('none'))}</p>`}${unavailable?`<p class="kx-space-empty" role="status">${esc(workspaceCopy('unavailable'))}</p>`:''}<p data-workspace-open-error role="alert" hidden></p></section>`;

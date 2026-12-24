@@ -1,3 +1,4 @@
+import {ownerLearningTitle,mountOwnerLearning} from '../ui/assist-owner-learning.js';
 import {OWNER_REPORT_TYPES,ownerReportKind,ownerInsightSections,ownerInsightsCsv} from '../core/owner-insights-r278.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
@@ -411,6 +412,7 @@ export async function renderPlatformAdmin(){
       ${pilotRequestsPanel(pilotRequests)}
       ${ownerAgentsPanel(ownerAgents,ownerConversations)}
       ${aiEconomyPanel(aiMetrics)}
+      <section class="kx-platform-section" id="owner-help-learning"><div class="section-title"><h3>${esc(ownerLearningTitle())}</h3></div><div id="owner-help-learning-content"></div></section>
       <div id="owner-analytics">${metricsPanel(metrics)}</div>
       ${marketplaceAnalyticsPanel(marketplace)}
       <section class="kx-platform-section"><div class="section-title"><div><span class="page-kicker">CLUBES</span><h3>Clubes KOMBAX</h3></div><button class="btn btn-primary btn-sm" id="kx-platform-create-club">+ Crear club</button></div>${clubs.length?`<div class="kx-platform-clubs">${clubs.map(c=>`<button type="button" data-platform-club="${esc(c.id)}"><div>${icon('dojo',{size:22})}<span><strong>${esc(c.nombre)}</strong><small>${Number(c.miembros||0)} miembros activos · ${c.activo?'Activo':'Inactivo'} · Social ${c.social_profile_id?'OK':'pendiente'}</small></span></div>${icon('chevronRight',{size:18})}</button>`).join('')}</div>`:empty('Sin clubes','No hay clubes registrados.')}</section>
@@ -430,6 +432,7 @@ export async function renderPlatformAdmin(){
 
     bindOwnerSectionAccordions(box);void import('../ui/sport-id-owner.js').then(m=>m.mountSportIdOwner(box.querySelector('#owner-sport-id-content'))).catch(error=>{const el=box.querySelector('#owner-sport-id-content');if(el)el.textContent=humanError(error);});
     const reload=()=>renderPlatformAdmin();
+    mountOwnerLearning(box.querySelector('#owner-help-learning-content'));
     bindOwnerAgents(box,ownerAgents,ownerConversations);
     bindOwnerAnalytics(document.getElementById('owner-analytics'),metrics);
     box.querySelectorAll('[data-owner-retry]').forEach(b=>b.addEventListener('click',()=>renderPlatformAdmin()));

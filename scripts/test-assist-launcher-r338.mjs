@@ -8,9 +8,9 @@ const setLabel=vm.runInNewContext(js.slice(start,end)+';setLauncherLabel',{root}
 setLabel(true);assert.equal(root.dataset.assistLabel,'expanded');assert.equal(dismiss.disabled,false);assert.equal(dismiss.tabIndex,0);assert.equal(copyAttrs.get('aria-hidden'),'false');
 setLabel(false,{focus:true});assert.equal(root.dataset.assistLabel,'collapsed');assert.equal(dismiss.disabled,true);assert.equal(dismiss.tabIndex,-1);assert.equal(attrs.get('aria-hidden'),'true');assert.equal(focus,1);
 setLabel(true);assert.equal(root.dataset.assistLabel,'expanded');assert.equal(dismiss.disabled,false);
-assert.match(js,/if\(routeChanged\|\|identityChanged\)setLauncherLabel\(true\)/);assert.match(js,/<\/button><button type="button" class="kx-assist-dismiss-label"/);
-assert.match(js,/setAttribute\('aria-label',help\+' · '\+label\)/);assert.ok(js.includes("root.querySelector('[data-assist-dismiss-label]').addEventListener('click',()=>setLauncherLabel(false,{focus:true}));"));
-assert.match(css,/data-assist-label="collapsed"\] \.kx-assist-launcher-copy/);assert.match(css,/max-inline-size \.3s/);assert.match(css,/max-block-size:0/);assert.match(js,/syncModalHelp\(blocked\)/);assert.match(css,/data-assist-inline="true"\] \.kx-assist-launcher-shell\{display:none!important\}/);assert.match(css,/prefers-reduced-motion:reduce/);
+assert.match(js,/if\(routeChanged\|\|identityChanged\)setLauncherLabel\(!launcherDismissed\)/);assert.match(js,/<\/button><button type="button" class="kx-assist-dismiss-label"/);
+assert.match(js,/setAttribute\('aria-label',help\+' · '\+label\)/);assert.ok(js.includes("root.querySelector('[data-assist-dismiss-label]').addEventListener('click',dismissLauncher);"));
+assert.match(js,/sessionStorage.setItem\(launcherDismissKey,'1'\)/);assert.match(js,/sessionStorage.getItem\(launcherDismissKey\)/);assert.match(css,/data-assist-label="collapsed"\] \.kx-assist-launcher-copy/);assert.match(css,/max-inline-size \.3s/);assert.match(css,/max-block-size:0/);assert.match(js,/syncModalHelp\(blocked\)/);assert.match(css,/data-assist-inline="true"\] \.kx-assist-launcher-shell\{display:none!important\}/);assert.match(css,/prefers-reduced-motion:reduce/);
 assert.doesNotMatch(css,/\.kx-usage-help-launcher:not\(\[aria-expanded="true"\]\) \.kx-assist-launcher-copy/);
 assert.doesNotMatch(css,/\.kx-messaging-home \.kx-messaging-help\) #kx-usage-help-root \.kx-usage-help-launcher\{display:none/);
-console.log('PASS R338 explicit dismiss, avatar focus, navigation reset, separate controls, persistent label and reduced motion');
+console.log('PASS R338 explicit dismiss, avatar focus, dismissal persists on navigation, separate controls, persistent label and reduced motion');

@@ -1382,6 +1382,7 @@ window.addEventListener('kx-personal-navigate',async event=>{
     }
     clearPersonalWorkspaceNavigation();
     if(target==='home')return renderGlobalHome();
+    if(target==='help')return renderResourceCenter({standalone:true,onBack:()=>renderGlobalHome()});
     if(target==='social')return openGlobalArea(renderKombaxSocial,{onBack:()=>renderGlobalHome(),title:'KOMBAX Social'});
     if(target==='showcase')return openGlobalArea(renderShowcase,{onBack:()=>renderGlobalHome(),title:'KOMBAX Showcase'});
     if(target==='events')return openGlobalArea(renderKombaxEvents,{onBack:()=>renderGlobalHome(),title:'KOMBAX Events'});

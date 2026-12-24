@@ -2,7 +2,7 @@ import {selectHelpTopics,helpSafeHistory,normalizeHelpText,helpIsFollowup as bas
 
 // Server-only interpretation. Audience and permission checks remain in the
 // shared selector; neither a synonym nor conversation history grants access.
-const synonyms={mensualidad:'cuota',mensualidades:'cuotas',abono:'pago',abonos:'pagos',fraccionado:'parcial',fraccionar:'parcial',escaparate:'showcase',escaparates:'showcase',pabellon:'evento',turnos:'grupos',turno:'grupo',inscribir:'inscripciones',matricular:'inscripciones',matricula:'inscripciones',diplomas:'acreditaciones',diploma:'acreditacion',certificados:'acreditaciones',cinturones:'grados',cinturon:'grado',renovar:'renovacion'};
+const synonyms={mensualidad:'cuota',mensualidades:'cuotas',abono:'pago',abonos:'pagos',fraccionado:'parcial',fraccionar:'parcial',escaparate:'showcase',escaparates:'showcase',pabellon:'evento',turnos:'grupos',turno:'grupo',inscribir:'inscripciones',matricular:'inscripciones',matricula:'inscripciones',diplomas:'acreditaciones',diploma:'acreditacion',certificados:'acreditaciones',cinturones:'grados',cinturon:'grado',instalar:'pwa',instalacion:'pwa',descargar:'pwa',renovar:'renovacion',revocar:'equipo',retirar:'equipo',desvincular:'vinculacion',entrenadores:'equipo',entrenador:'equipo'};
 function retrievalQuery(message){return normalizeHelpText(String(message).slice(0,1500)).split(' ').map(word=>synonyms[word]||word).join(' ');}
 function ranked(guides,message,context,limit){
  const rows=selectHelpTopics(guides,retrievalQuery(message),context,guides.length);
@@ -10,7 +10,7 @@ function ranked(guides,message,context,limit){
 }
 export function helpIsFollowup(message=''){
  const q=normalizeHelpText(message);
- return baseFollowup(q)||/^(?:y )?(?:ahora|despues|luego|el siguiente paso|cual es el siguiente paso|que hago ahora|ya (?:lo )?(?:he )?(?:hice|hecho|esta)|no (?:me )?(?:sale|aparece|funciona|deja)|donde esta|donde lo encuentro|no veo el boton|puedes poner un ejemplo)(?: por favor)?$/.test(q);
+ return baseFollowup(q)||/^(?:y )?(?:para que sirve|para que sirven|para que se usa|por que|que pasa si lo quito|y si lo elimino|cuando|donde|quien|como funciona|sigo sin entender|no me has respondido|no es eso|ya lo intente)$/.test(q)||/^(?:y )?(?:ahora|despues|luego|el siguiente paso|cual es el siguiente paso|que hago ahora|ya (?:lo )?(?:he )?(?:hice|hecho|esta)|no (?:me )?(?:sale|aparece|funciona|deja)|donde esta|donde lo encuentro|no veo el boton|puedes poner un ejemplo)(?: por favor)?$/.test(q);
 }
 export function helpConversationTopics(guides,message,context,history=[],limit=4){
  const current=ranked(guides,message,context,limit),q=normalizeHelpText(message);

@@ -19,6 +19,13 @@ export function releaseConfig(config,env){
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }
+// A web preview is never an installable Android release. Do not propagate its
+// environment-supplied test key to a second artifact (or allow native preview
+// assets to connect to the production backend). Production stays byte-identical.
+export function androidArtifactConfig(config,env){
+ if(!['deploy-preview','branch-deploy'].includes(env.CONTEXT))return config;
+ const next=structuredClone(config);next.supabase={enabled:false,url:'',anonKey:''};return next;
+}
 export async function buildProduction(env=process.env){
  const context={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'dist/config.js'),'utf8'),context);
  const config=releaseConfig(context.window.UW_CONFIG,env),target=path.join(root,'publish');
@@ -40,6 +47,7 @@ export async function buildProduction(env=process.env){
  const android=path.resolve(root,'android/app/src/main/assets/www');
  if(!android.startsWith(root+path.sep))throw Error('Generated Android path outside checkout');
  await fs.rm(android,{recursive:true,force:true});await fs.mkdir(android,{recursive:true});await fs.cp(target,android,{recursive:true});
+ const androidConfig=androidArtifactConfig(config,env);if(androidConfig!==config)await fs.writeFile(path.join(android,'config.js'),'window.UW_CONFIG = '+JSON.stringify(androidConfig,null,2)+';\n');
  await fs.writeFile(path.join(root,'artifacts/RELEASE_R307.json'),JSON.stringify({revision:'R307',context:env.CONTEXT||'local-production-build',demoAssets:false,backendCapabilities:config.release.backendCapabilities,supabaseHost:new URL(api).hostname},null,2));
  console.log('PASS production artifact: publish/ without demo assets; explicit TEST config for previews');
 }

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {setLocale} from '../web/js/i18n/index.js';
+setLocale('es',{persist:false});
+import {activationChecklist} from '../web/js/core/activation-checklist.js';
+import {activationChecklistHtml} from '../web/js/ui/activation-checklist.js';
+const base={estado:'activo',verificacion_estado:'no_iniciada',social_profile_id:null};
+const brand=activationChecklist({...base,tipo:'marca'},[],[]);
+assert.deepEqual(brand.map(x=>x.done),[true,false,false,false,false]);
+const verified=activationChecklist({...base,tipo:'marca',verificacion_estado:'verificado',social_profile_id:'linked'},['showcase.publish','profile.archive.owner_manage'],[]);
+assert.ok(verified.every(x=>x.done));
+assert.ok(activationChecklist({...base,tipo:'marca',estado:'suspendido'},['showcase.publish','profile.archive.owner_manage'],[]).every(x=>!x.done));
+assert.deepEqual(activationChecklist({...base,tipo:'espectador'},[],[]),[]);
+assert.match(activationChecklistHtml({...base,tipo:'competidor'},[],['sport_card'],{demo:true}),/DEMO · NO VERIFICACIÓN REAL/);
+assert.doesNotMatch(activationChecklistHtml({...base,tipo:'competidor'},[],['sport_card'],{demo:true}),/data-module=/);
+console.log('PASS activation checklist derives actual status; demo preview cannot open real tools');

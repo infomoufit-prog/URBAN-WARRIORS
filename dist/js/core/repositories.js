@@ -1,3 +1,4 @@
+import {inspectMigrationFiles} from './assist-attachments.js';
 import { backend } from './backend.js';
 import {accountContextKey} from './account-context.js';
 import {approvedPortalIds,scopedPortalMembers} from './private-membership-context.js';
@@ -1207,10 +1208,13 @@ export const repos={
     networkProfiles:async()=>{const rows=await repos.kombaxSocial.myProfiles();return rows.filter(p=>p.network_enabled===true);},
     promotions:async(limit=2)=>{try{return await backend.globalReadRpc('app_kombax_social_promotions_r64',{p_limit:Math.min(2,Math.max(1,Number(limit)||2))});}catch(error){if(!isMissingRpc(error,'app_kombax_social_promotions_r64'))console.warn('Social promotions R64:',error);return [];}},
     promotionImpression:(campaign_id)=>backend.globalWriteRpc('app_kombax_social_promotion_impression_r64',{p_campaign_id:campaign_id,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
-    feed:async(cursor=null,limit=20)=>{
+    feed:async(cursor=null,limit=20,clubScope=null)=>{
       const args={p_cursor_score:cursor?.score??null,p_cursor:cursor?.created||null,p_cursor_id:cursor?.id||null,p_limit:Math.min(20,Math.max(1,Number(limit)||20))};
       let rows;
-      try{rows=await backend.globalReadRpc('app_kombax_social_feed_v238',args);}catch(error238){if(!isMissingRpc(error238,'app_kombax_social_feed_v238'))throw error238;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v237',args);}catch(error){if(!isMissingRpc(error,'app_kombax_social_feed_v237'))throw error;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v236',args);}catch(error236){if(!isMissingRpc(error236,'app_kombax_social_feed_v236'))throw error236;rows=await backend.globalReadRpc('app_kombax_social_feed_v085',{p_cursor:cursor?.created||null,p_cursor_id:cursor?.id||null,p_limit:args.p_limit});}}}
+      if(clubScope){
+        if(!clubScope.clubId||!clubScope.socialId)throw new Error('CLUB_SOCIAL_SCOPE_REQUIRED');
+        rows=await backend.globalReadRpc('app_kx_social_club_feed_v1',{...args,p_club_id:clubScope.clubId,p_social_id:clubScope.socialId});
+      }else try{rows=await backend.globalReadRpc('app_kombax_social_feed_v238',args);}catch(error238){if(!isMissingRpc(error238,'app_kombax_social_feed_v238'))throw error238;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v237',args);}catch(error){if(!isMissingRpc(error,'app_kombax_social_feed_v237'))throw error;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v236',args);}catch(error236){if(!isMissingRpc(error236,'app_kombax_social_feed_v236'))throw error236;rows=await backend.globalReadRpc('app_kombax_social_feed_v085',{p_cursor:cursor?.created||null,p_cursor_id:cursor?.id||null,p_limit:args.p_limit});}}}
       const ids=(rows||[]).map(x=>x.id).filter(Boolean);if(!ids.length)return rows||[];
       const links=await backend.globalReadRpc('app_kombax_eventos_social_links_v162',{p_publicacion_ids:ids}).catch(()=>[]);
       const map=new Map((links||[]).map(x=>[String(x.publicacion_id),x]));
@@ -1493,18 +1497,21 @@ export const repos={
     migrationRecords:(ticket_id)=>backend.globalReadRpc('app_kombax_migration_records_v271',{p_ticket_id:ticket_id}),
     migrationImport:(ticket_id,request_id,records)=>backend.globalWriteRpc('app_kombax_migration_import_v271',{p_ticket_id:ticket_id,p_request_id:request_id,p_records:records}),
     chat:(ticket_id,message,specialty='management',client_request_id=(crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`),usage_history=[])=>backend.invokeFunction('kombax-assist-r38',{ticket_id,message,specialty,client_request_id,user_locale:getLocale(),...(specialty==='usage'?{usage_history}:{})},70000),
-    async stageMigrationFiles(ticket_id,files=[],onProgress=null){
+    async stageMigrationFiles(ticket_id,files=[],onProgress=null,isCurrent=()=>true){
       const uid=session()?.id;if(!uid)throw new Error('AUTH_REQUIRED');
       const mimeByExt={pdf:'application/pdf',csv:'text/csv',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
-      const allowed=new Set(Object.values(mimeByExt));const input=[...(files||[])];if(!input.length)throw new Error('Selecciona al menos un archivo para la migración.');
+      const input=[...(files||[])];if(!input.length)throw new Error('Selecciona al menos un archivo para la migración.');
+      const inspection=await inspectMigrationFiles(input);if(!inspection.ok||!isCurrent()||session()?.id!==uid)throw new Error('KX_MIGRATION_UPLOAD_REJECTED');
       const staged=[];
       for(let i=0;i<input.length;i++){
-        const file=input[i],ext=String(file?.name||'').split('.').pop().toLowerCase(),mime=allowed.has(file?.type)?file.type:mimeByExt[ext];
+        if(!isCurrent()||session()?.id!==uid)throw new Error('KX_MIGRATION_CONTEXT_CHANGED');
+        const file=input[i],ext=String(file?.name||'').split('.').pop().toLowerCase(),mime=mimeByExt[ext];
         if(!mime)throw new Error(`Formato no admitido: ${file?.name||'archivo'}.`);if(!file?.size||file.size>10*1024*1024)throw new Error(`El archivo ${file?.name||''} supera el límite de 10 MB.`);
         const uploadFile=file.type===mime?file:new File([file],file.name,{type:mime,lastModified:file.lastModified});const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);const path=`${uid}/${ticket_id}/${Date.now()}-${token}.${ext}`;
         await backend.upload('kombax-migration-staging',path,uploadFile,false);
+        if(!isCurrent()||session()?.id!==uid){if(session()?.id===uid)await backend.remove('kombax-migration-staging',path).catch(()=>{});throw new Error('KX_MIGRATION_CONTEXT_CHANGED');}
         try{const meta=await backend.globalWriteRpc('app_kombax_migration_file_register_v228',{p_ticket_id:ticket_id,p_storage_path:path,p_original_name:String(file.name||'archivo').slice(0,255),p_mime_type:mime,p_size_bytes:file.size});staged.push({...meta,original_name:file.name,size_bytes:file.size});}
-        catch(error){await backend.remove('kombax-migration-staging',path).catch(()=>{});throw error;}
+        catch(error){if(session()?.id===uid)await backend.remove('kombax-migration-staging',path).catch(()=>{});throw error;}
         onProgress?.({done:i+1,total:input.length,file:file.name});
       }
       return staged;

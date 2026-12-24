@@ -5,7 +5,7 @@ import {accountCenterCopy} from '../i18n/r283-workspace-copy.js';
  * Este módulo solo presenta rutas ya existentes. La autoridad continúa en Supabase.
  */
 import { esc } from '../core/utils.js';
-import { icon, featureIcon } from './icons.js';
+import { icon, featureIcon, navIcon } from './icons.js';
 
 const SECTIONS={
   competidor:[
@@ -81,25 +81,28 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
 export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,actionable=new Set(),canManageTeam=false,canOpen=()=>true,labels={},meta={},resourceLabel='Recursos',resourceSubtitle='Guías'}={}){
   const source=new Set((Array.isArray(modules)?modules:[]).filter(Boolean));
   const model=managedNavigationModel({profile,modules,allowed,actionable,canManageTeam,canOpen});
-  const label=m=>m==='profile_team'?'Equipo y permisos':m==='privacy_support'?'Privacidad y soporte':labels[m]||m;
+  const label=m=>m==='profile_team'?'Equipo y permisos':m==='privacy_support'?'Privacidad y soporte':m==='organizer_events'?t('navigation.products.myEvents'):m==='seller_center'?t('navigation.products.myShowcase'):labels[m]||m;
   const button=(item)=>{
     const m=item.id;
     const isAvailable=item.available;
     return `<button class="nav-item nav-club-item kx-profile-module-link kx-premium-nav-link ${isAvailable?'':'kx-premium-nav-preview'}" type="button" data-module="${esc(m)}"${isAvailable?'':` aria-description="${esc(item.reason)}"`}><span aria-hidden="true">${icon(DEFAULT_ICONS[m]||'layers',{size:18})}</span><span class="kx-premium-nav-link-copy"><b>${esc(item.explore?'Explorar Showcase':label(m))}</b>${isAvailable?'':`<small>${esc(item.reason)}</small>`}</span></button>`;
   };
-  const privateModules=(ids)=>ids.filter(m=>source.has(m)).map(m=>({id:m,available:allowed(m)&&actionable.has(m)&&canOpen(m),reason:allowed(m)?'Vista previa':'Según capacidades'}));
-  const product=(m,accent,symbol,children=[])=>source.has(m)?`<details class="club-nav-accordion product-nav-accordion ${accent}"><summary><span class="club-nav-icon">${icon(symbol,{size:20})}</span><span class="club-nav-copy"><b>${esc(label(m))}</b></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="club-nav-panel product-nav-panel">${[{id:m,explore:m==='showcase',available:allowed(m)&&canOpen(m),reason:allowed(m)?'Vista previa':'Según capacidades'},...privateModules(children)].map(button).join('')}</div></details>`:'';
+  const privateModules=(ids)=>ids.filter(m=>source.has(m)&&allowed(m)&&actionable.has(m)&&canOpen(m)).map(m=>({id:m,available:true,reason:''}));
+  const productCaption=(m,children)=>privateModules(children).length?t(m==='events'?'navigation.products.myEvents':'navigation.products.myShowcase'):t(m==='events'?'navigation.products.exploreEvents':'navigation.products.exploreShowcase');
+  const directProduct=(m,symbol,caption,accent)=>source.has(m)?`<button type="button" class="nav-item nav-primary kx-product-direct ${accent}" data-module="${m}"><span aria-hidden="true">${navIcon(m==='events'?'kombax-events':m)}</span><span class="club-nav-copy"><b>${esc(m==='social'?'KOMBAX Social':t('social.tabs.discover'))}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i></button>`:'';
+  const product=(m,accent,symbol,children=[])=>source.has(m)?`<details class="club-nav-accordion product-nav-accordion ${accent}"><summary><span class="club-nav-icon">${navIcon(m==='events'?'kombax-events':m)}</span><span class="club-nav-copy"><b>${esc(label(m))}</b><small>${esc(productCaption(m,children))}</small></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="club-nav-panel product-nav-panel">${[{id:m,explore:m==='showcase',available:allowed(m)&&canOpen(m),reason:allowed(m)?'Vista previa':'Según capacidades'},...privateModules(children)].map(button).join('')}</div></details>`:'';
   const summary=(section,index)=>`<details class="club-nav-accordion kx-premium-nav-group ${index===0?'kx-profile-identity-accordion':''}" ><summary><span class="club-nav-icon">${icon(section.icon,{size:19})}</span><span class="club-nav-copy"><b>${esc(section.title)}</b><small>${esc(section.items.length)} herramientas</small></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="club-nav-panel kx-premium-nav-panel">${section.items.map(button).join('')}</div></details>`;
   return `<div class="kx-profile-context-nav kx-premium-profile-nav" data-nav-type="${esc(model.type)}" role="group" aria-label="Navegación de ${esc(meta.title||'mi identidad')}">
     <button class="nav-item nav-primary kx-premium-nav-home" type="button" data-module="explore">${icon('home',{size:20})}<b>${esc(accountCenterCopy('home'))}</b></button>
-    <button class="nav-item nav-primary kx-premium-nav-link kx-context-profile-link" type="button" data-module="identity_profile"><span aria-hidden="true">${icon('user',{size:20})}</span><b>${esc(t('navigation.routes.profile'))}</b></button>
-    ${source.has('social')?`<button type="button" class="nav-item nav-primary kx-profile-product-social" data-module="social"><span>${icon('network',{size:20})}</span><b>KOMBAX Social</b></button>`:''}
-    ${source.has('discover')?`<button type="button" class="nav-item nav-primary" data-module="discover"><span>${icon('search',{size:20})}</span><b>${esc(t('social.tabs.discover'))}</b></button>`:''}
+    <button class="nav-item nav-primary kx-premium-nav-link kx-context-profile-link" type="button" data-module="identity_profile"><span aria-hidden="true">${navIcon('profile')}</span><b>${esc(t('navigation.routes.profile'))}</b></button>
+    ${directProduct('social','network',t('social.features.community'),'kx-profile-product-social')}
     ${product('events','events-product-nav','arena',['organizer_events'])}
     ${product('showcase','showcase-product-nav','spotlight',['seller_center'])}
-    <details class="kx-sidebar-resources"><summary><span class="kx-resources-icon">${icon('sparkles',{size:20})}</span><span class="kx-resources-label"><b>${esc(resourceLabel)}</b><small>${esc(resourceSubtitle)}</small></span><span class="kx-resources-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="kx-sidebar-resources-panel"><button type="button" data-kx-profile-resource>${esc(resourceLabel)}</button></div></details>
-    <div class="kx-premium-nav-caption"><span>${esc(meta.eyebrow||'MI ESPACIO')}</span><strong>${esc(meta.title||'Mi perfil')}</strong><small>${esc(profile.nombre_publico||meta.title||'')}</small></div>
-    <button class="nav-item nav-primary kx-premium-nav-link" type="button" data-module="overview">${icon('layers',{size:20})}<b>${esc(model.type==='espectador'?accountCenterCopy('personalActivity'):meta.title||'Mi actividad')}</b></button>
-    ${model.sections.map(summary).join('')}
+    ${directProduct('discover','search',t('social.discoveryNavSubtitle'),'kx-profile-product-discover')}
+    <details class="club-nav-accordion kx-premium-nav-caption kx-profile-entity-root"><summary><span class="club-nav-icon" aria-hidden="true">${featureIcon(meta.icon||'identity',{size:24})}</span><span class="club-nav-copy"><b>${esc(model.type==='espectador'?accountCenterCopy('personalActivity'):meta.title||'Mi actividad')}</b><small>${esc(profile.nombre_publico||meta.title||'')}</small></span><span class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</span></summary><div class="club-nav-panel">
+    <button class="nav-item nav-club-item kx-premium-nav-link" type="button" data-module="overview">${icon('home',{size:18})}<b>${esc(labels.overview||accountCenterCopy('home'))}</b></button>
+    ${model.sections.map(summary).join('')}</div></details>
+    <details class="kx-sidebar-resources"><summary><span class="kx-resources-icon">${icon('sparkles',{size:20})}</span><span class="kx-resources-label"><b>${esc(t('navigation.routes.help'))}</b><small>${esc(resourceSubtitle)}</small></span><span class="kx-resources-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="kx-sidebar-resources-panel"><button type="button" data-kx-profile-resource>${esc(resourceLabel)}</button></div></details>
+
   </div>`;
 }

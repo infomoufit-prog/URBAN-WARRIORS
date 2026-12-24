@@ -74,8 +74,8 @@ export default {
     "myGroups": "I miei gruppi",
     "myWallet": "Il mio portafoglio",
     "myManual": "Aiuto rapido",
-    "schedules": "Orari",
-    "fees": "Quote",
+    "schedules": "Le mie lezioni",
+    "fees": "I miei pagamenti",
     "clubProfile": "Profilo del club"
   },
   quickHelp:{memberIntro:"Trova una funzione del tuo account e aprila direttamente. Le guide complete sono in Risorse KOMBAX.",clubIntro:"Trova un'attività del club, consulta i passaggi essenziali e apri la funzione. Le guide complete sono in Risorse KOMBAX.",memberSubtitle:"Passaggi brevi e accessi diretti per il tuo profilo",clubSubtitle:"Accesso diretto alle funzioni del portale",loading:"Caricamento della guida rapida…",guidesIntro:"Le guide complete del tuo profilo sono in Risorse KOMBAX. La guida rapida apre una funzione specifica; qui trovi anche supporto e privacy."}

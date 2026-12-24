@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {migrationAggregate} from '../supabase/functions/_shared/migration-aggregate.mjs';
+const result=migrationAggregate({files_total:4,files_analyzed:1,files_pending:3,needs_review:1,detected_records:20,files:[{file_id:'PRIVATE_UUID',name:'PRIVATE_NAME',summary:'PRIVATE_EMAIL',fields:{email:'private@example.invalid'}}]});
+assert.deepEqual(result,{available:true,files_total:4,files_analyzed:1,files_pending:3,needs_review:1,detected_records:20});
+assert.equal(migrationAggregate({files_total:'PRIVATE_NAME',detected_records:-1,needs_review:Infinity}).files_total,null);
+assert.deepEqual(migrationAggregate(null),{available:false,files_total:null,files_analyzed:null,files_pending:null,needs_review:null,detected_records:null});
+const src=readFileSync(new URL('../supabase/functions/kombax-assist-r38/index.ts',import.meta.url),'utf8');
+assert(!src.includes('app_kombax_migration_records_v271'));
+assert(!src.includes('migrationRows'));
+assert(src.includes("const transcript=migration?'':history.filter"));
+assert(src.includes('JSON.stringify(migrationCounts)'));
+assert(src.includes('app_kombax_assist_turn_reserve_v227'));
+assert(src.includes('app_kombax_assist_turn_complete_v103'));
+assert(src.includes('OFFICIAL_USAGE_MISSING'));
+console.log('PASS existing migration row/history provider privacy and credit guards');

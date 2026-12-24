@@ -14,8 +14,8 @@ window.UW_CONFIG = {
   release: {
     revision: 'R307',
     backendCapabilities: { nativePush: true, studentInvites: true, terminalReconciliation: true, counterSales: true, groupImages: false, eventParticipantChat: false, publicSocialExplorer: false, publicEventsExplorer: false, showcaseExactDetail: false },
-    version: '2.0.0-rc.13-r307-voluntary-documents-20261224',
-    build: 20206,
+    version: '2.0.0-rc.13-r307-chus-premium-review-20261224',
+    build: 20207,
     backendVersion: '1.6.0',
     schemaEpoch: 160,
     mutationEndpoint: 'app_mutate_v160',

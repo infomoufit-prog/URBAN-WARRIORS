@@ -1,3 +1,4 @@
+import {maskContactEmail} from '../core/admin-display-privacy.js';
 import {releaseReady,requireRelease} from '../core/release-readiness.js';
 import {t} from '../i18n/index.js';
 import {repos} from '../core/repositories.js';
@@ -34,7 +35,7 @@ export function studentInvitesPanel(model){
   const copy=active?'<button class="btn btn-ghost btn-sm" data-student-copy="'+esc(r.id)+'">Copiar enlace privado</button>':'';
   const renew=r.status==='expired'?'<button class="btn btn-ghost btn-sm" data-student-renew="'+esc(r.id)+'">Crear invitación nueva</button>':'';
   const inviteKind=r.socio_id?'Activación de ficha':'Futuro miembro';
-  return '<tr><td>'+esc(r.email)+'</td><td>'+esc(inviteKind)+'</td><td>'+badge(labels[r.status],r.status==='accepted'?'ok':r.status==='expired'?'warn':'neutral')+deliveryNote+'</td><td>'+esc(date(r.expires_at))+'</td><td><div class="row-actions">'+resend+copy+renew+'</div></td></tr>';
+  return '<tr><td>'+esc(maskContactEmail(r.email))+'</td><td>'+esc(inviteKind)+'</td><td>'+badge(labels[r.status],r.status==='accepted'?'ok':r.status==='expired'?'warn':'neutral')+deliveryNote+'</td><td>'+esc(date(r.expires_at))+'</td><td><details class="kx-invite-actions"><summary>Acciones</summary><div class="row-actions">'+resend+copy+renew+'</div></details></td></tr>';
  });
  return card('Invitaciones de alumnos y familias','<p class="muted">Enviada significa que el proveedor aceptó el mensaje, no que la familia lo haya leído.</p>'+table(['Correo','Tipo','Estado','Caduca','Acciones'],rows));
 }
