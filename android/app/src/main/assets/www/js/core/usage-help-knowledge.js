@@ -68,10 +68,18 @@ export function usageOutputCap(planLimit){const value=Number(planLimit);return M
 
 export function helpQuestionIntent(text=''){
  const q=normalizeHelpText(text).replace(/^(?:hola|buenas|buenos dias|buenas tardes)\s+/,'').replace(/^(?:(?:me puedes|puedes|podrias) (?:explicar|decir|contar)|(?:quiero|queria|necesito|me gustaria) (?:saber|entender)|explicame)\s+/,'');
- if(/\b(no (?:me )?(?:deja|puedo|funciona|guarda|aparece|llega|responde)|error|fallo|falla|atascad[oa]|bloquead[oa]|can t|cannot|not working)\b/.test(q))return 'troubleshooting';
+ if(/\b(no (?:me )?(?:deja|puedo|funciona|guarda|aparece|llega|responde|permite)|no veo|sigue sin|error|fallo|falla|atascad[oa]|bloquead[oa]|can t|cannot|not working)\b/.test(q))return 'troubleshooting';
  if(/^(?:y )?(?:(?:eso|esto|esa|ese) )?(?:para que|que utilidad|de que sirve|what is .+ for)/.test(q))return 'purpose';
  if(/^(?:y )?(?:que es|que son|que significa|a que se refiere|what is|what are|what does)/.test(q))return 'definition';
  if(/\b(diferencia|diferencias|comparar|versus|vs|difference)\b/.test(q))return 'comparison';
+ if(/^(?:y )?(?:que pasa si|que ocurre si|si quito|si retiro|si elimino|what happens if)/.test(q))return 'consequence';
+ if(/^(?:y )?(?:por que|cual es el motivo|a que se debe|why)/.test(q))return 'reason';
+ if(/^(?:y )?(?:donde|en que pantalla|en que apartado|where)/.test(q))return 'location';
+ if(/^(?:y )?(?:cuando|desde cuando|hasta cuando|when)/.test(q))return 'timing';
+ if(/^(?:y )?(?:quien|quienes|que rol|puedo|puede|podemos|who can|can i)/.test(q))return 'eligibility';
+ if(/^(?:y )?(?:cuanto cuesta|cuanto vale|cuantos creditos|que limite|how much)/.test(q))return 'cost_or_limit';
+ if(/^(?:y )?(?:que recomiendas|que me recomiendas|que conviene|cual elijo)/.test(q))return 'recommendation';
+ if(/^(?:y )?(?:como funciona|how does it work)/.test(q))return 'operation';
  if(/^(?:y )?(?:como|pasos|guiame|ensename|quiero crear|quiero anadir|crear|registrar|anadir|how)/.test(q))return 'procedure';
  return 'conversation';
 }

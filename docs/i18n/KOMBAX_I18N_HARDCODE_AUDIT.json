@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T20:11:39.255Z",
+  "generated_at": "2026-12-24T20:28:32.750Z",
   "policy": "All KOMBAX-generated visible copy must use i18n. User-created content remains original and may be translated on demand in a later feature.",
   "files_scanned": 233,
   "system_ui_candidates": 3187,
@@ -5354,14 +5354,14 @@
     },
     {
       "file": "web/js/core/usage-help-knowledge.js",
-      "line": 75,
+      "line": 83,
       "classification": "SYSTEM_UI_CANDIDATE",
       "target_block_1": false,
       "sample": "if(/^(?:y )?(?:como|pasos|guiame|ensename|quiero crear|quiero anadir|crear|registrar|anadir|how)/.test(q))return 'procedure';"
     },
     {
       "file": "web/js/core/usage-help-knowledge.js",
-      "line": 88,
+      "line": 96,
       "classification": "USER_CONTENT_BOUNDARY",
       "target_block_1": false,
       "sample": "export function helpIsFollowup(message=''){return /\\b(eso|esto|esa|ese|lo anterior|it|that|this)\\b/.test(normalizeHelpText(message))||/^(?:necesito mas ayuda|mas ayuda|no (?:lo )?entiendo|no (?:me )?queda claro|explicamelo|i need more help|i do not understand)$/.test(normalizeHelpText(message));}"

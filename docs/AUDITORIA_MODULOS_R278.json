@@ -4167,15 +4167,15 @@
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
-      "sha256": "a55bfafb4492a0759ac94b706083c39f8443a39c3464493f7eea90331f626d09"
+      "sha256": "4a58e6ae509d73424223499a845ed6d9595be55e189231744f0e76d13d9e7ad8"
     },
     {
       "path": "supabase/functions/_shared/usage-help-knowledge.js",
-      "sha256": "a55bfafb4492a0759ac94b706083c39f8443a39c3464493f7eea90331f626d09"
+      "sha256": "4a58e6ae509d73424223499a845ed6d9595be55e189231744f0e76d13d9e7ad8"
     },
     {
       "path": "supabase/functions/_shared/usage-help-guide.ts",
-      "sha256": "33b12b1bfb71c3b60ef0214d0999244edf8d12954a341072ba5ed772131915ab"
+      "sha256": "b152111af4581672741e86b9964d28264c300f380d35cb3ffdb3f5b8f593640a"
     },
     {
       "path": "web/js/ui/conversation-ui.js",
