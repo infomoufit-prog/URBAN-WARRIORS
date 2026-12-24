@@ -93,12 +93,25 @@ function syncModalHelp(blocked){
  const label=row.querySelector('span');if(label.textContent!==dockText().help)label.textContent=dockText().help;
  root.dataset.assistInline='true';
 }
+function syncPlacement(){
+ const authenticated=Boolean(context.userId)&&!publicOnly;
+ const main=document.querySelector('#app #main-view'),personal=document.querySelector('#app .kx-personal-content'),app=document.getElementById('app');
+ const host=authenticated?(main?.parentElement||personal||app):document.body;
+ root.dataset.assistAuthenticated=String(authenticated);
+ if(host&&root.parentElement!==host){
+   if(authenticated&&main&&main.parentElement===host)host.insertBefore(root,main);
+   else if(authenticated&&personal===host&&personal.firstElementChild)host.insertBefore(root,personal.firstElementChild.nextSibling);
+   else host.appendChild(root);
+ }
+}
 function sync(){
  const next=current(),nextKey=usageHelpContextKey(next),routeChanged=context.route!==next.route,identityChanged=nextKey!==key;context=next;
  if(!usageHelpVisible(context))opened=false;
  if(nextKey!==key){clearReply();key=nextKey;epoch++;quota=null;credits=null;channel='';conversation=[];questionHistory=[];ticketId='';question='';pending=null;busy=false;if(opened){renderPanel();loadQuota();loadOrgModes();}}
- if(!document.getElementById('kx-usage-help-root'))mount();
+ if(!root)mount();
+ syncPlacement();
  if(routeChanged||identityChanged)setLauncherLabel(true);
+ if((routeChanged||identityChanged)&&opened){opened=false;clearReply();launcherOrigin?.setAttribute('aria-expanded','false');launcherOrigin=null;}
  const blocked=!usageHelpVisible(context)||sensitiveOverlay();root.hidden=blocked;syncModalHelp(blocked);root.dataset.assistSurface=String(context.route||"");if(root.hidden&&opened){opened=false;clearReply();launcherOrigin?.setAttribute("aria-expanded","false");launcherOrigin=null;}else if(routeChanged&&opened&&!question&&!busy)suggest();
  syncLauncher();syncDock();setAvatarState();
  if(!opened){root.querySelector('#kx-usage-help-panel').hidden=true;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','false');}

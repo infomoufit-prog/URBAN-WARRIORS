@@ -17,8 +17,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 73,
-          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca"
+          "line": 74,
+          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5"
         }
       ],
       "review_status": "source_reviewed"
@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 960,
-          "sha256": "53865f96241fa399e629a78697c3dbf9ba712942fc0febe0ff251812cfb882ca"
+          "line": 963,
+          "sha256": "5f30dc2a6acb4ebce86be4375ee86d1ee462714c096114f643111202d3e6e9c5"
         }
       ],
       "review_status": "source_reviewed"
@@ -62,7 +62,7 @@
         {
           "path": "web/js/modules/managed-profile-hub.js",
           "line": 4,
-          "sha256": "65a3b28904f1c502efb7ceaf114e2fa2d1037b4eec7343417964ea30603a66b9"
+          "sha256": "ba29b8e8f175b30f34b903c65d8d24a741694d662eff30e790d5c58271bc19bf"
         }
       ],
       "review_status": "source_reviewed"
@@ -106,7 +106,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 100,
-          "sha256": "e0bda6b9a3e76522b8b8690a3ccef8318e4bfaed3e66f44f7fb0fb28a3191479"
+          "sha256": "81eb4eb1cdaae1c527fbe49cb8ba361c7a9933f0885527ab286e5dee6d399569"
         }
       ],
       "review_status": "source_reviewed"
@@ -523,8 +523,8 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "line": 33,
-          "sha256": "d014a291f9170900e35e5ab1e63885de20f3936a3cf88d6d6a44daff511a7fc7"
+          "line": 34,
+          "sha256": "d5b2b1c114d9696b8c43ea7c561f11486fad7e0f6d7f3a5f3b0e1af2fbbddee6"
         }
       ],
       "review_status": "source_reviewed"
@@ -567,8 +567,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 3,
-          "sha256": "99267659755b907811293a8479ac0cf6388324ee8c94680f8f38e73b4737fe6e"
+          "line": 5,
+          "sha256": "f694d0e2fd49e0a4c277d7186649a0ac24622be91075d9b6cb13bd3ab5b5ee08"
         }
       ],
       "review_status": "source_reviewed"
@@ -611,8 +611,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 34,
-          "sha256": "99267659755b907811293a8479ac0cf6388324ee8c94680f8f38e73b4737fe6e"
+          "line": 36,
+          "sha256": "f694d0e2fd49e0a4c277d7186649a0ac24622be91075d9b6cb13bd3ab5b5ee08"
         }
       ],
       "review_status": "source_reviewed"
@@ -655,8 +655,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 4,
-          "sha256": "0032e87f5b5e781c0af8fe5a1f5b58cf1e5a4da65cb1674c91141667407d4a64"
+          "line": 1,
+          "sha256": "23c923c7dfca3263890c1b497d114de985e09d97a377911a27a62cf0401f6c27"
         }
       ],
       "review_status": "source_reviewed"
@@ -699,8 +699,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 119,
-          "sha256": "0032e87f5b5e781c0af8fe5a1f5b58cf1e5a4da65cb1674c91141667407d4a64"
+          "line": 121,
+          "sha256": "23c923c7dfca3263890c1b497d114de985e09d97a377911a27a62cf0401f6c27"
         }
       ],
       "review_status": "source_reviewed"

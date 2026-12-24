@@ -1,5 +1,7 @@
 export default {
   "actions": {
+    "more": "Higit pang impormasyon",
+    "open": "Buksan",
     "save": "I-save",
     "saved": "Nai-save",
     "saving": "Sine-save…",

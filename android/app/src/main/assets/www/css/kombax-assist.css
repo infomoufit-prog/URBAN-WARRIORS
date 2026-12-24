@@ -147,3 +147,16 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
  body:has(.modal-overlay:not([hidden])) #kx-usage-help-root:not([data-assist-inline="true"]):not(:has(.kx-usage-help-launcher[aria-expanded="true"])){display:none!important}
 }
 @media(prefers-reduced-motion:reduce){#kx-usage-help-root .kx-assist-launcher-shell,#kx-usage-help-root .kx-assist-launcher-copy,#kx-usage-help-root .kx-assist-dismiss-label{transition:none!important}}
+
+/* Signed-in Assist is a normal flow item, never a floating obstruction.
+   Explicitly opened chat in a modal remains a deliberately opened dialog. */
+#kx-usage-help-root[data-assist-authenticated="true"]:not([data-assist-inline="true"]){
+ position:relative!important;inset:auto!important;z-index:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+ box-sizing:border-box;max-width:100%;margin:8px 14px;min-width:0;
+}
+#kx-usage-help-root[data-assist-authenticated="true"][data-assist-side="left"]:not([data-assist-inline="true"]){align-items:flex-start}
+#kx-usage-help-root[data-assist-authenticated="true"]:not([data-assist-inline="true"]) .kx-usage-help-panel{
+ position:relative;inset:auto;width:min(410px,100%);height:min(650px,calc(100dvh - 100px));box-sizing:border-box;
+}
+#kx-usage-help-root[data-assist-authenticated="true"][hidden]{display:none!important}
+body:has(.kx-attendance-premium) #kx-usage-help-root[data-assist-authenticated="true"]:not([data-assist-inline="true"]) .kx-assist-launcher-shell{display:flex!important}

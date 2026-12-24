@@ -8,7 +8,7 @@ import {selectApprovedMember,isOwnStudent} from '../core/private-membership-cont
 import { esc, dateFmt, money, isoDate, weekRange, sortSessionsForWeek, humanError } from '../core/utils.js';
 import { pageHeader, hero, metric, card, empty, badge, openForm, openDetail, toast, setError, setMainHtml, profileSwitcher, progress, quickRow, table } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
-import { renderOwnKombaxProfilePage } from './public-profile.js';
+import { openKombaxPublicProfile } from './public-profile.js';
 import { openAuthenticatedPasswordChange } from './account-security.js';
 import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js';
 import { renderCompetitionPreparation } from './competition-preparation.js';
@@ -204,12 +204,12 @@ export async function renderPortalProfile(){
       root.querySelector('#upload-portal-doc')?.addEventListener('click',()=>openForm({title:'Adjuntar documento',subtitle:`${member.nombre} ${member.apellidos||''} · se guardará en su expediente privado`,fields:[{name:'archivo',label:'Archivo',type:'file',required:true,accept:'application/pdf,image/jpeg,image/png,image/webp',help:'PDF, JPG, PNG o WEBP · máximo 10 MB.'},{name:'tipo',label:'Tipo de documento',type:'select',required:true,options:PORTAL_DOC_TYPES},{name:'nombre',label:'Nombre del documento',placeholder:'Ej. Inscripción firmada 2026'},{name:'fecha_documento',label:'Fecha del documento',type:'date'},{name:'firmado',label:'Documento firmado',type:'checkbox',value:false},{name:'observaciones',label:'Observaciones',type:'textarea',full:true,rows:3}],submitText:'Subir al expediente',onSubmit:async v=>{assertMember();await repos.documents.upload(member.id,v.archivo,{tipo:v.tipo,nombre:v.nombre||v.archivo?.name||'Documento',fecha_documento:v.fecha_documento||null,firmado:v.firmado===true,observaciones:v.observaciones||'',visible_familia:true});toast('Documento subido al expediente');await renderPortalProfile();}}));
     };
 
-    if(isStudent&&socialStatus?.status==='activa'&&socialStatus?.social_profile_id){
-      await renderOwnKombaxProfilePage(socialStatus.social_profile_id,{extraHtml:privateHtml,bindExtra:bindPrivate,identityHero:true,isCurrent:guard.current,onRefresh:renderPortalProfile});return;
-    }
+    // Club member context always shows the private member record. Public profile is a separate explicit action.
+    const publicProfileAction=isStudent&&socialStatus?.status==='activa'&&socialStatus?.social_profile_id?'<button type="button" class="btn btn-ghost" id="portal-public-profile">'+esc(t('profile.contextual.publicProfile'))+'</button>':'';
 
     const activation=isStudent?`${socialGeneralCardHtml(socialStatus)}<div class="alert"><strong>Tu perfil KOMBAX será tu única ficha pública</strong><span>Al activarlo, banner, avatar, información deportiva, álbum y publicaciones vivirán en la misma identidad Social. Tu expediente del club seguirá privado.</span></div>`:'';
-    setMainHtml(`${brandHero({area:"profile",headline:isStudent?t("navigation.routes.profile"):t("marketing.space.title"),body:t("marketing.space.profile")})}${isStudent?'':profileSwitcher(d.members,member.id)}${pageHeader(isStudent?'Mi perfil':'Mi cuenta y familiares',`${member.nombre} ${member.apellidos||''}`,'','Cuenta')}${activation}${privateHtml}`);
+    setMainHtml(`${brandHero({area:"profile",headline:isStudent?t("navigation.routes.profile"):t("marketing.space.title"),body:t("marketing.space.profile")})}${isStudent?'':profileSwitcher(d.members,member.id)}${pageHeader(isStudent?'Mi perfil':'Mi cuenta y familiares',`${member.nombre} ${member.apellidos||''} · ${state.session?.club?.nombre||'Club KOMBAX'}`,publicProfileAction,'Cuenta')}${activation}${privateHtml}`);
+    document.getElementById('portal-public-profile')?.addEventListener('click',()=>{assertMember();openKombaxPublicProfile(socialStatus.social_profile_id);});
     if(!isStudent)memberBind(d.members,renderPortalProfile);
     document.getElementById('view-general-community-rules')?.addEventListener('click',()=>showGeneralCommunityRules(socialRules));
     document.getElementById('activate-general-community')?.addEventListener('click',()=>openForm({title:'Activar KOMBAX Social',subtitle:'Tu perfil KOMBAX será tu única ficha pública. El expediente administrativo del club permanece privado.',width:'650px',fields:[{name:'acepta_normas',label:'He leído y acepto las Normas de KOMBAX Social.',type:'checkbox',value:false,required:true,full:true},{name:'acepta_privacidad',label:'Entiendo qué información será pública y qué datos del club seguirán siendo privados.',type:'checkbox',value:false,required:true,full:true}],submitText:'Activar mi perfil KOMBAX',onSubmit:async v=>{assertMember();if(!v.acepta_normas||!v.acepta_privacidad)throw new Error('Debes aceptar las normas y la privacidad antes de activar el servicio.');await repos.socialGeneral.activate(v);toast('Perfil KOMBAX activado');await renderPortalProfile();}}));

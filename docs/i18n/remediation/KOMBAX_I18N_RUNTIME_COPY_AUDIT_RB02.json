@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T22:45:04.481Z",
+  "generated_at": "2026-12-24T09:35:52.630Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -60,6 +60,7 @@
     "web/js/core/utils.js",
     "web/js/core/verification-visual.js",
     "web/js/core/workspace-access.js",
+    "web/js/core/workspace-location.js",
     "web/js/core/workspace-visuals.js",
     "web/js/delete-account.js",
     "web/js/meta-instagram-return.js",
@@ -184,11 +185,11 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5483,
-  "covered": 5483,
+  "phrases": 5481,
+  "covered": 5481,
   "unresolved": 0,
   "coverage": 100,
-  "skipped": 527,
+  "skipped": 531,
   "files": {
     "web/js/app.js": {
       "total": 134,
@@ -544,6 +545,12 @@
       "skipped": 2,
       "coverage": 100
     },
+    "web/js/core/workspace-location.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/workspace-visuals.js": {
       "total": 0,
       "covered": 0,
@@ -619,7 +626,7 @@
     "web/js/modules/club-kombax-hub.js": {
       "total": 46,
       "covered": 46,
-      "skipped": 0,
+      "skipped": 2,
       "coverage": 100
     },
     "web/js/modules/club-poster.js": {
@@ -755,9 +762,9 @@
       "coverage": 100
     },
     "web/js/modules/gateway.js": {
-      "total": 298,
-      "covered": 298,
-      "skipped": 8,
+      "total": 299,
+      "covered": 299,
+      "skipped": 9,
       "coverage": 100
     },
     "web/js/modules/group-image-client-r313.js": {
@@ -809,8 +816,8 @@
       "coverage": 100
     },
     "web/js/modules/kombax-events.js": {
-      "total": 837,
-      "covered": 837,
+      "total": 834,
+      "covered": 834,
       "skipped": 68,
       "coverage": 100
     },
@@ -973,7 +980,7 @@
     "web/js/modules/public-profile.js": {
       "total": 94,
       "covered": 94,
-      "skipped": 11,
+      "skipped": 12,
       "coverage": 100
     },
     "web/js/modules/pwa-install.js": {

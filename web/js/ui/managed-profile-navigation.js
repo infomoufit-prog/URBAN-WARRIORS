@@ -72,7 +72,7 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
     const available=section.items.map(add).filter(Boolean);
     if(available.length)sections.push({...section,items:available});
   }
-  const remaining=[...eligible].filter(m=>!used.has(m)&&!['public_profile','social','events','showcase'].includes(m)&&!(m==='seller_center'&&eligible.has('showcase'))&&!(m==='organizer_events'&&eligible.has('events')));
+  const remaining=[...eligible].filter(m=>!used.has(m)&&!['public_profile','identity_profile','overview','explore','resources','social','events','showcase','discover'].includes(m)&&!(m==='seller_center'&&eligible.has('showcase'))&&!(m==='organizer_events'&&eligible.has('events')));
   const other=remaining.map(add).filter(Boolean);
   if(other.length)sections.push({title:'Otras herramientas',icon:'layers',items:other});
   return {type,sections,items};
@@ -94,11 +94,12 @@ export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,ac
     <button class="nav-item nav-primary kx-premium-nav-home" type="button" data-module="explore">${icon('home',{size:20})}<b>${esc(accountCenterCopy('home'))}</b></button>
     <button class="nav-item nav-primary kx-premium-nav-link kx-context-profile-link" type="button" data-module="identity_profile"><span aria-hidden="true">${icon('user',{size:20})}</span><b>${esc(t('navigation.routes.profile'))}</b></button>
     ${source.has('social')?`<button type="button" class="nav-item nav-primary kx-profile-product-social" data-module="social"><span>${icon('network',{size:20})}</span><b>KOMBAX Social</b></button>`:''}
+    ${source.has('discover')?`<button type="button" class="nav-item nav-primary" data-module="discover"><span>${icon('search',{size:20})}</span><b>${esc(t('social.tabs.discover'))}</b></button>`:''}
     ${product('events','events-product-nav','arena',['organizer_events'])}
     ${product('showcase','showcase-product-nav','spotlight',['seller_center'])}
     <details class="kx-sidebar-resources"><summary><span class="kx-resources-icon">${icon('sparkles',{size:20})}</span><span class="kx-resources-label"><b>${esc(resourceLabel)}</b><small>${esc(resourceSubtitle)}</small></span><span class="kx-resources-chevron">${icon('chevronRight',{size:17})}</span></summary><div class="kx-sidebar-resources-panel"><button type="button" data-kx-profile-resource>${esc(resourceLabel)}</button></div></details>
     <div class="kx-premium-nav-caption"><span>${esc(meta.eyebrow||'MI ESPACIO')}</span><strong>${esc(meta.title||'Mi perfil')}</strong><small>${esc(profile.nombre_publico||meta.title||'')}</small></div>
-    <button class="nav-item nav-primary kx-premium-nav-link" type="button" data-module="overview">${icon('layers',{size:20})}<b>${esc(meta.title||'Mi actividad')}</b></button>
+    <button class="nav-item nav-primary kx-premium-nav-link" type="button" data-module="overview">${icon('layers',{size:20})}<b>${esc(model.type==='espectador'?accountCenterCopy('personalActivity'):meta.title||'Mi actividad')}</b></button>
     ${model.sections.map(summary).join('')}
   </div>`;
 }

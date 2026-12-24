@@ -1,3 +1,4 @@
+import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey} from './core/workspace-location.js';
 import {readShowcaseReturn,showcaseReturnAllowed} from './core/showcase-continuation-r330.js';
 import {takePublicExplorerContinuation} from './core/public-explorer-continuation.js';
 import {offerMobilePush} from './ui/mobile-push-offer.js';
@@ -30,8 +31,8 @@ import { renderEvents } from './modules/events.js';
 import { renderHelpLegal } from './modules/help-legal.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
 import { renderLifecycle } from './modules/lifecycle.js';
-import { renderKombaxGateway, openGatewayPublicExplorer, openGatewayShowcaseReturn, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector } from './modules/gateway.js';
-import { renderClubKombaxHub } from './modules/club-kombax-hub.js';
+import { renderKombaxGateway, openGatewayPublicExplorer, openGatewayShowcaseReturn, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector, restoreWorkspaceLocation } from './modules/gateway.js';
+import { renderClubKombaxHub, renderClubStaffProfile } from './modules/club-kombax-hub.js';
 import { renderPlatformAdminAccess, renderPlatformAdminConsole } from './modules/platform-admin-access.js';
 import { renderWorkScopes } from './modules/work-scopes.js';
 import { openPasswordRecovery } from './modules/auth-recovery.js';
@@ -91,7 +92,7 @@ const routes={
   'sport-directory':()=>renderSportDirectory({detail:new URLSearchParams(location.search).get('sport_id')}),
   dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard({onNavigate:id=>id==='create-charge'?navigate('finance',{openNewCharge:true}):navigate(id),allowedRoutes:navFor(state.session).map(x=>x.id),onSpaces:null}),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
   sessions:renderSessions,attendance:renderAttendance,progress:renderProgress,finance:renderFinance,reminders:renderReminders,communications:renderCommunications,
-  tracking:renderTracking,material:renderMaterial,documents:renderDocuments,notifications:renderNotifications,users:renderUsers,settings:renderSettings,requests:renderPortalRequests,install:renderInstall,profile:()=>isPortal()?renderPortalProfile():(['direccion','coordinacion'].includes(state.session?.rol)?renderClubKombaxHub():renderProfile), 'personal-profile':renderProfile,'platform-admin':renderPlatformAdmin,scopes:renderWorkScopes,community:renderCommunity,social:renderKombaxSocial,conversations:renderKombaxConversations,showcase:renderShowcase,'my-showcase':renderMyShowcase,'kombax-events':renderKombaxEvents,'my-events':renderMyEventsCenter,events:renderEvents,archive:renderLifecycle,assist:renderKombaxAssistHome,migrations:renderKombaxMigrationsHome,'plans-services':()=>renderPlanServices({audience:'club',subjectType:'club',subjectId:state.session?.club_id}),support:renderKombaxSupportHome,help:renderHelpLegal,
+  tracking:renderTracking,material:renderMaterial,documents:renderDocuments,notifications:renderNotifications,users:renderUsers,settings:renderSettings,requests:renderPortalRequests,install:renderInstall,profile:()=>isPortal()?renderPortalProfile():(['direccion','coordinacion'].includes(state.session?.rol)?renderClubKombaxHub():renderClubStaffProfile()), 'personal-profile':renderProfile,'platform-admin':renderPlatformAdmin,scopes:renderWorkScopes,community:renderCommunity,social:renderKombaxSocial,conversations:renderKombaxConversations,showcase:renderShowcase,'my-showcase':renderMyShowcase,'kombax-events':renderKombaxEvents,'my-events':renderMyEventsCenter,events:renderEvents,archive:renderLifecycle,assist:renderKombaxAssistHome,migrations:renderKombaxMigrationsHome,'plans-services':()=>renderPlanServices({audience:'club',subjectType:'club',subjectId:state.session?.club_id}),support:renderKombaxSupportHome,help:renderHelpLegal,
   'federation-admin':()=>renderClubFederationAdmin(state.session?.club_id,{onBack:()=>navigate('dashboard')}),
   'my-licenses':()=>renderSelfLicenses(null,{embedded:true,contextLabel:'MI CUENTA',onBack:()=>navigate('dashboard')})
 };
@@ -226,7 +227,7 @@ window.addEventListener('uw-owner-support-enter',event=>enterOwnerSupportMode(ev
 async function navigate(id,{replace=false,openNewCharge=false}={}){
   id=canonicalKombaxRoute(id);
   if(id==='guides'||id==='consulting'){try{sessionStorage.setItem('kx_resource_section',id==='guides'?'knowledge':'consulting')}catch{}id='resources';}
-  if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(['direccion','coordinacion'].includes(state.session?.rol))allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
+  if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(state.session?.club_id&&!isPortal())allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
   if(replace)history.replaceState({route:id},'',`#${id}`);else if(location.hash!==`#${id}`)history.pushState({route:id},'',`#${id}`);
   const resourceSection=(()=>{try{return sessionStorage.getItem('kx_resource_section')||'usage'}catch{return 'usage'}})();
   document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session)){
@@ -283,8 +284,9 @@ function bindShellNavigation(){
   document.getElementById('message-button')?.addEventListener('click',()=>openSocialView('contacts'));
 }
 function renderShell(){
+  if(state.session?.club_id&&!state.session.support_mode)writeWorkspaceLocation(sessionWorkspaceKey(state.session),{replace:true});
   if(state.session?.preferred_locale)setLocale(state.session.preferred_locale,{persist:true});
-  const nav=navFor(state.session),mobile=mobileNavFor(state.session),initial=canonicalKombaxRoute((location.hash||'#dashboard').slice(1));const allowed=new Set(nav.map(n=>n.id));['workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(canUseOrgAssist(state.session))allowed.add('migrations');const route=allowed.has(initial)?initial:'dashboard';setAppHtml(shell(nav,route,mobile));bindDismissAlerts();bindShellNavigation();bindLanguageSelectors(document,{persistAccount:locale=>backend.setPreferredLocale(locale)});hydrateSessionAvatar();startNotificationMonitor();refreshMobilePushOffer();void syncPushForWorkspace();navigate(route,{replace:true});
+  const nav=navFor(state.session),mobile=mobileNavFor(state.session),initial=canonicalKombaxRoute((location.hash||'#dashboard').slice(1));const allowed=new Set(nav.map(n=>n.id));['workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(state.session?.club_id&&!isPortal())allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');const route=allowed.has(initial)?initial:'dashboard';setAppHtml(shell(nav,route,mobile));bindDismissAlerts();bindShellNavigation();bindLanguageSelectors(document,{persistAccount:locale=>backend.setPreferredLocale(locale)});hydrateSessionAvatar();startNotificationMonitor();refreshMobilePushOffer();void syncPushForWorkspace();navigate(route,{replace:true});
 }
 
 async function openAccountSpace({direct=false}={}){
@@ -551,8 +553,8 @@ async function boot(){
   if(entryParams.get('club')){try{const slug=selectClubSlug(entryParams.get('club'));const matches=await client.rpc('app_buscar_clubes_kombax_v040',{p_query:slug,p_limit:5}).catch(()=>[]),club=(matches||[]).find(x=>x.slug===slug);if(club)selectClubSlug(slug,club);}catch(error){console.warn('Enlace de club no válido:',error)}}
   // The shared PWA install controller registers the prompt before boot for every identity.
   window.addEventListener('uw-native-push-token',event=>{void syncPushForWorkspace(event.detail);});
-  window.addEventListener('popstate',()=>{if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true})});
-  window.addEventListener('hashchange',()=>{if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true})});
+  window.addEventListener('popstate',async()=>{const key=readWorkspaceLocation();if(key&&key!==sessionWorkspaceKey(state.session)){if(await restoreWorkspaceLocation({renderClub:()=>renderClubSessionOrLegal(),onBack:renderGatewayRoot}))return;}if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true});else if(state.session?.scope==='kombax')renderGlobalHome({onBack:renderGatewayRoot});});
+  window.addEventListener('hashchange',()=>{if(state.session?.club_id&&(!readWorkspaceLocation()||readWorkspaceLocation()===sessionWorkspaceKey(state.session)))navigate((location.hash||'#dashboard').slice(1),{replace:true})});
   window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(!after?.club_id){renderGatewayRoot();return;}if(before.rol!==after.rol||before.club_id!==after.club_id)renderShell();else notificationPoller?.trigger();});
   try{
     const session=await backend.restore();
@@ -575,9 +577,10 @@ async function boot(){
     if(releaseReady('showcaseExactDetail')&&showcaseReturnAllowed({pathname:location.pathname,params:entryParams,session,transactional:hasTransactionalEntry,invitation:Boolean(readPersonalStudentEntry(location.href))})){
       const showcaseEntry=readShowcaseReturn();if(showcaseEntry){await openGatewayShowcaseReturn({entry:showcaseEntry,onBack:renderGatewayRoot});return;}
     }
-    if(marketingIdentity&&!hasTransactionalEntry&&(!session||session?.scope==='kombax')){
+    if(!marketingIdentity&&!hasTransactionalEntry&&!readPersonalStudentEntry(location.href)&&!entryParams.get('club')&&!entryParams.get('sport_id')&&!exploreKind&&session&&await restoreWorkspaceLocation({renderClub:()=>renderClubSessionOrLegal(),onBack:renderGatewayRoot})){}
+    else if(marketingIdentity&&!hasTransactionalEntry&&(!session||session?.scope==='kombax')){
       renderIdentityPresentation(marketingIdentity,{onBack:session?.scope==='kombax'?()=>renderDirectProfileHub({onBack:renderGatewayRoot}):renderGatewayRoot});
-    }else if(session?.scope==='kombax'){if(hasTransactionalEntry)renderGlobalHome({onBack:renderGatewayRoot});else {const pendingType=sessionStorage.getItem('kombax_pending_profile_type')||'';if(pendingType)renderDirectProfileHub({onBack:renderGatewayRoot,pendingType});else renderGlobalHome({onBack:renderGatewayRoot});}}else if(session)renderClubSessionOrLegal({startAtHome:false});else renderLogin();
+    }else if(session?.scope==='kombax'){if(hasTransactionalEntry)renderGlobalHome({onBack:renderGatewayRoot});else {const pendingType=sessionStorage.getItem('kombax_pending_profile_type')||'';if(pendingType)renderDirectProfileHub({onBack:renderGatewayRoot,pendingType});else {if(!readWorkspaceLocation()&&!readPersonalStudentEntry(location.href))writeWorkspaceLocation('personal',{replace:true});renderGlobalHome({onBack:renderGatewayRoot});}}}else if(session)renderClubSessionOrLegal({startAtHome:false});else renderLogin();
     const invitationEntry=readPersonalStudentEntry(location.href);if(session&&invitationEntry&&!hasTransactionalEntry)setTimeout(()=>openPersonalStudentEntry(invitationEntry),50);
     if(connectNotice||paymentNotice){history.replaceState({},'',`${location.pathname}${location.hash||''}`);setTimeout(()=>toast(connectNotice||paymentNotice,paymentEntry==='cancelled'?'error':'ok'),80);}
   }catch(e){console.error(e);renderLogin();if(e?.code==='AUTH_EXPIRED')toast(humanError(e),'error');}

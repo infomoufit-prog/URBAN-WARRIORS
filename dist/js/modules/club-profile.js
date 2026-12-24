@@ -1,3 +1,4 @@
+import {profileEditorCopy} from '../i18n/profile-editor-copy.js';
 // R51: "Ajustar miniatura" evoluciona a Ajustar álbum (foto y vídeo) sin perder el contrato R21.
 // Compatibilidad de regresión R27 (no ejecutable): álbum 10 fotos · 3 vídeos · máximo 15 s. R50/R51 lo sustituyen activamente por 60 s.
 // Compatibilidad de regresión R38 (no ejecutable): {value:'photo',label:'Fotografía'} · {value:'video',label:'Vídeo · máximo 15 s'}. R50/R51: interfaz activa = máximo 60 s.
@@ -35,8 +36,12 @@ function body(p){
 }
 
 export async function openClubPublicProfile(clubId=state.session?.club_id){
+  const actor=state.session?.id,space=state.session?.club_id;const current=()=>actor===state.session?.id&&space===state.session?.club_id;
   try{
     const p=await repos.clubPublic.one(clubId);
+    if(!current())return null;
+    if(p)p.editable=p.editable===true&&!state.session?.support_mode&&await repos.clubPublic.canEdit(clubId);
+    if(!current())return null;
     if(!p){toast('El perfil público del club todavía no está disponible.','error');return null;}
     const actions=`<button class="btn btn-ghost" id="club-public-album">${icon('image',{size:15})} Álbum</button>${p.editable&&p.logo_url?'<button class="btn btn-ghost" id="club-public-logo-frame">Ajustar logo</button>':''}${p.editable&&p.portada_url?'<button class="btn btn-ghost" id="club-public-cover-frame">Ajustar portada</button>':''}${p.editable?`<button class="btn btn-primary" id="club-public-edit">${icon('edit',{size:15})} Editar perfil público</button>`:''}`;
     const modal=openDetail({title:p.nombre_publico,subtitle:'Perfil público del club · el logo y la portada se comparten con la identidad del club',body:body(p),actions,width:'900px',className:'club-public-modal'});
@@ -51,7 +56,7 @@ export async function openClubPublicProfile(clubId=state.session?.club_id){
 export async function openClubAlbum(profile){
   const clubId=profile?.club_id||state.session?.club_id;if(!clubId)return;
   try{
-    const rows=await repos.clubPublic.album(clubId);const editable=profile?.editable===true||rows?.some(x=>x.editable===true);
+    const rows=await repos.clubPublic.album(clubId);const editable=!state.session?.support_mode&&await repos.clubPublic.canEdit(clubId);
     const photos=list(rows).filter(x=>x.tipo==='photo'&&x.estado!=='removed'),videos=list(rows).filter(x=>x.tipo==='video'&&x.estado!=='removed');
     const media=list(rows).filter(x=>x.estado!=='removed').map(m=>{const url=repos.clubPublic.albumUrl(m.storage_path);return `<article class="kx-album-tile"><div class="kx-album-media">${m.tipo==='video'?`<div class="kx-album-video-shell"><video ${mediaFrameAttrs(m.media_presentation,'album')} controls preload="metadata" playsinline ${m.media_presentation?.cover_storage_path?`poster="${esc(repos.clubPublic.albumUrl(m.media_presentation.cover_storage_path))}"`:''} src="${esc(url)}"></video><button type="button" class="kx-profile-media-expand" data-club-video-open="${esc(m.id)}" aria-label="Ver vídeo a pantalla completa">${icon('arrowUpRight',{size:18})}</button></div>`:`<button type="button" class="kx-album-photo-open" data-club-media-open="${esc(m.id)}" aria-label="Abrir foto completa"><img ${mediaFrameAttrs(m.media_presentation,'album')} src="${esc(url)}" alt="Foto del álbum de ${esc(profile?.nombre_publico||'club')}" loading="lazy"></button>`}</div><div class="kx-album-meta"><span>${m.tipo==='video'?'VÍDEO':'FOTO'}</span>${m.tipo==='video'?`<small>${Number(m.duration_seconds||0).toFixed(1)} s</small>`:''}${editable?`<button class="btn btn-ghost btn-sm" data-club-media-frame="${esc(m.id)}">Ajustar álbum</button>`:''}${editable&&m.tipo==='video'?`<button class="btn btn-ghost btn-sm" data-club-video-cover="${esc(m.id)}">Elegir portada</button>`:''}${editable?`<button class="btn btn-ghost btn-sm" data-club-media-remove="${esc(m.id)}">Retirar</button>`:''}</div></article>`}).join('');
     const actions=editable?`<button class="btn btn-primary" id="club-album-add">${icon('plus',{size:15})} Añadir contenido</button>`:'';
@@ -66,7 +71,9 @@ export async function openClubAlbum(profile){
 }
 
 export function editClubPublicProfile(profile){
-  const p=profile||{};
+  const p=profile||{},clubId=p.club_id,actor=state.session?.id;
+  if(!clubId||!actor||p.editable!==true||state.session?.support_mode)return;
+  const assertContext=()=>{if(actor!==state.session?.id||state.session?.support_mode)throw new Error(profileEditorCopy('sessionChanged'));};
   openForm({title:'Editar perfil público del club',subtitle:'Publica únicamente información que el club quiera compartir. El email, teléfono y dirección administrativos no se copian automáticamente.',width:'920px',initial:p,fields:[
     {name:'nombre_publico',label:'Nombre público',required:true,maxLength:160},{name:'alias',label:'Nombre corto / alias',maxLength:80},{name:'lema',label:'Lema público',maxLength:180},{name:'slug',label:'Identificador público',required:true,maxLength:120,help:'Minúsculas, números y guiones. No depende del nombre visible.'},
     {name:'descripcion',label:'Presentación',type:'textarea',rows:4,full:true,maxLength:1200},{name:'historia',label:'Trayectoria / historia',type:'textarea',rows:5,full:true,maxLength:4000},
@@ -74,22 +81,24 @@ export function editClubPublicProfile(profile){
     {name:'logros',label:'Logros destacados',type:'textarea',rows:4,full:true,maxLength:2500},{name:'contacto_publico',label:'Contacto público voluntario',full:true,maxLength:240,help:'No se rellena desde los datos administrativos.'},
     {name:'web_publica',label:'Web pública (URL HTTPS)'},{name:'instagram',label:'Instagram (URL HTTPS)'},{name:'tiktok',label:'TikTok (URL HTTPS)'},{name:'youtube',label:'YouTube (URL HTTPS)'},
     {name:'logo',label:'Logo oficial del club',type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',help:'Máximo 5 MB. Se usa también en Social, tickets vinculados al club, informes y nuevos recibos.'},{name:'quitar_logo',label:'Quitar logo actual',type:'checkbox',value:false},
-    {name:'portada',label:'Portada del perfil público',type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',help:'Opcional · máximo 5 MB. Después de guardar podrás usar “Ajustar banner” para mover la foto y seleccionar la zona visible.'},{name:'quitar_portada',label:'Quitar portada pública actual',type:'checkbox',value:false}
+    {name:'portada',label:'Portada del perfil público',type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',help:'Opcional · máximo 5 MB. Después de guardar podrás usar “Ajustar banner” para mover la foto y seleccionar la zona visible.'},{name:'quitar_portada',label:'Quitar portada pública actual',type:'checkbox',value:false},
+    {name:'visible',label:profileEditorCopy('visible'),type:'checkbox',value:p.visible===true}
   ],submitText:'Guardar perfil público',onSubmit:async v=>{
     const oldLogo=p.logo_url||'',oldCover=p.portada_url||'';let logo=v.quitar_logo?'':oldLogo,cover=v.quitar_portada?'':oldCover;let uploadedLogo='',uploadedCover='';
     try{
-      if(v.logo){uploadedLogo=await repos.clubPublic.uploadImage('logo',v.logo);logo=uploadedLogo;}
-      if(v.portada){uploadedCover=await repos.clubPublic.uploadImage('cover',v.portada);cover=uploadedCover;}
-      const saved=await repos.clubPublic.save({...v,logo_url:logo,portada_url:cover});
+      assertContext();if(!await repos.clubPublic.canEdit(clubId))throw new Error(profileEditorCopy('denied'));assertContext();
+      if(v.logo){uploadedLogo=await repos.clubPublic.uploadImage('logo',v.logo,clubId);logo=uploadedLogo;}
+      assertContext();
+      if(v.portada){uploadedCover=await repos.clubPublic.uploadImage('cover',v.portada,clubId);cover=uploadedCover;}
+      assertContext();const saved=await repos.clubPublic.save({...v,club_id:clubId,logo_url:logo,portada_url:cover});
       const contentId=saved?.club_id||saved?.id||p.club_id||p.id||clubId;
-      if(contentId){void prewarmUserContentTranslations([{contentId,contentType:'club_editorial',fieldName:'motto',text:v.lema,visibility:'public'},{contentId,contentType:'club_editorial',fieldName:'description',text:v.descripcion,visibility:'public'},{contentId,contentType:'club_editorial',fieldName:'history',text:v.historia,visibility:'public'},{contentId,contentType:'club_editorial',fieldName:'achievements',text:v.logros,visibility:'public'}]);}
+      if(contentId&&v.visible===true){void prewarmUserContentTranslations([{contentId,contentType:'club_editorial',fieldName:'motto',text:v.lema,visibility:'public'},{contentId,contentType:'club_editorial',fieldName:'description',text:v.descripcion,visibility:'public'},{contentId,contentType:'club_editorial',fieldName:'history',text:v.historia,visibility:'public'},{contentId,contentType:'club_editorial',fieldName:'achievements',text:v.logros,visibility:'public'}]);}
       // Older image URLs may be referenced by issued receipts or branding history.
       if(state.session?.club&&state.session.club_id===contentId){state.session.club.logo_url=logo||null;state.session.club.portada_url=cover||null;localStorage.setItem('uw2_app_session',JSON.stringify(state.session));}
       toast('Perfil público del club actualizado');
-      setTimeout(()=>openClubPublicProfile(),280);
+      setTimeout(()=>{if(actor===state.session?.id)openClubPublicProfile(clubId);},400);
     }catch(error){
-      if(uploadedLogo)await repos.clubPublic.removeImage(uploadedLogo).catch(()=>{});
-      if(uploadedCover)await repos.clubPublic.removeImage(uploadedCover).catch(()=>{});
+      // A failed response may follow a committed save. Retain uploads rather than risk breaking an updated profile.
       throw error;
     }
   }});

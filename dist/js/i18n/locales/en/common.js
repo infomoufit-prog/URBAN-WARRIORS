@@ -1,5 +1,7 @@
 export default {
   "actions": {
+    "more": "More information",
+    "open": "Open",
     "save": "Save",
     "saved": "Saved",
     "saving": "Saving…",

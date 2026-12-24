@@ -31,9 +31,10 @@ function card(id,title,text,ico,actionLabel='Abrir'){
   return `<article class="kx-hub-card"><div class="kx-hub-icon">${icon(ico,{size:24})}</div><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div><button type="button" class="btn btn-ghost" data-kx-hub="${esc(id)}">${esc(actionLabel)}</button></article>`;
 }
 export async function renderClubKombaxHub(){
-  const club=state.session?.club;if(!club){setMainHtml(empty('Club no disponible','Selecciona un club para gestionar su identidad KOMBAX.'));return;}
+  const club=state.session?.club,clubId=state.session?.club_id,actor=state.session?.id;const current=()=>state.session?.club_id===clubId&&state.session?.id===actor;if(!club){setMainHtml(empty('Club no disponible','Selecciona un club para gestionar su identidad KOMBAX.'));return;}
   let publicProfile=null,social=null,album=[];
   try{[publicProfile,social,album]=await Promise.all([repos.clubPublic.one(state.session.club_id).catch(()=>null),clubSocialProfile().catch(()=>null),repos.clubPublic.album(state.session.club_id).catch(()=>[])]);}catch{}
+  if(!current())return;
   const photos=(album||[]).filter(x=>x.tipo==='photo'&&x.estado!=='removed').length,videos=(album||[]).filter(x=>x.tipo==='video'&&x.estado!=='removed').length;
   const acting=social?`${social.nombre_publico||club.nombre} · Club`:`${publicProfile?.nombre_publico||club.nombre} · Club`;
   setMainHtml(`<div class="kx-club-hub">${brandHero({area:"profile",headline:"Mi perfil · Club",body:club.nombre_publico||club.nombre||""})}
@@ -63,12 +64,12 @@ export async function renderClubKombaxHub(){
     <section class="kx-internal-separation"><div>${icon('lock',{size:22})}</div><div><strong>Información interna separada</strong><p>Alumnos, cuotas, asistencia, documentación, teléfonos, emails y datos familiares nunca forman parte del perfil público KOMBAX.</p></div></section>
   </div>`);
   document.querySelector('[data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);
-  document.getElementById('kx-hub-public-preview')?.addEventListener('click',()=>social?openKombaxPublicProfile(social.id):openClubPublicProfile(state.session.club_id));
+  document.getElementById('kx-hub-public-preview')?.addEventListener('click',()=>{if(current())return social?openKombaxPublicProfile(social.id):openClubPublicProfile(clubId);});
   document.querySelectorAll('[data-kx-hub]').forEach(b=>b.addEventListener('click',async()=>{
-    const a=b.dataset.kxHub;
+    if(!current())return;const a=b.dataset.kxHub;
     if(a==='community')go('community');
-    else if(a==='public'){if(publicProfile?.editable)editClubPublicProfile(publicProfile);else openClubPublicProfile(state.session.club_id);}
-    else if(a==='album'){const p=publicProfile||await repos.clubPublic.one(state.session.club_id);if(p)openClubAlbum(p);}
+    else if(a==='public'){await openClubPublicProfile(clubId);}
+    else if(a==='album'){const p=publicProfile||await repos.clubPublic.one(clubId);if(p&&current())openClubAlbum(p);}
     else if(a==='social')go('social');
     else if(a==='showcase')go('my-showcase');
     else if(a==='kombax-events')go('kombax-events');
@@ -84,4 +85,17 @@ export async function renderClubKombaxHub(){
     else if(a==='personal')go('personal-profile');
     else if(a==='security')openAuthenticatedPasswordChange({onComplete:()=>location.reload()});
   }));
+}
+
+// Staff context is the selected club, not the account's unrelated personal profile.
+// Public editing, if granted at all, is always re-authorized by the server.
+export async function renderClubStaffProfile(){
+  const club=state.session?.club,clubId=state.session?.club_id,actor=state.session?.id,role=state.session?.rol;
+  if(!club||!clubId||!actor||['alumno','familia'].includes(role)){setMainHtml(empty(t('profile.contextual.unavailable')));return;}
+  const current=()=>state.session?.club_id===clubId&&state.session?.id===actor&&state.session?.rol===role;
+  const p=await repos.clubPublic.one(clubId).catch(()=>null);
+  if(!current())return;
+  setMainHtml(`<section class="kx-club-hub">${brandHero({area:'profile',headline:t('navigation.routes.profile'),body:club.nombre||''})}${pageHeader(t('profile.contextual.publicProfile'),p?.nombre_publico||club.nombre||'','','KOMBAX')}<div class="kx-hub-grid">${card('staff-public',t('profile.contextual.publicProfile'),p?.nombre_publico||club.nombre||'','user',t('prepilot.open'))}${card('staff-personal',t('navigation.routes.personalProfile'),'', 'user',t('prepilot.open'))}</div></section>`);
+  document.querySelector('[data-kx-hub="staff-public"]')?.addEventListener('click',()=>{if(current())openClubPublicProfile(clubId);});
+  document.querySelector('[data-kx-hub="staff-personal"]')?.addEventListener('click',async()=>{if(!current())return;const {renderProfile}=await import('./admin.js');if(current())await renderProfile();});
 }

@@ -1,0 +1,62 @@
+const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
+(async()=>{let browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+for(const width of [390,540,768,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},locale:'es-ES',serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.route('**/*',async r=>{let u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.fulfill({status:200,contentType:'application/json',body:'[]'});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"><div id="main-view"></div></div></body></html>'});let f=path.resolve(root,'web','.'+u.pathname);if(!f.startsWith(path.resolve(root,'web')+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
+ await page.goto('http://127.0.0.1:4189/');
+ await page.evaluate(async()=>{
+  const {state}=await import('/js/core/state.js'),{repos}=await import('/js/core/repositories.js'),{backend}=await import('/js/core/backend.js'),{renderShowcase}=await import('/js/modules/showcase.js'),{mountPublicShowcase}=await import('/js/modules/showcase-public.js'),{installUsageHelp}=await import('/js/ui/usage-help.js');
+  const rows=Array.from({length:14},(_,i)=>({id:'c3c4bcdc-abcd-4567-8012-'+String(i+1).padStart(12,'0'),nombre:'Producto demo '+i,slug:'demo-'+i,resumen:'Descripción',descripcion:'Información',demo:true,can_continue:false,marca_nombre:'Demo',categoria_nombre:'Equipamiento',categoria_slug:'equipamiento',precio_orientativo:10,moneda:'EUR',publicado_en:'2026-12-20'}));
+  let track=0,detailReads=0;repos.kombaxShowcase.list=async()=>[{id:'private',nombre:'Oculto privado',resumen:'No mostrar'}];repos.kombaxShowcase.categories=async()=>[];repos.kombaxShowcase.track=async()=>{track++};repos.kombaxShowcase.exactDetail=async()=>{detailReads++;throw Error('must not fetch detail for demo')};
+  backend.publicRpc=async(name,args)=>name==='app_kx_public_showcase_browse_r335'?rows.filter(x=>!args.p_id||x.id===args.p_id):[];
+  window.qa={state,rows,renderShowcase,mountPublicShowcase,installUsageHelp,counts:()=>({track,detailReads})};
+  mountPublicShowcase({read:backend.publicRpc});
+ });
+ await page.waitForFunction(()=>document.querySelectorAll('[data-public-product]').length===14);
+ const guest=await page.locator('[data-public-product]').evaluateAll(els=>els.map(e=>e.dataset.publicProduct));
+ await page.evaluate(async()=>{window.qa.state.session={id:'qa-account',club_id:'qa-club',rol:'direccion',scope:'club'};await window.qa.renderShowcase();window.qa.installUsageHelp();});
+ await page.waitForFunction(()=>document.querySelectorAll('[data-showcase-detail]').length===14&&document.querySelector('#kx-usage-help-root')?.dataset.assistAuthenticated==='true');
+ const account=await page.locator('[data-showcase-detail]').evaluateAll(els=>els.map(e=>e.dataset.showcaseDetail));assert.deepEqual(account,guest);
+ assert.equal(await page.locator('[data-showcase-save]').count(),0);assert.equal(await page.locator('#showcase-manage').count(),1);
+ assert.equal(await page.locator('text=Oculto privado').count(),0);
+ assert.equal(await page.locator('#kx-usage-help-root').evaluate(e=>getComputedStyle(e).position),'relative');
+ const btn=page.locator('#showcase-search');await btn.scrollIntoViewIfNeeded();assert.equal(await btn.evaluate(e=>{let r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));}),true);
+ await page.locator('[data-showcase-detail]').first().click();await page.waitForSelector('#modal-layer');assert.equal(await page.locator('#modal-layer :is(#showcase-buy,#showcase-add-cart,#showcase-primary-cta,#showcase-detail-save,#showcase-chat-cta)').count(),0);
+ await page.evaluate(async()=>{const {closeModal}=await import('/js/ui/components.js');closeModal()});
+ assert.deepEqual(await page.evaluate(()=>window.qa.counts()),{track:0,detailReads:0});
+ await page.locator('.kx-usage-help-launcher').click();await page.waitForSelector('#kx-usage-help-panel:not([hidden])');
+ await page.evaluate(()=>{let m=document.createElement('div');m.id='modal-layer';m.innerHTML='<input type="password">';document.body.append(m)});
+ await page.waitForFunction(()=>document.querySelector('#kx-usage-help-root').hidden);assert.equal(await page.locator('#kx-usage-help-panel').isVisible(),false);
+ await page.evaluate(()=>document.querySelector('#modal-layer').remove());await page.waitForFunction(()=>!document.querySelector('#kx-usage-help-root').hidden);
+ assert.equal(await page.locator('#kx-usage-help-panel').isVisible(),false);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+ await page.evaluate(async()=>{
+  const {repos}=await import('/js/core/repositories.js'),{backend}=await import('/js/core/backend.js');
+  const real={id:'c3c4bcdc-abcd-4567-8012-000000000099',nombre:'Producto real de prueba',slug:'producto-real',resumen:'Ficha comercial',descripcion:'Descripción comercial',marca_nombre:'Marca',categoria_nombre:'Equipamiento',categoria_slug:'equipamiento',publicado_en:'2026-12-20',demo:false,can_continue:true,moneda:'EUR'};
+  const service={id:'c3c4bcdc-abcd-4567-8012-000000000098',nombre:'Servicio profesional',resumen:'Entrenador personal',listing_kind:'professional_service',marca_nombre:'Profesional',publicado_en:'2026-12-20'};
+  let saved=false,reads=0,writes=0;window.qa.real=real;
+  backend.publicRpc=async(name,args)=>name==='app_kx_public_showcase_browse_r335'?[...window.qa.rows,real].filter(x=>!args.p_id||x.id===args.p_id):[];
+  backend.globalReadRpc=async(name,args)=>name==='app_kombax_content_visible_r119'?args.p_ids:[];
+  repos.kombaxShowcase.list=async()=>[service];
+  repos.kombaxShowcase.exactDetail=async id=>{if(id!==real.id)throw Error('wrong id');reads++;return {...real,guardado:saved,cta_tipo:'info',commerce_enabled:true,seller_account_active:true,precio_venta:20,marca_id:'seller',stock:10};};
+  repos.kombaxShowcase.toggleSaved=async(id,next)=>{if(id!==real.id)throw Error('wrong id on save');saved=next;writes++;};
+  window.qa.realCounts=()=>({reads,writes,saved});
+  await window.qa.renderShowcase();
+ });
+ await page.waitForFunction(()=>document.querySelectorAll('[data-showcase-detail]').length===16);
+ const realCard=page.locator('[data-showcase-detail="c3c4bcdc-abcd-4567-8012-000000000099"]');
+ await realCard.locator('[data-showcase-save]').click();
+ await page.waitForFunction(()=>window.qa.realCounts().saved===true);
+ assert.deepEqual(await page.evaluate(()=>window.qa.realCounts()),{reads:1,writes:1,saved:true});
+ await realCard.click();await page.waitForSelector('#showcase-buy');
+ assert.equal(await page.locator('#showcase-add-cart').count(),1);
+ assert.equal(await page.locator('#showcase-detail-save').count(),1);
+ await page.evaluate(async()=>{const {closeModal}=await import('/js/ui/components.js');closeModal();window.qa.real.can_continue=false;});
+ await realCard.click();await page.waitForSelector('#modal-layer');assert.equal(await page.locator('#showcase-buy').count(),0);
+ assert.deepEqual(await page.evaluate(()=>window.qa.realCounts()),{reads:2,writes:1,saved:true});
+ assert.deepEqual(errors,[]);
+ console.log('PASS',width,'public parity 14, demo info only, private exclusion, Assist in-flow, real exact/save/commerce eligibility and revocation');await page.close();
+}
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,13 @@
+import {getLocale} from './index.js';
+const copy={
+ es:['Eliminar borrador','Cancelar evento','Retirada lógica: conserva el historial sin publicar el borrador.','Cancelar cierra las entradas y registra los reembolsos pendientes; no mueve dinero.','Motivo','Confirmar','Operación registrada','Evento cancelado · QR no válido','Reembolso pendiente','No hay cartel disponible'],
+ en:['Remove draft','Cancel event','Retires the unpublished draft while preserving its history.','Cancellation closes access and records pending refunds; no money moves.','Reason','Confirm','Operation recorded','Event cancelled · QR invalid','Refund pending','No poster available'],
+ fr:['Retirer le brouillon','Annuler l’événement','Retire le brouillon non publié en conservant son historique.','Annule les accès et enregistre les remboursements en attente sans mouvement d’argent.','Motif','Confirmer','Opération enregistrée','Événement annulé · QR invalide','Remboursement en attente','Aucune affiche disponible'],
+ pt:['Remover rascunho','Cancelar evento','Retira o rascunho não publicado, preservando o histórico.','Fecha os acessos e regista reembolsos pendentes sem movimentar dinheiro.','Motivo','Confirmar','Operação registada','Evento cancelado · QR inválido','Reembolso pendente','Sem cartaz disponível'],
+ it:['Rimuovi bozza','Annulla evento','Ritira la bozza non pubblicata conservando lo storico.','Chiude gli accessi e registra i rimborsi in sospeso senza trasferire denaro.','Motivo','Conferma','Operazione registrata','Evento annullato · QR non valido','Rimborso in sospeso','Locandina non disponibile'],
+ de:['Entwurf entfernen','Veranstaltung absagen','Entfernt den unveröffentlichten Entwurf und bewahrt den Verlauf.','Sperrt den Zutritt und erfasst offene Rückerstattungen; kein Geldtransfer.','Grund','Bestätigen','Vorgang erfasst','Veranstaltung abgesagt · QR ungültig','Rückerstattung ausstehend','Kein Plakat verfügbar'],
+ th:['ลบร่าง','ยกเลิกกิจกรรม','ถอนร่างที่ยังไม่เผยแพร่โดยเก็บประวัติไว้','ปิดการเข้าร่วมและบันทึกการคืนเงินที่รอดำเนินการ ไม่มีการโอนเงิน','เหตุผล','ยืนยัน','บันทึกการดำเนินการแล้ว','กิจกรรมถูกยกเลิก · QR ใช้ไม่ได้','รอคืนเงิน','ไม่มีโปสเตอร์'],
+ fil:['Alisin ang draft','Kanselahin ang event','Inaalis ang draft na hindi pa inilalathala at pinapanatili ang kasaysayan.','Isinasara ang access at itinatala ang refund; walang paglilipat ng pera.','Dahilan','Kumpirmahin','Naitala ang operasyon','Nakansela ang event · hindi valid ang QR','Nakabinbin ang refund','Walang poster']
+};
+const keys=['retire','cancel','retireBody','cancelBody','reason','confirm','done','cancelledTicket','refundPending','noPoster'];
+export const eventLifecycleCopy=key=>(copy[getLocale().split('-')[0]]||copy.en)[keys.indexOf(key)]||key;

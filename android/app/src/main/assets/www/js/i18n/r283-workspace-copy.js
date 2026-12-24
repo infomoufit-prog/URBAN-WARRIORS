@@ -31,4 +31,5 @@ const accountCenterLabels=Object.freeze({
  fil:['Home','Dashboard ng club','Aking personal na aktibidad','Pamahalaan ang aking account','Aking mga pampublikong profile','Mga plano at pagsingil','Palawakin ang aking account','Aking personal na detalye','Mag-sign out','Mga pagkakakilanlan at membership','Mga kahilingan at beripikasyon','Account, seguridad at privacy','Aktibidad at tulong','Manonood','Aking KOMBAX account']
 });
 const accountCenterKeys=['home','clubPanel','personalActivity','manage','publicProfiles','billing','expand','personalDetails','logout','identities','requests','security','activityHelp','spectator','account'];
-export const accountCenterCopy=key=>(accountCenterLabels[getLocale().split('-')[0]]||accountCenterLabels.en)[accountCenterKeys.indexOf(key)]||key;
+const createIdentityLabels={es:'Crear identidad',en:'Create identity',fr:'Créer une identité',pt:'Criar identidade',it:'Crea identità',de:'Identität erstellen',th:'สร้างตัวตน',fil:'Gumawa ng pagkakakilanlan'};
+export const accountCenterCopy=key=>key==='createIdentity'?(createIdentityLabels[getLocale().split('-')[0]]||createIdentityLabels.en):(accountCenterLabels[getLocale().split('-')[0]]||accountCenterLabels.en)[accountCenterKeys.indexOf(key)]||key;

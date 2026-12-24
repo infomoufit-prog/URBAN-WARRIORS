@@ -1,5 +1,7 @@
 export default {
   "actions": {
+    "more": "Más información",
+    "open": "Abrir",
     "save": "Guardar",
     "saved": "Guardado",
     "saving": "Guardando…",

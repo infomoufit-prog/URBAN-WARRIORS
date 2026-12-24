@@ -31,7 +31,7 @@ export function workspaceCardsHtml(targets=[],{selected=null,selectedCopy='last'
  }).join('')}</div>${compact?'</details>':'</section>'}`;}).join('');
 }
 export function workspaceOverviewHtml({targets=[],selected=null,unavailable=false}={}){
- return `<section class="kx-space-overview" aria-labelledby="kx-space-title"><header><div><h2 id="kx-space-title">${esc(workspaceCopy('title'))}</h2><p>${esc(workspaceCopy('lead'))}</p></div><div class="kx-space-quick"><button type="button" class="btn btn-ghost btn-sm" data-kx-space-discover>${icon('search',{size:16})} ${esc(workspaceCopy('discover'))}</button><button type="button" class="btn btn-ghost btn-sm" data-kx-space-manage>${esc(workspaceCopy('manage'))}</button></div></header>${workspaceCardsHtml(targets,{selected,compact:true})||`<p class="kx-space-empty">${esc(workspaceCopy(unavailable?'unavailable':'none'))}</p>`}<p data-workspace-open-error role="alert" hidden></p></section>`;
+ return `<section class="kx-space-overview" aria-labelledby="kx-space-title"><header><div><h2 id="kx-space-title">${esc(workspaceCopy('title'))}</h2><p>${esc(workspaceCopy('lead'))}</p></div><div class="kx-space-quick"><button type="button" class="btn btn-ghost btn-sm" data-kx-space-discover>${icon('search',{size:16})} ${esc(workspaceCopy('discover'))}</button><button type="button" class="btn btn-ghost btn-sm" data-kx-space-manage>${esc(workspaceCopy('manage'))}</button></div></header>${workspaceCardsHtml(targets,{selected,selectedCopy:'active',compact:true})||`<p class="kx-space-empty">${esc(workspaceCopy(unavailable?'unavailable':'none'))}</p>`}<p data-workspace-open-error role="alert" hidden></p></section>`;
 }
 export function bindWorkspaceOverview(root,targets,onSelect,formatError){
  if(!root)return;
