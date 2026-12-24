@@ -3,7 +3,8 @@ import {readFile} from 'node:fs/promises';
 const makeStorage=()=>({getItem:()=>null,setItem:()=>{},removeItem:()=>{}});
 Object.defineProperty(globalThis,'localStorage',{value:makeStorage(),configurable:true});
 Object.defineProperty(globalThis,'sessionStorage',{value:makeStorage(),configurable:true});
-globalThis.window={UW_CONFIG:{supabase:{url:'https://auth-test.invalid',anonKey:'qa-only'}}};
+// A browser Window implements EventTarget. Preserve the real account-context lifecycle in this isolated fixture.
+globalThis.window=Object.assign(new EventTarget(),{UW_CONFIG:{supabase:{url:'https://auth-test.invalid',anonKey:'qa-only'}}});
 globalThis.fetch=async()=>{throw new Error('No external network allowed in this test')};
 window.UW_CONFIG.release={backendCapabilities:{studentInvites:true}};
 const {state}=await import('../web/js/core/state.js');state.session={id:'fixture',club_id:'club-fixture',rol:'direccion'};
