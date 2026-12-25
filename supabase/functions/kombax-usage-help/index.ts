@@ -26,7 +26,7 @@ Deno.serve(async(req:Request)=>{
   const raw=await req.text();if(raw.length>12000)return reply(400,{error:'invalid_request'});
   let body:any;try{body=JSON.parse(raw)}catch{return reply(400,{error:'invalid_request'})}
   const audience=await rpc('app_usage_help_audience_r274',{p_tenant_ref:String(body.tenant_ref||'').slice(0,100),p_ticket_id:null});
-  if(body.action==='status')return reply(200,{...(await rpc('app_usage_help_status_r274',{})),audience,configured:Boolean(key),version:'r274'});
+  if(body.action==='status')return reply(200,{...(await rpc('app_usage_help_status_r274',{})),audience,configured:Boolean(key),version:'r281'});
   const question=String(body.message||'').trim(),id=String(body.request_id||'');
   if(!question||question.length>1500||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return reply(400,{error:'invalid_request'});
   if(!key)return reply(503,{error:'unavailable'});
@@ -39,7 +39,7 @@ Deno.serve(async(req:Request)=>{
   const locale=['es','en','fr','pt','it','de','th','fil'].includes(body.locale)?body.locale:'es';
   const learning:any={};
   let helpContent=usageHelpContent(question,{entity_type:audience.type||'public'},locale,audience,body.usage_history,[],[],learning);
-  const lessons=learning.guide_ids?.length?await rpc('app_kombax_help_knowledge_read_r277',{p_guide_ids:learning.guide_ids},true,1200).catch(()=>[]):[];
+  const lessons=learning.guide_ids?.length?await rpc('app_kombax_help_knowledge_read_r281',{p_guide_ids:learning.guide_ids,p_question:question},true,1200).catch(()=>[]):[];
   if(Array.isArray(lessons)&&lessons.length)helpContent=usageHelpContent(question,{entity_type:audience.type||'public'},locale,audience,body.usage_history,[],lessons);
   const response=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{authorization:`Bearer ${key}`,'content-type':'application/json'},signal:AbortSignal.timeout(45000),body:JSON.stringify({model:'gpt-6-luna',instructions:`${USAGE_HELP_INSTRUCTIONS}\nResponde en el idioma ${locale}. Limítate a la capa autorizada: ${JSON.stringify({kind:audience.kind,type:audience.type,role:audience.role,paid:audience.paid})}. Sin identidad solo orientación genérica. No expliques procedimientos de otros perfiles ni funciones de pago ausentes de las fuentes. Si faltan fuentes, explica qué falta y ofrece soporte.`,input:[{role:'user',content:helpContent}],max_output_tokens:500,store:false})});
   if(!response.ok)throw Error('provider_unavailable');

@@ -115,7 +115,7 @@ const fixtureMigration=migration.replace('4c881cd550dcf624e275dfd110ce27d8',hash
 await q(fixtureMigration);
 const actor=async u=>q(`reset role;set role authenticated;select set_config('request.jwt.claim.sub','${u}',false)`);
 const wallet=async()=> (await db.query('select public.app_kombax_my_event_tickets_r6253(10) d')).rows[0].d;
-const scan=async code=>(await db.query('select public.app_kombax_event_ticket_checkin_r6252($1,$2) d',[event,code])).rows[0].d;
+const scan=async (code,selectedEvent=event)=>(await db.query('select public.app_kombax_event_ticket_checkin_r6252($1,$2) d',[selectedEvent,code])).rows[0].d;
 const use=async ticket=>(await db.query('select public.app_kombax_event_ticket_mutate_r625($1,$2::jsonb,$3) d',['event.ticket.use',JSON.stringify({ticket_id:ticket}),id(100)])).rows[0].d;
 await actor(buyer);const w=await wallet(),l=w.find(x=>x.order_id===liveOrder),d=w.find(x=>x.order_id===demoOrder),u=w.find(x=>x.order_id===unknownOrder),m=w.find(x=>x.order_id===manualOrder);
 ok(l.access_allowed&&l.test_mode===false&&l.payment_verified&&l.tickets[0].ticket_token===liveToken&&l.tickets[0].ticket_code==='LIVE-1');
@@ -123,8 +123,9 @@ ok(d.test_mode===true&&d.payment_verified&&!d.access_allowed&&d.tickets[0].ticke
 ok(u.test_mode===null&&!u.payment_verified&&!u.access_allowed&&u.tickets[0].ticket_token===null&&u.tickets[0].ticket_code===null);
 ok(m.test_mode===false&&m.payment_verified&&!m.access_allowed&&m.tickets[0].ticket_token===null);
 await fail(()=>scan('LIVE-1'),/CHECKIN_REQUIRED/);await actor(outsider);ok((await wallet()).length===0);
-await actor(manager);ok((await scan('DEMO-1')).outcome==='cancelled');ok((await scan('KXEVT:'+demoToken)).outcome==='cancelled');ok((await scan('UNKNOWN-1')).outcome==='cancelled');ok((await scan('MANUAL-1')).outcome==='cancelled');await fail(()=>use(demoTicket),/ACCESS_UNAVAILABLE/);await fail(()=>use(unknownTicket),/ACCESS_UNAVAILABLE/);await fail(()=>use(manualTicket),/ACCESS_UNAVAILABLE/);
-ok((await scan('KXEVT:'+liveToken)).ok);ok((await scan('LIVE-1')).outcome==='already_used');ok((await use(liveTicket2)).ok);
+await q("reset role;insert into public.kombax_eventos_publicos(id,nombre,estado,ticket_logo_entity_ids) values('"+id(200)+"','Other event','publicado','{}')");
+await actor(manager);ok((await scan('KXEVT:'+liveToken,id(200))).outcome==='wrong_event');ok((await scan('DEMO-1')).outcome==='cancelled');ok((await scan('KXEVT:'+demoToken)).outcome==='cancelled');ok((await scan('UNKNOWN-1')).outcome==='cancelled');ok((await scan('MANUAL-1')).outcome==='cancelled');await fail(()=>use(demoTicket),/ACCESS_UNAVAILABLE/);await fail(()=>use(unknownTicket),/ACCESS_UNAVAILABLE/);await fail(()=>use(manualTicket),/ACCESS_UNAVAILABLE/);
+ok((await scan('KXEVT:'+liveToken)).ok);ok((await scan('KXEVT:'+liveToken)).outcome==='already_used');ok((await scan('LIVE-1')).outcome==='already_used');ok((await use(liveTicket2)).ok);
 await actor(buyer);const after=(await wallet()).find(x=>x.order_id===liveOrder);ok(after.tickets.every(t=>t.status==='used'&&t.ticket_token===null));await q('reset role;set role anon');await fail(()=>wallet(),/permission denied/);
 await q('reset role');const preserved=(await db.query("select count(*)::int n from kombax_payments.event_tickets where id=any($1::uuid[]) and status='active'",[[demoTicket,unknownTicket,manualTicket]])).rows[0];ok(preserved.n===3);
 console.log(`PASS ${n}/${n}: paid wallet projects verified/live/demo distinctly, server scan and direct use reject demo/unverified/refund-review, consumed QR withheld. Free admission RPC untouched.`);

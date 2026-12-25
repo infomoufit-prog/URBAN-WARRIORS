@@ -692,7 +692,7 @@ export const backend={
     const t0=performance.now();
     state.pushTrace({kind:'mutation',stage:'request',ok:null,label:`RPC ${name}`});
     try{const data=await client.rpc(name,args);state.pushTrace({kind:'mutation',stage:'response',ok:true,label:`RPC ${name}`,ms:Math.round(performance.now()-t0)});return data;}
-    catch(error){state.pushTrace({kind:'mutation',stage:'response',ok:false,label:`RPC ${name}`,ms:Math.round(performance.now()-t0),error:technicalError(error)});throw new Error(humanError(error));}
+    catch(error){state.pushTrace({kind:'mutation',stage:'response',ok:false,label:`RPC ${name}`,ms:Math.round(performance.now()-t0),error:technicalError(error)});const safe=new Error(humanError(error));if(['app_kx_collection_action_v1','app_kx_counter_transfer_verify_r282'].includes(name)&&/FINANCE_TRANSFER_REFERENCE_ALREADY_USED/.test(technicalError(error)))safe.code='FINANCE_TRANSFER_REFERENCE_ALREADY_USED';throw safe;}
   },
   async mutate(operation,payload={},options={}){
     if(!state.session?.club_id)throw new AuthExpiredError();

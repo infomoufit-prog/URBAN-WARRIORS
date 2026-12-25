@@ -1,0 +1,321 @@
+import {state} from '../core/state.js';
+import {client} from '../core/backend.js';
+import {accountContextKey,accountContextChanged} from '../core/account-context.js';
+import {readWorkspaceLocation} from '../core/workspace-location.js';
+import {releaseReady} from '../core/release-readiness.js';
+import {esc} from '../core/utils.js';
+import {makeClubPortrait,clubPortraitData} from '../core/club-card-portrait.js';
+import {clubCardCopy as C} from '../i18n/club-card-copy.js';
+import {openDetail} from './components.js';
+import {qrSvg} from '../modules/kombax-event-visuals.js';
+import {clubCardPortraitPolicy,clubCardUuid,clubCardToken,clubCardRevision,clubCardDate,clubCardColor,clubCardStyles,clubCardManager,clubCardPortal,clubCardOwner,clubCardScoped,clubCardTemplate,clubCardSnapshot,clubCardIssueResult,clubCardConsent,clubCardList,clubGuardianRow,clubCardPrintable,clubCardPrintCheck,clubCardLogo,clubCardPalette,clubCardPalettes} from '../core/club-card-model.js';
+const flag='privateClubCards',prefix='kx_club_card_';
+const portraitEnabled=()=>releaseReady('privateClubCardLocalPortrait');
+const valid=releaseReady.bind(null,flag);
+const role=(mode,s=state.session)=>mode==='withdrawal'?releaseReady('privateClubCardWithdrawals')&&Boolean(s?.id&&!s.support_mode&&s.scope!=='platform-admin'):valid()&&(mode==='manager'?clubCardManager(s):mode==='owner'?clubCardOwner(s):clubCardPortal(s));
+export const clubCardsManagerAvailable=()=>role('manager');
+export const clubCardsPortalAvailable=()=>role('portal');
+export const clubCardsOwnerAvailable=()=>role('owner');
+const stateLabel=x=>C(x==='rejected'?'denied':x==='approved'?'approved':x)||C('unavailable');
+const button=(key,action,primary=false,attrs='')=>`<button type="button" class="btn ${primary?'btn-primary':'btn-ghost'}" data-cc-action="${esc(action)}" ${attrs}>${esc(C(key))}</button>`;
+const status=(text,tone='')=>`<div class="kxcc-status" role="status" aria-live="polite" data-tone="${esc(tone)}">${esc(text)}</div>`;
+const stylesheet=()=>new URL('/css/kombax-club-card.css',location.origin).href;
+function ensureStyles(){if(document.getElementById('kx-club-card-style'))return;const el=document.createElement('link');el.rel='stylesheet';el.id='kx-club-card-style';el.href=stylesheet();document.head.appendChild(el);}
+const field=(k,v)=>`<div><span class="kxcc-label">${esc(C(k))}</span><strong>${esc(v||'—')}</strong></div>`;
+const pairs=rows=>`<div class="kxcc-pair">${rows.map(([k,v])=>`<div><small>${esc(C(k))}</small><b>${esc(v||'—')}</b></div>`).join('')}</div>`;
+const context=(mode,socio)=>JSON.stringify([accountContextKey(state.session,client.session?.user?.id),readWorkspaceLocation(),mode==='portal'?state.selectedSocioId:null,socio]);
+function authMatches(){return client.session?.access_token&&client.session?.user?.id===state.session?.id;}
+function sessionLogo(club){if(state.session?.club?.id!==club||state.session?.club_id!==club)return '';try{return clubCardLogo(state.session.club?.logo_url,location.origin,new URL(window.UW_CONFIG?.supabase?.url).origin,club);}catch{return '';}}
+function clubMark(name,logo){const initials=String(name||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'C';return `<div class="kxcc-clubmark">${logo?`<img alt="" src="${esc(logo)}" referrerpolicy="no-referrer" crossorigin="anonymous">`:`<div class="kxcc-initials" aria-hidden="true">${esc(initials)}</div>`}<strong>${esc(name||C('club'))}</strong></div>`;}
+export function clubCardFaces(card,{token=null,logo='',preview=false,demo=false,club=card?.template?.club_id,photo=''}={}){
+ const t=clubCardTemplate(card?.template,{withScope:false});if(!t)return '';
+ try{logo=safeLogoData(logo)||clubCardLogo(logo,location.origin,new URL(window.UW_CONFIG?.supabase?.url).origin,club);}catch{logo='';}
+ photo=card.portrait_local_allowed===true?clubPortraitData(photo):'';
+ const qr=!preview&&!demo&&clubCardToken(token)&&card.state==='active'&&card.print_copy===true?qrSvg(token,{size:320,margin:4}):'<span>'+esc(C('preview'))+'</span>';
+ const watermark=preview||demo?`<div class="kxcc-watermark">${esc(C(demo?'demo':'preview'))}</div>`:'';
+ const palette=clubCardPalette(t.primary_color,t.secondary_color);if(!palette)return '';
+ const style=`--cc-primary:${palette.primary};--cc-secondary:${palette.secondary};--cc-bg-primary:${palette.bgPrimary};--cc-bg-secondary:${palette.bgSecondary};--cc-deep:${palette.deep};--cc-panel:${palette.panel};--cc-band-primary:${palette.bandPrimary};--cc-band-secondary:${palette.bandSecondary};--cc-ink:${palette.ink};--cc-muted:${palette.muted}`;
+ const wrap=(side,html)=>`<article class="kxcc-face kxcc-${side}" data-style="${t.style}" data-tone="${palette.theme}" data-mono="${palette.mono}" data-demo="${demo?'true':'false'}" style="${style}">${watermark}${html}</article>`;
+ const head=`<div class="kxcc-top"><span class="kxcc-k"><b>K</b><span>KOMBAX</span></span><span>${esc(C('privateOnly'))}</span></div>`;
+ const foot=`<div class="kxcc-bottom"><span>${esc(C('issuer'))}</span><span>#${esc(String(card.revision??'—'))}</span></div>`;
+ return '<div class="kxcc-faces">'+wrap('front',head+clubMark(card.club_name,logo)+`<div class="kxcc-holder">${photo?`<div class="kxcc-portrait-photo"><img alt="" src="${photo}"></div>`:`<div class="kxcc-portrait-empty">${esc(C('photoUnavailable').split(' · ')[0])}</div>`}<div><span class="kxcc-label">${esc(C('holder'))}</span><h3 data-name-length="${(card.name||'').length>100?'xl':(card.name||'').length>60?'l':(card.name||'').length>36?'m':'s'}">${esc(card.name||'—')}</h3></div></div><div class="kxcc-fields">${field('group',card.group)}${field('discipline',card.discipline)}${field('grade',card.grade)}${field('validUntil',card.expires_on)}</div>`+foot)+wrap('back',head+clubMark(card.club_name,logo)+`<div class="kxcc-label" style="text-align:center">${esc(C('verification'))}</div><div class="kxcc-qr">${qr}</div><p>${esc(C('verifyHint'))}</p><div class="kxcc-rules">${esc(t.rules||C('nothingPublic'))}</div>`+foot)+'</div>';
+}
+const cardLogo=(card,club)=>{try{return clubCardLogo(card?.logo_url,location.origin,new URL(window.UW_CONFIG?.supabase?.url).origin,club);}catch{return '';}};
+const defaultTemplate={revision:0,style:'diagonal',primary_color:'#e92d4e',secondary_color:'#d9af66',rules:''};
+const sample=(template,clubName)=>({state:'missing',name:C('student'),club_name:clubName,discipline:'—',group:'—',grade:'—',expires_on:'—',revision:template.revision,print_copy:false,portrait_persistent:false,template});
+function safeLogoData(value){
+ // Only the canonical club branding URL or a locally generated raster image is accepted.
+ return /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(value||'')?value:'';
+}
+async function rasterLogo(url){
+ if(!url)return '';
+ try{
+  const response=await fetch(url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)});
+  if(!response.ok)return '';const b=await response.blob();if(!/^image\/(?:png|jpeg|webp|svg\+xml)$/i.test(b.type)||b.size>1024*1024)return '';
+  const src=URL.createObjectURL(b);try{const img=new Image();img.src=src;await img.decode();if(img.naturalWidth*img.naturalHeight>16000000)return '';const canvas=document.createElement('canvas');canvas.width=320;canvas.height=230;const ctx=canvas.getContext('2d');const factor=Math.min(320/img.naturalWidth,230/img.naturalHeight);ctx.drawImage(img,(320-img.naturalWidth*factor)/2,(230-img.naturalHeight*factor)/2,img.naturalWidth*factor,img.naturalHeight*factor);return safeLogoData(canvas.toDataURL('image/png'));}finally{URL.revokeObjectURL(src);}
+ }catch{return '';}
+}
+function createLife(root,{mode,socio=null,onDispose=()=>{},auth=authMatches,allowHidden=()=>false}={}){
+ const key=context(mode,socio);let dead=false;
+ const live=()=>!dead&&root.isConnected&&(!document.hidden||allowHidden())&&role(mode)&&context(mode,socio)===key&&auth()&&(mode!=='portal'||state.selectedSocioId===socio);
+ const dispose=()=>{if(dead)return;dead=true;clearInterval(timer);window.removeEventListener(accountContextChanged,dispose);window.removeEventListener('popstate',dispose);window.removeEventListener('hashchange',dispose);window.removeEventListener('pagehide',dispose);document.removeEventListener('visibilitychange',hidden);root.removeEventListener('kx:modal-before-close',dispose);root.innerHTML='';onDispose();};
+ const hidden=()=>{if(document.hidden&&!allowHidden())dispose();};
+ const timer=setInterval(()=>{if(!live())dispose();},200);
+ window.addEventListener(accountContextChanged,dispose);window.addEventListener('popstate',dispose);window.addEventListener('hashchange',dispose);window.addEventListener('pagehide',dispose);document.addEventListener('visibilitychange',hidden);root.addEventListener('kx:modal-before-close',dispose,{once:true});
+ return {live,dispose,assert(){if(!live())throw Error(C('notAuthorized'));}};
+}
+function callRpc(life,rpc){
+ // Deliberately use the authenticated RPC without backend trace/deduplication: token-bearing
+ // requests and responses never enter persisted session diagnostics or cache keys.
+ return async(name,args={})=>{life.assert();const out=await rpc(name,args,()=>life.assert());life.assert();return out;};
+}
+const rpcNames=new Set(['kx_club_cards_list_v1',...['consent_v1','consent_decide_v1','consent_decide_v2','consent_withdraw_v1','guardian_request_v1','guardian_status_v1','guardian_queue_v1','guardian_review_v1','template_v1','template_save_v1','issue_v1','mine_v1','revoke_v1','verify_v1','print_check_v1','print_rotate_v1','my_withdrawals_v1'].map(x=>prefix+x)]);
+const safeRpcErrors=new Set(['CLUB_CARD_GUARDIAN_REVIEW_REQUIRED','CLUB_CARD_GUARDIAN_EVIDENCE_REQUIRED','CLUB_CARD_STALE','CLUB_CARD_UNAVAILABLE','CLUB_CARD_INVALID','CLUB_CARD_DISABLED']);
+export async function clubCardAuthenticatedRpc(name,args={},assertCurrent=()=>{}){
+ // Refresh first, then freeze the exact account token and context for a single POST.
+ // Do not auto-retry a mutation after expiry or include request/response data in trace.
+ if(!rpcNames.has(name)||!authMatches())throw Error(C('notAuthorized'));
+ const before=JSON.stringify([accountContextKey(state.session,client.session.user.id),readWorkspaceLocation(),state.selectedSocioId]);
+ await client.fresh();assertCurrent();
+ if(!authMatches()||before!==JSON.stringify([accountContextKey(state.session,client.session.user.id),readWorkspaceLocation(),state.selectedSocioId]))throw Error(C('notAuthorized'));
+ const authorization='Bearer '+client.session.access_token;
+ const response=await fetch(client.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:client.key,'Content-Type':'application/json',Authorization:authorization},body:JSON.stringify(args),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});
+ if(!response.ok){const failure=await response.json().catch(()=>null);const error=Error(C('unavailable'));if(safeRpcErrors.has(failure?.message))error.code=failure.message;throw error;}
+ return response.json();
+}
+const defaultRpc=clubCardAuthenticatedRpc;
+const uuid=()=>crypto.randomUUID();
+const checkId=value=>{if(!clubCardUuid(value))throw Error(C('unavailable'));return value;};
+function mountHeader(root,mode,title,subtitle){
+ root.innerHTML=`<div class="kxcc-root"><header class="kxcc-hero"><span class="kxcc-kicker">${esc(C('private'))}</span><strong>${esc(title)}</strong><p>${esc(subtitle)}</p></header><div data-cc-msg></div><div data-cc-view></div></div>`;
+ return {msg:root.querySelector('[data-cc-msg]'),view:root.querySelector('[data-cc-view]')};
+}
+function activeScopeRow(data,club,socio){
+ if(!clubCardScoped(data,club,socio))throw Error(C('unavailable'));
+ return data;
+}
+async function printCard({snapshot,token,logo,life,call,popup,notice,photo='',onInvalid=()=>{}}){
+ const c=snapshot.card,club=snapshot.club_id,socio=snapshot.socio_id;
+ const check=async()=>{life.assert();if(!clubCardPrintable(snapshot,token))throw Error(C('printError'));const d=await call(prefix+'print_check_v1',{p_club:club,p_socio:socio,p_card:c.card_id,p_revision:c.revision,p_token:token});if(!clubCardPrintCheck(d,club,socio,c.revision,{portrait:Boolean(photo)})||photo&&!portraitEnabled())throw Error(C('printError'));life.assert();};
+ try{
+  await check();
+  const response=await fetch(stylesheet(),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)throw Error(C('printError'));
+  const css=await response.text();if(!css.trim()||css.length>100000)throw Error(C('printError'));const logoData=await rasterLogo(logo);await check();
+  const printed=popup.document;printed.open();
+  printed.write(`<!doctype html><html lang="${esc(document.documentElement.lang||'es')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline';"><title>${esc(C('title'))}</title><style>${css}
+@page{size:A4 portrait;margin:12mm}body{margin:0;background:#fff;color:#161616;font:14px Arial,sans-serif}.kxcc-print{padding:10mm;display:grid;gap:8mm;justify-content:center}.kxcc-print .kxcc-faces{grid-template-columns:repeat(2,54mm);gap:10mm;margin:0}.kxcc-print .kxcc-face{width:54mm;height:85.6mm;aspect-ratio:auto;padding:2.5mm;border-radius:3mm;outline:1px dashed #737373;outline-offset:1mm;box-shadow:inset 0 1mm var(--cc-primary),inset 0 -1mm var(--cc-secondary)}.kxcc-print-note{text-align:center}.kxcc-print-button{min-height:44px;background:#111a28;color:#fff;border:0;border-radius:8px;cursor:pointer}@media print{.kxcc-print-note,.kxcc-print-button{display:none!important}.kxcc-print{padding:0}.kxcc-face{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}}
+</style></head><body><main class="kxcc-print"><p class="kxcc-print-note">${esc(C('printHint'))}</p>${clubCardFaces(c,{token,logo:logoData,photo})}<button class="kxcc-print-button" disabled>${esc(C('print'))}</button></main></body></html>`);printed.close();
+  const b=printed.querySelector('button');await Promise.all([...printed.images].map(img=>img.decode?.().catch(()=>{})));
+  const doPrint=async()=>{b.disabled=true;try{await check();popup.focus();popup.print();}catch{try{popup.close();}catch{}onInvalid();notice(C(photo?'portraitRevoked':'printError'),'warn');}finally{if(!popup.closed&&life.live())b.disabled=false;}};
+  b.onclick=doPrint;b.disabled=false;popup.addEventListener('afterprint',()=>{try{popup.close();}catch{}},{once:true});
+  await doPrint();
+ }catch{try{popup.close();}catch{}onInvalid();notice(C(photo?'portraitRevoked':'printError'),'warn');}
+}
+export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,auth=authMatches,onDispose=()=>{}}={}){
+ if(!root?.isConnected||!role(mode)||!auth()||mode==='portal'&&(!clubCardUuid(socio)||state.selectedSocioId!==socio))return null;
+ const club=checkId(state.session.club_id),clubName=state.session.club?.id===club?(state.session.club.nombre||C('club')):C('club'),logo=sessionLogo(club);
+ ensureStyles();const {msg,view}=mountHeader(root,mode,C('title'),C('intro'));let selected=socio,tab=mode==='portal'?'member':'list',offset=0,total=0,list=[],consent=null,snapshot=null,template=null,guardian=null,token=null,busy=false,popup=null,generation=0,confirmAction=null,noticeText='',noticeTone='',uncertain=false,printing=false,photo='',photoVerified=false,photoSerial=0,photoTimer=null,photoLoading=false;
+ const clearPhoto=()=>{photo='';photoVerified=false;photoLoading=false;photoSerial++;clearInterval(photoTimer);photoTimer=null;view.querySelectorAll('.kxcc-portrait-photo img').forEach(i=>i.removeAttribute('src'));view.querySelectorAll('.kxcc-portrait-photo').forEach(i=>i.remove());};
+ const life=createLife(root,{mode,socio,allowHidden:()=>printing&&popup&&!popup.closed,onDispose:()=>{clearPhoto();token=null;snapshot=null;consent=null;guardian=null;list=[];try{popup?.close();}catch{}onDispose();},auth});
+ const call=callRpc(life,rpc);
+ const notice=(text='',tone='')=>{if(life.live()){noticeText=text;noticeTone=tone;msg.innerHTML=text?status(text,tone):'';}};
+ const clearMember=()=>{clearPhoto();token=null;snapshot=null;consent=null;guardian=null;confirmAction=null;try{popup?.close();}catch{}popup=null;};
+ const canUsePortrait=()=>portraitEnabled()&&clubCardPrintable(snapshot,token)&&snapshot.card.portrait_local_allowed===true&&consent?.state==='approved'&&consent.print_copy===true&&consent.portrait_local_allowed===true;
+ const photoCurrent=(serial,current,secret)=>life.live()&&!busy&&serial===photoSerial&&snapshot===current&&token===secret&&canUsePortrait();
+ async function photoCheck(current,secret){const d=await call(prefix+'print_check_v1',{p_club:club,p_socio:current.socio_id,p_card:current.card.card_id,p_revision:current.revision,p_token:secret});return clubCardPrintCheck(d,club,current.socio_id,current.revision,{portrait:true});}
+ function invalidateCopy(){clearPhoto();token=null;try{popup?.close();}catch{}popup=null;if(snapshot)snapshot={club_id:club,socio_id:snapshot.socio_id,revision:snapshot.revision,state:'unavailable',card:null};consent=null;uncertain=true;if(life.live())render();}
+ async function choosePhoto(input){
+  const file=input.files?.[0];input.value='';if(!file||!canUsePortrait()||busy||!life.live())return;
+  clearPhoto();photoLoading=true;const serial=photoSerial,current=snapshot,secret=token,still=()=>photoCurrent(serial,current,secret);
+  notice(C('loading'));const printButton=view.querySelector('[data-cc-action="print"]');if(printButton)printButton.disabled=true;
+  try{
+   if(!await photoCheck(current,secret)){if(still()){invalidateCopy();notice(C('portraitRevoked'),'warn');}return;}if(!still())return;
+   const sanitized=await makeClubPortrait(file,still);
+   if(!await photoCheck(current,secret)){if(still()){invalidateCopy();notice(C('portraitRevoked'),'warn');}return;}if(!still())return;
+   photoLoading=false;photo=sanitized;photoVerified=false;notice();render();
+   photoTimer=setInterval(async()=>{if(!still()){if(life.live()){invalidateCopy();notice(C('portraitRevoked'),'warn');}return;}
+    try{if(!await photoCheck(current,secret)&&still()){invalidateCopy();notice(C('portraitRevoked'),'warn');}}catch{if(still()){invalidateCopy();notice(C('portraitRevoked'),'warn');}}},30000);
+  }catch{if(still()){clearPhoto();notice(C('portraitError'),'warn');render();}}
+ }
+ const refresh=async()=>{
+  if(!life.live())return;const serial=++generation;busy=true;uncertain=false;confirmAction=null;notice(C('loading'));view.innerHTML='';
+  try{
+   if(tab==='list'){
+    clearMember();const out=clubCardList(await call('kx_club_cards_list_v1',{p_club:club,p_limit:30,p_offset:offset}),club,30);if(!out)throw Error(C('unavailable'));list=out.items;total=out.total;
+   }else if(tab==='template'){
+    clearMember();template=clubCardTemplate(await call(prefix+'template_v1',{p_club:club}),{club});if(!template)throw Error(C('unavailable'));
+   }else if(tab==='member'){
+    clearMember();const exact=checkId(selected);
+    const jobs=[call(prefix+'consent_v1',{p_club:club,p_socio:exact}),call(prefix+'mine_v1',{p_club:club,p_socio:exact})];
+    if(mode==='portal'&&state.session.rol==='familia')jobs.push(call(prefix+'guardian_status_v1',{p_club:club,p_socio:exact}));
+    if(mode==='manager')jobs.push(call(prefix+'template_v1',{p_club:club}));
+    const results=await Promise.allSettled(jobs);life.assert();if(serial!==generation||selected!==exact)return;
+    const value=i=>results[i]?.status==='fulfilled'?results[i].value:null;
+    consent=clubCardConsent(value(0),club,exact);snapshot=clubCardSnapshot(value(1),{club,socio:exact});
+    if(mode==='manager')template=clubCardTemplate(value(2),{club});
+    if(mode==='portal'&&state.session.rol==='familia'){const d=value(2);guardian=clubCardScoped(d,club,exact)?clubGuardianRow(d):null;if(clubCardScoped(d,club,exact)&&d.state==='missing'&&d.request_id==null&&d.revision===0)guardian={state:'missing'};}
+    if(!consent&&!snapshot&&!guardian)throw Error(C('notAuthorized'));
+   }else if(tab==='verify'){clearMember();}
+   if(serial===generation)notice();
+  }catch{if(life.live()&&serial===generation){clearMember();notice(C('notAuthorized'),'warn');}}
+  finally{if(life.live()&&serial===generation){busy=false;render();}}
+ };
+ function nav(){return mode==='manager'?`<div class="kxcc-nav">${button('cards','list',tab==='list')}${button('template','template',tab==='template')}${button('verify','verify',tab==='verify')}</div>`:'';}
+ function confirmation(action,warning){return `<div class="kxcc-panel"><p class="kxcc-warning">${esc(warning)}</p><label class="kxcc-check"><input type="checkbox" data-cc-confirm><span>${esc(C('confirm'))}</span></label><div class="kxcc-actions">${button('cancel','cancel')}${button('confirm','confirmed',true,'disabled')}</div></div>`;}
+ function render(){
+  if(!life.live())return;
+  const disabled=busy||uncertain?'disabled':'';
+  let html=nav();
+  if(tab==='list'){
+   html+=`<section class="kxcc-panel"><h3>${esc(C('manage'))}</h3>${list.map(r=>`<div class="kxcc-row"><div><strong>${esc(r.name)}</strong><small>${esc(stateLabel(r.state))} · ${esc(C('consent'))}: ${esc(stateLabel(r.consent_state))}</small></div>${button('select','member',false,`data-socio="${esc(r.socio_id)}" ${disabled}`)}</div>`).join('')||`<p>${esc(C('noRows'))}</p>`}<div class="kxcc-actions">${button('prev','prev',false,offset<=0||busy?'disabled':'')}${button('next','next',false,offset+30>=total||busy?'disabled':'')}${button('refresh','refresh')}</div></section>`;
+  }else if(tab==='template'&&template){
+   const fields=`<form class="kxcc-form" data-cc-template><label>${esc(C('style'))}<select name="style">${clubCardStyles.map(x=>`<option value="${x}" ${template.style===x?'selected':''}>${esc(C(x))}</option>`).join('')}</select></label><fieldset class="kxcc-palette-picker"><legend>${esc(C('palette'))}</legend><p>${esc(C('paletteHint'))}</p><details class="kxcc-palette-group" data-cc-combined-palettes><summary><span>${esc(C('combinedPalette'))} · ${clubCardPalettes.filter(p=>!p.mono).length}</span><small data-cc-palette-selection>${esc(C(clubCardPalettes.find(p=>p.primary===template.primary_color&&p.secondary===template.secondary_color)?.label||'customPalette'))}</small></summary><div class="kxcc-palette-options">${clubCardPalettes.filter(p=>!p.mono).map(p=>`<button type="button" class="kxcc-palette-option" data-cc-preset="${p.id}" aria-pressed="${template.primary_color===p.primary&&template.secondary_color===p.secondary}"><span class="kxcc-palette-chip" aria-hidden="true" style="--cc-swatch-a:${p.primary};--cc-swatch-b:${p.secondary}"></span><strong>${esc(C(p.label))}</strong></button>`).join('')}</div></details><div class="kxcc-palette-custom kxcc-palette-mono"><span>${esc(C('monoPalette'))}</span><div class="kxcc-palette-options">${clubCardPalettes.filter(p=>p.mono).map(p=>`<button type="button" class="kxcc-palette-option" data-cc-preset="${p.id}" aria-pressed="${template.primary_color===p.primary&&template.secondary_color===p.secondary}"><span class="kxcc-palette-chip" aria-hidden="true" style="--cc-swatch-a:${p.primary};--cc-swatch-b:${p.secondary}"></span><strong>${esc(C(p.label))}</strong></button>`).join('')}</div></div><div class="kxcc-palette-custom"><span>${esc(C('customPalette'))}</span><div class="kxcc-pair"><label>${esc(C('primary'))}<input type="color" name="primary" value="${esc(template.primary_color)}"></label><label>${esc(C('secondary'))}<input type="color" name="secondary" value="${esc(template.secondary_color)}"></label></div></div></fieldset><label>${esc(C('rules'))}<textarea name="rules" maxlength="160" rows="3">${esc(template.rules)}</textarea></label><div data-cc-template-preview>${clubCardFaces(sample(template,clubName),{logo,preview:true,club})}</div><label class="kxcc-check"><input type="checkbox" name="confirm"><span>${esc(C('confirm'))}</span></label><button class="btn btn-primary" type="submit" disabled>${esc(C('save'))}</button></form>`;
+   html+=`<section class="kxcc-panel"><h3>${esc(C('template'))} · #${template.revision}</h3>${fields}</section>`;
+  }else if(tab==='verify'){
+   html+=`<section class="kxcc-panel"><h3>${esc(C('verification'))}</h3><p>${esc(C('scanCode'))}</p><form class="kxcc-form" data-cc-verify><label>${esc(C('code'))}<input name="token" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required></label><button class="btn btn-primary" type="submit" ${disabled}>${esc(C('verify'))}</button></form></section>`;
+  }else if(tab==='member'){
+   if(consent){
+    html+=`<section class="kxcc-panel"><h3>${esc(C('consent'))}</h3>${pairs([['status',consent.state==='missing'?C('noConsent'):stateLabel(consent.state)],['expiry',consent.expires_on||'—']])}<p>${esc(C(consent.portrait_local_allowed&&portraitEnabled()?'portraitLocal':'noPhoto'))}</p>${consent.can_consent&&mode==='portal'?`<div class="kxcc-policy">${esc(consent.policy_text)}</div>${consent.state==='approved'?`<p class="kxcc-warning">${esc(C('revocationWarning'))}</p>`:''}<label class="kxcc-check"><input type="checkbox" data-cc-policy><span>${esc(C('policy'))} · ${esc(consent.policy_version)}</span></label><label class="kxcc-check"><input type="checkbox" data-cc-print-consent><span>${esc(C('printConsent'))}</span></label>${portraitEnabled()&&consent.portrait_policy_version===clubCardPortraitPolicy&&consent.portrait_policy_text?`<div class="kxcc-policy">${esc(consent.portrait_policy_text)}</div><label class="kxcc-check"><input type="checkbox" data-cc-portrait-consent disabled><span>${esc(C('portraitConsent'))} · ${esc(consent.portrait_policy_version)}</span></label>`:''}<div class="kxcc-actions">${button('allow','allow',true,'disabled')}${button('deny','deny',false,'disabled')}${consent.state==='approved'?button('withdraw','withdraw',false,disabled):''}</div>`:''}</section>`;
+   }
+   if(mode==='portal'&&state.session.rol==='familia'&&guardian&&(!consent?.can_consent||guardian.state!=='verified')){
+    html+=`<section class="kxcc-panel"><h3>${esc(C('guardianReview'))}</h3><p>${esc(C('reviewHint'))}</p>${pairs([['status',guardian.state==='missing'?C('guardianNeeded'):stateLabel(guardian.state)]])}${['missing','rejected','denied','revoked','expired'].includes(guardian.state)?button('requestReview','guardian-request',true,disabled):''}</section>`;
+   }
+   if(snapshot?.card){
+    const printable=clubCardPrintable(snapshot,token);
+    html+=`<section class="kxcc-panel"><h3>${esc(C('title'))} · ${esc(stateLabel(snapshot.state))}</h3>${clubCardFaces(snapshot.card,{token:photo&&!photoVerified?null:token,logo:cardLogo(snapshot.card,club),preview:!printable||Boolean(photo&&!photoVerified),club,photo:canUsePortrait()?photo:''})}<p class="kxcc-preview-note">${esc(C(printable?'currentCopy':'noToken'))}</p>${canUsePortrait()?`<div class="kxcc-panel kxcc-portrait-controls"><h3>${esc(C('portraitLocal'))}</h3><p>${esc(C('portraitHelp'))}</p><label class="kxcc-form"><span>${esc(C('choosePortrait'))}</span><input type="file" data-cc-photo accept="image/jpeg,image/png,image/webp" autocomplete="off"></label>${photo?`<label class="kxcc-check"><input type="checkbox" data-cc-photo-confirm ${photoVerified?'checked':''}><span>${esc(C('portraitConfirm'))}</span></label>${button('removePortrait','remove-photo')}`:''}</div>`:''}${pairs([['holder',snapshot.card.name],['status',stateLabel(snapshot.state)],['validUntil',snapshot.card.expires_on]])}<div class="kxcc-actions">${printable?button('print','print',true,photoLoading||photo&&!photoVerified?'disabled':disabled):''}${snapshot.card.print_copy&&consent?.state==='approved'?button('newCopy','print-rotate',false,disabled):''}${mode==='manager'&&consent?.can_manage?button('revoke','revoke',false,disabled):''}</div></section>`;
+   }else if(snapshot){html+=`<section class="kxcc-panel"><h3>${esc(C('title'))}</h3>${status(stateLabel(snapshot.state))}</section>`;}
+   if(mode==='manager'&&consent?.can_manage&&consent.state==='approved'&&snapshot&&template){
+    html+=`<section class="kxcc-panel"><h3>${esc(C(snapshot.revision?'reissue':'issue'))}</h3>${consent.enrollments.length?`<form class="kxcc-form" data-cc-enrollment><label>${esc(C('enrollment'))}<select name="enrollment" required><option value="">${esc(C('select'))}</option>${consent.enrollments.map(e=>`<option value="${esc(e.id)}">${esc([e.discipline,e.group,e.grade].filter(Boolean).join(' · '))}</option>`).join('')}</select></label><button class="btn btn-primary" type="submit" ${disabled}>${esc(C(snapshot.revision?'reissue':'issue'))}</button></form>`:`<p>${esc(C('noEnrollment'))}</p>`}</section>`;
+   }else if(mode==='manager'&&consent?.state!=='approved')html+=status(C(consent?.state==='denied'||consent?.state==='revoked'?'consentDenied':'noConsent'),'warn');
+   html+=`<div class="kxcc-actions">${button('refresh','refresh')}${mode==='manager'?button('prev','list'):''}</div>`;
+  }
+  if(confirmAction)html+=confirmation(confirmAction,confirmAction==='revoke'||confirmAction==='withdraw'?C('revocationWarning'):confirmAction==='guardian-request'?C('reviewHint'):confirmAction==='issue'&&snapshot?.revision===0?C('issue'):C('rotateWarning'));
+  view.innerHTML=html;bind();
+  if(busy||uncertain)view.querySelectorAll('button:not([data-cc-action="refresh"]):not([data-cc-action="list"])').forEach(x=>x.disabled=true);
+ }
+ let pendingEnrollment=null;
+ async function mutate(fn,{keep=false}={}){
+  if(busy||uncertain||!life.live())return;
+  busy=true;clearPhoto();token=null;try{popup?.close();}catch{}popup=null;confirmAction=null;notice(C('loading'));view.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);
+  try{await fn();life.assert();busy=false;
+   if(!keep){await refresh();if(life.live()&&!noticeText)notice(C('saved'),'ok');}
+   else{notice(C('issued'),'ok');render();}
+  }catch(error){if(life.live()){token=null;clearMember();busy=false;uncertain=true;notice(C(error?.code==='CLUB_CARD_GUARDIAN_REVIEW_REQUIRED'?'reviewHint':error?.code==='CLUB_CARD_UNAVAILABLE'?'notAuthorized':'unknownWrite'),'warn');render();}}
+ }
+ function renderConfirm(action){confirmAction=action;render();view.querySelector('[data-cc-confirm]')?.focus();}
+ function confirmIssue(action){
+  if(!snapshot||!consent||consent.state!=='approved')return;
+  const expected=snapshot.revision,exact=selected,req=uuid(),args={p_club:club,p_socio:exact,p_expected_revision:expected,p_request_id:req,p_confirm_rotation:expected>0};
+  if(action==='issue'){args.p_enrollment=checkId(pendingEnrollment);args.p_template_revision=template.revision;}
+  void mutate(async()=>{const out=clubCardIssueResult(await call(prefix+(action==='issue'?'issue_v1':'print_rotate_v1'),args),club,exact,expected);if(!out)throw Error(C('unavailable'));snapshot=out;token=out.token;}, {keep:true});
+ }
+ function bind(){
+  view.querySelectorAll('[data-cc-action]').forEach(b=>b.onclick=()=>{
+   if(!life.live()||busy||b.disabled)return;
+   const a=b.dataset.ccAction;
+   if(['list','template','verify'].includes(a)){tab=a;clearMember();void refresh();return;}
+   if(a==='member'&&mode==='manager'&&list.some(r=>r.socio_id===b.dataset.socio)){selected=b.dataset.socio;tab='member';void refresh();return;}
+   if(a==='prev'){offset=Math.max(0,offset-30);void refresh();return;}
+   if(a==='next'){offset+=30;void refresh();return;}
+   if(a==='refresh'){void refresh();return;}
+   if(a==='cancel'){confirmAction=null;render();return;}
+   if(a==='remove-photo'){clearPhoto();render();return;}
+   if(a==='allow'||a==='deny'){
+    const print=a==='allow'&&view.querySelector('[data-cc-print-consent]')?.checked===true;
+    const portrait=print&&portraitEnabled()&&view.querySelector('[data-cc-portrait-consent]')?.checked===true&&consent?.portrait_policy_version===clubCardPortraitPolicy;
+    if(!view.querySelector('[data-cc-policy]')?.checked||!consent?.can_consent||mode!=='portal')return;
+    void mutate(async()=>{const args={p_club:club,p_socio:selected,p_expected_version:consent.version,p_policy_version:consent.policy_version,p_approved:a==='allow',p_print_copy:print};if(portrait){args.p_portrait_local=true;args.p_portrait_policy_version=consent.portrait_policy_version;}const out=clubCardConsent(await call(prefix+(portrait?'consent_decide_v2':'consent_decide_v1'),args),club,selected);if(out&&out.portrait_local_allowed!==portrait)throw Error(C('unavailable'));if(!out||out.version!==consent.version+1||out.state!==(a==='allow'?'approved':'denied'))throw Error(C('unavailable'));});
+    return;
+   }
+   if(['withdraw','revoke','print-rotate','guardian-request'].includes(a)){renderConfirm(a);return;}
+   if(a==='confirmed'){
+    if(!view.querySelector('[data-cc-confirm]')?.checked||!confirmAction)return;
+    const action=confirmAction;
+    if(action==='issue'||action==='print-rotate'){confirmIssue(action);return;}
+    if(action==='revoke'&&mode==='manager'&&consent?.can_manage&&snapshot){void mutate(async()=>{const d=activeScopeRow(await call(prefix+'revoke_v1',{p_club:club,p_socio:selected,p_expected_revision:snapshot.revision,p_confirm:true}),club,selected);if(d.state!=='revoked'||d.revision!==snapshot.revision)throw Error(C('unavailable'));});}
+    if(action==='withdraw'&&mode==='portal'&&consent?.can_consent){void mutate(async()=>{const d=activeScopeRow(await call(prefix+'consent_withdraw_v1',{p_club:club,p_socio:selected,p_expected_version:consent.version}),club,selected);if(d.state!=='revoked'||d.version!==consent.version)throw Error(C('unavailable'));});}
+    if(action==='guardian-request'&&mode==='portal'&&state.session.rol==='familia'){void mutate(async()=>{const d=clubGuardianRow(await call(prefix+'guardian_request_v1',{p_club:club,p_socio:selected,p_request_id:uuid()}));if(!d||d.state!=='pending')throw Error(C('unavailable'));});}
+    return;
+   }
+   if(a==='print'&&clubCardPrintable(snapshot,token)&&!photoLoading&&(!photo||photoVerified&&canUsePortrait())){
+    if(popup&&!popup.closed)return;
+    popup=window.open('','_blank','width=800,height=1000');if(!popup){notice(C('printError'),'warn');return;}popup.opener=null;
+    const current=snapshot,secret=token;
+    printing=true;void printCard({snapshot:current,token:secret,logo:cardLogo(current.card,club),life,call,popup,notice,photo:photoVerified?photo:'',onInvalid:()=>{if(snapshot===current&&token===secret)invalidateCopy();}}).finally(()=>{printing=false;});
+   }
+  });
+  const chk=view.querySelector('[data-cc-confirm]');chk?.addEventListener('change',()=>view.querySelector('[data-cc-action="confirmed"]').disabled=!chk.checked||busy||uncertain);
+  const printConsentBox=view.querySelector('[data-cc-print-consent]'),portraitConsentBox=view.querySelector('[data-cc-portrait-consent]');printConsentBox?.addEventListener('change',()=>{if(portraitConsentBox){portraitConsentBox.disabled=!printConsentBox.checked;if(!printConsentBox.checked)portraitConsentBox.checked=false;}});
+  view.querySelector('[data-cc-photo]')?.addEventListener('change',e=>void choosePhoto(e.target));
+  const photoConfirm=view.querySelector('[data-cc-photo-confirm]');photoConfirm?.addEventListener('change',()=>{photoVerified=photoConfirm.checked===true&&canUsePortrait()&&Boolean(photo);render();view.querySelector('[data-cc-photo-confirm]')?.focus();});
+  const policy=view.querySelector('[data-cc-policy]');policy?.addEventListener('change',()=>view.querySelectorAll('[data-cc-action="allow"],[data-cc-action="deny"]').forEach(x=>x.disabled=!policy.checked||busy||uncertain));
+  const enroll=view.querySelector('[data-cc-enrollment]');enroll?.addEventListener('submit',e=>{e.preventDefault();const choice=enroll.elements.enrollment.value;if(!life.live()||busy||!consent?.enrollments.some(x=>x.id===choice)||!template||mode!=='manager')return;pendingEnrollment=choice;renderConfirm('issue');});
+  const tf=view.querySelector('[data-cc-template]');if(tf){
+   const draft=()=>({revision:template.revision,style:tf.elements.style.value,primary_color:tf.elements.primary.value,secondary_color:tf.elements.secondary.value,rules:tf.elements.rules.value.trim()});
+   const updateDraft=(resetConfirm=false)=>{if(!life.live())return;if(resetConfirm)tf.elements.confirm.checked=false;const d=clubCardTemplate(draft(),{withScope:false});tf.querySelector('[type=submit]').disabled=!tf.elements.confirm.checked||!d||busy||uncertain;const matching=clubCardPalettes.find(p=>d&&p.primary===d.primary_color&&p.secondary===d.secondary_color);tf.querySelector('[data-cc-palette-selection]').textContent=C(matching?.label||'customPalette');tf.querySelectorAll('[data-cc-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Boolean(matching&&matching.id===b.dataset.ccPreset))));if(d)tf.querySelector('[data-cc-template-preview]').innerHTML=clubCardFaces(sample(d,clubName),{logo,preview:true,club});};
+   tf.addEventListener('input',e=>updateDraft(e.target!==tf.elements.confirm));
+   tf.querySelectorAll('[data-cc-preset]').forEach(b=>b.addEventListener('click',()=>{if(!life.live()||busy||uncertain)return;const p=clubCardPalettes.find(x=>x.id===b.dataset.ccPreset);if(!p)return;tf.elements.primary.value=p.primary;tf.elements.secondary.value=p.secondary;updateDraft(true);const group=tf.querySelector('[data-cc-combined-palettes]');if(group?.open){group.open=false;group.querySelector('summary')?.focus();}}));
+   tf.addEventListener('submit',e=>{e.preventDefault();const d=clubCardTemplate(draft(),{withScope:false});if(!life.live()||busy||!d||!tf.elements.confirm.checked)return;void mutate(async()=>{const out=clubCardTemplate(await call(prefix+'template_save_v1',{p_club:club,p_expected_revision:template.revision,p_style:d.style,p_primary_color:d.primary_color,p_secondary_color:d.secondary_color,p_rules:d.rules}),{club});if(!out||out.revision!==template.revision+1)throw Error(C('unavailable'));});});
+  }
+  const vf=view.querySelector('[data-cc-verify]');vf?.addEventListener('submit',async e=>{e.preventDefault();const code=vf.elements.token.value.trim().toLowerCase();vf.elements.token.value='';if(!clubCardToken(code)||busy||!life.live()){notice(C('invalid'),'warn');return;}busy=true;vf.querySelector('button').disabled=true;notice(C('loading'));try{const out=await call(prefix+'verify_v1',{p_club:club,p_token:code});const verified=out?.valid===true&&out.club_id===club&&out.state==='active'&&clubCardDate(out.expires_on);notice(verified?C('valid')+' · '+out.expires_on:C('invalid'),verified?'ok':'warn');}catch{notice(C('invalid'),'warn');}finally{busy=false;if(life.live())vf.querySelector('button').disabled=false;}});
+ }
+ void refresh();return {dispose:life.dispose};
+}
+export function openClubCards(mode='manager',socio=null){
+ if(!role(mode)||!authMatches()||mode==='portal'&&state.selectedSocioId!==socio)return;
+ const d=openDetail({title:C('title'),subtitle:C('private'),width:'870px',className:'kx-club-card-modal',body:'<div data-cc-mount></div>',closeMode:'back'});
+ let closing=false;const controller=mountClubCards(d.wrap.querySelector('[data-cc-mount]'),{mode,socio,onDispose:()=>{if(!closing&&d.wrap.isConnected){closing=true;d.close();}}});
+ d.wrap.addEventListener('kx:modal-before-close',()=>{closing=true;controller?.dispose();},{once:true});
+ return controller;
+}
+export function mountClubCardOwner(root,{rpc=defaultRpc,auth=authMatches}={}){
+ if(!root?.isConnected||!role('owner')||!auth())return null;
+ ensureStyles();const {msg,view}=mountHeader(root,'owner',C('queue'),C('reviewWarning'));
+ const life=createLife(root,{mode:'owner',auth});const call=callRpc(life,rpc);let rows=[],offset=0,total=0,busy=false,selected=null;
+ const notice=(x,tone)=>{if(life.live())msg.innerHTML=x?status(x,tone):'';};
+ async function load(){if(!life.live())return;busy=true;view.innerHTML='';notice(C('loading'));selected=null;
+ try{const d=await call(prefix+'guardian_queue_v1',{p_limit:30,p_offset:offset});if(!d||!Array.isArray(d.items)||d.items.length>30||!Number.isSafeInteger(d.total)||d.total<0)throw Error(C('unavailable'));
+  rows=d.items.map(r=>{const basic=clubGuardianRow(r);if(!basic||!clubCardUuid(r.club_id)||!clubCardUuid(r.socio_id))throw Error(C('unavailable'));return {...basic,club_id:r.club_id,socio_id:r.socio_id};});total=d.total;notice();
+ }catch{rows=[];notice(C('notAuthorized'),'warn');}finally{busy=false;if(life.live())draw();}}
+ function draw(){if(!life.live())return;view.innerHTML=`<section class="kxcc-panel">${rows.map(r=>`<div class="kxcc-row"><div><strong>${esc(stateLabel(r.state))} · #${r.revision}</strong><small>${esc(C('club'))}: ${esc(r.club_id)}<br>${esc(C('student'))}: ${esc(r.socio_id)}<br>${esc(r.request_id)}</small></div><div class="kxcc-actions">${r.state==='pending'?button('approve','review',true,`data-request="${r.request_id}" data-decision="approve"`)+button('reject','review',false,`data-request="${r.request_id}" data-decision="reject"`):['approved','verified'].includes(r.state)?button('revoke','review',false,`data-request="${r.request_id}" data-decision="revoke"`):''}</div></div>`).join('')||`<p>${esc(C('noRows'))}</p>`}<div class="kxcc-actions">${button('prev','prev',false,offset<=0?'disabled':'')}${button('next','next',false,offset+30>=total?'disabled':'')}${button('refresh','refresh')}</div></section>${selected?`<section class="kxcc-panel"><form class="kxcc-form" data-cc-review><h3>${esc(C(selected.decision))}</h3><p class="kxcc-warning">${esc(C(selected.decision==='approve'?'reviewWarning':selected.decision==='revoke'?'revocationWarning':'confirm'))}</p>${selected.decision==='approve'?`<label>${esc(C('evidence'))}<input name="evidence" required maxlength="36" autocomplete="off"></label>`: ''}${selected.decision==='approve'?`<label>${esc(C('expiry'))}<input name="expires" type="date" required></label>`:''}<label class="kxcc-check"><input name="confirm" type="checkbox"><span>${esc(C('confirm'))}</span></label><div class="kxcc-actions">${button('cancel','cancel')}<button class="btn btn-primary" type="submit" disabled>${esc(C('confirm'))}</button></div></form></section>`:''}`;
+  view.querySelectorAll('[data-cc-action]').forEach(b=>b.onclick=()=>{if(!life.live()||busy||b.disabled)return;const a=b.dataset.ccAction;if(a==='prev')offset=Math.max(0,offset-30);if(a==='next')offset+=30;if(['prev','next','refresh'].includes(a)){void load();return;}if(a==='cancel'){selected=null;draw();return;}if(a==='review'){const row=rows.find(r=>r.request_id===b.dataset.request);if(row&&['approve','reject','revoke'].includes(b.dataset.decision)){selected={...row,decision:b.dataset.decision};draw();}}});
+  const form=view.querySelector('[data-cc-review]');form?.addEventListener('input',()=>{form.querySelector('[type=submit]').disabled=!form.elements.confirm.checked||selected.decision==='approve'&&(!clubCardUuid(form.elements.evidence?.value.trim())||!clubCardDate(form.elements.expires?.value));});
+  form?.addEventListener('submit',async e=>{e.preventDefault();if(!life.live()||busy||!selected||!form.elements.confirm.checked||selected.decision==='approve'&&!clubCardUuid(form.elements.evidence?.value.trim()))return;
+   const chosen=selected,expires=chosen.decision==='approve'?form.elements.expires.value:null;if(expires&&!clubCardDate(expires))return;
+   busy=true;view.querySelectorAll('button,input').forEach(x=>x.disabled=true);notice(C('loading'));
+   try{const d=clubGuardianRow(await call(prefix+'guardian_review_v1',{p_request_id:chosen.request_id,p_expected_revision:chosen.revision,p_decision:chosen.decision,p_evidence_ref:chosen.decision==='approve'?form.elements.evidence.value.trim():null,p_expires_on:expires,p_confirm:true}));if(!d||d.request_id!==chosen.request_id||d.revision<=chosen.revision||!(chosen.decision==='approve'?['verified','approved']:chosen.decision==='reject'?['rejected','denied']:['revoked']).includes(d.state))throw Error(C('unavailable'));await load();if(life.live())notice(C('saved'),'ok');}
+   catch{if(life.live()){rows=[];selected=null;busy=false;notice(C('unknownWrite'),'warn');draw();}}
+  });
+ }
+ void load();return {dispose:life.dispose};
+}
+export function mountClubCardWithdrawals(root,{rpc=defaultRpc,auth=authMatches,onDispose=()=>{}}={}){
+ if(!root?.isConnected||!role('withdrawal')||!auth())return null;
+ ensureStyles();const {msg,view}=mountHeader(root,'withdrawal',C('consent'),C('intro'));
+ const life=createLife(root,{mode:'withdrawal',auth,onDispose});const call=callRpc(life,rpc);
+ let rows=[],total=0,offset=0,selected=null,busy=false;
+ const notice=(x,tone)=>{if(life.live())msg.innerHTML=x?status(x,tone):'';};
+ async function load(){if(!life.live()||busy)return;busy=true;selected=null;rows=[];view.innerHTML='';notice(C('loading'));
+  try{const d=await call(prefix+'my_withdrawals_v1',{p_limit:30,p_offset:offset});if(!d||!Array.isArray(d.items)||d.items.length>30||!Number.isSafeInteger(d.total)||d.total<0)throw Error(C('unavailable'));
+   rows=d.items.map(r=>{if(!clubCardUuid(r.club_id)||!clubCardUuid(r.socio_id)||!clubCardRevision(r.version)||!['approved','revoked'].includes(r.state)||r.expires_on!=null&&!clubCardDate(r.expires_on))throw Error(C('unavailable'));return {club_id:r.club_id,socio_id:r.socio_id,version:r.version,state:r.state,expires_on:r.expires_on};});total=d.total;notice();
+  }catch{notice(C('unavailable'),'warn');}
+  finally{busy=false;if(life.live())draw();}
+ }
+ function draw(){if(!life.live())return;view.innerHTML=`<section class="kxcc-panel">${rows.map((r,i)=>`<div class="kxcc-row"><div><strong>${esc(stateLabel(r.state))} · #${r.version}</strong><small>${esc(C('club'))}: ${esc(r.club_id)}<br>${esc(C('student'))}: ${esc(r.socio_id)}<br>${esc(C('expiry'))}: ${esc(r.expires_on||'—')}</small></div>${r.state==='approved'?button('withdraw','select',false,`data-index="${i}"`):''}</div>`).join('')||`<p>${esc(C('noRows'))}</p>`}<div class="kxcc-actions">${button('prev','prev',false,offset<=0?'disabled':'')}${button('next','next',false,offset+30>=total?'disabled':'')}${button('refresh','refresh')}</div></section>${selected?`<section class="kxcc-panel"><p class="kxcc-warning">${esc(C('revocationWarning'))}</p><label class="kxcc-check"><input type="checkbox" data-cc-consent-confirm><span>${esc(C('confirm'))}</span></label><div class="kxcc-actions">${button('cancel','cancel')}${button('withdraw','confirmed',true,'disabled')}</div></section>`:''}`;
+  view.querySelectorAll('[data-cc-action]').forEach(b=>b.onclick=async()=>{if(!life.live()||busy||b.disabled)return;const a=b.dataset.ccAction;if(a==='prev')offset=Math.max(0,offset-30);if(a==='next')offset+=30;if(['prev','next','refresh'].includes(a)){await load();return;}if(a==='select'){selected=rows[Number(b.dataset.index)]||null;draw();return;}if(a==='cancel'){selected=null;draw();return;}
+   if(a==='confirmed'&&selected?.state==='approved'&&view.querySelector('[data-cc-consent-confirm]')?.checked){const r=selected;busy=true;view.querySelectorAll('button,input').forEach(x=>x.disabled=true);notice(C('loading'));
+    try{const d=activeScopeRow(await call(prefix+'consent_withdraw_v1',{p_club:r.club_id,p_socio:r.socio_id,p_expected_version:r.version}),r.club_id,r.socio_id);if(d.state!=='revoked'||d.version!==r.version)throw Error(C('unavailable'));busy=false;await load();if(life.live())notice(C('saved'),'ok');}
+    catch{if(life.live()){selected=null;rows=[];busy=false;notice(C('unknownWrite'),'warn');draw();}}
+   }
+  });
+  const chk=view.querySelector('[data-cc-consent-confirm]');chk?.addEventListener('change',()=>view.querySelector('[data-cc-action="confirmed"]').disabled=!chk.checked||busy);
+ }
+ void load();return {dispose:life.dispose};
+}
+export function openClubCardWithdrawals(){
+ if(!role('withdrawal')||!authMatches())return;
+ const d=openDetail({title:C('consent'),subtitle:C('private'),width:'760px',className:'kx-club-card-modal',body:'<div data-cc-withdrawals></div>',closeMode:'back'});
+ let closing=false;const root=d.wrap.querySelector('[data-cc-withdrawals]');const controller=mountClubCardWithdrawals(root,{onDispose:()=>{if(!closing&&d.wrap.isConnected){closing=true;d.close();}}});
+ d.wrap.addEventListener('kx:modal-before-close',()=>{closing=true;controller?.dispose();},{once:true});
+ return controller;
+}

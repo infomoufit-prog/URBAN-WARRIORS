@@ -17,7 +17,8 @@ export function assistBillingIntent(value){
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const BILLING_CATEGORIES=['*','cuota','matricula','licencia','material','competicion','evento','desplazamiento','otro'];
 export function billingAssistScope(s,tenantRef){
- const id=String(s?.club_id||''),role=String(s?.active_club_role||s?.rol||'').toLowerCase();
+ if(s?.active_club_role&&s?.rol&&s.active_club_role!==s.rol)return null;
+ const id=String(s?.club_id||''),role=String(s?.rol||s?.active_club_role||'').toLowerCase();
  if(!s?.id||!UUID.test(id)||tenantRef!==`club:${id}`||s.scope==='kombax'||s.scope==='platform-admin'||s.support_mode||s.platform_legal_required||s.birth_date_required)return null;
  if(!['direccion','economia','alumno','familia'].includes(role))return null;
  return {id,actor:s.id,role,manager:['direccion','economia'].includes(role)};

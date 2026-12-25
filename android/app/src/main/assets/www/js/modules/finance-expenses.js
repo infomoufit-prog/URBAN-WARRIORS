@@ -1,4 +1,5 @@
 import {financeReportFormatCopy as F} from '../i18n/finance-report-formats-copy.js';
+import {releaseReady} from '../core/release-readiness.js';
 import {mountPrivatePdfViewer} from '../core/private-pdf-viewer.js';
 import {financePdf,financePdfMoney,financePdfDate} from '../core/private-finance-pdf.js';
 import {financeExpenseCopy as L} from '../i18n/finance-expenses-copy.js';
@@ -6,13 +7,14 @@ import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
 import { esc, money, isoDate } from '../core/utils.js';
+import {bindFinanceModal} from './finance-navigation-layout.js';
 import { openDetail, closeModal, toast, setError } from '../ui/components.js';
 
-const canExpenses=()=>!!state.session?.club_id && !state.session?.support_mode && ['direccion','economia'].includes(state.session?.rol);
+export const canExpenses=()=>!!state.session?.club_id && !state.session?.support_mode && ['direccion','economia'].includes(state.session?.rol);
 export function expenseButton(){return canExpenses()?`<button type="button" class="btn btn-ghost" id="kx-expense-center">${esc(L('Gastos y fiscalidad'))}</button>`:''}
 export function bindExpenseButton(){document.getElementById('kx-expense-center')?.addEventListener('click',()=>openExpenseCenter().catch(setError))}
 function context(){if(!canExpenses())throw Error('FINANCE_ENTITY_FORBIDDEN');const s=state.session;return {club:s.club_id,role:s.rol,valid:()=>state.session===s&&canExpenses()&&state.session.club_id===s.club_id&&state.session.rol===s.rol}}
-function guardedDetail(c,config){guard(c);const result=openDetail(config);const verify=()=>{if(!c.valid())closeModal()};window.addEventListener('kombax-account-context-changed',verify);window.addEventListener('uw-kombax-private-context-changed',verify);window.addEventListener('hashchange',verify);result.wrap.addEventListener('kx:modal-before-close',()=>{window.removeEventListener('kombax-account-context-changed',verify);window.removeEventListener('uw-kombax-private-context-changed',verify);window.removeEventListener('hashchange',verify)},{once:true});return result}
+function guardedDetail(c,config){guard(c);const opener=document.activeElement,hasParent=!!document.getElementById('modal-layer');const result=openDetail({...config,closeMode:'back'});bindFinanceModal({wrap:result.wrap,opener,hasParent});const verify=()=>{if(!c.valid())closeModal()};window.addEventListener('kombax-account-context-changed',verify);window.addEventListener('uw-kombax-private-context-changed',verify);window.addEventListener('hashchange',verify);result.wrap.addEventListener('kx:modal-before-close',()=>{window.removeEventListener('kombax-account-context-changed',verify);window.removeEventListener('uw-kombax-private-context-changed',verify);window.removeEventListener('hashchange',verify)},{once:true});return result}
 function guard(c){if(!c.valid())throw Error(L('El espacio activo ha cambiado. Abre Finanzas de nuevo.'))}
 async function read(c,rpc,args={}){guard(c);const value=await backend.readRpc(rpc,{p_club_id:c.club,...args});guard(c);return value}
 async function write(c,rpc,args={}){guard(c);const value=await backend.writeRpc(rpc,{p_club_id:c.club,...args});guard(c);return value}
@@ -51,7 +53,7 @@ export function expenseReportPdfInput(data,budget,year,clubName,logo='',format='
 async function budgetForm(c,year,refresh){const {wrap}=guardedDetail(c,{title:L('Presupuesto anual por proyecto'),subtitle:L('Importe previsto, no supone movimientos de dinero.'),body:`<form class="form-grid">${field(L('Año'),'year','number',year,'required min="2000" max="2200"')}${field(L('Proyecto (opcional)'),'project','text','','maxlength="100"')}${field(L('Presupuesto (€)'),'amount','number','','required min="0" step="0.01"')}<div role="alert" data-expense-alert></div><button type="submit" class="btn btn-primary">${esc(L('Guardar presupuesto'))}</button></form>`});formBind(c,wrap,p=>write(c,'app_kx_finance_budget_save_v1',{p_year:Number(p.year),p_project:p.project,p_amount:Number(p.amount)}),refresh)}
 const budgetHtml=(rows,year)=>`<h3>${esc(L('Presupuesto y ejecución anual'))} · ${esc(year)}</h3><p>${esc(L('Ejecutado = gastos registrados por fecha de factura del año completo.'))}</p>${rows.length?rows.map(r=>`<article class="card"><strong data-user-content>${esc(r.project||L('Sin proyecto'))}</strong><p>${esc(L('Presupuesto'))}: ${r.budget==null?'—':money(r.budget)} · ${esc(L('Ejecutado'))}: ${money(r.executed)} · ${esc(L('Disponible'))}: ${r.remaining==null?'—':money(r.remaining)}</p></article>`).join(''):`<p>${esc(L('Sin presupuesto ni gastos registrados.'))}</p>`}`;
 async function viewExpenseDocument(c,id){const access=await write(c,'app_kx_entity_docs_access',{p_id:id,p_action:'view'});guard(c);const blob=await backend.download('kx-entity-documents',access.storage_path,60);guard(c);if(!blob || blob.size>10*1024*1024 || !['application/pdf','image/jpeg','image/png','image/webp'].includes(access.mime_type) || blob.type!==access.mime_type)throw Error('FINANCE_DOCUMENT_INVALID');if(blob.type==='application/pdf')return openFinanceReportPreview(blob,access.filename,state.session);const href=URL.createObjectURL(blob);const modal=guardedDetail(c,{title:access.filename,body:`<img alt="" src="${esc(href)}" style="max-width:100%;max-height:65vh"><a class="btn btn-ghost" download="${esc(access.filename)}" href="${esc(href)}">${esc(L('Documento'))} ↓</a>`});modal.wrap.addEventListener('kx:modal-before-close',()=>URL.revokeObjectURL(href),{once:true});}
-async function openExpenseCenter(from=defaultFrom(),to=defaultTo(),saved=false){const c=context();const data=await read(c,'app_kx_finance_expenses_v1',{p_from:from,p_to:to});const year=Number(from.slice(0,4));const budget=await read(c,'app_kx_finance_budget_v1',{p_year:year});const refresh=()=>openExpenseCenter(from,to,true);
+export async function openExpenseCenter(from=defaultFrom(),to=defaultTo(),saved=false){const c=context();const data=await read(c,'app_kx_finance_expenses_v1',{p_from:from,p_to:to});const year=Number(from.slice(0,4));const budget=await read(c,'app_kx_finance_budget_v1',{p_year:year});const refresh=()=>openExpenseCenter(from,to,true);
  const {wrap}=guardedDetail(c,{title:L('Gastos y fiscalidad'),subtitle:L('Facturas, pagos anotados y balance por periodo'),width:'960px',body:`${saved?`<p role="status">${esc(L('Registro guardado'))}</p>`:''}<form id="kx-fin-period" class="form-grid">${field(L('Desde'),'from','date',from,'required')}${field(L('Hasta'),'to','date',to,'required')}<button type="submit" class="btn btn-ghost">${esc(L('Consultar periodo'))}</button></form><div class="row-actions"><button type="button" class="btn btn-primary" id="kx-fin-new-expense">${esc(L('Registrar gasto'))}</button>${c.role==='direccion'?`<button type="button" class="btn btn-ghost" id="kx-fiscal-data">${esc(L('Datos fiscales'))}</button><button type="button" class="btn btn-ghost" id="kx-fin-budget">${esc(L('Presupuesto anual'))}</button>`:''}<button type="button" class="btn btn-ghost" id="kx-expense-csv">${esc(L('Exportar CSV'))}</button><button type="button" class="btn btn-ghost" id="kx-expense-executive">${esc(F('executive'))} · PDF</button><button type="button" class="btn btn-ghost" id="kx-expense-print">${esc(F('detailed'))} · PDF</button></div>${reportHtml(data)}${budgetHtml(budget,year)}`});
  wrap.querySelector('#kx-fin-period').addEventListener('submit',e=>{e.preventDefault();try{guard(c);const p=Object.fromEntries(new FormData(e.target));closeModal();openExpenseCenter(p.from,p.to).catch(setError)}catch(err){setError(err)}});
  const act=(selector,fn)=>wrap.querySelector(selector)?.addEventListener('click',()=>{try{guard(c);Promise.resolve(fn()).catch(setError)}catch(e){setError(e)}});
@@ -62,6 +64,26 @@ async function openExpenseCenter(from=defaultFrom(),to=defaultTo(),saved=false){
  const exportFormat=async format=>{const session=state.session,blob=await financePdf(expenseReportPdfInput(data,budget,year,session?.club?.nombre||'KOMBAX',session?.club?.logo_url,format));guard(c);return openFinanceReportPreview(blob,'kombax-expenses-'+from+'-'+to+'-'+(format==='executive'?'resumen':'detallado'),session)};
  act('#kx-expense-executive',()=>exportFormat('executive'));
  act('#kx-expense-print',()=>exportFormat('detailed'));
+}
+
+
+export async function openFinanceExpenseEntry(){
+ const c=context();return expenseForm(c,()=>openExpenseCenter(defaultFrom(),defaultTo(),true));
+}
+export async function openFinanceBudget(year=Number(isoDate().slice(0,4)),saved=false){
+ if(releaseReady('annualCashBudget')){
+  const c=context(),session=state.session,mod=await import('./annual-cash-budget.js');guard(c);
+  return mod.openAnnualCashBudget({scope:'club',subject:session.club_id,year,brand:{name:session.club?.nombre||'KOMBAX',logo:session.club?.logo_url},onProjectBudget:{label:L('Presupuesto anual por proyecto'),open:()=>openProjectBudget(year)}});
+ }
+ return openProjectBudget(year,saved);
+}
+async function openProjectBudget(year=Number(isoDate().slice(0,4)),saved=false){
+ const c=context();if(!Number.isInteger(year)||year<2000||year>2200)throw Error('FINANCE_BUDGET_YEAR');
+ const rows=await read(c,'app_kx_finance_budget_v1',{p_year:year});
+ const refresh=()=>openProjectBudget(year,true);
+ const {wrap}=guardedDetail(c,{title:L('Presupuesto anual por proyecto'),subtitle:L('Importe previsto, no supone movimientos de dinero.'),width:'840px',body:`${saved?`<p role="status">${esc(L('Registro guardado'))}</p>`:''}<form id="kx-budget-year" class="form-grid">${field(L('Año'),'year','number',year,'required min="2000" max="2200"')}<button class="btn btn-ghost" type="submit">${esc(L('Consultar periodo'))}</button></form>${budgetHtml(rows,year)}${c.role==='direccion'?`<button type="button" class="btn btn-primary" id="kx-fin-budget">${esc(L('Presupuesto anual'))}</button>`:''}`});
+ wrap.querySelector('#kx-budget-year').addEventListener('submit',e=>{e.preventDefault();try{guard(c);const next=Number(new FormData(e.target).get('year'));if(!Number.isInteger(next)||next<2000||next>2200)throw Error('FINANCE_BUDGET_YEAR');closeModal();openProjectBudget(next).catch(setError)}catch(err){setError(err)}});
+ wrap.querySelector('#kx-fin-budget')?.addEventListener('click',()=>{try{guard(c);budgetForm(c,year,refresh).catch(setError)}catch(err){setError(err)}});
 }
 
 // The previous async window.open ran outside user activation and silently hit popup blockers.

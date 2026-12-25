@@ -1,0 +1,1295 @@
+{
+  "fixture": "KOMBAX 20211 DEMO — ficticio, no válido",
+  "event": "00000000-2021-4000-8000-000000000017",
+  "mode": "20212 DEMO local · interfaz real, RPC simuladas; informe DTO real PostgreSQL local · NO hardware ni producción",
+  "e2e": "DEMO UI only",
+  "rows": [
+    {
+      "width": 360,
+      "identity": "Sistema",
+      "step": "Flags cerrados por defecto",
+      "expected": "Todos los flags nuevos false antes de habilitar el fixture local",
+      "status": "PASS",
+      "observed": "Flags 20212 apagados antes de opt-in del test local.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Crear evento federado",
+      "expected": "Borrador privado, organizador exacto, evento común; no publicar",
+      "status": "PASS",
+      "observed": "RPC simulada recibió federación exacta; borrador privado 00000000-2021-4000-8000-000000000017",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 360,
+      "identity": "Federación/Owner",
+      "step": "Publicación oficial SQL",
+      "expected": "Política/seguro/árbitro y revisión Owner explícita en PostgreSQL local",
+      "status": "PASS",
+      "observed": "Evidencia SQL real local verificada en informe combinado; browser se probará con fixture publicado, no producción.",
+      "severity": "Crítica",
+      "mode": "SQL real local independiente"
+    },
+    {
+      "width": 360,
+      "identity": "Federación + clubes Norte y Sur",
+      "step": "Invitar y aceptar participación",
+      "expected": "Dos invitaciones explícitas y aceptación por sus propios responsables",
+      "status": "PASS",
+      "observed": "Dos aceptaciones de clubs propios; fixture de transporte, no persistencia SQL.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 360,
+      "identity": "Federación + Owner + árbitro",
+      "step": "Checklist de publicación revisado",
+      "expected": "UI real reserva y registra PDFs DEMO, Owner abre ambos documentos y confirma revisión, árbitro acepta; checklist listo sin publicar",
+      "status": "PASS",
+      "observed": "Checklist real UI completado con documentos DEMO simulados, Owner revisión y árbitro aceptación; publicación real local SQL acreditada aparte.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte y Storage sin red"
+    },
+    {
+      "width": 360,
+      "identity": "Visitante sin sesión",
+      "step": "Vista previa DEMO de cartelera pública",
+      "expected": "Mismo ID del borrador, usando renderer público y fixture, sin publicar",
+      "status": "PASS",
+      "observed": "Renderer público real leyó fixture 00000000-2021-4000-8000-000000000017; publicación local SQL ya verificada por separado.",
+      "severity": "Alta",
+      "mode": "UI real / vista pública simulada / no publicación"
+    },
+    {
+      "width": 360,
+      "identity": "Clubes Norte/Sur + titulares + organizador",
+      "step": "Inscripción delegada con consentimiento y aceptación separada",
+      "expected": "Cada club propone su atleta (sin alta), titular confirma, queda pendiente invisible; organizador acepta por gestión real",
+      "status": "PASS",
+      "observed": "2 propuestas explícitas, titulares confirman pendientes, gestor acepta; transporte simulado, sin alta real.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 360,
+      "identity": "Competidores A y B",
+      "step": "Consentimiento QR por evento",
+      "expected": "Titular exacto acepta permiso separado antes de lectura",
+      "status": "PASS",
+      "observed": "Dos autorizaciones de QR específicas, UI actual; tokens sintéticos en siguiente etapa.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Llegada QR sintético, pesaje, revisión y decisión",
+      "expected": "Ambos inscritos reciben peso oficial y aptitud solo después de revisiones",
+      "status": "PASS",
+      "observed": "2 decisiones apt tras revisión/pesaje oficial de fixture; QR sintético introducido, no cámara física.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Modo offline local",
+      "expected": "Sin datos nominales ni escritura; recuento provisional y reconexión explícita",
+      "status": "PASS",
+      "observed": "Recuento provisional offline, fichas ocultas y refresh explícito sin escritura o sincronización automática.",
+      "severity": "Alta",
+      "mode": "UI real / offline simulado"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "QR físico de llegada",
+      "expected": "Sport ID/carnet real autorizado y llegada con QR",
+      "status": "BLOQUEADO",
+      "observed": "Cámara física no disponible. La UI transversal introduce token QR sintético y confirma; pruebas SQL usan credenciales DEMO.",
+      "severity": "Alta",
+      "mode": "no ejecutado"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Emparejamiento / fight card",
+      "expected": "Propuesta privada tras pesaje y reglas confirmadas; no publicar",
+      "status": "PASS",
+      "observed": "Candidato B y propuesta privada del fixture después de dos decisiones apt; no combate publicado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 360,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_participants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 360,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_spectators",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Aviso DEMO · affiliated_clubs",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 360,
+      "identity": "Club Norte",
+      "step": "Aviso DEMO · club_registrants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Informe consolidado privado + PDF",
+      "expected": "Informe real UI sobre DTO agregado de PG local, misma event ID; vista previa y descarga explícita",
+      "status": "PASS",
+      "observed": "Vista previa resumen/detalle y PDF real generado local con DTO agregado de la prueba PG del mismo evento; sin upload.",
+      "severity": "Alta",
+      "mode": "UI real / DTO SQL local reproducido"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Assist / migración",
+      "expected": "Plantilla/errores/diff/confirmación/reversión local con ID común",
+      "status": "PASS",
+      "observed": "Reversión exclusiva de lote local; no alta, publicación ni datos reales.",
+      "severity": "Alta",
+      "mode": "UI real / memoria local"
+    },
+    {
+      "width": 360,
+      "identity": "Federación",
+      "step": "Aptitud histórica no vigente",
+      "expected": "Revocación efectiva o DTO antiguo sin prueba no muestran apto ni permiten marcarlo",
+      "status": "PASS",
+      "observed": "DTO revocado false y DTO histórico sin readiness degradan apto a pendiente y ocultan opción apto; historial visible, sin escritura.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte con variantes del contrato SQL"
+    },
+    {
+      "width": 360,
+      "identity": "Competidor A",
+      "step": "Retirada independiente del consentimiento",
+      "expected": "Puede retirar autorización sin nueva habilitación de concesión",
+      "status": "PASS",
+      "observed": "Retirada confirmada por titular, sin concesiones nuevas con flag principal apagado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 360,
+      "identity": "Sistema",
+      "step": "Seguridad de ejecución",
+      "expected": "Cero tráfico externo, errores JS y overflow horizontal global",
+      "status": "PASS",
+      "observed": "Ningún destino externo solicitado; sin error JS ni overflow.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 390,
+      "identity": "Sistema",
+      "step": "Flags cerrados por defecto",
+      "expected": "Todos los flags nuevos false antes de habilitar el fixture local",
+      "status": "PASS",
+      "observed": "Flags 20212 apagados antes de opt-in del test local.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Crear evento federado",
+      "expected": "Borrador privado, organizador exacto, evento común; no publicar",
+      "status": "PASS",
+      "observed": "RPC simulada recibió federación exacta; borrador privado 00000000-2021-4000-8000-000000000017",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 390,
+      "identity": "Federación/Owner",
+      "step": "Publicación oficial SQL",
+      "expected": "Política/seguro/árbitro y revisión Owner explícita en PostgreSQL local",
+      "status": "PASS",
+      "observed": "Evidencia SQL real local verificada en informe combinado; browser se probará con fixture publicado, no producción.",
+      "severity": "Crítica",
+      "mode": "SQL real local independiente"
+    },
+    {
+      "width": 390,
+      "identity": "Federación + clubes Norte y Sur",
+      "step": "Invitar y aceptar participación",
+      "expected": "Dos invitaciones explícitas y aceptación por sus propios responsables",
+      "status": "PASS",
+      "observed": "Dos aceptaciones de clubs propios; fixture de transporte, no persistencia SQL.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 390,
+      "identity": "Federación + Owner + árbitro",
+      "step": "Checklist de publicación revisado",
+      "expected": "UI real reserva y registra PDFs DEMO, Owner abre ambos documentos y confirma revisión, árbitro acepta; checklist listo sin publicar",
+      "status": "PASS",
+      "observed": "Checklist real UI completado con documentos DEMO simulados, Owner revisión y árbitro aceptación; publicación real local SQL acreditada aparte.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte y Storage sin red"
+    },
+    {
+      "width": 390,
+      "identity": "Visitante sin sesión",
+      "step": "Vista previa DEMO de cartelera pública",
+      "expected": "Mismo ID del borrador, usando renderer público y fixture, sin publicar",
+      "status": "PASS",
+      "observed": "Renderer público real leyó fixture 00000000-2021-4000-8000-000000000017; publicación local SQL ya verificada por separado.",
+      "severity": "Alta",
+      "mode": "UI real / vista pública simulada / no publicación"
+    },
+    {
+      "width": 390,
+      "identity": "Clubes Norte/Sur + titulares + organizador",
+      "step": "Inscripción delegada con consentimiento y aceptación separada",
+      "expected": "Cada club propone su atleta (sin alta), titular confirma, queda pendiente invisible; organizador acepta por gestión real",
+      "status": "PASS",
+      "observed": "2 propuestas explícitas, titulares confirman pendientes, gestor acepta; transporte simulado, sin alta real.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 390,
+      "identity": "Competidores A y B",
+      "step": "Consentimiento QR por evento",
+      "expected": "Titular exacto acepta permiso separado antes de lectura",
+      "status": "PASS",
+      "observed": "Dos autorizaciones de QR específicas, UI actual; tokens sintéticos en siguiente etapa.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Llegada QR sintético, pesaje, revisión y decisión",
+      "expected": "Ambos inscritos reciben peso oficial y aptitud solo después de revisiones",
+      "status": "PASS",
+      "observed": "2 decisiones apt tras revisión/pesaje oficial de fixture; QR sintético introducido, no cámara física.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Modo offline local",
+      "expected": "Sin datos nominales ni escritura; recuento provisional y reconexión explícita",
+      "status": "PASS",
+      "observed": "Recuento provisional offline, fichas ocultas y refresh explícito sin escritura o sincronización automática.",
+      "severity": "Alta",
+      "mode": "UI real / offline simulado"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "QR físico de llegada",
+      "expected": "Sport ID/carnet real autorizado y llegada con QR",
+      "status": "BLOQUEADO",
+      "observed": "Cámara física no disponible. La UI transversal introduce token QR sintético y confirma; pruebas SQL usan credenciales DEMO.",
+      "severity": "Alta",
+      "mode": "no ejecutado"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Emparejamiento / fight card",
+      "expected": "Propuesta privada tras pesaje y reglas confirmadas; no publicar",
+      "status": "PASS",
+      "observed": "Candidato B y propuesta privada del fixture después de dos decisiones apt; no combate publicado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 390,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_participants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 390,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_spectators",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Aviso DEMO · affiliated_clubs",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 390,
+      "identity": "Club Norte",
+      "step": "Aviso DEMO · club_registrants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Informe consolidado privado + PDF",
+      "expected": "Informe real UI sobre DTO agregado de PG local, misma event ID; vista previa y descarga explícita",
+      "status": "PASS",
+      "observed": "Vista previa resumen/detalle y PDF real generado local con DTO agregado de la prueba PG del mismo evento; sin upload.",
+      "severity": "Alta",
+      "mode": "UI real / DTO SQL local reproducido"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Assist / migración",
+      "expected": "Plantilla/errores/diff/confirmación/reversión local con ID común",
+      "status": "PASS",
+      "observed": "Reversión exclusiva de lote local; no alta, publicación ni datos reales.",
+      "severity": "Alta",
+      "mode": "UI real / memoria local"
+    },
+    {
+      "width": 390,
+      "identity": "Federación",
+      "step": "Aptitud histórica no vigente",
+      "expected": "Revocación efectiva o DTO antiguo sin prueba no muestran apto ni permiten marcarlo",
+      "status": "PASS",
+      "observed": "DTO revocado false y DTO histórico sin readiness degradan apto a pendiente y ocultan opción apto; historial visible, sin escritura.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte con variantes del contrato SQL"
+    },
+    {
+      "width": 390,
+      "identity": "Competidor A",
+      "step": "Retirada independiente del consentimiento",
+      "expected": "Puede retirar autorización sin nueva habilitación de concesión",
+      "status": "PASS",
+      "observed": "Retirada confirmada por titular, sin concesiones nuevas con flag principal apagado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 390,
+      "identity": "Sistema",
+      "step": "Seguridad de ejecución",
+      "expected": "Cero tráfico externo, errores JS y overflow horizontal global",
+      "status": "PASS",
+      "observed": "Ningún destino externo solicitado; sin error JS ni overflow.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 430,
+      "identity": "Sistema",
+      "step": "Flags cerrados por defecto",
+      "expected": "Todos los flags nuevos false antes de habilitar el fixture local",
+      "status": "PASS",
+      "observed": "Flags 20212 apagados antes de opt-in del test local.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Crear evento federado",
+      "expected": "Borrador privado, organizador exacto, evento común; no publicar",
+      "status": "PASS",
+      "observed": "RPC simulada recibió federación exacta; borrador privado 00000000-2021-4000-8000-000000000017",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 430,
+      "identity": "Federación/Owner",
+      "step": "Publicación oficial SQL",
+      "expected": "Política/seguro/árbitro y revisión Owner explícita en PostgreSQL local",
+      "status": "PASS",
+      "observed": "Evidencia SQL real local verificada en informe combinado; browser se probará con fixture publicado, no producción.",
+      "severity": "Crítica",
+      "mode": "SQL real local independiente"
+    },
+    {
+      "width": 430,
+      "identity": "Federación + clubes Norte y Sur",
+      "step": "Invitar y aceptar participación",
+      "expected": "Dos invitaciones explícitas y aceptación por sus propios responsables",
+      "status": "PASS",
+      "observed": "Dos aceptaciones de clubs propios; fixture de transporte, no persistencia SQL.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 430,
+      "identity": "Federación + Owner + árbitro",
+      "step": "Checklist de publicación revisado",
+      "expected": "UI real reserva y registra PDFs DEMO, Owner abre ambos documentos y confirma revisión, árbitro acepta; checklist listo sin publicar",
+      "status": "PASS",
+      "observed": "Checklist real UI completado con documentos DEMO simulados, Owner revisión y árbitro aceptación; publicación real local SQL acreditada aparte.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte y Storage sin red"
+    },
+    {
+      "width": 430,
+      "identity": "Visitante sin sesión",
+      "step": "Vista previa DEMO de cartelera pública",
+      "expected": "Mismo ID del borrador, usando renderer público y fixture, sin publicar",
+      "status": "PASS",
+      "observed": "Renderer público real leyó fixture 00000000-2021-4000-8000-000000000017; publicación local SQL ya verificada por separado.",
+      "severity": "Alta",
+      "mode": "UI real / vista pública simulada / no publicación"
+    },
+    {
+      "width": 430,
+      "identity": "Clubes Norte/Sur + titulares + organizador",
+      "step": "Inscripción delegada con consentimiento y aceptación separada",
+      "expected": "Cada club propone su atleta (sin alta), titular confirma, queda pendiente invisible; organizador acepta por gestión real",
+      "status": "PASS",
+      "observed": "2 propuestas explícitas, titulares confirman pendientes, gestor acepta; transporte simulado, sin alta real.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 430,
+      "identity": "Competidores A y B",
+      "step": "Consentimiento QR por evento",
+      "expected": "Titular exacto acepta permiso separado antes de lectura",
+      "status": "PASS",
+      "observed": "Dos autorizaciones de QR específicas, UI actual; tokens sintéticos en siguiente etapa.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Llegada QR sintético, pesaje, revisión y decisión",
+      "expected": "Ambos inscritos reciben peso oficial y aptitud solo después de revisiones",
+      "status": "PASS",
+      "observed": "2 decisiones apt tras revisión/pesaje oficial de fixture; QR sintético introducido, no cámara física.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Modo offline local",
+      "expected": "Sin datos nominales ni escritura; recuento provisional y reconexión explícita",
+      "status": "PASS",
+      "observed": "Recuento provisional offline, fichas ocultas y refresh explícito sin escritura o sincronización automática.",
+      "severity": "Alta",
+      "mode": "UI real / offline simulado"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "QR físico de llegada",
+      "expected": "Sport ID/carnet real autorizado y llegada con QR",
+      "status": "BLOQUEADO",
+      "observed": "Cámara física no disponible. La UI transversal introduce token QR sintético y confirma; pruebas SQL usan credenciales DEMO.",
+      "severity": "Alta",
+      "mode": "no ejecutado"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Emparejamiento / fight card",
+      "expected": "Propuesta privada tras pesaje y reglas confirmadas; no publicar",
+      "status": "PASS",
+      "observed": "Candidato B y propuesta privada del fixture después de dos decisiones apt; no combate publicado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 430,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_participants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 430,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_spectators",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Aviso DEMO · affiliated_clubs",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 430,
+      "identity": "Club Norte",
+      "step": "Aviso DEMO · club_registrants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Informe consolidado privado + PDF",
+      "expected": "Informe real UI sobre DTO agregado de PG local, misma event ID; vista previa y descarga explícita",
+      "status": "PASS",
+      "observed": "Vista previa resumen/detalle y PDF real generado local con DTO agregado de la prueba PG del mismo evento; sin upload.",
+      "severity": "Alta",
+      "mode": "UI real / DTO SQL local reproducido"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Assist / migración",
+      "expected": "Plantilla/errores/diff/confirmación/reversión local con ID común",
+      "status": "PASS",
+      "observed": "Reversión exclusiva de lote local; no alta, publicación ni datos reales.",
+      "severity": "Alta",
+      "mode": "UI real / memoria local"
+    },
+    {
+      "width": 430,
+      "identity": "Federación",
+      "step": "Aptitud histórica no vigente",
+      "expected": "Revocación efectiva o DTO antiguo sin prueba no muestran apto ni permiten marcarlo",
+      "status": "PASS",
+      "observed": "DTO revocado false y DTO histórico sin readiness degradan apto a pendiente y ocultan opción apto; historial visible, sin escritura.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte con variantes del contrato SQL"
+    },
+    {
+      "width": 430,
+      "identity": "Competidor A",
+      "step": "Retirada independiente del consentimiento",
+      "expected": "Puede retirar autorización sin nueva habilitación de concesión",
+      "status": "PASS",
+      "observed": "Retirada confirmada por titular, sin concesiones nuevas con flag principal apagado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 430,
+      "identity": "Sistema",
+      "step": "Seguridad de ejecución",
+      "expected": "Cero tráfico externo, errores JS y overflow horizontal global",
+      "status": "PASS",
+      "observed": "Ningún destino externo solicitado; sin error JS ni overflow.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 768,
+      "identity": "Sistema",
+      "step": "Flags cerrados por defecto",
+      "expected": "Todos los flags nuevos false antes de habilitar el fixture local",
+      "status": "PASS",
+      "observed": "Flags 20212 apagados antes de opt-in del test local.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Crear evento federado",
+      "expected": "Borrador privado, organizador exacto, evento común; no publicar",
+      "status": "PASS",
+      "observed": "RPC simulada recibió federación exacta; borrador privado 00000000-2021-4000-8000-000000000017",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 768,
+      "identity": "Federación/Owner",
+      "step": "Publicación oficial SQL",
+      "expected": "Política/seguro/árbitro y revisión Owner explícita en PostgreSQL local",
+      "status": "PASS",
+      "observed": "Evidencia SQL real local verificada en informe combinado; browser se probará con fixture publicado, no producción.",
+      "severity": "Crítica",
+      "mode": "SQL real local independiente"
+    },
+    {
+      "width": 768,
+      "identity": "Federación + clubes Norte y Sur",
+      "step": "Invitar y aceptar participación",
+      "expected": "Dos invitaciones explícitas y aceptación por sus propios responsables",
+      "status": "PASS",
+      "observed": "Dos aceptaciones de clubs propios; fixture de transporte, no persistencia SQL.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 768,
+      "identity": "Federación + Owner + árbitro",
+      "step": "Checklist de publicación revisado",
+      "expected": "UI real reserva y registra PDFs DEMO, Owner abre ambos documentos y confirma revisión, árbitro acepta; checklist listo sin publicar",
+      "status": "PASS",
+      "observed": "Checklist real UI completado con documentos DEMO simulados, Owner revisión y árbitro aceptación; publicación real local SQL acreditada aparte.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte y Storage sin red"
+    },
+    {
+      "width": 768,
+      "identity": "Visitante sin sesión",
+      "step": "Vista previa DEMO de cartelera pública",
+      "expected": "Mismo ID del borrador, usando renderer público y fixture, sin publicar",
+      "status": "PASS",
+      "observed": "Renderer público real leyó fixture 00000000-2021-4000-8000-000000000017; publicación local SQL ya verificada por separado.",
+      "severity": "Alta",
+      "mode": "UI real / vista pública simulada / no publicación"
+    },
+    {
+      "width": 768,
+      "identity": "Clubes Norte/Sur + titulares + organizador",
+      "step": "Inscripción delegada con consentimiento y aceptación separada",
+      "expected": "Cada club propone su atleta (sin alta), titular confirma, queda pendiente invisible; organizador acepta por gestión real",
+      "status": "PASS",
+      "observed": "2 propuestas explícitas, titulares confirman pendientes, gestor acepta; transporte simulado, sin alta real.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 768,
+      "identity": "Competidores A y B",
+      "step": "Consentimiento QR por evento",
+      "expected": "Titular exacto acepta permiso separado antes de lectura",
+      "status": "PASS",
+      "observed": "Dos autorizaciones de QR específicas, UI actual; tokens sintéticos en siguiente etapa.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Llegada QR sintético, pesaje, revisión y decisión",
+      "expected": "Ambos inscritos reciben peso oficial y aptitud solo después de revisiones",
+      "status": "PASS",
+      "observed": "2 decisiones apt tras revisión/pesaje oficial de fixture; QR sintético introducido, no cámara física.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Modo offline local",
+      "expected": "Sin datos nominales ni escritura; recuento provisional y reconexión explícita",
+      "status": "PASS",
+      "observed": "Recuento provisional offline, fichas ocultas y refresh explícito sin escritura o sincronización automática.",
+      "severity": "Alta",
+      "mode": "UI real / offline simulado"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "QR físico de llegada",
+      "expected": "Sport ID/carnet real autorizado y llegada con QR",
+      "status": "BLOQUEADO",
+      "observed": "Cámara física no disponible. La UI transversal introduce token QR sintético y confirma; pruebas SQL usan credenciales DEMO.",
+      "severity": "Alta",
+      "mode": "no ejecutado"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Emparejamiento / fight card",
+      "expected": "Propuesta privada tras pesaje y reglas confirmadas; no publicar",
+      "status": "PASS",
+      "observed": "Candidato B y propuesta privada del fixture después de dos decisiones apt; no combate publicado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 768,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_participants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 768,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_spectators",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Aviso DEMO · affiliated_clubs",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 768,
+      "identity": "Club Norte",
+      "step": "Aviso DEMO · club_registrants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Informe consolidado privado + PDF",
+      "expected": "Informe real UI sobre DTO agregado de PG local, misma event ID; vista previa y descarga explícita",
+      "status": "PASS",
+      "observed": "Vista previa resumen/detalle y PDF real generado local con DTO agregado de la prueba PG del mismo evento; sin upload.",
+      "severity": "Alta",
+      "mode": "UI real / DTO SQL local reproducido"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Assist / migración",
+      "expected": "Plantilla/errores/diff/confirmación/reversión local con ID común",
+      "status": "PASS",
+      "observed": "Reversión exclusiva de lote local; no alta, publicación ni datos reales.",
+      "severity": "Alta",
+      "mode": "UI real / memoria local"
+    },
+    {
+      "width": 768,
+      "identity": "Federación",
+      "step": "Aptitud histórica no vigente",
+      "expected": "Revocación efectiva o DTO antiguo sin prueba no muestran apto ni permiten marcarlo",
+      "status": "PASS",
+      "observed": "DTO revocado false y DTO histórico sin readiness degradan apto a pendiente y ocultan opción apto; historial visible, sin escritura.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte con variantes del contrato SQL"
+    },
+    {
+      "width": 768,
+      "identity": "Competidor A",
+      "step": "Retirada independiente del consentimiento",
+      "expected": "Puede retirar autorización sin nueva habilitación de concesión",
+      "status": "PASS",
+      "observed": "Retirada confirmada por titular, sin concesiones nuevas con flag principal apagado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 768,
+      "identity": "Sistema",
+      "step": "Seguridad de ejecución",
+      "expected": "Cero tráfico externo, errores JS y overflow horizontal global",
+      "status": "PASS",
+      "observed": "Ningún destino externo solicitado; sin error JS ni overflow.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 1280,
+      "identity": "Sistema",
+      "step": "Flags cerrados por defecto",
+      "expected": "Todos los flags nuevos false antes de habilitar el fixture local",
+      "status": "PASS",
+      "observed": "Flags 20212 apagados antes de opt-in del test local.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Crear evento federado",
+      "expected": "Borrador privado, organizador exacto, evento común; no publicar",
+      "status": "PASS",
+      "observed": "RPC simulada recibió federación exacta; borrador privado 00000000-2021-4000-8000-000000000017",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación/Owner",
+      "step": "Publicación oficial SQL",
+      "expected": "Política/seguro/árbitro y revisión Owner explícita en PostgreSQL local",
+      "status": "PASS",
+      "observed": "Evidencia SQL real local verificada en informe combinado; browser se probará con fixture publicado, no producción.",
+      "severity": "Crítica",
+      "mode": "SQL real local independiente"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación + clubes Norte y Sur",
+      "step": "Invitar y aceptar participación",
+      "expected": "Dos invitaciones explícitas y aceptación por sus propios responsables",
+      "status": "PASS",
+      "observed": "Dos aceptaciones de clubs propios; fixture de transporte, no persistencia SQL.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación + Owner + árbitro",
+      "step": "Checklist de publicación revisado",
+      "expected": "UI real reserva y registra PDFs DEMO, Owner abre ambos documentos y confirma revisión, árbitro acepta; checklist listo sin publicar",
+      "status": "PASS",
+      "observed": "Checklist real UI completado con documentos DEMO simulados, Owner revisión y árbitro aceptación; publicación real local SQL acreditada aparte.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte y Storage sin red"
+    },
+    {
+      "width": 1280,
+      "identity": "Visitante sin sesión",
+      "step": "Vista previa DEMO de cartelera pública",
+      "expected": "Mismo ID del borrador, usando renderer público y fixture, sin publicar",
+      "status": "PASS",
+      "observed": "Renderer público real leyó fixture 00000000-2021-4000-8000-000000000017; publicación local SQL ya verificada por separado.",
+      "severity": "Alta",
+      "mode": "UI real / vista pública simulada / no publicación"
+    },
+    {
+      "width": 1280,
+      "identity": "Clubes Norte/Sur + titulares + organizador",
+      "step": "Inscripción delegada con consentimiento y aceptación separada",
+      "expected": "Cada club propone su atleta (sin alta), titular confirma, queda pendiente invisible; organizador acepta por gestión real",
+      "status": "PASS",
+      "observed": "2 propuestas explícitas, titulares confirman pendientes, gestor acepta; transporte simulado, sin alta real.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 1280,
+      "identity": "Competidores A y B",
+      "step": "Consentimiento QR por evento",
+      "expected": "Titular exacto acepta permiso separado antes de lectura",
+      "status": "PASS",
+      "observed": "Dos autorizaciones de QR específicas, UI actual; tokens sintéticos en siguiente etapa.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Llegada QR sintético, pesaje, revisión y decisión",
+      "expected": "Ambos inscritos reciben peso oficial y aptitud solo después de revisiones",
+      "status": "PASS",
+      "observed": "2 decisiones apt tras revisión/pesaje oficial de fixture; QR sintético introducido, no cámara física.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Modo offline local",
+      "expected": "Sin datos nominales ni escritura; recuento provisional y reconexión explícita",
+      "status": "PASS",
+      "observed": "Recuento provisional offline, fichas ocultas y refresh explícito sin escritura o sincronización automática.",
+      "severity": "Alta",
+      "mode": "UI real / offline simulado"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "QR físico de llegada",
+      "expected": "Sport ID/carnet real autorizado y llegada con QR",
+      "status": "BLOQUEADO",
+      "observed": "Cámara física no disponible. La UI transversal introduce token QR sintético y confirma; pruebas SQL usan credenciales DEMO.",
+      "severity": "Alta",
+      "mode": "no ejecutado"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Emparejamiento / fight card",
+      "expected": "Propuesta privada tras pesaje y reglas confirmadas; no publicar",
+      "status": "PASS",
+      "observed": "Candidato B y propuesta privada del fixture después de dos decisiones apt; no combate publicado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 1280,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_participants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 1280,
+      "identity": "Organizador Federación",
+      "step": "Aviso DEMO · event_spectators",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Aviso DEMO · affiliated_clubs",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 1280,
+      "identity": "Club Norte",
+      "step": "Aviso DEMO · club_registrants",
+      "expected": "Confirmación explícita de borrador, aprobación, simulación y lectura; ninguna entrega real",
+      "status": "PASS",
+      "observed": "Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte / sin dispatch"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Informe consolidado privado + PDF",
+      "expected": "Informe real UI sobre DTO agregado de PG local, misma event ID; vista previa y descarga explícita",
+      "status": "PASS",
+      "observed": "Vista previa resumen/detalle y PDF real generado local con DTO agregado de la prueba PG del mismo evento; sin upload.",
+      "severity": "Alta",
+      "mode": "UI real / DTO SQL local reproducido"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Assist / migración",
+      "expected": "Plantilla/errores/diff/confirmación/reversión local con ID común",
+      "status": "PASS",
+      "observed": "Reversión exclusiva de lote local; no alta, publicación ni datos reales.",
+      "severity": "Alta",
+      "mode": "UI real / memoria local"
+    },
+    {
+      "width": 1280,
+      "identity": "Federación",
+      "step": "Aptitud histórica no vigente",
+      "expected": "Revocación efectiva o DTO antiguo sin prueba no muestran apto ni permiten marcarlo",
+      "status": "PASS",
+      "observed": "DTO revocado false y DTO histórico sin readiness degradan apto a pendiente y ocultan opción apto; historial visible, sin escritura.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte con variantes del contrato SQL"
+    },
+    {
+      "width": 1280,
+      "identity": "Competidor A",
+      "step": "Retirada independiente del consentimiento",
+      "expected": "Puede retirar autorización sin nueva habilitación de concesión",
+      "status": "PASS",
+      "observed": "Retirada confirmada por titular, sin concesiones nuevas con flag principal apagado.",
+      "severity": "Alta",
+      "mode": "UI real / mock transporte"
+    },
+    {
+      "width": 1280,
+      "identity": "Sistema",
+      "step": "Seguridad de ejecución",
+      "expected": "Cero tráfico externo, errores JS y overflow horizontal global",
+      "status": "PASS",
+      "observed": "Ningún destino externo solicitado; sin error JS ni overflow.",
+      "severity": "Alta",
+      "mode": "UI real / transporte simulado"
+    }
+  ],
+  "snapshots": [
+    {
+      "width": 360,
+      "event": "00000000-2021-4000-8000-000000000017",
+      "seededRegistration": false,
+      "controls": [
+        {
+          "id": "00000000-2021-4000-8000-000000000010",
+          "official_weight_kg": 69.7,
+          "decision": "apt"
+        },
+        {
+          "id": "00000000-2021-4000-8000-000000000015",
+          "official_weight_kg": 70,
+          "decision": "apt"
+        }
+      ],
+      "matches": [
+        {
+          "id": "00000000-2021-4000-8000-000000000028",
+          "anchor": "00000000-2021-4000-8000-000000000010",
+          "candidate": "00000000-2021-4000-8000-000000000015",
+          "visible_publico": false
+        }
+      ],
+      "communications": [
+        {
+          "audience": "event_participants",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "event_spectators",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "affiliated_clubs",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "club_registrants",
+          "delivery": 3,
+          "read": 1
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "event": "00000000-2021-4000-8000-000000000017",
+      "seededRegistration": false,
+      "controls": [
+        {
+          "id": "00000000-2021-4000-8000-000000000010",
+          "official_weight_kg": 69.7,
+          "decision": "apt"
+        },
+        {
+          "id": "00000000-2021-4000-8000-000000000015",
+          "official_weight_kg": 70,
+          "decision": "apt"
+        }
+      ],
+      "matches": [
+        {
+          "id": "00000000-2021-4000-8000-000000000028",
+          "anchor": "00000000-2021-4000-8000-000000000010",
+          "candidate": "00000000-2021-4000-8000-000000000015",
+          "visible_publico": false
+        }
+      ],
+      "communications": [
+        {
+          "audience": "event_participants",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "event_spectators",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "affiliated_clubs",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "club_registrants",
+          "delivery": 3,
+          "read": 1
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "event": "00000000-2021-4000-8000-000000000017",
+      "seededRegistration": false,
+      "controls": [
+        {
+          "id": "00000000-2021-4000-8000-000000000010",
+          "official_weight_kg": 69.7,
+          "decision": "apt"
+        },
+        {
+          "id": "00000000-2021-4000-8000-000000000015",
+          "official_weight_kg": 70,
+          "decision": "apt"
+        }
+      ],
+      "matches": [
+        {
+          "id": "00000000-2021-4000-8000-000000000028",
+          "anchor": "00000000-2021-4000-8000-000000000010",
+          "candidate": "00000000-2021-4000-8000-000000000015",
+          "visible_publico": false
+        }
+      ],
+      "communications": [
+        {
+          "audience": "event_participants",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "event_spectators",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "affiliated_clubs",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "club_registrants",
+          "delivery": 3,
+          "read": 1
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "event": "00000000-2021-4000-8000-000000000017",
+      "seededRegistration": false,
+      "controls": [
+        {
+          "id": "00000000-2021-4000-8000-000000000010",
+          "official_weight_kg": 69.7,
+          "decision": "apt"
+        },
+        {
+          "id": "00000000-2021-4000-8000-000000000015",
+          "official_weight_kg": 70,
+          "decision": "apt"
+        }
+      ],
+      "matches": [
+        {
+          "id": "00000000-2021-4000-8000-000000000028",
+          "anchor": "00000000-2021-4000-8000-000000000010",
+          "candidate": "00000000-2021-4000-8000-000000000015",
+          "visible_publico": false
+        }
+      ],
+      "communications": [
+        {
+          "audience": "event_participants",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "event_spectators",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "affiliated_clubs",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "club_registrants",
+          "delivery": 3,
+          "read": 1
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "event": "00000000-2021-4000-8000-000000000017",
+      "seededRegistration": false,
+      "controls": [
+        {
+          "id": "00000000-2021-4000-8000-000000000010",
+          "official_weight_kg": 69.7,
+          "decision": "apt"
+        },
+        {
+          "id": "00000000-2021-4000-8000-000000000015",
+          "official_weight_kg": 70,
+          "decision": "apt"
+        }
+      ],
+      "matches": [
+        {
+          "id": "00000000-2021-4000-8000-000000000028",
+          "anchor": "00000000-2021-4000-8000-000000000010",
+          "candidate": "00000000-2021-4000-8000-000000000015",
+          "visible_publico": false
+        }
+      ],
+      "communications": [
+        {
+          "audience": "event_participants",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "event_spectators",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "affiliated_clubs",
+          "delivery": 3,
+          "read": 1
+        },
+        {
+          "audience": "club_registrants",
+          "delivery": 3,
+          "read": 1
+        }
+      ]
+    }
+  ]
+}

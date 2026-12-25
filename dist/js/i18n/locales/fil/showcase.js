@@ -47,6 +47,7 @@ export default {
     "orders": "orders"
   },
   "privateCenter": {
+    "brandActivationPending": "Nakabinbin ang pag-activate ng pribadong sentro ng brand na ito. Walang ibang identidad ang kokonsultahin. Bumalik sa Aking Brand o subukan muli pagkatapos ng activation.",
     "unavailableTitle": "Hindi available ang pribadong Showcase",
     "unavailableBody": "Hindi ma-resolve ang iyong pribadong Showcase space. Hindi ka ire-redirect ng KOMBAX sa public catalog. Suriin ang club plan at iyong management permissions.",
     "retry": "Subukan muli ang Aking Showcase",

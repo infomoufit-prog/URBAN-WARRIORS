@@ -1,3 +1,6 @@
+import {clubCardCopy} from '../i18n/club-card-copy.js';
+import {clubCardPortal} from '../core/club-card-model.js';
+import {releaseReady} from '../core/release-readiness.js';
 import {portalLocalDateTime,portalSessionPhase} from '../core/portal-session-display.js';
 import { t } from '../i18n/index.js';
 import { brandHero } from '../ui/brand-hero.js';
@@ -187,7 +190,8 @@ export async function renderPortalProfile(){
     const assertMember=memberActionGuard(member);
     const ai=String(`${state.session?.nombre||''} ${state.session?.apellidos||''}`).split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]?.toUpperCase()).join('')||'UW';
     const personalIdHtml=isStudent&&!state.session?.support_mode?card('KOMBAX Sport ID',quickRow(icon('idCard'),'KOMBAX Sport ID',t('profile.sportId.intro'),`<button type="button" class="btn btn-primary btn-sm" id="portal-sport-id">${esc(t('profile.sportId.print'))}</button>`)):'';
-    const privateHtml=`${personalIdHtml}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
+    const privateClubCardHtml=releaseReady('privateClubCards')&&clubCardPortal(state.session)?card(clubCardCopy('title'),quickRow(icon('idCard'),clubCardCopy('title'),clubCardCopy('intro'),`<button type="button" class="btn btn-primary btn-sm" id="portal-private-club-card">${esc(clubCardCopy('title'))}</button>`)):'';
+    const privateHtml=`${personalIdHtml}${privateClubCardHtml}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
       <div class="metrics">${metric('Asistencia',`${pct}%`,`${present}/${total} registros`)}${metric('Grado actual',pr.grado_actual||'—')}${metric('Graduaciones',grads.length)}${metric('Documentos',docs.length)}</div>
       ${card('Mis competiciones',quickRow(icon('activity'),'Preparación y peso','El seguimiento se activa desde una inscripción concreta a un interclub, open o competición. Tu histórico sigue siendo privado.','<button type="button" class="btn btn-primary btn-sm" id="portal-preparation">Abrir mis competiciones</button>'))}
       <div class="grid-2">${card('Evolución privada',`${progress(pct)}<div class="timeline" style="margin-top:20px">${grads.slice(0,12).map(g=>`<div class="timeline-item"><strong>${esc(d.grades.find(x=>x.id===g.grado_id)?.nombre||'Graduación')}</strong><small>${dateFmt(g.fecha)}${g.examinador?` · ${esc(g.examinador)}`:''}</small></div>`).join('')||'<div class="timeline-item"><strong>Sin graduaciones registradas</strong></div>'}</div>`)}${card('Seguimiento compartido',tracks.length?`<div class="timeline">${tracks.slice(0,20).map(x=>`<div class="timeline-item"><strong>${esc(x.tipo)}</strong><small>${dateFmt(x.fecha)} · ${esc(x.nota)}</small></div>`).join('')}</div>`:empty('Sin notas compartidas'))}</div>
@@ -196,6 +200,7 @@ export async function renderPortalProfile(){
     </section>`;
     const bindPrivate=async root=>{
       if(isStudent&&!state.session?.support_mode)root.querySelector('#portal-sport-id')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId({studentContext:true})).catch(setError));
+      root.querySelector('#portal-private-club-card')?.addEventListener('click',()=>{try{assertMember();void import('../ui/club-card.js').then(m=>{assertMember();m.openClubCards('portal',member.id);}).catch(setError);}catch(error){setError(error);}});
       root.querySelectorAll('.open-doc').forEach(b=>b.addEventListener('click',async()=>{try{assertMember();const doc=docs.find(x=>x.id===b.dataset.id);const u=await repos.documents.url(doc.storage_path);assertMember();window.open(u,'_blank','noopener,noreferrer')}catch(e){setError(e)}}));
       root.querySelectorAll('.download-portal-doc').forEach(b=>b.addEventListener('click',async()=>{try{assertMember();const doc=docs.find(x=>x.id===b.dataset.id);await downloadPortalDocument(doc,assertMember);toast('Descarga iniciada')}catch(e){setError(e)}}));
       root.querySelector('#portal-change-password')?.addEventListener('click',()=>openAuthenticatedPasswordChange({onComplete:()=>location.reload()}));

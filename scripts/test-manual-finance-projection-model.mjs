@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {manualFinanceQuery,manualFinancePeriod,manualFinanceProjection} from '../web/js/core/manual-finance-projection-model.js';
+import {manualProjectionCopy,manualProjectionKeys} from '../web/js/i18n/manual-finance-projection-copy.js';
+const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),club=id(1),query=manualFinanceQuery({club,from:'2027-01-01',to:'2027-12-31',limit:15,offset:0});
+assert.deepEqual(manualFinancePeriod({year:'2024',month:'2'}),{from:'2024-02-01',to:'2024-02-29'});
+assert.deepEqual(manualFinancePeriod({year:'2027'}),{from:'2027-01-01',to:'2027-12-31'});
+const raw={club_id:club,from:query.from,to:query.to,currency:'EUR',basis:'validated_additional_income',count:2,oneoff_minor:'12000',counter_minor:'8000',total_minor:'20000',monthly:[{month:'2027-02',oneoff_minor:'12000',counter_minor:'0',total_minor:'12000'},{month:'2027-03',oneoff_minor:'0',counter_minor:'8000',total_minor:'8000'}],rows:[{source:'counter',id:id(2),buyer_name:'DEMO cliente',concept:'Material',amount_minor:'8000',method:'cash',paid_date:'2027-03-01',receipt_no:'VENTA-1'},{source:'oneoff',id:id(3),buyer_name:null,concept:'Clase',amount_minor:'12000',method:'bank_transfer',paid_date:'2027-02-01',receipt_no:null}]};
+assert.equal(manualFinanceProjection(query,raw).total,20000n);
+for(const value of [{...raw,club_id:id(7)},{...raw,currency:'USD'},{...raw,from:'2027-02-01'},{...raw,basis:'pending'},{...raw,count:3}])assert.throws(()=>manualFinanceProjection(query,value),/KX_MANUAL_SCOPE/);
+for(const d of [{...raw,total_minor:'19999'},{...raw,monthly:[]},{...raw,monthly:[{...raw.monthly[0],total_minor:'1'},raw.monthly[1]]},{...raw,rows:[{...raw.rows[0],amount_minor:'0'},raw.rows[1]]}])assert.throws(()=>manualFinanceProjection(query,d),/KX_MANUAL_SUM/);
+for(const row of [{...raw.rows[0],method:'card'},{...raw.rows[0],paid_date:'2028-01-01'},{...raw.rows[0],source:'quota'}])assert.throws(()=>manualFinanceProjection(query,{...raw,rows:[row,raw.rows[1]]}),/KX_MANUAL_ROW/);
+assert.throws(()=>manualFinanceProjection(query,{...raw,monthly:[raw.monthly[0],raw.monthly[0]]}),/KX_MANUAL_MONTH/);
+for(const q of [{...query,from:'2027-02-30'},{...query,offset:-1},{...query,limit:201},{...query,to:'2040-01-01'}])assert.throws(()=>manualFinanceQuery(q));
+const paged=manualFinanceProjection({...query,limit:1,offset:1},{...raw,rows:[raw.rows[1]]});assert.equal(paged.rows.length,1);assert.equal(paged.total,20000n);
+for(const l of ['es','en','fr','pt','it','de','th','fil'])for(const k of manualProjectionKeys)assert.ok(manualProjectionCopy(k,l),l+' '+k);
+console.log('PASS manual projection totals, monthly integrity, periods, paging, scope, safe sources and 8 locales');

@@ -6,8 +6,8 @@
 // historical cache marker: media-r29
 // historical cache marker: media-r28
 // historical cache marker: media-r27
-const BUILD_MARKER='kombax-build-20208';
-const VERSION='kombax-2.0.0-rc13-20208-r307-premium-commerce-candidate-20261224';
+const BUILD_MARKER='kombax-build-20212';
+const VERSION='kombax-2.0.0-rc13-20212-r307-federated-review-20261225';
 // historical cache marker: media-r36
 // historical cache marker: media-r37
 // historical cache marker: media-r38
@@ -31,12 +31,16 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('kombax-')&&key!==STATIC_CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{
   const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;
-  if(url.pathname==='/.netlify/functions/kx-group-images-r313'){event.respondWith(fetch(req,{cache:'no-store'}));return;}
+  // Never cache any dynamic function, bearer-authenticated response, or range.
+  // Revocable public media and private event/club assets must revalidate every access.
+  if(url.pathname.startsWith('/.netlify/functions/')||req.headers.has('authorization')){event.respondWith(fetch(req,{cache:'no-store'}));return;}
   // Preserve native range semantics for the intro MP4; never cache partial video responses.
   if(url.pathname.endsWith('/assets/brand/kombax-intro-r329.mp4')){event.respondWith(fetch(req));return;}
   // Only versioned CSS has a network-first fallback for its exact URL; never cache HTML or scripts.
-  if(url.pathname.endsWith('.css')&&url.searchParams.has('v')){event.respondWith(loadVersionedCss(req));return;}
+  if(url.pathname.startsWith(new URL('css/',self.registration.scope).pathname)&&url.pathname.endsWith('.css')&&url.searchParams.has('v')){event.respondWith(loadVersionedCss(req));return;}
   if(req.mode==='navigate'||/\.(?:js|css|html)$/.test(url.pathname)||url.pathname.endsWith('/config.js')||url.pathname.endsWith('/service-worker.js')){event.respondWith(fetch(req,{cache:'no-store'}));return;}
-  if(req.destination==='image'||url.pathname.includes('/assets/'))event.respondWith((async()=>{const cache=await caches.open(STATIC_CACHE);const hit=await cache.match(req);if(hit)return hit;const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res;})());
+  // Cache only bundled static assets. Image destination alone does not make an
+  // authenticated endpoint public. Honor explicit response privacy directives.
+  if(url.pathname.startsWith(new URL('assets/',self.registration.scope).pathname)&&!req.headers.has('range'))event.respondWith((async()=>{const cache=await caches.open(STATIC_CACHE);const hit=await cache.match(req);if(hit)return hit;const res=await fetch(req);const control=res.headers.get('cache-control')||'',vary=res.headers.get('vary')||'',type=res.headers.get('content-type')||'';if(res.status===200&&!res.redirected&&!/^text\/html\b/i.test(type)&&!/(?:^|,)\s*(?:private|no-store)\b/i.test(control)&&!/(?:^|,)\s*(?:authorization|cookie|\*)\s*(?:,|$)/i.test(vary)){try{await cache.put(req,res.clone());}catch{}}return res;})());
 });
 

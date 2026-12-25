@@ -214,7 +214,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/groups-members.js:36`, `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/groups-members.js:38`, `web/js/modules/portal.js:100`.
 
 ## Alumnos y fichas
 
@@ -234,12 +234,18 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, monitor.
 4. Si tu rol permite emitir Sport ID, abre Alumnos y elige KOMBAX Sport ID; verifica los alumnos elegibles antes de emitir un carnet de nivel 1.
 5. En gestión de alumnos prepara altas o revisa archivos; compara las fichas y los posibles duplicados antes de confirmar.
 6. Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.
+7. En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.
+8. El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.
+9. Tras autorización vigente, el club puede emitir una credencial propia. Impresión y foto local opcional tienen consentimientos separados. Si se autoriza retrato, revisa que corresponde al titular; se conserva solo en el dispositivo durante la vista, no se guarda en Storage. Revocación o cambio de vínculo invalida la copia digital/QR.
+10. En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.
+11. Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.
 
 ### Comprobación y resolución
 - Busca primero la ficha del alumno para evitar duplicados.
 - Revisa por separado las disciplinas y grupos asignados; no sustituyas la ficha para añadir otra actividad.
 - Comprueba la autorización del tutor y selecciona el hijo correcto antes de modificar sus datos.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
+- No emitir sin consentimiento específico ni tutor legal validado para menores; servicio nuevo desactivado por defecto hasta autorización y validación remota.
 
 **No encuentro la opción de alumnos y fichas, ¿qué reviso?**
 
@@ -251,7 +257,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/groups-members.js:36`, `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/groups-members.js:38`, `web/js/modules/portal.js:100`, `web/js/ui/club-card.js:16`, `web/js/core/club-card-model.js:1`, `web/js/core/club-card-portrait.js:3`.
 
 ## Equipo del club, roles y solicitudes
 
@@ -384,7 +390,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/groups-members.js:36`.
+Fuentes: `web/js/modules/groups-members.js:38`.
 
 ## Sesiones y recurrencia
 
@@ -531,20 +537,22 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Familias y alumnos solo ven la información económica que les corresponde.
 
 ### Procedimiento
-1. En Finanzas, usa Día a día para Resumen, Cargos, Pagos o Recibos. Abre Filtros de cargos para filtrar por periodo, alumno o estado. Métodos de cobro, Reglas de cargos e Informes están en Herramientas. Las reglas programan la creación de cargos; no cobran por sí solas.
+1. En la navegación club revisada, + Registrar ofrece Cobro puntual, Cargo a socio o Gasto según permisos y capacidades activas. Los cuatro accesos directos son Cobros puntuales, Conciliar pagos, Recibos y facturas y Gastos y presupuesto. Más herramientas conserva Resumen, Cargos, Métodos de cobro, Cuotas recurrentes e Informes. Usa los filtros disponibles de periodo, alumno y estado.
 2. Registra o revisa el cobro según tu permiso.
 3. Comprueba que el estado final coincide con el movimiento realizado.
-4. En Gastos y fiscalidad, una factura de proveedor se registra con su documento interno; el justificante de pago acredita un pago ya realizado y no mueve dinero.
+4. En Gastos y presupuesto, registra factura de proveedor o gasto con su documento interno; el justificante acredita un pago ya realizado y no mueve dinero. Archivo fiscal limita categorías de la entidad y Presupuesto abre la previsión histórica por proyecto, según permiso.
 5. Comprueba periodo, gastos registrados, pagos acreditados y saldo de caja. Un recibo de cuotas no equivale por sí mismo a una factura fiscal. Los datos fiscales de la entidad son de acceso restringido.
 6. El pago registrado y la emisión de documento son independientes; la falta voluntaria de recibo no supone un fallo financiero, mientras que los recibos automáticos realmente ausentes siguen apareciendo en las comprobaciones.
 7. Saldo pendiente incluye importes no vencidos; deuda vencida solo corresponde a importes cuyo vencimiento se ha superado.
 8. Comprueba periodo y entidad antes de descargar un informe privado con tablas y gráficos.
+9. Si no ves un acceso, comprueba el rol y las capacidades activas; no presupongas que Cobros puntuales, informes, checkout ni nueva conciliación están habilitados. El portal alumno/familia no incluye herramientas de gestor. Assist no acredita un cobro.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
 - Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.
 - Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
+- Archivo fiscal visible solo para Dirección/Economía autorizadas; el presupuesto histórico separado no representa el saldo bancario disponible.
 
 **No encuentro la opción de finanzas, cuotas y cobros, ¿qué reviso?**
 
@@ -556,7 +564,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:122`, `web/js/modules/finance-premium.js:84`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-expenses.js:12`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:57`, `web/js/modules/professional-finance.js:24`.
+Fuentes: `web/js/modules/finance.js:126`, `web/js/modules/finance-premium.js:123`, `web/js/modules/historical-finance.js:6`, `web/js/modules/finance-expenses.js:14`, `web/js/modules/finance-context.js:12`, `web/js/modules/finance-guide.js:19`, `web/js/modules/finance-premium-bootstrap.js:1`, `web/js/modules/payments-center.js:57`, `web/js/modules/professional-finance.js:24`, `web/js/modules/finance-navigation-layout.js:53`, `web/js/modules/manual-reconciliation.js:19`, `web/js/modules/oneoff-collections.js:172`.
 
 ## Recibos y justificantes
 
@@ -572,7 +580,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 1. Localiza el cobro o mensualidad correspondiente.
 2. Abre el recibo completo desde la acción disponible.
 3. Imprime o conserva el justificante desde la vista preparada.
-4. En Finanzas, configura Documentos de cobro por categoría: los recibos informativos pueden emitirse automáticamente, a petición manual o no emitirse. Cambiar la política no borra el historial ni altera los pagos.
+4. En Finanzas → Recibos y facturas, configura Documentos de cobro por categoría si tienes permiso: recibos informativos automáticos, manuales o sin emisión. Cambiar política no borra el historial ni altera los pagos.
 5. Antes de emitir manualmente, revisa el cargo pagado y los datos del documento. El CIF/NIF se oculta del recibo informativo cuando así lo ha configurado la entidad. La factura formal requiere cumplimiento fiscal verificado; el borrador no es una factura emitida.
 6. Una Marca o Federación verificada puede configurar justificantes informativos manuales para ingresos administrativos registrados en su propia identidad. No se certifica el cobro bancario o Stripe ni se emite factura fiscal; revisa la fuente antes de emitir.
 7. Revisa la vista previa PDF previa a la emisión. El documento emitido utiliza los importes y destinatario del registro autorizado.
@@ -595,7 +603,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance.js:122`, `web/js/modules/finance-premium.js:84`, `web/js/modules/billing-documents.js:38`, `web/js/modules/profile-operations.js:48`, `web/js/modules/oneoff-collections.js:171`, `web/js/modules/event-payment-documents.js:11`, `web/js/modules/showcase-payment-documents.js:14`.
+Fuentes: `web/js/modules/finance.js:81`, `web/js/modules/finance-premium.js:142`, `web/js/modules/billing-documents.js:38`, `web/js/modules/profile-operations.js:48`, `web/js/modules/oneoff-collections.js:172`, `web/js/modules/event-payment-documents.js:11`, `web/js/modules/showcase-payment-documents.js:14`, `web/js/modules/finance-navigation-layout.js:53`.
 
 ## Avisos de cobro
 
@@ -628,7 +636,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/comms-material.js:74`, `web/js/modules/finance.js:122`.
+Fuentes: `web/js/modules/comms-material.js:74`, `web/js/modules/finance.js:273`.
 
 ## Comunicaciones y avisos
 
@@ -645,6 +653,9 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, comunica
 2. Selecciona audiencia o contexto cuando corresponda.
 3. Publica y comprueba la notificación resultante.
 4. Al pedir un aviso desde Assist, revisa el editor nativo; se conserva como borrador hasta una acción autorizada distinta de publicación.
+5. Mensajería Social y consultas comerciales de Showcase usan la identidad activa exacta. Para compras y conversaciones Events vinculadas a la cuenta, cambia a Mi actividad personal; no se presentan como mensajes de una entidad distinta.
+6. Si cambias de espacio o se revoca un permiso, el listado y el hilo de la identidad anterior se invalidan. Vuelve a abrir la conversación desde el contexto correcto; no se muestran contadores de otro actor.
+7. Cuando la relación está vigente y ambos habilitaron coordinación, desde el intercambio de inscripciones puedes abrir el canal de coordinación existente. Es un trámite bilateral, no un envío automático a todos los clubes. No adjuntes fichas privadas ni datos personales de menores.
 
 ### Comprobación y resolución
 - Abre Mensajería y elige el canal.
@@ -664,7 +675,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/comms-material.js:74`, `web/js/modules/profile-conversations.js:8`.
+Fuentes: `web/js/modules/comms-material.js:74`, `web/js/modules/profile-conversations.js:14`, `web/js/modules/kombax-social.js:898`, `web/js/core/repositories.js:1291`.
 
 ## Eventos
 
@@ -680,6 +691,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, monitor.
 1. Crea el evento con fecha y descripción.
 2. Configura los datos de participación disponibles.
 3. Publica y revisa su visibilidad en el portal.
+4. En un evento federativo vinculado, abre Mi Club → Federaciones y licencias → Compartir inscripciones, o el acceso del evento conectado y aprobado, si está habilitado. Assist te guía con vínculo, evento, selección de inscripciones existentes y confirmación; revisa la vista previa y confirma tú. No duplica registros ni genera cobros. La propuesta institucional comparte conteos; no traslada automáticamente nombres privados.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -697,7 +709,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/events.js:146`, `web/js/modules/kombax-events.js:858`.
+Fuentes: `web/js/modules/events.js:153`, `web/js/modules/kombax-events.js:861`, `web/js/modules/federation-event-transfer.js:29`.
 
 ## Comunidad del Club
 
@@ -767,7 +779,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:383`, `web/js/modules/social-network.js:17`.
+Fuentes: `web/js/modules/kombax-social.js:898`, `web/js/modules/social-network.js:17`.
 
 ## Showcase
 
@@ -800,7 +812,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:138`, `web/js/modules/showcase-compliance.js:6`.
+Fuentes: `web/js/modules/showcase.js:143`, `web/js/modules/showcase-compliance.js:6`.
 
 ## Material
 
@@ -832,7 +844,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/comms-material.js:74`, `web/js/modules/showcase.js:138`.
+Fuentes: `web/js/modules/comms-material.js:74`, `web/js/modules/showcase.js:143`.
 
 ## Archivo documental
 
@@ -872,7 +884,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/documents.js:38`, `web/js/modules/professional-documents.js:6`, `web/js/modules/entity-documents.js:14`.
+Fuentes: `web/js/modules/documents.js:38`, `web/js/modules/professional-documents.js:6`, `web/js/modules/entity-documents.js:16`, `web/js/modules/finance-navigation-layout.js:53`.
 
 ## Archivo y papelera
 
@@ -937,7 +949,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/portal.js:100`.
 
 ## Configuración, branding y temas
 
@@ -1020,6 +1032,8 @@ Contexto: club. Roles de la guía: todos. Tipos: según contexto. Las restriccio
 1. Baja hasta Condiciones y privacidad en esta misma pantalla.
 2. Lee la versión vigente antes de aceptar o retirar un consentimiento.
 3. Usa el centro de eliminación si necesitas iniciar el cierre de tu cuenta.
+4. El retiro de una fotografía privada de Sport ID desactiva inmediatamente su acceso y programa eliminación segura. Las copias impresas ya distribuidas no pueden eliminarse a distancia. El retiro de cuenta se conserva como acceso independiente si la función se activa posteriormente. No hay foto persistente de 16–17 ni exposición de menores.
+5. Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. El módulo y el retrato permanecen desactivados hasta revisión de la migración y procedimiento de tutela.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -1037,7 +1051,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/support-privacy.js:21`, `web/js/modules/account-security.js:4`, `web/js/modules/help-legal.js:90`, `web/js/modules/moderation-notices.js:5`.
+Fuentes: `web/js/modules/support-privacy.js:21`, `web/js/modules/account-security.js:4`, `web/js/modules/help-legal.js:90`, `web/js/modules/moderation-notices.js:5`, `web/js/ui/sport-id.js:75`, `web/js/core/sport-id-photo.js:3`.
 
 ## Mi inicio
 
@@ -1070,7 +1084,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/portal.js:100`.
 
 ## Horarios, sesiones y check-in
 
@@ -1103,7 +1117,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/portal.js:100`.
 
 ## Mis cuotas, pagos y recibos
 
@@ -1136,7 +1150,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/portal.js:100`.
 
 ## Comunicaciones del club
 
@@ -1202,7 +1216,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/events.js:146`.
+Fuentes: `web/js/modules/events.js:153`.
 
 ## Material y solicitudes
 
@@ -1302,7 +1316,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:383`.
+Fuentes: `web/js/modules/kombax-social.js:898`.
 
 ## KOMBAX Showcase
 
@@ -1335,7 +1349,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:138`.
+Fuentes: `web/js/modules/showcase.js:143`.
 
 ## Mis notificaciones
 
@@ -1368,7 +1382,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/portal.js:100`.
 
 ## Mis solicitudes deportivas
 
@@ -1401,7 +1415,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/portal.js:97`.
+Fuentes: `web/js/modules/portal.js:100`.
 
 ## Mi perfil KOMBAX
 
@@ -1423,12 +1437,17 @@ Contexto: club. Roles de la guía: alumno. Tipos: según contexto. Las restricci
 5. Desde Mi perfil o Mis espacios, abre KOMBAX Sport ID para solicitar o imprimir la acreditación física si tienes 16 años cumplidos.
 6. El carnet deportivo digital y el Sport ID físico imprimible son independientes; revisa titular, estado y vigencia. El QR de una copia privada se omite si no corresponde.
 7. Sport ID desde 16 años cumplidos con cuenta propia elegible; los niveles superiores requieren aprobación Owner. Un club solo puede emitir para su alumno activo vinculado.
+8. Sport ID físico: nivel 1 automático cuando reúne los requisitos; los niveles 2 y 3 pasan por Owner. Una copia impresa o descargada anteriormente no puede retirarse del papel, pero el QR se invalida con revocación.
+9. El retrato de Sport ID es independiente del avatar y del carnet digital. La foto local no se sube; el guardado privado opcional para titular adulto exige consentimiento específico y la nueva capacidad verificada. Para 16 y 17 años, foto exclusivamente local y sin publicación automática. No se ha habilitado persistencia en producción.
+10. Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.
+11. El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
 - Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.
 - Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
+- La foto privada no concede verificación ni modifica el nivel; no prometer guardado persistente si el flag está apagado.
 
 **No encuentro la opción de mi perfil kombax, ¿qué reviso?**
 
@@ -1440,7 +1459,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/public-profile.js:223`, `web/js/modules/sports-profile.js:21`.
+Fuentes: `web/js/modules/public-profile.js:223`, `web/js/modules/sports-profile.js:21`, `web/js/ui/sport-id.js:75`, `web/js/core/sport-id-photo.js:3`, `web/js/ui/club-card.js:16`, `web/js/core/club-card-model.js:1`, `web/js/core/club-card-portrait.js:3`.
 
 ## Instalar KOMBAX
 
@@ -1556,8 +1575,9 @@ Contexto: public. Roles de la guía: todos. Tipos: según contexto. Las restricc
 5. Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas.
 6. Mi actividad personal es un espacio de cuenta que no requiere crear un perfil público. Mis espacios sirve para cambiar; Gestionar cuenta sirve para gestionar identidades.
 7. Mis espacios es un selector; entra en Gestionar cuenta para editar Mis identidades y vinculaciones.
-8. La cabecera y el menú muestran el contexto activo y recuperan el espacio autorizado al recargar o usar Atrás.
+8. La cabecera y el menú muestran el contexto activo; recarga, Atrás y Adelante restauran solo la identidad autorizada de la cuenta actual. Si un vínculo ya no es válido, vuelve a Mis espacios; no se elige silenciosamente otra identidad.
 9. La lista de activación de Marca/Federación/Competidor muestra el estado, nunca activa por sí sola una verificación.
+10. En Federación, Marca y Competidor, Inicio muestra como máximo cinco accesos rápidos; las demás herramientas están agrupadas en el menú lateral. Mi perfil abre los carnets personales sin duplicar el acceso al Sport ID imprimible.
 
 ### Comprobación y resolución
 - Comprueba identidad, rol y entidad de la cabecera y el marcador de espacio activo.
@@ -1623,6 +1643,7 @@ Contexto: profile. Roles de la guía: todos. Tipos: según contexto. Las restric
 3. Guarda y revisa la vista pública.
 4. Añadir una foto al álbum es una acción distinta de cambiar la foto principal.
 5. No uses datos no guardados como peso, altura, alcance o guardia. El perfil público y el carnet deportivo pueden tener privacidad distinta.
+6. La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -1639,7 +1660,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/public-profile.js:223`, `web/js/modules/profile-administration.js:11`, `web/js/modules/competitor-hub.js:2`, `web/js/modules/professional-hub.js:2`, `web/js/modules/spectator-hub.js:2`, `web/js/modules/fighter-discovery.js:17`, `web/js/modules/kombax-discovery.js:69`, `web/js/modules/sport-directory.js:63`, `web/js/modules/sport-examples.js:1`, `web/js/modules/sport-digital-print.js:7`.
+Fuentes: `web/js/modules/public-profile.js:223`, `web/js/modules/profile-administration.js:11`, `web/js/modules/competitor-hub.js:2`, `web/js/modules/professional-hub.js:2`, `web/js/modules/spectator-hub.js:2`, `web/js/modules/fighter-discovery.js:17`, `web/js/modules/kombax-discovery.js:69`, `web/js/modules/sport-directory.js:63`, `web/js/modules/sport-examples.js:1`, `web/js/modules/sport-digital-print.js:7`, `web/js/ui/sport-id.js:75`, `web/js/core/sport-id-photo.js:3`.
 
 ## Catálogo y activación como vendedor
 
@@ -1651,10 +1672,11 @@ Contexto: profile. Roles de la guía: todos. Tipos: según contexto. Las restric
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre Mi Showcase desde esta identidad.
-2. Revisa la solicitud de vendedor y los requisitos comerciales.
-3. Prepara la ficha y su documentación de seguridad cuando corresponda.
-4. Publicar, vender y cobrar dependen de la verificación y del servicio activo.
+1. Abre Mi Showcase desde esta identidad. En Mi Marca, Pedidos y Catálogo abren únicamente la tienda de la identidad activa, si el nuevo acceso está habilitado.
+2. Revisa la solicitud de vendedor y los requisitos comerciales; la cuenta o marca verificada no implica venta ni Stripe activo.
+3. Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda.
+4. Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.
+5. Pedidos y tesorería: revisa estado real de pago, reembolso y documentación. La factura borrador PDF no es una factura fiscal SIF; no se emite por el mero intento de pago. Si cambias de contexto, reabre el pedido de la identidad correcta.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -1671,7 +1693,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:138`, `web/js/modules/profile-operations.js:48`.
+Fuentes: `web/js/modules/showcase.js:143`, `web/js/modules/profile-operations.js:48`, `web/js/core/commerce-context-guard.js:14`.
 
 ## Eventos y ticketing
 
@@ -1687,6 +1709,7 @@ Contexto: profile. Roles de la guía: todos. Tipos: según contexto. Las restric
 2. Prepara el evento, fechas y aforo.
 3. Consulta la activación puntual y los requisitos del ticketing.
 4. Completa los requisitos comerciales antes de publicar o cobrar entradas.
+5. Ventas y entradas requieren organizador exacto. Los documentos conservan la marca y banner autorizados; los tickets DEMO no sirven para el acceso. Los recibos de pago requieren evidencia conciliada; la factura PDF voluntaria es un borrador no fiscal.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -1703,7 +1726,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:858`, `web/js/modules/professional-operations.js:34`, `web/js/modules/competition-preparation.js:73`, `web/js/modules/kombax-event-visuals.js:17`.
+Fuentes: `web/js/modules/kombax-events.js:861`, `web/js/modules/professional-operations.js:34`, `web/js/modules/competition-preparation.js:73`, `web/js/modules/kombax-event-visuals.js:17`, `web/js/core/commerce-context-guard.js:14`.
 
 ## Campañas y colaboraciones de marca
 
@@ -1715,16 +1738,17 @@ Contexto: profile. Roles de la guía: todos. Tipos: marca. Las restricciones adi
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. En Mi Marca abre Negocio y catálogo.
-2. Elige Campañas o Colaboraciones.
-3. Revisa las capacidades del plan y prepara la propuesta.
-4. La ayuda no publica campañas ni confirma acuerdos.
-5. Mi Marca usa el mismo esquema premium de acceso que Club/Federación; su centro de actividad y Business Hub conservan permisos propios.
+1. En Mi Marca tienes cinco accesos principales: Business Hub, Pedidos, Catálogo, Campañas y patrocinios y Finanzas de la marca. Más agrupa herramientas secundarias.
+2. Abre Campañas y patrocinios o Business Hub y selecciona Campañas, Colaboraciones o Patrocinios, según permisos.
+3. Para un borrador de campaña, comprueba título, fechas y presupuesto antes de confirmar. Vuelve a abrir la campaña para comprobar su guardado.
+4. Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.
+5. Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
 - Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.
 - Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.
+- El catálogo y los pedidos no deben usar el proveedor de otra identidad; el nuevo acceso depende de la capacidad brandShowcaseProvider y no está certificado en producción.
 
 **No encuentro la opción de campañas y colaboraciones de marca, ¿qué reviso?**
 
@@ -1736,7 +1760,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/brand-hub.js:2`, `web/js/modules/brand-business.js:79`.
+Fuentes: `web/js/modules/brand-hub.js:2`, `web/js/modules/brand-business.js:92`, `web/js/ui/brand-home.js:21`.
 
 ## Gestión de federación y licencias
 
@@ -1749,7 +1773,7 @@ Contexto: profile. Roles de la guía: todos. Tipos: federacion. Las restriccione
 
 ### Procedimiento
 1. Entra en Mi Federación.
-2. Abre Gestión federativa y selecciona Federados, Licencias o Clubes relacionados.
+2. En Mi Federación usa los cinco accesos directos: Administración federativa, Mis federados, Licencias, Clubes afiliados y Finanzas de mi organización. Las demás herramientas (incluidos documentos, Social, Descubrir, Events y Showcase) están agrupadas en Más; algunos accesos requieren permisos adicionales.
 3. Revisa las solicitudes y documentación antes de validarlas.
 4. Las decisiones reservadas al titular conservan su autorización.
 5. La verificación, el archivo privado y la actividad son estados distintos; consulta el checklist de activación sin conceder derechos por el estado mostrado.
@@ -1817,11 +1841,11 @@ Contexto: club. Roles de la guía: direccion, secretaria, economia. Tipos: segú
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre Finanzas y pulsa + Nuevo cargo, si tu rol dispone de esa acción.
+1. En Finanzas, pulsa + Registrar → Cargo a socio cuando esté habilitado. Los siguientes pasos son para cargos a socios; para un cobro puntual de alumno o cliente externo, elige + Registrar → Cobro puntual si está disponible y revisa destinatario, importe, método y fecha en su formulario independiente.
 2. Escoge categoría y concepto; selecciona los alumnos, un grupo, una disciplina o todos los activos.
 3. Indica importe, periodo y vencimiento; añade observaciones si hacen falta.
 4. Revisa los destinatarios y el total antes de pulsar Crear cargos.
-5. Comprueba el cargo en Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.
+5. Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.
 
 ### Comprobación y resolución
 - Comprueba destinatario, importe, concepto, fecha y método habilitado. La tarjeta requiere además la activación independiente del checkout y un vendedor preparado.
@@ -1840,7 +1864,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:84`, `web/js/modules/finance.js:122`, `web/js/modules/oneoff-collections.js:171`, `web/js/modules/oneoff-collection-view.js:12`.
+Fuentes: `web/js/modules/finance-premium.js:123`, `web/js/modules/finance.js:126`, `web/js/modules/oneoff-collections.js:172`, `web/js/modules/oneoff-collection-view.js:12`, `web/js/modules/finance-navigation-layout.js:53`.
 
 ## Registrar un pago o cobro parcial
 
@@ -1852,11 +1876,11 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. En Finanzas, localiza el cargo pendiente del alumno y abre su detalle.
+1. En Finanzas, abre Más herramientas → Cargos y localiza el cargo pendiente del alumno. Abre su detalle.
 2. Utiliza la acción de cobro o registro de pago que tengas autorizada.
 3. Indica importe, fecha y método. Para un pago parcial, registra solo lo recibido.
 4. Confirma una sola vez y comprueba el saldo restante y el estado del pago.
-5. Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Pagos por validar.
+5. Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación.
 
 ### Comprobación y resolución
 - Revisa destinatario y registro exactos.
@@ -1874,7 +1898,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:84`, `web/js/modules/finance.js:122`, `web/js/modules/oneoff-collections.js:171`.
+Fuentes: `web/js/modules/finance-premium.js:123`, `web/js/modules/finance.js:126`, `web/js/modules/oneoff-collections.js:172`.
 
 ## Crear o cambiar la tarifa de un alumno
 
@@ -1908,11 +1932,11 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:84`, `web/js/modules/finance.js:122`.
+Fuentes: `web/js/modules/finance-premium.js:123`, `web/js/modules/finance.js:255`.
 
-## Validar pagos comunicados
+## Validar pagos comunicados no equivale a recibir dinero. La cola manual, cuando se habilite, separa referencia comunicada y referencia comprobada; el explorador de pagos de cuotas se conserva.
 
-Validar pagos comunicados
+Validar pagos comunicados no equivale a recibir dinero. La cola manual, cuando se habilite, separa referencia comunicada y referencia comprobada; el explorador de pagos de cuotas se conserva.
 
 Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia. Tipos: según contexto. Las restricciones adicionales del backend prevalecen.
 
@@ -1920,20 +1944,22 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre Finanzas y pulsa Pagos por validar.
+1. Abre Finanzas → Conciliar pagos; usa el explorador histórico para la validación de pagos de cuotas. El panel Conciliación manual de transferencias para cobros puntuales y ventas de mostrador solo aparece si está habilitada la capacidad manualReconciliation y tienes permiso.
 2. Localiza al alumno y comprueba importe, cargo y justificante cuando exista.
 3. Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo.
 4. Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.
+5. En la cola manual habilitada, una referencia comunicada por el cliente no acredita el abono. Comprueba en tu banco el importe exacto, escribe la referencia comprobada y confirma explícitamente; el panel no se conecta al banco. Los programados y pagados no admiten confirmación.
+6. Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción.
 
 ### Comprobación y resolución
-- Comprueba la cuenta, el espacio y la identidad activos.
-- Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.
-- Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.
+- Comprueba club activo, rol y método de pago.
+- Comprueba el abono exacto en el banco antes de confirmar; no hay conexión bancaria automática.
+- Una referencia duplicada requiere revisar el registro anterior, no cobrar otra vez. Actualiza la lista si el importe o estado cambió.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
 
 **No encuentro la opción de validar pagos comunicados, ¿qué reviso?**
 
-Comprueba la cuenta, el espacio y la identidad activos. El acceso depende del contexto y los permisos.
+Comprueba club activo, rol y capacidad manualReconciliation. Si no está habilitada, utiliza el explorador histórico; no prometas activar el servicio ni confirmar un pago.
 
 **¿Cómo compruebo el resultado en validar pagos comunicados?**
 
@@ -1941,7 +1967,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:84`, `web/js/modules/finance.js:122`.
+Fuentes: `web/js/modules/finance-premium.js:123`, `web/js/modules/finance.js:126`, `web/js/modules/manual-reconciliation.js:19`, `web/js/modules/finance-navigation-layout.js:53`.
 
 ## Generar un informe financiero PDF
 
@@ -1953,7 +1979,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. En Finanzas, abre Informes o pulsa Generar informe.
+1. En Finanzas, abre Más herramientas → Informes o pulsa Generar informe cuando esté disponible.
 2. Escoge el tipo de informe y los filtros de periodo, alumno, grupo o disciplina que necesites.
 3. Revisa los datos incluidos y genera el informe con tu permiso autorizado.
 4. Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo.
@@ -1977,7 +2003,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:84`, `web/js/modules/finance.js:122`, `web/js/modules/finance-expenses.js:12`.
+Fuentes: `web/js/modules/finance-premium.js:168`, `web/js/modules/finance.js:126`, `web/js/modules/finance-expenses.js:82`.
 
 ## Preparar una automatización de cuotas
 
@@ -1989,14 +2015,14 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. En Finanzas, pulsa Nueva automatización.
-2. Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios.
+1. En Finanzas, abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente.
+2. Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios. Ejemplo mensual: generar el día 1 y vencer el día 10; genera cargos pendientes, no ejecuta cobros.
 3. Guarda la regla en pausa durante el piloto; preparar la regla no cobra al alumno.
 4. La generación automática exige comprobaciones y autorización del titular. Las automatizaciones de cobro siguen desactivadas.
-5. Para operar ahora, utiliza Nuevo cargo manual y revisa los destinatarios antes de confirmar.
+5. Para operar ahora, usa + Registrar → Cargo a socio si está habilitado y revisa destinatarios antes de confirmar.
 
 ### Comprobación y resolución
-- Mantén la regla en pausa durante el piloto.
+- Prepara Nueva cuota recurrente y mantenla en pausa durante el piloto.
 - Crear cargos manuales no habilita por sí mismo domiciliaciones ni reintentos automáticos.
 - No asegures que se cobrará en una fecha si no hay una activación confirmada.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
@@ -2011,7 +2037,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/finance-premium.js:84`.
+Fuentes: `web/js/modules/finance-premium.js:126`, `web/js/modules/finance-navigation-layout.js:53`.
 
 ## Explorar Social e interactuar
 
@@ -2026,13 +2052,14 @@ Contexto: public. Roles de la guía: según contexto. Tipos: según contexto. La
 1. Desde Explorar Kombax, pulsa Kombax Social e inicia sesión o crea tu cuenta.
 2. Explora el feed con tu cuenta. Ver, comentar o publicar depende del perfil y de sus permisos.
 3. Crear una cuenta de espectador no concede permiso para publicar.
-4. Solo mi club filtra en servidor según el club y la identidad activa autorizada; Espectador no tiene esa opción.
-5. Si pierde autorización, no se cambia a Todo KOMBAX automáticamente.
+4. Solo mi club filtra en servidor según club e identidad activa autorizada, cuando la nueva capacidad socialClubFeed esté habilitada. Espectador y Mi actividad personal no heredan publicaciones restringidas de otros espacios de esa cuenta.
+5. Si pierde autorización, la vista no cambia a Todo KOMBAX automáticamente. Si la capacidad nueva está deshabilitada, solo se muestra contenido público y no se resuelven medios restringidos. La nueva RPC está preparada, no certificada en producción.
 
 ### Comprobación y resolución
 - Selecciona el club o el vínculo de miembro correspondiente antes de filtrar.
 - Si el contexto deja de estar autorizado, no se amplía de forma automática a otro club ni al catálogo general.
 - Espectador no dispone de Solo mi club.
+- La nueva capacidad socialClubFeed debe estar habilitada tras migración verificada; en fallback solo contenido público. No cambiar de identidad para sortear denegación.
 
 **No encuentro la opción de explorar social e interactuar, ¿qué reviso?**
 
@@ -2044,7 +2071,7 @@ Espectador no dispone de Solo mi club.
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:383`.
+Fuentes: `web/js/modules/kombax-social.js:898`, `web/js/core/social-club-feed-scope.js:2`, `web/js/core/repositories.js:1219`.
 
 ## Publicar en KOMBAX Social
 
@@ -2077,7 +2104,7 @@ Un Miembro necesita una vinculación aprobada al club; el resto de perfiles debe
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-social.js:383`, `web/js/modules/social-post-management.js:10`, `web/js/modules/instagram-integration.js:12`.
+Fuentes: `web/js/modules/kombax-social.js:898`, `web/js/modules/social-post-management.js:10`, `web/js/modules/instagram-integration.js:12`.
 
 ## Editar foto, banner y álbum
 
@@ -2126,6 +2153,7 @@ Contexto: public. Roles de la guía: según contexto. Tipos: según contexto. La
 2. Busca por producto o marca, elige una categoría y abre el detalle.
 3. Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.
 4. Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.
+5. La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -2142,7 +2170,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:138`, `web/js/modules/showcase-cart.js:19`, `web/js/modules/showcase-public.js:1`, `web/js/modules/gateway.js:140`, `web/js/modules/showcase-payment-documents.js:14`.
+Fuentes: `web/js/modules/showcase.js:143`, `web/js/modules/showcase-cart.js:19`, `web/js/modules/showcase-public.js:1`, `web/js/modules/gateway.js:140`, `web/js/modules/showcase-payment-documents.js:14`, `web/js/core/commerce-context-guard.js:14`.
 
 ## Publicar o retirar un producto
 
@@ -2176,7 +2204,7 @@ Un permiso de publicación promocional no demuestra que Stripe esté habilitado 
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/showcase.js:138`, `web/js/modules/showcase-compliance.js:6`.
+Fuentes: `web/js/modules/showcase.js:143`, `web/js/modules/showcase-compliance.js:6`.
 
 ## Descubrir eventos y consultar entradas
 
@@ -2192,6 +2220,7 @@ Contexto: public. Roles de la guía: según contexto. Tipos: según contexto. La
 2. Revisa organizador, lugar, fecha, condiciones y entradas disponibles.
 3. Si hay ticketing activo, selecciona la entrada y sigue el proceso de compra mostrado.
 4. Conserva la confirmación y consulta tus entradas desde el acceso disponible en tu cuenta.
+5. El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -2208,7 +2237,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:858`, `web/js/modules/event-payment-documents.js:11`.
+Fuentes: `web/js/modules/kombax-events.js:861`, `web/js/modules/event-payment-documents.js:11`, `web/js/core/commerce-context-guard.js:14`.
 
 ## Preparar un evento y su ticketing
 
@@ -2244,7 +2273,7 @@ No prometas cobros ni devolución automática si no están confirmados.
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/kombax-events.js:858`, `web/js/modules/event-connections.js:67`.
+Fuentes: `web/js/modules/kombax-events.js:861`, `web/js/modules/event-connections.js:95`.
 
 ## Consultar datos con Assist
 
@@ -2268,15 +2297,18 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria. Tipos: s
 10. En un club autorizado, Mis convocatorias permite guardar requisitos por llamada de subvención, con rol responsable y plazo. Revisa el resultado y elige expresamente el año de Finanzas antes de preparar el ZIP local de referencias, justificantes válidos y resumen financiero. No se envía al organismo ni equivale a una certificación oficial.
 11. Cuando se pide un recibo o factura, Assist comprueba la política del tipo de cargo del club autorizado y deriva a la revisión de Finanzas; no emite ni envía documentos automáticamente. El alumno o familia consulta sus documentos ya emitidos; no se le muestran datos fiscales internos del club.
 12. En Marca o Federación, la política de justificante se comprueba para la identidad activa y categoría elegida; Assist lleva al registro financiero autorizado, nunca emite o envía por sí mismo y no muestra el CIF privado.
-13. La ayuda gratuita usa guías y procedimientos del producto; consulta con IA requiere las reglas y límites del servicio.
+13. La guía gratuita usa procedimientos del producto y no depende de la clave GPT. La consulta opcional con IA exige consentimiento y servicio configurado; no se presume conexión, coste, ni ejecución de herramientas.
 14. Elige la identidad y rol correctos. Revisa las fuentes y confirma la acción en su formulario; Assist no debe afirmar que ha realizado una acción si solo la ha preparado.
 15. Los adjuntos se seleccionan y revisan antes de enviarlos; no incluyas datos personales de alumnos en una consulta a un proveedor externo.
+16. ¿Necesitas ayuda? es un panel único, que conserva su estado recogido. Al cambiar cuenta, espacio o rol, Assist elimina la conversación privada anterior e ignora respuestas que llegan tarde. Solo propone opciones compatibles con permisos actuales.
+17. La guía contextual gratuita de la bandeja de inscripciones muestra qué requisitos faltan: relación y coordinación, evento y selección, confirmación y revisión. Enfoca los registros disponibles del propio espacio; no selecciona, transmite ni cobra por tu cuenta, ni envía nombres o fichas a GPT. Si la capacidad no está habilitada, consulta a Dirección.
 
 ### Comprobación y resolución
 - Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.
 - Si falta una fuente, distingue desconocido de cero y no inventes un resultado.
 - Las observaciones de aprendizaje requieren revisión humana por Owner; no se publican automáticamente.
 - Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.
+- Guía local sin clave GPT; la IA real, OCR y todos los formatos no están certificados. No se envían datos internos a IA.
 
 **No encuentro la opción de consultar datos con assist, ¿qué reviso?**
 
@@ -2288,7 +2320,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`, `web/js/modules/entity-documents.js:14`, `web/js/modules/finance-expenses.js:12`.
+Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`, `web/js/modules/entity-documents.js:23`, `web/js/modules/finance-expenses.js:14`.
 
 ## Importar datos con Migrations
 
@@ -2308,6 +2340,8 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria. Tipos: s
 6. La prevalidación de importación de alumnos compara las filas elegidas con los registros actuales del propio club. Si hay una posible coincidencia, revisa la fila antes de continuar; no se fusiona ni se invita automáticamente.
 7. Selecciona archivos compatibles, comprueba los datos, los duplicados y las columnas y revisa el resultado antes de confirmar.
 8. Subir archivos a un espacio privado no es confirmar una importación o enviar contenido a IA. No analices datos personales de alumnos con un proveedor externo; usa copias revisadas y anonimizadas.
+9. El análisis general de Assist no admite cualquier formato ni sustituye OCR. Para un CSV revisa el resultado local y confirma en el formulario. PDF de archivo de club solo texto seleccionable e indexado; Marca/Federación consultan metadatos. No afirmes que una imagen escaneada se ha leído.
+10. Si las inscripciones ya constan en Club o Events, no vuelvas a cargar Excel ni introducirlas a mano. Desde Compartir inscripciones, Assist orienta sobre el evento correcto y las fichas ya disponibles; el responsable revisa y confirma. Si el registro o la autorización no existe, la guía indica el paso pendiente; no crea una ficha ficticia ni activa la transferencia automática.
 
 ### Comprobación y resolución
 - Comprueba columnas, disciplinas, grupos y registros duplicados antes de confirmar.
@@ -2325,7 +2359,7 @@ Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínc
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`.
+Fuentes: `web/js/modules/customer-operations.js:378`, `web/js/modules/gateway.js:140`, `web/js/modules/federation-event-transfer.js:29`.
 
 ## Crear una identidad o perfil público
 
@@ -2393,7 +2427,7 @@ Vuelve a abrir el registro después de guardar para confirmar el resultado; un m
 
 Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.
 
-Fuentes: `web/js/modules/gateway.js:140`, `web/js/modules/showcase-public.js:1`, `web/js/modules/public-directory.js:1`, `web/js/modules/kombax-social.js:383`.
+Fuentes: `web/js/modules/gateway.js:140`, `web/js/modules/showcase-public.js:1`, `web/js/modules/public-directory.js:1`, `web/js/modules/kombax-social.js:898`.
 
 ## Casos especializados de atención
 
@@ -2421,7 +2455,7 @@ Guía y permisos de origen: `account-login`.
 
 Comprobación: No compartas la contraseña con el club ni con el chatbot.
 
-Fuente: `web/js/modules/gateway.js:967`.
+Fuente: `web/js/modules/gateway.js:968`.
 
 ### Un correo y varias identidades
 
@@ -2429,7 +2463,7 @@ Club, Marca y Federación son identidades separadas con sus espacios y perfiles 
 
 Guía y permisos de origen: `identity-choose`.
 
-1. Abre la selección de identidad.
+1. Abre Mis espacios y selecciona una identidad autorizada. Recarga o Atrás/Adelante conservan el contexto válido.
 2. Comprueba el nombre antes de publicar, editar o activar servicios.
 
 Comprobación: No cambies de identidad para esquivar una limitación.
@@ -2460,7 +2494,7 @@ Guía y permisos de origen: `enrollments`.
 
 Comprobación: No utilices una solicitud de equipo para entrar como alumno.
 
-Fuente: `web/js/modules/portal.js:101`.
+Fuente: `web/js/modules/portal.js:104`.
 
 ### Una familia con varios hijos
 
@@ -2473,7 +2507,7 @@ Guía y permisos de origen: `students`.
 
 Comprobación: No uses la cuenta de un hermano para modificar los datos de otro.
 
-Fuente: `web/js/modules/groups-members.js:19`.
+Fuente: `web/js/modules/groups-members.js:21`.
 
 ### Varias disciplinas para el mismo alumno
 
@@ -2486,7 +2520,7 @@ Guía y permisos de origen: `groups`.
 
 Comprobación: Vuelve a abrir la ficha para confirmar que se han conservado las relaciones anteriores.
 
-Fuente: `web/js/modules/groups-members.js:27`.
+Fuente: `web/js/modules/groups-members.js:31`.
 
 ### Grupos de mañana y tarde
 
@@ -2499,7 +2533,7 @@ Guía y permisos de origen: `groups`.
 
 Comprobación: No sustituyas involuntariamente la asignación anterior al añadir otra.
 
-Fuente: `web/js/modules/groups-members.js:29`.
+Fuente: `web/js/modules/groups-members.js:31`.
 
 ### Grados y colores por disciplina
 
@@ -2586,11 +2620,11 @@ Un alumno o familia puede tener cargos por distintos conceptos. Cada cargo conse
 Guía y permisos de origen: `charge-create`.
 
 1. Revisa los cargos existentes antes de crear otro.
-2. Comprueba concepto y destinatarios en Nuevo cargo.
+2. Comprueba concepto y destinatarios en + Registrar → Cargo a socio.
 
 Comprobación: No repitas el cargo si el fallo fue solo de conexión sin revisar primero el listado.
 
-Fuente: `web/js/modules/finance-premium.js:43`.
+Fuente: `web/js/modules/finance-premium.js:120`.
 
 ### Pagos parciales y saldo pendiente
 
@@ -2603,7 +2637,7 @@ Guía y permisos de origen: `payment-record`.
 
 Comprobación: No registres como recibido un dinero que todavía no se ha cobrado.
 
-Fuente: `web/js/modules/finance-premium.js:30`.
+Fuente: `web/js/modules/finance-premium.js:120`.
 
 ### Cambiar una tarifa o un cargo ya emitido
 
@@ -2616,7 +2650,7 @@ Guía y permisos de origen: `tariff-change`.
 
 Comprobación: Un cargo pagado requiere conservar la trazabilidad; no borres el pago para ocultar una corrección.
 
-Fuente: `web/js/modules/finance-premium.js:35`.
+Fuente: `web/js/modules/finance-premium.js:120`.
 
 ### Antigüedad del alumno y cobros anteriores
 
@@ -2642,7 +2676,7 @@ Guía y permisos de origen: `receipts`.
 
 Comprobación: Comprueba el documento generado antes de enviarlo a la familia.
 
-Fuente: `web/js/modules/finance-premium.js:117`.
+Fuente: `web/js/modules/finance-premium.js:142`.
 
 ### Una automatización no equivale a cobrar
 
@@ -2650,12 +2684,12 @@ Preparar una regla y tener cobros automáticos activos son cosas diferentes. Las
 
 Guía y permisos de origen: `automation-prepare`.
 
-1. Prepara y revisa la regla en pausa.
+1. Abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente y prepara la regla en pausa.
 2. Utiliza los cargos manuales autorizados para la operativa actual.
 
 Comprobación: No prometas una domiciliación automática por haber guardado una regla.
 
-Fuente: `web/js/modules/finance-premium.js:123`.
+Fuente: `web/js/modules/finance-premium.js:126`.
 
 ### Explorar Social sin tener perfil público
 
@@ -2663,12 +2697,12 @@ Puedes explorar con tu cuenta. El perfil público te presenta ante la comunidad;
 
 Guía y permisos de origen: `social-explore`.
 
-1. Explora el contenido disponible.
+1. Explora contenido público desde Mi actividad personal, sin heredar audiencias privadas de otros espacios.
 2. Usa Crear mi perfil público cuando quieras completar tu presencia.
 
 Comprobación: Crear un perfil no habilita automáticamente publicar.
 
-Fuente: `web/js/modules/kombax-social.js:33`.
+Fuente: `web/js/modules/kombax-social.js:898`.
 
 ### Publicar como club o como persona
 
@@ -2681,7 +2715,7 @@ Guía y permisos de origen: `social-publish`.
 
 Comprobación: No se debe cambiar automáticamente a otra identidad para saltar un bloqueo.
 
-Fuente: `web/js/modules/kombax-social.js:11`.
+Fuente: `web/js/modules/kombax-social.js:898`.
 
 ### El Espectador y el Miembro en Social
 
@@ -2694,7 +2728,7 @@ Guía y permisos de origen: `social-publish`.
 
 Comprobación: Tener una cuenta gratuita no concede por sí solo publicación.
 
-Fuente: `web/js/modules/kombax-social.js:5`.
+Fuente: `web/js/modules/kombax-social.js:898`.
 
 ### Foto de perfil, banner o foto del álbum
 
@@ -2733,7 +2767,7 @@ Guía y permisos de origen: `showcase-explore`.
 
 Comprobación: Si falta una imagen, revisa la ficha del producto; no es un permiso de vendedor.
 
-Fuente: `web/js/modules/showcase.js:6`.
+Fuente: `web/js/modules/showcase.js:7`.
 
 ### Preparar una solicitud de vendedor
 
@@ -2759,7 +2793,7 @@ Guía y permisos de origen: `showcase-publish`.
 
 Comprobación: No muevas productos entre identidades para sortear una activación pendiente.
 
-Fuente: `web/js/modules/showcase.js:37`.
+Fuente: `web/js/modules/showcase.js:40`.
 
 ### Carrito, pedidos y consultas
 
@@ -2785,7 +2819,7 @@ Guía y permisos de origen: `events-explore`.
 
 Comprobación: Comprueba el estado final antes de considerar confirmada la asistencia.
 
-Fuente: `web/js/modules/kombax-events.js:1`.
+Fuente: `web/js/modules/kombax-events.js:4`.
 
 ### Organizador profesional sin suscripción de club
 
@@ -2811,7 +2845,7 @@ Guía y permisos de origen: `events-create`.
 
 Comprobación: No publiques datos de acceso o códigos de una entrada en Social.
 
-Fuente: `web/js/modules/kombax-events.js:137`.
+Fuente: `web/js/modules/kombax-events.js:140`.
 
 ### Acreditaciones profesionales y visibilidad
 
@@ -2845,12 +2879,12 @@ Las campañas y propuestas se gestionan desde la Marca activa y sus capacidades 
 
 Guía y permisos de origen: `profile-brand`.
 
-1. Revisa campañas, descubrimiento y propuestas de la marca.
-2. Usa únicamente los contactos públicos habilitados y las autorizaciones de colaboración.
+1. Usa Business Hub o Campañas y patrocinios desde la Marca activa. Más conserva las acciones secundarias.
+2. Revisa y confirma el borrador; comprueba el guardado antes de reintentar. Usa únicamente contactos autorizados.
 
 Comprobación: El perfil público gratuito no equivale a un servicio comercial activado.
 
-Fuente: `web/js/modules/brand-business.js:18`.
+Fuente: `web/js/modules/brand-business.js:18`, `web/js/ui/brand-home.js:21`.
 
 ### Federación: clubes, federados y licencias
 
@@ -2897,7 +2931,7 @@ Ayuda explica la plataforma. Assist interpreta datos autorizados del espacio. Mi
 
 Guía y permisos de origen: `assist-data`.
 
-1. Elige el canal según lo que necesitas.
+1. Usa la guía gratuita sin depender de IA; el panel único elimina resultados privados al cambiar de contexto.
 2. Indica el objetivo con lenguaje natural, sin copiar secretos.
 
 Comprobación: El contexto disponible y los permisos limitan lo que puede responder cada canal.
@@ -2991,6 +3025,11 @@ Los precios, límites comerciales y condiciones deben consultarse en el catálog
 
 ## Anexo Owner · uso administrativo privado
 
+### Consola Owner 20212 y acceso separado a HQ
+
+Cinco áreas: Resumen, Identidades, Negocio, Inteligencia y Operaciones. Los accesos anteriores permanecen en sus áreas; el acceso directo a HQ desde la consola o su entrada no transfiere permisos Owner. El canal privado permite avisos dirigidos, confirmación y respuesta cuando los agentes revisan su bandeja; ningún texto acredita una identidad independiente ni activa automáticamente un proveedor externo. Los informes localmente generados de resumen y detalle tienen vista previa, gráficos y descarga privada sin tokens ni publicación automática.
+
+
 ### Owner Operations
 
 Clasifica solicitudes, documentación y pendientes con el snapshot autorizado. Recomienda acciones; no sustituye los controles deterministas ni la revisión de casos sensibles.
@@ -3019,9 +3058,15 @@ Revisar contenido Social y productos Showcase con sus medios, motivo y resultado
 
 Separar error de sesión, permisos, datos, proveedor IA y PDF. Conservar referencia del turno y estado final; no dejar una consulta fallida presentada como pendiente para siempre.
 
+## Control de acceso · QR tickets (candidato 20212)
+
+Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes.
+
+Fuente: `web/js/modules/event-ticket-access-reader.js`; la confirmación de servidor es independiente de la lectura; sin certificación de pagos reales.
+
 ## Inventario completo de módulos
 
-Se han indexado 108 módulos, sus exportaciones, llamadas a repositorios y dependencias. Cada fichero tiene una huella SHA-256 en AUDITORIA_MODULOS_R278.json. Los módulos sin capítulo directo son infraestructura o requieren ampliar la revisión; no se declaran cubiertos por inferencia.
+Se han indexado 121 módulos, sus exportaciones, llamadas a repositorios y dependencias. Cada fichero tiene una huella SHA-256 en AUDITORIA_MODULOS_R278.json. Los módulos sin capítulo directo son infraestructura o requieren ampliar la revisión; no se declaran cubiertos por inferencia.
 
 | Módulo | Líneas | Guías vinculadas |
 |---|---:|---|
@@ -3030,8 +3075,8 @@ Se han indexado 108 módulos, sus exportaciones, llamadas a repositorios y depen
 | `web/js/modules/admin.js` | 203 | team, settings |
 | `web/js/modules/auth-recovery.js` | 60 | access, account-login |
 | `web/js/modules/billing-documents.js` | 90 | receipts |
-| `web/js/modules/brand-business.js` | 219 | profile-brand |
-| `web/js/modules/brand-finance.js` | 121 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/brand-business.js` | 232 | profile-brand |
+| `web/js/modules/brand-finance.js` | 124 | profile-federation |
 | `web/js/modules/brand-hub.js` | 2 | profile-brand |
 | `web/js/modules/club-counter-sales.js` | 66 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/club-group-access.js` | 54 | Sin capítulo directo; revisar inventario |
@@ -3044,66 +3089,68 @@ Se han indexado 108 módulos, sus exportaciones, llamadas a repositorios y depen
 | `web/js/modules/competition-preparation.js` | 120 | profile-events |
 | `web/js/modules/competitor-hub.js` | 2 | profile-public |
 | `web/js/modules/consulting.js` | 21 | start |
-| `web/js/modules/customer-operations.js` | 642 | assist-data, migrations-import |
-| `web/js/modules/dashboard-catalog.js` | 107 | start, catalog |
+| `web/js/modules/customer-operations.js` | 651 | assist-data, migrations-import |
+| `web/js/modules/dashboard-catalog.js` | 114 | start, catalog |
 | `web/js/modules/documents.js` | 83 | documents |
-| `web/js/modules/entity-documents.js` | 77 | documents, assist-data |
-| `web/js/modules/event-connections.js` | 105 | events-create |
+| `web/js/modules/entity-documents.js` | 81 | documents, assist-data |
+| `web/js/modules/event-connections.js` | 133 | events-create |
 | `web/js/modules/event-participant-chat-r315.js` | 41 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/event-payment-documents.js` | 42 | receipts, events-explore |
-| `web/js/modules/events.js` | 164 | events, member-events |
+| `web/js/modules/events.js` | 181 | events, member-events |
 | `web/js/modules/federation-affiliations.js` | 90 | profile-federation |
-| `web/js/modules/federation-competitions.js` | 79 | profile-federation |
+| `web/js/modules/federation-competitions.js` | 82 | profile-federation |
 | `web/js/modules/federation-coordination.js` | 79 | profile-federation |
 | `web/js/modules/federation-finance.js` | 52 | profile-federation |
 | `web/js/modules/federation-hub.js` | 2 | profile-federation |
-| `web/js/modules/federation-licenses.js` | 270 | profile-federation |
+| `web/js/modules/federation-licenses.js` | 297 | profile-federation |
 | `web/js/modules/federation-renewals.js` | 52 | profile-federation |
 | `web/js/modules/federation-statistics.js` | 75 | profile-federation |
 | `web/js/modules/fighter-discovery.js` | 41 | profile-public |
 | `web/js/modules/finance-context.js` | 37 | finance |
-| `web/js/modules/finance-expenses.js` | 77 | finance, finance-report, assist-data |
+| `web/js/modules/finance-expenses.js` | 99 | finance, finance-report, assist-data |
 | `web/js/modules/finance-guide.js` | 22 | finance |
-| `web/js/modules/finance-navigation-layout.js` | 62 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/finance-navigation-layout.js` | 80 | finance, payment-validate, charge-create, automation-prepare, receipts, documents |
 | `web/js/modules/finance-premium-bootstrap.js` | 39 | finance |
-| `web/js/modules/finance-premium.js` | 277 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
-| `web/js/modules/finance.js` | 279 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
-| `web/js/modules/gateway.js` | 1404 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
+| `web/js/modules/finance-premium.js` | 313 | finance, receipts, charge-create, payment-record, tariff-change, payment-validate, finance-report, automation-prepare |
+| `web/js/modules/finance.js` | 311 | finance, receipts, reminders, charge-create, payment-record, tariff-change, payment-validate, finance-report |
+| `web/js/modules/gateway.js` | 1422 | explore-landing, access, account-create, account-login, identity-choose, showcase-explore, assist-data, migrations-import, identity-create |
 | `web/js/modules/group-image-client-r313.js` | 47 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/groups-members.js` | 186 | enrollments, students, groups |
+| `web/js/modules/groups-members.js` | 189 | enrollments, students, groups |
 | `web/js/modules/guides.js` | 38 | start |
 | `web/js/modules/help-legal.js` | 133 | privacy |
 | `web/js/modules/historical-finance.js` | 29 | finance |
 | `web/js/modules/instagram-integration.js` | 64 | social-publish |
-| `web/js/modules/kombax-discovery.js` | 147 | profile-public |
+| `web/js/modules/kombax-discovery.js` | 151 | profile-public |
 | `web/js/modules/kombax-event-visuals.js` | 54 | profile-events |
-| `web/js/modules/kombax-events.js` | 1634 | events, profile-events, events-explore, events-create |
+| `web/js/modules/event-ticket-access-reader.js` | 51 | events, events-create, profile-events |
+| `web/js/modules/kombax-events.js` | 1748 | events, profile-events, events-explore, events-create |
 | `web/js/modules/kombax-home.js` | 75 | identity-choose |
-| `web/js/modules/kombax-social.js` | 904 | explore-landing, social, member-social, social-explore, social-publish |
+| `web/js/modules/kombax-social.js` | 926 | explore-landing, social, member-social, social-explore, social-publish |
 | `web/js/modules/lifecycle.js` | 46 | archive |
-| `web/js/modules/managed-profile-hub.js` | 219 | identity-choose |
+| `web/js/modules/managed-profile-hub.js` | 243 | identity-choose |
+| `web/js/modules/manual-reconciliation.js` | 82 | finance, payment-validate |
 | `web/js/modules/media-content-center.js` | 36 | social-media |
 | `web/js/modules/moderation-notices.js` | 11 | privacy |
 | `web/js/modules/oneoff-collection-view.js` | 58 | charge-create |
-| `web/js/modules/oneoff-collections.js` | 193 | receipts, charge-create, payment-record |
+| `web/js/modules/oneoff-collections.js` | 194 | receipts, charge-create, payment-record, finance |
 | `web/js/modules/oneoff-guest.js` | 36 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/oneoff-native.js` | 28 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/organization-billing.js` | 62 | service-activate |
 | `web/js/modules/owner-agent-approvals.js` | 30 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/owner-content-moderation.js` | 64 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/payments-center.js` | 132 | finance |
+| `web/js/modules/payments-center.js` | 139 | finance |
 | `web/js/modules/plan-services.js` | 160 | service-activate |
 | `web/js/modules/platform-admin-access.js` | 68 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/platform-admin.js` | 475 | Sin capítulo directo; revisar inventario |
+| `web/js/modules/platform-admin.js` | 482 | Sin capítulo directo; revisar inventario |
 | `web/js/modules/platform-legal.js` | 33 | account-create |
-| `web/js/modules/portal.js` | 220 | start, enrollments, students, notifications, member-start, member-schedule, member-finance, member-notifications, member-requests |
+| `web/js/modules/portal.js` | 225 | start, enrollments, students, notifications, member-start, member-schedule, member-finance, member-notifications, member-requests |
 | `web/js/modules/private-training.js` | 14 | sessions |
 | `web/js/modules/professional-documents.js` | 27 | documents, profile-documents, identity-create |
 | `web/js/modules/professional-finance.js` | 51 | finance |
 | `web/js/modules/professional-hub.js` | 2 | profile-public |
-| `web/js/modules/professional-operations.js` | 94 | profile-events |
-| `web/js/modules/profile-administration.js` | 74 | profile-public |
-| `web/js/modules/profile-conversations.js` | 23 | communications |
+| `web/js/modules/professional-operations.js` | 98 | profile-events |
+| `web/js/modules/profile-administration.js` | 76 | profile-public |
+| `web/js/modules/profile-conversations.js` | 34 | communications |
 | `web/js/modules/profile-operations.js` | 93 | receipts, profile-showcase |
 | `web/js/modules/profile-team.js` | 51 | team |
 | `web/js/modules/public-directory.js` | 133 | explore-landing |
@@ -3117,7 +3164,7 @@ Se han indexado 108 módulos, sus exportaciones, llamadas a repositorios y depen
 | `web/js/modules/showcase-payment-documents.js` | 48 | receipts, showcase-explore |
 | `web/js/modules/showcase-public.js` | 97 | explore-landing, showcase-explore |
 | `web/js/modules/showcase-seller-journey.js` | 76 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/showcase.js` | 792 | showcase, material, member-showcase, profile-showcase, showcase-explore, showcase-publish |
+| `web/js/modules/showcase.js` | 844 | showcase, material, member-showcase, profile-showcase, showcase-explore, showcase-publish |
 | `web/js/modules/social-network.js` | 77 | social |
 | `web/js/modules/social-post-management.js` | 64 | social-publish, social-media |
 | `web/js/modules/spectator-hub.js` | 2 | profile-public |
@@ -3130,6 +3177,92 @@ Se han indexado 108 módulos, sus exportaciones, llamadas a repositorios y depen
 | `web/js/modules/sport-examples.js` | 7 | profile-public, profile-federation |
 | `web/js/modules/sports-profile.js` | 102 | member-profile |
 | `web/js/modules/student-invites-admin.js` | 170 | Sin capítulo directo; revisar inventario |
-| `web/js/modules/support-privacy.js` | 75 | privacy |
+| `web/js/modules/support-privacy.js` | 164 | privacy |
 | `web/js/modules/training.js` | 223 | sessions, attendance, tracking, progress |
 | `web/js/modules/work-scopes.js` | 53 | scopes |
+
+## Revisión 20209 — previsión anual e ingresos adicionales
+
+- En Presupuesto, si está habilitado el nuevo panel anual, selecciona ejercicio y consulta previsión frente a cobros confirmados y gastos pagados. Sin previsión registrada se muestra «Sin previsión», no cero. Sigue disponible el presupuesto por proyecto.
+- En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.
+- Si está habilitada la proyección de ingresos adicionales, abre el bloque de ingresos confirmados, selecciona fechas y elige PDF resumen o detallado. Es un informe privado de gestión; no acredita una factura fiscal ni conserva un nuevo historial contable.
+- En Finanzas de mi organización, cuando el presupuesto anual esté habilitado, selecciona ejercicio y moneda. La ejecución corresponde a los movimientos manuales confirmados de esa federación; las propuestas pendientes y pagos externos no se contabilizan.
+
+Fuentes revisadas: `web/js/modules/annual-cash-budget.js`, `web/js/modules/manual-finance-projection.js` y rutas Finanzas / Federación. Funciones pendientes de habilitación tras migraciones y autorización; pruebas aisladas, no certificación productiva.
+| `web/js/modules/annual-cash-budget.js` | 99 | finance, finance-report, profile-federation |
+| `web/js/modules/event-communications.js` | 54 | communications, events, profile-events |
+| `web/js/modules/event-federation-coordination.js` | 63 | events, events-create, profile-events, profile-federation |
+| `web/js/modules/event-license-consent.js` | 51 | profile-federation, profile-events |
+| `web/js/modules/event-matchmaking.js` | 58 | events, profile-events |
+| `web/js/modules/event-sport-control.js` | 126 | events, profile-events |
+| `web/js/modules/federation-event-transfer.js` | 160 | events, profile-federation, communications, assist-data, migrations-import |
+| `web/js/modules/manual-finance-projection.js` | 79 | finance, finance-report |
+| `web/js/modules/sports-migration.js` | 83 | migrations-import, assist-data |
+| `web/js/modules/event-club-registration.js` | 35 | events, profile-federation, assist-data |
+| `web/js/modules/event-publication.js` | 93 | events, events-create, profile-federation, profile-events |
+| `web/js/modules/federated-competition-report.js` | 45 | profile-events, events, profile-federation |
+
+## Anexo 20211 — coordinación deportiva (revisión DEMO aislada)
+
+Estos pasos son del candidato local; no acreditan despliegue.
+
+### Comunicaciones y avisos
+
+- En revisión aislada DEMO 20211, las comunicaciones del evento tienen borrador, aprobación, simulación y lectura con destinatarios exclusivamente de demostración. Nunca envía ni contacta personas reales. Revisar identidad, evento, ámbito y confirmación; si falta autorización, detener y remitir al responsable.
+
+### Eventos
+
+- Solo en revisión DEMO 20211 aislada: el evento interno del club es privado y deportivo, sin exigir Ticketing. Un evento abierto o federado comienza como borrador; la revisión de aval y participación institucional no equivale a aprobación de publicación.
+- Para llegada y pesaje oficial, revisa licencia, documento, peso y consentimiento en el evento exacto. QR sin consentimiento vigente no valida la llegada; sin conexión el contador local es anónimo y no confirma ni sincroniza asistencia. El peso declarado nunca se sustituye por el oficial. Las propuestas de emparejamiento no publican combates ni certifican aptitud médica.
+
+### Eventos y ticketing
+
+- En el candidato DEMO 20211 aislado, el organizador puede revisar la coordinación institucional y proponer encuentros privados, con requisitos explícitos de edad, peso, licencia, modalidad y experiencia. Se exige revisión humana; la función no publica ni certifica una fight card oficial. No se ha certificado el circuito completo.
+
+### Gestión de federación y licencias
+
+- En revisión aislada DEMO 20211: el organizador solicita aval y participación a la entidad exacta; cada club acepta su propio ámbito y cupo. Un cambio material del evento invalida la aceptación anterior. Una aceptación no habilita publicación oficial ni concede una licencia.
+- En Mis licencias, el titular adulto puede revisar y confirmar autorización para ese evento, inscripción y licencia exactos, y retirarla. Sin licencia vigente, titular, inscripción y consentimiento comprobados no se declara apto. Alta delegada de inscritos y publicación oficial aún no certificadas.
+
+### Preparar un evento y su ticketing
+
+- La preparación DEMO 20211 distingue interno (club, privado, sin Ticketing), abierto y federado. Un borrador federado requiere aval y revisión institucional; sigue bloqueada la publicación oficial hasta comprobar oficiales, seguro cuando proceda y reglas de publicación. No activa ventas ni traslada inscripciones automáticamente.
+
+### Consultar datos con Assist
+
+- Para coordinación federación-club-evento, las guías gratuitas indican la identidad exacta, aval, afiliación, licencia, inscripción, consentimiento y control deportivo pendientes. En la revisión aislada DEMO 20211, Assist orienta hacia cada módulo y prepara, sin ejecutar una publicación, comunicación, cargo, migración real o alta delegada; no necesita enviar datos personales a GPT.
+
+### Importar datos con Migrations
+
+- En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales.
+
+## Anexo 20212 — cierre de circuito federado (revisión aislada)
+
+Guías para revisión local; no acreditan despliegue.
+
+### Comunicaciones y avisos
+
+- Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia.
+
+### Eventos
+
+- Revisión aislada 20212: para una competición federada, comprueba el panel de autorizaciones, política deportiva, oficiales y pruebas requeridas. La autorización se liga al evento y versión vigentes; confirmar la publicación es una acción independiente y la falta de evidencia o su revocación impide considerar el evento oficial.
+- El club con participación vigente puede preparar la propuesta de inscripción de su propio competidor adulto elegible. El titular revisa, confirma o retira desde su identidad deportiva; una propuesta no es alta ni licencia confirmada. La confirmación canónica mantiene la inscripción pendiente hasta que el responsable autorizado la revise. No se cobra ni se publica automáticamente.
+- En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física.
+
+### Eventos y ticketing
+
+- En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar.
+
+### Gestión de federación y licencias
+
+- En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.
+- Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.
+
+### Preparar un evento y su ticketing
+
+- En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.
+
+### Consultar datos con Assist
+
+- En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica.

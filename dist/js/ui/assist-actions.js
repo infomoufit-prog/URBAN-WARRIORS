@@ -3,7 +3,7 @@ import {creationScope,sameCreationScope} from '../core/assist-actions.js';
 import {accountContextChanged} from '../core/account-context.js';
 import {state} from '../core/state.js';
 import {roleLabel} from '../core/permissions.js';
-import {usageWorkspaceContext} from './personal-navigation.js';
+import {usageWorkspaceContext,workspaceIdentityChanged} from './personal-navigation.js';
 import {esc} from '../core/utils.js';
 import {toast} from './components.js';
 
@@ -17,9 +17,9 @@ export function mountAssistCreation(target,tenantRef,{intent,request='',scopeSou
  let invalid=false;
  const same=()=>!invalid&&sameCreationScope(scope,creationScope(scopeSource(),tenantRef,kind,workspaceSource()));
  const current=()=>section.isConnected&&same();
- const cleanup=()=>{clearInterval(timer);window.removeEventListener(accountContextChanged,revoke);};
+ const cleanup=()=>{clearInterval(timer);window.removeEventListener(accountContextChanged,revoke);window.removeEventListener(workspaceIdentityChanged,revoke);};
  const revoke=()=>{invalid=true;cleanup();section.replaceChildren();section.textContent=C('changed');};
- const timer=setInterval(()=>{if(!current())revoke();},300);window.addEventListener(accountContextChanged,revoke);
+ const timer=setInterval(()=>{if(!current())revoke();},300);window.addEventListener(accountContextChanged,revoke);window.addEventListener(workspaceIdentityChanged,revoke);
  section.querySelector('[data-assist-create-cancel]').onclick=()=>{revoke();section.textContent=C('cancel');};
  const open=section.querySelector('[data-assist-create-open]');
  open.onclick=async()=>{

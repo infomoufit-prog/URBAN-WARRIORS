@@ -54,7 +54,7 @@ ok(/fighterDiscovery:\{/.test(repos)&&/app_kombax_fighter_discovery_search_v221/
 ok(/events\.connections\.privacyTitle/.test(connections)&&/events\.connections\.privacyBody/.test(connections)&&/projection\.publish/.test(connections),'UI comunica mediante i18n la frontera de privacidad y mantiene publicación explícita');
 ok(/POLICY_FIELDS/.test(connections)&&/publish_participants/.test(connections)&&/publish_official_weigh_in/.test(connections),'UI ofrece política granular');
 ok(/event-kombax-connect/.test(events)&&/openEventConnectionManager/.test(events),'Mi Club > Eventos incorpora conexión voluntaria');
-ok(/Buscar sustituto \/ rival/.test(kxEvents)&&/openKombaxDiscovery/.test(kxEvents),'KOMBAX Events incorpora búsqueda de sustituto/rival');
+ok(/Buscar sustituto \/ rival/.test(kxEvents)&&/openScopedMatchmaking/.test(kxEvents),'KOMBAX Events incorpora búsqueda de sustituto/rival');
 ok(!/data-social-view="discovery"/.test(social)&&/sport-directory/.test(await txt('web/js/app.js'))&&/renderSportDirectory/.test(await txt('web/js/modules/sport-directory.js')),'Directorio deportivo independiente de Social; Events conserva búsqueda de rival');
 ok(/fight_opportunities/.test(hub)&&/Oportunidades de combate/.test(hub)&&/openFighterOpportunityCenter/.test(hub),'perfil Competidor abre centro de oportunidades, disponibilidad y contacto');
 ok(/Nunca muestra el peso actual ni el histórico privado/.test(discovery)||/Rango competitivo/.test(discovery),'UI conserva frontera de peso privado');

@@ -669,3 +669,37 @@ img,video,canvas{max-width:100%}
 .kx-pwa-install-help p{margin:0 0 14px;line-height:1.6;}
 @media(min-width:801px){.kx-personal-install-mobile{display:none!important}}
 @media(max-width:380px){.kx-personal-install-mobile span{display:none}.kx-personal-mobile{gap:6px;padding:8px}}
+
+/* Compact managed identity home: keep personal identity branding while matching organization geometry. */
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-workspace-cover{min-height:0;margin:12px auto;max-width:1180px;border-radius:20px}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-workspace-cover .kx-workspace-banner{height:clamp(105px,12vw,166px);width:100%;aspect-ratio:auto;object-fit:cover;object-position:center 36%}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-workspace-cover-actions{padding:10px 14px;gap:8px}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-hero{margin:12px auto 16px;display:grid;grid-template-columns:58px minmax(0,1fr);align-items:start;padding:16px;gap:14px;border-radius:18px}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-icon :is(svg,img){width:58px;height:58px;object-fit:cover}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-hero h1{font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.13;overflow-wrap:anywhere;margin:.32rem 0 .45rem}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-hero p{margin:0;font-size:.86rem;line-height:1.45}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-tags{margin-top:8px;gap:5px}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-tags b{padding:4px 7px}
+.kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-top .kx-managed-title{flex:1;min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px){
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-top #kx-managed-home{margin-left:0;white-space:nowrap}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-top .kx-managed-status{order:0;width:auto;margin:0;font-size:.64rem;max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:540px){
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-workspace-cover .kx-workspace-banner{height:120px}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-hero{padding:12px;gap:10px;grid-template-columns:42px minmax(0,1fr)}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-icon :is(svg,img){width:42px;height:42px}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"],[data-profile-type="media"],[data-profile-type="espectador"]) .kx-managed-quick .kx-managed-grid .kx-managed-module{min-height:60px;padding:8px 10px}
+}
+/* A five-action personal home follows Marca's balanced 3+2 arrangement;
+   wider tiles keep complete words intact rather than leaving a 4+1 orphan. */
+@media(min-width:1000px){
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"]) .kx-managed-quick .kx-managed-grid:has(>.kx-managed-module:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"]) .kx-managed-quick .kx-managed-grid:has(>.kx-managed-module:nth-child(5):last-child)>.kx-managed-module{grid-column:span 2}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"]) .kx-managed-quick .kx-managed-grid:has(>.kx-managed-module:nth-child(5):last-child)>.kx-managed-module:nth-last-child(-n+2){grid-column:span 3}
+}
+@media(min-width:541px) and (max-width:999px){
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"]) .kx-managed-quick .kx-managed-grid:has(>.kx-managed-module:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kx-managed-hub:is([data-profile-type="competidor"],[data-profile-type="profesional"]) .kx-managed-quick .kx-managed-grid:has(>.kx-managed-module:nth-child(5):last-child)>.kx-managed-module:last-child{grid-column:1/-1}
+}

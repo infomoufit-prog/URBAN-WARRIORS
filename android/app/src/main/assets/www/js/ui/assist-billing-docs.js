@@ -4,7 +4,7 @@ import {accountContextChanged} from '../core/account-context.js';
 import {billingAssistScope,sameBillingScope,BILLING_CATEGORIES,selectBillingPolicy,profileBillingAssistScope,selectProfileBillingPolicy} from '../core/assist-billing-docs.js';
 import {billingAssistCopy as C} from '../i18n/assist-billing-copy.js';
 import {esc} from '../core/utils.js';
-import {usageWorkspaceContext,openUsageWorkspaceModule} from './personal-navigation.js';
+import {usageWorkspaceContext,openUsageWorkspaceModule,workspaceIdentityChanged} from './personal-navigation.js';
 export function mountBillingAssist(target,tenantRef,{intent,scopeSource=()=>state.session,workspaceSource=usageWorkspaceContext,openProfileFinance=()=>openUsageWorkspaceModule('organization_finance'),openFinance=()=>window.dispatchEvent(new CustomEvent('kx-club-route',{detail:{route:'finance'}}))}={}){
  const section=document.createElement('section');section.className='card kx-assist-billing';target.append(section);
  const scope=billingAssistScope(scopeSource(),tenantRef)||profileBillingAssistScope(scopeSource(),tenantRef,workspaceSource());
@@ -14,8 +14,8 @@ export function mountBillingAssist(target,tenantRef,{intent,scopeSource=()=>stat
  const open=section.querySelector('[data-kx-billing-open]'),select=section.querySelector('[data-kx-billing-category]'),status=section.querySelector('[data-kx-billing-status]');
  let invalid=false,seq=0,timer;
  const current=()=>!invalid&&section.isConnected&&sameBillingScope(scope,billingAssistScope(scopeSource(),tenantRef)||profileBillingAssistScope(scopeSource(),tenantRef,workspaceSource()));
- const revoke=()=>{invalid=true;clearInterval(timer);window.removeEventListener(accountContextChanged,revoke);section.replaceChildren();section.textContent=C('changed');};
- timer=setInterval(()=>{if(!current())revoke();},300);window.addEventListener(accountContextChanged,revoke);
+ const revoke=()=>{invalid=true;clearInterval(timer);window.removeEventListener(accountContextChanged,revoke);window.removeEventListener(workspaceIdentityChanged,revoke);section.replaceChildren();section.textContent=C('changed');};
+ timer=setInterval(()=>{if(!current())revoke();},300);window.addEventListener(accountContextChanged,revoke);window.addEventListener(workspaceIdentityChanged,revoke);
  const refresh=async()=>{
   if(!current())return;const ticket=++seq,category=select.value.trim()||'*';open.disabled=true;status.textContent=C('loading');
   try{

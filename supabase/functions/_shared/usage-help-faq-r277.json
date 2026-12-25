@@ -1250,7 +1250,7 @@
       "guide_id": "profile-showcase",
       "question": "¿Cómo preparo la solicitud de vendedor de mi identidad?",
       "intent": "procedure",
-      "answer": "1. Abre Mi Showcase desde esta identidad. 2. Revisa la solicitud de vendedor y los requisitos comerciales. 3. Prepara la ficha y su documentación de seguridad cuando corresponda. 4. Publicar, vender y cobrar dependen de la verificación y del servicio activo.",
+      "answer": "1. Abre Mi Showcase desde esta identidad. En Mi Marca, Pedidos y Catálogo abren únicamente la tienda de la identidad activa, si el nuevo acceso está habilitado. 2. Revisa la solicitud de vendedor y los requisitos comerciales; la cuenta o marca verificada no implica venta ni Stripe activo. 3. Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda. 4. Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1259,7 +1259,7 @@
       "guide_id": "profile-showcase",
       "question": "¿Qué requisitos debo revisar antes de vender desde mi perfil?",
       "intent": "constraint",
-      "answer": "Publicar, vender y cobrar dependen de la verificación y del servicio activo.",
+      "answer": "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1304,7 +1304,7 @@
       "guide_id": "profile-brand",
       "question": "¿Cómo accedo al espacio de trabajo de mi marca?",
       "intent": "procedure",
-      "answer": "1. En Mi Marca abre Negocio y catálogo. 2. Elige Campañas o Colaboraciones. 3. Revisa las capacidades del plan y prepara la propuesta. 4. La ayuda no publica campañas ni confirma acuerdos.",
+      "answer": "1. En Mi Marca tienes cinco accesos principales: Business Hub, Pedidos, Catálogo, Campañas y patrocinios y Finanzas de la marca. Más agrupa herramientas secundarias. 2. Abre Campañas y patrocinios o Business Hub y selecciona Campañas, Colaboraciones o Patrocinios, según permisos. 3. Para un borrador de campaña, comprueba título, fechas y presupuesto antes de confirmar. Vuelve a abrir la campaña para comprobar su guardado. 4. Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1313,7 +1313,7 @@
       "guide_id": "profile-brand",
       "question": "¿Qué compruebo al preparar una campaña de mi marca?",
       "intent": "constraint",
-      "answer": "La ayuda no publica campañas ni confirma acuerdos.",
+      "answer": "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1385,7 +1385,7 @@
       "guide_id": "charge-create",
       "question": "¿Cómo creo un cargo para uno o varios alumnos?",
       "intent": "procedure",
-      "answer": "1. Abre Finanzas y pulsa + Nuevo cargo, si tu rol dispone de esa acción. 2. Escoge categoría y concepto; selecciona los alumnos, un grupo, una disciplina o todos los activos. 3. Indica importe, periodo y vencimiento; añade observaciones si hacen falta. 4. Revisa los destinatarios y el total antes de pulsar Crear cargos. 5. Comprueba el cargo en Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.",
+      "answer": "1. En Finanzas, pulsa + Registrar → Cargo a socio cuando esté habilitado. Los siguientes pasos son para cargos a socios; para un cobro puntual de alumno o cliente externo, elige + Registrar → Cobro puntual si está disponible y revisa destinatario, importe, método y fecha en su formulario independiente. 2. Escoge categoría y concepto; selecciona los alumnos, un grupo, una disciplina o todos los activos. 3. Indica importe, periodo y vencimiento; añade observaciones si hacen falta. 4. Revisa los destinatarios y el total antes de pulsar Crear cargos. 5. Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1394,7 +1394,7 @@
       "guide_id": "charge-create",
       "question": "¿Qué compruebo después de crear un cargo manual?",
       "intent": "constraint",
-      "answer": "Comprueba el cargo en Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.",
+      "answer": "Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1412,7 +1412,7 @@
       "guide_id": "payment-record",
       "question": "¿Cómo registro un pago parcial de una cuota?",
       "intent": "procedure",
-      "answer": "1. En Finanzas, localiza el cargo pendiente del alumno y abre su detalle. 2. Utiliza la acción de cobro o registro de pago que tengas autorizada. 3. Indica importe, fecha y método. Para un pago parcial, registra solo lo recibido. 4. Confirma una sola vez y comprueba el saldo restante y el estado del pago. 5. Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Pagos por validar.",
+      "answer": "1. En Finanzas, abre Más herramientas → Cargos y localiza el cargo pendiente del alumno. Abre su detalle. 2. Utiliza la acción de cobro o registro de pago que tengas autorizada. 3. Indica importe, fecha y método. Para un pago parcial, registra solo lo recibido. 4. Confirma una sola vez y comprueba el saldo restante y el estado del pago. 5. Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1421,7 +1421,7 @@
       "guide_id": "payment-record",
       "question": "¿Qué compruebo al terminar de registrar un pago?",
       "intent": "constraint",
-      "answer": "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Pagos por validar.",
+      "answer": "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1466,7 +1466,7 @@
       "guide_id": "payment-validate",
       "question": "¿Cómo reviso un pago que ha comunicado una familia?",
       "intent": "procedure",
-      "answer": "1. Abre Finanzas y pulsa Pagos por validar. 2. Localiza al alumno y comprueba importe, cargo y justificante cuando exista. 3. Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo. 4. Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.",
+      "answer": "1. Abre Finanzas → Conciliar pagos; usa el explorador histórico para la validación de pagos de cuotas. El panel Conciliación manual de transferencias para cobros puntuales y ventas de mostrador solo aparece si está habilitada la capacidad manualReconciliation y tienes permiso. 2. Localiza al alumno y comprueba importe, cargo y justificante cuando exista. 3. Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo. 4. Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago. En la cola manual habilitada, una referencia comunicada por el cliente no acredita el abono. Comprueba en tu banco el importe exacto, escribe la referencia comprobada y confirma explícitamente; el panel no se conecta al banco. Los programados y pagados no admiten confirmación. Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1493,7 +1493,7 @@
       "guide_id": "finance-report",
       "question": "¿Cómo preparo un informe financiero del club?",
       "intent": "procedure",
-      "answer": "1. En Finanzas, abre Informes o pulsa Generar informe. 2. Escoge el tipo de informe y los filtros de periodo, alumno, grupo o disciplina que necesites. 3. Revisa los datos incluidos y genera el informe con tu permiso autorizado. 4. Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo.",
+      "answer": "1. En Finanzas, abre Más herramientas → Informes o pulsa Generar informe cuando esté disponible. 2. Escoge el tipo de informe y los filtros de periodo, alumno, grupo o disciplina que necesites. 3. Revisa los datos incluidos y genera el informe con tu permiso autorizado. 4. Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1520,7 +1520,7 @@
       "guide_id": "automation-prepare",
       "question": "¿Cómo preparo una regla de cuotas periódicas?",
       "intent": "procedure",
-      "answer": "1. En Finanzas, pulsa Nueva automatización. 2. Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios. 3. Guarda la regla en pausa durante el piloto; preparar la regla no cobra al alumno. 4. La generación automática exige comprobaciones y autorización del titular. Las automatizaciones de cobro siguen desactivadas. 5. Para operar ahora, utiliza Nuevo cargo manual y revisa los destinatarios antes de confirmar.",
+      "answer": "1. En Finanzas, abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente. 2. Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios. Ejemplo mensual: generar el día 1 y vencer el día 10; genera cargos pendientes, no ejecuta cobros. 3. Guarda la regla en pausa durante el piloto; preparar la regla no cobra al alumno. 4. La generación automática exige comprobaciones y autorización del titular. Las automatizaciones de cobro siguen desactivadas. 5. Para operar ahora, usa + Registrar → Cargo a socio si está habilitado y revisa destinatarios antes de confirmar.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },
@@ -1529,7 +1529,7 @@
       "guide_id": "automation-prepare",
       "question": "¿Qué debo comprobar antes de activar una automatización?",
       "intent": "constraint",
-      "answer": "Para operar ahora, utiliza Nuevo cargo manual y revisa los destinatarios antes de confirmar.",
+      "answer": "Para operar ahora, usa + Registrar → Cargo a socio si está habilitado y revisa destinatarios antes de confirmar.",
       "source": "usage-help-r272",
       "review_status": "curated"
     },

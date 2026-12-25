@@ -20,8 +20,8 @@ assert.ok(js.includes('MODO SOPORTE KOMBAX'));
 assert.ok(js.includes('Esta pantalla no activa el piloto.'),'security UI must be read-only for final pilot enable');
 assert.ok(!js.includes("app_kombax_security_pilot_enable_v149',{p_confirmacion"),'normal UI must not expose final pilot activation');
 const build=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0);assert.ok(build>=20084);
-assert.ok(idx.includes(`context-isolation-20083.js?v=${build}`));
+assert.ok(fs.readFileSync(path.join(root,'web/js/app.js'),'utf8').includes("from './core/context-isolation-20083.js'"));
 assert.ok(idx.includes(`security-go-live-20084.js?v=${build}`));
-assert.ok(idx.indexOf(`context-isolation-20083.js?v=${build}`)<idx.indexOf(`security-go-live-20084.js?v=${build}`));
+// Context guard is now an ESM dependency of app.js, evaluated before app code; security remains a separate ordered module.
 assert.ok(idx.indexOf(`security-go-live-20084.js?v=${build}`)<idx.indexOf(`./js/app.js?v=${build}`));
 console.log('OK 20084 Security Go-Live + Owner AAL2 invariants');

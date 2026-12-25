@@ -131,3 +131,17 @@
 /* The decorative club watermark must not contribute a horizontal scroll area.
    Keep the same artwork/faded treatment inside the actual drawer bounds. */
 #app .app-shell #sidebar::before{inset-inline-end:0;right:0}
+
+/* Context header uses the same breakpoint as the sidebar; 801–820px previously
+   hid the sidebar without showing its menu toggle. Keep action targets compact. */
+@media screen and (max-width:820px){
+  #app .kx-personal-mobile{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:8px;min-width:0;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px));background:#0b1019f5;border-bottom:1px solid #ff59692b}
+  #app .kx-personal-mobile>span{flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.28}
+  #app .kx-personal-mobile>#kx-personal-menu,#app .kx-personal-mobile>.kx-personal-account-avatar,#app .kx-personal-mobile>.kx-personal-install-mobile{flex:0 0 auto;min-height:44px;min-width:44px;display:inline-flex;justify-content:center;align-items:center}
+  #app .kx-personal-close{display:inline-flex}
+  #app .kx-personal-shell.menu-open .kx-personal-scrim{display:block;position:fixed;inset:0;z-index:150;background:#0009;border:0;border-radius:0}
+}
+@media screen and (max-width:430px){
+  #app .kx-personal-mobile>#kx-personal-menu>span,#app .kx-personal-mobile>.kx-personal-install-mobile>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #app .kx-personal-mobile>#kx-personal-menu,#app .kx-personal-mobile>.kx-personal-install-mobile{padding:0;width:44px}
+}

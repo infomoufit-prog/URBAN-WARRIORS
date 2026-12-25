@@ -1,3 +1,4 @@
+import {captureCommerceContext,requireCommerceContext,checkoutDestination,checkoutEligible,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import {showcaseDocumentButton,bindShowcasePaymentDocuments} from './showcase-payment-documents.js';
 import {selectProduct} from './showcase-public.js';
 import {showcasePublicExtra} from '../i18n/r339-release-copy.js';
@@ -11,11 +12,11 @@ import { buyerTrustHtml, bindBuyerTrust, buyerIdentityState } from './showcase-b
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
-import { backend } from '../core/backend.js';
+import { backend, client } from '../core/backend.js';
 import { readPublicVisibility, publicationFeedback } from '../core/public-visibility-r337.js';
 import { esc, money, dtFmt, humanError } from '../core/utils.js';
 import { KOMBAX_BRAND, platformFeatures } from '../core/platform.js';
-import { pageHeader, empty, openForm, openDetail, confirmDialog, toast, setError, setMainHtml, subviewActions, bindSubviewActions } from '../ui/components.js';
+import { pageHeader, empty, openForm, openDetail, confirmDialog, toast, setError, setMainHtml, closeModal, subviewActions, bindSubviewActions, discardModalLayer } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { messagingChannelHeader, threadIdentityCard, chatProfileAvatar } from '../ui/conversation-ui.js';
 import { messagingLegacyLabel } from '../i18n/messaging-overview-copy.js';
@@ -23,6 +24,8 @@ import { openKombaxPublicProfile } from './public-profile.js';
 import { brandHero } from '../ui/brand-hero.js';
 import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js';
 import { state } from '../core/state.js';
+import {accountContextKey} from '../core/account-context.js';
+import {isManagedWorkspaceActive} from '../ui/personal-navigation.js';
 import { renderPlanServices } from './plan-services.js';
 import { contentTranslationAttrs, prewarmUserContentTranslations } from '../i18n/user-content-translation.js';
 import { paymentCenterSummaryHtml, bindPaymentCenter, openPaymentCenter } from './payments-center.js';
@@ -39,6 +42,8 @@ const LIMIT_LABELS={15:'máximo 15',30:'máximo 30'};
 let items=[];
 let categories=[];
 let managedBrands=[];
+let managedProfileScope=null;
+let privateRenderGeneration=0;
 let cursor=null,serviceCursor=null,publicDone=false,serviceDone=false;
 let done=false;
 let currentQuery='';
@@ -159,18 +164,21 @@ export async function openSellerCenter(brand){
   }catch(error){setError(error);}
 }
 
-async function ensureBuyerMarketplaceTerms(){
-  const trust=await repos.marketplace.buyerTrust();const missing=(trust?.policies||[]).filter(p=>p.required&&!p.accepted);if(!missing.length)return true;
+async function ensureBuyerMarketplaceTerms(valid=captureCommerceContext()){
+  requireCommerceContext(valid);
+  const trust=await repos.marketplace.buyerTrust();requireCommerceContext(valid);
+  if(trust?.ok!==true||!Array.isArray(trust.policies))throw Error(t('commerce.checkoutUnavailable'));
+  const missing=trust.policies.filter(p=>p.required===true&&p.accepted!==true);if(!missing.length)return true;
   return new Promise(resolve=>{
     const body=`<div class="kx-buyer-terms"><div class="alert"><strong>Antes de comprar</strong><span>La compraventa se realiza con el vendedor indicado. Stripe procesa el pago. Lee y acepta las condiciones vigentes de KOMBAX Showcase.</span></div>${missing.map(p=>`<article class="kx-market-policy"><header><strong>${esc(p.title)}</strong><small>Versión ${esc(p.version)} · ${p.legal_review_status==='approved'?'Aprobada':'Borrador QA · revisión jurídica pendiente'}</small></header><p>${esc(p.body)}</p></article>`).join('')}<button type="button" class="btn btn-primary" id="accept-buyer-marketplace-terms">Aceptar y continuar</button></div>`;
-    const modal=openDetail({title:'Condiciones de compra en Showcase',subtitle:'Protección del comprador y condiciones de marketplace',body,width:'850px'});
+    const modal=openDetail({title:'Condiciones de compra en Showcase',subtitle:'Protección del comprador y condiciones de marketplace',body,width:'850px'});bindCommerceViewGuard(valid,modal);
     let finished=false;
     const finish=value=>{if(finished)return;finished=true;observer.disconnect();resolve(value);};
     const observer=new MutationObserver(()=>{if(!modal.wrap.isConnected&&!modal.wrap.hasAttribute('data-kx-modal-suspended'))finish(false);});
     observer.observe(document.body,{childList:true});
     modal.wrap.querySelector('#accept-buyer-marketplace-terms')?.addEventListener('click',async e=>{
       if(finished)return;const button=e.currentTarget;button.disabled=true;
-      try{for(const p of missing)await repos.marketplace.acceptBuyerPolicy(p.code,p.version);if(!modal.wrap.isConnected){finish(false);return;}finish(true);modal.close();}
+      try{for(const p of missing){requireCommerceContext(valid);await repos.marketplace.acceptBuyerPolicy(p.code,p.version);}if(!valid()||!modal.wrap.isConnected){finish(false);return;}finish(true);modal.close();}
       catch(error){if(!finished){button.disabled=false;setError(error);}}
     });
   });
@@ -206,28 +214,29 @@ function cardHtml(item){
   </article>`;
 }
 
-async function buyerCanCheckout(){
-  try{const age=await repos.commercialCompliance.purchaseEligibility();if(age?.eligible===false){if(age.status==='age_unverified')await showPrivateBuyerAgeReview();else toast(age.status==='age_conflict'?buyerAgeCopy('conflict'):t('commerce.adultsOnly'),'error');return false;}return await ensureBuyerMarketplaceTerms();}
-  catch(error){setError(error);return false;}
+async function buyerCanCheckout(valid=captureCommerceContext()){
+  try{requireCommerceContext(valid);const age=await repos.commercialCompliance.purchaseEligibility();requireCommerceContext(valid);if(!checkoutEligible(age)){if(age?.status==='age_unverified')await showPrivateBuyerAgeReview();else toast(age?.status==='age_conflict'?buyerAgeCopy('conflict'):t('commerce.adultsOnly'),'error');return false;}return await ensureBuyerMarketplaceTerms(valid);}
+  catch(error){if(valid())setError(error);return false;}
 }
-async function checkoutCartRows(rows){
-  if(!Array.isArray(rows)||!rows.length)return;
-  if(!await buyerCanCheckout())return;
+async function checkoutCartRows(rows,valid=captureCommerceContext()){
+  if(!Array.isArray(rows)||!rows.length||!valid())return;
+  if(!await buyerCanCheckout(valid)||!valid())return;
   const seller=rows[0]?.seller_name||t('commerce.seller');
   const total=rows.reduce((sum,row)=>sum+Number(row.unit_amount||0)*Number(row.quantity||1),0);
   const checkoutRequestId=crypto.randomUUID(); // One confirmation retains its request across response-loss retries.
   confirmDialog(t('commerce.checkoutTitle'),`${rows.reduce((n,row)=>n+Number(row.quantity||1),0)} · ${money(total)} · ${t('commerce.soldAndChargedBy')} ${seller}.`,async()=>{
+    requireCommerceContext(valid);
     rows.forEach(row=>repos.kombaxShowcase.track('showcase_checkout_start',{provider_id:row.seller_provider_id||null,product_id:row.product_id,source:'showcase_cart'}).catch(()=>{}));
-    const out=await repos.payments.checkoutCart(rows,checkoutRequestId);if(!out?.url)throw new Error(t('commerce.checkoutUnavailable'));location.assign(out.url);
+    const out=await repos.payments.checkoutCart(rows,checkoutRequestId);requireCommerceContext(valid);location.assign(checkoutDestination(out?.url));
   },{confirmText:t('commerce.continuePayment')});
 }
 async function buyProduct(item,root=document){
   if(isProfessionalService(item)){toast(t('commerce.servicesNoCheckout'),'error');return;}
   if(!item?.commerce_enabled||!item?.seller_account_active){toast(t('commerce.sellerNotReady'),'error');return;}
-  const selection=purchaseSelection(item,root);
-  if(!await buyerCanCheckout())return;
+  const selection=purchaseSelection(item,root),valid=captureCommerceContext();
+  if(!valid())return;
   const row={product_id:item.id,name:item.nombre||t('commerce.product'),seller_provider_id:item.marca_id,seller_name:item.marca_nombre||'',unit_amount:Number(item.precio_venta||0),currency:item.moneda||'EUR',quantity:selection.quantity,variant:selection.variant||null,stock:item.stock==null?null:Number(item.stock),image_url:item.imagen_url||'',fulfillment:item.fulfillment||''};
-  await checkoutCartRows([row]);
+  await checkoutCartRows([row],valid);
 }
 function addProductToCart(item,root=document){
   try{const selection=purchaseSelection(item,root);addShowcaseCartItem(item,selection);}catch(error){toast(humanError(error)||String(error?.message||error),'error');}
@@ -255,25 +264,39 @@ async function toggleSaved(item,force){
 
 // La consulta de producto pertenece a la cuenta autenticada, no depende de tener
 // un perfil Social habilitado. Todas las consultas se gestionan en este buzón R58.
+// Account-based inquiries remain accessible from product detail and the
+// Messaging Showcase channel. A scope change invalidates pending UI work.
+function inquiryContext(options={anchor:null}){
+ const valid=captureCommerceContext(options),actor=client.session?.user?.id;
+ return ()=>Boolean(actor&&actor===state.session?.id&&actor===client.session?.user?.id&&valid());
+}
+function bindInquiryView(current,handle){
+ return bindCommerceViewGuard(current,{wrap:handle.wrap,discard:()=>discardModalLayer(handle.wrap)});
+}
+function inquiryFormAssertion(current,form){
+ return ()=>{requireCommerceContext(current);if(!form?.isConnected||form.closest('.modal-layer')!==document.getElementById('modal-layer'))throw Error('KOMBAX_CONTEXT_CHANGED');};
+}
 async function openShowcaseInquiryThread(inquiry,{onUpdated=()=>{}}={}){
-  const session=state.session;
+  const session=state.session,current=inquiryContext({});if(!current())return;
+  const anchor=document.getElementById('main-view')?.lastElementChild;
   const messages=await repos.kombaxShowcase.inquiryMessages(inquiry.id,150);
-  if(!session?.id||state.session!==session)return;
+  if(!current()||(anchor&&!anchor.isConnected))return;
   const rows=Array.isArray(messages)?messages:[];
   const modal=openDetail({title:`Consulta · ${inquiry.producto_nombre||'Showcase'}`,
     subtitle:`${inquiry.marca_nombre||inquiry.account_nombre||'Showcase'} · ${inquiry.estado||'abierta'}`,
     width:'800px',body:`<div class="kx-showcase-inquiry-identity">${threadIdentityCard('showcase',{name:inquiry.marca_nombre||inquiry.account_nombre||'Showcase',avatar:inquiry.marca_avatar_url||inquiry.account_avatar_url,subtitle:inquiry.producto_nombre})}</div><div class="kx-showcase-inquiry-thread" role="log" aria-label="Mensajes de la consulta">${rows.map(m=>`<article class="${m.propio?'is-own':''}"><small>${chatProfileAvatar(m.autor_nombre,m.autor_avatar_url||(m.propio?session.avatar_url:''))}${esc(m.autor_nombre||'Usuario')} · ${esc(dtFmt(m.creado_en))}</small><p>${esc(m.texto||'')}</p></article>`).join('')||empty('Sin mensajes registrados')}</div>`,
     actions:'<button type="button" class="btn btn-primary" data-kx-inquiry-reply>Responder a esta consulta</button>'});
-  modal.wrap.querySelector('[data-kx-inquiry-reply]')?.addEventListener('click',()=>openForm({
+  bindInquiryView(current,modal);
+  modal.wrap.querySelector('[data-kx-inquiry-reply]')?.addEventListener('click',()=>{if(!current()||!modal.wrap.isConnected)return;const reply=openForm({
     title:`Responder · ${inquiry.producto_nombre||'Showcase'}`,
     subtitle:'El mensaje quedará vinculado a esta consulta. Solo las partes autorizadas podrán consultarlo.',
     fields:[{name:'mensaje',label:'Mensaje',type:'textarea',required:true,full:true,rows:5,minLength:2,maxLength:1000}],
-    submitText:'Enviar respuesta',onSubmit:async v=>{await repos.kombaxShowcase.inquirySend(inquiry.id,v.mensaje);toast('Respuesta enviada');setTimeout(()=>Promise.resolve(onUpdated()).catch(setError),400);}
-  }));
+    submitText:'Enviar respuesta',closeOnlyOwned:true,onSubmit:async(v,{form})=>{const assertCurrent=inquiryFormAssertion(current,form);assertCurrent();const result=await repos.kombaxShowcase.inquirySend(inquiry.id,v.mensaje,assertCurrent);assertCurrent();if(result?.ok!==true||result.channel!=='showcase'||String(result.inquiry_id)!==String(inquiry.id)||!result.id)throw Error('KOMBAX_SHOWCASE_INQUIRY_UNCONFIRMED');toast('Respuesta enviada');setTimeout(()=>{if(current()&&!document.getElementById('modal-layer'))Promise.resolve(onUpdated()).catch(setError)},400);}
+  });bindInquiryView(current,reply);});
 }
 
 export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=null}={}){
-  const session=state.session;if(!session?.id||session.support_mode)return;
+  const session=state.session,current=inquiryContext();if(!session?.id||session.support_mode||!current())return;
   const embedded=typeof messagingBack==='function';if(!embedded)activeView='inquiries';
   const dismiss=messagingBack||(()=>{activeView='catalog';loadCatalog(false);});
   const actions=subviewActions({backId:'showcase-back-catalog',closeId:'showcase-close-catalog',backLabel:t('common.actions.back')});
@@ -282,7 +305,7 @@ export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=nul
   bindSubviewActions(document,{backId:'showcase-back-catalog',closeId:'showcase-close-catalog',onBack:dismiss,onClose:dismiss});
   const box=document.getElementById('showcase-inquiries-list');if(!box)return;
   document.getElementById('kx-showcase-legacy')?.addEventListener('click',onLegacy);
-  const live=()=>box.isConnected&&state.session===session;
+  const live=()=>box.isConnected&&current();
   try{
     const rows=await repos.kombaxShowcase.myInquiries(100);
     if(!live())return;
@@ -293,21 +316,23 @@ export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=nul
 }
 
 async function openShowcaseProviderInquiries(brand){
+  const current=inquiryContext({});if(!current())return;const anchor=document.getElementById('main-view')?.lastElementChild,origin=document.getElementById('modal-layer');
   try{
-    const rows=await repos.kombaxShowcase.providerInquiries(brand.id,150);
+    const rows=await repos.kombaxShowcase.providerInquiries(brand.id,150);if(!current()||(anchor&&!anchor.isConnected)||origin!==document.getElementById('modal-layer'))return;
     const modal=openDetail({title:'Solicitudes de información · Showcase',subtitle:`${brand.nombre||'Proveedor'} · ${rows.length} consultas`,width:'950px',
       body:`<div class="kx-showcase-inquiry-list">${rows.length?rows.map(i=>`<article><div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.account_nombre||'Cliente')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class="btn btn-primary btn-sm" data-kx-provider-inquiry="${esc(i.id)}">Leer y responder</button></article>`).join(''):empty('Sin solicitudes pendientes','Las consultas de «Me interesa» aparecerán aquí.')}</div>`});
-    modal.wrap.querySelectorAll('[data-kx-provider-inquiry]').forEach(button=>button.addEventListener('click',()=>{const i=rows.find(x=>String(x.id)===String(button.dataset.kxProviderInquiry));if(i)openShowcaseInquiryThread(i,{onUpdated:()=>openShowcaseProviderInquiries(brand)}).catch(setError);}));
-  }catch(error){setError(error);toast('No se han podido cargar las consultas del vendedor.','error');}
+    bindInquiryView(current,modal);modal.wrap.querySelectorAll('[data-kx-provider-inquiry]').forEach(button=>button.addEventListener('click',()=>{const i=rows.find(x=>String(x.id)===String(button.dataset.kxProviderInquiry));if(i&&current()&&modal.wrap.isConnected)openShowcaseInquiryThread(i,{onUpdated:()=>current()&&openShowcaseProviderInquiries(brand)}).catch(setError);}));
+  }catch(error){if(current()) {setError(error);toast('No se han podido cargar las consultas del vendedor.','error');}}
 }
 
 async function openShowcaseContact(item){
   if(!state.session?.id){toast('Inicia sesión para solicitar información sobre este producto.','error');return;}
+  const current=inquiryContext({});if(!current())return;
   try{
-    openForm({title:`Me interesa · ${item.nombre}`,subtitle:`Consulta privada para ${item.marca_nombre||'el proveedor'}. No se generará un pedido ni un cargo.`,
+    const modal=openForm({title:`Me interesa · ${item.nombre}`,subtitle:`Consulta privada para ${item.marca_nombre||'el proveedor'}. No se generará un pedido ni un cargo.`,
       fields:[{name:'mensaje',label:'¿Qué te gustaría saber?',type:'textarea',required:true,full:true,rows:5,minLength:10,maxLength:1000,help:'Entre 10 y 1.000 caracteres. Tu consulta se vinculará a esta ficha.'}],
-      submitText:'Enviar consulta',onSubmit:async v=>{await repos.kombaxShowcase.inquiryRequest(item.id,v.mensaje);toast('Consulta enviada. Puedes seguirla en «Mis consultas».');await renderShowcaseMyInquiries();}
-    });
+      submitText:'Enviar consulta',closeOnlyOwned:true,onSubmit:async(v,{form})=>{const assertCurrent=inquiryFormAssertion(current,form);assertCurrent();const result=await repos.kombaxShowcase.inquiryRequest(item.id,v.mensaje,assertCurrent);assertCurrent();if(result?.ok!==true||result.channel!=='showcase'||!result.id||!result.message_id)throw Error('KOMBAX_SHOWCASE_INQUIRY_UNCONFIRMED');toast('Consulta enviada. Puedes seguirla en «Mis consultas».');cleanup?.();await renderShowcaseMyInquiries();}
+    });const cleanup=bindInquiryView(current,modal);
   }catch(error){setError(error);toast(humanError(error)||'No se pudo iniciar la consulta.','error');}
 }
 
@@ -447,11 +472,11 @@ async function renderSaved(){
 async function renderOrders(){
   setMainHtml(`<div class="kombax-showcase-page">${showcaseBrand()}${pageHeader('Mis pedidos','Tus compras de KOMBAX Showcase en un único espacio: pago, preparación, envío, entrega e incidencias. El vendedor actualiza la preparación, el envío y la entrega.',subviewActions({backId:'showcase-orders-back',closeId:'showcase-orders-close',backLabel:'Volver al escaparate'}),'KOMBAX Showcase')}<div id="showcase-orders-list"><div class="loading-card">Cargando pedidos…</div></div></div>`);
   bindSubviewActions(document,{backId:'showcase-orders-back',closeId:'showcase-orders-close',onBack:()=>{activeView='catalog';loadCatalog(false);},onClose:()=>{activeView='catalog';loadCatalog(false);}});
-  const box=document.getElementById('showcase-orders-list');
+  const box=document.getElementById('showcase-orders-list'),valid=captureCommerceContext({anchor:box});bindCommerceViewGuard(valid,{wrap:box});
   try{
-    const [rows,trust]=await Promise.all([repos.payments.myOrders(),repos.marketplace.buyerTrust().catch(()=>null)]);let current='all';
-    const paint=()=>{const filtered=current==='all'?rows:rows.filter(o=>String(o.status)===current);const counts=Object.fromEntries(Object.keys(ORDER_STATUS).map(k=>[k,rows.filter(o=>o.status===k).length]));box.innerHTML=`${buyerTrustHtml(trust)}<div class="alert kx-market-order-responsibility"><strong>Seguimiento gestionado por el vendedor</strong><span>Después del pago, el vendedor es responsable de actualizar preparación, envío, seguimiento y entrega. Cada cambio queda registrado en el historial del pedido.</span></div><div class="showcase-order-toolbar"><button type="button" class="${current==='all'?'active':''}" data-order-filter="all">Todos <b>${rows.length}</b></button><button type="button" class="${current==='payment_confirmed'?'active':''}" data-order-filter="payment_confirmed">Pagados <b>${counts.payment_confirmed||0}</b></button><button type="button" class="${current==='preparing'?'active':''}" data-order-filter="preparing">Preparando <b>${counts.preparing||0}</b></button><button type="button" class="${current==='shipped'?'active':''}" data-order-filter="shipped">Enviados <b>${counts.shipped||0}</b></button><button type="button" class="${current==='delivered'?'active':''}" data-order-filter="delivered">Entregados <b>${counts.delivered||0}</b></button></div>${filtered.length?`<div class="showcase-order-portal">${filtered.map(o=>{const meta=orderMeta(o.status);return `<article class="showcase-order-card is-${esc(meta.tone)}"><header><div><span class="page-kicker">${esc(o.order_number)}</span><strong>${esc(orderItemsLabel(o))}</strong><small>Vendido por ${esc(o.seller||'KOMBAX Showcase')} · ${dtFmt(o.created_at)}</small></div><div class="showcase-order-total"><b>${money(o.amount_total)}</b><span>${esc(meta.label)}</span></div></header>${orderProgress(o.status)}${o.status_source==='seller'&&o.status_updated_at?`<div class="kx-order-last-update">Actualizado por el vendedor · ${dtFmt(o.status_updated_at)}</div>`:''}${o.tracking_number?`<div class="showcase-order-shipping"><strong>${icon('package',{size:15})} Seguimiento del envío</strong><span>${esc(o.carrier||'Transportista')} · ${esc(o.tracking_number)}</span>${safeExternal(o.tracking_url)?`<a href="${esc(o.tracking_url)}" target="_blank" rel="noopener noreferrer">Seguir envío</a>`:''}</div>`:''}<details><summary>Historial del pedido</summary><div class="showcase-order-history">${(o.history||[]).map(h=>`<span><i></i><b>${esc(orderMeta(h.to_status).label)}</b><small>${dtFmt(h.created_at)}</small></span>`).join('')||'<small>Sin movimientos adicionales.</small>'}</div></details><footer class="row-actions">${showcaseDocumentButton(o)}${!['cancelled','refunded'].includes(o.status)?`<button class="btn btn-ghost btn-sm" data-order-incident="${esc(o.id)}">Tengo un problema</button>`:''}</footer></article>`;}).join('')}</div>`:empty('Sin pedidos en este estado',rows.length?'Cambia el filtro para consultar el resto de compras.':'Tus compras aparecerán aquí.')}`;box.querySelectorAll('[data-order-filter]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.orderFilter;paint();}));box.querySelectorAll('[data-order-incident]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Tengo un problema con mi pedido',subtitle:'La incidencia queda vinculada al pedido y al vendedor.',fields:[{name:'message',label:'Describe el problema',type:'textarea',required:true,full:true,minLength:3,maxLength:4000}],submitText:'Abrir incidencia',onSubmit:async v=>{await repos.payments.orderMutate('showcase.incident.open',{order_id:b.dataset.orderIncident,message:v.message});toast('Incidencia abierta');await renderOrders();}})));bindShowcasePaymentDocuments(box);bindBuyerTrust(box,{onIdentity:()=>openBuyerIdentityVerification(renderOrders).catch(setError),onTerms:()=>ensureBuyerMarketplaceTerms().then(ok=>{if(ok)return renderOrders();}).catch(setError),onRetry:renderOrders});};paint();
-  }catch(error){box.innerHTML=empty('No se pudieron cargar los pedidos',humanError(error));}
+    const [rows,trust]=await Promise.all([repos.payments.myOrders(),repos.marketplace.buyerTrust().catch(()=>null)]);if(!valid())return;let current='all';
+    const paint=()=>{if(!valid())return;const filtered=current==='all'?rows:rows.filter(o=>String(o.status)===current);const counts=Object.fromEntries(Object.keys(ORDER_STATUS).map(k=>[k,rows.filter(o=>o.status===k).length]));box.innerHTML=`${buyerTrustHtml(trust)}<div class="alert kx-market-order-responsibility"><strong>Seguimiento gestionado por el vendedor</strong><span>Después del pago, el vendedor es responsable de actualizar preparación, envío, seguimiento y entrega. Cada cambio queda registrado en el historial del pedido.</span></div><div class="showcase-order-toolbar"><button type="button" class="${current==='all'?'active':''}" data-order-filter="all">Todos <b>${rows.length}</b></button><button type="button" class="${current==='payment_confirmed'?'active':''}" data-order-filter="payment_confirmed">Pagados <b>${counts.payment_confirmed||0}</b></button><button type="button" class="${current==='preparing'?'active':''}" data-order-filter="preparing">Preparando <b>${counts.preparing||0}</b></button><button type="button" class="${current==='shipped'?'active':''}" data-order-filter="shipped">Enviados <b>${counts.shipped||0}</b></button><button type="button" class="${current==='delivered'?'active':''}" data-order-filter="delivered">Entregados <b>${counts.delivered||0}</b></button></div>${filtered.length?`<div class="showcase-order-portal">${filtered.map(o=>{const meta=orderMeta(o.status);return `<article class="showcase-order-card is-${esc(meta.tone)}"><header><div><span class="page-kicker">${esc(o.order_number)}</span><strong>${esc(orderItemsLabel(o))}</strong><small>Vendido por ${esc(o.seller||'KOMBAX Showcase')} · ${dtFmt(o.created_at)}</small></div><div class="showcase-order-total"><b>${money(o.amount_total)}</b><span>${esc(meta.label)}</span></div></header>${orderProgress(o.status)}${o.status_source==='seller'&&o.status_updated_at?`<div class="kx-order-last-update">Actualizado por el vendedor · ${dtFmt(o.status_updated_at)}</div>`:''}${o.tracking_number?`<div class="showcase-order-shipping"><strong>${icon('package',{size:15})} Seguimiento del envío</strong><span>${esc(o.carrier||'Transportista')} · ${esc(o.tracking_number)}</span>${safeExternal(o.tracking_url)?`<a href="${esc(o.tracking_url)}" target="_blank" rel="noopener noreferrer">Seguir envío</a>`:''}</div>`:''}<details><summary>Historial del pedido</summary><div class="showcase-order-history">${(o.history||[]).map(h=>`<span><i></i><b>${esc(orderMeta(h.to_status).label)}</b><small>${dtFmt(h.created_at)}</small></span>`).join('')||'<small>Sin movimientos adicionales.</small>'}</div></details><footer class="row-actions">${showcaseDocumentButton(o)}${!['cancelled','refunded'].includes(o.status)?`<button class="btn btn-ghost btn-sm" data-order-incident="${esc(o.id)}">Tengo un problema</button>`:''}</footer></article>`;}).join('')}</div>`:empty('Sin pedidos en este estado',rows.length?'Cambia el filtro para consultar el resto de compras.':'Tus compras aparecerán aquí.')}`;box.querySelectorAll('[data-order-filter]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.orderFilter;paint();}));box.querySelectorAll('[data-order-incident]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Tengo un problema con mi pedido',subtitle:'La incidencia queda vinculada al pedido y al vendedor.',fields:[{name:'message',label:'Describe el problema',type:'textarea',required:true,full:true,minLength:3,maxLength:4000}],submitText:'Abrir incidencia',onSubmit:async v=>{requireCommerceContext(valid);await repos.payments.orderMutate('showcase.incident.open',{order_id:b.dataset.orderIncident,message:v.message});requireCommerceContext(valid);toast('Incidencia abierta');await renderOrders();}})));bindShowcasePaymentDocuments(box);bindBuyerTrust(box,{onIdentity:()=>openBuyerIdentityVerification(renderOrders).catch(setError),onTerms:()=>ensureBuyerMarketplaceTerms().then(ok=>{if(ok)return renderOrders();}).catch(setError),onRetry:renderOrders});};paint();
+  }catch(error){if(valid())box.innerHTML=empty('No se pudieron cargar los pedidos',humanError(error));}
 }
 
 function itemEditor(brand,item=null,{commerceAllowed=true,sellerAccountActive=true}={}){
@@ -507,7 +532,7 @@ function itemEditor(brand,item=null,{commerceAllowed=true,sellerAccountActive=tr
   ];
   const modal=openForm({
     title:item?'Editar ficha de Showcase':'Nueva ficha de Showcase',
-    subtitle:`${brand.nombre} · ${PROVIDER_LABELS[brand.sujeto_tipo]||'Perfil'} · ${professional?'servicios profesionales sin checkout':LIMIT_LABELS[Number(brand.limite_visible||30)]||`máximo ${Number(brand.limite_visible||30)}`} `,
+    subtitle:`${brand.nombre} · ${PROVIDER_LABELS[brand.sujeto_tipo]||'Perfil'} · ${professional?'servicios profesionales sin checkout':brand.catalog_unlimited===true?'Catálogo ilimitado':LIMIT_LABELS[Number(brand.limite_visible??(managedProfileScope?0:30))]||`máximo ${Number(brand.limite_visible??(managedProfileScope?0:30))}`} `,
     width:'860px',initial:{...(item||{}),listing_kind:initialKind,quitar_imagen:false},fields:[...commonFields,...productFields,...tailFields],submitText:item?t('common.actions.save'):sellerUI('saveDraft'),
     onSubmit:async v=>{
       const uploaded=[],oldUrls=[item?.imagen_url,...gallery].filter(Boolean);
@@ -542,14 +567,15 @@ function itemEditor(brand,item=null,{commerceAllowed=true,sellerAccountActive=tr
   groupSellerEditorFields(modal.form,{professional});
 }
 
-async function openSellerOrders(brand){
+async function openSellerOrders(brand,guard=captureCommerceContext()){
+  const stillScope=managedProfileScope?.valid,validContext=guard;guard=()=>validContext()&&(!stillScope||stillScope());
   try{
-    const rows=await repos.payments.sellerOrders(brand.id);let current='open';let modal;
+    if(!guard())return;const rows=await repos.payments.sellerOrders(brand.id);if(!guard())return;let current='open';let modal;
     const group=o=>['delivered','cancelled','refunded'].includes(o.status)?'closed':o.status==='incident'?'incident':'open';
     const body=()=>{const filtered=current==='all'?rows:current==='open'?rows.filter(o=>group(o)==='open'):current==='incident'?rows.filter(o=>o.status==='incident'):rows.filter(o=>o.status===current);const count=k=>k==='open'?rows.filter(o=>group(o)==='open').length:k==='all'?rows.length:rows.filter(o=>o.status===k).length;return `<div class="showcase-seller-orders"><div class="alert kx-market-order-responsibility"><strong>Responsabilidad del vendedor</strong><span>Debes mantener actualizado cada pedido: iniciar preparación, informar el envío y confirmar la entrega/recogida. El comprador ve estos cambios en Mis pedidos.</span></div><div class="showcase-order-toolbar"><button data-seller-filter="open" class="${current==='open'?'active':''}">Pendientes <b>${count('open')}</b></button><button data-seller-filter="payment_confirmed" class="${current==='payment_confirmed'?'active':''}">Pagados <b>${count('payment_confirmed')}</b></button><button data-seller-filter="preparing" class="${current==='preparing'?'active':''}">Preparando <b>${count('preparing')}</b></button><button data-seller-filter="shipped" class="${current==='shipped'?'active':''}">Enviados <b>${count('shipped')}</b></button><button data-seller-filter="incident" class="${current==='incident'?'active':''}">Incidencias <b>${count('incident')}</b></button><button data-seller-filter="all" class="${current==='all'?'active':''}">Todos <b>${rows.length}</b></button></div>${filtered.length?`<div class="showcase-order-portal seller">${filtered.map(o=>{const meta=orderMeta(o.status),address=shippingLine(o);return `<article class="showcase-order-card is-${esc(meta.tone)}"><header><div><span class="page-kicker">${esc(o.order_number)}</span><strong>${esc(orderItemsLabel(o))}</strong><small>${esc(o.buyer_email||'Comprador KOMBAX')} · ${dtFmt(o.created_at)}</small></div><div class="showcase-order-total"><b>${money(o.amount_total)}</b><span>${esc(meta.label)}</span></div></header>${orderProgress(o.status)}${(o.shipping_name||address)?`<div class="showcase-order-address"><strong>${icon('mapPin',{size:15})} Entrega</strong><span>${esc(o.shipping_name||'Destinatario')}${o.shipping_phone?` · ${esc(o.shipping_phone)}`:''}</span>${address?`<small>${esc(address)}</small>`:''}</div>`:''}${o.status_source==='seller'&&o.status_updated_at?`<div class="kx-order-last-update">Actualizado por el vendedor · ${dtFmt(o.status_updated_at)}</div>`:''}${o.tracking_number?`<div class="showcase-order-shipping"><strong>Seguimiento</strong><span>${esc(o.carrier||'Transportista')} · ${esc(o.tracking_number)}</span>${safeExternal(o.tracking_url)?`<a href="${esc(o.tracking_url)}" target="_blank" rel="noopener noreferrer">Abrir seguimiento</a>`:''}</div>`:''}<details><summary>Historial</summary><div class="showcase-order-history">${(o.history||[]).map(h=>`<span><i></i><b>${esc(orderMeta(h.to_status).label)}</b><small>${dtFmt(h.created_at)}</small></span>`).join('')}</div></details><footer class="row-actions">${showcaseDocumentButton(o)}${o.status==='payment_confirmed'?`<button class="btn btn-primary btn-sm" data-order-status="preparing" data-order-id="${esc(o.id)}">Empezar preparación</button>`:''}${o.status==='preparing'?`<button class="btn btn-primary btn-sm" data-order-ship="${esc(o.id)}">Marcar enviado</button><button class="btn btn-ghost btn-sm" data-order-status="delivered" data-order-id="${esc(o.id)}">Entregado / recogido</button>`:''}${o.status==='shipped'?`<button class="btn btn-primary btn-sm" data-order-status="delivered" data-order-id="${esc(o.id)}">Confirmar entrega</button>`:''}${['payment_confirmed','preparing','shipped','delivered'].includes(o.status)?`<button class="btn btn-ghost btn-sm" data-order-refund="${esc(o.id)}">Reembolsar</button>`:''}</footer></article>`;}).join('')}</div>`:empty('Sin pedidos en este estado','Los nuevos pedidos aparecerán aquí tras confirmarse el pago.')}</div>`;};
-    const bindModal=()=>{bindShowcasePaymentDocuments(modal.wrap,brand.id);modal.wrap.querySelectorAll('[data-seller-filter]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.sellerFilter;modal.wrap.querySelector('.detail-modal-body').innerHTML=body();bindModal();}));modal.wrap.querySelectorAll('[data-order-status]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await repos.payments.orderMutate('showcase.order.status',{order_id:b.dataset.orderId,status:b.dataset.orderStatus});toast('Pedido actualizado');modal.close();await openSellerOrders(brand);}catch(error){b.disabled=false;setError(error);}}));modal.wrap.querySelectorAll('[data-order-refund]').forEach(b=>b.addEventListener('click',()=>{const order=rows.find(x=>String(x.id)===String(b.dataset.orderRefund));if(order)openSellerRefund(brand,order,()=>{modal.close();setTimeout(()=>openSellerOrders(brand),80);});}));modal.wrap.querySelectorAll('[data-order-ship]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Marcar pedido como enviado',subtitle:'El comprador verá estos datos en Mis pedidos.',fields:[{name:'carrier',label:'Transportista',required:true},{name:'tracking_number',label:'Número de seguimiento',required:true},{name:'tracking_url',label:'URL de seguimiento',type:'url'}],submitText:'Guardar envío',onSubmit:async v=>{await repos.payments.orderMutate('showcase.order.status',{order_id:b.dataset.orderShip,status:'shipped',...v});toast('Envío guardado');modal.close();await openSellerOrders(brand);}})));};
-    modal=openDetail({title:'Pedidos del vendedor',subtitle:`${brand.nombre} · preparación, envío y entrega`,width:'1040px',className:'showcase-seller-order-modal',body:body()});bindModal();
-  }catch(error){setError(error);}
+    const bindModal=()=>{if(!guard())return;bindShowcasePaymentDocuments(modal.wrap,brand.id);modal.wrap.querySelectorAll('[data-seller-filter]').forEach(b=>b.addEventListener('click',()=>{if(!guard())return;current=b.dataset.sellerFilter;modal.wrap.querySelector('.detail-modal-body').innerHTML=body();bindModal();}));modal.wrap.querySelectorAll('[data-order-status]').forEach(b=>b.addEventListener('click',async()=>{if(!guard())return;b.disabled=true;try{await repos.payments.orderMutate('showcase.order.status',{order_id:b.dataset.orderId,status:b.dataset.orderStatus});if(!guard())return;toast('Pedido actualizado');modal.close();await openSellerOrders(brand,guard);}catch(error){b.disabled=false;setError(error);}}));modal.wrap.querySelectorAll('[data-order-refund]').forEach(b=>b.addEventListener('click',()=>{if(!guard())return;const order=rows.find(x=>String(x.id)===String(b.dataset.orderRefund));if(order)openSellerRefund(brand,order,()=>{modal.close();setTimeout(()=>openSellerOrders(brand,guard),80);},guard);}));modal.wrap.querySelectorAll('[data-order-ship]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Marcar pedido como enviado',subtitle:'El comprador verá estos datos en Mis pedidos.',fields:[{name:'carrier',label:'Transportista',required:true},{name:'tracking_number',label:'Número de seguimiento',required:true},{name:'tracking_url',label:'URL de seguimiento',type:'url'}],submitText:'Guardar envío',onSubmit:async v=>{if(!guard())throw Error('KX_CONTEXT_CHANGED');await repos.payments.orderMutate('showcase.order.status',{order_id:b.dataset.orderShip,status:'shipped',...v});requireCommerceContext(guard);toast('Envío guardado');modal.close();await openSellerOrders(brand,guard);}})));};
+    modal=openDetail({title:'Pedidos del vendedor',subtitle:`${brand.nombre} · preparación, envío y entrega`,width:'1040px',className:'showcase-seller-order-modal',body:body()});bindCommerceViewGuard(guard,modal);bindModal();
+  }catch(error){if(guard())setError(error);}
 }
 
 async function openSellerDashboard(brand){
@@ -566,28 +592,31 @@ async function openSellerDashboard(brand){
 
 
 
-async function openSellerRefund(brand,order,onDone=()=>{}){
+async function openSellerRefund(brand,order,onDone=()=>{},guard=()=>true){
+  if(!guard())return;
   const item=(Array.isArray(order?.items)?order.items:[])[0]||{};
   const maxAmount=Math.max(0,Number(order?.amount_total||0));
-  openForm({title:`Reembolsar · ${order?.order_number||'Pedido'}`,subtitle:'El vendedor decide la devolución comercial. KOMBAX ejecuta el reembolso sobre su cuenta Stripe Connect y conserva la trazabilidad.',width:'680px',submitText:'Procesar reembolso',fields:[
+  const form=openForm({title:`Reembolsar · ${order?.order_number||'Pedido'}`,subtitle:'El vendedor decide la devolución comercial. KOMBAX ejecuta el reembolso sobre su cuenta Stripe Connect y conserva la trazabilidad.',width:'680px',submitText:'Procesar reembolso',fields:[
     {name:'amount',label:'Importe a reembolsar (€)',type:'number',required:true,min:'0.01',max:String(maxAmount||0.01),step:'0.01',value:maxAmount.toFixed(2),help:'Puede ser total o parcial.'},
     {name:'reason',label:'Motivo',type:'textarea',required:true,full:true,rows:3,maxLength:500,value:'Devolución gestionada por el vendedor'},
     {name:'restock',label:'Reintegrar unidades recuperadas al stock',type:'checkbox',value:false,full:true,help:'Un reembolso no repone stock automáticamente.'},
     {name:'restock_quantity',label:'Unidades recuperadas',type:'number',min:'0',max:String(Number(item.quantity||1)),step:'1',value:0,help:`Máximo ${Number(item.quantity||1)} unidad(es) de este pedido.`}
   ],onSubmit:async v=>{
+    if(!guard())throw Error('KX_CONTEXT_CHANGED');
     const amountMinor=Math.round(Number(v.amount||0)*100);if(amountMinor<1)throw new Error('Indica un importe válido.');
     const out=await repos.payments.refund({scope:'showcase',order_id:order.id,amount_minor:amountMinor,reason:v.reason||'',restock:v.restock===true,restock_quantity:v.restock===true?Number(v.restock_quantity||0):0});
-    toast(`Reembolso procesado${out?.amount_minor?` · ${money(Number(out.amount_minor)/100)}`:''}.`);onDone(out);
-  }});
+    requireCommerceContext(guard);toast(`Reembolso procesado${out?.amount_minor?` · ${money(Number(out.amount_minor)/100)}`:''}.`);onDone(out);
+  }});bindCommerceViewGuard(guard,{wrap:form.wrap,close:closeModal});
 }
 
-async function openSellerFinance(brand){
+async function openSellerFinance(brand,guard=captureCommerceContext()){
+  const stillScope=managedProfileScope?.valid,validContext=guard;guard=()=>validContext()&&(!stillScope||stillScope());
   try{
-    const [finance,stripe]=await Promise.all([repos.kombaxShowcase.finance(brand.id),repos.payments.accountFinance('showcase',brand.id).catch(()=>null)]);
+    if(!guard())return;const [finance,stripe]=await Promise.all([repos.kombaxShowcase.finance(brand.id),repos.payments.accountFinance('showcase',brand.id).catch(()=>null)]);if(!guard())return;
     const minor=v=>money((Number(v)||0)/100);const available=(stripe?.balance?.available||[]).map(x=>`${minor(x.amount)} ${x.currency||''}`).join(' · ')||'—';const pending=(stripe?.balance?.pending||[]).map(x=>`${minor(x.amount)} ${x.currency||''}`).join(' · ')||'—';
     const refunds=Array.isArray(finance?.recent_refunds)?finance.recent_refunds:[];const payouts=Array.isArray(stripe?.payouts)?stripe.payouts:[];
     const modal=openDetail({title:'Showcase · Centro financiero',subtitle:`${brand.nombre} · ventas, comisiones, reembolsos y liquidaciones Stripe`,width:'1040px',className:'kx-finance-center-modal',actions:`<button type="button" class="btn btn-ghost" id="kx-showcase-finance-context-r84">${esc(t('prepilot.financeContext'))}</button>`,body:`<div class="kx-finance-kpis"><article><small>VENTA BRUTA</small><strong>${minor(finance?.gross_minor)}</strong><span>Valor facial vendido</span></article><article><small>REEMBOLSOS AL COMPRADOR</small><strong>${minor(finance?.buyer_refunds_minor)}</strong><span>Totales + parciales</span></article><article><small>COMISIÓN KOMBAX RETENIDA</small><strong>${minor(finance?.platform_fee_minor)}</strong><span>Tras reembolsos proporcionales</span></article><article><small>NETO ESTIMADO VENDEDOR</small><strong>${minor(finance?.estimated_seller_net_before_stripe_minor)}</strong><span>Antes de costes de procesamiento Stripe</span></article><article><small>SALDO DISPONIBLE STRIPE</small><strong>${esc(available)}</strong><span>Cuenta conectada</span></article><article><small>SALDO PENDIENTE STRIPE</small><strong>${esc(pending)}</strong><span>Pendiente de disponibilidad</span></article></div><div class="alert"><strong>Conciliación</strong><span>${esc(finance?.note||'KOMBAX muestra la operación del marketplace; Stripe mantiene el saldo y los payouts reales de la cuenta conectada.')}</span></div><section class="kx-finance-section"><h4>Reembolsos recientes</h4>${refunds.length?`<div class="kx-finance-ledger">${refunds.map(r=>`<article><div><strong>${esc(String(r.showcase_order_id||''))}</strong><small>${dtFmt(r.created_at)} · ${esc(r.status||'')}</small></div><b>${minor(r.amount_succeeded_minor)}</b></article>`).join('')}</div>`:'<p class="muted">Aún no hay reembolsos registrados en R65.</p>'}</section><section class="kx-finance-section"><h4>Últimos payouts de Stripe</h4>${payouts.length?`<div class="kx-finance-ledger">${payouts.map(x=>`<article><div><strong>${esc(x.status||'payout')}</strong><small>${x.arrival_date?new Date(Number(x.arrival_date)*1000).toLocaleDateString(kxLocaleTag(kxGetLocale())):'Fecha por confirmar'}</small></div><b>${minor(x.amount)} ${esc(x.currency||'')}</b></article>`).join('')}</div>`:'<p class="muted">Sin payouts disponibles o Stripe aún no está conectado.</p>'}</section>`});
-    modal.wrap.querySelector('#kx-showcase-finance-context-r84')?.addEventListener('click',()=>openFinanceContext({subjectType:'showcase_provider',subjectId:brand.id,title:`${t('prepilot.financeContext')} · ${brand.nombre}`}));
+    bindCommerceViewGuard(guard,modal);modal.wrap.querySelector('#kx-showcase-finance-context-r84')?.addEventListener('click',()=>openFinanceContext({subjectType:'showcase_provider',subjectId:brand.id,title:`${t('prepilot.financeContext')} · ${brand.nombre}`}));
   }catch(error){setError(error);toast(humanError(error)||'No se pudo abrir el Centro financiero.','error');}
 }
 
@@ -631,8 +660,11 @@ function requestShowcasePromotion(item){
   return openForm({title:`Destacar · ${item?.nombre||'Producto'}`,subtitle:'Posición destacada en Showcase + amplificación automática en KOMBAX Social.',width:'620px',submitText:'Solicitar Destacar',fields:[{name:'days',label:'Duración',type:'select',required:true,value:'7',options:[{value:'7',label:'7 días · 3 €'},{value:'15',label:'15 días · 5 €'},{value:'30',label:'30 días · 8 €'}],help:'Solo productos publicados. La solicitud no realiza un cobro automáticamente.'}],onSubmit:async values=>{await repos.commercial.requestPromotion('showcase_product',item.id,Number(values.days));toast('Solicitud para Destacar registrada. No se ha realizado ningún cobro.');}});
 }
 
-async function renderManagement(selectedBrandId=''){
-  const brand=managedBrands.find(x=>x.id===selectedBrandId)||managedBrands[0];
+async function renderManagement(selectedBrandId='',section=''){
+  const scope=managedProfileScope,renderId=++privateRenderGeneration;
+  const active=()=>(!scope||scope.valid())&&renderId===privateRenderGeneration;
+  if(!active())return;
+  const brand=managedBrands.find(x=>x.id===selectedBrandId)||(!scope?managedBrands[0]:null);
   if(!brand){setMainHtml(empty(t('showcase.privateCenter.unavailableTitle'),t('showcase.privateCenter.unavailableBody')));return;}
   const professional=isProfessionalProvider(brand),federation=String(brand.sujeto_tipo||'')==='federacion',sellerCapable=!professional;
   const [sellerCenter,dashboard,capacity,analytics]=await Promise.all([
@@ -643,13 +675,15 @@ async function renderManagement(selectedBrandId=''){
   ]);
   const commercialDescriptor=showcaseCommercialDescriptor(brand,sellerCenter);
   const commercialContext=commercialDescriptor?.subjectId?await repos.commercial.context(commercialDescriptor.subjectType,commercialDescriptor.subjectId).catch(()=>null):null;
+  if(!active())return;
   const checks=sellerCenter?.checks||{},sellerAccount=sellerCenter?.seller_account||{},commercialAccess=sellerCenter?.commercial_access||{};
   const sellerAccountActive=sellerAccount.active===true||checks.selling_ready===true;
   const commerceAllowed=commercialAccess.commerce_allowed===true||commercialContext?.commerce_active===true;
-  const checkoutAvailable=commercialAccess.checkout_available===true||(sellerAccountActive&&commerceAllowed);
+  const commerceRoleAllowed=!scope||brand.can_manage_commerce===true;
+  const checkoutAvailable=commerceRoleAllowed&&(commercialAccess.checkout_available===true||(sellerAccountActive&&commerceAllowed));
   const planCode=commercialAccess.plan_code||commercialContext?.plan_code||'';
   const stats=dashboard?.stats||{};
-  const capacityUnlimited=capacity?.unlimited===true||capacity?.total_limit==null&&['enterprise','brand_enterprise'].includes(planCode);
+  const capacityUnlimited=scope?(capacity?.unlimited===true&&capacity?.total_limit===null||!capacity&&brand.catalog_unlimited===true):capacity?.unlimited===true||capacity?.total_limit==null&&['enterprise','brand_enterprise'].includes(planCode);
   const capacityLimit=capacityUnlimited?null:Number(capacity?.total_limit??brand.limite_visible??0);
   const capacityActive=Number(capacity?.active_products??brand.publicados??0);
   const capacityBase=capacityUnlimited?null:Number(capacity?.base_limit??brand.limite_visible??0);
@@ -681,7 +715,7 @@ async function renderManagement(selectedBrandId=''){
   const subtitle=professional?'Publica y clasifica tus servicios profesionales para que otros usuarios puedan encontrarte y contactarte.':brand.sujeto_tipo==='club'&&!commerceAllowed?'Tu espacio privado de vendedor: catálogo y estadísticas siempre disponibles; Commerce se activa aparte cuando necesites cobrar.':'Tu espacio privado de vendedor: productos, estadísticas, activación, pedidos y finanzas según tu plan.';
   setMainHtml(`<div class="kombax-showcase-page">${showcaseBrand()}${pageHeader(title,subtitle,subviewActions({backId:'showcase-back',closeId:'showcase-close',backLabel:'Volver a Showcase'}),'KOMBAX Showcase')}<div class="showcase-management-head"><label>Espacio gestionado<select id="showcase-brand-select">${managedBrands.map(x=>`<option value="${esc(x.id)}" ${x.id===brand.id?'selected':''}>${esc(x.nombre)} · ${esc(PROVIDER_LABELS[x.sujeto_tipo]||'Perfil')}</option>`).join('')}</select></label><div class="showcase-provider-limit"><strong>${esc(capacityLabel)}</strong><span>${capacityUnlimited?'catálogo ilimitado':'productos activos'}</span>${!capacityUnlimited?`<small>${capacityBase} incluidos${capacityBlocks?` · ${capacityBlocks} bloque${capacityBlocks===1?'':'s'} +25`:''}</small>`:''}</div>${commercialActions}<button class="btn btn-ghost" id="showcase-seller-dashboard">Estadísticas</button></div>${catalogWorkflow}<nav class="kx-showcase-private-nav" aria-label="${esc(t('showcase.navigation.label'))}"><button type="button" class="active" data-showcase-nav="summary">${esc(t('showcase.navigation.summary'))}</button><button type="button" data-showcase-nav="products">${esc(t('showcase.navigation.products'))}</button><button type="button" data-showcase-nav="inquiries">Consultas</button><button type="button" data-showcase-nav="orders" ${!checkoutAvailable?'data-locked="commerce"':''}>${esc(t('showcase.navigation.orders'))}</button><details class="kx-seller-more-tools"><summary>${esc(sellerUI('tools'))}</summary><div><button type="button" data-showcase-nav="stock" ${!checkoutAvailable?'data-locked="commerce"':''}>${esc(t('showcase.navigation.stock'))}</button><button type="button" data-showcase-nav="analytics">${esc(t('showcase.navigation.analytics'))}</button><button type="button" data-showcase-nav="reports">${esc(t('showcase.navigation.reports'))}</button><button type="button" data-showcase-nav="finance" ${!checkoutAvailable?'data-locked="commerce"':''}>${esc(t('showcase.navigation.finance'))}</button><button type="button" data-showcase-nav="commerce">${esc(t('showcase.navigation.commerce'))}</button><button type="button" data-showcase-nav="settings">${esc(t('showcase.navigation.settings'))}</button></div></details></nav>${workspace}${intro}${analyticsStrip}${dashboardStrip}<div class="kx-showcase-products-heading" id="showcase-products-section"><div><span class="page-kicker">CATÁLOGO</span><h3>${professional?'Servicios publicados':'Productos y fichas'}</h3></div>${sellerCapable?'<button type="button" class="btn btn-primary btn-sm" id="showcase-new-item-inline">+ Añadir producto</button>':''}</div><div id="showcase-managed-items"><div class="loading-card">Cargando fichas…</div></div></div>`);
   document.querySelector('.kombax-showcase-page')?.classList.add('is-private');
-  bindSubviewActions(document,{backId:'showcase-back',closeId:'showcase-close',onBack:openPublicShowcaseRoute,onClose:openPublicShowcaseRoute});
+  bindSubviewActions(document,{backId:'showcase-back',closeId:'showcase-close',onBack:scope?.onBack||openPublicShowcaseRoute,onClose:scope?.onBack||openPublicShowcaseRoute});
   document.getElementById('showcase-brand-select')?.addEventListener('change',e=>renderManagement(e.target.value));
   const openNewItem=()=>{if(!capacityUnlimited&&capacityAvailable<=0){toast('Has alcanzado la capacidad activa. Archiva una referencia, solicita +25 o cambia de plan.','warning');openSellerCenter(brand);return;}itemEditor(brand,null,{commerceAllowed,sellerAccountActive});};
   document.getElementById('showcase-new-item')?.addEventListener('click',openNewItem);
@@ -700,11 +734,11 @@ async function renderManagement(selectedBrandId=''){
   document.getElementById('showcase-stock-movements')?.addEventListener('click',()=>openStockMovements(brand));
   document.getElementById('showcase-seller-comms')?.addEventListener('click',()=>openSellerCommunications(brand));
   document.getElementById('showcase-seller-bi')?.addEventListener('click',()=>openSellerBI(brand));
-  document.querySelectorAll('[data-showcase-nav]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.showcaseNav;if(button.dataset.locked){toast(t('showcase.navigation.commerceRequired'),'warning');openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(id==='summary'){document.querySelector('.kx-seller-workspace')?.scrollIntoView({behavior:'smooth',block:'start'});}else if(id==='products'){document.getElementById('showcase-products-section')?.scrollIntoView({behavior:'smooth',block:'start'});}else if(id==='inquiries')openShowcaseProviderInquiries(brand);else if(id==='orders')openSellerOrders(brand);else if(id==='stock')openStockMovements(brand);else if(id==='analytics')openShowcaseAnalytics(brand);else if(id==='reports')openShowcaseReports(brand);else if(id==='finance')openSellerFinance(brand);else if(id==='commerce')openSellerCenter(brand);else if(id==='settings')openShowcaseCommercialPlans(brand,commercialDescriptor);}));
-  document.querySelectorAll('[data-seller-tool]').forEach(button=>button.addEventListener('click',()=>{const toolId=button.dataset.sellerTool,reason=button.dataset.lockReason||'';if(toolId==='products'){document.getElementById('showcase-products-section')?.scrollIntoView({behavior:'smooth',block:'start'});return;}if(toolId==='stats'){openShowcaseAnalytics(brand);return;}if(toolId==='reports'){openShowcaseReports(brand);return;}if(toolId==='reviews'){openSellerReviews(brand);return;}if(toolId==='capacity'){if(reason==='unlimited'){toast('Enterprise ya incluye catálogo ilimitado.');return;}openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(toolId==='seller'){openSellerCenter(brand);return;}if(toolId==='plan'){openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(reason){if(reason==='activation'){toast('Primero activa la cuenta de vendedor.','error');openSellerCenter(brand);return;}if(reason==='commerce'){toast('Esta herramienta requiere Commerce. Tu catálogo y tu cuenta de vendedor siguen disponibles.','error');openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(reason==='enterprise'){toast('Business Intelligence está disponible en Enterprise.','error');openShowcaseCommercialPlans(brand,commercialDescriptor);return;}}if(toolId==='inquiries')openShowcaseProviderInquiries(brand);else if(toolId==='orders')openSellerOrders(brand);else if(toolId==='stock')openStockMovements(brand);else if(toolId==='finance')openSellerFinance(brand);else if(toolId==='communications')openSellerCommunications(brand);else if(toolId==='bi')openSellerBI(brand);}));
+  document.querySelectorAll('[data-showcase-nav]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.showcaseNav;if(!active())return;if(!commerceRoleAllowed&&['orders','stock','finance','commerce','settings'].includes(id)){toast(t('showcase.privateCenter.unavailableBody'),'warning');return;}if(button.dataset.locked){toast(t('showcase.navigation.commerceRequired'),'warning');openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(id==='summary'){document.querySelector('.kx-seller-workspace')?.scrollIntoView({behavior:'smooth',block:'start'});}else if(id==='products'){document.getElementById('showcase-products-section')?.scrollIntoView({behavior:'smooth',block:'start'});}else if(id==='inquiries')openShowcaseProviderInquiries(brand);else if(id==='orders')openSellerOrders(brand);else if(id==='stock')openStockMovements(brand);else if(id==='analytics')openShowcaseAnalytics(brand);else if(id==='reports')openShowcaseReports(brand);else if(id==='finance')openSellerFinance(brand);else if(id==='commerce')openSellerCenter(brand);else if(id==='settings')openShowcaseCommercialPlans(brand,commercialDescriptor);}));
+  document.querySelectorAll('[data-seller-tool]').forEach(button=>button.addEventListener('click',()=>{const toolId=button.dataset.sellerTool,reason=button.dataset.lockReason||'';if(!active())return;if(!commerceRoleAllowed&&['orders','stock','finance','communications','bi'].includes(toolId)){toast(t('showcase.privateCenter.unavailableBody'),'warning');return;}if(toolId==='products'){document.getElementById('showcase-products-section')?.scrollIntoView({behavior:'smooth',block:'start'});return;}if(toolId==='stats'){openShowcaseAnalytics(brand);return;}if(toolId==='reports'){openShowcaseReports(brand);return;}if(toolId==='reviews'){openSellerReviews(brand);return;}if(toolId==='capacity'){if(reason==='unlimited'){toast('Enterprise ya incluye catálogo ilimitado.');return;}openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(toolId==='seller'){openSellerCenter(brand);return;}if(toolId==='plan'){openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(reason){if(reason==='activation'){toast('Primero activa la cuenta de vendedor.','error');openSellerCenter(brand);return;}if(reason==='commerce'){toast('Esta herramienta requiere Commerce. Tu catálogo y tu cuenta de vendedor siguen disponibles.','error');openShowcaseCommercialPlans(brand,commercialDescriptor);return;}if(reason==='enterprise'){toast('Business Intelligence está disponible en Enterprise.','error');openShowcaseCommercialPlans(brand,commercialDescriptor);return;}}if(toolId==='inquiries')openShowcaseProviderInquiries(brand);else if(toolId==='orders')openSellerOrders(brand);else if(toolId==='stock')openStockMovements(brand);else if(toolId==='finance')openSellerFinance(brand);else if(toolId==='communications')openSellerCommunications(brand);else if(toolId==='bi')openSellerBI(brand);}));
   const box=document.getElementById('showcase-managed-items');
   try{
-    const rows=await repos.kombaxShowcase.myItems(brand.id,managementLimit),inventoryMap=new Map((dashboard?.inventory||[]).map(x=>[String(x.id),x])),analyticsMap=new Map((analytics?.products||[]).map(x=>[String(x.id),x]));
+    const rows=await repos.kombaxShowcase.myItems(brand.id,managementLimit);if(!active()||!box?.isConnected)return;const inventoryMap=new Map((dashboard?.inventory||[]).map(x=>[String(x.id),x])),analyticsMap=new Map((analytics?.products||[]).map(x=>[String(x.id),x]));
     box.innerHTML=rows.length?`${sellerCatalogControlsHtml()}<div class="showcase-manage-list kx-r77-product-list">${rows.map(x=>{const inv=inventoryMap.get(String(x.id))||x,perf=analyticsMap.get(String(x.id))||{},service=isProfessionalService(x),image=safeExternal(x.imagen_url);return `<article class="kx-showcase-product-row" data-kx-catalog-state="${esc(x.estado)}" data-kx-catalog-search="${esc([x.nombre,x.sku].filter(Boolean).join(' '))}"><div class="kx-showcase-product-thumb">${image?`<img ${mediaFrameAttrs(x.imagen_presentacion||{},'product')} src="${esc(image)}" alt="${esc(x.nombre)}">`:`<span>${icon(service?'users':'package',{size:26})}</span>`}</div><div class="kx-showcase-product-info"><span class="page-kicker">${service?t('showcase.products.service'):t('showcase.products.product')} · ${esc(x.estado)}${x.destacado?` · ${esc(t('showcase.products.featured'))}`:''}</span><strong>${esc(x.nombre)}</strong><small>${esc(x.product_type||x.categoria_nombre||t('showcase.analytics.uncategorized'))} · ${service?t('showcase.products.contactOnly'):`${stockStatusLabel(inv.stock_status)}${x.sku?` · SKU ${esc(x.sku)}`:''}`} · ${dtFmt(x.actualizado_en)}</small></div><div class="kx-showcase-product-performance"><span><small>${esc(t('showcase.analytics.units'))}</small><b>${Number(perf.units??inv.units_sold??0)}</b></span><span><small>${esc(t('showcase.analytics.views'))}</small><b>${Number(perf.views||0)}</b></span><span><small>${esc(t('showcase.analytics.revenue'))}</small><b>${money((Number(perf.revenue_minor??inv.gmv_minor)||0)/100)}</b></span><span><small>${esc(t('showcase.analytics.stock'))}</small><b>${service?'—':(x.stock??inv.stock??'—')}</b></span></div><div class="row-actions">${x.imagen_url?`<button class="btn btn-ghost btn-sm" data-showcase-frame="${esc(x.id)}">${esc(t('showcase.products.adjustImage'))}</button>`:''}${Array.isArray(x.galeria)&&x.galeria.filter(Boolean).length?`<button class="btn btn-ghost btn-sm" data-showcase-gallery-frame="${esc(x.id)}">${esc(t('showcase.products.adjustGallery'))}</button>`:''}<button class="btn btn-ghost btn-sm" data-showcase-edit="${esc(x.id)}">${esc(t('common.actions.edit'))}</button>${x.estado==='publicado'&&!service?`<button class="btn btn-showcase btn-sm" data-showcase-promote="${esc(x.id)}">${esc(t('showcase.products.promote'))}</button>`:''}${x.estado==='publicado'?`<button class="btn btn-ghost btn-sm" data-showcase-state="archivado" data-showcase-id="${esc(x.id)}">${esc(t('showcase.products.archive'))}</button>`:x.estado==='retirado'?`<span class="kx-retired-label">${esc(t('showcase.products.retiredHistory'))}</span>`:`<button class="btn btn-primary btn-sm" data-showcase-state="publicado" data-showcase-id="${esc(x.id)}">${esc(x.estado==='fuera_capacidad'?t('showcase.products.reactivate'):t('showcase.products.publish'))}</button>`}<button class="btn btn-danger btn-sm" data-showcase-delete="${esc(x.id)}">${icon('trash',{size:14})} ${esc(t('common.actions.delete'))}</button></div></article>`;}).join('')}</div>${rows.length>=managementLimit&&managementLimit<200?`<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-showcase-management">${esc(t('showcase.products.loadOlder'))}</button></div>`:''}`:empty(t('showcase.products.emptyTitle'),professional?t('showcase.products.emptyProfessional'):t('showcase.products.emptyProduct'));
     // A published database row can still be excluded from the public explorer.
     // Explain the current catalogue filter without changing moderation or commerce eligibility.
@@ -726,7 +760,8 @@ async function renderManagement(selectedBrandId=''){
     box.querySelectorAll('[data-showcase-promote]').forEach(b=>b.addEventListener('click',()=>{const row=rows.find(x=>x.id===b.dataset.showcasePromote);if(row)requestShowcasePromotion(row);}));
     box.querySelectorAll('[data-showcase-state]').forEach(b=>b.addEventListener('click',async()=>{try{const row=rows.find(x=>x.id===b.dataset.showcaseId);if(b.dataset.showcaseState==='publicado'&&row&&!isProfessionalService(row)){const check=await repos.kombaxShowcase.productComplianceEditor(row.id);if(check?.commerce_ready!==true){await openProductCompliance(row,{publish:true,onSaved:()=>renderManagement(brand.id)});return;}}confirmDialog(b.dataset.showcaseState==='publicado'?'Publicar ficha':'Archivar ficha',b.dataset.showcaseState==='publicado'?'La información será visible en Showcase.':'La ficha dejará de mostrarse sin eliminar su historial.',async()=>{await repos.kombaxShowcase.itemState(b.dataset.showcaseId,b.dataset.showcaseState);if(b.dataset.showcaseState==='publicado'){const visibility=await readPublicVisibility(backend,'showcase',b.dataset.showcaseId);toast(publicationFeedback('showcase',visibility),visibility.visible?'ok':'warning');}else toast('Ficha archivada');await renderManagement(brand.id);},{confirmText:b.dataset.showcaseState==='publicado'?'Publicar':'Archivar'});}catch(error){setError(error);}}));
     box.querySelectorAll('[data-showcase-delete]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Eliminar producto','Si la ficha no tiene pedidos, valoraciones ni consultas, se eliminará definitivamente. Si existe historial de ventas, reputación o consultas, KOMBAX retirará el producto y conservará todos sus registros y mensajes.',async()=>{const out=await repos.kombaxShowcase.deleteItem(b.dataset.showcaseDelete);toast(out?.retired?'Producto retirado. Se conserva su historial y reputación.':'Producto eliminado definitivamente.');await renderManagement(brand.id);},{confirmText:'Eliminar / retirar',danger:true})));
-  }catch(error){box.innerHTML=empty('No se pudo cargar la gestión',humanError(error)||'Revisa tus permisos.');}
+  }catch(error){if(active()&&box?.isConnected)box.innerHTML=empty('No se pudo cargar la gestión',humanError(error)||'Revisa tus permisos.');}
+  if(active()&&scope){if(section==='products')document.querySelector('[data-showcase-nav="products"]')?.click();else if(['orders','finance'].includes(section))document.querySelector('[data-seller-tool="'+section+'"]')?.click();}
 }
 
 export async function openProfileSellerCenter(profileId){
@@ -734,9 +769,26 @@ export async function openProfileSellerCenter(profileId){
   return openSellerCenter(brand);
 }
 
-export async function renderMyShowcase({profileId=null}={}){
+export async function renderMyShowcase({profileId=null,section='',strictProfileScope=false,onBack}={}){
   activeView='manage';
-  managedBrands=[];
+  managedBrands=[];managedProfileScope=null;privateRenderGeneration++;
+  if(strictProfileScope){
+    const host=document.getElementById('main-view'),context=accountContextKey(state.session);
+    const scope={onBack,valid:()=>Boolean(host?.isConnected&&!state.session?.support_mode&&context===accountContextKey(state.session)&&isManagedWorkspaceActive(profileId)&&managedProfileScope===scope)};
+    managedProfileScope=scope;if(!scope.valid())return;
+    const retry=()=>scope.valid()&&renderMyShowcase({profileId,section,strictProfileScope,onBack});
+    const unavailable=(message)=>{if(!scope.valid())return;setMainHtml(empty(t('showcase.privateCenter.unavailableTitle'),message||t('showcase.privateCenter.unavailableBody'))+'<div class="row-actions"><button type="button" class="btn btn-ghost" id="showcase-strict-back">'+esc(t('common.actions.back'))+'</button><button type="button" class="btn btn-showcase" id="showcase-strict-retry">'+esc(t('showcase.privateCenter.retry'))+'</button></div>');document.getElementById('showcase-strict-back')?.addEventListener('click',()=>onBack?.());document.getElementById('showcase-strict-retry')?.addEventListener('click',retry);};
+    if(!showcaseReleaseReady('brandShowcaseProvider')){unavailable(t('showcase.privateCenter.brandActivationPending'));return;}
+    setMainHtml('<div class="loading-card">'+esc(t('showcase.privateCenter.opening'))+'</div>');
+    try{
+      const [loadedCategories,provider]=await Promise.all([repos.kombaxShowcase.categories(),backend.globalReadRpc('app_kx_brand_showcase_provider_v1',{p_profile_id:profileId})]);if(!scope.valid())return;
+      // A purpose-built read-only RPC returns only the exact authorized identity; v048 may provision other providers.
+      if(!provider||String(provider.perfil_directo_id)!==String(profileId)||provider.sujeto_tipo!=='marca'||provider.estado!=='publicada'||provider.verificada!==true||!provider.id){unavailable(t('showcase.privateCenter.unavailableBody'));return;}
+      if(['orders','finance'].includes(section)&&provider.can_manage_commerce!==true){unavailable(t('showcase.privateCenter.unavailableBody'));return;}
+      categories=loadedCategories;managedBrands=[provider];
+      return renderManagement(provider.id,section);
+    }catch(error){if(scope.valid())unavailable(humanError(error));return;}
+  }
   setMainHtml(`<div class="loading-card">${esc(t('showcase.privateCenter.opening'))}</div>`);
   // Direct profiles (including verified Competitors and Media / Creators) have
   // no club_id. The backend resolves their owned provider with a null club scope.
@@ -765,7 +817,7 @@ export async function renderMyShowcase({profileId=null}={}){
 export async function renderShowcase({entryProduct=null}={}){
   // Public exploration is intentionally independent from any private Seller Center state.
   // Never provision or resolve private workspaces just because the user opens the public catalog.
-  activeView='catalog';
+  activeView='catalog';managedProfileScope=null;privateRenderGeneration++;
   if(!entryProduct){currentQuery='';currentCategory='';}
   managedBrands=[];
   setMainHtml('<div class="loading-card">Cargando KOMBAX Showcase…</div>');

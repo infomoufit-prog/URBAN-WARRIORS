@@ -1,8 +1,9 @@
-import {featureIcon,icon} from '../ui/icons.js';
+import {icon} from '../ui/icons.js';
 import {esc} from '../core/utils.js';
+import {financeWorkspaceCopy as W} from '../i18n/finance-workspace-copy.js';
 import { localizeSystemText } from '../i18n/legacy-runtime.js';
 // Presentation only: does not call financial APIs, modify roles or trigger payment actions.
-export function financeNavigationView(tab, {canCharge=false, canRegisterPayment=false, canHistorical=false, pending=0, locale='es'}={}){
+export function financeNavigationView(tab, {canCharge=false, canRule=canCharge, canRegisterPayment=false, canHistorical=false, pending=0, locale='es'}={}){
  const es=String(locale).startsWith('es');
  const lang=(s,en)=>{if(es)return s;const out=localizeSystemText(s,String(locale).split('-')[0]);return out===s?en:out;};
  const count=Math.max(0,Math.trunc(Number(pending)||0));
@@ -14,9 +15,8 @@ export function financeNavigationView(tab, {canCharge=false, canRegisterPayment=
  lang('Cargos, reglas y recibos del club.','Club charges, automation and receipts.');
  const button=(id,txt,cls='btn-ghost',mark='')=>'<button type="button" class="btn '+cls+'" id="'+id+'">'+(mark?icon(mark,{size:16}):'')+esc(txt)+'</button>';
  const actions=[];
- if(canRegisterPayment&&['summary','charges'].includes(tab))actions.push(button('quick-register-payment',lang('Registrar cobro','Record payment'),'btn-primary','wallet'));
- if(canCharge&&['summary','charges'].includes(tab))actions.push(button('new-charge',lang('Nuevo cargo pendiente','New charge (unpaid)'),canRegisterPayment?'btn-ghost':'btn-primary','plus'));
- if(tab==='automations')actions.push(button('new-rule',lang('Nueva regla de cargos','New charge rule'),'btn-primary','plus'));
+ if(canRegisterPayment&&tab==='charges')actions.push(button('quick-register-payment',W('registeredPayment',locale),'btn-ghost','wallet'));
+ if(tab==='automations'&&canRule)actions.push(button('new-rule',W('newRecurring',locale),'btn-ghost','plus'));
  if(tab==='payments'&&canHistorical)actions.push(button('finance-history-entry',lang('Registrar histórico','Record historical entry'),'btn-ghost','archive'));
  const status=lang('Requiere revisión','Needs review');
  const pendingLabel=lang('Pagos pendientes','Pending payments');
@@ -41,22 +41,40 @@ export function financeNavigationView(tab, {canCharge=false, canRegisterPayment=
 export function showPendingFinance(explorerState){const s=explorerState.payments;Object.assign(s,{query:'',scope:'active',status:'pendiente',offset:0});return 'payments';}
 
 
-const financeNavSections=[
- ['summary','Resumen','Overview','Saldos y actividad','Balances and activity','identity'],
- ['charges','Cargos','Charges','Cuotas y cargos','Fees and charges','payments'],
- ['payments','Pagos','Payments','Revisar y validar','Review and validate','guidance'],
- ['receipts','Recibos','Receipts','Justificantes','Payment receipts','federation'],
- ['methods','Métodos de cobro','Payment methods','Tarjeta y domiciliación','Cards and direct debit','device'],
- ['automations','Reglas de cargos','Charge rules','Programa cuotas y cargos','Schedule fees and charges','arena'],
- ['reports','Informes','Reports','PDF y exportación','PDFs and exports','professional']
-];
-export function financeTabs(active,locale='es'){
- const key=String(locale).split('-')[0];
- const local=(es,en)=>{const translated=localizeSystemText(es,key);return key==='es'||translated!==es?translated:en;};
- const buttons=financeNavSections.map(([id,es,en,hintEs,hintEn,glyph])=>`<button type="button" class="fv2-nav-tile${active===id?' active':''}" id="fv2-tab-${id}" data-tab="${id}" ${active===id?'aria-current="page"':''}><span class="fv2-nav-glyph" aria-hidden="true">${featureIcon(glyph,{size:30})}</span><span class="fv2-nav-label"><strong>${esc(local(es,en))}</strong><small>${esc(local(hintEs,hintEn))}</small></span></button>`);
- const groups=[
-  [local('Día a día','Day to day'),buttons.slice(0,4)],
-  [local('Herramientas','Tools'),buttons.slice(4)]
- ];
- return `<nav class="fv2-tabs fv2-nav-board" aria-label="${esc(local('Secciones de Finanzas','Finance sections'))}">${groups.map(([label,rows])=>`<div class="fv2-nav-group" role="group" aria-label="${esc(label)}"><span class="fv2-nav-group-label" aria-hidden="true">${esc(label)}</span><div class="fv2-nav-grid">${rows.join('')}</div></div>`).join('')}</nav>`;
+// Four fixed sections and two private specialist entries. Secondary legacy tools remain reachable.
+const line=(glyph)=>'<span class="fv2-nav-glyph" aria-hidden="true">'+icon(glyph,{size:23})+'</span>';
+const navButton=(id,key,hint,glyph,locale,{active=false,disabled=false,tab=false}={})=>`<button type="button" class="fv2-nav-tile${active?' active':''}" id="fv2-tab-${id}" ${tab?`data-tab="${id}"`:`data-finance-entry="${id}"`} ${active?'aria-current="page"':''} ${disabled?'disabled aria-disabled="true"':''}><span class="fv2-nav-icon">${line(glyph)}</span><span class="fv2-nav-label"><strong>${esc(W(key,locale))}</strong>${hint?`<small>${esc(W(hint,locale))}</small>`:''}</span></button>`;
+export function financeRegister({canCollection=false,canCharge=false,canExpense=false,locale='es'}={}){
+ const choice=(id,key,glyph,hint='')=>`<button type="button" class="fv2-register-choice" id="${id}">${line(glyph)}<span><strong>${esc(W(key,locale))}</strong>${hint?`<small>${esc(W(hint,locale))}</small>`:''}</span></button>`;
+ const items=[canCollection?choice('finance-register-oneoff','oneoff','wallet','oneoffHint'):'',canCharge?choice('new-charge','charge','user','newCharge'):'',canExpense?choice('finance-register-expense','expense','receipt','expenseHint'):''].filter(Boolean).join('');
+ if(!items)return '';
+ return `<details class="fv2-register" id="finance-register"><summary class="btn btn-primary" aria-label="${esc(W('register',locale))}">${icon('plus',{size:20})}<span>${esc(W('register',locale))}</span>${icon('chevronDown',{size:16})}</summary><div class="fv2-register-options" role="group" aria-label="${esc(W('actions',locale))}">${items}</div></details>`;
+}
+export function financeTabs(active,locale='es',{canCollection=false,canExpense=false,canArchive=false,extra='',legacy=false}={}){
+ const tile=(id,key,hint,glyph,settings={})=>navButton(id,key,hint,glyph,locale,{active:active===id,...settings});
+ const daily=[tile('oneoff','oneoffs','oneoffHint','wallet',{disabled:!canCollection}),tile('payments','reconcile','reconcileHint','checkCircle',{tab:!legacy}),tile('receipts','billing','billingHint','receipt',{tab:!legacy}),tile('expenses','expenses','expenseHint','chart',{disabled:!canExpense})];
+ const privateTools=[canArchive?tile('archive','archive','','archive',{tab:!legacy}):'',canExpense?tile('budget','budget','','clipboard'):'' ].filter(Boolean);
+ const secondary=legacy?extra:[tile('summary','overview','','home',{tab:true}),tile('charges','charges','','user',{tab:true}),tile('methods','methods','','creditCard',{tab:true}),tile('automations','automation','','calendar',{tab:true}),tile('reports','reports','','fileText',{tab:true}),extra].join('');
+ return `<nav class="fv2-tabs fv2-nav-board fv2-workspace-nav" aria-label="${esc(W('direct',locale))}"><div class="fv2-nav-group"><span class="fv2-nav-group-label">${esc(W('direct',locale))}</span><div class="fv2-nav-grid">${daily.join('')}</div></div>${privateTools.length?`<div class="fv2-private-tools">${privateTools.join('')}</div>`:''}<details class="fv2-more-tools" ${['methods','automations','reports','charges'].includes(active)?'open':''}><summary>${icon('more',{size:18})}<span>${esc(W('tools',locale))}</span></summary><div class="fv2-more-grid">${secondary}</div></details>${!canCollection?`<small class="fv2-nav-restriction">${esc(W('oneoffUnavailable',locale))}</small>`:''}</nav>`;
+}
+// Native disclosure keeps keyboard semantics. Close after selection or Escape and restore focus.
+export function bindFinanceRegister(root=document){
+ const details=root.querySelector?.('#finance-register');if(!details)return;
+ const summary=details.querySelector('summary');
+ details.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();details.open=false;summary?.focus();}});
+ details.querySelectorAll('.fv2-register-choice').forEach(button=>button.addEventListener('click',()=>{details.open=false;summary?.focus({preventScroll:true})}));
+}
+
+// Used by finance-owned modal flows. No global modal behavior is changed.
+export function bindFinanceModal({wrap,opener=document.activeElement,hasParent=false,initial='auto'}={}){
+ if(!wrap)return;
+ const dialog=wrap.querySelector('.modal');if(!dialog)return;
+ dialog.classList.add('kx-finance-scoped-modal');dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');
+ const title=wrap.querySelector('.modal-head h2');if(title){title.id='kx-finance-modal-title';dialog.setAttribute('aria-labelledby',title.id)}
+ if(!hasParent){const back=wrap.querySelector('#modal-back');if(back)back.hidden=true;}
+ const focusables=()=>[...dialog.querySelectorAll('button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),a[href],summary,[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&el.getClientRects().length);
+ const next=()=>{if(!wrap.isConnected)return;if(initial==='auto'){const input=dialog.querySelector('input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled])');if(input?.getClientRects().length){input.focus({preventScroll:true});return;}}(focusables()[0]||dialog).focus({preventScroll:true});};
+ dialog.tabIndex=-1;requestAnimationFrame(next);
+ dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const nodes=focusables();if(!nodes.length){e.preventDefault();dialog.focus();return;}const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===dialog)){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+ wrap.addEventListener('kx:modal-before-close',()=>requestAnimationFrame(()=>{if(opener?.isConnected&&opener.getClientRects().length&&(!document.getElementById('modal-layer')||document.getElementById('modal-layer').contains(opener)))opener.focus({preventScroll:true})}),{once:true});
 }

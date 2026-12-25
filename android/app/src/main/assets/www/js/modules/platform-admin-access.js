@@ -1,3 +1,5 @@
+import {ownerHqLink} from '../ui/owner-command-center.js';
+import {ownerCommandCenterCopy as OC} from '../i18n/owner-command-center-copy.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
 import { esc, humanError, dtFmt } from '../core/utils.js';
@@ -30,13 +32,15 @@ function accessMark(){return `<div class="kx-admin-access-mark"><img src="${esc(
 
 function renderCredentials({onCancel,onSuccess,message=''}){
   clearIdle();
-  setAppHtml(`<main class="kx-admin-access-shell"><section class="kx-admin-access-card">${accessMark()}<div class="kx-admin-access-kicker">ACCESO MAESTRO</div><h1>Administración global KOMBAX</h1><p>Acceso independiente del rol de cualquier club. La puerta permanece oculta y solo una cuenta Owner autorizada puede abrir la consola con su correo y contraseña.</p>${message?`<div class="alert alert-warning"><strong>Sesión cerrada</strong><span>${esc(message)}</span></div>`:''}<form id="kx-admin-credentials"><div class="field"><label for="kx-admin-email">Correo autorizado</label><input id="kx-admin-email" name="email" type="email" autocomplete="username" required></div><div class="field"><label for="kx-admin-password">Contraseña</label><input id="kx-admin-password" name="password" type="password" autocomplete="current-password" required></div><div id="kx-admin-access-error" class="login-error" hidden></div><button class="btn btn-primary" id="kx-admin-continue" type="submit">Abrir Consola Owner ${icon('shieldCheck',{size:17})}</button></form><div class="kx-admin-access-footer"><span>La ruta oculta no concede permisos: se valida la cuenta Owner, la contraseña y una sesión administrativa temporal.</span><button class="btn btn-ghost btn-sm" id="kx-admin-cancel" type="button">Salir</button></div></section></main>`);
-  const form=document.getElementById('kx-admin-credentials'),button=document.getElementById('kx-admin-continue'),errorBox=document.getElementById('kx-admin-access-error');
+  setAppHtml(`<main class="kx-admin-access-shell"><section class="kx-admin-access-card">${accessMark()}<div class="kx-admin-access-kicker">ACCESO MAESTRO</div><h1>${esc(OC('ownerLogin'))}</h1><p>${esc(OC('loginDesc'))}</p>${message?`<div class="alert alert-warning"><strong>Sesión cerrada</strong><span>${esc(message)}</span></div>`:''}<form id="kx-admin-credentials"><div class="field"><label for="kx-admin-email">Correo autorizado</label><input id="kx-admin-email" name="email" type="email" autocomplete="username" required></div><div class="field"><label for="kx-admin-password">Contraseña</label><div class="kx-owner-password-field"><input id="kx-admin-password" name="password" type="password" autocomplete="current-password" required><button type="button" id="kx-owner-show-password" class="btn btn-ghost" aria-pressed="false" aria-label="${esc(OC('passwordShow'))}">${icon('eye',{size:18})}</button></div></div><div id="kx-admin-access-error" class="login-error" hidden></div><button class="btn btn-primary" id="kx-admin-continue" type="submit">Abrir Consola Owner ${icon('shieldCheck',{size:17})}</button></form><div class="kx-admin-hq-entry"><div><strong>${esc(OC('hqTitle'))}</strong><p>${esc(OC('hqDesc'))}</p></div>${ownerHqLink({label:OC('hqLogin')})}</div><div class="kx-admin-access-footer"><span>La ruta oculta no concede permisos: se valida la cuenta Owner, la contraseña y una sesión administrativa temporal.</span><button class="btn btn-ghost btn-sm" id="kx-admin-cancel" type="button">Salir</button></div></section></main>`);
+  const form=document.getElementById('kx-admin-credentials'),button=document.getElementById('kx-admin-continue'),errorBox=document.getElementById('kx-admin-access-error'),cancel=document.getElementById('kx-admin-cancel');
+  const pw=document.getElementById('kx-admin-password'),show=document.getElementById('kx-owner-show-password');
+  show?.addEventListener('click',()=>{const reveal=pw.type==='password';pw.type=reveal?'text':'password';show.setAttribute('aria-pressed',String(reveal));show.setAttribute('aria-label',OC(reveal?'passwordHide':'passwordShow'));show.innerHTML=icon(reveal?'eyeOff':'eye',{size:18});});
   form?.addEventListener('submit',async event=>{
-    event.preventDefault();if(!form.reportValidity())return;button.disabled=true;button.textContent='Validando acceso Owner…';errorBox.hidden=true;
+    event.preventDefault();if(!form.reportValidity())return;button.disabled=true;cancel.disabled=true;button.textContent='Validando acceso Owner…';errorBox.hidden=true;
     const fd=new FormData(form);
-    try{await backend.beginPlatformAdminAccess(fd.get('email'),fd.get('password'));toast('Acceso Owner verificado');onSuccess?.();}
-    catch(error){errorBox.hidden=false;errorBox.textContent=humanError(error);button.disabled=false;button.innerHTML=`Abrir Consola Owner ${icon('shieldCheck',{size:17})}`;}
+    try{await backend.beginPlatformAdminAccess(fd.get('email'),fd.get('password'));form.reset();toast('Acceso Owner verificado');onSuccess?.();}
+    catch(error){errorBox.hidden=false;errorBox.textContent=humanError(error);button.disabled=false;cancel.disabled=false;button.innerHTML=`Abrir Consola Owner ${icon('shieldCheck',{size:17})}`;}
   });
   document.getElementById('kx-admin-cancel')?.addEventListener('click',async()=>{await backend.signOutPlatformAdmin().catch(()=>{});onCancel?.();});
 }

@@ -35,13 +35,13 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "42dd01bc40838bf4985178fc26f868b8bacb0987eecb70eb0ebfcdab888d6295",
-          "line": 22
+          "sha256": "9f39e74c1d14f5df28bb182aacebb48b97525420ad6d0227af3f29c1ea4ccaee",
+          "line": 24
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -153,7 +153,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
@@ -198,13 +198,13 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "09721e61432f989fa46a56d8333b43ec6bc8a641d18c59e115c3a8e2aa24af61",
-          "line": 36
+          "sha256": "eb743b7992eebe743eebe362b55b16d2dd389a101b6bea44f55f569ff7d833bf",
+          "line": 38
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -225,13 +225,19 @@
         "Edita únicamente los campos permitidos por tu rol.",
         "Si tu rol permite emitir Sport ID, abre Alumnos y elige KOMBAX Sport ID; verifica los alumnos elegibles antes de emitir un carnet de nivel 1.",
         "En gestión de alumnos prepara altas o revisa archivos; compara las fichas y los posibles duplicados antes de confirmar.",
-        "Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado."
+        "Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.",
+        "En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.",
+        "El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.",
+        "Tras autorización vigente, el club puede emitir una credencial propia. Impresión y foto local opcional tienen consentimientos separados. Si se autoriza retrato, revisa que corresponde al titular; se conserva solo en el dispositivo durante la vista, no se guarda en Storage. Revocación o cambio de vínculo invalida la copia digital/QR.",
+        "En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.",
+        "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
         "Revisa por separado las disciplinas y grupos asignados; no sustituyas la ficha para añadir otra actividad.",
         "Comprueba la autorización del tutor y selecciona el hijo correcto antes de modificar sus datos.",
-        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
+        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.",
+        "No emitir sin consentimiento específico ni tutor legal validado para menores; servicio nuevo desactivado por defecto hasta autorización y validación remota."
       ],
       "troubleshooting": [
         {
@@ -247,13 +253,28 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "09721e61432f989fa46a56d8333b43ec6bc8a641d18c59e115c3a8e2aa24af61",
-          "line": 36
+          "sha256": "eb743b7992eebe743eebe362b55b16d2dd389a101b6bea44f55f569ff7d833bf",
+          "line": 38
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
+        },
+        {
+          "path": "web/js/ui/club-card.js",
+          "sha256": "3d017ab6105f298138a034b8c084207dbdd11d57e7e62c2a74318dc11d086bb0",
+          "line": 16
+        },
+        {
+          "path": "web/js/core/club-card-model.js",
+          "sha256": "e5a575eea0213cef50502a2ad36c41411fe4336845fd406938c59a304c13c634",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/club-card-portrait.js",
+          "sha256": "4b8ff05373d9105f91765d03c40a795916c6d118d175348162667b1501e7a7db",
+          "line": 3
         }
       ],
       "review_status": "source_reviewed",
@@ -378,8 +399,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "42dd01bc40838bf4985178fc26f868b8bacb0987eecb70eb0ebfcdab888d6295",
-          "line": 22
+          "sha256": "9f39e74c1d14f5df28bb182aacebb48b97525420ad6d0227af3f29c1ea4ccaee",
+          "line": 24
         }
       ],
       "review_status": "source_reviewed",
@@ -418,8 +439,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "09721e61432f989fa46a56d8333b43ec6bc8a641d18c59e115c3a8e2aa24af61",
-          "line": 36
+          "sha256": "eb743b7992eebe743eebe362b55b16d2dd389a101b6bea44f55f569ff7d833bf",
+          "line": 38
         }
       ],
       "review_status": "source_reviewed",
@@ -601,20 +622,25 @@
         "Familias y alumnos solo ven la información económica que les corresponde."
       ],
       "steps": [
-        "En Finanzas, usa Día a día para Resumen, Cargos, Pagos o Recibos. Abre Filtros de cargos para filtrar por periodo, alumno o estado. Métodos de cobro, Reglas de cargos e Informes están en Herramientas. Las reglas programan la creación de cargos; no cobran por sí solas.",
+        "En la navegación club revisada, + Registrar ofrece Cobro puntual, Cargo a socio o Gasto según permisos y capacidades activas. Los cuatro accesos directos son Cobros puntuales, Conciliar pagos, Recibos y facturas y Gastos y presupuesto. Más herramientas conserva Resumen, Cargos, Métodos de cobro, Cuotas recurrentes e Informes. Usa los filtros disponibles de periodo, alumno y estado.",
         "Registra o revisa el cobro según tu permiso.",
         "Comprueba que el estado final coincide con el movimiento realizado.",
-        "En Gastos y fiscalidad, una factura de proveedor se registra con su documento interno; el justificante de pago acredita un pago ya realizado y no mueve dinero.",
+        "En Gastos y presupuesto, registra factura de proveedor o gasto con su documento interno; el justificante acredita un pago ya realizado y no mueve dinero. Archivo fiscal limita categorías de la entidad y Presupuesto abre la previsión histórica por proyecto, según permiso.",
         "Comprueba periodo, gastos registrados, pagos acreditados y saldo de caja. Un recibo de cuotas no equivale por sí mismo a una factura fiscal. Los datos fiscales de la entidad son de acceso restringido.",
         "El pago registrado y la emisión de documento son independientes; la falta voluntaria de recibo no supone un fallo financiero, mientras que los recibos automáticos realmente ausentes siguen apareciendo en las comprobaciones.",
         "Saldo pendiente incluye importes no vencidos; deuda vencida solo corresponde a importes cuyo vencimiento se ha superado.",
-        "Comprueba periodo y entidad antes de descargar un informe privado con tablas y gráficos."
+        "Comprueba periodo y entidad antes de descargar un informe privado con tablas y gráficos.",
+        "Si no ves un acceso, comprueba el rol y las capacidades activas; no presupongas que Cobros puntuales, informes, checkout ni nueva conciliación están habilitados. El portal alumno/familia no incluye herramientas de gestor. Assist no acredita un cobro.",
+        "En Presupuesto, si está habilitado el nuevo panel anual, selecciona ejercicio y consulta previsión frente a cobros confirmados y gastos pagados. Sin previsión registrada se muestra «Sin previsión», no cero. Sigue disponible el presupuesto por proyecto.",
+        "En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.",
+        "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
         "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
         "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.",
-        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
+        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.",
+        "Archivo fiscal visible solo para Dirección/Economía autorizadas; el presupuesto histórico separado no representa el saldo bancario disponible."
       ],
       "troubleshooting": [
         {
@@ -630,13 +656,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -645,8 +671,8 @@
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "ae7fde892b1e72aabdb84d5ca78945a277848c0c4ade35c231fdcfcf4b10c2e9",
-          "line": 12
+          "sha256": "ee92164002739959d166481089c48f58b0610e405d20cfe9f4716880e041f254",
+          "line": 73
         },
         {
           "path": "web/js/modules/finance-context.js",
@@ -665,13 +691,38 @@
         },
         {
           "path": "web/js/modules/payments-center.js",
-          "sha256": "33a91b2716eec6b0a58e5a04bcfab8f2f0efbb55139e29d55999cfae5c1c1594",
-          "line": 57
+          "sha256": "a184ee74f38e04e8c5958ae0f2b62b023d97047fed62ed113f1aa42d1b3b00cf",
+          "line": 58
         },
         {
           "path": "web/js/modules/professional-finance.js",
           "sha256": "32a9cae4b29aac49f16e4dc73407796bade85acda7636686e277ebf99851b82e",
           "line": 24
+        },
+        {
+          "path": "web/js/modules/finance-navigation-layout.js",
+          "sha256": "6c74f0e0faef8ec69e827c89b543fc9249c8e9999fe621580f6bbcb2d012d910",
+          "line": 53
+        },
+        {
+          "path": "web/js/modules/manual-reconciliation.js",
+          "sha256": "5ae46e8d0c4180b5e238e04fd4c2c16d3f7cb335da4f2d853afc4d77a1a7d98e",
+          "line": 19
+        },
+        {
+          "path": "web/js/modules/oneoff-collections.js",
+          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "line": 172
+        },
+        {
+          "path": "web/js/modules/annual-cash-budget.js",
+          "sha256": "fe19b16829510c6f0cc368545a24c1abcba074331afa1a4554c7078ef3d1f629",
+          "line": 44
+        },
+        {
+          "path": "web/js/modules/manual-finance-projection.js",
+          "sha256": "05ee305ae4ac02f32b7366481035c8a5c713777fac4ada5d4b79ad26d0234a3d",
+          "line": 35
         }
       ],
       "review_status": "source_reviewed",
@@ -689,7 +740,7 @@
         "Localiza el cobro o mensualidad correspondiente.",
         "Abre el recibo completo desde la acción disponible.",
         "Imprime o conserva el justificante desde la vista preparada.",
-        "En Finanzas, configura Documentos de cobro por categoría: los recibos informativos pueden emitirse automáticamente, a petición manual o no emitirse. Cambiar la política no borra el historial ni altera los pagos.",
+        "En Finanzas → Recibos y facturas, configura Documentos de cobro por categoría si tienes permiso: recibos informativos automáticos, manuales o sin emisión. Cambiar política no borra el historial ni altera los pagos.",
         "Antes de emitir manualmente, revisa el cargo pagado y los datos del documento. El CIF/NIF se oculta del recibo informativo cuando así lo ha configurado la entidad. La factura formal requiere cumplimiento fiscal verificado; el borrador no es una factura emitida.",
         "Una Marca o Federación verificada puede configurar justificantes informativos manuales para ingresos administrativos registrados en su propia identidad. No se certifica el cobro bancario o Stripe ni se emite factura fiscal; revisa la fuente antes de emitir.",
         "Revisa la vista previa PDF previa a la emisión. El documento emitido utiliza los importes y destinatario del registro autorizado.",
@@ -716,13 +767,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         },
         {
           "path": "web/js/modules/billing-documents.js",
@@ -736,8 +787,8 @@
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "e0a555444f9436b7d7ded816adf5181f01dac17b28874ec3d01bc9a0de313128",
-          "line": 171
+          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "line": 172
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -748,6 +799,11 @@
           "path": "web/js/modules/showcase-payment-documents.js",
           "sha256": "9f5d1309df1ee610a70c73d30b0ae934e54b1669df94f27c8d161b19cc9b6f96",
           "line": 14
+        },
+        {
+          "path": "web/js/modules/finance-navigation-layout.js",
+          "sha256": "6c74f0e0faef8ec69e827c89b543fc9249c8e9999fe621580f6bbcb2d012d910",
+          "line": 53
         }
       ],
       "review_status": "source_reviewed",
@@ -791,8 +847,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
         }
       ],
       "review_status": "source_reviewed",
@@ -810,7 +866,12 @@
         "Crea la comunicación y define el contenido.",
         "Selecciona audiencia o contexto cuando corresponda.",
         "Publica y comprueba la notificación resultante.",
-        "Al pedir un aviso desde Assist, revisa el editor nativo; se conserva como borrador hasta una acción autorizada distinta de publicación."
+        "Al pedir un aviso desde Assist, revisa el editor nativo; se conserva como borrador hasta una acción autorizada distinta de publicación.",
+        "Mensajería Social y consultas comerciales de Showcase usan la identidad activa exacta. Para compras y conversaciones Events vinculadas a la cuenta, cambia a Mi actividad personal; no se presentan como mensajes de una entidad distinta.",
+        "Si cambias de espacio o se revoca un permiso, el listado y el hilo de la identidad anterior se invalidan. Vuelve a abrir la conversación desde el contexto correcto; no se muestran contadores de otro actor.",
+        "Cuando la relación está vigente y ambos habilitaron coordinación, desde el intercambio de inscripciones puedes abrir el canal de coordinación existente. Es un trámite bilateral, no un envío automático a todos los clubes. No adjuntes fichas privadas ni datos personales de menores.",
+        "En revisión aislada DEMO 20211, las comunicaciones del evento tienen borrador, aprobación, simulación y lectura con destinatarios exclusivamente de demostración. Nunca envía ni contacta personas reales. Revisar identidad, evento, ámbito y confirmación; si falta autorización, detener y remitir al responsable.",
+        "Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia."
       ],
       "checks": [
         "Abre Mensajería y elige el canal.",
@@ -839,8 +900,28 @@
         },
         {
           "path": "web/js/modules/profile-conversations.js",
-          "sha256": "f6ddbe3c5dd2795ebc9e2e181e4963ab5efa9837d420cbe7b4c5b2fb79fa8467",
-          "line": 8
+          "sha256": "28bfc1dad79dc9875868e073597b02c9cf4f62abd00b80950e0b1fffbba935bd",
+          "line": 14
+        },
+        {
+          "path": "web/js/modules/kombax-social.js",
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc",
+          "line": 898
+        },
+        {
+          "path": "web/js/core/repositories.js",
+          "sha256": "c3d7995fa79c8f98face5160595151a5314a2d476e7a5ff942eee0f17d1719ca",
+          "line": 1294
+        },
+        {
+          "path": "web/js/modules/federation-event-transfer.js",
+          "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
+          "line": 29
+        },
+        {
+          "path": "web/js/modules/event-communications.js",
+          "sha256": "3a5405f66557af7c89355971b49f1b55f2254c243c64e4f9dedb7bc7ecdff64c",
+          "line": 11
         }
       ],
       "review_status": "source_reviewed",
@@ -857,7 +938,13 @@
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
-        "Publica y revisa su visibilidad en el portal."
+        "Publica y revisa su visibilidad en el portal.",
+        "En un evento federativo vinculado, abre Mi Club → Federaciones y licencias → Compartir inscripciones, o el acceso del evento conectado y aprobado, si está habilitado. Assist te guía con vínculo, evento, selección de inscripciones existentes y confirmación; revisa la vista previa y confirma tú. No duplica registros ni genera cobros. La propuesta institucional comparte conteos; no traslada automáticamente nombres privados.",
+        "Solo en revisión DEMO 20211 aislada: el evento interno del club es privado y deportivo, sin exigir Ticketing. Un evento abierto o federado comienza como borrador; la revisión de aval y participación institucional no equivale a aprobación de publicación.",
+        "Para llegada y pesaje oficial, revisa licencia, documento, peso y consentimiento en el evento exacto. QR sin consentimiento vigente no valida la llegada; sin conexión el contador local es anónimo y no confirma ni sincroniza asistencia. El peso declarado nunca se sustituye por el oficial. Las propuestas de emparejamiento no publican combates ni certifican aptitud médica.",
+        "Revisión aislada 20212: para una competición federada, comprueba el panel de autorizaciones, política deportiva, oficiales y pruebas requeridas. La autorización se liga al evento y versión vigentes; confirmar la publicación es una acción independiente y la falta de evidencia o su revocación impide considerar el evento oficial.",
+        "El club con participación vigente puede preparar la propuesta de inscripción de su propio competidor adulto elegible. El titular revisa, confirma o retira desde su identidad deportiva; una propuesta no es alta ni licencia confirmada. La confirmación canónica mantiene la inscripción pendiente hasta que el responsable autorizado la revise. No se cobra ni se publica automáticamente.",
+        "En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -879,13 +966,58 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "57a64ed16a165c6938a33c3e50bd1288afb98edfc43bdb31faed2739bd0e71e5",
-          "line": 146
+          "sha256": "693b225cb9afef4edda05e659d48c35956afcb29505e5ab24ed2b04dbf443a99",
+          "line": 161
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
-          "line": 858
+          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "line": 911
+        },
+        {
+          "path": "web/js/modules/federation-event-transfer.js",
+          "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
+          "line": 29
+        },
+        {
+          "path": "web/js/modules/event-federation-coordination.js",
+          "sha256": "2ea91c2f80afccf7fa2ee306551abb18702542b6de32ff55f29686e2a1d6ed64",
+          "line": 17
+        },
+        {
+          "path": "web/js/modules/event-matchmaking.js",
+          "sha256": "2535f8d4a84c841749c3b1d130ef3d06fe661652a6a36ed251251b86e99c8175",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/event-sport-control.js",
+          "sha256": "83083dfdb1aa23b7dcb20c107de9f1857816eda80afcff3892b44fc1c2ceb35f",
+          "line": 11
+        },
+        {
+          "path": "web/js/modules/event-communications.js",
+          "sha256": "3a5405f66557af7c89355971b49f1b55f2254c243c64e4f9dedb7bc7ecdff64c",
+          "line": 11
+        },
+        {
+          "path": "web/js/modules/federated-competition-report.js",
+          "sha256": "6b0d554f2558f9214fb21298bfd731b7bc98c9a2659adf59cff9c372b6a324ce",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/event-club-registration.js",
+          "sha256": "5f8e473bf9d077f70193428423b2f4d642eb18490a9a56f48173e09509d03ea1",
+          "line": 7
+        },
+        {
+          "path": "web/js/modules/event-publication.js",
+          "sha256": "f82b78bf674dfe795319bc833d72fa2d60bc549d0a790f9bc368f9d45c679c53",
+          "line": 14
+        },
+        {
+          "path": "web/js/modules/event-ticket-access-reader.js",
+          "sha256": "724a83c3a3bdc8efd81fa33cc14fc4e38a81bc5cdd63a18adcf4f8aae604f034",
+          "line": 13
         }
       ],
       "review_status": "source_reviewed",
@@ -968,8 +1100,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c",
-          "line": 383
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc",
+          "line": 898
         },
         {
           "path": "web/js/modules/social-network.js",
@@ -1013,8 +1145,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
-          "line": 138
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
+          "line": 143
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -1062,8 +1194,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
-          "line": 138
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
+          "line": 143
         }
       ],
       "review_status": "source_reviewed",
@@ -1119,8 +1251,13 @@
         },
         {
           "path": "web/js/modules/entity-documents.js",
-          "sha256": "8ee227d9def416cc03a40b053bcf54662c9f37d72e3bbe346ebd004e7423f982",
-          "line": 14
+          "sha256": "1c95f6ec2b29d603f7e48e5498ce9e1d57ac8edc770b608cb03c2358b2fcd5df",
+          "line": 16
+        },
+        {
+          "path": "web/js/modules/finance-navigation-layout.js",
+          "sha256": "6c74f0e0faef8ec69e827c89b543fc9249c8e9999fe621580f6bbcb2d012d910",
+          "line": 53
         }
       ],
       "review_status": "source_reviewed",
@@ -1198,8 +1335,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -1297,7 +1434,9 @@
       "steps": [
         "Baja hasta Condiciones y privacidad en esta misma pantalla.",
         "Lee la versión vigente antes de aceptar o retirar un consentimiento.",
-        "Usa el centro de eliminación si necesitas iniciar el cierre de tu cuenta."
+        "Usa el centro de eliminación si necesitas iniciar el cierre de tu cuenta.",
+        "El retiro de una fotografía privada de Sport ID desactiva inmediatamente su acceso y programa eliminación segura. Las copias impresas ya distribuidas no pueden eliminarse a distancia. El retiro de cuenta se conserva como acceso independiente si la función se activa posteriormente. No hay foto persistente de 16–17 ni exposición de menores.",
+        "Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. El módulo y el retrato permanecen desactivados hasta revisión de la migración y procedimiento de tutela."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1319,8 +1458,8 @@
       "sources": [
         {
           "path": "web/js/modules/support-privacy.js",
-          "sha256": "04c2e555e858722ad6fba924f7d12f8b3f52f6922aa67bc6cb61f428b612cf2d",
-          "line": 21
+          "sha256": "f7f7d9159e4528ba9871b9c7d5e5854060e6d16102e20e78af4325617a3f80ca",
+          "line": 82
         },
         {
           "path": "web/js/modules/account-security.js",
@@ -1336,6 +1475,41 @@
           "path": "web/js/modules/moderation-notices.js",
           "sha256": "3b192d15a87f7246c8fdf4e40101feb14d1fb22006500a95f6adb4e8732340c8",
           "line": 5
+        },
+        {
+          "path": "web/js/ui/sport-id.js",
+          "sha256": "72c2ffed068632a536684ae7837940e7931ebdf3b4126d54e350bd172bc15bae",
+          "line": 75
+        },
+        {
+          "path": "web/js/core/sport-id-photo.js",
+          "sha256": "7b4d483c68a6ffa475de1c22b0869e394efa630fe34fabfd3207444ea5b2a0b0",
+          "line": 4
+        },
+        {
+          "path": "web/js/ui/sport-id-portrait-privacy.js",
+          "sha256": "6fdd1e089427d0d055c13782f0295e1af7a1bdda0404090a82aeb0ef08683da1",
+          "line": 8
+        },
+        {
+          "path": "web/js/ui/club-card.js",
+          "sha256": "3d017ab6105f298138a034b8c084207dbdd11d57e7e62c2a74318dc11d086bb0",
+          "line": 16
+        },
+        {
+          "path": "web/js/core/club-card-model.js",
+          "sha256": "e5a575eea0213cef50502a2ad36c41411fe4336845fd406938c59a304c13c634",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/club-card-portrait.js",
+          "sha256": "4b8ff05373d9105f91765d03c40a795916c6d118d175348162667b1501e7a7db",
+          "line": 3
+        },
+        {
+          "path": "web/js/core/support-privacy-rpc.js",
+          "sha256": "9a14150bd827dc97207f097d549758bb2399a046e9d5c17bf9bb6e269294f8d2",
+          "line": 15
         }
       ],
       "review_status": "source_reviewed",
@@ -1374,8 +1548,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -1414,8 +1588,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -1454,8 +1628,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -1534,8 +1708,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "57a64ed16a165c6938a33c3e50bd1288afb98edfc43bdb31faed2739bd0e71e5",
-          "line": 146
+          "sha256": "693b225cb9afef4edda05e659d48c35956afcb29505e5ab24ed2b04dbf443a99",
+          "line": 161
         }
       ],
       "review_status": "source_reviewed",
@@ -1655,8 +1829,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c",
-          "line": 383
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc",
+          "line": 898
         }
       ],
       "review_status": "source_reviewed",
@@ -1695,8 +1869,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
-          "line": 138
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
+          "line": 143
         }
       ],
       "review_status": "source_reviewed",
@@ -1735,8 +1909,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -1775,8 +1949,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06",
-          "line": 97
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed",
@@ -1799,13 +1973,18 @@
         "Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública.",
         "Desde Mi perfil o Mis espacios, abre KOMBAX Sport ID para solicitar o imprimir la acreditación física si tienes 16 años cumplidos.",
         "El carnet deportivo digital y el Sport ID físico imprimible son independientes; revisa titular, estado y vigencia. El QR de una copia privada se omite si no corresponde.",
-        "Sport ID desde 16 años cumplidos con cuenta propia elegible; los niveles superiores requieren aprobación Owner. Un club solo puede emitir para su alumno activo vinculado."
+        "Sport ID desde 16 años cumplidos con cuenta propia elegible; los niveles superiores requieren aprobación Owner. Un club solo puede emitir para su alumno activo vinculado.",
+        "Sport ID físico: nivel 1 automático cuando reúne los requisitos; los niveles 2 y 3 pasan por Owner. Una copia impresa o descargada anteriormente no puede retirarse del papel, pero el QR se invalida con revocación.",
+        "El retrato de Sport ID es independiente del avatar y del carnet digital. La foto local no se sube; el guardado privado opcional para titular adulto exige consentimiento específico y la nueva capacidad verificada. Para 16 y 17 años, foto exclusivamente local y sin publicación automática. No se ha habilitado persistencia en producción.",
+        "Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.",
+        "El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
         "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
         "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.",
-        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
+        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.",
+        "La foto privada no concede verificación ni modifica el nivel; no prometer guardado persistente si el flag está apagado."
       ],
       "troubleshooting": [
         {
@@ -1828,6 +2007,31 @@
           "path": "web/js/modules/sports-profile.js",
           "sha256": "c603dc83cc437f968ad9d0ea480ad61693a1fbb1c9bd391e8514f6db55cada9f",
           "line": 21
+        },
+        {
+          "path": "web/js/ui/sport-id.js",
+          "sha256": "72c2ffed068632a536684ae7837940e7931ebdf3b4126d54e350bd172bc15bae",
+          "line": 75
+        },
+        {
+          "path": "web/js/core/sport-id-photo.js",
+          "sha256": "7b4d483c68a6ffa475de1c22b0869e394efa630fe34fabfd3207444ea5b2a0b0",
+          "line": 4
+        },
+        {
+          "path": "web/js/ui/club-card.js",
+          "sha256": "3d017ab6105f298138a034b8c084207dbdd11d57e7e62c2a74318dc11d086bb0",
+          "line": 16
+        },
+        {
+          "path": "web/js/core/club-card-model.js",
+          "sha256": "e5a575eea0213cef50502a2ad36c41411fe4336845fd406938c59a304c13c634",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/club-card-portrait.js",
+          "sha256": "4b8ff05373d9105f91765d03c40a795916c6d118d175348162667b1501e7a7db",
+          "line": 3
         }
       ],
       "review_status": "source_reviewed",
@@ -1903,7 +2107,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
@@ -1950,7 +2154,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
@@ -1975,8 +2179,9 @@
         "Usa Mi perfil en el menú de tu espacio activo y los accesos de cuenta, sin confundir la identidad personal con la organización que gestionas.",
         "Mi actividad personal es un espacio de cuenta que no requiere crear un perfil público. Mis espacios sirve para cambiar; Gestionar cuenta sirve para gestionar identidades.",
         "Mis espacios es un selector; entra en Gestionar cuenta para editar Mis identidades y vinculaciones.",
-        "La cabecera y el menú muestran el contexto activo y recuperan el espacio autorizado al recargar o usar Atrás.",
-        "La lista de activación de Marca/Federación/Competidor muestra el estado, nunca activa por sí sola una verificación."
+        "La cabecera y el menú muestran el contexto activo; recarga, Atrás y Adelante restauran solo la identidad autorizada de la cuenta actual. Si un vínculo ya no es válido, vuelve a Mis espacios; no se elige silenciosamente otra identidad.",
+        "La lista de activación de Marca/Federación/Competidor muestra el estado, nunca activa por sí sola una verificación.",
+        "En Federación, Marca y Competidor, Inicio muestra como máximo cinco accesos rápidos; las demás herramientas están agrupadas en el menú lateral. Mi perfil abre los carnets personales sin duplicar el acceso al Sport ID imprimible."
       ],
       "checks": [
         "Comprueba identidad, rol y entidad de la cabecera y el marcador de espacio activo.",
@@ -1997,18 +2202,28 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "18ca788e717928a84f29099fd01dbb7e2c706f4189ae2b465739e81982d5d51b",
-          "line": 92
+          "sha256": "b42c04f28487981e17ebc4bc21afa003d588902cd19cb7bf483380b915563699",
+          "line": 100
         },
         {
           "path": "web/js/modules/kombax-home.js",
           "sha256": "752a32326785842b1920b0dfe5dbafd800e9a33bc2a7886592f861ecb4a3e4f5",
           "line": 44
+        },
+        {
+          "path": "web/js/core/workspace-location.js",
+          "sha256": "f6cc102e5a4b909420c3cca990087437087735f7e3cf4d0dc486718418085acf",
+          "line": 2
+        },
+        {
+          "path": "web/js/core/context-isolation-20083.js",
+          "sha256": "3315bf22127e0e2d7f4816fad68d7f2706eb28adb3c566de14f1fb29537910b7",
+          "line": 50
         }
       ],
       "review_status": "source_reviewed",
@@ -2066,7 +2281,8 @@
         "Pulsa Editar y selecciona la foto de perfil o el banner, según corresponda.",
         "Guarda y revisa la vista pública.",
         "Añadir una foto al álbum es una acción distinta de cambiar la foto principal.",
-        "No uses datos no guardados como peso, altura, alcance o guardia. El perfil público y el carnet deportivo pueden tener privacidad distinta."
+        "No uses datos no guardados como peso, altura, alcance o guardia. El perfil público y el carnet deportivo pueden tener privacidad distinta.",
+        "La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2092,7 +2308,7 @@
         },
         {
           "path": "web/js/modules/profile-administration.js",
-          "sha256": "fc27b35830f64fbcf3090a06a57bcc13d82a51e14637401b899ca4af2712d3b8",
+          "sha256": "9763585a05dca55d8dcaa630d656ae06ba2368c43aabcee00acdcca72af98d4b",
           "line": 11
         },
         {
@@ -2117,8 +2333,8 @@
         },
         {
           "path": "web/js/modules/kombax-discovery.js",
-          "sha256": "fc21f7e915fd86736f199701464e405926f40abff1aef271f8717451f5557d3b",
-          "line": 69
+          "sha256": "9dcd634c2925fa7910dbdc736749878f5f86b272dfa303527151d652cdec7d0a",
+          "line": 74
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -2134,6 +2350,16 @@
           "path": "web/js/modules/sport-digital-print.js",
           "sha256": "ba620f53f5167eea88e12eea73d72a54093bf30dd040f00d482cab848d8ed01d",
           "line": 7
+        },
+        {
+          "path": "web/js/ui/sport-id.js",
+          "sha256": "72c2ffed068632a536684ae7837940e7931ebdf3b4126d54e350bd172bc15bae",
+          "line": 75
+        },
+        {
+          "path": "web/js/core/sport-id-photo.js",
+          "sha256": "7b4d483c68a6ffa475de1c22b0869e394efa630fe34fabfd3207444ea5b2a0b0",
+          "line": 4
         }
       ],
       "review_status": "source_reviewed",
@@ -2145,10 +2371,11 @@
       "meaning": "Catálogo y activación como vendedor",
       "prerequisites": [],
       "steps": [
-        "Abre Mi Showcase desde esta identidad.",
-        "Revisa la solicitud de vendedor y los requisitos comerciales.",
-        "Prepara la ficha y su documentación de seguridad cuando corresponda.",
-        "Publicar, vender y cobrar dependen de la verificación y del servicio activo."
+        "Abre Mi Showcase desde esta identidad. En Mi Marca, Pedidos y Catálogo abren únicamente la tienda de la identidad activa, si el nuevo acceso está habilitado.",
+        "Revisa la solicitud de vendedor y los requisitos comerciales; la cuenta o marca verificada no implica venta ni Stripe activo.",
+        "Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda.",
+        "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
+        "Pedidos y tesorería: revisa estado real de pago, reembolso y documentación. La factura borrador PDF no es una factura fiscal SIF; no se emite por el mero intento de pago. Si cambias de contexto, reabre el pedido de la identidad correcta."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2169,13 +2396,18 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
-          "line": 138
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
+          "line": 143
         },
         {
           "path": "web/js/modules/profile-operations.js",
           "sha256": "d282533115bf43b578eaa841e2a3b3257d491b4a509e1ff9582be62fd52db789",
           "line": 48
+        },
+        {
+          "path": "web/js/core/commerce-context-guard.js",
+          "sha256": "b3947775c68fcc4c783e4223083ca4dda4521482335c19982c230d835d8f293d",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -2190,7 +2422,10 @@
         "Abre la gestión de eventos de tu identidad.",
         "Prepara el evento, fechas y aforo.",
         "Consulta la activación puntual y los requisitos del ticketing.",
-        "Completa los requisitos comerciales antes de publicar o cobrar entradas."
+        "Completa los requisitos comerciales antes de publicar o cobrar entradas.",
+        "Ventas y entradas requieren organizador exacto. Los documentos conservan la marca y banner autorizados; los tickets DEMO no sirven para el acceso. Los recibos de pago requieren evidencia conciliada; la factura PDF voluntaria es un borrador no fiscal.",
+        "En el candidato DEMO 20211 aislado, el organizador puede revisar la coordinación institucional y proponer encuentros privados, con requisitos explícitos de edad, peso, licencia, modalidad y experiencia. Se exige revisión humana; la función no publica ni certifica una fight card oficial. No se ha certificado el circuito completo.",
+        "En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2211,13 +2446,13 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
-          "line": 858
+          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "line": 911
         },
         {
           "path": "web/js/modules/professional-operations.js",
-          "sha256": "358c508384bc332f1ecb7361c696cc136a76578dce3e712d8890d851828db037",
-          "line": 34
+          "sha256": "a1a60a02a9fcb84f572435310420ee33fbe84cc5c62df8522376755d1d9c1dc2",
+          "line": 37
         },
         {
           "path": "web/js/modules/competition-preparation.js",
@@ -2228,6 +2463,51 @@
           "path": "web/js/modules/kombax-event-visuals.js",
           "sha256": "7ef7e44f3178a2a836165913444c400a7e47d15da6ade87e26ea592325c60d11",
           "line": 17
+        },
+        {
+          "path": "web/js/core/commerce-context-guard.js",
+          "sha256": "b3947775c68fcc4c783e4223083ca4dda4521482335c19982c230d835d8f293d",
+          "line": 14
+        },
+        {
+          "path": "web/js/modules/event-federation-coordination.js",
+          "sha256": "2ea91c2f80afccf7fa2ee306551abb18702542b6de32ff55f29686e2a1d6ed64",
+          "line": 17
+        },
+        {
+          "path": "web/js/modules/event-license-consent.js",
+          "sha256": "a243d1f81c9ecc4e02e71eb88276a162365d5f9995274d256f8f09248f1093c6",
+          "line": 8
+        },
+        {
+          "path": "web/js/modules/event-matchmaking.js",
+          "sha256": "2535f8d4a84c841749c3b1d130ef3d06fe661652a6a36ed251251b86e99c8175",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/event-sport-control.js",
+          "sha256": "83083dfdb1aa23b7dcb20c107de9f1857816eda80afcff3892b44fc1c2ceb35f",
+          "line": 11
+        },
+        {
+          "path": "web/js/modules/event-communications.js",
+          "sha256": "3a5405f66557af7c89355971b49f1b55f2254c243c64e4f9dedb7bc7ecdff64c",
+          "line": 11
+        },
+        {
+          "path": "web/js/modules/federated-competition-report.js",
+          "sha256": "6b0d554f2558f9214fb21298bfd731b7bc98c9a2659adf59cff9c372b6a324ce",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/event-publication.js",
+          "sha256": "f82b78bf674dfe795319bc833d72fa2d60bc549d0a790f9bc368f9d45c679c53",
+          "line": 14
+        },
+        {
+          "path": "web/js/modules/event-ticket-access-reader.js",
+          "sha256": "724a83c3a3bdc8efd81fa33cc14fc4e38a81bc5cdd63a18adcf4f8aae604f034",
+          "line": 13
         }
       ],
       "review_status": "source_reviewed",
@@ -2239,16 +2519,17 @@
       "meaning": "Campañas y colaboraciones de marca",
       "prerequisites": [],
       "steps": [
-        "En Mi Marca abre Negocio y catálogo.",
-        "Elige Campañas o Colaboraciones.",
-        "Revisa las capacidades del plan y prepara la propuesta.",
-        "La ayuda no publica campañas ni confirma acuerdos.",
-        "Mi Marca usa el mismo esquema premium de acceso que Club/Federación; su centro de actividad y Business Hub conservan permisos propios."
+        "En Mi Marca tienes cinco accesos principales: Business Hub, Pedidos, Catálogo, Campañas y patrocinios y Finanzas de la marca. Más agrupa herramientas secundarias.",
+        "Abre Campañas y patrocinios o Business Hub y selecciona Campañas, Colaboraciones o Patrocinios, según permisos.",
+        "Para un borrador de campaña, comprueba título, fechas y presupuesto antes de confirmar. Vuelve a abrir la campaña para comprobar su guardado.",
+        "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
+        "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
         "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
-        "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado."
+        "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.",
+        "El catálogo y los pedidos no deben usar el proveedor de otra identidad; el nuevo acceso depende de la capacidad brandShowcaseProvider y no está certificado en producción."
       ],
       "troubleshooting": [
         {
@@ -2269,8 +2550,13 @@
         },
         {
           "path": "web/js/modules/brand-business.js",
-          "sha256": "bde66092ecf8de3b8eef1dd0a914f6c4f3adb1c3e8f48d5f96cbfc82cba1e6d2",
-          "line": 79
+          "sha256": "9a3e4aff614b8034d992e39f625daa9d7870fd798f0237fa35b4fd18990e3fd5",
+          "line": 92
+        },
+        {
+          "path": "web/js/ui/brand-home.js",
+          "sha256": "b2a13981d0242647012a06a7488c32bdedbf06e3ae57c463836162ff68865621",
+          "line": 21
         }
       ],
       "review_status": "source_reviewed",
@@ -2283,10 +2569,17 @@
       "prerequisites": [],
       "steps": [
         "Entra en Mi Federación.",
-        "Abre Gestión federativa y selecciona Federados, Licencias o Clubes relacionados.",
+        "En Mi Federación usa los cinco accesos directos: Administración federativa, Mis federados, Licencias, Clubes afiliados y Finanzas de mi organización. Las demás herramientas (incluidos documentos, Social, Descubrir, Events y Showcase) están agrupadas en Más; algunos accesos requieren permisos adicionales.",
         "Revisa las solicitudes y documentación antes de validarlas.",
         "Las decisiones reservadas al titular conservan su autorización.",
-        "La verificación, el archivo privado y la actividad son estados distintos; consulta el checklist de activación sin conceder derechos por el estado mostrado."
+        "La verificación, el archivo privado y la actividad son estados distintos; consulta el checklist de activación sin conceder derechos por el estado mostrado.",
+        "En Finanzas de mi organización, cuando el presupuesto anual esté habilitado, selecciona ejercicio y moneda. La ejecución corresponde a los movimientos manuales confirmados de esa federación; las propuestas pendientes y pagos externos no se contabilizan.",
+        "En Inicio: Administración federativa, Mis federados, Licencias, Clubes afiliados y Finanzas. En el menú lateral están coordinación, archivo, equipo, cobros, Assist y migración, según permisos. La afiliación no concede acceso a datos privados del club; los expedientes federativos conservan su propio permiso.",
+        "En Administración federativa → Competiciones, abre Inscripciones recibidas si la capacidad está habilitada. Comprueba afiliación y coordinación activas, evento organizado y propuesta exacta. Revisa agregados, confirma o rechaza, consulta el historial y cancela cuando proceda. Los autoinscritos adultos de Events ya autorizados al organizador se muestran por separado. Sin autorización individual comprobada no se trasladan fichas privadas ni datos de menores.",
+        "En revisión aislada DEMO 20211: el organizador solicita aval y participación a la entidad exacta; cada club acepta su propio ámbito y cupo. Un cambio material del evento invalida la aceptación anterior. Una aceptación no habilita publicación oficial ni concede una licencia.",
+        "En Mis licencias, el titular adulto puede revisar y confirmar autorización para ese evento, inscripción y licencia exactos, y retirarla. Sin licencia vigente, titular, inscripción y consentimiento comprobados no se declara apto. Alta delegada de inscritos y publicación oficial aún no certificadas.",
+        "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
+        "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -2294,7 +2587,8 @@
         "Competiciones: utiliza Events para las inscripciones y resultados oficiales; la planificación de categorías, pesaje, arbitraje y criterios de clasificación es preparatoria.",
         "Tarifas y propuestas: el club acepta o rechaza un importe informativo; no crea deuda, no ejecuta pagos ni emite factura fiscal.",
         "Coordinación: ambas partes deben aceptar el canal y las solicitudes, respuestas e historial corresponden solo a esa relación; no envía correo ni push por defecto.",
-        "Estadísticas: utiliza únicamente registros permitidos y datos del corte actual, sin inventar históricos, territorios ni identidad de deportistas en informes agregados. Si una capacidad no está habilitada, no ofrezcas ejecutarla."
+        "Estadísticas: utiliza únicamente registros permitidos y datos del corte actual, sin inventar históricos, territorios ni identidad de deportistas en informes agregados. Si una capacidad no está habilitada, no ofrezcas ejecutarla.",
+        "Un indicador «Sin datos aún» no significa cero; el acceso directo no concede permiso sobre otro club ni una identidad ajena."
       ],
       "troubleshooting": [
         {
@@ -2315,8 +2609,8 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "12e490855b4b4a7114898b2c5eb133578370b1ef5627c8e14e0224012cc7dc02",
-          "line": 44
+          "sha256": "3d66e6de7f19b43246e12fc26a4db3622773ebd2bfa5819ed7914a877c6bf7f0",
+          "line": 80
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -2335,13 +2629,13 @@
         },
         {
           "path": "web/js/modules/federation-renewals.js",
-          "sha256": "01ed120624ad325659d943e3db193e72f249b88861842a7c570d40b42135e2a9",
+          "sha256": "b0fd16089ebb8b910bb0ab619d5a13626791e2003db4cd6345a5f6cd5a7facf7",
           "line": 11
         },
         {
           "path": "web/js/modules/federation-competitions.js",
-          "sha256": "a64eb1340d5bb33bed72387ffbd605cbc27a79208c9b76f3a0ca1b7ddaba8fbf",
-          "line": 18
+          "sha256": "edd2650da814e6ce1c577a20dc62dbf4ec14cebb2c820d9d5e7fd343ab30b2a6",
+          "line": 20
         },
         {
           "path": "web/js/modules/federation-finance.js",
@@ -2357,6 +2651,51 @@
           "path": "web/js/modules/federation-statistics.js",
           "sha256": "6684d8b29b1cebbf15ea96b5fbe548dee9bac42a0472dad8c11ab8a18b6cb40c",
           "line": 22
+        },
+        {
+          "path": "web/js/modules/annual-cash-budget.js",
+          "sha256": "fe19b16829510c6f0cc368545a24c1abcba074331afa1a4554c7078ef3d1f629",
+          "line": 44
+        },
+        {
+          "path": "web/js/modules/brand-finance.js",
+          "sha256": "230adb0f1ea46bb1b7ddb2cf3ad4bd01c46c5b10a39b4b946bd2270ba6f6a798",
+          "line": 30
+        },
+        {
+          "path": "web/js/ui/federation-home.js",
+          "sha256": "4aa329c08c94e92fd95fd01971d21d0aaa8522741732f9ab1ae50a917d69cf89",
+          "line": 45
+        },
+        {
+          "path": "web/js/modules/federation-event-transfer.js",
+          "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
+          "line": 29
+        },
+        {
+          "path": "web/js/modules/event-federation-coordination.js",
+          "sha256": "2ea91c2f80afccf7fa2ee306551abb18702542b6de32ff55f29686e2a1d6ed64",
+          "line": 17
+        },
+        {
+          "path": "web/js/modules/event-license-consent.js",
+          "sha256": "a243d1f81c9ecc4e02e71eb88276a162365d5f9995274d256f8f09248f1093c6",
+          "line": 8
+        },
+        {
+          "path": "web/js/modules/federated-competition-report.js",
+          "sha256": "6b0d554f2558f9214fb21298bfd731b7bc98c9a2659adf59cff9c372b6a324ce",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/event-club-registration.js",
+          "sha256": "5f8e473bf9d077f70193428423b2f4d642eb18490a9a56f48173e09509d03ea1",
+          "line": 7
+        },
+        {
+          "path": "web/js/modules/event-publication.js",
+          "sha256": "f82b78bf674dfe795319bc833d72fa2d60bc549d0a790f9bc368f9d45c679c53",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -2406,11 +2745,11 @@
       "meaning": "Crear una solicitud de cobro no equivale a recibir dinero. Cuando esté habilitado Cobros puntuales, puede prepararse para un alumno vinculado o un cliente externo.",
       "prerequisites": [],
       "steps": [
-        "Abre Finanzas y pulsa + Nuevo cargo, si tu rol dispone de esa acción.",
+        "En Finanzas, pulsa + Registrar → Cargo a socio cuando esté habilitado. Los siguientes pasos son para cargos a socios; para un cobro puntual de alumno o cliente externo, elige + Registrar → Cobro puntual si está disponible y revisa destinatario, importe, método y fecha en su formulario independiente.",
         "Escoge categoría y concepto; selecciona los alumnos, un grupo, una disciplina o todos los activos.",
         "Indica importe, periodo y vencimiento; añade observaciones si hacen falta.",
         "Revisa los destinatarios y el total antes de pulsar Crear cargos.",
-        "Comprueba el cargo en Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario."
+        "Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario."
       ],
       "checks": [
         "Comprueba destinatario, importe, concepto, fecha y método habilitado. La tarjeta requiere además la activación independiente del checkout y un vendedor preparado.",
@@ -2433,23 +2772,28 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "e0a555444f9436b7d7ded816adf5181f01dac17b28874ec3d01bc9a0de313128",
-          "line": 171
+          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "line": 172
         },
         {
           "path": "web/js/modules/oneoff-collection-view.js",
           "sha256": "1657a193d4a7afe54bbf015204aba63800107754164a5f5d82d2dbac8dd1462f",
           "line": 12
+        },
+        {
+          "path": "web/js/modules/finance-navigation-layout.js",
+          "sha256": "6c74f0e0faef8ec69e827c89b543fc9249c8e9999fe621580f6bbcb2d012d910",
+          "line": 53
         }
       ],
       "review_status": "source_reviewed",
@@ -2461,11 +2805,11 @@
       "meaning": "Registrar cobro anota dinero recibido; no ordena pagos ni transferencias. El cobro puntual requiere la confirmación correspondiente al método.",
       "prerequisites": [],
       "steps": [
-        "En Finanzas, localiza el cargo pendiente del alumno y abre su detalle.",
+        "En Finanzas, abre Más herramientas → Cargos y localiza el cargo pendiente del alumno. Abre su detalle.",
         "Utiliza la acción de cobro o registro de pago que tengas autorizada.",
         "Indica importe, fecha y método. Para un pago parcial, registra solo lo recibido.",
         "Confirma una sola vez y comprueba el saldo restante y el estado del pago.",
-        "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Pagos por validar."
+        "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación."
       ],
       "checks": [
         "Revisa destinatario y registro exactos.",
@@ -2487,18 +2831,18 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "e0a555444f9436b7d7ded816adf5181f01dac17b28874ec3d01bc9a0de313128",
-          "line": 171
+          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "line": 172
         }
       ],
       "review_status": "source_reviewed",
@@ -2536,13 +2880,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
         }
       ],
       "review_status": "source_reviewed",
@@ -2551,24 +2895,26 @@
     {
       "guide_id": "payment-validate",
       "title": "Validar pagos comunicados",
-      "meaning": "Validar pagos comunicados",
+      "meaning": "Validar pagos comunicados no equivale a recibir dinero. La cola manual, cuando se habilite, separa referencia comunicada y referencia comprobada; el explorador de pagos de cuotas se conserva.",
       "prerequisites": [],
       "steps": [
-        "Abre Finanzas y pulsa Pagos por validar.",
+        "Abre Finanzas → Conciliar pagos; usa el explorador histórico para la validación de pagos de cuotas. El panel Conciliación manual de transferencias para cobros puntuales y ventas de mostrador solo aparece si está habilitada la capacidad manualReconciliation y tienes permiso.",
         "Localiza al alumno y comprueba importe, cargo y justificante cuando exista.",
         "Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo.",
-        "Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago."
+        "Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.",
+        "En la cola manual habilitada, una referencia comunicada por el cliente no acredita el abono. Comprueba en tu banco el importe exacto, escribe la referencia comprobada y confirma explícitamente; el panel no se conecta al banco. Los programados y pagados no admiten confirmación.",
+        "Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción."
       ],
       "checks": [
-        "Comprueba la cuenta, el espacio y la identidad activos.",
-        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
-        "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado.",
+        "Comprueba club activo, rol y método de pago.",
+        "Comprueba el abono exacto en el banco antes de confirmar; no hay conexión bancaria automática.",
+        "Una referencia duplicada requiere revisar el registro anterior, no cobrar otra vez. Actualiza la lista si el importe o estado cambió.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
       ],
       "troubleshooting": [
         {
           "question": "No encuentro la opción de validar pagos comunicados, ¿qué reviso?",
-          "answer": "Comprueba la cuenta, el espacio y la identidad activos. El acceso depende del contexto y los permisos."
+          "answer": "Comprueba club activo, rol y capacidad manualReconciliation. Si no está habilitada, utiliza el explorador histórico; no prometas activar el servicio ni confirmar un pago."
         },
         {
           "question": "¿Cómo compruebo el resultado en validar pagos comunicados?",
@@ -2579,13 +2925,23 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
+        },
+        {
+          "path": "web/js/modules/manual-reconciliation.js",
+          "sha256": "5ae46e8d0c4180b5e238e04fd4c2c16d3f7cb335da4f2d853afc4d77a1a7d98e",
+          "line": 19
+        },
+        {
+          "path": "web/js/modules/finance-navigation-layout.js",
+          "sha256": "6c74f0e0faef8ec69e827c89b543fc9249c8e9999fe621580f6bbcb2d012d910",
+          "line": 53
         }
       ],
       "review_status": "source_reviewed",
@@ -2597,13 +2953,14 @@
       "meaning": "El saldo pendiente y la deuda vencida no son equivalentes. Los informes privados resumen ingresos registrados, gastos y presupuesto del periodo autorizado.",
       "prerequisites": [],
       "steps": [
-        "En Finanzas, abre Informes o pulsa Generar informe.",
+        "En Finanzas, abre Más herramientas → Informes o pulsa Generar informe cuando esté disponible.",
         "Escoge el tipo de informe y los filtros de periodo, alumno, grupo o disciplina que necesites.",
         "Revisa los datos incluidos y genera el informe con tu permiso autorizado.",
         "Abre el PDF generado y comprueba periodo, importes y datos del club antes de compartirlo.",
         "Con gastos y fiscalidad, revisa el resumen de tesorería y presupuesto frente a gasto registrado antes de exportar. No equivale a una declaración tributaria oficial.",
         "En Assist, el paquete de convocatoria vincula el checklist guardado con documentos válidos y un resumen de gastos/presupuesto del año elegido; los importes corresponden al año del club, no a una imputación contable oficial específica de la subvención.",
-        "Revisa el PDF, sus gráficos, tablas, periodo, proveedor/NIF y origen de datos antes de descargar. Un informe no es certificado fiscal."
+        "Revisa el PDF, sus gráficos, tablas, periodo, proveedor/NIF y origen de datos antes de descargar. Un informe no es certificado fiscal.",
+        "Si está habilitada la proyección de ingresos adicionales, abre el bloque de ingresos confirmados, selecciona fechas y elige PDF resumen o detallado. Es un informe privado de gestión; no acredita una factura fiscal ni conserva un nuevo historial contable."
       ],
       "checks": [
         "Selecciona las fechas y comprueba el club o entidad activa.",
@@ -2625,18 +2982,28 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
-          "line": 122
+          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
+          "line": 129
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "ae7fde892b1e72aabdb84d5ca78945a277848c0c4ade35c231fdcfcf4b10c2e9",
-          "line": 12
+          "sha256": "ee92164002739959d166481089c48f58b0610e405d20cfe9f4716880e041f254",
+          "line": 73
+        },
+        {
+          "path": "web/js/modules/annual-cash-budget.js",
+          "sha256": "fe19b16829510c6f0cc368545a24c1abcba074331afa1a4554c7078ef3d1f629",
+          "line": 44
+        },
+        {
+          "path": "web/js/modules/manual-finance-projection.js",
+          "sha256": "05ee305ae4ac02f32b7366481035c8a5c713777fac4ada5d4b79ad26d0234a3d",
+          "line": 35
         }
       ],
       "review_status": "source_reviewed",
@@ -2648,14 +3015,14 @@
       "meaning": "Una regla de cuotas puede prepararse, pero no implica que las automatizaciones de cobro estén activas en el piloto.",
       "prerequisites": [],
       "steps": [
-        "En Finanzas, pulsa Nueva automatización.",
-        "Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios.",
+        "En Finanzas, abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente.",
+        "Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios. Ejemplo mensual: generar el día 1 y vencer el día 10; genera cargos pendientes, no ejecuta cobros.",
         "Guarda la regla en pausa durante el piloto; preparar la regla no cobra al alumno.",
         "La generación automática exige comprobaciones y autorización del titular. Las automatizaciones de cobro siguen desactivadas.",
-        "Para operar ahora, utiliza Nuevo cargo manual y revisa los destinatarios antes de confirmar."
+        "Para operar ahora, usa + Registrar → Cargo a socio si está habilitado y revisa destinatarios antes de confirmar."
       ],
       "checks": [
-        "Mantén la regla en pausa durante el piloto.",
+        "Prepara Nueva cuota recurrente y mantenla en pausa durante el piloto.",
         "Crear cargos manuales no habilita por sí mismo domiciliaciones ni reintentos automáticos.",
         "No asegures que se cobrará en una fecha si no hay una activación confirmada.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
@@ -2674,8 +3041,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
-          "line": 84
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
+        },
+        {
+          "path": "web/js/modules/finance-navigation-layout.js",
+          "sha256": "6c74f0e0faef8ec69e827c89b543fc9249c8e9999fe621580f6bbcb2d012d910",
+          "line": 53
         }
       ],
       "review_status": "source_reviewed",
@@ -2690,13 +3062,14 @@
         "Desde Explorar Kombax, pulsa Kombax Social e inicia sesión o crea tu cuenta.",
         "Explora el feed con tu cuenta. Ver, comentar o publicar depende del perfil y de sus permisos.",
         "Crear una cuenta de espectador no concede permiso para publicar.",
-        "Solo mi club filtra en servidor según el club y la identidad activa autorizada; Espectador no tiene esa opción.",
-        "Si pierde autorización, no se cambia a Todo KOMBAX automáticamente."
+        "Solo mi club filtra en servidor según club e identidad activa autorizada, cuando la nueva capacidad socialClubFeed esté habilitada. Espectador y Mi actividad personal no heredan publicaciones restringidas de otros espacios de esa cuenta.",
+        "Si pierde autorización, la vista no cambia a Todo KOMBAX automáticamente. Si la capacidad nueva está deshabilitada, solo se muestra contenido público y no se resuelven medios restringidos. La nueva RPC está preparada, no certificada en producción."
       ],
       "checks": [
         "Selecciona el club o el vínculo de miembro correspondiente antes de filtrar.",
         "Si el contexto deja de estar autorizado, no se amplía de forma automática a otro club ni al catálogo general.",
-        "Espectador no dispone de Solo mi club."
+        "Espectador no dispone de Solo mi club.",
+        "La nueva capacidad socialClubFeed debe estar habilitada tras migración verificada; en fallback solo contenido público. No cambiar de identidad para sortear denegación."
       ],
       "troubleshooting": [
         {
@@ -2712,8 +3085,18 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c",
-          "line": 383
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc",
+          "line": 898
+        },
+        {
+          "path": "web/js/core/social-club-feed-scope.js",
+          "sha256": "41f54e3a995d10b1df15d6cbd624abeaaefa43b63cf099f5435c128882845f68",
+          "line": 2
+        },
+        {
+          "path": "web/js/core/repositories.js",
+          "sha256": "c3d7995fa79c8f98face5160595151a5314a2d476e7a5ff942eee0f17d1719ca",
+          "line": 1222
         }
       ],
       "review_status": "source_reviewed",
@@ -2750,8 +3133,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c",
-          "line": 383
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc",
+          "line": 898
         },
         {
           "path": "web/js/modules/social-post-management.js",
@@ -2824,7 +3207,8 @@
         "Desde la portada, abre Explorar Kombax → Explorar Showcase sin iniciar sesión.",
         "Busca por producto o marca, elige una categoría y abre el detalle.",
         "Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.",
-        "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar."
+        "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
+        "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2845,8 +3229,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
-          "line": 138
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
+          "line": 143
         },
         {
           "path": "web/js/modules/showcase-cart.js",
@@ -2860,13 +3244,23 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
           "path": "web/js/modules/showcase-payment-documents.js",
           "sha256": "9f5d1309df1ee610a70c73d30b0ae934e54b1669df94f27c8d161b19cc9b6f96",
           "line": 14
+        },
+        {
+          "path": "web/js/core/commerce-context-guard.js",
+          "sha256": "b3947775c68fcc4c783e4223083ca4dda4521482335c19982c230d835d8f293d",
+          "line": 14
+        },
+        {
+          "path": "web/js/core/showcase-inquiry-rpc.js",
+          "sha256": "7e059df9aee6e0a511d4d040f72a3e011b9d0d93f42eb05936bf236c5e8b4c65",
+          "line": 6
         }
       ],
       "review_status": "source_reviewed",
@@ -2904,8 +3298,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
-          "line": 138
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
+          "line": 143
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -2925,7 +3319,8 @@
         "Abre KOMBAX Events y busca el evento o seminario.",
         "Revisa organizador, lugar, fecha, condiciones y entradas disponibles.",
         "Si hay ticketing activo, selecciona la entrada y sigue el proceso de compra mostrado.",
-        "Conserva la confirmación y consulta tus entradas desde el acceso disponible en tu cuenta."
+        "Conserva la confirmación y consulta tus entradas desde el acceso disponible en tu cuenta.",
+        "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2946,13 +3341,18 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
-          "line": 858
+          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "line": 911
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
           "sha256": "c8470ada7dfffe27ca5d98682f694e17186be6eaa2fa9114c34636b96ad5fd5a",
           "line": 11
+        },
+        {
+          "path": "web/js/core/commerce-context-guard.js",
+          "sha256": "b3947775c68fcc4c783e4223083ca4dda4521482335c19982c230d835d8f293d",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -2971,7 +3371,10 @@
         "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe.",
         "Al pedir crear un evento desde Assist, se prepara el formulario del organizador exacto. Se guarda como borrador no público mediante la confirmación del formulario, sin vender entradas.",
         "Mis Eventos muestra el organizador autorizado en la identidad activa. Archivar un borrador o cancelar un evento no borra el historial ni los pagos.",
-        "Publicado en Kombax y visible en Descubrir son estados distintos; comprueba el canal efectivo."
+        "Publicado en Kombax y visible en Descubrir son estados distintos; comprueba el canal efectivo.",
+        "La preparación DEMO 20211 distingue interno (club, privado, sin Ticketing), abierto y federado. Un borrador federado requiere aval y revisión institucional; sigue bloqueada la publicación oficial hasta comprobar oficiales, seguro cuando proceda y reglas de publicación. No activa ventas ni traslada inscripciones automáticamente.",
+        "En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.",
+        "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -2992,13 +3395,28 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
-          "line": 858
+          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "line": 911
         },
         {
           "path": "web/js/modules/event-connections.js",
-          "sha256": "95098c02823c1683a5a5bad53019e1110623d88e59b6baee5c1d64e415943fe9",
-          "line": 67
+          "sha256": "46df8c8bc40a053485c6ed2e5b2a3ff35e20493abc000c51f73e30393e984b81",
+          "line": 95
+        },
+        {
+          "path": "web/js/modules/event-federation-coordination.js",
+          "sha256": "2ea91c2f80afccf7fa2ee306551abb18702542b6de32ff55f29686e2a1d6ed64",
+          "line": 17
+        },
+        {
+          "path": "web/js/modules/event-publication.js",
+          "sha256": "f82b78bf674dfe795319bc833d72fa2d60bc549d0a790f9bc368f9d45c679c53",
+          "line": 14
+        },
+        {
+          "path": "web/js/modules/event-ticket-access-reader.js",
+          "sha256": "724a83c3a3bdc8efd81fa33cc14fc4e38a81bc5cdd63a18adcf4f8aae604f034",
+          "line": 13
         }
       ],
       "review_status": "source_reviewed",
@@ -3022,15 +3440,20 @@
         "En un club autorizado, Mis convocatorias permite guardar requisitos por llamada de subvención, con rol responsable y plazo. Revisa el resultado y elige expresamente el año de Finanzas antes de preparar el ZIP local de referencias, justificantes válidos y resumen financiero. No se envía al organismo ni equivale a una certificación oficial.",
         "Cuando se pide un recibo o factura, Assist comprueba la política del tipo de cargo del club autorizado y deriva a la revisión de Finanzas; no emite ni envía documentos automáticamente. El alumno o familia consulta sus documentos ya emitidos; no se le muestran datos fiscales internos del club.",
         "En Marca o Federación, la política de justificante se comprueba para la identidad activa y categoría elegida; Assist lleva al registro financiero autorizado, nunca emite o envía por sí mismo y no muestra el CIF privado.",
-        "La ayuda gratuita usa guías y procedimientos del producto; consulta con IA requiere las reglas y límites del servicio.",
+        "La guía gratuita usa procedimientos del producto y no depende de la clave GPT. La consulta opcional con IA exige consentimiento y servicio configurado; no se presume conexión, coste, ni ejecución de herramientas.",
         "Elige la identidad y rol correctos. Revisa las fuentes y confirma la acción en su formulario; Assist no debe afirmar que ha realizado una acción si solo la ha preparado.",
-        "Los adjuntos se seleccionan y revisan antes de enviarlos; no incluyas datos personales de alumnos en una consulta a un proveedor externo."
+        "Los adjuntos se seleccionan y revisan antes de enviarlos; no incluyas datos personales de alumnos en una consulta a un proveedor externo.",
+        "¿Necesitas ayuda? es un panel único, que conserva su estado recogido. Al cambiar cuenta, espacio o rol, Assist elimina la conversación privada anterior e ignora respuestas que llegan tarde. Solo propone opciones compatibles con permisos actuales.",
+        "La guía contextual gratuita de la bandeja de inscripciones muestra qué requisitos faltan: relación y coordinación, evento y selección, confirmación y revisión. Enfoca los registros disponibles del propio espacio; no selecciona, transmite ni cobra por tu cuenta, ni envía nombres o fichas a GPT. Si la capacidad no está habilitada, consulta a Dirección.",
+        "Para coordinación federación-club-evento, las guías gratuitas indican la identidad exacta, aval, afiliación, licencia, inscripción, consentimiento y control deportivo pendientes. En la revisión aislada DEMO 20211, Assist orienta hacia cada módulo y prepara, sin ejecutar una publicación, comunicación, cargo, migración real o alta delegada; no necesita enviar datos personales a GPT.",
+        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
         "Si falta una fuente, distingue desconocido de cero y no inventes un resultado.",
         "Las observaciones de aprendizaje requieren revisión humana por Owner; no se publican automáticamente.",
-        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
+        "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos.",
+        "Guía local sin clave GPT; la IA real, OCR y todos los formatos no están certificados. No se envían datos internos a IA."
       ],
       "troubleshooting": [
         {
@@ -3046,23 +3469,48 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "25392439d41dbe17faba1dc80d86a42b3f7b060290c2c875c20b416dc707c6d2",
-          "line": 378
+          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09",
+          "line": 380
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
           "path": "web/js/modules/entity-documents.js",
-          "sha256": "8ee227d9def416cc03a40b053bcf54662c9f37d72e3bbe346ebd004e7423f982",
-          "line": 14
+          "sha256": "1c95f6ec2b29d603f7e48e5498ce9e1d57ac8edc770b608cb03c2358b2fcd5df",
+          "line": 23
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "ae7fde892b1e72aabdb84d5ca78945a277848c0c4ade35c231fdcfcf4b10c2e9",
-          "line": 12
+          "sha256": "ee92164002739959d166481089c48f58b0610e405d20cfe9f4716880e041f254",
+          "line": 73
+        },
+        {
+          "path": "web/js/ui/usage-help.js",
+          "sha256": "a97e2b1fab4d6286787d9162899da072f8de08d58468f5e87533f52a0984a86b",
+          "line": 365
+        },
+        {
+          "path": "web/js/core/assist-grounded.js",
+          "sha256": "b8b3a04e696a6ea77823e280212ecf82dac464780619492ffd89d513f3fb95ee",
+          "line": 3
+        },
+        {
+          "path": "web/js/modules/federation-event-transfer.js",
+          "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
+          "line": 29
+        },
+        {
+          "path": "web/js/modules/sports-migration.js",
+          "sha256": "bd51d40d727eb3b5b8c064d572a06bda12aa845945a8af267d4f159314f98df4",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/event-club-registration.js",
+          "sha256": "5f8e473bf9d077f70193428423b2f4d642eb18490a9a56f48173e09509d03ea1",
+          "line": 7
         }
       ],
       "review_status": "source_reviewed",
@@ -3081,7 +3529,10 @@
         "Confirma expresamente cualquier propuesta de cambio de campo; conserva el dato revisado cuando no estés de acuerdo. La previsualización no importa nada.",
         "La prevalidación de importación de alumnos compara las filas elegidas con los registros actuales del propio club. Si hay una posible coincidencia, revisa la fila antes de continuar; no se fusiona ni se invita automáticamente.",
         "Selecciona archivos compatibles, comprueba los datos, los duplicados y las columnas y revisa el resultado antes de confirmar.",
-        "Subir archivos a un espacio privado no es confirmar una importación o enviar contenido a IA. No analices datos personales de alumnos con un proveedor externo; usa copias revisadas y anonimizadas."
+        "Subir archivos a un espacio privado no es confirmar una importación o enviar contenido a IA. No analices datos personales de alumnos con un proveedor externo; usa copias revisadas y anonimizadas.",
+        "El análisis general de Assist no admite cualquier formato ni sustituye OCR. Para un CSV revisa el resultado local y confirma en el formulario. PDF de archivo de club solo texto seleccionable e indexado; Marca/Federación consultan metadatos. No afirmes que una imagen escaneada se ha leído.",
+        "Si las inscripciones ya constan en Club o Events, no vuelvas a cargar Excel ni introducirlas a mano. Desde Compartir inscripciones, Assist orienta sobre el evento correcto y las fichas ya disponibles; el responsable revisa y confirma. Si el registro o la autorización no existe, la guía indica el paso pendiente; no crea una ficha ficticia ni activa la transferencia automática.",
+        "En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales."
       ],
       "checks": [
         "Comprueba columnas, disciplinas, grupos y registros duplicados antes de confirmar.",
@@ -3103,13 +3554,23 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "25392439d41dbe17faba1dc80d86a42b3f7b060290c2c875c20b416dc707c6d2",
-          "line": 378
+          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09",
+          "line": 380
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
+        },
+        {
+          "path": "web/js/modules/federation-event-transfer.js",
+          "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
+          "line": 29
+        },
+        {
+          "path": "web/js/modules/sports-migration.js",
+          "sha256": "bd51d40d727eb3b5b8c064d572a06bda12aa845945a8af267d4f159314f98df4",
+          "line": 13
         }
       ],
       "review_status": "source_reviewed",
@@ -3146,7 +3607,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
@@ -3193,7 +3654,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
           "line": 140
         },
         {
@@ -3208,8 +3669,8 @@
         },
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c",
-          "line": 383
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc",
+          "line": 898
         }
       ],
       "review_status": "source_reviewed",

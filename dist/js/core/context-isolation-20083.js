@@ -4,7 +4,7 @@ import {releaseReady} from './release-readiness.js';
 import { backend } from './backend.js';
 import { state } from './state.js';
 import { repos } from './repositories.js';
-import {chooseDefaultIdentity} from './identity-context.js';
+import {chooseDefaultIdentity,setActiveIdentity} from './identity-context.js';
 import {accountContextKey,createContextClock,accountContextChanged} from './account-context.js';
 
 // KOMBAX 20.083 — private workspace isolation.
@@ -182,7 +182,8 @@ setInterval(checkContext,5000);
 // The backend is authoritative; this only prevents the user from accidentally composing a private action with a different scoped actor.
 async function enforcePrivateActorSelectors(){
   if(!isClubWorkspace())return;
-  const actor=await workspaceActorId().catch(()=>null);if(!actor)return;
+  const ticket=contextClock.snapshot();
+  const actor=await workspaceActorId().catch(()=>null);if(!actor||!contextClock.current(ticket))return;
   document.querySelectorAll('.kombax-social-page select[name="remitente"],.kombax-social-page select[name="origen"]').forEach(select=>{
     if(select.dataset.kxContextBound==='1')return;
     select.dataset.kxContextBound='1';
@@ -192,11 +193,16 @@ async function enforcePrivateActorSelectors(){
   document.querySelectorAll('#kx-relation-profile').forEach(select=>{
     if(select.dataset.kxContextBound==='1')return;
     select.dataset.kxContextBound='1';
-    select.addEventListener('change',event=>{
+    select.addEventListener('change',async event=>{
       event.stopImmediatePropagation();
-      try{localStorage.setItem(storageKey(),String(select.value));}catch{}
-      resetContextCache();
-      document.querySelector('[data-social-view="relations"]')?.click();
+      const requested=String(select.value),selection=contextClock.snapshot();
+      try{
+        const rows=await workspaceProfiles({force:true});
+        if(!select.isConnected||!contextClock.current(selection)||!rows.some(p=>String(p.id)===requested))return;
+        setActiveIdentity(requested);
+        resetContextCache();
+        document.querySelector('[data-social-view="relations"]')?.click();
+      }catch{ /* stale or unauthorized selection: retain the existing actor */ }
     },true);
   });
 }

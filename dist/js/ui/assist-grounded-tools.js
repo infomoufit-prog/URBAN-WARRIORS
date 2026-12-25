@@ -6,7 +6,7 @@ import {getLocale} from '../i18n/index.js';
 import {accountContextChanged} from '../core/account-context.js';
 import {backend} from '../core/backend.js';
 import {state} from '../core/state.js';
-import {usageWorkspaceContext,openUsageWorkspaceModule} from './personal-navigation.js';
+import {usageWorkspaceContext,openUsageWorkspaceModule,workspaceIdentityChanged} from './personal-navigation.js';
 import {profileArchiveAssistCopy as P} from '../i18n/entity-documents-copy.js';
 import {esc} from '../core/utils.js';
 import {assistClubScope,assistProfileScope,sameAssistScope,selectAssistDocuments,selectAssistProfileDocuments,quotaSummary,financeDashboardArgs,DOC_CATEGORIES,assistZip,grantChecklist} from '../core/assist-grounded.js';
@@ -21,11 +21,11 @@ export function mountAssistTools(target,tenantRef,{intent='',question='',identit
  if(!scope){section.textContent=tenantRef?.startsWith('profile:')?P('denied'):C('denied');return section;}
  let invalidated=false;
  const current=()=>!invalidated&&section.isConnected&&sameAssistScope(scope,scopeNow());
- const revoke=()=>{invalidated=true;clearInterval(watchdog);window.removeEventListener(accountContextChanged,revoke);section.replaceChildren();section.textContent=C('contextChanged');};
- const watchdog=setInterval(()=>{if(!current())revoke();},300);window.addEventListener(accountContextChanged,revoke);
+ const revoke=()=>{invalidated=true;clearInterval(watchdog);window.removeEventListener(accountContextChanged,revoke);window.removeEventListener(workspaceIdentityChanged,revoke);section.replaceChildren();section.textContent=C('contextChanged');};
+ const watchdog=setInterval(()=>{if(!current())revoke();},300);window.addEventListener(accountContextChanged,revoke);window.addEventListener(workspaceIdentityChanged,revoke);
  const assertCurrent=()=>{if(!current())throw Error('KX_ASSIST_CONTEXT_CHANGED');};
  const profileScope=scope.kind==='profile', docArgs=profileScope?{p_profile_id:scope.id}:{p_club_id:scope.id}, docList=profileScope?'app_kx_profile_docs_list':'app_kx_entity_docs_list', docAccess=profileScope?'app_kx_profile_docs_access':'app_kx_entity_docs_access', docBucket=profileScope?'kx-profile-documents':'kx-entity-documents';
- const selectRows=(raw,category='',year='')=>profileScope?selectAssistProfileDocuments(raw,scope.id,category,year):selectAssistDocuments(raw,scope.id,category,year);
+ const selectRows=(raw,category='',year='')=>{if(!Array.isArray(raw)||category&&!scope.categories.includes(category)||raw.some(row=>!row||!scope.categories.includes(row.category)))throw Error('KX_ASSIST_DOC_SCOPE');return profileScope?selectAssistProfileDocuments(raw,scope.id,category,year):selectAssistDocuments(raw,scope.id,category,year);};
  const assertProfileOwner=async()=>{if(profileScope){const allowed=await backend.globalReadRpc('app_kx_profile_docs_allowed',{p_profile_id:scope.id});assertCurrent();if(allowed!==true)throw Error('KX_ASSIST_PROFILE_ARCHIVE_DENIED');}};
  const year=(question.match(/\b20\d\d\b/)||[])[0]||'';
  section.innerHTML=`<strong>${esc(C('read'))} · ${esc(scope.name)} (${esc(profileScope?P('owner'):scope.role)})</strong><p>${esc(C('notice'))}</p>

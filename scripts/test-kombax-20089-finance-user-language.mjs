@@ -5,7 +5,7 @@ const forbidden=[
   'QA 20083','20.083 añade','finance_pilot_live_enabled','Recurring:','Pilot live:','Ejecutar Shadow QA','Aprobar Shadow QA','Shadow QA completado','Aprobación QA revocada','La interfaz y el backend KOMBAX no están en la misma versión'
 ];
 for(const term of forbidden){if(finance.includes(term)||boot.includes(term))throw new Error(`Visible technical text leaked: ${term}`)}
-for(const required of ['COMPROBACIÓN DE AUTOMATIZACIONES','Ejecutar comprobación','Generación automática','Finanzas Premium necesita una actualización']){
+for(const required of ['COMPROBACIÓN DE REGLAS DE CARGOS','Ejecutar comprobación','Generación automática','Finanzas Premium necesita una actualización']){
   if(!finance.includes(required)&&!boot.includes(required))throw new Error(`Missing human-facing replacement: ${required}`)
 }
 const config=fs.readFileSync(new URL('../web/config.js',import.meta.url),'utf8');const build=Number(config.match(/build:\s*(\d+)/)?.[1]||0);if(build<20089)throw new Error('web build regressed below 20089');

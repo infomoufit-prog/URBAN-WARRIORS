@@ -4,30 +4,34 @@ import {entityPdfCopy as PDF} from '../i18n/entity-pdf-copy.js';
 import {backend} from '../core/backend.js';
 import {state} from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
-import {esc,dateFmt} from '../core/utils.js';
+import {esc,dateFmt,humanError} from '../core/utils.js';
 import {card,openForm,openDetail,confirmDialog,toast,setError} from '../ui/components.js';
 const bucket='kx-entity-documents';
 const categories=[['facturas','Facturas'],['gastos','Gastos'],['fiscalidad','Fiscalidad'],['federativas','Federativas'],['subvenciones','Subvenciones'],['otro','Otro']];
+const fiscalCategories=new Set(['facturas','gastos','fiscalidad','subvenciones']);
+export const canFiscalArchive=()=>Boolean(state.session?.club_id&&!state.session.support_mode&&['direccion','economia'].includes(state.session.rol));
 const options=categories.map(([value,label])=>({value,label}));
 const allowedMimes=['application/pdf','image/jpeg','image/png','image/webp'];
 const fiscalMeta=[['fecha','Fecha','date'],['periodo','Periodo'],['proveedor','Proveedor'],['cif','CIF/NIF'],['numero','Número de factura'],['base','Base (€)','number'],['iva','IVA (€)','number'],['total','Total (€)','number'],['justificante','Justificante de pago'],['centro_coste','Centro de coste'],['subvencion','Subvención'],['licencia','Referencia licencia'],['caducidad','Caducidad','date'],['carpeta','Carpeta / proyecto / año'],['etiquetas','Etiquetas']];
-export function entityDocumentsCard({profileId=null}={}){
+export function entityDocumentsCard({profileId=null,fiscalOnly=false}={}){
+ if(fiscalOnly&&(profileId||!canFiscalArchive()))return '';
  if(!profileId&&(!state.session?.club_id||!['direccion','secretaria','economia'].includes(state.session.rol)))return '';
  if(profileId&&(!state.session?.id||state.session?.support_mode))return '';
  const intro=profileId?'Archivo privado de esta identidad. No comparte documentos con clubes afiliados ni con otras identidades.':'Archivo interno del club. No requiere alumno y nunca se publica a familia/alumno.';
  return card('Documentos de entidad', '<p>'+esc(intro)+'</p><div id="entity-doc-controls"><input id="entity-doc-query" type="search" placeholder="Buscar documento, proveedor, proyecto…"><select id="entity-doc-status"><option value="vigente">Vigentes</option><option value="archivado">Archivados</option><option value="sustituido">Sustituidos</option><option value="todos">Todos</option><option value="pendiente">Mis subidas pendientes</option></select><button class="btn btn-primary" id="entity-doc-new">Subir documento de entidad</button></div><div id="entity-doc-results" aria-live="polite">Cargando…</div>');
 }
-export function attachEntityDocuments({profileId=null,isActive=()=>true}={}){
+export function attachEntityDocuments({profileId=null,isActive=()=>true,fiscalOnly=false}={}){
+ if(fiscalOnly&&(profileId||!canFiscalArchive()))return;
  const result=document.getElementById('entity-doc-results');if(!result)return;
  const key=accountContextKey(state.session),club=state.session.club_id;
  const target=profileId?{p_profile_id:profileId}:{p_club_id:club};
  const storageBucket=profileId?'kx-profile-documents':bucket;
- const guard=()=>{if(key!==accountContextKey(state.session)||!result.isConnected||(profileId&&(!isActive()||state.session?.support_mode)))throw new Error('El espacio activo ha cambiado.');};
+ const guard=()=>{if(key!==accountContextKey(state.session)||!result.isConnected||(fiscalOnly&&(!canFiscalArchive()||!isActive()))||(profileId&&(!isActive()||state.session?.support_mode)))throw new Error('El espacio activo ha cambiado.');};
  const rpc=(name,args)=>{guard();return backend.globalWriteRpc(profileId?name.replace('app_kx_entity_docs_','app_kx_profile_docs_'):name,{...target,...args});};
  const read=(name,args)=>{guard();return backend.globalReadRpc(profileId?name.replace('app_kx_entity_docs_','app_kx_profile_docs_'):name,{...target,...args});};
  const load=async()=>{try{
  const query=document.getElementById('entity-doc-query')?.value||'',status=document.getElementById('entity-doc-status')?.value||'vigente';
- const rows=await read('app_kx_entity_docs_list',{p_query:query,p_status:status});guard();if(!result.isConnected)return;if(query!==document.getElementById('entity-doc-query')?.value||status!==document.getElementById('entity-doc-status')?.value)return;
+ const list=await read('app_kx_entity_docs_list',{p_query:query,p_status:status});const rows=fiscalOnly?list.filter(d=>fiscalCategories.has(d.category)):list;guard();if(!result.isConnected)return;if(query!==document.getElementById('entity-doc-query')?.value||status!==document.getElementById('entity-doc-status')?.value)return;
  // Preserve the actual scroll position while refreshing rows after an archive/restore.
  const scrolling=document.scrollingElement,scrollY=scrolling?.scrollTop||window.scrollY||0;
  const prior=Array.from(result.querySelectorAll('[data-doc-card]')).filter(node=>node.getBoundingClientRect().bottom>=0);
@@ -35,12 +39,12 @@ export function attachEntityDocuments({profileId=null,isActive=()=>true}={}){
  result.innerHTML=rows.length?rows.map(d=>`<article class="card" data-doc-card="${esc(d.id)}"><strong data-kx-user-content>${esc(d.nombre)}</strong><p><small><span>${esc(categories.find(x=>x[0]===d.category)?.[1]||d.category)}</span> · <span>${esc(d.estado)}</span> · <span>Interno</span> · ${dateFmt(d.creado_en)}</small></p><p data-kx-user-content>${esc(d.metadata?.proveedor||'')} ${esc(d.metadata?.numero||'')} ${esc(d.metadata?.carpeta||'')}</p>${['base','iva','total'].some(k=>d.metadata?.[k]!==undefined&&d.metadata[k]!=='')?'<p>'+[['base','Base (€)'],['iva','IVA (€)'],['total','Total (€)']].filter(([k])=>d.metadata?.[k]!==undefined&&d.metadata[k]!=='').map(([k,l])=>'<span>'+esc(l)+'</span>: <span data-kx-user-content>'+esc(d.metadata[k])+'</span>').join(' · ')+'</p>':''}<div class="row-actions">${d.estado==='pendiente'?'<button class="btn btn-primary btn-sm" data-doc-action="finalize" data-id="'+esc(d.id)+'">Verificar y recuperar</button><button class="btn btn-ghost btn-sm" data-doc-action="abandon" data-id="'+esc(d.id)+'">Descartar reserva vacía (30 min)</button>':'<button class="btn btn-ghost btn-sm" data-doc-action="view" data-id="'+esc(d.id)+'">Ver</button><button class="btn btn-ghost btn-sm" data-doc-action="download" data-id="'+esc(d.id)+'">Descargar</button>'}${['vigente','archivado'].includes(d.estado)?'<details class="kx-entity-doc-actions"><summary class="btn btn-ghost btn-sm">'+esc(t('common.actions.more'))+'</summary><div class="row-actions">':''}${d.estado==='vigente'?'<button class="btn btn-ghost btn-sm" data-doc-action="edit" data-id="'+esc(d.id)+'">Ficha</button><button class="btn btn-ghost btn-sm" data-doc-action="replace" data-id="'+esc(d.id)+'">Sustituir</button><button class="btn btn-ghost btn-sm" data-doc-action="archive" data-id="'+esc(d.id)+'">Archivar</button>':d.estado==='archivado'?'<button class="btn btn-primary btn-sm" data-doc-action="restore" data-id="'+esc(d.id)+'">Restaurar</button>':''}${profileId?'':pdfIndexActions(d)}${['vigente','archivado'].includes(d.estado)?'</div></details>':''}</div>${!profileId&&d.matched_content?'<small data-pdf-match>'+esc(PDF('matched'))+'</small>':''}</article>`).join(''):'<p>No hay documentos de entidad para este filtro.</p>';
  if(offsets.length||scrollY){const matching=offsets.map(x=>({old:x,node:Array.from(result.querySelectorAll('[data-doc-card]')).find(n=>n.dataset.docCard===x.id)})).find(x=>x.node);const top=matching?(scrolling?.scrollTop||0)+matching.node.getBoundingClientRect().top-matching.old.top:scrollY;if(scrolling)scrolling.scrollTop=Math.max(0,top);}
  result.querySelectorAll('[data-doc-action]').forEach(btn=>btn.addEventListener('click',()=>act(rows.find(d=>d.id===btn.dataset.id),btn.dataset.docAction)));
- }catch(e){if(result.isConnected)result.textContent='No se pudo consultar el archivo de entidad: '+String(e.message||e);}};
+ }catch(e){if(result.isConnected)result.textContent='No se pudo consultar el archivo de entidad: '+humanError(e);}};
  const upload=(old=null)=>openForm({title:old?'Sustituir documento de entidad':'Subir documento de entidad',subtitle:'Interno · acceso restringido por rol. PDF o imagen hasta 10 MB.',fields:[
- {name:'nombre',label:'Nombre del documento',required:true},{name:'category',label:'Categoría',type:'select',required:true,options:options.filter(x=>old?x.value===old.category:(profileId||state.session.rol==='direccion'||(state.session.rol==='economia'&&['facturas','gastos','fiscalidad','subvenciones'].includes(x.value))||(state.session.rol==='secretaria'&&['federativas','otro'].includes(x.value))))},
+ {name:'nombre',label:'Nombre del documento',required:true},{name:'category',label:'Categoría',type:'select',required:true,options:options.filter(x=>(!fiscalOnly||fiscalCategories.has(x.value))&&(old?x.value===old.category:(profileId||state.session.rol==='direccion'||(state.session.rol==='economia'&&['facturas','gastos','fiscalidad','subvenciones'].includes(x.value))||(state.session.rol==='secretaria'&&['federativas','otro'].includes(x.value)))))},
  ...fiscalMeta.map(([name,label,type])=>({name,label,type:type||'text',...(type==='number'?{step:'0.01'}:{})})),
  {name:'archivo',label:'Archivo',type:'file',required:true,accept:'.pdf,.jpg,.jpeg,.png,.webp'}],initial:old?{nombre:old.nombre,category:old.category,...old.metadata}:{category:!profileId&&state.session.rol==='secretaria'?'federativas':'facturas'},onSubmit:async v=>{
- guard();const f=v.archivo;if(!f||!allowedMimes.includes(f.type)||!f.size||f.size>10485760)throw new Error('Selecciona un PDF, JPG, PNG o WEBP de hasta 10 MB.');
+ guard();if(fiscalOnly&&!fiscalCategories.has(v.category))throw Error('FINANCE_ARCHIVE_CATEGORY');const f=v.archivo;if(!f||!allowedMimes.includes(f.type)||!f.size||f.size>10485760)throw new Error('Selecciona un PDF, JPG, PNG o WEBP de hasta 10 MB.');
  const metadata=Object.fromEntries(fiscalMeta.filter(([k])=>v[k]!==null&&v[k]!==undefined&&v[k]!=='').map(([k])=>[k,v[k]]));
  const r=await rpc('app_kx_entity_docs_reserve',{p_nombre:v.nombre,p_category:v.category,p_metadata:metadata,p_filename:f.name,p_mime_type:f.type,p_size:f.size,p_replace:old?.id||null});
  guard();await backend.upload(storageBucket,r.storage_path,f,false);guard();await rpc('app_kx_entity_docs_finalize',{p_id:r.id});guard();toast('Documento guardado en el archivo interno');await load();

@@ -1,5 +1,8 @@
+import {saveInternalEventScoped} from './event-model-rpc.js';
+import {showcaseInquiryScopedRpc} from './showcase-inquiry-rpc.js';
 import {inspectMigrationFiles} from './assist-attachments.js';
 import { backend } from './backend.js';
+import {supportPrivacyScopedRpc} from './support-privacy-rpc.js';
 import {accountContextKey} from './account-context.js';
 import {approvedPortalIds,scopedPortalMembers} from './private-membership-context.js';
 import { getLocale } from '../i18n/index.js';
@@ -13,6 +16,7 @@ import { optimizeImage, prepareBrandLogo, prepareVideo } from './media.js';
 import { cached, cacheValue, peekCache, invalidateCache } from './query-cache.js';
 import { tenantKey } from './platform.js';
 import {combineIdentityRecords} from './social-identity-resolution.js';
+import {releaseReady} from './release-readiness.js';
 
 const enc=(v)=>encodeURIComponent(String(v??''));
 const session=()=>state.session;
@@ -1034,7 +1038,7 @@ export const repos={
     linkCommunication:(evento_id,comunicacion_id)=>backend.writeRpc('app_evento_comunicacion_vincular_r89',{p_evento_id:evento_id,p_comunicacion_id:comunicacion_id}),
     participants:(evento_id)=>backend.readRpc('app_evento_participantes_visibles_v033',{p_club_id:session()?.club_id,p_evento_id:evento_id}),
     fights:(evento_id)=>backend.readRpc('app_evento_combates_visibles_v033',{p_club_id:session()?.club_id,p_evento_id:evento_id}),
-    save:(p)=>mutation('evento.guardar',{id:p.id||null,disciplina_id:p.disciplina_id||null,nombre:p.nombre,descripcion:p.descripcion||'',fecha:p.fecha,hora_inicio:p.hora_inicio||null,hora_fin:p.hora_fin||null,lugar:p.lugar||'',organizador:p.organizador||'',fecha_limite_inscripcion:p.fecha_limite_inscripcion||null,estado:p.estado||'borrador',edad_min:p.edad_min===''||p.edad_min==null?null:Number(p.edad_min),edad_max:p.edad_max===''||p.edad_max==null?null:Number(p.edad_max),peso_min:p.peso_min===''||p.peso_min==null?null:Number(p.peso_min),peso_max:p.peso_max===''||p.peso_max==null?null:Number(p.peso_max),categoria_texto:p.categoria_texto||'',grado_minimo_texto:p.grado_minimo_texto||'',documentacion_requerida:p.documentacion_requerida||'',autorizacion_requerida:p.autorizacion_requerida===true,cuota_inscripcion:p.cuota_inscripcion===''||p.cuota_inscripcion==null?null:Number(p.cuota_inscripcion),observaciones_requisitos:p.observaciones_requisitos||''}),
+    save:(p,scope=null)=>{const payload={id:p.id||null,disciplina_id:p.disciplina_id||null,nombre:p.nombre,descripcion:p.descripcion||'',fecha:p.fecha,hora_inicio:p.hora_inicio||null,hora_fin:p.hora_fin||null,lugar:p.lugar||'',organizador:p.organizador||'',fecha_limite_inscripcion:p.fecha_limite_inscripcion||null,estado:p.estado||'borrador',edad_min:p.edad_min===''||p.edad_min==null?null:Number(p.edad_min),edad_max:p.edad_max===''||p.edad_max==null?null:Number(p.edad_max),peso_min:p.peso_min===''||p.peso_min==null?null:Number(p.peso_min),peso_max:p.peso_max===''||p.peso_max==null?null:Number(p.peso_max),categoria_texto:p.categoria_texto||'',grado_minimo_texto:p.grado_minimo_texto||'',documentacion_requerida:p.documentacion_requerida||'',autorizacion_requerida:p.autorizacion_requerida===true,cuota_inscripcion:p.cuota_inscripcion===''||p.cuota_inscripcion==null?null:Number(p.cuota_inscripcion),observaciones_requisitos:p.observaciones_requisitos||''};return scope?saveInternalEventScoped(payload,scope).then(out=>{invalidateCache(scope.clubId+':'+scope.actorId+':');return out;}):mutation('evento.guardar',payload);},
     setStatus:(evento_id,estado)=>mutation('evento.estado',{evento_id,estado}),
     saveExternal:(p)=>mutation('evento.participante.externo',{id:p.id||null,evento_id:p.evento_id,nombre:p.nombre,apellidos:p.apellidos||'',club_origen:p.club_origen||'',disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',peso:p.peso===''||p.peso==null?null:Number(p.peso),grado_texto:p.grado_texto||'',edad:p.edad===''||p.edad==null?null:Number(p.edad),observaciones:p.observaciones||''}),
     requestRegistration:(p)=>mutation('evento.inscripcion.solicitar',{evento_id:p.evento_id,socio_id:p.socio_id,disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',peso:p.peso===''||p.peso==null?null:Number(p.peso),grado_texto:p.grado_texto||'',observaciones:p.observaciones||''}),
@@ -1211,11 +1215,21 @@ export const repos={
     feed:async(cursor=null,limit=20,clubScope=null)=>{
       const args={p_cursor_score:cursor?.score??null,p_cursor:cursor?.created||null,p_cursor_id:cursor?.id||null,p_limit:Math.min(20,Math.max(1,Number(limit)||20))};
       let rows;
-      if(clubScope){
-        if(!clubScope.clubId||!clubScope.socialId)throw new Error('CLUB_SOCIAL_SCOPE_REQUIRED');
-        rows=await backend.globalReadRpc('app_kx_social_club_feed_v1',{...args,p_club_id:clubScope.clubId,p_social_id:clubScope.socialId});
-      }else try{rows=await backend.globalReadRpc('app_kombax_social_feed_v238',args);}catch(error238){if(!isMissingRpc(error238,'app_kombax_social_feed_v238'))throw error238;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v237',args);}catch(error){if(!isMissingRpc(error,'app_kombax_social_feed_v237'))throw error;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v236',args);}catch(error236){if(!isMissingRpc(error236,'app_kombax_social_feed_v236'))throw error236;rows=await backend.globalReadRpc('app_kombax_social_feed_v085',{p_cursor:cursor?.created||null,p_cursor_id:cursor?.id||null,p_limit:args.p_limit});}}}
-      const ids=(rows||[]).map(x=>x.id).filter(Boolean);if(!ids.length)return rows||[];
+      const exact=releaseReady('socialClubFeed'),onlyClub=clubScope?.onlyClub===true;
+      if(exact&&clubScope){
+        if(onlyClub&&(!clubScope.clubId||!clubScope.socialId))throw new Error('CLUB_SOCIAL_SCOPE_REQUIRED');
+        rows=onlyClub?await backend.globalReadRpc('app_kx_social_club_feed_v1',{...args,p_club_id:clubScope.clubId,p_social_id:clubScope.socialId}):
+          await backend.globalReadRpc('app_kx_social_context_feed_v1',{...args,p_club_id:clubScope.clubId||null,p_social_id:clubScope.socialId||null,p_only_club:false});
+      }else{
+        if(onlyClub)throw new Error('CLUB_SOCIAL_SCOPE_REQUIRED');
+        try{rows=await backend.globalReadRpc('app_kombax_social_feed_v238',args);}catch(error238){if(!isMissingRpc(error238,'app_kombax_social_feed_v238'))throw error238;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v237',args);}catch(error){if(!isMissingRpc(error,'app_kombax_social_feed_v237'))throw error;try{rows=await backend.globalReadRpc('app_kombax_social_feed_v236',args);}catch(error236){if(!isMissingRpc(error236,'app_kombax_social_feed_v236'))throw error236;rows=await backend.globalReadRpc('app_kombax_social_feed_v085',{p_cursor:cursor?.created||null,p_cursor_id:cursor?.id||null,p_limit:args.p_limit});}}}
+      }
+      const rawLast=rows?.at?.(-1),pageCursor=rawLast?{score:rawLast.relevance_score??null,created:rawLast.creado_en,id:rawLast.id}:null,pageHasMore=(rows?.length||0)>=args.p_limit;
+      // Compatibility before approval: never enrich/sign or display restricted rows
+      // from the account-wide legacy query. Preserve its raw cursor for pagination.
+      if(!exact||!clubScope)rows=(rows||[]).filter(row=>row.audiencia==='publica');
+      const paged=result=>Object.assign(result,{pageCursor,pageHasMore});
+      const ids=(rows||[]).map(x=>x.id).filter(Boolean);if(!ids.length)return paged(rows||[]);
       const links=await backend.globalReadRpc('app_kombax_eventos_social_links_v162',{p_publicacion_ids:ids}).catch(()=>[]);
       const map=new Map((links||[]).map(x=>[String(x.publicacion_id),x]));
       // v238 devuelve el multimedia resuelto en `media_id` (social_media o profile_media), no necesariamente en `social_media_id`.
@@ -1225,11 +1239,11 @@ export const repos={
         readMediaPresentations('social_media',resolvedMediaIds),
         readMediaPresentations('profile_media',resolvedMediaIds)
       ]);
-      return (rows||[]).map(x=>{
+      return paged((rows||[]).map(x=>{
         const resolvedId=String(x.social_media_id||x.media_id||'');
         const isSocialMedia=socialMediaMap.has(resolvedId);
         return {...x,event_link:map.get(String(x.id))||null,social_media_id:x.social_media_id||(isSocialMedia?x.media_id:null),media_presentation:resolveMediaPresentation(x.media_presentation,socialMediaMap.get(resolvedId),profileMediaMap.get(resolvedId))};
-      });
+      }));
     },
     directory:(query='',limit=30)=>rpcWithFallback(()=>backend.globalReadRpc('app_kombax_social_directory_r271',{p_query:String(query||'').trim(),p_limit:Math.min(50,Math.max(1,Number(limit)||30))}),()=>backend.globalReadRpc('app_kombax_social_directorio_v072',{p_query:String(query||'').trim(),p_limit:Math.min(50,Math.max(1,Number(limit)||30))}),'app_kombax_social_directory_r271'),
     clubDirectory:(query='',limit=100)=>backend.globalReadRpc('app_kombax_club_social_directory_v095',{p_club_id:session()?.club_id||null,p_query:String(query||'').trim(),p_limit:Math.min(200,Math.max(1,Number(limit)||100))}),
@@ -1277,7 +1291,7 @@ export const repos={
       return combineIdentityRecords(pages.flat(),limit);
     },
     headerActivity:()=>backend.globalReadRpc('app_kombax_header_activity_v106',{}),
-    profileContacts:(socialId,limit=50)=>backend.globalReadRpc('app_kombax_profile_contacts_fix18',{p_social_id:socialId,p_limit:Math.min(200,Math.max(20,Number(limit)||50))}),
+    profileContacts:(socialId,limit=50)=>backend.globalReadRpc(releaseReady('socialClubFeed')?'app_kx_social_profile_contacts_v1':'app_kombax_profile_contacts_fix18',{p_social_id:socialId,p_limit:Math.min(200,Math.max(20,Number(limit)||50)),...(releaseReady('socialClubFeed')?{p_club_id:session()?.club_id||null}:{})}),
     contacts:(limit=50)=>rpcWithFallback(
       ()=>backend.globalReadRpc('app_kombax_contactos_v133',{p_limit:Math.min(200,Math.max(20,Number(limit)||50))}),
       ()=>rpcWithFallback(
@@ -1386,11 +1400,11 @@ export const repos={
     uploadReviewMedia:(product_id,file)=>uploadReputationMedia('showcase',product_id,file,{allowVideo:false}),
     removeReviewMedia:(items)=>removeOwnedReputationMedia(items),
     deleteItem:async(elemento_id)=>{const out=await kombaxShowcaseMutation('kombax.showcase.elemento.eliminar',{elemento_id});if(out?.deleted===true)await removeOwnedShowcaseImages([out?.imagen_url,...(Array.isArray(out?.galeria)?out.galeria:[])]);return out;},
-    inquiryRequest:(elemento_id,mensaje)=>backend.globalWriteRpc('app_kombax_showcase_inquiry_request_r58',{p_elemento_id:elemento_id,p_mensaje:String(mensaje||'').trim()}),
+    inquiryRequest:(elemento_id,mensaje,assertCurrent)=>showcaseInquiryScopedRpc('app_kombax_showcase_inquiry_request_r58',{p_elemento_id:elemento_id,p_mensaje:String(mensaje||'').trim()},assertCurrent),
     myInquiries:(limit=50)=>backend.globalReadRpc('app_kombax_showcase_my_inquiries_r58',{p_limit:Math.min(100,Math.max(1,Number(limit)||50))}),
     providerInquiries:(marca_id,limit=80)=>backend.globalReadRpc('app_kombax_showcase_provider_inquiries_r58',{p_marca_id:marca_id,p_limit:Math.min(150,Math.max(1,Number(limit)||80))}),
     inquiryMessages:(inquiry_id,limit=150)=>backend.globalReadRpc('app_kx_showcase_history_r329',{p_inquiry_id:inquiry_id,p_limit:Math.min(300,Math.max(1,Number(limit)||150))}),
-    inquirySend:(inquiry_id,mensaje)=>backend.globalWriteRpc('app_kombax_showcase_inquiry_send_r58',{p_inquiry_id:inquiry_id,p_mensaje:String(mensaje||'').trim()}),
+    inquirySend:(inquiry_id,mensaje,assertCurrent)=>showcaseInquiryScopedRpc('app_kombax_showcase_inquiry_send_r58',{p_inquiry_id:inquiry_id,p_mensaje:String(mensaje||'').trim()},assertCurrent),
     saveCommerce:(item_id,payload)=>backend.globalWriteRpc('app_showcase_commerce_mutate_v259',{p_item_id:item_id,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
     saveListingMeta:(item_id,payload)=>backend.globalWriteRpc('app_showcase_listing_meta_mutate_r628',{p_item_id:item_id,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
     sellerDashboard:(provider_id)=>backend.globalReadRpc('app_showcase_seller_dashboard_r628',{p_provider_id:provider_id}),
@@ -1408,9 +1422,9 @@ export const repos={
     removeOwnedImages:(urls)=>removeOwnedShowcaseImages(urls)
   },
   supportPrivacy:{
-    list:(subject_type,subject_id,limit=25)=>backend.globalReadRpc('app_kombax_support_authorizations_v194',{p_subject_type:subject_type,p_subject_id:subject_id,p_limit:Math.min(100,Math.max(1,Number(limit)||25))}),
-    create:(payload)=>backend.globalWriteRpc('app_kombax_support_authorization_mutate_v194',{p_operation:'support.authorization.create',p_payload:payload}),
-    revoke:(authorization_id)=>backend.globalWriteRpc('app_kombax_support_authorization_mutate_v194',{p_operation:'support.authorization.revoke',p_payload:{authorization_id}})
+    list:(subject_type,subject_id,limit=25,assertCurrent)=>supportPrivacyScopedRpc('app_kombax_support_authorizations_v194',{p_subject_type:subject_type,p_subject_id:subject_id,p_limit:Math.min(100,Math.max(1,Number(limit)||25))},assertCurrent),
+    create:(payload,assertCurrent)=>supportPrivacyScopedRpc('app_kombax_support_authorization_mutate_v194',{p_operation:'support.authorization.create',p_payload:payload},assertCurrent),
+    revoke:(authorization_id,assertCurrent)=>supportPrivacyScopedRpc('app_kombax_support_authorization_mutate_v194',{p_operation:'support.authorization.revoke',p_payload:{authorization_id}},assertCurrent)
   },
   brandBusiness:{
     workspace:(brand_profile_id)=>backend.globalReadRpc('app_kombax_brand_workspace_v223',{p_brand_profile_id:brand_profile_id}),

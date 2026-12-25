@@ -1,3 +1,61 @@
 /* Institutional consent: premium visual identity, distinct from legacy links. */
 .kx-aff-panel{display:grid;gap:14px;min-width:0;max-width:100%;color:#eaf0f8}.kx-aff-intro,.kx-aff-note,.kx-aff-empty,.kx-aff-record p,.kx-aff-form p{color:#b6c1d0;line-height:1.55;font-size:.88rem;margin:0;overflow-wrap:anywhere}.kx-aff-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kx-aff-kpis article,.kx-aff-form,.kx-aff-record,.kx-aff-confirm{border:1px solid #53617a55;background:linear-gradient(145deg,#172031,#10141b);border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere}.kx-aff-kpis article{display:grid;gap:6px;border-left:3px solid #58c6f7}.kx-aff-kpis small,.kx-aff-record small{color:#b7c5d6;font-size:.76rem}.kx-aff-kpis strong{font-size:clamp(1.35rem,3vw,2rem);font-weight:750}.kx-aff-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kx-aff-tabs button{min-width:0;min-height:44px;background:#141a23;color:#cbd5e1;border:1px solid #53617a70;border-radius:12px;padding:8px;font:inherit;font-weight:650;cursor:pointer;overflow-wrap:anywhere}.kx-aff-tabs button[aria-current="page"]{border-color:#58c6f7;background:linear-gradient(135deg,#16465a,#111d2a);color:#e6f7ff}.kx-aff-tabs button:focus-visible,.kx-aff-panel button:focus-visible{outline:2px solid #58c6f7;outline-offset:3px}.kx-aff-list,.kx-aff-form,.kx-aff-confirm{display:grid;gap:10px}.kx-aff-record{display:grid;gap:7px}.kx-aff-record header{display:flex;justify-content:space-between;align-items:center;gap:8px}.kx-aff-record h4,.kx-aff-form h3{margin:0;font-size:1.02rem;line-height:1.3}.kx-aff-status{font-size:.77rem;font-weight:650;border-radius:30px;padding:4px 9px;color:#b9c9df;border:1px solid #53617a80;background:#182231;white-space:normal;text-align:center}.kx-aff-status.good{border-color:#3a967d80;color:#8ce5b5;background:#103222}.kx-aff-status.warn{border-color:#bd943c88;color:#f5dc8e;background:#342b14}.kx-aff-record.legacy{border-left:3px solid #b49356}.kx-aff-facts,.kx-aff-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.kx-aff-facts span{padding:4px 7px;border-radius:7px;background:#111720;color:#b5c5d8;font-size:.78rem}.kx-aff-actions button{min-height:44px;min-width:0}.kx-aff-form form{display:grid;gap:10px;min-width:0}.kx-aff-form label{display:grid;gap:5px;color:#c5cfdb;min-width:0;font-size:.85rem}.kx-aff-form input,.kx-aff-form textarea{width:100%;min-width:0;min-height:44px;padding:9px;border:1px solid #53617a77;border-radius:10px;background:#101721;color:#f5f7fb;font:inherit;box-sizing:border-box}.kx-aff-form dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:7px;margin:0}.kx-aff-form dl div{background:#101721;border:1px solid #53617a55;border-radius:10px;padding:9px;min-width:0}.kx-aff-form dt{font-size:.76rem;color:#aab8ca}.kx-aff-form dd{margin:5px 0 0;overflow-wrap:anywhere;font-weight:650}.kx-aff-results{display:grid;gap:8px}.kx-aff-results article{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #53617a55;background:#101721;padding:10px;border-radius:11px;min-width:0}.kx-aff-results article>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}.kx-aff-results article small{color:#a7b5ca}.kx-aff-confirm{border-color:#d6aa5580;box-shadow:inset 0 0 0 1px #d6aa5520}.kx-aff-confirm p{margin:0;line-height:1.5;color:#e3d3b3}.kx-aff-notice{margin:0;padding:10px;border-radius:10px;color:#d4edff;background:#172b3b;border:1px solid #58c6f755}.kx-aff-panel button[data-aff-action="state"]{justify-self:end;min-height:44px}
 @media(max-width:540px){.kx-aff-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.kx-aff-tabs{grid-template-columns:1fr 1fr}.kx-aff-tabs button:last-child{grid-column:1/-1}.kx-aff-kpis article,.kx-aff-form,.kx-aff-record,.kx-aff-confirm{padding:10px}.kx-aff-actions button{flex:1 1 124px}.kx-aff-results article{align-items:flex-start;flex-wrap:wrap}.kx-aff-results article button{min-height:44px}.kx-aff-record header{align-items:flex-start}}
+
+/* 20209 federation institutional home; other identities retain their existing layouts. */
+.kx-managed-hub[data-profile-type="federacion"] .kx-workspace-cover{min-height:0;margin:12px auto;max-width:1180px;border-radius:20px;}
+.kx-managed-hub[data-profile-type="federacion"] .kx-workspace-cover .kx-workspace-banner{height:clamp(105px,12vw,166px);width:100%;aspect-ratio:auto;object-fit:cover;object-position:center 36%}
+.kx-managed-hub[data-profile-type="federacion"] .kx-workspace-cover-actions{padding:10px 14px;gap:8px}
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-hero{margin:12px auto 16px;display:grid;grid-template-columns:58px minmax(0,1fr);align-items:start;padding:16px;gap:14px;border-color:rgba(104,201,245,.22);border-radius:18px;background:linear-gradient(135deg,rgba(30,81,120,.2),#10141c)}
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-icon svg,.kx-managed-hub[data-profile-type="federacion"] .kx-managed-icon img{width:58px;height:58px;object-fit:cover}
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-hero h1{font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.13;overflow-wrap:anywhere;margin:.32rem 0 .45rem}
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-hero p{margin:0;font-size:.86rem;line-height:1.45}
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-tags{margin-top:8px;gap:5px}
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-tags b{padding:4px 7px}
+.kx-fed-home-primary,.kx-fed-more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px}
+.kx-fed-home-primary .kx-managed-module,.kx-fed-more-grid .kx-managed-module{margin:0;min-width:0;display:grid;grid-template-columns:38px minmax(0,1fr) 18px;gap:10px;align-items:center;text-align:start;padding:12px;border-radius:14px;min-height:75px;background:linear-gradient(145deg,#172231,#0c131d);border:1px solid rgba(104,201,245,.2)}
+.kx-fed-home-primary .kx-managed-module>span:first-child,.kx-fed-more-grid .kx-managed-module>span:first-child{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:9px;color:#bce6ff;background:#172b3b}
+.kx-fed-home-primary .kx-managed-module strong,.kx-fed-more-grid .kx-managed-module strong{min-width:0;overflow-wrap:anywhere;line-height:1.35;color:#eef8ff;font-size:.9rem}
+.kx-fed-home-primary .kx-managed-module strong small,.kx-fed-more-grid .kx-managed-module strong small{display:block;color:#a8bed0;font-weight:400;font-size:.72rem;line-height:1.35;margin-top:3px}
+.kx-fed-home-primary .kx-managed-module.planned,.kx-fed-more-grid .kx-managed-module.planned{background:#121822;border-style:dashed}
+.kx-fed-home-permission{color:#e8c99a!important}
+.kx-fed-home-primary button:focus-visible,.kx-fed-more-grid button:focus-visible,.kx-fed-home-more summary:focus-visible{outline:2px solid #78cffa;outline-offset:3px}
+.kx-fed-home-primary button:hover,.kx-fed-more-grid button:hover{border-color:#78cffa;background:#192d3e}
+.kx-fed-home-summary{padding:14px;max-width:1180px;margin:12px auto}
+.kx-fed-home-summary .kx-workspace-metrics{margin:8px 0 0;gap:8px}
+.kx-fed-home-summary .kx-workspace-metrics article{min-width:0;padding:12px}
+.kx-fed-home-summary .kx-workspace-metrics strong{font-size:clamp(1rem,2.5vw,1.8rem);overflow-wrap:anywhere}
+.kx-fed-home-more{max-width:1180px;margin:16px auto;border:1px solid #334455;border-radius:18px;background:#111720;overflow-wrap:anywhere}
+.kx-fed-home-more>summary{display:grid;grid-template-columns:38px minmax(0,1fr) 20px;align-items:center;padding:15px;gap:10px;cursor:pointer;list-style:none}
+.kx-fed-home-more>summary::-webkit-details-marker{display:none}
+.kx-fed-home-more>summary>span:first-child{width:36px;height:36px;background:#1a2939;border-radius:10px;display:grid;place-items:center;color:#c3e9ff}
+.kx-fed-home-more>summary strong,.kx-fed-home-more>summary small{display:block}
+.kx-fed-home-more>summary small{font-size:.77rem;color:#aebdcb;margin-top:4px}
+.kx-fed-home-more>summary i{display:grid;place-items:center}
+.kx-fed-home-more[open]>summary i{transform:rotate(90deg)}
+.kx-fed-more-content{border-top:1px solid #334455;padding:12px;min-width:0}
+.kx-fed-more-group{margin-bottom:14px}
+.kx-fed-more-group h3{margin:8px 2px;color:#b9daef;font-size:.83rem}
+.kx-fed-more-grid .kx-managed-module{min-height:60px}
+.kx-fed-panel-action{margin:6px 0 12px}
+@media(max-width:540px){
+ .kx-managed-hub[data-profile-type="federacion"] .kx-workspace-cover .kx-workspace-banner{height:120px;}
+ .kx-managed-hub[data-profile-type="federacion"] .kx-managed-hero{padding:12px;gap:10px;grid-template-columns:42px minmax(0,1fr)}
+ .kx-managed-hub[data-profile-type="federacion"] .kx-managed-icon svg,.kx-managed-hub[data-profile-type="federacion"] .kx-managed-icon img{width:42px;height:42px}
+ .kx-fed-home-primary,.kx-fed-more-grid{grid-template-columns:1fr}
+ .kx-fed-home-primary .kx-managed-module{min-height:67px;padding:8px 10px}
+ .kx-fed-home-more .kx-managed-account-tools{grid-template-columns:1fr}
+}
+
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-top .kx-auto-subview-close{display:none}
+.kx-managed-hub[data-profile-type="federacion"] .kx-managed-top .kx-managed-title{flex:1;min-width:0}
+.kx-managed-hub[data-profile-type="federacion"] [data-fed-home-aux]>button{margin:8px 8px 0 0}
+@media(max-width:620px){.kx-managed-hub[data-profile-type="federacion"] .kx-managed-top .kx-managed-status{width:auto;margin-left:auto;max-width:100%;font-size:.64rem}}
+
+@media (min-width:541px) and (max-width:999px){.kx-fed-home-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-fed-home-primary>.kx-managed-module:last-child{grid-column:1/-1}}
+@media (min-width:1000px){.kx-fed-home-primary{grid-template-columns:repeat(6,minmax(0,1fr))}.kx-fed-home-primary>.kx-managed-module{grid-column:span 2}.kx-fed-home-primary>.kx-managed-module:nth-last-child(-n+2){grid-column:span 3}}
+.kx-federation-admin #kx-fed-license-results .kx-fed-next-step{display:grid;gap:4px;min-width:0;padding:8px 10px;border:1px solid #53617a55;border-radius:10px;background:#141d2a}
+.kx-federation-admin #kx-fed-license-results .kx-fed-next-step>small{font-size:.73rem;line-height:1.35;color:#a8bed0;overflow-wrap:anywhere}
+.kx-federation-admin #kx-fed-license-results .kx-fed-next-step>strong{font-size:.84rem;line-height:1.35;color:#edf6ff}
+.kx-federation-admin #kx-fed-license-results .kx-fed-next-step>button{justify-self:start}
+@media(max-width:620px){.kx-federation-admin #kx-fed-license-results .kx-fed-next-step{grid-column:1/-1;width:100%;box-sizing:border-box}}

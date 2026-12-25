@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {openIsolatedPg,waitForLock} from './test-embedded-pg-helper.mjs';
+const {db,secondConnection}=await openIsolatedPg({label:'kx-event-comms-demo'});let n=0;
+const id=i=>`00000000-0000-4000-8000-${String(i).padStart(12,'0')}`;
+const [A,B,C,F,E,D,E2,OTHER]=Array.from({length:8},(_,i)=>id(i+1));
+const eq=(a,b)=>{assert.deepEqual(a,b);n++;};const deny=async(p,m)=>{await assert.rejects(p,m);n++;};
+const who=u=>db.query("select set_config('app.actor',$1,false)",[u||'']);
+const roles={club:['club',C,'club',C],federation:['federation',F,'perfil_directo',F],event:['event',E,'club',C],otherEvent:['event',E2,'club',C],badEvent:['event',E,'perfil_directo',F]};
+const call=(scope,action='state',payload={})=>db.query('select public.app_kx_event_communications_demo_v1($1,$2,$3,$4,$5,$6::jsonb) r',[...roles[scope],action,JSON.stringify(payload)]).then(q=>q.rows[0].r);
+const make=(key,audience='club_registrants',extra={})=>({request_key:id(key),confirmed:true,audience,template:'schedule',title:'DEMO Horarios',body:'DEMO Horarios de prueba',...extra});
+const decision=(key,m,extra={})=>({request_key:id(key),confirmed:true,message_id:m.id,expected_revision:m.revision,...extra});
+try{
+await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key,deleted_at timestamptz,banned_until timestamptz,is_anonymous boolean);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('app.actor',true),'')::uuid$$;
+create table public.clubes(id uuid primary key,activo boolean);create table public.miembros_club(club_id uuid,perfil_id uuid,activo boolean,rol text,coordinacion boolean);
+create table public.perfiles_kombax_directos(id uuid primary key,perfil_id uuid,estado text,verificacion_estado text,moderacion_estado text,workflow_estado text,tipo text);
+create table public.kombax_eventos_publicos(id uuid primary key,creador_tipo text,creador_club_id uuid,creador_perfil_directo_id uuid);
+create table public.permissions(actor uuid,scope uuid,cap text);create function public.app_puede_gestionar_eventos_v033(uuid) returns boolean language sql stable as $$select exists(select 1 from public.permissions where actor=auth.uid() and scope=$1 and cap='club')$$;
+create function public.app_kombax_evento_puede_gestionar_v160(uuid) returns boolean language sql stable as $$select exists(select 1 from public.permissions where actor=auth.uid() and scope=$1 and cap='event')$$;
+create function public.app_kombax_eventos_sujeto_puede_organizar_v160(text,uuid) returns boolean language sql stable as $$select exists(select 1 from public.permissions where actor=auth.uid() and scope=$2 and cap='organize')$$;
+insert into auth.users values('${A}',null,null,false),('${B}',null,null,false),('${OTHER}',null,null,false);
+insert into clubes values('${C}',true);insert into miembros_club values('${C}','${A}',true,'direccion',false),('${C}','${OTHER}',true,'alumno',false);
+insert into perfiles_kombax_directos values('${F}','${B}','activo','verificado','normal','verified','federacion'),('${D}','${A}','activo','verificado','normal','verified','marca');
+insert into kombax_eventos_publicos values('${E}','club','${C}',null),('${E2}','perfil_directo',null,'${F}');
+insert into permissions values('${A}','${C}','club'),('${A}','${C}','organize'),('${A}','${E}','event'),('${A}','${E2}','event'),('${OTHER}','${C}','club'),('${B}','${F}','organize'),('${B}','${E}','event');`);
+await db.exec(await readFile(new URL('../supabase/deploy/core_2027_event_communications_demo_REVIEW.sql',import.meta.url),'utf8'));
+await who(A);await deny(call('club'),/KX_COMMS_DISABLED/);await db.exec('update kx_event_comms_demo_private.config set enabled=true');await deny(call('club'),/KX_COMMS_FORBIDDEN/);
+await db.exec(`insert into kx_event_comms_demo_private.pilot values('${A}','club','${C}','club','${C}'),('${A}','event','${E}','club','${C}'),('${A}','event','${E2}','club','${C}'),('${B}','federation','${F}','perfil_directo','${F}'),('${B}','event','${E}','perfil_directo','${F}'),('${OTHER}','club','${C}','club','${C}');`);
+eq(await call('club'),{side:'club',subject_id:C,actor_type:'club',actor_id:C,demo:true,delivery_mode:'simulation_only',messages:[],receipt:null});
+await deny(call('club','create',make(20,'affiliated_clubs')),/KX_COMMS_INVALID/);await deny(call('club','create',make(20,'club_registrants',{confirmed:false})),/KX_COMMS_INVALID/);await deny(call('club','create',make(20,'club_registrants',{recipient_id:B})),/KX_COMMS_INVALID/);await deny(call('club','create',make(20,'club_registrants',{title:'x'})),/KX_COMMS_INVALID/);await deny(call('otherEvent'),/KX_COMMS_FORBIDDEN/);
+let res=await call('club','create',make(20));let m=res.messages[0];eq(m.status,'draft');eq(m.simulated_delivery_count,0);eq(m.simulated_recipient_count,3);eq(res.receipt.demo,true);eq((await call('club','create',make(20))).receipt,res.receipt);await deny(call('club','create',make(20,'club_registrants',{title:'different'})),/KX_COMMS_REQUEST_REUSED/);
+await deny(call('club','simulate',decision(21,m)),/KX_COMMS_TRANSITION/);await deny(call('club','approve',decision(21,m,{confirmed:false})),/KX_COMMS_INVALID/);
+res=await call('club','edit',{...make(21,'club_registrants',{title:'DEMO Revisión'}),message_id:m.id,expected_revision:m.revision});m=res.messages[0];eq(m.revision,2);eq(m.title,'DEMO Revisión');await deny(call('club','approve',decision(22,{...m,revision:1})),/KX_COMMS_REVISION/);
+res=await call('club','approve',decision(22,m));m=res.messages[0];eq(m.status,'approved');eq(m.simulated_delivery_count,0);await deny(call('club','edit',{...make(23),message_id:m.id,expected_revision:m.revision}),/KX_COMMS_TRANSITION/);
+await who(B);eq((await call('federation')).messages,[]);await deny(call('club'),/KX_COMMS_FORBIDDEN/);await deny(call('badEvent'),/KX_COMMS_FORBIDDEN/);await deny(call('federation','simulate',decision(25,m)),/KX_COMMS_REVISION/);let fed=await call('federation','create',make(26,'affiliated_clubs'));eq(fed.messages[0].audience,'affiliated_clubs');
+await who(OTHER);await deny(call('club'),/KX_COMMS_FORBIDDEN/);await who(A);res=await call('club','simulate',decision(23,m));const receipt=res.receipt;m=res.messages[0];eq(m.status,'simulated');eq(m.simulated_delivery_count,3);eq(m.simulated_read_count,0);eq((await call('club','simulate',decision(23,{...m,revision:m.revision-1}))).receipt,receipt);
+res=await call('club','simulate_read',decision(24,m));m=res.messages[0];eq(m.simulated_read_count,1);await deny(call('club','simulate_read',decision(25,m)),/KX_COMMS_TRANSITION/);await deny(call('club','cancel',decision(25,m)),/KX_COMMS_TRANSITION/);
+let d=(await call('club','create',make(27))).messages.find(x=>x.status==='draft');d=(await call('club','approve',decision(28,d))).messages.find(x=>x.id===d.id);await deny(call('club','simulate',decision(29,d)),/KX_COMMS_LIMIT/);eq((await call('club','cancel',decision(29,d))).messages.find(x=>x.id===d.id).status,'cancelled');
+let evt=await call('event','create',make(30,'event_spectators'));eq(evt.messages[0].audience,'event_spectators');eq((await call('event')).messages.length,1);eq((await call('club')).messages.length,2);await deny(call('event','create',make(31,'club_registrants')),/KX_COMMS_INVALID/);
+await db.exec(`update miembros_club set activo=false where perfil_id='${A}'`);await deny(call('club'),/KX_COMMS_FORBIDDEN/);await deny(call('event'),/KX_COMMS_FORBIDDEN/);await db.exec(`update miembros_club set activo=true where perfil_id='${A}'`);
+await db.exec(`update auth.users set banned_until=now()+interval '1 day' where id='${A}'`);await deny(call('club'),/KX_COMMS_FORBIDDEN/);await db.exec(`update auth.users set banned_until=null where id='${A}'`);
+await db.exec('set role authenticated');eq((await call('club')).demo,true);await deny(db.query('select * from kx_event_comms_demo_private.messages'));await deny(db.query('select * from kx_event_comms_demo_private.pilot'));await db.exec('reset role');await db.exec('set role anon');await deny(call('club'));await db.exec('reset role');
+// Duplicate content remains blocked after cooldown; no second simulated send.
+await db.exec(`update kx_event_comms_demo_private.messages set simulated_at=now()-interval '11 minutes' where id='${m.id}'`);
+let repeat=(await call('club','create',make(40,'club_registrants',{title:m.title,body:m.body}))).messages.find(x=>x.status==='draft');repeat=(await call('club','approve',decision(41,repeat))).messages.find(x=>x.id===repeat.id);await deny(call('club','simulate',decision(42,repeat)),/KX_COMMS_LIMIT/);
+if(secondConnection){await secondConnection.query("select set_config('app.actor',$1,false)",[A]);await db.exec('begin');const first=await call('club','create',make(43));const simultaneous=secondConnection.query('select public.app_kx_event_communications_demo_v1($1,$2,$3,$4,$5,$6::jsonb) r',[...roles.club,'create',JSON.stringify(make(43))]);eq(await waitForLock(db,secondConnection),true);await db.exec('commit');eq((await simultaneous).rows[0].r.receipt,first.receipt);}
+else await call('club','create',make(43));
+for(let i=44;i<50;i++)await call('club','create',make(i));
+await deny(call('club','create',make(50)),/KX_COMMS_LIMIT/);eq((await call('club')).messages.length,10);
+await db.exec('update kx_event_comms_demo_private.config set enabled=false');await deny(call('event'),/KX_COMMS_DISABLED/);eq((await db.query("select count(*)::int n from kx_event_comms_demo_private.messages")).rows[0].n,12);
+console.log(`PASS ${n} event communication DEMO ACL, explicit draft/approval/simulation, idempotency, throttling, synthetic delivery/read and revocation`);
+}finally{await db.close();}

@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {ownerGroupForId,ownerHqUrl} from '../web/js/ui/owner-command-center.js';
+import {ownerCommandCenterKeys,ownerCommandCenterCopy} from '../web/js/i18n/owner-command-center-copy.js';
+import {ownerReportExtraSources,localizeOwnerReportExtra} from '../web/js/i18n/owner-report-copy.js';
+import {ownerDashboardPdf,ownerDashboardSnapshot,ownerReportNumber,ownerReportSeries} from '../web/js/core/owner-dashboard-report.js';
+import {PDFDocument} from '../web/assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs';
+import {readFileSync,writeFileSync} from 'node:fs';
+const s=readFileSync(new URL('../web/js/modules/platform-admin.js',import.meta.url),'utf8');
+for(const [id,group] of [['owner-summary','overview'],['owner-verifications','identities'],['owner-sport-id','identities'],['owner-event-publication','business'],['owner-showcase','business'],['owner-agents','intelligence'],['owner-analytics','intelligence'],['owner-privacy','operations'],['owner-readiness','operations'],['owner-support-entity','operations']]){assert.equal(ownerGroupForId(id),group);assert.ok(s.includes(id),id);}
+assert.match(s,/state\.session!==openedSession/);assert.match(s,/bindOwnerSectionAccordions\(box\);mountOwnerCommandCenter/);
+assert.equal(ownerHqUrl,'https://kombax-hq-workspace.infomoufit.chatgpt.site');
+for(const lang of ['es','en','fr','pt','it','de','th','fil'])for(const key of ownerCommandCenterKeys)assert.ok(ownerCommandCenterCopy(key,lang));
+for(const lang of ['en','fr','pt','it','de','th','fil'])for(const source of ownerReportExtraSources)assert.ok(localizeOwnerReportExtra(source,lang),lang+' '+source);
+for(const unknown of [null,undefined,false,'',{},NaN,-1])assert.equal(ownerReportNumber(unknown),null);assert.equal(ownerReportNumber(0),0);
+const metrics={ok:true,days:30,generated_at:'2026-12-25T10:00:00Z',latest:{active_clubs:4,accounts_total:78,active_students:null},period_totals:{sessions:24,attendance:81,payments:3,payment_amount:60,social_messages:10,push_sent:0},daily:Array.from({length:10},(_,i)=>({metric_date:'2026-12-'+String(i+1).padStart(2,'0'),new_accounts:i%4,sessions:i%3===0?null:i+1,social_posts:i,attendance_records:i+12}))};
+assert.equal(ownerDashboardSnapshot(metrics)[2].value,null);assert.equal(ownerReportSeries(metrics,'sessions')[0].value,null);
+const summary=await ownerDashboardPdf({metrics,detail:false,demo:true}),detail=await ownerDashboardPdf({metrics,detail:true,demo:true,kind:'executive',insights:{ok:false}});
+const a=await PDFDocument.load(summary),b=await PDFDocument.load(detail);assert.equal(a.getPageCount(),1);assert.ok(b.getPageCount()>=2);for(const d of [a,b])for(const p of d.getPages()){assert.ok(Math.abs(p.getWidth()-595.28)<.01);assert.ok(Math.abs(p.getHeight()-841.89)<.01);}
+const en=await PDFDocument.load(await ownerDashboardPdf({metrics,locale:'en',demo:true}));assert.equal(en.getTitle(),'KOMBAX · Owner · Executive summary');assert.equal(en.getPageCount(),1);
+await assert.rejects(ownerDashboardPdf({metrics:{ok:false}}),/OWNER_METRICS_UNAVAILABLE/);
+if(process.env.KX_OWNER_EVIDENCE){writeFileSync(process.env.KX_OWNER_EVIDENCE+'/owner-resumen-DEMO.pdf',summary);writeFileSync(process.env.KX_OWNER_EVIDENCE+'/owner-detalle-DEMO.pdf',detail);}
+console.log('PASS five group registry, private HQ link, eight languages, numeric null vs zero, real A4 executive and detailed PDF');

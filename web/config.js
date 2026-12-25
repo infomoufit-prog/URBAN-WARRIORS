@@ -13,9 +13,9 @@ window.UW_CONFIG = {
   },
   release: {
     revision: 'R307',
-    backendCapabilities: { nativePush: true, studentInvites: true, terminalReconciliation: true, counterSales: true, oneoffCollections: false, oneoffCardCheckout: false, oneoffNative: false, federationCoordination: false, federationAffiliations: false, federationRenewals: false, federationCompetitions: false, federationFinanceOffers: false, brandFinance: false, federationFinanceWorkspace: false, groupImages: false, eventParticipantChat: false, publicSocialExplorer: false, publicEventsExplorer: false, showcaseExactDetail: false },
-    version: '2.0.0-rc.13-r307-premium-commerce-candidate-20261224',
-    build: 20208,
+    backendCapabilities: { privateClubCards: false, privateClubCardWithdrawals: false, privateClubCardLocalPortrait: false, sportIdPrivatePortrait: false, sportIdPrivatePortraitWithdrawals: false, nativePush: true, studentInvites: true, terminalReconciliation: true, counterSales: true, annualCashBudget: false, manualReconciliation: false, manualFinanceProjection: false, oneoffCollections: false, oneoffCardCheckout: false, oneoffNative: false, federationCoordination: false, federationAffiliations: false, federationRenewals: false, federationCompetitions: false, federationFinanceOffers: false, federationEventTransfer: false, federationEventTransferWithdrawals: false, federationEventLegacyScopedRead: false, eventModel20211: false, eventFederationCoordination: false, eventLicenseConsentWithdrawals: false, eventFederationPublication: false, eventFederationPublicationWithdrawals: false, eventClubRegistration: false, eventClubRegistrationWithdrawals: false, eventCompetitionReport20212: false, eventSportCamera20212: false, eventTicketCamera20212: false, eventCommunicationsDemo: false, sportsMigrationDemo: false, eventMatchmaking: false, eventSportControl: false, eventSportControlWithdrawals: false, socialClubFeed: false, brandShowcaseProvider: false, brandFinance: false, federationFinanceWorkspace: false, groupImages: false, eventParticipantChat: false, publicSocialExplorer: false, publicEventsExplorer: false, showcaseExactDetail: false },
+    version: '2.0.0-rc.13-r307-federated-review-20261225',
+    build: 20212,
     backendVersion: '1.6.0',
     schemaEpoch: 160,
     mutationEndpoint: 'app_mutate_v160',
@@ -50,5 +50,3 @@ window.UW_CONFIG = {
 // historical-release-marker: version: '2.0.0-rc.13-r81-tap-to-pay' · r81-tap-to-pay build: 20134
 
 // historical-release-marker: version: '2.0.0-rc.13-r108-finance-guide-poster' · build: 20161
-
-

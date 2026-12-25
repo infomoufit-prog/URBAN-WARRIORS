@@ -8,13 +8,13 @@ import {openDetail} from '../ui/components.js';
 import {federationRenewalCopy as copy} from '../i18n/federation-renewals-copy.js';
 import {federationRenewalMax as MAX,isoRenewalDate as iso,renewalToday as today,suggestedRenewalFrom,validRenewalInput} from '../core/federation-renewals-model.js';
 const PAGE=60;
-export async function openFederationRenewals({profileId,name='',isCurrent=()=>true}={}){
+export async function openFederationRenewals({profileId,name='',isCurrent=()=>true,initialQuery=''}={}){
  if(!releaseReady('federationRenewals')||!profileId)return;
  const user=state.session?.id,context=accountContextKey(state.session);
  const inScope=()=>Boolean(user&&!state.session?.support_mode&&state.session?.id===user&&accountContextKey(state.session)===context&&isCurrent()&&isManagedWorkspaceActive(profileId));
  if(!inScope())return;
  const modal=openDetail({title:copy('title'),subtitle:name,width:'1080px',className:'kx-renewals-modal',body:'<section class="kx-renew-root" aria-live="polite"></section>'});
- const host=modal.wrap.querySelector('.kx-renew-root');let closed=false,busy=false,rows=[],total=0,offset=0,query='',preview=null,step=1,error='',selected=new Map();
+ const host=modal.wrap.querySelector('.kx-renew-root');let closed=false,busy=false,rows=[],total=0,offset=0,query=String(initialQuery||'').slice(0,100),preview=null,step=1,error='',selected=new Map();
  const initial=today();let season=String(new Date().getUTCFullYear()+1),from=initial,until=iso(new Date(`${initial}T00:00:00Z`).getTime()+364*86400000),customDates=false;
  const current=()=>!closed&&modal.wrap.isConnected&&inScope();
  const cleanup=()=>{closed=true;window.removeEventListener(workspaceIdentityChanged,contextChanged);window.removeEventListener(accountContextChanged,contextChanged);};

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
+import {releasePermissionsPolicy} from './production-artifact.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -94,7 +95,14 @@ assert.match(dispatch,/visibility:'PRIVATE'/);
 assert.match(reminders,/visibility: 'PRIVATE'/);
 assert.doesNotMatch(dispatch,/notification\.titulo\|\|'Urban Warriors'/);
 
-assert.match(netlify,/Permissions-Policy = "camera=\(\), geolocation=\(\), microphone=\(\)"/);
+// Header moved to the generated artifact to allow a controlled isolated camera preview.
+assert.doesNotMatch(netlify,/Permissions-Policy\s*=/);
+const previewCamera={supabase:{enabled:true,url:'https://isolated-test.supabase.co'},release:{backendCapabilities:{eventSportCamera20212:true,eventSportControl:true,eventSportControlWithdrawals:true}}};
+assert.equal(releasePermissionsPolicy(previewCamera,{CONTEXT:'production'}),'camera=(), geolocation=(), microphone=()');
+assert.equal(releasePermissionsPolicy(previewCamera,{CONTEXT:'deploy-preview'}),'camera=(self), geolocation=(), microphone=()');
+assert.equal(releasePermissionsPolicy({...previewCamera,supabase:{enabled:true,url:'https://poggsobhtutbuagjiydc.supabase.co'}},{CONTEXT:'deploy-preview'}),'camera=(), geolocation=(), microphone=()');
+assert.equal(releasePermissionsPolicy({...previewCamera,supabase:{enabled:false,url:''}},{CONTEXT:'deploy-preview'}),'camera=(), geolocation=(), microphone=()');
+assert.match(read('scripts/production-artifact.mjs'),/Permissions-Policy: \$\{releasePermissionsPolicy\(config,env\)\}/);
 assert.match(netlify,/from = "https:\/\/www\.kombax\.es\/\*"/);
 assert.match(netlify,/to = "https:\/\/kombax\.es\/:splat"/);
 

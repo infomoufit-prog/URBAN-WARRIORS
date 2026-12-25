@@ -47,6 +47,7 @@ export default {
     "orders": "pedidos"
   },
   "privateCenter": {
+    "brandActivationPending": "Activación pendiente del centro privado de esta marca. No se consultará otra identidad. Vuelve a Mi Marca o reintenta cuando se habilite.",
     "unavailableTitle": "Showcase privado no disponible",
     "unavailableBody": "No se ha podido resolver tu espacio privado de Showcase. KOMBAX no te redirigirá al catálogo público. Revisa el plan del club y tus permisos de gestión.",
     "retry": "Reintentar Mi Showcase",

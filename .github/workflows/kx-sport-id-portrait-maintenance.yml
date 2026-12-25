@@ -1,0 +1,114 @@
+name: Sport ID private portrait maintenance (manual)
+
+# REVIEW: intentionally no schedule, push, pull_request, repository_dispatch, or other automatic trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Authorized project reference (type exact reference)'
+        required: true
+        type: string
+      confirm_cleanup:
+        description: 'Confirm one idempotent cleanup batch in the authorized project'
+        required: true
+        default: false
+        type: boolean
+
+# No repository token scopes required and no checkout/third-party actions.
+permissions: {}
+concurrency:
+  group: kx-sport-id-portrait-maintenance-production
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    # Environment must be configured by an authorized operator with main-only deployments
+    # and required reviewers, before adding secrets or manually dispatching.
+    if: github.ref == 'refs/heads/main' && inputs.project == 'poggsobhtutbuagjiydc' && inputs.confirm_cleanup == true
+    environment: sport-id-maintenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Send one private maintenance batch (aggregate results only)
+        shell: bash
+        env:
+          KX_SID_PHOTO_MAINTENANCE_SECRET: ${{ secrets.KX_SID_PHOTO_MAINTENANCE_SECRET }}
+          KX_SID_PHOTO_GATEWAY_ANON_JWT: ${{ secrets.KX_SID_PHOTO_GATEWAY_ANON_JWT }}
+        run: |
+          set -eu
+          # Never echo credentials, raw response, request headers, or exception text.
+          python3 - <<'PY'
+          import base64
+          import http.client
+          import json
+          import os
+          import re
+          import ssl
+          import sys
+          import time
+
+          PROJECT = "poggsobhtutbuagjiydc"
+          HOST = PROJECT + ".supabase.co"
+          PATH = "/functions/v1/sport-id-portrait-v1"
+
+          def stop(message):
+              print(message)
+              raise SystemExit(1)
+
+          secret = os.environ.get("KX_SID_PHOTO_MAINTENANCE_SECRET", "")
+          gateway = os.environ.get("KX_SID_PHOTO_GATEWAY_ANON_JWT", "")
+          if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", secret):
+              stop("Maintenance unavailable: missing or invalid secret.")
+          if len(gateway) > 4096 or not re.fullmatch(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+", gateway):
+              stop("Maintenance unavailable: missing or invalid gateway anon JWT.")
+          try:
+              segment = gateway.split(".")[1]
+              claims = json.loads(base64.urlsafe_b64decode(segment + "=" * ((4 - len(segment) % 4) % 4)))
+              if (not isinstance(claims, dict) or claims.get("role") != "anon"
+                  or claims.get("ref") != PROJECT or type(claims.get("exp")) is not int
+                  or claims["exp"] <= time.time()):
+                  raise ValueError()
+          except Exception:
+              stop("Maintenance unavailable: gateway token is not the authorized project anon JWT.")
+
+          # Fixed HTTPS connection; standard TLS verification, no redirects and no arbitrary URL,
+          # no user identifiers, no photo bytes, no service_role key and no retries in this job.
+          connection = None
+          try:
+              connection = http.client.HTTPSConnection(HOST, timeout=120, context=ssl.create_default_context())
+              connection.request("POST", PATH, body=b'{"action":"maintenance"}', headers={
+                  "Content-Type": "application/json",
+                  "Authorization": "Bearer " + gateway,
+                  "apikey": gateway,
+                  "x-kx-sid-photo-maintenance": secret,
+              })
+              response = connection.getresponse()
+              status = response.status
+              body = response.read(513)
+              if len(body) > 512:
+                  raise ValueError()
+          except Exception:
+              stop("Maintenance response unavailable; no result certified.")
+          finally:
+              if connection is not None:
+                  try:
+                      connection.close()
+                  except Exception:
+                      pass
+          # Only the exact aggregate Edge maintenance response is accepted.
+          try:
+              result = json.loads(body)
+              if (not isinstance(result, dict) or set(result) != {"ok", "purged", "failed"}
+                  or type(result["ok"]) is not bool or type(result["purged"]) is not int
+                  or type(result["failed"]) is not int or result["purged"] < 0
+                  or result["failed"] < 0 or result["purged"] + result["failed"] > 25):
+                  raise ValueError()
+              if status == 200 and result["ok"] and result["failed"] == 0:
+                  print(f"Maintenance batch verified: purged={result['purged']}, failed=0.")
+              elif status == 503 and not result["ok"] and result["failed"] > 0:
+                  stop(f"Maintenance partial failure: purged={result['purged']}, failed={result['failed']}; retry after investigation.")
+              else:
+                  stop("Maintenance failed; no aggregate result certified.")
+          except (ValueError, KeyError, TypeError):
+              stop("Maintenance failed; no aggregate result certified.")
+          PY

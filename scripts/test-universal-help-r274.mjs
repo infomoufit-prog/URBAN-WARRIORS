@@ -14,6 +14,7 @@ const fetch=async(url,options={})=>{
  if(url.endsWith('/app_usage_help_status_r274'))return Response.json({remaining:5,limit:5});
  if(url.endsWith('/app_usage_help_reserve_r274'))return Response.json({ok:reserved,reused,turn_id:'qa-turn',answer:'Saved answer',reason:'monthly_limit'});
  if(url.endsWith('/app_usage_help_finish_r274'))return Response.json(finish);
+ if(url.endsWith('/app_kombax_help_knowledge_read_r281'))return Response.json([]);
  if(url.includes('api.openai.com')){captured=body;return Response.json({id:'qa-provider',output_text:'Consulta las opciones de tu cuenta.',usage:measurement?{input_tokens:100,output_tokens:20}:null},{status:provider?200:503});}
  throw Error('Unexpected network call');
 };
@@ -22,6 +23,7 @@ const request=(extra={})=>new Request('https://qa.invalid',{method:'POST',header
 let n=0;const check=(name,fn)=>{fn();n++};
 let r=await handler(request({action:'status'}));check('status authenticated, no model or reservation',()=>{assert.equal(r.status,200);assert.ok(!calls.some(x=>/reserve|api.openai/.test(x.url)))});
 r=await handler(request());check('free question gets metered answer',()=>assert.equal(r.status,200));
+check('free help preserves production R281 question-scoped reviewed knowledge',()=>{const lesson=calls.find(x=>x.url.endsWith('/app_kombax_help_knowledge_read_r281'));assert.ok(lesson&&lesson.body.p_question==='Crear una cuenta'&&Array.isArray(lesson.body.p_guide_ids));assert.ok(!calls.some(x=>x.url.endsWith('/app_kombax_help_knowledge_read_r277')))});
 check('fixed server model and capped output',()=>{assert.equal(captured.model,'gpt-6-luna');assert.equal(captured.max_output_tokens,500);assert.equal(captured.store,false)});
 check('free model receives actual help instructions, not stringified helper code',()=>{assert.ok(captured.instructions.startsWith(USAGE_HELP_INSTRUCTIONS));assert.ok(!captured.instructions.includes('function usageHelpContent'))});
 check('real provider usage saved with service-only finish',()=>assert.equal(calls.find(x=>x.url.endsWith('/app_usage_help_finish_r274')).body.p_input_tokens,100));

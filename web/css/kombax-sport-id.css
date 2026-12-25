@@ -38,3 +38,9 @@
 
 /* White information panel retained from the selected vertical green concept. */
 .kx-sid-front .kx-sid-fields{padding:.5em .6em;border-radius:4px;background:#edf2ed;color:#17221a}.kx-sid-front .kx-sid-fields small{color:#4b5c53}.kx-sid-front .kx-sid-fields>div{border-bottom-color:#b9c9bf}.kx-sid-front .kx-sid-fields>div:last-child{border-bottom:0;padding-bottom:0}.kx-sid-front .kx-sid-fields b{overflow:hidden;text-overflow:ellipsis}.kx-sid-front .kx-sid-fields>div:first-child b{letter-spacing:.04em;white-space:nowrap}
+/* Optional, private physical-ID portrait consent. Not used by digital cards or club issuance. */
+.kx-sid-photo-private{min-width:0;margin:0;padding:12px;border:1px solid #506459;border-radius:12px;display:grid;gap:8px;color:#e5efee}
+.kx-sid-photo-private legend{padding:0 6px;font-weight:700;color:#e5efee;font-size:.85rem}
+.kx-sid-photo-private p,.kx-sid-photo-private label{font-size:.78rem;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.kx-sid-photo-private [role=status]{min-height:1.5em;color:#d9e8d8}
+.kx-sid-photo-private .kx-sid-actions button{flex:1 1 124px}

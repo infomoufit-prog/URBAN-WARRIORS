@@ -1,3 +1,4 @@
+import {bindCommerceViewGuard,requireCommerceContext} from '../core/commerce-context-guard.js';
 import {financeExpenseCopy as financeExpenseLabel} from '../i18n/finance-expenses-copy.js';
 import {releaseReady,requireRelease} from '../core/release-readiness.js';
 import { t } from '../i18n/index.js';
@@ -5,7 +6,7 @@ import { backend } from '../core/backend.js';
 import { counterCopy } from '../i18n/r282-counter-copy.js';
 import { repos } from '../core/repositories.js';
 import { esc } from '../core/utils.js';
-import { openDetail, toast, setError } from '../ui/components.js';
+import { openDetail, toast, setError, discardModalLayer } from '../ui/components.js';
 
 export const PAYMENTS_GUIDE_URL='./assets/docs/GUIA_KOMBAX_COBROS_TAP_TO_PAY_IPHONE_R81.pdf';
 const active=value=>String(value||'').toLowerCase()==='active';
@@ -95,38 +96,44 @@ async function startNativeTap(payload){
   }else window.webkit.messageHandlers.kombaxTerminal.postMessage({action:'startTapToPay',...payload});
 }
 
-export async function openInPersonPayment({subjectType,subjectId,status:initialStatus}={}){
+export async function openInPersonPayment({subjectType,subjectId,status:initialStatus,valid=null}={}){
+  const current=valid||(()=>true);if(!current())return;
   requireRelease('terminalReconciliation');
-  let status=initialStatus||await repos.payments.paymentMethodsStatus(subjectType,subjectId);
+  let status=initialStatus||await repos.payments.paymentMethodsStatus(subjectType,subjectId);if(!current())return;
   const modal=openDetail({title:t('payments.tapChargeTitle'),subtitle:t('payments.tapChargeBody'),className:'kx-pos-modal',body:posFormHtml(subjectType,status)});
+  if(valid)bindCommerceViewGuard(current,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
+  const check=()=>requireCommerceContext(()=>current()&&(!valid||modal.wrap.isConnected));
   const form=modal.wrap.querySelector('[data-kx-pos-form]'),result=modal.wrap.querySelector('[data-kx-pos-result]');
   let terminalAccepted=false, request=null;
   const requestFor=(payload,channel)=>{const key=JSON.stringify([payload,channel]);if(request?.key!==key)request={key,id:crypto.randomUUID()};return request.id;};
   const setBusy=busy=>modal.wrap.querySelectorAll('[data-kx-pos-native],[data-kx-pos-qr]').forEach(b=>b.disabled=busy||terminalAccepted||(b.hasAttribute('data-kx-pos-native')&&!nativeTerminal()));
-  const ensureLocation=async()=>{if(status?.terminal_location_configured)return status;const lp=locationPayload(form,subjectType,subjectId);if(!lp.display_name||!lp.address_line1||!lp.city||!lp.postal_code)throw new Error(t('payments.tapLocationRequired'));await repos.payments.terminalEnsureLocation(lp);status=await repos.payments.paymentMethodsStatus(subjectType,subjectId);return status;};
-  modal.wrap.querySelector('[data-kx-pos-native]')?.addEventListener('click',async()=>{setBusy(true);try{const base=formPayload(form,subjectType,subjectId);const platform=nativeTerminal();if(platform==='android'&&androidDeviceStatus().permission_granted===false){window.UrbanWarriorsNative?.requestTapToPayPermissions?.();throw new Error(t('payments.tapPermissionNeeded'));}await ensureLocation();const token=await repos.payments.terminalConnectionToken(subjectType,subjectId);const channel=platform==='ios'?'tap_to_pay_ios':'tap_to_pay_android';const intent=await repos.payments.terminalCreateIntent({...base,channel,request_id:requestFor(base,channel)});posMessage(result,'processing',t('payments.tapWaiting'),t('payments.tapWaitingBody'));const response=waitNativeResult(intent.sale_id);
+  const ensureLocation=async()=>{check();if(status?.terminal_location_configured)return status;const lp=locationPayload(form,subjectType,subjectId);if(!lp.display_name||!lp.address_line1||!lp.city||!lp.postal_code)throw new Error(t('payments.tapLocationRequired'));await repos.payments.terminalEnsureLocation(lp);check();status=await repos.payments.paymentMethodsStatus(subjectType,subjectId);check();return status;};
+  modal.wrap.querySelector('[data-kx-pos-native]')?.addEventListener('click',async()=>{setBusy(true);try{check();const base=formPayload(form,subjectType,subjectId);const platform=nativeTerminal();if(platform==='android'&&androidDeviceStatus().permission_granted===false){window.UrbanWarriorsNative?.requestTapToPayPermissions?.();throw new Error(t('payments.tapPermissionNeeded'));}await ensureLocation();check();const token=await repos.payments.terminalConnectionToken(subjectType,subjectId);check();const channel=platform==='ios'?'tap_to_pay_ios':'tap_to_pay_android';const intent=await repos.payments.terminalCreateIntent({...base,channel,request_id:requestFor(base,channel)});check();posMessage(result,'processing',t('payments.tapWaiting'),t('payments.tapWaitingBody'));const response=waitNativeResult(intent.sale_id);
 response.catch(()=>{});
-await startNativeTap({sale_id:intent.sale_id,client_secret:intent.client_secret,connection_token:token.secret,location_id:token.location_id,stripe_account_id:token.stripe_account_id,subject_type:subjectType,subject_id:subjectId});await response;terminalAccepted=true;
-let known=null;try{for(let n=0;n<3&&!known?.outcome;n++){if(n)await new Promise(r=>setTimeout(r,700));known=await backend.globalReadRpc('app_kx_terminal_confirmation_r282',{p_sale_id:intent.sale_id});}}catch{}
+await startNativeTap({sale_id:intent.sale_id,client_secret:intent.client_secret,connection_token:token.secret,location_id:token.location_id,stripe_account_id:token.stripe_account_id,subject_type:subjectType,subject_id:subjectId});await response;check();terminalAccepted=true;
+let known=null;try{for(let n=0;n<3&&!known?.outcome;n++){if(n)await new Promise(r=>setTimeout(r,700));check();known=await backend.globalReadRpc('app_kx_terminal_confirmation_r282',{p_sale_id:intent.sale_id});}}catch{}
+if(!current())return;
 if(known?.outcome==='applied'||known?.outcome==='sale_confirmed'){posMessage(result,'success',t('payments.tapSucceeded'),t('payments.tapSucceededBody'));toast(t('payments.tapSucceeded'));}
-else posMessage(result,'processing',counterCopy(known?.outcome==='review'?'terminalReview':'terminalPending'));}catch(error){setError(error);posMessage(result,'error',t('payments.tapFailed'),error?.message||t('payments.tapFailed'));}finally{setBusy(false);}});
-  modal.wrap.querySelector('[data-kx-pos-qr]')?.addEventListener('click',async()=>{setBusy(true);try{const base=formPayload(form,subjectType,subjectId);const out=await repos.payments.terminalWebFallback({...base,request_id:requestFor(base,'web_qr')});result.innerHTML=`<div class="kx-pos-qr"><img src="${esc(out.qr_data_url)}" alt="${esc(t('payments.tapQrAlt'))}"><div><strong>${esc(t('payments.tapQrReady'))}</strong><p>${esc(t('payments.tapQrBody'))}</p><div class="row-actions"><a class="btn btn-primary" href="${esc(out.url)}" target="_blank" rel="noopener noreferrer">${esc(t('payments.tapOpenLink'))}</a><button type="button" class="btn btn-ghost" data-kx-copy-link>${esc(t('payments.tapCopyLink'))}</button></div></div></div>`;result.querySelector('[data-kx-copy-link]')?.addEventListener('click',async()=>{await navigator.clipboard?.writeText(out.url);toast(t('payments.tapLinkCopied'));});}catch(error){setError(error);posMessage(result,'error',t('payments.tapFailed'),error?.message||t('payments.tapFailed'));}finally{setBusy(false);}});
+else posMessage(result,'processing',counterCopy(known?.outcome==='review'?'terminalReview':'terminalPending'));}catch(error){if(!current())return;setError(error);posMessage(result,'error',t('payments.tapFailed'),error?.message||t('payments.tapFailed'));}finally{setBusy(false);}});
+  modal.wrap.querySelector('[data-kx-pos-qr]')?.addEventListener('click',async()=>{setBusy(true);try{check();const base=formPayload(form,subjectType,subjectId);const out=await repos.payments.terminalWebFallback({...base,request_id:requestFor(base,'web_qr')});check();result.innerHTML=`<div class="kx-pos-qr"><img src="${esc(out.qr_data_url)}" alt="${esc(t('payments.tapQrAlt'))}"><div><strong>${esc(t('payments.tapQrReady'))}</strong><p>${esc(t('payments.tapQrBody'))}</p><div class="row-actions"><a class="btn btn-primary" href="${esc(out.url)}" target="_blank" rel="noopener noreferrer">${esc(t('payments.tapOpenLink'))}</a><button type="button" class="btn btn-ghost" data-kx-copy-link>${esc(t('payments.tapCopyLink'))}</button></div></div></div>`;result.querySelector('[data-kx-copy-link]')?.addEventListener('click',async()=>{if(!current())return;await navigator.clipboard?.writeText(out.url);if(!current())return;toast(t('payments.tapLinkCopied'));});}catch(error){if(!current())return;setError(error);posMessage(result,'error',t('payments.tapFailed'),error?.message||t('payments.tapFailed'));}finally{setBusy(false);}});
   return modal;
 }
 
-export function bindPaymentCenter(root,{subjectType,subjectId,onRefresh,assistContext={}}={}){
+export function bindPaymentCenter(root,{subjectType,subjectId,onRefresh,assistContext={},valid=null}={}){
   if(!root||!subjectType||!subjectId)return;
-  root.querySelectorAll('[data-kx-connect]').forEach(button=>button.addEventListener('click',async()=>{button.disabled=true;try{const out=await repos.payments.connectOnboarding(subjectType,subjectId);if(!out?.url)throw new Error('STRIPE_CONNECT_URL_MISSING');location.assign(out.url);}catch(error){button.disabled=false;setError(error);toast(t('payments.connectError'),'error');}}));
-  root.querySelectorAll('[data-kx-payment-toggle]').forEach(button=>button.addEventListener('click',async()=>{const method=button.dataset.kxPaymentToggle;button.disabled=true;try{const current=await repos.payments.paymentMethodsStatus(subjectType,subjectId);const enabled=method==='card'?current?.card_enabled!==false:method==='sepa'?current?.sepa_enabled===true:current?.tap_to_pay_enabled===true;if(method==='tap')await repos.payments.terminalToggle(subjectType,subjectId,!enabled);else await repos.payments.paymentMethodToggle(subjectType,subjectId,method,!enabled);toast(t('payments.saved'));if(onRefresh)await onRefresh();}catch(error){button.disabled=false;setError(error);toast(t('payments.toggleError'),'error');}}));
-  root.querySelectorAll('[data-kx-terminal-open]').forEach(button=>button.addEventListener('click',async()=>{button.disabled=true;try{const status=await repos.payments.paymentMethodsStatus(subjectType,subjectId);await openInPersonPayment({subjectType,subjectId,status});}catch(error){setError(error);toast(t('payments.tapFailed'),'error');}finally{button.disabled=false;}}));
-  root.querySelectorAll('[data-kx-payments-guide]').forEach(button=>button.addEventListener('click',()=>window.open(PAYMENTS_GUIDE_URL,'_blank','noopener,noreferrer')));
-  root.querySelectorAll('[data-kx-payments-assist]').forEach(button=>button.addEventListener('click',async()=>{button.disabled=true;try{const {renderKombaxAssistHome}=await import('./customer-operations.js');await renderKombaxAssistHome(assistContext);}catch(error){setError(error);}finally{button.disabled=false;}}));
+  const current=()=>!valid||(valid()&&root.isConnected);
+  root.querySelectorAll('[data-kx-connect]').forEach(button=>button.addEventListener('click',async()=>{if(!current())return;button.disabled=true;try{const out=await repos.payments.connectOnboarding(subjectType,subjectId);if(!current())return;if(!out?.url)throw new Error('STRIPE_CONNECT_URL_MISSING');location.assign(out.url);}catch(error){if(!current())return;button.disabled=false;setError(error);toast(t('payments.connectError'),'error');}}));
+  root.querySelectorAll('[data-kx-payment-toggle]').forEach(button=>button.addEventListener('click',async()=>{if(!current())return;const method=button.dataset.kxPaymentToggle;button.disabled=true;try{const status=await repos.payments.paymentMethodsStatus(subjectType,subjectId);if(!current())return;const enabled=method==='card'?status?.card_enabled!==false:method==='sepa'?status?.sepa_enabled===true:status?.tap_to_pay_enabled===true;if(method==='tap')await repos.payments.terminalToggle(subjectType,subjectId,!enabled);else await repos.payments.paymentMethodToggle(subjectType,subjectId,method,!enabled);if(!current())return;toast(t('payments.saved'));if(onRefresh)await onRefresh();}catch(error){if(!current())return;button.disabled=false;setError(error);toast(t('payments.toggleError'),'error');}}));
+  root.querySelectorAll('[data-kx-terminal-open]').forEach(button=>button.addEventListener('click',async()=>{if(!current())return;button.disabled=true;try{const status=await repos.payments.paymentMethodsStatus(subjectType,subjectId);if(!current())return;await openInPersonPayment({subjectType,subjectId,status,valid});}catch(error){if(!current())return;setError(error);toast(t('payments.tapFailed'),'error');}finally{button.disabled=false;}}));
+  root.querySelectorAll('[data-kx-payments-guide]').forEach(button=>button.addEventListener('click',()=>{if(current())window.open(PAYMENTS_GUIDE_URL,'_blank','noopener,noreferrer');}));
+  root.querySelectorAll('[data-kx-payments-assist]').forEach(button=>button.addEventListener('click',async()=>{if(!current())return;button.disabled=true;try{const {renderKombaxAssistHome}=await import('./customer-operations.js');if(!current())return;await renderKombaxAssistHome(assistContext);}catch(error){if(!current())return;setError(error);}finally{button.disabled=false;}}));
 }
 
-export async function openPaymentCenter({subjectType,subjectId,title=t('payments.title'),assistContext={}}={}){
-  const status=await loadPaymentCenterStatus(subjectType,subjectId);
+export async function openPaymentCenter({subjectType,subjectId,title=t('payments.title'),assistContext={},valid=null}={}){
+  if(valid&&!valid())return;const status=await loadPaymentCenterStatus(subjectType,subjectId);if(valid&&!valid())return;
   const modal=openDetail({title,subtitle:t('payments.guideHint'),className:'kx-payments-modal',body:paymentCenterSummaryHtml(status,{subjectType,title})});
-  const refresh=async()=>{modal.close();await openPaymentCenter({subjectType,subjectId,title,assistContext});};
-  bindPaymentCenter(modal.wrap,{subjectType,subjectId,onRefresh:refresh,assistContext});
+  if(valid)bindCommerceViewGuard(valid,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
+  const refresh=async()=>{if(valid&&!valid())return;if(valid)discardModalLayer(modal.wrap);else modal.close();await openPaymentCenter({subjectType,subjectId,title,assistContext,valid});};
+  bindPaymentCenter(modal.wrap,{subjectType,subjectId,onRefresh:refresh,assistContext,valid});
   return modal;
 }

@@ -9,3 +9,24 @@ export function writeWorkspaceLocation(key,{replace=false,hash=null}={}){
   if(url.href!==location.href)history[replace?'replaceState':'pushState'](history.state,'',url.href);
 }
 export function sessionWorkspaceKey(session){return session?.club_id&&session?.rol?`club:${session.club_id}:${session.rol}`:null;}
+
+// Both popstate and hashchange can describe the same traversal. Resolve one at
+// a time; a quick second traversal supersedes the older URL before it renders.
+export function installWorkspaceHistory({restore,onFallback,onError=()=>{}}){
+  let queue=Promise.resolve(),pendingHref=null,generation=0;
+  const onNavigation=()=>{
+    const href=location.href;if(pendingHref===href)return;
+    pendingHref=href;const ticket=++generation;
+    const current=()=>ticket===generation&&location.href===href;
+    queue=queue.catch(()=>{}).then(async()=>{
+      if(!current())return;
+      if(readWorkspaceLocation()&&await restore(current))return;
+      if(!current())return;
+      await onFallback();
+    }).catch(onError).finally(()=>{if(ticket===generation)pendingHref=null;});
+    return queue;
+  };
+  window.addEventListener('popstate',onNavigation);
+  window.addEventListener('hashchange',onNavigation);
+  return ()=>{generation++;pendingHref=null;window.removeEventListener('popstate',onNavigation);window.removeEventListener('hashchange',onNavigation);};
+}

@@ -9,6 +9,7 @@ const m144=read('supabase/migration_archive/R306_no_ejecutar/144_kombax_finance_
 const m145=read('supabase/migration_archive/R306_no_ejecutar/145_kombax_finance_premium_reports_v2_20081.sql');
 const ui=read('web/js/modules/finance-premium.js');
 const worker=read('supabase/functions/finance-report/index.ts');
+const storage=read('supabase/functions/_shared/finance-report-storage.ts');
 const config=read('web/config.js'),index=read('web/index.html'),sw=read('web/service-worker.js');
 
 must(/finance_reports_enabled/.test(m143)&&/'false'::jsonb/.test(m143),'143: reports flag must exist and start false');
@@ -37,10 +38,10 @@ for(const type of ['tesoreria_mensual','tesoreria_anual','cobros','pendientes','
 
 must(/PDFDocument/.test(worker)&&/StandardFonts/.test(worker),'worker: real PDF generator missing');
 must(/app_finance_v2_report_payload_v145/.test(worker)&&/Authorization:auth/.test(worker),'worker: authenticated report permission check missing');
-must(/service\.storage\.from\('finance-reports'\)\.upload/.test(worker),'worker: private PDF upload missing');
-must(/app_finance_v2_report_file_attach_v145/.test(worker),'worker: atomic file metadata/audit attach missing');
-must(/Pagina \$\{i\+1\}\/\$\{pages\.length\}/.test(worker),'worker: page X/Y footer missing');
-must(/Evolucion mensual/.test(worker)&&/Detalle financiero/.test(worker),'worker: KPI/chart/table PDF content missing');
+must(/service\.storage\.from\('finance-reports'\)/.test(storage)&&/storage\.upload\(path,bytes,\{[^}]*upsert:false/.test(storage)&&/publishFinanceReport\(\{service,payload,bytes,sha,year,requestId\}\)/.test(worker),'worker: private PDF upload missing');
+must(/app_finance_v2_report_file_attach_v145/.test(storage),'worker: atomic file metadata/audit attach missing');
+must(/\$\{c\.page\} \$\{i\+1\}\/\$\{pages\.length\}/.test(worker)&&/page:'Página'/.test(worker),'worker: page X/Y footer missing');
+must(/Evolución mensual/.test(worker)&&/Detalle financiero/.test(worker)&&/drawText\(page,bold,c\.monthlyEvolution/.test(worker)&&/drawText\(page,bold,c\.financialDetail/.test(worker),'worker: KPI/chart/table PDF content missing');
 must(/club\.logo_url/.test(worker)&&/club\.cif/.test(worker),'worker: club branding snapshot missing');
 must(/archivo_sha256/.test(m145)&&/SHA-256/.test(worker),'worker: historical file hash missing');
 
@@ -48,7 +49,7 @@ must(/REPORT_TYPES/.test(ui)&&/Informe de esta vista/.test(ui),'UI: report catal
 must(/finance_reports_enabled/.test(ui),'UI: reports feature flag missing');
 must(/backend\.mutate\('finance\.informe\.crear'/.test(ui),'UI: report snapshot must use authoritative gateway');
 must(/backend\.invokeFunction\('finance-report'/.test(ui),'UI: PDF worker invocation missing');
-must(/backend\.signedUrl\('finance-reports'/.test(ui),'UI: private signed PDF URL missing');
+must(/backend\.download\('finance-reports',payload\.archivo_path,600\)/.test(ui)&&/assertPayload\(payload\)/.test(ui)&&/client\.downloadSigned\(bucket,path,expires\)/.test(read('web/js/core/backend.js')),'UI: authorized private signed PDF download missing');
 must(/Versión actualizada/.test(ui)&&/source_report_id/.test(ui),'UI: non-destructive report refresh missing');
 must(/Estado de cuenta PDF/.test(ui)&&/estado_cuenta/.test(ui),'UI: individual account PDF action missing');
 must(/PDF pendiente/.test(ui),'UI: recoverable snapshot/PDF partial failure state missing');
@@ -63,4 +64,5 @@ for(const [a,b,name] of [['{','}','braces'],['(',')','parentheses'],['[',']','br
   const left=[...worker].filter(c=>c===a).length,right=[...worker].filter(c=>c===b).length;must(left===right,`worker: unbalanced ${name}`);
 }
 
+execFileSync(process.execPath,[path.join(root,'scripts/test-finance-report-storage-race.mjs')],{stdio:'inherit'});
 console.log('OK 20081 finance premium reports/snapshots/PDF invariants');

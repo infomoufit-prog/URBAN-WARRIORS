@@ -19,7 +19,9 @@ export function releaseConfig(config,env){
  const cardEnabled=collectionEnabled&&Boolean((preview&&env.KX_ENABLE_ONEOFF_CARD_CHECKOUT_PREVIEW==='true')||(productionSite&&env.KX_ENABLE_ONEOFF_CARD_CHECKOUT_PRODUCTION==='true'));
  // Native one-off remains sandbox-only and is never enabled in a production artifact.
  const fedFlag=name=>Boolean((preview&&env['KX_ENABLE_'+name+'_PREVIEW']==='true')||(productionSite&&env['KX_ENABLE_'+name+'_PRODUCTION']==='true'));
-  next.release.backendCapabilities={...next.release.backendCapabilities,oneoffCollections:collectionEnabled,oneoffCardCheckout:cardEnabled,oneoffNative:false,federationCoordination:fedFlag('FEDERATION_COORDINATION'),federationAffiliations:fedFlag('FEDERATION_AFFILIATIONS'),federationRenewals:fedFlag('FEDERATION_RENEWALS'),federationCompetitions:fedFlag('FEDERATION_COMPETITIONS'),federationFinanceOffers:fedFlag('FEDERATION_FINANCE_OFFERS'),brandFinance:fedFlag('BRAND_FINANCE'),federationFinanceWorkspace:fedFlag('FEDERATION_FINANCE_WORKSPACE'),eventWorkspace:Boolean(workEnabled),eventWorkspaceMedia:Boolean(workEnabled&&env.KX_ENABLE_EVENT_MEDIA_RELEASE==='true'),publicSocialExplorer:publicMode('KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION'),publicEventsExplorer:publicMode('KX_ENABLE_PUBLIC_EVENTS_PRODUCTION'),publicFighterDirectory:publicMode('KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION'),showcaseExactDetail:publicMode('KX_ENABLE_PUBLIC_SHOWCASE_EXACT_PRODUCTION')};
+ // 20211/20212 scope is DEMO only: explicit isolated previews, never production even if misconfigured.
+ const demo20211Flag=name=>Boolean(preview&&env['KX_ENABLE_'+name+'_PREVIEW']==='true');
+  next.release.backendCapabilities={...next.release.backendCapabilities,annualCashBudget:fedFlag('ANNUAL_CASH_BUDGET'),manualReconciliation:fedFlag('MANUAL_RECONCILIATION'),manualFinanceProjection:fedFlag('MANUAL_FINANCE_PROJECTION'),oneoffCollections:collectionEnabled,oneoffCardCheckout:cardEnabled,oneoffNative:false,federationCoordination:fedFlag('FEDERATION_COORDINATION'),federationAffiliations:fedFlag('FEDERATION_AFFILIATIONS'),federationRenewals:fedFlag('FEDERATION_RENEWALS'),federationCompetitions:fedFlag('FEDERATION_COMPETITIONS'),federationFinanceOffers:fedFlag('FEDERATION_FINANCE_OFFERS'),federationEventTransfer:fedFlag('FEDERATION_EVENT_TRANSFER')&&fedFlag('FEDERATION_EVENT_TRANSFER_WITHDRAWALS')&&fedFlag('FEDERATION_AFFILIATIONS')&&fedFlag('FEDERATION_COORDINATION')&&fedFlag('FEDERATION_COMPETITIONS')&&Boolean(workEnabled),federationEventTransferWithdrawals:fedFlag('FEDERATION_EVENT_TRANSFER_WITHDRAWALS'),federationEventLegacyScopedRead:fedFlag('FEDERATION_EVENT_LEGACY_SCOPED_READ'),eventModel20211:demo20211Flag('EVENT_MODEL_20211'),eventFederationCoordination:demo20211Flag('EVENT_FEDERATION_COORDINATION'),eventLicenseConsentWithdrawals:demo20211Flag('EVENT_LICENSE_CONSENT_WITHDRAWALS'),eventFederationPublication:demo20211Flag('EVENT_FEDERATION_PUBLICATION')&&demo20211Flag('EVENT_FEDERATION_PUBLICATION_WITHDRAWALS'),eventFederationPublicationWithdrawals:demo20211Flag('EVENT_FEDERATION_PUBLICATION_WITHDRAWALS'),eventClubRegistration:demo20211Flag('EVENT_CLUB_REGISTRATION')&&demo20211Flag('EVENT_CLUB_REGISTRATION_WITHDRAWALS'),eventClubRegistrationWithdrawals:demo20211Flag('EVENT_CLUB_REGISTRATION_WITHDRAWALS'),eventCompetitionReport20212:demo20211Flag('EVENT_COMPETITION_REPORT_20212'),eventTicketCamera20212:fedFlag('EVENT_TICKET_CAMERA_20212'),eventSportCamera20212:demo20211Flag('EVENT_SPORT_CAMERA_20212')&&demo20211Flag('EVENT_SPORT_CONTROL')&&demo20211Flag('EVENT_SPORT_CONTROL_WITHDRAWALS'),eventCommunicationsDemo:demo20211Flag('EVENT_COMMUNICATIONS_DEMO'),sportsMigrationDemo:demo20211Flag('SPORTS_MIGRATION_DEMO'),eventMatchmaking:demo20211Flag('EVENT_MATCHMAKING'),eventSportControl:demo20211Flag('EVENT_SPORT_CONTROL')&&demo20211Flag('EVENT_SPORT_CONTROL_WITHDRAWALS'),eventSportControlWithdrawals:demo20211Flag('EVENT_SPORT_CONTROL_WITHDRAWALS'),privateClubCards:fedFlag('PRIVATE_CLUB_CARDS')&&fedFlag('PRIVATE_CLUB_CARD_WITHDRAWALS'),privateClubCardWithdrawals:fedFlag('PRIVATE_CLUB_CARD_WITHDRAWALS'),privateClubCardLocalPortrait:fedFlag('PRIVATE_CLUB_CARD_LOCAL_PORTRAIT')&&fedFlag('PRIVATE_CLUB_CARDS')&&fedFlag('PRIVATE_CLUB_CARD_WITHDRAWALS'),sportIdPrivatePortrait:fedFlag('SPORT_ID_PRIVATE_PORTRAIT')&&fedFlag('SPORT_ID_PRIVATE_PORTRAIT_WITHDRAWALS'),sportIdPrivatePortraitWithdrawals:fedFlag('SPORT_ID_PRIVATE_PORTRAIT_WITHDRAWALS'),socialClubFeed:fedFlag('SOCIAL_CLUB_FEED'),brandShowcaseProvider:fedFlag('BRAND_SHOWCASE_PROVIDER'),brandFinance:fedFlag('BRAND_FINANCE'),federationFinanceWorkspace:fedFlag('FEDERATION_FINANCE_WORKSPACE'),eventWorkspace:Boolean(workEnabled),eventWorkspaceMedia:Boolean(workEnabled&&env.KX_ENABLE_EVENT_MEDIA_RELEASE==='true'),publicSocialExplorer:publicMode('KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION'),publicEventsExplorer:publicMode('KX_ENABLE_PUBLIC_EVENTS_PRODUCTION'),publicFighterDirectory:publicMode('KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION'),showcaseExactDetail:publicMode('KX_ENABLE_PUBLIC_SHOWCASE_EXACT_PRODUCTION')};
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }
@@ -28,7 +30,21 @@ export function releaseConfig(config,env){
 // assets to connect to the production backend). Production stays byte-identical.
 export function androidArtifactConfig(config,env){
  if(!['deploy-preview','branch-deploy'].includes(env.CONTEXT))return config;
- const next=structuredClone(config);next.supabase={enabled:false,url:'',anonKey:''};return next;
+ const next=structuredClone(config);next.supabase={enabled:false,url:'',anonKey:''};next.release.backendCapabilities.eventSportCamera20212=false;next.release.backendCapabilities.eventTicketCamera20212=false;return next;
+}
+export function releasePermissionsPolicy(config,env={}){
+ // Only an explicit isolated preview or separately approved production ticket camera flag can ask for camera permission.
+ // Sport ID production, native preview, microphone and location remain closed by default.
+ const preview=['deploy-preview','branch-deploy'].includes(env.CONTEXT);
+ const cap=config?.release?.backendCapabilities||{};
+ let isolated=false;
+ try{
+  const u=new URL(config?.supabase?.url||'');
+  isolated=config?.supabase?.enabled===true&&u.protocol==='https:'&&u.hostname.endsWith('.supabase.co')&&u.hostname!==productionRef+'.supabase.co'&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash;
+ }catch{}
+ const production=env.CONTEXT==='production'&&config?.supabase?.enabled===true&&config?.supabase?.url==='https://'+productionRef+'.supabase.co'&&config?.release?.webUrl==='https://kombax.es';
+ const camera=(preview&&isolated&&(cap.eventTicketCamera20212===true||cap.eventSportCamera20212===true&&cap.eventSportControl===true&&cap.eventSportControlWithdrawals===true))||(production&&cap.eventTicketCamera20212===true);
+ return 'camera='+(camera?'(self)':'()')+', geolocation=(), microphone=()';
 }
 export async function buildProduction(env=process.env){
  const context={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'dist/config.js'),'utf8'),context);
@@ -46,7 +62,7 @@ export async function buildProduction(env=process.env){
  await fs.writeFile(path.join(target,'js/core/demo-directory.js'),'export const DEMO_CLUBS=Object.freeze('+JSON.stringify(clubs.clubs.filter(c=>c.demo===false))+');\n');
  const api=new URL(config.supabase.url).origin,ws=api.replace('https:','wss:');
  const csp=`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ${api} ${ws}; object-src 'none'; frame-src 'self' blob:; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests`;
- await fs.writeFile(path.join(target,'_headers'),`/*\n  Content-Security-Policy: ${csp}\n${['deploy-preview','branch-deploy'].includes(env.CONTEXT)?'  X-Robots-Tag: noindex, nofollow\n':''}`);
+ await fs.writeFile(path.join(target,'_headers'),`/*\n  Content-Security-Policy: ${csp}\n  Permissions-Policy: ${releasePermissionsPolicy(config,env)}\n${['deploy-preview','branch-deploy'].includes(env.CONTEXT)?'  X-Robots-Tag: noindex, nofollow\n':''}`);
  await fs.writeFile(path.join(target,'_release-r307.json'),JSON.stringify({revision:'R307',build:config.release.build}));
  const android=path.resolve(root,'android/app/src/main/assets/www');
  if(!android.startsWith(root+path.sep))throw Error('Generated Android path outside checkout');

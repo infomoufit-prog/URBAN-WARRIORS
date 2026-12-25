@@ -17,7 +17,8 @@ export function assistReadIntent(value){
 export function assistClubScope(session,tenantRef){
  const id=String(session?.club_id||'');
  if(!session?.id||!UUID.test(id)||session.scope==='kombax'||session.scope==='platform-admin'||session.support_mode||session.platform_legal_required||session.birth_date_required||tenantRef!==`club:${id}`)return null;
- const role=String(session.active_club_role||session.rol||'').toLowerCase();
+ if(session.active_club_role&&session.rol&&session.active_club_role!==session.rol)return null;
+ const role=String(session.rol||session.active_club_role||'').toLowerCase();
  return ['direccion','secretaria','economia'].includes(role)?{id,actor:session.id,role,name:session.club?.nombre||'Club',finance:['direccion','economia'].includes(role),categories:role==='direccion'?DOC_CATEGORIES:role==='economia'?[DOC_CATEGORIES[0],DOC_CATEGORIES[1],DOC_CATEGORIES[2],DOC_CATEGORIES[4]]:[DOC_CATEGORIES[3],DOC_CATEGORIES[5]]}:null;
 }
 export function assistProfileScope(session,tenantRef,workspace){

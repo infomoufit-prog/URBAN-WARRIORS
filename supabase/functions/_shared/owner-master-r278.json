@@ -4,7 +4,7 @@
     {
       "id": "owner-operations",
       "title": "Owner Operations",
-      "summary": "Clasifica solicitudes, documentación y pendientes con el snapshot autorizado. Recomienda acciones; no sustituye los controles deterministas ni la revisión de casos sensibles."
+      "summary": "Clasifica solicitudes, documentación y pendientes con el snapshot autorizado. Recomienda acciones; no sustituye los controles deterministas ni la revisión de casos sensibles. El candidato 20212 organiza Owner en Resumen, Identidades, Negocio, Inteligencia y Operaciones. Kombax HQ es un espacio independiente para coordinación con Dot, Muse y Codex; el acceso y los avisos no transfieren permisos Owner ni certifican que un agente externo esté activo."
     },
     {
       "id": "owner-pilot",
@@ -19,7 +19,7 @@
     {
       "id": "owner-reports",
       "title": "Informes y PDF privados",
-      "summary": "Los informes son borradores privados, con fecha, alcance, fuentes, hallazgos y próximos pasos. Los enlaces de descarga caducan. No exportar por defecto expedientes de menores o documentos de identidad."
+      "summary": "Los informes son borradores privados, con fecha, alcance, fuentes, hallazgos y próximos pasos. Los enlaces de descarga caducan. No exportar por defecto expedientes de menores o documentos de identidad. En Inteligencia/Analytics, Resumen PDF y Detalle PDF se generan localmente a partir de datos agregados autorizados, con vista previa y descarga privada. No consumen tokens ni emiten facturas. El PDF archivado existente conserva su flujo de servidor."
     },
     {
       "id": "owner-knowledge",

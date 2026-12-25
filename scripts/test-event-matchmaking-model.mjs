@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {parseMinimumFights,filterDiscoveryByMinimum,matchmakingRules,matchResponseInScope} from '../web/js/core/event-matchmaking-model.js';
+const rows=[{id:'unknown',profile_type:'competitor',fight_count_declared:null},{id:'zero',profile_type:'competitor',fight_count_declared:0},{id:'professional',profile_type:'professional',fight_count_declared:8},{id:'mixed',facets:[{profile_type:'professional',fight_count_declared:9},{profile_type:'competitor',fight_count_declared:5}]}];
+assert.equal(parseMinimumFights(''),null);assert.equal(parseMinimumFights('0'),0);assert.ok(Number.isNaN(parseMinimumFights('-1')));assert.ok(Number.isNaN(parseMinimumFights('3.5')));
+assert.deepEqual(filterDiscoveryByMinimum(rows,0).map(x=>x.id),['zero','mixed']);
+assert.deepEqual(filterDiscoveryByMinimum(rows,5).map(x=>x.id),['mixed']);
+assert.deepEqual(filterDiscoveryByMinimum(rows,6),[]);
+assert.equal(filterDiscoveryByMinimum(rows,5)[0].facets.length,1);
+assert.deepEqual(filterDiscoveryByMinimum(rows,null),rows);
+const rules={federation_id:'00000000-2021-4000-8000-000000000001',reference:'DEMO regulations',discipline:'Boxeo',category:'Senior',confirmed:true,different_clubs:true,min_age:'18',max_age:'30',max_age_gap:'4',min_weight:'68',max_weight:'72',max_weight_gap:'2',min_fights:'0',max_weighin_hours:'6'};
+assert.equal(matchmakingRules(rules).min_fights,0);for(const patch of [{min_fights:''},{min_age:17},{max_age:16},{max_weight:60},{max_weight_gap:11},{confirmed:false},{federation_id:'bad'},{min_age:'18.5'}])assert.equal(matchmakingRules({...rules,...patch}),null);
+assert.ok(matchResponseInScope({event_id:'e',actor_type:'club',actor_id:'a',anchor_id:'r'},'e',{type:'club',id:'a'},'r'));
+assert.ok(!matchResponseInScope({event_id:'x',actor_type:'club',actor_id:'a'},'e',{type:'club',id:'a'}));
+console.log('PASS model: strict minimum, unknown vs zero, grouped facets, rules and exact DTO');

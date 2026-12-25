@@ -13,7 +13,7 @@ for(const width of [390,768,1280]){
   state.route='home';state.session={id:'qa-owner',club_id:id,rol:'direccion',active_club_role:'direccion',scope:'club',club:{nombre:'Club test'}};
   window.calls=[];window.confirm=q=>{calls.push(['confirm',q]);return true};
   repos.customerOps.usageHelpStatus=async()=>({usage_help:'r272',ai_configured:true,ai_allowed:false});
-  repos.customerOps.freeHelpStatus=async()=>({version:'r274',configured:true,remaining:2,audience:{kind:'club',role:'direccion',type:'club'}});
+  repos.customerOps.freeHelpStatus=async()=>({version:'r274',configured:true,remaining:2,audience:{kind:'club',role:state.session.rol,type:'club',userId:state.session.id,paid:false,premium:false,verified:true}});
   repos.customerOps.guideAccess=async()=>({allowed:false});
   repos.customerOps.freeHelpChat=async(...args)=>{calls.push(['AI',...args]);return {message:'Guía genérica QA'}};
   installUsageHelp();window.qa={state,id};

@@ -35,6 +35,17 @@ export function popModal(){
   const current=activeModalLayer();if(current){current.dispatchEvent(new CustomEvent('kx:modal-before-close'));current.remove();}
   restorePreviousModal();
 }
+// Remove an exact owned layer, even when suspended. Unlike closeModal, this
+// never closes an unrelated active dialog or discards the rest of the stack.
+export function discardModalLayer(layer){
+  if(!layer)return false;
+  const active=activeModalLayer()===layer,index=modalStack.indexOf(layer);
+  if(!active&&index<0)return false;
+  if(index>=0)modalStack.splice(index,1);
+  layer.dispatchEvent(new CustomEvent('kx:modal-before-close'));layer.remove();
+  if(active)restorePreviousModal();
+  return true;
+}
 export function enhanceSubviewExitControls(root=document){
   if(!root?.querySelectorAll)return;
   if(root.id==='main-view'||root.querySelector('#main-view')){
@@ -46,7 +57,7 @@ export function enhanceSubviewExitControls(root=document){
       nav.querySelector('.kx-subview-back').addEventListener('click',()=>goBackOrFallback('#dashboard'));
       nav.querySelector('.kx-subview-close').addEventListener('click',()=>{location.hash='#dashboard';});main.prepend(nav);
     }
-    if(header&&!header.querySelector('.kx-subview-back,[aria-label="Volver"],button[id$="-back"]')){
+    if(header&&!main?.querySelector('.fv2-workspace-nav')&&!header.querySelector('.kx-subview-back,[aria-label="Volver"],button[id$="-back"]')){
       const actions=header.querySelector('.page-actions')||header;
       const back=document.createElement('button');back.type='button';back.className='btn btn-ghost kx-auto-page-back kx-subview-back';back.setAttribute('aria-label','Volver');back.innerHTML=`${icon('chevronLeft',{size:16})}<span>Volver</span>`;
       back.addEventListener('click',()=>goBackOrFallback('#dashboard'));
@@ -59,6 +70,9 @@ export function enhanceSubviewExitControls(root=document){
   for(const selector of SUBVIEW_HEADER_SELECTORS)root.querySelectorAll(selector).forEach(node=>headers.add(node));
   root.querySelectorAll('[data-kx-subview-head]').forEach(node=>headers.add(node));
   for(const header of headers){
+    // Managed home has an explicit workspace Back and Home; the injected X
+    // would invoke the very same Back handler, not a separate action.
+    if(header.matches('.kx-managed-top')&&header.querySelector('#kx-managed-back')&&header.querySelector('#kx-managed-home'))continue;
     const back=header.querySelector('.kx-subview-back,[aria-label="Volver"],button[id$="-back"],button[id*="-back-"]');
     if(!back)continue;
     if(header.querySelector('.kx-subview-close,.kx-auto-subview-close,[aria-label="Cerrar"],button[id$="-close"]'))continue;
@@ -269,7 +283,7 @@ function fieldHtml(f,val){
   return `<div class="field ${f.full?'full':''}">${label}<input id="f-${name}" name="${name}" type="${esc(f.type||'text')}" value="${esc(value)}" ${req} ${disabled} ${f.min!=null?`min="${esc(f.min)}"`:''} ${f.max!=null?`max="${esc(f.max)}"`:''} ${f.step!=null?`step="${esc(f.step)}"`:''} ${f.minLength!=null?`minlength="${esc(f.minLength)}"`:''} ${f.maxLength!=null?`maxlength="${esc(f.maxLength)}"`:''} placeholder="${esc(f.placeholder||'')}">${f.help?`<small>${esc(f.help)}</small>`:''}</div>`;
 }
 
-export function openForm({title,subtitle='',fields=[],initial={},submitText=t('common.actions.save'),onSubmit,width='720px',usageHelpInitial=false,formatError=humanError}){
+export function openForm({title,subtitle='',fields=[],initial={},submitText=t('common.actions.save'),onSubmit,width='720px',usageHelpInitial=false,formatError=humanError,closeOnlyOwned=false}){
   suspendActiveModal();
   const wrap=document.createElement('div');wrap.className='modal-layer';wrap.id='modal-layer';if(usageHelpInitial)wrap.dataset.kxUsageHelpInitial='true';
   wrap.innerHTML=`<div class="modal" style="--modal-width:${esc(width)}"><div class="modal-head"><div><h2>${esc(title)}</h2>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div><div class="modal-head-actions"><button type="button" class="btn btn-ghost btn-sm modal-back" id="modal-back">${icon('chevronLeft',{size:15})}<span>${esc(t('common.actions.back'))}</span></button><button type="button" class="icon-btn" id="modal-close" aria-label="${esc(t('common.actions.close'))}">${icon('close')}</button></div></div><form id="modal-form" novalidate><div class="modal-error" id="modal-error" hidden></div><div class="form-grid">${fields.map(f=>fieldHtml(f,initial[f.name])).join('')}</div><div class="modal-actions"><button type="button" class="btn btn-ghost" id="modal-cancel">${esc(t('common.actions.cancel'))}</button><button type="submit" class="btn btn-primary" id="modal-submit">${esc(submitText)}</button></div></form></div>`;
@@ -285,7 +299,7 @@ export function openForm({title,subtitle='',fields=[],initial={},submitText=t('c
     const fd=new FormData(form),values={};
     for(const f of fields){if(f.type==='checkbox')values[f.name]=form.elements[f.name].checked;else if(f.type==='file')values[f.name]=form.elements[f.name].files?.[0]||null;else values[f.name]=fd.get(f.name);}
     button.disabled=true; const original=button.textContent; button.textContent=t('common.actions.saving');
-    try{await onSubmit(values,{form,button});button.textContent=t('common.actions.saved');await new Promise(r=>setTimeout(r,260));close();}
+    try{await onSubmit(values,{form,button});button.textContent=t('common.actions.saved');await new Promise(r=>setTimeout(r,260));if(!closeOnlyOwned||activeModalLayer()===wrap)close();}
     catch(error){button.disabled=false;button.textContent=original;errorBox.hidden=false;errorBox.textContent=formatError(error);console.error(error);}
   });
   setTimeout(()=>form.querySelector('input:not([type=hidden]),select,textarea')?.focus(),0);

@@ -190,3 +190,53 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
 /* File preparation has one scroll surface. Collapse conversation suggestions while the file drawer is open. */
 #kx-usage-help-root .kx-usage-help-panel>.kx-help-attachments[open]{max-height:none;overflow:visible}
 #kx-usage-help-root .kx-usage-help-panel>.kx-help-attachments[open]~.kx-help-thread,#kx-usage-help-root .kx-usage-help-panel>.kx-help-attachments[open]~.kx-help-suggestions{display:none}
+/* One authenticated Assist within the active dialog; never layered above action controls. */
+#modal-layer #kx-usage-help-root[data-assist-modal="true"]{position:relative!important;inset:auto!important;margin:0 12px;max-width:calc(100% - 24px);z-index:auto;display:block;min-width:0}
+#modal-layer #kx-usage-help-root[data-assist-modal="true"][hidden]{display:none!important}
+#modal-layer #kx-usage-help-root[data-assist-modal="true"]:not(:has(.kx-usage-help-panel:not([hidden]))){margin:0;min-height:0}
+#modal-layer #kx-usage-help-root[data-assist-modal="true"] .kx-usage-help-panel{position:relative!important;inset:auto!important;width:100%;height:auto;max-height:none;overflow:visible;margin:8px 0;box-sizing:border-box}
+#modal-layer #kx-usage-help-root[data-assist-modal="true"] .kx-help-thread{flex:0 1 auto;min-height:80px;max-height:210px;overflow-y:auto}
+#modal-layer #kx-usage-help-root[data-assist-modal="true"] form,#modal-layer #kx-usage-help-root[data-assist-modal="true"] footer{flex:none}
+#modal-layer .modal:has(#kx-usage-help-root[data-assist-modal="true"] .kx-usage-help-panel:not([hidden])) [data-assist-modal-entry]{display:none}
+/* Compact on very narrow screens, labelled controls remain keyboard and touch reachable. */
+#kx-usage-help-root .kx-help-mode-selector button,#kx-usage-help-root .kx-help-composer-actions button{min-height:44px}
+#kx-usage-help-root .kx-help-mode-selector small,#kx-usage-help-root .kx-help-provider{overflow-wrap:anywhere}
+#kx-usage-help-root .kx-help-thread .row-actions{display:flex;flex-wrap:wrap;min-width:0}
+#kx-usage-help-root .kx-help-thread .row-actions button{white-space:normal;overflow-wrap:anywhere;min-height:44px}
+#kx-usage-help-root .kx-help-thread input,#kx-usage-help-root .kx-help-thread select,#kx-usage-help-root .kx-help-thread textarea{max-width:100%;min-width:0;box-sizing:border-box}
+
+#modal-layer #kx-usage-help-root[data-assist-modal="true"] [data-help-dock]{display:none}
+/* Suggestions wrap: no clipped half-chip requiring a horizontal scroll gesture. */
+#kx-usage-help-root .kx-help-suggestions{flex-wrap:wrap;overflow-x:visible;min-width:0}
+#kx-usage-help-root .kx-help-suggestions .btn{flex:1 1 30%;min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+
+/* The invitation label must not reflow one letter at a time while the dock
+   collapses or changes context. Keep the existing state and fade, but switch
+   the text/close geometry together instead of animating their available width. */
+#kx-usage-help-root .kx-assist-launcher-copy{transition:opacity .16s ease,transform .2s ease}
+#kx-usage-help-root .kx-assist-launcher-copy :is(strong,small){overflow-wrap:normal;word-break:normal;text-wrap:balance}
+#kx-usage-help-root .kx-assist-dismiss-label{transition:opacity .16s ease,visibility 0s}
+#kx-usage-help-root[data-assist-label="collapsed"] .kx-assist-dismiss-label{transition:opacity .16s ease,visibility 0s}
+
+/* Synthetic sports migration: compact and independent of existing migration layouts. */
+.kx-sports-migration{display:grid;gap:14px;min-width:0;overflow-wrap:anywhere}
+.kx-sports-migration h3,.kx-sports-migration h4{margin:.35rem 0 .65rem}
+.kx-sports-migration p{margin:.4rem 0}
+.kx-sports-migration-hero,.kx-sports-migration-check,.kx-sports-migration-diff{padding:clamp(12px,3vw,20px);border:1px solid #536a7c;border-radius:16px;background:linear-gradient(145deg,#17263b,#101927);color:#e6f4ff}
+.kx-sports-migration-hero>span,.kx-sports-migration-success{color:#8ce5c7;font-weight:700}
+.kx-sports-migration-note{padding:12px;border-left:3px solid #8ce5c7;color:inherit}
+.kx-sports-migration-fields,.kx-sports-migration-summary,.kx-sports-migration-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0}
+.kx-sports-migration-fields label{display:grid;gap:5px;min-width:0}
+.kx-sports-migration-fields input,.kx-sports-migration-fields select{width:100%;min-width:0;max-width:100%;padding:8px;box-sizing:border-box}
+.kx-sports-migration .row-actions{display:flex;flex-wrap:wrap;gap:8px}
+.kx-sports-migration button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.kx-sports-migration-check ol{display:grid;gap:7px;padding-left:1rem}
+.kx-sports-migration-check li{padding:5px 0;border-bottom:1px solid #364b60}
+.kx-sports-migration-check li b{display:block;color:#ffdd9e}
+.kx-sports-migration-check li b.done{color:#8ce5c7}
+.kx-sports-migration-summary article,.kx-sports-migration-rows article{background:#101b2c;border:1px solid #3c526a;border-radius:12px;padding:12px;min-width:0;color:#e6f4ff}
+.kx-sports-migration-summary article strong{display:block;font-size:1.55rem;margin-top:3px}
+.kx-sports-migration-rows article header{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.kx-sports-migration-rows article ul{margin:.5rem 0;color:#ffb6b6;padding-left:1rem}
+.kx-sports-migration-confirm{display:flex;align-items:flex-start;gap:8px;margin:10px 0}
+.kx-sports-migration-confirm input{flex:0 0 auto;margin-top:4px}

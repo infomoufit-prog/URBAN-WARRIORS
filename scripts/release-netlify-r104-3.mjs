@@ -57,7 +57,8 @@ for(const phase of ['pretest','test']){
 }
 
 console.log(`KOMBAX Netlify pilot gate: ${passed} PASS, ${deferred.length} P2 conocidos, 0 fallos nuevos.`);
-console.log('La suite estricta completa sigue disponible mediante npm test y continúa fallando hasta cerrar los P2 documentados.');
+if(deferred.length)console.log('La suite estricta completa sigue disponible mediante npm test y continúa fallando hasta cerrar los P2 documentados.');
+else console.log('Todos los comandos del gate ejecutados; ningún P2 diferido.');
 const compatibility=spawnSync(process.execPath,['scripts/verify-build-compatibility.mjs'],{
   cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,timeout:120000,
 });

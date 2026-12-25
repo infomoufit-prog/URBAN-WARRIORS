@@ -15,7 +15,7 @@ const SECTIONS={
   ],
   federacion:[
     {title:'Gestión federativa',icon:'federation',items:['federation_admin','federates','licenses','affiliated_clubs','federation_team']},
-    {title:'Administración y planificación',icon:'clipboard',items:['operational_planning','organization_finance','profile_archive','payments','assist_management','migration_guide','plans_services']},
+    {title:'Administración y planificación',icon:'clipboard',items:['operational_planning','organization_finance','profile_archive','payments','assist_management','migration_guide','migration_preparation','plans_services']},
     {title:'Comunicación y relaciones',icon:'network',items:['conversations','communications','documents','profile_team']}
   ],
   profesional:[
@@ -25,7 +25,7 @@ const SECTIONS={
   ],
   marca:[
     {title:'Negocio y catálogo',icon:'brandMark',items:['brand_business','brand_discovery','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','brand_team']},
-    {title:'Gestión de la marca',icon:'wallet',items:['operational_planning','organization_finance','profile_archive','payments','assist_management','migration_guide','plans_services','profile_team']},
+    {title:'Gestión de la marca',icon:'wallet',items:['operational_planning','organization_finance','profile_archive','payments','assist_management','migration_guide','migration_preparation','plans_services','profile_team']},
     {title:'Relaciones',icon:'message',items:['conversations']}
   ],
   media:[
@@ -41,7 +41,7 @@ const DEFAULT_ICONS={
   public_profile:'user',conversations:'message',organization_finance:'wallet',operational_planning:'clipboard',
   profile_archive:'folder',seller_center:'shoppingBag',professional_operations:'professional',professional_finance:'wallet',
   representation_requests:'users',federation_admin:'federation',federates:'users',licenses:'idCard',
-  federation_team:'users',my_licenses:'idCard',account_licenses:'idCard',authorized_licenses:'shieldCheck',
+  identity_admin:'shieldCheck',activation_checklist:'clipboard',brand_orders:'receipt',brand_catalog:'shoppingBag',federation_team:'users',my_licenses:'idCard',account_licenses:'idCard',authorized_licenses:'shieldCheck',
   affiliated_clubs:'dojo',payments:'wallet',plans_services:'layers',assist_management:'sparkles',
   migration_guide:'folder',discovery_availability:'mapPin',preparation:'fighter',fight_opportunities:'fighter',
   brand_business:'brandMark',brand_discovery:'search',brand_campaigns:'megaphone',brand_collaborations:'network',
@@ -53,18 +53,18 @@ const DEFAULT_ICONS={
 // Dashboard shortcuts use the existing route list and the same controls as Mi Club.
 // A shortcut only changes presentation; it never confers a backend capability.
 const HOME_ROUTES={
-  federacion:['federation_admin','federates','licenses','affiliated_clubs','organization_finance','operational_planning','profile_archive','seller_center','plans_services'],
-  marca:['brand_business','brand_discovery','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','seller_center','organization_finance','operational_planning','profile_archive','plans_services'],
-  competidor:['sport_card','preparation','my_licenses','fight_opportunities','discovery_availability','representation_requests','seller_center'],
-  profesional:['professional_operations','professional_finance','my_licenses','discovery_availability','operational_planning','seller_center'],
+  federacion:['federation_admin','federates','licenses','affiliated_clubs','organization_finance'],
+  marca:['brand_business','brand_orders','brand_catalog','brand_campaigns','organization_finance'],
+  competidor:['sport_card','preparation','my_licenses','fight_opportunities','discovery_availability'],
+  profesional:['professional_operations','professional_finance','my_licenses','discovery_availability','operational_planning'],
   media:['content_center','seller_center'],
-  espectador:[]
+  espectador:['social','events','showcase','discover']
 };
 const HOME_COMMON=['public_profile','social','events','showcase','discover'];
 export function managedHomeModel({profile={},modules=[],allowed=()=>true,actionable=new Set(),canOpen=()=>true}={}){
   const available=new Set(modules);
   const type=String(profile.tipo||'').toLowerCase();
-  const routes=[...(HOME_ROUTES[type]||[]),...HOME_COMMON];
+  const routes=(HOME_ROUTES[type]||HOME_COMMON).slice(0,5);
   return [...new Set(routes)].filter(id=>available.has(id)).map(id=>({id,ready:allowed(id)&&(actionable.has(id)||id==='discover')&&canOpen(id)}));
 }
 export function managedHomeHtml({profile={},meta={},labels={},...options}={}){
@@ -82,7 +82,7 @@ export const managedIdentityNavigationTypes=Object.freeze(Object.keys(SECTIONS))
 export function managedNavigationModel({profile={},modules=[],allowed=()=>true,actionable=new Set(),canManageTeam=false,canOpen=()=>true}={}){
   const type=String(profile?.tipo||'').toLowerCase();
   const eligible=new Set((Array.isArray(modules)?modules:[]).filter(m=>typeof m==='string'&&m.length));
-  if(eligible.has('assist_management')&&allowed('assist_management')&&actionable.has('assist_management')&&canOpen('assist_management'))eligible.delete('migration_guide');
+  // Migration retains its own direct route even when Assist is available.
   eligible.add('privacy_support');
   if(canManageTeam)eligible.add('profile_team');
   const items=[],used=new Set();
@@ -99,7 +99,7 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
     const available=section.items.map(add).filter(Boolean);
     if(available.length)sections.push({...section,items:available});
   }
-  const remaining=[...eligible].filter(m=>!used.has(m)&&!['public_profile','identity_profile','overview','explore','resources','social','events','showcase','discover'].includes(m)&&!(m==='seller_center'&&eligible.has('showcase'))&&!(m==='organizer_events'&&eligible.has('events')));
+  const remaining=[...eligible].filter(m=>!used.has(m)&&!['public_profile','identity_profile','overview','explore','resources','social','events','showcase','discover'].includes(m)&&!(['seller_center','brand_orders','brand_catalog'].includes(m)&&eligible.has('showcase'))&&!(m==='organizer_events'&&eligible.has('events')));
   const other=remaining.map(add).filter(Boolean);
   if(other.length)sections.push({title:'Otras herramientas',icon:'layers',items:other});
   return {type,sections,items};
@@ -124,7 +124,7 @@ export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,ac
     <button class="nav-item nav-primary kx-premium-nav-link kx-context-profile-link" type="button" data-module="identity_profile"><span aria-hidden="true">${navIcon('profile')}</span><b>${esc(t('navigation.routes.profile'))}</b></button>
     ${directProduct('social','network',t('social.features.community'),'kx-profile-product-social')}
     ${product('events','events-product-nav','arena',['organizer_events'])}
-    ${product('showcase','showcase-product-nav','spotlight',['seller_center'])}
+    ${product('showcase','showcase-product-nav','spotlight',['seller_center','brand_orders','brand_catalog'])}
     ${directProduct('discover','search',t('social.discoveryNavSubtitle'),'kx-profile-product-discover')}
     <details class="club-nav-accordion kx-premium-nav-caption kx-profile-entity-root"><summary><span class="club-nav-icon" aria-hidden="true">${featureIcon(meta.icon||'identity',{size:24})}</span><span class="club-nav-copy"><b>${esc(model.type==='espectador'?accountCenterCopy('personalActivity'):meta.title||'Mi actividad')}</b><small>${esc(profile.nombre_publico||meta.title||'')}</small></span><span class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</span></summary><div class="club-nav-panel">
     <button class="nav-item nav-club-item kx-premium-nav-link" type="button" data-module="overview">${icon('home',{size:18})}<b>${esc(labels.overview||accountCenterCopy('home'))}</b></button>

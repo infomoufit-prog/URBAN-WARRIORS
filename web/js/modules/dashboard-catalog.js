@@ -3,6 +3,7 @@ import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import { openClubCounterSales } from './club-counter-sales.js';
 import {releaseReady} from '../core/release-readiness.js';
+import {mountManualFinanceProjection} from './manual-finance-projection.js';
 import { counterCopy } from '../i18n/r282-counter-copy.js';
 import { canUseClubChargeShortcut } from '../core/kombax-quick-access.js';
 import { accessCopy } from '../i18n/r281-access-copy.js';
@@ -19,7 +20,9 @@ import { WORKSPACE_DEFAULT_BANNER } from '../core/workspace-visuals.js';
 const btn=(id,label,cls='btn btn-ghost btn-sm')=>`<button type="button" class="${cls}" data-id="${esc(id)}">${esc(label)}</button>`;
 const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(el=>el.addEventListener('click',()=>fn(el.dataset.id,el)));
 
+let disposeDashboardManualProjection=()=>{};
 export async function renderDashboard({onNavigate=null,allowedRoutes=[],onSpaces=null}={}){
+  disposeDashboardManualProjection();disposeDashboardManualProjection=()=>{};
   setMainHtml(`<div class="loading-card">${esc(t('admin.dashboard.loading'))}</div>`);
   try{
     const dashboardSession=state.session;const role=dashboardSession?.rol;const d=await repos.dashboard.load();if(state.session!==dashboardSession)return;const today=isoDate();
@@ -50,6 +53,10 @@ export async function renderDashboard({onNavigate=null,allowedRoutes=[],onSpaces
         <div class="metrics">${metric(t('admin.dashboard.activeMembers'),activeMembers.length)}${metric(t('admin.dashboard.preRegistrations'),pendingPre.length,t('admin.dashboard.pendingReview'))}${metric(t('admin.dashboard.averageOccupancy'),`${occupancy.length?Math.round(occupancy.reduce((s,x)=>s+x.pct,0)/occupancy.length):0}%`,`${activeGroups.length} ${t('admin.dashboard.activeGroups')}`)}${metric(t('admin.dashboard.overdueFees'),overdue.length,money(overdue.reduce((s,x)=>s+Number(x.importe||0),0)))}</div>
         <div class="grid-2">${card(t('admin.dashboard.pendingActions'),actionItems.map(x=>quickRow(x.icon,x.title,x.sub,`<button class="btn ${x.count?'btn-primary':'btn-ghost'} btn-sm" data-nav="${x.nav}">${esc(t('admin.dashboard.open'))}</button>`)).join(''))}${card(t('admin.dashboard.classesOccupancy'),occupancy.length?occupancy.slice(0,7).map(g=>`<div class="occupancy"><div><small>${Number(g.orden)||1}</small><strong>${esc(g.nombre)}</strong><small>${esc(g.monitor_nombre||t('admin.dashboard.unassignedCoach'))}</small></div><span>${g.enrolled}/${g.plazas||'—'}</span>${progress(g.pct)}</div>`).join(''):empty(t('admin.dashboard.noActiveGroups')))}</div>
         ${card(t('admin.dashboard.upcomingSessions'),future.length?future.slice(0,8).map(x=>quickRow(String(x.fecha).slice(8,10),activeGroups.find(g=>g.id===x.grupo_id)?.nombre||'Clase',`${dateFmt(x.fecha)} · ${String(x.hora_inicio||'').slice(0,5)} · ${x.estado}`,badge(x.estado,x.estado==='completada'?'ok':x.estado==='cancelada'?'danger':'neutral'))).join(''):empty(t('admin.dashboard.noUpcomingSessions')))}`);
+    }
+    if(releaseReady('manualFinanceProjection')&&!dashboardSession?.support_mode&&['direccion','economia'].includes(role)&&dashboardSession?.club_id){
+      const main=document.getElementById('main-view'),host=document.createElement('section');host.id='kx-dashboard-manual-projection';main?.append(host);
+      disposeDashboardManualProjection=mountManualFinanceProjection(host,{club:dashboardSession.club_id,brand:{name:dashboardSession.club?.nombre||'KOMBAX',logo:dashboardSession.club?.logo_url},compact:true,onOpen:()=>onNavigate?onNavigate('finance'):document.querySelector('.nav-item[data-nav="finance"]')?.click()});
     }
     const clubBanner=state.session?.club?.banner_url||WORKSPACE_DEFAULT_BANNER;
     document.querySelector('#main-view .hero')?.insertAdjacentHTML('beforebegin',`<section class="kx-workspace-cover ${clubBanner===WORKSPACE_DEFAULT_BANNER?'is-kombax-default':''}"><img class="kx-workspace-banner" src="${esc(clubBanner)}" alt="" decoding="async"></section>`);

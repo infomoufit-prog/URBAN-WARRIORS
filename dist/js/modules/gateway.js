@@ -909,6 +909,7 @@ export async function renderDirectProfileHub({onBack,pendingType='',autoSelect=f
   clearPersonalWorkspaceNavigation();
   if(state.session?.club_id&&!state.session?.support_mode){await backend.switchGlobal();}
   if(!globalAuthenticated()){renderDirectProfiles({onBack});return;}
+  if(!state.session?.support_mode)selectPersonalExploration();
   if(state.session?.platform_legal_required===true){
     setAppHtml(`<main class="kombax-gateway direct-mode gateway-premium" data-kombax-view="platform-legal-required"><div class="gateway-ambient" aria-hidden="true"><i></i><i></i><i></i></div><section class="gateway-directory premium-surface"><div class="gateway-directory-top">${mark({compact:true})}<span class="gateway-directory-step">CONDICIONES KOMBAX</span></div><div class="premium-empty"><strong>Revisión necesaria antes de continuar</strong><p>Lee y acepta las Condiciones de uso y confirma que has leído la Política de Privacidad global.</p><button class="btn btn-primary" id="kx-open-platform-legal">Revisar ahora</button></div></section></main>`);
     const openGate=()=>showPlatformLegalGate({onAccepted:()=>renderGlobalHome({onBack,pendingType}),onExit:()=>renderDirectProfiles({onBack})});
@@ -1161,12 +1162,12 @@ export async function finishAccountEntry({onBack,pendingType='',destination='dir
 }
 
 // The account itself is an independent private context, not a new identity or subscription.
-export async function enterPersonalExploration({onBack}={}){
+export async function enterPersonalExploration({onBack,preserveLocation=false}={}){
   if(!state.session?.id||state.session?.support_mode)return;
   if(state.session?.club_id||state.session?.scope!=='kombax')await backend.switchGlobal();
   if(state.session?.platform_legal_required||state.session?.birth_date_required)return renderDirectProfileHub({onBack});
   clearPersonalWorkspaceNavigation();selectPersonalExploration();
-  writeWorkspaceLocation('personal',{hash:''});
+  if(!preserveLocation)writeWorkspaceLocation('personal',{hash:''});
   return renderGlobalHome({onBack});
 }
 
@@ -1184,24 +1185,31 @@ export async function enterWorkspaceTarget(target){
   return openManagedIdentity(target.id);
 }
 
-export async function openManagedIdentity(profileId){
+export async function openManagedIdentity(profileId,{navigationGuard=()=>true,preserveLocation=false}={}){
   if(state.session?.club_id&&!state.session?.support_mode)await backend.switchGlobal();
+  if(!navigationGuard())return;
+  if(!state.session?.support_mode){
+    const viewer=accountContextKey(state.session,client.session?.user?.id);
+    const [profiles,settings]=await Promise.all([repos.kombaxProfiles.mine(),repos.kombaxProfiles.workspaceSettings()]);
+    if(!navigationGuard()||viewer!==accountContextKey(state.session,client.session?.user?.id))return;
+    if(!Array.isArray(settings)||!accountWorkspaceTargets({profiles,settings}).some(x=>x.kind==='profile'&&String(x.id)===String(profileId)))throw new Error('KOMBAX_PROFILE_UNAVAILABLE');
+  }
   const account=()=>renderDirectProfileHub({onBack:()=>renderGlobalHome()}),back=()=>openManagedIdentity(profileId);
-  await renderManagedProfileHub(profileId,{onBack:account,
+  await renderManagedProfileHub(profileId,{onBack:account,navigationGuard,
     onSocial:()=>openGlobalArea(renderKombaxSocial,{onBack:back,title:'KOMBAX Social'}),
-    onShowcase:(view,selectedId)=>openGlobalArea(view==='manage'?()=>renderMyShowcase({profileId:selectedId||profileId}):renderShowcase,{onBack:back,title:view==='manage'?'Mi Showcase':'KOMBAX Showcase'}),
+    onShowcase:(view,selectedId,options={})=>openGlobalArea(view==='manage'?()=>renderMyShowcase({profileId:selectedId||profileId,...options,onBack:back}):renderShowcase,{onBack:back,title:view==='manage'?'Mi Showcase':'KOMBAX Showcase'}),
     onEvents:()=>openGlobalArea(renderKombaxEvents,{onBack:back,title:'KOMBAX Events'}),
     onDiscover:()=>openGlobalArea(()=>renderSportDirectory({onBack:back}),{onBack:back,title:sportDirectoryTitle()}),
     onProfessionalOps:id=>renderProfessionalOperations(id,{onBack:back,onEvents:()=>openGlobalArea(renderKombaxEvents,{onBack:back,title:'KOMBAX Events'})})});
-  if(!state.session?.support_mode&&String(usageWorkspaceContext()?.profileId)===String(profileId))writeWorkspaceLocation(`profile:${profileId}`,{hash:''});
+  if(!preserveLocation&&navigationGuard()&&!state.session?.support_mode&&String(usageWorkspaceContext()?.profileId)===String(profileId))writeWorkspaceLocation(`profile:${profileId}`,{hash:''});
 }
 
 // Resolve URL hints against fresh account grants before entering a workspace.
-export async function restoreWorkspaceLocation({renderClub,onBack}={}){
+export async function restoreWorkspaceLocation({renderClub,onBack,navigationGuard=()=>true}={}){
   const key=readWorkspaceLocation();
-  if(!key||!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required)return false;
-  const actor=state.session.id;
-  const current=()=>state.session?.id===actor&&readWorkspaceLocation()===key;
+  if(!navigationGuard()||!key||!state.session?.id||state.session.support_mode||state.session.platform_legal_required||state.session.birth_date_required)return false;
+  const actor=state.session.id,authActor=client.session?.user?.id;
+  const current=()=>navigationGuard()&&state.session?.id===actor&&client.session?.user?.id===authActor&&readWorkspaceLocation()===key;
   try{
     if(key.startsWith('club:')){
       const clubs=await backend.accountClubs();if(!current())return false;
@@ -1209,20 +1217,28 @@ export async function restoreWorkspaceLocation({renderClub,onBack}={}){
       if(!target)throw new Error('KOMBAX_MEMBERSHIP_UNAVAILABLE');
       if(sessionWorkspaceKey(state.session)!==key)await backend.switchClub(target.slug,{role:target.role});
       if(!current()||sessionWorkspaceKey(state.session)!==key)return false;
-      clearPersonalWorkspaceNavigation();selectPersonalExploration();renderClub?.();return true;
+      clearPersonalWorkspaceNavigation();renderClub?.();return true;
     }
     if(state.session.scope!=='kombax')await backend.switchGlobal();
     if(!current())return false;
-    if(key==='personal'){await enterPersonalExploration({onBack});return true;}
+    if(key==='personal'){await enterPersonalExploration({onBack,preserveLocation:true});return true;}
     const [profiles,settings]=await Promise.all([repos.kombaxProfiles.mine(),repos.kombaxProfiles.workspaceSettings()]);
     if(!current())return false;
     const target=Array.isArray(settings)&&accountWorkspaceTargets({profiles,settings}).find(x=>x.key===key);
     if(!target)throw new Error('KOMBAX_PROFILE_UNAVAILABLE');
-    await openManagedIdentity(target.id);return String(usageWorkspaceContext()?.profileId)===String(target.id);
+    await openManagedIdentity(target.id,{navigationGuard:current,preserveLocation:true});if(!current())return false;
+    if(String(usageWorkspaceContext()?.profileId)!==String(target.id))throw new Error('KOMBAX_PROFILE_UNAVAILABLE');
+    return true;
   }catch(error){
     if(!current())return false;
+    // A revoked link must never restore the former club shell or another Social actor.
+    clearPersonalWorkspaceNavigation();closeModal();
+    if(state.session?.club_id){try{await backend.switchGlobal();}catch{await backend.signOut().catch(()=>{});}}
+    if(!navigationGuard()||readWorkspaceLocation()!==key||(!current()&&state.session?.id))return false;
     writeWorkspaceLocation(null,{replace:true,hash:''});
-    if(state.session?.club_id)renderClub?.();else renderGlobalHome({onBack});
+    if(state.session?.id&&state.session.scope==='kombax'){
+      selectPersonalExploration();renderGlobalHome({onBack});
+    }else onBack?.();
     toast(humanError(error),'warning');return true;
   }
 }
@@ -1247,9 +1263,11 @@ export async function openWorkspaceIdentitySelector({targets=null,onSelect=null,
     if(!targets){
       const [profiles,clubs,settings]=await Promise.all([repos.kombaxProfiles.mine().catch(()=>null),backend.accountClubs().catch(()=>null),repos.kombaxProfiles.workspaceSettings().catch(()=>null)]);
       if(!sameContext())return;
-      // Preserve current-club authorized roles/facets which may not have a separate membership row.
-      const currentRoles=availableClubSpaces(before.memberships||[],before.club_id,before.club_space_facets||[]);
+      // The server catalog is authoritative after revocation. A cached session
+      // facet can supplement presentation only when that exact role remains granted.
       const available=Array.isArray(clubs)?[...clubs]:[];
+      const freshRoles=available.find(x=>String(x.club_id)===String(before.club_id))?.roles||[];
+      const currentRoles=availableClubSpaces(before.memberships||[],before.club_id,before.club_space_facets||[]).filter(role=>freshRoles.includes(role));
       if(before.club_id&&before.club?.slug&&currentRoles.length)available.push({club_id:before.club_id,club:before.club,roles:currentRoles});
       targets=accountWorkspaceTargets({profiles:Array.isArray(settings)&&Array.isArray(profiles)?profiles:[],clubs:available,settings});
     }

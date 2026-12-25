@@ -1,3 +1,4 @@
+import {localizeOwnerReportExtra} from './owner-report-copy.js';
 import {localizeEntityDocuments} from './entity-documents-copy.js';
 import {localizeFinanceExpense} from './finance-expenses-copy.js';
 import {localizeR339} from './r339-release-copy.js';
@@ -158,6 +159,7 @@ export function localizeSystemText(value,locale=getLocale()){
   const raw=String(value??'');if(!raw||locale==='es')return raw;
   const leading=raw.match(/^\s*/)?.[0]||'',trailing=raw.match(/\s*$/)?.[0]||'';
   const source=normalize(raw);if(!source)return raw;
+  const ownerReportExtra=localizeOwnerReportExtra(source,locale);if(ownerReportExtra)return leading+ownerReportExtra+trailing;
   const extraEntityDocs=localizeEntityDocuments(source,locale);if(extraEntityDocs)return leading+extraEntityDocs+trailing;
   const extraR339=localizeR339(source,locale);if(extraR339)return leading+extraR339+trailing;
   const extraR335=localizeR335(source,locale);if(extraR335)return leading+extraR335+trailing;

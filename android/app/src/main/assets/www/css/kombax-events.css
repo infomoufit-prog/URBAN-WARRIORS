@@ -576,3 +576,12 @@
 .kx-digital-ticket-visual>div{background:linear-gradient(180deg,rgba(3,5,8,0) 20%,rgba(3,5,8,.35) 55%,rgba(3,5,8,.94) 100%)}
 .kx-digital-ticket-main header{flex-wrap:wrap}.kx-digital-ticket-main header>div{min-width:0;overflow-wrap:anywhere}.kx-digital-ticket-access{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.kx-digital-ticket-access strong{overflow-wrap:anywhere}.kx-digital-ticket-qr{background:#fff;min-height:145px;border-radius:12px;padding:8px;display:grid;place-items:center}.kx-digital-ticket-qr>span{color:#172334;font-weight:700;text-align:center;padding:12px}.kx-digital-ticket-qr svg{max-width:100%;height:auto}.kx-digital-ticket.used .kx-digital-ticket-qr{background:#e8edf2}
 @media(max-width:760px){.kx-digital-ticket-access{grid-template-columns:1fr}.kx-digital-ticket-qr{width:min(100%,240px);margin:auto}.kx-digital-ticket-main{padding:16px}}
+
+/* The camera is explicitly activated; never reserve a blank preview area. */
+.kx-checkin-reader:not(.camera-active){grid-template-columns:minmax(0,1fr)}
+.kx-checkin-reader [hidden]{display:none!important}
+.kx-checkin-controls input{min-width:0;max-width:100%}
+.kx-checkin-controls>div .btn{flex:1 1 160px;min-height:44px;white-space:normal}
+.kx-checkin-controls p[role="status"]{margin:12px 0 0;color:#c3d7ed}
+.kx-checkin-camera{min-height:260px;max-height:420px}
+.kx-checkin-camera video{object-fit:contain}

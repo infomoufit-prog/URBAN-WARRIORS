@@ -47,6 +47,7 @@ export default {
     "orders": "orders"
   },
   "privateCenter": {
+    "brandActivationPending": "Die Freischaltung des privaten Bereichs dieser Marke steht aus. Andere Identitäten werden nicht abgefragt. Kehre zu Meine Marke zurück oder versuche es nach der Freischaltung erneut.",
     "unavailableTitle": "Privater Showcase nicht verfügbar",
     "unavailableBody": "Dein privater Showcase-Bereich konnte nicht aufgelöst werden. KOMBAX leitet dich nicht zum öffentlichen Katalog um. Prüfe Club-Plan und Verwaltungsrechte.",
     "retry": "Mein Showcase erneut versuchen",

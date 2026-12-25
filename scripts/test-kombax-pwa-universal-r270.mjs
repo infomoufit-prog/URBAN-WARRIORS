@@ -31,7 +31,8 @@ check(install.includes('Chrome')&&install.includes('Instalar aplicación'),'Andr
 check(install.includes('Android de KOMBAX'),'Native APK already-installed guidance');
 check(install.includes('same')===false&&install.includes('no cambia tus permisos'),'Install does not modify account permissions');
 check(manifest.display==='standalone'&&manifest.icons.length>=2,'Manifest is installable with icons');
-check(sw.includes('pwa-r270')&&index.includes('20178-pwa-r270'),'PWA cache-busting for deployment');
+const build=Number(read('web/config.js').match(/build:\s*(\d+)/)?.[1]||0);
+check(build>=20178&&sw.includes('pwa-r270')&&sw.includes(`const BUILD_MARKER='kombax-build-${build}';`)&&index.includes(`manifest.webmanifest?v=${build}`)&&index.includes(`kombax-pwa-shell-r336.css?v=${build}-pwa-r338`),'PWA cache-busting uses current deployed build and versioned shell');
 check(!install.includes('location.href=')&&!install.includes('window.open('),'No forced redirects to installation');
 const env=(userAgent,extra={})=>classifyPwaEnvironment({navigator:{userAgent,maxTouchPoints:0,standalone:false,...extra.navigator},window:{location:{hostname:'kombax.es',protocol:'https:',...extra.location},matchMedia:()=>({matches:false}),...extra.window}});
 check(env('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)').ios,'iOS browser detection');

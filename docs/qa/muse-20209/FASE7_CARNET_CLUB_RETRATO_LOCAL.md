@@ -1,0 +1,23 @@
+# Incremento F7 · permiso de retrato local
+
+Orden de SQL **solo en fixtures/entorno aislado**: primero `core_2027_club_card_private_REVIEW.sql` (base 1f29b05), después `core_2027_club_card_portrait_local_REVIEW.sql`. Sin remoto, sin Storage, sin foto de socio almacenada ni tráfico de foto al servidor. El flag de módulo base permanece desactivado; no modifica carnet deportivo digital ni Sport ID.
+
+## Consentimiento y ciclo de vida
+
+- La autorización privada de carnet sigue independiente; copia impresa opcional; retrato es tercera decisión, afirmativa, no preseleccionada, y solo junto con impresión permitida. Las filas previas se migran con false y sin digest/versión de permiso. El hash adicional es del texto canónico, nunca de imagen.
+- Adulto titular con vínculo exacto, o tutor legal ya revisado por Owner vigente, autoriza tras leer el texto específico. No gestor, familiar de recogida, tercero, plataforma soporte o titular menor. Mismo alcance de club/socio/guardian proof; no extensión a otros clubes ni perfiles. Una objeción histórica de otro tutor no se puede borrar aceptando primero impresión sin retrato y luego activándolo. Se exige nueva revisión humana de la tutela posterior a objeción.
+- Nueva aceptación o retirada (v2 false, v1 legado false, o retirada completa) crea nueva revisión o revoca consentimiento anterior e invalida QR anterior. La nueva emisión debe usar nueva revisión/confirmación; no existe reutilización de foto histórica. Retirada completa sigue disponible aunque módulo esté desactivado o el vínculo se haya perdido.
+- La verificación previa a imprimir comprueba sesión, viewer actual, club/socio/carnet/revisión/token, consentimiento y permiso de retrato. Lock por sujeto serializa con revisión/rotación/retirada dentro de la transacción. No se puede prevenir que una copia física o PDF previamente guardado sobreviva a una revocación ni eliminar la carrera tras terminar el RPC y antes de la acción local del sistema operativo. QR invalidado; UI debe revalidar inmediatamente antes de imprimir y abortar/limpiar si falla.
+- No se puede acreditar que la fotografía seleccionada corresponde a la persona. Revisión humana explícita, procesado temporal del raster en memoria, no archivos temporales de servidor, NO URL ni base64 persistida, no logs, no foto en QR, localStorage/sessionStorage/IndexedDB, telemetry, caché o subida. Borra al cerrar, cambio de identidad/club/socio, cambio de revisión, fallo o revocación, y después de imprimir. Se permite persistencia únicamente del PDF/impresión que decide guardar el usuario en su dispositivo. La UI valida formatos y tamaño/resolución; no usa retratos de otros módulos o identidades.
+
+## Contrato RPC
+
+Nuevo RPC no sobrecargado en PostgREST: `kx_club_card_consent_decide_v2(p_club uuid,p_socio uuid,p_expected_version int,p_policy_version text,p_approved bool,p_print_copy bool,p_portrait_local bool,p_portrait_policy_version text)` con args exactos. El texto y versión base no cambian. Para true exige print_copy=true, approved=true, policy específica exacta `club-card-portrait-local-20209-v1`; para false exige policy específica null. V1 sin nuevos args sigue llamando al mismo mecanismo con false, sin consentimiento implícito.
+
+DTO consent añade `portrait_local_allowed` (boolean, exacto), `portrait_policy_version`, `portrait_policy_text`; DTO card/issue/mine añade `portrait_local_allowed`; `portrait_persistent=false` siempre. `print_check` responde positivo ámbito exacto y boolean, negativo solo `{valid:false,portrait_local_allowed:false}`. Verificación QR ordinaria no expone permiso ni foto. Grant nuevo solo authenticated con guardas base, schema privado sin permisos directos, no nuevos buckets.
+
+## Pruebas
+
+Mismo script aislado `scripts/test-club-card-private-isolated.mjs`, aplica base, realiza regresión, migra con las filas existentes, después prueba branch local: legacy false, restricciones de política, gestor/menor/tutor no revisado, autorización explícita adulto y tutor vigente, cross-tenant, cuenta en dos clubes, retiro (incl. foto independiente e histórico de otro tutor), cambio de revisión, comprobación al abrir vista previa y antes de imprimir, feature apagado/retirada completa, grants RLS, auditoría mínima y ausencia de campo de foto. PostgreSQL real usa dos conexiones; prueba vista de impresión concurrente que espera revocación. Ningún menor real, foto real, evidencia documental real, cuenta de producción ni proveedor.
+
+**Resultados finales:** PGlite 213 base + 74 retrato = 287 PASS. PostgreSQL real 17.12 loopback 218 base + 76 retrato = 294 PASS, incluye dos aserciones nuevas de concurrencia revocación/impresión.

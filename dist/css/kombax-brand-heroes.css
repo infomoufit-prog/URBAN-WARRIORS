@@ -274,3 +274,22 @@
 [data-kombax-view="profile-hub"]>.gateway-ambient{filter:hue-rotate(270deg);opacity:.45}
 [data-kombax-view="profile-hub"] .gateway-safety-note{border-color:#b56cff44;background:#16121e}
 [data-kombax-view="profile-hub"] .gateway-safety-note .gateway-safety-icon{color:#b56cff}
+
+/* Private event matchmaking: legible inputs and evidence breakdown. */
+.kx-matchmaking{display:grid;gap:1rem;min-width:0;color:var(--text,#e8edf5)}
+.kx-matchmaking>p{border-left:3px solid #65b5ff;padding:.75rem 1rem;margin:0;background:#112235;border-radius:.5rem;color:#e8edf5}
+.kx-match-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.kx-match-form label{display:grid;gap:.35rem;min-width:0;font-size:.86rem;font-weight:650}
+.kx-match-form input:not([type=checkbox]),.kx-match-form select{min-width:0;width:100%;padding:.65rem;background:#111b2b;color:#f6f8fc;border:1px solid #43536b;border-radius:.45rem}
+.kx-match-form .kx-match-wide{grid-column:1/-1}
+.kx-match-form .kx-match-check{display:flex;align-items:flex-start;gap:.65rem}
+.kx-matchmaking [data-match-results]{display:grid;gap:1rem}
+.kx-match-card{display:grid;gap:.8rem;background:linear-gradient(145deg,#17263b,#101824);border:1px solid #43536b;border-radius:.85rem;padding:1rem;color:#f0f5ff;min-width:0}
+.kx-match-card header{display:flex;gap:.7rem;justify-content:space-between;align-items:flex-start;overflow-wrap:anywhere}
+.kx-match-card h3{margin:0 0 .25rem;font-size:1.05rem}
+.kx-match-card header strong{color:#7ac8ff;white-space:nowrap;font-size:1.2rem}
+.kx-match-card dl{display:grid;gap:.35rem;margin:0}
+.kx-match-card dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;align-items:center;font-size:.8rem}
+.kx-match-card dd{margin:0;display:flex;gap:.4rem;align-items:center;justify-content:flex-end;white-space:nowrap}
+.kx-match-card meter{min-width:0;max-width:70%;accent-color:#69c7ff}
+@media(max-width:480px){.kx-match-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.kx-match-form>label:nth-child(-n+2){grid-column:1/-1}.kx-match-card header{flex-wrap:wrap}}

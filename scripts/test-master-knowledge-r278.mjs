@@ -29,6 +29,13 @@ ok(landing.steps.some(s=>s.includes('Ayuda gratis')&&s.includes('debajo de la po
 const publicMeta={};usageHelpContent('Cómo explorar Kombax desde la portada y dónde están los accesos directos',{},'es',{kind:'public'},[],[],[],publicMeta);
 ok(publicMeta.guide_ids.includes('explore-landing'),'the agent retrieves the current landing guide');
 ok(!helpAudienceAllowed(ids.get('migrations-import'),{kind:'public'}),'anonymous guide keeps migration permissions');
+const federationGuideQA={};const federationHelp=usageHelpContent('Cómo consultar inscripciones recibidas de los clubes afiliados en mi federación',{},'es',{kind:'profile',type:'federacion',verified:true,paid:true,premium:true,userId:'qa'},[],[],[],federationGuideQA)[0].text;
+ok(federationGuideQA.guide_ids.includes('profile-federation')&&federationHelp.includes('Inscripciones recibidas'),'authorized federation gets the actual transfer guidance');
+const clubGuideQA={};const clubHelp=usageHelpContent('Quiero transmitir inscripciones deportivas a la federación desde eventos y club',{},'es',{kind:'club',type:'club',role:'direccion',paid:true,premium:true,userId:'qa'},[],[],[],clubGuideQA)[0].text;
+ok(clubGuideQA.guide_ids.includes('events')&&clubGuideQA.guide_ids.includes('assist-data')&&clubHelp.includes('inscripciones existentes'),'authorized club gets migration, scope and Assist guidance');
+const spectatorGuideQA={};const spectatorHelp=usageHelpContent('Cómo transmitir los datos de inscritos de clubes afiliados',{},'es',{kind:'profile',type:'espectador',verified:false,paid:false,userId:'qa'},[],[],[],spectatorGuideQA)[0].text;
+ok(!spectatorGuideQA.guide_ids.includes('profile-federation')&&!spectatorGuideQA.guide_ids.includes('assist-data')&&!spectatorGuideQA.guide_ids.includes('migrations-import')&&!spectatorHelp.includes('Inscripciones recibidas'),'spectator does not get institution-private instructions');
+
 
 for(const [question,expected] of [
  ['No me deja cambiar la tarifa del alumno','tariff-change'],
@@ -44,4 +51,10 @@ for(const [question,expected] of [
 for(const q of ['No me deja guardar la cuota','No puedo publicar','No funciona el chat','No llega la invitación'])ok(helpQuestionIntent(q)==='troubleshooting','diagnose rather than prescribe '+q);
 for(const [q,intent] of [['Hola, me puedes explicar qué es una cuota','definition'],['Quería saber cómo crear una sesión','procedure'],['Me gustaría saber para qué sirve Assist','purpose'],['Explícame qué son los grupos','definition'],['Hola, no me deja publicar','troubleshooting']])ok(helpQuestionIntent(q)===intent,'natural introductory wording: '+q);
 const enriched=usageHelpContent('No puedo guardar una sesión',{},'es',club,[])[0].text;ok(enriched.includes('troubleshooting')&&enriched.includes('prerequisites'),'diagnosis receives source-backed prerequisites and checks');
+const fin=master.articles.find(x=>x.guide_id==='finance'),validate=master.articles.find(x=>x.guide_id==='payment-validate'),auto=master.articles.find(x=>x.guide_id==='automation-prepare');
+ok(fin.steps.some(x=>x.includes('+ Registrar')&&x.includes('Cobro puntual')&&x.includes('Cargo a socio')&&x.includes('Conciliar pagos')&&x.includes('Recibos y facturas')&&x.includes('Gastos y presupuesto')),'current finance access guidance');
+ok(validate.steps.some(x=>x.includes('no se conecta al banco'))&&validate.steps.some(x=>x.includes('no está certificada en producción'))&&validate.sources.some(x=>x.path.endsWith('/manual-reconciliation.js')),'manual reconciliation conditional, reviewed source and no implied bank connection');
+ok(auto.steps.some(x=>x.includes('Nueva cuota recurrente'))&&auto.steps.some(x=>x.includes('no ejecuta cobros')),'recurring charge guidance, never imply debit');
+const finMeta={};usageHelpContent('Conciliar pagos y verificar referencia bancaria de transferencia',{},'es',club,[],[],[],finMeta);
+ok(finMeta.guide_ids.includes('payment-validate'),'manual reconciliation retrieval');
 console.log('PASS '+n+' master knowledge checks: sources, freshness, 113 topics, six audience layers, Owner isolation, retrieval and bounded context');

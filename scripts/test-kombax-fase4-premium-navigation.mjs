@@ -64,7 +64,7 @@ const testModules=['organization_finance','profile_archive','brand_business','br
 const testHome={modules:testModules,actionable:new Set(testModules),allowed:m=>m!=='profile_archive',canOpen:m=>m!=='brand_campaigns'};
 const brandHome=managedHomeModel({...testHome,profile:{tipo:'marca'}});
 ok(brandHome.filter(x=>x.id==='brand_campaigns').length===1,'Inicio Marca sin duplicidades');
-ok(brandHome.find(x=>x.id==='profile_archive').ready===false,'Archivo no autorizado sigue en vista previa');
+ok(!brandHome.some(x=>x.id==='profile_archive')&&managedNavigationModel({...testHome,profile:{tipo:'marca'}}).items.find(x=>x.id==='profile_archive').available===false,'Archivo no autorizado solo en menú, sigue en vista previa');
 ok(brandHome.find(x=>x.id==='brand_campaigns').ready===false,'Sin handler no se anuncia operativo');
 ok(!brandHome.some(x=>x.id==='licenses'||x.id==='federates'),'Inicio Marca no incluye herramientas federativas');
 const fedHome=managedHomeModel({...testHome,profile:{tipo:'federacion'}});

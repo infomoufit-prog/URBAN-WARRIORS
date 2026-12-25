@@ -18,7 +18,7 @@
         {
           "path": "web/js/modules/gateway.js",
           "line": 74,
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b"
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842"
         }
       ],
       "review_status": "source_reviewed"
@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 967,
-          "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b"
+          "line": 968,
+          "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842"
         }
       ],
       "review_status": "source_reviewed"
@@ -52,7 +52,7 @@
       "keywords": "varios perfiles misma cuenta marca club personal",
       "meaning": "Club, Marca y Federación son identidades separadas con sus espacios y perfiles públicos propios. La cuenta puede administrarlas juntas.",
       "steps": [
-        "Abre la selección de identidad.",
+        "Abre Mis espacios y selecciona una identidad autorizada. Recarga o Atrás/Adelante conservan el contexto válido.",
         "Comprueba el nombre antes de publicar, editar o activar servicios."
       ],
       "checks": [
@@ -61,8 +61,8 @@
       "sources": [
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 7,
-          "sha256": "18ca788e717928a84f29099fd01dbb7e2c706f4189ae2b465739e81982d5d51b"
+          "sha256": "b42c04f28487981e17ebc4bc21afa003d588902cd19cb7bf483380b915563699",
+          "line": 100
         }
       ],
       "review_status": "source_reviewed"
@@ -83,8 +83,8 @@
       "sources": [
         {
           "path": "web/js/modules/profile-administration.js",
-          "line": 22,
-          "sha256": "fc27b35830f64fbcf3090a06a57bcc13d82a51e14637401b899ca4af2712d3b8"
+          "sha256": "9763585a05dca55d8dcaa630d656ae06ba2368c43aabcee00acdcca72af98d4b",
+          "line": 11
         }
       ],
       "review_status": "source_reviewed"
@@ -105,8 +105,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 101,
-          "sha256": "f9d2b41f3e491a0a0f0e952fba1ba4a3ce7ba38704e26ff5c7e9c9e18876ee06"
+          "line": 104,
+          "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e"
         }
       ],
       "review_status": "source_reviewed"
@@ -127,8 +127,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 19,
-          "sha256": "09721e61432f989fa46a56d8333b43ec6bc8a641d18c59e115c3a8e2aa24af61"
+          "line": 21,
+          "sha256": "eb743b7992eebe743eebe362b55b16d2dd389a101b6bea44f55f569ff7d833bf"
         }
       ],
       "review_status": "source_reviewed"
@@ -149,8 +149,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 27,
-          "sha256": "09721e61432f989fa46a56d8333b43ec6bc8a641d18c59e115c3a8e2aa24af61"
+          "line": 29,
+          "sha256": "eb743b7992eebe743eebe362b55b16d2dd389a101b6bea44f55f569ff7d833bf"
         }
       ],
       "review_status": "source_reviewed"
@@ -171,8 +171,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 29,
-          "sha256": "09721e61432f989fa46a56d8333b43ec6bc8a641d18c59e115c3a8e2aa24af61"
+          "line": 31,
+          "sha256": "eb743b7992eebe743eebe362b55b16d2dd389a101b6bea44f55f569ff7d833bf"
         }
       ],
       "review_status": "source_reviewed"
@@ -193,8 +193,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "line": 89,
-          "sha256": "42dd01bc40838bf4985178fc26f868b8bacb0987eecb70eb0ebfcdab888d6295"
+          "sha256": "9f39e74c1d14f5df28bb182aacebb48b97525420ad6d0227af3f29c1ea4ccaee",
+          "line": 24
         }
       ],
       "review_status": "source_reviewed"
@@ -317,7 +317,7 @@
       "meaning": "Un alumno o familia puede tener cargos por distintos conceptos. Cada cargo conserva su importe, vencimiento y estado.",
       "steps": [
         "Revisa los cargos existentes antes de crear otro.",
-        "Comprueba concepto y destinatarios en Nuevo cargo."
+        "Comprueba concepto y destinatarios en + Registrar → Cargo a socio."
       ],
       "checks": [
         "No repitas el cargo si el fallo fue solo de conexión sin revisar primero el listado."
@@ -325,8 +325,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 43,
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c"
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         }
       ],
       "review_status": "source_reviewed"
@@ -347,8 +347,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 30,
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c"
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         }
       ],
       "review_status": "source_reviewed"
@@ -369,8 +369,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 35,
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c"
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         }
       ],
       "review_status": "source_reviewed"
@@ -413,8 +413,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 117,
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c"
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         }
       ],
       "review_status": "source_reviewed"
@@ -426,7 +426,7 @@
       "keywords": "automatización regla pausa generar cobrar",
       "meaning": "Preparar una regla y tener cobros automáticos activos son cosas diferentes. Las automatizaciones de cobro del piloto permanecen desactivadas.",
       "steps": [
-        "Prepara y revisa la regla en pausa.",
+        "Abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente y prepara la regla en pausa.",
         "Utiliza los cargos manuales autorizados para la operativa actual."
       ],
       "checks": [
@@ -435,8 +435,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 123,
-          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c"
+          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+          "line": 215
         }
       ],
       "review_status": "source_reviewed"
@@ -448,7 +448,7 @@
       "keywords": "explorar social cuenta sin perfil crear",
       "meaning": "Puedes explorar con tu cuenta. El perfil público te presenta ante la comunidad; si no lo tienes, se ofrece su creación sin impedir seguir explorando.",
       "steps": [
-        "Explora el contenido disponible.",
+        "Explora contenido público desde Mi actividad personal, sin heredar audiencias privadas de otros espacios.",
         "Usa Crear mi perfil público cuando quieras completar tu presencia."
       ],
       "checks": [
@@ -457,8 +457,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 33,
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c"
+          "line": 898,
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc"
         }
       ],
       "review_status": "source_reviewed"
@@ -479,8 +479,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 11,
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c"
+          "line": 898,
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc"
         }
       ],
       "review_status": "source_reviewed"
@@ -501,8 +501,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 5,
-          "sha256": "0fb4b40de30775f70fbe5762f6707938c1c41d1c1325241ce2ac83238857066c"
+          "line": 898,
+          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc"
         }
       ],
       "review_status": "source_reviewed"
@@ -567,8 +567,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 6,
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0"
+          "line": 7,
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492"
         }
       ],
       "review_status": "source_reviewed"
@@ -611,8 +611,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 37,
-          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0"
+          "line": 40,
+          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492"
         }
       ],
       "review_status": "source_reviewed"
@@ -655,8 +655,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1,
-          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7"
+          "line": 14,
+          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db"
         }
       ],
       "review_status": "source_reviewed"
@@ -677,8 +677,8 @@
       "sources": [
         {
           "path": "web/js/modules/professional-operations.js",
-          "line": 21,
-          "sha256": "358c508384bc332f1ecb7361c696cc136a76578dce3e712d8890d851828db037"
+          "line": 24,
+          "sha256": "a1a60a02a9fcb84f572435310420ee33fbe84cc5c62df8522376755d1d9c1dc2"
         }
       ],
       "review_status": "source_reviewed"
@@ -699,8 +699,13 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 137,
-          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7"
+          "line": 154,
+          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db"
+        },
+        {
+          "path": "web/js/modules/event-ticket-access-reader.js",
+          "sha256": "724a83c3a3bdc8efd81fa33cc14fc4e38a81bc5cdd63a18adcf4f8aae604f034",
+          "line": 13
         }
       ],
       "review_status": "source_reviewed"
@@ -756,8 +761,8 @@
       "keywords": "marca campañas patrocinio colaboradores propuestas",
       "meaning": "Las campañas y propuestas se gestionan desde la Marca activa y sus capacidades habilitadas. Descubrir colaboradores no autoriza usar cualquier dato privado.",
       "steps": [
-        "Revisa campañas, descubrimiento y propuestas de la marca.",
-        "Usa únicamente los contactos públicos habilitados y las autorizaciones de colaboración."
+        "Usa Business Hub o Campañas y patrocinios desde la Marca activa. Más conserva las acciones secundarias.",
+        "Revisa y confirma el borrador; comprueba el guardado antes de reintentar. Usa únicamente contactos autorizados."
       ],
       "checks": [
         "El perfil público gratuito no equivale a un servicio comercial activado."
@@ -766,7 +771,12 @@
         {
           "path": "web/js/modules/brand-business.js",
           "line": 18,
-          "sha256": "bde66092ecf8de3b8eef1dd0a914f6c4f3adb1c3e8f48d5f96cbfc82cba1e6d2"
+          "sha256": "9a3e4aff614b8034d992e39f625daa9d7870fd798f0237fa35b4fd18990e3fd5"
+        },
+        {
+          "path": "web/js/ui/brand-home.js",
+          "sha256": "b2a13981d0242647012a06a7488c32bdedbf06e3ae57c463836162ff68865621",
+          "line": 21
         }
       ],
       "review_status": "source_reviewed"
@@ -787,8 +797,8 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "line": 14,
-          "sha256": "12e490855b4b4a7114898b2c5eb133578370b1ef5627c8e14e0224012cc7dc02"
+          "sha256": "3d66e6de7f19b43246e12fc26a4db3622773ebd2bfa5819ed7914a877c6bf7f0",
+          "line": 80
         }
       ],
       "review_status": "source_reviewed"
@@ -844,7 +854,7 @@
       "keywords": "chatbot ayuda assist migrations diferencia datos",
       "meaning": "Ayuda explica la plataforma. Assist interpreta datos autorizados del espacio. Migrations prepara la incorporación de archivos para revisión.",
       "steps": [
-        "Elige el canal según lo que necesitas.",
+        "Usa la guía gratuita sin depender de IA; el panel único elimina resultados privados al cambiar de contexto.",
         "Indica el objetivo con lenguaje natural, sin copiar secretos."
       ],
       "checks": [
@@ -853,8 +863,8 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "line": 1,
-          "sha256": "25392439d41dbe17faba1dc80d86a42b3f7b060290c2c875c20b416dc707c6d2"
+          "line": 3,
+          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09"
         }
       ],
       "review_status": "source_reviewed"
@@ -875,8 +885,8 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "line": 54,
-          "sha256": "25392439d41dbe17faba1dc80d86a42b3f7b060290c2c875c20b416dc707c6d2"
+          "line": 56,
+          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09"
         }
       ],
       "review_status": "source_reviewed"
@@ -897,8 +907,8 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "line": 1,
-          "sha256": "25392439d41dbe17faba1dc80d86a42b3f7b060290c2c875c20b416dc707c6d2"
+          "line": 3,
+          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09"
         }
       ],
       "review_status": "source_reviewed"
@@ -985,8 +995,8 @@
       "sources": [
         {
           "path": "web/js/modules/support-privacy.js",
-          "line": 35,
-          "sha256": "04c2e555e858722ad6fba924f7d12f8b3f52f6922aa67bc6cb61f428b612cf2d"
+          "line": 82,
+          "sha256": "f7f7d9159e4528ba9871b9c7d5e5854060e6d16102e20e78af4325617a3f80ca"
         }
       ],
       "review_status": "source_reviewed"

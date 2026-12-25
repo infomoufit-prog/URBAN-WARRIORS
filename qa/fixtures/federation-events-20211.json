@@ -1,0 +1,70 @@
+{
+  "fixture": "KOMBAX 20211 DEMO — ficticio, no válido",
+  "scenario": "DEMO Campeonato Federativo 2027",
+  "discipline": "Boxeo",
+  "category": "Senior 70 kg",
+  "event_date": "2027-03-20T14:00:00Z",
+  "ids": {
+    "federation_profile": "00000000-2021-4000-8000-000000000001",
+    "federation_user": "00000000-2021-4000-8000-000000000002",
+    "club_north": "00000000-2021-4000-8000-000000000003",
+    "club_north_manager": "00000000-2021-4000-8000-000000000004",
+    "club_south": "00000000-2021-4000-8000-000000000005",
+    "club_south_manager": "00000000-2021-4000-8000-000000000006",
+    "athlete_a_profile": "00000000-2021-4000-8000-000000000007",
+    "athlete_a_user": "00000000-2021-4000-8000-000000000008",
+    "athlete_a_member": "00000000-2021-4000-8000-000000000009",
+    "athlete_a_registration": "00000000-2021-4000-8000-000000000010",
+    "athlete_a_license": "00000000-2021-4000-8000-000000000011",
+    "athlete_b_profile": "00000000-2021-4000-8000-000000000012",
+    "athlete_b_user": "00000000-2021-4000-8000-000000000013",
+    "athlete_b_member": "00000000-2021-4000-8000-000000000014",
+    "athlete_b_registration": "00000000-2021-4000-8000-000000000015",
+    "athlete_b_license": "00000000-2021-4000-8000-000000000016",
+    "event_public": "00000000-2021-4000-8000-000000000017",
+    "event_internal_north": "00000000-2021-4000-8000-000000000018",
+    "event_internal_south": "00000000-2021-4000-8000-000000000019",
+    "relationship_north": "00000000-2021-4000-8000-000000000020",
+    "relationship_south": "00000000-2021-4000-8000-000000000021",
+    "outsider_user": "00000000-2021-4000-8000-000000000022",
+    "outsider_club": "00000000-2021-4000-8000-000000000023",
+    "spectator_user": "00000000-2021-4000-8000-000000000024",
+    "organization_endorsement": "00000000-2021-4000-8000-000000000025",
+    "organization_participation_north": "00000000-2021-4000-8000-000000000026",
+    "organization_participation_south": "00000000-2021-4000-8000-000000000027",
+    "match_proposal": "00000000-2021-4000-8000-000000000028",
+    "message_draft": "00000000-2021-4000-8000-000000000029",
+    "migration_batch": "00000000-2021-4000-8000-000000000030"
+  },
+  "athletes": [
+    {
+      "ref": "athlete_a",
+      "name": "DEMO Norte A",
+      "adult": true,
+      "declared_weight_kg": 69.5,
+      "official_weight_kg": 69.7,
+      "fights": 6,
+      "level": "intermediate"
+    },
+    {
+      "ref": "athlete_b",
+      "name": "DEMO Sur B",
+      "adult": true,
+      "declared_weight_kg": 70.0,
+      "official_weight_kg": 70.0,
+      "fights": 7,
+      "level": "intermediate"
+    }
+  ],
+  "requirements": {
+    "min_age": 18,
+    "min_weight_kg": 68,
+    "max_weight_kg": 71,
+    "max_weight_difference_kg": 2,
+    "min_fights": 4,
+    "license_verified": true,
+    "different_clubs": true
+  },
+  "safety": "Fixture solo local. No nombres reales, no documentos/QR reales, no pago, no dispatch externo, no autorización de publicación.",
+  "event_date_strategy": "En regresión de pesaje usar reloj de fixture y un evento que comienza en 1 hora; la fecha de muestra no representa una sesión real. Mantener el ID event_public para cartelera, control y combate."
+}

@@ -15,7 +15,7 @@ ok(await exists('docs/06_HISTORY/CHANGELOGS/CHANGELOG_20101_R43.md'),'changelog 
 ok(app.includes("ORG_ASSIST_ROLES=new Set(['direccion','coordinacion','secretaria','economia'])"),'roles organizativos de Club están explícitos');
 ok(app.includes('if(canUseOrgAssist(session)){const accountAnchor'),'Assist/Migrations solo se insertan en navegación Club autorizada');
 ok(!managed.includes("['federacion','marca','profesional','competidor'].includes(profile.tipo)?migrationAssistBanner()"),'hub ya no promociona migración a perfiles personales');
-ok(/profile\.tipo==='federacion'\?migrationAssistBanner\(\{context:/.test(managed),'Federación conserva acceso directo de migración');
+ok(/mod==='migration_preparation'&&\['federacion','marca'\]\.includes\(profile.tipo\)\)return openMigrationPreparation/.test(managed),'Federación conserva acceso directo de migración');
 ok(ops.includes("CLUB_ORG_ASSIST_ROLES=new Set(['direccion','coordinacion','secretaria','economia'])"),'banners contextuales comparten política de roles Club');
 ok(/function migrationAssistBanner[\s\S]*orgTenantRef\(context\)[\s\S]*if\(!ref/.test(ops),'banners de migración no se renderizan sin contexto organizativo autorizado');
 ok(sql.includes('create or replace function kombax_ai_ops.org_assist_access_allowed'),'existe guardrail central backend');

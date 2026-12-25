@@ -59,7 +59,7 @@ assert.match(css,/box-shadow:inset/);
 assert.match(css,/:focus-visible/);
 pass('Single accordion resource center, embedded Consulting and Social LED icon');
 
-assert.match(read('web/js/modules/managed-profile-hub.js'),/kx-managed-resources/);
+assert.match(read('web/js/modules/managed-profile-hub.js'),/mod==='resources'\)return renderResourceCenter/);
 assert.match(read('web/js/modules/gateway.js'),/kx-open-resources/);
 assert.equal(existsSync(resolve(root,'web/assets/manuals/KOMBAX_MANUAL_GESTION_DE_CLUBES_R100_1.pdf')),false);
 pass('Direct profile access and private manual boundary');

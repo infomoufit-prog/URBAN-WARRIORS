@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T04:14:11.017Z",
+  "generated_at": "2026-12-25T14:51:48.712Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -8,6 +8,7 @@
     "web/js/core/activation-checklist.js",
     "web/js/core/adaptive-poller.js",
     "web/js/core/admin-display-privacy.js",
+    "web/js/core/annual-cash-budget-model.js",
     "web/js/core/assist-actions.js",
     "web/js/core/assist-attachments.js",
     "web/js/core/assist-billing-docs.js",
@@ -18,10 +19,13 @@
     "web/js/core/brand-finance.js",
     "web/js/core/brand-workspace.js",
     "web/js/core/capability-resolver.js",
+    "web/js/core/club-card-model.js",
+    "web/js/core/club-card-portrait.js",
     "web/js/core/club-invite-entry.js",
     "web/js/core/club-navigation.js",
     "web/js/core/club-session-role.js",
     "web/js/core/club-workspaces.js",
+    "web/js/core/commerce-context-guard.js",
     "web/js/core/commercial-pricing.js",
     "web/js/core/content-visibility.js",
     "web/js/core/context-isolation-20083.js",
@@ -30,8 +34,24 @@
     "web/js/core/entity-pdf-text.js",
     "web/js/core/event-admission-pdf.js",
     "web/js/core/event-checkout-request.js",
+    "web/js/core/event-communications-model.js",
+    "web/js/core/event-communications-rpc.js",
+    "web/js/core/event-creation-model.js",
+    "web/js/core/event-matchmaking-model.js",
+    "web/js/core/event-matchmaking-rpc.js",
+    "web/js/core/event-model-rpc.js",
     "web/js/core/event-payment-documents.js",
+    "web/js/core/event-publication-storage.js",
+    "web/js/core/event-sport-control-model.js",
+    "web/js/core/event-sport-control-rpc.js",
+    "web/js/core/event-sport-qr-camera.js",
+    "web/js/core/event-sport-qr-worker.js",
+    "web/js/core/federated-competition-report-model.js",
+    "web/js/core/federated-competition-report-pdf.js",
+    "web/js/core/federated-competition-report-rpc.js",
     "web/js/core/federation-competition-model.js",
+    "web/js/core/federation-event-transfer-model.js",
+    "web/js/core/federation-event-transfer-rpc.js",
     "web/js/core/federation-finance-model.js",
     "web/js/core/federation-renewals-model.js",
     "web/js/core/federation-statistics.js",
@@ -46,6 +66,7 @@
     "web/js/core/internal-club-license.js",
     "web/js/core/invitations.js",
     "web/js/core/kombax-quick-access.js",
+    "web/js/core/manual-finance-projection-model.js",
     "web/js/core/media.js",
     "web/js/core/member-enrollment.js",
     "web/js/core/moderation-filters.js",
@@ -72,13 +93,17 @@
     "web/js/core/repositories.js",
     "web/js/core/security-go-live-20084.js",
     "web/js/core/showcase-continuation-r330.js",
+    "web/js/core/showcase-inquiry-rpc.js",
     "web/js/core/showcase-payment-document-model.js",
     "web/js/core/social-club-feed-scope.js",
     "web/js/core/social-identity-resolution.js",
     "web/js/core/sport-catalog-options.js",
     "web/js/core/sport-id-model.js",
+    "web/js/core/sport-id-photo.js",
+    "web/js/core/sports-migration-model.js",
     "web/js/core/state.js",
     "web/js/core/supabase.js",
+    "web/js/core/support-privacy-rpc.js",
     "web/js/core/telemetry.js",
     "web/js/core/tester-fixes-r337.js",
     "web/js/core/usage-help-knowledge.js",
@@ -92,6 +117,7 @@
     "web/js/modules/account-birth-date.js",
     "web/js/modules/account-security.js",
     "web/js/modules/admin.js",
+    "web/js/modules/annual-cash-budget.js",
     "web/js/modules/auth-recovery.js",
     "web/js/modules/billing-documents.js",
     "web/js/modules/brand-business.js",
@@ -112,13 +138,22 @@
     "web/js/modules/dashboard-catalog.js",
     "web/js/modules/documents.js",
     "web/js/modules/entity-documents.js",
+    "web/js/modules/event-club-registration.js",
+    "web/js/modules/event-communications.js",
     "web/js/modules/event-connections.js",
+    "web/js/modules/event-federation-coordination.js",
+    "web/js/modules/event-license-consent.js",
+    "web/js/modules/event-matchmaking.js",
     "web/js/modules/event-participant-chat-r315.js",
     "web/js/modules/event-payment-documents.js",
+    "web/js/modules/event-publication.js",
+    "web/js/modules/event-sport-control.js",
     "web/js/modules/events.js",
+    "web/js/modules/federated-competition-report.js",
     "web/js/modules/federation-affiliations.js",
     "web/js/modules/federation-competitions.js",
     "web/js/modules/federation-coordination.js",
+    "web/js/modules/federation-event-transfer.js",
     "web/js/modules/federation-finance.js",
     "web/js/modules/federation-hub.js",
     "web/js/modules/federation-licenses.js",
@@ -146,6 +181,8 @@
     "web/js/modules/kombax-social.js",
     "web/js/modules/lifecycle.js",
     "web/js/modules/managed-profile-hub.js",
+    "web/js/modules/manual-finance-projection.js",
+    "web/js/modules/manual-reconciliation.js",
     "web/js/modules/media-content-center.js",
     "web/js/modules/moderation-notices.js",
     "web/js/modules/oneoff-collection-view.js",
@@ -192,6 +229,7 @@
     "web/js/modules/sport-digital-print.js",
     "web/js/modules/sport-directory.js",
     "web/js/modules/sport-examples.js",
+    "web/js/modules/sports-migration.js",
     "web/js/modules/sports-profile.js",
     "web/js/modules/student-invites-admin.js",
     "web/js/modules/support-privacy.js",
@@ -206,13 +244,16 @@
     "web/js/ui/assist-grounded-tools.js",
     "web/js/ui/assist-owner-learning.js",
     "web/js/ui/brand-hero.js",
+    "web/js/ui/brand-home.js",
     "web/js/ui/club-area-navigation.js",
+    "web/js/ui/club-card.js",
     "web/js/ui/club-finance-analysis.js",
     "web/js/ui/components.js",
     "web/js/ui/conversation-ui.js",
     "web/js/ui/entity-pdf-index.js",
     "web/js/ui/event-workspace-r323.js",
     "web/js/ui/events-inbox-r318.js",
+    "web/js/ui/federation-home.js",
     "web/js/ui/free-event-admissions.js",
     "web/js/ui/gateway-intro-video-r329.js",
     "web/js/ui/grant-checklist-templates.js",
@@ -230,6 +271,7 @@
     "web/js/ui/public-entry-r334.js",
     "web/js/ui/social-profile-invitation.js",
     "web/js/ui/sport-id-owner.js",
+    "web/js/ui/sport-id-portrait-privacy.js",
     "web/js/ui/sport-id-verify.js",
     "web/js/ui/sport-id.js",
     "web/js/ui/usage-help-public-page.js",
@@ -237,11 +279,11 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5098,
-  "covered": 5098,
+  "phrases": 5059,
+  "covered": 5059,
   "unresolved": 0,
   "coverage": 100,
-  "skipped": 585,
+  "skipped": 596,
   "files": {
     "web/js/app.js": {
       "total": 134,
@@ -280,6 +322,12 @@
       "coverage": 100
     },
     "web/js/core/admin-display-privacy.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/annual-cash-budget-model.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -345,6 +393,18 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/club-card-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/core/club-card-portrait.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/club-invite-entry.js": {
       "total": 3,
       "covered": 3,
@@ -367,6 +427,12 @@
       "total": 8,
       "covered": 8,
       "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/core/commerce-context-guard.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/core/commercial-pricing.js": {
@@ -417,13 +483,109 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/event-communications-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-communications-rpc.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-creation-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-matchmaking-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-matchmaking-rpc.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-model-rpc.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
     "web/js/core/event-payment-documents.js": {
       "total": 1,
       "covered": 1,
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/event-publication-storage.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-sport-control-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-sport-control-rpc.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-sport-qr-camera.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-sport-qr-worker.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federated-competition-report-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federated-competition-report-pdf.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federated-competition-report-rpc.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/federation-competition-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federation-event-transfer-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federation-event-transfer-rpc.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -508,6 +670,12 @@
       "coverage": 100
     },
     "web/js/core/kombax-quick-access.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/manual-finance-projection-model.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -669,6 +837,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/showcase-inquiry-rpc.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/showcase-payment-document-model.js": {
       "total": 0,
       "covered": 0,
@@ -676,9 +850,9 @@
       "coverage": 100
     },
     "web/js/core/social-club-feed-scope.js": {
-      "total": 1,
-      "covered": 1,
-      "skipped": 0,
+      "total": 2,
+      "covered": 2,
+      "skipped": 1,
       "coverage": 100
     },
     "web/js/core/social-identity-resolution.js": {
@@ -699,6 +873,18 @@
       "skipped": 2,
       "coverage": 100
     },
+    "web/js/core/sport-id-photo.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/sports-migration-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
     "web/js/core/state.js": {
       "total": 0,
       "covered": 0,
@@ -708,6 +894,12 @@
     "web/js/core/supabase.js": {
       "total": 9,
       "covered": 9,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/support-privacy-rpc.js": {
+      "total": 0,
+      "covered": 0,
       "skipped": 0,
       "coverage": 100
     },
@@ -789,6 +981,12 @@
       "skipped": 7,
       "coverage": 100
     },
+    "web/js/modules/annual-cash-budget.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/modules/auth-recovery.js": {
       "total": 19,
       "covered": 19,
@@ -802,8 +1000,8 @@
       "coverage": 100
     },
     "web/js/modules/brand-business.js": {
-      "total": 97,
-      "covered": 97,
+      "total": 95,
+      "covered": 95,
       "skipped": 7,
       "coverage": 100
     },
@@ -909,7 +1107,37 @@
       "skipped": 10,
       "coverage": 100
     },
+    "web/js/modules/event-club-registration.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/modules/event-communications.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/modules/event-connections.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/event-federation-coordination.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/event-license-consent.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/event-matchmaking.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -927,10 +1155,28 @@
       "skipped": 2,
       "coverage": 100
     },
+    "web/js/modules/event-publication.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/modules/event-sport-control.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
     "web/js/modules/events.js": {
-      "total": 77,
-      "covered": 77,
-      "skipped": 20,
+      "total": 74,
+      "covered": 74,
+      "skipped": 19,
+      "coverage": 100
+    },
+    "web/js/modules/federated-competition-report.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/modules/federation-affiliations.js": {
@@ -946,6 +1192,12 @@
       "coverage": 100
     },
     "web/js/modules/federation-coordination.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/federation-event-transfer.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -1006,8 +1258,8 @@
       "coverage": 100
     },
     "web/js/modules/finance-navigation-layout.js": {
-      "total": 23,
-      "covered": 23,
+      "total": 15,
+      "covered": 15,
       "skipped": 0,
       "coverage": 100
     },
@@ -1018,14 +1270,14 @@
       "coverage": 100
     },
     "web/js/modules/finance-premium.js": {
-      "total": 108,
-      "covered": 108,
+      "total": 106,
+      "covered": 106,
       "skipped": 26,
       "coverage": 100
     },
     "web/js/modules/finance.js": {
-      "total": 95,
-      "covered": 95,
+      "total": 94,
+      "covered": 94,
       "skipped": 9,
       "coverage": 100
     },
@@ -1072,8 +1324,8 @@
       "coverage": 100
     },
     "web/js/modules/kombax-discovery.js": {
-      "total": 78,
-      "covered": 78,
+      "total": 77,
+      "covered": 77,
       "skipped": 9,
       "coverage": 100
     },
@@ -1086,7 +1338,7 @@
     "web/js/modules/kombax-events.js": {
       "total": 400,
       "covered": 400,
-      "skipped": 86,
+      "skipped": 91,
       "coverage": 100
     },
     "web/js/modules/kombax-home.js": {
@@ -1096,8 +1348,8 @@
       "coverage": 100
     },
     "web/js/modules/kombax-social.js": {
-      "total": 258,
-      "covered": 258,
+      "total": 255,
+      "covered": 255,
       "skipped": 12,
       "coverage": 100
     },
@@ -1108,9 +1360,21 @@
       "coverage": 100
     },
     "web/js/modules/managed-profile-hub.js": {
-      "total": 49,
-      "covered": 49,
+      "total": 40,
+      "covered": 40,
       "skipped": 3,
+      "coverage": 100
+    },
+    "web/js/modules/manual-finance-projection.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/manual-reconciliation.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/modules/media-content-center.js": {
@@ -1389,6 +1653,12 @@
       "skipped": 3,
       "coverage": 100
     },
+    "web/js/modules/sports-migration.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/modules/sports-profile.js": {
       "total": 0,
       "covered": 0,
@@ -1473,7 +1743,19 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/brand-home.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/club-area-navigation.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/club-card.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -1510,6 +1792,12 @@
       "coverage": 100
     },
     "web/js/ui/events-inbox-r318.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/federation-home.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -1617,6 +1905,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/sport-id-portrait-privacy.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/sport-id-verify.js": {
       "total": 0,
       "covered": 0,
@@ -1636,8 +1930,8 @@
       "coverage": 100
     },
     "web/js/ui/usage-help.js": {
-      "total": 40,
-      "covered": 40,
+      "total": 29,
+      "covered": 29,
       "skipped": 5,
       "coverage": 100
     },

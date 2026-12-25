@@ -1,4 +1,5 @@
-import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey} from './core/workspace-location.js';
+import {clubInternalEventAllowed} from './core/event-creation-model.js';
+import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey,installWorkspaceHistory} from './core/workspace-location.js';
 import {readShowcaseReturn,showcaseReturnAllowed} from './core/showcase-continuation-r330.js';
 import {takePublicExplorerContinuation} from './core/public-explorer-continuation.js';
 import {offerMobilePush} from './ui/mobile-push-offer.js';
@@ -7,6 +8,8 @@ import {releaseReady} from './core/release-readiness.js';
 import {installUsageHelp} from './ui/usage-help.js';
 import { backend, client } from './core/backend.js';
 import { state } from './core/state.js';
+import {clearPersonalWorkspaceNavigation} from './ui/personal-navigation.js';
+import {selectPersonalExploration} from './core/identity-context.js';
 import {accountContextKey,accountContextChanged} from './core/account-context.js';
 import {CREATE_FORMS,creationScope,sameCreationScope} from './core/assist-actions.js';
 import { repos } from './core/repositories.js';
@@ -225,7 +228,7 @@ async function enterOwnerSupportMode({context,data,name}={}){
 }
 window.addEventListener('uw-owner-support-enter',event=>enterOwnerSupportMode(event.detail).catch(setError));
 
-async function navigate(id,{replace=false,openNewCharge=false}={}){
+async function navigate(id,{replace=false,openNewCharge=false,openNewEvent=false}={}){
   id=canonicalKombaxRoute(id);
   if(id==='guides'||id==='consulting'){try{sessionStorage.setItem('kx_resource_section',id==='guides'?'knowledge':'consulting')}catch{}id='resources';}
   if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(state.session?.club_id&&!isPortal())allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
@@ -240,6 +243,7 @@ async function navigate(id,{replace=false,openNewCharge=false}={}){
       if(enabled)return renderFinancePremium({openNewCharge:true});
     }catch(error){if(state.session!==source||state.route!==id)return;}
   }
+  if(id==='events'&&openNewEvent&&clubInternalEventAllowed(state.session))return renderEvents({create:true});
   await routes[id]();
 }
 // Only opens a normal authorized form after an explicit local preview. The
@@ -577,8 +581,17 @@ async function boot(){
   if(entryParams.get('club')){try{const slug=selectClubSlug(entryParams.get('club'));const matches=await client.rpc('app_buscar_clubes_kombax_v040',{p_query:slug,p_limit:5}).catch(()=>[]),club=(matches||[]).find(x=>x.slug===slug);if(club)selectClubSlug(slug,club);}catch(error){console.warn('Enlace de club no válido:',error)}}
   // The shared PWA install controller registers the prompt before boot for every identity.
   window.addEventListener('uw-native-push-token',event=>{void syncPushForWorkspace(event.detail);});
-  window.addEventListener('popstate',async()=>{const key=readWorkspaceLocation();if(key&&key!==sessionWorkspaceKey(state.session)){if(await restoreWorkspaceLocation({renderClub:()=>renderClubSessionOrLegal(),onBack:renderGatewayRoot}))return;}if(state.session?.club_id)navigate((location.hash||'#dashboard').slice(1),{replace:true});else if(state.session?.scope==='kombax')renderGlobalHome({onBack:renderGatewayRoot});});
-  window.addEventListener('hashchange',()=>{if(state.session?.club_id&&(!readWorkspaceLocation()||readWorkspaceLocation()===sessionWorkspaceKey(state.session)))navigate((location.hash||'#dashboard').slice(1),{replace:true})});
+  installWorkspaceHistory({
+    restore:navigationGuard=>restoreWorkspaceLocation({renderClub:()=>renderClubSessionOrLegal(),onBack:renderGatewayRoot,navigationGuard}),
+    onFallback:async()=>{
+      if(state.session?.club_id)await navigate((location.hash||'#dashboard').slice(1),{replace:true});
+      else if(state.session?.scope==='kombax'){
+        clearPersonalWorkspaceNavigation();selectPersonalExploration();
+        renderGlobalHome({onBack:renderGatewayRoot});
+      }
+    },
+    onError:setError
+  });
   window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(!after?.club_id){renderGatewayRoot();return;}if(before.rol!==after.rol||before.club_id!==after.club_id)renderShell();else notificationPoller?.trigger();});
   try{
     const session=await backend.restore();
@@ -604,13 +617,13 @@ async function boot(){
     if(!marketingIdentity&&!hasTransactionalEntry&&!readPersonalStudentEntry(location.href)&&!entryParams.get('club')&&!entryParams.get('sport_id')&&!exploreKind&&session&&await restoreWorkspaceLocation({renderClub:()=>renderClubSessionOrLegal(),onBack:renderGatewayRoot})){}
     else if(marketingIdentity&&!hasTransactionalEntry&&(!session||session?.scope==='kombax')){
       renderIdentityPresentation(marketingIdentity,{onBack:session?.scope==='kombax'?()=>renderDirectProfileHub({onBack:renderGatewayRoot}):renderGatewayRoot});
-    }else if(session?.scope==='kombax'){if(hasTransactionalEntry)renderGlobalHome({onBack:renderGatewayRoot});else {const pendingType=sessionStorage.getItem('kombax_pending_profile_type')||'';if(pendingType)renderDirectProfileHub({onBack:renderGatewayRoot,pendingType});else {if(!readWorkspaceLocation()&&!readPersonalStudentEntry(location.href))writeWorkspaceLocation('personal',{replace:true});renderGlobalHome({onBack:renderGatewayRoot});}}}else if(session)renderClubSessionOrLegal({startAtHome:false});else renderLogin();
+    }else if(session?.scope==='kombax'){if(hasTransactionalEntry)renderGlobalHome({onBack:renderGatewayRoot});else {const pendingType=sessionStorage.getItem('kombax_pending_profile_type')||'';if(pendingType)renderDirectProfileHub({onBack:renderGatewayRoot,pendingType});else {if(!readWorkspaceLocation()&&!readPersonalStudentEntry(location.href)){selectPersonalExploration();writeWorkspaceLocation('personal',{replace:true});}renderGlobalHome({onBack:renderGatewayRoot});}}}else if(session)renderClubSessionOrLegal({startAtHome:false});else renderLogin();
     const invitationEntry=readPersonalStudentEntry(location.href);if(session&&invitationEntry&&!hasTransactionalEntry)setTimeout(()=>openPersonalStudentEntry(invitationEntry),50);
     if(connectNotice||paymentNotice){history.replaceState({},'',`${location.pathname}${location.hash||''}`);setTimeout(()=>toast(connectNotice||paymentNotice,paymentEntry==='cancelled'?'error':'ok'),80);}
   }catch(e){console.error(e);renderLogin();if(e?.code==='AUTH_EXPIRED')toast(humanError(e),'error');}
   if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r338-shell`).catch(e=>console.warn('Service worker:',e));
 }
-window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route).catch(setError);});
+window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route,{openNewEvent:event.detail.route==='events'&&event.detail.openNewEvent===true}).catch(setError);});
 installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});
 boot();
 

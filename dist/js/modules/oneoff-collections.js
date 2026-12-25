@@ -5,13 +5,14 @@ import {accountContextKey,accountContextChanged} from '../core/account-context.j
 import {releaseReady} from '../core/release-readiness.js';
 import {canUseClubChargeShortcut} from '../core/kombax-quick-access.js';
 import {esc} from '../core/utils.js';
+import {bindFinanceModal} from './finance-navigation-layout.js';
 import {openDetail,closeModal,toast} from '../ui/components.js';
 import {financePdf,financePdfMoney as money} from '../core/private-finance-pdf.js';
 import {mountPrivatePdfViewer} from '../core/private-pdf-viewer.js';
 import {collectionCard,collectionReceiptInput,collectionInvoiceInput,checkoutURL,managerCheckoutAllowed,collectionCheckoutQRInput} from './oneoff-collection-view.js';
 import {oneoffNativePlatform,beginOneoffNative} from './oneoff-native.js';
 import {collectionCopy as L,collectionPdfCopy as pdfLabels} from '../i18n/oneoff-collection-copy.js';
-const canManager=()=>releaseReady('oneoffCollections')&&canUseClubChargeShortcut(state.session);
+export const canManager=()=>releaseReady('oneoffCollections')&&canUseClubChargeShortcut(state.session);
 const canMember=()=>releaseReady('oneoffCollections')&&!!state.session?.club_id&&!state.session.support_mode&&state.session.rol==='alumno';
 const context=manager=>{
  const session=state.session, key=accountContextKey(session), allowed=manager?canManager:canMember;
@@ -33,7 +34,7 @@ const select=(key,name,options)=>`<label>${esc(L(key))}<select name="${name}">${
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const safeError=c=>toast(L(c.valid()?'error':'context'),'error');
 function detail(c,config){
- guard(c);const d=openDetail({...config,className:'kx-collections-modal',closeMode:'back'});
+ guard(c);const opener=document.activeElement,hasParent=!!document.getElementById('modal-layer');const d=openDetail({...config,className:'kx-collections-modal',closeMode:'back'});bindFinanceModal({wrap:d.wrap,opener,hasParent});
  const invalidate=()=>{if(!c.valid())closeModal()};
  for(const event of events)window.addEventListener(event,invalidate);
  d.wrap.addEventListener('kx:modal-before-close',()=>{for(const event of events)window.removeEventListener(event,invalidate)},{once:true});

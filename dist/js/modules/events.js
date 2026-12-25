@@ -1,3 +1,10 @@
+import {openEventSportControl,sportControlEnabled,sportControlScope} from './event-sport-control.js';
+import {eventSportControlCopy as SC} from '../i18n/event-sport-control-copy.js';
+import {federationEventTransferCopy as transferCopy} from '../i18n/federation-event-transfer-copy.js';
+import {clubTransferScope,federationEventTransferVisible} from './federation-event-transfer.js';
+import {eventCreationCopy as ec} from '../i18n/event-creation-copy.js';
+import {clubInternalEventAllowed} from '../core/event-creation-model.js';
+import {captureCommerceContext} from '../core/commerce-context-guard.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
@@ -9,7 +16,7 @@ import { icon } from '../ui/icons.js';
 import { renderCompetitionPreparation, registerOfficialWeighIn } from './competition-preparation.js';
 import { openEventConnectionManager } from './event-connections.js';
 
-const manager=()=>has(state.session,'eventManage');
+const manager=()=>clubInternalEventAllowed(state.session)&&has(state.session,'eventManage');
 const portal=()=>['familia','alumno'].includes(state.session?.rol);
 const eventKind=(s)=>({borrador:'neutral',abierto:'ok',cerrado:'warn',finalizado:'info',cancelado:'danger'})[s]||'neutral';
 const registrationKind=(s)=>({solicitado:'warn',confirmado:'ok',rechazado:'danger',baja:'neutral'})[s]||'neutral';
@@ -43,15 +50,16 @@ function requirementLines(e){
 }
 
 function eventForm(event=null,disciplines=[],onSaved=renderEvents){
+  if(!manager()){toast(ec('restricted'),'error');return;}const valid=captureCommerceContext(),clubId=state.session.club_id,actorId=state.session.id;let requestId=null,snapshot=null;
   const initial=event||{estado:'borrador',autorizacion_requerida:false};
-  openForm({title:event?'Editar evento':'Nuevo evento / competición',subtitle:'Define el evento y sus requisitos. Los combates se organizan manualmente.',width:'980px',initial,fields:[
+  openForm({title:event?'Editar evento':ec('internal')+' · '+ec('choose'),subtitle:ec('internalDetail')+' · '+ec('private'),width:'980px',initial,fields:[
     {name:'nombre',label:'Nombre',required:true,full:true,maxLength:180},{name:'disciplina_id',label:'Disciplina',type:'select',options:disciplines.map(x=>({value:x.id,label:x.nombre}))},{name:'estado',label:'Estado',type:'select',required:true,options:['borrador','abierto','cerrado','finalizado','cancelado'].map(value=>({value,label:stateLabel(value)}))},
     {name:'fecha',label:'Fecha',type:'date',required:true},{name:'hora_inicio',label:'Hora inicio',type:'time'},{name:'hora_fin',label:'Hora fin',type:'time'},{name:'fecha_limite_inscripcion',label:'Límite de inscripción',type:'date'},
     {name:'lugar',label:'Lugar',maxLength:240},{name:'organizador',label:'Organizador',maxLength:180},{name:'descripcion',label:'Descripción',type:'textarea',rows:4,full:true,maxLength:4000},
     {name:'edad_min',label:'Edad mínima',type:'number',min:0,max:120},{name:'edad_max',label:'Edad máxima',type:'number',min:0,max:120},{name:'peso_min',label:'Peso mínimo (kg)',type:'number',min:0,step:'0.1'},{name:'peso_max',label:'Peso máximo (kg)',type:'number',min:0,step:'0.1'},
     {name:'categoria_texto',label:'Categoría',maxLength:180},{name:'grado_minimo_texto',label:'Grado mínimo',maxLength:180},{name:'cuota_inscripcion',label:'Cuota de inscripción (€)',type:'number',min:0,step:'0.01'},{name:'autorizacion_requerida',label:'Requiere autorización',type:'checkbox'},
     {name:'documentacion_requerida',label:'Documentación requerida',type:'textarea',rows:3,full:true,maxLength:1500},{name:'observaciones_requisitos',label:'Otros requisitos / indicaciones',type:'textarea',rows:3,full:true,maxLength:2000}
-  ],submitText:event?'Guardar cambios':'Crear evento',onSubmit:async v=>{await repos.events.save({...initial,...v,id:event?.id||null});toast(event?'Evento actualizado':'Evento creado');await onSaved();}});
+  ],submitText:event?'Guardar cambios':'Crear evento',onSubmit:async v=>{if(!valid()||!manager())throw Error(ec('changed'));const payload={...initial,...v,id:event?.id||null};if(!requestId){requestId=crypto.randomUUID();snapshot=JSON.stringify(payload);}else if(snapshot!==JSON.stringify(payload))throw Error(ec('changed'));await repos.events.save(payload,{clubId,actorId,requestId,valid});if(!valid())return;toast(event?'Evento actualizado':ec('internalSaved'));await onSaved();},closeOnlyOwned:true});
 }
 
 function externalForm(event,participant=null,onSaved){
@@ -85,7 +93,7 @@ function fightForm(event,participants,fight=null,onSaved){
 function participantHtml(p,{canManage=false,canWithdraw=false,preparation=null}={}){
   const prep=preparation||null;
   const prepAction=prep?(prep.can_view_private?`<button class="btn btn-primary btn-sm event-preparation-open" data-id="${esc(p.id)}">Abrir preparación</button>`:prep.can_manage_private&&!prep.is_external&&!prep.preparation_id?`<button class="btn btn-primary btn-sm event-preparation-open" data-id="${esc(p.id)}">Activar preparación</button>`:''):'';
-  const officialAction=prep?.can_official_weigh_in?(prep.official_weight_kg!=null?`<span class="event-official-weight">Oficial ${Number(prep.official_weight_kg).toFixed(1)} kg</span>`:`<button class="btn btn-ghost btn-sm event-official-weigh-in" data-id="${esc(p.id)}">Pesaje oficial</button>`):'';
+  const officialAction=!sportControlEnabled()&&prep?.can_official_weigh_in?(prep.official_weight_kg!=null?`<span class="event-official-weight">Oficial ${Number(prep.official_weight_kg).toFixed(1)} kg</span>`:`<button class="btn btn-ghost btn-sm event-official-weigh-in" data-id="${esc(p.id)}">Pesaje oficial</button>`):'';
   return `<div class="event-participant" data-participant-id="${esc(p.id)}"><div class="event-participant-mark">${p.externo?'EXT':'UW'}</div><div><strong>${esc(personName(p))}</strong><small>${esc([p.club_origen,p.disciplina_texto,p.categoria_texto,p.peso!=null?`${p.peso} kg`:'',p.grado_texto].filter(Boolean).join(' · ')||'Sin datos deportivos adicionales')}</small></div><div class="event-participant-status">${badge(stateLabel(p.estado),registrationKind(p.estado))}</div>${(prepAction||officialAction)?`<div class="event-participant-actions event-preparation-actions">${prepAction}${officialAction}</div>`:''}${canManage?`<div class="event-participant-actions"><button class="btn btn-ghost btn-sm event-participant-state" data-state="confirmado" data-id="${esc(p.id)}">Confirmar</button><button class="btn btn-ghost btn-sm event-participant-state" data-state="rechazado" data-id="${esc(p.id)}">Rechazar</button>${p.externo?`<button class="btn btn-ghost btn-sm event-external-edit" data-id="${esc(p.id)}">Editar</button>`:''}</div>`:canWithdraw?`<button class="btn btn-ghost btn-sm event-withdraw" data-id="${esc(p.id)}">Dar de baja</button>`:''}</div>`;
 }
 
@@ -95,13 +103,18 @@ function fightHtml(f,participants,canManage){
 }
 
 async function openEvent(event,disciplines,allMembers){
+  const transferClubId=state.session?.club_id,transferContext=captureCommerceContext();
   try{
     const canManage=manager();
     const [participants,fights,preparationRows,communicationPage,connection]=await Promise.all([repos.events.participants(event.id),repos.events.fights(event.id),repos.competitionPreparation.eventRoster('club_event',event.id).catch(()=>[]),canManage?repos.events.communications(event.id,{limit:10,offset:0}).catch(()=>({items:[],has_more:false,next_offset:0})):Promise.resolve({items:[],has_more:false,next_offset:0}),canManage?repos.eventConnections.get({internal_event_id:event.id}).catch(()=>null):Promise.resolve(null)]);
-    const ownIds=new Set((allMembers||[]).map(m=>m.id));
+    if(!transferContext())return;const ownIds=new Set((allMembers||[]).map(m=>m.id));
     const myRegistrations=participants.filter(p=>!p.externo&&ownIds.has(p.socio_id));
     const requirements=requirementLines(event);
     const actions=[];
+    const sportScope={source:'club_event',event:event.id,actorType:'club',actorId:state.session?.club_id};
+    if(canManage&&sportControlScope(sportScope))actions.push('<button type="button" class="btn btn-primary" id="event-sport-control">'+esc(SC('title'))+'</button>');
+    const canShare=federationEventTransferVisible()&&canManage&&clubTransferScope(transferClubId)&&transferContext()&&connection?.authorization_status==='approved'&&connection?.status==='connected'&&connection?.public_event_id;
+    if(canShare)actions.push(`<button class="btn btn-ghost" id="event-federation-share" type="button">${esc(transferCopy('share'))}</button>`);
     if(canManage){actions.push(`<button class="btn btn-ghost" id="event-edit">${icon('edit',{size:15})} Editar</button>`,`<button class="btn btn-ghost" id="event-kombax-connect">${icon('link',{size:15})} KOMBAX Events</button>`,`<button class="btn btn-primary" id="event-external-add">${icon('plus',{size:15})} Externo</button>`);if(event.ciclo_estado==='activo')actions.push(`<button class="btn btn-ghost" id="event-archive">${icon('archive',{size:15})} Archivar</button>`);if(event.ciclo_estado==='archivado')actions.push(`<button class="btn btn-danger" id="event-trash">${icon('trash',{size:15})} Papelera</button>`,`<button class="btn btn-ghost" id="event-restore">Restaurar</button>`);if(event.ciclo_estado==='papelera')actions.push(`<button class="btn btn-ghost" id="event-restore">Restaurar</button>`,`<button class="btn btn-danger" id="event-delete-forever">Eliminar definitivamente</button>`);}
     const body=`<div class="event-detail">
       <section class="event-detail-hero"><div><span class="page-kicker">${esc(event.organizador||'EVENTO / COMPETICIÓN')}</span><h2>${esc(event.nombre)}</h2><p>${esc(event.descripcion||'')}</p><div class="event-meta"><span>${icon('calendar',{size:15})} ${dateFmt(event.fecha)}${event.hora_inicio?` · ${time(event.hora_inicio)}${event.hora_fin?`–${time(event.hora_fin)}`:''}`:''}</span>${event.lugar?`<span>${icon('mapPin',{size:15})} ${esc(event.lugar)}</span>`:''}</div></div>${badge(stateLabel(event.estado),eventKind(event.estado))}</section>
@@ -113,8 +126,10 @@ async function openEvent(event,disciplines,allMembers){
     </div>`;
     const modal=openDetail({title:event.nombre,subtitle:`${dateFmt(event.fecha)}${event.lugar?` · ${event.lugar}`:''}`,body,actions:actions.join(''),width:'1080px',className:'event-detail-modal'});
     const refresh=async()=>openEvent(event,disciplines,await accessibleMembers());
+    modal.wrap.querySelector('#event-sport-control')?.addEventListener('click',()=>{if(sportControlScope(sportScope))void openEventSportControl(sportScope,{onBack:refresh});});
     modal.wrap.querySelector('#event-edit')?.addEventListener('click',()=>eventForm(event,disciplines,renderEvents));
     modal.wrap.querySelector('#event-kombax-connect')?.addEventListener('click',()=>openEventConnectionManager(event,{onDone:refresh}));
+    modal.wrap.querySelector('#event-federation-share')?.addEventListener('click',()=>{const current=()=>clubTransferScope(transferClubId)&&transferContext();if(!canShare||!current())return;void import('./federation-event-transfer.js').then(m=>{if(current())return m.openFederationEventTransfers({side:'club',subjectId:transferClubId,eventId:connection.public_event_id,name:state.session?.club?.nombre||'Mi Club',isCurrent:current});});});
     modal.wrap.querySelector('#event-archive')?.addEventListener('click',()=>confirmDialog(t('r89.archiveEvent'),t('r89.archiveEventHelp'),async()=>{await repos.lifecycle.action('evento',[event.id],'archivar',t('r89.archiveEventNote'));toast(t('r89.eventArchived'));closeModal();await renderEvents();},{confirmText:'Archivar'}));
     modal.wrap.querySelector('#event-trash')?.addEventListener('click',()=>confirmDialog(t('r89.trashEvent'),t('r89.trashEventHelp'),async()=>{await repos.lifecycle.action('evento',[event.id],'papelera',t('r89.trashEventNote'));toast(t('r89.eventTrashed'));closeModal();await renderEvents();},{confirmText:'Mover a papelera',danger:true}));
     modal.wrap.querySelector('#event-restore')?.addEventListener('click',async()=>{try{await repos.lifecycle.action('evento',[event.id],'restaurar','');toast(t('r89.eventRestored'));closeModal();await renderEvents();}catch(error){setError(error);}});
@@ -143,21 +158,23 @@ async function openEvent(event,disciplines,allMembers){
   }catch(error){setError(error);}
 }
 
-export async function renderEvents(){
+export async function renderEvents({create=false}={}){
   setMainHtml('<div class="loading-card">Cargando eventos…</div>');
   try{
-    const canManage=manager();
+    const canManage=manager(),valid=captureCommerceContext({anchor:null});
     const [active,archived,trash,disciplines,members]=await Promise.all([
       repos.events.listState('activo',eventStateLimits.activo),
       canManage?repos.events.listState('archivado',eventStateLimits.archivado):Promise.resolve([]),
       canManage?repos.events.listState('papelera',eventStateLimits.papelera):Promise.resolve([]),
       repos.catalog.disciplines().catch(()=>[]),accessibleMembers().catch(()=>[])
     ]);
+    if(!valid())return;
     const cardHtml=(e)=>`<article class="event-card" data-event-id="${esc(e.id)}"><div class="event-card-date"><strong>${esc(String(e.fecha||'').slice(8,10)||'—')}</strong><span>${esc(e.fecha?new Intl.DateTimeFormat(kxLocaleTag(kxGetLocale()),{month:'short'}).format(new Date(`${e.fecha}T12:00:00`)):'—')}</span></div><div class="event-card-copy"><div class="event-card-top"><span class="page-kicker">${esc(e.organizador||'COMPETICIÓN')}</span>${badge(stateLabel(e.estado),eventKind(e.estado))}${e.ciclo_estado!=='activo'?badge(e.ciclo_estado,e.ciclo_estado==='papelera'?'danger':'neutral'):''}</div><h2>${esc(e.nombre)}</h2><p>${esc([e.lugar,e.categoria_texto,e.grado_minimo_texto].filter(Boolean).join(' · ')||e.descripcion||'Evento del club')}</p><div class="event-card-meta"><span>${icon('calendar',{size:14})} ${esc(eventSchedule(e))}</span>${e.lugar?`<span>${icon('mapPin',{size:14})} ${esc(e.lugar)}</span>`:''}${e.fecha_limite_inscripcion?`<span>Inscripción hasta ${dateFmt(e.fecha_limite_inscripcion)}</span>`:''}</div></div><button class="btn btn-ghost event-open" data-id="${esc(e.id)}">${t('events.actions.view')}</button></article>`;
     const section=(title,rows,state,open=true)=>`<details class="event-history-group" ${open?'open':''}><summary>${esc(title)} <b>${rows.length}${rows.length>=eventStateLimits[state]?' +':''}</b></summary><div class="event-list">${rows.map(cardHtml).join('')||empty(t('r89.noEvents'))}</div>${rows.length>=eventStateLimits[state]&&eventStateLimits[state]<300?`<div class="load-more-wrap"><button class="btn btn-ghost event-load-more" data-state="${state}">${esc(t('r89.load10'))}</button></div>`:''}</details>`;
     const all=[...active,...archived,...trash];
-    setMainHtml(`${pageHeader(t('events.title'),t('r89.eventsLead'),canManage?`<button class="btn btn-primary" id="event-new">${icon('plus',{size:16})} Nuevo evento</button>`:'','Club')}${card('Calendario de competición',`${section(t('r89.activeUpcoming'),active,'activo',true)}${canManage?section('Archivados / pasados',archived,'archivado',false):''}${canManage?section('Papelera recuperable',trash,'papelera',false):''}`)}`);
+    setMainHtml(`${pageHeader(t('events.title'),t('r89.eventsLead'),canManage?`<button class="btn btn-primary" id="event-new">${icon('plus',{size:16})} ${esc(ec('choose'))} · ${esc(ec('internal'))}</button>`:'','Club')}${card('Calendario de competición',`${section(t('r89.activeUpcoming'),active,'activo',true)}${canManage?section('Archivados / pasados',archived,'archivado',false):''}${canManage?section('Papelera recuperable',trash,'papelera',false):''}`)}`);
     document.getElementById('event-new')?.addEventListener('click',()=>eventForm(null,disciplines,renderEvents));
+    if(create&&canManage)eventForm(null,disciplines,renderEvents);
     document.querySelectorAll('.event-open').forEach(b=>b.addEventListener('click',()=>{const event=all.find(e=>e.id===b.dataset.id);if(event)openEvent(event,disciplines,members);}));
     document.querySelectorAll('.event-load-more').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.state;if(!eventStateLimits[key])return;eventStateLimits[key]=Math.min(300,eventStateLimits[key]+10);renderEvents();}));
   }catch(error){setError(error);setMainHtml(`${pageHeader(t('events.title'))}${empty('No se pudieron cargar los eventos',humanError(error))}`);}

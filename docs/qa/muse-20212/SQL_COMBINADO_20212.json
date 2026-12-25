@@ -1,0 +1,199 @@
+{
+  "event": "00000000-2021-4000-8000-000000000017",
+  "fixture": "KOMBAX 20211 DEMO — ficticio, no válido",
+  "mode": "Real PostgreSQL 17 loopback; canonical prerequisite adapters; REVIEW SQL unmodified",
+  "steps": [
+    {
+      "step": "Affiliation + bilateral coordination",
+      "status": "PASS",
+      "observed": "Two independent clubs consented through actual REVIEW RPCs, no direct pre-approval."
+    },
+    {
+      "step": "Exact draft + two club participation acceptances",
+      "status": "PASS",
+      "observed": "Same event ID; outsider denied; replay returned same draft."
+    },
+    {
+      "step": "Reviewed publication",
+      "status": "PASS",
+      "observed": "Private policy+insurance reservation/upload/register, outsider read/upload denied and Owner denied without explicit access, separate Owner AAL2 actual access and review, assigned official exact acceptance, legacy publication trigger allows only after evidence; no live data."
+    },
+    {
+      "step": "Common event public DTO and Storage eligibility",
+      "status": "PASS",
+      "observed": "Actual 20212-wrapped legacy detail/slug/keyset RPC returns same ID only after evidence; authorized synthetic spectator can read three media paths (canonical, historical source, derivative thumbnail). Expired authenticated session denied public projections and Storage while anonymous public is still allowed."
+    },
+    {
+      "step": "Duplicate holder confirmation race",
+      "status": "PASS",
+      "observed": "Two PostgreSQL connections; first commits, second denied after lock."
+    },
+    {
+      "step": "Delegated registration through holder + organizer",
+      "status": "PASS",
+      "observed": "Two clubs propose, exact adult holder confirms once, canonical pending invisible; separate organizer explicit acceptance. No concrete registrants are inserted by fixture."
+    },
+    {
+      "step": "Approved category overrides widened organizer rules",
+      "status": "PASS",
+      "observed": "Official 72kg vs approved 68–71: actual roster flags outside; pass-review/apt rejected, widened manual matching excludes, report current apt/private 0. Isolated negative transaction rolled back before legitimate measurement."
+    },
+    {
+      "step": "Exact QR consent and official weighing",
+      "status": "PASS",
+      "observed": "Actual QR SQL for both synthetic adult card tokens; absent/wrong credential refused, separate holder consent, canonical weight once, pre-review apt refused. Camera device not exercised here."
+    },
+    {
+      "step": "Effective apt + guarded private matchmaking",
+      "status": "PASS",
+      "observed": "No candidate before apt, 2 current apt, verified exact candidate, explicit confirmation, idempotent private proposal, direct public/confirm denied."
+    },
+    {
+      "step": "Demo communications",
+      "status": "PASS",
+      "observed": "Draft→approve→simulate→read, same event; no dispatch or real receivers."
+    },
+    {
+      "step": "Consolidated aggregate report",
+      "status": "PASS",
+      "observed": "Actual read-only same-event counts from canonical registrations, weigh-in, apt, matchmaking, comms; no identity or token leak."
+    },
+    {
+      "step": "Effective public revocation and evidence expiry",
+      "status": "PASS",
+      "observed": "Anonymous detail/slug/keyset and spectator media denied (canonical, historic and derived paths) after policy revocation; organizer retains operational access, historical Owner evidence requires live exact session and fails after expiry."
+    },
+    {
+      "step": "Policy revocation and stale match",
+      "status": "PASS",
+      "observed": "Actual Owner revoke invalidates license/control projection, existing private match cannot replay; no new publication."
+    },
+    {
+      "step": "Holder withdrawal after private match and revoked session",
+      "status": "PASS",
+      "observed": "Expired session denied; valid holder can withdraw despite revoked policy, private proposal cancelled logically, canonical row retained withdrawn, report no stale accepted/apt/private match."
+    },
+    {
+      "step": "Physical Android camera/PWA",
+      "status": "BLOQUEADO",
+      "observed": "Not tested on real handset; synthetic card QR SQL only and separate emulated camera browser test."
+    }
+  ],
+  "applied_sql": {
+    "r323_test_event_registration_schema_ONLY.sql": "b9f13fda3ed5e48ac64b999e6c70ad0d4cead60f0ef00e3c9511c17c56c3bd73",
+    "core_2027_federation_affiliations_REVIEW.sql": "9134b9c0b48794e69d6bda9cc9214af24bdc17dfdd0d8cf94e8f60a37cce6bdc",
+    "core_2027_federation_coordination_REVIEW.sql": "70c41b4eb0374ba0265597d6d48258f9cc3f19b7767809a43f25b2e18b1891a6",
+    "core_2027_federation_event_transfer_REVIEW.sql": "998bda2641465a07f37b187a85dc20f63b7de462196148f3478317e0a94a0ae4",
+    "core_2027_event_model_20211_REVIEW.sql": "ea6733053ce0cbcea8b48ea14eb599f81824abd7d1b3225304ae02abaf8bf9ef",
+    "core_2027_event_federation_coordination_20211_REVIEW.sql": "795ea20f80724be52faa0ceeab1a1c65a0c7e0e501294b2dceeb970a4cef15dc",
+    "core_2027_event_federated_license_20211_REVIEW.sql": "0743d0b3b6f861de364f499da8b9daf9bb5c28aaca7e5077533892170a64af9b",
+    "core_2027_event_sport_control_REVIEW.sql": "f7f177e6556999a284117c2b23f4d27667adb4dc2d99f997a238ea4e5380f5cb",
+    "core_2027_event_matchmaking_REVIEW.sql": "ade77955a9ee190cfaff7380ff9d795342cd5ee6869a9d6322842e19fa4fb370",
+    "core_2027_event_communications_demo_REVIEW.sql": "0d3ed7adf7b97bc03c5f922feccc13fc96c828a78d57ece70c2351d2fc1409f6",
+    "core_2027_federated_publication_20212_REVIEW.sql": "21c6e71298453e516a89cf691213a6e0e012f0c459fb846177c89bb7d634d8e2",
+    "core_2027_event_license_live_session_20212_REVIEW.sql": "db04d9b5e0d8cb74ac45ba4f60464da60490ce76c45395a5e28ca57f5b06579a",
+    "core_2027_event_club_registration_20212_REVIEW.sql": "22bd1cb38528461c6b8f137e42350d65c70dbb0b5928675b03ff01e43cbd58b9",
+    "core_2027_event_sport_apt_policy_20212_REVIEW.sql": "ff71abbd77257591acee5995f55dd1cf409c2b6ee43899d94c560d184c63c430",
+    "core_2027_event_matchmaking_control_20212_REVIEW.sql": "cb65c788767fa2f3e64b2b68eba48c740169782da6b06d92d053a83f7b3fb6e3",
+    "core_2027_event_matchmaking_policy_20212_REVIEW.sql": "1b4164c4098fe4f6676597ef68b51d7d7e050aaaecdd685d0c36926dc90f99e4",
+    "core_2027_federated_competition_report_20212_REVIEW.sql": "e87bfc7eb15d7f40c507416e16559e1858c391a0773f06b4fed9d312e68272d8"
+  },
+  "status": "PASS",
+  "registrations": {
+    "athlete_a": "630bbcbe-3ff2-43b8-afa6-de394b5e5ea2",
+    "athlete_b": "8c5faf99-2c37-4c69-ac35-831eb95ee0a2"
+  },
+  "aggregate": {
+    "event": {
+      "name": "DEMO Campeonato Federativo 2027",
+      "type": "federativo",
+      "class": "federated",
+      "state": "inscripciones_abiertas",
+      "ends_at": "2026-12-25T20:52:47.242+01:00",
+      "audience": "public",
+      "lifecycle": null,
+      "starts_at": "2026-12-25T16:52:47.242+01:00",
+      "model_revision": 1
+    },
+    "detail": true,
+    "privacy": "aggregate_only",
+    "sources": {
+      "licences": true,
+      "institution": true,
+      "matchmaking": true,
+      "registrations": true,
+      "sport_control": true,
+      "control_current": true,
+      "official_weighings": true,
+      "communications_demo": true
+    },
+    "actor_id": "00000000-2021-4000-8000-000000000001",
+    "event_id": "00000000-2021-4000-8000-000000000017",
+    "licences": {
+      "not_verified": 0,
+      "verified_consent": 2
+    },
+    "breakdown": {
+      "institution": {
+        "ended": 0,
+        "stale": 0,
+        "pending": 0,
+        "rejected": 0
+      },
+      "registrations": {
+        "other": 0,
+        "pending": 0,
+        "rejected": 0,
+        "withdrawn": 0
+      },
+      "sport_control": {
+        "incidents": 0,
+        "weight_pass": 2,
+        "document_pass": 2,
+        "audit_operations": 8,
+        "last_operation_at": "2026-12-25T15:52:55.261594+01:00"
+      },
+      "communications_demo": {
+        "drafts": 0,
+        "approved": 0,
+        "cancelled": 0
+      }
+    },
+    "actor_type": "perfil_directo",
+    "institution": {
+      "aval_accepted": 0,
+      "clubs_accepted": 2
+    },
+    "matchmaking": {
+      "recorded": 1,
+      "current_private": 1,
+      "not_current_private": 0,
+      "official_results_included": false
+    },
+    "generated_at": "2026-12-25T15:52:56.63049+01:00",
+    "snapshot_key": "8aa53420482487752d27981d663616c816010e1b107b74898db8c7b0e725e793",
+    "registrations": {
+      "total": 2,
+      "accepted": 2
+    },
+    "sport_control": {
+      "apt": 2,
+      "arrived": 2,
+      "not_apt": 0,
+      "pending": 0,
+      "recorded_apt": 2,
+      "recorded_pending": 0
+    },
+    "report_version": "federated_competition_20212_v1",
+    "official_weighings": {
+      "missing": 0,
+      "recorded": 2
+    },
+    "communications_demo": {
+      "delivery_mode": "simulation_only",
+      "simulated_reads": 1,
+      "simulated_messages": 1,
+      "simulated_deliveries": 3
+    }
+  }
+}

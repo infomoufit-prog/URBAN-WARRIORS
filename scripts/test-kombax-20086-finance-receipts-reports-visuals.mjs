@@ -24,7 +24,8 @@ assert.match(legacy,/export const openReceipt=/,'Professional receipt viewer mus
 assert.match(report,/access-control-allow-origin/,'finance-report CORS missing');
 assert.match(report,/req\.method==='OPTIONS'/,'finance-report preflight missing');
 assert.match(report,/Histograma mensual/,'PDF monthly histogram missing');
-assert.match(report,/Antig[uü]edad de la deuda/,'PDF debt aging visualization missing');
+assert.match(report,/debtAging:'Vencimientos del saldo pendiente'/,'PDF debt aging title missing');
+assert.match(report,/const aging=Array.isArray\(snap\.antiguedad\).*?[\s\S]*?drawText\(page,bold,c\.debtAging[\s\S]*?aging\.slice\(0,5\)\.forEach[\s\S]*?drawRectangle/,'PDF debt aging chart missing');
 assert.match(report,/Detalle financiero/,'PDF financial table missing');
 for(const [name,txt] of [['config',config],['index',index],['sw',sw],['gradle',gradle],['main',main],['health',health]]) { const nums=[...txt.matchAll(/20\d{3}/g)].map(m=>Number(m[0])); assert.ok(nums.some(n=>n>=20086),`${name} build marker 20086+ missing`); }
 console.log('PASS KOMBAX 20086 · receipts + PDF reports + premium visuals');

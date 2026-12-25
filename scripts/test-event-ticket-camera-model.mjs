@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {ticketCheckinCode,ticketCheckinRequest,ticketCheckinOutcome} from '../web/js/core/event-ticket-camera-model.js';
+import {eventTicketCameraKeys,eventTicketCameraCopy} from '../web/js/i18n/event-ticket-camera-copy.js';
+const id='00000000-0000-4000-8000-000000000001',token='00000000-0000-4000-8000-000000000002',paid='KXEVT:'+token,free='KXFREE:'+token;
+assert.deepEqual(ticketCheckinRequest(id,paid),{name:'app_kombax_event_ticket_checkin_r6252',args:{p_event_id:id,p_code:paid},free:false});
+assert.deepEqual(ticketCheckinRequest(id,free),{name:'kx_free_event_checkin_v1',args:{p_event:id,p_token:token},free:true});
+assert.equal(ticketCheckinCode('kxt-abcd0123-02'),'KXT-ABCD0123-02');
+assert.equal(ticketCheckinCode(token),token);
+for(const value of ['https://kombax.es/sport-id.html#'+token,'a'.repeat(64),'KXFREE:'+token+'?evil','KXEVT:garbage','KXT-EXTRA','KXEVT:'+token+'x','',null])assert.equal(ticketCheckinRequest(id,value),null);
+assert.equal(ticketCheckinRequest('bad',paid),null);
+const r={outcome:'valid',ok:true,status:'used',ticket_id:id,used_at:'2026-12-25T10:00:00Z'};
+assert.equal(ticketCheckinOutcome(r,false),'valid');assert.equal(ticketCheckinOutcome({...r,ok:false},false),'uncertain');assert.equal(ticketCheckinOutcome({...r,status:'active'},false),'uncertain');assert.equal(ticketCheckinOutcome({...r,used_at:null},false),'uncertain');
+assert.equal(ticketCheckinOutcome({...r,ticket_code:'FREE-TEST'},true),'valid');assert.equal(ticketCheckinOutcome(r,true),'uncertain');
+for(const outcome of ['already_used','wrong_event','refunded','cancelled','invalid'])assert.equal(ticketCheckinOutcome({outcome},false),outcome);
+for(const locale of ['es','en','fr','pt','it','de','th','fil'])for(const key of eventTicketCameraKeys)assert.ok(eventTicketCameraCopy(key,locale),locale+' '+key);
+console.log('PASS distinct ticket QR routing, strict credential input, authoritative outcomes, eight languages');

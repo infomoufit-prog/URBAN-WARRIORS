@@ -22,7 +22,7 @@ test('Showcase deletion retains existing server-authorized operation',()=>assert
 test('Showcase inquiries preserved on product deletion',()=>assert.match(mig,/kombax_showcase_inquiries_r58 where elemento_id=v_item\.id/));
 test('Migration preserves older Social conversations and product stock history',()=>{assert.match(mig2,/kombax_social_contactos/);assert.match(mig2,/showcase_stock_movements_r65/);assert.match(mig2,/product_reports/);});
 test('Migration validates original SQL signature before patch',()=>assert.match(mig,/SHOWCASE_DELETE_RPC_BODY_CHANGED_REVIEW_REQUIRED/));
-test('Showcase buyer request uses existing R58 RPC',()=>assert.match(s,/repos\.kombaxShowcase\.inquiryRequest\(item\.id,v\.mensaje\)/));
+test('Showcase buyer request uses existing R58 RPC',()=>assert.match(s,/repos\.kombaxShowcase\.inquiryRequest\(item\.id,v\.mensaje,assertCurrent\)/));
 test('Showcase inquiry request has no Social-profile requirement',()=>{const sub=s.slice(s.indexOf('async function openShowcaseContact(item)'),s.indexOf('async function runPrimaryCta(item)'));assert.doesNotMatch(sub,/proveedor_social_id|myProfiles|showcaseContact\(/)});
 test('Showcase query is authenticated at frontend and backend',()=>assert.match(s,/if\(!state\.session\?\.id\)/));
 test('Buyer inquiry list is navigable from catalog',()=>assert.match(s,/id="showcase-inquiries"/));
@@ -30,8 +30,8 @@ test('Seller inquiry list is navigable from private workspace',()=>assert.match(
 test('Seller inbox reads only scoped provider RPC',()=>assert.match(s,/providerInquiries\(brand\.id,150\)/));
 test('Buyer inbox uses owner-scoped RPC',()=>assert.match(s,/myInquiries\(100\)/));
 test('Threads fetch messages through authorization RPC',()=>assert.match(s,/inquiryMessages\(inquiry\.id,150\)/));
-test('Both sides reply using existing secure RPC',()=>assert.match(s,/inquirySend\(inquiry\.id,v\.mensaje\)/));
-test('Replies schedule refresh after modal closes',()=>assert.match(s,/setTimeout\(\(\)=>Promise\.resolve\(onUpdated\(\)\)/));
+test('Both sides reply using existing secure RPC',()=>assert.match(s,/inquirySend\(inquiry\.id,v\.mensaje,assertCurrent\)/));
+test('Replies schedule refresh after modal closes',()=>assert.match(s,/setTimeout\(\(\)=>\{if\(current\(\)&&!document\.getElementById\('modal-layer'\)\)Promise\.resolve\(onUpdated\(\)\)/));
 test('Commerce products still show interested CTA',()=>assert.match(s,/\(commerce\|\|!\['contact','info'\]/));
 test('Showcase delete warning now preserves inquiries',()=>assert.match(s,/conservará todos sus registros y mensajes/));
 console.log(`KOMBAX PHASE 5 R268 MATERIAL + SHOWCASE: ${count}/${count} PASS`);

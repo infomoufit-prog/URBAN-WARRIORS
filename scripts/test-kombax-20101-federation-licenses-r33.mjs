@@ -13,15 +13,15 @@ const gateway=await txt('web/js/modules/gateway.js');
 const edge=await txt('supabase/functions/invite-email/index.ts');
 const index=await txt('web/index.html');const sw=await txt('web/service-worker.js');
 const gradle=await txt('android/app/build.gradle');
-const plan=await txt('PLAN_IMPLEMENTACION_R33.md');
-const recon=await txt('R33_BACKEND_RECONCILIATION.md');
+const plan=await txt('docs/06_HISTORY/PLANS/PLAN_IMPLEMENTACION_R33.md');
+const recon=await txt('docs/99_ARCHIVE_ROOT/R33_BACKEND_RECONCILIATION.md');
 const m205=await txt('supabase/migration_archive/R306_no_ejecutar/205_kombax_federation_licenses_admin_20101_r33.sql');
 const m206=await txt('supabase/migration_archive/R306_no_ejecutar/206_kombax_federation_licenses_r33_hardening.sql');
 const m207=await txt('supabase/migration_archive/R306_no_ejecutar/207_kombax_federation_license_documents_reader_20101_r33.sql');
 const m208=await txt('supabase/migration_archive/R306_no_ejecutar/208_kombax_federation_club_scope_fix_20101_r33.sql');
 const m209=await txt('supabase/migration_archive/R306_no_ejecutar/209_kombax_federation_r33_fk_index_hardening_20101.sql');
 
-ok(await exists('PLAN_IMPLEMENTACION_R33.md'),'plan R33 existe antes del cierre');
+ok(await exists('docs/06_HISTORY/PLANS/PLAN_IMPLEMENTACION_R33.md'),'plan R33 existe antes del cierre');
 ok(await exists('web/js/modules/federation-licenses.js'),'módulo transversal Federación/Licencias existe');
 ok(/renderFederationAdmin/.test(ui),'Mi Federación tiene workspace administrativo');
 ok(/renderClubFederationAdmin/.test(ui),'Mi Club tiene administración federativa');
@@ -37,7 +37,7 @@ ok(['presidencia','secretaria','tesoreria','coordinacion','junta_directiva','col
 ok(/federation\.team\.invite/.test(ui),'UI crea invitación de equipo federativo');
 ok(/federation\.team\.respond/.test(ui),'UI acepta o rechaza invitación federativa');
 ok(/federation\.team\.revoke/.test(ui),'UI revoca miembro federativo');
-ok(/sendInvitation:\(federation_invitation_id\).*\{federation_invitation_id\}/.test(repos.replace(/\n/g,' ')),'frontend usa federation_invitation_id compatible con Edge Function v3');
+ok(/sendInvitation:\(federation_invitation_id\).*\{federation_invitation_id,user_locale:getLocale\(\)\}/.test(repos.replace(/\n/g,' ')),'frontend usa federation_invitation_id compatible con Edge Function v3');
 ok(/body\?\.federation_invitation_id/.test(edge)&&/isFederation=Boolean\(federationInvitationId\)/.test(edge),'Edge Function detecta invitación federativa por ID específico');
 ok(/app_kombax_federation_invitation_email_payload_v200/.test(edge),'Edge Function obtiene payload federativo autorizado');
 ok(/federation_team/.test(edge)&&/federationRoleLabel/.test(edge),'correo soporta equipo federativo y etiquetas de rol');
@@ -52,7 +52,7 @@ ok(/federation-license-documents/.test(repos),'documentos usan bucket federativo
 ok(/application\/pdf/.test(repos)&&/image\/jpeg/.test(repos)&&/image\/png/.test(repos),'frontend limita documentos a PDF/JPEG/PNG');
 ok(/10\*1024\*1024/.test(repos),'frontend aplica límite de 10 MB');
 ok(/signedUrl\('federation-license-documents',path,300\)/.test(repos),'documentos se abren con URL firmada temporal de 5 minutos');
-ok(/el archivo queda privado hasta que se comparta expresamente/.test(ui),'subir documento no equivale a compartirlo');
+ok(/los archivos permanecen privados hasta una autorización expresa/.test(ui),'subir documento no equivale a compartirlo');
 ok(/federation\.document\.share/.test(ui)&&/recipient_type:'federation'/.test(ui),'compartición con Federación es explícita');
 ok(/federation\.license\.submit/.test(ui),'Club puede enviar expediente a Federación');
 ok(/federation\.license\.review/.test(ui),'Federación puede revisar expediente');
@@ -70,7 +70,8 @@ ok(/5089452eafc925be0c435003ed163c8b302de323d265305415d2899600d35545/.test(m207)
 ok(/cf1f12dbb5548cbf87f914e7f88f597a0894e60f2af8e4829e2a227f7b983e08/.test(m208),'trace 208 conserva hash SQL live');
 ok(/idx_kombax_fed_team_perfil_v200/.test(m209)&&/idx_kombax_fed_licenses_reviewed_by_v200/.test(m209),'209 incluye hardening de índices FK R33');
 ok(/20101r33/.test(index)&&/media-r33/.test(sw),'PWA/cache avanzados a R33');
-ok(/applicationId\s+['"]com\.urbanwarriors\.app['"]/.test(gradle)&&await exists('android/app/google-services.json'),'Android conserva applicationId y Firebase');
+ok(/applicationId\s+['"]com\.urbanwarriors\.app['"]/.test(gradle)&&/firebase-messaging/.test(gradle)&&/if \(file\('google-services\.json'\)\.exists\(\)\)/.test(gradle)&&await exists('android/app/google-services.json.example')&&(await txt('.gitignore')).includes('android/app/google-services.json')&&(await txt('android/app/src/main/AndroidManifest.xml')).includes('com.google.firebase.MESSAGING_EVENT'),'Android conserva applicationId, contrato Firebase y provisión local (no credenciales en repositorio)');
+if(!await exists('android/app/google-services.json'))console.warn('BLOCKED · FCM real requiere google-services.json local; este test no certifica entrega push');
 ok(!/stripe|paypal|adyen|payment gateway|pasarela de pago/i.test(ui),'R33 no introduce pasarela de pago federativa');
 ok(!/historia clínica|clinical record|medical_history|diagnóstico/i.test(ui+repos),'R33 no introduce historia clínica ni datos clínicos');
 console.log(`R33 FEDERATION LICENSES ADMIN: PASS ${pass}/${pass}`);

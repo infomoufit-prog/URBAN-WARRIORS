@@ -1,3 +1,4 @@
+import {publishFinanceReport} from '../_shared/finance-report-storage.ts'
 import {embedDocumentImage} from '../_shared/document-image.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.112.3'
 import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont } from 'npm:pdf-lib@1.17.1'
@@ -153,12 +154,9 @@ Deno.serve(async(req)=>{
     const built=await buildPdf(payload,requestedLocale);const bytes=built.bytes;const pdfLocale=built.documentLocale;if(bytes.byteLength>20*1024*1024)throw new Error('Generated PDF exceeds 20 MB')
     const hashBytes=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));const sha=[...hashBytes].map(x=>x.toString(16).padStart(2,'0')).join('')
     const year=String(payload.snapshot?.generado_en||payload.generado_en||new Date().toISOString()).slice(0,4)||String(new Date().getFullYear())
-    const path=`${payload.club_id}/${year}/${payload.identificador}.pdf`
     const service=createClient(url,secretKey(),{auth:{persistSession:false,autoRefreshToken:false}})
-    const {error:uploadError}=await service.storage.from('finance-reports').upload(path,bytes,{contentType:'application/pdf',upsert:true,cacheControl:'private, max-age=0'})
-    if(uploadError)throw uploadError
-    const {error:attachError}=await service.rpc('app_finance_v2_report_file_attach_v145',{p_report_id:payload.id,p_path:path,p_bytes:bytes.byteLength,p_sha256:sha})
-    if(attachError)throw attachError
-    return json({ok:true,report_id:payload.id,identificador:payload.identificador,archivo_path:path,archivo_bytes:bytes.byteLength,archivo_sha256:sha,requested_locale:requestedLocale,document_locale:pdfLocale,font_mode:built.fontMode,request_id:requestId})
+    const attached=await publishFinanceReport({service,payload,bytes,sha,year,requestId})
+    if(attached.existing)return json({ok:true,report_id:payload.id,identificador:payload.identificador,...attached,requested_locale:requestedLocale,document_locale:null,request_id:requestId})
+    return json({ok:true,report_id:payload.id,identificador:payload.identificador,...attached,requested_locale:requestedLocale,document_locale:pdfLocale,font_mode:built.fontMode,request_id:requestId})
   }catch(error){console.error(`[finance-report ${requestId}]`,error);return json({error:'FINANCE_REPORT_GENERATION_FAILED',request_id:requestId},500)}
 })

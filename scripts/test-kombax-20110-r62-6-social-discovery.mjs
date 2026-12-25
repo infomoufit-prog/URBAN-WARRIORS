@@ -13,6 +13,8 @@ const profile=read('web/js/modules/public-profile.js');
 const hub=read('web/js/modules/managed-profile-hub.js');
 const fighter=read('web/js/modules/fighter-discovery.js');
 const events=read('web/js/modules/kombax-events.js');
+const app=read('web/js/app.js');
+const directory=read('web/js/modules/sport-directory.js');
 const css=read('web/css/kombax-social.css');
 
 assert(migration.includes('availability_status')&&migration.includes('availability_public'),'estado general de disponibilidad separado y publicable');
@@ -26,14 +28,14 @@ assert(['fight_count_declared','wins_declared','losses_declared','draws_declared
 assert(['specialty','work_modes','experience_years','credential_verified'].every(x=>migration.includes(x)),'filtros profesionales presentes');
 assert(migration.includes("v_date_from is null or exists")&&mod.includes('fecha opcional'),'horarios opcionales y no requeridos para estado Disponible');
 assert(repo.includes("discovery:{")&&repo.includes('app_kombax_discovery_search_r626'),'repositorio común Discovery conectado');
-assert(social.includes('data-social-view="discovery"')&&social.includes('renderKombaxDiscovery'),'Discovery es vista de primer nivel en KOMBAX Social');
-assert(social.includes('Descubrir competidores y profesionales'),'directorio Social enlaza al motor común');
+assert(app.includes('discover:()=>renderSportDirectory()')&&app.includes("ids.push('discover')")&&directory.includes("import('./kombax-discovery.js')")&&directory.includes('renderDiscoverPage'),'Discovery es acceso principal independiente de Social y conserva el motor común');
+assert(social.includes('href="#discover" data-social-open-discover')&&social.includes("t('social.discoveryCta')"),'directorio Social enlaza al acceso independiente');
 assert(hub.includes("discovery_availability:'Disponibilidad y Discovery'")&&hub.includes("['competidor','profesional'].includes(profile.tipo)"),'Competidor y Profesional pueden editar Discovery desde su hub');
 assert(profile.includes('Disponibilidad y Discovery')&&profile.includes('repos.discovery.publicProfile'),'perfil público muestra disponibilidad declarada si procede');
 assert(profile.includes('kx-public-discovery-manage'),'perfil propio ofrece edición de disponibilidad');
 assert(mod.includes('repos.kombaxSocial.contact(')&&mod.includes('No se comparte teléfono, email ni dirección'),'contacto reutiliza KOMBAX Social sin exponer PII');
-assert(events.includes('Discovery · personas')&&events.includes("openKombaxDiscovery({preset:'all',event})"),'Events reutiliza Discovery general');
-assert(events.includes('openFighterDiscovery')&&fighter.includes('Invitar al combate'),'fighter discovery especializado e invitaciones se conservan');
+assert(events.includes('Discovery · personas')&&events.includes("openKombaxDiscovery({preset:'all'})"),'Events reutiliza Discovery general');
+assert(events.includes('openScopedMatchmaking(fresh')&&fighter.includes('Invitar al combate')&&!mod.includes('inviteForm({...fighter'),'sustituto usa inscritos elegibles y mantiene invitaciones legacy separadas');
 assert(fighter.includes("import('./kombax-discovery.js')"),'editor legacy de competidor delega al nuevo estado R62.6');
 assert(css.includes('KOMBAX 20.110 R62.6 · Social Discovery')&&css.includes('.kx-discovery-grid'),'estilos Discovery responsive presentes');
 assert(mod.includes('No necesitas franjas horarias para aparecer como Disponible')&&mod.includes('Estado general ≠ agenda.'),'UI explica explícitamente disponibilidad simple vs agenda opcional');
