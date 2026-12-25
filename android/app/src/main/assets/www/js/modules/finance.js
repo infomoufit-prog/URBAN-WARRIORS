@@ -126,7 +126,31 @@ async function renderMonitorFinance(){
 import { counterCopy } from '../i18n/r282-counter-copy.js';
 
 let disposeLegacyManualProjection=()=>{},disposeLegacyReconciliation=()=>{};
-export async function renderFinance(){
+let financeRouteSequence=0;
+// Select the authorized finance surface before rendering. Shared navigation CSS
+// is not evidence that the Premium renderer has mounted.
+export async function renderFinance({openNewCharge=false}={}){
+  const source=state.session,key=accountContextKey(source),route=state.route,sequence=++financeRouteSequence;
+  ++financeSequence; // invalidate any earlier legacy request before selecting a renderer
+  const valid=()=>sequence===financeRouteSequence&&state.session===source&&accountContextKey(state.session)===key&&state.route===route;
+  if(!source?.club_id||['monitor','familia','alumno'].includes(source.rol))return renderFinanceLegacy();
+  setMainHtml('<div class="loading-card">Cargando finanzas…</div>');
+  try{
+    const {shouldUseFinancePremium,renderFinancePremium}=await import('./finance-premium.js');
+    if(!valid())return;
+    const enabled=await shouldUseFinancePremium();
+    if(!valid())return;
+    if(enabled){await renderFinancePremium({openNewCharge});return;}
+  }catch(error){
+    if(!valid())return;
+    console.warn('Finanzas Premium: actualización no completada:',error);
+    // Re-render the legacy surface with its handlers; never restore inert innerHTML.
+    return renderFinanceLegacy({premiumError:true});
+  }
+  if(valid())return renderFinanceLegacy();
+}
+
+async function renderFinanceLegacy({premiumError=false}={}){
  disposeLegacyManualProjection();disposeLegacyManualProjection=()=>{};disposeLegacyReconciliation();disposeLegacyReconciliation=()=>{};
   if(state.session?.rol==='monitor')return renderMonitorFinance();
   const source=state.session, key=accountContextKey(source),route=state.route,sequence=++financeSequence;
@@ -206,6 +230,7 @@ export async function renderFinance(){
       const register=financeRegister({canCollection,canExpense,locale:kxGetLocale()});
       const extra=actions+billingDocButton()+(canAdminPay?`<button type="button" class="btn btn-ghost" id="finance-history-entry">${esc(W('history',kxGetLocale()))}</button>`:'');
       setMainHtml(`${pageHeader('Finanzas','Tarifas, cuotas, pagos, recibos y estado de cuenta',register,'Economía')}
+        ${premiumError?'<div class="alert alert-warning" role="status"><strong>Finanzas Premium necesita una actualización</strong><span>Las herramientas básicas siguen disponibles. Vuelve a intentar abrir el análisis completo.</span><button type="button" class="btn btn-ghost" id="finance-premium-retry">Reintentar Finanzas Premium</button></div>':''}
         ${financeTabs('summary',kxGetLocale(),{legacy:true,canCollection,canExpense,canArchive,extra})}
         ${connectCard}
         ${filterOptions}
@@ -225,6 +250,7 @@ export async function renderFinance(){
       if(manualProjectionAllowed&&isCurrent()){const session=state.session;disposeLegacyManualProjection=mountManualFinanceProjection(document.getElementById('kx-legacy-manual-finance-projection'),{club:session.club_id,filters:{year:financeFilters.year,month:financeFilters.month},brand:{name:session.club?.nombre||'KOMBAX',logo:session.club?.logo_url},showRows:true});}
       const open=(id,fn)=>document.getElementById(id)?.addEventListener('click',()=>{if(isCurrent())Promise.resolve().then(()=>isCurrent()&&fn()).catch(setError)});
       const reveal=id=>{const el=document.getElementById(id);if(el){el.hidden=false;el.focus({preventScroll:true});el.scrollIntoView({block:'start'});}};
+      open('finance-premium-retry',()=>renderFinance());
       open('finance-register-oneoff',()=>oneoff?.openCollectionCenter({createImmediately:true}));
       open('fv2-tab-oneoff',()=>oneoff?.openCollectionCenter());
       open('finance-register-expense',openFinanceExpenseEntry);

@@ -1,0 +1,7 @@
+# KOMBAX 20213 — restauración de Finanzas Premium
+
+25/12/2026, incidencia real en CLUB MOUFIT DEMO. Supabase: flags `finance_v2_enabled`, `finance_dashboard_v2_enabled`, `finance_reports_enabled` verdaderos; dashboard v150 HTTP 200 y DTO con analytics_version 150, meses, categorías, grupos, disciplinas y antigüedad. No se cambiaron planes, flags de cobro ni permisos.
+
+La vista básica y la Premium compartían `.fv2-tabs`; el bootstrap detectaba el menú básico como Premium ya montado y omitía el cambio. Además, su fallback restauraba `innerHTML` sin listeners, dejando botones inertes. La entrada financiera decide ahora por permisos/flags y renderiza directamente el panel Premium, sin MutationObserver ni heurística del título. Si hay error real, se renderiza una vista básica nueva con listeners y aviso/reintento explícito. Se conservan todos los gráficos, filtros, acciones, PDF, privacidad y permisos. El número de build cambia a 20213 para actualizar PWA. Se incorpora el SQL y prueba del hotfix Storage ya aplicado (migración 20261225192127); no se repite en producción.
+
+Los tests de navegador existentes se retocan para entrar a través de `renderFinance` real y verificar histograma, donut, categoría, mapa mensual, filtros, tab recibos y botones informes. Datos DEMO aislados, sin writes ni llamadas externas. La verificación en el móvil real del usuario sigue siendo posterior al deploy.

@@ -234,15 +234,7 @@ async function navigate(id,{replace=false,openNewCharge=false,openNewEvent=false
   if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(state.session?.club_id&&!isPortal())allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
   if(replace)history.replaceState({route:id},'',`#${id}`);else if(location.hash!==`#${id}`)history.pushState({route:id},'',`#${id}`);
   const resourceSection=(()=>{try{return sessionStorage.getItem('kx_resource_section')||'usage'}catch{return 'usage'}})();
-  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session)){
-    const source=state.session;
-    try{
-      const {shouldUseFinancePremium,renderFinancePremium}=await import('./modules/finance-premium.js');
-      const enabled=await shouldUseFinancePremium();
-      if(state.session!==source||state.route!==id)return;
-      if(enabled)return renderFinancePremium({openNewCharge:true});
-    }catch(error){if(state.session!==source||state.route!==id)return;}
-  }
+  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session))return renderFinance({openNewCharge:true});
   if(id==='events'&&openNewEvent&&clubInternalEventAllowed(state.session))return renderEvents({create:true});
   await routes[id]();
 }

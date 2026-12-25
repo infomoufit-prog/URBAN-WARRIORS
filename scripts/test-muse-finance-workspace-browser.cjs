@@ -2,7 +2,7 @@ const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
 const fixture=`
-const {state}=await import('/js/core/state.js'),{backend}=await import('/js/core/backend.js'),{repos}=await import('/js/core/repositories.js'),{renderFinancePremium}=await import('/js/modules/finance-premium.js'),{closeModal}=await import('/js/ui/components.js'),{financeWorkspaceCopy:copy,financeWorkspaceKeys:keys}=await import('/js/i18n/finance-workspace-copy.js');
+const {state}=await import('/js/core/state.js'),{backend}=await import('/js/core/backend.js'),{repos}=await import('/js/core/repositories.js'),{renderFinancePremium}=await import('/js/modules/finance-premium.js'),{renderFinance}=await import('/js/modules/finance.js'),{closeModal}=await import('/js/ui/components.js'),{financeWorkspaceCopy:copy,financeWorkspaceKeys:keys}=await import('/js/i18n/finance-workspace-copy.js');
 state.session={id:'fixture-account',club_id:'clubA',scope:'club',rol:'direccion',active_club_role:'direccion',roles:['direccion'],club:{nombre:'Club DEMO'}};state.route='finance';
 window.UW_CONFIG.release.backendCapabilities.oneoffCollections=true;window.UW_CONFIG.release.backendCapabilities.oneoffCardCheckout=false;window.UW_CONFIG.release.backendCapabilities.federationFinanceOffers=false;
 window.qa={state,renderFinancePremium,closeModal,calls:[],writes:[],delay:false,change:(club,role)=>{state.session={...state.session,club_id:club,rol:role,roles:[role],active_club_role:role};window.dispatchEvent(new Event('kombax-account-context-changed'))},locales:['es','en','fr','pt','it','de','th','fil'].map(locale=>keys.map(key=>copy(key,locale)))};
@@ -14,7 +14,7 @@ backend.globalReadRpc=async(n,p)=>{window.qa.calls.push([n,p]);if(n==='app_kx_en
 const forbidden=async(...x)=>{window.qa.writes.push(x[0]);throw Error('fixture: writes forbidden')};
 backend.writeRpc=forbidden;backend.globalWriteRpc=forbidden;backend.mutate=forbidden;backend.invokeFunction=forbidden;repos.members.list=async()=>members;repos.payments.paymentMethodsStatus=async()=>({status:'not_configured',charges_enabled:false,payouts_enabled:false});
 repos.customerOps.usageHelpStatus=async()=>({usage_help:'r272',ai_configured:false});repos.customerOps.freeHelpStatus=async()=>({version:'r274',configured:false});repos.customerOps.guideAccess=async()=>({allowed:false});
-await renderFinancePremium();(await import('/js/ui/usage-help.js')).installUsageHelp({clubRoutes:()=>[{id:'finance'}]});window.qaReady=true;
+await renderFinance();(await import('/js/ui/usage-help.js')).installUsageHelp({clubRoutes:()=>[{id:'finance'}]});window.qaReady=true;
 `;
 (async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
  for(const width of [360,390,430,768,1280]){
@@ -47,6 +47,7 @@ await renderFinancePremium();(await import('/js/ui/usage-help.js')).installUsage
   await page.locator('#fv2-tab-oneoff').click();await page.waitForSelector('.kx-collection-kpis');assert.equal(await page.locator('.kx-collection-form').count(),0);await page.locator('#modal-close').click();
   await page.locator('#fv2-tab-payments').click();await page.waitForSelector('#fv2-tab-payments[aria-current=page]');assert.match(await page.locator('#main-view').innerText(),/Explorador financiero/);
   await page.locator('#fv2-tab-receipts').click();await page.waitForSelector('#fv2-tab-receipts[aria-current=page]');assert.ok(await page.locator('#billing-doc-policy').count());
+  await page.locator('.fv2-more-tools>summary').click();await page.locator('#fv2-tab-reports').click();await page.waitForSelector('#report-current');assert.ok(await page.locator('#report-new').count());assert.ok(await page.locator('#export').count());
   await page.locator('#fv2-tab-expenses').click();await page.waitForSelector('#kx-fin-new-expense');await page.locator('#modal-close').click();
   await page.locator('#fv2-tab-budget').click();await page.waitForSelector('#kx-budget-year');assert.match(await page.locator('#modal-layer').innerText(),/Proyecto DEMO/);await page.locator('#modal-close').click();
   await page.locator('#fv2-tab-archive').click();await page.waitForSelector('[data-doc-card]');assert.equal(await page.locator('[data-doc-card]').count(),1);assert.match(await page.locator('[data-doc-card]').innerText(),/Factura fiscal DEMO/);assert.doesNotMatch(await page.locator('#entity-doc-results').innerText(),/NO FISCAL/);

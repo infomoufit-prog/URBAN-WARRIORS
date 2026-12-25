@@ -38,7 +38,9 @@ must(/app_finance_v2_preview_cargo_v144/.test(premium)&&/Crear cargos/.test(prem
 must(/fv2-kpi/.test(premium)&&/(fv2-bar-button|fv2-chart-svg)/.test(premium)&&/(data-aging|fv2-donut-seg)/.test(premium),'UI: interactive KPI/chart/aging controls missing');
 must(/fv2-mobile/.test(premium)&&/fv2-card/.test(premium),'UI: mobile card layout missing');
 must(/finance_dashboard_v2_enabled/.test(premium),'UI: dashboard feature flag gate missing');
-must(/legacy=main\?\.innerHTML/.test(bootstrap)&&/main\.innerHTML=legacy/.test(bootstrap)&&/main\.querySelector\('\.fv2-tabs'\)/.test(bootstrap),'UI: automatic RC13 fallback missing');
+const financeRoute=read('web/js/modules/finance.js');
+must(financeRoute.includes('await shouldUseFinancePremium()')&&financeRoute.includes('await renderFinancePremium({openNewCharge})')&&financeRoute.includes('renderFinanceLegacy({premiumError:true})')&&financeRoute.includes("open('finance-premium-retry'"),'UI: direct Premium route with bound legacy fallback missing');
+must(!bootstrap.includes('MutationObserver')&&!bootstrap.includes('main.innerHTML=legacy'),'UI: DOM-based premium detection or inert fallback reintroduced');
 const currentBuild=Number(config.match(/build:\s*(\d+)/)?.[1]||0);
 must(currentBuild>=20080,'web: build number regressed below 20080');
 must(new RegExp(`finance-premium-bootstrap\\.js\\?v=${currentBuild}`).test(index),'web: premium bootstrap not loaded for current build');

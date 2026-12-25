@@ -1,7 +1,7 @@
 const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
 const fixture=`
-const {state}=await import('/js/core/state.js'),{backend}=await import('/js/core/backend.js'),{repos}=await import('/js/core/repositories.js'),{setAppHtml}=await import('/js/ui/components.js'),{renderFinancePremium}=await import('/js/modules/finance-premium.js');
+const {state}=await import('/js/core/state.js'),{backend}=await import('/js/core/backend.js'),{repos}=await import('/js/core/repositories.js'),{setAppHtml}=await import('/js/ui/components.js'),{renderFinance}=await import('/js/modules/finance.js');
 state.session={id:'qa-account',club_id:'qa-club',scope:'club',rol:'direccion',nombre:'QA',club:{nombre:'DEMO Club Atlas'}};state.route='finance';
 const months=[{mes:'2026-09-01',generado:1200,cobrado:1000,pendiente:200},{mes:'2026-10-01',generado:1250,cobrado:1250,pendiente:0},{mes:'2026-11-01',generado:1500,cobrado:600,pendiente:900},{mes:'2026-12-01',generado:1600,cobrado:1200,pendiente:400}];
 window.qa={calls:[]};
@@ -13,12 +13,12 @@ backend.readRpc=async(name,args)=>{
 backend.select=async(table)=>table==='v_finanzas_metricas_anuales'?[{anio:2026}]:[];
 repos.payments.paymentMethodsStatus=async()=>({status:'not_configured',details_submitted:false,charges_enabled:false,payouts_enabled:false});
 setAppHtml('<div class="app-shell"><aside class="sidebar"><div class="brand-block"><strong>DEMO Club Atlas</strong></div></aside><main id="main-view"></main></div>');
-await renderFinancePremium();window.qaReady=true;
+await renderFinance();window.qaReady=true;
 `;
 (async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
 for(const width of [360,390,768,1280]){const page=await browser.newPage({viewport:{width,height:1100},locale:'es-ES',reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.fulfill({status:200,contentType:'application/json',body:'[]'});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"></div><script type="module">'+fixture+'</script></body></html>'});const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:u.pathname.endsWith('.mjs')||u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
- await page.goto('http://127.0.0.1:4189/');await page.waitForFunction(()=>window.qaReady);const panel=page.locator('.kx-club-fin-analysis');assert.equal(await panel.locator('[data-club-analysis-period]').count(),4);assert.match(await panel.innerText(),/40\s*%/);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.goto('http://127.0.0.1:4189/');await page.waitForFunction(()=>window.qaReady);assert.ok(await page.locator('.fv2-hist-bar').count()>0);assert.ok(await page.locator('.fv2-donut-seg').count()>0);assert.ok(await page.locator('[data-category]').count()>0);const panel=page.locator('.kx-club-fin-analysis');assert.equal(await panel.locator('[data-club-analysis-period]').count(),4);assert.match(await panel.innerText(),/40\s*%/);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await panel.locator('[data-club-analysis-sort]').selectOption('low');assert.equal(await panel.locator('[data-club-analysis-period]').first().getAttribute('data-club-analysis-period'),'2026-11');
  await panel.locator('[data-club-analysis-sort]').selectOption('high');assert.equal(await panel.locator('[data-club-analysis-period]').first().getAttribute('data-club-analysis-period'),'2026-11');
  if(process.env.KX_ORG_FIN_CAPTURES)await page.screenshot({path:path.join(process.env.KX_ORG_FIN_CAPTURES,'DEMO-finanzas-club-'+width+'.png'),fullPage:true});
