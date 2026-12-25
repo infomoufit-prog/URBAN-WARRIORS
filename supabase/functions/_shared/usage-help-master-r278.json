@@ -198,8 +198,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893",
-          "line": 37
+          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7",
+          "line": 38
         },
         {
           "path": "web/js/modules/portal.js",
@@ -230,7 +230,8 @@
         "El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.",
         "Tras autorización vigente, el club puede emitir una credencial propia. Impresión y foto local opcional tienen consentimientos separados. Si se autoriza retrato, revisa que corresponde al titular; se conserva solo en el dispositivo durante la vista, no se guarda en Storage. Revocación o cambio de vínculo invalida la copia digital/QR.",
         "En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.",
-        "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas."
+        "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.",
+        "En Personas → Alumnos, seguimiento de invitaciones, Dirección o Secretaría puede revocar una invitación personal pendiente y crear otra para el correo correcto. El titular debe confirmar exactamente el correo invitado; revocar no elimina la ficha, la cuenta ni la matrícula. Competidor y Profesional son identidades de la cuenta en Mis espacios; los permisos del equipo se gestionan por separado."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -253,8 +254,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893",
-          "line": 37
+          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7",
+          "line": 38
         },
         {
           "path": "web/js/modules/portal.js",
@@ -439,8 +440,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893",
-          "line": 37
+          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7",
+          "line": 38
         }
       ],
       "review_status": "source_reviewed",
@@ -480,7 +481,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2a93bb7d972c2b24dba24be770edb2fa41476278e567731e3bc92ed6b574c168",
+          "sha256": "63265c83f32d56d0faea1d67f0cc684697fbe80dca942efa773113a2149072d9",
           "line": 15
         },
         {
@@ -503,7 +504,8 @@
       "steps": [
         "Abre Asistencia. Se selecciona la próxima sesión por fecha y hora del club, o una sesión en curso; puedes consultar el historial. No marques presencia, ausencia sin justificar, retraso ni check-in antes de que comience. La ausencia justificada sí puede registrarse por adelantado.",
         "Marca la presencia de los alumnos autorizados.",
-        "Guarda y revisa el resultado antes de salir."
+        "Guarda y revisa el resultado antes de salir.",
+        "El check-in manual o por código se registra únicamente el día de la sesión (según la fecha del servidor). En una sesión pasada utiliza el registro de asistencia histórico, no Check-in. El formulario no simula una cámara QR o NFC."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -525,7 +527,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2a93bb7d972c2b24dba24be770edb2fa41476278e567731e3bc92ed6b574c168",
+          "sha256": "63265c83f32d56d0faea1d67f0cc684697fbe80dca942efa773113a2149072d9",
           "line": 15
         }
       ],
@@ -565,7 +567,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2a93bb7d972c2b24dba24be770edb2fa41476278e567731e3bc92ed6b574c168",
+          "sha256": "63265c83f32d56d0faea1d67f0cc684697fbe80dca942efa773113a2149072d9",
           "line": 15
         }
       ],
@@ -605,7 +607,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2a93bb7d972c2b24dba24be770edb2fa41476278e567731e3bc92ed6b574c168",
+          "sha256": "63265c83f32d56d0faea1d67f0cc684697fbe80dca942efa773113a2149072d9",
           "line": 15
         }
       ],
@@ -944,7 +946,8 @@
         "Para llegada y pesaje oficial, revisa licencia, documento, peso y consentimiento en el evento exacto. QR sin consentimiento vigente no valida la llegada; sin conexión el contador local es anónimo y no confirma ni sincroniza asistencia. El peso declarado nunca se sustituye por el oficial. Las propuestas de emparejamiento no publican combates ni certifican aptitud médica.",
         "Revisión aislada 20212: para una competición federada, comprueba el panel de autorizaciones, política deportiva, oficiales y pruebas requeridas. La autorización se liga al evento y versión vigentes; confirmar la publicación es una acción independiente y la falta de evidencia o su revocación impide considerar el evento oficial.",
         "El club con participación vigente puede preparar la propuesta de inscripción de su propio competidor adulto elegible. El titular revisa, confirma o retira desde su identidad deportiva; una propuesta no es alta ni licencia confirmada. La confirmación canónica mantiene la inscripción pendiente hasta que el responsable autorizado la revise. No se cobra ni se publica automáticamente.",
-        "En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física."
+        "En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física.",
+        "En Mis Eventos → Centro, el control deportivo (llegada y pesaje oficial) es independiente de los tickets. Si la capacidad de control deportivo está cerrada, consulta Participantes y la opción de pesaje legado solo si tus permisos la habilitan. El lector QR de entradas sigue sujeto a Ticketing."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -966,12 +969,12 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "693b225cb9afef4edda05e659d48c35956afcb29505e5ab24ed2b04dbf443a99",
-          "line": 161
+          "sha256": "6235f1b24384a0a088f75b800fedbe1f71421d409c683b10105639a419e215f3",
+          "line": 162
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
           "line": 911
         },
         {
@@ -1708,8 +1711,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "693b225cb9afef4edda05e659d48c35956afcb29505e5ab24ed2b04dbf443a99",
-          "line": 161
+          "sha256": "6235f1b24384a0a088f75b800fedbe1f71421d409c683b10105639a419e215f3",
+          "line": 162
         }
       ],
       "review_status": "source_reviewed",
@@ -2446,7 +2449,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
           "line": 911
         },
         {
@@ -2579,7 +2582,8 @@
         "En revisión aislada DEMO 20211: el organizador solicita aval y participación a la entidad exacta; cada club acepta su propio ámbito y cupo. Un cambio material del evento invalida la aceptación anterior. Una aceptación no habilita publicación oficial ni concede una licencia.",
         "En Mis licencias, el titular adulto puede revisar y confirmar autorización para ese evento, inscripción y licencia exactos, y retirarla. Sin licencia vigente, titular, inscripción y consentimiento comprobados no se declara apto. Alta delegada de inscritos y publicación oficial aún no certificadas.",
         "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
-        "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club."
+        "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
+        "La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -2609,8 +2613,8 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "3d66e6de7f19b43246e12fc26a4db3622773ebd2bfa5819ed7914a877c6bf7f0",
-          "line": 80
+          "sha256": "b3d348447fb43ad0c593307b8b016893556a318a5bf29184f7ae1dc730d9b760",
+          "line": 50
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -2624,7 +2628,7 @@
         },
         {
           "path": "web/js/modules/federation-affiliations.js",
-          "sha256": "fe775a603a5b80e9dda33267b664160e73fa7845f897aaa0dc6e70dfd81c5e34",
+          "sha256": "a18d7c5d41d9854bbb4dd1fe51a0b55e990914c46775397412d81bc282b67962",
           "line": 16
         },
         {
@@ -2644,7 +2648,7 @@
         },
         {
           "path": "web/js/modules/federation-coordination.js",
-          "sha256": "42a013c8ef1a066052f4eaf2faecdf8b0959b7d0ef2faa0add3515958f1643dd",
+          "sha256": "4e978e7ca2183f82101b9829f0b4c54618a05df6830fe9fd40b95d6c09f473a7",
           "line": 34
         },
         {
@@ -3341,7 +3345,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
           "line": 911
         },
         {
@@ -3395,7 +3399,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
+          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
           "line": 911
         },
         {

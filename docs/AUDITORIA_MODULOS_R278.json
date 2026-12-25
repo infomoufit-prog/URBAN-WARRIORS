@@ -1405,12 +1405,12 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "693b225cb9afef4edda05e659d48c35956afcb29505e5ab24ed2b04dbf443a99",
-      "lines": 181,
+      "sha256": "6235f1b24384a0a088f75b800fedbe1f71421d409c683b10105639a419e215f3",
+      "lines": 182,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 161
+          "line": 162
         }
       ],
       "repositories": [
@@ -1496,7 +1496,7 @@
     },
     {
       "path": "web/js/modules/federation-affiliations.js",
-      "sha256": "fe775a603a5b80e9dda33267b664160e73fa7845f897aaa0dc6e70dfd81c5e34",
+      "sha256": "a18d7c5d41d9854bbb4dd1fe51a0b55e990914c46775397412d81bc282b67962",
       "lines": 90,
       "exports": [
         {
@@ -1562,7 +1562,7 @@
     },
     {
       "path": "web/js/modules/federation-coordination.js",
-      "sha256": "42a013c8ef1a066052f4eaf2faecdf8b0959b7d0ef2faa0add3515958f1643dd",
+      "sha256": "4e978e7ca2183f82101b9829f0b4c54618a05df6830fe9fd40b95d6c09f473a7",
       "lines": 79,
       "exports": [
         {
@@ -1691,7 +1691,7 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "3d66e6de7f19b43246e12fc26a4db3622773ebd2bfa5819ed7914a877c6bf7f0",
+      "sha256": "b3d348447fb43ad0c593307b8b016893556a318a5bf29184f7ae1dc730d9b760",
       "lines": 297,
       "exports": [
         {
@@ -2462,20 +2462,20 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893",
-      "lines": 188,
+      "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7",
+      "lines": 190,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 37
+          "line": 38
         },
         {
           "name": "renderMembers",
-          "line": 78
+          "line": 79
         },
         {
           "name": "renderEnrollments",
-          "line": 136
+          "line": 138
         }
       ],
       "repositories": [
@@ -2512,6 +2512,7 @@
         "tariffs.list"
       ],
       "imports": [
+        "../i18n/student-invite-copy.js",
         "../ui/club-card-entry.js",
         "../i18n/chus-admin-copy.js",
         "../core/admin-display-privacy.js",
@@ -2765,8 +2766,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db",
-      "lines": 1742,
+      "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
+      "lines": 1744,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -2786,19 +2787,19 @@
         },
         {
           "name": "openEvent",
-          "line": 1426
+          "line": 1427
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1622
+          "line": 1624
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1719
+          "line": 1721
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1734
+          "line": 1736
         }
       ],
       "repositories": [
@@ -3689,12 +3690,12 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "35aa07a547f81a5709b2395d31a80de940eafdade55c27c1e1a9886802e039f9",
-      "lines": 505,
+      "sha256": "d32d83061bbc05a3664c036e6f937d1cc3d8cfb7f7ef5cbd3ad782b3362bde24",
+      "lines": 515,
       "exports": [
         {
           "name": "renderPlatformAdmin",
-          "line": 426
+          "line": 436
         }
       ],
       "repositories": [
@@ -5090,48 +5091,52 @@
     },
     {
       "path": "web/js/modules/student-invites-admin.js",
-      "sha256": "beb304eccb18f924ec290d1f957dec3c5051d18e886121e2a444eadcdad3c1ca",
-      "lines": 170,
+      "sha256": "8b69f1d9f61b1cc2b3749f6c23317789aaebccedf069e2bdaf96b61ccab3ec93",
+      "lines": 201,
       "exports": [
         {
           "name": "listStudentInvites",
-          "line": 19
+          "line": 21
         },
         {
           "name": "studentInvitesPanel",
-          "line": 26
+          "line": 38
         },
         {
           "name": "memberInviteEmailFields",
-          "line": 42
+          "line": 55
         },
         {
           "name": "validateSenderEmail",
-          "line": 45
+          "line": 58
         },
         {
           "name": "studentMailFeedback",
-          "line": 51
+          "line": 64
         },
         {
           "name": "futureInvite",
-          "line": 81
+          "line": 94
         },
         {
           "name": "openFutureStudentInvite",
-          "line": 100
+          "line": 113
         },
         {
           "name": "openBoundStudentInvite",
-          "line": 117
+          "line": 130
         },
         {
           "name": "reviewStudentInvitation",
-          "line": 140
+          "line": 153
+        },
+        {
+          "name": "revokeStudentInvitation",
+          "line": 172
         },
         {
           "name": "bindStudentInvitePanel",
-          "line": 159
+          "line": 188
         }
       ],
       "repositories": [
@@ -5144,6 +5149,8 @@
         "../core/repositories.js",
         "../core/backend.js",
         "../core/state.js",
+        "../core/account-context.js",
+        "../i18n/student-invite-copy.js",
         "../core/utils.js",
         "../i18n/index.js",
         "../ui/components.js",
@@ -5200,7 +5207,7 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "2a93bb7d972c2b24dba24be770edb2fa41476278e567731e3bc92ed6b574c168",
+      "sha256": "63265c83f32d56d0faea1d67f0cc684697fbe80dca942efa773113a2149072d9",
       "lines": 223,
       "exports": [
         {
@@ -5290,11 +5297,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "5446d37171dd82b368a838d7fc54e7dcd9d56c535f11c7d229a76912b7bf5618"
+      "sha256": "bae2442ab2fb1e3b46d62a09029e328a310945119d1d6b231337159152b415e9"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "55740bdd554047c6f21080a20bf5ec7512bbf564a8208580e7ea91d3900e1161"
+      "sha256": "ed2d50b18bc66f318646e3ab0fa8c96c1cb0764140876e1660948361959f02aa"
     },
     {
       "path": "web/js/ui/usage-help.js",

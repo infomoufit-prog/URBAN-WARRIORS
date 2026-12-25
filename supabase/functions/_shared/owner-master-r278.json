@@ -19,7 +19,7 @@
     {
       "id": "owner-reports",
       "title": "Informes y PDF privados",
-      "summary": "Los informes son borradores privados, con fecha, alcance, fuentes, hallazgos y próximos pasos. Los enlaces de descarga caducan. No exportar por defecto expedientes de menores o documentos de identidad. En Inteligencia/Analytics, Resumen PDF y Detalle PDF se generan localmente a partir de datos agregados autorizados, con vista previa y descarga privada. No consumen tokens ni emiten facturas. El PDF archivado existente conserva su flujo de servidor."
+      "summary": "Los informes son borradores privados, con fecha, alcance, fuentes, hallazgos y próximos pasos. Los enlaces de descarga caducan. No exportar por defecto expedientes de menores o documentos de identidad. En Inteligencia/Analytics, Resumen PDF y Detalle PDF se generan localmente a partir de datos agregados autorizados, con vista previa y descarga privada. No consumen tokens ni emiten facturas. El PDF archivado existente conserva su flujo de servidor. El acceso directo Informes y analíticas abre Inteligencia → Analytics; revisa la fecha de la captura. Si falta información, recarga la consulta sin mostrar valores ficticios."
     },
     {
       "id": "owner-knowledge",

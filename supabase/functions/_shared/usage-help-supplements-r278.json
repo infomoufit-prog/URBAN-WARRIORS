@@ -127,8 +127,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 20,
-          "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893"
+          "line": 21,
+          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7"
         }
       ],
       "review_status": "source_reviewed"
@@ -149,8 +149,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 28,
-          "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893"
+          "line": 29,
+          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7"
         }
       ],
       "review_status": "source_reviewed"
@@ -171,8 +171,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 30,
-          "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893"
+          "line": 31,
+          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7"
         }
       ],
       "review_status": "source_reviewed"
@@ -282,7 +282,7 @@
         {
           "path": "web/js/modules/training.js",
           "line": 16,
-          "sha256": "2a93bb7d972c2b24dba24be770edb2fa41476278e567731e3bc92ed6b574c168"
+          "sha256": "63265c83f32d56d0faea1d67f0cc684697fbe80dca942efa773113a2149072d9"
         }
       ],
       "review_status": "source_reviewed"
@@ -304,7 +304,7 @@
         {
           "path": "web/js/modules/training.js",
           "line": 127,
-          "sha256": "2a93bb7d972c2b24dba24be770edb2fa41476278e567731e3bc92ed6b574c168"
+          "sha256": "63265c83f32d56d0faea1d67f0cc684697fbe80dca942efa773113a2149072d9"
         }
       ],
       "review_status": "source_reviewed"
@@ -655,8 +655,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 14,
-          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db"
+          "line": 1,
+          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd"
         }
       ],
       "review_status": "source_reviewed"
@@ -699,8 +699,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 154,
-          "sha256": "7f9d90eb0506b3db3ca020375ad28f43e3f46edeae7e5eda864e1984140be0db"
+          "line": 1,
+          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -797,8 +797,8 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "3d66e6de7f19b43246e12fc26a4db3622773ebd2bfa5819ed7914a877c6bf7f0",
-          "line": 80
+          "sha256": "b3d348447fb43ad0c593307b8b016893556a318a5bf29184f7ae1dc730d9b760",
+          "line": 2
         }
       ],
       "review_status": "source_reviewed"

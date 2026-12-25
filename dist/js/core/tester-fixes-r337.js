@@ -19,6 +19,11 @@ export function canRecordAttendance(session,status,now=new Date(),zone='Europe/M
   if(!start||!clock||cancelled(session)||!['presente','ausente','retraso','ausencia_justificada'].includes(status))return false;
   return status==='ausencia_justificada'||start<=clock;
 }
+// The deployed check-in RPC checks CURRENT_DATE (UTC), unlike historical
+// attendance. Do not send access records for prior days, or before class starts.
+export function canRecordClassCheckin(session,now=new Date(),zone='Europe/Madrid'){
+  return canRecordAttendance(session,'presente',now,zone)&&String(session.fecha).slice(0,10)===localAttendanceClock(now,'UTC').slice(0,10);
+}
 export function selectAttendanceSessions(rows=[],preferred='',now=new Date(),zone='Europe/Madrid'){
   const clock=localAttendanceClock(now,zone);
   const dated=rows.filter(s=>s?.id&&attendanceStartKey(s)).slice().sort((a,b)=>attendanceStartKey(a).localeCompare(attendanceStartKey(b))||String(a.id).localeCompare(String(b.id)));

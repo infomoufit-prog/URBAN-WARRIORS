@@ -21,7 +21,7 @@ const cameraCopy={
  th:['เปิดกล้องเมื่อคุณอนุญาตเท่านั้น อ่าน QR บนอุปกรณ์นี้โดยไม่บันทึกเสียง รูปภาพ หรือส่งภาพ จ่อไปที่บัตรเพียงใบเดียว','ปิดกล้อง','กำลังขออนุญาตใช้กล้อง…','เปิดกล้องแล้ว จ่อไปที่ QR เดียว','อ่านรหัสในเครื่องแล้ว ตรวจสอบการสมัครและยืนยันออนไลน์ ยังไม่ได้บันทึกการมาถึง','ปิดกล้องแล้ว สามารถป้อนรหัสด้วยตนเองได้','ไม่อนุญาตหรือถูกบล็อกการใช้กล้อง กรุณาป้อนรหัส','หมดเวลาใช้กล้อง เปิดใหม่หรือป้อนรหัส','พบหลายรหัส จ่อเฉพาะบัตรของผู้สมัคร'],
  fil:['Buksan lamang ang camera kung pinapayagan mo. Binabasa ang QR sa device na ito, walang audio, naka-save na larawan o pagpapadala ng imahe. Ituon sa isang card.','Isara ang camera','Humihingi ng pahintulot sa camera…','Aktibo ang camera. Ituon sa isang QR.','Nabasa ang code sa device. Suriin ang rehistrasyon at kumpirmahin online; hindi pa naitatala ang pagdating.','Sarado ang camera. Maaari mong ipasok ang code nang mano-mano.','Tinanggihan o hinarang ang camera. Ipasok ang code.','Naubos ang oras ng camera. Buksan muli o ipasok ang code.','Maraming code ang nakita. Ituon lamang sa card ng nakarehistro.']
 };
-export const eventSportControlKeys=Object.freeze([...keys,'withdrawAll','withdrawAllNote','withdrawAllConfirm','withdrawAllDone','classPending',...cameraKeys,'policyPending','previousApt']);
+export const eventSportControlKeys=Object.freeze([...keys,'withdrawAll','withdrawAllNote','withdrawAllConfirm','withdrawAllDone','classPending',...cameraKeys,'policyPending','previousApt','overviewUnavailable']);
 const allKeys=['withdrawAll','withdrawAllNote','withdrawAllConfirm','withdrawAllDone','classPending'];
 const allCopy={
 es:['Retirar todas las autorizaciones QR de eventos','Retira las autorizaciones para verificar Sport ID en eventos. No modifica carnets, inscripciones ni llegadas ya registradas.','¿Retirar todas las autorizaciones QR de eventos de tu cuenta?','Autorizaciones retiradas.','Clasificación del evento pendiente; no se puede declarar apto.'],
@@ -44,4 +44,16 @@ const policyCopy={
  th:['ไม่สามารถยืนยันกฎสหพันธ์ที่อนุมัติ อายุ หรือใบอนุญาตที่ยังใช้ได้สำหรับประเภทนี้','มีผลอนุมัติเดิมที่บันทึกไว้ แต่ไม่ใช่ผลปัจจุบัน ต้องตรวจสอบอีกครั้ง'],
  fil:['Hindi mapatunayan ang aprubadong patakaran ng pederasyon, edad o kasalukuyang lisensya para sa kategoryang ito.','Naitala ang dating kwalipikasyon; hindi na ito kasalukuyan. Suriin muli.']
 };
-export const eventSportControlCopy=(key,locale=getLocale())=>((copy[locale]||copy.es)[keys.indexOf(key)]||(allCopy[locale]||allCopy.es)[allKeys.indexOf(key)]||(cameraCopy[locale]||cameraCopy.es)[cameraKeys.indexOf(key)]||(policyCopy[locale]||policyCopy.es)[policyKeys.indexOf(key)]||'');
+const overviewUnavailableCopy={es:'Control de llegada no habilitado. Abre Participantes para consultar inscripciones y el pesaje autorizado.',en:'Arrival control is not enabled. Open Participants to review registrations and authorized weighing.',fr:'Le contrôle des arrivées n’est pas activé. Ouvrez Participants pour consulter les inscriptions et la pesée autorisée.',pt:'O controlo de chegadas não está ativo. Abra Participantes para consultar inscrições e pesagem autorizada.',it:'Il controllo degli arrivi non è attivo. Apri Partecipanti per consultare le iscrizioni e la pesatura autorizzata.',de:'Die Ankunftskontrolle ist nicht aktiv. Öffne Teilnehmer für Anmeldungen und die autorisierte Wiegung.',th:'ยังไม่เปิดใช้การควบคุมการมาถึง เปิดผู้เข้าร่วมเพื่อดูการลงทะเบียนและการชั่งน้ำหนักที่ได้รับอนุญาต',fil:'Hindi pa aktibo ang kontrol ng pagdating. Buksan ang Mga Kalahok para sa mga rehistrasyon at awtorisadong pagtimbang.'};
+const ticketAccessKeys=['ticketAccessTitle','ticketAccessDesc','ticketAccessDoor','ticketAccessRequires'];
+const ticketAccessCopy={
+ es:['Control de entradas · QR','Lector de entradas, check-in y equipo de puerta','Lector y check-in de entradas en puerta','Requiere Ticketing'],
+ en:['Ticket access · QR','Ticket scanner, check-in and door team','Ticket scanning and door check-in','Requires Ticketing'],
+ fr:['Contrôle des billets · QR','Lecture des billets, enregistrement et équipe d’accueil','Lecture et contrôle des billets à l’entrée','Billetterie requise'],
+ pt:['Controlo de bilhetes · QR','Leitor de bilhetes, check-in e equipa de entrada','Leitura e check-in de bilhetes à entrada','Requer Ticketing'],
+ it:['Controllo biglietti · QR','Lettore biglietti, check-in e staff all’ingresso','Lettura e check-in dei biglietti all’ingresso','Richiede Ticketing'],
+ de:['Ticketkontrolle · QR','Ticketleser, Check-in und Einlassteam','Ticketprüfung und Check-in am Einlass','Ticketing erforderlich'],
+ th:['ตรวจบัตรเข้างาน · QR','เครื่องอ่านบัตร เช็กอิน และทีมประตู','สแกนบัตรและเช็กอินที่ประตู','ต้องเปิดระบบขายบัตร'],
+ fil:['Kontrol ng ticket · QR','Ticket scanner, check-in at team sa pinto','Pag-scan ng ticket at check-in sa pinto','Kailangan ang Ticketing']
+};
+export const eventSportControlCopy=(key,locale=getLocale())=>((copy[locale]||copy.es)[keys.indexOf(key)]||(allCopy[locale]||allCopy.es)[allKeys.indexOf(key)]||(cameraCopy[locale]||cameraCopy.es)[cameraKeys.indexOf(key)]||(policyCopy[locale]||policyCopy.es)[policyKeys.indexOf(key)]||(ticketAccessCopy[locale]||ticketAccessCopy.es)[ticketAccessKeys.indexOf(key)]||(key==='overviewUnavailable'?(overviewUnavailableCopy[locale]||overviewUnavailableCopy.es):''));

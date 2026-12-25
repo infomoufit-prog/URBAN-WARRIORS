@@ -13,7 +13,7 @@ Deno.serve(async(req:Request)=>{
   if(req.method!=='GET'&&req.method!=='HEAD') return json(405,{ok:false,status:'method_not_allowed'});
   const base=(Deno.env.get('SUPABASE_URL')||'').replace(/\/+$/,'');
   const key=Deno.env.get('SUPABASE_ANON_KEY')||'';
-  if(!base||!key) return json(503,{ok:false,status:'degraded',build:20214,db:'unavailable'});
+  if(!base||!key) return json(503,{ok:false,status:'degraded',build:20215,db:'unavailable'});
   let db='unavailable';
   try{
     const r=await fetch(`${base}/rest/v1/rpc/app_kombax_showcase_categorias_v042`,{
@@ -25,9 +25,9 @@ Deno.serve(async(req:Request)=>{
     db=r.ok?'ok':'unavailable';
   }catch{ db='unavailable'; }
   const ok=db==='ok';
-  const body={ok,status:ok?'ok':'degraded',build:20214,db,checked_at:new Date().toISOString()};
-  if(req.method==='HEAD') return new Response(null,{status:ok?200:503,headers:{'cache-control':'no-store','x-kombax-health':ok?'ok':'degraded','x-kombax-build':'20214'}});
+  const body={ok,status:ok?'ok':'degraded',build:20215,db,checked_at:new Date().toISOString()};
+  if(req.method==='HEAD') return new Response(null,{status:ok?200:503,headers:{'cache-control':'no-store','x-kombax-health':ok?'ok':'degraded','x-kombax-build':'20215'}});
   return json(ok?200:503,body);
 });
 
-// historical-release-marker: build:20214
+// historical-release-marker: build:20215
