@@ -2144,7 +2144,7 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+      "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
       "lines": 337,
       "exports": [
         {

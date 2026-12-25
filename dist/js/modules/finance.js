@@ -230,7 +230,7 @@ async function renderFinanceLegacy({premiumError=false}={}){
       const register=financeRegister({canCollection,canExpense,locale:kxGetLocale()});
       const extra=actions+billingDocButton()+(canAdminPay?`<button type="button" class="btn btn-ghost" id="finance-history-entry">${esc(W('history',kxGetLocale()))}</button>`:'');
       setMainHtml(`${pageHeader('Finanzas','Tarifas, cuotas, pagos, recibos y estado de cuenta',register,'Economía')}
-        ${premiumError?'<div class="alert alert-warning" role="status"><strong>Finanzas Premium necesita una actualización</strong><span>Las herramientas básicas siguen disponibles. Vuelve a intentar abrir el análisis completo.</span><button type="button" class="btn btn-ghost" id="finance-premium-retry">Reintentar Finanzas Premium</button></div>':''}
+        ${premiumError?`<div class="alert alert-warning" role="status"><strong>${esc(W('premiumRetryTitle',kxGetLocale()))}</strong><span>${esc(W('premiumRetryHint',kxGetLocale()))}</span><button type="button" class="btn btn-ghost" id="finance-premium-retry">${esc(W('premiumRetry',kxGetLocale()))}</button></div>`:''}
         ${financeTabs('summary',kxGetLocale(),{legacy:true,canCollection,canExpense,canArchive,extra})}
         ${connectCard}
         ${filterOptions}
