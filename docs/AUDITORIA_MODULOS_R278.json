@@ -2060,12 +2060,13 @@
     },
     {
       "path": "web/js/modules/finance-premium-bootstrap.js",
-      "sha256": "826ce30a26ae3ad8226c59d7be1992845b94924bbbfa4b43838508978b486a30",
-      "lines": 39,
+      "sha256": "2fb5593f8c1b5594f02c649dd6b93dc59cde7e9ed63eb3c1b73f082153c0b651",
+      "lines": 6,
       "exports": [],
       "repositories": [],
       "imports": [
-        "./finance-premium.js"
+        "./finance.js",
+        "../core/state.js"
       ],
       "guide_ids": [
         "finance"
@@ -2074,7 +2075,7 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
+      "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
       "lines": 313,
       "exports": [
         {
@@ -2143,16 +2144,16 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-      "lines": 311,
+      "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+      "lines": 337,
       "exports": [
         {
           "name": "renderFinance",
-          "line": 129
+          "line": 132
         },
         {
           "name": "renderReminders",
-          "line": 279
+          "line": 305
         }
       ],
       "repositories": [
@@ -2222,6 +2223,7 @@
         "./finance-context.js",
         "./finance-guide.js",
         "../i18n/r282-counter-copy.js",
+        "./finance-premium.js",
         "./oneoff-collections.js"
       ],
       "guide_ids": [
@@ -5282,11 +5284,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "cc30143cb554cebc0f1334500de32624d8baf4386c2c6d77237438447d79a4bd"
+      "sha256": "00c32d816d44ba4c3735e6e743e315ab26edabf39401ab2cf7fd7f0fed032608"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "450f099377b0e704d8748f82f96ac73ad1f9ee89502f93623cbd1f96ca0ec82d"
+      "sha256": "55740bdd554047c6f21080a20bf5ec7512bbf564a8208580e7ea91d3900e1161"
     },
     {
       "path": "web/js/ui/usage-help.js",

@@ -656,13 +656,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -686,7 +686,7 @@
         },
         {
           "path": "web/js/modules/finance-premium-bootstrap.js",
-          "sha256": "826ce30a26ae3ad8226c59d7be1992845b94924bbbfa4b43838508978b486a30",
+          "sha256": "2fb5593f8c1b5594f02c649dd6b93dc59cde7e9ed63eb3c1b73f082153c0b651",
           "line": 1
         },
         {
@@ -767,13 +767,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/billing-documents.js",
@@ -847,8 +847,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         }
       ],
       "review_status": "source_reviewed",
@@ -2772,13 +2772,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
@@ -2831,13 +2831,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
@@ -2880,13 +2880,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         }
       ],
       "review_status": "source_reviewed",
@@ -2925,13 +2925,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         },
         {
           "path": "web/js/modules/manual-reconciliation.js",
@@ -2982,13 +2982,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "b17af8bf918e23476a00e84642e29fa88c72fd2ffa4c6ad5eb9cbb8e136094bd",
-          "line": 129
+          "sha256": "dd97c6af4881e7030d4c1472d158f39210d2f447b88737a473e8778d9e9c23fe",
+          "line": 132
         },
         {
           "path": "web/js/modules/finance-expenses.js",
@@ -3041,8 +3041,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "cb22101b247ee11a7a6bec45b11379f34ee40300acfbbe2178adda6ecf6bd183",
-          "line": 215
+          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "line": 89
         },
         {
           "path": "web/js/modules/finance-navigation-layout.js",
