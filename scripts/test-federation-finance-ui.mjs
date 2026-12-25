@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {feeMinor,feeOfferSummary,buildFederationFeePreview} from '../web/js/core/federation-finance-model.js';
+import {federationFinanceCopy,federationFinanceCopyKeys} from '../web/js/i18n/federation-finance-offers-copy.js';
+import {financePdf} from '../web/js/core/private-finance-pdf.js';
+let n=0;const same=(a,b)=>{assert.deepEqual(a,b);n++};
+same(feeMinor('12,34'),1234);same(feeMinor('12.3'),1230);same(feeMinor('1'),100);same(feeMinor('0'),null);same(feeMinor('-1'),null);same(feeMinor('Infinity'),null);same(feeMinor('12.345'),null);same(feeMinor('1000001'),null);same(feeMinor('1000000'),100000000);same(feeMinor('1e3'),null);
+same(feeOfferSummary([{status:'offered',amount_minor:1234},{status:'accepted',amount_minor:5678},{status:'declined',amount_minor:900},{status:'cancelled',amount_minor:900}]),{proposed:1234,accepted:5678,open:1});
+for(const lang of ['es','en','fr','pt','it','de','th','fil'])same(federationFinanceCopyKeys.every(key=>Boolean(federationFinanceCopy(key,lang))),true);
+const row={id:'demo',label:'Licencia temporada',federation_name:'DEMO Federación',club_name:'DEMO Club',kind:'license',season:'2027',due_on:'2027-01-15',quantity:10,unit_minor:1234,amount_minor:12340,status:'offered'};
+const input=buildFederationFeePreview(row);same(input.invoiceCard,undefined);same(input.documentCard,undefined);assert.ok(input.notice);n++;const blob=await financePdf(input);const header=new TextDecoder().decode((await blob.arrayBuffer()).slice(0,8));assert.match(header,/^%PDF-/);n++;
+console.log(`PASS ${n} federation finance UI/model and PDF checks (informational, not fiscal)`);

@@ -76,16 +76,16 @@ export async function openProfileOperations(profile,{kind='finance',offset=0}={}
    ...(kind==='tasks'?[{name:'due_on',label:'Fecha límite',type:'date'}]:[]),
    {name:'notes',label:kind==='tasks'?'Objetivo, responsable, entregables y resultado observado':'Referencia y notas',type:'textarea',rows:4,full:true,maxLength:2000}
   ],submitText:'Guardar',onSubmit:async v=>{
-   const amount=kind==='finance'?Number(v.amount)*100:0;
+   ctx.assert();const amount=kind==='finance'?Number(v.amount)*100:0;
    if(!Number.isFinite(amount)||Math.abs(amount-Math.round(amount))>0.000001)throw new Error('El importe debe tener como máximo dos decimales.');
    await repos.kombaxProfiles.operationsMutate('operation.create',{profile_id:profile.id,...v,kind:kind==='tasks'?'task':v.kind,amount_minor:Math.round(amount)});
-   toast('Registro guardado');setTimeout(()=>openProfileOperations(profile,{kind,offset:0}),350);
+   if(!ctx.current())return;toast('Registro guardado');setTimeout(()=>{if(ctx.current())openProfileOperations(profile,{kind,offset:0});},350);
   }}));
   modal.wrap.querySelectorAll('[data-ops-state]').forEach(b=>b.addEventListener('click',()=>confirmDialog('Actualizar registro','Se conserva el registro y su trazabilidad. No modifica pagos ni entradas de Stripe.',async()=>{
-   try{await repos.kombaxProfiles.operationsMutate('operation.state',{profile_id:profile.id,id:b.dataset.id,state:b.dataset.opsState});toast('Registro actualizado');setTimeout(refresh,350);}catch(e){toast(humanError(e),'error');setTimeout(refresh,350);}
+   try{ctx.assert();await repos.kombaxProfiles.operationsMutate('operation.state',{profile_id:profile.id,id:b.dataset.id,state:b.dataset.opsState});toast('Registro actualizado');setTimeout(refresh,350);}catch(e){toast(humanError(e),'error');setTimeout(refresh,350);}
   },{confirmText:'Confirmar'})));
   modal.wrap.querySelector('[data-ops-export]')?.addEventListener('click',()=>{
-   const safe=v=>`"${String(v??'').replace(/^[=+@-]/,"'").replaceAll('"','""')}"`;
+   if(!ctx.current())return;const safe=v=>`"${String(v??'').replace(/^[=+@-]/,"'").replaceAll('"','""')}"`;
    const csv=[['fecha','concepto','tipo','estado','importe_centimos','moneda','categoria','notas'],...rows.map(r=>[r.occurred_on,r.title,r.kind,r.state,r.amount_minor,r.currency,r.category,r.notes])].map(r=>r.map(safe).join(';')).join('\r\n');
    const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=`KOMBAX_${kind}_${profile.id}_${offset}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });

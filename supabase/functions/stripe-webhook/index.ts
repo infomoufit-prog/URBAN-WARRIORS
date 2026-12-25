@@ -1,5 +1,6 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import {env,json,safeError,serviceRpc,stripe} from '../_shared/stripe.ts';
+import {configuredStripeMode} from '../_shared/stripe-environment-handler.ts';
 
 function bytesFromHex(value:string){const out=new Uint8Array(value.length/2);for(let i=0;i<out.length;i++)out[i]=parseInt(value.slice(i*2,i*2+2),16);return out;}
 async function verify(raw:string,header:string,secret:string){
@@ -26,12 +27,15 @@ Deno.serve(async(request:Request)=>{
       try{const attempts=await stripe(`setup_attempts?setup_intent=${encodeURIComponent(String(obj.id||''))}&limit=1`,'GET',{},event.account);const latest=Array.isArray(attempts?.data)?attempts.data[0]:null;enrichment.mandate_id=latest?.payment_method_details?.sepa_debit?.mandate||'';}catch(error){console.warn('stripe-webhook-sepa-mandate',safeError(error));}
       obj.kombax_enrichment=enrichment;
     }
-    let result:any;
-    try{result=await serviceRpc('app_stripe_event_apply_v267',{p_event:event});}
-    catch(error){if(/function|schema cache|PGRST202|404/i.test(String(error?.message||error))){
-      try{result=await serviceRpc('app_stripe_event_apply_v266',{p_event:event});}
-      catch(inner){if(/function|schema cache|PGRST202|404/i.test(String(inner?.message||inner)))result=await serviceRpc('app_stripe_event_apply_v265',{p_event:event});else throw inner;}
-    }else throw error;}
+    // Creation flags must not disable settlement of an already-created attempt.
+    // These private RPCs are installed before this Edge version is deployed.
+    const native=await serviceRpc('app_kx_collection_native_event_internal_v1',{p_event:event,p_configured_mode:configuredStripeMode(cfg.stripeConnectKey)});
+    if(native?.handled===true)return json(200,native);
+    const collection=await serviceRpc('app_kx_collection_card_event_internal_v1',{p_event:event,p_configured_mode:configuredStripeMode(cfg.stripeConnectKey)});
+    if(collection?.handled===true)return json(200,collection);
+    // Events then Showcase stock and reconciliation guards; other payment types delegate to R307 in SQL.
+    // The one-off handler above retains its first-refusal routing. No unsafe fallback.
+    const result=await serviceRpc('app_kx_event_ticket_guarded_apply_v2',{p_event:event,p_configured_mode:configuredStripeMode(cfg.stripeConnectKey)});
     return json(200,result||{ok:true});
   }catch(error){console.error('stripe-webhook',safeError(error));return json(500,{ok:false,error:'event_apply_failed'});}
 });

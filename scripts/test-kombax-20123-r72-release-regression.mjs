@@ -23,6 +23,7 @@ const refund=read('supabase/functions/stripe-refund/index.ts');
 const financeEdge=read('supabase/functions/stripe-account-finance/index.ts');
 const dispatch=read('supabase/functions/notification-dispatch/index.ts');
 const webhook=read('supabase/functions/stripe-webhook/index.ts');
+const guardedApply=read('supabase/deploy/core_2027_showcase_reconciliation_guard_REVIEW.sql'),terminalChain=read('supabase/migration_archive/R306_no_ejecutar/20261217162000_kombax_terminal_conciliacion_r282.sql'),sepaChain=read('supabase/migration_archive/R306_no_ejecutar/269_kombax_stripe_sepa_payment_center_r80.sql');
 const r65MigrationFiles=[
   'supabase/migration_archive/R306_no_ejecutar/20260913223620_kombax_r65_commerce_events_operations_part1.sql',
   'supabase/migration_archive/R306_no_ejecutar/20260913223644_kombax_r65_commerce_events_operations_part2.sql',
@@ -102,12 +103,12 @@ test('R65 private ledgers are service-role only and RLS protected',()=>{
 
 test('R65 supports partial refunds without collapsing entire orders',()=>{
   has(r65,"'partially_refunded'");has(r65,'amount_succeeded_minor');has(r65,'commerce_refund_tickets_r65');
-  has(webhook,'app_stripe_event_apply_v265');
+  has(webhook,'app_kx_event_ticket_guarded_apply_v2');has(read('supabase/deploy/core_2027_event_ticket_reconciliation_guard_REVIEW.sql'),'return public.app_kx_stripe_event_stock_guarded_apply_v2(p_event,p_configured_mode)');has(read('supabase/deploy/core_2027_showcase_stock_reservations_REVIEW.sql'),'return public.app_kx_stripe_event_guarded_apply_v1(p_event,p_configured_mode)');has(guardedApply,'return public.app_stripe_event_apply_v267(p_event)');has(terminalChain,'return public.app_stripe_event_apply_v266(p_event)');has(sepaChain,'public.app_stripe_event_apply_v265(p_event)');
 });
 
 test('Refunds are idempotent and use direct-charge application-fee returns',()=>{
   has(refund,'kombax-r65-refund-${prepared.refund_id}');has(refund,"refund_application_fee:'true'");
-  not(refund,'reverse_transfer');has(refund,"stripeStatus==='pending'?'processing'");
+  not(refund,'reverse_transfer');has(refund,"['pending','requires_action'].includes(stripeStatus)?'processing'");
 });
 
 test('Restock is separate from the financial refund and auditable',()=>{

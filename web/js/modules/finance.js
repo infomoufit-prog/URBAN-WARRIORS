@@ -1,3 +1,4 @@
+import {federationClubFinanceButton,bindFederationClubFinanceButton} from './federation-finance.js';
 import { billingDocButton, billingReviewButton, bindBillingDocs, billingSnapshotHtml, billingPdfInput, readBillingReceiptSnapshot } from './billing-documents.js';
 import {downloadFinancePdf} from '../core/private-finance-pdf.js';
 import {billingCopy} from '../i18n/billing-doc-copy.js';
@@ -144,7 +145,7 @@ export async function renderFinance(){
     const pendingValidation=payments.filter(p=>p.estado_validacion==='pendiente');
     const validated=payments.filter(p=>p.estado_validacion==='validado');
     const collected=validated.reduce((sum,p)=>sum+Number(p.importe||0),0);
-    const actions=`${!portal?`<button class="btn btn-ghost" id="finance-context-r84">${esc(t('prepilot.financeContext'))}</button>`:''}${canTariff?'<button class="btn btn-ghost" id="new-tariff">Nueva tarifa</button>':''}${canGenerate?'<button class="btn btn-primary" id="generate-fees">Generar cuotas</button>':''}`;
+    const actions=`${!portal?`<button class="btn btn-ghost" id="finance-context-r84">${esc(t('prepilot.financeContext'))}</button>`:''}${canTariff?'<button class="btn btn-ghost" id="new-tariff">Nueva tarifa</button>':''}${canGenerate?'<button class="btn btn-primary" id="generate-fees">Generar cuotas</button>':''}${federationClubFinanceButton()}`;
     const tariffRows=tariffs.map(t=>`<tr><td><strong ${contentTranslationAttrs({contentId:t.id,contentType:'club_tariff',fieldName:'name',sourceLocale:t.source_locale||t.idioma||'',visibility:'tenant'})}>${esc(t.nombre)}</strong><br><small ${contentTranslationAttrs({contentId:t.id,contentType:'club_tariff',fieldName:'description',sourceLocale:t.source_locale||t.idioma||'',visibility:'tenant'})}>${esc(t.descripcion||'')}</small></td><td>${money(t.importe)}</td><td>${money(t.matricula)}</td><td>${esc(t.periodicidad)}</td><td>${badge(t.activa?'Activa':'Inactiva',t.activa?'ok':'neutral')}</td><td>${canTariff?`<div class="row-actions"><button class="btn btn-ghost btn-sm edit-tariff" data-id="${esc(t.id)}">Editar</button><button class="btn btn-danger btn-sm delete-tariff" data-id="${esc(t.id)}">Eliminar</button></div>`:''}</td></tr>`);
     const matchesFeeFilter=f=>portal||(
       (!financeFilters.year||String(f.periodo||'').slice(0,4)===String(financeFilters.year))&&
@@ -164,10 +165,12 @@ export async function renderFinance(){
     const receiptRows=visibleReceipts.slice(0,300).map(r=>`<tr><td><strong>${esc(r.numero)}</strong><br><small>${r.anulado_en?'ANULADO':''}</small></td><td>${esc(r.socio_nombre)}</td><td>${esc(publicConcept(r.concepto||r.actividad))}</td><td>${badge(originLabel(r.origen),"neutral")}</td><td>${dateFmt(r.fecha_pago)}</td><td>${esc(String(r.periodo||'').slice(0,7))}</td><td>${money(r.importe)}</td><td>${badge(r.anulado_en?'Anulado':'Cobrado',r.anulado_en?'danger':'ok')}<br><small>${esc(r.motivo_anulacion||r.metodo||'—')}</small></td><td><div class="row-actions"><button class="btn btn-primary btn-sm view-receipt" data-id="${esc(r.id)}">Ver recibo</button>${canAdminPay&&!r.anulado_en?`<button class="btn btn-ghost btn-sm annul-receipt" data-id="${esc(r.id)}">Anular</button>`:''}</div></td></tr>`);
     const accountRows=account.slice(0,500).map(a=>{const m=members.find(x=>x.id===a.socio_id);const saldo=Number(a.saldo||0);return `<tr><td><strong>${esc(m?`${m.apellidos}, ${m.nombre}`:'—')}</strong></td><td>${esc(String(a.periodo||'').slice(0,7))}</td><td>${esc(publicConcept(a.concepto))}</td><td>${badge(originLabel(a.origen),'neutral')}</td><td>${money(a.importe)}</td><td>${money(a.pagado_validado)}</td><td><strong>${money(saldo)}</strong></td><td>${badge(a.estado,a.estado==='pagada'||saldo<=0?'ok':a.estado==='vencida'?'danger':'warn')}</td><td>${a.recibo_numero?`<strong>${esc(a.recibo_numero)}</strong>${a.recibo_anulado_en?'<br><small>ANULADO</small>':''}`:'—'}</td></tr>`});
 
+    const oneoff=globalThis.window?.UW_CONFIG?.release?.backendCapabilities?.oneoffCollections===true?await import('./oneoff-collections.js'):null;
     if(portal){
       const conceptRows=account.filter(a=>Number(a.saldo||0)>0).map(a=>{const m=members.find(x=>x.id===a.socio_id);const fee=fees.find(x=>x.id===a.cuota_id);return `<tr><td><strong>${esc(publicConcept(a.concepto))}</strong><br><small>${esc(m?`${m.nombre} ${m.apellidos}`:'')}</small></td><td>${badge(originLabel(a.origen),'neutral')}</td><td>${money(a.importe)}</td><td>${money(a.pagado_validado)}</td><td><strong>${money(a.saldo)}</strong></td><td>${dateFmt(a.vencimiento)}</td><td>${badge(a.estado,a.estado==='vencida'?'danger':'warn')}</td><td>${fee?`<div class="row-actions">${payerOptions?.card_available?`<button class="btn btn-primary btn-sm stripe-pay" data-id="${esc(fee.id)}">Pagar ahora</button>`:''}${payerOptions?.sepa_available?`<button class="btn btn-ghost btn-sm sepa-setup" data-id="${esc(fee.id)}">${esc(t('payments.setupSepa'))}</button>`:''}<button class="btn btn-ghost btn-sm communicate-pay" data-id="${esc(fee.id)}">Comunicar otro pago</button></div>`:''}</td></tr>`});
       setMainHtml(`${pageHeader('Mis pagos','Consulta únicamente tus conceptos, pagos y recibos','', 'Mi cuenta')}
         <div class="metrics">${metric('Total pendiente',money(pendingAmount),'todos tus conceptos')}${metric('Vencidos',overdue.length)}${metric('Pagos validados',validated.length)}</div>
+        ${oneoff?'<section id="oneoff-member-panel"></section>':''}
         ${card('Conceptos pendientes',conceptRows.length?table(['Concepto','Origen','Importe','Pagado','Pendiente','Vence','Estado','Acción'],conceptRows):empty('Todo al día','No tienes conceptos pendientes.'))}
         ${card('Historial básico',accountRows.length?table(['Alumno','Periodo','Concepto','Origen','Importe','Pagado','Saldo','Estado','Recibo'],accountRows):empty('Sin movimientos','Cuando el club genere un cargo aparecerá aquí.'))}
         ${card('Pagos comunicados',paymentRows.length?table(['Fecha','Alumno','Importe','Método','Validación','Acciones'],paymentRows):empty('Aún no has comunicado pagos'))}
@@ -183,7 +186,7 @@ export async function renderFinance(){
       const monthlyRows=filteredMonths.map(x=>`<tr><td>${esc(monthLabel(x.value))}</td><td>${money(x.total_generado)}</td><td>${money(x.total_cobrado)}</td><td>${money(x.total_pendiente)}</td><td>${money(x.total_vencido)}</td><td>${Number(x.porcentaje_cobro||0).toFixed(2)} %</td></tr>`);
       const annualRows=annual.map(x=>`<tr><td>${esc(x.anio)}</td><td>${money(x.total_generado)}</td><td>${money(x.total_cobrado)}</td><td>${money(x.total_pendiente)}</td><td>${money(x.total_vencido)}</td><td>${esc(x.porcentaje_cobro)} %</td><td>${esc(x.alumnos_con_deuda)}</td></tr>`);
       const connectCard=paymentCenterSummaryHtml(connect||{}, {subjectType:'club',title:t('payments.title'),compact:true});
-      setMainHtml(`${pageHeader('Finanzas','Tarifas, cuotas, pagos, recibos y estado de cuenta',actions+expenseButton()+billingDocButton(),'Economía')}
+      setMainHtml(`${pageHeader('Finanzas','Tarifas, cuotas, pagos, recibos y estado de cuenta',actions+(oneoff?.collectionAdminButton()||'')+expenseButton()+billingDocButton(),'Economía')}
         ${connectCard}
         ${filterOptions}
         <div class="metrics">${metric('Generado',money(filteredSummary.total_generado),scopeLabel)}${metric('Cobrado',money(filteredSummary.total_cobrado),scopeLabel)}${metric('Pendiente',money(filteredSummary.total_pendiente),scopeLabel)}${metric('Vencido',money(filteredSummary.total_vencido),scopeLabel)}${metric('% cobro',`${Number(filteredSummary.porcentaje_cobro||0).toFixed(2)} %`,scopeLabel)}${metric('Alumnos con deuda',filteredSummary.alumnos_con_deuda,scopeLabel)}</div>
@@ -198,7 +201,10 @@ export async function renderFinance(){
         ${card('Recibos',receiptRows.length?table(['Número','Alumno','Concepto','Origen','Pago','Periodo','Importe','Estado','Acciones'],receiptRows):empty('Sin recibos'))}`);
     }
 
+    oneoff?.bindCollectionAdmin();
+    if(oneoff&&portal)await oneoff.mountMemberCollections(document.getElementById('oneoff-member-panel'));
     bindExpenseButton();
+    bindFederationClubFinanceButton();
     if(!portal)bindBillingDocs(renderFinance);
     mountFinanceGuide({premium:!portal});
     if(!portal)bindPaymentCenter(document.querySelector('#main-view'),{subjectType:'club',subjectId:state.session.club_id,onRefresh:renderFinance,assistContext:{clubId:state.session.club_id,onBack:renderFinance}});

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {managedNavigationModel,managedNavigationHtml,managedIdentityNavigationTypes} from '../web/js/ui/managed-profile-navigation.js';
+import {managedNavigationModel,managedNavigationHtml,managedIdentityNavigationTypes,managedHomeModel,managedHomeHtml} from '../web/js/ui/managed-profile-navigation.js';
 let checks=0;
 const ok=(condition,description)=>{assert.ok(condition,description);checks++};
 const allow=()=>true;
@@ -60,4 +60,16 @@ ok(css.includes('.kx-premium-profile-nav[data-nav-type="federacion"]'),'Paleta F
 ok(css.includes('.kx-premium-profile-nav[data-nav-type="competidor"]'),'Paleta Competidor');
 ok(css.includes('.kx-premium-profile-nav[data-nav-type="profesional"]'),'Paleta Profesional');
 ok(css.includes('prefers-reduced-motion'),'Preferencia de movimiento respetada');
+const testModules=['organization_finance','profile_archive','brand_business','brand_campaigns','licenses','federates','social','events','showcase','discover','brand_campaigns'];
+const testHome={modules:testModules,actionable:new Set(testModules),allowed:m=>m!=='profile_archive',canOpen:m=>m!=='brand_campaigns'};
+const brandHome=managedHomeModel({...testHome,profile:{tipo:'marca'}});
+ok(brandHome.filter(x=>x.id==='brand_campaigns').length===1,'Inicio Marca sin duplicidades');
+ok(brandHome.find(x=>x.id==='profile_archive').ready===false,'Archivo no autorizado sigue en vista previa');
+ok(brandHome.find(x=>x.id==='brand_campaigns').ready===false,'Sin handler no se anuncia operativo');
+ok(!brandHome.some(x=>x.id==='licenses'||x.id==='federates'),'Inicio Marca no incluye herramientas federativas');
+const fedHome=managedHomeModel({...testHome,profile:{tipo:'federacion'}});
+ok(fedHome.some(x=>x.id==='licenses'),'Inicio Federación incluye licencias');
+ok(!fedHome.some(x=>x.id==='brand_campaigns'),'Inicio Federación no incluye campañas ajenas');
+ok(managedHomeModel({...testHome,profile:{tipo:'espectador'}}).map(x=>x.id).join(',')==='social,events,showcase,discover','Espectador sin herramientas administrativas incluso ante módulos inesperados');
+ok(!managedHomeHtml({...testHome,profile:{tipo:'marca',nombre_publico:'<script>alert(1)</script>'}}).includes('<script>'),'Inicio protege escape HTML');
 console.log(`KOMBAX FASE4 premium navigation: ${checks}/${checks} verificaciones OK`);

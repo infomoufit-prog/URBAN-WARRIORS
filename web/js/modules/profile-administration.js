@@ -1,7 +1,11 @@
 import { repos } from '../core/repositories.js';
+import { brandWorkspaceProjection } from '../core/brand-workspace.js';
+import { backend } from '../core/backend.js';
+import {effectiveFederationAccess,federationReadKeys,federationKpi} from '../core/federation-workspace.js';
 import { esc, humanError } from '../core/utils.js';
-import { openDetail, openForm, closeModal, confirmDialog, toast, setError } from '../ui/components.js';
+import { metric, openDetail, openForm, closeModal, confirmDialog, toast, setError } from '../ui/components.js';
 import { resolveIdentityMedia } from '../core/identity-context.js';
+import { t } from '../i18n/index.js';
 import { WORKSPACE_DEFAULT_BANNER } from '../core/workspace-visuals.js';
 
 export async function workspacePresentation(profile){
@@ -41,23 +45,30 @@ export async function loadWorkspaceSummary(profile,workspace){
   const base=[['Personas del equipo',Array.isArray(workspace.managers)?new Set(workspace.managers.map(x=>x.perfil_id)).size:null],['Capacidades activas',Array.isArray(workspace.capabilities)?workspace.capabilities.length:null]];
   try{
     if(profile.tipo==='marca'){
-      const data=await repos.brandBusiness.workspace(profile.id),s=data?.analytics;
+      const data=brandWorkspaceProjection(profile.id,await repos.brandBusiness.workspace(profile.id)),s=data.analytics;
       if(!s)throw new Error('Resumen no disponible.');
       return {metrics:[['Campañas',s.campaigns_total],['Campañas activas',s.campaigns_active],['Colaboraciones',s.proposals_total],['Propuestas pendientes',s.proposals_pending]],caption:'Actividad de tu marca',pending:s.proposals_pending};
     }
     if(profile.tipo==='federacion'){
-      const data=await repos.federationLicenses.federationContext(profile.id),s=data?.kpis;
-      if(!s)throw new Error('Resumen no disponible.');
-      return {metrics:[['Federados activos',s.federates_active],['Solicitudes pendientes',s.licenses_pending],['Próximas a vencer',s.licenses_expiring],['Clubes relacionados',s.clubs_active]],caption:'Actividad de tu federación',pending:s.licenses_pending};
+      const [data,access]=await Promise.all([repos.federationLicenses.federationContext(profile.id),effectiveFederationAccess(profile.id,(name,args)=>backend.globalReadRpc(name,args),federationReadKeys)]);
+      if(!data?.kpis||String(data.profile?.id)!==String(profile.id))throw new Error('Resumen no disponible.');
+      const take=key=>federationKpi(data,access,key);
+      return {metrics:[['Federados activos',take('federates_active')],['Solicitudes pendientes',take('licenses_pending')],['Próximas a vencer',take('licenses_expiring')],['Clubes relacionados',take('clubs_active')]],caption:'Actividad de tu federación',pending:take('licenses_pending')};
     }
     if(profile.tipo==='profesional'){
       const data=await repos.kombaxProfiles.professionalWorkspace(profile.id);
       return {metrics:[['Clientes',Array.isArray(data.clients)?data.clients.length:null],['Sesiones',Array.isArray(data.sessions)?data.sessions.length:null],['Credenciales',Array.isArray(data.credentials)?data.credentials.length:null],base[0]],caption:'Actividad profesional disponible para tu rol'};
     }
+    if(profile.tipo==='espectador')return {metrics:[],caption:'Mi actividad personal'};
     return {metrics:base,caption:'Tu identidad y su equipo'};
   }catch(error){return {metrics:base,caption:'Resumen de identidad',unavailable:humanError(error)||'No se pudo consultar el resumen de actividad.'};}
 }
 
 export function workspaceSummaryHtml(summary,profile){
-  return `<section class="kx-workspace-summary" aria-label="Resumen de actividad"><h2>${esc(summary.caption)}</h2><div class="kx-workspace-metrics">${summary.metrics.map(([label,value])=>`<article><strong>${Number.isFinite(Number(value))&&value!==null&&value!==undefined?esc(value):'—'}</strong><span>${esc(label)}</span></article>`).join('')}</div>${summary.unavailable?`<p role="status">${esc(summary.unavailable)}</p>`:''}<div class="kx-workspace-next"><strong>Acciones pendientes</strong><p>${profile.verificacion_estado!=='verificado'?'Completa la verificación de tu identidad para habilitar sus capacidades.':Number(summary.pending)>0?`${esc(summary.pending)} solicitudes o propuestas requieren tu revisión.`:'Consulta tus servicios y prepara tu próxima actividad.'}</p>${['marca','federacion'].includes(profile.tipo)?'<button class="btn btn-ghost btn-sm" data-module="plans_services">Ver servicios y activaciones</button>':profile.tipo==='profesional'?'<button class="btn btn-ghost btn-sm" data-module="professional_operations">Ver mi actividad</button>':''}</div></section>`;
+  const pending=summary.pending!=null&&Number.isFinite(Number(summary.pending))?Number(summary.pending):null;
+  const status=String(profile.verificacion_estado||'').toLowerCase();
+  const organization=['marca','federacion'].includes(profile.tipo);
+  const action=profile.tipo==='marca'?'brand_collaborations':profile.tipo==='federacion'?'licenses':null;
+  const label=profile.tipo==='marca'?'Colaboraciones':'Licencias';
+  return `<section class="kx-workspace-summary" aria-label="Resumen de actividad"><h2>${esc(summary.caption)}</h2>${summary.metrics.length?`<div class="metrics kx-workspace-metrics">${summary.metrics.map(([label,value])=>metric(label,value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?value:'—')).join('')}</div>`:''}${summary.unavailable?`<p role="status">${esc(summary.unavailable)}</p>`:''}${profile.tipo==='espectador'?'':`<div class="kx-workspace-next"><strong>${esc(t('admin.dashboard.pendingActions'))}</strong><p>${status!=='verificado'?'Completa la verificación de tu identidad para habilitar sus capacidades.':pending===null?'Consulta tus servicios y prepara tu próxima actividad.':pending>0?`${esc(pending)} solicitudes o propuestas requieren tu revisión.`:'No hay solicitudes o propuestas pendientes.'}</p>${organization?(pending>0?`<button class="btn btn-primary btn-sm" data-module="${esc(action)}">${esc(label)} · ${esc(t('admin.dashboard.open'))}</button> `:'')+'<button class="btn btn-ghost btn-sm" data-module="plans_services">Ver servicios y activaciones</button>':profile.tipo==='profesional'?'<button class="btn btn-ghost btn-sm" data-module="professional_operations">Ver mi actividad</button>':''}</div>`}</section>`;
 }

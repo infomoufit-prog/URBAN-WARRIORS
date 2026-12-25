@@ -571,3 +571,8 @@
 }
 
 .kx-event-publication-labels{display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:4px}.kx-event-publication-labels small{line-height:1.35}
+/* Admission credential: poster remains fully visible, independent of financial receipt. */
+.kx-digital-ticket-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#070a10}
+.kx-digital-ticket-visual>div{background:linear-gradient(180deg,rgba(3,5,8,0) 20%,rgba(3,5,8,.35) 55%,rgba(3,5,8,.94) 100%)}
+.kx-digital-ticket-main header{flex-wrap:wrap}.kx-digital-ticket-main header>div{min-width:0;overflow-wrap:anywhere}.kx-digital-ticket-access{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.kx-digital-ticket-access strong{overflow-wrap:anywhere}.kx-digital-ticket-qr{background:#fff;min-height:145px;border-radius:12px;padding:8px;display:grid;place-items:center}.kx-digital-ticket-qr>span{color:#172334;font-weight:700;text-align:center;padding:12px}.kx-digital-ticket-qr svg{max-width:100%;height:auto}.kx-digital-ticket.used .kx-digital-ticket-qr{background:#e8edf2}
+@media(max-width:760px){.kx-digital-ticket-access{grid-template-columns:1fr}.kx-digital-ticket-qr{width:min(100%,240px);margin:auto}.kx-digital-ticket-main{padding:16px}}

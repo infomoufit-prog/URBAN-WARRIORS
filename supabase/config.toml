@@ -87,3 +87,9 @@ content_path = "./supabase/auth_templates/recovery_otp_20073.html"
 
 [functions.sepa-auto-sandbox]
 verify_jwt = false
+
+[functions.stripe-oneoff]
+verify_jwt = true
+
+[functions.stripe-oneoff-native]
+verify_jwt = true

@@ -22,24 +22,37 @@ async function draw(pdf,page,font,value,x,y,size,color=ink,bold=false){const tex
 // The club identity is supplied by the already-authorized record or active club.
 export function documentBrandLogo(value){
  if(typeof value!=='string'||!value.trim()||typeof location==='undefined')return '';
- try{const u=new URL(value,location.href);if(u.username||u.password||u.hash)return '';
+ try{const u=new URL(value,location.href);if(u.username||u.password||u.hash||u.search)return '';
   if(u.origin===location.origin&&u.pathname.startsWith('/assets/'))return u.href;
   if(u.origin==='https://poggsobhtutbuagjiydc.supabase.co'&&u.pathname.startsWith('/storage/v1/object/public/'))return u.href;
  }catch{}return '';
 }
-async function brandImage(pdf,value){
+async function brandImage(pdf,value,{fallback=true,max=400}={}){
  if(typeof document==='undefined'||typeof createImageBitmap==='undefined')return null;
- const candidates=[documentBrandLogo(value),documentBrandLogo('/assets/kombax-symbol.png')].filter(Boolean);
+ const candidates=[documentBrandLogo(value),fallback?documentBrandLogo('/assets/kombax-symbol.png'):''].filter(Boolean);
  for(const url of new Set(candidates))try{
   const response=await fetch(url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(4500)});
   if(!response.ok||Number(response.headers.get('content-length'))>8*1024*1024)continue;
   const bytes=await response.blob();if(!['image/png','image/jpeg','image/webp','image/avif'].includes(bytes.type)||bytes.size>8*1024*1024)continue;
-  const image=await createImageBitmap(bytes);try{const scale=Math.min(1,400/Math.max(image.width,image.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(image.width*scale));c.height=Math.max(1,Math.round(image.height*scale));c.getContext('2d').drawImage(image,0,0,c.width,c.height);return await pdf.embedPng(c.toDataURL('image/png'));}finally{image.close();}
+  const image=await createImageBitmap(bytes);try{const scale=Math.min(1,max/Math.max(image.width,image.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(image.width*scale));c.height=Math.max(1,Math.round(image.height*scale));c.getContext('2d').drawImage(image,0,0,c.width,c.height);return await pdf.embedPng(c.toDataURL('image/png'));}finally{image.close();}
  }catch{}return null;
+}
+export async function artworkImage(pdf,url,bytes,max=400){if(bytes instanceof Uint8Array&&bytes.length<=2*1024*1024){try{return await pdf.embedPng(bytes)}catch{}}return brandImage(pdf,url,{fallback:false,max});}
+export function containImage(page,image,x,y,w,h){if(!image)return;const s=Math.min(w/image.width,h/image.height),ww=image.width*s,hh=image.height*s;page.drawImage(image,{x:x+(w-ww)/2,y:y+(h-hh)/2,width:ww,height:hh});}
+export const pdfLayoutText={draw,split,width,clean,color};
+async function eventReceiptRail(pdf,normal,bold,logo,{title,subtitle='',notice='',brand=null,documentCard,banner,partners=[]}){
+ const w=595.28,h=419.53,l=181,x=l+19,right=w-20,body=right-x,dark=color(.045,.065,.095),gold=color(.86,.67,.29),white=color(1,1,1),paleFill=color(.96,.97,.98),stroke=color(.87,.89,.92);
+ let page,y;const add=async()=>{page=pdf.addPage([w,h]);page.drawRectangle({x:0,y:0,width:l,height:h,color:dark});page.drawRectangle({x:0,y:h-6,width:w,height:6,color:gold});[logo,...partners].filter(Boolean).slice(0,3).forEach((im,i)=>{page.drawRectangle({x:18+i*47,y:h-59,width:41,height:41,color:white});containImage(page,im,20+i*47,h-57,37,37)});containImage(page,banner,15,h-157,l-30,87);let a=h-178;for(const value of split(bold,brand?.name||'KOMBAX',12,l-36,true).slice(0,3)){await draw(pdf,page,bold,value,19,a,12,white,true);a-=15;}if(documentCard.total){await draw(pdf,page,bold,documentCard.label||'TOTAL',19,123,8,gold,true);await draw(pdf,page,bold,documentCard.total,19,91,23,white,true);}await draw(pdf,page,normal,'KOMBAX · EVENTS',19,19,8,gold);y=h-34;for(const part of split(bold,title,17,body,true).slice(0,3)){await draw(pdf,page,bold,part,x,y,17,ink,true);y-=20;}if(subtitle){for(const part of split(normal,subtitle,9,body,false).slice(0,2)){await draw(pdf,page,normal,part,x,y,9,muted);y-=12;}}y-=8;};
+ const textBlock=async(v,size=9,strong=false)=>{const f=strong?bold:normal;for(const p of split(f,v,size,body,strong)){if(y<42)await add();await draw(pdf,page,f,p,x,y,size,strong?ink:muted,strong);y-=size+4;}};
+ await add();if(notice)await textBlock(notice,8,true);
+ const fields=(documentCard.fields||[]).filter(([,v])=>v!=null&&clean(v));const gap=9,cw=(body-gap)/2;
+ for(let i=0;i<fields.length;i+=2){const arr=fields.slice(i,i+2).map(([k,v])=>({k:split(bold,k,8,cw-12,true),v:split(normal,v,10,cw-12,false)}));const rh=Math.max(...arr.map(o=>o.k.length*10+o.v.length*13+10));if(rh>h-125){for(const [k,v] of fields.slice(i,i+2)){await textBlock(k,8,true);await textBlock(v,10);}continue;}if(y-rh<43)await add();for(let j=0;j<arr.length;j++){const left=x+j*(cw+gap),o=arr[j];let p=y-10;for(const k of o.k){await draw(pdf,page,bold,k,left,p,8,muted,true);p-=10}for(const v of o.v){await draw(pdf,page,normal,v,left,p-2,10,ink);p-=13;}page.drawLine({start:{x:left,y:y-rh},end:{x:left+cw,y:y-rh},color:stroke,thickness:.6});}y-=rh+6;}
+ if(documentCard.total){if(y<96)await add();page.drawRectangle({x,y:y-47,width:body,height:47,color:paleFill,borderColor:stroke,borderWidth:.7});await draw(pdf,page,bold,documentCard.label||'TOTAL',x+9,y-14,9,muted,true);await draw(pdf,page,bold,documentCard.total,right-9-width(bold,documentCard.total,23,true),y-37,23,ink,true);y-=57;}
+ if(documentCard.notes)await textBlock(documentCard.notes,8,false);for(const [i,p] of pdf.getPages().entries())await draw(pdf,p,normal,(i+1)+' / '+pdf.getPageCount(),w-42,14,7,muted);return new Blob([await pdf.save()],{type:'application/pdf'});
 }
 // A5 landscape (210 x 148 mm) for receipts; invoices and reports remain A4 portrait.
 async function receiptLandscape(pdf,normal,bold,logo,{title,subtitle='',notice='',brand=null,documentCard}){
- const w=595.28,h=419.53,m=27,red=color(.82,.055,.12),dark=color(.06,.08,.105),white=color(1,1,1),paleFill=color(.97,.98,.99),stroke=color(.87,.89,.92);
+ const w=595.28,h=419.53,m=27,red=documentCard.products?.length?color(.26,.72,.84):color(.82,.055,.12),dark=color(.06,.08,.105),white=color(1,1,1),paleFill=color(.97,.98,.99),stroke=color(.87,.89,.92);
  let page,y;
  const add=async()=>{
   page=pdf.addPage([w,h]);page.drawRectangle({x:0,y:h-82,width:w,height:82,color:dark});page.drawRectangle({x:0,y:h-6,width:w,height:6,color:red});
@@ -59,6 +72,7 @@ async function receiptLandscape(pdf,normal,bold,logo,{title,subtitle='',notice='
   if(rh>h-145){for(const [k,v] of items){await localLine(k,8,true);await localLine(v,10);}continue;}
   if(y-rh<45)await add();for(let j=0;j<items.length;j++){const x=m+j*(cw+gap),o=wrapped[j];page.drawRectangle({x,y:y-rh,width:cw,height:rh,color:paleFill,borderColor:stroke,borderWidth:.55});let yy=y-11;for(const k of o.k){await draw(pdf,page,bold,k,x+8,yy,7,muted,true);yy-=9;}for(const v of o.v){await draw(pdf,page,normal,v,x+8,yy-2,9.5,ink);yy-=13;}}y-=rh+gap;
  }
+ for(const item of documentCard.products||[]){const im=await artworkImage(pdf,item.image,item.imageBytes,160),rh=43;if(y-rh<47)await add();page.drawRectangle({x:m,y:y-rh,width:w-2*m,height:rh,color:paleFill,borderColor:stroke,borderWidth:.55});if(im)containImage(page,im,m+5,y-rh+4,35,35);const tx=m+(im?48:9);let yy=y-14;for(const ln of split(bold,item.name,9,w-m-tx-120,true).slice(0,2)){await draw(pdf,page,bold,ln,tx,yy,9,ink,true);yy-=11;}await draw(pdf,page,normal,split(normal,item.detail||'',8,w-m-tx-120,false)[0]||'',tx,y-rh+6,8,muted);await draw(pdf,page,bold,item.total||'',w-m-9-width(bold,item.total||'',11,true),y-23,11,ink,true);y-=rh+6;}
  if(documentCard.notes){y-=5;await localLine(documentCard.notesLabel||'',8,true);await localLine(documentCard.notes,9);}
  for(const [i,p] of pdf.getPages().entries()){p.drawLine({start:{x:m,y:28},end:{x:w-m,y:28},color:stroke,thickness:.6});await draw(pdf,p,normal,'KOMBAX',m,15,7,muted);const count=(i+1)+' / '+pdf.getPageCount();await draw(pdf,p,normal,count,w-m-width(normal,count,7,false),15,7,muted);}
  return new Blob([await pdf.save()],{type:'application/pdf'});
@@ -66,16 +80,19 @@ async function receiptLandscape(pdf,normal,bold,logo,{title,subtitle='',notice='
 export async function financePdf({title,subtitle='',notice='',provenance='',sections=[],summary=[],bars=[],rows=[],tableHeaders=[],tableKeys=[],cover=false,brand=null,documentCard=null,invoiceCard=null}){
  const {PDFDocument,StandardFonts}=await import('../../assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');
  const pdf=await PDFDocument.create();pdf.setTitle(clean(title));pdf.setProducer('KOMBAX');const normal=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
- const dark=color(.06,.08,.105),white=color(1,1,1),red=color(.82,.055,.12),lineColor=color(.87,.89,.92), panel=color(.97,.98,.99);
- const logo=brand?await brandImage(pdf,brand.logo):null;
+ const dark=color(.06,.08,.105),white=color(1,1,1),red=brand?.banner?color(.86,.67,.29):invoiceCard?.lines?.some(x=>x.image||x.imageBytes)?color(.26,.72,.84):color(.82,.055,.12),lineColor=color(.87,.89,.92), panel=color(.97,.98,.99);
+ const logo=brand?(await artworkImage(pdf,brand.logo,brand.logoBytes)||await brandImage(pdf,brand.logo)):null;
+ const banner=brand?await artworkImage(pdf,brand.banner,brand.bannerBytes,800):null,partners=[];for(const [i,url] of (brand?.logos||[]).slice(0,4).entries()){const art=await artworkImage(pdf,typeof url==='string'?url:url?.logo||url?.logo_url,brand?.partnerLogoBytes?.[i],200);if(art)partners.push(art);}
+ if(documentCard&&!invoiceCard&&banner)return eventReceiptRail(pdf,normal,bold,logo,{title,subtitle,notice,brand,documentCard,banner,partners});
  if(documentCard&&!invoiceCard)return receiptLandscape(pdf,normal,bold,logo,{title,subtitle,notice,brand,documentCard});
  let page,y;
  async function next(){
   page=pdf.addPage([W,H]);page.drawRectangle({x:0,y:H-99,width:W,height:99,color:dark});page.drawRectangle({x:0,y:H-7,width:W,height:7,color:red});
-  const tx=logo?M+68:M;
+  const tx=banner&&partners.length?M+123:logo?M+68:M;
   if(logo){page.drawRectangle({x:M-3,y:H-88,width:60,height:60,color:white});const factor=Math.min(54/logo.width,54/logo.height);page.drawImage(logo,{x:M+(54-logo.width*factor)/2,y:H-85+(54-logo.height*factor)/2,width:logo.width*factor,height:logo.height*factor});}
   await draw(pdf,page,bold,'KOMBAX',tx,H-36,10,color(.78,.82,.87),true);
-  const label=brand?.name||'KOMBAX';let by=H-57;for(const part of split(bold,label,16,W-M-tx,true).slice(0,2)){await draw(pdf,page,bold,part,tx,by,16,white,true);by-=19;}
+  const label=brand?.name||'KOMBAX';let by=H-57;for(const part of split(bold,label,16,banner?Math.max(125,318-tx):W-M-tx,true).slice(0,2)){await draw(pdf,page,bold,part,tx,by,16,white,true);by-=19;}
+  if(banner){containImage(page,banner,330,H-85,220,69);if(partners[0]){page.drawRectangle({x:M+65,y:H-88,width:52,height:60,color:white});containImage(page,partners[0],M+68,H-85,46,54);}partners.slice(1,3).forEach((im,i)=>{page.drawRectangle({x:305+i*16,y:H-92,width:15,height:15,color:white});containImage(page,im,306+i*16,H-91,13,13);});}
   page.drawLine({start:{x:M,y:H-101},end:{x:W-M,y:H-101},color:red,thickness:1});y=H-127;
  }
  async function line(text,{size=10,strong=false,color=ink,indent=0}={}){const f=strong?bold:normal;for(const part of split(f,text,size,W-2*M-indent,strong)){if(y<60)await next();await draw(pdf,page,f,part,M+indent,y,size,color,strong);y-=size+5;}}
@@ -102,9 +119,9 @@ export async function financePdf({title,subtitle='',notice='',provenance='',sect
   const renderHead=async()=>{if(y<100)await next();page.drawRectangle({x:M,y:y-28,width:W-2*M,height:28,color:dark});let x=M;for(let i=0;i<4;i++){await draw(pdf,page,bold,headers[i],x+9,y-18,9,white,true);x+=cols[i]}y-=28;};
   await renderHead();
   for(const [ri,co] of invoiceCard.lines.entries()){
-   const conceptLines=split(normal,co.value||'—',11,cols[0]-18,false);let start=0;
+   const im=await artworkImage(pdf,co.image,co.imageBytes,160),offset=im?38:0;const conceptLines=split(normal,co.value||'—',11,cols[0]-18-offset,false);let start=0;
    while(start<conceptLines.length){if(y<115){await next();await renderHead();}const count=Math.min(conceptLines.length-start,Math.max(1,Math.floor((y-85)/15)));const rh=Math.max(36,16+count*14);page.drawRectangle({x:M,y:y-rh,width:W-2*M,height:rh,color:ri%2===0?panel:white,borderWidth:.5,borderColor:lineColor});
-    for(let j=0;j<count;j++)await draw(pdf,page,normal,conceptLines[start+j],M+9,y-17-j*14,10.5);if(start===0){let x=M+cols[0];for(const v of [co.base,co.vat,co.total]){await draw(pdf,page,bold,v,x+9,y-18,11,ink,true);x+=105;}if(co.rate)await draw(pdf,page,normal,co.rate,M+cols[0]+105+9,y-29,8,muted);}start+=count;y-=rh;
+    if(im&&start===0)containImage(page,im,M+5,y-rh+4,31,Math.min(31,rh-8));for(let j=0;j<count;j++)await draw(pdf,page,normal,conceptLines[start+j],M+9+offset,y-17-j*14,10.5);if(start===0){let x=M+cols[0];for(const v of [co.base,co.vat,co.total]){await draw(pdf,page,bold,v,x+9,y-18,11,ink,true);x+=105;}if(co.rate)await draw(pdf,page,normal,co.rate,M+cols[0]+105+9,y-29,8,muted);}start+=count;y-=rh;
    }
   }
   y-=18;if(y<160)await next();const bx=W-M-250;

@@ -30,7 +30,9 @@ ok(/\[functions\.stripe-terminal\][\s\S]*verify_jwt\s*=\s*true/.test(supabaseCon
 ok(/payment_method_types\[0\].*card_present/.test(edge)||/card_present/.test(edge),'Card-present PaymentIntent');
 ok(/checkout\/sessions/.test(edge)&&/QRCode\.toString/.test(edge)&&/data:image\/svg\+xml/.test(edge),'Secure web QR/Checkout fallback');
 ok(!/api\.qrserver|chart\.googleapis|quickchart/i.test(edge+center),'No external QR URL leakage');
-ok(/app_stripe_event_apply_v267/.test(webhook),'Webhook uses R81 reconciler');
+const guard=read('supabase/deploy/core_2027_showcase_reconciliation_guard_REVIEW.sql'),terminalChain=read('supabase/migration_archive/R306_no_ejecutar/20261217162000_kombax_terminal_conciliacion_r282.sql');
+const stockGuard=read('supabase/deploy/core_2027_showcase_stock_reservations_REVIEW.sql');
+ok(/app_kx_event_ticket_guarded_apply_v2/.test(webhook)&&/return public\.app_kx_stripe_event_stock_guarded_apply_v2\(p_event,p_configured_mode\)/.test(read('supabase/deploy/core_2027_event_ticket_reconciliation_guard_REVIEW.sql'))&&/return public\.app_kx_stripe_event_guarded_apply_v1\(p_event,p_configured_mode\)/.test(stockGuard)&&/return public\.app_stripe_event_apply_v267\(p_event\)/.test(guard)&&/return public\.app_stripe_event_apply_v266\(p_event\)/.test(terminalChain),'Webhook delegates non-Showcase to R81 reconciler through mandatory guard');
 ok(/Tap to Pay|tapChargePhone|data-kx-terminal-open/.test(center),'Premium payment center exposes in-person payments');
 ok(/terminalWebFallback/.test(repo)&&/terminalConnectionToken/.test(repo)&&/terminalCreateIntent/.test(repo),'Frontend repository binds Terminal backend');
 ok(/kx-pos-modal/.test(css)&&/kx-payment-method\.tap/.test(css),'Premium POS styles');

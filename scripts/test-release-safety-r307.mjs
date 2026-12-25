@@ -3,6 +3,13 @@ import {releaseConfig,androidArtifactConfig} from './production-artifact.mjs';
 import {releaseReady,requireRelease,examplesAllowed} from '../web/js/core/release-readiness.js';
 import {registerNativePush} from '../web/js/core/native-push-backend.js';
 const root=path.resolve(import.meta.dirname,'..');
+for (const name of ['directorio-deportivo','privacy','terms','child-safety','event-workspace']){
+ const html=await fs.readFile(path.join(root,'web',name+'.html'),'utf8');
+ const config=html.search(/<script\s+src="(?:\.\/|\/)?config\.js"><\/script>/);
+ const assist=html.search(/<script\s+type="module"\s+src="[^"]*usage-help-public-page\.js"/);
+ assert.ok(config>=0&&assist>config,name+': public Assist requires configuration before module evaluation');
+}
+
 assert.equal((await fs.readdir(path.join(root,'supabase/migrations'))).filter(f=>f.endsWith('.sql')).length,0,'historical SQL is not executable migration input');
 const supabaseConfig=await fs.readFile(path.join(root,'supabase/config.toml'),'utf8');
 assert.match(supabaseConfig,/\[db\.migrations\]\s*enabled\s*=\s*false/);
@@ -27,6 +34,30 @@ for(const CONTEXT of ['deploy-preview','branch-deploy']){
  assert.equal(next.supabase.url,'https://isolated-test.supabase.co');assert.equal(next.release.webUrl,'https://staging.invalid');assert.equal(next.features.showcaseDemo,false);
  const native=androidArtifactConfig(next,{CONTEXT});assert.equal(native.supabase.enabled,false);assert.equal(native.supabase.url,'');assert.equal(native.supabase.anonKey,'');assert.equal(next.supabase.anonKey,'sb_publishable_fake');assert.equal(androidArtifactConfig(next,{CONTEXT:'production'}),next);
 }
+// Each federation write workflow is independently closed until its migration is certified.
+for(const [flag,env] of [['federationCoordination','FEDERATION_COORDINATION'],['federationAffiliations','FEDERATION_AFFILIATIONS'],['federationRenewals','FEDERATION_RENEWALS'],['federationCompetitions','FEDERATION_COMPETITIONS'],['federationFinanceOffers','FEDERATION_FINANCE_OFFERS'],['brandFinance','BRAND_FINANCE'],['federationFinanceWorkspace','FEDERATION_FINANCE_WORKSPACE']]){
+ assert.equal(window.UW_CONFIG.release.backendCapabilities[flag],false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production'}).release.backendCapabilities[flag],false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',['KX_ENABLE_'+env+'_PREVIEW']:'true'}).release.backendCapabilities[flag],false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',['KX_ENABLE_'+env+'_PRODUCTION']:'true'}).release.backendCapabilities[flag],true);
+ const isolated={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
+ assert.equal(releaseConfig(window.UW_CONFIG,{...isolated,['KX_ENABLE_'+env+'_PRODUCTION']:'true'}).release.backendCapabilities[flag],false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{...isolated,['KX_ENABLE_'+env+'_PREVIEW']:'true'}).release.backendCapabilities[flag],true);
+}
+// A separate explicit rollout flag is mandatory; neither source config nor preview can activate production.
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production'}).release.backendCapabilities.oneoffCollections,false);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION:'true'}).release.backendCapabilities.oneoffCollections,true);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION:'true',KX_ENABLE_ONEOFF_NATIVE:'true'}).release.backendCapabilities.oneoffNative,false);
+const isolatedCollections=releaseConfig(window.UW_CONFIG,{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake',KX_ENABLE_ONEOFF_COLLECTIONS_PREVIEW:'true'});
+assert.equal(isolatedCollections.release.backendCapabilities.oneoffCollections,true);
+assert.equal(isolatedCollections.release.backendCapabilities.oneoffNative,false);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake',KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION:'true'}).release.backendCapabilities.oneoffCollections,false);
+assert.equal(isolatedCollections.release.backendCapabilities.oneoffCardCheckout,false);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION:'true'}).release.backendCapabilities.oneoffCardCheckout,false);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',KX_ENABLE_ONEOFF_CARD_CHECKOUT_PRODUCTION:'true'}).release.backendCapabilities.oneoffCardCheckout,false);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION:'true',KX_ENABLE_ONEOFF_CARD_CHECKOUT_PRODUCTION:'true'}).release.backendCapabilities.oneoffCardCheckout,true);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake',KX_ENABLE_ONEOFF_COLLECTIONS_PREVIEW:'true',KX_ENABLE_ONEOFF_CARD_CHECKOUT_PRODUCTION:'true'}).release.backendCapabilities.oneoffCardCheckout,false);
+assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake',KX_ENABLE_ONEOFF_COLLECTIONS_PREVIEW:'true',KX_ENABLE_ONEOFF_CARD_CHECKOUT_PREVIEW:'true'}).release.backendCapabilities.oneoffCardCheckout,true);
 const target=path.join(root,'publish');
 if(await fs.stat(target).catch(()=>null)){
  assert.equal(await fs.stat(path.join(target,'qa','activation-demo.html')).then(()=>true,()=>false),false,'local demo walkthrough must not be published');

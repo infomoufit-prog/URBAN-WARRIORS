@@ -28,7 +28,18 @@ const verifiedCodeFragments=new Map([
  ['} · revisión privada KOMBAX`,width:',"subtitle:`${app.estado} · revisión privada KOMBAX`,width:"] ,
  [':item.estado,options:[{value:',"?'in_review':item.estado,options:[{value:"]
 ]);
+// Exact non-rendered object-field fragments exposed by the legacy quote scanner after the ticket-wallet template changed.
+const eventObjectFragments=new Map([
+ [',subtitle:publicText(event.nombre,',",subtitle:publicText(event.nombre,'KOMBAX Evento')"],
+ [',entity:{...event,name:publicText(event.nombre,',",entity:{...event,name:publicText(event.nombre,'KOMBAX Evento')}"],
+ [',subtitle:publicText(fresh.nombre,',",subtitle:publicText(fresh.nombre,'KOMBAX Evento')"],
+ [',cartel:',"const previews={banner:'',cartel:''}"],
+ ['+assistScope.id,estado:',"sujeto:assistScope.type+':'+assistScope.id,estado:'borrador'"],
+ ['),subtitle:publicText(event.nombre,',"t('events.labels.organizationPartners'),subtitle:publicText(event.nombre,'KOMBAX Evento')"]
+]);
 function isVerifiedCodeFragment(rel,value){
+ if(rel==='web/js/modules/kombax-events.js'&&eventObjectFragments.has(value))return fs.readFileSync(path.join(root,rel),'utf8').includes(eventObjectFragments.get(value));
+
  if(rel==='web/js/modules/platform-admin.js'&&verifiedCodeFragments.has(value))return fs.readFileSync(path.join(root,rel),'utf8').includes(verifiedCodeFragments.get(value));
  if(rel==='web/js/modules/groups-members.js'&&value==="Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'"){
   const source=fs.readFileSync(path.join(root,rel),'utf8');

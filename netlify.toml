@@ -17,6 +17,17 @@
   KX_ENABLE_PUBLIC_EVENTS_PRODUCTION = "true"
   KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION = "true"
   KX_ENABLE_PUBLIC_SHOWCASE_EXACT_PRODUCTION = "true"
+  # Institutional modules: migration and role checks completed in production.
+  KX_ENABLE_FEDERATION_COORDINATION_PRODUCTION = "true"
+  KX_ENABLE_FEDERATION_AFFILIATIONS_PRODUCTION = "true"
+  KX_ENABLE_FEDERATION_RENEWALS_PRODUCTION = "true"
+  KX_ENABLE_FEDERATION_COMPETITIONS_PRODUCTION = "true"
+  KX_ENABLE_FEDERATION_FINANCE_OFFERS_PRODUCTION = "true"
+  KX_ENABLE_FEDERATION_FINANCE_WORKSPACE_PRODUCTION = "true"
+  KX_ENABLE_BRAND_FINANCE_PRODUCTION = "true"
+  # Manual cash/transfer only. Provider-processed card/NFC stays closed.
+  KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION = "true"
+  KX_ENABLE_ONEOFF_CARD_CHECKOUT_PRODUCTION = "false"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -115,3 +126,10 @@
   node_bundler = "esbuild"
   external_node_modules = ["sharp"]
   included_files = ["server/event-media-r324/vendor/linux-x64/ffmpeg"]
+
+[[headers]]
+  for = "/payment-request.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow, nosnippet"

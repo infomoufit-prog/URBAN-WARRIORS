@@ -1,5 +1,6 @@
 import {t} from '../i18n/index.js';
 import {accountCenterCopy} from '../i18n/r283-workspace-copy.js';
+import {accessCopy} from '../i18n/r281-access-copy.js';
 /**
  * KOMBAX Fase 4. Navegación coherente para identidades directas.
  * Este módulo solo presenta rutas ya existentes. La autoridad continúa en Supabase.
@@ -23,7 +24,7 @@ const SECTIONS={
     {title:'Producción de eventos',icon:'calendar',items:['operational_planning','organizer_events','payments']}
   ],
   marca:[
-    {title:'Negocio y catálogo',icon:'brandMark',items:['brand_business','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','brand_team']},
+    {title:'Negocio y catálogo',icon:'brandMark',items:['brand_business','brand_discovery','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','brand_team']},
     {title:'Gestión de la marca',icon:'wallet',items:['operational_planning','organization_finance','profile_archive','payments','assist_management','migration_guide','plans_services','profile_team']},
     {title:'Relaciones',icon:'message',items:['conversations']}
   ],
@@ -43,11 +44,37 @@ const DEFAULT_ICONS={
   federation_team:'users',my_licenses:'idCard',account_licenses:'idCard',authorized_licenses:'shieldCheck',
   affiliated_clubs:'dojo',payments:'wallet',plans_services:'layers',assist_management:'sparkles',
   migration_guide:'folder',discovery_availability:'mapPin',preparation:'fighter',fight_opportunities:'fighter',
-  brand_business:'brandMark',brand_campaigns:'megaphone',brand_collaborations:'network',
+  brand_business:'brandMark',brand_discovery:'search',brand_campaigns:'megaphone',brand_collaborations:'network',
   brand_sponsorships:'heart',brand_analytics:'chart',brand_team:'users',brand_opportunities:'network',
   content_center:'image',profile_team:'users',saved:'heart',event_interests:'calendar',
   notifications:'bell',privacy_support:'shield',resources:'sparkles',sport_profile:'fighter',fight_cards:'fighter'
 };
+
+// Dashboard shortcuts use the existing route list and the same controls as Mi Club.
+// A shortcut only changes presentation; it never confers a backend capability.
+const HOME_ROUTES={
+  federacion:['federation_admin','federates','licenses','affiliated_clubs','organization_finance','operational_planning','profile_archive','seller_center','plans_services'],
+  marca:['brand_business','brand_discovery','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','seller_center','organization_finance','operational_planning','profile_archive','plans_services'],
+  competidor:['sport_card','preparation','my_licenses','fight_opportunities','discovery_availability','representation_requests','seller_center'],
+  profesional:['professional_operations','professional_finance','my_licenses','discovery_availability','operational_planning','seller_center'],
+  media:['content_center','seller_center'],
+  espectador:[]
+};
+const HOME_COMMON=['public_profile','social','events','showcase','discover'];
+export function managedHomeModel({profile={},modules=[],allowed=()=>true,actionable=new Set(),canOpen=()=>true}={}){
+  const available=new Set(modules);
+  const type=String(profile.tipo||'').toLowerCase();
+  const routes=[...(HOME_ROUTES[type]||[]),...HOME_COMMON];
+  return [...new Set(routes)].filter(id=>available.has(id)).map(id=>({id,ready:allowed(id)&&(actionable.has(id)||id==='discover')&&canOpen(id)}));
+}
+export function managedHomeHtml({profile={},meta={},labels={},...options}={}){
+  const entries=managedHomeModel({profile,...options});
+  if(!entries.length)return '';
+  const title=id=>id==='seller_center'?t('navigation.products.myShowcase'):id==='discover'?t('social.tabs.discover'):id==='showcase'?t('navigation.products.exploreShowcase'):id==='events'?t('navigation.products.exploreEvents'):labels[id]||id;
+  const glyph=id=>DEFAULT_ICONS[id]||({social:'network',events:'calendar',showcase:'shoppingBag',discover:'mapPin'})[id]||'layers';
+  const tile=({id,ready})=>`<button class="kx-club-quick-link kx-managed-module ${ready?'actionable':'planned'}" data-module="${esc(id)}" type="button"><span aria-hidden="true">${icon(glyph(id),{size:19})}</span><strong>${esc(title(id))}${ready?'':`<small>${esc('Vista previa')}</small>`}</strong>${icon('chevronRight',{size:16})}</button>`;
+  return `<section class="kx-club-quick kx-managed-quick" aria-label="${esc(accessCopy('quick'))}"><header><div><h2>${esc(accessCopy('quick'))}</h2><p>${esc([meta.title,profile.nombre_publico].filter(Boolean).join(' · '))}</p></div></header><div class="kx-club-quick-grid kx-managed-grid">${entries.map(tile).join('')}</div></section>`;
+}
 
 export const managedIdentityNavigationTypes=Object.freeze(Object.keys(SECTIONS));
 

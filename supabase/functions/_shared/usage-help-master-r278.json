@@ -35,8 +35,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "55d4dd3cb9e70b7e6cb97716ce180b44d0253bda8549c928a1ff2e702ece1b4d",
-          "line": 21
+          "sha256": "42dd01bc40838bf4985178fc26f868b8bacb0987eecb70eb0ebfcdab888d6295",
+          "line": 22
         },
         {
           "path": "web/js/modules/portal.js",
@@ -378,8 +378,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "55d4dd3cb9e70b7e6cb97716ce180b44d0253bda8549c928a1ff2e702ece1b4d",
-          "line": 21
+          "sha256": "42dd01bc40838bf4985178fc26f868b8bacb0987eecb70eb0ebfcdab888d6295",
+          "line": 22
         }
       ],
       "review_status": "source_reviewed",
@@ -630,13 +630,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -645,7 +645,7 @@
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "ecf577dbf7f6be195d6b5ba67c9aba761752da411b91440565537bafb29aef9b",
+          "sha256": "ae7fde892b1e72aabdb84d5ca78945a277848c0c4ade35c231fdcfcf4b10c2e9",
           "line": 12
         },
         {
@@ -716,13 +716,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         },
         {
           "path": "web/js/modules/billing-documents.js",
@@ -731,8 +731,23 @@
         },
         {
           "path": "web/js/modules/profile-operations.js",
-          "sha256": "b28fde36c7482d047911090f35137baa5a93394728047f4034c1db4156112098",
+          "sha256": "d282533115bf43b578eaa841e2a3b3257d491b4a509e1ff9582be62fd52db789",
           "line": 48
+        },
+        {
+          "path": "web/js/modules/oneoff-collections.js",
+          "sha256": "e0a555444f9436b7d7ded816adf5181f01dac17b28874ec3d01bc9a0de313128",
+          "line": 171
+        },
+        {
+          "path": "web/js/modules/event-payment-documents.js",
+          "sha256": "c8470ada7dfffe27ca5d98682f694e17186be6eaa2fa9114c34636b96ad5fd5a",
+          "line": 11
+        },
+        {
+          "path": "web/js/modules/showcase-payment-documents.js",
+          "sha256": "9f5d1309df1ee610a70c73d30b0ae934e54b1669df94f27c8d161b19cc9b6f96",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -776,8 +791,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
         }
       ],
       "review_status": "source_reviewed",
@@ -869,8 +884,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c3693fce24544a19a559c2fb6306ee020659e67e8886f99e7037e2d394f6819f",
-          "line": 834
+          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
+          "line": 858
         }
       ],
       "review_status": "source_reviewed",
@@ -998,8 +1013,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "b3a6ec6de5be97af7b9ac0a0b9877aa488606194d744fe71d5c1e83c4caf2a71",
-          "line": 137
+          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
+          "line": 138
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -1047,8 +1062,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "b3a6ec6de5be97af7b9ac0a0b9877aa488606194d744fe71d5c1e83c4caf2a71",
-          "line": 137
+          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
+          "line": 138
         }
       ],
       "review_status": "source_reviewed",
@@ -1680,8 +1695,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "b3a6ec6de5be97af7b9ac0a0b9877aa488606194d744fe71d5c1e83c4caf2a71",
-          "line": 137
+          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
+          "line": 138
         }
       ],
       "review_status": "source_reviewed",
@@ -1987,8 +2002,8 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "3bc9855e126ec1ca94bdee8f694aa2bd6cc4c53cef8fd3c0adc37b9bf4f39b2b",
-          "line": 89
+          "sha256": "18ca788e717928a84f29099fd01dbb7e2c706f4189ae2b465739e81982d5d51b",
+          "line": 92
         },
         {
           "path": "web/js/modules/kombax-home.js",
@@ -2077,8 +2092,8 @@
         },
         {
           "path": "web/js/modules/profile-administration.js",
-          "sha256": "645305c6253fa77dd5d5287ff7f7ccee89a1657860a9ba2d77ba5e6c620079e4",
-          "line": 7
+          "sha256": "fc27b35830f64fbcf3090a06a57bcc13d82a51e14637401b899ca4af2712d3b8",
+          "line": 11
         },
         {
           "path": "web/js/modules/competitor-hub.js",
@@ -2154,12 +2169,12 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "b3a6ec6de5be97af7b9ac0a0b9877aa488606194d744fe71d5c1e83c4caf2a71",
-          "line": 137
+          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
+          "line": 138
         },
         {
           "path": "web/js/modules/profile-operations.js",
-          "sha256": "b28fde36c7482d047911090f35137baa5a93394728047f4034c1db4156112098",
+          "sha256": "d282533115bf43b578eaa841e2a3b3257d491b4a509e1ff9582be62fd52db789",
           "line": 48
         }
       ],
@@ -2196,8 +2211,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c3693fce24544a19a559c2fb6306ee020659e67e8886f99e7037e2d394f6819f",
-          "line": 834
+          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
+          "line": 858
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -2254,8 +2269,8 @@
         },
         {
           "path": "web/js/modules/brand-business.js",
-          "sha256": "b7dc2f19fee6379a63f1de38c50a86cf89bd2db0a9ea55f059677e050513ef68",
-          "line": 55
+          "sha256": "bde66092ecf8de3b8eef1dd0a914f6c4f3adb1c3e8f48d5f96cbfc82cba1e6d2",
+          "line": 79
         }
       ],
       "review_status": "source_reviewed",
@@ -2264,7 +2279,7 @@
     {
       "guide_id": "profile-federation",
       "title": "Gestión de federación y licencias",
-      "meaning": "Gestión de federación y licencias",
+      "meaning": "Mi Federación presenta indicadores y herramientas del ámbito institucional autorizado. Las nuevas funciones solo están disponibles después de activar sus servicios y comprobar las migraciones; no conceden acceso a la gestión privada de los clubes.",
       "prerequisites": [],
       "steps": [
         "Entra en Mi Federación.",
@@ -2274,18 +2289,21 @@
         "La verificación, el archivo privado y la actividad son estados distintos; consulta el checklist de activación sin conceder derechos por el estado mostrado."
       ],
       "checks": [
-        "Comprueba la cuenta, el espacio y la identidad activos.",
-        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados.",
-        "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado."
+        "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
+        "Renovación masiva: revisa la vista previa, temporada y fechas; confirmar crea borradores pendientes de la aprobación correspondiente, no licencias oficiales ni cobros.",
+        "Competiciones: utiliza Events para las inscripciones y resultados oficiales; la planificación de categorías, pesaje, arbitraje y criterios de clasificación es preparatoria.",
+        "Tarifas y propuestas: el club acepta o rechaza un importe informativo; no crea deuda, no ejecuta pagos ni emite factura fiscal.",
+        "Coordinación: ambas partes deben aceptar el canal y las solicitudes, respuestas e historial corresponden solo a esa relación; no envía correo ni push por defecto.",
+        "Estadísticas: utiliza únicamente registros permitidos y datos del corte actual, sin inventar históricos, territorios ni identidad de deportistas en informes agregados. Si una capacidad no está habilitada, no ofrezcas ejecutarla."
       ],
       "troubleshooting": [
         {
           "question": "No encuentro la opción de gestión de federación y licencias, ¿qué reviso?",
-          "answer": "Comprueba la cuenta, el espacio y la identidad activos. El acceso depende del contexto y los permisos."
+          "answer": "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral. El acceso depende del contexto y los permisos."
         },
         {
           "question": "¿Cómo compruebo el resultado en gestión de federación y licencias?",
-          "answer": "Vuelve a abrir el registro después de guardar para confirmar el resultado; un mensaje enviado no demuestra que una operación haya terminado."
+          "answer": "Estadísticas: utiliza únicamente registros permitidos y datos del corte actual, sin inventar históricos, territorios ni identidad de deportistas en informes agregados. Si una capacidad no está habilitada, no ofrezcas ejecutarla."
         }
       ],
       "escalation": "Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.",
@@ -2297,8 +2315,8 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "5a68317c49b286e9c696ea756f81ef293e95729fc1abcbf23d702e0e48211b59",
-          "line": 35
+          "sha256": "12e490855b4b4a7114898b2c5eb133578370b1ef5627c8e14e0224012cc7dc02",
+          "line": 44
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -2309,6 +2327,36 @@
           "path": "web/js/modules/sport-examples.js",
           "sha256": "19234b642d9eb15f97d0ad4576a7a32cd29cf706571650a952307e317c97cddd",
           "line": 1
+        },
+        {
+          "path": "web/js/modules/federation-affiliations.js",
+          "sha256": "fe775a603a5b80e9dda33267b664160e73fa7845f897aaa0dc6e70dfd81c5e34",
+          "line": 16
+        },
+        {
+          "path": "web/js/modules/federation-renewals.js",
+          "sha256": "01ed120624ad325659d943e3db193e72f249b88861842a7c570d40b42135e2a9",
+          "line": 11
+        },
+        {
+          "path": "web/js/modules/federation-competitions.js",
+          "sha256": "a64eb1340d5bb33bed72387ffbd605cbc27a79208c9b76f3a0ca1b7ddaba8fbf",
+          "line": 18
+        },
+        {
+          "path": "web/js/modules/federation-finance.js",
+          "sha256": "0f1257084d364819cd1261a1bc3159d2dfb277f02e7ed3ff84678aac8ddcd65f",
+          "line": 13
+        },
+        {
+          "path": "web/js/modules/federation-coordination.js",
+          "sha256": "42a013c8ef1a066052f4eaf2faecdf8b0959b7d0ef2faa0add3515958f1643dd",
+          "line": 34
+        },
+        {
+          "path": "web/js/modules/federation-statistics.js",
+          "sha256": "6684d8b29b1cebbf15ea96b5fbe548dee9bac42a0472dad8c11ab8a18b6cb40c",
+          "line": 22
         }
       ],
       "review_status": "source_reviewed",
@@ -2355,7 +2403,7 @@
     {
       "guide_id": "charge-create",
       "title": "Crear un cargo manual",
-      "meaning": "Un cargo registra un importe que corresponde pagar. Crearlo no mueve dinero; registrar un pago y ejecutar un cobro bancario son operaciones diferentes.",
+      "meaning": "Crear una solicitud de cobro no equivale a recibir dinero. Cuando esté habilitado Cobros puntuales, puede prepararse para un alumno vinculado o un cliente externo.",
       "prerequisites": [],
       "steps": [
         "Abre Finanzas y pulsa + Nuevo cargo, si tu rol dispone de esa acción.",
@@ -2365,15 +2413,16 @@
         "Comprueba el cargo en Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario."
       ],
       "checks": [
-        "Revisa alumno o familia destinatarios, concepto, importe y fecha antes de confirmar.",
-        "Si se pierde la conexión, comprueba primero si el cargo ya existe antes de repetirlo.",
-        "Conserva el histórico; no cambies un cargo pagado para corregir una tarifa futura.",
+        "Comprueba destinatario, importe, concepto, fecha y método habilitado. La tarjeta requiere además la activación independiente del checkout y un vendedor preparado.",
+        "El cliente usa el enlace autorizado o sigue las instrucciones de pago. Si el checkout está pausado, no prometas crear un enlace nuevo o QR.",
+        "Confirma efectivo o transferencia solo después de comprobar el pago; la tarjeta requiere confirmación del proveedor.",
+        "No prometas NFC, domiciliación o avisos sin una activación y confirmación verificadas.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
       ],
       "troubleshooting": [
         {
           "question": "No encuentro la opción de crear un cargo manual, ¿qué reviso?",
-          "answer": "Revisa alumno o familia destinatarios, concepto, importe y fecha antes de confirmar. El acceso depende del contexto y los permisos."
+          "answer": "Comprueba destinatario, importe, concepto, fecha y método habilitado. La tarjeta requiere además la activación independiente del checkout y un vendedor preparado. El acceso depende del contexto y los permisos."
         },
         {
           "question": "¿Cómo compruebo el resultado en crear un cargo manual?",
@@ -2384,13 +2433,23 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
+        },
+        {
+          "path": "web/js/modules/oneoff-collections.js",
+          "sha256": "e0a555444f9436b7d7ded816adf5181f01dac17b28874ec3d01bc9a0de313128",
+          "line": 171
+        },
+        {
+          "path": "web/js/modules/oneoff-collection-view.js",
+          "sha256": "1657a193d4a7afe54bbf015204aba63800107754164a5f5d82d2dbac8dd1462f",
+          "line": 12
         }
       ],
       "review_status": "source_reviewed",
@@ -2399,7 +2458,7 @@
     {
       "guide_id": "payment-record",
       "title": "Registrar un pago o cobro parcial",
-      "meaning": "Registrar cobro anota un pago que ya recibiste; no mueve dinero ni ejecuta domiciliaciones.",
+      "meaning": "Registrar cobro anota dinero recibido; no ordena pagos ni transferencias. El cobro puntual requiere la confirmación correspondiente al método.",
       "prerequisites": [],
       "steps": [
         "En Finanzas, localiza el cargo pendiente del alumno y abre su detalle.",
@@ -2409,15 +2468,15 @@
         "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Pagos por validar."
       ],
       "checks": [
-        "En Finanzas, pulsa Registrar cobro y elige un cargo pendiente.",
-        "Confirma el importe y el método del pago recibido; revisa el saldo restante si fue parcial.",
-        "Para crear un importe que aún deben pagar, usa Nuevo cargo pendiente.",
+        "Revisa destinatario y registro exactos.",
+        "Confirma efectivo o transferencia solo si el club ha recibido el dinero; el aviso del cliente no prueba recepción.",
+        "El recibo puede emitirse según política manual o automática tras confirmación.",
         "Si el acceso corresponde a un tutor, comprueba el alumno seleccionado y el vínculo autorizado antes de mostrar o cambiar datos."
       ],
       "troubleshooting": [
         {
           "question": "No encuentro la opción de registrar un pago o cobro parcial, ¿qué reviso?",
-          "answer": "En Finanzas, pulsa Registrar cobro y elige un cargo pendiente. El acceso depende del contexto y los permisos."
+          "answer": "Revisa destinatario y registro exactos. El acceso depende del contexto y los permisos."
         },
         {
           "question": "¿Cómo compruebo el resultado en registrar un pago o cobro parcial?",
@@ -2428,13 +2487,18 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
+        },
+        {
+          "path": "web/js/modules/oneoff-collections.js",
+          "sha256": "e0a555444f9436b7d7ded816adf5181f01dac17b28874ec3d01bc9a0de313128",
+          "line": 171
         }
       ],
       "review_status": "source_reviewed",
@@ -2472,13 +2536,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
         }
       ],
       "review_status": "source_reviewed",
@@ -2515,13 +2579,13 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
         }
       ],
       "review_status": "source_reviewed",
@@ -2561,17 +2625,17 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "65570c4f1b6a022e25bcd26fe46049f84cdef77fb14b9d7079117c2fca927456",
-          "line": 121
+          "sha256": "8c0007a05d239e9cf227966ef466da09c426f5d77d573c4bca43255b0903d456",
+          "line": 122
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "ecf577dbf7f6be195d6b5ba67c9aba761752da411b91440565537bafb29aef9b",
+          "sha256": "ae7fde892b1e72aabdb84d5ca78945a277848c0c4ade35c231fdcfcf4b10c2e9",
           "line": 12
         }
       ],
@@ -2610,8 +2674,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "b47630922e8988adb7761dc68fdccaaaa5842e0b13afb206e6bf28962daf73cb",
-          "line": 82
+          "sha256": "16e50d89a980007c888925441d80b5a9b52c806760f95b11b19fc79ef0bf701c",
+          "line": 84
         }
       ],
       "review_status": "source_reviewed",
@@ -2781,8 +2845,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "b3a6ec6de5be97af7b9ac0a0b9877aa488606194d744fe71d5c1e83c4caf2a71",
-          "line": 137
+          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
+          "line": 138
         },
         {
           "path": "web/js/modules/showcase-cart.js",
@@ -2798,6 +2862,11 @@
           "path": "web/js/modules/gateway.js",
           "sha256": "bf98799f67c3e9c12541b337e0f5feaacf0d8f5afae03aba68dde0696caa654b",
           "line": 140
+        },
+        {
+          "path": "web/js/modules/showcase-payment-documents.js",
+          "sha256": "9f5d1309df1ee610a70c73d30b0ae934e54b1669df94f27c8d161b19cc9b6f96",
+          "line": 14
         }
       ],
       "review_status": "source_reviewed",
@@ -2835,8 +2904,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "b3a6ec6de5be97af7b9ac0a0b9877aa488606194d744fe71d5c1e83c4caf2a71",
-          "line": 137
+          "sha256": "fcd31353eb13222cac9d2540ab6e5a33641e4bd54b28eb6de40615311efdb3c0",
+          "line": 138
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -2877,8 +2946,13 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c3693fce24544a19a559c2fb6306ee020659e67e8886f99e7037e2d394f6819f",
-          "line": 834
+          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
+          "line": 858
+        },
+        {
+          "path": "web/js/modules/event-payment-documents.js",
+          "sha256": "c8470ada7dfffe27ca5d98682f694e17186be6eaa2fa9114c34636b96ad5fd5a",
+          "line": 11
         }
       ],
       "review_status": "source_reviewed",
@@ -2918,8 +2992,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "c3693fce24544a19a559c2fb6306ee020659e67e8886f99e7037e2d394f6819f",
-          "line": 834
+          "sha256": "538808d7399fa0277c3513fbb7fa64127cd6262a362f50669cbba00aad1442b7",
+          "line": 858
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -2987,7 +3061,7 @@
         },
         {
           "path": "web/js/modules/finance-expenses.js",
-          "sha256": "ecf577dbf7f6be195d6b5ba67c9aba761752da411b91440565537bafb29aef9b",
+          "sha256": "ae7fde892b1e72aabdb84d5ca78945a277848c0c4ade35c231fdcfcf4b10c2e9",
           "line": 12
         }
       ],

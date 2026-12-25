@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {readFile,mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {join} from 'node:path';import {tmpdir} from 'node:os';import {execFileSync} from 'node:child_process';
+import {PDFDocument} from '../web/assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs';
+import sharp from 'sharp';
+import {financePdf} from '../web/js/core/private-finance-pdf.js';
+import {eventAdmissionPdf,eventAdmissionQr,eventAdmissionPdfEligible} from '../web/js/core/event-admission-pdf.js';
+import {eventAdmissionLocales,eventAdmissionCopy} from '../web/js/i18n/event-admission-copy.js';
+const root='web/assets/demo-events/noche-impacto-barcelona';
+const png=async f=>new Uint8Array(await sharp(f).resize({width:320}).png().toBuffer());
+const logo=await png(root+'/club-fenix-logo.webp'),partner=await png(root+'/nova-combat-logo.webp'),banner=await png(root+'/banner.webp');
+const order={order_id:'qa',status:'paid',payment_verified:true,test_mode:false,access_allowed:true,event_name:'Noche de Impacto Barcelona',event_date:'2026-10-18T17:30:00Z',venue:'Palau Combat Barcelona',ticket_tier_name:'VIP',ticket_accent:'gold',organizer_name:'Club Fénix Elite',ticket_logos:[{logo_url:'/assets/test.png'},{logo_url:'/assets/test2.png'}],order_number:'DEMO-1'};
+const ticket={id:'fixture',status:'active',ticket_token:'00000000-0000-4000-8000-000000000001',ticket_code:'TICKET-QA-001'};
+assert.equal(eventAdmissionQr(ticket),'KXEVT:00000000-0000-4000-8000-000000000001');assert.equal(eventAdmissionQr({...ticket,status:'used'}),'');assert.equal(eventAdmissionQr({...ticket,status:'refunded'}),'');
+assert.ok(eventAdmissionPdfEligible(order,ticket));assert.ok(!eventAdmissionPdfEligible({...order,test_mode:null,payment_verified:false},ticket));assert.ok(!eventAdmissionPdfEligible({...order,access_allowed:false},ticket));assert.ok(eventAdmissionPdfEligible({...order,test_mode:true,access_allowed:false},{...ticket,ticket_token:null,ticket_code:null}));assert.ok(!eventAdmissionPdfEligible({...order,event_cancelled:true},ticket));assert.ok(!eventAdmissionPdfEligible({...order,status:'refunded'},ticket));assert.ok(!eventAdmissionPdfEligible(order,{...ticket,status:'void'}));
+const opts={locale:'es',logoBytes:logo,bannerBytes:banner,partnerLogoBytes:[partner]};
+const sample=await eventAdmissionPdf(order,ticket,{...opts,preview:true});
+const demoPaid=await eventAdmissionPdf({...order,test_mode:true,access_allowed:false},{...ticket,ticket_token:null,ticket_code:null},opts);
+const active=await eventAdmissionPdf(order,ticket,opts);const used=await eventAdmissionPdf(order,{...ticket,status:'used'},opts);assert.ok(active.size>used.size);
+await assert.rejects(eventAdmissionPdf({...order,event_cancelled:true},ticket,opts));
+for(const lang of eventAdmissionLocales){assert.ok(eventAdmissionCopy('digitalTicket',lang));assert.ok(eventAdmissionCopy('demoNoAccess',lang))}
+const brand={name:'Club Fénix Elite',logoBytes:logo,bannerBytes:banner,logos:['/assets/partner.png'],partnerLogoBytes:[partner]};
+const event=await financePdf({title:'DEMO · Justificante de pago',subtitle:'KXEVT-001',notice:'DEMO · Sin validez económica',brand,documentCard:{label:'TOTAL CONFIRMADO',total:'73,00 €',fields:[['Pedido','KXEVT-001'],['Evento','Noche de Impacto'],['Entradas','2 × VIP'],['Valor entradas','70,00 €'],['Gastos','3,00 €'],['Reembolsado','0,00 €'],['Fecha','17/10/2026']],notes:'No es factura.'}});
+const photo=await png('web/assets/demo-showcase/urban-warriors/urban-warriors-guantes-integrales-elite.webp');
+const receipt=await financePdf({title:'Justificante',notice:'DEMO',brand:{name:'Urban Warriors',logoBytes:logo},documentCard:{total:'119,80 €',label:'TOTAL',fields:[['Pedido','DEMO-001'],['Método','Stripe']],products:[{name:'Guantes integrales Elite',detail:'12 oz · 1 ud.',total:'49,90 €',imageBytes:photo},{name:'Casco Pro',detail:'M · 1 ud.',total:'69,90 €',imageBytes:photo}]}});
+const inv=await financePdf({title:'Borrador de factura',notice:'DEMO · No fiscal',brand,invoiceCard:{issuer:{title:'Emisor',values:['Club Fénix Elite']},recipient:{title:'Destinatario',values:['Cliente DEMO']},details:[],labels:{concept:'Concepto',base:'Base',vat:'IVA',total:'Total',notes:'Notas'},lines:[{value:'Guantes integrales Elite · 12 oz',base:'—',vat:'—',total:'49,90 €',imageBytes:photo}],totals:{base:'—',vat:'—',total:'49,90 €'},notes:'No emitida'}});
+const pdfs=[['ticket',sample,595.28,320],['ticket_demo_paid',demoPaid,595.28,320],['event',event,595.28,419.53],['receipt',receipt,595.28,419.53],['invoice',inv,595.28,841.89]];
+const tmp=await mkdtemp(join(tmpdir(),'kx-premium-check-'));
+try{for(const [name,blob,w,h] of pdfs){const data=new Uint8Array(await blob.arrayBuffer());const d=await PDFDocument.load(data);assert.deepEqual(d.getPage(0).getSize(),{width:w,height:h});assert.equal(d.getPageCount(),1);await writeFile(join(tmp,name+'.pdf'),data);try{const txt=execFileSync('pdftotext',[join(tmp,name+'.pdf'),'-'],{encoding:'utf8'});assert.match(txt,/DEMO/);if(name==='receipt')assert.match(txt,/119,80/);if(name==='event')assert.match(txt,/73,00/);if(name==='ticket'||name==='ticket_demo_paid'){assert.match(txt,/SIN CÓDIGO VÁLIDO/);assert.doesNotMatch(txt,/TICKET-QA-001/)};}catch(e){if(e.code!=='ENOENT')throw e;}}}finally{await rm(tmp,{recursive:true,force:true});}
+console.log('PASS premium renderers: branded A5 rail, product photos, A4 draft, access PDF, eight locale labels, active/used/cancelled guards and actual PDF dimensions.');

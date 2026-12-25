@@ -113,6 +113,12 @@ Deno.serve(async (request) => {
     const {data:scheduledPublished,error:scheduledError}=await supabase.rpc('publicar_comunicaciones_programadas',{p_ahora:now});if(scheduledError)throw scheduledError
     const {data:classReminders,error:classError}=await supabase.rpc('generar_recordatorios_clase',{p_ahora:now,p_horas:3});if(classError)throw classError
 
+    // Isolate failures of optional collection notices from the established dispatch pipelines.
+    // SQL is installed before release. An explicit false remains the operational kill switch.
+    if(Deno.env.get('KX_ENABLE_ONEOFF_COLLECTIONS')!=='false'&&!requestedClub){
+      const {error:oneoffDueError}=await supabase.rpc('app_kx_collection_due_internal_v1',{p_limit:200})
+      if(oneoffDueError)console.error('oneoff_collection_due_failed',oneoffDueError.code||'unknown')
+    }
     // 4) KOMBAX Commerce / Events transactional outbox. Independent from Firebase.
     const commerceEmail=await dispatchCommerceEmails(supabase)
 

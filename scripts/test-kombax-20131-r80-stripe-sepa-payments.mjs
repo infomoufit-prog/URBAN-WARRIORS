@@ -10,6 +10,7 @@ const migration=read('supabase/migration_archive/R306_no_ejecutar/269_kombax_str
 const connect=read('supabase/functions/stripe-connect/index.ts');
 const sepa=read('supabase/functions/stripe-sepa/index.ts');
 const webhook=read('supabase/functions/stripe-webhook/index.ts');
+const guardedApply=read('supabase/deploy/core_2027_showcase_reconciliation_guard_REVIEW.sql'),terminalChain=read('supabase/migration_archive/R306_no_ejecutar/20261217162000_kombax_terminal_conciliacion_r282.sql'),sepaChain=read('supabase/migration_archive/R306_no_ejecutar/269_kombax_stripe_sepa_payment_center_r80.sql');
 const center=read('web/js/modules/payments-center.js');
 const finance=read('web/js/modules/finance.js');
 const showcase=read('web/js/modules/showcase.js');
@@ -32,7 +33,7 @@ test('full IBAN is never stored in R80 schema or SEPA function payload',()=>{no(
 test('SEPA setup uses Stripe-hosted setup mode',()=>{has(sepa,"mode:'setup'");has(sepa,"payment_method_types[0]","SEPA payment method");has(sepa,"'sepa_debit'");});
 test('SEPA charges are Direct Charges on connected account',()=>{has(sepa,'},account,{idempotencyKey:`kombax-sepa-charge-${attemptId}`}');has(sepa,"payment_method_types[0]");has(sepa,"'sepa_debit'");has(sepa,"off_session:'true'");});
 test('Connect requests card and SEPA capabilities together',()=>{has(connect,'card_payments');has(connect,'sepa_debit_payments');});
-test('webhook verifies then enriches SEPA setup',()=>{has(webhook,'async function verify(');has(webhook,'setup_intent.succeeded');has(webhook,'mandate_id');has(webhook,'app_stripe_event_apply_v266');});
+test('webhook verifies then enriches SEPA setup',()=>{has(webhook,'async function verify(');has(webhook,'setup_intent.succeeded');has(webhook,'mandate_id');has(webhook,'app_kx_event_ticket_guarded_apply_v2');has(read('supabase/deploy/core_2027_event_ticket_reconciliation_guard_REVIEW.sql'),'return public.app_kx_stripe_event_stock_guarded_apply_v2(p_event,p_configured_mode)');has(read('supabase/deploy/core_2027_showcase_stock_reservations_REVIEW.sql'),'return public.app_kx_stripe_event_guarded_apply_v1(p_event,p_configured_mode)');has(guardedApply,'return public.app_stripe_event_apply_v267(p_event)');has(terminalChain,'return public.app_stripe_event_apply_v266(p_event)');});
 test('SEPA asynchronous lifecycle reconciles fee state',()=>{for(const x of ['payment_intent.processing','payment_intent.succeeded','payment_intent.payment_failed','charge.refunded','charge.dispute.created'])has(migration,x);});
 test('refund and dispute return to the original SEPA fee',()=>{has(migration,"estado='reembolsada'");has(migration,"estado='disputada'");has(migration,"v_obj->>'payment_intent'");});
 test('premium payments center exposes Stripe, card, SEPA, guide and Assist',()=>{for(const x of ['kx-payments-center','data-kx-payment-toggle','data-kx-payments-guide','data-kx-payments-assist'])has(center,x);});

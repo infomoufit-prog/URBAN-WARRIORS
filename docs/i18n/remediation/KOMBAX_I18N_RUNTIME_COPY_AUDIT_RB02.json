@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T20:28:31.936Z",
+  "generated_at": "2026-12-25T04:14:11.017Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -15,6 +15,8 @@
     "web/js/core/assist-guide-memory.js",
     "web/js/core/assist-specialists.js",
     "web/js/core/backend.js",
+    "web/js/core/brand-finance.js",
+    "web/js/core/brand-workspace.js",
     "web/js/core/capability-resolver.js",
     "web/js/core/club-invite-entry.js",
     "web/js/core/club-navigation.js",
@@ -26,6 +28,14 @@
     "web/js/core/demo-directory.js",
     "web/js/core/demo-showcase.js",
     "web/js/core/entity-pdf-text.js",
+    "web/js/core/event-admission-pdf.js",
+    "web/js/core/event-checkout-request.js",
+    "web/js/core/event-payment-documents.js",
+    "web/js/core/federation-competition-model.js",
+    "web/js/core/federation-finance-model.js",
+    "web/js/core/federation-renewals-model.js",
+    "web/js/core/federation-statistics.js",
+    "web/js/core/federation-workspace.js",
     "web/js/core/finance-adapter.js",
     "web/js/core/finance-corrections.js",
     "web/js/core/finance-math.js",
@@ -62,6 +72,7 @@
     "web/js/core/repositories.js",
     "web/js/core/security-go-live-20084.js",
     "web/js/core/showcase-continuation-r330.js",
+    "web/js/core/showcase-payment-document-model.js",
     "web/js/core/social-club-feed-scope.js",
     "web/js/core/social-identity-resolution.js",
     "web/js/core/sport-catalog-options.js",
@@ -84,6 +95,7 @@
     "web/js/modules/auth-recovery.js",
     "web/js/modules/billing-documents.js",
     "web/js/modules/brand-business.js",
+    "web/js/modules/brand-finance.js",
     "web/js/modules/brand-hub.js",
     "web/js/modules/club-counter-sales.js",
     "web/js/modules/club-group-access.js",
@@ -102,9 +114,16 @@
     "web/js/modules/entity-documents.js",
     "web/js/modules/event-connections.js",
     "web/js/modules/event-participant-chat-r315.js",
+    "web/js/modules/event-payment-documents.js",
     "web/js/modules/events.js",
+    "web/js/modules/federation-affiliations.js",
+    "web/js/modules/federation-competitions.js",
+    "web/js/modules/federation-coordination.js",
+    "web/js/modules/federation-finance.js",
     "web/js/modules/federation-hub.js",
     "web/js/modules/federation-licenses.js",
+    "web/js/modules/federation-renewals.js",
+    "web/js/modules/federation-statistics.js",
     "web/js/modules/fighter-discovery.js",
     "web/js/modules/finance-context.js",
     "web/js/modules/finance-expenses.js",
@@ -129,6 +148,10 @@
     "web/js/modules/managed-profile-hub.js",
     "web/js/modules/media-content-center.js",
     "web/js/modules/moderation-notices.js",
+    "web/js/modules/oneoff-collection-view.js",
+    "web/js/modules/oneoff-collections.js",
+    "web/js/modules/oneoff-guest.js",
+    "web/js/modules/oneoff-native.js",
     "web/js/modules/organization-billing.js",
     "web/js/modules/owner-agent-approvals.js",
     "web/js/modules/owner-content-moderation.js",
@@ -155,6 +178,7 @@
     "web/js/modules/showcase-buyer-center.js",
     "web/js/modules/showcase-cart.js",
     "web/js/modules/showcase-compliance.js",
+    "web/js/modules/showcase-payment-documents.js",
     "web/js/modules/showcase-public.js",
     "web/js/modules/showcase-seller-journey.js",
     "web/js/modules/showcase.js",
@@ -183,6 +207,7 @@
     "web/js/ui/assist-owner-learning.js",
     "web/js/ui/brand-hero.js",
     "web/js/ui/club-area-navigation.js",
+    "web/js/ui/club-finance-analysis.js",
     "web/js/ui/components.js",
     "web/js/ui/conversation-ui.js",
     "web/js/ui/entity-pdf-index.js",
@@ -197,6 +222,7 @@
     "web/js/ui/media-framing.js",
     "web/js/ui/member-enrollment-picker.js",
     "web/js/ui/mobile-push-offer.js",
+    "web/js/ui/organization-finance-charts.js",
     "web/js/ui/personal-navigation.js",
     "web/js/ui/product-catalog-view.js",
     "web/js/ui/profile-request-options.js",
@@ -211,11 +237,11 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5555,
-  "covered": 5555,
+  "phrases": 5098,
+  "covered": 5098,
   "unresolved": 0,
   "coverage": 100,
-  "skipped": 555,
+  "skipped": 585,
   "files": {
     "web/js/app.js": {
       "total": 134,
@@ -301,6 +327,18 @@
       "skipped": 5,
       "coverage": 100
     },
+    "web/js/core/brand-finance.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/core/brand-workspace.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
     "web/js/core/capability-resolver.js": {
       "total": 0,
       "covered": 0,
@@ -362,6 +400,54 @@
       "coverage": 100
     },
     "web/js/core/entity-pdf-text.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-admission-pdf.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-checkout-request.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/event-payment-documents.js": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federation-competition-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federation-finance-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federation-renewals-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federation-statistics.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/core/federation-workspace.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -583,6 +669,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/core/showcase-payment-document-model.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/core/social-club-feed-scope.js": {
       "total": 1,
       "covered": 1,
@@ -710,9 +802,15 @@
       "coverage": 100
     },
     "web/js/modules/brand-business.js": {
-      "total": 115,
-      "covered": 115,
-      "skipped": 3,
+      "total": 97,
+      "covered": 97,
+      "skipped": 7,
+      "coverage": 100
+    },
+    "web/js/modules/brand-finance.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 2,
       "coverage": 100
     },
     "web/js/modules/brand-hub.js": {
@@ -823,10 +921,40 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/modules/event-payment-documents.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 2,
+      "coverage": 100
+    },
     "web/js/modules/events.js": {
       "total": 77,
       "covered": 77,
       "skipped": 20,
+      "coverage": 100
+    },
+    "web/js/modules/federation-affiliations.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/federation-competitions.js": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/federation-coordination.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/federation-finance.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/modules/federation-hub.js": {
@@ -836,9 +964,21 @@
       "coverage": 100
     },
     "web/js/modules/federation-licenses.js": {
-      "total": 47,
-      "covered": 47,
-      "skipped": 1,
+      "total": 38,
+      "covered": 38,
+      "skipped": 3,
+      "coverage": 100
+    },
+    "web/js/modules/federation-renewals.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/federation-statistics.js": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/modules/fighter-discovery.js": {
@@ -854,8 +994,8 @@
       "coverage": 100
     },
     "web/js/modules/finance-expenses.js": {
-      "total": 36,
-      "covered": 36,
+      "total": 37,
+      "covered": 37,
       "skipped": 1,
       "coverage": 100
     },
@@ -944,9 +1084,9 @@
       "coverage": 100
     },
     "web/js/modules/kombax-events.js": {
-      "total": 834,
-      "covered": 834,
-      "skipped": 68,
+      "total": 400,
+      "covered": 400,
+      "skipped": 86,
       "coverage": 100
     },
     "web/js/modules/kombax-home.js": {
@@ -968,8 +1108,8 @@
       "coverage": 100
     },
     "web/js/modules/managed-profile-hub.js": {
-      "total": 50,
-      "covered": 50,
+      "total": 49,
+      "covered": 49,
       "skipped": 3,
       "coverage": 100
     },
@@ -980,6 +1120,30 @@
       "coverage": 100
     },
     "web/js/modules/moderation-notices.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/oneoff-collection-view.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/oneoff-collections.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 1,
+      "coverage": 100
+    },
+    "web/js/modules/oneoff-guest.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/oneoff-native.js": {
       "total": 0,
       "covered": 0,
       "skipped": 0,
@@ -1072,7 +1236,7 @@
     "web/js/modules/profile-administration.js": {
       "total": 25,
       "covered": 25,
-      "skipped": 4,
+      "skipped": 3,
       "coverage": 100
     },
     "web/js/modules/profile-conversations.js": {
@@ -1138,6 +1302,12 @@
     "web/js/modules/showcase-compliance.js": {
       "total": 27,
       "covered": 27,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/modules/showcase-payment-documents.js": {
+      "total": 0,
+      "covered": 0,
       "skipped": 0,
       "coverage": 100
     },
@@ -1309,6 +1479,12 @@
       "skipped": 0,
       "coverage": 100
     },
+    "web/js/ui/club-finance-analysis.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "coverage": 100
+    },
     "web/js/ui/components.js": {
       "total": 4,
       "covered": 4,
@@ -1390,6 +1566,12 @@
     "web/js/ui/mobile-push-offer.js": {
       "total": 2,
       "covered": 2,
+      "skipped": 0,
+      "coverage": 100
+    },
+    "web/js/ui/organization-finance-charts.js": {
+      "total": 0,
+      "covered": 0,
       "skipped": 0,
       "coverage": 100
     },

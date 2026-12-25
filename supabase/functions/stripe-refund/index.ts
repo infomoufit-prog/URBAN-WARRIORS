@@ -1,5 +1,6 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
-import {authenticatedUser,json,safeError,serviceRpc,stripe} from '../_shared/stripe.ts';
+import {configuredStripeMode} from '../_shared/stripe-environment-handler.ts';
+import {env,authenticatedUser,json,safeError,serviceRpc,stripe} from '../_shared/stripe.ts';
 
 const REFUND_COPY:Record<string,{batch:string;event:string}>={
   es:{batch:'Cancelación / reembolso de evento',event:'Cancelación de evento'},
@@ -34,9 +35,15 @@ async function runRefund(actorId:string,payload:any,requestId:string){
     p_reason:String(payload?.reason||'').slice(0,500)||null,p_restock:bool(payload?.restock),p_restock_quantity:numberOrNull(payload?.restock_quantity)||0,
     p_request_id:requestId
   });
-  if(prepared?.status==='succeeded')return {ok:true,...prepared,idempotent:true};
   if(!prepared?.refund_id||!prepared?.stripe_account_id||!prepared?.payment_intent_id||!prepared?.amount_minor)throw new Error('REFUND_PREPARE_INCOMPLETE');
-  let refund:any=null;let stripeStatus='';let finalized=false;
+  const eventMode=scope==='event'?configuredStripeMode(env().stripeConnectKey):null;
+  if(scope==='event'){
+    if(eventMode===null)throw new Error('EVENT_REFUND_MODE_UNAVAILABLE');
+    // Prepare may return an old request id; verify exact actor/order/account/mode before sending any refund.
+    await serviceRpc('app_kx_event_validate_refund_mode_v1',{p_refund_id:prepared.refund_id,p_actor_id:actorId,p_order_id:orderId,p_stripe_account:prepared.stripe_account_id,p_payment_intent:prepared.payment_intent_id,p_amount_minor:prepared.amount_minor,p_currency:prepared.currency||'EUR',p_livemode:eventMode});
+  }
+  if(prepared?.status==='succeeded')return {ok:true,...prepared,idempotent:true};
+  let refund:any=null;let stripeStatus='';let finalized=false;let verifiedEventRefund=false;
   try{
     refund=await stripe('refunds','POST',{
       payment_intent:prepared.payment_intent_id,
@@ -46,8 +53,12 @@ async function runRefund(actorId:string,payload:any,requestId:string){
       'metadata[kombax_scope]':scope,
       'metadata[kombax_order_id]':orderId
     },prepared.stripe_account_id,{idempotencyKey:`kombax-r65-refund-${prepared.refund_id}`});
+    if(scope==='event'){
+      if(!/^re_[A-Za-z0-9_]+$/.test(String(refund?.id||''))||refund?.amount!==Number(prepared.amount_minor)||String(refund?.currency||'').toLowerCase()!==String(prepared.currency||'eur').toLowerCase()||refund?.payment_intent!==prepared.payment_intent_id||refund?.metadata?.kombax_refund_id!==String(prepared.refund_id)||refund?.metadata?.kombax_scope!=='event'||refund?.metadata?.kombax_order_id!==orderId||('livemode' in (refund||{})&&refund.livemode!==eventMode)||!['succeeded','pending','failed','canceled','requires_action'].includes(String(refund?.status||'')))throw new Error('EVENT_REFUND_STRIPE_RESPONSE_MISMATCH');
+      verifiedEventRefund=true;
+    }
     stripeStatus=String(refund?.status||'');
-    const finalStatus=stripeStatus==='succeeded'?'succeeded':stripeStatus==='pending'?'processing':'failed';
+    const finalStatus=stripeStatus==='succeeded'?'succeeded':['pending','requires_action'].includes(stripeStatus)?'processing':'failed';
     const final:any=await serviceRpc('app_stripe_refund_finalize_internal_r65',{
       p_refund_id:prepared.refund_id,p_status:finalStatus,p_stripe_refund:refund,p_error:finalStatus==='failed'?String(refund?.failure_reason||'STRIPE_REFUND_FAILED'):null
     });
@@ -56,8 +67,8 @@ async function runRefund(actorId:string,payload:any,requestId:string){
     return {ok:true,refund_id:prepared.refund_id,stripe_refund_id:refund?.id||null,status:stripeStatus||finalStatus,amount_minor:prepared.amount_minor,ticket_quantity:prepared.ticket_quantity||0,...final};
   }catch(error){
     const detail=safeError(error);
-    if(!finalized){
-      const status=refund?.id&&(stripeStatus==='succeeded'||stripeStatus==='pending')?'processing':'failed';
+    if(!finalized&&(scope!=='event'||verifiedEventRefund)){
+      const status=refund?.id&&['succeeded','pending','requires_action'].includes(stripeStatus)?'processing':'failed';
       await serviceRpc('app_stripe_refund_finalize_internal_r65',{p_refund_id:prepared.refund_id,p_status:status,p_stripe_refund:refund||{},p_error:status==='failed'?detail:null}).catch(()=>{});
     }
     throw error;

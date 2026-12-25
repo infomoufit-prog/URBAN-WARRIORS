@@ -1,0 +1,22 @@
+const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve('web');const styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{for(const width of [390,540,768,1280]){
+  const page=await browser.newPage({viewport:{width,height:1170},locale:'es-ES',serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.fulfill({status:404,body:''});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"><main id="main-view"></main></div></body></html>'});const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:/\.m?js$/.test(u.pathname)?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
+  await page.goto('http://127.0.0.1:4197/');await page.evaluate(async()=>{
+    const {state}=await import('/js/core/state.js');const {backend}=await import('/js/core/backend.js');const {openEventPaymentDocument}=await import('/js/modules/event-payment-documents.js');const {accountContextChanged}=await import('/js/core/account-context.js');
+    state.session={id:'fixture-buyer',scope:'direct'};window.calls=[];
+    const snapshot={order_id:'00000000-0000-4000-8000-000000000001',order_number:'KXT-DEMO-1',event_name:'Velada de prueba',seller_name:'Organizador prueba',paid_at:'2026-12-24T21:40:00Z',quantity:2,tier:'General',currency:'EUR',unit_amount_minor:2000,face_minor:4000,buyer_service_fee_minor:200,total_minor:4200,test_mode:false};let issued=false;
+    backend.globalWriteRpc=async(name,args)=>{window.calls.push({name,args});if(args.p_confirm)issued=true;const draft=args.p_kind==='invoice_draft';return {kind:args.p_kind,formal_available:false,issued:!draft&&issued,reference:!draft&&issued?'KXEVT-PAY-KXT-DEMO-1':null,snapshot,current:{payment_status:'paid',refund_state:'not_required',refunded_minor:0,balance_minor:4200,observed_at:'2026-12-24T21:45:00Z'}}};
+    window.invalidate=()=>{state.session={id:'other',scope:'direct'};window.dispatchEvent(new CustomEvent(accountContextChanged));};
+    window.openDoc=()=>openEventPaymentDocument({orderId:snapshot.order_id,eventId:'00000000-0000-4000-8000-000000000002',role:'buyer'});window.openDoc();
+  });
+  await page.waitForSelector('canvas:not([hidden])',{timeout:15000});assert.equal(await page.locator('iframe').count(),0);assert.equal(await page.locator('a[download]').count(),1);assert.equal(await page.getByText('Emitir justificante',{exact:true}).count(),1);
+  const initial=await page.evaluate(()=>window.calls);assert.equal(initial.length,1);assert.equal(initial[0].args.p_confirm,false);
+  await page.getByText('Emitir justificante',{exact:true}).click();await page.waitForSelector('a[download="KXEVT-PAY-KXT-DEMO-1.pdf"]');await page.waitForSelector('canvas:not([hidden])');assert.equal(await page.evaluate(()=>window.calls[1].args.p_confirm),true);
+  const pdfUrl=await page.locator('a[download]').getAttribute('href');assert.ok(pdfUrl.startsWith('blob:'));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+  await page.getByRole('button',{name:'Borrador de factura'}).click();await page.waitForSelector('a[download="kombax-evento-borrador-no-fiscal.pdf"]');assert.equal(await page.evaluate(()=>window.calls[2].args.p_confirm),false);assert.equal(await page.evaluate(async u=>{try{await fetch(u);return true}catch{return false}},pdfUrl),false);
+  await page.evaluate(()=>window.invalidate());assert.equal(await page.locator('canvas').count(),0);assert.equal(await page.locator('a[download]').count(),0);assert.deepEqual(errors,[]);await page.close();console.log('PASS',width,'real modal, preview, confirm receipt, draft non-fiscal, PDF canvas and identity disposal');
+}}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

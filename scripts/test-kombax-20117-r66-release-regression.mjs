@@ -108,7 +108,7 @@ test('R65 supports partial refunds without collapsing entire orders',()=>{
 
 test('Refunds are idempotent and use direct-charge application-fee returns',()=>{
   has(refund,'kombax-r65-refund-${prepared.refund_id}');has(refund,"refund_application_fee:'true'");
-  not(refund,'reverse_transfer');has(refund,"stripeStatus==='pending'?'processing'");
+  not(refund,'reverse_transfer');has(refund,"['pending','requires_action'].includes(stripeStatus)?'processing'");
 });
 
 test('Restock is separate from the financial refund and auditable',()=>{

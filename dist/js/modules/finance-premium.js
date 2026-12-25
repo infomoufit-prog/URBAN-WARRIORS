@@ -1,3 +1,5 @@
+import {clubFinanceAnalysisHtml,bindClubFinanceAnalysis} from '../ui/club-finance-analysis.js';
+import {federationClubFinanceButton,bindFederationClubFinanceButton} from './federation-finance.js';
 import {financePdf} from '../core/private-finance-pdf.js';
 import {executiveReportInput} from '../core/finance-report-formats.js';
 import {financeReportFormatCopy as formatCopy} from '../i18n/finance-report-formats-copy.js';
@@ -217,10 +219,11 @@ export async function renderFinancePremium({openNewCharge=false,restoreNav=false
       tab==='automations'?pilotStatus().catch(()=>null):Promise.resolve(null)
     ]);
     const H=tab==='reports'?(X?.rows||[]):[];
+    const oneoff=globalThis.window?.UW_CONFIG?.release?.backendCapabilities?.oneoffCollections===true?await import('./oneoff-collections.js'):null;
     const nav=financeNavigationView(tab,{canCharge:roles().some(r=>['direccion','secretaria','economia'].includes(r)),canRegisterPayment:has(state.session,'paymentAdmin'),canHistorical:has(state.session,'paymentAdmin'),pending:D.pending_validation,locale:kxGetLocale()});
 
     let content='';
-    if(tab==='summary')content=`<div class="fv2-shell">${kpis(D.summary,D)}${financeFilterTools(R)}${filterContext(R)}<div class="fv2-dashboard-grid">${premiumPanel('HISTOGRAMA','12 meses · generado, cobrado y pendiente','Pulsa una barra, una serie o un mes para filtrar el detalle.',`<div class="fv2-desktop-chart">${histogram(D.months)}</div><div class="fv2-mobile-chart">${histogramResponsive(D.months,6)}</div>`)}${premiumPanel('RIESGO',financeLabel('Vencimientos del saldo pendiente'),'Distribución clicable del saldo pendiente.',aging(D.aging))}</div><div class="fv2-breakdowns">${premiumPanel('COMPOSICIÓN','Cargos por categoría','Cada barra filtra el dashboard completo.',categoryBreakdown(D.categories||[]))}${premiumPanel('ACTIVIDAD','Distribución por grupo / disciplina','Atribución según afiliación activa actual.',dimensionBreakdown(D))}</div>${card(`Detalle reciente · ${D.total_rows||0} cargos`,charges((D.rows||[]).slice(0,10))+`<div class="fv2-actions" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="view-all-charges">Ver todos los cargos</button></div>`)}</div>`;
+    if(tab==='summary')content=`<div class="fv2-shell">${kpis(D.summary,D)}${financeFilterTools(R)}${filterContext(R)}<div class="fv2-dashboard-grid">${premiumPanel('HISTOGRAMA','12 meses · generado, cobrado y pendiente','Pulsa una barra, una serie o un mes para filtrar el detalle.',`<div class="fv2-desktop-chart">${histogram(D.months)}</div><div class="fv2-mobile-chart">${histogramResponsive(D.months,6)}</div>`)}${premiumPanel('RIESGO',financeLabel('Vencimientos del saldo pendiente'),'Distribución clicable del saldo pendiente.',aging(D.aging))}</div>${clubFinanceAnalysisHtml(D.months,{format:money,locale:kxLocaleTag(kxGetLocale()),filters})}<div class="fv2-breakdowns">${premiumPanel('COMPOSICIÓN','Cargos por categoría','Cada barra filtra el dashboard completo.',categoryBreakdown(D.categories||[]))}${premiumPanel('ACTIVIDAD','Distribución por grupo / disciplina','Atribución según afiliación activa actual.',dimensionBreakdown(D))}</div>${card(`Detalle reciente · ${D.total_rows||0} cargos`,charges((D.rows||[]).slice(0,10))+`<div class="fv2-actions" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="view-all-charges">Ver todos los cargos</button></div>`)}</div>`;
     const note=localizeSystemText('Elige un cargo pendiente y pulsa Registrar cobro para anotar el pago recibido.',kxGetLocale());
     if(tab==='charges'&&filters.estado==='pendiente_abierto'&&has(state.session,'paymentAdmin'))content='<p class="fv2-quick-payment-note">'+esc(note)+'</p>';
     if(tab==='charges')content+=`${financeFilterTools(R)}${filterContext(R)}${card(`Cargos · ${D.total_rows||0}`,charges(D.rows)+pagination(D))}`;
@@ -229,9 +232,11 @@ export async function renderFinancePremium({openNewCharge=false,restoreNav=false
     if(tab==='methods')content=paymentCenterSummaryHtml(connect,{subjectType:'club',title:t('payments.title')});
     if(tab==='receipts')content=`${explorerToolbar(X)}${card('Recibos',receipts(X?.rows||[])+explorerPager(X))}`;
     if(tab==='reports')content=`${explorerToolbar(X)}${reportsPanel(F,H,R)}${explorerPager(X)}`;
-    setMainHtml(`${pageHeader(F.finance_reports_enabled?'Finanzas Premium':'Finanzas',nav.heading,nav.actions+expenseButton()+billingDocButton(),'Economía')}${tabs()}${nav.pending}${content}${nav.help}`);
+    setMainHtml(`${pageHeader(F.finance_reports_enabled?'Finanzas Premium':'Finanzas',nav.heading,nav.actions+(oneoff?.collectionAdminButton()||'')+expenseButton()+billingDocButton()+federationClubFinanceButton(),'Economía')}${tabs()}${nav.pending}${content}${nav.help}`);
 
+    oneoff?.bindCollectionAdmin();
     bindExpenseButton();
+    bindFederationClubFinanceButton();
     bindBillingDocs(renderFinancePremium);
     document.getElementById('finance-guide-canonical')?.addEventListener('click',openFinanceGuide);
     document.getElementById('finance-guide-download')?.addEventListener('click',downloadFinanceGuide);
@@ -247,6 +252,7 @@ export async function renderFinancePremium({openNewCharge=false,restoreNav=false
     document.getElementById('quick-register-payment')?.addEventListener('click',()=>{if(!has(state.session,'paymentAdmin'))return;resetFinanceFilters();filters.year='';filters.estado='pendiente_abierto';tab='charges';renderFinancePremium()});
     document.getElementById('view-all-charges')?.addEventListener('click',()=>{tab='charges';offset=0;renderFinancePremium()});
     document.querySelectorAll('[data-kpi-kind]').forEach(b=>b.addEventListener('click',()=>{const kind=b.dataset.kpiKind,value=b.dataset.kpiFilter||'';if(kind==='clear'){filters.estado='';filters.aging=''}else if(kind==='estado'){filters.estado=filters.estado===value?'':value}else if(kind==='aging'){filters.aging=filters.aging===value?'':value}offset=0;renderFinancePremium()}));
+    bindClubFinanceAnalysis(document,(year,month)=>{const same=String(filters.year||'')===year&&String(filters.month||'')===month;filters.year=year;filters.month=same?'':month;offset=0;renderFinancePremium()});
     document.querySelectorAll('[data-chart-point]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();filters.month=b.dataset.month||'';filters.estado=b.dataset.state||'';offset=0;renderFinancePremium()}));
     document.querySelectorAll('[data-chart-month]').forEach(b=>b.addEventListener('click',()=>{const x=String(b.dataset.chartMonth||'');filters.month=filters.month===x?'':x;offset=0;renderFinancePremium()}));
     document.querySelectorAll('[data-hist-month]').forEach(b=>b.addEventListener('click',()=>{filters.month=String(b.dataset.histMonth||'');filters.estado=String(b.dataset.histState||'');offset=0;renderFinancePremium()}));

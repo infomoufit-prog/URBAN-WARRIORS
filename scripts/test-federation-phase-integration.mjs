@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {openIsolatedPg,waitForLock} from './test-embedded-pg-helper.mjs';
+// Combined migration fixture uses production metadata column names and synthetic actors only.
+// Authority helpers are stand-ins; no remote URLs, accounts, transaction attempts or payments.
+const {db,secondConnection}=await openIsolatedPg({label:'kx-fed-phases'});
+const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+const [F,C,A,B,OUT,M,H,L,E]=[1,2,10,11,12,20,21,22,23].map(id);
+let checks=0;const same=(a,b)=>{assert.deepEqual(a,b);checks++};
+const deny=async p=>{await assert.rejects(p);checks++};
+const query=(sql,args)=>db.query(sql,args);
+const actor=u=>query("select set_config('app.actor',$1,false)",[u]);
+const rpc=async(name,args)=>{const marks=args.map((_,i)=>'$'+(i+1)+(i===args.length-1?'::jsonb':''));return (await query('select public.'+name+'('+marks.join(',')+') as r',args)).rows[0].r};
+const sideId=s=>s==='club'?C:F;
+const aff=(side,action='state',p={})=>rpc('app_kx_fed_aff_v1',[sideId(side),side,action,JSON.stringify(p)]);
+const fin=(side,action='list',p={})=>rpc('app_kx_fed_finance_v1',[sideId(side),side,action,JSON.stringify(p)]);
+let R;const coord=(side,action='state',p={})=>rpc('app_kx_fed_coord_v1',[R,side,action,JSON.stringify(p)]);
+const renew=(action='list',p={})=>rpc('app_kx_fed_renewals_v1',[F,action,JSON.stringify(p)]);
+const comp=(action='list',event=null,revision=null,key=null,p=null)=>rpc('app_kx_fed_competitions_v1',[F,action,event,revision,key,JSON.stringify(p)]);
+try{
+await db.exec(`
+create role anon;create role authenticated;create schema auth;
+create table auth.users(id uuid primary key,deleted_at timestamptz,banned_until timestamptz,is_anonymous boolean);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('app.actor',true),'')::uuid$$;
+create table public.clubes(id uuid primary key,activo boolean not null,nombre text not null);
+create table public.perfiles_club_publicos(club_id uuid primary key,slug text,nombre_publico text,visible boolean,moderacion_oculta boolean);
+create table public.perfiles_kombax_directos(id uuid primary key,tipo text,estado text,verificacion_estado text,nombre_publico text,slug text,perfil_id uuid,moderacion_estado text not null default 'normal',workflow_estado text not null default 'verified');
+create table public.kombax_federation_club_relationships_v200(id uuid primary key default gen_random_uuid(),federation_profile_id uuid not null,club_id uuid not null,status text,relationship_label text,private_note text not null,requested_by uuid,approved_by uuid,updated_at timestamptz not null default now(),unique(federation_profile_id,club_id));
+create table public.miembros_club(club_id uuid,perfil_id uuid,activo boolean,rol text);
+create table public.kombax_federation_team_v200(federation_profile_id uuid,perfil_id uuid,role_code text,status text,accepted_at timestamptz,revoked_at timestamptz);
+create table public.kombax_federation_role_capabilities_v200(role_code text,capability_key text);
+create table public.test_permissions(actor uuid,scope uuid,cap text);
+create function public.app_kombax_federation_team_has_capability_v200(uuid,text) returns boolean language sql stable as $$select exists(select 1 from public.test_permissions where actor=auth.uid() and scope=$1 and cap=$2)$$;
+create function public.app_kombax_club_federation_staff_v200(uuid) returns boolean language sql stable as $$select exists(select 1 from public.test_permissions where actor=auth.uid() and scope=$1 and cap='club.staff')$$;
+create table public.socios(id uuid primary key,club_id uuid,perfil_id uuid,estado text,fecha_baja date);
+create table public.kombax_federation_licenses_v200(id uuid primary key default gen_random_uuid(),federation_profile_id uuid,club_id uuid,holder_profile_id uuid,holder_club_member_id uuid,holder_direct_profile_id uuid,holder_name text not null,discipline text not null,category text not null,license_number text,season text not null,issue_date date,valid_from date,expires_at date,status text,verification_status text,administrative_note text,created_by uuid,updated_at timestamptz not null default now());
+create table public.kombax_federation_license_audit_v200(id bigint generated always as identity primary key,federation_profile_id uuid,license_id uuid,actor_profile_id uuid,action text,entity_type text,entity_id uuid,previous_state jsonb,next_state jsonb,detail jsonb);
+create table public.kombax_eventos_publicos(id uuid primary key,creador_tipo text,creador_perfil_directo_id uuid,tipo text,nombre text,estado text,fecha_inicio timestamptz,fecha_fin timestamptz,municipio text);
+create table public.kombax_evento_participantes_publicos(id uuid primary key,evento_id uuid,estado_inscripcion text,peso numeric);
+create table public.kombax_evento_combates_publicos(id uuid primary key,evento_id uuid,estado text,resultado_estado text,resultado_publicado_en timestamptz);
+create function public.app_kombax_eventos_sujeto_puede_organizar_v160(text,uuid) returns boolean language sql stable as $$select $1='perfil_directo' and exists(select 1 from public.perfiles_kombax_directos d where d.id=$2 and d.perfil_id=auth.uid() and d.estado='activo' and d.verificacion_estado='verificado' and d.workflow_estado in ('verified','limited'))$$;
+create function public.app_kombax_evento_puede_gestionar_v160(uuid) returns boolean language sql stable as $$select exists(select 1 from public.kombax_eventos_publicos e where e.id=$1 and public.app_kombax_eventos_sujeto_puede_organizar_v160(e.creador_tipo,e.creador_perfil_directo_id))$$;
+insert into auth.users values('${A}',null,null,false),('${B}',null,null,false),('${OUT}',null,null,false);
+insert into public.clubes values('${C}',true,'DEMO Club Atlas');
+insert into public.perfiles_club_publicos values('${C}','demo-club-atlas','DEMO Club Atlas',true,false);
+insert into public.perfiles_kombax_directos(id,tipo,estado,verificacion_estado,nombre_publico,slug,perfil_id) values('${F}','federacion','activo','verificado','DEMO Federación Norte','demo-federacion-norte','${A}');
+insert into public.test_permissions values('${A}','${F}','federation.clubs.manage'),('${A}','${F}','federation.team.communications'),('${A}','${F}','federation.team.finance'),('${A}','${F}','federation.licenses.read'),('${A}','${F}','federation.licenses.review'),('${B}','${C}','club.staff');
+insert into public.miembros_club values('${C}','${B}',true,'direccion');
+insert into public.socios values('${M}','${C}','${H}','activo',null);
+insert into public.kombax_federation_licenses_v200(id,federation_profile_id,club_id,holder_profile_id,holder_club_member_id,holder_name,discipline,category,license_number,season,issue_date,valid_from,expires_at,status,verification_status,administrative_note,created_by) values ('${L}','${F}','${C}','${H}','${M}','Fixture A','Kickboxing','Senior','old-a','season-old',current_date-360,current_date-360,current_date-1,'expired','verified','previous note','${A}');
+insert into public.kombax_eventos_publicos values('${E}','perfil_directo','${F}','campeonato','DEMO campeonato','inscripciones_abiertas','2027-01-08Z','2027-01-10Z','Girona');
+`);
+for(const phase of ['affiliations','coordination','finance_offers','renewals','competitions'])await db.exec(await readFile(new URL('../supabase/deploy/core_2027_federation_'+phase+'_REVIEW.sql',import.meta.url),'utf8'));
+same((await query("select count(*)::int as n from pg_trigger where tgrelid='public.kombax_federation_club_relationships_v200'::regclass and not tgisinternal")).rows[0].n,3);
+await actor(A);same((await fin('federation')).clubs_total,0);same((await renew()).total,0);
+const proposal={target_id:C,request_key:id(100),duration_months:12,kind:'affiliation',relationship_label:'Afiliado',shared_message:'Temporada'};
+const pending=await aff('federation','request',proposal);
+same((await fin('federation')).clubs_total,0);await deny(aff('federation','accept',{id:pending.request_id}));
+await actor(B);const approved=await aff('club','accept',{id:pending.request_id});
+const term=approved.terms.find(x=>x.state==='active');same(Boolean(term),true);
+R=(await query('select id from public.kombax_federation_club_relationships_v200')).rows[0].id;
+same((await query('select relationship_id from kx_fed_aff_private.terms where id=$1',[term.id])).rows[0].relationship_id,R);
+await actor(A);same((await fin('federation')).clubs_total,1);same((await renew()).total,1);
+same((await coord('federation','enable')).active,false);await deny(coord('federation','create',{request_key:id(101),topic:'licenses',subject:'Trámite',body:'Revisión'}));
+const tariff=(await fin('federation','tariff_create',{request_key:id(102),kind:'affiliation',label:'Afiliación anual',season:'2027',discipline:'',category:'',amount_minor:1200})).changed_id;
+const date=(await query("select (current_date+90)::text due,(current_date+1)::text start,(current_date+365)::text finish")).rows[0];
+const fee={request_key:id(103),tariff_id:tariff,relationship_id:R,quantity:1,due_on:date.due};
+const acceptedId=(await fin('federation','offer',fee)).changed_id;
+await actor(B);same((await fin('club')).offers[0].status,'offered');same((await coord('club','enable')).active,true);
+const accepted=await fin('club','accept',{id:acceptedId});same(accepted.offers[0].status,'accepted');same(accepted.payment_executed,false);
+await actor(A);const requestId=(await coord('federation','create',{request_key:id(104),topic:'licenses',subject:'Trámite',body:'Revisión'})).request_id;
+const offerId=(await fin('federation','offer',{...fee,request_key:id(105)})).changed_id;
+const preview=await renew('preview',{source_ids:[L],season:'2027',valid_from:date.start,expires_at:date.finish});same(preview.can_confirm,true);
+same((await comp()).total,1);
+await actor(B);same((await coord('club')).requests[0].id,requestId);
+if(secondConnection){
+ // Hold formal withdrawal uncommitted; competing fee acceptance must block then fail.
+ await secondConnection.query("select set_config('app.actor',$1,false)",[B]);
+ await db.exec('begin');same((await aff('club','withdraw',{id:term.id})).terms[0].state,'withdrawn');
+ const attempt=secondConnection.query('select public.app_kx_fed_finance_v1($1,$2,$3,$4::jsonb) as r',[C,'club','accept',JSON.stringify({id:offerId})]).then(()=>false,()=>true);
+ same(await waitForLock(db,secondConnection),true);await db.exec('commit');same(await attempt,true);
+}else{same((await aff('club','withdraw',{id:term.id})).terms[0].state,'withdrawn');await deny(fin('club','accept',{id:offerId}));}
+same((await query('select status from public.kombax_federation_club_relationships_v200 where id=$1',[R])).rows[0].status,'ended');
+await deny(coord('club'));same((await fin('club')).offers.find(x=>x.id===offerId).status,'cancelled');same((await fin('club')).offers.find(x=>x.id===acceptedId).status,'accepted');same((await fin('club')).payment_executed,false);await deny(fin('club','accept',{id:offerId}));
+await actor(A);same((await fin('federation')).clubs_total,0);same((await renew()).total,0);await deny(renew('confirm',{preview_id:preview.preview_id,confirmed:true}));same((await comp()).total,1);
+const reused=await aff('federation','request',{...proposal,request_key:id(106)});await actor(B);same((await aff('club','accept',{id:reused.request_id})).terms.filter(x=>x.state==='active').length,1);
+same((await coord('club')).active,false);same((await coord('club')).requests,[]);await deny(fin('club','accept',{id:offerId}));
+await actor(A);same((await coord('federation','enable')).active,false);await actor(B);same((await coord('club','enable')).active,true);
+await actor(A);const nextOffer=(await fin('federation','offer',{...fee,request_key:id(107)})).changed_id;
+await db.exec(`update public.kombax_federation_club_relationships_v200 set status='paused' where id='${R}';update public.kombax_federation_club_relationships_v200 set status='active' where id='${R}'`);
+same((await aff('federation')).terms.some(x=>x.state==='active'),false);same((await coord('federation')).active,false);same((await coord('federation')).requests,[]);await actor(B);await deny(fin('club','accept',{id:nextOffer}));same((await fin('club')).offers.find(x=>x.id===nextOffer).status,'cancelled');
+same((await query('select count(*)::int n from public.kombax_federation_licenses_v200')).rows[0].n,1);
+await actor(OUT);await deny(aff('federation'));await deny(coord('federation'));await deny(fin('federation'));await deny(renew());await deny(comp());
+console.log(`PASS ${checks} integrated federation phases · all five staged migrations · bilateral affiliation, coordination, provisional fees, renewal previews and competition scope · withdrawal/pause invalidation${secondConnection?' and real concurrent transactions':''}`);
+}finally{await db.close();}

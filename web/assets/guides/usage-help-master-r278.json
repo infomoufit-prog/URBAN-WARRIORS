@@ -1646,8 +1646,8 @@
         "La verificación, el archivo privado y la actividad son estados distintos; consulta el checklist de activación sin conceder derechos por el estado mostrado."
       ],
       "rules": [
-        "Comprueba la cuenta, el espacio y la identidad activos.",
-        "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados."
+        "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
+        "Renovación masiva: revisa la vista previa, temporada y fechas; confirmar crea borradores pendientes de la aprobación correspondiente, no licencias oficiales ni cobros."
       ],
       "roles": [
         "todos"
@@ -1658,7 +1658,7 @@
       "types": [
         "federacion"
       ],
-      "concept": "Gestión de federación y licencias",
+      "concept": "Mi Federación presenta indicadores y herramientas del ámbito institucional autorizado. Las nuevas funciones solo están disponibles después de activar sus servicios y comprobar las migraciones; no conceden acceso a la gestión privada de los clubes.",
       "explanations": [
         {
           "title": "Federación: clubes, federados y licencias",
@@ -1745,8 +1745,8 @@
       "concept": "Un cargo es un importe que el club registra a nombre de un alumno o familia por una cuota, matrícula u otro concepto. Crearlo no mueve dinero ni significa que ya esté pagado.",
       "purpose": "Sirve para saber qué importe corresponde pagar, por qué concepto y en qué fecha.",
       "rules": [
-        "Revisa alumno o familia destinatarios, concepto, importe y fecha antes de confirmar.",
-        "Si se pierde la conexión, comprueba primero si el cargo ya existe antes de repetirlo."
+        "Comprueba destinatario, importe, concepto, fecha y método habilitado. La tarjeta requiere además la activación independiente del checkout y un vendedor preparado.",
+        "El cliente usa el enlace autorizado o sigue las instrucciones de pago. Si el checkout está pausado, no prometas crear un enlace nuevo o QR."
       ],
       "explanations": [
         {
@@ -1793,8 +1793,8 @@
       "concept": "Registrar un pago deja constancia del dinero recibido y de su relación con un cargo. No es lo mismo que crear el cargo ni implica por sí solo un cobro bancario.",
       "purpose": "Sirve para que el club pueda revisar y conciliar lo recibido con lo que estaba pendiente.",
       "rules": [
-        "En Finanzas, pulsa Registrar cobro y elige un cargo pendiente.",
-        "Confirma el importe y el método del pago recibido; revisa el saldo restante si fue parcial."
+        "Revisa destinatario y registro exactos.",
+        "Confirma efectivo o transferencia solo si el club ha recibido el dinero; el aviso del cliente no prueba recepción."
       ],
       "explanations": [
         {

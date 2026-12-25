@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {clubFinanceAnalysisRows,clubFinanceAnalysisHtml} from '../web/js/ui/club-finance-analysis.js';
+import {clubFinanceAnalysisCopy,clubFinanceAnalysisKeys} from '../web/js/i18n/club-finance-analysis-copy.js';
+const rows=[{mes:'2026-03-01',generado:100,cobrado:80,pendiente:20},{mes:'2025-12-01',generado:100,cobrado:110,pendiente:0},{mes:'2026-01-01',generado:200,cobrado:50,pendiente:150},{mes:'2026-02-01',generado:0,cobrado:0,pendiente:null},{mes:'malformed',generado:1,cobrado:2},{mes:'2026-01-01',generado:500,cobrado:0}];
+const result=clubFinanceAnalysisRows(rows);assert.deepEqual(result.map(r=>r.month),['2025-12','2026-01','2026-02','2026-03']);assert.deepEqual(result.map(r=>r.ratio),[1.1,.25,null,.8]);assert.equal(result[2].pending,null);
+const html=clubFinanceAnalysisHtml(rows,{format:n=>String(n),locale:'es-ES',filters:{year:'2026',month:'1'}});assert.match(html,/data-club-analysis-year="2025"/);assert.match(html,/110/);assert.match(html,/aria-pressed="true"[^>]+data-club-analysis-year="2026" data-club-analysis-month="1"/);assert.match(html,/data-club-analysis-sort/);assert.doesNotMatch(html,/malformed/);
+for(const locale of ['es','en','fr','pt','it','de','th','fil'])for(const key of clubFinanceAnalysisKeys)assert.ok(clubFinanceAnalysisCopy(key,locale));
+const code=await readFile(new URL('../web/js/modules/finance-premium.js',import.meta.url),'utf8');assert.match(code,/clubFinanceAnalysisHtml\(D\.months/);assert.match(code,/bindClubFinanceAnalysis\(document,/);assert.match(code,/filters\.year=year;filters\.month=same\?'':month/);
+console.log('PASS club finance analysis uses real monthly metrics, unknown ratios, full year/month selection, sorting wiring and 8 locales');

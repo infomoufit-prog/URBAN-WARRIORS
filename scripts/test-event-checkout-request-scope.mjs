@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createEventCheckoutRequestScope} from '../web/js/core/event-checkout-request.js';
+let n=0;
+const gen=()=>`00000000-0000-4000-8000-${String(++n).padStart(12,'0')}`;const scope=createEventCheckoutRequestScope('event',gen);
+const first=scope('vip',2);assert.equal(scope('vip',2),first);assert.equal(n,1);
+assert.notEqual(scope('general',2),first);assert.notEqual(scope('vip',3),first);assert.equal(scope('vip',2),first);assert.equal(n,3);
+assert.notEqual(createEventCheckoutRequestScope('event',gen)('vip',2),first);
+assert.throws(()=>scope('vip',0));assert.throws(()=>scope('vip',21));assert.throws(()=>scope('vip',1.5));assert.throws(()=>createEventCheckoutRequestScope('',gen)(null,1));assert.throws(()=>createEventCheckoutRequestScope('event',()=> 'bad')(null,1));
+assert.match(createEventCheckoutRequestScope('event')(null,1),/^[0-9a-f]{8}-/);
+const ui=await readFile(new URL('../web/js/modules/kombax-events.js',import.meta.url),'utf8');const repo=await readFile(new URL('../web/js/core/repositories.js',import.meta.url),'utf8');assert.match(ui,/createEventCheckoutRequestScope\(event.id\)/);assert.match(ui,/requestFor\(category\?\.id\|\|null,quantity\)/);assert.match(repo,/kind==='event_ticket'&&options\?\.request_id\?String\(options.request_id\)/);
+console.log('PASS stable exact Event checkout request ID scoped to widget, new choice id, strict secure UUID; club and Showcase request handling unchanged.');

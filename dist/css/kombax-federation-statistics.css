@@ -1,0 +1,27 @@
+/* Institutional snapshot, private aggregate report. */
+.kx-fed-statistics{display:grid;gap:12px;min-width:0;color:#e3eaf3;overflow-wrap:anywhere}
+.kx-fed-statistics h2,.kx-fed-statistics h3,.kx-fed-statistics p{margin:0}
+.kx-fed-stat-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:linear-gradient(145deg,#17263b,#101620);border:1px solid #334d69;border-radius:16px;padding:20px;box-shadow:inset 3px 0 #72a8e8}
+.kx-fed-stat-hero small{display:block;color:#9ac8fc;font-size:.73rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.kx-fed-stat-hero h2{margin:7px 0;font-size:clamp(1.3rem,3vw,2rem)}
+.kx-fed-stat-hero p,.kx-fed-stat-hero span{display:block;color:#b8c5d5;font-size:.83rem;margin-top:8px}
+.kx-fed-stat-note{font-size:.82rem;color:#c0ccda;border-left:3px solid #7baeea;background:#132132;border-radius:6px;padding:13px}
+.kx-fed-stat-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:9px}
+.kx-fed-stat-kpis article{min-width:0;background:#111b29;border:1px solid #34465d;border-radius:12px;padding:13px}
+.kx-fed-stat-kpis small{display:block;color:#becbdc;font-size:.75rem;line-height:1.28}
+.kx-fed-stat-kpis strong{display:block;color:#f5f9ff;font-size:clamp(1.3rem,3vw,2rem);margin-top:5px}
+.kx-fed-stat-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.kx-fed-stat-filters label{min-width:0;font-size:.8rem;color:#c1cfdf;font-weight:600}
+.kx-fed-stat-filters select{display:block;width:100%;min-height:44px;background:#0d1520;color:#edf4fd;border:1px solid #42536a;border-radius:8px;margin-top:5px;padding:8px}
+.kx-fed-stat-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kx-fed-stat-chart{background:#121c29;border:1px solid #2f4259;border-radius:12px;padding:16px;min-width:0}
+.kx-fed-stat-chart h3{margin-bottom:13px;color:#dfeafa;font-size:.98rem}
+.kx-fed-stat-bars{display:grid;gap:10px;max-height:360px;overflow-y:auto;padding-right:3px}
+.kx-fed-stat-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;font-size:.78rem;color:#cbd9e8;align-items:center}
+.kx-fed-stat-bar b{font-variant-numeric:tabular-nums;color:#eef6ff;font-size:.75rem}
+.kx-fed-stat-bar i{grid-column:1/-1;height:8px;background:#293548;border-radius:99px;overflow:hidden}
+.kx-fed-stat-bar em{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,#659ee8,#89d5e8)}
+.kx-fed-stat-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:6px 0 2px}
+.kx-fed-statistics button{min-height:44px}
+.kx-fed-statistics [data-stat-message]:empty{display:none}
+@media(max-width:600px){.kx-fed-stat-hero{flex-direction:column;padding:14px}.kx-fed-stat-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-fed-stat-charts{grid-template-columns:1fr}.kx-fed-stat-actions>button{flex:1 1 140px}}

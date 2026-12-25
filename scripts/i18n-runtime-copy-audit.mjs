@@ -32,6 +32,11 @@ function extract(file){
 }
 // Exact extractor false positives: verify the source context and all corresponding visible copy.
 const verifiedFragments=[
+ // Extractor crosses quotes in these exact object keys/translated expressions; no literal UI copy.
+ ["web/js/modules/kombax-events.js", "].includes(fresh.estado)?t(", "].includes(fresh.estado)?t('events.cartelera.notPublic'):t('events.cartelera.publicMissing')", []],
+ ["web/js/modules/kombax-events.js", ",cartel:", "const previews={banner:'',cartel:''}", []],
+ ["web/js/modules/kombax-events.js", "+assistScope.id,estado:", "sujeto:assistScope.type+':'+assistScope.id,estado:'borrador',visibilidad:'invitacion'", []],
+ ["web/js/modules/kombax-events.js", ",nombre:name,logo_url:safeExternal(wrap.querySelector(", "origen:'externa',nombre:name,logo_url:safeExternal(wrap.querySelector('#kx-external-logo').value)", []],
  ['web/js/modules/platform-admin.js',',marca:',"competidor:'Competidor',marca:'Marca'",['Competidor','Marca']],
  ['web/js/modules/platform-admin.js',"}`; }await repos.platformAdmin.reviewApplication(app.id,v.estado,motivo);toast(".replace('; }',';}'),"await repos.platformAdmin.reviewApplication(app.id,v.estado,motivo);toast('Solicitud actualizada')",['Solicitud actualizada']],
  ['web/js/modules/platform-admin.js','} · revisión privada KOMBAX`,width:',"subtitle:`${app.estado} · revisión privada KOMBAX`,width:",['under_review · revisión privada KOMBAX']],
