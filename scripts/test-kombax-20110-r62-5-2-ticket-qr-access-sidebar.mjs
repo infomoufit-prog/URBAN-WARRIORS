@@ -41,7 +41,7 @@ assert.match(shared,/BarcodeDetector/);
 assert.match(shared,/getUserMedia/);
 assert.match(read('web/js/modules/event-ticket-access-reader.js'),/createSportQrCamera/);
 assert.match(events,/Escanear QR/);
-assert.match(events,/Control de acceso · QR/);
+assert.match(events,/SC\('ticketAccessTitle'\)/);
 assert.match(events,/KOMBAX actúa como plataforma tecnológica de ticketing/);
 assert.match(events,/El importe facial de la entrada se procesa mediante Stripe para la cuenta de cobro del organizador/);
 assert.match(events,/KOMBAX percibe únicamente los gastos de gestión y, cuando corresponda según el plan, la tarifa de plataforma configurada/);

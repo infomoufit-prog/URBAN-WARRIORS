@@ -152,6 +152,10 @@ function humanErrorSpanish(error) {
 }
 
 export function humanError(error) {
+  if(technicalError(error).trim()===t('club.attendance.checkinDayHint'))return t('club.attendance.checkinDayHint');
+  if(technicalError(error).trim()===t('club.attendance.checkinInvalidCode'))return t('club.attendance.checkinInvalidCode');
+  if(/El check-in solo está disponible el día de la sesión/i.test(technicalError(error)))return t('club.attendance.checkinDayHint');
+  if(/El código de acceso no es correcto/i.test(technicalError(error)))return t('club.attendance.checkinInvalidCode');
   if(/SOCIAL_FREE_MONTHLY_LIMIT_3/.test(technicalError(error)))return t('marketing.space.quotaNote');
   return localizeSystemText(humanErrorSpanish(error), getLocale());
 }

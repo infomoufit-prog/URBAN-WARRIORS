@@ -107,3 +107,10 @@ let passed=0;
 for(const [name,fn] of tests){try{fn();console.log(`✓ ${name}`);passed++;}catch(error){console.error(`✗ ${name}`);console.error(error.message);}}
 console.log(`\nR72 EVENTS OPERATIONS CENTER: ${passed}/${tests.length} passed`);
 if(passed!==tests.length)process.exit(1);
+
+// Independent sports roster control even when Ticketing is off.
+assert.ok(events.includes("eventOpsTool('sportControl',SC('title')"));
+assert.ok(events.includes("if(scope)void openEventSportControl(scope,{onBack:()=>renderEventOperationsCenter(event.id,row)})"));
+assert.ok(events.includes("else void openParticipantManager(event)"));
+assert.ok(events.includes("eventOpsTool('access',SC('ticketAccessTitle')")&&events.includes("locked:!ticketingOps,reason:'ticketing',iconName:'checkin'"));
+console.log('PASS sports control separate from ticket QR');

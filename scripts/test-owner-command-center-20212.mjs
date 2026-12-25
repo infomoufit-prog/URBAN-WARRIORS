@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {ownerGroupForId,ownerHqUrl} from '../web/js/ui/owner-command-center.js';
+import {ownerGroupForId,ownerHqUrl,ownerAnalyticsFreshness,ownerAnalyticsSeries} from '../web/js/ui/owner-command-center.js';
 import {ownerCommandCenterKeys,ownerCommandCenterCopy} from '../web/js/i18n/owner-command-center-copy.js';
 import {ownerReportExtraSources,localizeOwnerReportExtra} from '../web/js/i18n/owner-report-copy.js';
 import {ownerDashboardPdf,ownerDashboardSnapshot,ownerReportNumber,ownerReportSeries} from '../web/js/core/owner-dashboard-report.js';
@@ -8,6 +8,14 @@ import {readFileSync,writeFileSync} from 'node:fs';
 const s=readFileSync(new URL('../web/js/modules/platform-admin.js',import.meta.url),'utf8');
 for(const [id,group] of [['owner-summary','overview'],['owner-verifications','identities'],['owner-sport-id','identities'],['owner-event-publication','business'],['owner-showcase','business'],['owner-agents','intelligence'],['owner-analytics','intelligence'],['owner-privacy','operations'],['owner-readiness','operations'],['owner-support-entity','operations']]){assert.equal(ownerGroupForId(id),group);assert.ok(s.includes(id),id);}
 assert.match(s,/state\.session!==openedSession/);assert.match(s,/bindOwnerSectionAccordions\(box\);mountOwnerCommandCenter/);
+assert.deepEqual(ownerAnalyticsFreshness({latest:{metric_date:'2026-12-25'}},Date.parse('2026-12-25T21:00:00Z')),{date:'2026-12-25',stale:false});
+assert.deepEqual(ownerAnalyticsFreshness({latest:{metric_date:'2026-12-24'}},Date.parse('2026-12-25T21:00:00Z')),{date:'2026-12-24',stale:false});
+assert.deepEqual(ownerAnalyticsFreshness({latest:{metric_date:'2026-11-05'}},Date.parse('2026-12-25T21:00:00Z')),{date:'2026-11-05',stale:true});
+for(const invalid of ['2026-02-31','2026-12-26',''])assert.deepEqual(ownerAnalyticsFreshness({latest:{metric_date:invalid}},Date.parse('2026-12-25T21:00:00Z')),{date:null,stale:true});
+const chart=ownerAnalyticsSeries([{metric_date:'2026-12-01',sessions:0},{metric_date:'2026-12-02',sessions:null},{metric_date:'2026-12-03',sessions:2},{metric_date:'2026-12-05',sessions:3},{metric_date:'2026-12-06',sessions:4}],'sessions');
+assert.deepEqual(chart.rows.map(r=>r.value),[0,null,2,3,4]);assert.deepEqual(chart.segments.map(r=>r.length),[1,1,2]);assert.equal(chart.max,4);
+assert.equal(ownerAnalyticsSeries([{metric_date:'2026-12-01',sessions:null}],'sessions').max,null);
+assert.equal(ownerAnalyticsSeries([{metric_date:'2026-12-01',sessions:0}],'sessions').max,0);
 assert.equal(ownerHqUrl,'https://kombax-hq-workspace.infomoufit.chatgpt.site');
 for(const lang of ['es','en','fr','pt','it','de','th','fil'])for(const key of ownerCommandCenterKeys)assert.ok(ownerCommandCenterCopy(key,lang));
 for(const lang of ['en','fr','pt','it','de','th','fil'])for(const source of ownerReportExtraSources)assert.ok(localizeOwnerReportExtra(source,lang),lang+' '+source);

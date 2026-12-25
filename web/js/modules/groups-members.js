@@ -1,3 +1,4 @@
+import {studentInviteCopy as SI} from '../i18n/student-invite-copy.js';
 import {clubCardManagerEntryHtml,clubCardManagerEntryAvailable} from '../ui/club-card-entry.js';
 import {chusAdminCopy} from '../i18n/chus-admin-copy.js';
 import {maskContactEmail} from '../core/admin-display-privacy.js';
@@ -106,6 +107,7 @@ export async function renderMembers(){
       },width:'900px'});
       window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
       selection=mountMemberEnrollmentPicker(modal.form,{...relations,enrollments,memberId:m.id,allowWithoutGroup:true});
+      modal.form.querySelector('.form-grid')?.insertAdjacentHTML('beforeend',`<div class="field full alert alert-info"><span>${esc(SI('identityHelp'))}</span></div>`);
     };
     document.getElementById('student-email-invite')?.addEventListener('click',()=>openFutureStudentInvite(studentInvites,reload));
     if(can)bindStudentInvitePanel(studentInvites,members,ageFromDob,reload);

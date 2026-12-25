@@ -9,10 +9,10 @@ for(const width of [360,390,430,768,1280]){
  await page.goto('http://127.0.0.1:4189/');
  await page.evaluate(async()=>{
   const {state}=await import('/js/core/state.js'),{repos}=await import('/js/core/repositories.js'),{backend}=await import('/js/core/backend.js'),{renderPlatformAdmin}=await import('/js/modules/platform-admin.js'),{renderPlatformAdminAccess}=await import('/js/modules/platform-admin-access.js');
-  const metrics={ok:true,days:90,generated_at:'2026-12-25T10:00:00Z',latest:{active_clubs:4,accounts_total:78,active_students:116,storage_bytes:1048576},period_totals:{sessions:24,attendance:81,payments:3,payment_amount:60,social_messages:10,push_sent:0},daily:Array.from({length:10},(_,i)=>({metric_date:'2026-12-'+String(i+1).padStart(2,'0'),new_accounts:i%4,sessions:i%3===0?null:i+1,social_posts:i,attendance_records:i+12})),top_clubs:[]};
+  const metrics={ok:true,days:90,generated_at:'2026-12-25T10:00:00Z',latest:{metric_date:'2026-11-05',active_clubs:4,accounts_total:78,active_students:116,storage_bytes:1048576},period_totals:{sessions:24,attendance:81,payments:3,payment_amount:60,social_messages:10,push_sent:0},daily:Array.from({length:10},(_,i)=>({metric_date:'2026-12-'+String(i+1).padStart(2,'0'),new_accounts:i%4,sessions:i%3===0?null:i+1,social_posts:i,attendance_records:i+12})),top_clubs:[]};
   backend.globalReadRpc=async()=>[];for(const n of Object.keys(repos.platformAdmin))if(typeof repos.platformAdmin[n]==='function')repos.platformAdmin[n]=async()=>null;
   repos.platformAdmin.dashboard=async()=>({counts:{clubs:4,accounts:78,memberships:116,profiles:21,pending_verifications:2,open_reports:0,showcase_items:8,relations:14,pending_relations:1,pending_contacts:0},clubs:[],recent_audit:[],pending_verifications:[],open_reports:[]});
-  repos.platformAdmin.clientIncidents=async()=>[];repos.platformAdmin.profiles=async()=>[];repos.platformAdmin.deletionQueue=async()=>[];repos.platformAdmin.metrics=async()=>metrics;repos.platformAdmin.ownerInsights=async()=>({ok:false});
+  repos.platformAdmin.clientIncidents=async()=>[];repos.platformAdmin.profiles=async()=>[];repos.platformAdmin.deletionQueue=async()=>[];repos.platformAdmin.metrics=async()=>window.qa?.metricsUnavailable?null:metrics;repos.platformAdmin.ownerInsights=async()=>({ok:false});
   repos.platformAdmin.pilotMetrics=async()=>({ok:true,slots_total:4,slots_used:2,registration_open:false,phase:'DEMO',entities:[],members_active_total:116,members_linked_total:78});
   repos.platformAdmin.ownerAgentSnapshot=async()=>({ok:true,turns:[],reports:[],documents:[]});
   window.qa={state,renderPlatformAdmin,renderPlatformAdminAccess,calls:0};backend.beginPlatformAdminAccess=async()=>{qa.calls++;throw Error('DEMO login denial')};
@@ -22,6 +22,13 @@ for(const width of [360,390,430,768,1280]){
  await page.evaluate(async()=>{qa.state.session={id:'qa-owner',scope:'platform-admin',rol:'platform-admin',platform_admin:true,platform_level:'owner'};await qa.renderPlatformAdmin();});
  await page.waitForSelector('.kx-owner-section-nav');assert.equal(await page.locator('[data-owner-group]').count(),5);
  assert.equal(await page.locator('.kx-owner-hq-access a').getAttribute('href'),'https://kombax-hq-workspace.infomoufit.chatgpt.site');
+ await page.locator('[data-owner-analytics-shortcut]').click();assert.equal(await page.locator('[data-owner-group="intelligence"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#owner-analytics').isVisible(),true);assert.equal(await page.locator('.kx-owner-analytics-freshness').getAttribute('data-stale'),'true');
+ assert.match(await page.locator('.kx-owner-analytics-freshness').innerText(),/2026-11-05/);
+ await page.locator('#kx-owner-metric-series').selectOption('sessions');assert.ok(await page.locator('#kx-owner-trend-chart polyline').count()>=2);
+ assert.match(await page.locator('#kx-owner-trend-chart').innerText(),/—/);
+
+
  for(const [group,targets] of [['overview',['owner-summary','owner-alerts','owner-pilot']],['identities',['owner-clubs','owner-identities','owner-verifications','owner-professional-credentials','owner-sport-id','owner-market-verifications']],['business',['owner-showcase','owner-commercial','owner-plan-requests']],['intelligence',['owner-ai-economy','owner-help-learning','owner-analytics','owner-agents']],['operations',['owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit']]]){
   await page.locator('[data-owner-group="'+group+'"]').click();assert.equal(await page.locator('[data-owner-group="'+group+'"]').getAttribute('aria-pressed'),'true');
   for(const id of targets)assert.equal(await page.locator('#'+id).isVisible(),true,id);
@@ -32,6 +39,10 @@ for(const width of [360,390,430,768,1280]){
  await page.locator('[data-owner-group="intelligence"]').click();await page.locator('[data-owner-jump="owner-analytics"]').click();await page.locator('#kx-owner-brief-pdf').click();await page.waitForSelector('.kx-private-pdf-viewer a[download]:visible',{timeout:15000});
  assert.ok(await page.locator('.kx-private-pdf-viewer a[download]').getAttribute('href').then(v=>v.startsWith('blob:')));
  await page.locator('#modal-close').click();assert.equal(await page.locator('.kx-private-pdf-viewer').count(),0);
+ await page.evaluate(async()=>{qa.metricsUnavailable=true;await qa.renderPlatformAdmin();});await page.locator('[data-owner-analytics-shortcut]').click();
+ assert.equal(await page.locator('[data-owner-metrics-refresh]').isVisible(),true);assert.equal(await page.locator('#kx-owner-brief-pdf').count(),0);
+ await page.evaluate(()=>{qa.metricsUnavailable=false});await page.locator('[data-owner-metrics-refresh]').click();await page.waitForSelector('#kx-owner-brief-pdf:visible');
+
  if(width===390){const localized=await page.evaluate(async()=>{const {ownerDashboardPdf}=await import('/js/core/owner-dashboard-report.js'),{PDFDocument}=await import('/assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');const metrics={ok:true,days:30,generated_at:'2026-12-25T10:00:00Z',latest:{active_clubs:4,accounts_total:78,active_students:null},period_totals:{sessions:24,attendance:81,payments:3,payment_amount:60,social_messages:10,push_sent:0},daily:[{metric_date:'2026-12-01',new_accounts:1,sessions:2}]};const result=[];for(const lang of ['es','en','fr','pt','it','de','th','fil']){const d=await PDFDocument.load(await ownerDashboardPdf({metrics,locale:lang,demo:true}));result.push({lang,title:d.getTitle(),pages:d.getPageCount()});}return result;});assert.equal(localized.length,8);assert.ok(localized.every(x=>x.pages===1&&x.title));assert.equal(new Set(localized.map(x=>x.title)).size,8);console.log('PASS actual localized PDF eight languages, including Thai canvas fallback');}
 
  await page.evaluate(()=>qa.renderPlatformAdminAccess());

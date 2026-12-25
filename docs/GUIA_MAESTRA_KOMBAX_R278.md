@@ -3266,3 +3266,9 @@ Guías para revisión local; no acreditan despliegue.
 ### Consultar datos con Assist
 
 - En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica.
+
+## Actualización 20215 en revisión
+- En Personas → Alumnos, seguimiento de invitaciones, Dirección o Secretaría puede revocar una invitación personal pendiente y crear otra para el correo correcto. El titular debe confirmar exactamente el correo invitado; revocar no elimina la ficha, la cuenta ni la matrícula. Competidor y Profesional son identidades de la cuenta en Mis espacios; los permisos del equipo se gestionan por separado.
+- El check-in manual o por código se registra únicamente el día de la sesión (según la fecha del servidor). En una sesión pasada utiliza el registro de asistencia histórico, no Check-in. El formulario no simula una cámara QR o NFC.
+- En Mis Eventos → Centro, el control deportivo (llegada y pesaje oficial) es independiente de los tickets. Si la capacidad de control deportivo está cerrada, consulta Participantes y la opción de pesaje legado solo si tus permisos la habilitan. El lector QR de entradas sigue sujeto a Ticketing.
+- La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado.

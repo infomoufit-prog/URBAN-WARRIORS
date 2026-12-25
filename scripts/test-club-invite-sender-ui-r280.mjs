@@ -26,6 +26,13 @@ assert.match(uncertain,/Envío sin confirmar/);assert.doesNotMatch(uncertain,/da
 assert.equal(studentMailFeedback({ok:true,status:'sent',provider_accepted:true,tracking_recorded:false}).uncertain,true);
 assert.match(studentMailFeedback({ok:true,status:'already_sent',deduped:true}).text,/no se envi/i);
 assert.equal(studentMailFeedback({ok:false}).accepted,false);
+const newer={...model,canRevoke:true,rows:[...model.rows,{id:'4',status:'revoked',email:'qa@example.invalid',expires_at:'2099-12-01'}]};
+const actions=studentInvitesPanel(newer);
+for(const [id,present] of [['0',true],['1',true],['2',false],['3',false],['4',false]])assert.equal(actions.includes('data-student-revoke="'+id+'"'),present);
+assert.match(actions,/Revocada|Revoked/);assert.match(actions,/data-student-renew="4"/);assert.doesNotMatch(actions,/data-student-(?:mail|copy)="4"/);
+assert.doesNotMatch(studentInvitesPanel({...newer,canRevoke:false}),/data-student-revoke=/);
+assert.match(studentInvitesPanel({...newer,canRevoke:true,rows:[{...newer.rows[0],delivery_status:'unconfirmed'}]}),/data-student-revoke=/);
+state.session.support_mode=true;assert.equal(studentInvitesPanel(newer),'');state.session.support_mode=false;
 state.session.rol='monitor';assert.equal(studentInvitesPanel(model),'');
 const config=await readFile(new URL('../supabase/config.toml',import.meta.url),'utf8');
 assert.match(config,/\[auth\.email\]\s*\notp_length = 6/);

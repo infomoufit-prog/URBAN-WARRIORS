@@ -1,3 +1,4 @@
+import {studentInviteCopy as SI} from './i18n/student-invite-copy.js';
 import {clubInternalEventAllowed} from './core/event-creation-model.js';
 import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey,installWorkspaceHistory} from './core/workspace-location.js';
 import {readShowcaseReturn,showcaseReturnAllowed} from './core/showcase-continuation-r330.js';
@@ -405,7 +406,7 @@ function openPersonalStudentEntry(entry,prefillEmail=''){
   const authenticated=Boolean(before&&client.session?.access_token);
   const title='Invitación personal de alumno o familia';
   const emailField={name:'email',label:'Correo electrónico invitado',type:'email',required:true,value:authenticated?before.email||'':normalizeInvitationEmail(prefillEmail),disabled:authenticated};
-  const form=openForm({title,subtitle:'Introduce el mismo correo al que el club envió esta invitación.',fields:[
+  const form=openForm({title,subtitle:SI('entryHelp'),fields:[
     emailField,...(authenticated?[]:[{name:'mode',label:'Cuenta KOMBAX',type:'select',required:true,value:'existing',options:[{value:'existing',label:'Ya tengo cuenta'},{value:'new',label:'Crear una cuenta nueva'}]}]),
     ...(!authenticated?[{name:'password',label:'Contraseña',type:'password',required:true},{name:'name',label:'Nombre (solo cuenta nueva)'},{name:'surname',label:'Apellidos (solo cuenta nueva)'},{name:'dob',label:'Fecha de nacimiento (solo cuenta nueva)',type:'date'}]:[]),
     {name:'terms',label:'Acepto las Condiciones de uso de KOMBAX.',type:'checkbox',required:true,full:true},
@@ -415,7 +416,7 @@ function openPersonalStudentEntry(entry,prefillEmail=''){
     const email=normalizeInvitationEmail(authenticated?before.email:v.email);
     const code=entry.code;
     const first=await backend.validateInvitation(code,email);
-    if(first?.valid!==true)throw new Error('La invitación no es válida para este correo o ha caducado.');
+    if(first?.valid!==true)throw new Error(SI('entryInvalid'));
     const kind=validateStudentEntryDetails(first,entry.slug);
     if(!authenticated&&v.mode==='new'){
       if(!String(v.name||'').trim()||!String(v.surname||'').trim())throw new Error('Indica nombre y apellidos.');
