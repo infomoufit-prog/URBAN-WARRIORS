@@ -16,6 +16,23 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
    const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});
    return r.fulfill({path:f,contentType:mime[path.extname(f)]||'application/octet-stream'});});
   await page.goto('http://127.0.0.1:4189/');
+  // The actual management entrance fits each viewport and disappears outside
+  // the management context. Closed flags give an actionable explanation, not a CTA.
+  const entryState=await page.evaluate(async()=>{
+   const {clubCardManagerEntryHtml}=await import('/js/ui/club-card-entry.js');
+   const caps=window.UW_CONFIG.release.backendCapabilities,root=document.getElementById('mount');
+   const manager={id:'00000000-0000-4000-8000-000000000003',rol:'direccion',club_id:'00000000-0000-4000-8000-000000000001'};
+   caps.privateClubCards=false;caps.privateClubCardWithdrawals=false;
+   root.innerHTML=clubCardManagerEntryHtml(manager);
+   const disabled=root.querySelectorAll('#club-private-card').length===0&&root.textContent.includes('Activación pendiente')&&root.textContent.includes('Soporte KOMBAX')&&document.documentElement.scrollWidth<=innerWidth;
+   caps.privateClubCards=true;caps.privateClubCardWithdrawals=true;
+   root.innerHTML=clubCardManagerEntryHtml(manager);
+   const active=root.querySelectorAll('#club-private-card').length===1&&!root.textContent.includes('Soporte KOMBAX')&&document.documentElement.scrollWidth<=innerWidth;
+   const denied=clubCardManagerEntryHtml({...manager,rol:'alumno'})===''&&clubCardManagerEntryHtml({...manager,support_mode:true})==='';
+   root.replaceChildren();
+   return {disabled,active,denied};
+  });
+  assert.deepEqual(entryState,{disabled:true,active:true,denied:true});
   await page.evaluate(async()=>{
    window.UW_CONFIG.release.backendCapabilities.privateClubCards=true;window.UW_CONFIG.release.backendCapabilities.privateClubCardLocalPortrait=true;window.UW_CONFIG.release.backendCapabilities.privateClubCardWithdrawals=true;
    const {state}=await import('/js/core/state.js'),{client}=await import('/js/core/backend.js'),{mountClubCards,mountClubCardOwner,mountClubCardWithdrawals,clubCardAuthenticatedRpc}=await import('/js/ui/club-card.js');

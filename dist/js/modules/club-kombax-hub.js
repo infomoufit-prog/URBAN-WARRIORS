@@ -59,6 +59,7 @@ export async function renderClubKombaxHub(){
       ${card('contacts','Contactos','Solicitudes estructuradas recibidas y enviadas como Club.','message','Gestionar')}
       ${state.session?.rol==='direccion'?card('permissions','Permisos del equipo','Decide quién puede actuar como Club y gestionar cada área pública.','shield','Configurar'):''}
       ${card('personal','Mi perfil personal','Tu cuenta personal permanece separada de la identidad pública del Club.','user','Abrir')}
+      ${state.session?.support_mode?'':card('personal-sport-id','KOMBAX Sport ID',t('profile.sportId.personalAccess'),'idCard',t('prepilot.open'))}
       ${card('security','Seguridad y acceso','Cambia la contraseña de tu cuenta personal verificando primero la contraseña actual.','lock','Cambiar contraseña')}
     </div>
     <section class="kx-internal-separation"><div>${icon('lock',{size:22})}</div><div><strong>Información interna separada</strong><p>Alumnos, cuotas, asistencia, documentación, teléfonos, emails y datos familiares nunca forman parte del perfil público KOMBAX.</p></div></section>
@@ -83,6 +84,7 @@ export async function renderClubKombaxHub(){
     else if(a==='contacts'){sessionStorage.setItem('kombax_social_view','contacts');go('social');}
     else if(a==='permissions')editPermissions();
     else if(a==='personal')go('personal-profile');
+    else if(a==='personal-sport-id')import('../ui/sport-id.js').then(m=>{if(current())return import('../core/sport-id-model.js').then(({sportIdClubRoleHint})=>m.openSportId({roleHint:sportIdClubRoleHint(state.session?.rol)}));}).catch(setError);
     else if(a==='security')openAuthenticatedPasswordChange({onComplete:()=>location.reload()});
   }));
 }
@@ -95,7 +97,8 @@ export async function renderClubStaffProfile(){
   const current=()=>state.session?.club_id===clubId&&state.session?.id===actor&&state.session?.rol===role;
   const p=await repos.clubPublic.one(clubId).catch(()=>null);
   if(!current())return;
-  setMainHtml(`<section class="kx-club-hub">${brandHero({area:'profile',headline:t('navigation.routes.profile'),body:club.nombre||''})}${pageHeader(t('profile.contextual.publicProfile'),p?.nombre_publico||club.nombre||'','','KOMBAX')}<div class="kx-hub-grid">${card('staff-public',t('profile.contextual.publicProfile'),p?.nombre_publico||club.nombre||'','user',t('prepilot.open'))}${card('staff-personal',t('navigation.routes.personalProfile'),'', 'user',t('prepilot.open'))}</div></section>`);
+  setMainHtml(`<section class="kx-club-hub">${brandHero({area:'profile',headline:t('navigation.routes.profile'),body:club.nombre||''})}${pageHeader(t('profile.contextual.publicProfile'),p?.nombre_publico||club.nombre||'','','KOMBAX')}<div class="kx-hub-grid">${card('staff-public',t('profile.contextual.publicProfile'),p?.nombre_publico||club.nombre||'','user',t('prepilot.open'))}${card('staff-personal',t('navigation.routes.personalProfile'),'', 'user',t('prepilot.open'))}${state.session?.support_mode?'':card('staff-sport-id','KOMBAX Sport ID',t('profile.sportId.personalAccess'),'idCard',t('prepilot.open'))}</div></section>`);
   document.querySelector('[data-kx-hub="staff-public"]')?.addEventListener('click',()=>{if(current())openClubPublicProfile(clubId);});
+  document.querySelector('[data-kx-hub="staff-sport-id"]')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>{if(current())return import('../core/sport-id-model.js').then(({sportIdClubRoleHint})=>m.openSportId({roleHint:sportIdClubRoleHint(state.session?.rol)}));}).catch(setError));
   document.querySelector('[data-kx-hub="staff-personal"]')?.addEventListener('click',async()=>{if(!current())return;const {renderProfile}=await import('./admin.js');if(current())await renderProfile();});
 }

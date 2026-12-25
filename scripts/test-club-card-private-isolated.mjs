@@ -293,7 +293,28 @@ try{
  await as(mgr,'authenticated',uidSession(mgr),'aal2');await deny(call('guardian_queue',50,0));
  await as(owner,'authenticated',uidSession(owner),'aal2');eq(typeof (await q(call('guardian_queue',50,0))).total,'number');
  await as(owner,'authenticated',id(999),'aal2');await deny(call('guardian_queue',50,0));
- console.log(`${baseChecks} base + ${portraitChecks-baseChecks} portrait + ${adversarialChecks-portraitChecks} adversarial + ${checks-adversarialChecks} Owner MFA assertions = ${checks} PASS; ${contracts} real SQL → frontend DTO checks`);assert.ok(contracts>=48);
+ // The release switch is review-only and reverses issuance without altering
+ // authorization or deleting historical records. Refuse activation on policy drift.
+ const activationChecks=checks;
+ const activate=fs.readFileSync(new URL('../supabase/deploy/core_2027_club_card_activation_REVIEW.sql',import.meta.url),'utf8');
+ const deactivate=fs.readFileSync(new URL('../supabase/deploy/core_2027_club_card_deactivation_REVIEW.sql',import.meta.url),'utf8');
+ await e('reset role');await e(deactivate);eq(await q('select enabled v from kx_club_card_private.config where singleton'),false);
+ const historicalCount=await q('select count(*)::int v from kx_club_card_private.cards');
+ await as(mgr);await deny(call('consent',C,sA),/CLUB_CARD_DISABLED/);eq(await q(verify(C,'a'.repeat(64))),{valid:false,state:'unavailable'});
+ await as(adult);eq(typeof (await q(call('my_withdrawals',50,0))).total,'number');
+ await e('reset role;alter table kx_club_card_private.cards disable row level security');
+ await assert.rejects(()=>e(activate),/CLUB_CARD_PRIVATE_PERIMETER_INVALID/);checks++;
+ await e('rollback;alter table kx_club_card_private.cards enable row level security');
+ eq(await q('select enabled v from kx_club_card_private.config where singleton'),false);
+ await e('grant execute on function public.kx_club_card_verify_v1(uuid,text) to anon');
+ await assert.rejects(()=>e(activate),/CLUB_CARD_RPC_PERIMETER_INVALID/);checks++;
+ await e('rollback;revoke execute on function public.kx_club_card_verify_v1(uuid,text) from anon');
+ eq(await q('select enabled v from kx_club_card_private.config where singleton'),false);
+ await e(activate);await e(activate);eq(await q('select enabled v from kx_club_card_private.config where singleton'),true);
+ eq(await q('select count(*)::int v from kx_club_card_private.cards'),historicalCount);
+ await e(deactivate);eq(await q('select enabled v from kx_club_card_private.config where singleton'),false);
+ console.log('PASS',checks-activationChecks,'guarded reversible activation assertions');
+ console.log(`${baseChecks} base + ${portraitChecks-baseChecks} portrait + ${adversarialChecks-portraitChecks} adversarial + ${activationChecks-adversarialChecks} Owner MFA + ${checks-activationChecks} activation assertions = ${checks} PASS; ${contracts} real SQL → frontend DTO checks`);assert.ok(contracts>=48);
 
 
 }finally{await db.close()}

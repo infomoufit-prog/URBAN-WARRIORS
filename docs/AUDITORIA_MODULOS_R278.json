@@ -45,8 +45,8 @@
     },
     {
       "path": "web/js/modules/admin.js",
-      "sha256": "b383f05233afce7e5fb79632934880a17d215078931cc334ba4834320ca92613",
-      "lines": 203,
+      "sha256": "adb4694d6b57501d8f533bd62cf39249184263e96962ef5135c2959894b9c616",
+      "lines": 205,
       "exports": [
         {
           "name": "renderUsers",
@@ -62,15 +62,15 @@
         },
         {
           "name": "renderInstall",
-          "line": 126
+          "line": 128
         },
         {
           "name": "renderDiagnostics",
-          "line": 138
+          "line": 140
         },
         {
           "name": "renderCertification",
-          "line": 156
+          "line": 158
         }
       ],
       "repositories": [
@@ -155,7 +155,9 @@
         "../i18n/ui.js",
         "../i18n/user-content-translation.js",
         "./club-poster.js",
-        "./pwa-install.js"
+        "./pwa-install.js",
+        "../ui/sport-id.js",
+        "../core/sport-id-model.js"
       ],
       "guide_ids": [
         "team",
@@ -467,8 +469,8 @@
     },
     {
       "path": "web/js/modules/club-kombax-hub.js",
-      "sha256": "b7a391f59c62f3a68349b39dcf69cb39efbd89fff663df092e0a942948c52b80",
-      "lines": 101,
+      "sha256": "986d3c055af60015d014754442c30b1cf851981ac6896615c08b3c5763157a23",
+      "lines": 104,
       "exports": [
         {
           "name": "renderClubKombaxHub",
@@ -476,7 +478,7 @@
         },
         {
           "name": "renderClubStaffProfile",
-          "line": 92
+          "line": 94
         }
       ],
       "repositories": [
@@ -502,6 +504,10 @@
         "./brand-business.js",
         "../i18n/user-content-translation.js",
         "../i18n/index.js",
+        "../ui/sport-id.js",
+        "../core/sport-id-model.js",
+        "../ui/sport-id.js",
+        "../core/sport-id-model.js",
         "./admin.js"
       ],
       "guide_ids": [
@@ -2240,7 +2246,7 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "cc7f81a18afa0c718b3082a13ffffbe223f3349f6d2da082a560e9d60a95a842",
+      "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
       "lines": 1422,
       "exports": [
         {
@@ -2456,20 +2462,20 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "eb743b7992eebe743eebe362b55b16d2dd389a101b6bea44f55f569ff7d833bf",
-      "lines": 189,
+      "sha256": "7a8fbca0cdf007c28708ab8a2b14cabcd7ed47e726220c887c9d187e737f8893",
+      "lines": 188,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 38
+          "line": 37
         },
         {
           "name": "renderMembers",
-          "line": 79
+          "line": 78
         },
         {
           "name": "renderEnrollments",
-          "line": 137
+          "line": 136
         }
       ],
       "repositories": [
@@ -2506,8 +2512,7 @@
         "tariffs.list"
       ],
       "imports": [
-        "../i18n/club-card-copy.js",
-        "../core/club-card-model.js",
+        "../ui/club-card-entry.js",
         "../i18n/chus-admin-copy.js",
         "../core/admin-display-privacy.js",
         "../core/release-readiness.js",
@@ -3151,7 +3156,7 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "b42c04f28487981e17ebc4bc21afa003d588902cd19cb7bf483380b915563699",
+      "sha256": "c0a873225eb7790e81c5f55da4220367ba360868cd50739ed60b6ef42a0edb5f",
       "lines": 243,
       "exports": [
         {
@@ -3212,6 +3217,7 @@
         "./profile-administration.js",
         "./sport-directory.js",
         "../ui/sport-id.js",
+        "../core/sport-id-model.js",
         "./gateway.js",
         "./kombax-events.js",
         "./showcase.js",
@@ -3799,7 +3805,7 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "142e4050421b7443d0cd37ba18b1e7a0eabce3304eff51d26fd759663360192e",
+      "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
       "lines": 225,
       "exports": [
         {
@@ -5284,7 +5290,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "00c32d816d44ba4c3735e6e743e315ab26edabf39401ab2cf7fd7f0fed032608"
+      "sha256": "5446d37171dd82b368a838d7fc54e7dcd9d56c535f11c7d229a76912b7bf5618"
     },
     {
       "path": "web/js/app.js",

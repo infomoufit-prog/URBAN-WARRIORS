@@ -10,10 +10,16 @@ export const sportIdTier=v=>SPORT_ID_TIERS.includes(v)?v:'sport';
 export const sportIdRole=v=>SPORT_ID_ROLES.includes(v)?v:'member';
 export const sportIdTierName=v=>({sport:'KOMBAX SPORT',advanced:'KOMBAX ADVANCED',pro:'KOMBAX PRO'})[sportIdTier(v)];
 export const sportIdRoleLabel=v=>sportIdCopy('role_'+sportIdRole(v));
-export function sportIdRolesFor(profile,{athlete=false}={}){
- if(!profile)return athlete?['member','athlete']:['member'];
+export function sportIdRolesFor(profile){
+ if(!profile)return [...SPORT_ID_ROLES];
  return ({competidor:['competitor'],profesional:['coach','referee','trainer','manager','professional'],espectador:['member'],media:['media']})[profile.tipo]||[];
 }
+// Organizational workspaces refer to the real person's account, not the entity.
+export function sportIdContextOptions(profile){
+ const personal=Boolean(profile?.id&&sportIdRolesFor(profile).length);
+ return personal?{profileId:profile.id}:{roleHint:['club','federacion','marca','organizacion'].includes(profile?.tipo)?'manager':'member'};
+}
+export const sportIdClubRoleHint=role=>role==='monitor'?'coach':role==='comunicacion'?'media':'manager';
 export function sportIdMayRequestHigher(profile){return ['competidor','profesional'].includes(profile?.tipo)&&profile.estado==='activo'&&profile.verificacion_estado==='verificado';}
 export function sportIdActive(card,now=Date.now()){return !!(card&&sportIdUuid(card.id)&&sportIdUuid(card.token)&&SPORT_ID_TIERS.includes(card.tier)&&card.state==='active'&&Date.parse(card.expires_at)>now);}
 export function sportIdBadgeHtml(data){if(!data||!SPORT_ID_TIERS.includes(data.tier))return '';return '<span class="kx-sid-badge" data-tier="'+esc(data.tier)+'">'+esc(sportIdTierName(data.tier))+'</span>';}

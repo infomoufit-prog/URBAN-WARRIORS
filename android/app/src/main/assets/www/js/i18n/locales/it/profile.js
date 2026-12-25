@@ -10,6 +10,10 @@ export default {
     "clubVisibility": "Visibilità della scheda pubblica"
   },
   "sportId": {
+    "manage": "Crea / gestisci Sport ID",
+    "declaredRole": "Ruolo dichiarato",
+    "declarationNote": "Ruolo e affiliazione dichiarati; non attestano permessi o licenze.",
+    "personalAccess": "Tessera stampabile del tuo account personale, non dell’ente o di un familiare.",
     "directoryTitle": "Directory pubblica",
     "directoryIntro": "Pubblicazione volontaria senza registrazione, separata dalla scheda sportiva digitale.",
     "directoryConsentNote": "Saranno pubblicati nome sportivo, livello e solo i campi facoltativi selezionati. Google e ricerca avversari non sono autorizzati automaticamente.",
@@ -134,7 +138,7 @@ export default {
     "role_coach": "Allenatore",
     "role_referee": "Arbitro / giudice",
     "role_trainer": "Preparatore atletico",
-    "role_manager": "Rappresentante",
+    "role_manager": "Gestore / rappresentante",
     "role_professional": "Professionista",
     "role_media": "Media"
   },

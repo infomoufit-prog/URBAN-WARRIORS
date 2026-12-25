@@ -10,6 +10,10 @@ export default {
     "clubVisibility": "Visibilidad de ficha pública"
   },
   "sportId": {
+    "manage": "Crear / gestionar Sport ID",
+    "declaredRole": "Rol declarado",
+    "declarationNote": "Rol y afiliación declarados; no acreditan permisos ni licencias.",
+    "personalAccess": "Carnet imprimible de tu cuenta personal, no de la entidad ni de un familiar.",
     "directoryTitle": "Directorio público",
     "directoryIntro": "Publicación voluntaria sin registro, separada de tu carnet digital.",
     "directoryConsentNote": "Se publicarán tu nombre deportivo y nivel, y solo los campos opcionales que marques. No se autoriza Google ni búsqueda de rivales automáticamente.",
@@ -134,7 +138,7 @@ export default {
     "role_coach": "Entrenador",
     "role_referee": "Árbitro / juez",
     "role_trainer": "Preparador físico",
-    "role_manager": "Representante",
+    "role_manager": "Gestor / representante",
     "role_professional": "Profesional",
     "role_media": "Media"
   },
