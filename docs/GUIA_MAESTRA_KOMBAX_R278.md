@@ -1436,7 +1436,7 @@ Contexto: club. Roles de la guía: alumno. Tipos: según contexto. Las restricci
 4. Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública.
 5. Desde Mi perfil o Mis espacios, abre KOMBAX Sport ID para solicitar o imprimir la acreditación física si tienes 16 años cumplidos.
 6. El carnet deportivo digital y el Sport ID físico imprimible son independientes; revisa titular, estado y vigencia. El QR de una copia privada se omite si no corresponde.
-7. Sport ID desde 16 años cumplidos con cuenta propia elegible; los niveles superiores requieren aprobación Owner. Un club solo puede emitir para su alumno activo vinculado.
+7. Sport ID desde 16 años cumplidos con cuenta propia elegible y rol declarado, aunque no pertenezcas a un club; los niveles superiores requieren aprobación Owner. Un club solo puede emitir para su alumno activo vinculado.
 8. Sport ID físico: nivel 1 automático cuando reúne los requisitos; los niveles 2 y 3 pasan por Owner. Una copia impresa o descargada anteriormente no puede retirarse del papel, pero el QR se invalida con revocación.
 9. El retrato de Sport ID es independiente del avatar y del carnet digital. La foto local no se sube; el guardado privado opcional para titular adulto exige consentimiento específico y la nueva capacidad verificada. Para 16 y 17 años, foto exclusivamente local y sin publicación automática. No se ha habilitado persistencia en producción.
 10. Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.

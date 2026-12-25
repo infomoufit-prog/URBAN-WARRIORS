@@ -75,3 +75,27 @@ for(const k of keys){check(white[k]==='#ffffff');check(black[k]==='#000000');}
 check(white.theme==='light'&&white.mono==='white'&&black.theme==='dark'&&black.mono==='black');check(blueWhite.bgPrimary==='#1d4ed8'&&blueWhite.bgSecondary==='#ffffff');check(mixWhiteBlack.bgPrimary==='#ffffff'&&mixWhiteBlack.bgSecondary==='#000000');
 const palettePairs=presets.map(p=>{const a=M.clubCardPalette(p.primary,p.secondary);return a.bgPrimary+'-'+a.bgSecondary;});check(new Set(palettePairs).size===13);
 console.log('PASS',count,'total incl. pairwise extreme HEX card background contrast and thirteen distinct presets with real white/black');
+
+// The new entrance is singular, discoverable and fails closed if either flag
+// is missing. Even the explanatory panel is restricted to the manager context.
+window.addEventListener=()=>{};
+window.UW_CONFIG.supabase={};
+window.UW_CONFIG.release={backendCapabilities:{}};
+const entry=await import('../web/js/ui/club-card-entry.js');
+const manager={id:person,club_id:club,rol:'direccion'};
+let entryChecks=0;
+for(const issuance of [false,true])for(const withdrawals of [false,true]){
+ window.UW_CONFIG.release.backendCapabilities={privateClubCards:issuance,privateClubCardWithdrawals:withdrawals};
+ for(const session of [manager,{...manager,rol:'coordinacion',active_club_role:'coordinacion'}]){
+  const markup=entry.clubCardManagerEntryHtml(session),ready=issuance&&withdrawals;
+  check(entry.clubCardManagerEntryAvailable(session)===ready);
+  check(markup.includes(clubCardCopy('title')));
+  check((markup.match(/id="club-private-card"/g)||[]).length===Number(ready));
+  check(markup.includes(clubCardCopy('activationHelp'))===!ready);entryChecks+=4;
+ }
+ for(const session of [null,{...manager,rol:'alumno'},{...manager,rol:'familia'},{...manager,rol:'monitor'},{...manager,rol:'secretaria'},{...manager,rol:'economia'},{...manager,rol:'comunicacion'},{...manager,support_mode:true},{...manager,scope:'platform-admin'},{...manager,scope:'owner-support'},{...manager,scope:'kombax'},{...manager,active_club_role:'alumno'},{...manager,club_id:null}]){
+  check(entry.clubCardManagerEntryHtml(session)==='');check(!entry.clubCardManagerEntryAvailable(session));entryChecks+=2;
+ }
+}
+for(const locale of Object.keys(clubCardLocales)){check(Boolean(clubCardCopy('activationPending',locale)));check(Boolean(clubCardCopy('activationHelp',locale)));entryChecks+=2;}
+console.log('PASS',entryChecks,'private club-card entry role, release, context and withdrawal gates in eight languages');

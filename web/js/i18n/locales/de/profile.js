@@ -10,6 +10,10 @@ export default {
     "clubVisibility": "Sichtbarkeit des öffentlichen Vereinsprofils"
   },
   "sportId": {
+    "manage": "Sport ID erstellen / verwalten",
+    "declaredRole": "Angegebene Rolle",
+    "declarationNote": "Rolle und Zugehörigkeit sind selbst angegeben; sie belegen keine Rechte oder Lizenzen.",
+    "personalAccess": "Druckbarer Ausweis deines persönlichen Kontos, nicht der Organisation oder eines Angehörigen.",
     "directoryTitle": "Öffentliches Verzeichnis",
     "directoryIntro": "Freiwillige Veröffentlichung ohne Anmeldung, getrennt vom digitalen Sportprofil.",
     "directoryConsentNote": "Sportname und Niveau sowie nur die ausgewählten optionalen Angaben werden veröffentlicht. Google und Gegnersuche werden nicht automatisch freigegeben.",
@@ -134,7 +138,7 @@ export default {
     "role_coach": "Trainer",
     "role_referee": "Schiedsrichter / Kampfrichter",
     "role_trainer": "Fitnesstrainer",
-    "role_manager": "Vertreter",
+    "role_manager": "Leitung / Vertretung",
     "role_professional": "Fachkraft",
     "role_media": "Medien"
   },

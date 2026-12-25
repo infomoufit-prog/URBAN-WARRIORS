@@ -28,6 +28,11 @@
   # Manual cash/transfer only. Provider-processed card/NFC stays closed.
   KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION = "true"
   KX_ENABLE_ONEOFF_CARD_CHECKOUT_PRODUCTION = "false"
+  # Candidate only: issuance remains server-disabled until withdrawal UI is verified.
+  KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PRODUCTION = "true"
+  KX_ENABLE_PRIVATE_CLUB_CARDS_PRODUCTION = "true"
+  # Optional local portrait needs its own explicit consent; keep closed for first activation.
+  KX_ENABLE_PRIVATE_CLUB_CARD_LOCAL_PORTRAIT_PRODUCTION = "false"
 
 [build.environment]
   NODE_VERSION = "22"

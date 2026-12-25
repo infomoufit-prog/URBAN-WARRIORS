@@ -10,6 +10,10 @@ export default {
     "clubVisibility": "Public club page visibility"
   },
   "sportId": {
+    "manage": "Create / manage Sport ID",
+    "declaredRole": "Declared role",
+    "declarationNote": "Role and affiliation are self-declared; they do not prove permissions or licences.",
+    "personalAccess": "Printable ID for your personal account, not the organisation or a family member.",
     "directoryTitle": "Public directory",
     "directoryIntro": "Voluntary guest-access publication, separate from your digital sports record.",
     "directoryConsentNote": "Your sports name and tier will be published, plus only the optional fields you select. Google indexing and opponent matching are not automatically authorized.",
@@ -134,7 +138,7 @@ export default {
     "role_coach": "Coach",
     "role_referee": "Referee / judge",
     "role_trainer": "Fitness coach",
-    "role_manager": "Manager",
+    "role_manager": "Manager / representative",
     "role_professional": "Professional",
     "role_media": "Media"
   },

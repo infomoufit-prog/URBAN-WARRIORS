@@ -10,6 +10,10 @@ export default {
     "clubVisibility": "Visibility ng pampublikong pahina ng club"
   },
   "sportId": {
+    "manage": "Gumawa / pamahalaan ang Sport ID",
+    "declaredRole": "Idineklarang tungkulin",
+    "declarationNote": "Ang tungkulin at kaugnayan ay sariling deklarasyon; hindi ito patunay ng pahintulot o lisensya.",
+    "personalAccess": "Napi-print na ID ng iyong personal na account, hindi ng organisasyon o kapamilya.",
     "directoryTitle": "Pampublikong directory",
     "directoryIntro": "Boluntaryong publikasyon na walang registration, hiwalay sa digital sports record.",
     "directoryConsentNote": "Ipapakita ang sports name, level, at pinili lamang na optional fields. Hindi awtomatikong pinahihintulutan ang Google indexing at opponent matching.",
@@ -134,7 +138,7 @@ export default {
     "role_coach": "Coach",
     "role_referee": "Referee / judge",
     "role_trainer": "Fitness trainer",
-    "role_manager": "Representative",
+    "role_manager": "Tagapamahala / kinatawan",
     "role_professional": "Professional",
     "role_media": "Media"
   },
