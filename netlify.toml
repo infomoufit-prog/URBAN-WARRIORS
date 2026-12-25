@@ -1,9 +1,11 @@
-# QA CAMERA ONLY. DO NOT MERGE. This configuration refuses all production builds.
+# QA CAMERA ONLY. DO NOT MERGE. Default and production builds fail closed.
 [build]
   base = "qa-camera-20212"
   publish = "."
-  command = "test \"$BRANCH\" = qa-camera-20212-isolated && test \"$CONTEXT\" != production && test -f js/core/event-sport-qr-camera.js && test -f assets/vendor/jsqr-1.4.0/jsQR.js"
+  command = "echo 'QA camera fixture may only run as deploy preview' && exit 1"
   functions = "no-functions"
+[context.deploy-preview]
+  command = "test -f index.html && test -f js/core/event-sport-qr-camera.js && test -f assets/vendor/jsqr-1.4.0/jsQR.js"
 [context.production]
   command = "echo 'QA camera fixture must never be published to production' && exit 1"
 [build.environment]
