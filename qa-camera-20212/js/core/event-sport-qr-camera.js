@@ -62,7 +62,7 @@ export function createSportQrCamera({video,method,isCurrent,onState,onCandidate}
  }
  async function start(){
   if(active||!isCurrent()||!navigator.onLine||!visible())return;
-  if(!globalThis.isSecureContext||!navigator.mediaDevices?.getUserMedia||!['sport_id','club_card'].includes(method)){state('cameraUnavailable');return;}
+  if(!globalThis.isSecureContext||!navigator.mediaDevices?.getUserMedia||!['sport_id','club_card','event_ticket'].includes(method)){state('cameraUnavailable');return;}
   try{const policy=document.permissionsPolicy||document.featurePolicy;if(policy?.allowsFeature&&policy.allowsFeature('camera')===false){state('cameraDenied');return;}}catch{}
   active=true;const g=++generation;state('cameraOpening');
   window.addEventListener('offline',hidden);window.addEventListener('pagehide',hidden);document.addEventListener('visibilitychange',visibility);

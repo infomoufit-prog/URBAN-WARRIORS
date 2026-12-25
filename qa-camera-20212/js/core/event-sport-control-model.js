@@ -27,6 +27,7 @@ export function sportControlReady(row,roster){
 // Camera accepts the actual printed Sport ID URL only; a bare UUID could be a
 // ticket scanner code and is intentionally limited to explicit manual entry.
 export function sportCameraQrToken(kind,raw){
+ if(kind==='event_ticket')return typeof raw==='string'&&/^KX(?:EVT|FREE):[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(raw)?raw.toUpperCase().split(':')[0]+':'+raw.split(':')[1].toLowerCase():null;
  if(kind==='sport_id'&&!(typeof raw==='string'&&/^https:\/\/kombax\.es\/sport-id\.html#[0-9a-f-]{36}$/i.test(raw)))return null;
  return sportQrToken(kind,raw);
 }
