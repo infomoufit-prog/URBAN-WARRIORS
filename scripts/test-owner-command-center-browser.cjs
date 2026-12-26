@@ -25,7 +25,14 @@ for(const width of [360,390,430,768,1280]){
  await page.locator('[data-owner-analytics-shortcut]').click();assert.equal(await page.locator('[data-owner-group="intelligence"]').getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('#owner-analytics').isVisible(),true);assert.equal(await page.locator('.kx-owner-analytics-freshness').getAttribute('data-stale'),'true');
  assert.match(await page.locator('.kx-owner-analytics-freshness').innerText(),/2026-11-05/);
- await page.locator('#kx-owner-metric-series').selectOption('sessions');assert.ok(await page.locator('#kx-owner-trend-chart polyline').count()>=2);
+ await page.locator('#kx-owner-metric-series').selectOption('sessions');
+ assert.equal(await page.locator('#kx-owner-chart-mode').inputValue(),'bars');
+ assert.equal(await page.locator('#kx-owner-trend-chart rect.kx-owner-chart-bar').count(),6);
+ await page.locator('#kx-owner-chart-mode').selectOption('line');
+ assert.equal(await page.locator('#kx-owner-trend-chart polyline').count(),3);
+ assert.equal(await page.locator('#kx-owner-trend-chart circle.series-point').count(),6);
+ assert.deepEqual(await page.locator('#kx-owner-trend-chart polyline').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('points').split(' ').length)),[2,2,2]);
+ await page.locator('#kx-owner-trend-chart details summary').click();
  assert.match(await page.locator('#kx-owner-trend-chart').innerText(),/—/);
 
 
