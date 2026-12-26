@@ -86,7 +86,7 @@ try{
  const policy='club-card-persistent-portrait-v1',hash='a'.repeat(64),n=20;
  const denied=sql=>deny(sql,/CLUB_PORTRAIT_|CLUB_CARD_|permission denied|row-level security/);
  await as(adult);await q(decide(C,sA,0,true,true));await as(mgr);const a=await q(issue(C,sA,enA,0,id(6000)));
- const scope=(u,c=a,club=C,socio=sA,session=uidSession(u))=>[u,session,club,socio,c.card.card_id,c.revision];
+ const scope=(u,c=a,club=C,socio=sA,session=uidSession(u))=>[u,session,club,socio,c.card.card_id,c.card.revision];
  const read=(...args)=>portrait('read',...args),epoch=(...args)=>portrait('epoch',...args);
  const reserve=(sc,request,expected,ep)=>portrait('reserve',...sc,request,expected,policy,hash,n,ep);
  const attach=(sc,photo)=>portrait('attach',...sc,photo);
