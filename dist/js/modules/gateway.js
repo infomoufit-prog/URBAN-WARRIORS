@@ -1,3 +1,4 @@
+import {mountPlatformLegalNotice,platformLegalNoticeLabels} from '../ui/platform-legal-notice.js';
 import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey} from '../core/workspace-location.js';
 import {accountSpacesTitle,accountCenterCopy} from '../i18n/r283-workspace-copy.js';
 import {availableClubSpaces} from '../core/club-workspaces.js';
@@ -604,8 +605,8 @@ export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticat
         {name:'nombre',label:t('marketing.gateway.auth.firstName'),required:true},{name:'apellidos',label:t('marketing.gateway.auth.lastName'),required:true},
         {name:'email',label:'Email',type:'email',required:true},{name:'password',label:t('marketing.gateway.auth.password'),type:'password',required:true,help:t('marketing.gateway.auth.passwordHelp')},
         {name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date',required:true,full:true,help:'Se usa de forma privada para verificar los requisitos de edad de KOMBAX.'},
-        {name:'terms',label:t('marketing.gateway.auth.termsConfirm'),type:'checkbox',value:false,required:true,full:true},
-        {name:'privacy',label:t('marketing.gateway.auth.privacyConfirm'),type:'checkbox',value:false,required:true,full:true}
+        {name:'terms',label:platformLegalNoticeLabels()[5],type:'checkbox',value:false,required:true,full:true},
+        {name:'privacy',label:platformLegalNoticeLabels()[6],type:'checkbox',value:false,required:true,full:true}
       ],
       submitText:t('marketing.gateway.auth.create'),
       onSubmit:async v=>{
@@ -625,8 +626,7 @@ export function openGlobalAuth({onBack,pendingType='',mode='login',onAuthenticat
       }
     });
     if(onDismiss)for(const button of registerModal.wrap.querySelectorAll('#modal-close,#modal-cancel,#modal-back'))button.addEventListener('click',onDismiss);
-    const grid=registerModal.form.querySelector('.form-grid');
-    const legal=document.createElement('div');legal.className='registration-legal-links field full';legal.innerHTML=`<strong>${t('marketing.gateway.auth.readBefore')}</strong><div class="row-actions"><a class="btn btn-ghost btn-sm" href="./terms.html" target="_blank" rel="noopener noreferrer">${t('marketing.gateway.auth.terms')}</a><a class="btn btn-ghost btn-sm" href="./privacy.html" target="_blank" rel="noopener noreferrer">${t('marketing.gateway.auth.privacy')}</a></div><small>${t('marketing.gateway.auth.privacyNote')}</small>`;grid?.appendChild(legal);
+    mountPlatformLegalNotice(registerModal.form);
     return;
   }
   const authModal=openForm({usageHelpInitial:true,

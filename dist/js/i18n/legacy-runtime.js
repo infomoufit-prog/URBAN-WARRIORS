@@ -1,3 +1,4 @@
+import {localizeHqModerationText} from './hq-media-copy.js';
 import {localizeOwnerReportExtra} from './owner-report-copy.js';
 import {localizeEntityDocuments} from './entity-documents-copy.js';
 import {localizeFinanceExpense} from './finance-expenses-copy.js';
@@ -184,6 +185,7 @@ export function localizeSystemText(value,locale=getLocale()){
   const translateFragment=(fragment)=>r79Exact(fragment,locale)||r78.exact.get(normalize(fragment))||map.get(normalize(fragment))||fragment;
   const dynamic=localizeLegacyDynamic(source,locale,translateFragment);
   if(dynamic&&dynamic!==source)return `${leading}${dynamic}${trailing}`;
+  const hqMedia=localizeHqModerationText(source,locale);if(hqMedia)return leading+hqMedia+trailing;
   if(locale==='en'){const auto=autoTranslateLegacyEnglish(source);if(auto!==source)return `${leading}${auto}${trailing}`;}
   return raw;
 }

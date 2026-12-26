@@ -1,4 +1,5 @@
 import {makeStudentInvitationHint} from './club-invite-entry.js';
+import {PLATFORM_LEGAL_VERSIONS,platformLegalIntent,matchingPlatformLegalIntent} from './platform-legal-intent.js';
 import { SupabaseClient, AuthExpiredError } from './supabase.js';
 import { state } from './state.js';
 import { clubSessionRole } from './club-session-role.js';
@@ -16,8 +17,8 @@ export const client=new SupabaseClient(cfg.supabase);
 const readInflight=new Map();
 const READ_CONCURRENCY=6;
 const CONTRACT_TTL_MS=5*60*1000;
-const PLATFORM_TERMS_VERSION='1.1.0-piloto';
-const PLATFORM_PRIVACY_VERSION='1.1.0-piloto';
+const PLATFORM_TERMS_VERSION=PLATFORM_LEGAL_VERSIONS.terms_version;
+const PLATFORM_PRIVACY_VERSION=PLATFORM_LEGAL_VERSIONS.privacy_version;
 let activeReads=0;
 const readQueue=[];
 const contractCache=new Map();
@@ -55,12 +56,35 @@ async function platformLegalStatus(){
   try{const value=await client.rpc('app_kombax_platform_legal_status_v129',{});return value&&typeof value==='object'?value:{required:true};}
   catch{return {required:true,terms_version:PLATFORM_TERMS_VERSION,privacy_version:PLATFORM_PRIVACY_VERSION};}
 }
-async function recordPlatformLegalAcceptance(){
+async function recordPlatformLegalAcceptance(intent){
+  const viewer=client.session?.user;
+  if(!viewer?.id||!viewer.email)throw new AuthExpiredError();
   const active=await platformLegalStatus();
-  return client.rpc('app_kombax_platform_legal_accept_v129',{
-    p_terms_version:String(active?.terms_version||PLATFORM_TERMS_VERSION),p_privacy_version:String(active?.privacy_version||PLATFORM_PRIVACY_VERSION),
-    p_terms_accepted:true,p_privacy_acknowledged:true,p_user_agent:typeof navigator!=='undefined'?navigator.userAgent:''
+  if(client.session?.user?.id!==viewer.id||client.session?.user?.email!==viewer.email)throw new AuthExpiredError();
+  if(active?.required===false)return active; // Previously valid accounts are not re-accepted.
+  if(!matchingPlatformLegalIntent(intent,viewer.email,active))throw new Error('KOMBAX_PLATFORM_LEGAL_VERSION_INVALID');
+  const legal=await client.rpc('app_kombax_platform_legal_accept_v130',{
+    p_terms_version:intent.terms_version,p_privacy_version:intent.privacy_version,p_terms_accepted:intent.terms_accepted,p_privacy_acknowledged:intent.privacy_acknowledged,p_notice_version:intent.notice_version,
+    p_user_agent:typeof navigator!=='undefined'?navigator.userAgent:''
   });
+  if(client.session?.user?.id!==viewer.id||client.session?.user?.email!==viewer.email)throw new AuthExpiredError();
+  return legal;
+}
+async function recordSignupLegalOrGate(session,intent){
+  const live=()=>client.session?.user?.id===session.id;if(!live())throw new AuthExpiredError();
+  try{const legal=await recordPlatformLegalAcceptance(intent);return {...session,platform_legal_required:legal?.required!==false,platform_legal:legal};}
+  catch(error){if(!live())throw new AuthExpiredError();console.warn('Platform legal acceptance requires review:',humanError(error));const legal=await platformLegalStatus();if(!live())throw new AuthExpiredError();return {...session,platform_legal_required:legal?.required!==false,platform_legal:legal};}
+}
+async function completePendingPlatformLegal(session){
+  if(client.session?.user?.id!==session.id)throw new AuthExpiredError();
+  const pendingLegal=localStorage.getItem('uw2_pending_platform_legal');
+  if(!pendingLegal)return session;
+  try{const pending=JSON.parse(pendingLegal)||{};if(!matchingPlatformLegalIntent(pending,session.email,session.platform_legal))return session;
+    const legal=await recordPlatformLegalAcceptance(pending);
+    if(client.session?.user?.id!==session.id)throw new AuthExpiredError();
+    if(legal?.required===false&&localStorage.getItem('uw2_pending_platform_legal')===pendingLegal)localStorage.removeItem('uw2_pending_platform_legal');
+    return {...session,platform_legal_required:legal?.required!==false,platform_legal:legal};
+  }catch(error){if(client.session?.user?.id!==session.id)throw new AuthExpiredError();console.warn('Aceptación legal KOMBAX pendiente:',humanError(error));return session;}
 }
 async function accountBirthDateStatusSafe(){
   try{
@@ -310,11 +334,7 @@ export const backend={
     let signupResult=null,signupError=false;try{signupResult=await completePendingClubSignup(auth.user);}catch(error){signupError=true;console.warn("Vinculación pendiente:",humanError(error));}
     let session=await globalIdentityFromAuth(auth.user);
     if(signupResult||signupError)session={...session,signup_link_pending:!!signupResult,signup_link_error:signupError};
-    const pendingLegal=localStorage.getItem('uw2_pending_platform_legal');
-    if(pendingLegal){
-      try{const pending=JSON.parse(pendingLegal)||{};if(!pending.email||String(pending.email).toLowerCase()===String(auth.user.email||'').toLowerCase()){const legal=await recordPlatformLegalAcceptance();localStorage.removeItem('uw2_pending_platform_legal');session={...session,platform_legal_required:legal?.required!==false,platform_legal:legal};}}
-      catch(error){console.warn('Aceptación legal KOMBAX pendiente:',humanError(error));}
-    }
+    session=await completePendingPlatformLegal(session);
     persistSession(session);
     state.setCapabilities([]);
     state.pushTrace({kind:'auth',ok:true,label:'Login KOMBAX validado',detail:session.email});
@@ -406,6 +426,7 @@ export const backend={
     if(String(password||'').length<8)throw new Error(t('marketing.gateway.auth.passwordError'));
     if(terms!==true)throw new Error('Debes aceptar las Condiciones de uso de KOMBAX.');
     if(privacy!==true)throw new Error('Debes confirmar que has leído la Política de Privacidad de KOMBAX.');
+    const legalIntent=platformLegalIntent(email,PLATFORM_LEGAL_VERSIONS,terms,privacy);if(!legalIntent)throw new Error('KOMBAX_PLATFORM_LEGAL_VERSION_INVALID');
     const birth=validateBirthDate(fecha_nacimiento,{minAge:16,minimumMessage:'La cuenta KOMBAX independiente está disponible a partir de los 16 años. Si eres menor, utiliza el acceso familiar/tutor.'});
     const selectedType=['club','marca','federacion','profesional','media'].includes(accountType)?accountType:''; // Competidor/Miembro/Espectador se fijan al activar su perfil, no en Auth signup.
     const teamIntent=pendingTeamAccess&&typeof pendingTeamAccess==='object'?{
@@ -418,18 +439,20 @@ export const backend={
     const auth=await client.signUp(email,password,{nombre,apellidos,fecha_nacimiento:birth.value,tipo_cuenta:'kombax_global',kombax_account_type:selectedType,preferred_locale:getLocale(),kombax_pending_team_access:teamIntent,kombax_student_invitation_continuation:makeStudentInvitationHint(studentInvitationContinuation),kombax_pending_student_invite:pendingStudentInvite?{code:String(pendingStudentInvite.code||''),email:String(email).trim().toLowerCase()}:null});
     if(!auth?.access_token){
       localStorage.setItem('uw2_pending_kombax_global',JSON.stringify({email}));
-      localStorage.setItem('uw2_pending_platform_legal',JSON.stringify({email,terms_version:PLATFORM_TERMS_VERSION,privacy_version:PLATFORM_PRIVACY_VERSION}));
+      localStorage.setItem('uw2_pending_platform_legal',JSON.stringify(legalIntent));
       if(teamIntent)localStorage.setItem('uw2_pending_team_access',JSON.stringify(teamIntent));
       return {confirmationRequired:true};
     }
     const pendingTeamResult=teamIntent?await completePendingTeamAccess(auth.user):{completed:false};
     let session=await globalIdentityFromAuth(auth.user);
-    const legal=await recordPlatformLegalAcceptance();session={...session,platform_legal_required:legal?.required!==false,platform_legal:legal};
+    session=await recordSignupLegalOrGate(session,legalIntent);
     persistSession(session);state.setCapabilities([]);return {confirmationRequired:false,session,pendingTeamResult};
   },
-  async acceptPlatformLegal(){
+  async acceptPlatformLegal(versions,terms,privacy){
     if(!client.session?.access_token)throw new AuthExpiredError('Inicia sesión para aceptar las condiciones de KOMBAX.');
-    const legal=await recordPlatformLegalAcceptance();
+    if(state.session?.support_mode||(state.session?.id&&state.session.id!==client.session?.user?.id))throw new AuthExpiredError();
+    const intent=platformLegalIntent(client.session?.user?.email,versions,terms,privacy);if(!intent)throw new Error('KOMBAX_PLATFORM_LEGAL_VERSION_INVALID');
+    const legal=await recordPlatformLegalAcceptance(intent);
     if(legal?.required!==false)throw new Error('No se pudo registrar la aceptación legal de KOMBAX.');
     if(state.session){const updated={...state.session,platform_legal_required:false,platform_legal:legal};persistSession(updated);}
     return legal;
@@ -450,6 +473,7 @@ export const backend={
         if(pendingTeam.completed&&pendingTeam.kind!=='one_time')throw new Error('Solicitud enviada al club. Tu acceso está pendiente de aprobación.');
         throw error;
       }
+      session=await completePendingPlatformLegal(session);
       await this.contract(session);
       persistSession(session);
       const pendingLegal=localStorage.getItem('uw2_pending_legal');
@@ -464,6 +488,7 @@ export const backend={
     }
   },
   async registerAccount(input){
+    const legalIntent=platformLegalIntent(input.email,PLATFORM_LEGAL_VERSIONS,input.terms,input.privacy);if(!legalIntent)throw new Error('KOMBAX_PLATFORM_LEGAL_VERSION_INVALID');
     if(String(input.password||'').length<8)throw new Error(t('marketing.gateway.auth.passwordError'));
     const clubSlug=input.club_slug||selectedClubSlug()||cfg.clubSlug;
     const minimumAge=input.tipo_cuenta==='tutor'?18:16;
@@ -471,10 +496,9 @@ export const backend={
     const intent={club_slug:clubSlug,kind:input.tipo_cuenta==='tutor'?'family':'member'};
     const auth=await client.signUp(input.email,input.password,{nombre:input.adulto_nombre,apellidos:input.adulto_apellidos,fecha_nacimiento:birth.value,tipo_cuenta:'kombax_global',preferred_locale:getLocale(),kombax_pending_club_signup:intent});
     const payload={club_slug:clubSlug,tipo_cuenta:input.tipo_cuenta,adulto_nombre:input.adulto_nombre,adulto_apellidos:input.adulto_apellidos,telefono:input.telefono||'',fecha_nacimiento_adulto:input.adulto_fecha_nacimiento||null,menor_nombre:input.menor_nombre||null,menor_apellidos:input.menor_apellidos||null,fecha_nacimiento_menor:input.menor_fecha_nacimiento||null,disciplina_id:input.disciplina_id||null,grupo_id:input.grupo_id||null,tarifa_id:input.tarifa_id||null,invite_code:input.invite_code||null};
-    const legalEntries=input.legal_acceptances||[];
-    if(!auth?.access_token)return {confirmationRequired:true};
+    if(!auth?.access_token){localStorage.setItem('uw2_pending_platform_legal',JSON.stringify(legalIntent));return {confirmationRequired:true};}
     const result=await completePendingClubSignup(auth.user);
-    const session={...await globalIdentityFromAuth(auth.user),signup_link_pending:true};persistSession(session);state.setCapabilities([]);
+    const session=await recordSignupLegalOrGate({...await globalIdentityFromAuth(auth.user),signup_link_pending:true},legalIntent);persistSession(session);state.setCapabilities([]);
     // Club legal acceptances remain a separate authenticated step once a ficha is approved.
     return {confirmationRequired:false,session,pending:true,result};
   },
@@ -506,7 +530,7 @@ export const backend={
   },
   async acceptStudentMembershipWithCard(code,args){
     if(!client.session?.access_token)throw new AuthExpiredError();
-    return client.rpc('kx_club_card_accept_invitation_v1',{p_codigo:String(code||'').trim(),...args});
+    return client.rpc(Object.hasOwn(args||{},'p_directory_authorize')?'kx_club_fighter_accept_invitation_v1':'kx_club_card_accept_invitation_v1',{p_codigo:String(code||'').trim(),...args});
   },
   async acceptTeamInvitation(code){
     if(!client.session?.access_token)throw new AuthExpiredError();
@@ -588,7 +612,7 @@ export const backend={
     await client.fresh();
     const user=client.session?.user;
     if(!user?.id)throw new AuthExpiredError();
-    const session=await globalIdentityFromAuth(user);
+    const session=await completePendingPlatformLegal(await globalIdentityFromAuth(user));
     const previous=state.session;
     if(previous?.club_id)invalidateCache(`${previous.club_id}:${previous.id}:`);
     clearContractCache();state.clearTenantState();state.setCapabilities([]);clearSelectedClub();persistSession(session);

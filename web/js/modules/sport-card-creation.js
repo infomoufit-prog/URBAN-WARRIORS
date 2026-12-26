@@ -1,3 +1,4 @@
+import {clubFighterCopy as F} from '../i18n/club-fighter-copy.js';
 import {state} from '../core/state.js';
 import {repos} from '../core/repositories.js';
 import {esc} from '../core/utils.js';
@@ -13,6 +14,8 @@ export async function openSportCreation(){
  const session=state.session;
  if(!session?.id||session.support_mode)return;
  const {wrap}=openDetail({title:C('title'),subtitle:C('subtitle'),body:`<section class="card"><h3>${esc(C('needs'))}</h3><ul>${['age','photo','links','history'].map(k=>'<li>'+esc(C(k))+'</li>').join('')}</ul><p>${esc(C('private'))}</p></section><section class="card"><h3>${esc(C('athlete'))}</h3><div data-kx-create-self><p role="status">${esc(C('loading'))}</p></div></section><section class="card"><h3>${esc(C('club'))}</h3><p>${esc(C('clubBody'))}</p><div data-kx-create-club></div></section>`});
+ const inbox=document.createElement('button');inbox.type='button';inbox.className='btn btn-ghost';inbox.textContent=F('inbox');wrap.querySelector('[data-kx-create-self]').parentElement.append(inbox);
+ inbox.onclick=async()=>{const {openClubFighterInbox}=await import('./sport-card-organizations.js');if(wrap.isConnected&&state.session===session)await openClubFighterInbox();};
  const self=wrap.querySelector('[data-kx-create-self]'),club=wrap.querySelector('[data-kx-create-club]');
  const current=()=>wrap.isConnected&&state.session===session;
  const {clubId}=sportCreationChoices(session);

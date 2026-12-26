@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const {PGlite}=await import(process.env.KX_TEST_PGLITE||'@electric-sql/pglite');
+const db=new PGlite(),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const run=(s,p=[])=>db.query(s,p); const value=async(s,p=[]) => (await run(s,p)).rows[0]?.v;
+const actor=async n=>run("select set_config('qa.uid',$1,false)",[n?id(n):'']);
+let count=0;const ok=(b,msg)=>{assert.ok(b,msg);console.log('PASS '+(++count)+' '+msg);};
+try{
+await db.exec(`create role authenticated;create role anon;create role service_role;
+create schema auth;create schema storage;grant usage on schema storage,auth to authenticated;
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('qa.uid',true),'')::uuid$$;
+create table public.perfiles_kombax_directos(id uuid primary key,nombre_publico text,tipo text,estado text,verificacion_estado text,perfil_id uuid);
+create table public.kx_sport_athletes_r280(id uuid primary key,account_id uuid,competitor_id uuid,display_name text,visible boolean);
+create table public.kombax_account_private_r117(perfil_id uuid primary key,fecha_nacimiento date);
+create table public.kx_sport_audit_r280(actor uuid,athlete_id uuid,issuer_id uuid,operation text);
+create table public.kx_sport_licenses_r280(issuer_id uuid,athlete_id uuid,kind text,status text,valid_from date,valid_until date,discipline text);
+create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);
+create table storage.objects(bucket_id text,name text,primary key(bucket_id,name));
+alter table storage.objects enable row level security; grant select,insert,delete on storage.objects to authenticated;
+create function public.kx_sport_issuer_authorized_r280(p_issuer uuid) returns boolean language sql stable as $$select exists(select 1 from public.perfiles_kombax_directos d where d.id=p_issuer and d.perfil_id=auth.uid() and d.tipo='federacion' and d.estado='activo' and d.verificacion_estado='verificado')$$;
+create function public.kx_sport_discipline_key_r280(v text) returns text language sql immutable as $$select trim(lower(coalesce(v,'')))$$;
+create function public.kx_sport_card_geo_r280(p_id uuid) returns jsonb language sql stable as $$select jsonb_build_object('id',a.id,'name',a.display_name) from public.kx_sport_athletes_r280 a join public.kombax_account_private_r117 p on p.perfil_id=a.account_id where auth.uid() is not null and a.id=p_id and a.visible and p.fecha_nacimiento<=(current_date-interval '18 years')::date$$;`);
+await db.exec(`create table public.perfiles(id uuid primary key);
+create table public.clubes(id uuid primary key,nombre text,activo boolean);
+create table public.socios(club_id uuid,perfil_id uuid,estado text,kombax_acceso_estado text,kombax_acceso_modo text,id uuid primary key default gen_random_uuid(),nombre text default 'Alumno',apellidos text default 'QA',fecha_nacimiento date);
+create table public.miembros_club(club_id uuid,perfil_id uuid,activo boolean,rol text);
+alter table public.kx_sport_athletes_r280 alter column id set default gen_random_uuid(), alter column visible set default false, add unique(account_id);
+insert into public.perfiles select ('00000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid from generate_series(1,8) n;`);
+for(const [n,type] of [[1,'competidor'],[2,'competidor'],[4,'federacion']]) {
+ await run("insert into public.perfiles_kombax_directos values($1,$2,$3,'activo','verificado',$4)",[id(100+n),type+' '+n,type,id(n)]);
+ if(n<3)await run("insert into public.kombax_account_private_r117 values($1,current_date-make_interval(years=>$2))",[id(n),n===1?25:17]);
+}
+for(const n of [3,5]){
+ await run("insert into public.clubes values($1,$2,true)",[id(n),'Club QA '+n]);
+ await run("insert into public.miembros_club values($1,$1,true,'direccion')",[id(n)]);
+ for(const a of [1,2]) await run("insert into public.socios(club_id,perfil_id,estado,kombax_acceso_estado,kombax_acceso_modo) values($1,$2,'activo','activo','alumno')",[id(n),id(a)]);
+}
+await db.exec(await fs.readFile('supabase/migration_archive/R306_no_ejecutar/20261215202100_kombax_carnet_links_r280.sql','utf8'));
+await db.exec(await fs.readFile('supabase/migration_archive/R306_no_ejecutar/20261217192500_kx_sport_card_proposals_r287.sql','utf8'));
+
+await db.exec(await fs.readFile('supabase/deploy/core_2027_club_fighter_drafts_REVIEW.sql','utf8'));
+await run("insert into public.socios(club_id,id,nombre,apellidos,estado) values($1,$2,'Sin cuenta','QA','activo')",[id(3),id(201)]);
+await run("insert into public.socios(club_id,id,nombre,apellidos,estado,perfil_id,kombax_acceso_estado,kombax_acceso_modo) values($1,$2,'Adulto sin identidad','QA','activo',$3,'activo','alumno')",[id(3),id(202),id(7)]);
+await run("insert into public.kombax_account_private_r117 values($1,current_date-interval '25 years')",[id(7)]);
+const roster=(n)=>value('select kx_club_fighter_roster_v1($1) v',[id(n)]);
+const prep=(n,a,name=null)=>value('select kx_club_fighter_prepare_v1($1,$2,$3) v',[id(n),a,name]);
+const mine=()=>value('select kx_club_fighter_mine_v1() v');
+const decide=(p,a,revision=1)=>value('select kx_club_fighter_decide_v1($1,$2,$3) v',[p,a,revision]);
+await db.exec('set role authenticated');
+await actor(6);await assert.rejects(roster(3),/NOT_AUTHORIZED/);await assert.rejects(prep(3,id(201)),/NOT_AUTHORIZED/);ok(true,'otro usuario sin permisos');
+await actor(5);await assert.rejects(prep(5,id(201)),/NOT_AUTHORIZED/);ok(true,'otro club sin acceso al socio');
+await actor(3);const rows=await roster(3);ok(rows.length===4,'todos los socios activos aparecen');
+const minor=rows.find(x=>x.eligibility==='minor');await assert.rejects(prep(3,minor.id),/NOT_AUTHORIZED/);ok(!minor.can_propose,'menor no elegible');
+ok(rows.find(x=>x.id===id(201)).eligibility==='link_required','borrador sin cuenta');
+ok(rows.find(x=>x.id===id(202)).eligibility==='competitor_required','adulto sin identidad');
+const q=await prep(3,id(201));ok(q===await prep(3,id(201)),'idempotencia de un solo borrador');const q2=await prep(3,id(202),'Nombre deportivo privado');ok(!!q2,'crear propuesta privada adulto');
+await assert.rejects(prep(3,id(202),'x'.repeat(101)),/INVALID_NAME/);ok(true,'valida longitud');
+ok(await prep(3,id(202),'Nombre actualizado')===q2,'edición de borrador conservando id');
+await actor(3);await value('select kx_club_fighter_cancel_v1($1,$2) v',[id(3),q]);ok(await prep(3,id(201))===q,'reapertura mantiene id');ok((await roster(3)).find(x=>x.id===id(201)).revision===3,'cancelación y reapertura invalidan revisión previa');
+await assert.rejects(decide(q,true),/NOT_AUTHORIZED/);ok(true,'gestor no acepta por titular');
+await actor(7);ok((await mine()).length===1&&!((await mine())[0].ready),'lista privada titular sin perfil');
+const observed=(await mine())[0];ok(observed.proposed_name==='Nombre actualizado'&&observed.revision===2,'titular ve nombre y revisión exactos');
+await actor(3);await prep(3,id(202),'Cambio concurrente');await actor(7);
+await assert.rejects(decide(q2,true,observed.revision),/STALE_DRAFT_REVISION/);ok(true,'la aceptación obsoleta no es válida');
+await assert.rejects(decide(q2,false,observed.revision),/STALE_DRAFT_REVISION/);ok(true,'el rechazo obsoleto no es válido');
+const fresh=(await mine())[0];ok(fresh.proposed_name==='Cambio concurrente'&&fresh.revision===3,'nueva revisión y texto disponibles');
+await actor(3);await prep(3,id(202),'Nombre actualizado');await prep(3,id(202),'Nombre actualizado');await actor(7);
+ok((await mine())[0].revision===4,'edición idéntica no cambia la revisión');
+await db.exec('reset role');await run("update public.socios set fecha_nacimiento=current_date-interval '17 years' where id=$1",[id(202)]);await db.exec('set role authenticated');await actor(7);
+ok((await mine()).length===0,'si fecha del socio indica menor no aparece');
+await assert.rejects(decide(q2,false),/NOT_AUTHORIZED/);ok(true,'revalidar edad al decidir');
+await db.exec('reset role');await run("update public.socios set fecha_nacimiento=current_date-interval '25 years' where id=$1",[id(202)]);await db.exec('set role authenticated');await actor(7);await assert.rejects(decide(q2,true,4),/COMPETITOR_REQUIRED/);ok(true,'no crea identidad ajena');
+await db.exec('reset role');await run("insert into public.perfiles_kombax_directos values($1,'Nombre deportivo QA','competidor','activo','verificado',$2)",[id(107),id(7)]);
+await run("update public.socios set perfil_id=$1,kombax_acceso_estado='activo',kombax_acceso_modo='alumno' where id=$2",[id(7),id(201)]);
+await db.exec('set role authenticated');await actor(3);await assert.rejects(prep(3,id(201)),/DUPLICATE_ACCOUNT_DRAFT/);ok(true,'propuesta duplicada para cuenta vinculada rechazada');
+await actor(7);ok((await mine()).length===2,'borrador sin cuenta accesible tras vinculación');ok(await decide(q2,true,4),'titular acepta y crea carnet privado');await assert.rejects(decide(q,true,3),/PROPOSAL_ALREADY_RESOLVED/);ok(true,'segunda propuesta del mismo club no duplica carnet');
+ok((await mine())[0].duplicate===true,'titular ve borrador duplicado resuelto');ok(await decide(q,false,3),'titular rechaza duplicado');
+await actor(3);await assert.rejects(prep(3,id(202),'Cambio después de resolver'),/PROPOSAL_ALREADY_EXISTS|DUPLICATE_ACCOUNT_DRAFT/);ok(true,'borrador terminal no se modifica');
+await db.exec('reset role');const terminal=(await run("select status,revision,proposed_name from kx_club_fighter_private.drafts where id=$1",[q2])).rows[0];ok(terminal.status==='accepted'&&terminal.revision===5&&terminal.proposed_name==='Nombre actualizado','auditoría conserva el nombre y revisión aceptados');
+await db.exec('reset role');const c=(await run("select visible,account_id,display_name from public.kx_sport_athletes_r280 where account_id=$1",[id(7)])).rows;ok(c.length===1&&c[0].visible===false&&c[0].display_name==='Nombre actualizado','un carnet privado, ninguna publicación');
+await db.exec('set role anon');await assert.rejects(mine(),/permission denied/);ok(true,'anónimo sin RPC');
+console.log('RESULT '+count+'/'+count+' PASS');
+}finally{await db.close();}

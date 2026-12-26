@@ -1,4 +1,6 @@
+import {mountDirectoryPortrait} from './directory-web-portrait.js';
 import {qrSvg} from './kombax-event-visuals.js';
+import {sportPublicationCopy,sportPublicationReason,SPORT_WEB_NOTICE_VERSION} from '../i18n/sport-publication-copy.js';
 import {sportCreationCopy} from '../i18n/sport-creation-copy.js';
 import { sportOrgText } from '../i18n/sport-organization-copy.js';
 import { workspaceCopy } from '../ui/workspace-overview.js';
@@ -10,6 +12,8 @@ import { backend } from '../core/backend.js';
 import {repos} from '../core/repositories.js';
 import { state } from '../core/state.js';
 import {readWorkspaceLocation} from '../core/workspace-location.js';
+import {makeClubPortrait} from '../core/club-card-portrait.js';
+import {sportPrintPhotoCopy as PP} from '../i18n/sport-print-photo-copy.js';
 import {printDigitalSport} from './sport-digital-print.js';
 import { esc, humanError } from '../core/utils.js';
 import { setMainHtml, pageHeader, openDetail, openForm, confirmDialog, toast, empty } from '../ui/components.js';
@@ -121,27 +125,73 @@ async function ownCompetitiveWeight(profileId){
  return Number(min)===Number(max)?Number(min)+' kg':Number(min)+'–'+Number(max)+' kg';}catch{return '';}
 }
 function pickName(r){return r&&r.name?r.name:'Competidor';}
-export async function openSportEditor(profile){
+export async function openSportEditor(profile,{openPublish=false}={}){
  const viewer=state.session,space=readWorkspaceLocation();if(!viewer?.id||viewer.support_mode)return;
  const live=()=>state.session===viewer&&readWorkspaceLocation()===space&&!viewer.support_mode;
  try{
- const data=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});if(!live())return;const a=data?.athlete||{};const field=(name,label)=>({name,label,type:'number',min:0,max:99999,value:a[name]??''});
+ const data=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});if(!live())return;const pub=await rpc('kx_directory_self_status_v3',{p_competitor:profile.id});if(!live())return;const a=data?.athlete||{},P=sportPublicationCopy(getLocale());const field=(name,label)=>({name,label,type:'number',min:0,max:99999,value:a[name]??''});
  const firstDiscipline=asList(a.declared_disciplines).find(d=>SPORT_DISCIPLINES.includes(d))||'';
  const rest=asList(a.declared_disciplines).filter(d=>d!==firstDiscipline).join(', ');
 
- const settings=()=>openForm({title:workspaceCopy('cardTitle'),subtitle:workspaceCopy('cardPrivacy'),fields:[{name:'name',label:'Nombre deportivo',required:true,maxLength:100,value:a.display_name||profile.nombre_publico||''},{name:'zone',label:'Zona',maxLength:80,value:a.zone||''},{name:'country',label:'País donde entrenas o compites (opcional)',type:'select',value:a.country_code||'',options:[{value:'',label:'No publicar país'},...countries()]},{name:'discipline',label:'Disciplina principal (opcional)',type:'select',value:firstDiscipline,options:[{value:'',label:'Sin indicar'},...SPORT_DISCIPLINES.map(d=>({value:d,label:d}))]},{name:'other_disciplines',label:'Otras disciplinas',value:rest,maxLength:480,help:'Sepáralas por comas. Ejemplo: BJJ, Boxeo. No equivale a una licencia.'},{name:'club',label:'Club que deseas mostrar',maxLength:100,value:a.public_club||''},{name:'level',label:'Nivel competitivo',type:'select',value:a.competition_level||'',options:Object.entries(levels).map(([value,label])=>({value,label}))},field('fights','Combates totales'),field('wins','Ganados'),field('losses','Perdidos'),field('draws','Empates'),{name:'visible',label:workspaceCopy('cardVisibility'),type:'checkbox',value:a.visible===true},{name:'social',label:'Enlazar a Combat Social',type:'checkbox',value:a.social_opt_in===true},{name:'age',label:'Mostrar mi edad, no mi fecha de nacimiento',type:'checkbox',value:a.show_age===true},{name:'history',label:'Mostrar mi historial de combates',type:'checkbox',value:a.show_history===true},{name:'opponent',label:'Permitir que otros enlacen mi carnet cuando anoten un combate conmigo',type:'checkbox',value:a.allow_opponent_link===true}],submitText:'Guardar carnet',onSubmit:async v=>{if(!live())throw Error('NOT_AUTHORIZED');const n=k=>v[k]===''||v[k]==null?null:Number(v[k]);await write('kx_sport_save_geo_r280',{p_competitor:profile.id,p_name:v.name,p_zone:v.zone,p_visible:v.visible===true,p_social:v.social===true,p_fights:n('fights'),p_wins:n('wins'),p_losses:n('losses'),p_draws:n('draws'),p_show_age:v.age===true,p_show_history:v.history===true,p_allow_opponent_link:v.opponent===true,p_level:v.level||'',p_club:v.club||'',p_country:v.country||'',p_disciplines:disciplineList([v.discipline,v.other_disciplines].filter(Boolean).join(','))});toast('Carnet guardado.');}});
+ const settings=(publish)=>{
+ if(!live()||a.withdrawn_at||(publish&&!pub.can_publish)||(!publish&&pub.published))return;
+ const draft=publish!==true, saved=pub.published?pub.saved||{}:{}, chosen=pub.published?pub.category||{}:{};
+ const action=draft?P[3]:!a.id?P[0]:pub.published?P[1]:P[2];
+ const {wrap:editor}=openForm({title:action,subtitle:draft?P[6]:P[4]+' '+P[15],fields:[
+ {name:'name',label:'Nombre deportivo',required:true,maxLength:publish?90:100,value:a.display_name||profile.nombre_publico||''},
+ {name:'zone',label:'Zona',maxLength:80,value:a.zone||''},
+ {name:'country',label:'País donde entrenas o compites (opcional)',type:'select',value:a.country_code||'',options:[{value:'',label:'No publicar país'},...countries()]},
+ {name:'discipline',label:'Disciplina principal (opcional)',type:'select',value:firstDiscipline,options:[{value:'',label:'Sin indicar'},...SPORT_DISCIPLINES.map(d=>({value:d,label:d}))]},
+ {name:'other_disciplines',label:'Otras disciplinas',value:rest,maxLength:480,help:'Sepáralas por comas. Ejemplo: BJJ, Boxeo. No equivale a una licencia.'},
+ {name:'club',label:'Club que deseas mostrar',maxLength:100,value:a.public_club||''},
+ {name:'level',label:'Nivel competitivo',type:'select',required:publish,value:a.competition_level||'',options:Object.entries(levels).filter(([value])=>!publish||['','amateur','professional'].includes(value)).map(([value,label])=>({value,label}))},
+ field('fights','Combates totales'),field('wins','Ganados'),field('losses','Perdidos'),field('draws','Empates'),
+ ...(publish?[{name:'social',label:'Enlazar a Combat Social',type:'checkbox',value:a.social_opt_in===true},
+ {name:'age',label:'Mostrar mi edad, no mi fecha de nacimiento',type:'checkbox',value:pub.full_card===true&&a.show_age===true},
+ {name:'history',label:'Mostrar mi historial de combates',type:'checkbox',value:pub.full_card===true&&a.show_history===true},
+ {name:'opponent',label:'Permitir que otros enlacen mi carnet cuando anoten un combate conmigo',type:'checkbox',value:a.allow_opponent_link===true},
+ {name:'web_country',label:P[7],type:'checkbox',value:Boolean(saved.country)},
+ {name:'web_region',label:P[8],type:'checkbox',value:Boolean(saved.region)},
+ {name:'web_club',label:P[9],type:'checkbox',value:Boolean(saved.club)},
+ {name:'category_discipline',label:t('profile.sportId.directoryDiscipline'),maxLength:80,value:chosen.discipline||'',help:P[11]},
+ {name:'category_weight',label:P[10],type:'number',min:'0.01',max:'400',step:'0.01',value:chosen.weight??''}]:[])
+ ],submitText:action,closeOnlyOwned:true,onSubmit:async v=>{
+ if(!live())throw Error('NOT_AUTHORIZED');
+ const n=k=>v[k]===''||v[k]==null?null:Number(v[k]),weight=publish?n('category_weight'):null;
+ const category=weight!==null?String(v.category_discipline||v.discipline||'').trim():null;
+ if(weight!==null&&(!category||!Number.isFinite(weight)||weight<=0||weight>400))throw Error(t('profile.sportId.directoryCategory'));
+ const out=await write('kx_sport_save_publish_v3',{p_competitor:profile.id,p_name:v.name,p_zone:v.zone,p_publish:publish===true,p_social:v.social===true,p_fights:n('fights'),p_wins:n('wins'),p_losses:n('losses'),p_draws:n('draws'),p_show_age:v.age===true,p_show_history:v.history===true,p_allow_opponent_link:v.opponent===true,p_level:v.level||'',p_club:v.club||'',p_country:v.country||'',p_disciplines:disciplineList([v.discipline,v.other_disciplines].filter(Boolean).join(',')),p_web_country:v.web_country===true,p_web_region:v.web_region===true,p_web_club:v.web_club===true,p_category_discipline:category,p_category_weight:weight,p_notice_version:publish?SPORT_WEB_NOTICE_VERSION:null});
+ if(!out?.id||out.published!==(publish===true))throw Error(t('profile.sportId.directoryUnavailable'));
+ if(live())toast(publish?P[12]:P[13]);
+ }});
+ if(publish){const privacy=document.createElement('a');privacy.href='/privacy.html';privacy.target='_blank';privacy.rel='noopener noreferrer';privacy.textContent=P[5];const actions=editor.querySelector('.modal-actions');actions?.before(privacy);}
+ };
 
- const {wrap}=openDetail({title:pickName({name:a.display_name})+' · Mi carnet',subtitle:'Gestiona tu visibilidad y tu historial declarado.',body:'<div class="row-actions">'+(a.withdrawn_at?'<p>'+esc(t('profile.sportId.digitalWithdrawn'))+'</p>':'<button type="button" class="btn btn-ghost" data-kx-directory-consent>'+esc(t('profile.sportId.directoryTitle'))+'</button><button class="btn btn-primary" data-card-settings>Editar carnet y privacidad</button>')+(a.id&&!a.withdrawn_at?'<button type="button" class="btn btn-ghost" data-digital-print>'+esc(t('profile.sportId.print'))+'</button>':'')+(a.id?'<button type="button" class="btn btn-ghost" data-digital-lifecycle>'+esc((a.withdrawn_at?t('profile.sportId.digitalRestore'):t('profile.sportId.digitalWithdraw')))+'</button>':'')+''+(a.id?'<button class="btn btn-ghost" data-card-bouts>Gestionar historial</button><button class="btn btn-ghost" data-card-links>Imagen, club y federación</button>':'')+'<button class="btn btn-ghost" data-card-organization-inbox>'+esc(sportOrgText(7))+'</button></div>'});
- wrap.querySelector('[data-card-settings]')?.addEventListener('click',settings);wrap.querySelector('[data-digital-lifecycle]')?.addEventListener('click',()=>{if(!live())return;const restoring=!!a.withdrawn_at,label=restoring?t('profile.sportId.digitalRestore'):t('profile.sportId.digitalWithdraw');confirmDialog(label,restoring?t('profile.sportId.digitalRestoreConfirm'):t('profile.sportId.digitalWithdrawConfirm'),async()=>{if(!live())throw Error('NOT_AUTHORIZED');const result=await write('kx_sport_digital_lifecycle_v1',{p_competitor:profile.id,p_athlete:a.id,p_action:restoring?'restore':'withdraw'});if(result?.id!==a.id||result.withdrawn!==!restoring)throw Error('NOT_AUTHORIZED');toast((restoring?t('profile.sportId.digitalRestoreConfirm'):t('profile.sportId.digitalWithdrawn')));},{danger:!restoring,confirmText:label});});wrap.querySelector('[data-kx-directory-consent]')?.addEventListener('click',()=>import('../ui/public-directory-consent.js').then(m=>m.openPublicDirectoryConsent(profile.id)).catch(()=>{}));
- wrap.querySelector('[data-digital-print]')?.addEventListener('click',()=>{if(!live()||!wrap.isConnected)return;void printDigitalSport({
-  isCurrent:()=>live()&&wrap.isConnected,
-  options:{title:t('profile.sportId.digitalIdentity'),lang:getLocale()},
-  load:async()=>{const out=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});const athlete=out?.athlete;if(!athlete||athlete.id!==a.id||athlete.withdrawn_at)throw Error(t('profile.sportId.invalid'));let publicAccess=false;if(athlete.visible===true){try{const published=await rpc('kx_sport_card_extensions_r280',{p_athlete:athlete.id});publicAccess=published?.id===athlete.id;}catch{/* print only a private copy without a link */}}const [portrait,weightLabel]=await Promise.all([ownCarnetPortrait(athlete.portrait_storage_key),ownCompetitiveWeight(profile.id)]);return {athlete,levelLabel:levels[athlete.competition_level]||'',publicAccess,portrait,weightLabel};},
-  onError:e=>{if(live())toast(humanError(e)||t('profile.sportId.invalid'),'error');}
- });});
+ const {wrap}=openDetail({title:pickName({name:a.display_name})+' · Mi carnet',subtitle:'Gestiona tu visibilidad y tu historial declarado.',body:(!a.withdrawn_at?'<p>'+esc(pub.can_publish?P[14]:sportPublicationReason(getLocale(),pub.reason)||P[6])+'</p>':'')+'<div class="row-actions">'+(a.withdrawn_at?'<p>'+esc(t('profile.sportId.digitalWithdrawn'))+'</p>':((pub.can_publish?'<button type="button" class="btn btn-primary" data-card-settings>'+esc(!a.id?P[0]:pub.published?P[1]:P[2])+'</button>':'')+(!pub.published?'<button type="button" class="btn btn-ghost" data-card-draft>'+esc(P[3])+'</button>':'')+(pub.published?'<button type="button" class="btn btn-ghost" data-kx-directory-consent>'+esc(P[16])+'</button>':'')))+(a.id&&!a.withdrawn_at?'<button type="button" class="btn btn-ghost" data-digital-print>'+esc(t('profile.sportId.print'))+'</button>':'')+(a.id?'<button type="button" class="btn btn-ghost" data-digital-lifecycle>'+esc((a.withdrawn_at?t('profile.sportId.digitalRestore'):t('profile.sportId.digitalWithdraw')))+'</button>':'')+''+(a.id?'<button class="btn btn-ghost" data-card-bouts>Gestionar historial</button><button class="btn btn-ghost" data-card-links>Imagen, club y federación</button>':'')+'<button class="btn btn-ghost" data-card-organization-inbox>'+esc(sportOrgText(7))+'</button></div>'});
+ wrap.querySelector('[data-card-settings]')?.addEventListener('click',()=>settings(true));wrap.querySelector('[data-card-draft]')?.addEventListener('click',()=>settings(false));wrap.querySelector('[data-digital-lifecycle]')?.addEventListener('click',()=>{if(!live())return;const restoring=!!a.withdrawn_at,label=restoring?t('profile.sportId.digitalRestore'):t('profile.sportId.digitalWithdraw');confirmDialog(label,restoring?t('profile.sportId.digitalRestoreConfirm'):t('profile.sportId.digitalWithdrawConfirm'),async()=>{if(!live())throw Error('NOT_AUTHORIZED');const result=await write('kx_sport_digital_lifecycle_v1',{p_competitor:profile.id,p_athlete:a.id,p_action:restoring?'restore':'withdraw'});if(result?.id!==a.id||result.withdrawn!==!restoring)throw Error('NOT_AUTHORIZED');toast((restoring?t('profile.sportId.digitalRestoreConfirm'):t('profile.sportId.digitalWithdrawn')));},{danger:!restoring,confirmText:label});});wrap.querySelector('[data-kx-directory-consent]')?.addEventListener('click',()=>{if(!live())return;confirmDialog(P[16],t('profile.sportId.directoryWithdrawNote'),async()=>{if(!live())throw Error('NOT_AUTHORIZED');await write('kx_directory_self_withdraw_v1',{p_competitor:profile.id});if(live())toast(t('profile.sportId.directoryInactive'));},{danger:true,confirmText:P[16]});});
+ void mountDirectoryPortrait({wrap,profileId:profile.id,live});
+ const digitalPrintButton=wrap.querySelector('[data-digital-print]');
+ if(digitalPrintButton){
+  const photoBox=document.createElement('section');photoBox.className='card';photoBox.innerHTML='<h3>'+esc(PP(0))+'</h3><p>'+esc(PP(2))+'</p><input data-digital-print-photo type="file" accept="image/jpeg,image/png,image/webp" aria-label="'+esc(PP(0))+'"><img alt="" hidden style="width:100px;max-width:100%;height:auto"><button data-digital-print-clear type="button" class="btn btn-ghost">'+esc(PP(1))+'</button><p role="status" aria-live="polite"></p>';
+  digitalPrintButton.parentElement.after(photoBox);
+  const input=photoBox.querySelector('input'),img=photoBox.querySelector('img'),clear=photoBox.querySelector('button'),msg=photoBox.querySelector('[aria-live=polite]');let chosen=null,seq=0,decoding=false;
+  const active=()=>live()&&wrap.isConnected;
+  const draw=()=>{digitalPrintButton.disabled=decoding;clear.disabled=chosen===''&&!decoding;img.hidden=!chosen;if(chosen)img.src=chosen;else img.removeAttribute('src');};
+  const dispose=()=>{++seq;chosen='';decoding=false;input.value='';img.removeAttribute('src');img.hidden=true;};
+  const observer=new MutationObserver(()=>{if(!active()){dispose();observer.disconnect();window.removeEventListener('pagehide',dispose);}});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('pagehide',dispose,{once:true});
+  clear.onclick=()=>{if(!active())return;dispose();msg.textContent='';draw();};
+  input.onchange=async()=>{if(!active())return;const version=++seq;chosen='';decoding=true;msg.textContent=PP(5);draw();try{const next=await makeClubPortrait(input.files[0],()=>active()&&seq===version);if(!active()||seq!==version)return;chosen=next;msg.textContent=PP(3);}catch{if(active()&&seq===version){input.value='';msg.textContent=t('profile.sportId.photoError');}}finally{if(active()&&seq===version){decoding=false;draw();}}};
+  digitalPrintButton.addEventListener('click',()=>{if(!active()||decoding)return;const version=seq,photo=chosen;void printDigitalSport({
+   isCurrent:()=>active()&&!decoding&&seq===version&&chosen===photo,
+   options:{title:t('profile.sportId.digitalIdentity'),lang:getLocale()},
+   load:async()=>{const out=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});const athlete=out?.athlete;if(!athlete||athlete.id!==a.id||athlete.withdrawn_at)throw Error(t('profile.sportId.invalid'));let publicSlug='';if(athlete.visible===true){try{const status=await rpc('kx_directory_self_status_v3',{p_competitor:profile.id});if(status?.published===true&&/^kx-[a-f0-9]{32}$/.test(status.slug)){const published=await backend.publicRpc('kx_directory_profile_v2',{p_slug:status.slug});if(published?.slug===status.slug)publicSlug=status.slug;}}catch{/* A private copy has no public QR. */}}const [portrait,weightLabel]=await Promise.all([photo===null?ownCarnetPortrait(athlete.portrait_storage_key):photo,ownCompetitiveWeight(profile.id)]);return {athlete,levelLabel:levels[athlete.competition_level]||'',publicSlug,portrait,weightLabel};},
+   onError:e=>{if(active())toast(humanError(e)||t('profile.sportId.invalid'),'error');}
+  });});draw();
+ }
  wrap.querySelector('[data-card-bouts]')?.addEventListener('click',()=>openMyBouts(profile));
  wrap.querySelector('[data-card-links]')?.addEventListener('click',()=>openCarnetMediaAndLinks({athlete:a,profile}));
  wrap.querySelector('[data-card-organization-inbox]')?.addEventListener('click',()=>import('./sport-card-organizations.js').then(m=>m.openSportAthleteOrganizationInbox()));
+ if(openPublish&&pub.can_publish&&!a.withdrawn_at&&live())settings(true);
  }catch(error){toast(humanError(error),'error');}
 }
 async function openMyBouts(profile){

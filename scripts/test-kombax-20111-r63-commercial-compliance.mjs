@@ -28,7 +28,7 @@ ok('CE is nullable/category dependent',sql.includes('ce_marking_applicable boole
 ok('Commercial case timeline',sql.includes('commercial_case_events')&&sql.includes("'temporarily_suspend'")&&sql.includes("'restore'"));
 ok('Event cancellation refund tracking',sql.includes('refund_pending')&&sql.includes('app_kombax_event_cancel_commercial_plan_r63'));
 ok('Event editor requires cancellation reason',events.includes("operation==='cancel'?[{name:'reason',label:lc('reason'),type:'textarea',required:true")&&events.includes("repos.kombaxEvents.lifecycle(event.id,context,operation,values?.reason||'')")&&repo.includes('app_kx_event_lifecycle_v1'));
-ok('Platform legal aligned 1.1.0',backend.includes("PLATFORM_TERMS_VERSION='1.1.0-piloto'")&&legal.includes('state.session?.platform_legal?.terms_version')&&legal.includes('state.session?.platform_legal?.privacy_version'));
+ok('Platform legal aligned with versioned first registration (historic 1.1.0 preserved)',backend.includes('PLATFORM_LEGAL_VERSIONS.terms_version')&&backend.includes('app_kombax_platform_legal_accept_v130')&&legal.includes('state.session?.platform_legal?.terms_version')&&legal.includes('state.session?.platform_legal?.privacy_version'));
 ok('Public legal hashes seeded',sql.includes('bdd830aa40654880e8df968a823232d5262375a256e43a72003b3bf3219ff2da')&&sql.includes('38aa7f9bbbd9cc0c317a9e7686f24120cb23f2497b92012d26790fa5abecad81'));
 ok('Outdated Showcase no-ecommerce help removed',!help.includes('Showcase no es ecommerce')&&!help.includes('Showcase no es una tienda online: no procesa pagos'));
 ok('Android version bumped',Number(gradle.match(/versionCode\s+(\d+)/)?.[1])>=20111&&Number(gradle.match(/versionCode\s+(\d+)/)?.[1])===Number(read('web/config.js').match(/build:\s*(\d+)/)?.[1]));

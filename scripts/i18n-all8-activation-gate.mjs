@@ -47,8 +47,10 @@ ok('six newly activated locales have complete direct legacy-copy maps',()=>{
   assert.ok(legacyBase.length>=2580,`legacy coverage regressed below activation baseline: ${legacyBase.length}`);
   for(const l of NEW){const map=LEGACY[l];const keys=Object.keys(map).sort();assert.deepEqual(keys,legacyBase,`${l}: legacy key drift`);let empty=0,ph=0,same=0;for(const source of keys){const dst=String(map[source]??'');if(!dst.trim())empty++;if(source.trim()===dst.trim())same++;if(JSON.stringify(placeholders(source))!==JSON.stringify(placeholders(dst)))ph++;}assert.equal(empty,0,`${l}: empty legacy translation`);assert.equal(ph,0,`${l}: legacy placeholder drift`);assert.ok(same/keys.length<0.10,`${l}: suspicious untranslated legacy copy ${same}/${keys.length}`);report.legacy[l]={phrases:keys.length,empty,placeholder_mismatches:ph,identical_to_spanish:same};}
 });
-ok('public legal pages have 133 direct translations in each activated non-Spanish locale',()=>{
-  for(const l of ['en',...NEW]){const map=PUBLIC_LEGAL_TRANSLATIONS[l]||{};const keys=Object.keys(map);assert.equal(keys.length,133,`${l}: public legal coverage`);let empty=0,ph=0;for(const src of keys){const dst=String(map[src]??'');if(!dst.trim())empty++;if(JSON.stringify(placeholders(src))!==JSON.stringify(placeholders(dst)))ph++;}assert.equal(empty,0,`${l}: empty legal translation`);assert.equal(ph,0,`${l}: legal placeholder drift`);report.legal[l]={strings:keys.length,empty,placeholder_mismatches:ph};}
+const legalKeys=Object.keys(PUBLIC_LEGAL_TRANSLATIONS.en).sort();
+ok('public legal pages include the new publication notice and equal direct coverage in all locales',()=>{
+  assert.ok(legalKeys.length>=134);assert.ok(legalKeys.some(x=>x.startsWith('Descubrir: al elegir Crear y publicar ficha deportiva')));
+  for(const l of ['en',...NEW]){const map=PUBLIC_LEGAL_TRANSLATIONS[l]||{};const keys=Object.keys(map);assert.deepEqual([...keys].sort(),legalKeys,`${l}: exact public legal coverage`);let empty=0,ph=0;for(const src of keys){const dst=String(map[src]??'');if(!dst.trim())empty++;if(JSON.stringify(placeholders(src))!==JSON.stringify(placeholders(dst)))ph++;}assert.equal(empty,0,`${l}: empty legal translation`);assert.equal(ph,0,`${l}: legal placeholder drift`);report.legal[l]={strings:keys.length,empty,placeholder_mismatches:ph};}
 });
 
 ok('public legal HTML resolves directly in every active non-Spanish locale',()=>{
@@ -71,4 +73,4 @@ ok('Thai finance PDF has direct Unicode support with safe network fallback',()=>
 ok('user-authored content boundaries remain protected from runtime translation',()=>{const s=fs.readFileSync(path.join(root,'web/js/i18n/legacy-runtime.js'),'utf8');for(const token of ['data-user-content','kx-social-post-text','kx-comment p','kx-seller-response','kx-public-event-copy'])assert.match(s,new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')))});
 
 const out=path.join(root,'docs/i18n/activation/KOMBAX_I18N_ALL8_ACTIVATION_GATE.json');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');
-console.log(`\nALL-8 ACTIVATION GATE: PASS · ${masterKeys.length} direct catalog keys × 8 · ${legacyBase.length} legacy phrases × 6 · 133 legal strings × 7 non-ES locales`);
+console.log(`\nALL-8 ACTIVATION GATE: PASS · ${masterKeys.length} direct catalog keys × 8 · ${legacyBase.length} legacy phrases × 6 · ${legalKeys.length} legal strings × 7 non-ES locales`);

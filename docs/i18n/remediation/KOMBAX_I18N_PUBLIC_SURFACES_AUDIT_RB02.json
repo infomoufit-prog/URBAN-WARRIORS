@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-25T12:39:42.674Z",
+  "generated_at": "2026-12-26T09:28:18.565Z",
   "files": [
     "web/privacy.html",
     "web/terms.html",
     "web/child-safety.html",
     "web/delete-account.html"
   ],
-  "audited_spanish_system_strings": 92,
+  "audited_spanish_system_strings": 93,
   "unresolved": 0,
   "status": "PASS"
 }

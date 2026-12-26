@@ -153,7 +153,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -198,7 +198,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7",
+          "sha256": "c4023e471b69951880a00ad66665659208d50bc906b82a916355a4bf7c4893a8",
           "line": 38
         },
         {
@@ -235,7 +235,12 @@
         "En Personas → Alumnos → Gestionar carnets del club, elige Crear carnets o Diseñar plantilla. El diseño es independiente del alumno, consentimiento y QR; elige una de las 13 paletas o dos colores y guarda la plantilla para futuras emisiones.",
         "En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento. El adulto titular o tutor legal verificado autoriza desde Mi perfil → Carnet privado del club; vuelve a actualizar requisitos. El gestor no puede consentir por otra persona.",
         "Con consentimiento y matrícula válidos, emite el carnet individual; si hay una única matrícula se selecciona automáticamente. Para la copia imprimible autorizada se genera el QR privado. Comprobar QR de un carnet emitido es un acceso secundario para verificar vigencia, no un paso para diseñar o emitir.",
-        "En la invitación personal vinculada a una ficha, antes de confirmar el alta, revisa la política de privacidad vigente del club y la información sobre derechos. La autorización del carnet privado y de la copia imprimible se ofrecen como opciones independientes, desmarcadas inicialmente; rechazar el carnet no impide la vinculación. Si el adulto autoriza, queda registrado al vincular y no se vuelve a pedir en emisión. Para tutor de menor, el consentimiento solo se activa tras verificar la representación legal; la intención pendiente puede retirarse en Privacidad y soporte."
+        "En la invitación personal vinculada a una ficha, antes de confirmar el alta, revisa la política de privacidad vigente del club y la información sobre derechos. La autorización del carnet privado y de la copia imprimible se ofrecen como opciones independientes, desmarcadas inicialmente; rechazar el carnet no impide la vinculación. Si el adulto autoriza, queda registrado al vincular y no se vuelve a pedir en emisión. Para tutor de menor, el consentimiento solo se activa tras verificar la representación legal; la intención pendiente puede retirarse en Privacidad y soporte.",
+        "Si la función de foto local está habilitada, el titular adulto o tutor verificado debe autorizar expresamente la impresión con retrato en Mi perfil → Carnet privado del club. El gestor puede elegir una fotografía JPG, PNG o WebP para la copia autorizada, confirmar que corresponde al titular y guardar en PDF o imprimir. No se carga a Storage ni se usa en un QR público. Si falta autorización, el cambio de consentimiento invalida la copia anterior y exige nueva revisión. Si ya hay permiso y QR vigente, modificar la foto es local y no reemite el carnet.",
+        "Para preparar una ficha deportiva digital de un alumno desde el club, entra en Personas → Alumnos → Fichas deportivas de mis alumnos. Selecciona un socio activo y prepara una propuesta privada, incluso si todavía no tiene cuenta; indica el siguiente paso de vinculación. El titular adulto vinculado, desde Descubrir → Crear carnet → Propuestas de mis clubes, puede aceptar o rechazar; necesita su identidad Competidor para generar la ficha. No crea una cuenta ajena ni publica automáticamente una ficha.",
+        "Si ya existe autorización documental específica y vigente, el gestor autorizado de un club puede registrar una vez el respaldo para el socio exacto y los usos autorizados, con referencia y fecha. No subas el documento ni marques más usos de los que constan. Para el carnet privado requiere adulto titular o tutor verificado; para impresión/foto local son alcances separados. La retirada del titular sigue disponible. El sistema no convierte la mera matrícula en autorización de publicación web.",
+        "La delegación de publicar una ficha deportiva digital es distinta del carnet privado del club. El socio adulto vinculado puede autorizar una vez al club exacto en el flujo habilitado y retirarlo; el club también puede registrar evidencia documental específica vigente. No se genera otra ficha ni se publica automáticamente una anterior.",
+        "Si el club acredita documentación previa para publicación deportiva, puede usar una referencia opaca y la fecha de firma y vigencia, sin subir un contrato externo. El sistema exige autorización específica para publicación sin registro y club/socio exactos; nunca usa la autorización interna de matrícula para inferir publicación ni publica fotos por delegación. La retirada está en Propuestas de mis clubes."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -266,7 +271,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7",
+          "sha256": "c4023e471b69951880a00ad66665659208d50bc906b82a916355a4bf7c4893a8",
           "line": 38
         },
         {
@@ -276,18 +281,23 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "e5bb5ae774ea9c54f7ca3539cd174f7a157bd1240fb061e50cc7a16b7bb40f3d",
+          "sha256": "eb01cc35f0f9318a971fa348441d156d0a6c4c362fe84a115aed27dd18986db6",
           "line": 16
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "c0b5876411d6e66a0d807d8d081988f7bbb01701de25bec40b6b5c6182d4481a",
+          "sha256": "346aa48b325b85300b2ba0576a3640a7b2d242b2aec90ef8b7c5848da0ca2a5a",
           "line": 1
         },
         {
           "path": "web/js/core/club-card-portrait.js",
           "sha256": "4b8ff05373d9105f91765d03c40a795916c6d118d175348162667b1501e7a7db",
           "line": 3
+        },
+        {
+          "path": "web/js/modules/sport-card-organizations.js",
+          "sha256": "a2c2b99475d563c686e1d539addb0725f44dbe76c7335998942705d6615d4710",
+          "line": 73
         }
       ],
       "review_status": "source_reviewed",
@@ -452,7 +462,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c39d66bc361d3d66dac2726e1268b8006dc7d848d482c82cdbd4d04a493f6be7",
+          "sha256": "c4023e471b69951880a00ad66665659208d50bc906b82a916355a4bf7c4893a8",
           "line": 38
         }
       ],
@@ -1451,7 +1461,7 @@
         "Lee la versión vigente antes de aceptar o retirar un consentimiento.",
         "Usa el centro de eliminación si necesitas iniciar el cierre de tu cuenta.",
         "El retiro de una fotografía privada de Sport ID desactiva inmediatamente su acceso y programa eliminación segura. Las copias impresas ya distribuidas no pueden eliminarse a distancia. El retiro de cuenta se conserva como acceso independiente si la función se activa posteriormente. No hay foto persistente de 16–17 ni exposición de menores.",
-        "Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. El módulo y el retrato permanecen desactivados hasta revisión de la migración y procedimiento de tutela.",
+        "Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. La foto local solo se habilita con la capacidad correspondiente y autorización específica de retrato; la retirada continúa disponible independientemente.",
         "La información de privacidad y los derechos se muestran en la vinculación personal, junto con la política vigente del club. El permiso de carnet, impresión y publicación pública no se confunden con la vinculación. Las autorizaciones de tutor pendientes y consentimientos vigentes pueden retirarse desde Gestionar cuenta → Privacidad y soporte, incluso si se desactiva emisión."
       ],
       "checks": [
@@ -1494,7 +1504,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "218790b71e7d7929a560466c8c7d98e58d9507a922c3199f6648c6311a4de821",
+          "sha256": "e6d322d90ce48fb46c6a3142508b615abb5320381728e9ed3325adf1fbbf00e2",
           "line": 75
         },
         {
@@ -1509,12 +1519,12 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "e5bb5ae774ea9c54f7ca3539cd174f7a157bd1240fb061e50cc7a16b7bb40f3d",
+          "sha256": "eb01cc35f0f9318a971fa348441d156d0a6c4c362fe84a115aed27dd18986db6",
           "line": 16
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "c0b5876411d6e66a0d807d8d081988f7bbb01701de25bec40b6b5c6182d4481a",
+          "sha256": "346aa48b325b85300b2ba0576a3640a7b2d242b2aec90ef8b7c5848da0ca2a5a",
           "line": 1
         },
         {
@@ -1994,7 +2004,9 @@
         "El retrato de Sport ID es independiente del avatar y del carnet digital. La foto local no se sube; el guardado privado opcional para titular adulto exige consentimiento específico y la nueva capacidad verificada. Para 16 y 17 años, foto exclusivamente local y sin publicación automática. No se ha habilitado persistencia en producción.",
         "Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.",
         "El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.",
-        "Al aceptar una invitación personal de club, puedes autorizar el carnet privado y su copia imprimible en la misma pantalla de vinculación. No es requisito para entrar al club. Si no autorizaste en esa ocasión, puedes hacerlo desde Mi perfil posteriormente."
+        "Al aceptar una invitación personal de club, puedes autorizar el carnet privado y su copia imprimible en la misma pantalla de vinculación. No es requisito para entrar al club. Si no autorizaste en esa ocasión, puedes hacerlo desde Mi perfil posteriormente.",
+        "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Carnet privado del club, revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto se procesa en el dispositivo y no se conserva en Storage.",
+        "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2027,7 +2039,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "218790b71e7d7929a560466c8c7d98e58d9507a922c3199f6648c6311a4de821",
+          "sha256": "e6d322d90ce48fb46c6a3142508b615abb5320381728e9ed3325adf1fbbf00e2",
           "line": 75
         },
         {
@@ -2037,18 +2049,23 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "e5bb5ae774ea9c54f7ca3539cd174f7a157bd1240fb061e50cc7a16b7bb40f3d",
+          "sha256": "eb01cc35f0f9318a971fa348441d156d0a6c4c362fe84a115aed27dd18986db6",
           "line": 16
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "c0b5876411d6e66a0d807d8d081988f7bbb01701de25bec40b6b5c6182d4481a",
+          "sha256": "346aa48b325b85300b2ba0576a3640a7b2d242b2aec90ef8b7c5848da0ca2a5a",
           "line": 1
         },
         {
           "path": "web/js/core/club-card-portrait.js",
           "sha256": "4b8ff05373d9105f91765d03c40a795916c6d118d175348162667b1501e7a7db",
           "line": 3
+        },
+        {
+          "path": "web/js/modules/sport-card-organizations.js",
+          "sha256": "a2c2b99475d563c686e1d539addb0725f44dbe76c7335998942705d6615d4710",
+          "line": 73
         }
       ],
       "review_status": "source_reviewed",
@@ -2103,7 +2120,8 @@
         "Pulsa Acceder a mi cuenta y elige Crear cuenta gratuita.",
         "Completa los datos solicitados y las aceptaciones obligatorias.",
         "Confirma tu correo cuando se solicite y accede a tu cuenta.",
-        "Después puedes crear una identidad pública o vincularte a un club."
+        "Después puedes crear una identidad pública o vincularte a un club.",
+        "En el primer registro revisa la información de privacidad y los Términos de uso, ambos con versión vigente; marca ambas opciones antes de registrar. La aceptación anterior completa se conserva, no se pide de nuevo por cada acción. Si una PWA anterior no puede registrar el acuse actual, actualiza desde kombax.es y revisa los documentos. Las autorizaciones opcionales (imagen o publicación deportiva) tienen finalidad propia."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2124,7 +2142,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -2134,8 +2152,18 @@
         },
         {
           "path": "web/js/modules/platform-legal.js",
-          "sha256": "31d47a0f2b63ee3e7abf555883845eebe55d83728535ca1125cc87d4db9751cf",
+          "sha256": "be78b2bf8f3cfcc27f3b416292ff980b1ab8baba47a86194ab6a5e53e3408e7a",
           "line": 5
+        },
+        {
+          "path": "web/js/ui/platform-legal-notice.js",
+          "sha256": "f6dd4b8ec98eb5c07ae2d5bfb9f4f8c4d568b352ace0871332bd178ead5c62b0",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/platform-legal-intent.js",
+          "sha256": "0647abaed49b894e47174aec21b0153fd57d693442b7f5cc3483d4ffb8cd7283",
+          "line": 1
         }
       ],
       "review_status": "source_reviewed",
@@ -2171,7 +2199,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -2219,7 +2247,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -2300,7 +2328,11 @@
         "Añadir una foto al álbum es una acción distinta de cambiar la foto principal.",
         "No uses datos no guardados como peso, altura, alcance o guardia. El perfil público y el carnet deportivo pueden tener privacidad distinta.",
         "La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada.",
-        "La publicación del carnet deportivo digital en el directorio web exige elección explícita del titular adulto. Al activar el detalle ampliado se muestran solo los datos deportivos autorizados; puedes retirar publicación. El QR lleva a su página pública. No publica carnets privados ni datos administrativos."
+        "La publicación del carnet deportivo digital en el directorio web exige elección explícita del titular adulto. Al activar el detalle ampliado se muestran solo los datos deportivos autorizados; puedes retirar publicación. El QR lleva a su página pública. No publica carnets privados ni datos administrativos.",
+        "Para una ficha pública, el titular adulto elegible usa Crear y publicar ficha deportiva: antes de guardar se informa que cualquiera podrá consultar sin registro los datos indicados. Esa misma acción crea/edita y publica en una transacción, sin segunda autorización. Los opcionales se eligen en el formulario. Puedes retirar la publicación sin afectar cuenta o club.",
+        "Las fichas antiguas sin publicación web no se hacen públicas retroactivamente. Su titular puede elegir publicar desde la misma ficha; si un club preparó un borrador, el titular lo revisa primero y publica al completar la ficha. El carnet privado de club y Sport ID físico no se convierten en publicaciones.",
+        "La impresión de la ficha deportiva digital pública usa el QR web únicamente cuando el directorio confirma la publicación. La foto local para impresión no se sincroniza con un retrato privado ni se publica automáticamente.",
+        "Con la capacidad de foto web habilitada, en Mi carnet → Foto pública de la ficha deportiva el titular adulto elegible puede elegir y publicar su propia foto, que se procesa y almacena de manera independiente del carnet privado, con retirada disponible. La ficha web muestra la foto en el detalle y PDF mientras siga publicada. Editar normalmente una ficha pública conserva la foto; retirarla o perder elegibilidad elimina la imagen asociada. No copiar fotos privadas ni publicar por terceros."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2356,7 +2388,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "398edfc6a872b76fa7a93875a236ee5c3b47797488cbc86f00f4d3f28e24115a",
+          "sha256": "984b3aa945a3be1325527dff75f7e3f3426f68a41588835df1d755bdd5feb64e",
           "line": 63
         },
         {
@@ -2366,18 +2398,28 @@
         },
         {
           "path": "web/js/modules/sport-digital-print.js",
-          "sha256": "ba620f53f5167eea88e12eea73d72a54093bf30dd040f00d482cab848d8ed01d",
+          "sha256": "a12fb170f439242552e6c42120a39bdd630bdb7e07e27d9d70bd651ff3a3a5d5",
           "line": 7
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "218790b71e7d7929a560466c8c7d98e58d9507a922c3199f6648c6311a4de821",
+          "sha256": "e6d322d90ce48fb46c6a3142508b615abb5320381728e9ed3325adf1fbbf00e2",
           "line": 75
         },
         {
           "path": "web/js/core/sport-id-photo.js",
           "sha256": "7b4d483c68a6ffa475de1c22b0869e394efa630fe34fabfd3207444ea5b2a0b0",
           "line": 4
+        },
+        {
+          "path": "web/js/ui/public-directory-consent.js",
+          "sha256": "14af23280785f047253aeb2837ed84b3396a3f93252bbbe108dbd0600ae0be25",
+          "line": 1
+        },
+        {
+          "path": "web/js/modules/directory-web-portrait.js",
+          "sha256": "b7251e33e692e268715edbecfa3c1aea0e465afda70b43c2a282ed66842e8024",
+          "line": 1
         }
       ],
       "review_status": "source_reviewed",
@@ -2633,7 +2675,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "398edfc6a872b76fa7a93875a236ee5c3b47797488cbc86f00f4d3f28e24115a",
+          "sha256": "984b3aa945a3be1325527dff75f7e3f3426f68a41588835df1d755bdd5feb64e",
           "line": 63
         },
         {
@@ -3263,7 +3305,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -3493,7 +3535,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -3578,7 +3620,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -3626,7 +3668,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -3653,7 +3695,8 @@
         "Pulsa Kombax Social para consultar las publicaciones públicas aprobadas cuando la exploración esté habilitada. Para participar, debes iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.",
         "Pulsa Kombax Events. Si la exploración pública de eventos todavía no está activada, inicia sesión para consultar los eventos y participar.",
         "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles. El botón muestra «¿Necesitas ayuda?». La X recoge solo el texto; pulsa el avatar para abrir el chat. Al cambiar de pantalla se recupera el mensaje.",
-        "En Descubrir, sin registrarte, abre el carnet deportivo digital público que su titular adulto haya publicado voluntariamente. El detalle ampliado puede mostrar disciplinas, récord, licencias verificadas vigentes e historial si se autorizó, con QR al carnet web. Sin consentimiento de publicación no aparece. No se publica automáticamente el Sport ID físico, carnet privado de club, menores ni datos administrativos."
+        "En Descubrir, sin registrarte, abre el carnet deportivo digital público que su titular adulto haya publicado voluntariamente. El detalle ampliado puede mostrar disciplinas, récord, licencias verificadas vigentes e historial si se autorizó, con QR al carnet web. Sin consentimiento de publicación no aparece. No se publica automáticamente el Sport ID físico, carnet privado de club, menores ni datos administrativos.",
+        "El directorio web empieza con todos los países. Si no encuentras una ficha, restablece los filtros; si aún no hay fichas autorizadas para web, el titular adulto elegible debe usar Crear y publicar ficha deportiva o publicar una ficha existente desde su carnet. No crees consentimientos en nombre de terceros."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3674,7 +3717,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5",
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
           "line": 140
         },
         {
@@ -3684,7 +3727,7 @@
         },
         {
           "path": "web/js/modules/public-directory.js",
-          "sha256": "0517d1f4bb88866d71e3628debc5d18687a798b7adccb3e4f08b0832501e0baf",
+          "sha256": "b1992f19e0199f0f997076c135c21e1237582d6af0057868a53505150d106672",
           "line": 1
         },
         {
