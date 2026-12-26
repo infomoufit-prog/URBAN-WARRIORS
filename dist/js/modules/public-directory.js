@@ -10,7 +10,7 @@ const fixture=['localhost','127.0.0.1'].includes(location.hostname)&&params.get(
 const requestedLang=(params.get('lang')||'').trim().toLowerCase().split('-')[0];
 let lang=DIRECTORY_LANGS.includes(requestedLang)?requestedLang:'es', topRow=null, rows=[], fCurrent={}, offset=0, seq=0, cardSeq=0, returnFocus=null;
 const pageSize=24;
-const defaults={country:'ES'};
+const defaults={country:''};
 const directoryText=(key)=>DIRECTORY_COPY[lang][key]??key;
 const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const countries=()=>new Intl.DisplayNames([lang],{type:'region'});
@@ -62,7 +62,7 @@ function renderRows(hasMore){
  cards.innerHTML=rows.length?rows.map(r=>{
   const list=r.categories||[], c=list.find(c=>categoryMatch(c,fCurrent))||list[0], detail=c?catLabel(c):'';
   return '<article class="d-card"><figure>'+portrait(r)+'<figcaption><div class="d-badges">'+badge(fixture?directoryText('fictional'):directoryText('kombaxCard'))+(r.matching_available?badge(directoryText('available')):'')+'</div><h3>'+esc(r.public_name)+'</h3><p>'+esc(detail)+'</p><p>'+esc(locationText(r))+'</p><a class="d-link" data-slug="'+esc(r.slug)+'" href="'+esc(cardHref(r.slug))+'">'+esc(directoryText('open'))+' <span aria-hidden="true">↗</span></a></figcaption></figure></article>';
- }).join(''):'<p class="d-empty">'+esc(directoryText('empty'))+'</p>';
+ }).join(''):'<p class="d-empty">'+esc(directoryFullCopy(lang)[keys.some(k=>Boolean(fCurrent[k]))||fCurrent.available?11:12])+'</p>';
  $('#next').hidden=!hasMore;
 }
 function cardHref(slug){const u=new URL(location.href);u.searchParams.set('carnet',slug);return u.pathname+u.search}
@@ -125,7 +125,7 @@ $('#demo').hidden=!fixture;
 document.getElementById('lang').replaceChildren(...DIRECTORY_LANGS.map((l,i)=>{const o=option(l,DIRECTORY_LANG_NAMES[i]);o.lang=l;return o}));
 renderLanguage();restore();
 form.addEventListener('submit',e=>{e.preventDefault();saveUrl();void refresh()});
-form.addEventListener('reset',()=>setTimeout(()=>{form.elements.country.value='ES';saveUrl();void refresh()},0));
+form.addEventListener('reset',()=>setTimeout(()=>{form.elements.country.value=defaults.country;saveUrl();void refresh()},0));
 $('#quick').addEventListener('click',()=>{form.elements.mode.value='amateur';form.elements.min.value='68';form.elements.max.value='72';form.requestSubmit()});
 $('#next').addEventListener('click',()=>void refresh(true));
 cards.addEventListener('click',e=>{const a=e.target.closest('a[data-slug]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();void openCard(a.dataset.slug)});
