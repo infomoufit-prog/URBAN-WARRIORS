@@ -86,6 +86,30 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
     return Boolean(controller);
    }
    window.qa={open,writes,rpcCalls,setEligibility:x=>{eligibility=x;},getToken:()=>token,denyPrint:()=>{deniedCheck=true;},allowPrint:()=>{deniedCheck=false;},denyPortrait:()=>{deniedPortrait=true;},allowPortrait:()=>{deniedPortrait=false;},setCross:x=>{cross=x;},clearConsent:()=>{consentState='missing';consentVersion=0;printConsent=false;portraitConsent=false;},setNoPrint:()=>{printConsent=false;},setCardForPrint:()=>{consentState='approved';printConsent=true;issue();},newDelay:()=>{let resolve;wait=new Promise(r=>resolve=r);return window.qa.finishDelay=()=>{wait=null;resolve();};},switchAccount:()=>{state.session={...state.session,id:other};client.session={...client.session,user:{id:other}};window.dispatchEvent(new CustomEvent(accountContextChanged));}};
+   window.qa.enablePersistentFixture=()=>{
+    const savedFresh=client.fresh,savedFetch=window.fetch;let image=null,photoId=null,photoWrites=0;
+    window.UW_CONFIG.release.backendCapabilities.privateClubCardPersistentPortrait=true;
+    consentState='approved';printConsent=true;portraitConsent=false;issue();
+    client.fresh=async()=>client.session;
+    window.fetch=async(url,options)=>{
+     if(String(url)!==client.url+'/functions/v1/club-card-portrait-v1')return savedFetch(url,options);
+     const args=JSON.parse(options.body),answer=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json'}});
+     if(args.club!==club||args.socio!==socio||options.cache!=='no-store'||options.credentials!=='omit'||state.session.id!==user)return answer({ok:false},403);
+     if(args.action==='read'){
+      if(args.card!==card.card_id||args.revision!==revision)return answer({ok:false},409);
+      return answer({ok:true,id:photoId,photo:image,can_write:mode==='portal'});
+     }
+     if(mode!=='portal'||args.expected!==photoId)return answer({ok:false},403);
+     if(args.action==='save'&&args.card===card.card_id&&args.revision===revision&&args.consent===true&&args.consentVersion==='club-card-persistent-portrait-v1'){
+      photoWrites++;image=args.jpeg;photoId=id(777);return answer({ok:true,id:photoId});
+     }
+     if(args.action==='remove'){photoWrites++;image=null;photoId=null;return answer({ok:true,id:null});}
+     return answer({ok:false},400);
+    };
+    window.qa.persistentWrites=()=>photoWrites;
+    window.qa.finishPersistentFixture=()=>{controller?.dispose();client.fresh=savedFresh;window.fetch=savedFetch;window.UW_CONFIG.release.backendCapabilities.privateClubCardPersistentPortrait=false;};
+    open('portal','alumno');
+   };
    window.qa.testTransport=async()=>{const savedFresh=client.fresh,savedFetch=window.fetch;let sent=0,request=null,rejected=false;try{
     client.fresh=async()=>client.session;window.fetch=async(url,options)=>{sent++;request={url,cache:options.cache,method:options.method,credentials:options.credentials,auth:options.headers.Authorization};return new Response('{"ok":true}',{status:200,headers:{'Content-Type':'application/json'}});};
     await clubCardAuthenticatedRpc('kx_club_card_mine_v1',{p_club:club,p_socio:socio});
@@ -196,6 +220,22 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
   // Cross-tenant and stale async responses must never surface.
   await page.evaluate(()=>{window.qa.setCross(true);window.qa.open('manager');});await page.waitForFunction(()=>document.querySelector('[data-cc-msg]').textContent.includes('no autorizado'));assert.ok(!(await page.locator('#mount').textContent()).includes('DEMO ALEX NORTE'));
   await page.evaluate(()=>{window.qa.setCross(false);window.qa.newDelay();window.qa.open('manager');window.qa.switchAccount();window.qa.finishDelay();});await page.waitForFunction(()=>document.getElementById('mount').children.length===0);assert.ok(!(await page.locator('#mount').textContent()).includes('DEMO ALEX NORTE'));
+  // Independent persistent digital portrait fixture, with NO local print portrait permission.
+  await page.evaluate(()=>window.qa.enablePersistentFixture());await ready('[data-cc-persistent-file]');
+  assert.equal(await page.locator('[data-cc-persistent-file]').isDisabled(),true);
+  assert.equal(await page.locator('[data-cc-photo]').count(),0);
+  await page.locator('[data-cc-persistent-consent]').check();
+  await page.locator('[data-cc-persistent-file]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-1.png'));
+  await ready('.kxcc-portrait-photo img');const persisted=await page.locator('.kxcc-portrait-photo img').getAttribute('src');assert.ok(persisted.startsWith('data:image/jpeg;base64,'));
+  assert.equal(await page.evaluate(()=>window.qa.persistentWrites()),1);
+  await click('refresh');await ready('.kxcc-portrait-photo img');assert.equal(await page.locator('.kxcc-portrait-photo img').getAttribute('src'),persisted);
+  await page.evaluate(()=>window.qa.open('manager'));await ready('[data-cc-action="member"]');await click('member');await ready('.kxcc-portrait-photo img');
+  assert.equal(await page.locator('[data-cc-persistent-file]').count(),0);assert.equal(await page.locator('[data-cc-action="remove-persistent-photo"]').count(),0);
+  await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-action="remove-persistent-photo"]');
+  page.once('dialog',d=>d.accept());await click('remove-persistent-photo');await page.waitForFunction(()=>!document.querySelector('.kxcc-portrait-photo img')&&!document.querySelector('[data-cc-action="remove-persistent-photo"]'));
+  assert.equal(await page.evaluate(()=>window.qa.persistentWrites()),2);
+  await page.evaluate(()=>window.qa.finishPersistentFixture());
+  console.log('PASS',width,'persistent digital photo save, fresh reload, manager read-only and withdrawal (mock Edge, no network)');
   // Wrong-role / feature-off means no new network calls.
   await page.evaluate(()=>window.qa.open('manager','monitor'));assert.equal(await page.locator('.kxcc-root').count(),0);
   await page.evaluate(()=>{window.UW_CONFIG.release.backendCapabilities.privateClubCards=false;window.qa.open('manager');});assert.equal(await page.locator('.kxcc-root').count(),0);
