@@ -99,3 +99,42 @@ jobs:
           name: kombax-20226-qa-evidence
           path: docs/qa/muse-20226/
           retention-days: 7
+  browser:
+    if: github.ref == 'refs/heads/review/kombax-carnets-federacion-hq-20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - name: Run existing local-only responsive card, Owner and HQ fixtures
+        shell: bash
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e "console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())")"
+          fi
+          export KX_CLUB_CARD_CAPTURES="$RUNNER_TEMP/kx-card-captures"
+          export KX_OWNER_EVIDENCE="$RUNNER_TEMP/kx-owner-captures"
+          mkdir -p "$KX_CLUB_CARD_CAPTURES" "$KX_OWNER_EVIDENCE"
+          status=0
+          node scripts/test-club-card-browser.cjs || status=1
+          node scripts/test-owner-command-center-browser.cjs || status=1
+          node scripts/test-hq-media-moderation-browser.cjs || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kombax-20226-browser-fixtures
+          path: |
+            ${{ runner.temp }}/kx-card-captures
+            ${{ runner.temp }}/kx-owner-captures
+          if-no-files-found: warn
+          retention-days: 7
