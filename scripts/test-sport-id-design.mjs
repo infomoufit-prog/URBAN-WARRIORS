@@ -1,3 +1,11 @@
 import assert from 'node:assert/strict';
-import {sportIdDesign,sportIdDesignKey,sportIdDesignStyle,sportIdDesignPresets,readSportIdDesign,writeSportIdDesign} from '../web/js/core/sport-id-design.js';
-const map=new Map(),storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};const a='10000000-0000-4000-8000-000000000001',b='10000000-0000-4000-8000-000000000002',profile='10000000-0000-4000-8000-000000000003';const ka=sportIdDesignKey(a,''),kb=sportIdDesignKey(b,''),kp=sportIdDesignKey(a,profile);assert.equal(new Set([ka,kb,kp]).size,3);assert.equal(sportIdDesignKey('bad',''),null);assert.equal(sportIdDesign({primary:'url(https://evil)',secondary:'#ffffff'}),null);assert.equal(sportIdDesignStyle(null),null);const colors=sportIdDesignPresets.map(p=>sportIdDesignStyle(p));assert.equal(colors.length,13);assert.equal(new Set(colors.map(x=>x.css)).size,13);assert.ok(colors.every(x=>!x.css.includes('url(')&&x.css.includes('--sid-custom-ink:')));const white=sportIdDesignStyle({primary:'#ffffff',secondary:'#ffffff'});assert.equal(white.mono,'white');const black=sportIdDesignStyle({primary:'#000000',secondary:'#000000'});assert.equal(black.mono,'black');const custom={primary:'#123456',secondary:'#fedcba'};assert.ok(writeSportIdDesign(ka,custom,storage));assert.deepEqual(readSportIdDesign(ka,storage),custom);assert.equal(readSportIdDesign(kb,storage),null);assert.equal(readSportIdDesign(kp,storage),null);assert.ok(writeSportIdDesign(ka,null,storage));assert.equal(readSportIdDesign(ka,storage),null);console.log('PASS Sport ID 13 distinct palettes, custom HEX, two-color style, device/identity scope and reset without credential changes');
+import fs from 'node:fs';
+import {clubCardPalettes,clubCardPalette} from '../web/js/core/club-card-model.js';
+const css=fs.readFileSync('web/css/kombax-sport-id.css','utf8'),ui=fs.readFileSync('web/js/ui/sport-id.js','utf8');
+assert.match(css,/\.kx-sid-face\{--sid-accent:#a8e943;--sid-deep:#374b1d/);
+assert.match(css,/\.kx-sid-badge\{--sid-accent:#a8e943;--sid-deep:#374b1d/);
+assert.doesNotMatch(css,/data-tier|data-sid-custom|sid-custom|sid-design-picker/);
+assert.doesNotMatch(ui,/sportIdDesignStyle|mountSportIdDesignPicker|data-sid-custom|data-sid-quick-design|designPicker/);
+assert.match(ui,/data-sid-quick-photo/);assert.match(ui,/sportIdTierName\(tier\)/);assert.match(ui,/kx_sport_id_verify_v1/);
+assert.equal(clubCardPalettes.length,13);assert.ok(clubCardPalettes.some(p=>p.id==='mono-white'));assert.ok(clubCardPalettes.some(p=>p.id==='mono-black'));assert.ok(clubCardPalette('#123456','#abcdef'));
+console.log('PASS official immutable green Sport ID across tiers, photo and verification preserved; private club 13 palettes and HEX mixing retained');

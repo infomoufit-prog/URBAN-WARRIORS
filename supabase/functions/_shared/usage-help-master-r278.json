@@ -1505,7 +1505,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "2e9cd1d0db53b723cd85ea50c19b448d3e8f52b12e5fc6108bdcb65093ea25de",
+          "sha256": "f6238a8d706092be7a2d7d2dad76690ff346908127592ce24443c4adb2cecd85",
           "line": 75
         },
         {
@@ -2008,7 +2008,7 @@
         "Al aceptar una invitación personal de club, puedes autorizar el carnet privado y su copia imprimible en la misma pantalla de vinculación. No es requisito para entrar al club. Si no autorizaste en esa ocasión, puedes hacerlo desde Mi perfil posteriormente.",
         "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Carnet privado del club, revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto se procesa en el dispositivo y no se conserva en Storage.",
         "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket.",
-        "En KOMBAX Sport ID físico, Diseño y colores y Elegir foto se muestran junto a la vista previa. Elige entre 13 paletas, combina dos colores HEX o restablece el diseño oficial. Los colores de tu copia no alteran nivel, QR, aprobación ni datos del carnet; la preferencia del titular queda en este dispositivo. La foto local no cambia el avatar ni se publica."
+        "En KOMBAX Sport ID físico, Elegir foto se muestra junto a la vista previa. El diseño oficial verde es fijo para los tres niveles: no se personalizan sus colores. El nivel, QR y verificación se mantienen independientes. La foto local no cambia el avatar ni se publica."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2041,7 +2041,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "2e9cd1d0db53b723cd85ea50c19b448d3e8f52b12e5fc6108bdcb65093ea25de",
+          "sha256": "f6238a8d706092be7a2d7d2dad76690ff346908127592ce24443c4adb2cecd85",
           "line": 75
         },
         {
@@ -2405,7 +2405,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "2e9cd1d0db53b723cd85ea50c19b448d3e8f52b12e5fc6108bdcb65093ea25de",
+          "sha256": "f6238a8d706092be7a2d7d2dad76690ff346908127592ce24443c4adb2cecd85",
           "line": 75
         },
         {
