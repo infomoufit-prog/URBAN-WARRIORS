@@ -9,3 +9,15 @@ const copy={
  fil:['Proteksyon ng datos ng account','Pinoproseso ng KOMBAX SPAIN ang datos na kailangan upang gumawa at protektahan ang account, suriin ang edad at ibigay ang hiniling na serbisyo. May sariling privacy notice ang club para sa pribadong pamamahala. Ang pagbasa ay hindi pahintulot na ilathala ang iyong larawan o sports card o maglathala para sa iba. Ang anumang delegasyon ng publikasyon sa club ay tiyak, opsyonal at mababawi sa pag-uugnay kung available. Hindi ito kondisyon ng account o pagiging miyembro.','Tingnan ang controller, layunin, retention, recipient at mga karapatan sa access, pagwawasto, pagbura at iba pa sa Privacy Policy. Contact: privacidad@kombax.es.','Mga tuntunin ng paggamit','Privacy Policy','Nabasa at tinatanggap ko ang Terms of Use ng KOMBAX.','Nabasa ko ang Privacy Policy ng KOMBAX (hindi pangkalahatang pahintulot).']
 };
 export const platformLegalNoticeCopy=lang=>copy[lang]||copy.es;
+
+const clubCopy={
+ es:['Documentos específicos del club · se gestionan tras la aprobación','La autorización de imagen es opcional y se solicita y registra por separado en la ficha del club; no se autoriza en este formulario.'],
+ en:['Club-specific documents · managed after approval','Image authorization is optional and is requested and recorded separately in the club record; this form does not authorize it.'],
+ fr:['Documents propres au club · gérés après approbation','L’autorisation d’image est facultative, demandée et enregistrée séparément dans la fiche du club ; ce formulaire ne l’autorise pas.'],
+ pt:['Documentos específicos do clube · geridos após aprovação','A autorização de imagem é opcional, solicitada e registada separadamente na ficha do clube; este formulário não a autoriza.'],
+ it:['Documenti specifici del club · gestiti dopo l’approvazione','L’autorizzazione all’immagine è facoltativa, richiesta e registrata separatamente nella scheda del club; questo modulo non la autorizza.'],
+ de:['Vereinsspezifische Dokumente · Verwaltung nach Genehmigung','Die Bildfreigabe ist freiwillig und wird separat in der Vereinsakte eingeholt und dokumentiert; dieses Formular erteilt sie nicht.'],
+ th:['เอกสารเฉพาะของสโมสร · จัดการหลังการอนุมัติ','การอนุญาตใช้รูปภาพเป็นทางเลือกและจะขอและบันทึกแยกในข้อมูลสโมสร แบบฟอร์มนี้ไม่ใช่การอนุญาต'],
+ fil:['Mga dokumento ng club · pinamamahalaan pagkatapos maaprubahan','Opsyonal ang pahintulot sa larawan at hiwalay itong hinihingi at itinatala sa record ng club; hindi ito pinahihintulutan ng form na ito.']
+};
+export const clubRegistrationLegalCopy=lang=>clubCopy[lang]||clubCopy.es;

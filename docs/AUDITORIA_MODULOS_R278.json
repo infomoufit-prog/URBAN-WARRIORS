@@ -967,12 +967,12 @@
     },
     {
       "path": "web/js/modules/directory-web-portrait.js",
-      "sha256": "fc7834680c8aa88a734167ffde67f5fa1747bd6fcccccdf8450a8a96d83a9591",
-      "lines": 32,
+      "sha256": "b7251e33e692e268715edbecfa3c1aea0e465afda70b43c2a282ed66842e8024",
+      "lines": 23,
       "exports": [
         {
           "name": "mountDirectoryPortrait",
-          "line": 17
+          "line": 8
         }
       ],
       "repositories": [],
@@ -981,7 +981,8 @@
         "../core/release-readiness.js",
         "../core/club-card-portrait.js",
         "../i18n/index.js",
-        "../core/utils.js"
+        "../core/utils.js",
+        "../i18n/directory-web-portrait-copy.js"
       ],
       "guide_ids": [
         "profile-public"
@@ -3717,7 +3718,7 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "cea697d91dde06fe8a41182bb021c5b24be09bfa06b8c4aa24744d254fc558fa",
+      "sha256": "ea92f38f06c37b50279e851e8c4e4dd81ec218fefe5ff4101b91334af7c848a2",
       "lines": 516,
       "exports": [
         {
@@ -4983,7 +4984,7 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "b4e8e86c5f3c14276d9b678adcfa2af04c90e297fa2d203b757e51d718e8b7c1",
+      "sha256": "984b3aa945a3be1325527dff75f7e3f3426f68a41588835df1d755bdd5feb64e",
       "lines": 240,
       "exports": [
         {
@@ -5366,7 +5367,7 @@
     },
     {
       "path": "web/js/app.js",
-      "sha256": "673501eb0dc130f114b19b2fef42c778250a13867ff3c65398f263adc2ee1473"
+      "sha256": "a26ed8e5a7685facaf21d72598c9edd7d6899ce51fe8f3940383f5334276b111"
     },
     {
       "path": "web/js/ui/usage-help.js",

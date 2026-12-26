@@ -174,7 +174,7 @@ export async function openSportEditor(profile,{openPublish=false}={}){
  if(digitalPrintButton){
   const photoBox=document.createElement('section');photoBox.className='card';photoBox.innerHTML='<h3>'+esc(PP(0))+'</h3><p>'+esc(PP(2))+'</p><input data-digital-print-photo type="file" accept="image/jpeg,image/png,image/webp" aria-label="'+esc(PP(0))+'"><img alt="" hidden style="width:100px;max-width:100%;height:auto"><button data-digital-print-clear type="button" class="btn btn-ghost">'+esc(PP(1))+'</button><p role="status" aria-live="polite"></p>';
   digitalPrintButton.parentElement.after(photoBox);
-  const input=photoBox.querySelector('input'),img=photoBox.querySelector('img'),clear=photoBox.querySelector('button'),msg=photoBox.querySelector('[role=status]');let chosen=null,seq=0,decoding=false;
+  const input=photoBox.querySelector('input'),img=photoBox.querySelector('img'),clear=photoBox.querySelector('button'),msg=photoBox.querySelector('[aria-live=polite]');let chosen=null,seq=0,decoding=false;
   const active=()=>live()&&wrap.isConnected;
   const draw=()=>{digitalPrintButton.disabled=decoding;clear.disabled=chosen===''&&!decoding;img.hidden=!chosen;if(chosen)img.src=chosen;else img.removeAttribute('src');};
   const dispose=()=>{++seq;chosen='';decoding=false;input.value='';img.removeAttribute('src');img.hidden=true;};

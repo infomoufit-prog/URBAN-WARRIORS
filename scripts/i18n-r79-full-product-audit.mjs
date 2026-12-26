@@ -38,6 +38,9 @@ const eventObjectFragments=new Map([
  ['),subtitle:publicText(event.nombre,',"t('events.labels.organizationPartners'),subtitle:publicText(event.nombre,'KOMBAX Evento')"]
 ]);
 function isVerifiedCodeFragment(rel,value){
+ // SVG attributes are markup, not visible copy. The accessible label is escaped from the translated metric.
+ if(rel==='web/js/core/owner-analytics-visuals.js'&&value==='" preserveAspectRatio="none" role="img" aria-label="')return fs.readFileSync(path.join(root,rel),'utf8').includes(`+h+'" preserveAspectRatio="none" role="img" aria-label="'+esc(label)`);
+
  if(rel==='web/js/modules/kombax-events.js'&&eventObjectFragments.has(value))return fs.readFileSync(path.join(root,rel),'utf8').includes(eventObjectFragments.get(value));
 
  if(rel==='web/js/modules/platform-admin.js'&&verifiedCodeFragments.has(value))return fs.readFileSync(path.join(root,rel),'utf8').includes(verifiedCodeFragments.get(value));

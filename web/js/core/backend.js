@@ -73,7 +73,7 @@ async function recordPlatformLegalAcceptance(intent){
 async function recordSignupLegalOrGate(session,intent){
   const live=()=>client.session?.user?.id===session.id;if(!live())throw new AuthExpiredError();
   try{const legal=await recordPlatformLegalAcceptance(intent);return {...session,platform_legal_required:legal?.required!==false,platform_legal:legal};}
-  catch(error){if(!live())throw new AuthExpiredError();console.warn('Aceptación legal pendiente de revisión:',humanError(error));const legal=await platformLegalStatus();if(!live())throw new AuthExpiredError();return {...session,platform_legal_required:legal?.required!==false,platform_legal:legal};}
+  catch(error){if(!live())throw new AuthExpiredError();console.warn('Platform legal acceptance requires review:',humanError(error));const legal=await platformLegalStatus();if(!live())throw new AuthExpiredError();return {...session,platform_legal_required:legal?.required!==false,platform_legal:legal};}
 }
 async function completePendingPlatformLegal(session){
   if(client.session?.user?.id!==session.id)throw new AuthExpiredError();
