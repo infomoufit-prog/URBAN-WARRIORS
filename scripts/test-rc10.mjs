@@ -1,3 +1,4 @@
+import {clubRegistrationLegalCopy} from '../web/js/i18n/platform-legal-notice-copy.js';
 import { readFile,stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..');const read=p=>readFile(resolve(root,p),'utf8');
@@ -21,7 +22,7 @@ const currentBuild=Number(cfg.match(/build:\s*(\d+)/)?.[1]||0);
 if(currentBuild<20048)assert(repos.includes("uploadAvatar")&&admin.includes('Foto de perfil')&&portal.includes('Foto de perfil')&&components.includes('data-session-avatar'),'perfil privado con avatar integrado');
 else assert(repos.includes("uploadAvatar")&&admin.includes('Foto de perfil')&&portal.includes('Foto privada de acceso')&&portal.includes('No forma parte de tu perfil público KOMBAX')&&components.includes('data-session-avatar'),'foto privada RC10 preservada como capa separada del perfil KOMBAX');
 assert(sql.includes("'condiciones_uso'")&&sql.includes("'privacidad'")&&sql.includes("'comunidad'")&&sql.includes("'derechos_imagen'")&&sql.includes('aceptaciones_legales')&&sql.includes('clubes_seed_legal_rc10'),'textos legales versionados, aceptación persistida y alta futura de clubes cubierta');
-assert(app.includes("name:'terms'")&&app.includes("name:'privacy'")&&!app.includes("name:'image_rights'")&&app.includes('La autorización de imagen es opcional y se solicita y registra por separado')&&app.includes('legal-preview')&&backend.includes('pendingLegal'),'registro muestra y conserva aceptación legal');
+assert(app.includes("name:'terms'")&&app.includes("name:'privacy'")&&!app.includes("name:'image_rights'")&&app.includes('clubRegistrationLegalCopy(getLocale())[1]')&&clubRegistrationLegalCopy('es')[1].includes('La autorización de imagen es opcional y se solicita y registra por separado')&&['es','en','fr','pt','it','de','th','fil'].every(lang=>clubRegistrationLegalCopy(lang).length===2&&clubRegistrationLegalCopy(lang).every(Boolean))&&app.includes('legal-preview')&&backend.includes('pendingLegal'),'registro muestra y conserva aceptación legal');
 assert((help.includes('Manual interactivo')||help.includes('Guías KOMBAX'))&&help.includes('Cartel de descarga KOMBAX')&&help.includes("['direccion','coordinacion','secretaria']"),'Ayuda interactiva y recursos restringen cartel al equipo autorizado');
 {const st=await stat(resolve(root,'web/assets/docs/Cartel_Descarga_KOMBAX_Club.png'));assert(st.size>1000,'cartel genérico KOMBAX existe y tiene contenido')}
 assert(!help.includes('Manual_Usuario_Urban_Warriors')&&!help.includes('Manual_Equipo_Urban_Warriors'),'manual antiguo Urban Warriors retirado del frontend');
