@@ -78,11 +78,11 @@ CREATE FUNCTION kx_club_card_private.portrait_model_v1(p kx_club_card_private.po
 $$;
 CREATE FUNCTION public.kx_cc_portrait_read_v1(p_actor uuid,p_session uuid,p_club uuid,p_socio uuid,p_card uuid,p_revision integer) RETURNS jsonb
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE con kx_club_card_private.consents; row kx_club_card_private.portraits_v1;
+DECLARE con kx_club_card_private.consents; rec kx_club_card_private.portraits_v1;
 BEGIN
  con:=kx_club_card_private.portrait_guard_v1(p_actor,p_session,p_club,p_socio,p_card,p_revision,false);
- SELECT * INTO row FROM kx_club_card_private.portraits_v1 p WHERE p.club_id=p_club AND p.socio_id=p_socio AND p.state='attached' AND p.consent_version=con.version AND p.grantor=kx_club_card_private.portrait_grantor_v1(con);
- RETURN jsonb_build_object('can_write',kx_club_card_private.portrait_grantor_v1(con)=p_actor,'portrait',kx_club_card_private.portrait_model_v1(row));
+ SELECT * INTO rec FROM kx_club_card_private.portraits_v1 p WHERE p.club_id=p_club AND p.socio_id=p_socio AND p.state='attached' AND p.consent_version=con.version AND p.grantor=kx_club_card_private.portrait_grantor_v1(con);
+ RETURN jsonb_build_object('can_write',kx_club_card_private.portrait_grantor_v1(con)=p_actor,'portrait',kx_club_card_private.portrait_model_v1(rec));
 END$$;
 CREATE FUNCTION public.kx_cc_portrait_epoch_v1(p_actor uuid,p_session uuid,p_club uuid,p_socio uuid,p_card uuid,p_revision integer) RETURNS uuid
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $
@@ -94,16 +94,16 @@ BEGIN
 END$;
 CREATE FUNCTION public.kx_cc_portrait_reserve_v1(p_actor uuid,p_session uuid,p_club uuid,p_socio uuid,p_card uuid,p_revision integer,p_request uuid,p_expected uuid,p_policy text,p_sha256 text,p_size integer,p_epoch uuid) RETURNS jsonb
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE con kx_club_card_private.consents; row kx_club_card_private.portraits_v1; current_id uuid; current_epoch uuid;
+DECLARE con kx_club_card_private.consents; rec kx_club_card_private.portraits_v1; current_id uuid; current_epoch uuid;
 BEGIN
  IF p_request IS NULL OR p_policy IS DISTINCT FROM 'club-card-persistent-portrait-v1' OR p_sha256 IS NULL OR p_sha256!~'^[0-9a-f]{64}$' OR p_size IS NULL OR p_size NOT BETWEEN 5 AND 524288 THEN RAISE EXCEPTION 'CLUB_PORTRAIT_INPUT';END IF;
  con:=kx_club_card_private.portrait_guard_v1(p_actor,p_session,p_club,p_socio,p_card,p_revision,true);
  SELECT epoch INTO current_epoch FROM kx_club_card_private.portrait_epochs_v1 WHERE club_id=p_club AND socio_id=p_socio;
  IF current_epoch IS DISTINCT FROM p_epoch THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
- SELECT * INTO row FROM kx_club_card_private.portraits_v1 WHERE request_id=p_request;
+ SELECT * INTO rec FROM kx_club_card_private.portraits_v1 WHERE request_id=p_request;
  IF FOUND THEN
-  IF row.club_id IS DISTINCT FROM p_club OR row.socio_id IS DISTINCT FROM p_socio OR row.grantor IS DISTINCT FROM p_actor OR row.consent_version IS DISTINCT FROM con.version OR row.card_id IS DISTINCT FROM p_card OR row.card_revision IS DISTINCT FROM p_revision OR row.expected_id IS DISTINCT FROM p_expected OR row.sha256_hex IS DISTINCT FROM p_sha256 OR row.byte_size IS DISTINCT FROM p_size OR row.state NOT IN ('reserved','attached') THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
-  RETURN kx_club_card_private.portrait_model_v1(row);
+  IF rec.club_id IS DISTINCT FROM p_club OR rec.socio_id IS DISTINCT FROM p_socio OR rec.grantor IS DISTINCT FROM p_actor OR rec.consent_version IS DISTINCT FROM con.version OR rec.card_id IS DISTINCT FROM p_card OR rec.card_revision IS DISTINCT FROM p_revision OR rec.expected_id IS DISTINCT FROM p_expected OR rec.sha256_hex IS DISTINCT FROM p_sha256 OR rec.byte_size IS DISTINCT FROM p_size OR rec.state NOT IN ('reserved','attached') THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
+  RETURN kx_club_card_private.portrait_model_v1(rec);
  END IF;
  -- Clear a stale grant before accepting a new explicit consent; retain cleanup metadata.
  UPDATE kx_club_card_private.portraits_v1 SET state='purge',changed_at=now() WHERE club_id=p_club AND socio_id=p_socio AND state IN ('attached','reserved') AND consent_version<>con.version;
@@ -111,40 +111,40 @@ BEGIN
  IF current_id IS DISTINCT FROM p_expected THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
  IF (SELECT count(*) FROM kx_club_card_private.portraits_v1 WHERE club_id=p_club AND socio_id=p_socio AND state='reserved')>=3 THEN RAISE EXCEPTION 'CLUB_PORTRAIT_BUSY';END IF;
  INSERT INTO kx_club_card_private.portraits_v1(request_id,club_id,socio_id,consent_version,grantor,card_id,card_revision,expected_id,policy_version,sha256_hex,byte_size)
- VALUES(p_request,p_club,p_socio,con.version,p_actor,p_card,p_revision,p_expected,p_policy,p_sha256,p_size) RETURNING * INTO row;
- RETURN kx_club_card_private.portrait_model_v1(row);
+ VALUES(p_request,p_club,p_socio,con.version,p_actor,p_card,p_revision,p_expected,p_policy,p_sha256,p_size) RETURNING * INTO rec;
+ RETURN kx_club_card_private.portrait_model_v1(rec);
 END$$;
 CREATE FUNCTION public.kx_cc_portrait_attach_v1(p_actor uuid,p_session uuid,p_club uuid,p_socio uuid,p_card uuid,p_revision integer,p_id uuid) RETURNS jsonb
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE con kx_club_card_private.consents; row kx_club_card_private.portraits_v1; current_id uuid;
+DECLARE con kx_club_card_private.consents; rec kx_club_card_private.portraits_v1; current_id uuid;
 BEGIN
  con:=kx_club_card_private.portrait_guard_v1(p_actor,p_session,p_club,p_socio,p_card,p_revision,true);
- SELECT * INTO row FROM kx_club_card_private.portraits_v1 WHERE id=p_id AND club_id=p_club AND socio_id=p_socio AND grantor=p_actor AND consent_version=con.version AND card_id=p_card AND card_revision=p_revision FOR UPDATE;
- IF row.id IS NULL OR row.state NOT IN ('reserved','attached') THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
- IF row.state='attached' THEN RETURN kx_club_card_private.portrait_model_v1(row);END IF;
- IF row.granted_at<now()-interval '15 minutes' OR NOT EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='kx-club-card-portrait-v1' AND name=row.object_key AND metadata->>'mimetype'='image/jpeg' AND metadata->>'size'=row.byte_size::text) THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STORAGE_REQUIRED';END IF;
+ SELECT * INTO rec FROM kx_club_card_private.portraits_v1 WHERE id=p_id AND club_id=p_club AND socio_id=p_socio AND grantor=p_actor AND consent_version=con.version AND card_id=p_card AND card_revision=p_revision FOR UPDATE;
+ IF rec.id IS NULL OR rec.state NOT IN ('reserved','attached') THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
+ IF rec.state='attached' THEN RETURN kx_club_card_private.portrait_model_v1(rec);END IF;
+ IF rec.granted_at<now()-interval '15 minutes' OR NOT EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='kx-club-card-portrait-v1' AND name=rec.object_key AND metadata->>'mimetype'='image/jpeg' AND metadata->>'size'=rec.byte_size::text) THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STORAGE_REQUIRED';END IF;
  SELECT id INTO current_id FROM kx_club_card_private.portraits_v1 WHERE club_id=p_club AND socio_id=p_socio AND state='attached';
- IF current_id IS DISTINCT FROM row.expected_id THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
+ IF current_id IS DISTINCT FROM rec.expected_id THEN RAISE EXCEPTION 'CLUB_PORTRAIT_STALE';END IF;
  UPDATE kx_club_card_private.portraits_v1 SET state='purge',changed_at=now() WHERE id=current_id;
- UPDATE kx_club_card_private.portraits_v1 SET state='attached',changed_at=now() WHERE id=row.id RETURNING * INTO row;
+ UPDATE kx_club_card_private.portraits_v1 SET state='attached',changed_at=now() WHERE id=rec.id RETURNING * INTO rec;
  PERFORM kx_club_card_private.record_event(p_club,p_socio,p_actor,'portrait_persistent_saved',p_revision);
- RETURN kx_club_card_private.portrait_model_v1(row);
+ RETURN kx_club_card_private.portrait_model_v1(rec);
 END$$;
 CREATE FUNCTION public.kx_cc_portrait_remove_v1(p_actor uuid,p_session uuid,p_club uuid,p_socio uuid,p_expected uuid) RETURNS boolean
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE con kx_club_card_private.consents; row kx_club_card_private.portraits_v1;
+DECLARE con kx_club_card_private.consents; rec kx_club_card_private.portraits_v1;
 BEGIN
  -- Withdrawal deliberately works with feature disabled or lost membership, for the original grantor only.
  PERFORM kx_club_card_private.portrait_actor_v1(p_actor,p_session);
  PERFORM kx_club_card_private.lock_subject(p_club,p_socio);
- SELECT * INTO row FROM kx_club_card_private.portraits_v1 WHERE club_id=p_club AND socio_id=p_socio AND state='attached';
+ SELECT * INTO rec FROM kx_club_card_private.portraits_v1 WHERE club_id=p_club AND socio_id=p_socio AND state='attached';
  con:=kx_club_card_private.current_consent(p_club,p_socio);
- IF row.id IS DISTINCT FROM p_expected OR NOT (coalesce(row.grantor=p_actor,false) OR coalesce(kx_club_card_private.portrait_grantor_v1(con)=p_actor AND kx_club_card_private.consent_current(con),false)) THEN RAISE EXCEPTION 'CLUB_PORTRAIT_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ IF rec.id IS DISTINCT FROM p_expected OR (rec.id IS NOT NULL AND rec.grantor IS DISTINCT FROM p_actor) OR NOT (coalesce(rec.grantor=p_actor,false) OR coalesce(kx_club_card_private.portrait_grantor_v1(con)=p_actor AND kx_club_card_private.consent_current(con),false)) THEN RAISE EXCEPTION 'CLUB_PORTRAIT_UNAVAILABLE' USING ERRCODE='42501';END IF;
  -- Advance epoch even if there is only an in-flight save before reservation.
  INSERT INTO kx_club_card_private.portrait_epochs_v1(club_id,socio_id) SELECT p_club,p_socio WHERE EXISTS(SELECT 1 FROM public.socios WHERE club_id=p_club AND id=p_socio)
  ON CONFLICT(club_id,socio_id) DO UPDATE SET epoch=gen_random_uuid();
  UPDATE kx_club_card_private.portraits_v1 SET state='purge',changed_at=now() WHERE club_id=p_club AND socio_id=p_socio AND grantor=p_actor AND state IN ('reserved','attached');
- PERFORM kx_club_card_private.record_event(p_club,p_socio,p_actor,'portrait_persistent_withdrawn',row.card_revision);
+ PERFORM kx_club_card_private.record_event(p_club,p_socio,p_actor,'portrait_persistent_withdrawn',rec.card_revision);
  RETURN true;
 END$$;
 CREATE FUNCTION kx_club_card_private.portrait_consent_changed_v1() RETURNS trigger
@@ -180,12 +180,12 @@ BEGIN
 END$$;
 CREATE FUNCTION public.kx_cc_portrait_cleanup_confirm_v1(p_id uuid) RETURNS boolean
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE row kx_club_card_private.portraits_v1;
+DECLARE rec kx_club_card_private.portraits_v1;
 BEGIN
- SELECT * INTO row FROM kx_club_card_private.portraits_v1 WHERE id=p_id AND state='purge' FOR UPDATE;
- IF row.id IS NULL THEN RETURN false;END IF;
- IF EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='kx-club-card-portrait-v1' AND name=row.object_key) THEN RETURN false;END IF;
- DELETE FROM kx_club_card_private.portraits_v1 WHERE id=row.id;RETURN true;
+ SELECT * INTO rec FROM kx_club_card_private.portraits_v1 WHERE id=p_id AND state='purge' FOR UPDATE;
+ IF rec.id IS NULL THEN RETURN false;END IF;
+ IF EXISTS(SELECT 1 FROM storage.objects WHERE bucket_id='kx-club-card-portrait-v1' AND name=rec.object_key) THEN RETURN false;END IF;
+ DELETE FROM kx_club_card_private.portraits_v1 WHERE id=rec.id;RETURN true;
 END$$;
 REVOKE ALL ON FUNCTION kx_club_card_private.portrait_actor_v1(uuid,uuid),kx_club_card_private.portrait_grantor_v1(kx_club_card_private.consents),kx_club_card_private.portrait_guard_v1(uuid,uuid,uuid,uuid,uuid,integer,boolean),kx_club_card_private.portrait_model_v1(kx_club_card_private.portraits_v1),kx_club_card_private.portrait_consent_changed_v1(),kx_club_card_private.portrait_explicit_revoke_v1() FROM PUBLIC,anon,authenticated,service_role;
 REVOKE ALL ON FUNCTION public.kx_cc_portrait_read_v1(uuid,uuid,uuid,uuid,uuid,integer),public.kx_cc_portrait_epoch_v1(uuid,uuid,uuid,uuid,uuid,integer),public.kx_cc_portrait_reserve_v1(uuid,uuid,uuid,uuid,uuid,integer,uuid,uuid,text,text,integer,uuid),public.kx_cc_portrait_attach_v1(uuid,uuid,uuid,uuid,uuid,integer,uuid),public.kx_cc_portrait_remove_v1(uuid,uuid,uuid,uuid,uuid),public.kx_cc_portrait_cleanup_candidates_v1(integer),public.kx_cc_portrait_cleanup_confirm_v1(uuid) FROM PUBLIC,anon,authenticated,service_role;
