@@ -138,7 +138,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   try{const out=await readClubPersistentPortrait(current,assert);assert();
    if(photoPersistentId&&(out.id!==photoPersistentId||out.photo!==photo))dropPersistentCopy();
    persistent=out;
-   if(out.photo&&canUsePortrait()&&!photo){photo=out.photo;photoPersistentId=out.id;photoVerified=false;}
+   if(!redraw&&out.photo&&canUsePortrait()&&!photo){photo=out.photo;photoPersistentId=out.id;photoVerified=false;}
   }catch{if(!persistentCurrent(current,serial))return;dropPersistentCopy();persistent={error:true};}
   if(!persistentCurrent(current,serial))return;
   if(!persistentTimer)persistentTimer=setInterval(()=>{if(!life.live()){clearPersistent();return;}if(!busy&&!persistentBusy&&snapshot?.card)void loadPersistent({redraw:true});},30000);
