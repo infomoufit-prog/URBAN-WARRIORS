@@ -25,6 +25,32 @@ jobs:
       - run: npm ci
       - run: node scripts/test-kombax-cards-owner-review.mjs
       - run: node scripts/test-club-card-persistent-portrait-isolated.mjs
+      - name: Prepare synchronized candidate (local runner only)
+        run: |
+          node scripts/sync-release-build.mjs
+          node scripts/build.mjs
+          git config user.name "KOMBAX isolated QA"
+          git config user.email "qa@invalid.example"
+          git add -A
+          git commit -m "Temporary local QA synchronization" || test -z "$(git status --porcelain)"
+      - name: Install pinned secret scanner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kx-secretlint" --no-audit --no-fund secretlint@10.1.1 @secretlint/secretlint-rule-preset-recommend@10.1.1
+          printf '%s\n' '{"rules":[{"id":"@secretlint/secretlint-rule-preset-recommend"}]}' > "$RUNNER_TEMP/kx-secretlint/.secretlintrc.json"
+      - name: Scan exact synchronized tree (redacted findings only)
+        shell: bash
+        run: |
+          export SECRET_LINT_CLI="$RUNNER_TEMP/kx-secretlint/node_modules/.bin/secretlint"
+          export SECRET_LINT_CONFIG="$RUNNER_TEMP/kx-secretlint/.secretlintrc.json"
+          python3 scripts/qa-secret-scan-20209.py . HEAD "$RUNNER_TEMP/kx-scan.json"
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'kx-scan.json')))
+          for x in d['secretlint_candidates']+d['supplemental_candidates']:
+              print(json.dumps({k:x[k] for k in ('file','rule','line','fingerprint') if k in x},ensure_ascii=False))
+          print('scan errors:',len(d['scan_errors']))
+          if d['scan_errors']: raise SystemExit(1)
+          PY
       - run: npm run release:build
         env:
           CI: 'true'
