@@ -85,13 +85,13 @@ BEGIN
  RETURN jsonb_build_object('can_write',kx_club_card_private.portrait_grantor_v1(con)=p_actor,'portrait',kx_club_card_private.portrait_model_v1(rec));
 END$$;
 CREATE FUNCTION public.kx_cc_portrait_epoch_v1(p_actor uuid,p_session uuid,p_club uuid,p_socio uuid,p_card uuid,p_revision integer) RETURNS uuid
- LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $
+ LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE result uuid;
 BEGIN
  PERFORM kx_club_card_private.portrait_guard_v1(p_actor,p_session,p_club,p_socio,p_card,p_revision,true);
  SELECT epoch INTO result FROM kx_club_card_private.portrait_epochs_v1 WHERE club_id=p_club AND socio_id=p_socio;
  RETURN result;
-END$;
+END$$;
 CREATE FUNCTION public.kx_cc_portrait_reserve_v1(p_actor uuid,p_session uuid,p_club uuid,p_socio uuid,p_card uuid,p_revision integer,p_request uuid,p_expected uuid,p_policy text,p_sha256 text,p_size integer,p_epoch uuid) RETURNS jsonb
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE con kx_club_card_private.consents; rec kx_club_card_private.portraits_v1; current_id uuid; current_epoch uuid;
