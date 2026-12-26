@@ -84,4 +84,22 @@ await as(0,'anon');ok(!(await verify(own.token)).valid);
 await db.exec('reset role');await q("update auth.users set banned_until=now()+interval '1 day' where id=$1",[id(1)]);
 await as(1);await assert.rejects(request('manager'),/AUTH_REQUIRED/);checks++;ok(!(await verify(first.token)).valid);
 await as(9);ok(await mine()===null);await assert.rejects(q("select * from kx_sport_id_private.cards"),/permission denied/);checks++;
-await db.close();console.log('PASS Sport ID v4 personal roles: '+checks+' assertions; adult/minor privacy, all roles, one card, delegated linkage, owner, QR/revocation, denied cross-account and table access');
+// Apply the exact personal-only migration after historical issuance tests.
+// The migration must preserve existing valid credentials, not simply hide the club button.
+await db.exec('reset role');
+await q("insert into public.socios values($1,$2,$3,'Fixture','10',(select fecha_nacimiento from public.kombax_account_private_r117 where perfil_id=$3),'activo','activo','alumno')",[id(210),id(101),id(10)]);
+await as(6);const historical=await issue(101,210);ok((await verify(historical.token)).valid);
+await db.exec('reset role');
+await db.exec(sql('supabase/deploy/sport_id_personal_only_REVIEW.sql'));
+for(const role of ['anon','authenticated','service_role']){
+ await as(6,role);
+ await assert.rejects(issue(101,210),/permission denied/);checks++;
+ await assert.rejects(list(101),/permission denied/);checks++;
+ await assert.rejects(x('select public.kx_sport_id_club_print_check_v1($1,$2,$3,$4) x',[id(101),id(210),historical.id,historical.token]),/permission denied/);checks++;
+}
+await db.exec('reset role');
+await assert.rejects(x('select kx_sport_id_private.club_issue($1,$2) x',[id(101),id(210)]),/SPORT_ID_PERSONAL_ONLY/);checks++;
+await as(0,'anon');ok((await verify(historical.token)).valid);
+await as(9);const personalOnly=await request('referee');ok(personalOnly.role==='referee'&&personalOnly.self_declared&&personalOnly.tier==='sport');ok((await verify(personalOnly.token)).valid);
+await as(10);const converted=await request('athlete');ok(converted.id===historical.id&&converted.self_declared);ok((await verify(converted.token)).valid);
+await db.close();console.log('PASS Sport ID v4 personal roles: '+checks+' assertions; adult/minor privacy, all roles, one card, historical delegated linkage, personal-only migration, owner, QR/revocation, denied cross-account and table access');
