@@ -5362,7 +5362,7 @@
     },
     {
       "path": "web/js/modules/owner-hq-moderation.js",
-      "sha256": "3f411ef7b1ca2da7804051dfc27939601e2318e3886ec1a06d72455cbd195f59",
+      "sha256": "65094703d4644191b28cc99da641a79bd1c4ec15e30a5fcf611cf11d49afaa11",
       "lines": 21,
       "exports": [
         {
@@ -5383,11 +5383,12 @@
     },
     {
       "path": "web/js/modules/hq-media-portal.js",
-      "sha256": "3a6d700adb31cff97d5c5dc46a6deb148846b9f12e0cc783b9d214d6743a2e46",
-      "lines": 27,
+      "sha256": "01a0c489c2411c697244575e3303fb391d692f5e8ef58adb14693f782eb987ad",
+      "lines": 42,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../core/supabase.js",
         "../i18n/hq-media-copy.js"
       ],
       "guide_ids": [],
@@ -5397,7 +5398,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "0ccf99f7ffe6f3f49e3f2ab2b64052857057390d11936d1e437d17a19be5613f"
+      "sha256": "7409db951e81b89eff2d72b3344326c207718c441f65664336749edc056f5dd2"
     },
     {
       "path": "web/js/app.js",

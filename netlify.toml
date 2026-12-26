@@ -117,6 +117,16 @@
   status = 200
 
 [[redirects]]
+  from = "/hq"
+  to = "/hq-moderation.html"
+  status = 302
+
+[[redirects]]
+  from = "/hq/"
+  to = "/hq-moderation.html"
+  status = 302
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
