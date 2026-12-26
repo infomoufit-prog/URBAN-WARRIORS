@@ -40,7 +40,7 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         },
         {
@@ -105,8 +105,8 @@
         },
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "d5b2b1c114d9696b8c43ea7c561f11486fad7e0f6d7f3a5f3b0e1af2fbbddee6",
-          "line": 223
+          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "line": 357
         },
         {
           "path": "web/js/modules/club-poster.js",
@@ -198,12 +198,12 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c4023e471b69951880a00ad66665659208d50bc906b82a916355a4bf7c4893a8",
-          "line": 38
+          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+          "line": 140
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         }
       ],
@@ -223,7 +223,7 @@
         "Busca al alumno por nombre o grupo.",
         "Abre su ficha para consultar datos y contexto deportivo.",
         "Edita únicamente los campos permitidos por tu rol.",
-        "Si tu rol permite emitir Sport ID, abre Alumnos y elige KOMBAX Sport ID; verifica los alumnos elegibles antes de emitir un carnet de nivel 1.",
+        "KOMBAX Sport ID es personal: cada titular elegible lo solicita desde Mi perfil o Mis espacios. En Alumnos el club gestiona únicamente su carnet privado y las propuestas deportivas autorizadas.",
         "En gestión de alumnos prepara altas o revisa archivos; compara las fichas y los posibles duplicados antes de confirmar.",
         "Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.",
         "En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Con permisos de gestión, el acceso indica si la capacidad está pendiente de activación. La emisión exige capacidad habilitada y consentimiento vigente. No es el Sport ID físico KOMBAX ni el carnet público de deportista.",
@@ -241,7 +241,8 @@
         "Si ya existe autorización documental específica y vigente, el gestor autorizado de un club puede registrar una vez el respaldo para el socio exacto y los usos autorizados, con referencia y fecha. No subas el documento ni marques más usos de los que constan. Para el carnet privado requiere adulto titular o tutor verificado; para impresión/foto local son alcances separados. La retirada del titular sigue disponible. El sistema no convierte la mera matrícula en autorización de publicación web.",
         "La delegación de publicar una ficha deportiva digital es distinta del carnet privado del club. El socio adulto vinculado puede autorizar una vez al club exacto en el flujo habilitado y retirarlo; el club también puede registrar evidencia documental específica vigente. No se genera otra ficha ni se publica automáticamente una anterior.",
         "Si el club acredita documentación previa para publicación deportiva, puede usar una referencia opaca y la fecha de firma y vigencia, sin subir un contrato externo. El sistema exige autorización específica para publicación sin registro y club/socio exactos; nunca usa la autorización interna de matrícula para inferir publicación ni publica fotos por delegación. La retirada está en Propuestas de mis clubes.",
-        "Dentro del carnet privado del alumno, Diseño individual del carnet permite a Dirección/Coordinación escoger 13 paletas, combinar dos HEX o utilizar los colores de la plantilla del club. Los colores elegidos se guardan por carnet en la emisión y se editan independientemente, sin cambiar el QR ni las demás credenciales. La acción Seleccionar foto del alumno está junto a la vista previa; requiere autorización específica de retrato y copia imprimible vigente. La foto se procesa solo en el dispositivo y no sube a Storage."
+        "Dentro del carnet privado del alumno, Diseño individual del carnet permite a Dirección/Coordinación escoger 13 paletas, combinar dos HEX o utilizar los colores de la plantilla del club. Los colores elegidos se guardan por carnet en la emisión y se editan independientemente, sin cambiar el QR ni las demás credenciales. La acción Seleccionar foto del alumno está junto a la vista previa; requiere autorización específica de retrato y copia imprimible vigente. La foto se procesa solo en el dispositivo y no sube a Storage.",
+        "La foto digital persistente del carnet privado del club es una capacidad independiente todavía en revisión aislada, no disponible en producción: cuando se autorice, solo el titular o tutor verificado podrá guardarla o retirarla con consentimiento específico. El gestor autorizado podrá verla, no cambiarla; la foto local para impresión conserva su autorización separada."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -272,18 +273,18 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c4023e471b69951880a00ad66665659208d50bc906b82a916355a4bf7c4893a8",
-          "line": 38
+          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+          "line": 80
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "24693f980d4b767c48f72594b9145c29fe258a521d61ad9e8d1a990ee99366b9",
-          "line": 16
+          "sha256": "8ce93d9d5baf0d925165909fc4b1c9688fa5b375e54fbc4e666091ed0353b297",
+          "line": 119
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -297,8 +298,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "sha256": "a2c2b99475d563c686e1d539addb0725f44dbe76c7335998942705d6615d4710",
-          "line": 73
+          "sha256": "48c176eef54e896de3da3ca957877058d4ac0c89790d053d39b94ccd04f09ae5",
+          "line": 78
         }
       ],
       "review_status": "source_reviewed",
@@ -463,8 +464,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c4023e471b69951880a00ad66665659208d50bc906b82a916355a4bf7c4893a8",
-          "line": 38
+          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+          "line": 39
         }
       ],
       "review_status": "source_reviewed",
@@ -1361,7 +1362,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         }
       ],
@@ -1505,7 +1506,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "f6238a8d706092be7a2d7d2dad76690ff346908127592ce24443c4adb2cecd85",
+          "sha256": "c8b60e4156c0a85c232a6a29731085d597df7dff8fdd11e20c74f35e10e55d25",
           "line": 75
         },
         {
@@ -1520,8 +1521,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "24693f980d4b767c48f72594b9145c29fe258a521d61ad9e8d1a990ee99366b9",
-          "line": 16
+          "sha256": "8ce93d9d5baf0d925165909fc4b1c9688fa5b375e54fbc4e666091ed0353b297",
+          "line": 119
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -1575,7 +1576,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         }
       ],
@@ -1615,7 +1616,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         }
       ],
@@ -1655,7 +1656,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         }
       ],
@@ -1936,7 +1937,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         }
       ],
@@ -1976,7 +1977,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
+          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
         }
       ],
@@ -2000,7 +2001,7 @@
         "Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública.",
         "Desde Mi perfil de cualquier identidad o Mis espacios, abre Crear / gestionar Sport ID para tu cuenta personal si tienes 16 años cumplidos. El rol y las afiliaciones declaradas no acreditan permisos ni licencias.",
         "El carnet deportivo digital y el Sport ID físico imprimible son independientes; revisa titular, estado y vigencia. El QR de una copia privada se omite si no corresponde.",
-        "Sport ID desde 16 años cumplidos con cuenta propia elegible y rol declarado, aunque no pertenezcas a un club; los niveles superiores requieren aprobación Owner. Un club solo puede emitir para su alumno activo vinculado.",
+        "Sport ID desde 16 años cumplidos con cuenta propia elegible y rol declarado, aunque no pertenezcas a un club; los niveles superiores requieren aprobación Owner. Solo lo solicita el titular; ni club ni federación emiten Sport ID.",
         "Sport ID físico: nivel 1 automático cuando reúne los requisitos; los niveles 2 y 3 pasan por Owner. Una copia impresa o descargada anteriormente no puede retirarse del papel, pero el QR se invalida con revocación.",
         "El retrato de Sport ID es independiente del avatar y del carnet digital. La foto local no se sube; el guardado privado opcional para titular adulto exige consentimiento específico y la nueva capacidad verificada. Para 16 y 17 años, foto exclusivamente local y sin publicación automática. No se ha habilitado persistencia en producción.",
         "Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.",
@@ -2008,7 +2009,9 @@
         "Al aceptar una invitación personal de club, puedes autorizar el carnet privado y su copia imprimible en la misma pantalla de vinculación. No es requisito para entrar al club. Si no autorizaste en esa ocasión, puedes hacerlo desde Mi perfil posteriormente.",
         "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Carnet privado del club, revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto se procesa en el dispositivo y no se conserva en Storage.",
         "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket.",
-        "En KOMBAX Sport ID físico, Elegir foto se muestra junto a la vista previa. El diseño oficial verde es fijo para los tres niveles: no se personalizan sus colores. El nivel, QR y verificación se mantienen independientes. La foto local no cambia el avatar ni se publica."
+        "En KOMBAX Sport ID físico, Elegir foto se muestra junto a la vista previa. El diseño oficial verde es fijo para los tres niveles: no se personalizan sus colores. El nivel, QR y verificación se mantienen independientes. La foto local no cambia el avatar ni se publica.",
+        "La foto digital persistente del carnet privado del club es una capacidad independiente todavía en revisión aislada, no disponible en producción: cuando se autorice, solo el titular o tutor verificado podrá guardarla o retirarla con consentimiento específico. El gestor autorizado podrá verla, no cambiarla; la foto local para impresión conserva su autorización separada.",
+        "En Mi perfil de la cuenta familiar autorizada, selecciona el carnet privado de cada hijo de forma independiente. La identidad pública de la cuenta no cambia al cambiar de hijo."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2031,8 +2034,8 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "d5b2b1c114d9696b8c43ea7c561f11486fad7e0f6d7f3a5f3b0e1af2fbbddee6",
-          "line": 223
+          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "line": 357
         },
         {
           "path": "web/js/modules/sports-profile.js",
@@ -2041,7 +2044,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "f6238a8d706092be7a2d7d2dad76690ff346908127592ce24443c4adb2cecd85",
+          "sha256": "c8b60e4156c0a85c232a6a29731085d597df7dff8fdd11e20c74f35e10e55d25",
           "line": 75
         },
         {
@@ -2051,8 +2054,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "24693f980d4b767c48f72594b9145c29fe258a521d61ad9e8d1a990ee99366b9",
-          "line": 16
+          "sha256": "8ce93d9d5baf0d925165909fc4b1c9688fa5b375e54fbc4e666091ed0353b297",
+          "line": 119
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -2066,8 +2069,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "sha256": "a2c2b99475d563c686e1d539addb0725f44dbe76c7335998942705d6615d4710",
-          "line": 73
+          "sha256": "48c176eef54e896de3da3ca957877058d4ac0c89790d053d39b94ccd04f09ae5",
+          "line": 110
         }
       ],
       "review_status": "source_reviewed",
@@ -2355,8 +2358,8 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "d5b2b1c114d9696b8c43ea7c561f11486fad7e0f6d7f3a5f3b0e1af2fbbddee6",
-          "line": 223
+          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "line": 357
         },
         {
           "path": "web/js/modules/profile-administration.js",
@@ -2385,8 +2388,8 @@
         },
         {
           "path": "web/js/modules/kombax-discovery.js",
-          "sha256": "9dcd634c2925fa7910dbdc736749878f5f86b272dfa303527151d652cdec7d0a",
-          "line": 74
+          "sha256": "9fe8f2c20dfb95e2c78945184abaf0667711e3ff8f922a59062a423fe8138403",
+          "line": 124
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -2405,7 +2408,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "f6238a8d706092be7a2d7d2dad76690ff346908127592ce24443c4adb2cecd85",
+          "sha256": "c8b60e4156c0a85c232a6a29731085d597df7dff8fdd11e20c74f35e10e55d25",
           "line": 75
         },
         {
@@ -2642,7 +2645,8 @@
         "En Mis licencias, el titular adulto puede revisar y confirmar autorización para ese evento, inscripción y licencia exactos, y retirarla. Sin licencia vigente, titular, inscripción y consentimiento comprobados no se declara apto. Alta delegada de inscritos y publicación oficial aún no certificadas.",
         "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
         "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
-        "La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado."
+        "La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado.",
+        "El carnet privado federativo es independiente de Sport ID y de la ficha deportiva pública. La candidata ofrece una vista previa de la licencia exacta para usuarios con permiso de lectura; no constituye una emisión, QR verificable ni carnet descargable certificado."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -2672,8 +2676,8 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "b3d348447fb43ad0c593307b8b016893556a318a5bf29184f7ae1dc730d9b760",
-          "line": 50
+          "sha256": "f6e255b70f0ff7c40a5d487ac3c988c2c02d308f209364bfe13f299afc8c96fd",
+          "line": 52
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -3244,8 +3248,8 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "d5b2b1c114d9696b8c43ea7c561f11486fad7e0f6d7f3a5f3b0e1af2fbbddee6",
-          "line": 223
+          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "line": 357
         },
         {
           "path": "web/js/modules/social-post-management.js",
