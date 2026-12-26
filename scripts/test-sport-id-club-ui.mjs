@@ -10,14 +10,14 @@ const now=Date.parse('2029-01-01');
 assert.equal(sportIdClubIssueResult(c,now),true);
 for(const override of [{state:'revoked'},{tier:'pro'},{requested_tier:'advanced'},{share_name:true},{show_badge:true},{role:'member'},{expires_at:'2028-01-01'}])assert.equal(sportIdClubIssueResult({...c,...override},now),false);
 const ui=readFileSync(new URL('../web/js/ui/sport-id.js',import.meta.url),'utf8'),members=readFileSync(new URL('../web/js/modules/groups-members.js',import.meta.url),'utf8');
-assert.match(ui,/globalReadRpc\('kx_sport_id_club_eligible_v1',\{p_club:clubId\}\)/);
-assert.match(ui,/globalWriteRpc\('kx_sport_id_club_issue_v1',\{p_club:clubId,p_socio:selected.socio_id\}\)/);
-assert.match(ui,/eligible.get\(student.value\)/);
-assert.match(ui,/state.session.club_id===clubId&&!state.session.support_mode&&has\(state.session,'member'\)/);
-assert.match(members,/id="club-sport-id"/);
+assert.doesNotMatch(ui,/kx_sport_id_club_(issue|eligible|print_check)_v1/);
+assert.match(ui,/export async function openClubSportId\(\)\{return;\}/);
+assert.doesNotMatch(members,/club-sport-id|openClubSportId/);
+assert.match(members,/club-private-card/);
+assert.match(ui,/kx_sport_id_request_v1/);
 for(const l of ['es','en','fr','pt','it','de','th','fil']){
  const c=(await import('../web/js/i18n/locales/'+l+'/profile.js')).default.sportId;
  for(const k of ['adultPolicy','clubIssueIntro','clubIssue','clubStudent','clubChoose','clubPolicy','clubConfirm','clubUnavailable','clubEmpty','clubIssued','clubAlready'])assert.ok(c[k],l+': '+k);
  assert.match(c.adultPolicy,/16/);
 }
-console.log('PASS Sport ID club UI: valid server selection, minimal display data, exact RPC contract, guarded issuance, privacy/level validation and eight languages');
+console.log('PASS Sport ID: personal request retained, delegated UI disabled, private club card retained');
