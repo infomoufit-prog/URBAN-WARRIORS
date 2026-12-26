@@ -38,6 +38,12 @@ const eventObjectFragments=new Map([
  ['),subtitle:publicText(event.nombre,',"t('events.labels.organizationPartners'),subtitle:publicText(event.nombre,'KOMBAX Evento')"]
 ]);
 function isVerifiedCodeFragment(rel,value){
+ // Exact non-rendered fragment: session expiration guard and localized error invocation.
+ if(rel==='web/js/modules/hq-media-portal.js'&&value==='= sessionExpiry){clear();say("loginStatus","Sesión caducada. Accede de nuevo.");}}setInterval(checkSessionExpiry,5000);'){
+  const source=fs.readFileSync(path.join(root,rel),'utf8');
+  return source.includes('function checkSessionExpiry(){if(token && Date.now() >= sessionExpiry){clear();say("loginStatus","Sesión caducada. Accede de nuevo.");}}setInterval(checkSessionExpiry,5000);')&&locales.every(locale=>localizeSystemText('Sesión caducada. Accede de nuevo.',locale)!=='Sesión caducada. Accede de nuevo.');
+ }
+
  // SVG attributes are markup, not visible copy. The accessible label is escaped from the translated metric.
  if(rel==='web/js/core/owner-analytics-visuals.js'&&value==='" preserveAspectRatio="none" role="img" aria-label="')return fs.readFileSync(path.join(root,rel),'utf8').includes(`+h+'" preserveAspectRatio="none" role="img" aria-label="'+esc(label)`);
 

@@ -3557,26 +3557,27 @@
     },
     {
       "path": "web/js/modules/owner-content-moderation.js",
-      "sha256": "1f68e424612f526b924ff28ee452473282d1a50e843212ac69e816fd8aa524ec",
-      "lines": 64,
+      "sha256": "cb6a6359e1a777c283b035303f95e151647304ff6109245c3e80f4fd439864f7",
+      "lines": 66,
       "exports": [
         {
           "name": "safeModerationUrl",
-          "line": 10
+          "line": 11
         },
         {
           "name": "moderationGallery",
-          "line": 13
+          "line": 14
         },
         {
           "name": "renderOwnerContentModeration",
-          "line": 22
+          "line": 23
         }
       ],
       "repositories": [
         "kombaxSocial.mediaAccessUrl"
       ],
       "imports": [
+        "./owner-hq-moderation.js",
         "./showcase-compliance.js",
         "../core/moderation-filters.js",
         "../core/backend.js",
@@ -5358,12 +5359,45 @@
         "scopes"
       ],
       "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/owner-hq-moderation.js",
+      "sha256": "3f411ef7b1ca2da7804051dfc27939601e2318e3886ec1a06d72455cbd195f59",
+      "lines": 21,
+      "exports": [
+        {
+          "name": "mountOwnerHqModeration",
+          "line": 9
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../ui/components.js",
+        "../i18n/index.js",
+        "../i18n/hq-media-copy.js"
+      ],
+      "guide_ids": [],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/hq-media-portal.js",
+      "sha256": "3a6d700adb31cff97d5c5dc46a6deb148846b9f12e0cc783b9d214d6743a2e46",
+      "lines": 27,
+      "exports": [],
+      "repositories": [],
+      "imports": [
+        "../i18n/hq-media-copy.js"
+      ],
+      "guide_ids": [],
+      "review": "source_indexed_not_live_certification"
     }
   ],
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "d1debedf405a2a59950901394a1bb577d8fc69f7340f845dc0769699e2ade281"
+      "sha256": "4125224a98a430de7bc8adb34a7b152e6858309ed78f3ce91d5b4da461bd111d"
     },
     {
       "path": "web/js/app.js",
