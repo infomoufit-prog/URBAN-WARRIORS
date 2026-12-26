@@ -197,3 +197,12 @@ if(await fs.stat(target).catch(()=>null)){
  if(artifact.context==='production')assert.match(csp,/Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);
 }
 console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded; three isolated teaching cards');
+
+ // Persistent club portrait must remain closed in every production artifact until real Storage QA.
+ {
+  const name='privateClubCardPersistentPortrait',base={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
+  const caps=env=>releaseConfig(window.UW_CONFIG,env).release.backendCapabilities;
+  assert.equal(caps({CONTEXT:'production',KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PRODUCTION:'true',KX_ENABLE_PRIVATE_CLUB_CARDS_PRODUCTION:'true',KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PRODUCTION:'true'})[name],false);
+  assert.equal(caps({...base,KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PREVIEW:'true'})[name],false);
+  assert.equal(caps({...base,KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PREVIEW:'true',KX_ENABLE_PRIVATE_CLUB_CARDS_PREVIEW:'true',KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PREVIEW:'true'})[name],true);
+ }
