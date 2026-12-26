@@ -6,6 +6,7 @@ import {readWorkspaceLocation} from '../core/workspace-location.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {esc} from '../core/utils.js';
 import {makeClubPortrait,clubPortraitData} from '../core/club-card-portrait.js';
+import {readClubPersistentPortrait,saveClubPersistentPortrait,removeClubPersistentPortrait,clubPersistentPortraitScope} from '../core/club-card-persistent-portrait.js';
 import {clubCardCopy as C} from '../i18n/club-card-copy.js';
 import {clubCardOnboardingCopy as CO} from '../i18n/club-card-onboarding-copy.js';
 import {openDetail} from './components.js';
@@ -13,6 +14,7 @@ import {qrSvg} from '../modules/kombax-event-visuals.js';
 import {clubCardPortraitPolicy,clubCardUuid,clubCardToken,clubCardRevision,clubCardDate,clubCardColor,clubCardStyles,clubCardManager,clubCardPortal,clubCardOwner,clubCardScoped,clubCardTemplate,clubCardSnapshot,clubCardIssueResult,clubCardConsent,clubCardList,clubGuardianRow,clubCardPrintable,clubCardPrintCheck,clubCardLogo,clubCardPalette,clubCardPalettes} from '../core/club-card-model.js';
 const flag='privateClubCards',prefix='kx_club_card_';
 const portraitEnabled=()=>releaseReady('privateClubCardLocalPortrait');
+const persistentPortraitEnabled=()=>releaseReady('privateClubCardPersistentPortrait');
 const valid=releaseReady.bind(null,flag);
 const role=(mode,s=state.session)=>mode==='withdrawal'?releaseReady('privateClubCardWithdrawals')&&Boolean(s?.id&&!s.support_mode&&s.scope!=='platform-admin'):valid()&&(mode==='manager'?clubCardManager(s):mode==='owner'?clubCardOwner(s):clubCardPortal(s));
 export const clubCardsManagerAvailable=()=>role('manager');
@@ -29,10 +31,10 @@ const context=(mode,socio)=>JSON.stringify([accountContextKey(state.session,clie
 function authMatches(){return client.session?.access_token&&client.session?.user?.id===state.session?.id;}
 function sessionLogo(club){if(state.session?.club?.id!==club||state.session?.club_id!==club)return '';try{return clubCardLogo(state.session.club?.logo_url,location.origin,new URL(window.UW_CONFIG?.supabase?.url).origin,club);}catch{return '';}}
 function clubMark(name,logo){const initials=String(name||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'C';return `<div class="kxcc-clubmark">${logo?`<img alt="" src="${esc(logo)}" referrerpolicy="no-referrer" crossorigin="anonymous">`:`<div class="kxcc-initials" aria-hidden="true">${esc(initials)}</div>`}<strong>${esc(name||C('club'))}</strong></div>`;}
-export function clubCardFaces(card,{token=null,logo='',preview=false,demo=false,club=card?.template?.club_id,photo=''}={}){
+export function clubCardFaces(card,{token=null,logo='',preview=false,demo=false,club=card?.template?.club_id,photo='',persistentPhoto=false}={}){
  const t=clubCardTemplate(card?.template,{withScope:false});if(!t)return '';
  try{logo=safeLogoData(logo)||clubCardLogo(logo,location.origin,new URL(window.UW_CONFIG?.supabase?.url).origin,club);}catch{logo='';}
- photo=card.portrait_local_allowed===true?clubPortraitData(photo):'';
+ photo=card.portrait_local_allowed===true||persistentPhoto===true?clubPortraitData(photo):'';
  const qr=!preview&&!demo&&clubCardToken(token)&&card.state==='active'&&card.print_copy===true?qrSvg(token,{size:320,margin:4}):'<span>'+esc(C('preview'))+'</span>';
  const watermark=preview||demo?`<div class="kxcc-watermark">${esc(C(demo?'demo':'preview'))}</div>`:'';
  const palette=clubCardPalette(t.primary_color,t.secondary_color);if(!palette)return '';
@@ -96,9 +98,9 @@ function activeScopeRow(data,club,socio){
  if(!clubCardScoped(data,club,socio))throw Error(C('unavailable'));
  return data;
 }
-async function printCard({snapshot,token,logo,life,call,popup,notice,photo='',onInvalid=()=>{}}){
+async function printCard({snapshot,token,logo,life,call,popup,notice,photo='',verifyPhoto=null,onInvalid=()=>{}}){
  const c=snapshot.card,club=snapshot.club_id,socio=snapshot.socio_id;
- const check=async()=>{life.assert();if(!clubCardPrintable(snapshot,token))throw Error(C('printError'));const d=await call(prefix+'print_check_v1',{p_club:club,p_socio:socio,p_card:c.card_id,p_revision:c.revision,p_token:token});if(!clubCardPrintCheck(d,club,socio,c.revision,{portrait:Boolean(photo)})||photo&&!portraitEnabled())throw Error(C('printError'));life.assert();};
+ const check=async()=>{life.assert();if(!clubCardPrintable(snapshot,token))throw Error(C('printError'));const d=await call(prefix+'print_check_v1',{p_club:club,p_socio:socio,p_card:c.card_id,p_revision:c.revision,p_token:token});if(!clubCardPrintCheck(d,club,socio,c.revision,{portrait:Boolean(photo)})||photo&&!portraitEnabled())throw Error(C('printError'));if(verifyPhoto)await verifyPhoto();life.assert();};
  try{
   await check();
   const response=await fetch(stylesheet(),{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(6000)});if(!response.ok)throw Error(C('printError'));
@@ -116,16 +118,53 @@ async function printCard({snapshot,token,logo,life,call,popup,notice,photo='',on
 export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,auth=authMatches,onDispose=()=>{}}={}){
  if(!root?.isConnected||!role(mode)||!auth()||mode==='portal'&&(!clubCardUuid(socio)||state.selectedSocioId!==socio))return null;
  const club=checkId(state.session.club_id),clubName=state.session.club?.id===club?(state.session.club.nombre||C('club')):C('club'),logo=sessionLogo(club);
- ensureStyles();const {msg,view}=mountHeader(root,mode,C('title'),C('intro'));let selected=socio,returnMember=null,tab=mode==='portal'?'member':'list',offset=0,total=0,list=[],consent=null,snapshot=null,template=null,guardian=null,token=null,busy=false,popup=null,generation=0,confirmAction=null,noticeText='',noticeTone='',uncertain=false,printing=false,photo='',photoVerified=false,photoSerial=0,photoTimer=null,photoLoading=false,memberFailure=false,individual=null;
- const clearPhoto=()=>{photo='';photoVerified=false;photoLoading=false;photoSerial++;clearInterval(photoTimer);photoTimer=null;view.querySelectorAll('.kxcc-portrait-photo img').forEach(i=>i.removeAttribute('src'));view.querySelectorAll('.kxcc-portrait-photo').forEach(i=>i.remove());};
- const life=createLife(root,{mode,socio,allowHidden:()=>printing&&popup&&!popup.closed,onDispose:()=>{clearPhoto();token=null;snapshot=null;consent=null;guardian=null;list=[];try{popup?.close();}catch{}onDispose();},auth});
+ ensureStyles();const {msg,view}=mountHeader(root,mode,C('title'),C('intro'));let selected=socio,returnMember=null,tab=mode==='portal'?'member':'list',offset=0,total=0,list=[],consent=null,snapshot=null,template=null,guardian=null,token=null,busy=false,popup=null,generation=0,confirmAction=null,noticeText='',noticeTone='',uncertain=false,printing=false,photo='',photoVerified=false,photoSerial=0,photoTimer=null,photoLoading=false,memberFailure=false,individual=null,persistent=null,persistentSerial=0,persistentTimer=null,persistentBusy=false,photoPersistentId=null;
+ const clearPhoto=()=>{photo='';photoPersistentId=null;photoVerified=false;photoLoading=false;photoSerial++;clearInterval(photoTimer);photoTimer=null;view.querySelectorAll('.kxcc-portrait-photo img').forEach(i=>i.removeAttribute('src'));view.querySelectorAll('.kxcc-portrait-photo').forEach(i=>i.remove());};
+ const clearPersistent=()=>{persistentSerial++;clearInterval(persistentTimer);persistentTimer=null;persistent=null;persistentBusy=false;};
+ const life=createLife(root,{mode,socio,allowHidden:()=>printing&&popup&&!popup.closed,onDispose:()=>{clearPersistent();clearPhoto();token=null;snapshot=null;consent=null;guardian=null;list=[];try{popup?.close();}catch{}onDispose();},auth});
  const call=callRpc(life,rpc);
  const notice=(text='',tone='')=>{if(life.live()){noticeText=text;noticeTone=tone;msg.innerHTML=text?status(text,tone):'';}};
- const clearMember=()=>{individual=null;memberFailure=false;clearPhoto();token=null;snapshot=null;consent=null;guardian=null;confirmAction=null;try{popup?.close();}catch{}popup=null;};
+ const clearMember=()=>{individual=null;memberFailure=false;clearPersistent();clearPhoto();token=null;snapshot=null;consent=null;guardian=null;confirmAction=null;try{popup?.close();}catch{}popup=null;};
  const canUsePortrait=()=>portraitEnabled()&&clubCardPrintable(snapshot,token)&&snapshot.card.portrait_local_allowed===true&&consent?.state==='approved'&&consent.print_copy===true&&consent.portrait_local_allowed===true;
  const photoCurrent=(serial,current,secret)=>life.live()&&!busy&&serial===photoSerial&&snapshot===current&&token===secret&&canUsePortrait();
  async function photoCheck(current,secret){const d=await call(prefix+'print_check_v1',{p_club:club,p_socio:current.socio_id,p_card:current.card.card_id,p_revision:current.revision,p_token:secret});return clubCardPrintCheck(d,club,current.socio_id,current.revision,{portrait:true});}
- function invalidateCopy(){clearPhoto();token=null;try{popup?.close();}catch{}popup=null;if(snapshot)snapshot={club_id:club,socio_id:snapshot.socio_id,revision:snapshot.revision,state:'unavailable',card:null};consent=null;uncertain=true;if(life.live())render();}
+ function invalidateCopy(){clearPersistent();clearPhoto();token=null;try{popup?.close();}catch{}popup=null;if(snapshot)snapshot={club_id:club,socio_id:snapshot.socio_id,revision:snapshot.revision,state:'unavailable',card:null};consent=null;uncertain=true;if(life.live())render();}
+ function persistentCurrent(current,serial){return life.live()&&persistentPortraitEnabled()&&serial===persistentSerial&&snapshot===current&&Boolean(clubPersistentPortraitScope(current))&&!uncertain;}
+ function assertPersistent(current,serial){if(!persistentCurrent(current,serial))throw Error(C('notAuthorized'));}
+ function dropPersistentCopy(){if(photoPersistentId){clearPhoto();try{popup?.close();}catch{}popup=null;}}
+ async function loadPersistent({redraw=false}={}){
+  if(!persistentPortraitEnabled()||!clubPersistentPortraitScope(snapshot)||!life.live())return;
+  const current=snapshot,serial=++persistentSerial,assert=()=>assertPersistent(current,serial),prior=persistent;
+  try{const out=await readClubPersistentPortrait(current,assert);assert();
+   if(photoPersistentId&&(out.id!==photoPersistentId||out.photo!==photo))dropPersistentCopy();
+   persistent=out;
+   if(out.photo&&canUsePortrait()&&!photo){photo=out.photo;photoPersistentId=out.id;photoVerified=false;}
+  }catch{if(!persistentCurrent(current,serial))return;dropPersistentCopy();persistent={error:true};}
+  if(!persistentCurrent(current,serial))return;
+  if(!persistentTimer)persistentTimer=setInterval(()=>{if(!life.live()){clearPersistent();return;}if(!busy&&!persistentBusy&&snapshot?.card)void loadPersistent({redraw:true});},30000);
+  if(redraw&&(prior?.id!==persistent?.id||prior?.photo!==persistent?.photo||prior?.error!==persistent?.error||prior?.canWrite!==persistent?.canWrite))render();
+ }
+ async function persistSelected(input){
+  const file=input.files?.[0],checked=view.querySelector('[data-cc-persistent-consent]')?.checked===true;input.value='';
+  if(!file||!checked||persistent?.canWrite!==true||persistentBusy||busy||uncertain||mode!=='portal'||!life.live())return;
+  const current=snapshot,serial=++persistentSerial,expected=persistent.id,assert=()=>assertPersistent(current,serial);
+  persistentBusy=true;notice(C('loading'));render();
+  try{const image=await makeClubPortrait(file,()=>persistentCurrent(current,serial));assert();const id=await saveClubPersistentPortrait(current,image,expected,true,assert);assert();const out=await readClubPersistentPortrait(current,assert);assert();if(out.id!==id||!out.photo)throw Error(C('unavailable'));dropPersistentCopy();persistent=out;if(canUsePortrait()){photo=out.photo;photoPersistentId=out.id;photoVerified=false;}notice(C('saved'),'ok');}
+  catch{if(persistentCurrent(current,serial)){dropPersistentCopy();persistent={error:true};notice(C('unknownWrite'),'warn');}}
+  finally{if(persistentCurrent(current,serial)){persistentBusy=false;render();}}
+ }
+ async function removePersistent(){
+  if(!persistent?.id||persistent.canWrite!==true||persistentBusy||busy||uncertain||mode!=='portal'||!life.live()||!window.confirm('¿Retirar el consentimiento y eliminar la fotografía digital guardada?'))return;
+  const current=snapshot,serial=++persistentSerial,expected=persistent.id,assert=()=>assertPersistent(current,serial);persistentBusy=true;notice(C('loading'));render();
+  try{await removeClubPersistentPortrait(current,expected,assert);assert();dropPersistentCopy();const out=await readClubPersistentPortrait(current,assert);assert();if(out.id!==null)throw Error(C('unavailable'));persistent=out;notice(C('saved'),'ok');}
+  catch{if(persistentCurrent(current,serial)){dropPersistentCopy();persistent={error:true};notice(C('unknownWrite'),'warn');}}
+  finally{if(persistentCurrent(current,serial)){persistentBusy=false;render();}}
+ }
+ function persistentEntry(){
+  if(!persistentPortraitEnabled()||!clubPersistentPortraitScope(snapshot))return '';
+  const writable=mode==='portal'&&persistent?.canWrite===true&&!persistentBusy&&!busy&&!uncertain;
+  return `<section class="kxcc-panel kxcc-portrait-controls"><h3>Fotografía digital privada</h3><p class="kxcc-flow-hint">${persistent?.error?'No se ha podido confirmar la fotografía guardada. Actualiza para comprobar su estado.':persistent?.photo?'Fotografía guardada y vinculada al miembro.':persistent?.unavailable?'Fotografía no disponible; el titular puede sustituirla o retirarla.':'La fotografía es opcional; se autoriza de forma independiente de la impresión.'}</p>${writable?'<label class="kxcc-check"><input type="checkbox" data-cc-persistent-consent><span>Autorizo guardar esta fotografía exclusivamente para el carnet privado de este miembro y su consulta por los gestores autorizados del club. Puedo retirar este permiso. No se publica ni se utiliza como foto de perfil.</span></label><label class="kxcc-form"><span>Subir o sustituir fotografía digital</span><input type="file" data-cc-persistent-file accept="image/jpeg,image/png,image/webp" autocomplete="off" disabled></label>':''}${writable&&persistent?.id?'<button type="button" class="btn btn-ghost" data-cc-action="remove-persistent-photo">Retirar fotografía digital</button>':''}${persistent?.photo&&canUsePortrait()&&!photo?'<button type="button" class="btn btn-ghost" data-cc-action="use-persistent-photo">Usar fotografía guardada en la copia imprimible</button>':''}${persistent?.photo&&!canUsePortrait()?'<p class="kxcc-flow-hint">La impresión con fotografía requiere también el permiso de copia con retrato.</p>':''}</section>`;
+ }
  async function choosePhoto(input){
   const file=input.files?.[0];input.value='';if(!file||!canUsePortrait()||busy||!life.live())return;
   clearPhoto();photoLoading=true;const serial=photoSerial,current=snapshot,secret=token,still=()=>photoCurrent(serial,current,secret);
@@ -156,6 +195,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
     consent=clubCardConsent(value(0),club,exact);snapshot=clubCardSnapshot(value(1),{club,socio:exact});
     if(mode==='manager'){template=clubCardTemplate(value(2),{club});const t=snapshot?.card?.template||template;if(t)individual={primary:t.primary_color,secondary:t.secondary_color};}
     if(mode==='portal'&&state.session.rol==='familia'){const d=value(2);guardian=clubCardScoped(d,club,exact)?clubGuardianRow(d):null;if(clubCardScoped(d,club,exact)&&d.state==='missing'&&d.request_id==null&&d.revision===0)guardian={state:'missing'};}
+    if(snapshot?.card&&persistentPortraitEnabled())await loadPersistent();
     if(!consent&&!snapshot&&!guardian){if(mode==='manager'&&list.some(r=>r.socio_id===exact)){memberFailure=true;}else throw Error(C('notAuthorized'));}
    }else if(tab==='verify'){clearMember();}
    if(serial===generation)notice();
@@ -198,7 +238,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
    html+=individualEditor();
    if(snapshot?.card){
     const printable=clubCardPrintable(snapshot,token);
-    html+=`<section class="kxcc-panel"><h3>${esc(C('title'))} · ${esc(stateLabel(snapshot.state))}</h3>${photoEntry()}${clubCardFaces(snapshot.card,{token:photo&&!photoVerified?null:token,logo:cardLogo(snapshot.card,club),preview:!printable||Boolean(photo&&!photoVerified),club,photo:canUsePortrait()?photo:''})}<p class="kxcc-preview-note">${esc(C(printable?'currentCopy':'noToken'))}</p>${canUsePortrait()?`<div class="kxcc-panel kxcc-portrait-controls"><h3>${esc(C('portraitLocal'))}</h3><p>${esc(C('portraitHelp'))}</p><label class="kxcc-form"><span>${esc(C('choosePortrait'))}</span><input type="file" data-cc-photo accept="image/jpeg,image/png,image/webp" autocomplete="off"></label>${photo?`<label class="kxcc-check"><input type="checkbox" data-cc-photo-confirm ${photoVerified?'checked':''}><span>${esc(C('portraitConfirm'))}</span></label>${button('removePortrait','remove-photo')}`:''}</div>`:''}${portraitEnabled()&&consent?.portrait_local_allowed===true&&snapshot.card.portrait_local_allowed===true&&snapshot.state==='active'&&!printable?`<p class="kxcc-flow-hint">${esc(C('portraitCopyRequired'))}</p>`:''}${pairs([['holder',snapshot.card.name],['status',stateLabel(snapshot.state)],['validUntil',snapshot.card.expires_on]])}<div class="kxcc-actions">${printable?button('print','print',true,photoLoading||photo&&!photoVerified||individualChanged()?'disabled':disabled):''}${snapshot.card.print_copy&&consent?.state==='approved'?button('newCopy','print-rotate',false,disabled):''}${mode==='manager'&&consent?.can_manage?button('revoke','revoke',false,disabled):''}</div></section>`;
+    html+=`<section class="kxcc-panel"><h3>${esc(C('title'))} · ${esc(stateLabel(snapshot.state))}</h3>${photoEntry()}${persistentEntry()}${clubCardFaces(snapshot.card,{token:photo&&!photoVerified?null:token,logo:cardLogo(snapshot.card,club),preview:!printable||Boolean(photo&&!photoVerified),club,photo:canUsePortrait()&&photo?photo:persistent?.photo||'',persistentPhoto:Boolean(persistent?.photo)})}<p class="kxcc-preview-note">${esc(C(printable?'currentCopy':'noToken'))}</p>${canUsePortrait()?`<div class="kxcc-panel kxcc-portrait-controls"><h3>${esc(C('portraitLocal'))}</h3><p>${esc(C('portraitHelp'))}</p><label class="kxcc-form"><span>${esc(C('choosePortrait'))}</span><input type="file" data-cc-photo accept="image/jpeg,image/png,image/webp" autocomplete="off"></label>${photo?`<label class="kxcc-check"><input type="checkbox" data-cc-photo-confirm ${photoVerified?'checked':''}><span>${esc(C('portraitConfirm'))}</span></label>${button('removePortrait','remove-photo')}`:''}</div>`:''}${portraitEnabled()&&consent?.portrait_local_allowed===true&&snapshot.card.portrait_local_allowed===true&&snapshot.state==='active'&&!printable?`<p class="kxcc-flow-hint">${esc(C('portraitCopyRequired'))}</p>`:''}${pairs([['holder',snapshot.card.name],['status',stateLabel(snapshot.state)],['validUntil',snapshot.card.expires_on]])}<div class="kxcc-actions">${printable?button('print','print',true,photoLoading||photo&&!photoVerified||individualChanged()?'disabled':disabled):''}${snapshot.card.print_copy&&consent?.state==='approved'?button('newCopy','print-rotate',false,disabled):''}${mode==='manager'&&consent?.can_manage?button('revoke','revoke',false,disabled):''}</div></section>`;
    }else if(snapshot){html+=`<section class="kxcc-panel"><h3>${esc(C('title'))}</h3>${status(stateLabel(snapshot.state))}</section>`;}
    if(mode==='manager'&&consent?.can_manage&&consent.state==='approved'&&snapshot&&template){
     html+=`<section class="kxcc-panel"><h3>${esc(C(snapshot.revision?'reissue':'issue'))}</h3>${consent.enrollments.length?`<form class="kxcc-form" data-cc-enrollment><label>${esc(C('enrollment'))}<select name="enrollment" required><option value="">${esc(C('select'))}</option>${consent.enrollments.map(e=>`<option value="${esc(e.id)}" ${consent.enrollments.length===1?'selected':''}>${esc([e.discipline,e.group,e.grade].filter(Boolean).join(' · '))}</option>`).join('')}</select></label><button class="btn btn-primary" type="submit" ${disabled}>${esc(C(snapshot.revision?'reissue':'issue'))}</button></form>`:`<p>${esc(C('noEnrollment'))}</p>`}</section>`;
@@ -215,7 +255,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   busy=true;clearPhoto();token=null;try{popup?.close();}catch{}popup=null;confirmAction=null;notice(C('loading'));view.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);
   try{await fn();life.assert();busy=false;
    if(!keep){await refresh();if(life.live()&&!noticeText)notice(C('saved'),'ok');}
-   else{notice(C('issued'),'ok');render();}
+   else{await loadPersistent();life.assert();notice(C('issued'),'ok');render();}
   }catch(error){if(life.live()){token=null;clearMember();busy=false;uncertain=true;notice(C(error?.code==='CLUB_CARD_GUARDIAN_REVIEW_REQUIRED'?'reviewHint':error?.code==='CLUB_CARD_UNAVAILABLE'?'notAuthorized':'unknownWrite'),'warn');render();}}
  }
  function renderConfirm(action){confirmAction=action;render();view.querySelector('[data-cc-confirm]')?.focus();}
@@ -237,8 +277,10 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
    if(a==='cancel'){confirmAction=null;render();return;}
    if(a==='save-individual'&&mode==='manager'&&consent?.can_manage&&consent.state==='approved'&&snapshot?.card&&individualChanged()){
     const current=snapshot,secret=token,colors={...individual};busy=true;try{popup?.close();}catch{}popup=null;clearPhoto();view.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);
-    void (async()=>{try{const result=clubCardSnapshot(await call(prefix+'design_save_v1',{p_club:club,p_socio:current.socio_id,p_card:current.card.card_id,p_revision:current.revision,p_expected_appearance_revision:current.card.appearance_revision,p_primary_color:colors.primary,p_secondary_color:colors.secondary}),{club,socio:current.socio_id,rev:current.revision});life.assert();if(!result?.card||result.card.card_id!==current.card.card_id||result.card.appearance_revision!==current.card.appearance_revision+1||result.card.template.primary_color!==colors.primary||result.card.template.secondary_color!==colors.secondary)throw Error(C('unavailable'));snapshot=result;token=secret;notice(C('saved'),'ok');}catch{if(life.live()){clearMember();uncertain=true;notice(C('unknownWrite'),'warn');}}finally{if(life.live()){busy=false;render();}}})();return;
+    void (async()=>{try{const result=clubCardSnapshot(await call(prefix+'design_save_v1',{p_club:club,p_socio:current.socio_id,p_card:current.card.card_id,p_revision:current.revision,p_expected_appearance_revision:current.card.appearance_revision,p_primary_color:colors.primary,p_secondary_color:colors.secondary}),{club,socio:current.socio_id,rev:current.revision});life.assert();if(!result?.card||result.card.card_id!==current.card.card_id||result.card.appearance_revision!==current.card.appearance_revision+1||result.card.template.primary_color!==colors.primary||result.card.template.secondary_color!==colors.secondary)throw Error(C('unavailable'));snapshot=result;token=secret;await loadPersistent();life.assert();notice(C('saved'),'ok');}catch{if(life.live()){clearMember();uncertain=true;notice(C('unknownWrite'),'warn');}}finally{if(life.live()){busy=false;render();}}})();return;
    }
+   if(a==='remove-persistent-photo'){void removePersistent();return;}
+   if(a==='use-persistent-photo'&&persistent?.photo&&canUsePortrait()){clearPhoto();photo=persistent.photo;photoPersistentId=persistent.id;photoVerified=false;render();return;}
    if(a==='remove-photo'){clearPhoto();render();return;}
    if(a==='choose-photo'){if(canUsePortrait())view.querySelector('[data-cc-photo]')?.click();return;}
    if(a==='allow'||a==='deny'){
@@ -261,13 +303,15 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
    if(a==='print'&&!individualChanged()&&clubCardPrintable(snapshot,token)&&!photoLoading&&(!photo||photoVerified&&canUsePortrait())){
     if(popup&&!popup.closed)return;
     popup=window.open('','_blank','width=800,height=1000');if(!popup){notice(C('printError'),'warn');return;}popup.opener=null;
-    const current=snapshot,secret=token;
-    printing=true;void printCard({snapshot:current,token:secret,logo:cardLogo(current.card,club),life,call,popup,notice,photo:photoVerified?photo:'',onInvalid:()=>{if(snapshot===current&&token===secret)invalidateCopy();}}).finally(()=>{printing=false;});
+    const current=snapshot,secret=token,storedId=photoPersistentId,storedPhoto=photo;
+    const verifyPhoto=storedId?async()=>{const assert=()=>{life.assert();if(snapshot!==current||token!==secret||photoPersistentId!==storedId||photo!==storedPhoto)throw Error(C('printError'));};const out=await readClubPersistentPortrait(current,assert);assert();if(out.id!==storedId||out.photo!==storedPhoto)throw Error(C('printError'));}:null;
+    printing=true;void printCard({snapshot:current,token:secret,logo:cardLogo(current.card,club),life,call,popup,notice,photo:photoVerified?photo:'',verifyPhoto,onInvalid:()=>{if(snapshot===current&&token===secret)invalidateCopy();}}).finally(()=>{printing=false;});
    }
   });
   const ip=view.querySelector('[data-cc-individual-primary]'),is=view.querySelector('[data-cc-individual-secondary]');if(ip&&is){const update=()=>{if(!life.live()||busy||uncertain||!clubCardColor(ip.value)||!clubCardColor(is.value))return;individual={primary:ip.value.toLowerCase(),secondary:is.value.toLowerCase()};try{popup?.close();}catch{}popup=null;view.querySelector('[data-cc-individual-preview]').innerHTML=!snapshot.card||individualChanged()?clubCardFaces(individualCard(),{preview:true,logo:cardLogo(individualCard(),club),club}):'';view.querySelectorAll('[data-cc-individual-preset]').forEach(b=>{const p=clubCardPalettes.find(x=>x.id===b.dataset.ccIndividualPreset);b.setAttribute('aria-pressed',String(p?.primary===individual.primary&&p?.secondary===individual.secondary));});const save=view.querySelector('[data-cc-action="save-individual"]');if(save)save.disabled=!individualChanged();const print=view.querySelector('[data-cc-action="print"]');if(print)print.disabled=individualChanged()||photoLoading||Boolean(photo&&!photoVerified);};ip.oninput=update;is.oninput=update;view.querySelectorAll('[data-cc-individual-preset]').forEach(b=>b.onclick=()=>{const p=clubCardPalettes.find(x=>x.id===b.dataset.ccIndividualPreset);if(p){ip.value=p.primary;is.value=p.secondary;update();}});view.querySelector('[data-cc-individual-reset]').onclick=()=>{ip.value=template.primary_color;is.value=template.secondary_color;update();};}
   const chk=view.querySelector('[data-cc-confirm]');chk?.addEventListener('change',()=>view.querySelector('[data-cc-action="confirmed"]').disabled=!chk.checked||busy||uncertain);
   const printConsentBox=view.querySelector('[data-cc-print-consent]'),portraitConsentBox=view.querySelector('[data-cc-portrait-consent]');printConsentBox?.addEventListener('change',()=>{if(portraitConsentBox){portraitConsentBox.disabled=!printConsentBox.checked;if(!printConsentBox.checked)portraitConsentBox.checked=false;}});
+  const persistentConsent=view.querySelector('[data-cc-persistent-consent]'),persistentFile=view.querySelector('[data-cc-persistent-file]');persistentConsent?.addEventListener('change',()=>{if(persistentFile)persistentFile.disabled=!persistentConsent.checked||persistentBusy||busy||uncertain;});persistentFile?.addEventListener('change',e=>void persistSelected(e.target));
   view.querySelector('[data-cc-photo]')?.addEventListener('change',e=>void choosePhoto(e.target));
   const photoConfirm=view.querySelector('[data-cc-photo-confirm]');photoConfirm?.addEventListener('change',()=>{photoVerified=photoConfirm.checked===true&&canUsePortrait()&&Boolean(photo);render();view.querySelector('[data-cc-photo-confirm]')?.focus();});
   const policy=view.querySelector('[data-cc-policy]');policy?.addEventListener('change',()=>view.querySelectorAll('[data-cc-action="allow"],[data-cc-action="deny"]').forEach(x=>x.disabled=!policy.checked||busy||uncertain));
