@@ -4183,7 +4183,7 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "e81e08af29be230c9226867841a56b5d1ef13a8ec36c00d5885a306cb8151663",
+      "sha256": "0517d1f4bb88866d71e3628debc5d18687a798b7adccb3e4f08b0832501e0baf",
       "lines": 133,
       "exports": [],
       "repositories": [],
@@ -5297,11 +5297,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "bae2442ab2fb1e3b46d62a09029e328a310945119d1d6b231337159152b415e9"
+      "sha256": "cd9e4d95000a0e74edca3b2a903855e04bdd14f9f9e369904ee8db2165db1d7b"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "ed2d50b18bc66f318646e3ab0fa8c96c1cb0764140876e1660948361959f02aa"
+      "sha256": "bf260fb6a4228e33ed08c2cce93c28175c1393a97926f6c26b7d5274683babb8"
     },
     {
       "path": "web/js/ui/usage-help.js",

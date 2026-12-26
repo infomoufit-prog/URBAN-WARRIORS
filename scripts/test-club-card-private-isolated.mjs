@@ -59,6 +59,7 @@ try{
  ('${enKid}','${C}','${sKid}','${discA}','${groupA}',null,true);`);
  await e(fs.readFileSync(new URL('../supabase/deploy/core_2027_club_card_private_REVIEW.sql',import.meta.url),'utf8'));
  console.log('Private club-card SQL installed in isolated fixture (not production)');
+ await e(fs.readFileSync(new URL('../supabase/deploy/core_2027_club_card_flow_status_REVIEW.sql',import.meta.url),'utf8'));
  await as(mgr);await deny(call('consent',C,sA),/CLUB_CARD_DISABLED/);
  await e('reset role;update kx_club_card_private.config set enabled=true');
  await as(mgr,'authenticated','');await deny(call('consent',C,sA));eq(await q(verify(C,'a'.repeat(64))),{valid:false,state:'unavailable'});
@@ -66,6 +67,18 @@ try{
  await as(mgr);await deny('select * from kx_club_card_private.cards',/permission denied/);await deny(call('consent',D,sB));await deny(decide(C,sA,0));await deny(issue(C,sA,enA,0,id(100)),/CONSENT_REQUIRED/);
  let list=await q(`select public.kx_club_cards_list_v1('${C}',50,0) v`);
  eq(list.club_id,C);eq(list.total,2);eq(list.items.length,2);eq(Object.hasOwn(list.items[0],'fecha_nacimiento'),false);
+ eq(list.items.every(r=>r.eligibility==='ready'),true);
+ eq(list.items.every(r=>!Object.hasOwn(r,'kombax_acceso_estado')&&!Object.hasOwn(r,'perfil_id')),true);
+ await e(`reset role;update public.socios set kombax_acceso_estado='sin_activar' where id='${sA}'`);await as(mgr);
+ list=await q(`select public.kx_club_cards_list_v1('${C}',50,0) v`);
+ eq(list.items.find(r=>r.socio_id===sA).eligibility,'access_required');eq(list.items.find(r=>r.socio_id===sA).can_issue,false);await deny(mine(C,sA));
+ await e(`reset role;update public.socios set kombax_acceso_estado='activo',fecha_nacimiento=null where id='${sA}'`);await as(mgr);
+ list=await q(`select public.kx_club_cards_list_v1('${C}',50,0) v`);eq(list.items.find(r=>r.socio_id===sA).eligibility,'birth_required');
+ await e(`reset role;update public.socios set fecha_nacimiento=(current_date-interval '30 years')::date,fecha_alta=current_date+1 where id='${sA}'`);await as(mgr);
+ list=await q(`select public.kx_club_cards_list_v1('${C}',50,0) v`);eq(list.items.find(r=>r.socio_id===sA).eligibility,'membership_required');
+ await e(`reset role;update public.socios set fecha_alta=current_date where id='${sA}'`);await as(mgr);
+ await deny(`select public.kx_club_cards_list_v1('${D}',50,0)`);await as(mgr,'anon');await deny(`select public.kx_club_cards_list_v1('${C}',50,0)`,/permission denied/);await as(mgr);
+
  eq((await q(call('consent',C,sA))).can_consent,false);
  await as(other);await deny(call('consent',C,sA));eq(await q(verify(C,'a'.repeat(64))),{valid:false,state:'unavailable'});
  await as(adult);const status=await q(call('consent',C,sA));eq(status.can_consent,true);eq(status.policy_version,'club-card-private-20209-v1');await deny(call('consent_decide',C,sA,0,'old-policy',true,true),/CLUB_CARD_INVALID/);

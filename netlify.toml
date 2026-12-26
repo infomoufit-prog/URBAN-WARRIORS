@@ -31,6 +31,8 @@
   # Candidate only: issuance remains server-disabled until withdrawal UI is verified.
   KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PRODUCTION = "true"
   KX_ENABLE_PRIVATE_CLUB_CARDS_PRODUCTION = "true"
+  KX_ENABLE_CLUB_CARD_ONBOARDING_PRODUCTION = "true"
+  KX_ENABLE_CLUB_CARD_ONBOARDING_WITHDRAWALS_PRODUCTION = "true"
   # Optional local portrait needs its own explicit consent; keep closed for first activation.
   KX_ENABLE_PRIVATE_CLUB_CARD_LOCAL_PORTRAIT_PRODUCTION = "false"
 
