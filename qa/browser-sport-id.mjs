@@ -22,13 +22,8 @@ try{
  await page.evaluate(card=>{document.body.innerHTML='<div class="kx-sid-print-sheet">'+window.sportIdFaces(card)+'</div>';const s=document.createElement('style');s.textContent='@page{size:A4 portrait;margin:12mm}.kx-sid-print-sheet .kx-sid-faces{grid-template-columns:repeat(2,54mm);gap:10mm}.kx-sid-print-sheet .kx-sid-face{width:54mm;height:85.6mm;font-size:2.6mm}';document.head.appendChild(s)},card);
  await page.emulateMedia({media:'print'});const size=await page.locator('.kx-sid-face').first().boundingBox();assert.ok(Math.abs(size.width-54*96/25.4)<1);assert.ok(Math.abs(size.height-85.6*96/25.4)<1);const pdf=await page.pdf({format:'A4',printBackground:true});assert.ok(pdf.length>10000);
  await page.emulateMedia({media:'screen'});await page.evaluate(async()=>{document.body.innerHTML='';const m=await import('/js/ui/sport-id.js');await m.openClubSportId();});
- assert.equal(await page.locator('select[name=student] option').count(),2);assert.equal(await page.locator('[data-club-issue]').isDisabled(),true);
- await page.locator('select[name=student]').selectOption(socioId);await page.locator('input[name=confirm]').check();
- assert.equal(await page.locator('[data-club-print]').isDisabled(),true);
- await page.locator('[data-club-issue]').click();await page.waitForFunction(()=>window.delegatedArgs?.p_socio);
- assert.deepEqual(await page.evaluate(()=>window.delegatedArgs),{p_club:clubId,p_socio:socioId});
- assert.equal(await page.locator('[data-club-print]').isEnabled(),true);assert.equal(await page.locator('.kx-sid-qr svg').count(),1);assert.equal(await page.locator('[data-club-issue]').isDisabled(),true);
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.equal(await page.locator('select[name=student],[data-club-issue],[data-club-print]').count(),0);
+ assert.equal(await page.evaluate(()=>window.delegatedArgs),undefined);
  await page.evaluate(async()=>{document.body.innerHTML='<div id="owner"></div>';const {state}=await import('/js/core/state.js');state.session.platform_admin=true;const m=await import('/js/ui/sport-id-owner.js');await m.mountSportIdOwner(document.querySelector('#owner'));});
  assert.equal(await page.evaluate(()=>window.ownerFilter),'pending');
  await page.locator('select[name=level]').selectOption('pro');
@@ -37,5 +32,5 @@ try{
  assert.equal(await page.locator('[data-sid-owner-list] details').count(),1);
  await page.close();
  }
- console.log('PASS Sport ID browser: mobile/desktop preview, pending pro emits green, QR/logo, print dimensions/PDF, server-filtered delegated flow and Owner tier filter');
+ console.log('PASS Sport ID browser: mobile/desktop preview, pending pro emits green, QR/logo, print dimensions/PDF, delegated flow disabled and Owner tier filter');
 }finally{await browser.close();await new Promise(r=>server.close(r));}
