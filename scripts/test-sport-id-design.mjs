@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {clubCardPalettes,clubCardPalette} from '../web/js/core/club-card-model.js';
+const css=fs.readFileSync('web/css/kombax-sport-id.css','utf8'),ui=fs.readFileSync('web/js/ui/sport-id.js','utf8');
+assert.match(css,/\.kx-sid-face\{--sid-accent:#a8e943;--sid-deep:#374b1d/);
+assert.match(css,/\.kx-sid-badge\{--sid-accent:#a8e943;--sid-deep:#374b1d/);
+assert.doesNotMatch(css,/data-tier|data-sid-custom|sid-custom|sid-design-picker/);
+assert.doesNotMatch(ui,/sportIdDesignStyle|mountSportIdDesignPicker|data-sid-custom|data-sid-quick-design|designPicker/);
+assert.match(ui,/data-sid-quick-photo/);assert.match(ui,/sportIdTierName\(tier\)/);assert.match(ui,/kx_sport_id_verify_v1/);
+assert.equal(clubCardPalettes.length,13);assert.ok(clubCardPalettes.some(p=>p.id==='mono-white'));assert.ok(clubCardPalettes.some(p=>p.id==='mono-black'));assert.ok(clubCardPalette('#123456','#abcdef'));
+console.log('PASS official immutable green Sport ID across tiers, photo and verification preserved; private club 13 palettes and HEX mixing retained');

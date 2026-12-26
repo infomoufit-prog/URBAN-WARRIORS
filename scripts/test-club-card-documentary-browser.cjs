@@ -55,8 +55,10 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
     case 'kx_club_card_documentary_record_v1':if(!documentEnabled||mode!=='manager'||consentVersion!==0||args.p_confirm!==true||args.p_private!==true||args.p_portrait&&!args.p_print||args.p_policy!=='club-card-documentary-attestation-20220-v1')throw Error('deny');documentArgs=args;writes.push(name);documentSource='club_document';consentState='approved';consentVersion=1;printConsent=args.p_print;portraitConsent=args.p_portrait;return consent();
     case 'kx_club_card_mine_v1':
      if(eligibility!=='ready'&&mode==='manager')throw Error('blocked eligibility');if(mode==='portal'&&state.session.rol==='familia'&&guardianState!=='verified')throw Error('unverified guardian');return {club_id:club,socio_id:socio,revision,state:card?.state||'missing',card:card?.state==='active'?{...card}:null};
-    case 'kx_club_card_issue_v1':
-     writes.push(name);if(mode!=='manager'||args.p_expected_revision!==revision||args.p_template_revision!==template.revision||args.p_enrollment!==enrollment||(revision>0&&!args.p_confirm_rotation)||consentState!=='approved')throw Error('deny');return issue();
+    case 'kx_club_card_issue_v1':case 'kx_club_card_issue_v2':
+     writes.push(name);if(mode!=='manager'||args.p_expected_revision!==revision||args.p_template_revision!==template.revision||args.p_enrollment!==enrollment||(revision>0&&!args.p_confirm_rotation)||consentState!=='approved')throw Error('deny');{const r=issue();if(name.endsWith('_v2')){card.template={...card.template,primary_color:args.p_primary_color,secondary_color:args.p_secondary_color};card.appearance_revision=1;r.card={...card};}return r;}
+    case 'kx_club_card_design_save_v1':
+     writes.push(name);if(mode!=='manager'||card?.card_id!==args.p_card||card.revision!==args.p_revision||(card.appearance_revision||0)!==args.p_expected_appearance_revision)throw Error('deny');card.template={...card.template,primary_color:args.p_primary_color,secondary_color:args.p_secondary_color};card.appearance_revision=(card.appearance_revision||0)+1;return {club_id:club,socio_id:socio,state:'active',revision,card:{...card}};
     case 'kx_club_card_print_rotate_v1':
      writes.push(name);if(!card||card.state!=='active'||args.p_expected_revision!==revision||args.p_confirm_rotation!==true||!printConsent)throw Error('deny');return issue();
     case 'kx_club_card_print_check_v1':

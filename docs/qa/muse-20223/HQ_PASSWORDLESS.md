@@ -1,0 +1,15 @@
+# KOMBAX 20223 · HQ: acceso directo y sin contraseña adicional
+
+Base acumulativa: candidato 20222 `2ac765ee91792db1749395349e0c99628eba25b7`, incluye edición individual de carnets. Producción 20221 permanece intacta hasta autorización.
+
+- Entrada corta `/hq` y `/hq/` → portal independiente `hq-moderation.html`. Social y Showcase visibles exclusivamente después de autorización del servidor; la página de acceso muestra solo una entrada genérica y no aparece en los menús públicos ni de clubes/alumnos. Los dos accesos directos se muestran dentro del HQ privado.
+- Reutiliza una sesión KOMBAX del mismo origen activa, valida el titular por `/auth/v1/user`; no pide otra contraseña, no copia credenciales a almacenamiento ni acepta identidades declaradas. La cuenta compartida de Owner no concede permisos de moderador. Si la sesión cambia o cierra, desaparece el panel. Salir de HQ no cierra la sesión KOMBAX compartida. Si no hay sesión activa, pide un código de seis dígitos para una cuenta existente (sin alta automática); la entrega real del código está pendiente de verificar.
+- Owner asigna una vez una cuenta independiente verificada por UUID, con AAL2. Nuevo RPC `kx_hq_media_grant_v2` concede 365 días revocables; v1 (30 días) se mantiene compatible y revoca ambos. Las ocultaciones requieren MFA del agente; los otros accesos de Owner no se delegan. No se asigna ni amplía ningún permiso existente de forma automática.
+- El tablero de coordinación Sites conserva la audiencia privada; las herramientas HQ autenticadas de Dot permiten consulta y coordinación sin abrir Owner. Chus debe confirmar identidad de su propia cuenta; el permiso se concede identificando al destinatario, no por una etiqueta o una contraseña compartida. No se habilita acceso anónimo. El acceso automático de moderación operativa está pendiente de tener las cuentas reales asignadas.
+- El seguimiento agregado de Social/Showcase públicos se integra en la automatización HQ existente, cinco revisiones al día y solo lectura; no modifica contenido automáticamente.
+
+## Validación reproducible
+`node scripts/test-hq-media-moderation-isolated.mjs` (PostgreSQL aislado: v1/v2, duración, RLS, Owner AAL2, acceso y revocación, MFA ocultación, exclusión de datos privados). `node scripts/test-hq-media-moderation-browser.cjs` (Chromium, 360/390/430/768/1280: SSO, cambio de sesión, salida HQ, OTP fixture, Social/Showcase, revisión/ocultación fixture, gestión Owner). `npm run release:build` (gate acumulativo). No usar contraseñas reales, cuentas ajenas ni contenidos reales durante las pruebas.
+
+## Orden de publicación
+Aplicar y verificar ambas migraciones REVIEW: `core_2027_club_card_individual_design_REVIEW.sql` (20222) y `core_2027_hq_passwordless_access_REVIEW.sql` (20223) antes del frontend acumulativo; verificar permisos RPC, RLS y grants sin crear cuentas, preservar reversibilidad. Actualizar Edge health/usage-help si corresponde. Comprobar Netlify y dominio. Ningún agente obtiene acceso de moderación sin cuenta propia asignada.

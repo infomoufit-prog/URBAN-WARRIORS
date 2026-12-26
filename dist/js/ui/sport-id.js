@@ -18,6 +18,7 @@ const option=(value,label)=>'<option value="'+esc(value)+'">'+esc(label)+'</opti
 const date=value=>value?String(value).slice(0,10):'—';
 import {makeClubPortrait,clubPortraitData} from '../core/club-card-portrait.js';
 import {sportPrintPhotoCopy as P} from '../i18n/sport-print-photo-copy.js';
+import {sportIdDesignCopy as D} from '../i18n/sport-id-design-copy.js';
 const localPhoto=async(file,current)=>{try{return await makeClubPortrait(file,current);}catch{throw Error(C('photoError'));}};
 export function sportIdFaces(card,{photo='',preview=false}={}){
  const tier=sportIdTier(card?.tier),name=card?.name||'—',link=!preview&&sportIdActive(card)?sportIdLink(card.token):'';
@@ -70,6 +71,11 @@ async function printCard(card,photo,isCurrent,loadCurrent=null,verifyPhoto=null)
   await verifyCurrent();printButton.disabled=false;popup.focus();popup.print();
  }catch(e){closePrivate();toast(humanError(e)||C('invalid'),'error');}
 }
+function mountSportIdQuickTools(preview,file,live){
+ const bar=document.createElement('div');bar.className='kx-sid-quick-tools';bar.innerHTML='<button class="btn btn-primary" type="button" data-sid-quick-photo>'+esc(D(6))+'</button>';
+ preview.before(bar);bar.querySelector('[data-sid-quick-photo]').onclick=()=>{if(live()&&!file.disabled)file.click();};
+ return {disablePhoto(v){bar.querySelector('[data-sid-quick-photo]').disabled=Boolean(v);}};
+}
 export async function openSportId({profileId=null,studentContext=false,roleHint=null}={}){
  if(!state.session?.id||state.session.support_mode)return;
  ensureStyle();
@@ -97,6 +103,8 @@ export async function openSportId({profileId=null,studentContext=false,roleHint=
  const clearLocal=document.createElement('button');clearLocal.type='button';clearLocal.className='btn btn-ghost';clearLocal.textContent=P(1);control('photo').closest('label').after(clearLocal);
  const clearConsent=()=>{if(photoConsent)photoConsent.checked=false;portraitRequest=null;};
  control('profile').value=requestedProfile;if(studentContext)control('profile').disabled=true;
+ const quickTools=mountSportIdQuickTools(preview,control('photo'),live);
+
  function syncPrivacy(){const matches=card&&(card.profile_id??'')===control('profile').value;control('share_name').checked=matches&&card.share_name===true;control('show_badge').checked=matches&&card.show_badge===true;control('share_name').disabled=control('show_badge').disabled=card?.can_share_public===false;}
  syncPrivacy();
  function refreshRoles(preferred){const p=options.get(control('profile').value),roles=sportIdRolesFor(p),old=preferred||control('role').value;control('role').innerHTML=roles.map(v=>option(v,sportIdRoleLabel(v))).join('');control('role').value=roles.includes(old)?old:roles[0];for(const o of control('tier').options)o.disabled=o.value!=='sport'&&!sportIdMayRequestHigher(p);if(control('tier').selectedOptions[0]?.disabled)control('tier').value='sport';control('show_badge').disabled=!p||card?.can_share_public===false;if(!p||card?.can_share_public===false)control('show_badge').checked=false;}
@@ -107,7 +115,7 @@ export async function openSportId({profileId=null,studentContext=false,roleHint=
  const canPersist=()=>persistEnabled&&exactScope()&&same(draft())&&sportIdPhotoAdultReady(card);
  function draw(message=''){
   const d=draft(),valid=same(d)&&sportIdActive(card);
-  preview.innerHTML=sportIdFaces(valid?card:{...d,tier:d.requested_tier},{photo,preview:!valid});save.disabled=!available||busy||card?.state==='revoked';
+  preview.innerHTML=sportIdFaces(valid?card:{...d,tier:d.requested_tier},{photo,preview:!valid});control('photo').disabled=busy;quickTools.disablePhoto(busy);save.disabled=!available||busy||card?.state==='revoked';
   clearLocal.disabled=busy||(!photo&&!photoDecoding);print.title=valid?'':P(4);
   print.disabled=!valid||busy||photoDecoding||portraitState==='loading'||(stalePhoto&&!localChoice);
   revocation.hidden=!available||!card||card.state!=='active'||(card.profile_id??null)!==d.profile_id;revocation.style.display=revocation.hidden?'none':'';revokeButton.disabled=revocation.hidden||busy||!revokeCheck.checked;
@@ -165,9 +173,10 @@ export async function openClubSportId(){
  host.innerHTML='<form class="kx-sid-form"><label><span>'+esc(C('clubStudent'))+'</span><select name="student" required>'+option('',C('clubChoose'))+rows.map(r=>option(r.socio_id,r.name)).join('')+'</select></label><p>'+esc(C('clubPolicy'))+'</p><label><span>'+esc(P(0))+'</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>'+esc(C('photoNote'))+'</small></label><label class="kx-sid-check"><input name="confirm" type="checkbox" required><span>'+esc(C('clubConfirm'))+'</span></label><div class="kx-sid-actions"><button type="submit" class="btn btn-primary" data-club-issue>'+esc(C('clubIssue'))+'</button><button type="button" class="btn btn-ghost" data-club-print disabled>'+esc(C('print'))+'</button></div><p role="status" aria-live="polite" data-club-status></p></form>';
  const form=host.querySelector('form'),student=form.elements.namedItem('student'),file=form.elements.namedItem('photo'),confirm=form.elements.namedItem('confirm'),issue=host.querySelector('[data-club-issue]'),print=host.querySelector('[data-club-print]'),status=host.querySelector('[data-club-status]');
  let card=null,photo='',seq=0,busy=false,decoding=false;const clearLocal=document.createElement('button');clearLocal.type='button';clearLocal.className='btn btn-ghost';clearLocal.textContent=P(1);file.closest('label').after(clearLocal);
+ const quickTools=mountSportIdQuickTools(preview,file,live);
  function draw(message=''){
   const row=eligible.get(student.value);
-  preview.innerHTML=sportIdFaces(card||{name:row?.name,role:'athlete',tier:'sport'},{photo,preview:!card});
+  preview.innerHTML=sportIdFaces(card||{name:row?.name,role:'athlete',tier:'sport'},{photo,preview:!card});quickTools.disablePhoto(busy||!row);
   student.disabled=busy||!!card;file.disabled=busy||!row;confirm.disabled=issue.disabled=busy||!!card||!row;clearLocal.disabled=busy||(!photo&&!decoding);print.disabled=busy||decoding||!sportIdActive(card);print.title=card?'':P(4);
   status.textContent=message||(decoding?P(5):card?C('clubIssued'):C('draft'));
  }
@@ -188,6 +197,6 @@ export async function openClubSportId(){
   }catch(e){if(live())draw(String(e?.message||'').includes('SPORT_ID_ALREADY_EXISTS')?C('clubAlready'):C('clubUnavailable'));return;}
   finally{busy=false;if(live())draw(status.textContent===C('loading')?'':status.textContent);}
  };
- print.onclick=()=>{if(live()&&!busy&&!decoding&&sportIdActive(card)){const issued=card,socio=student.value,version=seq,issuedPhoto=photo;void printCard(issued,issuedPhoto,()=>live()&&!busy&&!decoding&&seq===version&&photo===issuedPhoto&&card===issued,async()=>{const allowed=await backend.globalReadRpc('kx_sport_id_club_print_check_v1',{p_club:clubId,p_socio:socio,p_card:issued.id,p_token:issued.token});return allowed===true?issued:null;});}};
+ print.onclick=()=>{if(live()&&!busy&&!decoding&&sportIdActive(card)){const issued=card,socio=student.value,version=seq,issuedPhoto=photo;void printCard(issued,issuedPhoto,()=>live()&&!busy&&!decoding&&seq===version&&photo===issuedPhoto&&card===issued,async()=>{const allowed=await backend.globalReadRpc('kx_sport_id_club_print_check_v1',{p_club:clubId,p_socio:socio,p_card:issued.id,p_token:issued.token});return allowed===true?issued:null;},null);}};
  draw();
 }
