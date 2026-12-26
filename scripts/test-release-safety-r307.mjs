@@ -138,6 +138,29 @@ for(const [context,base] of [['PRODUCTION',{CONTEXT:'production'}],['PREVIEW',{C
  const all=releaseConfig(window.UW_CONFIG,{...base,[card]:'true',[withdraw]:'true',[portrait]:'true'}).release.backendCapabilities;
  assert.equal(all.privateClubCards,true);assert.equal(all.privateClubCardWithdrawals,true);assert.equal(all.privateClubCardLocalPortrait,true);
 }
+// 20220: delegated sports publication must never activate without an independent withdrawal path and the exact onboarding chain.
+assert.equal(window.UW_CONFIG.release.backendCapabilities.clubFighterDelegation20220,false);
+assert.equal(window.UW_CONFIG.release.backendCapabilities.clubFighterDelegationWithdrawals20220,false);
+for(const [context,base] of [['PRODUCTION',{CONTEXT:'production'}],['PREVIEW',{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'}]]){
+ const gate=(name)=>'KX_ENABLE_'+name+'_'+context;
+ const grant=gate('CLUB_FIGHTER_DELEGATION'),withdraw=gate('CLUB_FIGHTER_DELEGATION_WITHDRAWALS');
+ const chain=Object.fromEntries(['CLUB_CARD_ONBOARDING','CLUB_CARD_ONBOARDING_WITHDRAWALS','PRIVATE_CLUB_CARDS','PRIVATE_CLUB_CARD_WITHDRAWALS'].map(n=>[gate(n),'true']));
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[grant]:'true',...chain}).release.backendCapabilities.clubFighterDelegation20220,false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[withdraw]:'true'}).release.backendCapabilities.clubFighterDelegationWithdrawals20220,true);
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[grant]:'true',[withdraw]:'true'}).release.backendCapabilities.clubFighterDelegation20220,false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[grant]:'true',[withdraw]:'true',...chain}).release.backendCapabilities.clubFighterDelegation20220,true);
+}
+// 20220: public web portrait has its own independent withdrawal and adult directory gates.
+assert.equal(window.UW_CONFIG.release.backendCapabilities.directoryWebPortrait,false);
+assert.equal(window.UW_CONFIG.release.backendCapabilities.directoryWebPortraitWithdrawals,false);
+for(const base of [{CONTEXT:'production'},{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'}]){
+ const allow=base.CONTEXT==='production';
+ const context=allow?'PRODUCTION':'PREVIEW',write='KX_ENABLE_DIRECTORY_WEB_PORTRAIT_'+context,withdraw='KX_ENABLE_DIRECTORY_WEB_PORTRAIT_WITHDRAWALS_'+context,pub='KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION';
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[write]:'true',[pub]:'true'}).release.backendCapabilities.directoryWebPortrait,false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[withdraw]:'true'}).release.backendCapabilities.directoryWebPortraitWithdrawals,true);
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[write]:'true',[withdraw]:'true'}).release.backendCapabilities.directoryWebPortrait,false);
+ assert.equal(releaseConfig(window.UW_CONFIG,{...base,[write]:'true',[withdraw]:'true',[pub]:'true'}).release.backendCapabilities.directoryWebPortrait,allow);
+}
 // A separate explicit rollout flag is mandatory; neither source config nor preview can activate production.
 assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production'}).release.backendCapabilities.oneoffCollections,false);
 assert.equal(releaseConfig(window.UW_CONFIG,{CONTEXT:'production',KX_ENABLE_ONEOFF_COLLECTIONS_PRODUCTION:'true'}).release.backendCapabilities.oneoffCollections,true);

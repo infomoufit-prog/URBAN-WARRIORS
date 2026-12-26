@@ -51,9 +51,10 @@ function saveUrl(slug=''){
  if(slug)u.searchParams.set('carnet',slug);history.replaceState(null,'',u);
 }
 function portrait(r){
+ const safePhoto=!fixture&&typeof r.webPortrait==='string'&&r.webPortrait.length<=174764&&r.webPortrait.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(r.webPortrait);
  const safeDemo=fixture&&/^\/assets\/demo-sport\/directory-adult-[012]\.png$/.test(r.portrait??'');
  const letters=String(r.public_name??'KX').split(/\s+/).slice(0,2).map(p=>[...p][0]||'').join('').toUpperCase();
- return '<div class="d-portrait" aria-hidden="true">'+(safeDemo?'<img loading="lazy" src="'+esc(r.portrait)+'" alt="">':'<b>'+esc(letters)+'</b>')+'</div>';
+ return '<div class="d-portrait" aria-hidden="true">'+(safePhoto?'<img src="data:image/jpeg;base64,'+esc(r.webPortrait)+'" alt="">':safeDemo?'<img loading="lazy" src="'+esc(r.portrait)+'" alt="">':'<b>'+esc(letters)+'</b>')+'</div>';
 }
 const locationText=r=>[r.public_club,r.training_region,countryLabel(r.training_country)].filter(Boolean).join(' · ');
 const badge=x=>'<span>'+esc(x)+'</span>';
@@ -69,6 +70,24 @@ function cardHref(slug){const u=new URL(location.href);u.searchParams.set('carne
 const sources=Object.freeze(['self_reported','club_confirmed','federation_confirmed']);
 function renderQr(r){if(fixture)return '';const u=new URL('https://kombax.es/directorio-deportivo');u.searchParams.set('carnet',r.slug);return '<section class="c-public-qr"><h3>'+esc(directoryFullCopy(lang)[2])+'</h3><a href="'+esc(u.href)+'">'+(u.href.length<=106?qrSvg(u.href,{size:180,margin:4}):esc(u.href))+'</a></section>';}
 function fullDetails(r){const f=r.full_card;if(!f)return '';const c=directoryFullCopy(lang);const stats=[['fights',4],['wins',5],['losses',6],['draws',7]].filter(([k])=>Number.isSafeInteger(f[k])&&f[k]>=0);return '<section><h3>'+esc(c[1])+'</h3>'+(Array.isArray(f.disciplines)?'<p>'+esc(f.disciplines.join(' · '))+'</p>':'')+(Number.isInteger(f.age)?'<p>'+esc(c[8])+': '+esc(f.age)+'</p>':'')+'<h4>'+esc(c[3])+'</h4>'+stats.map(([k,i])=>'<div class="c-row"><strong>'+esc(c[i])+'</strong><span>'+esc(f[k])+'</span></div>').join('')+'<h4>'+esc(c[9])+'</h4>'+((f.licenses||[]).length?f.licenses.map(l=>'<div class="c-row"><strong>'+esc(l.issuer)+'</strong><span>'+esc([l.discipline,l.category,l.valid_until].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(c[10])+'</p>')+'</section>';}
+const printLabels={es:'Imprimir / Guardar PDF',en:'Print / Save PDF',fr:'Imprimer / Enregistrer PDF',pt:'Imprimir / Guardar PDF',it:'Stampa / Salva PDF',de:'Drucken / PDF speichern',th:'พิมพ์ / บันทึก PDF',fil:'I-print / I-save bilang PDF'};
+function printPublicCard(slug){
+ if(fixture||!/^kx-[a-f0-9]{32}$/.test(slug))return;
+ const popup=window.open('','_blank','width=800,height=1000');if(!popup)return;popup.opener=null;
+ const version=cardSeq;const current=()=>dialog.open&&cardSeq===version&&topRow?.slug===slug&&!popup.closed;
+ const close=()=>{try{if(!popup.closed){popup.document.body?.replaceChildren();popup.close();}}catch{}};
+ const show=async()=>{
+  const fresh=await readCard(slug);if(!fresh||fresh.slug!==slug||!current()){close();return;}
+  // Use only the freshly returned anonymous directory DTO; no storage or session URLs.
+  const list=fresh.categories||[];
+  const history=fresh.full_card?.history||fresh.history||[];
+  const card='<article><header>KOMBAX · '+esc(directoryText('card'))+'</header>'+portrait(fresh)+'<h1>'+esc(fresh.public_name)+'</h1><p>'+esc(locationText(fresh))+'</p>'+list.map(c=>'<p>'+esc(catLabel(c))+'</p>').join('')+fullDetails(fresh)+'<section><h3>'+esc(directoryText('history'))+'</h3>'+history.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([h.date,directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join('')+'</section>'+renderQr(fresh)+'</article>';
+  popup.document.open();popup.document.write('<!doctype html><html lang="'+esc(lang)+'"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>KOMBAX</title><style>@page{size:A4 portrait;margin:14mm}body{font:16px/1.5 system-ui,sans-serif;color:#14251e;background:#fff;margin:0;padding:16px}article{max-width:680px;margin:auto;border:3px solid #197143;border-radius:20px;padding:24px}header{font-weight:bold;letter-spacing:2px;color:#197143}h1,p{overflow-wrap:anywhere}.d-portrait img{width:125px;height:auto;max-width:100%;object-fit:cover}.d-portrait{float:right;padding:16px;border:1px solid #197143;border-radius:12px}.c-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ccc;padding:8px;overflow-wrap:anywhere}svg{width:125px;height:125px}button{padding:10px 24px;font:inherit}@media print{body{padding:0}button{display:none!important}}</style></head><body>'+card+'<button type="button">'+esc(printLabels[lang]||printLabels.es)+'</button></body></html>');popup.document.close();
+  popup.document.querySelector('button').onclick=async()=>{const validated=await readCard(slug);if(!validated||validated.slug!==slug||!current()||JSON.stringify(validated)!==JSON.stringify(fresh)){close();return;}popup.print();};
+ };
+ void show().catch(close);
+ const stop=()=>{clearInterval(timer);window.removeEventListener('pagehide',stop);close();};const timer=setInterval(()=>{if(!current())stop();},400);window.addEventListener('pagehide',stop,{once:true});
+}
 function renderCard(r){
  const f=r.full_card||{};const list=r.categories||[], pubs=f.history||r.history||[], primary=list.find(c=>categoryMatch(c,fCurrent))||list[0], regions=(r.matching_regions||[]).filter(s=>['europe','asia','usa'].includes(s));
  const dateFormat=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'});
@@ -78,7 +97,8 @@ function renderCard(r){
  (r.issuer?'<p>'+esc(r.issuer)+(sources.includes(r.representation_source)?' · '+esc(directoryText(r.representation_source)):'')+'</p>':'')+
  '</div></div><div class="c-grid"><section><h3>'+esc(directoryText('classes'))+'</h3>'+(list.length?list.map(c=>'<div class="c-row"><strong>'+esc(dname(c.discipline))+'</strong><span>'+esc([c.mode?directoryText(c.mode):'',weight(c.category_kg,lang)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('noclasses'))+'</p>')+
  '</section>'+fullDetails(r)+renderQr(r)+'<section><h3>'+esc(directoryText('history'))+'</h3>'+(pubs.length?pubs.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([fmtDate(h.date),directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('nodata'))+'</p>')+
- '</section><div class="d-actions"><button type="button" class="d-primary" data-capture>'+esc(directoryText('capture'))+'</button><button type="button" class="d-quick" disabled>'+esc(directoryText('contact'))+'</button><p>'+esc(directoryText('soon'))+'</p></div></div>';
+ '</section><div class="d-actions"><button type="button" class="d-primary" data-capture>'+esc(directoryText('capture'))+'</button>'+(!fixture?'<button type="button" class="d-quick" data-print-public>'+esc(printLabels[lang]||printLabels.es)+'</button>':'')+'<button type="button" class="d-quick" disabled>'+esc(directoryText('contact'))+'</button><p>'+esc(directoryText('soon'))+'</p></div></div>';
+ body.querySelector('[data-print-public]')?.addEventListener('click',()=>printPublicCard(r.slug));
  body.querySelector('.c-close').addEventListener('click',()=>dialog.close());
  body.querySelector('[data-capture]').addEventListener('click',async()=>{const fresh=await readCard(r.slug);if(fresh&&dialog.open&&topRow?.slug===r.slug)renderCapture(fresh);else if(dialog.open)dialog.close();});
 }
@@ -113,7 +133,10 @@ async function refresh(append=false){
   if(!Array.isArray(out))throw Error('directory');rows=rows.concat(out);offset+=out.length;renderRows(out.length===pageSize);
  }catch{if(op!==seq)return;$('#result-status').textContent=directoryText('error');if(!append)cards.textContent=''}
 }
-async function readCard(slug){try{if(!fixture){try{const detail=await rpc('kx_directory_profile_v2',{p_slug:slug});if(detail?.slug===slug)return detail;if(detail===null)return null;return null;}catch(e){if(e.status!==404)throw e;}}const result=await rpc('kx_directory_profile_v1',{p_slug:slug});return Array.isArray(result)?result.find(x=>x.slug===slug)||null:null;}catch{return null;}}
+async function readCard(slug){try{if(!fixture){try{const detail=await rpc('kx_directory_profile_v2',{p_slug:slug});if(detail?.slug===slug){
+   if(window.UW_CONFIG?.release?.backendCapabilities?.directoryWebPortrait===true){try{const photo=await rpc('kx_directory_web_portrait_v1',{p_slug:slug});if(typeof photo==='string'&&photo.length<=174764&&photo.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(photo))return {...detail,webPortrait:photo};}catch{/* Initials if photo is unavailable. */}}
+   return detail;
+  }if(detail===null)return null;return null;}catch(e){if(e.status!==404)throw e;}}const result=await rpc('kx_directory_profile_v1',{p_slug:slug});return Array.isArray(result)?result.find(x=>x.slug===slug)||null:null;}catch{return null;}}
 async function openCard(slug){
  if(!/^[a-z0-9][a-z0-9-]{0,89}$/.test(slug??''))return;
  const op=++cardSeq;try{const row=await readCard(slug);if(op!==cardSeq)return;

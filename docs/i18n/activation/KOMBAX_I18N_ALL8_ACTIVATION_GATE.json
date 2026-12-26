@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:39:09.778Z",
+  "generated_at": "2026-12-26T09:48:26.084Z",
   "status": "PASS",
   "enabled_locales": [
     "es",
@@ -101,37 +101,37 @@
   },
   "legal": {
     "en": {
-      "strings": 134,
+      "strings": 135,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "fr": {
-      "strings": 134,
+      "strings": 135,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "pt": {
-      "strings": 134,
+      "strings": 135,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "it": {
-      "strings": 134,
+      "strings": 135,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "de": {
-      "strings": 134,
+      "strings": 135,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "th": {
-      "strings": 134,
+      "strings": 135,
       "empty": 0,
       "placeholder_mismatches": 0
     },
     "fil": {
-      "strings": 134,
+      "strings": 135,
       "empty": 0,
       "placeholder_mismatches": 0
     }

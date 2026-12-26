@@ -18,7 +18,7 @@
         {
           "path": "web/js/modules/gateway.js",
           "line": 74,
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5"
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c"
         }
       ],
       "review_status": "source_reviewed"
@@ -40,7 +40,7 @@
         {
           "path": "web/js/modules/gateway.js",
           "line": 968,
-          "sha256": "4482442daa79ab4fa0fc6edb6e571813f1385cff96847a82d255cf92d02b54c5"
+          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c"
         }
       ],
       "review_status": "source_reviewed"

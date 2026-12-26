@@ -97,3 +97,6 @@ verify_jwt = true
 # Review candidate: explicit client + Edge activation only after private Storage and maintenance QA.
 [functions.sport-id-portrait-v1]
 verify_jwt = true
+
+[functions.directory-web-portrait-v1]
+verify_jwt = true

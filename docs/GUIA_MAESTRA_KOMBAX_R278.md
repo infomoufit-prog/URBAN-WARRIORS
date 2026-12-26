@@ -3292,3 +3292,11 @@ Guías para revisión local; no acreditan despliegue.
 - Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Carnet privado del club, revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto se procesa en el dispositivo y no se conserva en Storage.
 - El titular adulto elegible usa Crear y publicar ficha deportiva en un único formulario informado; sin segunda autorización. Los datos opcionales se eligen; puede retirar la publicación sin abandonar cuenta o club. Aceptar una propuesta de club no autoriza por sí sola la publicación web.
 - El directorio web empieza con todos los países. Si no encuentras una ficha, restablece los filtros; si aún no hay fichas autorizadas para web, el titular adulto debe elegir publicar voluntariamente desde su carnet. No crees consentimientos en nombre de terceros.
+
+
+## Actualización 20220 · registro, carnets y Owner
+
+- Primera alta: versión vigente y términos/aviso en una sola pantalla. Acuses históricos completos conservados; las autorizaciones deportivas son específicas y revocables.
+- El club puede registrar una autorización documental previa específica con referencia, fecha y alcance, sin subir documentación externa. La delegación deportiva es distinta del carnet privado y de las fotos; no publica datos ajenos sin alcance registrado.
+- Foto pública de ficha del titular: carga propia, vista previa, publicación y retirada; almacenamiento independiente no público, distinto de Sport ID y carnet privado.
+- Owner: 22 series agregadas, siete tipos de informe, barras/evolución, filtros, CSV y PDF A4 por categoría con fuentes y cobertura. Marketing externo sin métricas se indica como no conectado.

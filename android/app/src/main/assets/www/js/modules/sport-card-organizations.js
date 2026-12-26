@@ -2,12 +2,14 @@ import {accountContextKey} from '../core/account-context.js';
 import { state } from '../core/state.js';
 import { backend } from '../core/backend.js';
 import { esc } from '../core/utils.js';
-import { openDetail } from '../ui/components.js';
+import { openDetail,openForm,confirmDialog,toast } from '../ui/components.js';
 import { sportOrgText as c } from '../i18n/sport-organization-copy.js';
 const isId=x=>typeof x==='string'&&/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(x);
 const list=x=>Array.isArray(x)?x:[];
 const read=(n,p)=>backend.globalReadRpc(n,p);
 const write=(n,p)=>backend.globalWriteRpc(n,p);
+import {releaseReady} from '../core/release-readiness.js';
+import {clubFighterDelegationCopy as D,CLUB_FIGHTER_DELEGATION_VERSION as VERSION} from '../i18n/club-fighter-delegation-copy.js';
 import {clubFighterCopy as F} from '../i18n/club-fighter-copy.js';
 export const canPrepareClubFighter=session=>!!(session?.id&&!session.support_mode&&isId(session.club_id)&&['direccion','secretaria'].includes(session.rol));
 export async function openSportsOrganizationDrafts(orgId,kind){
@@ -92,6 +94,9 @@ export async function openClubFighterDrafts(clubId){
       button(row.status==='requested'?F('edit'):F('prepare'),()=>write('kx_club_fighter_prepare_v1',{p_club:clubId,p_socio:row.id,p_name:input.value.trim()||null}));
     }
     if(row.status==='requested'&&isId(row.draft_id))button(F('cancel'),()=>write('kx_club_fighter_cancel_v1',{p_club:clubId,p_draft:row.draft_id}));
+    if(releaseReady('clubFighterDelegation20220')&&['eligible','competitor_required','age_required'].includes(row.eligibility)){
+      const b=document.createElement('button');b.type='button';b.className='btn btn-ghost btn-sm';b.textContent=D('title');b.onclick=()=>{if(live())void openClubFighterPublication(clubId,row.id);};actions.append(b);
+    }
     if(row.eligibility==='link_required'){const hint=document.createElement('small');hint.textContent=F('linkHint');actions.append(hint);}
     article.append(label,meta,actions);host.append(article);
    }
@@ -104,6 +109,7 @@ export async function openClubFighterInbox(){
  const {wrap}=openDetail({title:F('mine'),subtitle:F('mineSubtitle'),body:'<p data-fighter-mine-status role="status"></p><div data-fighter-mine class="kx-fed-table"></div>'});
  const live=()=>wrap.isConnected&&state.session===session&&accountContextKey(state.session)===context;
  const msg=wrap.querySelector('[data-fighter-mine-status]'),host=wrap.querySelector('[data-fighter-mine]');
+ if(releaseReady('clubFighterDelegationWithdrawals20220')){const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent=D('title');b.onclick=()=>{if(live())void openClubFighterDelegation();};host.before(b);}
  const refresh=async()=>{try{
   const rows=list(await read('kx_club_fighter_mine_v1',{}));if(!live())return;host.replaceChildren();msg.textContent=rows.length?'':F('mineEmpty');
   for(const row of rows.filter(r=>isId(r.id)&&Number.isSafeInteger(r.revision)&&r.revision>=1)){
@@ -117,4 +123,57 @@ export async function openClubFighterInbox(){
    }host.append(article);
   }
  }catch{if(live())msg.textContent=c(6);}};await refresh();
+}
+
+export async function openClubFighterPublication(clubId,socioId){
+ const session=state.session,context=accountContextKey(session),live=()=>state.session===session&&accountContextKey(state.session)===context&&releaseReady('clubFighterDelegation20220');
+ if(!live()||!canPrepareClubFighter(session)||clubId!==session.club_id||!isId(socioId))return;
+ try{
+  const grant=await read('kx_club_fighter_manager_grant_v1',{p_club:clubId,p_socio:socioId});if(!live())return;
+  if(grant?.active===true){
+   if(grant.ready!==true){openDetail({title:D('title'),subtitle:D('pending'),body:'<p>'+esc(D('statusGranted'))+'</p>'});return;}
+   if(!isId(grant.id)||!Number.isSafeInteger(grant.revision))throw Error(D('review'));
+   openForm({closeOnlyOwned:true,title:grant.published?D('edit'):D('publish'),subtitle:D('notice'),fields:[
+    {name:'name',label:D('name'),required:true,maxLength:90,value:String(grant.name||'')},
+    {name:'disciplines',label:D('disciplines'),required:true,maxLength:970,value:list(grant.disciplines).join(', ')},
+    {name:'level',label:D('level'),type:'select',required:true,value:grant.level||'amateur',options:[{value:'amateur',label:D('amateur')},{value:'professional',label:D('professional')}]},
+    {name:'weight',label:D('weight'),type:'number',min:0.01,max:400,step:'0.01',value:grant.weight??''}
+   ],submitText:D('publish'),onSubmit:async v=>{if(!live())throw Error(D('review'));const out=await write('kx_club_fighter_publish_v1',{p_club:clubId,p_socio:socioId,p_grant:grant.id,p_revision:grant.revision,p_name:String(v.name||'').trim(),p_disciplines:String(v.disciplines||'').split(',').map(x=>x.trim()).filter(Boolean),p_level:v.level,p_weight:v.weight==null||v.weight===''?null:Number(v.weight)});if(out?.published!==true)throw Error(D('review'));if(live())toast(D('statusGranted'),'ok');}});return;
+  }
+  if(grant?.eligible!==true){openDetail({title:D('title'),subtitle:D('private'),body:'<p>'+esc(D('review'))+'</p>'});return;}
+  const docs=list(await read('kx_club_fighter_documents_v1',{p_club:clubId,p_socio:socioId})).filter(x=>isId(x.id));if(!live())return;
+  const external=()=>{
+   if(!live())return;
+   const f=openForm({closeOnlyOwned:true,title:D('external'),subtitle:D('externalExplain')+' '+D('notice'),fields:[
+    {name:'reference',label:D('reference'),required:true,maxLength:36,value:''},
+    {name:'signed',label:D('signed'),type:'date',required:true,value:''},
+    {name:'until',label:D('until'),type:'date',value:''},
+    {name:'confirm',type:'checkbox',required:true,value:false,label:D('attestConfirm'),full:true}
+   ],submitText:D('grant'),onSubmit:async v=>{if(!live()||v.confirm!==true||!isId(String(v.reference||'').trim())||!/^\d{4}-\d{2}-\d{2}$/.test(String(v.signed||''))||(v.until&&!/^\d{4}-\d{2}-\d{2}$/.test(String(v.until))))throw Error(D('review'));const out=await write('kx_club_fighter_external_attest_v1',{p_club:clubId,p_socio:socioId,p_reference:String(v.reference).trim(),p_signed:v.signed,p_until:v.until||null,p_version:VERSION,p_confirm:true});if(!isId(out))throw Error(D('review'));if(live())toast(D('statusGranted'),'ok');}});
+   const input=f.form.elements.reference,button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=D('generate');button.onclick=()=>{if(live()&&f.wrap.isConnected&&globalThis.crypto?.randomUUID)input.value=crypto.randomUUID();};input.after(button);
+  };
+  if(!docs.length){external();return;}
+  const existing=openForm({closeOnlyOwned:true,title:D('attest'),subtitle:D('attestExplain')+' '+D('notice'),fields:[
+   {name:'document',label:D('document'),type:'select',required:true,value:'',options:[{value:'',label:'—'},...docs.map(d=>({value:d.id,label:String(d.kind)+' · '+String(d.date)}))]},
+   {name:'confirm',type:'checkbox',required:true,value:false,label:D('attestConfirm'),full:true}
+  ],submitText:D('grant'),onSubmit:async v=>{if(!live()||v.confirm!==true||!docs.some(d=>d.id===v.document))throw Error(D('review'));const out=await write('kx_club_fighter_attest_v1',{p_club:clubId,p_socio:socioId,p_document:v.document,p_version:VERSION,p_confirm:true});if(!isId(out))throw Error(D('review'));if(live())toast(D('statusGranted'),'ok');}});
+  const alternative=document.createElement('button');alternative.type='button';alternative.className='btn btn-ghost';alternative.textContent=D('external');alternative.onclick=()=>{if(live()&&existing.wrap.isConnected)external();};existing.form.querySelector('.modal-actions')?.prepend(alternative);
+ }catch{if(live())toast(D('review'),'error');}
+}
+export async function openClubFighterDelegation(){
+ const session=state.session,context=accountContextKey(session),current=()=>state.session===session&&accountContextKey(state.session)===context&&releaseReady('clubFighterDelegationWithdrawals20220');
+ if(!session?.id||session.support_mode||!current())return;
+ try{
+  const data=await read('kx_club_fighter_grants_mine_v1',{});if(!current()||data?.version!==VERSION)throw Error(D('review'));
+  const {wrap}=openDetail({title:D('title'),subtitle:D('notice'),body:'<div data-delegation-list class="kx-fed-table"></div>'});
+  const host=wrap.querySelector('[data-delegation-list]'),grants=list(data.grants),active=grants.find(g=>g.active===true);
+  const add= (title,action,callback)=>{const a=document.createElement('article'),label=document.createElement('strong'),b=document.createElement('button');label.textContent=title;b.textContent=action;b.type='button';b.className='btn btn-ghost btn-sm';b.onclick=()=>{if(current()&&wrap.isConnected)callback();};a.append(label,b);host.append(a);};
+  if(active&&isId(active.id))add(String(active.club_name)+' · '+D('statusGranted')+(active.valid_until?' · '+D('until')+': '+String(active.valid_until):''),D('withdraw'),()=>confirmDialog(D('withdraw'),D('withdrawConfirm'),async()=>{if(!current())throw Error(D('review'));if(await write('kx_club_fighter_revoke_v1',{p_grant:active.id})!==true)throw Error(D('review'));if(current())toast(D('statusInactive'),'ok');},{confirmText:D('withdraw'),danger:true}));
+  // A stale grant can remain revoked/invalid; withdrawal independent of member linkage.
+  for(const g of grants.filter(g=>g.active!==true&&g.revoked!==true&&isId(g.id)))add(String(g.club_name)+' · '+D('statusInactive'),D('withdraw'),()=>confirmDialog(D('withdraw'),D('withdrawConfirm'),async()=>{if(!current())throw Error(D('review'));await write('kx_club_fighter_revoke_v1',{p_grant:g.id});}));
+  if(!active&&releaseReady('clubFighterDelegation20220'))for(const club of list(data.clubs).filter(c=>isId(c.club_id)&&isId(c.socio_id))){
+   add(String(club.club_name),D('grant'),()=>openForm({closeOnlyOwned:true,title:D('grant')+' · '+String(club.club_name),subtitle:D('notice'),fields:[{name:'confirm',label:D('allow'),type:'checkbox',required:true,full:true,value:false}],submitText:D('grant'),onSubmit:async v=>{if(!current()||v.confirm!==true)throw Error(D('review'));const out=await write('kx_club_fighter_grant_v1',{p_club:club.club_id,p_socio:club.socio_id,p_version:VERSION,p_confirm:true});if(!isId(out))throw Error(D('review'));if(current())toast(D('statusGranted'),'ok');}}));
+  }
+  if(!host.children.length){const p=document.createElement('p');p.textContent=D('private');host.append(p);}
+ }catch{if(current())toast(D('review'),'error');}
 }

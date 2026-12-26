@@ -1,3 +1,4 @@
+import {mountDirectoryPortrait} from './directory-web-portrait.js';
 import {qrSvg} from './kombax-event-visuals.js';
 import {sportPublicationCopy,sportPublicationReason,SPORT_WEB_NOTICE_VERSION} from '../i18n/sport-publication-copy.js';
 import {sportCreationCopy} from '../i18n/sport-creation-copy.js';
@@ -11,6 +12,8 @@ import { backend } from '../core/backend.js';
 import {repos} from '../core/repositories.js';
 import { state } from '../core/state.js';
 import {readWorkspaceLocation} from '../core/workspace-location.js';
+import {makeClubPortrait} from '../core/club-card-portrait.js';
+import {sportPrintPhotoCopy as PP} from '../i18n/sport-print-photo-copy.js';
 import {printDigitalSport} from './sport-digital-print.js';
 import { esc, humanError } from '../core/utils.js';
 import { setMainHtml, pageHeader, openDetail, openForm, confirmDialog, toast, empty } from '../ui/components.js';
@@ -166,12 +169,25 @@ export async function openSportEditor(profile,{openPublish=false}={}){
 
  const {wrap}=openDetail({title:pickName({name:a.display_name})+' · Mi carnet',subtitle:'Gestiona tu visibilidad y tu historial declarado.',body:(!a.withdrawn_at?'<p>'+esc(pub.can_publish?P[14]:sportPublicationReason(getLocale(),pub.reason)||P[6])+'</p>':'')+'<div class="row-actions">'+(a.withdrawn_at?'<p>'+esc(t('profile.sportId.digitalWithdrawn'))+'</p>':((pub.can_publish?'<button type="button" class="btn btn-primary" data-card-settings>'+esc(!a.id?P[0]:pub.published?P[1]:P[2])+'</button>':'')+(!pub.published?'<button type="button" class="btn btn-ghost" data-card-draft>'+esc(P[3])+'</button>':'')+(pub.published?'<button type="button" class="btn btn-ghost" data-kx-directory-consent>'+esc(P[16])+'</button>':'')))+(a.id&&!a.withdrawn_at?'<button type="button" class="btn btn-ghost" data-digital-print>'+esc(t('profile.sportId.print'))+'</button>':'')+(a.id?'<button type="button" class="btn btn-ghost" data-digital-lifecycle>'+esc((a.withdrawn_at?t('profile.sportId.digitalRestore'):t('profile.sportId.digitalWithdraw')))+'</button>':'')+''+(a.id?'<button class="btn btn-ghost" data-card-bouts>Gestionar historial</button><button class="btn btn-ghost" data-card-links>Imagen, club y federación</button>':'')+'<button class="btn btn-ghost" data-card-organization-inbox>'+esc(sportOrgText(7))+'</button></div>'});
  wrap.querySelector('[data-card-settings]')?.addEventListener('click',()=>settings(true));wrap.querySelector('[data-card-draft]')?.addEventListener('click',()=>settings(false));wrap.querySelector('[data-digital-lifecycle]')?.addEventListener('click',()=>{if(!live())return;const restoring=!!a.withdrawn_at,label=restoring?t('profile.sportId.digitalRestore'):t('profile.sportId.digitalWithdraw');confirmDialog(label,restoring?t('profile.sportId.digitalRestoreConfirm'):t('profile.sportId.digitalWithdrawConfirm'),async()=>{if(!live())throw Error('NOT_AUTHORIZED');const result=await write('kx_sport_digital_lifecycle_v1',{p_competitor:profile.id,p_athlete:a.id,p_action:restoring?'restore':'withdraw'});if(result?.id!==a.id||result.withdrawn!==!restoring)throw Error('NOT_AUTHORIZED');toast((restoring?t('profile.sportId.digitalRestoreConfirm'):t('profile.sportId.digitalWithdrawn')));},{danger:!restoring,confirmText:label});});wrap.querySelector('[data-kx-directory-consent]')?.addEventListener('click',()=>{if(!live())return;confirmDialog(P[16],t('profile.sportId.directoryWithdrawNote'),async()=>{if(!live())throw Error('NOT_AUTHORIZED');await write('kx_directory_self_withdraw_v1',{p_competitor:profile.id});if(live())toast(t('profile.sportId.directoryInactive'));},{danger:true,confirmText:P[16]});});
- wrap.querySelector('[data-digital-print]')?.addEventListener('click',()=>{if(!live()||!wrap.isConnected)return;void printDigitalSport({
-  isCurrent:()=>live()&&wrap.isConnected,
-  options:{title:t('profile.sportId.digitalIdentity'),lang:getLocale()},
-  load:async()=>{const out=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});const athlete=out?.athlete;if(!athlete||athlete.id!==a.id||athlete.withdrawn_at)throw Error(t('profile.sportId.invalid'));let publicAccess=false;if(athlete.visible===true){try{const published=await rpc('kx_sport_card_extensions_r280',{p_athlete:athlete.id});publicAccess=published?.id===athlete.id;}catch{/* print only a private copy without a link */}}const [portrait,weightLabel]=await Promise.all([ownCarnetPortrait(athlete.portrait_storage_key),ownCompetitiveWeight(profile.id)]);return {athlete,levelLabel:levels[athlete.competition_level]||'',publicAccess,portrait,weightLabel};},
-  onError:e=>{if(live())toast(humanError(e)||t('profile.sportId.invalid'),'error');}
- });});
+ void mountDirectoryPortrait({wrap,profileId:profile.id,live});
+ const digitalPrintButton=wrap.querySelector('[data-digital-print]');
+ if(digitalPrintButton){
+  const photoBox=document.createElement('section');photoBox.className='card';photoBox.innerHTML='<h3>'+esc(PP(0))+'</h3><p>'+esc(PP(2))+'</p><input data-digital-print-photo type="file" accept="image/jpeg,image/png,image/webp" aria-label="'+esc(PP(0))+'"><img alt="" hidden style="width:100px;max-width:100%;height:auto"><button data-digital-print-clear type="button" class="btn btn-ghost">'+esc(PP(1))+'</button><p role="status" aria-live="polite"></p>';
+  digitalPrintButton.parentElement.after(photoBox);
+  const input=photoBox.querySelector('input'),img=photoBox.querySelector('img'),clear=photoBox.querySelector('button'),msg=photoBox.querySelector('[role=status]');let chosen=null,seq=0,decoding=false;
+  const active=()=>live()&&wrap.isConnected;
+  const draw=()=>{digitalPrintButton.disabled=decoding;clear.disabled=chosen===''&&!decoding;img.hidden=!chosen;if(chosen)img.src=chosen;else img.removeAttribute('src');};
+  const dispose=()=>{++seq;chosen='';decoding=false;input.value='';img.removeAttribute('src');img.hidden=true;};
+  const observer=new MutationObserver(()=>{if(!active()){dispose();observer.disconnect();window.removeEventListener('pagehide',dispose);}});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('pagehide',dispose,{once:true});
+  clear.onclick=()=>{if(!active())return;dispose();msg.textContent='';draw();};
+  input.onchange=async()=>{if(!active())return;const version=++seq;chosen='';decoding=true;msg.textContent=PP(5);draw();try{const next=await makeClubPortrait(input.files[0],()=>active()&&seq===version);if(!active()||seq!==version)return;chosen=next;msg.textContent=PP(3);}catch{if(active()&&seq===version){input.value='';msg.textContent=t('profile.sportId.photoError');}}finally{if(active()&&seq===version){decoding=false;draw();}}};
+  digitalPrintButton.addEventListener('click',()=>{if(!active()||decoding)return;const version=seq,photo=chosen;void printDigitalSport({
+   isCurrent:()=>active()&&!decoding&&seq===version&&chosen===photo,
+   options:{title:t('profile.sportId.digitalIdentity'),lang:getLocale()},
+   load:async()=>{const out=await rpc('kx_sport_mine_r280',{p_competitor:profile.id});const athlete=out?.athlete;if(!athlete||athlete.id!==a.id||athlete.withdrawn_at)throw Error(t('profile.sportId.invalid'));let publicSlug='';if(athlete.visible===true){try{const status=await rpc('kx_directory_self_status_v3',{p_competitor:profile.id});if(status?.published===true&&/^kx-[a-f0-9]{32}$/.test(status.slug)){const published=await backend.publicRpc('kx_directory_profile_v2',{p_slug:status.slug});if(published?.slug===status.slug)publicSlug=status.slug;}}catch{/* A private copy has no public QR. */}}const [portrait,weightLabel]=await Promise.all([photo===null?ownCarnetPortrait(athlete.portrait_storage_key):photo,ownCompetitiveWeight(profile.id)]);return {athlete,levelLabel:levels[athlete.competition_level]||'',publicSlug,portrait,weightLabel};},
+   onError:e=>{if(active())toast(humanError(e)||t('profile.sportId.invalid'),'error');}
+  });});draw();
+ }
  wrap.querySelector('[data-card-bouts]')?.addEventListener('click',()=>openMyBouts(profile));
  wrap.querySelector('[data-card-links]')?.addEventListener('click',()=>openCarnetMediaAndLinks({athlete:a,profile}));
  wrap.querySelector('[data-card-organization-inbox]')?.addEventListener('click',()=>import('./sport-card-organizations.js').then(m=>m.openSportAthleteOrganizationInbox()));
