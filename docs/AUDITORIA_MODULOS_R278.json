@@ -4874,7 +4874,7 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "a199d46c50b73fbb3824317ce75239eecf5ac6f853cf59fd46ef413024580cb5",
+      "sha256": "b9d6b4407d0f4d9a8d0ae0ff121986f6f5d3d08ae6748db074bfaa16a8b54006",
       "lines": 120,
       "exports": [
         {
@@ -4898,7 +4898,9 @@
           "line": 102
         }
       ],
-      "repositories": [],
+      "repositories": [
+        "kombaxProfiles.mine"
+      ],
       "imports": [
         "../core/account-context.js",
         "../core/state.js",
@@ -4906,7 +4908,9 @@
         "../core/utils.js",
         "../ui/components.js",
         "../i18n/sport-organization-copy.js",
-        "../i18n/club-fighter-copy.js"
+        "../i18n/club-fighter-copy.js",
+        "../core/repositories.js",
+        "./sport-directory.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -4938,8 +4942,8 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "7f7cfa6103dcd2b38103c200b6b6adf6bd5a38adf42e2dcce4dcb7cf0f507217",
-      "lines": 191,
+      "sha256": "f02df24153b49d0e2dadf9d798abfb7ea2b6d427148471b6c11fcce7606ab013",
+      "lines": 224,
       "exports": [
         {
           "name": "openSportDetail",
@@ -4959,11 +4963,11 @@
         },
         {
           "name": "openSportIssuer",
-          "line": 170
+          "line": 203
         },
         {
           "name": "renderSportExamples",
-          "line": 179
+          "line": 212
         }
       ],
       "repositories": [
@@ -4971,7 +4975,7 @@
       ],
       "imports": [
         "./kombax-event-visuals.js",
-        "../i18n/public-directory-full-copy.js",
+        "../i18n/sport-publication-copy.js",
         "../i18n/sport-creation-copy.js",
         "../i18n/sport-organization-copy.js",
         "../ui/workspace-overview.js",
@@ -4992,8 +4996,6 @@
         "./public-profile.js",
         "./kombax-discovery.js",
         "./sport-card-creation.js",
-        "../ui/public-directory-consent.js",
-        "../ui/public-directory-consent.js",
         "./sport-card-organizations.js",
         "./sport-card-organizations.js",
         "./sport-card-links.js",
@@ -5316,7 +5318,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "f8e44b86592db729457849a8c71372e89d7f0426e9e629d70f7d9254a11d4146"
+      "sha256": "1e1a1c529ec5b6ef32358569cc2691bb5f72be7e8959b972c26514eb3818bec6"
     },
     {
       "path": "web/js/app.js",

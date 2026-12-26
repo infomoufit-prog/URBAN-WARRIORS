@@ -293,7 +293,7 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "sha256": "a199d46c50b73fbb3824317ce75239eecf5ac6f853cf59fd46ef413024580cb5",
+          "sha256": "b9d6b4407d0f4d9a8d0ae0ff121986f6f5d3d08ae6748db074bfaa16a8b54006",
           "line": 73
         }
       ],
@@ -2060,7 +2060,7 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "sha256": "a199d46c50b73fbb3824317ce75239eecf5ac6f853cf59fd46ef413024580cb5",
+          "sha256": "b9d6b4407d0f4d9a8d0ae0ff121986f6f5d3d08ae6748db074bfaa16a8b54006",
           "line": 73
         }
       ],
@@ -2314,7 +2314,8 @@
         "No uses datos no guardados como peso, altura, alcance o guardia. El perfil público y el carnet deportivo pueden tener privacidad distinta.",
         "La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada.",
         "La publicación del carnet deportivo digital en el directorio web exige elección explícita del titular adulto. Al activar el detalle ampliado se muestran solo los datos deportivos autorizados; puedes retirar publicación. El QR lleva a su página pública. No publica carnets privados ni datos administrativos.",
-        "Tras guardar el carnet deportivo digital con visibilidad personal activada, revisa la opción de publicación web de Descubrir. La ficha de la aplicación y el directorio sin registro tienen niveles de privacidad separados. Aceptar una propuesta de club no autoriza la publicación web."
+        "Para una ficha pública, el titular adulto elegible usa Crear y publicar ficha deportiva: antes de guardar se informa que cualquiera podrá consultar sin registro los datos indicados. Esa misma acción crea/edita y publica en una transacción, sin segunda autorización. Los opcionales se eligen en el formulario. Puedes retirar la publicación sin afectar cuenta o club.",
+        "Las fichas antiguas sin publicación web no se hacen públicas retroactivamente. Su titular puede elegir publicar desde la misma ficha; si un club preparó un borrador, el titular lo revisa primero y publica al completar la ficha. El carnet privado de club y Sport ID físico no se convierten en publicaciones."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2370,7 +2371,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "7f7cfa6103dcd2b38103c200b6b6adf6bd5a38adf42e2dcce4dcb7cf0f507217",
+          "sha256": "f02df24153b49d0e2dadf9d798abfb7ea2b6d427148471b6c11fcce7606ab013",
           "line": 63
         },
         {
@@ -2395,7 +2396,7 @@
         },
         {
           "path": "web/js/ui/public-directory-consent.js",
-          "sha256": "b333daa128d168c6ed060800f419f9f705d09d38f175763a77e41e04623b2036",
+          "sha256": "14af23280785f047253aeb2837ed84b3396a3f93252bbbe108dbd0600ae0be25",
           "line": 1
         }
       ],
@@ -2652,7 +2653,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "7f7cfa6103dcd2b38103c200b6b6adf6bd5a38adf42e2dcce4dcb7cf0f507217",
+          "sha256": "f02df24153b49d0e2dadf9d798abfb7ea2b6d427148471b6c11fcce7606ab013",
           "line": 63
         },
         {
@@ -3673,7 +3674,7 @@
         "Pulsa Kombax Events. Si la exploración pública de eventos todavía no está activada, inicia sesión para consultar los eventos y participar.",
         "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles. El botón muestra «¿Necesitas ayuda?». La X recoge solo el texto; pulsa el avatar para abrir el chat. Al cambiar de pantalla se recupera el mensaje.",
         "En Descubrir, sin registrarte, abre el carnet deportivo digital público que su titular adulto haya publicado voluntariamente. El detalle ampliado puede mostrar disciplinas, récord, licencias verificadas vigentes e historial si se autorizó, con QR al carnet web. Sin consentimiento de publicación no aparece. No se publica automáticamente el Sport ID físico, carnet privado de club, menores ni datos administrativos.",
-        "El directorio web empieza con todos los países. Si no encuentras una ficha, restablece los filtros; si aún no hay fichas autorizadas para web, el titular adulto debe elegir publicar voluntariamente desde su carnet. No crees consentimientos en nombre de terceros."
+        "El directorio web empieza con todos los países. Si no encuentras una ficha, restablece los filtros; si aún no hay fichas autorizadas para web, el titular adulto elegible debe usar Crear y publicar ficha deportiva o publicar una ficha existente desde su carnet. No crees consentimientos en nombre de terceros."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",

@@ -113,7 +113,7 @@ export async function openClubFighterInbox(){
    if(row.ready!==true){const hint=document.createElement('p');hint.textContent=F('identityHint');article.append(hint);}
    for(const [label,accept] of [[F('accept'),true],[F('reject'),false]]){
     if(accept&&(row.ready!==true||row.duplicate===true))continue;const b=document.createElement('button');b.type='button';b.className='btn btn-ghost btn-sm';b.textContent=label;
-    b.onclick=async()=>{if(!live()||b.disabled)return;Array.from(article.querySelectorAll('button')).forEach(x=>x.disabled=true);try{const result=await write('kx_club_fighter_decide_v1',{p_draft:row.id,p_accept:accept,p_revision:row.revision});if(result!==true)throw Error();if(live())await refresh();}catch{if(live()){await refresh();if(live())msg.textContent=F('error');}}};article.append(b);
+    b.onclick=async()=>{if(!live()||b.disabled)return;Array.from(article.querySelectorAll('button')).forEach(x=>x.disabled=true);try{const result=await write('kx_club_fighter_decide_v1',{p_draft:row.id,p_accept:accept,p_revision:row.revision});if(result!==true)throw Error();if(live())await refresh();if(accept&&live()){try{const {repos}=await import('../core/repositories.js');const profiles=list(await repos.kombaxProfiles.mine()).filter(p=>isId(p.id)&&p.tipo==='competidor'&&p.estado==='activo');if(live()&&profiles.length===1){const {openSportEditor}=await import('./sport-directory.js');if(live())await openSportEditor(profiles[0],{openPublish:true});}}catch{/* Acceptance is saved; the holder can open own editor later. */}}}catch{if(live()){await refresh();if(live())msg.textContent=F('error');}}};article.append(b);
    }host.append(article);
   }
  }catch{if(live())msg.textContent=c(6);}};await refresh();
