@@ -33,7 +33,7 @@ function authMatches(){return client.session?.access_token&&client.session?.user
 function sessionLogo(club){if(state.session?.club?.id!==club||state.session?.club_id!==club)return '';try{return clubCardLogo(state.session.club?.logo_url,location.origin,new URL(window.UW_CONFIG?.supabase?.url).origin,club);}catch{return '';}}
 function clubMark(name,logo){const initials=String(name||'').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'C';return `<div class="kxcc-clubmark">${logo?`<img alt="" src="${esc(logo)}" referrerpolicy="no-referrer" crossorigin="anonymous">`:`<div class="kxcc-initials" aria-hidden="true">${esc(initials)}</div>`}<strong>${esc(name||C('club'))}</strong></div>`;}
 export function clubCardFaces(card,{token=null,logo='',preview=false,demo=false,club=card?.template?.club_id,photo='',persistentPhoto=false,federationPreview=false}={}){
- const t=clubCardTemplate(card?.template,{withScope:false});if(!t)return '';if(federationPreview){preview=true;token=null;photo='';persistentPhoto=false;}
+ const t=clubCardTemplate(card?.template,{withScope:false});if(!t)return '';if(federationPreview){ensureStyles();preview=true;token=null;photo='';persistentPhoto=false;}
  try{logo=safeLogoData(logo)||clubCardLogo(logo,location.origin,new URL(window.UW_CONFIG?.supabase?.url).origin,club);}catch{logo='';}
  photo=card.portrait_local_allowed===true||persistentPhoto===true?clubPortraitData(photo):'';
  const qr=!preview&&!demo&&clubCardToken(token)&&card.state==='active'&&card.print_copy===true?qrSvg(token,{size:320,margin:4}):'<span>'+esc(C('preview'))+'</span>';
