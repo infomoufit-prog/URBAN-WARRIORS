@@ -9,7 +9,7 @@ import {openDetail,toast} from './components.js';
 import {qrSvg} from '../modules/kombax-event-visuals.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {readSportIdPortrait,saveSportIdPortrait,removeSportIdPortrait,sportIdPhotoAdultReady,sportIdPhotoSameCard,sportIdPhotoPayload} from '../core/sport-id-photo.js';
-import {sportIdCopy as C,SPORT_ID_TIERS,sportIdUuid,sportIdNumber,sportIdLink,sportIdTier,sportIdTierName,sportIdRoleLabel,sportIdRolesFor,sportIdMayRequestHigher,sportIdActive,sportIdBadgeHtml,sportIdClubEligibleRows,sportIdClubIssueResult} from '../core/sport-id-model.js';
+import {sportIdCopy as C,SPORT_ID_TIERS,sportIdUuid,sportIdNumber,sportIdLink,sportIdTier,sportIdTierName,sportIdRoleLabel,sportIdRolesFor,sportIdMayRequestHigher,sportIdActive,sportIdBadgeHtml} from '../core/sport-id-model.js';
 const styleUrl=()=>new URL('/css/kombax-sport-id.css',location.origin).href;
 const logoUrl=()=>new URL(KOMBAX_BRAND.symbolWhite,new URL('/',location.origin)).href;
 function ensureStyle(){if(document.getElementById('kx-sid-styles'))return;const el=document.createElement('link');el.id='kx-sid-styles';el.rel='stylesheet';el.href=styleUrl();document.head.appendChild(el);}
@@ -153,50 +153,5 @@ export async function openSportId({profileId=null,studentContext=false,roleHint=
  draw();void refreshPortrait();
 }
 
-// Club issuance is deliberately separate from personal requests. Only server-supplied
-// eligible members can be selected; the issue RPC authenticates and rechecks every rule.
-export async function openClubSportId(){
- const session=state.session,clubId=session?.club_id,actor=session?.id,role=session?.rol,space=readWorkspaceLocation();
- if(!sportIdUuid(clubId)||!sportIdUuid(actor)||session.support_mode||!has(session,'member'))return;
- ensureStyle();
- const {wrap}=openDetail({title:'KOMBAX Sport ID',subtitle:C('clubIssueIntro'),width:'980px',body:'<div class="kx-sid-workspace"><div data-kx-sid-preview></div><div data-kx-sid-form><p role="status">'+esc(C('loading'))+'</p></div></div>'});
- const live=()=>wrap.isConnected&&state.session?.id===actor&&state.session.club_id===clubId&&!state.session.support_mode&&has(state.session,'member')&&state.session.rol===role&&readWorkspaceLocation()===space;
- const preview=wrap.querySelector('[data-kx-sid-preview]'),host=wrap.querySelector('[data-kx-sid-form]');
- let rows=[];
- try{
-  const result=await backend.globalReadRpc('kx_sport_id_club_eligible_v1',{p_club:clubId});
-  if(!live())return;
-  rows=sportIdClubEligibleRows(result);
- }catch{if(live())host.textContent=C('clubUnavailable')+' '+C('clubPolicy');return;}
- if(!rows.length){host.textContent=C('clubEmpty')+' '+C('clubPolicy')+' '+C('clubEligibilityDetails');return;}
- const eligible=new Map(rows.map(r=>[r.socio_id,r]));
- host.innerHTML='<form class="kx-sid-form"><label><span>'+esc(C('clubStudent'))+'</span><select name="student" required>'+option('',C('clubChoose'))+rows.map(r=>option(r.socio_id,r.name)).join('')+'</select></label><p>'+esc(C('clubPolicy'))+'</p><label><span>'+esc(P(0))+'</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>'+esc(C('photoNote'))+'</small></label><label class="kx-sid-check"><input name="confirm" type="checkbox" required><span>'+esc(C('clubConfirm'))+'</span></label><div class="kx-sid-actions"><button type="submit" class="btn btn-primary" data-club-issue>'+esc(C('clubIssue'))+'</button><button type="button" class="btn btn-ghost" data-club-print disabled>'+esc(C('print'))+'</button></div><p role="status" aria-live="polite" data-club-status></p></form>';
- const form=host.querySelector('form'),student=form.elements.namedItem('student'),file=form.elements.namedItem('photo'),confirm=form.elements.namedItem('confirm'),issue=host.querySelector('[data-club-issue]'),print=host.querySelector('[data-club-print]'),status=host.querySelector('[data-club-status]');
- let card=null,photo='',seq=0,busy=false,decoding=false;const clearLocal=document.createElement('button');clearLocal.type='button';clearLocal.className='btn btn-ghost';clearLocal.textContent=P(1);file.closest('label').after(clearLocal);
- const quickTools=mountSportIdQuickTools(preview,file,live);
- function draw(message=''){
-  const row=eligible.get(student.value);
-  preview.innerHTML=sportIdFaces(card||{name:row?.name,role:'athlete',tier:'sport'},{photo,preview:!card});quickTools.disablePhoto(busy||!row);
-  student.disabled=busy||!!card;file.disabled=busy||!row;confirm.disabled=issue.disabled=busy||!!card||!row;clearLocal.disabled=busy||(!photo&&!decoding);print.disabled=busy||decoding||!sportIdActive(card);print.title=card?'':P(4);
-  status.textContent=message||(decoding?P(5):card?C('clubIssued'):C('draft'));
- }
- student.onchange=()=>{++seq;decoding=false;photo='';file.value='';confirm.checked=false;draw();};
- clearLocal.onclick=()=>{if(!live()||busy)return;++seq;decoding=false;photo='';file.value='';draw();};
- const clearOnExit=()=>{++seq;decoding=false;photo='';file.value='';preview.querySelectorAll('.kx-sid-portrait img').forEach(img=>img.remove());};
- const track=new MutationObserver(()=>{if(!live()){clearOnExit();track.disconnect();window.removeEventListener('pagehide',clearOnExit);}});track.observe(document.body,{childList:true,subtree:true});window.addEventListener('pagehide',clearOnExit,{once:true});
- file.onchange=async()=>{const n=++seq;decoding=true;photo='';draw();try{const next=file.files[0]?await localPhoto(file.files[0],()=>live()&&n===seq):'';if(live()&&n===seq){decoding=false;photo=next;draw(next?P(3):'');}}catch{if(live()&&n===seq){decoding=false;photo='';file.value='';draw(C('photoError'));}}};
- form.onsubmit=async e=>{
-  e.preventDefault();const selected=eligible.get(student.value);
-  if(!live()||busy||card||!selected||!confirm.checked||!form.reportValidity())return;
-  busy=true;draw(C('loading'));
-  try{
-   const result=await backend.globalWriteRpc('kx_sport_id_club_issue_v1',{p_club:clubId,p_socio:selected.socio_id});
-   if(!live())return;
-   if(!sportIdClubIssueResult(result))throw Error(C('notAvailable'));
-   card=result;toast(C('clubIssued'));
-  }catch(e){if(live())draw(String(e?.message||'').includes('SPORT_ID_ALREADY_EXISTS')?C('clubAlready'):C('clubUnavailable'));return;}
-  finally{busy=false;if(live())draw(status.textContent===C('loading')?'':status.textContent);}
- };
- print.onclick=()=>{if(live()&&!busy&&!decoding&&sportIdActive(card)){const issued=card,socio=student.value,version=seq,issuedPhoto=photo;void printCard(issued,issuedPhoto,()=>live()&&!busy&&!decoding&&seq===version&&photo===issuedPhoto&&card===issued,async()=>{const allowed=await backend.globalReadRpc('kx_sport_id_club_print_check_v1',{p_club:clubId,p_socio:socio,p_card:issued.id,p_token:issued.token});return allowed===true?issued:null;},null);}};
- draw();
-}
+// Legacy entry point: intentionally disabled. Personal requests use openSportId.
+export async function openClubSportId(){return;}
