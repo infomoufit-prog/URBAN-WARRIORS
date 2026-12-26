@@ -500,6 +500,14 @@ export const backend={
     if(!client.session?.access_token)throw new AuthExpiredError();
     return client.rpc('app_kombax_alumno_aceptar_r59',{p_codigo:String(code||'').trim()});
   },
+  async studentCardOnboardingInfo(code){
+    if(!client.session?.access_token)throw new AuthExpiredError();
+    return client.rpc('kx_club_card_onboarding_info_v1',{p_codigo:String(code||'').trim()});
+  },
+  async acceptStudentMembershipWithCard(code,args){
+    if(!client.session?.access_token)throw new AuthExpiredError();
+    return client.rpc('kx_club_card_accept_invitation_v1',{p_codigo:String(code||'').trim(),...args});
+  },
   async acceptTeamInvitation(code){
     if(!client.session?.access_token)throw new AuthExpiredError();
     return client.rpc('app_kombax_invitacion_aceptar_equipo_v059',{p_codigo:String(code||'').trim()});

@@ -1,3 +1,6 @@
+import {clubCardOnboardingFields,mountClubCardOnboardingNotice} from './ui/club-card-onboarding.js';
+import {clubCardOnboardingCopy as CO} from './i18n/club-card-onboarding-copy.js';
+import {clubCardOnboardingInfo,clubCardOnboardingArgs,clubCardOnboardingResult} from './core/club-card-onboarding.js';
 import {studentInviteCopy as SI} from './i18n/student-invite-copy.js';
 import {clubInternalEventAllowed} from './core/event-creation-model.js';
 import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey,installWorkspaceHistory} from './core/workspace-location.js';
@@ -433,7 +436,7 @@ function openPersonalStudentEntry(entry,prefillEmail=''){
     await backend.validateInvitation(entry.code,email).then(info=>{
       if(validateStudentEntryDetails(info,entry.slug)!==kind)throw new Error('La invitación ha cambiado. Abre otra vez el enlace.');
     });
-    setTimeout(()=>confirmPersonalStudentEntry({entry,email,kind,user}),320);
+    setTimeout(()=>confirmPersonalStudentEntry({entry,email,kind,user}).catch(setError),320);
   }});
   const actions=form.form.querySelector('.modal-actions');
   if(authenticated){
@@ -457,14 +460,24 @@ async function resumeConfirmedStudentInvitation(){
 }
 window.addEventListener('kx-global-password-login',()=>resumeConfirmedStudentInvitation().catch(setError));
 
-function confirmPersonalStudentEntry({entry,email,kind,user}){
+async function confirmPersonalStudentEntry({entry,email,kind,user}){
   const future=kind==='future',meta=user.user_metadata||{};
+  // Display the exact current club document and consent terms only after authentication.
+  const useOnboarding=!future&&releaseReady('privateClubCardOnboarding')&&releaseReady('privateClubCardOnboardingWithdrawals');
+  let onboarding=null,cardStatus='';
+  if(useOnboarding){
+    requireInvitationAccount(await client.request('/auth/v1/user',{method:'GET'}),email);
+    const fresh=await backend.validateInvitation(entry.code,email);
+    if(validateStudentEntryDetails(fresh,entry.slug)!==kind)throw new Error(CO('noticeUnavailable'));
+    onboarding=clubCardOnboardingInfo(await backend.studentCardOnboardingInfo(entry.code),fresh);
+    if(!onboarding)throw new Error(CO('noticeUnavailable'));
+  }
   const form=openForm({title:future?'Solicitar alta en el club':'Activar mi ficha del club',subtitle:future?'El club revisará tu solicitud antes de concederte acceso.':'Activarás tu ficha existente sin crear otra.',fields:future?[
     {name:'kind',label:'Tipo de acceso',type:'select',value:'adulto',required:true,options:[{value:'adulto',label:'Alumno/a de 16 años o más'},{value:'tutor',label:'Padre, madre o tutor'}]},
     {name:'name',label:'Nombre',required:true,value:meta.nombre||''},{name:'surname',label:'Apellidos',required:true,value:meta.apellidos||''},
     {name:'dob',label:'Fecha de nacimiento',type:'date',required:true,value:meta.fecha_nacimiento||''},
     {name:'childName',label:'Nombre del menor (solo acceso familiar)'},{name:'childSurname',label:'Apellidos del menor (solo acceso familiar)'},{name:'childDob',label:'Fecha de nacimiento del menor (solo acceso familiar)',type:'date'}
-  ]:[],submitText:future?'Enviar solicitud':'Activar mi ficha',onSubmit:async v=>{
+  ]:clubCardOnboardingFields(onboarding),submitText:future?'Enviar solicitud':'Activar mi ficha',onSubmit:async v=>{
     requireInvitationAccount(await client.request('/auth/v1/user',{method:'GET'}),email);
     const info=await backend.validateInvitation(entry.code,email);
     if(validateStudentEntryDetails(info,entry.slug)!==kind)throw new Error('La invitación ha cambiado. Abre otra vez el enlace.');
@@ -477,7 +490,8 @@ function confirmPersonalStudentEntry({entry,email,kind,user}){
         ...(tutor?{menor_nombre:v.childName,menor_apellidos:v.childSurname,fecha_nacimiento_menor:v.childDob}:{})
       },crypto.randomUUID());
     }else{
-      const result=await backend.acceptStudentMembership(entry.code);
+      const result=onboarding?clubCardOnboardingResult(await backend.acceptStudentMembershipWithCard(entry.code,clubCardOnboardingArgs(onboarding,v)),onboarding):await backend.acceptStudentMembership(entry.code);
+      if(onboarding)cardStatus=result?.card_authorization||'';
       if(result?.ok!==true||result.club_id!==info.club_id)throw new Error('No se pudo confirmar la activación de la ficha.');
       const role=result.modo==='tutor'?'familia':'alumno';
       try{await backend.switchClub(entry.slug,{role});}catch{await backend.restore().catch(()=>null);}
@@ -486,11 +500,12 @@ function confirmPersonalStudentEntry({entry,email,kind,user}){
     if(hint?.code===entry.code&&hint.slug===entry.slug)await client.updateUserMetadata({kombax_student_invitation_continuation:null}).catch(()=>{});
     const current=readPersonalStudentEntry(location.href);
     if(current?.code===entry.code&&current.slug===entry.slug)history.replaceState(null,'',withoutInvitationParameters(location.href));
-    toast(future?'Solicitud enviada. El club debe aprobarla.':'Ficha del club activada.','ok');
+    toast(future?'Solicitud enviada. El club debe aprobarla.':cardStatus==='authorized'||cardStatus==='already_authorized'?CO('authorized'):cardStatus==='pending_guardian'?CO('pending'):cardStatus==='needs_review'||cardStatus==='unavailable'?CO('review'):'Ficha del club activada.','ok');
     if(state.session?.club_id)renderClubSessionOrLegal({startAtHome:!future});
     else if(state.session)renderGlobalHome({onBack:renderGatewayRoot});
   }});
-  if(!future)form.form.querySelector('.form-grid').textContent='Confirma que quieres vincular esta ficha a tu cuenta.';
+  if(onboarding)mountClubCardOnboardingNotice(form.form,onboarding,showPublicLegal);
+  else if(!future)form.form.querySelector('.form-grid').textContent='Confirma que quieres vincular esta ficha a tu cuenta.';
 }
 
 

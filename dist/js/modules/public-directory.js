@@ -1,3 +1,5 @@
+import {qrSvg} from './kombax-event-visuals.js';
+import {directoryFullCopy} from '../i18n/public-directory-full-copy.js';
 import {publicEntryCopy} from '../i18n/public-entry-r334-copy.js';
 import {DIRECTORY_COPY,DIRECTORY_LANGS,DIRECTORY_LANG_NAMES} from '../i18n/r280-pilot-public-directory-copy.js';
 import {brandHero} from '../ui/brand-hero.js';
@@ -65,22 +67,24 @@ function renderRows(hasMore){
 }
 function cardHref(slug){const u=new URL(location.href);u.searchParams.set('carnet',slug);return u.pathname+u.search}
 const sources=Object.freeze(['self_reported','club_confirmed','federation_confirmed']);
+function renderQr(r){if(fixture)return '';const u=new URL('https://kombax.es/directorio-deportivo');u.searchParams.set('carnet',r.slug);return '<section class="c-public-qr"><h3>'+esc(directoryFullCopy(lang)[2])+'</h3><a href="'+esc(u.href)+'">'+(u.href.length<=106?qrSvg(u.href,{size:180,margin:4}):esc(u.href))+'</a></section>';}
+function fullDetails(r){const f=r.full_card;if(!f)return '';const c=directoryFullCopy(lang);const stats=[['fights',4],['wins',5],['losses',6],['draws',7]].filter(([k])=>Number.isSafeInteger(f[k])&&f[k]>=0);return '<section><h3>'+esc(c[1])+'</h3>'+(Array.isArray(f.disciplines)?'<p>'+esc(f.disciplines.join(' · '))+'</p>':'')+(Number.isInteger(f.age)?'<p>'+esc(c[8])+': '+esc(f.age)+'</p>':'')+'<h4>'+esc(c[3])+'</h4>'+stats.map(([k,i])=>'<div class="c-row"><strong>'+esc(c[i])+'</strong><span>'+esc(f[k])+'</span></div>').join('')+'<h4>'+esc(c[9])+'</h4>'+((f.licenses||[]).length?f.licenses.map(l=>'<div class="c-row"><strong>'+esc(l.issuer)+'</strong><span>'+esc([l.discipline,l.category,l.valid_until].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(c[10])+'</p>')+'</section>';}
 function renderCard(r){
- const list=r.categories||[], pubs=r.history||[], primary=list.find(c=>categoryMatch(c,fCurrent))||list[0], regions=(r.matching_regions||[]).filter(s=>['europe','asia','usa'].includes(s));
+ const f=r.full_card||{};const list=r.categories||[], pubs=f.history||r.history||[], primary=list.find(c=>categoryMatch(c,fCurrent))||list[0], regions=(r.matching_regions||[]).filter(s=>['europe','asia','usa'].includes(s));
  const dateFormat=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'});
  const fmtDate=(date)=>/^\d{4}-\d{2}-\d{2}$/.test(date||'')&&Number.isFinite(Date.parse(date))?dateFormat.format(new Date(date)):'';
  body.innerHTML='<header class="c-header"><p class="d-kicker">'+esc(directoryText('card'))+'</p><button class="c-close" type="button" aria-label="'+esc(directoryText('close'))+'">×</button></header>'+
  '<div class="c-main">'+portrait(r)+'<div><div class="d-badges">'+(fixture?badge(directoryText('fictionalExample')):'')+(r.matching_available?badge(directoryText('available')):'')+'</div><h2 id="c-name">'+esc(r.public_name)+'</h2>'+(primary?'<p class="c-division">'+esc(catLabel(primary))+'</p>':'')+'<p>'+esc(locationText(r))+'</p>'+(regions.length&&r.matching_available?'<p>'+esc(directoryText('destination'))+': '+esc(regions.map(directoryText).join(' · '))+'</p>':'')+
  (r.issuer?'<p>'+esc(r.issuer)+(sources.includes(r.representation_source)?' · '+esc(directoryText(r.representation_source)):'')+'</p>':'')+
  '</div></div><div class="c-grid"><section><h3>'+esc(directoryText('classes'))+'</h3>'+(list.length?list.map(c=>'<div class="c-row"><strong>'+esc(dname(c.discipline))+'</strong><span>'+esc([c.mode?directoryText(c.mode):'',weight(c.category_kg,lang)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('noclasses'))+'</p>')+
- '</section><section><h3>'+esc(directoryText('history'))+'</h3>'+(pubs.length?pubs.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([fmtDate(h.date),directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('nodata'))+'</p>')+
+ '</section>'+fullDetails(r)+renderQr(r)+'<section><h3>'+esc(directoryText('history'))+'</h3>'+(pubs.length?pubs.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([fmtDate(h.date),directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('nodata'))+'</p>')+
  '</section><div class="d-actions"><button type="button" class="d-primary" data-capture>'+esc(directoryText('capture'))+'</button><button type="button" class="d-quick" disabled>'+esc(directoryText('contact'))+'</button><p>'+esc(directoryText('soon'))+'</p></div></div>';
  body.querySelector('.c-close').addEventListener('click',()=>dialog.close());
  body.querySelector('[data-capture]').addEventListener('click',async()=>{const fresh=await readCard(r.slug);if(fresh&&dialog.open&&topRow?.slug===r.slug)renderCapture(fresh);else if(dialog.open)dialog.close();});
 }
 function renderCapture(r){
  const list=r.categories||[], c=list.find(c=>categoryMatch(c,fCurrent))||list[0];
- body.innerHTML='<header class="c-header"><button type="button" class="d-quick">'+esc(directoryText('backCard'))+'</button><button type="button" class="c-close" aria-label="'+esc(directoryText('close'))+'">×</button></header><div class="c-capture-stage"><article class="c-capture"><header><img src="/assets/brand/kombax-symbol-white.png" alt=""><span>'+esc(directoryText('card'))+'</span></header>'+portrait(r)+'<section><p>'+esc(c?catLabel(c):'')+'</p><h2 id="c-name">'+esc(r.public_name)+'</h2><p>'+esc(locationText(r))+'</p>'+(r.matching_available?'<p>'+esc(directoryText('available'))+'</p>':'')+'</section><footer><span>KOMBAX.ES</span>'+(fixture?'<span>'+esc(directoryText('demoCard'))+'</span>':'')+'</footer></article><p class="c-caption">'+esc(directoryText('caption'))+'</p></div>';
+ body.innerHTML='<header class="c-header"><button type="button" class="d-quick">'+esc(directoryText('backCard'))+'</button><button type="button" class="c-close" aria-label="'+esc(directoryText('close'))+'">×</button></header><div class="c-capture-stage"><article class="c-capture"><header><img src="/assets/brand/kombax-symbol-white.png" alt=""><span>'+esc(directoryText('card'))+'</span></header>'+portrait(r)+'<section><p>'+esc(c?catLabel(c):'')+'</p><h2 id="c-name">'+esc(r.public_name)+'</h2><p>'+esc(locationText(r))+'</p>'+(r.matching_available?'<p>'+esc(directoryText('available'))+'</p>':'')+'</section><footer><span>KOMBAX.ES</span>'+(fixture?'<span>'+esc(directoryText('demoCard'))+'</span>':'')+'</footer>'+renderQr(r)+'</article><p class="c-caption">'+esc(directoryText('caption'))+'</p></div>';
  body.querySelector('.c-close').onclick=()=>dialog.close();body.querySelector('.c-header .d-quick').onclick=()=>{renderCard(r);body.querySelector('[data-capture]').focus()};
  dialog.scrollTop=0;body.querySelector('.c-header .d-quick').focus();
 }
@@ -94,7 +98,7 @@ async function rpc(name,args){
  const cfg=await import('../core/public-directory-config.js');
  if(!cfg.publicDirectoryEnabled)return null;
  const res=await fetch(cfg.backendUrl+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(args)});
- if(!res.ok)throw Error('directory');return res.json();
+ if(!res.ok){const e=Error('directory');e.status=res.status;throw e;}return res.json();
 }
 async function refresh(append=false){
  const f=filter(), op=++seq;fCurrent=f;
@@ -109,7 +113,7 @@ async function refresh(append=false){
   if(!Array.isArray(out))throw Error('directory');rows=rows.concat(out);offset+=out.length;renderRows(out.length===pageSize);
  }catch{if(op!==seq)return;$('#result-status').textContent=directoryText('error');if(!append)cards.textContent=''}
 }
-async function readCard(slug){try{const result=await rpc('kx_directory_profile_v1',{p_slug:slug});return Array.isArray(result)?result.find(x=>x.slug===slug)||null:null;}catch{return null;}}
+async function readCard(slug){try{if(!fixture){try{const detail=await rpc('kx_directory_profile_v2',{p_slug:slug});if(detail?.slug===slug)return detail;if(detail===null)return null;return null;}catch(e){if(e.status!==404)throw e;}}const result=await rpc('kx_directory_profile_v1',{p_slug:slug});return Array.isArray(result)?result.find(x=>x.slug===slug)||null:null;}catch{return null;}}
 async function openCard(slug){
  if(!/^[a-z0-9][a-z0-9-]{0,89}$/.test(slug??''))return;
  const op=++cardSeq;try{const row=await readCard(slug);if(op!==cardSeq)return;

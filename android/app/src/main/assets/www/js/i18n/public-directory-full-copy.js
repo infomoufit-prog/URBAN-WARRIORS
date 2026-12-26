@@ -1,0 +1,11 @@
+const copies={
+es:['Publicar carnet deportivo completo (disciplinas, récord, licencias verificadas; edad e historial solo si los activaste)','Carnet deportivo digital','Compartir carnet público · QR','Récord declarado','Combates','Ganados','Perdidos','Empates','Edad','Licencias verificadas','Sin datos publicados'],
+en:['Publish full sports card (disciplines, record, verified licences; age and history only if enabled)','Digital sports card','Share public card · QR','Declared record','Bouts','Wins','Losses','Draws','Age','Verified licences','No published data'],
+fr:['Publier la carte sportive complète (disciplines, bilan, licences vérifiées ; âge et historique si activés)','Carte sportive numérique','Partager la carte publique · QR','Bilan déclaré','Combats','Victoires','Défaites','Nuls','Âge','Licences vérifiées','Aucune donnée publiée'],
+pt:['Publicar cartão desportivo completo (disciplinas, histórico, licenças verificadas; idade e histórico se ativados)','Cartão desportivo digital','Partilhar cartão público · QR','Registo declarado','Combates','Vitórias','Derrotas','Empates','Idade','Licenças verificadas','Sem dados publicados'],
+it:['Pubblicare la tessera sportiva completa (discipline, record, licenze verificate; età e cronologia solo se attive)','Tessera sportiva digitale','Condividi tessera pubblica · QR','Record dichiarato','Incontri','Vittorie','Sconfitte','Pareggi','Età','Licenze verificate','Nessun dato pubblicato'],
+de:['Vollständigen Sportausweis veröffentlichen (Disziplinen, Bilanz, geprüfte Lizenzen; Alter und Verlauf nur bei Freigabe)','Digitaler Sportausweis','Öffentlichen Ausweis teilen · QR','Angegebene Bilanz','Kämpfe','Siege','Niederlagen','Unentschieden','Alter','Geprüfte Lizenzen','Keine veröffentlichten Daten'],
+th:['เผยแพร่บัตรกีฬาแบบเต็ม (ประเภทกีฬา สถิติ ใบอนุญาตที่ตรวจสอบแล้ว อายุและประวัติเฉพาะเมื่อเปิดเผย)','บัตรกีฬาดิจิทัล','แชร์บัตรสาธารณะ · QR','สถิติที่แจ้ง','การแข่งขัน','ชนะ','แพ้','เสมอ','อายุ','ใบอนุญาตที่ตรวจสอบแล้ว','ไม่มีข้อมูลเผยแพร่'],
+fil:['Ilathala ang buong sports card (disiplina, rekord, beripikadong lisensya; edad at kasaysayan kung pinagana)','Digital sports card','Ibahagi ang pampublikong card · QR','Idineklarang rekord','Laban','Panalo','Talo','Tabla','Edad','Beripikadong lisensya','Walang nailathalang datos']
+};
+export const directoryFullCopy=(lang)=>copies[lang]||copies.es;

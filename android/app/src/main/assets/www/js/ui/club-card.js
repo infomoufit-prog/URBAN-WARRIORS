@@ -6,6 +6,7 @@ import {releaseReady} from '../core/release-readiness.js';
 import {esc} from '../core/utils.js';
 import {makeClubPortrait,clubPortraitData} from '../core/club-card-portrait.js';
 import {clubCardCopy as C} from '../i18n/club-card-copy.js';
+import {clubCardOnboardingCopy as CO} from '../i18n/club-card-onboarding-copy.js';
 import {openDetail} from './components.js';
 import {qrSvg} from '../modules/kombax-event-visuals.js';
 import {clubCardPortraitPolicy,clubCardUuid,clubCardToken,clubCardRevision,clubCardDate,clubCardColor,clubCardStyles,clubCardManager,clubCardPortal,clubCardOwner,clubCardScoped,clubCardTemplate,clubCardSnapshot,clubCardIssueResult,clubCardConsent,clubCardList,clubGuardianRow,clubCardPrintable,clubCardPrintCheck,clubCardLogo,clubCardPalette,clubCardPalettes} from '../core/club-card-model.js';
@@ -69,7 +70,7 @@ function callRpc(life,rpc){
  // requests and responses never enter persisted session diagnostics or cache keys.
  return async(name,args={})=>{life.assert();const out=await rpc(name,args,()=>life.assert());life.assert();return out;};
 }
-const rpcNames=new Set(['kx_club_cards_list_v1',...['consent_v1','consent_decide_v1','consent_decide_v2','consent_withdraw_v1','guardian_request_v1','guardian_status_v1','guardian_queue_v1','guardian_review_v1','template_v1','template_save_v1','issue_v1','mine_v1','revoke_v1','verify_v1','print_check_v1','print_rotate_v1','my_withdrawals_v1'].map(x=>prefix+x)]);
+const rpcNames=new Set(['kx_club_cards_list_v1',...['consent_v1','consent_decide_v1','consent_decide_v2','consent_withdraw_v1','guardian_request_v1','guardian_status_v1','guardian_queue_v1','guardian_review_v1','template_v1','template_save_v1','issue_v1','mine_v1','revoke_v1','verify_v1','print_check_v1','print_rotate_v1','my_withdrawals_v1','onboarding_pending_v1','onboarding_withdraw_v1'].map(x=>prefix+x)]);
 const safeRpcErrors=new Set(['CLUB_CARD_GUARDIAN_REVIEW_REQUIRED','CLUB_CARD_GUARDIAN_EVIDENCE_REQUIRED','CLUB_CARD_STALE','CLUB_CARD_UNAVAILABLE','CLUB_CARD_INVALID','CLUB_CARD_DISABLED']);
 export async function clubCardAuthenticatedRpc(name,args={},assertCurrent=()=>{}){
  // Refresh first, then freeze the exact account token and context for a single POST.
@@ -298,22 +299,31 @@ export function mountClubCardWithdrawals(root,{rpc=defaultRpc,auth=authMatches,o
  if(!root?.isConnected||!role('withdrawal')||!auth())return null;
  ensureStyles();const {msg,view}=mountHeader(root,'withdrawal',C('consent'),C('intro'));
  const life=createLife(root,{mode:'withdrawal',auth,onDispose});const call=callRpc(life,rpc);
- let rows=[],total=0,offset=0,selected=null,busy=false;
+ let rows=[],total=0,offset=0,selected=null,busy=false,pendingRows=[],pendingTotal=0,pendingOffset=0,pendingError=false,selectedPending=null;
+ const showPending=()=>releaseReady('privateClubCardOnboardingWithdrawals');
  const notice=(x,tone)=>{if(life.live())msg.innerHTML=x?status(x,tone):'';};
- async function load(){if(!life.live()||busy)return;busy=true;selected=null;rows=[];view.innerHTML='';notice(C('loading'));
+ async function load(){if(!life.live()||busy)return;busy=true;selected=null;selectedPending=null;rows=[];pendingRows=[];pendingError=false;view.innerHTML='';notice(C('loading'));
   try{const d=await call(prefix+'my_withdrawals_v1',{p_limit:30,p_offset:offset});if(!d||!Array.isArray(d.items)||d.items.length>30||!Number.isSafeInteger(d.total)||d.total<0)throw Error(C('unavailable'));
    rows=d.items.map(r=>{if(!clubCardUuid(r.club_id)||!clubCardUuid(r.socio_id)||!clubCardRevision(r.version)||!['approved','revoked'].includes(r.state)||r.expires_on!=null&&!clubCardDate(r.expires_on))throw Error(C('unavailable'));return {club_id:r.club_id,socio_id:r.socio_id,version:r.version,state:r.state,expires_on:r.expires_on};});total=d.total;notice();
   }catch{notice(C('unavailable'),'warn');}
-  finally{busy=false;if(life.live())draw();}
+  if(life.live()&&showPending())try{
+   const d=await call(prefix+'onboarding_pending_v1',{p_limit:30,p_offset:pendingOffset});
+   if(!d||!Array.isArray(d.items)||d.items.length>30||!Number.isSafeInteger(d.total)||d.total<0)throw Error(C('unavailable'));
+   pendingRows=d.items.map(r=>{if(!clubCardUuid(r.invitation_id)||!clubCardUuid(r.club_id)||!clubCardUuid(r.socio_id)||!clubCardUuid(r.guardian_request_id)||!clubCardDate(r.intent_expires_on))throw Error(C('unavailable'));return {invitation_id:r.invitation_id,club_id:r.club_id,socio_id:r.socio_id,expires:r.intent_expires_on};});pendingTotal=d.total;
+  }catch{pendingError=true;}
+  busy=false;if(life.live())draw();
  }
- function draw(){if(!life.live())return;view.innerHTML=`<section class="kxcc-panel">${rows.map((r,i)=>`<div class="kxcc-row"><div><strong>${esc(stateLabel(r.state))} · #${r.version}</strong><small>${esc(C('club'))}: ${esc(r.club_id)}<br>${esc(C('student'))}: ${esc(r.socio_id)}<br>${esc(C('expiry'))}: ${esc(r.expires_on||'—')}</small></div>${r.state==='approved'?button('withdraw','select',false,`data-index="${i}"`):''}</div>`).join('')||`<p>${esc(C('noRows'))}</p>`}<div class="kxcc-actions">${button('prev','prev',false,offset<=0?'disabled':'')}${button('next','next',false,offset+30>=total?'disabled':'')}${button('refresh','refresh')}</div></section>${selected?`<section class="kxcc-panel"><p class="kxcc-warning">${esc(C('revocationWarning'))}</p><label class="kxcc-check"><input type="checkbox" data-cc-consent-confirm><span>${esc(C('confirm'))}</span></label><div class="kxcc-actions">${button('cancel','cancel')}${button('withdraw','confirmed',true,'disabled')}</div></section>`:''}`;
-  view.querySelectorAll('[data-cc-action]').forEach(b=>b.onclick=async()=>{if(!life.live()||busy||b.disabled)return;const a=b.dataset.ccAction;if(a==='prev')offset=Math.max(0,offset-30);if(a==='next')offset+=30;if(['prev','next','refresh'].includes(a)){await load();return;}if(a==='select'){selected=rows[Number(b.dataset.index)]||null;draw();return;}if(a==='cancel'){selected=null;draw();return;}
+ const pendingBtn=(text,action,attrs='')=>`<button type="button" class="btn btn-ghost" data-cc-action="${action}" ${attrs}>${esc(text)}</button>`;
+ function pendingHtml(){if(!showPending())return '';return `<section class="kxcc-panel"><h3>${esc(CO('pendingTitle'))}</h3>${pendingError?status(CO('pendingError'),'warn'):pendingRows.map((r,i)=>`<div class="kxcc-row"><div><strong>${esc(C('pending'))}</strong><small>${esc(C('club'))}: ${esc(r.club_id)}<br>${esc(C('student'))}: ${esc(r.socio_id)}<br>${esc(C('expiry'))}: ${esc(r.expires)}</small></div>${pendingBtn(CO('pendingWithdraw'),'pending-select',`data-index="${i}"`)}</div>`).join('')||`<p>${esc(C('noRows'))}</p>`}<div class="kxcc-actions">${button('prev','pending-prev',false,pendingOffset<=0?'disabled':'')}${button('next','pending-next',false,pendingOffset+30>=pendingTotal?'disabled':'')}</div></section>${selectedPending?`<section class="kxcc-panel"><p class="kxcc-warning">${esc(CO('pendingHelp'))}</p><label class="kxcc-check"><input type="checkbox" data-cc-consent-confirm><span>${esc(C('confirm'))}</span></label><div class="kxcc-actions">${button('cancel','cancel')}${pendingBtn(CO('pendingWithdraw'),'pending-confirmed','disabled')}</div></section>`:''}`;}
+ function draw(){if(!life.live())return;view.innerHTML=`<section class="kxcc-panel">${rows.map((r,i)=>`<div class="kxcc-row"><div><strong>${esc(stateLabel(r.state))} · #${r.version}</strong><small>${esc(C('club'))}: ${esc(r.club_id)}<br>${esc(C('student'))}: ${esc(r.socio_id)}<br>${esc(C('expiry'))}: ${esc(r.expires_on||'—')}</small></div>${r.state==='approved'?button('withdraw','select',false,`data-index="${i}"`):''}</div>`).join('')||`<p>${esc(C('noRows'))}</p>`}<div class="kxcc-actions">${button('prev','prev',false,offset<=0?'disabled':'')}${button('next','next',false,offset+30>=total?'disabled':'')}${button('refresh','refresh')}</div></section>${selected?`<section class="kxcc-panel"><p class="kxcc-warning">${esc(C('revocationWarning'))}</p><label class="kxcc-check"><input type="checkbox" data-cc-consent-confirm><span>${esc(C('confirm'))}</span></label><div class="kxcc-actions">${button('cancel','cancel')}${button('withdraw','confirmed',true,'disabled')}</div></section>`:''}`+pendingHtml();
+  view.querySelectorAll('[data-cc-action]').forEach(b=>b.onclick=async()=>{if(!life.live()||busy||b.disabled)return;const a=b.dataset.ccAction;if(a==='prev')offset=Math.max(0,offset-30);if(a==='next')offset+=30;if(a==='pending-prev')pendingOffset=Math.max(0,pendingOffset-30);if(a==='pending-next')pendingOffset+=30;if(['prev','next','refresh','pending-prev','pending-next'].includes(a)){await load();return;}if(a==='select'){selected=rows[Number(b.dataset.index)]||null;selectedPending=null;draw();return;}if(a==='pending-select'&&showPending()){selectedPending=pendingRows[Number(b.dataset.index)]||null;selected=null;draw();return;}if(a==='cancel'){selected=null;selectedPending=null;draw();return;}
+   if(a==='pending-confirmed'&&showPending()&&selectedPending&&view.querySelector('[data-cc-consent-confirm]')?.checked){const r=selectedPending;busy=true;view.querySelectorAll('button,input').forEach(x=>x.disabled=true);notice(C('loading'));try{const d=await call(prefix+'onboarding_withdraw_v1',{p_invitation_id:r.invitation_id});if(d?.invitation_id!==r.invitation_id||d.state!=='withdrawn')throw Error(C('unavailable'));busy=false;await load();if(life.live())notice(C('saved'),'ok');}catch{if(life.live()){selectedPending=null;pendingRows=[];busy=false;pendingError=true;notice(C('unknownWrite'),'warn');draw();}}return;}
    if(a==='confirmed'&&selected?.state==='approved'&&view.querySelector('[data-cc-consent-confirm]')?.checked){const r=selected;busy=true;view.querySelectorAll('button,input').forEach(x=>x.disabled=true);notice(C('loading'));
     try{const d=activeScopeRow(await call(prefix+'consent_withdraw_v1',{p_club:r.club_id,p_socio:r.socio_id,p_expected_version:r.version}),r.club_id,r.socio_id);if(d.state!=='revoked'||d.version!==r.version)throw Error(C('unavailable'));busy=false;await load();if(life.live())notice(C('saved'),'ok');}
     catch{if(life.live()){selected=null;rows=[];busy=false;notice(C('unknownWrite'),'warn');draw();}}
    }
   });
-  const chk=view.querySelector('[data-cc-consent-confirm]');chk?.addEventListener('change',()=>view.querySelector('[data-cc-action="confirmed"]').disabled=!chk.checked||busy);
+  const chk=view.querySelector('[data-cc-consent-confirm]');chk?.addEventListener('change',()=>{const confirm=view.querySelector('[data-cc-action="confirmed"],[data-cc-action="pending-confirmed"]');if(confirm)confirm.disabled=!chk.checked||busy;});
  }
  void load();return {dispose:life.dispose};
 }
