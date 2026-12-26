@@ -239,6 +239,9 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, monitor.
 9. Tras autorización vigente, el club puede emitir una credencial propia. Impresión y foto local opcional tienen consentimientos separados. Si se autoriza retrato, revisa que corresponde al titular; se conserva solo en el dispositivo durante la vista, no se guarda en Storage. Revocación o cambio de vínculo invalida la copia digital/QR.
 10. En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.
 11. Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.
+12. En Personas → Alumnos → Gestionar carnets del club, elige Crear carnets o Diseñar plantilla. El diseño es independiente del alumno, consentimiento y QR; elige una de las 13 paletas o dos colores y guarda la plantilla para futuras emisiones.
+13. En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento. El adulto titular o tutor legal verificado autoriza desde Mi perfil → Carnet privado del club; vuelve a actualizar requisitos. El gestor no puede consentir por otra persona.
+14. Con consentimiento y matrícula válidos, emite el carnet individual; si hay una única matrícula se selecciona automáticamente. Para la copia imprimible autorizada se genera el QR privado. Comprobar QR de un carnet emitido es un acceso secundario para verificar vigencia, no un paso para diseñar o emitir.
 
 ### Comprobación y resolución
 - Busca primero la ficha del alumno para evitar duplicados.
