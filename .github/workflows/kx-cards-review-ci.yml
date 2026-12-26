@@ -1,0 +1,30 @@
+name: KOMBAX isolated candidate QA
+# Candidate only; no deployment, secrets, production connection or external notification.
+on:
+  push:
+    branches:
+      - review/kombax-carnets-federacion-hq-20261226
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kx-cards-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolated:
+    if: github.ref == 'refs/heads/review/kombax-carnets-federacion-hq-20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node scripts/test-kombax-cards-owner-review.mjs
+      - run: node scripts/test-club-card-persistent-portrait-isolated.mjs
+      - run: npm run release:build
+        env:
+          CI: 'true'
