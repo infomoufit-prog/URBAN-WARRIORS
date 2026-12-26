@@ -9,6 +9,7 @@ import {makeClubPortrait,clubPortraitData} from '../core/club-card-portrait.js';
 import {readClubPersistentPortrait,saveClubPersistentPortrait,removeClubPersistentPortrait,clubPersistentPortraitScope} from '../core/club-card-persistent-portrait.js';
 import {clubCardCopy as C} from '../i18n/club-card-copy.js';
 import {clubCardOnboardingCopy as CO} from '../i18n/club-card-onboarding-copy.js';
+import {clubPersistentPortraitCopy as PC} from '../i18n/club-card-persistent-portrait-copy.js';
 import {openDetail} from './components.js';
 import {qrSvg} from '../modules/kombax-event-visuals.js';
 import {clubCardPortraitPolicy,clubCardUuid,clubCardToken,clubCardRevision,clubCardDate,clubCardColor,clubCardStyles,clubCardManager,clubCardPortal,clubCardOwner,clubCardScoped,clubCardTemplate,clubCardSnapshot,clubCardIssueResult,clubCardConsent,clubCardList,clubGuardianRow,clubCardPrintable,clubCardPrintCheck,clubCardLogo,clubCardPalette,clubCardPalettes} from '../core/club-card-model.js';
@@ -154,7 +155,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   finally{if(persistentCurrent(current,serial)){persistentBusy=false;render();}}
  }
  async function removePersistent(){
-  if(!persistent?.id||persistent.canWrite!==true||persistentBusy||busy||uncertain||mode!=='portal'||!life.live()||!window.confirm('¿Retirar el consentimiento y eliminar la fotografía digital guardada?'))return;
+  if(!persistent?.id||persistent.canWrite!==true||persistentBusy||busy||uncertain||mode!=='portal'||!life.live()||!window.confirm(PC(10)))return;
   const current=snapshot,serial=++persistentSerial,expected=persistent.id,assert=()=>assertPersistent(current,serial);persistentBusy=true;notice(C('loading'));render();
   try{await removeClubPersistentPortrait(current,expected,assert);assert();dropPersistentCopy();const out=await readClubPersistentPortrait(current,assert);assert();if(out.id!==null)throw Error(C('unavailable'));persistent=out;notice(C('saved'),'ok');}
   catch{if(persistentCurrent(current,serial)){dropPersistentCopy();persistent={error:true};notice(C('unknownWrite'),'warn');}}
@@ -163,7 +164,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
  function persistentEntry(){
   if(!persistentPortraitEnabled()||!clubPersistentPortraitScope(snapshot))return '';
   const writable=mode==='portal'&&persistent?.canWrite===true&&!persistentBusy&&!busy&&!uncertain;
-  return `<section class="kxcc-panel kxcc-portrait-controls"><h3>Fotografía digital privada</h3><p class="kxcc-flow-hint">${persistent?.error?'No se ha podido confirmar la fotografía guardada. Actualiza para comprobar su estado.':persistent?.photo?'Fotografía guardada y vinculada al miembro.':persistent?.unavailable?'Fotografía no disponible; el titular puede sustituirla o retirarla.':'La fotografía es opcional; se autoriza de forma independiente de la impresión.'}</p>${writable?'<label class="kxcc-check"><input type="checkbox" data-cc-persistent-consent><span>Autorizo guardar esta fotografía exclusivamente para el carnet privado de este miembro y su consulta por los gestores autorizados del club. Puedo retirar este permiso. No se publica ni se utiliza como foto de perfil.</span></label><label class="kxcc-form"><span>Subir o sustituir fotografía digital</span><input type="file" data-cc-persistent-file accept="image/jpeg,image/png,image/webp" autocomplete="off" disabled></label>':''}${writable&&persistent?.id?'<button type="button" class="btn btn-ghost" data-cc-action="remove-persistent-photo">Retirar fotografía digital</button>':''}${persistent?.photo&&canUsePortrait()&&!photo?'<button type="button" class="btn btn-ghost" data-cc-action="use-persistent-photo">Usar fotografía guardada en la copia imprimible</button>':''}${persistent?.photo&&!canUsePortrait()?'<p class="kxcc-flow-hint">La impresión con fotografía requiere también el permiso de copia con retrato.</p>':''}</section>`;
+  return `<section class="kxcc-panel kxcc-portrait-controls"><h3>${esc(PC(0))}</h3><p class="kxcc-flow-hint">${esc(PC(persistent?.error?1:persistent?.photo?2:persistent?.unavailable?3:4))}</p>${writable?`<label class="kxcc-check"><input type="checkbox" data-cc-persistent-consent><span>${esc(PC(5))}</span></label><label class="kxcc-form"><span>${esc(PC(6))}</span><input type="file" data-cc-persistent-file accept="image/jpeg,image/png,image/webp" autocomplete="off" disabled></label>`:''}${writable&&persistent?.id?`<button type="button" class="btn btn-ghost" data-cc-action="remove-persistent-photo">${esc(PC(7))}</button>`:''}${persistent?.photo&&canUsePortrait()&&!photo?`<button type="button" class="btn btn-ghost" data-cc-action="use-persistent-photo">${esc(PC(8))}</button>`:''}${persistent?.photo&&!canUsePortrait()?`<p class="kxcc-flow-hint">${esc(PC(9))}</p>`:''}</section>`;
  }
  async function choosePhoto(input){
   const file=input.files?.[0];input.value='';if(!file||!canUsePortrait()||busy||!life.live())return;
