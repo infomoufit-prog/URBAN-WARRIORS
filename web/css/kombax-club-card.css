@@ -147,3 +147,20 @@
 .kxcc-face[data-tone=light].kxcc-back .kxcc-clubmark{min-height:27cqw;max-height:32cqw}
 .kxcc-face[data-tone=light].kxcc-back .kxcc-clubmark img{max-width:29cqw;max-height:19cqw}
 .kxcc-face[data-tone=light].kxcc-back .kxcc-clubmark strong{font-size:4.4cqw}
+
+/* Creation is the main workflow; verification is secondary and never a prerequisite. */
+.kxcc-flow-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kxcc-flow-nav .btn{width:100%;font-weight:750}
+.kxcc-backnav{margin-bottom:10px}
+.kxcc-flow-hint{border-left:3px solid #6f9ea7;padding-left:10px}
+.kxcc-qr-secondary{margin-top:14px;border:1px solid #334053;border-radius:12px;background:#0d141e;padding:12px;color:#c0cfdd}
+.kxcc-qr-secondary summary{min-height:44px;display:flex;align-items:center;cursor:pointer;gap:8px;font-weight:650}
+.kxcc-qr-secondary summary::before{content:'+';color:#b4c6d6;font-size:1.15em}
+.kxcc-qr-secondary[open] summary::before{content:'−'}
+.kxcc-qr-secondary p{color:#b9c9d9;margin:6px 0 12px;line-height:1.45}
+.kxcc-row .kxcc-flow-blocker{color:#f4cba2;line-height:1.4}
+.kxcc-selected{margin-bottom:10px}
+.kxcc-selected h3{margin-top:5px;font-size:1.12rem}
+.kxcc-hero::after{opacity:.20;bottom:-50px;z-index:0}
+.kxcc-hero>strong,.kxcc-hero>p,.kxcc-hero>.kxcc-kicker{position:relative;z-index:1}
+@media(max-width:450px){.kxcc-flow-nav .btn{font-size:.9rem}.kxcc-row .btn{max-width:45%;flex-shrink:1}.kxcc-qr-secondary .btn{width:100%}}

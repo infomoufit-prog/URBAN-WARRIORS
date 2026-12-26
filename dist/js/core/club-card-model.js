@@ -43,7 +43,7 @@ export function clubCardList(data,club,limit){
  const items=data.items;
  if(items.some(r=>!clubCardUuid(r.socio_id)||!bounded(r.name,200)||!clubCardRevision(r.revision)||!['missing','active','unavailable','revoked','expired'].includes(r.state)||typeof r.can_issue!=='boolean'||!['missing','approved','denied','revoked','expired','unavailable'].includes(r.consent_state)))return null;
  if(new Set(items.map(x=>x.socio_id)).size!==items.length)return null;
- return {items:items.map(r=>({socio_id:r.socio_id,name:r.name,state:r.state,revision:r.revision,consent_state:r.consent_state,can_issue:r.can_issue})),total:data.total};
+ return {items:items.map(r=>({socio_id:r.socio_id,name:r.name,state:r.state,revision:r.revision,consent_state:r.consent_state,can_issue:r.can_issue,eligibility:['ready','access_required','birth_required','membership_required','unavailable'].includes(r.eligibility)?r.eligibility:'unknown'})),total:data.total};
 }
 export function clubGuardianRow(row){
  if(!row||!clubCardUuid(row.request_id)||!clubCardRevision(row.revision)||!['pending','verified','approved','rejected','denied','revoked','expired','unavailable'].includes(row.state))return null;
