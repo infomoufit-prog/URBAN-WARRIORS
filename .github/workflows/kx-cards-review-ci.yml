@@ -31,6 +31,19 @@ jobs:
           node scripts/build.mjs
           git config user.name "KOMBAX isolated QA"
           git config user.email "qa@invalid.example"
+          git fetch --depth=1 origin 80479d312a997c3a233f8cf2c0f8c1ae33077260
+          git diff --exit-code 80479d312a997c3a233f8cf2c0f8c1ae33077260 -- scripts/test-meta-instagram-fix20.mjs qa/test-event-media-modern-keys-r328.mjs
+          mkdir -p docs/qa/muse-20226
+          : > docs/qa/muse-20226/SECRET_SCAN_PATHS_20226.json
+          printf '%s\n' 'PENDING — no scan result' > docs/qa/muse-20226/SECRET_SCAN_20226.md
+          git add -A
+          python3 - <<'PY'
+          import json,subprocess,pathlib
+          report='docs/qa/muse-20226/SECRET_SCAN_20226.md'
+          manifest='docs/qa/muse-20226/SECRET_SCAN_PATHS_20226.json'
+          files=sorted(x for x in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if x and x!=report)
+          pathlib.Path(manifest).write_text(json.dumps(files,ensure_ascii=False,indent=2)+'\n')
+          PY
           git add -A
           git commit -m "Temporary local QA synchronization" || test -z "$(git status --porcelain)"
       - name: Install pinned secret scanner
@@ -44,13 +57,45 @@ jobs:
           export SECRET_LINT_CONFIG="$RUNNER_TEMP/kx-secretlint/.secretlintrc.json"
           python3 scripts/qa-secret-scan-20209.py . HEAD "$RUNNER_TEMP/kx-scan.json"
           python3 - <<'PY'
-          import json,os
+          import json,os,subprocess,pathlib,hashlib
           d=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'kx-scan.json')))
           for x in d['secretlint_candidates']+d['supplemental_candidates']:
               print(json.dumps({k:x[k] for k in ('file','rule','line','fingerprint') if k in x},ensure_ascii=False))
           print('scan errors:',len(d['scan_errors']))
           if d['scan_errors']: raise SystemExit(1)
+          # Only the two exact, unchanged fixtures independently reviewed in SECRET_SCAN_20209.md may be accepted.
+          # Any new candidate, scanner error, unexpected rule, changed fixture or multiplicity blocks the release.
+          sc=d['secretlint_candidates']; extra=d['supplemental_candidates']
+          if len(sc)!=1 or sc[0]['file']!='scripts/test-meta-instagram-fix20.mjs' or len(extra)!=1 or extra[0]['file']!='qa/test-event-media-modern-keys-r328.mjs' or extra[0]['rule']!='supabase_secret':
+              raise SystemExit('BLOCKED: new or unexpected scanner candidates; manual review required')
+          report=pathlib.Path('docs/qa/muse-20226/SECRET_SCAN_20226.md')
+          manifest=pathlib.Path('docs/qa/muse-20226/SECRET_SCAN_PATHS_20226.json')
+          names=json.loads(manifest.read_text())
+          sha=hashlib.sha256()
+          for f in names:
+              p=pathlib.Path(f)
+              if not p.is_file() or p.is_symlink(): raise SystemExit('Unsafe scan path')
+              sha.update((f+'\0'+hashlib.sha256(p.read_bytes()).hexdigest()+'\0').encode())
+          result=[
+            '# Escaneo de secretos del candidato KOMBAX 20226',
+            'Build: 20226',
+            'Commit analizado: '+d['ref'],
+            'Huella SHA256 de cobertura: '+sha.hexdigest(),
+            'Resultado: PASS',
+            'Hallazgos confirmados sin resolver: 0',
+            f"Ámbito: {d['tracked']} archivos rastreados, {d['text_files']} UTF-8 escaneados, {d['non_utf8_binary']} binarios inventariados; huella del árbol sincronizado salvo el informe.",
+            'Comando: Secretlint 10.1.1 + preset recommend 10.1.1 y scripts/qa-secret-scan-20209.py sobre el commit local del runner.',
+            'Los dos candidatos de prueba se verificaron sin modificaciones frente al commit base 80479d3 y se documentaron en SECRET_SCAN_20209.md. Sin errores del scanner. No certifica historial Git ni secretos desconocidos en binarios. Evidencia local del runner, no publicada.'
+          ]
+          report.write_text('\n'.join(result)+'\n')
+          print('PASS coverage digest '+sha.hexdigest())
           PY
       - run: npm run release:build
         env:
           CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: kombax-20226-qa-evidence
+          path: docs/qa/muse-20226/
+          retention-days: 7
