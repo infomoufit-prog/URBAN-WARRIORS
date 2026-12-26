@@ -240,7 +240,8 @@
         "Para preparar una ficha deportiva digital de un alumno desde el club, entra en Personas → Alumnos → Fichas deportivas de mis alumnos. Selecciona un socio activo y prepara una propuesta privada, incluso si todavía no tiene cuenta; indica el siguiente paso de vinculación. El titular adulto vinculado, desde Descubrir → Crear carnet → Propuestas de mis clubes, puede aceptar o rechazar; necesita su identidad Competidor para generar la ficha. No crea una cuenta ajena ni publica automáticamente una ficha.",
         "Si ya existe autorización documental específica y vigente, el gestor autorizado de un club puede registrar una vez el respaldo para el socio exacto y los usos autorizados, con referencia y fecha. No subas el documento ni marques más usos de los que constan. Para el carnet privado requiere adulto titular o tutor verificado; para impresión/foto local son alcances separados. La retirada del titular sigue disponible. El sistema no convierte la mera matrícula en autorización de publicación web.",
         "La delegación de publicar una ficha deportiva digital es distinta del carnet privado del club. El socio adulto vinculado puede autorizar una vez al club exacto en el flujo habilitado y retirarlo; el club también puede registrar evidencia documental específica vigente. No se genera otra ficha ni se publica automáticamente una anterior.",
-        "Si el club acredita documentación previa para publicación deportiva, puede usar una referencia opaca y la fecha de firma y vigencia, sin subir un contrato externo. El sistema exige autorización específica para publicación sin registro y club/socio exactos; nunca usa la autorización interna de matrícula para inferir publicación ni publica fotos por delegación. La retirada está en Propuestas de mis clubes."
+        "Si el club acredita documentación previa para publicación deportiva, puede usar una referencia opaca y la fecha de firma y vigencia, sin subir un contrato externo. El sistema exige autorización específica para publicación sin registro y club/socio exactos; nunca usa la autorización interna de matrícula para inferir publicación ni publica fotos por delegación. La retirada está en Propuestas de mis clubes.",
+        "Dentro del carnet privado del alumno, Diseño individual del carnet permite a Dirección/Coordinación escoger 13 paletas, combinar dos HEX o utilizar los colores de la plantilla del club. Los colores elegidos se guardan por carnet en la emisión y se editan independientemente, sin cambiar el QR ni las demás credenciales. La acción Seleccionar foto del alumno está junto a la vista previa; requiere autorización específica de retrato y copia imprimible vigente. La foto se procesa solo en el dispositivo y no sube a Storage."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -281,12 +282,12 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "eb01cc35f0f9318a971fa348441d156d0a6c4c362fe84a115aed27dd18986db6",
+          "sha256": "24693f980d4b767c48f72594b9145c29fe258a521d61ad9e8d1a990ee99366b9",
           "line": 16
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "346aa48b325b85300b2ba0576a3640a7b2d242b2aec90ef8b7c5848da0ca2a5a",
+          "sha256": "55b71d6fb96e7ce54cd874ed466446198e820ce578333b68741d1713c0bfa9aa",
           "line": 1
         },
         {
@@ -1504,7 +1505,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "e6d322d90ce48fb46c6a3142508b615abb5320381728e9ed3325adf1fbbf00e2",
+          "sha256": "2e9cd1d0db53b723cd85ea50c19b448d3e8f52b12e5fc6108bdcb65093ea25de",
           "line": 75
         },
         {
@@ -1519,12 +1520,12 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "eb01cc35f0f9318a971fa348441d156d0a6c4c362fe84a115aed27dd18986db6",
+          "sha256": "24693f980d4b767c48f72594b9145c29fe258a521d61ad9e8d1a990ee99366b9",
           "line": 16
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "346aa48b325b85300b2ba0576a3640a7b2d242b2aec90ef8b7c5848da0ca2a5a",
+          "sha256": "55b71d6fb96e7ce54cd874ed466446198e820ce578333b68741d1713c0bfa9aa",
           "line": 1
         },
         {
@@ -2006,7 +2007,8 @@
         "El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.",
         "Al aceptar una invitación personal de club, puedes autorizar el carnet privado y su copia imprimible en la misma pantalla de vinculación. No es requisito para entrar al club. Si no autorizaste en esa ocasión, puedes hacerlo desde Mi perfil posteriormente.",
         "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Carnet privado del club, revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto se procesa en el dispositivo y no se conserva en Storage.",
-        "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket."
+        "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket.",
+        "En KOMBAX Sport ID físico, Diseño y colores y Elegir foto se muestran junto a la vista previa. Elige entre 13 paletas, combina dos colores HEX o restablece el diseño oficial. Los colores de tu copia no alteran nivel, QR, aprobación ni datos del carnet; la preferencia del titular queda en este dispositivo. La foto local no cambia el avatar ni se publica."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2039,7 +2041,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "e6d322d90ce48fb46c6a3142508b615abb5320381728e9ed3325adf1fbbf00e2",
+          "sha256": "2e9cd1d0db53b723cd85ea50c19b448d3e8f52b12e5fc6108bdcb65093ea25de",
           "line": 75
         },
         {
@@ -2049,12 +2051,12 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "eb01cc35f0f9318a971fa348441d156d0a6c4c362fe84a115aed27dd18986db6",
+          "sha256": "24693f980d4b767c48f72594b9145c29fe258a521d61ad9e8d1a990ee99366b9",
           "line": 16
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "346aa48b325b85300b2ba0576a3640a7b2d242b2aec90ef8b7c5848da0ca2a5a",
+          "sha256": "55b71d6fb96e7ce54cd874ed466446198e820ce578333b68741d1713c0bfa9aa",
           "line": 1
         },
         {
@@ -2403,7 +2405,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "e6d322d90ce48fb46c6a3142508b615abb5320381728e9ed3325adf1fbbf00e2",
+          "sha256": "2e9cd1d0db53b723cd85ea50c19b448d3e8f52b12e5fc6108bdcb65093ea25de",
           "line": 75
         },
         {

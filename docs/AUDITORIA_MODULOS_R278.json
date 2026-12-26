@@ -5397,7 +5397,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "4125224a98a430de7bc8adb34a7b152e6858309ed78f3ce91d5b4da461bd111d"
+      "sha256": "0ccf99f7ffe6f3f49e3f2ab2b64052857057390d11936d1e437d17a19be5613f"
     },
     {
       "path": "web/js/app.js",

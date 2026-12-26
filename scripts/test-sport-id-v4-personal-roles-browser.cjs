@@ -24,7 +24,7 @@ for(const width of [360,390,430,768,1280]){
  assert.equal(await page.locator('select[name="tier"] option[value="advanced"]').evaluate(e=>e.disabled),true);
  assert.equal(await page.locator('select[name="tier"] option[value="pro"]').evaluate(e=>e.disabled),true);
  assert.match(await page.locator('.kx-sid-holder').innerText(),/QA Account Person/);assert.doesNotMatch(await page.locator('.kx-sid-holder').innerText(),/QA Club|QA Organization/);
- await role.selectOption('athlete');await page.locator('input[name="club"]').fill('Declared QA club');await page.locator('input[name="federation"]').fill('Declared QA federation');
+ await page.locator('[data-sid-preset=red-black]').click();await role.selectOption('athlete');await page.locator('input[name="club"]').fill('Declared QA club');await page.locator('input[name="federation"]').fill('Declared QA federation');
  assert.equal(await page.locator('[data-kx-sid-print]').isDisabled(),true);assert.equal(await page.locator('.kx-sid-watermark').count(),2);
  await page.locator('[data-kx-sid-save]').click();await page.waitForFunction(()=>!document.querySelector('[data-kx-sid-print]').disabled);
  const request=(await page.evaluate(()=>window.actions)).at(-1);assert.equal(request[1].p_profile,null);assert.equal(request[1].p_role,'athlete');assert.equal(request[1].p_club,'Declared QA club');
@@ -32,9 +32,9 @@ for(const width of [360,390,430,768,1280]){
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  // Organizations cannot become holders. Existing personal credential persists across context.
  await page.evaluate(async()=>{window.qa.closeModal();await window.qa.openSportId(window.qa.sportIdContextOptions(window.qa.org));});
- await role.waitFor();assert.equal(await role.inputValue(),'athlete');assert.equal(await page.locator('select[name="profile"]').inputValue(),'');
+ await role.waitFor();assert.equal(await role.inputValue(),'athlete');assert.equal(await page.locator('select[name="profile"]').inputValue(),'');assert.equal(await page.locator('[data-sid-preset=red-black]').getAttribute('aria-pressed'),'true');
  await page.evaluate(async()=>{window.qa.closeModal();await window.qa.openSportId(window.qa.sportIdContextOptions(window.qa.profile));});
- await role.waitFor();assert.equal(await role.inputValue(),'competitor');assert.equal(await page.locator('select[name="tier"] option[value="pro"]').evaluate(e=>e.disabled),false);assert.equal(await page.locator('[data-kx-sid-print]').isDisabled(),true);
+ await role.waitFor();assert.equal(await role.inputValue(),'competitor');assert.equal(await page.locator('[data-sid-custom]').count(),0);assert.equal(await page.locator('select[name="tier"] option[value="pro"]').evaluate(e=>e.disabled),false);assert.equal(await page.locator('[data-kx-sid-print]').isDisabled(),true);
  await page.evaluate(async()=>{window.qa.closeModal();window.qa.state.session.support_mode=true;await window.qa.renderClubStaffProfile();});assert.equal(await page.locator('[data-kx-hub="staff-sport-id"]').count(),0);
  assert.equal((await page.evaluate(()=>window.actions)).length,1);assert.equal(network,0);
  console.log('PASS',width,'club staff entry, personal holder/roles, organization separation, draft/issue, Owner tiers, support deny, zero external requests');await page.close();

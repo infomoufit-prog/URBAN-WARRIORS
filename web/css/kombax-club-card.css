@@ -164,3 +164,4 @@
 .kxcc-hero::after{opacity:.20;bottom:-50px;z-index:0}
 .kxcc-hero>strong,.kxcc-hero>p,.kxcc-hero>.kxcc-kicker{position:relative;z-index:1}
 @media(max-width:450px){.kxcc-flow-nav .btn{font-size:.9rem}.kxcc-row .btn{max-width:45%;flex-shrink:1}.kxcc-qr-secondary .btn{width:100%}}
+.kxcc-photo-entry{border-color:#657c59;background:linear-gradient(140deg,#203124,#16211d);margin:10px 0;padding:12px}.kxcc-photo-entry h4{margin:0 0 7px;font-size:.95rem;color:#dcecdc}.kxcc-photo-entry p{margin:0 0 8px;line-height:1.45;color:#c2d0c8}.kxcc-photo-entry .btn{width:100%;min-height:44px;white-space:normal}.kxcc-backnav.kxcc-actions{flex-wrap:wrap;gap:8px}.kxcc-backnav.kxcc-actions .btn{flex:1 1 130px;min-width:0}

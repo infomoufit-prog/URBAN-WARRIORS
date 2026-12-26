@@ -44,3 +44,28 @@
 .kx-sid-photo-private p,.kx-sid-photo-private label{font-size:.78rem;line-height:1.45;margin:0;overflow-wrap:anywhere}
 .kx-sid-photo-private [role=status]{min-height:1.5em;color:#d9e8d8}
 .kx-sid-photo-private .kx-sid-actions button{flex:1 1 124px}
+
+/* Cosmetic print backgrounds on both faces; the credential tier, badge and QR retain the official colors. */
+.kx-sid-face[data-sid-custom]{background:linear-gradient(145deg,var(--sid-custom-primary),var(--sid-custom-secondary) 66%,var(--sid-custom-deep));color:var(--sid-custom-ink)}
+.kx-sid-face[data-sid-custom]::before{background:linear-gradient(140deg,transparent 71%,var(--sid-custom-secondary) 71%,var(--sid-accent) 72%,var(--sid-custom-secondary) 76%,transparent 76%),repeating-linear-gradient(130deg,#ffffff06 0 1px,transparent 1px 5px)}
+.kx-sid-face[data-sid-custom] .kx-sid-heading,.kx-sid-face[data-sid-custom] .kx-sid-brand,.kx-sid-face[data-sid-custom] .kx-sid-holder,.kx-sid-face[data-sid-custom] .kx-sid-validity,.kx-sid-face[data-sid-custom] .kx-sid-foot,.kx-sid-face[data-sid-custom].kx-sid-back p,.kx-sid-face[data-sid-custom] .kx-sid-number,.kx-sid-face[data-sid-custom] .kx-sid-disclaimer{background:var(--sid-custom-panel);color:var(--sid-custom-ink);border-radius:3px}
+.kx-sid-face[data-sid-custom] .kx-sid-brand .kx-sid-symbol{background:#101618;border-radius:4px;padding:.2em}
+.kx-sid-face[data-sid-custom] .kx-sid-holder h2{color:var(--sid-custom-ink)}
+.kx-sid-face[data-sid-custom] .kx-sid-holder small,.kx-sid-face[data-sid-custom] .kx-sid-validity span{color:var(--sid-custom-muted)}
+.kx-sid-face[data-sid-custom] .kx-sid-holder>span{display:inline-block;background:#111719;color:var(--sid-accent);padding:.25em .35em;border-radius:3px;border:1px solid var(--sid-accent)}
+.kx-sid-face[data-sid-custom] .kx-sid-role{background:var(--sid-accent);color:#101411}
+.kx-sid-face[data-sid-custom] .kx-sid-qr{background:#fff;color:#161616}
+.kx-sid-quick-tools{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.kx-sid-quick-tools button{flex:1 1 140px;min-height:44px;white-space:normal}
+.kx-sid-design-picker{display:grid;gap:9px;min-width:0;margin:6px 0;padding:12px;border:1px solid #53675c;border-radius:12px;color:#e5efee}
+.kx-sid-design-picker legend{font-weight:750;padding-inline:5px;color:#f0f7f2}
+.kx-sid-design-picker p{font-size:.8rem;margin:0;color:#bac6bf;line-height:1.45}
+.kx-sid-design-picker summary{font-weight:650;cursor:pointer;padding:7px 0}
+.kx-sid-palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(104px,100%),1fr));gap:7px}
+.kx-sid-swatch{display:grid;gap:6px;background:#1a2224;border:1px solid #52645c;border-radius:9px;padding:8px;color:#e5efee;font:inherit;min-height:58px;cursor:pointer;text-align:left}
+.kx-sid-swatch span{height:20px;border:1px solid #8a9b91;border-radius:4px;background:linear-gradient(130deg,var(--sid-swatch-a) 50%,var(--sid-swatch-b) 50%)}
+.kx-sid-swatch strong{font-size:.75rem;line-height:1.2;overflow-wrap:anywhere}
+.kx-sid-swatch[aria-pressed=true],.kx-sid-design-picker [data-sid-official][aria-pressed=true]{border:2px solid #aae75c;background:#243820}
+.kx-sid-color-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kx-sid-color-pair label{font-size:.8rem;color:#dfe9e7}
+.kx-sid-form .kx-sid-design-picker input[type=color]{padding:4px;cursor:pointer}
