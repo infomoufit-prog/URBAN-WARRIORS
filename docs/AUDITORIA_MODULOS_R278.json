@@ -1715,36 +1715,36 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "b3d348447fb43ad0c593307b8b016893556a318a5bf29184f7ae1dc730d9b760",
-      "lines": 297,
+      "sha256": "f6e255b70f0ff7c40a5d487ac3c988c2c02d308f209364bfe13f299afc8c96fd",
+      "lines": 303,
       "exports": [
         {
           "name": "federationCsvCell",
-          "line": 50
+          "line": 52
         },
         {
           "name": "federationLicenseCsv",
-          "line": 55
+          "line": 57
         },
         {
           "name": "renderFederationAdmin",
-          "line": 78
+          "line": 80
         },
         {
           "name": "renderClubFederationAdmin",
-          "line": 183
+          "line": 189
         },
         {
           "name": "renderSelfLicenses",
-          "line": 270
+          "line": 276
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 289
+          "line": 295
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 294
+          "line": 300
         }
       ],
       "repositories": [
@@ -1763,6 +1763,7 @@
         "kombaxProfiles.workspace"
       ],
       "imports": [
+        "../i18n/sport-organization-copy.js",
         "../i18n/event-club-registration-copy.js",
         "../i18n/event-license-consent-copy.js",
         "../i18n/federation-20211-copy.js",
@@ -1783,6 +1784,7 @@
         "../core/account-context.js",
         "../ui/personal-navigation.js",
         "../core/federation-workspace.js",
+        "../core/federation-card-preview.js",
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
@@ -1790,6 +1792,7 @@
         "../core/internal-club-license.js",
         "./sport-directory.js",
         "./gateway.js",
+        "./sport-card-organizations.js",
         "./federation-affiliations.js",
         "./federation-renewals.js",
         "./federation-competitions.js",
@@ -1799,6 +1802,7 @@
         "./event-federation-coordination.js",
         "./event-communications.js",
         "./federation-statistics.js",
+        "../ui/club-card.js",
         "./federation-renewals.js",
         "./federation-affiliations.js",
         "./federation-finance.js",
@@ -2487,20 +2491,20 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "c4023e471b69951880a00ad66665659208d50bc906b82a916355a4bf7c4893a8",
-      "lines": 193,
+      "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+      "lines": 192,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 40
+          "line": 39
         },
         {
           "name": "renderMembers",
-          "line": 81
+          "line": 80
         },
         {
           "name": "renderEnrollments",
-          "line": 141
+          "line": 140
         }
       ],
       "repositories": [
@@ -2549,7 +2553,6 @@
         "../core/state.js",
         "../core/account-context.js",
         "../core/permissions.js",
-        "../core/sport-id-model.js",
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
@@ -2558,7 +2561,6 @@
         "../ui/member-enrollment-picker.js",
         "../core/member-enrollment.js",
         "./sport-card-organizations.js",
-        "../ui/sport-id.js",
         "../ui/club-card.js"
       ],
       "guide_ids": [
@@ -2690,32 +2692,32 @@
     },
     {
       "path": "web/js/modules/kombax-discovery.js",
-      "sha256": "9dcd634c2925fa7910dbdc736749878f5f86b272dfa303527151d652cdec7d0a",
-      "lines": 151,
+      "sha256": "9fe8f2c20dfb95e2c78945184abaf0667711e3ff8f922a59062a423fe8138403",
+      "lines": 152,
       "exports": [
         {
           "name": "discoveryFilters",
-          "line": 72
+          "line": 73
         },
         {
           "name": "renderKombaxDiscovery",
-          "line": 93
-        },
-        {
-          "name": "openKombaxDiscovery",
           "line": 94
         },
         {
+          "name": "openKombaxDiscovery",
+          "line": 95
+        },
+        {
           "name": "openDiscoveryAvailabilityEditor",
-          "line": 109
+          "line": 110
         },
         {
           "name": "openDiscoverySlotsEditor",
-          "line": 117
+          "line": 118
         },
         {
           "name": "renderDiscoverPage",
-          "line": 123
+          "line": 124
         }
       ],
       "repositories": [
@@ -3719,12 +3721,12 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "ea92f38f06c37b50279e851e8c4e4dd81ec218fefe5ff4101b91334af7c848a2",
-      "lines": 516,
+      "sha256": "bcad4ca8342d4bd3b01191fc702130c68e05b238241dc95504f590ffcee011e6",
+      "lines": 523,
       "exports": [
         {
           "name": "renderPlatformAdmin",
-          "line": 437
+          "line": 441
         }
       ],
       "repositories": [
@@ -3839,8 +3841,8 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "7a41abfdc6580cb38db277baa7bf63cfcb21fa1b31552b6978a04df5413d6c3a",
-      "lines": 225,
+      "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
+      "lines": 227,
       "exports": [
         {
           "name": "renderPortalDashboard",
@@ -4264,20 +4266,20 @@
     },
     {
       "path": "web/js/modules/public-profile.js",
-      "sha256": "d5b2b1c114d9696b8c43ea7c561f11486fad7e0f6d7f3a5f3b0e1af2fbbddee6",
-      "lines": 364,
+      "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+      "lines": 368,
       "exports": [
         {
           "name": "openBannerPositionEditor",
-          "line": 223
+          "line": 224
         },
         {
           "name": "openKombaxPublicProfile",
-          "line": 338
+          "line": 340
         },
         {
           "name": "renderOwnKombaxProfilePage",
-          "line": 353
+          "line": 357
         }
       ],
       "repositories": [
@@ -4308,6 +4310,7 @@
         "../i18n/formatters.js",
         "../core/repositories.js",
         "../core/state.js",
+        "../core/account-context.js",
         "../core/utils.js",
         "../core/identity-context.js",
         "../ui/components.js",
@@ -4838,12 +4841,12 @@
     },
     {
       "path": "web/js/modules/sport-card-creation.js",
-      "sha256": "2a39569c70dd26d8b9c0780c7847b3f4324d449fd6801cc26117f88c19d6072f",
-      "lines": 32,
+      "sha256": "ee07c2e583f54338b1ee71c29bddb836bb1f00bb3bcc8b01bfbfcb1069e47a8b",
+      "lines": 37,
       "exports": [
         {
           "name": "openSportCreation",
-          "line": 13
+          "line": 15
         }
       ],
       "repositories": [
@@ -4852,10 +4855,13 @@
       "imports": [
         "../i18n/club-fighter-copy.js",
         "../core/state.js",
+        "../core/account-context.js",
+        "../i18n/sport-organization-copy.js",
         "../core/repositories.js",
         "../core/utils.js",
         "../ui/components.js",
         "../i18n/sport-creation-copy.js",
+        "./sport-card-organizations.js",
         "./sport-card-organizations.js",
         "./sport-card-organizations.js",
         "./sport-directory.js"
@@ -4905,8 +4911,8 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "a2c2b99475d563c686e1d539addb0725f44dbe76c7335998942705d6615d4710",
-      "lines": 179,
+      "sha256": "48c176eef54e896de3da3ca957877058d4ac0c89790d053d39b94ccd04f09ae5",
+      "lines": 182,
       "exports": [
         {
           "name": "openSportsOrganizationDrafts",
@@ -4918,23 +4924,23 @@
         },
         {
           "name": "insertSportAffiliations",
-          "line": 66
+          "line": 69
         },
         {
           "name": "openClubFighterDrafts",
-          "line": 75
+          "line": 78
         },
         {
           "name": "openClubFighterInbox",
-          "line": 107
+          "line": 110
         },
         {
           "name": "openClubFighterPublication",
-          "line": 128
+          "line": 131
         },
         {
           "name": "openClubFighterDelegation",
-          "line": 163
+          "line": 166
         }
       ],
       "repositories": [
@@ -5383,7 +5389,7 @@
     },
     {
       "path": "web/js/modules/hq-media-portal.js",
-      "sha256": "01a0c489c2411c697244575e3303fb391d692f5e8ef58adb14693f782eb987ad",
+      "sha256": "6cbcdbc4d2d0030a12ea2cc657b8a79d025c766c863d7bc29a325fe0d451671b",
       "lines": 42,
       "exports": [],
       "repositories": [],
@@ -5398,7 +5404,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "ccb36c4b8a150c7c2b0e581dfc1f046583d64f5de80e0ed12744a6aacf1da4a4"
+      "sha256": "2ce9856a44e08f4939de23e9a0d86683b9c5b3b9144cee0a570cea8064e1cfa5"
     },
     {
       "path": "web/js/app.js",
@@ -5434,11 +5440,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "65854c63be73df1442a23b154394f3531a983c76f3f0a77939c250cd3aa7f118"
+      "sha256": "43fecbc75079b70de8dd6a12c6ecd0377872f875e2bef1afce0e8beceaa8b852"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "65854c63be73df1442a23b154394f3531a983c76f3f0a77939c250cd3aa7f118"
+      "sha256": "43fecbc75079b70de8dd6a12c6ecd0377872f875e2bef1afce0e8beceaa8b852"
     }
   ]
 }
