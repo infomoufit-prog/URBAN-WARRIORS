@@ -404,5 +404,89 @@ const R339_COPY={
     "Event nai-save, ngunit wala pa sa Explore. Suriin ang publication, permissions at seguridad."
   ]
 };
+
+Object.assign(R339_COPY,{
+  "Actividad · últimos 30 días": [
+    "Activity · last 30 days",
+    "Activité · 30 derniers jours",
+    "Atividade · últimos 30 dias",
+    "Attività · ultimi 30 giorni",
+    "Aktivität · letzte 30 Tage",
+    "กิจกรรม · 30 วันที่ผ่านมา",
+    "Aktibidad · nakaraang 30 araw"
+  ],
+  "Diseño basado en una licencia vigente y verificada. La emisión y personalización federativa requieren su flujo autorizado.": [
+    "Design based on a valid, verified licence. Federation issuance and customization require the authorized workflow.",
+    "Modèle basé sur une licence valide et vérifiée. L’émission et la personnalisation fédérales nécessitent le processus autorisé.",
+    "Design baseado numa licença válida e verificada. A emissão e personalização federativas exigem o fluxo autorizado.",
+    "Design basato su una licenza valida e verificata. Emissione e personalizzazione federali richiedono il processo autorizzato.",
+    "Design auf Grundlage einer gültigen, geprüften Lizenz. Ausstellung und Anpassung durch den Verband erfordern den autorisierten Ablauf.",
+    "แบบบัตรอ้างอิงใบอนุญาตที่ยังมีผลและผ่านการตรวจสอบ การออกและปรับแต่งบัตรโดยสหพันธ์ต้องผ่านขั้นตอนที่ได้รับอนุญาต",
+    "Disenyong batay sa balido at beripikadong lisensya. Kailangan ang awtorisadong proseso para sa pag-isyu at pag-customize ng pederasyon."
+  ],
+  "Fichas deportivas públicas de peleadores, récord e historial competitivo.": [
+    "Public fighter records, fight records and competitive history.",
+    "Fiches sportives publiques des combattants, palmarès et historique compétitif.",
+    "Fichas desportivas públicas de lutadores, resultados e histórico competitivo.",
+    "Schede sportive pubbliche dei combattenti, record e storico agonistico.",
+    "Öffentliche Sportprofile von Kämpfern, Kampfbilanz und Wettkampfverlauf.",
+    "ข้อมูลนักสู้สาธารณะ สถิติการต่อสู้และประวัติการแข่งขัน",
+    "Pampublikong tala ng mga manlalaban, rekord ng laban at kasaysayan ng kompetisyon."
+  ],
+  "Todos los perfiles": [
+    "All profiles",
+    "Tous les profils",
+    "Todos os perfis",
+    "Tutti i profili",
+    "Alle Profile",
+    "ทุกโปรไฟล์",
+    "Lahat ng profile"
+  ],
+  "perfiles recibidos": [
+    "profiles received",
+    "profils reçus",
+    "perfis recebidos",
+    "profili ricevuti",
+    "erhaltene Profile",
+    "โปรไฟล์ที่ได้รับ",
+    "natanggap na profile"
+  ],
+  "Organizadores y eventos": [
+    "Organizers and events",
+    "Organisateurs et événements",
+    "Organizadores e eventos",
+    "Organizzatori ed eventi",
+    "Veranstalter und Veranstaltungen",
+    "ผู้จัดและกิจกรรม",
+    "Mga organizer at event"
+  ],
+  "Cada cola conserva sus permisos, evidencias y revisión. El filtro siguiente solo actúa sobre las solicitudes de perfiles recibidas.": [
+    "Each queue retains its permissions, evidence and review. The filter below applies only to received profile requests.",
+    "Chaque file conserve ses autorisations, preuves et contrôle. Le filtre ci-dessous ne concerne que les demandes de profil reçues.",
+    "Cada fila mantém as suas permissões, evidências e revisão. O filtro abaixo aplica-se apenas aos pedidos de perfil recebidos.",
+    "Ogni coda mantiene autorizzazioni, prove e revisione. Il filtro seguente si applica solo alle richieste di profilo ricevute.",
+    "Jede Warteschlange behält ihre Berechtigungen, Nachweise und Prüfung. Der folgende Filter gilt nur für eingegangene Profilanträge.",
+    "แต่ละคิวคงสิทธิ์ หลักฐาน และการตรวจสอบของตนไว้ ตัวกรองด้านล่างใช้กับคำขอโปรไฟล์ที่ได้รับเท่านั้น",
+    "Pinananatili ng bawat pila ang mga pahintulot, ebidensya at pagsusuri nito. Ang filter sa ibaba ay para lamang sa mga natanggap na kahilingan sa profile."
+  ],
+  "FEDERACIÓN · PRIVADO": [
+    "FEDERATION · PRIVATE",
+    "FÉDÉRATION · PRIVÉ",
+    "FEDERAÇÃO · PRIVADO",
+    "FEDERAZIONE · PRIVATO",
+    "VERBAND · PRIVAT",
+    "สหพันธ์ · ส่วนตัว",
+    "PEDERASYON · PRIBADO"
+  ],
+  "Vista previa de diseño. No es una credencial emitida ni un QR verificable.": [
+    "Design preview. Not an issued credential or a verifiable QR code.",
+    "Aperçu du modèle. Ce n’est ni un titre émis ni un QR vérifiable.",
+    "Pré-visualização do design. Não é uma credencial emitida nem um QR verificável.",
+    "Anteprima del design. Non è una credenziale emessa né un QR verificabile.",
+    "Designvorschau. Kein ausgestellter Ausweis und kein überprüfbarer QR-Code.",
+    "ตัวอย่างแบบบัตร ไม่ใช่บัตรที่ออกแล้วหรือ QR ที่ตรวจสอบได้",
+    "Preview ng disenyo. Hindi ito inisyung kredensyal o nabeberipikang QR."
+  ]
+});
 const LOCALES=["en","fr","pt","it","de","th","fil"];
 export function localizeR339(source,locale){const index=LOCALES.indexOf(String(locale||'').split('-')[0]);if(index<0)return '';const hit=R339_COPY[source];if(hit)return hit[index]||'';const q=String(source).match(/^Sin resultados para «(.+)»$/);if(q)return showcasePublicExtra(locale).none(q[1]);return '';}

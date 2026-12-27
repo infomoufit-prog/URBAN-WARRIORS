@@ -105,8 +105,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 104,
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c"
+          "line": 105,
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52"
         }
       ],
       "review_status": "source_reviewed"
@@ -790,7 +790,8 @@
       "meaning": "La Federación tiene su espacio e información propios. La licencia requiere su ámbito, estado y validación; no se deduce de una insignia social.",
       "steps": [
         "Revisa el contexto de Federación.",
-        "Consulta el expediente o solicitud que corresponda con tu rol autorizado."
+        "Consulta el expediente o solicitud que corresponda con tu rol autorizado.",
+        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica."
       ],
       "checks": [
         "No confirmes vigencia o aprobación de una licencia sin el dato verificado."
@@ -798,8 +799,13 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "f6e255b70f0ff7c40a5d487ac3c988c2c02d308f209364bfe13f299afc8c96fd",
+          "sha256": "219ce37ed64f647d38c047d1f57ca84dd189a55ad22a34f4859d52225a6e43ea",
           "line": 52
+        },
+        {
+          "path": "web/js/ui/federation-card.js",
+          "line": 1,
+          "sha256": "54da1e5cd0afa176f409af27ed1a481247d1a64fbedaf5da13f76ef0cbc34238"
         }
       ],
       "review_status": "source_reviewed"
@@ -988,7 +994,8 @@
       "meaning": "El chatbot puede explicar el procedimiento de privacidad, pero no debe solicitar contraseñas ni ejecutar por sí solo decisiones sensibles sobre cuentas o menores.",
       "steps": [
         "Utiliza el canal y trámite autorizado para tu solicitud.",
-        "Facilita solo la información necesaria para identificar el problema."
+        "Facilita solo la información necesaria para identificar el problema.",
+        "En Gestionar cuenta → Privacidad y soporte, revisa las autorizaciones de fotografía de alta/vinculación. Puedes retirar el uso privado y la intención de publicación por separado; el permiso de impresión con foto queda retirado junto con el privado. La cuenta y la vinculación permanecen. La retirada de una intención no equivale a borrar una publicación pública ya existente: utiliza su propia opción de retirada."
       ],
       "checks": [
         "Una autorización del club no sustituye el permiso de acceso a los datos de otro usuario."
@@ -996,8 +1003,8 @@
       "sources": [
         {
           "path": "web/js/modules/support-privacy.js",
-          "line": 82,
-          "sha256": "f7f7d9159e4528ba9871b9c7d5e5854060e6d16102e20e78af4325617a3f80ca"
+          "line": 83,
+          "sha256": "23aa9e50d600b2f5258d4aec03ae1f69cb2637b32a046304a36608530cd13d49"
         }
       ],
       "review_status": "source_reviewed"

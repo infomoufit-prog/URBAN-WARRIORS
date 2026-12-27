@@ -8,6 +8,7 @@ import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 // optional sections of that same profile; they are not a second profile model.
 import { repos } from '../core/repositories.js';
 import {state} from '../core/state.js';
+import {accountContextKey} from '../core/account-context.js';
 import { esc, dtFmt, humanError } from '../core/utils.js';
 import { identityTypeLabel, resolveIdentityMedia, initials } from '../core/identity-context.js';
 import { openDetail, openForm, confirmDialog, toast, setError, setMainHtml, pageHeader, openImmersiveMedia } from '../ui/components.js';
@@ -113,7 +114,7 @@ function personFacetsSection(profile){
     }
   }
   const credentials=meaningful.flatMap(f=>arr(f.public_credentials));
-  const credentialHtml=credentials.length?`<div class="kx-profile-facts">${credentials.map(cr=>`<p><strong>${esc(PROFESSIONAL_SPECIALTY_LABEL[cr.specialty_code]||cr.specialty_code||'Credencial')}</strong> · ${esc(cr.credential_type||'Acreditación')} · ${esc(cr.issuer||'Entidad emisora')}${cr.reference_public?` · ${esc(cr.reference_public)}`:''}${cr.expires_on?` · vigente hasta ${esc(cr.expires_on)}`:''}${cr.verification_url?` · <a href="${esc(cr.verification_url)}" target="_blank" rel="noopener noreferrer">verificar en la fuente oficial</a>`:''}</p>`).join('')}</div>`:'';
+  const credentialHtml=credentials.length?`<div class="kx-profile-facts">${credentials.map(cr=>`<p><strong>${esc(PROFESSIONAL_SPECIALTY_LABEL[cr.specialty_code]||cr.specialty_code||'Credencial')}</strong> · ${esc(cr.credential_type||'Acreditación')} · ${esc(cr.issuer||'Entidad emisora')}${cr.reference_public?` · ${esc(cr.reference_public)}`:''}${cr.expires_on?` · vigente hasta ${esc(cr.expires_on)}`:''}${safeExternal(cr.verification_url)?` · <a href="${esc(safeExternal(cr.verification_url))}" target="_blank" rel="noopener noreferrer">verificar en la fuente oficial</a>`:''}</p>`).join('')}</div>`:'';
   return `<section class="kx-person-facets"><h4>Identidades y capacidades KOMBAX</h4><div class="row-actions">${badges.join('')}</div>${credentialHtml}<small class="muted">Una sola identidad pública. Las capacidades y credenciales se verifican por separado.</small></section>`;
 }
 function discoveryAvailability(profile){
@@ -127,11 +128,11 @@ function discoveryAvailability(profile){
   const declared=d.profile_type==='competitor'&&(d.fight_count_declared!=null||d.wins_declared!=null||d.losses_declared!=null||d.draws_declared!=null)?`<small class="kx-discovery-declared">${t('profile.public.declaredCompetition')} · ${d.fight_count_declared!=null?`${t('profile.public.fightsCount',{count:Number(d.fight_count_declared)})} · `:''}${t('profile.public.record',{wins:Number(d.wins_declared||0),losses:Number(d.losses_declared||0),draws:Number(d.draws_declared||0)})}</small>`:'';
   return `<div class="kx-public-discovery"><div class="kx-public-discovery-head"><div><span>KOMBAX DISCOVERY</span><strong>${esc(label)}</strong></div><span class="kx-discovery-status ${esc(klass)}">${esc(label)}</span></div>${d.availability_reason?`<p>${esc(d.availability_reason)}</p>`:''}${tags.length?`<div class="kx-discovery-tags">${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${declared}${d.max_travel_km!=null?`<small>${t('profile.public.declaredTravel',{km:Number(d.max_travel_km)})}</small>`:''}${slots.length?`<div class="kx-public-discovery-slots"><b>${t('profile.public.publishedDates')}</b>${slots.map(x=>`<span>${esc(dtFmt(x.starts_at))} → ${esc(dtFmt(x.ends_at))}${x.note?` · ${esc(x.note)}`:''}</span>`).join('')}</div>`:''}${profile.own?`<button type="button" class="btn btn-ghost btn-sm" id="kx-public-discovery-edit">${t('profile.public.editAvailability')}</button>`:''}</div>`;
 }
-function profileArticle(p,{usage=null}={}){
+function profileArticle(p,{usage=null,allowPersonalSportId=false}={}){
   const banner=resolveIdentityMedia(p,'banner');const type=p.perfil_tipo||p.sujeto_tipo;const profileTheme=type==='club'?themeDefinition(p.theme_id):null;const verification=verificationVisual(type,p.verificado);
   return `<article class="kx-public-profile ${verification==='competitor'?'is-verified-competitor':''} ${verification==='member'?'is-member':''} ${profileTheme?esc(profileTheme.className):''}" ${profileTheme?`data-club-theme="${esc(profileTheme.id)}"`:''}>
     <div class="kx-public-profile-hero">${banner?`<img class="kx-public-banner${p.banner_media_id?' kx-media-frame-img':''}" src="${esc(banner)}" alt="" ${p.banner_media_id?mediaFrameAttrs(p.banner_media_presentation,'banner').replace('class="kx-media-frame-img"',''):`style="${esc(bannerPositionStyle(p))}"`}>`:'<div class="kx-public-banner fallback"></div>'}${verification==='competitor'?`<span class="kx-competitor-hero-badge" aria-label="${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}">${icon('shieldCheck',{size:17})}<span>${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}</span></span>`:''}${p.own?`<button type="button" class="kx-profile-manage-trigger" id="kx-public-manage-profile" aria-label="${esc(t('profile.public.manageProfile'))}">${icon('settings',{size:17})}<span>${t('profile.public.manage')}</span></button>`:''}<div class="kx-public-avatar">${avatar(p)}</div></div>
-    <div class="kx-public-title"><div><span class="page-kicker">${esc(identityTypeLabel[type]||type||'KOMBAX')}</span><h3>${esc(p.nombre_publico)}</h3><div data-kx-sid-social="${esc(p.id)}"></div>${p.own&&state.session?.id&&!state.session?.support_mode&&['competidor','profesional','miembro','espectador'].includes(type)?'<button type="button" class="btn btn-ghost btn-sm" data-kx-open-personal-sport-id>KOMBAX Sport ID</button>':''}${verification==='organization'?`<span class="kx-organization-verified">${icon('shieldCheck',{size:15})}${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}</span>`:''}${p.bio?`<p ${contentTranslationAttrs({contentId:p.id,contentType:'public_profile_bio',fieldName:'bio',sourceLocale:p.source_locale||p.idioma||'',visibility:'public'})}>${esc(p.bio)}</p>`:''}</div></div>
+    <div class="kx-public-title"><div><span class="page-kicker">${esc(identityTypeLabel[type]||type||'KOMBAX')}</span><h3>${esc(p.nombre_publico)}</h3><div data-kx-sid-social="${esc(p.id)}"></div>${allowPersonalSportId&&p.own&&state.session?.id&&!state.session?.support_mode&&['competidor','profesional','miembro','espectador','media'].includes(type)?'<button type="button" class="btn btn-ghost btn-sm" data-kx-open-personal-sport-id>KOMBAX Sport ID</button>':''}${verification==='organization'?`<span class="kx-organization-verified">${icon('shieldCheck',{size:15})}${esc(t('profile.public.verifiedBy',{type:identityTypeLabel[type]||type}))}</span>`:''}${p.bio?`<p ${contentTranslationAttrs({contentId:p.id,contentType:'public_profile_bio',fieldName:'bio',sourceLocale:p.source_locale||p.idioma||'',visibility:'public'})}>${esc(p.bio)}</p>`:''}</div></div>
     ${core(p)}
     ${p.member_variant&&type!=='miembro'?core({...p.member_variant,album:p.album}):''}
     ${personFacetsSection(p)}
@@ -302,7 +303,7 @@ function openPublicAlbum(p){
 }
 
 function bindProfileActions(root,p,{onRefresh,legal=false}={}){
-  bindPublicAlbum(root,p);bindProfilePostMedia(root);void import('../ui/sport-id.js').then(m=>m.fillSportIdBadges(root)).catch(()=>{});root.querySelector('[data-kx-open-personal-sport-id]')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId({profileId:p.perfil_directo_id||null})).catch(()=>{}));
+  bindPublicAlbum(root,p);bindProfilePostMedia(root);void import('../ui/sport-id.js').then(m=>m.fillSportIdBadges(root)).catch(()=>{});root.querySelector('[data-kx-open-personal-sport-id]')?.addEventListener('click',()=>{const key=accountContextKey(state.session);if(!p.own||!root.isConnected||state.session?.support_mode)return;void import('../ui/sport-id.js').then(m=>{if(root.isConnected&&key===accountContextKey(state.session)&&!state.session?.support_mode)m.openSportId({profileId:p.perfil_directo_id||null});}).catch(setError);});
   root.querySelector('#kx-public-manage-profile')?.addEventListener('click',()=>openProfileManagement(p,{onRefresh,legal}));
   root.querySelector('#kx-public-album-more')?.addEventListener('click',()=>openPublicAlbum(p));
   root.querySelector('#kx-public-network')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{await requestNetworkConnection(p,{onSent:()=>{b.textContent='Solicitud enviada';}});}finally{if(b.isConnected&&b.textContent!=='Solicitud enviada')b.disabled=false;}});
@@ -335,19 +336,22 @@ async function enrichPersonalCapabilities(p){
   })));
   const own=p.capability_profiles.find(v=>v.id===p.id);if(own){p.discovery=own.discovery;p.event_history=own.event_history;}
 }
-export async function openKombaxPublicProfile(socialId){
+let profileOpenSequence=0;
+export async function openKombaxPublicProfile(socialId,{isCurrent=()=>true}={}){
+  const sequence=++profileOpenSequence,key=accountContextKey(state.session),current=()=>sequence===profileOpenSequence&&key===accountContextKey(state.session)&&isCurrent();
   try{
     const p=await repos.kombaxSocial.publicProfile(socialId);if(!p?.id)throw new Error('El perfil público no está disponible.');const type=p.perfil_tipo||p.sujeto_tipo;const usage=p.own?await repos.kombaxSocial.quota(p.id).catch(()=>null):null;
     p.person_facets=await repos.discovery.personFacets(p.id).catch(()=>null);
     await enrichPersonalCapabilities(p);
     if(type==='marca'&&p.perfil_directo_id)p.brand_business=await repos.brandBusiness.publicProfile(p.perfil_directo_id).catch(()=>null);
     const sportId=await import('../core/backend.js').then(m=>m.backend.globalReadRpc('kx_sport_by_social_r280',{p_social:p.id})).catch(()=>null);
+    if(!current())return null;
     const canOpenFederation=type==='federacion' && /^[0-9a-f-]{36}$/i.test(String(p.perfil_directo_id||''));
     const modal=openDetail({title:p.nombre_publico,subtitle:`Perfil público KOMBAX · ${identityTypeLabel[type]||type}`,body:profileArticle(p,{usage})+(sportId?'<div class="row-actions"><button class="btn btn-ghost" id="kx-open-sport-card">Abrir carnet deportivo</button></div>':'')+(canOpenFederation?'<div class="row-actions"><button class="btn btn-ghost" id="kx-open-fed-directory">Ver deportistas de esta federación</button></div>':''),actions:profileActions(p),width:'980px',className:'kx-public-profile-modal'});
     modal.wrap.querySelector('#kx-open-sport-card')?.addEventListener('click',()=>{modal.close?.();void import('./sport-directory.js').then(m=>m.openSportDetail(sportId));});
     modal.wrap.querySelector('#kx-open-fed-directory')?.addEventListener('click',()=>{modal.close?.();void import('./sport-directory.js').then(m=>m.renderSportDirectory({issuer:p.perfil_directo_id,view:'catalog',onBack:()=>openKombaxPublicProfile(p.id)}));});
     bindProfileActions(modal.wrap,p,{onRefresh:async()=>{modal.close?.();setTimeout(()=>openKombaxPublicProfile(p.id),120);}});return p;
-  }catch(error){setError(error);return null;}
+  }catch(error){if(current())setError(error);return null;}
 }
 
 export async function renderOwnKombaxProfilePage(socialId,{extraHtml='',bindExtra,identityHero=false,isCurrent=()=>true,onRefresh=null}={}){
@@ -357,8 +361,8 @@ export async function renderOwnKombaxProfilePage(socialId,{extraHtml='',bindExtr
     await enrichPersonalCapabilities(p);
     if(type==='marca'&&p.perfil_directo_id)p.brand_business=await repos.brandBusiness.publicProfile(p.perfil_directo_id).catch(()=>null);
     if(!isCurrent())return null;
-    const refresh=onRefresh||(()=>renderOwnKombaxProfilePage(p.id,{extraHtml,bindExtra,identityHero}));
-    setMainHtml(`${identityHero?brandHero({area:'profile',headline:t('navigation.routes.profile'),body:p.nombre_publico||'KOMBAX'}):''}${profileArticle(p,{usage})}${extraHtml}`);
+    const refresh=onRefresh||(()=>renderOwnKombaxProfilePage(p.id,{extraHtml,bindExtra,identityHero,isCurrent}));
+    setMainHtml(`${identityHero?brandHero({area:'profile',headline:t('navigation.routes.profile'),body:p.nombre_publico||'KOMBAX'}):''}${profileArticle(p,{usage,allowPersonalSportId:true})}${extraHtml}`);
     const root=document.getElementById('main-view');if(root){bindProfileActions(root,p,{onRefresh:refresh,legal:true});await bindExtra?.(root,p,refresh);}return p;
   }catch(error){if(!isCurrent())return null;setError(error);setMainHtml(`${pageHeader('Mi perfil')}<div class="empty"><strong>No se pudo abrir tu perfil KOMBAX</strong><p>${esc(humanError(error)||'Inténtalo de nuevo.')}</p></div>`);return null;}
 }

@@ -111,19 +111,22 @@
         "Busca al alumno por nombre o grupo.",
         "Abre su ficha para consultar datos y contexto deportivo.",
         "Edita únicamente los campos permitidos por tu rol.",
-        "Si tu rol permite emitir Sport ID, abre Alumnos y elige KOMBAX Sport ID; verifica los alumnos elegibles antes de emitir un carnet de nivel 1.",
+        "KOMBAX Sport ID es personal: cada titular elegible lo solicita desde Mi perfil o Mis espacios. En Alumnos el club gestiona únicamente su carnet privado y las propuestas deportivas autorizadas.",
         "En gestión de alumnos prepara altas o revisa archivos; compara las fichas y los posibles duplicados antes de confirmar.",
         "Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.",
         "En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.",
         "El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.",
-        "Tras autorización vigente, el club puede emitir una credencial propia. Impresión y foto local opcional tienen consentimientos separados. Si se autoriza retrato, revisa que corresponde al titular; se conserva solo en el dispositivo durante la vista, no se guarda en Storage. Revocación o cambio de vínculo invalida la copia digital/QR.",
+        "Tras autorización vigente, el club puede emitir su credencial propia. Impresión y foto local opcional tienen consentimientos separados. El retrato de impresión local no se guarda en Storage; la fotografía privada persistente es una función independiente. Revocación o cambio de vínculo invalida la copia digital/QR.",
         "En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.",
-        "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas."
+        "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.",
+        "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
+        "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
+        "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas."
       ],
       "rules": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
         "Los datos familiares, administrativos y económicos están separados por permisos.",
-        "El servidor exige 16 años cumplidos, cuenta propia vinculada, alumno activo del club y permisos del emisor. Los niveles superiores corresponden exclusivamente a Owner."
+        "Sport ID exige 16 años cumplidos y una cuenta propia elegible; los niveles superiores corresponden exclusivamente a Owner. El carnet privado de club sigue sus propios permisos y consentimiento."
       ],
       "scope": "club",
       "memberOnly": false
@@ -707,7 +710,9 @@
         "Lee la versión vigente antes de aceptar o retirar un consentimiento.",
         "Usa el centro de eliminación si necesitas iniciar el cierre de tu cuenta.",
         "El retiro de una fotografía privada de Sport ID desactiva inmediatamente su acceso y programa eliminación segura. Las copias impresas ya distribuidas no pueden eliminarse a distancia. El retiro de cuenta se conserva como acceso independiente si la función se activa posteriormente. No hay foto persistente de 16–17 ni exposición de menores.",
-        "Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. El módulo y el retrato permanecen desactivados hasta revisión de la migración y procedimiento de tutela."
+        "Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. El almacenamiento persistente conserva su propio permiso y disponibilidad.",
+        "El titular o tutor puede retirar el permiso de almacenamiento persistente del retrato privado; la retirada invalida nuevas cargas y pone en cola la eliminación privada del archivo. La función debe estar disponible con su permiso de retirada, incluso si se desactiva la emisión.",
+        "En Gestionar cuenta → Privacidad y soporte, revisa las autorizaciones de fotografía de alta/vinculación. Puedes retirar el uso privado y la intención de publicación por separado; el permiso de impresión con foto queda retirado junto con el privado. La cuenta y la vinculación permanecen. La retirada de una intención no equivale a borrar una publicación pública ya existente: utiliza su propia opción de retirada."
       ],
       "rules": [
         "Autorización de imagen y normas de comunidad son consentimientos diferenciados.",
@@ -770,7 +775,9 @@
       "steps": [
         "Entra en Cuotas.",
         "Comprueba el periodo y el estado de cada mensualidad.",
-        "Abre el recibo o justificante cuando exista un cobro registrado."
+        "Abre el recibo o justificante cuando exista un cobro registrado.",
+        "Si eres titular o tutor vinculado, desde Mis pagos selecciona una cuota propia y pulsa Comunicar pago. Indica el método, fecha e importe que realmente pagaste; puedes adjuntar un justificante de hasta 5 MB si el formulario lo admite.",
+        "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club."
       ],
       "rules": [
         "Solo puedes consultar información económica asociada a tu propia ficha.",
@@ -966,11 +973,13 @@
         "Gestiona tu álbum y comprueba la parte privada del club separada debajo de tu ficha pública.",
         "Desde Mi perfil o Mis espacios, abre KOMBAX Sport ID para solicitar o imprimir la acreditación física si tienes 16 años cumplidos.",
         "El carnet deportivo digital y el Sport ID físico imprimible son independientes; revisa titular, estado y vigencia. El QR de una copia privada se omite si no corresponde.",
-        "Sport ID desde 16 años cumplidos con cuenta propia elegible; los niveles superiores requieren aprobación Owner. Un club solo puede emitir para su alumno activo vinculado.",
+        "Sport ID desde 16 años cumplidos con cuenta propia elegible; los niveles superiores requieren aprobación Owner. Solo lo solicita el titular; ni club ni federación emiten Sport ID.",
         "Sport ID físico: nivel 1 automático cuando reúne los requisitos; los niveles 2 y 3 pasan por Owner. Una copia impresa o descargada anteriormente no puede retirarse del papel, pero el QR se invalida con revocación.",
         "El retrato de Sport ID es independiente del avatar y del carnet digital. La foto local no se sube; el guardado privado opcional para titular adulto exige consentimiento específico y la nueva capacidad verificada. Para 16 y 17 años, foto exclusivamente local y sin publicación automática. No se ha habilitado persistencia en producción.",
         "Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.",
-        "El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente."
+        "El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.",
+        "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
+        "En Mi perfil de la cuenta familiar autorizada, selecciona el carnet privado de cada hijo de forma independiente. La identidad pública de la cuenta no cambia al cambiar de hijo."
       ],
       "rules": [
         "Mi perfil y tu perfil KOMBAX Social son la misma identidad pública; no existe un segundo perfil deportivo visible.",
@@ -1201,7 +1210,8 @@
         "En revisión aislada DEMO 20211: el organizador solicita aval y participación a la entidad exacta; cada club acepta su propio ámbito y cupo. Un cambio material del evento invalida la aceptación anterior. Una aceptación no habilita publicación oficial ni concede una licencia.",
         "En Mis licencias, el titular adulto puede revisar y confirmar autorización para ese evento, inscripción y licencia exactos, y retirarla. Sin licencia vigente, titular, inscripción y consentimiento comprobados no se declara apto. Alta delegada de inscritos y publicación oficial aún no certificadas.",
         "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
-        "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club."
+        "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
+        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica."
       ],
       "rules": [],
       "roles": [
@@ -1520,7 +1530,8 @@
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
         "Un perfil público gratuito no habilita por sí solo la venta ni el cobro.",
-        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos."
+        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos.",
+        "En Centro de vendedor, el entorno Stripe se consulta para el proveedor exacto. Sandbox es un modo de prueba, no confirma que la cuenta esté activada ni permite cobros reales. Entorno sin confirmar indica que no se pudo comprobar el modo; revisa la cuenta, contrato, plan y métodos antes de operar."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

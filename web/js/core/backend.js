@@ -524,13 +524,13 @@ export const backend={
     if(!client.session?.access_token)throw new AuthExpiredError();
     return client.rpc('app_kombax_alumno_aceptar_r59',{p_codigo:String(code||'').trim()});
   },
-  async studentCardOnboardingInfo(code){
+  async studentCardOnboardingInfo(code,photos=false){
     if(!client.session?.access_token)throw new AuthExpiredError();
-    return client.rpc('kx_club_card_onboarding_info_v1',{p_codigo:String(code||'').trim()});
+    return client.rpc(photos?'kx_club_card_onboarding_info_v2':'kx_club_card_onboarding_info_v1',{p_codigo:String(code||'').trim()});
   },
   async acceptStudentMembershipWithCard(code,args){
     if(!client.session?.access_token)throw new AuthExpiredError();
-    return client.rpc(Object.hasOwn(args||{},'p_directory_authorize')?'kx_club_fighter_accept_invitation_v1':'kx_club_card_accept_invitation_v1',{p_codigo:String(code||'').trim(),...args});
+    return client.rpc(Object.hasOwn(args||{},'p_photo_version')?'kx_club_card_accept_invitation_v2':Object.hasOwn(args||{},'p_directory_authorize')?'kx_club_fighter_accept_invitation_v1':'kx_club_card_accept_invitation_v1',{p_codigo:String(code||'').trim(),...args});
   },
   async acceptTeamInvitation(code){
     if(!client.session?.access_token)throw new AuthExpiredError();

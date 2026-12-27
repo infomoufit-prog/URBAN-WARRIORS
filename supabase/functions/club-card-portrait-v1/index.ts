@@ -37,4 +37,5 @@ async function maintenanceAuthorized(request:Request){
  const encode=(s:string)=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(a=>new Uint8Array(a));
  const [a,b]=await Promise.all([encode(secret),encode(provided)]);let diff=0;for(let i=0;i<a.length;i++)diff|=a[i]^b[i];return diff===0;
 }
-Deno.serve(createClubPortraitTransport({enabled:()=>ready()&&Deno.env.get('KX_ENABLE_CLUB_CARD_PERSISTENT_PORTRAIT')==='true',origins,authenticate:auth,rpc,storage,codec:jpeg,maintenanceAuthorized}));
+// The DB is the explicit photo kill switch. The separate maintenance gate fails every stale write closed.
+Deno.serve(createClubPortraitTransport({enabled:()=>ready(),origins,authenticate:auth,rpc,storage,codec:jpeg,maintenanceAuthorized}));

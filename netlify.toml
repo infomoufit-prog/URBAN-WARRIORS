@@ -33,8 +33,13 @@
   KX_ENABLE_PRIVATE_CLUB_CARDS_PRODUCTION = "true"
   KX_ENABLE_CLUB_CARD_ONBOARDING_PRODUCTION = "true"
   KX_ENABLE_CLUB_CARD_ONBOARDING_WITHDRAWALS_PRODUCTION = "true"
+  # Scope-specific registration choices and independent withdrawal RPCs deployed 20261227012513.
+  KX_ENABLE_CLUB_CARD_PHOTO_ONBOARDING_20226_PRODUCTION = "true"
+  KX_ENABLE_CLUB_CARD_PHOTO_CHOICES_WITHDRAWALS_20226_PRODUCTION = "true"
   # Optional local portrait needs its own explicit consent; keep closed for first activation.
   KX_ENABLE_PRIVATE_CLUB_CARD_LOCAL_PORTRAIT_PRODUCTION = "true"
+  # UI availability explicitly shipped; actual writes require verified DB maintenance and operator activation.
+  KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PRODUCTION = "true"
   # Review-only rollout gates. The withdrawal route must precede delegated publication.
   KX_ENABLE_CLUB_FIGHTER_DELEGATION_PRODUCTION = "true"
   KX_ENABLE_CLUB_FIGHTER_DELEGATION_WITHDRAWALS_PRODUCTION = "true"

@@ -29,6 +29,7 @@ import {isManagedWorkspaceActive} from '../ui/personal-navigation.js';
 import { renderPlanServices } from './plan-services.js';
 import { contentTranslationAttrs, prewarmUserContentTranslations } from '../i18n/user-content-translation.js';
 import { paymentCenterSummaryHtml, bindPaymentCenter, openPaymentCenter } from './payments-center.js';
+import { sellerPaymentStatus } from '../core/seller-payment-status.js';
 import { analyticsSummaryHtml, openPremiumAnalytics, openReportsCenter } from '../ui/analytics-reports-r77.js';
 import { addShowcaseCartItem, cartBadgeHtml, openShowcaseCart, purchaseSelection, variantOptionsHtml } from './showcase-cart.js';
 import { openFinanceContext } from './finance-context.js';
@@ -142,7 +143,7 @@ function sellerApplicationEditable(status){return !['verified','suspended'].incl
 
 export async function openSellerCenter(brand){
   try{
-    const [data,connectSnapshot]=await Promise.all([repos.marketplace.sellerCenter(brand.id),repos.payments.paymentMethodsStatus('showcase_provider',brand.id).catch(()=>null)]),checks=data?.checks||{},base=data?.base_verification||{},app=data?.application||{},policies=Array.isArray(data?.policies)?data.policies:[],stripe=data?.stripe||connectSnapshot||{},sellerAccount=data?.seller_account||{},commercialAccess=data?.commercial_access||{};
+    const [data,connectSnapshot]=await Promise.all([repos.marketplace.sellerCenter(brand.id),repos.payments.paymentMethodsStatus('showcase_provider',brand.id).catch(()=>null)]),checks=data?.checks||{},base=data?.base_verification||{},app=data?.application||{},policies=Array.isArray(data?.policies)?data.policies:[],stripe=sellerPaymentStatus(data?.stripe,connectSnapshot),sellerAccount=data?.seller_account||{},commercialAccess=data?.commercial_access||{};
     const sellerActive=sellerAccount.active===true||checks.selling_ready===true,commerceAllowed=commercialAccess.commerce_allowed===true,checkoutAvailable=commercialAccess.checkout_available===true||(sellerActive&&commerceAllowed),planCode=commercialAccess.plan_code||'';
     const policyHtml=policies.map(p=>`<article class="kx-market-policy ${p.accepted?'accepted':''}"><header><div><strong>${esc(p.title)}</strong><small>Versión ${esc(p.version)} · ${p.legal_review_status==='approved'?'Revisión jurídica aprobada':'Borrador QA · revisión jurídica pendiente'}</small></div>${statusBadge(p.accepted,'Aceptada','Pendiente de aceptar')}</header><details><summary>Leer documento</summary><p>${esc(p.body)}</p></details>${!p.accepted?`<button type="button" class="btn btn-primary btn-sm" data-seller-policy="${esc(p.code)}" data-policy-version="${esc(p.version)}">Aceptar documento</button>`:''}</article>`).join('');
     const body=`<div class="kx-seller-center">${sellerJourneyHtml(data)}

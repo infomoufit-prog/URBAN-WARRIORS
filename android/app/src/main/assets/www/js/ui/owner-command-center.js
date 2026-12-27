@@ -1,3 +1,4 @@
+import {ownerAnalyticsVisualCopy as AV} from '../i18n/owner-analytics-visual-copy.js';
 import {ownerCommandCenterCopy as C} from '../i18n/owner-command-center-copy.js';
 import {esc} from '../core/utils.js';
 import {icon} from './icons.js';
@@ -45,7 +46,7 @@ export function ownerHqLink({className='btn btn-ghost',label=C('hqOpen')}={}){re
 export function mountOwnerCommandCenter(box,{session,build,valid=()=>true}={}){
  if(!box?.isConnected||!session?.id||session.platform_admin!==true||!valid())return;
  const hero=document.createElement('section');hero.className='kx-owner-command-hero';
- hero.innerHTML=`<div class="kx-owner-hero-copy"><span>${esc(C('eyebrow'))}</span><h2>${esc(C('title'))}</h2><p>${esc(C('subtitle'))}</p><small>BUILD ${esc(Number.isInteger(Number(build))?String(build):'—')}</small><div class="kx-owner-hero-quick"><button type="button" class="btn btn-ghost" data-owner-analytics-shortcut aria-controls="owner-analytics">${icon('activity',{size:17})} ${esc(C('analyticsShortcut'))}</button></div></div><div class="kx-owner-hq-access" data-kx-owner-hq><div class="kx-owner-hq-logo">${icon('message',{size:24})}</div><div><h3>${esc(C('hqTitle'))}</h3><p>${esc(C('hqDesc'))}</p>${ownerHqLink({className:'btn btn-primary'})}<small>${esc(C('privateNote'))}</small></div></div>`;
+ hero.innerHTML=`<div class="kx-owner-hero-copy"><span>${esc(C('eyebrow'))}</span><h2>${esc(C('title'))}</h2><p>${esc(C('subtitle'))}</p><small>BUILD ${esc(Number.isInteger(Number(build))?String(build):'—')}</small><div class="kx-owner-hero-quick"><button type="button" class="btn btn-ghost" data-owner-analytics-shortcut aria-controls="owner-analytics">${icon('activity',{size:17})} ${esc(C('analyticsShortcut'))}</button><button type="button" class="btn btn-ghost" data-owner-report-shortcut aria-controls="owner-analytics">${icon('clipboard',{size:17})} ${esc(AV('reports'))}</button></div></div><div class="kx-owner-hq-access" data-kx-owner-hq><div class="kx-owner-hq-logo">${icon('message',{size:24})}</div><div><h3>${esc(C('hqTitle'))}</h3><p>${esc(C('hqDesc'))}</p>${ownerHqLink({className:'btn btn-primary'})}<small>${esc(C('privateNote'))}</small></div></div>`;
  const tabs=document.createElement('nav');tabs.className='kx-owner-section-nav';tabs.setAttribute('aria-label',C('quick'));
  tabs.innerHTML=Object.keys(groups).map(key=>`<button type="button" class="kx-owner-section-tab" data-owner-group="${key}" aria-pressed="false">${icon(groupIcons[key],{size:20})}<span><strong>${esc(C(key))}</strong><small>${esc(C(key+'Desc'))}</small></span></button>`).join('');
  const legacy=box.querySelector(':scope > .kx-owner-control-nav');if(!legacy)return;
@@ -64,7 +65,9 @@ export function mountOwnerCommandCenter(box,{session,build,valid=()=>true}={}){
   return true;
  };
  for(const button of tabs.querySelectorAll('[data-owner-group]'))button.addEventListener('click',()=>switchGroup(button.dataset.ownerGroup,{scroll:true}));
- hero.querySelector('[data-owner-analytics-shortcut]')?.addEventListener('click',()=>{if(switchGroup('intelligence'))box.querySelector('#owner-analytics')?.scrollIntoView({block:'start',behavior:'smooth'});});
+ const showAnalytics=(reports=false)=>{if(!switchGroup('intelligence'))return;const section=box.querySelector('#owner-analytics');if(!section)return;const panel=section.querySelector('#kx-owner-analytics-panel');for(const node of [section,panel].filter(Boolean)){node.classList.remove('is-collapsed');const toggle=node.querySelector(':scope > .section-title [data-owner-section-toggle]');toggle?.setAttribute('aria-expanded','true');const label=toggle?.querySelector('span');if(label)label.textContent=t('common.actions.close');}(reports?section.querySelector('.kx-owner-report-index')||section:section).scrollIntoView({block:'start',behavior:'smooth'});};
+ hero.querySelector('[data-owner-analytics-shortcut]')?.addEventListener('click',()=>showAnalytics());
+ hero.querySelector('[data-owner-report-shortcut]')?.addEventListener('click',()=>showAnalytics(true));
  mounts.set(box,switchGroup);switchGroup(activeBySession.get(session)||'overview');
  return switchGroup;
 }

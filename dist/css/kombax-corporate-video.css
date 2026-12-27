@@ -1,0 +1,27 @@
+/* Corporate hero enhancement: motion sits over the original still and behind text.
+   No styles target public-profile or any personalized workspace cover. */
+.kx-corporate-cover-video{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 35%;opacity:0;pointer-events:none;
+}
+.kx-corporate-cover-video.kx-corporate-cover-playing{opacity:1;}
+.kx-corporate-cover-toggle{
+  display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;
+  min-height:32px;padding:5px 12px;border:1px solid rgba(255,255,255,.55);
+  color:#fff;background:#10141beb;border-radius:999px;font:inherit;font-size:12px;cursor:pointer;
+}
+.kx-corporate-cover-toggle[hidden]{display:none!important;}
+.kx-corporate-cover-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.gateway-intro>.kx-corporate-cover-toggle,.kx-prepilot-home-stage-copy>.kx-corporate-cover-toggle{margin-top:10px;}
+.kx-workspace-cover.kx-corporate-video-mounted>.kx-workspace-cover-actions{z-index:2;}
+.kx-corporate-cover-floating{position:absolute;bottom:10px;right:10px;z-index:2;}
+.kx-corporate-portal-cover{min-height:0;margin:0 0 16px;max-width:1180px;}
+.kx-corporate-portal-cover .kx-workspace-banner{height:clamp(115px,20vw,240px)!important;width:100%;object-fit:cover;object-position:center 35%;aspect-ratio:auto!important;}
+@media(max-width:620px){
+  .kx-corporate-cover-video{object-position:center 30%;}
+  .kx-corporate-cover-toggle{min-height:36px;}
+  .kx-corporate-portal-cover .kx-workspace-banner{height:clamp(115px,38vw,180px)!important;}
+}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){
+  .kx-corporate-cover-video{display:none!important;}
+}

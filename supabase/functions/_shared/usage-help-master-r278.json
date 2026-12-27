@@ -40,8 +40,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -203,8 +203,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -217,7 +217,7 @@
       "prerequisites": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
         "Los datos familiares, administrativos y económicos están separados por permisos.",
-        "El servidor exige 16 años cumplidos, cuenta propia vinculada, alumno activo del club y permisos del emisor. Los niveles superiores corresponden exclusivamente a Owner."
+        "Sport ID personal tiene sus reglas de elegibilidad desde 16 años y niveles superiores reservados a Owner. El carnet privado de club admite menores con autorización específica del tutor legal verificado y conserva su propio ámbito."
       ],
       "steps": [
         "Busca al alumno por nombre o grupo.",
@@ -228,7 +228,7 @@
         "Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.",
         "En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Con permisos de gestión, el acceso indica si la capacidad está pendiente de activación. La emisión exige capacidad habilitada y consentimiento vigente. No es el Sport ID físico KOMBAX ni el carnet público de deportista.",
         "El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.",
-        "Tras autorización vigente, el club puede emitir una credencial propia. Impresión y foto local opcional tienen consentimientos separados. Si se autoriza retrato, revisa que corresponde al titular; se conserva solo en el dispositivo durante la vista, no se guarda en Storage. Revocación o cambio de vínculo invalida la copia digital/QR.",
+        "Tras autorización vigente, el club puede emitir su credencial propia. Impresión y foto local opcional tienen consentimientos separados. El retrato de impresión local no se guarda en Storage; la fotografía privada persistente es una función independiente. Revocación o cambio de vínculo invalida la copia digital/QR.",
         "En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.",
         "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.",
         "En Personas → Alumnos, seguimiento de invitaciones, Dirección o Secretaría puede revocar una invitación personal pendiente y crear otra para el correo correcto. El titular debe confirmar exactamente el correo invitado; revocar no elimina la ficha, la cuenta ni la matrícula. Competidor y Profesional son identidades de la cuenta en Mis espacios; los permisos del equipo se gestionan por separado.",
@@ -242,7 +242,9 @@
         "La delegación de publicar una ficha deportiva digital es distinta del carnet privado del club. El socio adulto vinculado puede autorizar una vez al club exacto en el flujo habilitado y retirarlo; el club también puede registrar evidencia documental específica vigente. No se genera otra ficha ni se publica automáticamente una anterior.",
         "Si el club acredita documentación previa para publicación deportiva, puede usar una referencia opaca y la fecha de firma y vigencia, sin subir un contrato externo. El sistema exige autorización específica para publicación sin registro y club/socio exactos; nunca usa la autorización interna de matrícula para inferir publicación ni publica fotos por delegación. La retirada está en Propuestas de mis clubes.",
         "Dentro del carnet privado del alumno, Diseño individual del carnet permite a Dirección/Coordinación escoger 13 paletas, combinar dos HEX o utilizar los colores de la plantilla del club. Los colores elegidos se guardan por carnet en la emisión y se editan independientemente, sin cambiar el QR ni las demás credenciales. La acción Seleccionar foto del alumno está junto a la vista previa; requiere autorización específica de retrato y copia imprimible vigente. La foto se procesa solo en el dispositivo y no sube a Storage.",
-        "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto."
+        "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
+        "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
+        "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -278,12 +280,12 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "5c1aa2b138312b8ec4733aa65e7ca177df835f782f4f21adba944f5ae56f3b30",
+          "sha256": "2d58a28a60375cce98c4bd4ba6dc677ed770f418aaf005f8f3fc024b0724ed54",
           "line": 119
         },
         {
@@ -300,6 +302,11 @@
           "path": "web/js/modules/sport-card-organizations.js",
           "sha256": "48c176eef54e896de3da3ca957877058d4ac0c89790d053d39b94ccd04f09ae5",
           "line": 78
+        },
+        {
+          "path": "web/js/ui/club-card-onboarding.js",
+          "line": 1,
+          "sha256": "04d5ffe43ed444b0bff15d0bb3da23d2d0ee4136cf3e2510859eddd7705a01cf"
         }
       ],
       "review_status": "source_reviewed",
@@ -1362,8 +1369,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -1465,7 +1472,8 @@
         "El retiro de una fotografía privada de Sport ID desactiva inmediatamente su acceso y programa eliminación segura. Las copias impresas ya distribuidas no pueden eliminarse a distancia. El retiro de cuenta se conserva como acceso independiente si la función se activa posteriormente. No hay foto persistente de 16–17 ni exposición de menores.",
         "Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. La foto local solo se habilita con la capacidad correspondiente y autorización específica de retrato; la retirada continúa disponible independientemente.",
         "La información de privacidad y los derechos se muestran en la vinculación personal, junto con la política vigente del club. El permiso de carnet, impresión y publicación pública no se confunden con la vinculación. Las autorizaciones de tutor pendientes y consentimientos vigentes pueden retirarse desde Gestionar cuenta → Privacidad y soporte, incluso si se desactiva emisión.",
-        "El titular o tutor puede retirar el permiso de almacenamiento persistente del retrato privado; la retirada invalida nuevas cargas y pone en cola la eliminación privada del archivo. La función debe estar disponible con su permiso de retirada, incluso si se desactiva la emisión."
+        "El titular o tutor puede retirar el permiso de almacenamiento persistente del retrato privado; la retirada invalida nuevas cargas y pone en cola la eliminación privada del archivo. La función debe estar disponible con su permiso de retirada, incluso si se desactiva la emisión.",
+        "En Gestionar cuenta → Privacidad y soporte, revisa las autorizaciones de fotografía de alta/vinculación. Puedes retirar el uso privado y la intención de publicación por separado; el permiso de impresión con foto queda retirado junto con el privado. La cuenta y la vinculación permanecen. La retirada de una intención no equivale a borrar una publicación pública ya existente: utiliza su propia opción de retirada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1487,8 +1495,8 @@
       "sources": [
         {
           "path": "web/js/modules/support-privacy.js",
-          "sha256": "f7f7d9159e4528ba9871b9c7d5e5854060e6d16102e20e78af4325617a3f80ca",
-          "line": 82
+          "sha256": "23aa9e50d600b2f5258d4aec03ae1f69cb2637b32a046304a36608530cd13d49",
+          "line": 83
         },
         {
           "path": "web/js/modules/account-security.js",
@@ -1522,7 +1530,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "5c1aa2b138312b8ec4733aa65e7ca177df835f782f4f21adba944f5ae56f3b30",
+          "sha256": "2d58a28a60375cce98c4bd4ba6dc677ed770f418aaf005f8f3fc024b0724ed54",
           "line": 119
         },
         {
@@ -1539,6 +1547,11 @@
           "path": "web/js/core/support-privacy-rpc.js",
           "sha256": "9a14150bd827dc97207f097d549758bb2399a046e9d5c17bf9bb6e269294f8d2",
           "line": 15
+        },
+        {
+          "path": "web/js/ui/club-card-photo-onboarding-privacy.js",
+          "line": 1,
+          "sha256": "138cad75fcfe38ef5790f91bb88ffa8d5b0919f4221a3a88ab556726143789e1"
         }
       ],
       "review_status": "source_reviewed",
@@ -1577,8 +1590,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -1617,8 +1630,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -1659,8 +1672,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         },
         {
           "path": "web/js/modules/finance.js",
@@ -1945,8 +1958,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -1985,8 +1998,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-          "line": 100
+          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+          "line": 101
         }
       ],
       "review_status": "source_reviewed",
@@ -2062,7 +2075,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "5c1aa2b138312b8ec4733aa65e7ca177df835f782f4f21adba944f5ae56f3b30",
+          "sha256": "2d58a28a60375cce98c4bd4ba6dc677ed770f418aaf005f8f3fc024b0724ed54",
           "line": 119
         },
         {
@@ -2654,7 +2667,7 @@
         "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
         "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
         "La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado.",
-        "El carnet privado federativo es independiente de Sport ID y de la ficha deportiva pública. La candidata ofrece una vista previa de la licencia exacta para usuarios con permiso de lectura; no constituye una emisión, QR verificable ni carnet descargable certificado."
+        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -2684,7 +2697,7 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "f6e255b70f0ff7c40a5d487ac3c988c2c02d308f209364bfe13f299afc8c96fd",
+          "sha256": "219ce37ed64f647d38c047d1f57ca84dd189a55ad22a34f4859d52225a6e43ea",
           "line": 52
         },
         {
@@ -2771,6 +2784,11 @@
           "path": "web/js/modules/event-publication.js",
           "sha256": "f82b78bf674dfe795319bc833d72fa2d60bc549d0a790f9bc368f9d45c679c53",
           "line": 14
+        },
+        {
+          "path": "web/js/ui/federation-card.js",
+          "line": 1,
+          "sha256": "54da1e5cd0afa176f409af27ed1a481247d1a64fbedaf5da13f76ef0cbc34238"
         }
       ],
       "review_status": "source_reviewed",

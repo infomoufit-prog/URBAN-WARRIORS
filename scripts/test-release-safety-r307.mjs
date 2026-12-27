@@ -198,11 +198,24 @@ if(await fs.stat(target).catch(()=>null)){
 }
 console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded; three isolated teaching cards');
 
- // Persistent club portrait must remain closed in every production artifact until real Storage QA.
+ // Persistent portrait UI may ship under explicit flags; actual upload remains independently gated by the DB proof.
  {
   const name='privateClubCardPersistentPortrait',base={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
   const caps=env=>releaseConfig(window.UW_CONFIG,env).release.backendCapabilities;
-  assert.equal(caps({CONTEXT:'production',KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PRODUCTION:'true',KX_ENABLE_PRIVATE_CLUB_CARDS_PRODUCTION:'true',KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PRODUCTION:'true'})[name],false);
+  assert.equal(caps({CONTEXT:'production',KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PRODUCTION:'true',KX_ENABLE_PRIVATE_CLUB_CARDS_PRODUCTION:'true',KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PRODUCTION:'true'})[name],true);
+  assert.equal(caps({CONTEXT:'production',KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PRODUCTION:'true'})[name],false);
+  assert.equal(caps({CONTEXT:'production',KX_ENABLE_PRIVATE_CLUB_CARDS_PRODUCTION:'true',KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PRODUCTION:'true'})[name],false);
   assert.equal(caps({...base,KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PREVIEW:'true'})[name],false);
   assert.equal(caps({...base,KX_ENABLE_PRIVATE_CLUB_CARD_PERSISTENT_PORTRAIT_PREVIEW:'true',KX_ENABLE_PRIVATE_CLUB_CARDS_PREVIEW:'true',KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PREVIEW:'true'})[name],true);
  }
+
+// Separate 20226 photo choices: no write without all onboarding/card withdrawal gates. The revocation path remains available independently.
+for(const [context,base] of [['PRODUCTION',{CONTEXT:'production'}],['PREVIEW',{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'}]]){
+ const keys=['CLUB_CARD_PHOTO_ONBOARDING_20226','CLUB_CARD_PHOTO_CHOICES_WITHDRAWALS_20226','CLUB_CARD_ONBOARDING','CLUB_CARD_ONBOARDING_WITHDRAWALS','PRIVATE_CLUB_CARDS','PRIVATE_CLUB_CARD_WITHDRAWALS'].map(n=>'KX_ENABLE_'+n+'_'+context);
+ const full=Object.fromEntries(keys.map(k=>[k,'true']));
+ const cap=env=>releaseConfig(window.UW_CONFIG,{...base,...env}).release.backendCapabilities;
+ assert.equal(cap({}).privateClubCardPhotoOnboarding20226,false);
+ assert.equal(cap({[keys[1]]:'true'}).privateClubCardPhotoChoicesWithdrawals20226,true);
+ assert.equal(cap(full).privateClubCardPhotoOnboarding20226,true);
+ for(const k of keys)assert.equal(cap({...full,[k]:'false'}).privateClubCardPhotoOnboarding20226,false);
+}

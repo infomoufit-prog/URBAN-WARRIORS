@@ -1715,8 +1715,8 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "f6e255b70f0ff7c40a5d487ac3c988c2c02d308f209364bfe13f299afc8c96fd",
-      "lines": 303,
+      "sha256": "219ce37ed64f647d38c047d1f57ca84dd189a55ad22a34f4859d52225a6e43ea",
+      "lines": 304,
       "exports": [
         {
           "name": "federationCsvCell",
@@ -1740,11 +1740,11 @@
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 295
+          "line": 296
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 300
+          "line": 301
         }
       ],
       "repositories": [
@@ -1784,7 +1784,7 @@
         "../core/account-context.js",
         "../ui/personal-navigation.js",
         "../core/federation-workspace.js",
-        "../core/federation-card-preview.js",
+        "../i18n/federation-card-copy.js",
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
@@ -1802,7 +1802,7 @@
         "./event-federation-coordination.js",
         "./event-communications.js",
         "./federation-statistics.js",
-        "../ui/club-card.js",
+        "../ui/federation-card.js",
         "./federation-renewals.js",
         "./federation-affiliations.js",
         "./federation-finance.js",
@@ -1812,6 +1812,7 @@
         "./event-federation-coordination.js",
         "./event-communications.js",
         ",label:",
+        "../ui/federation-card.js",
         "./event-club-registration.js",
         "./event-license-consent.js"
       ],
@@ -2653,6 +2654,19 @@
       "guide_ids": [
         "finance"
       ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/hq-media-portal.js",
+      "sha256": "46249b2291b88ce3934c88479c16421f4261327d684947534d66588d28f84fda",
+      "lines": 47,
+      "exports": [],
+      "repositories": [],
+      "imports": [
+        "../core/supabase.js",
+        "../i18n/hq-media-copy.js"
+      ],
+      "guide_ids": [],
       "review": "source_indexed_not_live_certification"
     },
     {
@@ -3593,6 +3607,27 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/owner-hq-moderation.js",
+      "sha256": "65094703d4644191b28cc99da641a79bd1c4ec15e30a5fcf611cf11d49afaa11",
+      "lines": 21,
+      "exports": [
+        {
+          "name": "mountOwnerHqModeration",
+          "line": 9
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../ui/components.js",
+        "../i18n/index.js",
+        "../i18n/hq-media-copy.js"
+      ],
+      "guide_ids": [],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/payments-center.js",
       "sha256": "a184ee74f38e04e8c5958ae0f2b62b023d97047fed62ed113f1aa42d1b3b00cf",
       "lines": 139,
@@ -3841,24 +3876,24 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
-      "lines": 227,
+      "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
+      "lines": 231,
       "exports": [
         {
           "name": "renderPortalDashboard",
-          "line": 100
+          "line": 101
         },
         {
           "name": "renderPortalSchedule",
-          "line": 130
+          "line": 131
         },
         {
           "name": "renderPortalRequests",
-          "line": 156
+          "line": 157
         },
         {
           "name": "renderPortalProfile",
-          "line": 180
+          "line": 181
         }
       ],
       "repositories": [
@@ -3895,6 +3930,7 @@
         "tariffs.list"
       ],
       "imports": [
+        "../i18n/federation-card-copy.js",
         "../i18n/club-card-copy.js",
         "../core/club-card-model.js",
         "../core/release-readiness.js",
@@ -3915,6 +3951,7 @@
         "./competition-preparation.js",
         "../core/member-enrollment.js",
         "../ui/sport-id.js",
+        "../ui/federation-card.js",
         "../ui/club-card.js"
       ],
       "guide_ids": [
@@ -5235,20 +5272,20 @@
     },
     {
       "path": "web/js/modules/support-privacy.js",
-      "sha256": "f7f7d9159e4528ba9871b9c7d5e5854060e6d16102e20e78af4325617a3f80ca",
-      "lines": 164,
+      "sha256": "23aa9e50d600b2f5258d4aec03ae1f69cb2637b32a046304a36608530cd13d49",
+      "lines": 168,
       "exports": [
         {
           "name": "supportContactMarkup",
-          "line": 29
+          "line": 30
         },
         {
           "name": "openSupportPrivacyCenter",
-          "line": 82
+          "line": 83
         },
         {
           "name": "supportQuickRow",
-          "line": 161
+          "line": 165
         }
       ],
       "repositories": [
@@ -5257,6 +5294,7 @@
         "supportPrivacy.revoke"
       ],
       "imports": [
+        "../ui/club-card-photo-onboarding-privacy.js",
         "../i18n/event-sport-control-copy.js",
         "../i18n/support-privacy-copy.js",
         "../i18n/club-card-copy.js",
@@ -5366,40 +5404,6 @@
         "scopes"
       ],
       "review": "source_indexed_not_live_certification"
-    },
-    {
-      "path": "web/js/modules/owner-hq-moderation.js",
-      "sha256": "65094703d4644191b28cc99da641a79bd1c4ec15e30a5fcf611cf11d49afaa11",
-      "lines": 21,
-      "exports": [
-        {
-          "name": "mountOwnerHqModeration",
-          "line": 9
-        }
-      ],
-      "repositories": [],
-      "imports": [
-        "../core/backend.js",
-        "../core/state.js",
-        "../ui/components.js",
-        "../i18n/index.js",
-        "../i18n/hq-media-copy.js"
-      ],
-      "guide_ids": [],
-      "review": "source_indexed_not_live_certification"
-    },
-    {
-      "path": "web/js/modules/hq-media-portal.js",
-      "sha256": "6cbcdbc4d2d0030a12ea2cc657b8a79d025c766c863d7bc29a325fe0d451671b",
-      "lines": 42,
-      "exports": [],
-      "repositories": [],
-      "imports": [
-        "../core/supabase.js",
-        "../i18n/hq-media-copy.js"
-      ],
-      "guide_ids": [],
-      "review": "source_indexed_not_live_certification"
     }
   ],
   "navigation_sources": [
@@ -5409,7 +5413,7 @@
     },
     {
       "path": "web/js/app.js",
-      "sha256": "a26ed8e5a7685facaf21d72598c9edd7d6899ce51fe8f3940383f5334276b111"
+      "sha256": "00495537b36da8c89aa69eacab6fc878b7998afb930064dec417376c738647b2"
     },
     {
       "path": "web/js/ui/usage-help.js",
@@ -5441,11 +5445,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "c39c98b0b3be981bb1832044c7c83cee9a396b51770307d0b952b2a66f2e1846"
+      "sha256": "a5bbda58dc987930df8e3d7027c3b31fdc05f846a3d7a58cf3bbad7c2acdf3cb"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "c39c98b0b3be981bb1832044c7c83cee9a396b51770307d0b952b2a66f2e1846"
+      "sha256": "a5bbda58dc987930df8e3d7027c3b31fdc05f846a3d7a58cf3bbad7c2acdf3cb"
     }
   ]
 }

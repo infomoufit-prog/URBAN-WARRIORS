@@ -1,3 +1,4 @@
+import {clubCardPhotoOnboardingCopy as CPO} from './i18n/club-card-photo-onboarding-copy.js';
 import {clubRegistrationLegalCopy} from './i18n/platform-legal-notice-copy.js';
 import {mountPlatformLegalNotice,platformLegalNoticeLabels} from './ui/platform-legal-notice.js';
 import {PLATFORM_LEGAL_VERSIONS} from './core/platform-legal-intent.js';
@@ -393,7 +394,7 @@ async function openRegistration(type,invite=null){
       const r=await backend.registerAccount({...v,tipo_cuenta:type,invite_code:invite?.code||null,club_slug:invite?.club_slug||selectedClubSlug()});if(r.confirmationRequired){toast('Confirma tu correo y vuelve a Acceder a mi cuenta. La solicitud se enviará al club correcto.');renderGatewayRoot();}else{toast('Cuenta creada. Vinculación pendiente de aprobación del club.');renderGlobalHome({onBack:renderGatewayRoot});}
     }});
     modal.wrap.querySelector('.modal-head>div')?.insertAdjacentHTML('afterbegin',`<div class="registration-platform-mark"><img src="${esc(KOMBAX_BRAND.symbol)}" alt=""><span>Tecnología KOMBAX</span></div>`);
-    const grid=modal.form.querySelector('.form-grid');const legalBox=document.createElement('div');legalBox.className='registration-legal-links field full';legalBox.innerHTML=`<strong>${esc(clubRegistrationLegalCopy(getLocale())[0])}</strong><div class="row-actions">${['condiciones_uso','privacidad','comunidad','derechos_imagen'].filter(k=>byType[k]).map(k=>`<button type="button" class="btn btn-ghost btn-sm legal-preview" data-type="${esc(k)}">${esc(({condiciones_uso:'Condiciones de uso',privacidad:'Privacidad',comunidad:'Comunidad del Club',derechos_imagen:'Derechos de imagen'})[k])}</button>`).join('')}</div><small>${esc(clubRegistrationLegalCopy(getLocale())[1])}</small>`;grid.appendChild(legalBox);mountPlatformLegalNotice(modal.form);legalBox.querySelectorAll('.legal-preview').forEach(b=>b.addEventListener('click',()=>showPublicLegal(byType[b.dataset.type])));
+    const grid=modal.form.querySelector('.form-grid');const legalBox=document.createElement('div');legalBox.className='registration-legal-links field full';legalBox.innerHTML=`<strong>${esc(clubRegistrationLegalCopy(getLocale())[0])}</strong><div class="row-actions">${['condiciones_uso','privacidad','comunidad','derechos_imagen'].filter(k=>byType[k]).map(k=>`<button type="button" class="btn btn-ghost btn-sm legal-preview" data-type="${esc(k)}">${esc(({condiciones_uso:'Condiciones de uso',privacidad:'Privacidad',comunidad:'Comunidad del Club',derechos_imagen:'Derechos de imagen'})[k])}</button>`).join('')}</div><small>${esc(clubRegistrationLegalCopy(getLocale())[1])}</small>${releaseReady('privateClubCardPhotoOnboarding20226')?`<small>${esc(CPO(4))}</small>`:''}`;grid.appendChild(legalBox);mountPlatformLegalNotice(modal.form);legalBox.querySelectorAll('.legal-preview').forEach(b=>b.addEventListener('click',()=>showPublicLegal(byType[b.dataset.type])));
   }catch(e){setError(e)}
 }
 function openInvitationChoice(prefill='',prefillType='',prefillRole=''){
@@ -473,7 +474,7 @@ async function confirmPersonalStudentEntry({entry,email,kind,user}){
     requireInvitationAccount(await client.request('/auth/v1/user',{method:'GET'}),email);
     const fresh=await backend.validateInvitation(entry.code,email);
     if(validateStudentEntryDetails(fresh,entry.slug)!==kind)throw new Error(CO('noticeUnavailable'));
-    onboarding=clubCardOnboardingInfo(await backend.studentCardOnboardingInfo(entry.code),fresh);
+    onboarding=clubCardOnboardingInfo(await backend.studentCardOnboardingInfo(entry.code,releaseReady('privateClubCardPhotoOnboarding20226')&&releaseReady('privateClubCardPhotoChoicesWithdrawals20226')),fresh);
     if(!onboarding)throw new Error(CO('noticeUnavailable'));
   }
   const form=openForm({title:future?'Solicitar alta en el club':'Activar mi ficha del club',subtitle:future?'El club revisará tu solicitud antes de concederte acceso.':'Activarás tu ficha existente sin crear otra.',fields:future?[
@@ -495,7 +496,7 @@ async function confirmPersonalStudentEntry({entry,email,kind,user}){
       },crypto.randomUUID());
     }else{
       const result=onboarding?clubCardOnboardingResult(await backend.acceptStudentMembershipWithCard(entry.code,clubCardOnboardingArgs(onboarding,v)),onboarding):await backend.acceptStudentMembership(entry.code);
-      if(onboarding){cardStatus=result?.card_authorization||'';if(result?.directory_authorization==='needs_review')toast(DFC('review'),'warning');}
+      if(onboarding){cardStatus=result?.card_authorization||'';if(result?.directory_authorization==='needs_review')toast(DFC('review'),'warning');if(result?.photo_authorization==='authorized')toast(CPO(5));else if(result?.photo_authorization==='pending_guardian')toast(CPO(6));else if(result?.photo_authorization==='needs_review')toast(CPO(7),'warning');}
       if(result?.ok!==true||result.club_id!==info.club_id)throw new Error('No se pudo confirmar la activación de la ficha.');
       const role=result.modo==='tutor'?'familia':'alumno';
       try{await backend.switchClub(entry.slug,{role});}catch{await backend.restore().catch(()=>null);}
@@ -509,6 +510,7 @@ async function confirmPersonalStudentEntry({entry,email,kind,user}){
     else if(state.session)renderGlobalHome({onBack:renderGatewayRoot});
   }});
   if(onboarding)mountClubCardOnboardingNotice(form.form,onboarding,showPublicLegal);
+  else if(future&&releaseReady('privateClubCardPhotoOnboarding20226')){const p=document.createElement('p');p.className='field full';p.textContent=CPO(4);form.form.querySelector('.form-grid')?.append(p);}
   else if(!future)form.form.querySelector('.form-grid').textContent='Confirma que quieres vincular esta ficha a tu cuenta.';
 }
 

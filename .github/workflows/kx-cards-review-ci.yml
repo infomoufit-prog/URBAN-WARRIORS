@@ -26,6 +26,11 @@ jobs:
       - run: node scripts/test-kombax-cards-owner-review.mjs
       - run: node scripts/test-club-card-persistent-portrait-isolated.mjs
       - run: node scripts/test-club-card-portrait-manager-isolated.mjs
+      - run: node scripts/test-club-card-portrait-maintenance-gate-isolated.mjs
+      - run: node scripts/test-club-card-onboarding-photo-isolated.mjs
+      - run: node scripts/test-club-card-onboarding-photo-ui.mjs
+      - run: node scripts/test-federation-card-isolated.mjs
+      - run: node scripts/test-federation-card-model.mjs
       - run: node scripts/test-student-payment-communication-isolated.mjs
       - run: node scripts/test-showcase-payment-mode.mjs
       - run: node scripts/test-corporate-cover-video.mjs
@@ -141,6 +146,8 @@ jobs:
           for width in 360 390 430 768 1280; do KX_CLUB_CARD_WIDTHS="$width" node scripts/test-club-card-browser.cjs || status=1; done
           node scripts/test-owner-command-center-browser.cjs || status=1
           node scripts/test-hq-media-moderation-browser.cjs || status=1
+          node scripts/test-club-card-onboarding-photo-browser.cjs || status=1
+          node scripts/test-federation-card-browser.cjs || status=1
           node scripts/test-showcase-payment-mode-browser.cjs || status=1
           node scripts/test-corporate-cover-video-browser.cjs || status=1
           exit "$status"
