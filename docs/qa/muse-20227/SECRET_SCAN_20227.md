@@ -1,7 +1,7 @@
 # Escaneo de secretos del candidato KOMBAX 20227
 Build: 20227
-Commit analizado: 80a8e5e88877241e07bdc5721e8de68eb23a1fde
-Huella SHA256 de cobertura: bb932701bdf405afd8e9ddfd6cc58783ea4d7c49763a0f68eabd02fca8003251
+Commit analizado: fad6a05977589ff349d3092d431248bae1817d17
+Huella SHA256 de cobertura: ada912d4ca65c41a5969a64facf6a56e862e2542747a3e62a4774912c01fe272
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 7258 archivos rastreados, 6265 UTF-8 escaneados, 993 binarios inventariados; huella del árbol sincronizado salvo el informe.

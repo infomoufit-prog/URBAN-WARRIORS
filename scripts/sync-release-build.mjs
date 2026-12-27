@@ -42,4 +42,13 @@ const activeUA=/(settings\.setUserAgentString\([^\r\n]*?KOMBAXApp\/2\.0\.0-rc\.1
 if([...nativeBefore.matchAll(activeUA)].length!==1)throw new Error('KOMBAX_ANDROID_USER_AGENT_NOT_UNIQUE');
 const nativeAfter=nativeBefore.replace(activeUA,(_m,prefix)=>prefix+build);
 if(nativeAfter!==nativeBefore)await writeFile(nativePath,nativeAfter,'utf8');
-console.log('KOMBAX HTML, PWA, health and active Android user agent synced to build '+build);
+// Android versionCode/versionName must follow the exact web release; do not
+// replace the historical regression markers or unrelated Gradle fields.
+const gradlePath=resolve(root,'android/app/build.gradle');
+const gradleBefore=await readFile(gradlePath,'utf8');
+const activeCode=/^(\s*versionCode\s+)\d+(?=\s*$)/gm;
+const activeName=/^(\s*versionName\s+)'[^']+'(?=\s*$)/gm;
+if([...gradleBefore.matchAll(activeCode)].length!==1||[...gradleBefore.matchAll(activeName)].length!==1)throw new Error('KOMBAX_ANDROID_GRADLE_VERSION_NOT_UNIQUE');
+const gradleAfter=gradleBefore.replace(activeCode,(_,prefix)=>prefix+build).replace(activeName,(_,prefix)=>prefix+"'"+releaseVersion+"'");
+if(gradleAfter!==gradleBefore)await writeFile(gradlePath,gradleAfter,'utf8');
+console.log('KOMBAX HTML, PWA, health, Gradle and active Android user agent synced to build '+build);
