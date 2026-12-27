@@ -56,21 +56,22 @@ export class SupabaseClient {
   }
   async request(path, options={}, retry=true){
     const opts={...options}; const useAuth=opts.useAuth!==false; delete opts.useAuth;
+    const assertCurrent=opts.assertCurrent;delete opts.assertCurrent;const actor=this.session?.user?.id;const assertScope=()=>{if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor||!this.session?.access_token))throw Error('KX_ASSIST_CONTEXT_CHANGED');};assertScope();
     const authPath=path.startsWith('/auth/v1/token')||path.startsWith('/auth/v1/signup');
-    if(useAuth&&!authPath)await this.fresh();
+    if(useAuth&&!authPath)await this.fresh();assertScope();
     const ctrl=new AbortController(); const timeout=setTimeout(()=>ctrl.abort(),Number(opts.timeoutMs||25000));
     let res;
     try{res=await fetch(`${this.url}${path}`,{...opts,signal:opts.signal||ctrl.signal,headers:this.headers(opts.headers,useAuth,{prefer:path.startsWith('/rest/v1/')})});}
     catch(e){if(e?.name==='AbortError')throw new Error('La operación ha superado el tiempo de espera y no se considera confirmada.');throw e;}
     finally{clearTimeout(timeout)}
-    const text=await res.text(); let body=null; if(text){try{body=JSON.parse(text)}catch{body=text}}
+    const text=await res.text();assertScope(); let body=null; if(text){try{body=JSON.parse(text)}catch{body=text}}
     if(!res.ok){
       const message=body&&typeof body==='object'?[body.message,body.detail,body.details,body.hint,body.msg,body.error_description,body.error].filter(Boolean).join(' · '):String(body||`HTTP ${res.status}`);
       const refreshFailure=path.includes('/auth/v1/token?grant_type=refresh_token')&&/invalid\s*refresh\s*token|refresh\s*token\s*(?:not\s*found|invalid|expired)|refresh_token_not_found|refresh_token.*(?:invalid|expired)/i.test(message);
       const anonymousAuth=!useAuth&&!path.includes('/auth/v1/token?grant_type=refresh_token')&&path.startsWith('/auth/v1/');
       const expired=!anonymousAuth&&(res.status===401||/jwt.*expired|token.*expired|invalid.*jwt/i.test(message)||refreshFailure);
-      if(expired&&retry&&this.session?.refresh_token&&!authPath){await this.refresh();return this.request(path,options,false)}
-      if(expired){this.clear();throw new AuthExpiredError()}
+      if(expired&&retry&&!assertCurrent&&this.session?.refresh_token&&!authPath){await this.refresh();return this.request(path,options,false)}
+      if(expired){if(!assertCurrent)this.clear();throw new AuthExpiredError()}
       const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;err.code=body?.code||body?.error_code;err.details=body?.details;err.hint=body?.hint;throw err;
     }
     return body;
@@ -85,8 +86,8 @@ export class SupabaseClient {
   async updateUserMetadata(data={}){if(!this.session?.access_token)throw new AuthExpiredError();const user=await this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({data})},false);if(this.session){this.#save({...this.session,user:{...(this.session.user||{}),...(user||{}),user_metadata:{...(this.session.user?.user_metadata||{}),...(user?.user_metadata||data)}}});}return user;}
   async signOut({localOnly=false}={}){try{if(this.session)await this.request(localOnly?'/auth/v1/logout?scope=local':'/auth/v1/logout',{method:'POST'},false)}catch(e){console.warn('Logout remoto:',humanError(e))}finally{this.clear()}}
   async select(table,query='select=*',useAuth=true){return this.request(`/rest/v1/${table}?${query}`,{method:'GET',useAuth})}
-  async rpc(name,payload={}){return this.request(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(payload)})}
-  async invokeFunction(name,payload={},timeoutMs=30000){return this.request(`/functions/v1/${encodeURIComponent(name)}`,{method:'POST',body:JSON.stringify(payload),timeoutMs})}
+  async rpc(name,payload={},assertCurrent=null){return this.request(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(payload),assertCurrent})}
+  async invokeFunction(name,payload={},timeoutMs=30000,assertCurrent=null){return this.request(`/functions/v1/${encodeURIComponent(name)}`,{method:'POST',body:JSON.stringify(payload),timeoutMs,assertCurrent})}
   async downloadFunction(name,payload={},timeoutMs=30000,retry=true){
     await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();
     const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),Number(timeoutMs||30000));let res;
@@ -97,8 +98,9 @@ export class SupabaseClient {
     if(!res.ok){const text=await res.text().catch(()=>'');let body=null;try{body=text?JSON.parse(text):null}catch{body=text}const message=body&&typeof body==='object'?[body.message,body.detail,body.error].filter(Boolean).join(' · '):String(body||`HTTP ${res.status}`);if(res.status===401){this.clear();throw new AuthExpiredError();}const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;throw err;}
     return res.blob();
   }
-  async upload(bucket,path,file,upsert=false){
-    await this.fresh(); if(!this.session?.access_token)throw new AuthExpiredError();
+  async upload(bucket,path,file,upsert=false,assertCurrent=null){
+    const actor=this.session?.user?.id;const check=()=>{if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor))throw Error('KX_ASSIST_CONTEXT_CHANGED');};check();
+    await this.fresh();check(); if(!this.session?.access_token)throw new AuthExpiredError();
     const url=`${this.url}/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`;
     const ctrl=new AbortController();const timeoutMs=Math.min(120000,Math.max(30000,30000+Math.ceil(Number(file.size||0)/262144)*1000));const timeout=setTimeout(()=>ctrl.abort(),timeoutMs);let res;
     try{res=await fetch(url,{method:'POST',headers:{apikey:this.key,Authorization:`Bearer ${this.session.access_token}`,'Content-Type':file.type||'application/octet-stream','x-upsert':upsert?'true':'false'},body:file,signal:ctrl.signal});}
@@ -169,7 +171,7 @@ export class SupabaseClient {
     onProgress?.(Number(file.size),Number(file.size));
     return {Key:path,resumable:true};
   }
-  async remove(bucket,path){await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();return this.request(`/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`,{method:'DELETE'});}
+  async remove(bucket,path,assertCurrent=null){const target=`/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`;if(assertCurrent){const actor=this.session?.user?.id;const check=()=>{if(assertCurrent()!==true||!actor||this.session?.user?.id!==actor||!this.session?.access_token)throw Error('KX_ASSIST_CONTEXT_CHANGED');};check();await this.fresh();check();const authorization=`Bearer ${this.session.access_token}`;const res=await fetch(this.url+target,{method:'DELETE',headers:{apikey:this.key,Authorization:authorization},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(25000)});check();if(!res.ok)throw Error('KX_ASSIST_CLEANUP_UNCONFIRMED');return res.json().catch(()=>({}));}await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();return this.request(target,{method:'DELETE'});}
   async signedUrl(bucket,path,expiresIn=600){const b=await this.request(`/storage/v1/object/sign/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`,{method:'POST',body:JSON.stringify({expiresIn})});const u=b.signedURL||b.signedUrl||b.url;return u?.startsWith('http')?u:`${this.url}/storage/v1${u}`}
   async downloadSigned(bucket,path,expiresIn=600){const url=await this.signedUrl(bucket,path,expiresIn);const res=await fetch(url);if(!res.ok)throw new Error(`No se pudo descargar el archivo (HTTP ${res.status})`);return res.blob()}
   async localAssetFile(path,{name='',type=''}={}){const res=await fetch(path,{cache:'no-store'});if(!res.ok)throw new Error(`No se pudo leer el asset local (HTTP ${res.status}).`);const blob=await res.blob();const fileName=name||String(path||'asset').split('/').pop()||'asset';return new File([blob],fileName,{type:type||blob.type||'application/octet-stream'});}

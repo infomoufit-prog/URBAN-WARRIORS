@@ -817,7 +817,7 @@
     },
     {
       "path": "web/js/modules/customer-operations.js",
-      "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09",
+      "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db",
       "lines": 651,
       "exports": [
         {
@@ -4627,8 +4627,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "207389f2366b6bc76ea5521e07ccb424a5be95de2e136e37c167603445c9e811",
-      "lines": 127,
+      "sha256": "092d0346b7e850fb8ab02866a12053a50a19da207183e8403ffa5571feef0f81",
+      "lines": 131,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -4724,32 +4724,32 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
-      "lines": 887,
+      "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
+      "lines": 889,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 172
+          "line": 174
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 223
+          "line": 225
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 327
+          "line": 329
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 810
+          "line": 812
         },
         {
           "name": "renderMyShowcase",
-          "line": 815
+          "line": 817
         },
         {
           "name": "renderShowcase",
-          "line": 860
+          "line": 862
         }
       ],
       "repositories": [
@@ -5482,15 +5482,15 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "aee64b97c1add600462c57eb25764a658ac617c95134443a2da43dca30a35b0e"
+      "sha256": "029403120c7cda1c350e026d3cbe68b3f4ac9412a114a685737013e529728924"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "6c5e474cebb88b16785ff614dec43a21ce5f1b99b0e01b8c4d9c04e252dc2c2d"
+      "sha256": "8e68616d95b33b178ca5bdc90c02de3e36918f836ae6ae2ae23bf5237e04c09a"
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "c62fbd4ef3dffa9ca1edd86ab623a54e61873fb2b332845aaf59bf2c8ec1b271"
+      "sha256": "196949c176fb6deb9e369bf1c0faf3d9ebdce97880d57668f2da08f3e5fbad74"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
@@ -5518,11 +5518,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "a1a4c6e3c9e379fd9240959a38960950276a8dced025c277da362ebdf78d7f14"
+      "sha256": "d56b049d5882d1eb859314fea6043d4c3b993daeec06d97550dcd164e12811d3"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "a1a4c6e3c9e379fd9240959a38960950276a8dced025c277da362ebdf78d7f14"
+      "sha256": "d56b049d5882d1eb859314fea6043d4c3b993daeec06d97550dcd164e12811d3"
     }
   ]
 }

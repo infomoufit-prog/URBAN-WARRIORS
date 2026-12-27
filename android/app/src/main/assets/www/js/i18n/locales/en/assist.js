@@ -19,6 +19,8 @@ export default {
     "messages": "Up to {{count}} messages from you per conversation."
   },
   "thread": {
+    "verifiedSubtitle": "Intelligent management assistance · verified questions and tasks from the chat.",
+    "managementBanner": "Your management copilot: analyze context and prepare tasks to review and confirm.",
     "assistant": "KOMBAX ASSIST",
     "you": "YOU",
     "copilot": "Management copilot",

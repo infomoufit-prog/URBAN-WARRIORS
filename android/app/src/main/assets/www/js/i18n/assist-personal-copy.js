@@ -1,0 +1,12 @@
+const keys=['profile','sportId','sportDirectory','clubCard','requests','payments','schedule','history','licenses','authorizedLicenses','nativeReview','noWrite'];
+const words={
+ es:['Mi perfil','Sport ID personal','Ficha deportiva','Carnet privado de club','Mis solicitudes','Mis pagos','Mis clases y horarios','Mis competiciones','Mis licencias','Licencias autorizadas','Revisar en formulario nativo','No se han guardado ni enviado datos.'],
+ en:['My profile','Personal Sport ID','Sports profile','Private club card','My requests','My payments','My classes and schedules','My competitions','My licenses','Authorized licenses','Review in native form','No data saved or sent.'],
+ fr:['Mon profil','Sport ID personnel','Fiche sportive','Carte privée du club','Mes demandes','Mes paiements','Mes cours et horaires','Mes compétitions','Mes licences','Licences autorisées','Vérifier dans le formulaire natif','Aucune donnée enregistrée ni envoyée.'],
+ pt:['O meu perfil','Sport ID pessoal','Ficha desportiva','Cartão privado do clube','Os meus pedidos','Os meus pagamentos','As minhas aulas e horários','As minhas competições','As minhas licenças','Licenças autorizadas','Rever no formulário nativo','Nenhum dado guardado ou enviado.'],
+ it:['Il mio profilo','Sport ID personale','Scheda sportiva','Tessera privata del club','Le mie richieste','I miei pagamenti','Le mie lezioni e orari','Le mie competizioni','Le mie licenze','Licenze autorizzate','Rivedi nel modulo nativo','Nessun dato salvato o inviato.'],
+ de:['Mein Profil','Persönliche Sport-ID','Sportprofil','Private Clubkarte','Meine Anfragen','Meine Zahlungen','Meine Kurse und Termine','Meine Wettkämpfe','Meine Lizenzen','Autorisierte Lizenzen','Im nativen Formular prüfen','Keine Daten gespeichert oder gesendet.'],
+ th:['โปรไฟล์ของฉัน','Sport ID ส่วนตัว','โปรไฟล์กีฬา','บัตรส่วนตัวของสโมสร','คำขอของฉัน','การชำระเงินของฉัน','คลาสและตารางเรียน','การแข่งขันของฉัน','ใบอนุญาตของฉัน','ใบอนุญาตที่ได้รับสิทธิ์','ตรวจในแบบฟอร์มเดิม','ไม่มีข้อมูลถูกบันทึกหรือส่ง'],
+ fil:['Aking profile','Personal Sport ID','Sports profile','Pribadong club card','Aking requests','Aking bayad','Aking klase at schedule','Aking kompetisyon','Aking lisensya','Awtorisadong lisensya','Suriin sa native form','Walang data na na-save o ipinadala.']
+};
+export const assistPersonalCopy=(key,locale='es')=>(words[locale.split('-')[0]]||words.en)[keys.indexOf(String(key).replace('assist.personal.',''))]||'';

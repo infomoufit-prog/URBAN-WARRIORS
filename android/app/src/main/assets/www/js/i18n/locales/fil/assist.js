@@ -19,6 +19,8 @@ export default {
     "messages": "Up to {{count}} messages from you per conversation."
   },
   "thread": {
+    "verifiedSubtitle": "Matalinong tulong sa pamamahala · nasuring mga tanong at gawain sa chat.",
+    "managementBanner": "Iyong katuwang sa pamamahala: suriin ang konteksto at ihanda ang mga gawain para sa pagrepaso at kumpirmasyon.",
     "assistant": "KOMBAX ASSIST",
     "you": "YOU",
     "copilot": "Management copilot",

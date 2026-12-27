@@ -1,3 +1,4 @@
+import {containsPrivateHelpData,requiresManagement} from '../_shared/assist-management-gate.mjs';
 import {USAGE_HELP_INSTRUCTIONS,usageHelpContent} from '../_shared/usage-help-guide.ts';
 import catalog from '../_shared/usage-help-catalog.json' with {type:'json'};
 import {selectHelpTopics} from '../_shared/usage-help-knowledge.js';
@@ -29,6 +30,7 @@ Deno.serve(async(req:Request)=>{
   if(body.action==='status')return reply(200,{...(await rpc('app_usage_help_status_r274',{})),audience,configured:Boolean(key),version:'r281'});
   const question=String(body.message||'').trim(),id=String(body.request_id||'');
   if(!question||question.length>1500||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))return reply(400,{error:'invalid_request'});
+  if(requiresManagement(question,body)||(Array.isArray(body.usage_history)&&body.usage_history.some((entry:any)=>(entry?.role==='user'&&requiresManagement(entry?.content)||entry?.role==='assistant'&&containsPrivateHelpData(entry?.content)))))return reply(409,{error:'management_consent_required'});
   if(!key)return reply(503,{error:'unavailable'});
   if(audience.paid===true)return reply(403,{error:'use_shared_paid_channel'});
   const reservation=await rpc('app_usage_help_reserve_r274',{p_request_id:id,p_question:question});

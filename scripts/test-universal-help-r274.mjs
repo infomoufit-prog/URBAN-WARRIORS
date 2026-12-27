@@ -1,3 +1,4 @@
+import * as managementGate from '../supabase/functions/_shared/assist-management-gate.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -18,7 +19,7 @@ const fetch=async(url,options={})=>{
  if(url.includes('api.openai.com')){captured=body;return Response.json({id:'qa-provider',output_text:'Consulta las opciones de tu cuenta.',usage:measurement?{input_tokens:100,output_tokens:20}:null},{status:provider?200:503});}
  throw Error('Unexpected network call');
 };
-vm.runInNewContext(stripTypeScriptTypes(source),{USAGE_HELP_INSTRUCTIONS,usageHelpContent,catalog,selectHelpTopics,Deno:{env:{get:k=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:'mock-provider'}[k])},serve:fn=>handler=fn},fetch,Response,Request,AbortSignal,console});
+vm.runInNewContext(stripTypeScriptTypes(source),{...managementGate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,catalog,selectHelpTopics,Deno:{env:{get:k=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:'mock-provider'}[k])},serve:fn=>handler=fn},fetch,Response,Request,AbortSignal,console});
 const request=(extra={})=>new Request('https://qa.invalid',{method:'POST',headers:{authorization:'Bearer mock-user'},body:JSON.stringify({message:'Crear una cuenta',request_id:'12345678-1234-4123-8123-123456789012',...extra})});
 let n=0;const check=(name,fn)=>{fn();n++};
 let r=await handler(request({action:'status'}));check('status authenticated, no model or reservation',()=>{assert.equal(r.status,200);assert.ok(!calls.some(x=>/reserve|api.openai/.test(x.url)))});
@@ -46,5 +47,5 @@ const sql=readFileSync('supabase/migration_archive/R306_no_ejecutar/202610151826
 check('quota locks and unique account request prevent concurrent duplicates',()=>{assert.ok(sql.includes('pg_advisory_xact_lock'));assert.ok(sql.includes('unique(user_id,request_id)'));assert.ok(sql.includes('v_used>=5'))});
 check('free help never reads operational private records',()=>assert.ok(!sql.includes('public.cuotas')&&!sql.includes('public.pagos')));
 check('finish cannot be called by customer',()=>assert.ok(sql.includes('app_usage_help_finish_r274(uuid,text,integer,integer,boolean) to service_role')));
-check('paid frontend displays real shared balance',()=>{const ui=readFileSync('web/js/ui/usage-help.js','utf8');assert.ok(ui.includes("channel==='paid'&&credits"));assert.ok(ui.includes('credits.plan_total'));assert.ok(ui.includes('Saldo compartido entre Ayuda, Assist y Migrations'))});
+check('paid frontend displays real shared balance',()=>{const ui=readFileSync('web/js/ui/usage-help.js','utf8');assert.ok(ui.includes('managementEntitlement({status,dashboard,credits'));assert.ok(ui.includes('credits.plan_total'));assert.ok(ui.includes("R('sharedWallet')"));assert.ok(ui.includes('management_requested:true,management_consent:true'));const copy=readFileSync('web/js/i18n/assist-routing-copy.js','utf8');assert.ok(copy.includes('Saldo compartido entre Assist y Migrations'));});
 console.log(`PASS ${n} universal help, audience layers, shared wallet and mock-provider checks`);

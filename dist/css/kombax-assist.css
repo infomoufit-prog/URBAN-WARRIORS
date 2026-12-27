@@ -240,3 +240,27 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
 .kx-sports-migration-rows article ul{margin:.5rem 0;color:#ffb6b6;padding-left:1rem}
 .kx-sports-migration-confirm{display:flex;align-items:flex-start;gap:8px;margin:10px 0}
 .kx-sports-migration-confirm input{flex:0 0 auto;margin-top:4px}
+
+/* Compact Assist: verified tasks are optional inline chat cards. The launcher,
+   original file drawer, chat dimensions and native page layout stay unchanged. */
+#kx-usage-help-root .kx-assist-inline-task{min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #9a7dc055;background:linear-gradient(145deg,#17263b,#101927);color:#e6f4ff}
+#kx-usage-help-root .kx-assist-inline-task h3,#kx-usage-help-root .kx-assist-inline-task h4{margin:8px 0;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-inline-task p{font-size:12px;line-height:1.45;margin:5px 0;color:#d0d9eb;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-task-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;min-width:0;margin:10px 0}
+#kx-usage-help-root .kx-assist-task-fields label,#kx-usage-help-root [data-workspace-tasks]>label{display:grid;gap:6px;min-width:0;color:#e3e9f2;font-size:12px}
+#kx-usage-help-root [data-workspace-tasks] :is(input:not([type="checkbox"]),select,textarea){box-sizing:border-box;min-width:0;width:100%;max-width:100%;background:#070c17;border:1px solid #7788a0;border-radius:9px;color:#eff4ff;padding:9px;min-height:44px;font:inherit}
+#kx-usage-help-root .kx-assist-task-form{padding:10px 0;border-top:1px solid #53637b66;margin-top:12px}
+#kx-usage-help-root .kx-assist-task-form .btn,#kx-usage-help-root .kx-assist-preview .btn{white-space:normal;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-days{display:flex;flex-wrap:wrap;gap:6px}
+#kx-usage-help-root .kx-assist-days label{display:flex;align-items:center;min-height:44px;padding:6px;border:1px solid #53637b66;border-radius:7px}
+#kx-usage-help-root .kx-assist-preview-row{padding:7px 8px;border:1px solid #53637b44;border-radius:8px;margin:5px 0;min-width:0;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-preview .row-actions{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+#kx-usage-help-root .kx-assist-inline-task [data-workspace-results]{border-top:1px solid #7790b066;margin-top:12px;padding-top:8px}
+#kx-usage-help-root [data-help-tasks]{min-height:44px;color:#edd9ff;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-usage-help-panel>footer{flex-wrap:wrap;align-items:center}
+/* An active inline form gets the scroll space inside the same compact panel;
+   optional suggestion/management chrome returns when Tareas is closed. File
+   picker, conversation composer, close control and all underlying pages stay. */
+#kx-usage-help-root .kx-usage-help-panel[data-help-inline-active="true"]> :is(.kx-help-provider,.kx-help-mode-selector,.kx-help-org-modes,.kx-help-suggestions){display:none!important}
+#kx-usage-help-root .kx-usage-help-panel[data-help-inline-active="true"] .kx-help-thread{min-height:180px}
+#kx-usage-help-root [data-help-tasks][aria-expanded="true"]{text-decoration:underline;text-underline-offset:4px}

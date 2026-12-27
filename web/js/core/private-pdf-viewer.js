@@ -3,7 +3,7 @@
 const vendor=new URL('../../assets/vendor/pdfjs-6.5.438/',import.meta.url);
 const MAX_BYTES=25*1024*1024,MAX_PIXELS=2500000;
 function element(tag,text,cls){const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;}
-export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=>true,L=s=>s}={}){
+export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=>true,L=s=>s,downloadEnabled=true}={}){
  const area=element('section',null,'kx-private-pdf-viewer');
  const actions=element('div',null,'row-actions'),download=element('a',L('Descargar PDF'),'btn btn-primary');
  const prev=element('button',L('Anterior'),'btn btn-ghost'),next=element('button',L('Siguiente'),'btn btn-ghost');
@@ -17,7 +17,7 @@ export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=
  let failed=false;const active=()=>!closed&&host.isConnected&&valid();
  const release=()=>{clearTimeout(timer);try{renderTask?.cancel()}catch{}try{task?.destroy()?.catch(()=>{})}catch{}try{worker?.destroy()}catch{}port?.terminate();};
  const dispose=()=>{if(closed)return;closed=true;release();if(url)URL.revokeObjectURL(url);canvas.width=canvas.height=0;area.remove();};
- function fail(){if(!active()||failed)return;failed=true;release();canvas.hidden=true;canvas.width=canvas.height=0;prev.disabled=next.disabled=true;status.textContent=L('No se puede mostrar la vista previa. Descarga el PDF para abrirlo.');}
+ function fail(){if(!active()||failed)return;failed=true;release();canvas.hidden=true;canvas.width=canvas.height=0;prev.disabled=next.disabled=true;status.textContent=L(downloadEnabled?'No se puede mostrar la vista previa. Descarga el PDF para abrirlo.':'No se puede mostrar la vista previa.');}
  async function paint(n){
   if(!active()||failed||!pdf||painting)return;painting=true;prev.disabled=next.disabled=true;
   let page;try{page=await pdf.getPage(n);if(!active()||failed)return;
@@ -35,7 +35,7 @@ export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=
  download.addEventListener('click',e=>{if(!active()){e.preventDefault();dispose();}});
  (async()=>{try{
   if(!(blob instanceof Blob)||blob.size<5||blob.size>MAX_BYTES||await blob.slice(0,5).text()!=='%PDF-')throw Error('KX_PDF_INVALID');
-  if(!active())return;url=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));download.href=url;download.hidden=false;
+  if(!active())return;if(downloadEnabled){url=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));download.href=url;download.hidden=false;}
   timer=setTimeout(()=>fail(),20000);
   const parser=await import(new URL('pdf.min.mjs',vendor).href);if(!active()||failed)return;
   port=new Worker(new URL('pdf.worker.min.mjs',vendor),{type:'module'});port.addEventListener('error',fail,{once:true});
