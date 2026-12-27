@@ -6,10 +6,13 @@ const info=/^(?:y )?(?:como (?:se|puedo|puede|funciona|creo|hago|registro|config
 const operational=/\b(?:mis |mi |nuestros? |nuestras? |my |our )(?:alumn\w*|soci\w*|cuota\w*|cargo\w*|cobro\w*|pago\w*|saldo\w*|deuda\w*|cuent\w*|club\w*|federado\w*|licencia\w*|pedid\w*|producto\w*|vent\w*|clase\w*|asistenc\w*|event\w*|student\w*|member\w*|payment\w*|balance\w*|account\w*|order\w*)\b/u;
 const liveData=/\b(?:cuantos|cuantas|cuanto tengo|cuanto debemos|que alumnos|que pagos|quienes|listame|dame la lista|muestrame|consultame|revisa|analiza|interpreta|extrae|reconoce|lee|importa|migra|check my|show me|analyse|analyze|extract|import|read my|list my)\b/u;
 const command=/\b(?:crea|creame|prepara|preparame|registra|registrame|programa|genera|generame|inscribe|anade|anademe|da de alta|dar de alta|redacta|redactame|disena|sube|edita|modifica|cambia|corrige|borra|elimina|anula|cancela|revoca|envia|publica|paga|cobra|valida|aprueba|confirma|transfiere|create|prepare|register|schedule|generate|add|upload|edit|delete|send|publish|approve|pay|charge|draft|cree|creez|preparez|supprime|envoyez|erstelle|losche|erstellen|crie|prepare|registe|criar|envie|crea|invia|elimina)\b/u;
+const explicitIntent=/\b(?:quiero|necesito|quisiera|me gustaria|puedes|podrias|haz|hazme|ayudame a|i want|i need|can you|could you|please|je veux|j ai besoin|peux tu|pourrais tu|ich mochte|ich brauche|kannst du|quero|preciso|podes|vorrei|voglio|potresti|gusto kong|pakigawa)\b/u;
+const infinitive=/\b(?:crear|preparar|registrar|programar|generar|inscribir|anadir|redactar|disenar|subir|editar|modificar|cambiar|borrar|eliminar|anular|cancelar|enviar|publicar|pagar|cobrar|validar|aprobar|confirmar|transferir|revisar|analizar|interpretar|extraer|reconocer|leer|importar|migrar|creer|preparer|modifier|analyser|supprimer|envoyer|publier|erstellen|bearbeiten|loschen|analysieren|senden|criar|preparar|analisar|registar|cadastrar|enviar|publicar|creare|preparare|registrare|generare|inviare|pubblicare)\b/u;
 const explicitSubject=/\b(?:alumn\w*|soci\w*|pago\w*|cargo\w*|cobro\w*|cuota\w*|recibo\w*|factura\w*|informe\w*|aviso\w*|anuncio\w*|cartel\w*|clase\w*|sesion\w*|horario\w*|licencia\w*|event\w*|producto\w*|perfil\w*|campana\w*|document\w*|archivo\w*|foto\w*|student\w*|member\w*|payment\w*|invoice\w*|receipt\w*|report\w*|schedule\w*|product\w*|profile\w*|event\w*|document\w*)\b/u;
+export function containsPrivateHelpData(text){return pii.test(String(text??''));}
 export function requiresManagement(text,body={}){
  const q=normalized(text);
- if(body?.management_requested===true||body?.management_consent===true||body?.attachment||body?.attachments?.length||body?.files?.length||body?.file_ids?.length||pii.test(String(text)))return true;
+ if(body?.management_requested===true||body?.management_consent===true||body?.attachment||body?.attachments?.length||body?.files?.length||body?.file_ids?.length||containsPrivateHelpData(text))return true;
  if(!q)return false;
  if(/\b(?:\d+(?: euro\w*| euros| eur| €| usd| dollars)|[€$]\s*\d+)\b/u.test(q))return true;
  // Pure navigation/definition questions remain free, unless they request account
@@ -18,6 +21,9 @@ export function requiresManagement(text,body={}){
  if(liveData.test(q))return true;
  if(operational.test(q)&&!info.test(q))return true;
  if(info.test(q))return false;
+ // Natural requests often use the infinitive rather than the imperative.
+ if(explicitIntent.test(q)&&(infinitive.test(q)||explicitSubject.test(q))&&!/\b(?:saber|entender|conocer|learn|understand|savoir|comprendre|wissen|verstehen|saber|capire)\b/u.test(q))return true;
+ if(/(?:ช่วย(?:สร้าง|เพิ่ม|ส่ง|แก้ไข|วิเคราะห์|อ่าน|บันทึก)|(?:สร้าง|เพิ่ม|ลบ|ส่ง|วิเคราะห์)(?:นักเรียน|ข้อมูล|การชำระ|กิจกรรม)|gusto kong gumawa|pakigawa)/u.test(String(text).toLowerCase()))return true;
  if(/^(?:crear una cuenta|create an account|crear cuenta|dar de alta una cuenta)$/u.test(q))return false;
  return command.test(q)||explicitSubject.test(q)&&/\b(?:quiero que|necesito que|puedes|podrias|can you|please|quiero un|necesito un)\b/u.test(q);
 }

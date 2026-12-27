@@ -11,6 +11,6 @@ No se desplegaron funciones, migraciones, llamadas de proveedor, datos reales ni
 - El proveedor conserva modelo configurado por servidor, store:false, sin herramientas y límites preexistentes. Solo tras p_usage_source OPENAI_RESPONSE, ID de respuesta y valores de input/output enteros no negativos + liquidación del ledger se devuelve resultado. No hay reserva/llamada en rechazos previos; ante contexto cambiado se marca fail y se libera según RPC existente.
 
 ## Evidencia local
-`node scripts/test-assist-management-gate.mjs`: 72 comprobaciones con transporte simulado de auth, RPC, almacenamiento y proveedor; incluye dos canales, opt-in, ticket, identidad, reserva/denegación, replay, roles, propuesta estricta, contabilidad y ausencia de mutaciones operativas.
+`node scripts/test-assist-management-gate.mjs`: 86 comprobaciones con transporte simulado de auth, RPC, almacenamiento y proveedor; incluye dos canales, opt-in, ticket, identidad, reserva/denegación, replay, roles, propuesta estricta, contabilidad y ausencia de mutaciones operativas.
 Regresiones mock: fix16 29, fix18 38, natural-r276 91, universal-r274 29, usage-r272 39, migration-provider-privacy PASS.
 No es certificación de runtime Supabase ni provider real. No se modifica la política comercial ni schema; aplicar y verificar ambos Edge Functions requiere autorización/despliegue posterior y certificación en sesión real.

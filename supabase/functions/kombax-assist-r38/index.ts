@@ -1,4 +1,4 @@
-import {requiresManagement,managementConsentState,identityTenant,validateManagementProposal,managementRecognitionInstructions} from '../_shared/assist-management-gate.mjs';
+import {containsPrivateHelpData,requiresManagement,managementConsentState,identityTenant,validateManagementProposal,managementRecognitionInstructions} from '../_shared/assist-management-gate.mjs';
 import {migrationAggregate} from "../_shared/migration-aggregate.mjs";
 import {USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap} from '../_shared/usage-help-guide.ts';
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
@@ -129,7 +129,7 @@ Deno.serve(async(req:Request)=>{
   const specialty=ALLOWED_SPECIALTIES.has(requestedSpecialty)?requestedSpecialty:'management';
   if(specialty==='usage'&&message.length>1500)return json(400,{ok:false,error:'usage_message_too_long'});
   const managementConsent=managementConsentState(body);
-  if(specialty==='usage'&&(requiresManagement(message,body)||(Array.isArray(body.usage_history)&&body.usage_history.some((entry:any)=>entry?.role==='user'&&requiresManagement(entry?.content)))))return json(409,{ok:false,error:'management_consent_required'});
+  if(specialty==='usage'&&(requiresManagement(message,body)||(Array.isArray(body.usage_history)&&body.usage_history.some((entry:any)=>(entry?.role==='user'&&requiresManagement(entry?.content)||entry?.role==='assistant'&&containsPrivateHelpData(entry?.content))))))return json(409,{ok:false,error:'management_consent_required'});
   if(managementConsent.wants&&(!managementConsent.approved||specialty==='usage'||!String(body?.tenant_ref||'').trim()))return json(409,{ok:false,error:'management_consent_required'});
   if(managementConsent.wants){
     // Validate the captured ticket and exact tenant before recording the user's
