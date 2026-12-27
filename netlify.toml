@@ -21,6 +21,9 @@
   ignore = "exit 0"
 [context."review/sport-id-portrait-replacement-20261227"]
   ignore = "exit 0"
+[context."review/assist-attachments-personal-20261227"]
+  ignore = "exit 0"
+
 [context.deploy-preview]
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
