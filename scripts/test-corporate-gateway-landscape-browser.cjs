@@ -57,11 +57,10 @@ const server=http.createServer(async(req,res)=>{
    {
     assert.equal(info.fit,'contain');assert.equal(info.posterFit,'contain');assert.equal(info.transform,'none');assert.equal(info.position,'relative');
     assert.ok(Math.abs(info.v.width/info.v.height-16/9)<0.035,'Video geometry is 16:9');
-    if(width<=620||(width<height&&width<=900))assert.ok(info.i.top>=info.s.bottom-1,'Stacked intro below video');
-    else {
-     assert.ok(Math.abs(info.s.left-info.p.left)<2&&Math.abs(info.s.width-info.p.width)<2,'Video spans full hero width');
-     assert.ok(info.i.bottom<=info.s.top+1,'Intro and video remain in flow, without occlusion');
-    }
+    assert.ok(info.i.top>=info.s.bottom-1,'Approved layout B: intro below video at every width');
+    assert.ok(Math.abs(info.s.left-info.p.left)<2&&Math.abs(info.s.width-info.p.width)<2,'Video spans full hero width');
+    const toggle=await page.locator('.gateway-intro>.kx-corporate-cover-toggle').boundingBox();
+    if(toggle)assert.ok(toggle.y>=info.s.bottom-1,'Pause control never obscures media');
     assert.ok(info.s.top>=info.t.bottom-1&&info.p.top>=Math.max(info.s.bottom,info.i.bottom)-1,'Header, stage and actions follow document flow');
     assert.ok(info.s.left>=0&&info.s.right<=width&&info.v.bottom<=info.s.bottom+1,'Entire video inside stage');
     if(width>height&&height<=700){
@@ -83,7 +82,7 @@ const server=http.createServer(async(req,res)=>{
    for(const selector of ['.kx-corporate-cover-toggle','#gateway-account-login','#gateway-club','#gateway-direct','#gateway-marketplace','#gateway-events-entry']){
     const el=page.locator(selector);await el.scrollIntoViewIfNeeded();
     assert.ok(await el.isVisible(),selector+' accessible');
-    const r=await el.boundingBox();assert.ok(r.x>=-1&&r.x+r.width<=width+1,selector+' no clipping');
+    const r=await el.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1,selector+' no clipping or disappearing on scroll');
    }
    await video.scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v&&!v.paused&&v.readyState>=2&&v.classList.contains('kx-corporate-cover-playing');});
