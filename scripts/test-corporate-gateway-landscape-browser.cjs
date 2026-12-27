@@ -128,6 +128,15 @@ const server=http.createServer(async(req,res)=>{
     assert.ok(g.v.left>=-1&&g.v.right<=width+1,kind+' inside viewport');
     if(g.img){assert.equal(g.imgFit,'contain');assert.ok(Math.abs(g.img.height-g.v.height)<2,'poster geometry matches '+kind);}
     if(g.a)assert.ok(g.a.bottom<=g.v.top+1||g.a.top>=g.v.bottom-1||g.a.right<=g.v.left+1||g.a.left>=g.v.right-1,kind+' no actions overlap');
+    if(g.a)assert.ok(g.a.top>=g.v.bottom-1,kind+' approved video-first layout; all content/actions below the video');
+    if(kind==='home') {
+     const control=page.locator('.kx-prepilot-home-stage-copy>.kx-corporate-cover-toggle');
+     await control.scrollIntoViewIfNeeded();
+     await control.click();
+     await page.waitForFunction(()=>document.querySelector('.kx-corporate-cover-video').paused);
+     await control.click();
+     await page.waitForFunction(()=>!document.querySelector('.kx-corporate-cover-video').paused);
+    }
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v.paused&&!v.getAttribute('src');});
     assert.ok(await page.locator(kind==='home'?'.kx-prepilot-home-stage-media':'.kx-workspace-banner').isVisible(),kind+' still stays visible');

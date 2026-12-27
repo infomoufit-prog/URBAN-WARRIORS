@@ -109,15 +109,16 @@
   position:relative;inset:auto;z-index:auto;order:-1;margin:0 0 8px;
 }
 
-/* Authenticated Home: use wrap based on actual content width (also accounts
-   for the expanded sidebar), not a full-height media background. */
+/* Authenticated Home: match the approved media-first layout B at every
+   content width, including an expanded sidebar. Keep the 960px native
+   width as a desktop cap and never turn the film into a cropped background. */
 .kx-prepilot-home-stage{
-  display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,2vw,24px);
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;gap:clamp(12px,2vw,24px);
   min-height:0;padding:clamp(14px,2vw,28px);
   background:linear-gradient(145deg,#131820,#06090e);
 }
 .kx-prepilot-home-stage>.kx-prepilot-home-stage-media{
-  position:relative;inset:auto;order:1;flex:1 1 320px;min-width:0;
+  position:relative;inset:auto;grid-row:1;width:min(100%,960px);min-width:0;
   aspect-ratio:16/9;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;
   background-color:#07090c;background-size:contain;background-position:center;
   transform:none;filter:none;
@@ -129,7 +130,7 @@
   display:none;
 }
 .kx-prepilot-home-stage>.kx-prepilot-home-stage-copy{
-  order:0;flex:1 1 320px;min-width:0;width:auto;min-height:0;padding:0;
+  grid-row:2;min-width:0;width:min(100%,960px);min-height:0;padding:0;
 }
 .kx-prepilot-home-stage h1{
   font-size:clamp(28px,3.8vw,52px);line-height:1.04;overflow-wrap:anywhere;
@@ -140,8 +141,8 @@
 .kx-prepilot-home-stage .kx-prepilot-home-stage-media .kx-corporate-cover-video{
   object-fit:contain;object-position:center;
 }
-@media(max-width:680px){
-  .kx-prepilot-home-stage>.kx-prepilot-home-stage-media{order:-1;}
+.kx-prepilot-home-stage-copy>.kx-corporate-cover-toggle{
+  order:-1;margin:0 0 8px;
 }
 
 /* Default-only managed workspace (club, member, family, federation, brand,
