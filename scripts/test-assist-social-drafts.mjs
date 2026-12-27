@@ -1,0 +1,15 @@
+import A from 'node:assert/strict';import {webcrypto} from 'node:crypto';globalThis.crypto??=webcrypto;
+import {createEditorialDraftController,editorialScope} from '../web/js/core/assist-social-drafts.js';import {socialDraftCopy} from '../web/js/i18n/assist-social-drafts-copy.js';
+const actor='10000000-0000-4000-8000-000000000001',club='20000000-0000-4000-8000-000000000001',sid='30000000-0000-4000-8000-000000000001';
+let live=true,enabled=true,ctx={session:{id:actor,club_id:club,rol:'direccion'},tenantRef:'club:'+club},rows=[],writes=0,stale=false;
+const transportFactory=async()=>async(name,p)=>{const base={ok:true,actor_id:actor,tenant_ref:ctx.tenantRef,social_id:sid};if(name.endsWith('read_20233'))return {...base,drafts:rows.filter(r=>!p.p_id||r.id===p.p_id)};
+writes++;const row={id:p.p_id||p.p_request_id,revision:(p.p_revision||0)+1,body:p.p_body};rows=[row];return {...base,draft_id:row.id,revision:row.revision,state:'draft',body:stale?'Incorrect':row.body,request_id:p.p_request_id};};
+const make=()=>createEditorialDraftController({getContext:()=>ctx,isCurrent:()=>live,enabled:()=>enabled,transportFactory});
+let c=make(),p=c.prepare({body:'Texto'});await A.rejects(c.confirm(p,false));A.equal(writes,0);let r=await c.confirm(p,true);A.equal(r.verified,true);A.equal(writes,1);await A.rejects(c.confirm(p,true));
+const [row]=await c.list();p=c.prepare({body:'Editado'},row);r=await c.confirm(p,true);A.equal(r.verified,true);A.equal(rows[0].revision,2);A.equal(writes,2);
+await A.rejects(async()=>c.prepare({body:'X'},{...rows[0]}));c=make();p=c.prepare({body:'Y'});live=false;await A.rejects(c.confirm(p,true));live=true;A.equal(writes,2);
+c=make();p=c.prepare({body:'Z'});stale=true;await A.rejects(c.confirm(p,true));stale=false;A.equal(writes,3);await A.rejects(c.confirm(p,true));
+enabled=false;A.throws(make);enabled=true;
+A.equal(editorialScope({...ctx,session:{...ctx.session,rol:'alumno'}}),null);
+for(const lang of ['es','en','fr','pt','it','de','th','fil'])for(const k of ['social','edit','list','none','photo','saved','unavailable','select','editText','notSaved'])A.ok(socialDraftCopy(k,lang));
+console.log('PASS scoped editorial controller, feature gate, explicit one-use confirmation, selected row only, exact readback, stale/foreign scope, 8 languages.');

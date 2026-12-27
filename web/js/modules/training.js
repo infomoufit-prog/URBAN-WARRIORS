@@ -2,6 +2,7 @@ import { t } from '../i18n/index.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import { selectAttendanceSessions, canRecordAttendance, canRecordClassCheckin, attendanceStateLabel, attendanceStartKey, localAttendanceClock } from '../core/tester-fixes-r337.js';
+import { accountContextKey } from '../core/account-context.js';
 import { has } from '../core/permissions.js';
 import { esc, dateFmt, isoDate, weekRange, sortSessionsForWeek, humanError } from '../core/utils.js';
 import { pageHeader, card, table, empty, badge, openForm, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
@@ -9,15 +10,21 @@ import { pageHeader, card, table, empty, badge, openForm, confirmDialog, toast, 
 const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(el=>el.addEventListener('click',()=>fn(el.dataset.id,el)));
 let trackingLimit=100;
 const options=(rows,label=(r)=>r.nombre)=>rows.map(r=>({value:r.id,label:label(r)}));
-let sessionWeekOffset=0;
+let sessionWeekOffset=0,trainingRenderGeneration=0;
+function trainingRenderScope(route){
+ const generation=++trainingRenderGeneration,context=accountContextKey(state.session),session=state.session;
+ return ()=>generation===trainingRenderGeneration&&state.route===route&&state.session===session&&accountContextKey(state.session)===context;
+}
 const weekTitle=(offset,start,end)=>offset===0?'Esta semana':offset===1?'Semana siguiente':offset===-1?'Semana anterior':`${dateFmt(start)} – ${dateFmt(end)}`;
 
 export async function renderSessions(){
+  const current=trainingRenderScope('sessions');if(!current())return;
   setMainHtml('<div class="loading-card">Cargando sesiones…</div>');
   try{
     const [sessions,groups,reservations,series]=await Promise.all([
       repos.sessions.list(),repos.groups.list(),repos.sessions.reservations(),repos.sessions.series().catch(()=>[])
     ]);
+    if(!current())return;
     const can=has(state.session,'session');
     const dayName=n=>({1:'Lun',2:'Mar',3:'Mié',4:'Jue',5:'Vie',6:'Sáb',7:'Dom'})[Number(n)]||String(n);
     const seriesRows=series.map(sr=>{
@@ -38,7 +45,7 @@ export async function renderSessions(){
     setMainHtml(`${pageHeader('Clases','Programa una clase puntual o un horario semanal',headerActions)}${card('Clases semanales',seriesRows.length?table(['Grupo','Días','Hora','Monitor','Estado','Acciones'],seriesRows):empty('Sin series recurrentes','Crea una clase semanal y KOMBAX mantendrá 12 semanas futuras generadas automáticamente.'))}${weekSummary}${card('Clases de la semana',rows.length?table(['Fecha','Grupo','Monitor / sala','Estado','Reservas','Acciones'],rows):empty('Sin sesiones esta semana','Usa Semana anterior / siguiente para revisar otras semanas.'),weekActions)}`);
 
     const fields=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha',label:'Fecha',type:'date',required:true,value:isoDate()},{name:'hora_inicio',label:'Inicio',type:'time',required:true},{name:'hora_fin',label:'Fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'estado',label:'Estado',type:'select',required:true,options:['programada','en_curso','completada','cancelada'].map(x=>({value:x,label:x}))},{name:'codigo_acceso',label:'Código de acceso'},{name:'observacion_general',label:'Observación',type:'textarea',full:true}];
-    const reload=()=>renderSessions();
+    const reload=()=>current()?renderSessions():undefined;
     const openSession=(se={fecha:isoDate(),estado:'programada'})=>openForm({title:se.id?'Editar sesión':'Nueva sesión puntual',fields,initial:se,onSubmit:async v=>{await repos.sessions.save({...se,...v,id:se.id||null});toast('Sesión guardada');await reload();}});
     const openSeries=(sr={})=>{
       const f=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha_inicio',label:'Inicio de la serie',type:'date',required:true,value:sr.fecha_inicio||isoDate()},{name:'fecha_fin',label:'Fin opcional',type:'date'},{name:'hora_inicio',label:'Hora de inicio',type:'time',required:true},{name:'hora_fin',label:'Hora de fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'sala',label:'Sala'}];
@@ -125,17 +132,18 @@ export async function renderSessions(){
     bind('.end-series',id=>confirmDialog('Finalizar serie','No se crearán nuevas sesiones después de hoy. Las sesiones ya generadas conservan su histórico.',async()=>{await repos.sessions.endSeries(id);toast('Serie finalizada');await reload();},{confirmText:'Finalizar serie'}));
     bind('.exception-session',id=>{const se=sessions.find(x=>x.id===id);openForm({title:'Cambio en esta sesión',subtitle:'Afecta solo a esta fecha y se notificará a alumnos/familias del grupo.',fields:[{name:'estado',label:'Estado',type:'select',required:true,value:se.estado,options:['programada','en_curso','completada','cancelada'].map(x=>({value:x,label:x}))},{name:'monitor_nombre',label:'Monitor/a',value:se.monitor_nombre||''},{name:'hora_inicio',label:'Hora inicio',type:'time',value:String(se.hora_inicio||'').slice(0,5)},{name:'hora_fin',label:'Hora fin',type:'time',value:String(se.hora_fin||'').slice(0,5)},{name:'sala',label:'Sala',value:se.sala||''},{name:'motivo',label:'Motivo / aviso',type:'textarea',full:true,placeholder:'Salud, sustitución, festivo, cambio de sala…'}],submitText:'Guardar y notificar',onSubmit:async v=>{await repos.sessions.exception({sesion_id:id,...v});toast('Cambio guardado y notificado');await reload();}})});
     bind('.delete-session',id=>confirmDialog('Eliminar sesión','Solo se elimina si todavía no tiene reservas, asistencia ni check-ins. Si ya tuvo actividad, usa Cambios / cancelar y conserva su histórico.',async()=>{await repos.sessions.delete(id);toast('Sesión eliminada');await reload();},{confirmText:'Eliminar',danger:true}));
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Sesiones')} ${empty('No se pudieron cargar las sesiones',humanError(e))}`)}
+  }catch(e){if(!current())return;setError(e);setMainHtml(`${pageHeader('Sesiones')} ${empty('No se pudieron cargar las sesiones',humanError(e))}`)}
 }
 
 export async function renderAttendance(preferredSessionId=''){
+  const current=trainingRenderScope('attendance');if(!current())return;
   const tx=(key)=>t(['club','attendance',key].join('.'));
   const scope=()=>JSON.stringify([state.session?.id,state.session?.club_id,state.session?.rol]);
   const openedScope=scope();
   setMainHtml('<div class="loading-card">'+esc(tx('saving'))+'</div>');
   try{
     const [sessions,groups,members,enrollments,initialAttendance,reservations]=await Promise.all([repos.sessions.list(),repos.groups.list(),repos.members.list(),repos.members.enrollments(),repos.sessions.attendance(),repos.sessions.reservations()]);
-    if(scope()!==openedScope||state.route!=='attendance')return;
+    if(!current()||scope()!==openedScope||state.route!=='attendance')return;
     let attendance=initialAttendance.slice();
     const zone=state.session?.club?.zona_horaria||state.session?.zona_horaria||'Europe/Madrid';
     const {options:activeSessions,selected}=selectAttendanceSessions(sessions,preferredSessionId,new Date(),zone);
@@ -147,7 +155,7 @@ export async function renderAttendance(preferredSessionId=''){
     const sessionOptions=activeSessions.map(s=>({value:s.id,label:`${String(s.fecha).slice(0,10)} · ${groups.find(g=>g.id===s.grupo_id)?.nombre||'—'} · ${String(s.hora_inicio||'').slice(0,5)}`}));
     setMainHtml(`<section class="kx-attendance-premium"><header class="kx-attendance-head"><div><h1>${esc(tx('title'))}</h1><p>${esc(tx('subtitle'))}</p></div><button type="button" class="kx-att-help" data-kx-open-assist>${esc(tx('help'))} · Kombax Assist</button></header><section class="kx-att-session"><div id="attendance-summary"></div><label class="kx-att-select" for="attendance-session"><span>${esc(tx('session'))}</span><select id="attendance-session"><option value="">${esc(tx('select'))}</option>${sessionOptions.map(o=>`<option value="${esc(o.value)}" ${o.value===selected?'selected':''}>${esc(o.label)}</option>`).join('')}</select></label></section><div id="attendance-board"></div></section>`);
     const board=document.getElementById('attendance-board'),summary=document.getElementById('attendance-summary'),selector=document.getElementById('attendance-session');
-    const alive=()=>board.isConnected&&scope()===openedScope&&state.route==='attendance';
+    const alive=()=>current()&&board.isConnected&&scope()===openedScope&&state.route==='attendance';
     const pending=new Set(),key=(sid,mid)=>JSON.stringify([sid,mid]);
     const record=(sid,mid)=>attendance.find(a=>a.sesion_id===sid&&a.socio_id===mid);
     const replaceRecord=(sid,mid,st)=>{attendance=attendance.filter(a=>a.sesion_id!==sid||a.socio_id!==mid);attendance.unshift({sesion_id:sid,socio_id:mid,estado:st});};
@@ -194,30 +202,32 @@ export async function renderAttendance(preferredSessionId=''){
       board.querySelectorAll('.do-checkin').forEach(b=>b.addEventListener('click',()=>{try{assertAction(ses,'checkin');openForm({title:tx('checkinTitle'),subtitle:tx('checkinManualHint'),fields:[{name:'codigo',label:tx('code'),help:tx('checkinCodeHelp')},{name:'metodo',label:tx('method'),type:'select',required:true,value:'manual',options:[['manual','manual'],['codigo','codeMethod']].map(([value,label])=>({value,label:tx(label)}))}],onSubmit:v=>save(ses,b.dataset.id,'checkin',v)});}catch(e){if(alive())toast(humanError(e),'error');}}));
     };
     selector.addEventListener('change',e=>draw(e.target.value));draw(selected);
-  }catch(e){if(scope()===openedScope&&state.route==='attendance'){setError(e);setMainHtml(`${pageHeader('Asistencia')} ${empty('No se pudo cargar la asistencia',humanError(e))}`);}}
+  }catch(e){if(current()&&scope()===openedScope&&state.route==='attendance'){setError(e);setMainHtml(`${pageHeader('Asistencia')} ${empty('No se pudo cargar la asistencia',humanError(e))}`);}}
 }
 
 export async function renderTracking(){
+  const current=trainingRenderScope('tracking');if(!current())return;
   setMainHtml('<div class="loading-card">Cargando seguimiento…</div>');
   try{
-    const [items,members]=await Promise.all([repos.tracking.list(trackingLimit),repos.members.list()]);const can=has(state.session,'tracking');
+    const [items,members]=await Promise.all([repos.tracking.list(trackingLimit),repos.members.list()]);if(!current())return;const can=has(state.session,'tracking');
     const rows=items.map(x=>`<tr><td>${dateFmt(x.fecha)}</td><td><strong>${esc(members.find(m=>m.id===x.socio_id)?.nombre||'—')}</strong></td><td>${esc(x.tipo)}</td><td>${esc(x.nota)}</td><td>${badge(x.visibilidad,'neutral')}</td></tr>`);
     setMainHtml(`${pageHeader('Seguimiento','Notas educativas y evolución',`${can?'<button class="btn btn-primary" id="new-tracking">Nueva nota</button>':''}<a class="btn btn-ghost" href="#archive">Histórico</a>`)}${card('Registros',`${rows.length?table(['Fecha','Alumno','Tipo','Nota','Visibilidad'],rows):empty('Sin registros de seguimiento')}${items.length>=trackingLimit&&trackingLimit<500?'<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-tracking">Ver historial anterior</button></div>':''}`)}`);
     document.getElementById('load-more-tracking')?.addEventListener('click',()=>{trackingLimit=Math.min(500,trackingLimit+100);renderTracking();});
     document.getElementById('new-tracking')?.addEventListener('click',()=>openForm({title:'Nueva nota de seguimiento',fields:[{name:'socio_id',label:'Alumno',type:'select',required:true,options:options(members,m=>`${m.apellidos}, ${m.nombre}`)},{name:'fecha',label:'Fecha',type:'date',value:isoDate(),required:true},{name:'tipo',label:'Tipo',required:true,placeholder:'progreso, conducta, objetivo…'},{name:'visibilidad',label:'Visibilidad',type:'select',value:'equipo',options:['equipo','direccion_monitor','familia'].map(x=>({value:x,label:x}))},{name:'nota',label:'Nota',type:'textarea',full:true,required:true}],onSubmit:async v=>{await repos.tracking.save(v);toast('Seguimiento guardado');await renderTracking();}}));
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Seguimiento')} ${empty('No se pudo cargar el seguimiento',humanError(e))}`)}
+  }catch(e){if(!current())return;setError(e);setMainHtml(`${pageHeader('Seguimiento')} ${empty('No se pudo cargar el seguimiento',humanError(e))}`)}
 }
 
 
 export async function renderProgress(){
+  const current=trainingRenderScope('progress');if(!current())return;
   setMainHtml('<div class="loading-card">Cargando progreso…</div>');
   try{
-    const rowsData=await repos.progress.list();
+    const rowsData=await repos.progress.list();if(!current())return;
     const rows=rowsData.map(x=>{
       const total=Number(x.asistencias_registradas||0),present=Number(x.asistencias_presentes||0);
       const pct=total?Math.round((present/total)*100):0;
       return `<tr><td><strong>${esc(x.apellidos||'')}, ${esc(x.nombre||'')}</strong></td><td>${esc(x.grado_actual||'—')}</td><td>${present}/${total}${total?` · ${pct}%`:''}</td><td>${dateFmt(x.ultima_graduacion)}</td><td>${esc(x.observaciones_seguimiento||0)}</td></tr>`;
     });
     setMainHtml(`${pageHeader('Progreso','Vista calculada desde asistencia, graduaciones y seguimiento')}${card('Evolución',rows.length?table(['Alumno','Grado actual','Asistencia','Última graduación','Observaciones'],rows):empty('Sin datos de progreso'))}`);
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Progreso')} ${empty('No se pudo cargar el progreso',humanError(e))}`)}
+  }catch(e){if(!current())return;setError(e);setMainHtml(`${pageHeader('Progreso')} ${empty('No se pudo cargar el progreso',humanError(e))}`)}
 }

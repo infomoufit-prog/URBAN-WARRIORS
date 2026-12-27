@@ -32,6 +32,24 @@ function extract(file){
 }
 // Exact extractor false positives: verify the source context and all corresponding visible copy.
 const verifiedFragments=[
+ ["web/js/ui/usage-help.js", ",/\\b(?:edita|editar|modifica)\\b/.test(normalized)?", "/\\b(?:edita|editar|modifica)\\b/.test(normalized)?'edit':'list'", []],
+ // Verified machine query keys, ID attribute and exact parser fragments; no visible copy.
+ ["web/js/core/assist-credential-workflows.js", "].includes(member.estado))E(", "!['activo','prealta'].includes(member.estado))E('permission')", []],
+ ["web/js/core/assist-notice-draft.js", "id,club_id,tipo,titulo,cuerpo,audiencia,estado,imagen_url,creada_por,publicada_en,notificada_en", "id,club_id,tipo,titulo,cuerpo,audiencia,estado,imagen_url,creada_por,publicada_en,notificada_en", []],
+ ["web/js/core/assist-training-event-workflows.js", "id,club_id,nombre,activo,monitor_principal_id", "id,club_id,nombre,activo,monitor_principal_id", []],
+ ["web/js/core/assist-training-event-workflows.js", "id,club_id,grupo_id,fecha,hora_inicio,hora_fin,monitor_nombre,estado,ciclo_estado", "id,club_id,grupo_id,fecha,hora_inicio,hora_fin,monitor_nombre,estado,ciclo_estado", []],
+ ["web/js/core/assist-training-event-workflows.js", "id,club_id,nombre,apellidos,estado", "id,club_id,nombre,apellidos,estado", []],
+ ["web/js/core/assist-training-event-workflows.js", "id,club_id,sesion_id,socio_id,estado,ciclo_estado,observacion,registrado_en", "id,club_id,sesion_id,socio_id,estado,ciclo_estado,observacion,registrado_en", []],
+ ["web/js/core/assist-training-event-workflows.js", "id,club_id,nombre,fecha,hora_inicio,hora_fin,lugar,descripcion,organizador,disciplina_id,fecha_limite_inscripcion,estado,edad_min,edad_max,peso_min,peso_max,categoria_texto,grado_minimo_texto,documentacion_requerida,autorizacion_requerida,cuota_inscripcion,observaciones_requisitos,ciclo_estado,actualizado_en", "id,club_id,nombre,fecha,hora_inicio,hora_fin,lugar,descripcion,organizador,disciplina_id,fecha_limite_inscripcion,estado,edad_min,edad_max,peso_min,peso_max,categoria_texto,grado_minimo_texto,documentacion_requerida,autorizacion_requerida,cuota_inscripcion,observaciones_requisitos,ciclo_estado,actualizado_en", []],
+ ["web/js/core/assist-training-event-workflows.js", "nombre.asc,id.asc", "nombre.asc,id.asc", []],
+ ["web/js/core/assist-training-event-workflows.js", "fecha.desc,hora_inicio.asc,id.asc", "fecha.desc,hora_inicio.asc,id.asc", []],
+ ["web/js/core/assist-training-event-workflows.js", "apellidos.asc,nombre.asc,id.asc", "apellidos.asc,nombre.asc,id.asc", []],
+ ["web/js/core/assist-training-event-workflows.js", "fecha.desc,id.asc", "fecha.desc,id.asc", []],
+ ["web/js/core/team-admin-verified.js", "select=id,club_id,email,rol,coordinacion,estado,tipo_invitacion,expira_en,email_estado&club_id=eq.", "select=id,club_id,email,rol,coordinacion,estado,tipo_invitacion,expira_en,email_estado&club_id=eq.", []],
+ ["web/js/modules/showcase.js", "f-mensaje", "id=\"f-mensaje\" name=\"mensaje\"", []],
+ ["web/js/ui/assist-credential-workflows.js", "id,club_id,perfil_id,nombre,apellidos,estado", "id,club_id,perfil_id,nombre,apellidos,estado", []],
+ ["web/js/ui/assist-credential-workflows.js", "apellidos,nombre", "apellidos,nombre", []],
+ ["web/js/ui/usage-help.js", ",type:/cartel/i.test(request)?", "type:/cartel/i.test(request)?'cartel':'noticia'", []],
  // Exact machine field names/order in scoped PostgREST finance queries, not user-facing copy.
  ['web/js/core/assist-finance-chat.js','id,club_id,nombre,apellidos,estado',"select:'id,club_id,nombre,apellidos,estado'",[]],
  ['web/js/core/assist-finance-chat.js','apellidos.asc,nombre.asc,id.asc',"order:'apellidos.asc,nombre.asc,id.asc'",[]],

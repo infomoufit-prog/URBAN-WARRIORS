@@ -1,5 +1,7 @@
 import {readFile,access} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import navEs from '../web/js/i18n/locales/es/navigation.js';
+import financeEs from '../web/js/i18n/locales/es/finance.js';
 const root=resolve(import.meta.dirname,'..');
 const read=p=>readFile(resolve(root,p),'utf8');
 const exists=async p=>{try{await access(resolve(root,p));return true}catch{return false}};
@@ -53,12 +55,12 @@ assert(verify57.includes('raw_student_row_private_ok')&&verify57.includes('docum
 assert(/rollback;/i.test(test57)&&/MONITOR_A|Monitor A/i.test(test57)&&/MONITOR_B|Monitor B/i.test(test57),'test 057 exige separación real entre dos monitores y revierte la prueba');
 assert(rollback57.includes('app_mutate_v160_pre_work_scopes_057')&&rollback57.includes('drop table if exists public.club_ambito_grupos'),'rollback 057 restaura gateway previo y elimina tablas nuevas');
 
-assert(app.includes("scopes:'Ámbitos y privacidad'")&&app.includes('scopes:renderWorkScopes'),'navegación expone administración de ámbitos');
-assert(app.includes("role==='monitor'&&id==='members'?'Mis alumnos'")&&app.includes("role==='monitor'&&id==='finance'?'Mi cartera'"),'monitor ve navegación contextual Mis alumnos / Mi cartera');
+assert(app.includes("scopes:'scopes'")&&app.includes('scopes:renderWorkScopes')&&navEs.routes.scopes==='Ámbitos y privacidad','navegación expone administración de ámbitos');
+assert(app.includes("role==='monitor'&&id==='members'?t('navigation.contextual.myStudents')")&&app.includes("role==='monitor'&&id==='finance'?t('navigation.contextual.myWallet')")&&navEs.contextual.myStudents==='Mis alumnos'&&navEs.contextual.myWallet==='Mi cartera','monitor ve navegación contextual Mis alumnos / Mi cartera');
 assert(scopes.includes('Ámbitos y privacidad')&&scopes.includes('finance_level')&&scopes.includes('ver_contacto')&&scopes.includes('gestionar_asistencia')&&scopes.includes('gestionar_seguimiento'),'editor de ámbitos permite configurar privacidad operativa y financiera');
 assert(scopes.includes("['direccion','secretaria','economia','comunicacion','monitor']")||scopes.includes("['direccion','secretaria','economia','comunicacion','monitor','coordinacion']"),'asignación de ámbito filtra personal operativo y no alumnos');
 assert(members.includes('renderMonitorMembers')&&members.includes('repos.scopes.students()')&&members.includes('datos administrativos, familiares, documentales y financieros permanecen separados'),'vista de monitor usa RPC segura y explica aislamiento de datos');
-assert(finance.includes('renderMonitorFinance')&&finance.includes('repos.scopes.finance()')&&finance.includes('Solo estado de pago')&&finance.includes('repos.scopes.collect'),'Mi cartera respeta nivel financiero y cobro controlado');
+assert(finance.includes('renderMonitorFinance')&&finance.includes('repos.scopes.finance()')&&finance.includes("t('finance.wallet.statusOnly')")&&financeEs.wallet.statusOnly==='Solo estado de pago'&&finance.includes('repos.scopes.collect'),'Mi cartera respeta nivel financiero y cobro controlado');
 assert(repos.includes('app_kombax_mis_alumnos_v057')&&repos.includes('app_kombax_mi_cartera_v057')&&repos.includes('app_kombax_monitor_cobro_v057'),'repositorio utiliza RPC 057 en lugar de tablas administrativas para monitor');
 assert(dashboard.includes('Mis alumnos')||dashboard.includes('Mis grupos'),'dashboard del monitor mantiene navegación operativa propia');
 assert(icons.includes("scopes:'shieldCheck'")&&css.includes('.work-scope-card'),'UI incluye iconografía y estilos de ámbitos');

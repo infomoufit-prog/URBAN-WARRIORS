@@ -1,7 +1,6 @@
+import {mountEventWorkspaceEntry} from './event-workspace-entry-20233.js';
 import { icon } from '../ui/icons.js';
 import { eventAnonymousAvatar, threadIdentityCard } from '../ui/conversation-ui.js';
-import {eventWorkCopy} from '../i18n/event-work-r323-copy.js';
-import {getLocale} from '../i18n/index.js';
 import {explorerCopy} from '../i18n/explorers-r316-copy.js';
 import {backend} from '../core/backend.js';
 import {state} from '../core/state.js';
@@ -9,16 +8,10 @@ import {releaseReady} from '../core/release-readiness.js';
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const node=(tag,text='',cls='')=>{const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;};
 // No session / event identity is taken from a displayed Social profile. The RPC derives auth.uid().
-export async function mountEventParticipantChat(wrap,eventId,{api=backend,getSession=()=>state.session,enabled=releaseReady('eventParticipantChat'),eventTitle=''}={}){
+export async function mountEventParticipantChat(wrap,eventId,{api=backend,getSession=()=>state.session,enabled=releaseReady('eventParticipantChat'),eventTitle='',subject=null}={}){
  const visibleEventTitle=eventTitle||wrap?.querySelector('.kx-event-detail-copy h2')?.textContent||'';
  const copy=explorerCopy(),session=getSession();
- if(releaseReady('eventWorkspace')&&session?.id&&!session.support_mode&&!session.platform_legal_required&&!session.birth_date_required&&uuid.test(eventId)&&wrap?.isConnected&&!wrap.querySelector('[data-kx-open-event-workspace]')){
-   void api.globalReadRpc('app_kx_event_workspace_index_r323',{p_limit:60}).then(rows=>{
-    if(!wrap.isConnected||getSession()!==session||!Array.isArray(rows)||!rows.some(x=>x.event_id===eventId)||wrap.querySelector('[data-kx-open-event-workspace]'))return;
-    const link=node('a',eventWorkCopy(getLocale()).title,'btn btn-ghost');link.dataset.kxOpenEventWorkspace='';link.href='./event-workspace.html?event='+encodeURIComponent(eventId);
-    const anchor=wrap.querySelector('#kx-event-community');if(anchor)anchor.before(link);
-   }).catch(()=>{});
- }
+ void mountEventWorkspaceEntry(wrap,eventId,{api,getSession,subject});
  if(!enabled||!session?.id||session.support_mode||session.platform_legal_required||session.birth_date_required||!uuid.test(eventId)||!wrap?.isConnected)return;
  const host=node('section','','card kx-event-participant-chat');host.hidden=true;host.dataset.eventParticipantChat='';(wrap.querySelector('#kx-event-community')||wrap).after(host);
  let disposed=false,busy=false,joined=false,requestId=null,pendingBody=null,timer,seq=0;

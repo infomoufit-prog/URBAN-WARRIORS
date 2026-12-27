@@ -1,3 +1,4 @@
+import {validateCheckoutLines} from '../core/showcase-cart-readiness.js';
 import {captureCommerceContext,requireCommerceContext,checkoutDestination,checkoutEligible,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import {transferRequestAvailable,openTransferRequest,openTransferRequests,transferRequestsLabel,transferRequestLabel} from './showcase-transfer-requests.js';
 import {showcaseDocumentButton,bindShowcasePaymentDocuments} from './showcase-payment-documents.js';
@@ -117,7 +118,7 @@ async function openCatalogInquiry(item){
     if(!fresh){toast(t('showcase.empty.catalogTitle'),'warning');return;}
     if(fresh.demo){openShowcaseDemoInquiry(fresh);return;}
     if(item.demo){toast(buyerActionCopy('demoChanged'),'warning');return;}
-    if(!fresh.canContinue||!current())return;
+    if(!fresh.canContinue||!current()){if(visible()&&current())toast(buyerActionCopy('inquiryUnavailable'),'warning');return;}
     const detail=await repos.kombaxShowcase.exactDetail(fresh.id);
     if(!visible()||!current())return;
     if(detail?.id!==fresh.id||isInternalShowcaseItem(detail)){toast(t('showcase.empty.catalogTitle'),'warning');return;}
@@ -249,14 +250,16 @@ async function buyerCanCheckout(valid=captureCommerceContext()){
   try{requireCommerceContext(valid);const age=await repos.commercialCompliance.purchaseEligibility();requireCommerceContext(valid);if(!checkoutEligible(age)){if(age?.status==='age_unverified')await showPrivateBuyerAgeReview();else toast(age?.status==='age_conflict'?buyerAgeCopy('conflict'):t('commerce.adultsOnly'),'error');return false;}return await ensureBuyerMarketplaceTerms(valid);}
   catch(error){if(valid())setError(error);return false;}
 }
+const checkCartRows=(rows,valid)=>validateCheckoutLines(rows,{readPublic:id=>publicCatalogBrowse({id}),readDetail:id=>repos.kombaxShowcase.exactDetail(id),valid});
 async function checkoutCartRows(rows,valid=captureCommerceContext()){
   if(!Array.isArray(rows)||!rows.length||!valid())return;
+  if(!await checkCartRows(rows,valid)){if(valid())toast(buyerActionCopy('cartChanged'),'warning');return;}
   if(!await buyerCanCheckout(valid)||!valid())return;
   const seller=rows[0]?.seller_name||t('commerce.seller');
   const total=rows.reduce((sum,row)=>sum+Number(row.unit_amount||0)*Number(row.quantity||1),0);
   const checkoutRequestId=crypto.randomUUID(); // One confirmation retains its request across response-loss retries.
   confirmDialog(t('commerce.checkoutTitle'),`${rows.reduce((n,row)=>n+Number(row.quantity||1),0)} · ${money(total)} · ${t('commerce.soldAndChargedBy')} ${seller}.`,async()=>{
-    requireCommerceContext(valid);
+    requireCommerceContext(valid);if(!await checkCartRows(rows,valid))throw Error(buyerActionCopy('cartChanged'));requireCommerceContext(valid);
     rows.forEach(row=>repos.kombaxShowcase.track('showcase_checkout_start',{provider_id:row.seller_provider_id||null,product_id:row.product_id,source:'showcase_cart'}).catch(()=>{}));
     const out=await repos.payments.checkoutCart(rows,checkoutRequestId);requireCommerceContext(valid);location.assign(checkoutDestination(out?.url));
   },{confirmText:t('commerce.continuePayment')});
@@ -272,7 +275,7 @@ async function buyProduct(item,root=document){
 function addProductToCart(item,root=document){
   try{const selection=purchaseSelection(item,root);addShowcaseCartItem(item,selection);}catch(error){toast(humanError(error)||String(error?.message||error),'error');}
 }
-function openCart(){openShowcaseCart({onCheckout:checkoutCartRows,transferLabel:transferRequestLabel(),onTransfer:(rows,valid)=>openTransferRequest(rows,{valid}),transferEligible:async rows=>rows.length<=20&&(await Promise.all(rows.map(row=>transferRequestAvailable(row.product_id)))).every(Boolean)});}
+function openCart(){const valid=captureCommerceContext();openShowcaseCart({onCheckout:checkoutCartRows,checkoutReady:rows=>checkCartRows(rows,valid),checkingLabel:buyerActionCopy('cartChecking'),changedLabel:buyerActionCopy('cartChanged'),transferLabel:transferRequestLabel(),onTransfer:(rows,valid)=>openTransferRequest(rows,{valid}),transferEligible:async rows=>rows.length<=20&&(await Promise.all(rows.map(row=>transferRequestAvailable(row.product_id)))).every(Boolean)});}
 
 async function reportShowcaseItem(item){
   openForm({title:'Reportar producto de Showcase',subtitle:'KOMBAX revisará la oferta y conservará la trazabilidad del expediente. Una denuncia no retira automáticamente el producto salvo riesgo grave justificado.',fields:[{name:'reason',label:'Motivo',type:'select',required:true,options:[{value:'dangerous_product',label:'Producto peligroso'},{value:'illegal_product',label:'Producto ilegal'},{value:'counterfeit',label:'Falsificación'},{value:'intellectual_property',label:'Propiedad intelectual'},{value:'fraud',label:'Fraude'},{value:'misleading_information',label:'Información engañosa'},{value:'prohibited_product',label:'Producto prohibido por política KOMBAX'},{value:'other',label:'Otro'}]},{name:'detail',label:'Información adicional',type:'textarea',maxLength:4000,full:true}],submitText:'Enviar reporte',onSubmit:async v=>{await repos.commercialCompliance.report('product',item.id,v.reason,v.detail||'');toast('Reporte enviado para revisión.');}});
@@ -312,21 +315,28 @@ async function openShowcaseInquiryThread(inquiry,{onUpdated=()=>{}}={}){
   const anchor=document.getElementById('main-view')?.lastElementChild;
   const messages=await repos.kombaxShowcase.inquiryMessages(inquiry.id,150);
   if(!current()||(anchor&&!anchor.isConnected))return;
-  const rows=Array.isArray(messages)?messages:[];
+  let rows=Array.isArray(messages)?messages:[],dirty=false,running=false,uncertain=null;
+  const threadHtml=()=>rows.map(m=>`<article class="${m.propio?'is-own':''}"><small>${chatProfileAvatar(m.autor_nombre,m.autor_avatar_url||(m.propio?session.avatar_url:''))}${esc(m.autor_nombre||'Usuario')} · ${esc(dtFmt(m.creado_en))}</small><p>${esc(m.texto||'')}</p></article>`).join('')||empty('Sin mensajes registrados');
   const modal=openDetail({title:`Consulta · ${inquiry.producto_nombre||'Showcase'}`,
     subtitle:`${inquiry.marca_nombre||inquiry.account_nombre||'Showcase'} · ${inquiry.estado||'abierta'}`,
-    width:'800px',body:`<div class="kx-showcase-inquiry-identity">${threadIdentityCard('showcase',{name:inquiry.marca_nombre||inquiry.account_nombre||'Showcase',avatar:inquiry.marca_avatar_url||inquiry.account_avatar_url,subtitle:inquiry.producto_nombre})}</div><div class="kx-showcase-inquiry-thread" role="log" aria-label="Mensajes de la consulta">${rows.map(m=>`<article class="${m.propio?'is-own':''}"><small>${chatProfileAvatar(m.autor_nombre,m.autor_avatar_url||(m.propio?session.avatar_url:''))}${esc(m.autor_nombre||'Usuario')} · ${esc(dtFmt(m.creado_en))}</small><p>${esc(m.texto||'')}</p></article>`).join('')||empty('Sin mensajes registrados')}</div>`,
-    actions:'<button type="button" class="btn btn-primary" data-kx-inquiry-reply>Responder a esta consulta</button>'});
+    width:'800px',className:'kx-showcase-chat-modal',body:`<div class="kx-showcase-inquiry-identity">${threadIdentityCard('showcase',{name:inquiry.marca_nombre||inquiry.account_nombre||'Showcase',avatar:inquiry.marca_avatar_url||inquiry.account_avatar_url,subtitle:inquiry.producto_nombre})}</div><div class="kx-showcase-inquiry-thread" role="log" aria-live="polite" aria-label="Mensajes de la consulta">${threadHtml()}</div><form class="kx-showcase-chat-compose"><label for="f-mensaje">${esc(buyerActionCopy('chatMessage'))}</label><textarea id="f-mensaje" name="mensaje" rows="3" minlength="2" maxlength="1000" required></textarea><p class="kx-showcase-chat-status" role="status"></p><button class="btn btn-primary" type="submit" id="modal-submit">${esc(buyerActionCopy('chatSend'))}</button></form>`,
+    actions:`<button type="button" class="btn btn-ghost" data-kx-inquiry-refresh>${esc(buyerActionCopy('chatRefresh'))}</button><button type="button" class="btn btn-showcase" data-kx-inquiry-reply>${esc(buyerActionCopy('chatReply'))}</button>`});
   bindInquiryView(current,modal);
-  modal.wrap.querySelector('[data-kx-inquiry-reply]')?.addEventListener('click',()=>{if(!current()||!modal.wrap.isConnected)return;const reply=openForm({
-    title:`Responder · ${inquiry.producto_nombre||'Showcase'}`,
-    subtitle:'El mensaje quedará vinculado a esta consulta. Solo las partes autorizadas podrán consultarlo.',
-    fields:[{name:'mensaje',label:'Mensaje',type:'textarea',required:true,full:true,rows:5,minLength:2,maxLength:1000}],
-    submitText:'Enviar respuesta',closeOnlyOwned:true,onSubmit:async(v,{form})=>{const assertCurrent=inquiryFormAssertion(current,form);assertCurrent();const result=await repos.kombaxShowcase.inquirySend(inquiry.id,v.mensaje,assertCurrent);assertCurrent();if(result?.ok!==true||result.channel!=='showcase'||String(result.inquiry_id)!==String(inquiry.id)||!result.id)throw Error('KOMBAX_SHOWCASE_INQUIRY_UNCONFIRMED');toast('Respuesta enviada');setTimeout(()=>{if(current()&&!document.getElementById('modal-layer'))Promise.resolve(onUpdated()).catch(setError)},400);}
-  });bindInquiryView(current,reply);});
+  const form=modal.wrap.querySelector('.kx-showcase-chat-compose'),input=form.querySelector('textarea'),button=form.querySelector('#modal-submit'),status=form.querySelector('[role=status]'),log=modal.wrap.querySelector('[role=log]'),refreshButton=modal.wrap.querySelector('[data-kx-inquiry-refresh]');
+  const live=()=>current()&&modal.wrap.isConnected&&document.getElementById('modal-layer')===modal.wrap;
+  const paint=()=>{if(!live())return;log.innerHTML=threadHtml();log.scrollTop=log.scrollHeight;};
+  const refresh=async()=>{if(!live())return false;const next=await repos.kombaxShowcase.inquiryMessages(inquiry.id,150);if(!live()||!Array.isArray(next))return false;rows=next;paint();return true;};
+  paint();
+  modal.wrap.addEventListener('kx:modal-before-close',()=>{if(dirty)setTimeout(()=>{if(current())Promise.resolve(onUpdated()).catch(setError);},0);},{once:true});
+  modal.wrap.querySelector('[data-kx-inquiry-reply]')?.addEventListener('click',()=>{if(live())input.focus();});
+  refreshButton?.addEventListener('click',async()=>{if(!live()||running)return;running=true;refreshButton.disabled=true;try{if(await refresh()&&live()){if(uncertain&&rows.some(r=>r.propio===true&&String(r.texto||'').trim()===uncertain.text&&!uncertain.ids.has(String(r.id)))){input.value='';dirty=true;}uncertain=null;status.textContent=buyerActionCopy('chatRefreshed');}}catch{if(live())status.textContent=buyerActionCopy('inquiryReadback');}finally{running=false;if(live()){refreshButton.disabled=false;button.disabled=Boolean(uncertain);}}});
+  form.addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();if(!live()||running||uncertain||!form.reportValidity())return;const value=input.value.trim();if(value.length<2||value.length>1000)return;running=true;button.disabled=true;refreshButton.disabled=true;const prior=new Set(rows.map(r=>String(r.id)));status.textContent='';
+   try{const assertCurrent=inquiryFormAssertion(current,form);assertCurrent();const result=await repos.kombaxShowcase.inquirySend(inquiry.id,value,assertCurrent);assertCurrent();if(result?.ok!==true||result.channel!=='showcase'||String(result.inquiry_id)!==String(inquiry.id)||!result.id)throw Error('KOMBAX_SHOWCASE_INQUIRY_UNCONFIRMED');dirty=true;input.value='';if(await refresh()&&live()&&rows.some(r=>String(r.id)===String(result.id)))status.textContent=buyerActionCopy('chatSent');else if(live())status.textContent=buyerActionCopy('inquiryReadback');}
+   catch{if(live()){uncertain={text:value,ids:prior};status.textContent=buyerActionCopy('chatUncertain');}}
+   finally{running=false;if(live()){refreshButton.disabled=false;button.disabled=Boolean(uncertain);}}
+  });
 }
-
-export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=null}={}){
+export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=null,focusInquiry=null}={}){
   const session=state.session,current=inquiryContext();if(!session?.id||session.support_mode||!current())return;
   const embedded=typeof messagingBack==='function';if(!embedded)activeView='inquiries';
   const dismiss=messagingBack||(()=>{activeView='catalog';loadCatalog(false);});
@@ -347,6 +357,7 @@ export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=nul
     box.querySelectorAll('[data-kx-open-inquiry]').forEach(button=>button.addEventListener('click',()=>{const i=rows.find(x=>String(x.id)===String(button.dataset.kxOpenInquiry));if(i&&live())openShowcaseInquiryThread(i,{onUpdated:()=>live()&&refresh()}).catch(setError);}));
   }catch(error){if(!live())return;box.className='';box.innerHTML=empty('No se pudieron cargar tus consultas',humanError(error));}};
   await refresh();
+  if(focusInquiry&&live()){try{const rows=await repos.kombaxShowcase.myInquiries(100);if(!live()||document.getElementById('modal-layer'))return;const exact=Array.isArray(rows)?rows.find(i=>String(i.id)===String(focusInquiry.id)&&String(i.elemento_id)===String(focusInquiry.elemento_id)):null;if(exact)await openShowcaseInquiryThread(exact,{onUpdated:()=>live()&&refresh()});else toast(buyerActionCopy('inquiryReadback'),'warning');}catch(error){if(live())toast(buyerActionCopy('inquiryReadback'),'warning');}}
 }
 
 async function openShowcaseProviderInquiries(brand){
@@ -365,7 +376,7 @@ async function openShowcaseContact(item,{transfer=false}={}){
   try{
     const modal=openForm({title:`Me interesa · ${item.nombre}`,subtitle:`Consulta privada para ${item.marca_nombre||'el proveedor'}. No se generará un pedido ni un cargo.`,
       fields:[{name:'mensaje',label:'¿Qué te gustaría saber?',type:'textarea',required:true,full:true,rows:5,minLength:10,maxLength:1000,value:transfer?buyerActionCopy('transferDraft'):'',help:'Entre 10 y 1.000 caracteres. Tu consulta se vinculará a esta ficha.'}],
-      submitText:'Enviar consulta',closeOnlyOwned:true,onSubmit:async(v,{form})=>{const assertCurrent=inquiryFormAssertion(current,form);assertCurrent();const result=await repos.kombaxShowcase.inquiryRequest(item.id,v.mensaje,assertCurrent);assertCurrent();if(result?.ok!==true||result.channel!=='showcase'||!result.id||!result.message_id)throw Error('KOMBAX_SHOWCASE_INQUIRY_UNCONFIRMED');toast('Consulta enviada. Puedes seguirla en «Mis consultas».');cleanup?.();await renderShowcaseMyInquiries();}
+      submitText:'Enviar consulta',closeOnlyOwned:true,onSubmit:async(v,{form})=>{const assertCurrent=inquiryFormAssertion(current,form);assertCurrent();const result=await repos.kombaxShowcase.inquiryRequest(item.id,v.mensaje,assertCurrent);assertCurrent();if(result?.ok!==true||result.channel!=='showcase'||!result.id||!result.message_id)throw Error('KOMBAX_SHOWCASE_INQUIRY_UNCONFIRMED');toast('Consulta enviada. Puedes seguirla en «Mis consultas».');cleanup?.();closeModal();await renderShowcaseMyInquiries({focusInquiry:{id:result.id,elemento_id:item.id}});}
     });const cleanup=bindInquiryView(current,modal);
   }catch(error){setError(error);toast(humanError(error)||'No se pudo iniciar la consulta.','error');}
 }

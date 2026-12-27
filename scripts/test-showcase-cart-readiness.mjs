@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {stableVariantKey,checkoutLineMatches,validateCheckoutLines} from '../web/js/core/showcase-cart-readiness.js';
+const row={product_id:'p',seller_provider_id:'s',unit_amount:20,currency:'EUR',quantity:2,variant:{color:'red',stock:4}};
+const detail={id:'p',marca_id:'s',commerce_enabled:true,seller_account_active:true,precio_venta:20,moneda:'EUR',stock:5,variantes:[{stock:4,color:'red'},{color:'blue',stock:0}]};
+let n=0;const check=x=>{assert.ok(x);n++};
+check(stableVariantKey({stock:1,color:'red',size:'M'})===stableVariantKey({size:'M',color:'red',stock:5}));
+check(checkoutLineMatches(row,detail,'sale'));
+for(const [r,d,m] of [[row,detail,'showcase'],[row,detail,'sale_pending'],[row,{...detail,precio_venta:21},'sale'],[row,{...detail,seller_account_active:false},'sale'],[row,{...detail,marca_id:'other'},'sale'],[row,{...detail,stock:1},'sale'],[{...row,variant:{color:'blue'}},detail,'sale'],[{...row,quantity:0},detail,'sale'],[{...row,currency:'USD'},detail,'sale'],[row,{...detail,variantes:[]},'sale']])check(!checkoutLineMatches(r,d,m));
+let live=true,read=0,mode='sale',demo=false;
+const deps={valid:()=>live,readPublic:async()=>[{id:'p',demo,can_continue:!demo,commercial_mode:mode}],readDetail:async()=>{read++;return detail;}};
+check(await validateCheckoutLines([row],deps));demo=true;check(!await validateCheckoutLines([row],deps));demo=false;mode='sale_pending';check(!await validateCheckoutLines([row],deps));mode='sale';check(!await validateCheckoutLines([row,row],deps));check(!await validateCheckoutLines([row,{...row,variant:{color:'blue'}}],deps));check(!await validateCheckoutLines([row,{...row,seller_provider_id:'other'}],deps));
+const old=deps.readDetail;deps.readDetail=async()=>{live=false;return detail;};check(!await validateCheckoutLines([row],deps));deps.readDetail=old;live=true;
+console.log(`PASS ${n}: checkout preflight exact public authority, stale price/stock/config, demo/escaparate denial, canonical variants, same seller, duplicate lines and context changes.`);

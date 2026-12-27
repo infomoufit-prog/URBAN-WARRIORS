@@ -1,5 +1,6 @@
 // Native Assist operations. No arbitrary RPC, inferred record ID, auto-approval or hidden email.
 // All requests are account+identity bound, prepared locally and require a one-use UI confirmation.
+import {clubTeamEditSpecs,isClubTeamEdit,clubTeamEditOptions,prepareClubTeamEdit,refreshClubTeamEdit,performClubTeamEdit} from './assist-team-edits.js';
 import {teamFederationCopy} from '../i18n/assist-team-federation-copy.js';
 export {teamFederationCopy};
 const U=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -30,6 +31,7 @@ const field=(key,type,required,labelKey=key,options)=>({key,type,required,labelK
 const invitations=roles=>[field('email','email',true),field('name','text',false),field('role','choice',true,'role',roles),field('delivery','choice',true,'delivery',['in_app','email'])];
 const relationFields=[field('relationshipId','entity',true,'relationship'),field('topic','choice',true,'topic',topics),field('subject','text',true),field('body','text',true)];
 const rows=[
+ ...clubTeamEditSpecs,
  {id:'club.team.invite',labelKey:'teamInvite',contexts:['club'],roles:['direccion'],route:'users',fields:invitations(clubRoles)},
  {id:'federation.team.invite',labelKey:'federationTeamInvite',contexts:['federacion'],roles:['federacion'],route:'federation_team',fields:invitations(federationRoles)},
  {id:'profile.team.invite',labelKey:'profileTeamInvite',contexts:profiles,roles:profiles,route:'profile_team',fields:[field('email','email',true),field('role','choice',true,'role',profileRoles)]},
@@ -66,12 +68,14 @@ const licenseRows=async(ctx,s,t)=>{if(s.type==='federacion'){if(await cap(ctx,s,
 const relations=async(ctx,s,t)=>{if(ctx.releaseReady?.('federationCoordination')!==true)fail('ASSIST_TEAM_UNAVAILABLE');const d=s.type==='federacion'?await fedContext(ctx,s,t):await clubContext(ctx,s,t);return validArray(s.type==='federacion'?d.clubs:d.relationships).filter(x=>x.status==='active'&&U.test(s.type==='federacion'?x.relationship_id:x.id)&&x.federation_profile_id!==sentinel).map(x=>({id:s.type==='federacion'?x.relationship_id:x.id,label:String(s.type==='federacion'?x.club_name:x.federation_name),counterpart:s.type==='federacion'?x.club_id:x.federation_profile_id}));};
 async function coordState(ctx,s,t,id){const r=await rpc(ctx,s,t,'app_kx_fed_coord_v1',{p_relationship_id:id,p_side:s.type==='club'?'club':'federation',p_action:'state',p_payload:{}});if(r?.relationship_id!==id||r.side!==(s.type==='club'?'club':'federation')||(s.type==='club'?r.club_id:r.federation_profile_id)!==s.id||r.active!==true||r.own_enabled!==true||r.other_enabled!==true||!Array.isArray(r.requests))fail('ASSIST_TEAM_COORDINATION_INACTIVE');return r}
 export async function teamFederationOptions(id,ctx,key){const spec=teamFederationConversationWorkflows.find(x=>x.id===id);if(!spec||!spec.fields.some(x=>x.key===key&&x.type==='entity'))return [];const s=guard(ctx,spec),t=await transport(ctx,s);
+ if(isClubTeamEdit(id))return clubTeamEditOptions(key,s,(n,a)=>rpc(ctx,s,t,n,a));
  if(key==='licenseId')return (await licenseRows(ctx,s,t)).filter(x=>U.test(x.id||'')).map(x=>({id:x.id,label:[x.holder_name,x.discipline,x.status].filter(Boolean).join(' · ')}));
  if(key==='relationshipId')return (await relations(ctx,s,t)).map(({id,label})=>({id,label}));return [];}
 const preparedSet=new WeakSet(),consumed=new WeakSet();
 // Confirmed fields are original UI input. No guessed recipient, ID, policy or hidden side effects.
 async function prepare(spec,ctx){const s=guard(ctx,spec),t=await transport(ctx,s),f=fieldsOf(spec,ctx.fields);let normalized,preview;
- if(spec.id.endsWith('.team.invite')){
+ if(isClubTeamEdit(spec.id)){if(ctx.releaseReady?.('assistTeamEdit20232')!==true)fail('ASSIST_TEAM_UNAVAILABLE');({normalized,preview}=await prepareClubTeamEdit(spec,s,f,(n,a)=>rpc(ctx,s,t,n,a)));}
+ else if(spec.id.endsWith('.team.invite')){
    const email=mail(f.email),role=choice(f.role,s.type==='club'?clubRoles:s.type==='federacion'?federationRoles:profileRoles),delivery=profiles.includes(s.type)?'in_app':choice(f.delivery,['in_app','email']),name=profiles.includes(s.type)?'':txt(f.name||'',160);
    if((await teamRows(ctx,s,t,email)).some(pending))fail('ASSIST_TEAM_DUPLICATE');
    normalized={email,role,delivery,name};preview={email,role,delivery,recipientName:name,sendEmail:delivery==='email',pendingAcceptance:true,expiresDays:7};
@@ -99,14 +103,16 @@ export async function executeTeamFederationWorkflow({ctx,prepared,consumeConfirm
  if(!preparedSet.has(prepared)||consumed.has(prepared)||typeof consumeConfirmation!=='function')fail('ASSIST_TEAM_CONFIRM_REQUIRED');
  const spec=teamFederationConversationWorkflows.find(x=>x.id===prepared.actionId);if(!spec)fail();const s=guard(ctx,spec);if(!same(s,prepared.scope))fail();const key=uuid(requestId),n=prepared.normalized,t=await transport(ctx,s);
  // Re-run exact permission and record preflight BEFORE accepting confirmation.
- if(spec.id.endsWith('.team.invite')){if((await teamRows(ctx,s,t,n.email)).some(pending))fail('ASSIST_TEAM_DUPLICATE');}
+ if(isClubTeamEdit(spec.id)){if(ctx.releaseReady?.('assistTeamEdit20232')!==true)fail('ASSIST_TEAM_UNAVAILABLE');await refreshClubTeamEdit(spec,s,n,(name,a)=>rpc(ctx,s,t,name,a));}
+ else if(spec.id.endsWith('.team.invite')){if((await teamRows(ctx,s,t,n.email)).some(pending))fail('ASSIST_TEAM_DUPLICATE');}
  else if(spec.id.endsWith('.license.review')||spec.id.endsWith('.license.submit')){const row=(await licenseRows(ctx,s,t)).find(x=>x.id===n.licenseId);if(!row||row.status!==n.previousStatus||row.updated_at!==n.updatedAt)fail('ASSIST_TEAM_STALE');if(s.type==='federacion'&&await cap(ctx,s,t,['active','rejected','suspended','expired','cancelled'].includes(n.status)?'federation.licenses.approve':'federation.licenses.review')!==true)fail();}
  else {const rel=(await relations(ctx,s,t)).find(x=>x.id===n.relationshipId&&x.counterpart===n.counterpart);if(!rel)fail('ASSIST_TEAM_STALE');await coordState(ctx,s,t,n.relationshipId);}
  const binding=freeze({actionId:spec.id,scope:s,normalized:n,requestId:key});if(await consumeConfirmation(binding)!==true)fail('ASSIST_TEAM_CONFIRM_REQUIRED');live(ctx,s);if(consumed.has(prepared))fail('ASSIST_TEAM_CONFIRM_REQUIRED');consumed.add(prepared);
+ if(isClubTeamEdit(spec.id))return performClubTeamEdit(s,n,key,(name,a)=>rpc(ctx,s,t,name,a));
  if(spec.id.endsWith('.team.invite')){
    const kind=s.type==='club'?'club':s.type==='federacion'?'federation':'profile';let data,id;
    // Club native create is not idempotent and can replace a pending invite. Never auto-retry.
-   if(kind==='club'){data=await rpc(ctx,s,t,'app_kombax_invitacion_crear_v059',{p_club_id:s.id,p_tipo:'equipo',p_email:n.email,p_rol:n.role,p_nombre:n.name||null,p_expira_horas:168});if(data?.club_id!==s.id||data.tipo!=='equipo'||data.email!==n.email||data.rol!==n.role||data.estado!=='pendiente')fail('ASSIST_TEAM_UNVERIFIED');id=uuid(data.id);}
+   if(kind==='club'){data=ctx.releaseReady?.('assistTeamEdit20232')===true?await rpc(ctx,s,t,'app_kx_assist_team_invite_v1',{p_club_id:s.id,p_email:n.email,p_role:n.role,p_name:n.name||null,p_confirm:true}):await rpc(ctx,s,t,'app_kombax_invitacion_crear_v059',{p_club_id:s.id,p_tipo:'equipo',p_email:n.email,p_rol:n.role,p_nombre:n.name||null,p_expira_horas:168});if(data?.club_id!==s.id||data.tipo!=='equipo'||data.email!==n.email||data.rol!==n.role||data.estado!=='pendiente')fail('ASSIST_TEAM_UNVERIFIED');id=uuid(data.id);}
    else if(kind==='federation'){data=verifyEnvelope(await rpc(ctx,s,t,'app_kombax_federation_mutate_v200',{p_operation:'federation.team.invite',p_payload:{federation_profile_id:s.id,email:n.email,name:n.name,role:n.role},p_request_id:key}),'federation.team.invite',key);if(data.email!==n.email||data.role!==n.role||data.status!=='pending')fail('ASSIST_TEAM_UNVERIFIED');id=uuid(data.id);}
    else{data=verifyEnvelope(await rpc(ctx,s,t,'app_kombax_profile_team_mutate_r120',{p_operation:'team.invite',p_payload:{profile_id:s.id,email:n.email,role:n.role},p_request_id:key}),'team.invite',key);if(data.profile_id!==s.id||data.role!==n.role||data.status!=='pending')fail('ASSIST_TEAM_UNVERIFIED');id=uuid(data.invite_id);}
    if(!matchInvite(await teamRows(ctx,s,t,n.email),id,n))fail('ASSIST_TEAM_UNVERIFIED');

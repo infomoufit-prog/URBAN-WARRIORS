@@ -14,13 +14,13 @@ export function privateArchiveScope(session,workspace,tenantRef){
  if(!['marca','federacion'].includes(workspace?.type)||workspace?.verified!==true)return null;
  return {key,actor:session.id,id:workspace.profileId,kind:'profile',target:{p_profile_id:workspace.profileId},bucket:'kx-profile-documents',categories:[...CATEGORIES]};
 }
-export function createPrivateArchive({getContext,isCurrent,transport,allowManagement=async()=>false,now=Date.now}){
+export function createPrivateArchive({getContext,isCurrent,transport,allowManagement=async()=>false,spreadsheetEnabled=()=>globalThis.window?.UW_CONFIG?.release?.backendCapabilities?.assistPrivateArchive20232===true,now=Date.now}){
  const initial=getContext(),scope=privateArchiveScope(initial.session,initial.workspace,initial.tenantRef);let offer=null,used=false,disposed=false;
  const live=()=>{const c=getContext(),s=privateArchiveScope(c.session,c.workspace,c.tenantRef);return !disposed&&Boolean(scope&&s&&s.key===scope.key&&s.actor===scope.actor&&isCurrent());};
  const guard=()=>{if(!live())throw Error('ARCHIVE_SCOPE');return true;};
  const rpc=(action,args)=>`app_kx_${scope.kind}_docs_${action}`;
  async function prepare(files,category){guard();offer=null;used=false;if(!scope.categories.includes(category))throw Error('ARCHIVE_CATEGORY');
- const list=Array.from(files||[]);if(!list.length||list.length>5||list.some(f=>!MIME[extension(f)]||f.name.length>200))throw Error('ARCHIVE_FORMAT');
+ const list=Array.from(files||[]);if(!list.length||list.length>5||list.some(f=>!MIME[extension(f)]||['csv','xlsx'].includes(extension(f))&&!spreadsheetEnabled()||f.name.length>200))throw Error('ARCHIVE_FORMAT');
  if(new Set(list.map(f=>normalize(f.name))).size!==list.length)throw Error('ARCHIVE_DUPLICATE');
  const inspected=await inspectMigrationFiles(list,{localReview:true});guard();if(!inspected.ok||inspected.rows.some(r=>r.localReview?.status==='unreadable'))throw Error('ARCHIVE_FORMAT');
  if(!await allowManagement()){guard();throw Error('ARCHIVE_PERMISSION');}guard();

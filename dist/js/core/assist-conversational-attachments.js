@@ -31,7 +31,7 @@ export function attachmentIntent(value){
  const t=normal(value).slice(0,1500);if(!t||ambiguous(t))return '';
  const matches=Object.entries(patterns).filter(([,re])=>re.test(t)).map(([k])=>k);
  // A product photo may mention document/archivo only as carrier, not target.
- const specific=matches.filter(k=>k!=='document');return specific.length===1?specific[0]:specific.length>1?'':matches.length===1?matches[0]:'';
+ const specific=matches.filter(k=>k!=='document');if(specific.length===1)return specific[0];if(specific.length>1)return '';if(matches.length===1)return matches[0];return /\b(?:lee|leer|analiza|analizar|interpreta|interpretar|read|analyse|analyze|extract)\w*\b[^;\n]{0,80}\b(?:imagen|foto|image|photo|picture)\b/.test(t)?'document':'';
 }
 
 const columns=(header,aliases)=>{const hs=header.map(normal),idx={};for(const [k,names] of Object.entries(aliases)){const matches=hs.map((x,i)=>names.includes(x)?i:-1).filter(i=>i>=0);if(matches.length>1)return null;idx[k]=matches[0]??-1;}return idx;};

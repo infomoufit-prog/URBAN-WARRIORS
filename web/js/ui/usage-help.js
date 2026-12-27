@@ -1,3 +1,4 @@
+import {clubTeamEditIntent,clubTeamReadIntent,readClubTeamOverview} from '../core/assist-team-edits.js';
 import {archiveIntent,archiveCategory,createPrivateArchive} from '../core/assist-private-archive.js';
 import {assistArchiveCopy} from '../i18n/assist-private-archive-copy.js';
 import {conversationReadIntent,projectConversationRead} from '../core/assist-conversation-read.js';
@@ -336,15 +337,16 @@ function dialoguePrompt(field){
  const label=field.label||field.key;
  const lines=[Q('prompt')+' '+label];
  if(field.type==='date')lines.push(Q('formatDate'));if(field.type==='time')lines.push(Q('formatTime'));if(field.type==='weekdays')lines.push(Q('formatDays'));
- if(field.options?.length)lines.push(field.options.slice(0,100).map(o=>typeof o==='object'?o.label:o).join(' · '));
+ if(field.options?.length&&(field.type!=='entity'||field.options.length<=8))lines.push(field.options.map(o=>typeof o==='object'?o.label:o).join(' · '));
  if(!field.required)lines.push(Q('optional'));message(lines.join('\n'));
 }
-async function collectDialogue({fields,initial={},finish,label,dispose=()=>{},transform=null,intercept=null}){
+async function collectDialogue({fields,initial={},finish,label,dispose=()=>{},transform=null,intercept=null,resolveField=null}){
  cancelDialogue();const captured=epoch,version=conversationVersion,flow=createConversationFlow(fields,initial);
  const current=()=>sameScope(captured)&&version===conversationVersion;let ended=false;
  const complete=async()=>{if(!current()||ended)return;ended=true;activeConversation=null;await finish(flow.values(),current);};
- activeConversation={dispose:()=>{flow.cancel();dispose();},consume:async value=>{if(!current()||ended)return false;if(intercept&&await intercept(value)){if(current()&&flow.next())dialoguePrompt(flow.next());return true;}const result=flow.submit(transform?transform(flow.next(),value):value);if(result.status==='cancelled'){cancelDialogue();message(Q('cancelled'));return true;}if(result.status==='invalid'){message(Q('invalid'));dialoguePrompt(result.field);return true;}if(result.status==='done'){await complete();return true;}dialoguePrompt(result.field);return true;}};
- if(label)message(label);const next=flow.next();if(next)dialoguePrompt(next);else await complete();return true;
+ const prompt=async field=>{if(!field||!current())return;try{if(resolveField)await resolveField(field,flow.values());if(!current())return;if(field.type==='entity'&&!field.options?.length){cancelDialogue();message(Q('unsupported'));return;}dialoguePrompt(field);}catch{if(current()){cancelDialogue();message(R('permission'));}}};
+ activeConversation={dispose:()=>{flow.cancel();dispose();},consume:async value=>{if(!current()||ended)return false;if(intercept&&await intercept(value)){if(current()&&flow.next())await prompt(flow.next());return true;}const result=flow.submit(transform?transform(flow.next(),value):value);if(result.status==='cancelled'){cancelDialogue();message(Q('cancelled'));return true;}if(result.status==='invalid'){message(Q('invalid'));const f=result.field;if(f?.type==='entity'&&f.options?.length>8){const normalized=String(value||'').normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();const candidates=f.options.filter(o=>typeof o?.label==='string'&&normalized.length>=3&&o.label.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().includes(normalized)).slice(0,8);if(candidates.length)message(candidates.map(o=>o.label).join(' · '));}await prompt(f);return true;}if(result.status==='done'){await complete();return true;}await prompt(result.field);return true;}};
+ if(label)message(label);const next=flow.next();if(next)await prompt(next);else await complete();return true;
 }
 async function nativeManagementAllowed(captured=epoch){
  if(!sameScope(captured)||!context.tenantRef||!context.userId||state.session?.support_mode)return false;
@@ -382,9 +384,20 @@ async function teamAdapter(id,locale,current){
  let prepared=null,used=false;
  return {id,label:mod.teamFederationCopy(spec.labelKey,locale),fields,direct:true,live:current,async prepare(values){prepared=await spec.prepare({...ctx(),fields:values});return prepared;},canExecute:p=>current()&&!used&&p===prepared&&p?.actionId===id,renderPreview(host,p){for(const [key,value] of Object.entries(p?.preview||{})){if(/Id$/.test(key)||value==null||typeof value==='object')continue;const node=document.createElement('p');node.textContent=mod.teamFederationCopy(key,locale)+': '+(typeof value==='string'?mod.teamFederationCopy(value,locale)||value:String(value));host.append(node);}},formatResult(r){return [mod.teamFederationCopy(r.status,locale),mod.teamFederationCopy(r.delivery,locale)].filter(Boolean).join(' · ')||Q('completed');},async execute(p,confirmed){if(!this.canExecute(p)||confirmed!==true)throw Error('confirmation');used=true;const requestId=crypto.randomUUID();let once=false;return mod.executeTeamFederationWorkflow({ctx:ctx(),prepared:p,requestId,consumeConfirmation:proof=>{if(once||!current()||proof?.requestId!==requestId||proof?.actionId!==p.actionId||JSON.stringify(proof.scope)!==JSON.stringify(p.scope)||JSON.stringify(proof.normalized)!==JSON.stringify(p.normalized))return false;once=true;return true;}});},cancel(){used=true;prepared=null;}};
 }
+async function trainingAdapter(id,locale,current){
+ const mod=await import('../core/assist-training-event-workflows.js'),{trainingEventCopy}=await import('../i18n/assist-training-event-copy.js');const C=k=>trainingEventCopy(k,locale);if(!current())return null;
+ const spec=mod.trainingEventConversationWorkflows.find(x=>x.id===id);if(!spec)return null;
+ const ctx=fields=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef,fields,isCurrent:current,locale});if(!mod.trainingEventWorkflowAvailable(id,ctx({})))return null;
+ const fields=[];for(const f of spec.fields){let options=f.options?.map(value=>({value,label:C(value)}));if(f.type==='entity'&&!['member','license'].includes(f.key))options=await mod.trainingEventOptions(id,f.key,ctx({}));if(!current())return null;fields.push({...f,label:C(f.labelKey),options});}
+ let prepared=null,used=false;return {id,label:C(spec.labelKey),fields,direct:true,live:current,async resolveField(field,values){if(field.type==='entity'&&['member','license'].includes(field.key))field.options=await mod.trainingEventOptions(id,field.key,ctx(values),values);},async prepare(values){prepared=await mod.prepareTrainingEventWorkflow(id,ctx(values));return prepared;},canExecute:p=>current()&&!used&&p===prepared&&p?.actionId===id,renderPreview(host,p){for(const row of p.preview||[]){const node=document.createElement('p');node.textContent=row.label+': '+row.value;host.append(node);}if(p.hint){const node=document.createElement('p');node.textContent=p.hint;host.append(node);}},formatResult:r=>r.message||Q('completed'),async execute(p,confirmed){if(!this.canExecute(p)||confirmed!==true)throw Error('confirmation');used=true;let once=false;return mod.executeTrainingEventWorkflow({ctx:ctx({}),prepared:p,consumeConfirmation:proof=>{if(once||!current()||proof!==p)return false;once=true;return true;}});},cancel(){used=true;prepared=null;}};
+}
 function extraTaskIntent(text){
  const t=String(text||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  if(/\b(?:no|nunca|elimina|borra|revoca|cancela)\b/.test(t))return '';
+ if(context.kind==='club'&&/\b(?:crea|crear|prepara|registra|programa)\w*\b.*\b(?:clase|sesion|horario)\w*\b/.test(t))return /\b(?:semanal|recurrente|cada semana)\b/.test(t)?'club.schedule.weekly':'club.class.create';
+ if(context.kind==='club'&&/\b(?:registra|anota|marca|actualiza)\w*\b.*\basistencia\b/.test(t))return 'club.attendance.record';
+ if(context.kind==='club'&&/\b(?:crea|crear|prepara)\w*\b.*\bevento\b.*\binterno\b/.test(t))return 'club.event.internal.create';
+ if(context.kind==='club'&&/\b(?:inscribe|inscribir|proponer|propone)\w*\b.*\b(?:federad[oa]|competidor|inscripcion)\w*\b/.test(t))return 'club.registration.propose';
  if(context.kind==='club'&&/\b(?:crea|prepara|redacta|escribe)\w*\b.*\b(?:aviso|comunicado)\w*\b/.test(t)&&!/\b(?:evento|competicion)\w*\b/.test(t))return workspaceTaskIdAvailable('club.notice.draft',helpLocale())?'club.notice.draft':'club.notice.coordinator';
  if(context.kind==='club'&&/\b(?:crea|registra|prepara)\w*\b.*\b(?:cobro|cargo|cuota)\w*\b/.test(t)){if(/\b(?:recurrente|mensual|automatizado)\b/.test(t))return 'club.charge.recurring';if(/\b(?:puntual|inmediato|externo)\b/.test(t))return 'club.charge.oneoff';if(/\b(?:alumno|socio)\w*\b/.test(t))return 'club.charge.member';}
 
@@ -393,6 +406,13 @@ function extraTaskIntent(text){
  if(/\b(?:revisa|aprueba|rechaza|valida)\w*\b.*\blicencia\w*\b/.test(t)&&context.type==='federacion')return 'federation.license.review';
  if(/\b(?:crea|prepara|solicita|coordina)\w*\b.*\b(?:coordinacion|afiliacion|club afiliado)\w*\b/.test(t))return context.kind==='club'?'club.coordination.create':context.type==='federacion'?'federation.coordination.create':'';
  return '';
+}
+async function beginEditorial(kind,mode,request,providedFile=null){
+ const captured=epoch,{releaseReady}=await import('../core/release-readiness.js');if(!sameScope(captured))return true;if(!releaseReady('assistEditorialDrafts20233')){message(Q('unsupported'));return true;}if(mode!=='list'&&!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}
+ const [{mountAssistEditorialDraft},{socialDraftCopy},{noticeImageAllowed}]=await Promise.all([import('./assist-social-drafts.js'),import('../i18n/assist-social-drafts-copy.js'),import('../core/assist-notice-draft.js')]);if(!sameScope(captured))return true;const L=k=>socialDraftCopy(k,helpLocale());let file=providedFile;
+ const mount=async(values,current)=>{if(!current())return;const article=message(Q('review')),take=()=>{const files=Array.from(root?.querySelector('[data-help-files]')?.files||[]);if(files.length!==1||!noticeImageAllowed(files[0]))return false;file=files[0];return true;};if(kind==='social')take();const mounted=mountAssistEditorialDraft(article,{kind,mode,body:values.body||'',file,getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:()=>current()&&article.isConnected,locale:helpLocale(),beforeConfirm:()=>nativeManagementAllowed(captured),onSaved:r=>{if(current()){activeConversation=null;if(r?.verified===true||r?.ok===true)message(Q('completed'));}},onCancel:()=>{if(current())activeConversation=null;}});activeConversation={dispose:()=>mounted.dispose(),consume:async text=>{if(!current())return false;if(isConversationCancel(text)){cancelDialogue();message(Q('cancelled'));return true;}if(kind==='social'&&/^(?:adjunta|añade|anade|usa|attach|use)\b/i.test(text)&&take())return mounted.attach(file);return mounted.consume(text);}};};
+ if(mode!=='create'){cancelDialogue();const version=conversationVersion;await mount({},()=>sameScope(captured)&&version===conversationVersion);return true;}
+ const fields=[{key:'body',label:L('editText'),required:true,type:'textarea',max:4000,aliases:['texto','contenido','body','text']}];return collectDialogue({fields,initial:extractConversationLabels(fields,request),finish:mount});
 }
 async function beginNotice(request,notice,providedFile=null){
  const captured=epoch;if(!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}
@@ -413,11 +433,11 @@ async function beginTask(id,request='',initial={}){
  if(id==='club.report.generate'){await showReportPreview();return true;}
  if(id==='brand.catalog.product')return beginProduct(request);
  const captured=epoch;if(id==='buyer.showcase.save'){message(Q('unsupported'));return true;}if(!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}message(Q('nativeNoCredit'));let adapter;
- try{adapter=await conversationWorkflowAdapter(id,helpLocale(),()=>sameScope(captured));if(!adapter&&/^(?:club\.team\.|federation\.team\.|profile\.team\.|(?:federation|club)\.coordination\.|federation\.license\.review|club\.license\.submit)/.test(id))adapter=await teamAdapter(id,helpLocale(),()=>sameScope(captured));}catch{}
+ try{const training=['club.class.create','club.schedule.weekly','club.attendance.record','club.event.internal.create','club.registration.propose'].includes(id);if(id==='club.license.internalDraft'){const {credentialDialogueAdapter}=await import('./assist-credential-workflows.js');adapter=await credentialDialogueAdapter(id,{getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:()=>sameScope(captured),locale:helpLocale()});}else adapter=training?await trainingAdapter(id,helpLocale(),()=>sameScope(captured)):await conversationWorkflowAdapter(id,helpLocale(),()=>sameScope(captured));if(!adapter&&/^(?:club\.team\.|federation\.team\.|profile\.team\.|(?:federation|club)\.coordination\.|federation\.license\.review|club\.license\.submit)/.test(id))adapter=await teamAdapter(id,helpLocale(),()=>sameScope(captured));}catch{}
  if(!sameScope(captured))return true;if(!adapter){message(R('permission'));return true;}
  // Form-only capabilities are never redirected or falsely presented as executed.
- if(!adapter.direct){message(adapter.label+' · '+Q('unsupported'));return true;}
- const ask=async fields=>collectDialogue({fields:adapter.fields,initial:fields,label:adapter.label,dispose:()=>adapter.cancel(),finish:async(values,current)=>{
+ if(!adapter.direct){message(adapter.help||adapter.label+' · '+Q('unsupported'));return true;}
+ const ask=async fields=>collectDialogue({fields:adapter.fields,initial:fields,label:adapter.label,resolveField:adapter.resolveField,dispose:()=>adapter.cancel(),finish:async(values,current)=>{
   let p;try{p=await adapter.prepare(values);if(!current())return;}catch{if(current()){message(Q('invalid'));await ask({});}return;}
   const article=message(Q('review'));adapter.renderPreview(article,p);
   if(!adapter.canExecute(p)){article.append(document.createTextNode(' '+Q('unsupported')));return;}
@@ -481,11 +501,21 @@ async function answer(){
   clearPendingManagement();const fileSelected=Boolean(root.querySelector('[data-help-files]')?.files?.length);
   const intent=classifyAssistRequest(question,{fileSelected});if(intent==='sensitive'){message(R('sensitive'));return;}
   if(activeConversation&&await activeConversation.consume(question))return;
-  if(intent!=='information'&&context.kind==='club'&&context.userId&&!publicOnly&&!context.initial){const {noticeIntent,noticeImageAllowed}=await import('../core/assist-notice-draft.js');if(!sameScope(captured))return;const notice=noticeIntent(question);if(notice?.kind==='social'){const {noticeDraftCopy}=await import('../i18n/assist-notice-draft-copy.js');if(sameScope(captured))message(noticeDraftCopy('social',helpLocale()));return;}if(notice?.kind==='notice'){const files=Array.from(root.querySelector('[data-help-files]')?.files||[]);if(!files.length||files.length===1&&noticeImageAllowed(files[0])){await beginNotice(question,notice,files[0]||null);return;}}}
+  if(intent!=='information'&&context.userId&&!publicOnly&&!context.initial){const {noticeIntent,noticeImageAllowed}=await import('../core/assist-notice-draft.js');if(!sameScope(captured))return;const notice=noticeIntent(question),normalized=question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();const files=Array.from(root.querySelector('[data-help-files]')?.files||[]);
+   if(!/\b(?:no|nunca|borra|elimina|envia|publica)\b/.test(normalized)&&/\bsocial\b/.test(normalized)&&/\bborradores?\b/.test(normalized)&&/\b(?:edita|editar|modifica|ver|muestra|consulta|mis)\b/.test(normalized)){await beginEditorial('social',/\b(?:edita|editar|modifica)\b/.test(normalized)?'edit':'list',question);return;}
+   if(context.kind==='club'&&/\b(?:edita|editar|modifica)\b.*\b(?:aviso|comunicado|cartel|noticia)\b/.test(normalized)&&!/\b(?:no|nunca)\b/.test(normalized)){await beginEditorial('notice','edit',question);return;}
+   if(notice?.kind==='social'&&(!files.length||files.length===1&&noticeImageAllowed(files[0]))){await beginEditorial('social','create',question,files[0]||null);return;}
+   if(context.kind==='club'&&notice?.kind==='notice'&&(!files.length||files.length===1&&noticeImageAllowed(files[0]))){await beginNotice(question,notice,files[0]||null);return;}}
+
   if(fileSelected&&attachmentConversation&&await attachmentConversation.respond(question))return;
   const greeting=helpSmallTalk(question);if(greeting){message(neutral(L(greeting)));return;}
   if(!fileSelected&&isPlatformBillingQuestion(question)){showPlatformBilling();return;}
   if(intent==='file'){offerFileRoute();return;}
+  if(!fileSelected&&context.userId&&!publicOnly&&!context.initial&&context.kind==='club'){
+    const kind=clubTeamReadIntent(question);if(kind){const {releaseReady}=await import('../core/release-readiness.js'),{backend}=await import('../core/backend.js');if(!sameScope(captured))return;if(!releaseReady('assistTeamEdit20232')){message(Q('unsupported'));return;}try{const rows=await readClubTeamOverview({backend,scope:{id:state.session.club_id,role:context.role},kind,isCurrent:()=>sameScope(captured)});if(sameScope(captured))message(rows.length?rows.valueOf().map(x=>x.name+(x.roles?.length?' · '+x.roles.map(roleLabel).join(', '):'')).join('\n'):Q('partial'));}catch{if(sameScope(captured))message(R('permission'));}return;}
+    const edit=clubTeamEditIntent(question);if(edit&&intent!=='information'){await beginTask(edit,question);return;}
+  }
+  if(!fileSelected&&context.userId&&!publicOnly&&!context.initial&&context.tenantRef){const {assistFinanceAuditIntent}=await import('../core/assist-finance-audit.js');if(!sameScope(captured))return;const finance=assistFinanceAuditIntent(question,context);if(finance){const article=message(C('localRead'));const ui=await import('./assist-finance-audit.js');if(!sameScope(captured))return;const mounted=ui.mountAssistFinanceAudit(article,{intent:finance,tenantRef:context.tenantRef,isCurrent:()=>sameScope(captured)&&article.isConnected,locale:helpLocale(),beforeWrite:()=>nativeManagementAllowed(captured),onSaved:r=>{if(sameScope(captured)&&r?.verified===true)message(Q('completed'));}});if(mounted?.dispose)reportDisposers.push(mounted.dispose);return;}}
   if(!fileSelected&&await readNativeConversation(question,captured))return;
   if(/\b(?:y luego|despu[eé]s|tambi[eé]n|y adem[aá]s|and then|as well)\b/i.test(question)||/\by\s+(?:crea|registra|prepara|env[ií]a|analiza|busca)\w*\b/i.test(question)){message(Q('combined'));return;}
   if(!fileSelected&&context.userId&&!publicOnly&&!context.initial&&context.kind==='club'){
@@ -497,7 +527,13 @@ async function answer(){
     if(creation?.kind==='student'&&!creation.blocked){await beginMember(question);return;}
     if(isReportPreviewRequest(question)&&!/\b(?:asistencia|entrenamiento|alumnos|socios|marketing|usuarios|uso|attendance|students)\b/i.test(question)){await showReportPreview();return;}
     if(/^(?:(?:crea|crear|anade|registra|sube) (?:un|una)|nuevo) producto\b/i.test(question.trim())){await beginProduct(question);return;}
-    const task=extraTaskIntent(question)||workspaceTaskSuggestion(question,helpLocale());
+    const directTask=extraTaskIntent(question);
+    if(!directTask||/\bintern[ao]\b/i.test(question)||!/^(?:club\.license\.submit|federation\.license\.review)$/.test(directTask)){
+     const {credentialIntent}=await import('../core/assist-credential-workflows.js');if(!sameScope(captured))return;const getContext=()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),credential=credentialIntent(question,getContext());
+     if(credential?.kind==='clarify'){const {credentialWorkflows}=await import('../core/assist-credential-workflows.js'),{credentialCopy}=await import('../i18n/assist-credential-copy.js');if(sameScope(captured))message(Q('clarify')+' '+credential.options.map(id=>credentialCopy(credentialWorkflows.find(w=>w.id===id)?.label,helpLocale())).filter(Boolean).join(' · '));return;}
+     if(credential?.kind==='workflow'){if(credential.id==='club.license.internalDraft'){await beginTask(credential.id,question);return;}const {credentialDialogueAdapter}=await import('./assist-credential-workflows.js');const a=await credentialDialogueAdapter(credential.id,{getContext,isCurrent:()=>sameScope(captured),locale:helpLocale()});if(sameScope(captured))message(a?.help||Q('unsupported'));return;}
+    }
+    const task=directTask||workspaceTaskSuggestion(question,helpLocale());
     if(task){await beginTask(task,question);return;}
   }
   const reference=question.match(/\b(?:DEMO-)?CP-\d{8}\b/i)?.[0];

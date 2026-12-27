@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===68&&supplements.articles.length===73,'68 core topics plus 73 specialized cases');
+ok(master.articles.length===68&&supplements.articles.length===86,'68 core topics plus 86 specialized cases');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -67,4 +67,4 @@ for(const a of newCases){
  const actual=JSON.parse(body.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
  ok(actual.some(row=>row.title===a.title),'new case actual source: '+a.title);
 }
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 141 topics, six audience layers, Owner isolation, retrieval and bounded context');
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 154 topics, six audience layers, Owner isolation, retrieval and bounded context');

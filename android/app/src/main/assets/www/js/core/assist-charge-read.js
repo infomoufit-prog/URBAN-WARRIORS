@@ -29,7 +29,15 @@ export async function readAssistCharges({backend,sessionSource,tenantRef,assertC
  if(!initial||!current())throw Error('KX_ASSIST_CHARGE_SCOPE');
  const m=String(member).trim(),r=String(reference).trim().toUpperCase();
  if(m.length>120||r&&!REF.test(r)||year!=null&&(!Number.isInteger(year)||year<2000||year>2099)||!['all','quota','oneoff'].includes(kind)||!['latest','oldest'].includes(order)||!Number.isInteger(limit)||limit<1||limit>20)throw Error('KX_ASSIST_CHARGE_QUERY');
- const response=await backend.globalReadRpc('app_kx_assist_charge_read_v1',{p_club_id:initial.id,p_member_id:UUID.test(m)?m:null,p_member_name:m&&!UUID.test(m)?m:null,p_reference:r||null,p_kind:kind,p_order:order,p_year:year,p_limit:limit});
+ const args={p_club_id:initial.id,p_member_id:UUID.test(m)?m:null,p_member_name:m&&!UUID.test(m)?m:null,p_reference:r||null,p_kind:kind,p_order:order,p_year:year,p_limit:limit};
+ // Production uses a fresh frozen bearer and never retries a 401 under a new
+ // account. The supplied isolated test transport remains available to tests.
+ let response;
+ if(typeof window!=='undefined'&&window.UW_CONFIG){
+  const {backend:actual}=await import('./backend.js');
+  if(backend===actual){const {financeAuditRPC}=await import('./assist-finance-audit.js');response=await financeAuditRPC({actor:initial.actor},'app_kx_assist_charge_read_v1',args,()=>{if(!current())throw Error('KX_ASSIST_CHARGE_SCOPE');});}
+  else response=await backend.globalReadRpc('app_kx_assist_charge_read_v1',args);
+ }else response=await backend.globalReadRpc('app_kx_assist_charge_read_v1',args);
  if(!current())throw Error('KX_ASSIST_CHARGE_SCOPE');
  if(response?.club_id!==initial.id)throw Error('KX_ASSIST_CHARGE_RESPONSE');
  if(['member_not_found','member_ambiguous'].includes(response.status))return {status:response.status};
