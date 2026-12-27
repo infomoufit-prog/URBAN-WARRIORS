@@ -28,6 +28,11 @@
   KX_ENABLE_EVENT_WORKSPACE_PRODUCTION = "true"
   # Event admission reader only; server authorizes exact event before camera is requested.
   KX_ENABLE_EVENT_TICKET_CAMERA_20212_PRODUCTION = "true"
+  # Requires the independent event information groups migration and exact role QA before publication.
+  KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION = "true"
+  # Requires both private portrait Edge functions and fresh OIDC maintenance proof before publication.
+  KX_ENABLE_SPORT_ID_PRIVATE_PORTRAIT_WITHDRAWALS_PRODUCTION = "true"
+  KX_ENABLE_SPORT_ID_PRIVATE_PORTRAIT_PRODUCTION = "true"
   KX_ENABLE_EVENT_MEDIA_RELEASE = "false"
   # Public, read-only discovery; isolated previews remain closed.
   KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION = "true"

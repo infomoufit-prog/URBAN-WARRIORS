@@ -47,6 +47,7 @@ export function trustedClaims(p,now){
  /^\d{1,20}$/.test(p.run_id||'')&&/^\d{1,10}$/.test(p.run_attempt||'')&&typeof p.run_id==='string'&&typeof p.run_attempt==='string'&&uuid(p.jti)&&
  temporal(p,now);
 }
+/** @param {string} token @param {{getKeys?: () => Promise<unknown>, now?: number}} options */
 export async function verifyGitHubOIDC(token,{getKeys,now=Math.floor(Date.now()/1000)}={}){
  if(typeof token!=='string'||token.length>12000)throw Error('invalid_token');
  const parts=token.split('.');if(parts.length!==3)throw Error('invalid_token');
@@ -55,6 +56,7 @@ export async function verifyGitHubOIDC(token,{getKeys,now=Math.floor(Date.now()/
   header.typ!==undefined&&header.typ!=='JWT'||['jku','jwk','x5u','crit','b64'].some(k=>Object.hasOwn(header,k))||
   !object(claims))throw Error('invalid_token');
  const signature=b64url(signaturePart);if(signature.length<256||signature.length>1024)throw Error('invalid_token');
+ if(typeof getKeys!=='function')throw Error('keyset_unavailable');
  const jwks=await getKeys();if(!object(jwks)||!Array.isArray(jwks.keys)||jwks.keys.length>32)throw Error('invalid_keyset');
  const matches=jwks.keys.filter(k=>object(k)&&k.kid===header.kid);
  if(matches.length!==1)throw Error('invalid_key');
@@ -94,7 +96,7 @@ export function githubKeys(fetcher=fetch,{clock=()=>Date.now()}={}){
  };
 }
 const keyValid=(key,id)=>{const parts=typeof key==='string'?key.split('/'):[];return parts.length===2&&uuid(parts[0])&&uuid(id)&&parts[1]===id+'.jpg';};
-export function createMaintenanceHandler({verify,rpc,storage,onReject=()=>{},clock=()=>Date.now()}){
+export function createMaintenanceHandler({verify,rpc,storage,onReject=/** @type {(code:string)=>void} */(()=>{}),clock=()=>Date.now()}){
  return async request=>{
   const headers={'cache-control':'private, no-store','content-type':'application/json; charset=utf-8','referrer-policy':'no-referrer','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; frame-ancestors 'none'"};
   const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers});
