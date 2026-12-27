@@ -295,23 +295,23 @@ export function openGatewayShowcaseReturn({entry=null,onBack=()=>renderKombaxGat
   const unavailable=id=>{clearShowcaseContinuation(id);clearShowcaseView(id);if(selected===id)selected=null;};
   const leave=()=>{if(selected)unavailable(selected);return onBack();};
   const dismissAuth=id=>{clearShowcaseContinuation(id);};
-  const openAuthenticated=id=>{
+  const openAuthenticated=(id,{inquiry=false,purchaseIntent=null}={})=>{
     if(!state.session?.id||state.session.support_mode||!validShowcaseId(id))return;
     if(state.session.platform_legal_required||state.session.birth_date_required)return finishAccountEntry({onBack:()=>browse(id),destination:'account'});
     const record=known(id);if(!record){unavailable(id);return browse();}
     selected=id;saveShowcaseView(id,record.expiresAt);clearShowcaseContinuation(id);
-    return openGlobalArea(()=>renderShowcase({entryProduct:{id,expiresAt:record.expiresAt,onUnavailable:unavailable}}),{onBack:()=>browse(id),title:'KOMBAX Showcase'});
+    return openGlobalArea(()=>renderShowcase({entryProduct:{id,expiresAt:record.expiresAt,onUnavailable:unavailable,inquiry:inquiry===true,purchaseIntent:purchaseIntent==='cart'||purchaseIntent==='buy'?purchaseIntent:null}}),{onBack:()=>browse(id),title:'KOMBAX Showcase'});
   };
-  const authenticate=id=>{
+  const authenticate=(id,{inquiry=false,purchaseIntent=null}={})=>{
     if(!validShowcaseId(id))return;
-    if(state.session?.id)return openAuthenticated(id);
+    if(state.session?.id)return openAuthenticated(id,{inquiry,purchaseIntent});
     saveShowcaseContinuation(id);const pending=readShowcaseContinuation();saveShowcaseView(id,pending?.expiresAt);
-    return openGlobalAuth({onBack:()=>{dismissAuth(id);return browse(id);},onDismiss:()=>dismissAuth(id),onAuthenticated:()=>openAuthenticated(id),onEmailConfirmation:()=>{setTimeout(()=>{if(known(id)&&document.querySelector('.kx-public-showcase'))void browse(id);},350);}});
+    return openGlobalAuth({onBack:()=>{dismissAuth(id);return browse(id);},onDismiss:()=>dismissAuth(id),onAuthenticated:()=>openAuthenticated(id,{inquiry,purchaseIntent}),onEmailConfirmation:()=>{setTimeout(()=>{if(known(id)&&document.querySelector('.kx-public-showcase'))void browse(id);},350);}});
   };
   const browse=(id=selected)=>openGlobalArea(async()=>{
     const {mountPublicShowcase}=await gatewayLazy('./showcase-public.js');
     const config=preview&&['127.0.0.1','localhost'].includes(location.hostname)?preview:{};
-    mountPublicShowcase({...config,exactDetail:true,entryProduct:validShowcaseId(id)?{id}:null,onSelected:remember,onUnavailable:unavailable,onPurchase:selection=>authenticate(selection.id),onAccount:mode=>openGlobalAuth({mode,onBack:()=>browse(selected),onAuthenticated:()=>openGlobalArea(renderShowcase,{onBack:()=>browse(selected),title:'KOMBAX Showcase'}),onEmailConfirmation:()=>browse(selected)}),onProfile:()=>renderDirectProfiles({onBack:()=>browse(selected)})});
+    mountPublicShowcase({...config,exactDetail:true,entryProduct:validShowcaseId(id)?{id}:null,onSelected:remember,onUnavailable:unavailable,onPurchase:selection=>authenticate(selection.id,{inquiry:selection.inquiry===true,purchaseIntent:selection.purchaseIntent}),onAccount:mode=>openGlobalAuth({mode,onBack:()=>browse(selected),onAuthenticated:()=>openGlobalArea(renderShowcase,{onBack:()=>browse(selected),title:'KOMBAX Showcase'}),onEmailConfirmation:()=>browse(selected)}),onProfile:()=>renderDirectProfiles({onBack:()=>browse(selected)})});
   },{onBack:leave,title:'KOMBAX Showcase'});
   return selected&&state.session?.id?openAuthenticated(selected):browse(selected);
 }
