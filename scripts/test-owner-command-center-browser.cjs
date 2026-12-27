@@ -39,7 +39,7 @@ for(const width of [360,390,430,768,1280]){
  for(const [group,targets] of [['overview',['owner-summary','owner-alerts','owner-pilot']],['identities',['owner-clubs','owner-identities','owner-verifications','owner-professional-credentials','owner-sport-id','owner-market-verifications']],['business',['owner-showcase','owner-commercial','owner-plan-requests']],['intelligence',['owner-ai-economy','owner-help-learning','owner-analytics','owner-agents']],['operations',['owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit']]]){
   await page.locator('[data-owner-group="'+group+'"]').click();assert.equal(await page.locator('[data-owner-group="'+group+'"]').getAttribute('aria-pressed'),'true');
   for(const id of targets)assert.equal(await page.locator('#'+id).isVisible(),true,id);
-  const links=await page.locator('.kx-owner-control-nav button:visible').evaluateAll(bs=>bs.map(b=>b.dataset.ownerJump));for(const target of links){await page.locator('[data-owner-jump="'+target+'"]').click();assert.equal(await page.locator('#'+target).isVisible(),true,target);}
+  const links=await page.locator('.kx-owner-control-nav button:visible').evaluateAll(bs=>bs.map(b=>b.dataset.ownerJump));for(const target of links){await page.locator('.kx-owner-control-nav [data-owner-jump="'+target+'"]').click();assert.equal(await page.locator('#'+target).isVisible(),true,target);}
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'overflow '+width+' '+group);
   if(out&&[390,1280].includes(width)&&['overview','intelligence'].includes(group)){await page.locator('.kx-owner-command-hero').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'owner-'+group+'-'+width+'.png')});}
  }
