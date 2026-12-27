@@ -43,13 +43,14 @@ for(const [candidate,ctx,role] of [
  [{workflow_id:'club.schedule.weekly',fields:{group:'Boxeo',date:'2027-01-03',start:'10:00',weekdays:[1,1]}},identity,'direccion']
 ])check(gate.validateManagementProposal(candidate,ctx,role)===null,'reject invalid '+candidate.workflow_id);
 check(gate.validateManagementProposal({workflow_id:'club.schedule.weekly',fields:{group:'Boxeo',date:'2027-01-03',start:'10:00',weekdays:[1,3]}},identity,'secretaria')!==null,'valid weekly');
-let calls=[],ctxIdentity=identity,category='MANAGEMENT',tickets=[{ticket_id:'ticket1',category:'MANAGEMENT',tenant_ref:tenant}],role='direccion',usage={input_tokens:40,output_tokens:20},output={assistant_message:'Borrador pendiente; no se ha guardado',proposal},reserve=true,credits=3,remaining=3,configured=true,reused=false,priorTicket='ticket1',anonymous=false,files=[];
+let calls=[],ctxIdentity=identity,category='MANAGEMENT',tickets=[{ticket_id:'ticket1',category:'MANAGEMENT',tenant_ref:tenant}],role='direccion',usage={input_tokens:40,output_tokens:20},output={assistant_message:'Borrador pendiente; no se ha guardado',proposal},reserve=true,credits=3,remaining=3,configured=true,existingMessages=[],reused=false,priorTicket='ticket1',anonymous=false,files=[];
 const fetch=async(url,options={})=>{
  let body=options.body?JSON.parse(options.body):null;calls.push({url,body});
  if(url.endsWith('/auth/v1/user'))return Response.json({id:'qa-user',is_anonymous:anonymous});
  if(url.endsWith('app_kombax_assist_identity_context_fix16'))return Response.json(ctxIdentity);
  if(url.endsWith('app_kombax_ai_credits_r97'))return Response.json({tenant_ref:tenant,available:credits});
- if(url.endsWith('app_kombax_assistance_allowance_v213'))return Response.json({exhausted:remaining===0,allowance_remaining:remaining});
+ if(url.endsWith('app_kombax_assist_dashboard_v227'))return Response.json({assistance:{remaining,messages_per_conversation:5}});
+ if(url.endsWith('app_kombax_assist_messages_v227'))return Response.json(existingMessages);
  if(url.endsWith('app_kombax_customer_ops_tickets_r60'))return Response.json(tickets);
  if(url.endsWith('app_kombax_assist_turn_reserve_v227'))return Response.json(reserve?{ok:true,turn_id:'t1',reused}:{ok:false,reason:'limit'});
  if(url.endsWith('app_kombax_ai_turn_result_r103'))return Response.json({status:'COMPLETED',ticket_id:priorTicket,message:'Respuesta anterior'});
@@ -76,7 +77,15 @@ r=await call(assist,{...reqBody,tenant_ref:'club:invalid'});check(r[0]===403&&no
 tickets=[];r=await call(assist,reqBody);check(r[0]===403&&noReserve(),'ticket scope mismatch');tickets=[{ticket_id:'ticket1',category:'MANAGEMENT',tenant_ref:tenant}];
 r=await call(assist,{action:'management_status',tenant_ref:tenant});check(r[0]===200&&r[1].management_allowed===true&&noReserve(),'status no reservation');
 credits=0;r=await call(assist,{action:'management_status',tenant_ref:tenant});check(r[1].management_allowed===false&&noReserve(),'no credits');credits=3;
-remaining=0;r=await call(assist,{action:'management_status',tenant_ref:tenant});check(r[1].management_allowed===false&&noReserve(),'no allowance');remaining=3;
+remaining=0;r=await call(assist,{action:'management_status',tenant_ref:tenant});check(r[1].management_allowed===false&&r[1].management_can_create===false&&noReserve(),'no allowance');
+r=await call(assist,{action:'management_status',tenant_ref:tenant,ticket_id:'ticket1'});check(r[1].management_allowed===false&&!r[1].management_can_continue&&noReserve(),'empty existing ticket not continuation');
+existingMessages=[{role:'USER',content_text:'PRIVATE'},{role:'ASSISTANT',content_text:'PRIVATE'}];
+r=await call(assist,{action:'management_status',tenant_ref:tenant,ticket_id:'ticket1'});check(r[1].management_allowed===true&&r[1].management_can_continue===true&&r[1].management_can_create===false&&r[1].ticket_id==='ticket1'&&!JSON.stringify(r[1]).includes('PRIVATE')&&noReserve(),'exact ticket can continue without new allowance');
+r=await call(assist,{action:'management_status',tenant_ref:tenant,ticket_id:'foreign'});check(r[1].management_allowed===false&&!calls.some(c=>c.url.endsWith('app_kombax_assist_messages_v227'))&&noReserve(),'foreign ticket denied before messages');
+existingMessages=Array.from({length:5},()=>({role:'ASSISTANT',content_text:'PRIVATE'}));
+r=await call(assist,{action:'management_status',tenant_ref:tenant,ticket_id:'ticket1'});check(!r[1].management_can_continue&&noReserve(),'completed turn cap');
+existingMessages=[];remaining=3;
+r=await call(assist,{action:'management_status',tenant_ref:tenant,ticket_id:'foreign'});check(!r[1].management_allowed&&r[1].management_can_create&&noReserve(),'foreign supplied ticket denied despite separate create eligibility');
 ctxIdentity={...identity,entity_id:'22222222-2222-4222-8222-222222222222'};r=await call(assist,{action:'management_status',tenant_ref:tenant});check(r[1].management_allowed===false&&noReserve(),'no resolved scope fallback');
 r=await call(assist,reqBody);check(r[0]===403&&!calls.some(c=>c.url.includes('openai'))&&calls.some(c=>c.url.endsWith('fail_v227')),'context change releases reservation');ctxIdentity=identity;
 category='MIGRATION';r=await call(assist,reqBody);check(r[0]===403&&!calls.some(c=>c.url.includes('openai')),'ticket category mismatch fails');category='MANAGEMENT';

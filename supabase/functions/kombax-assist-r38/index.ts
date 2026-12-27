@@ -105,17 +105,36 @@ Deno.serve(async(req:Request)=>{
   const user=await getUser(base,publishable,bearer);if(!user?.id||user.is_anonymous===true)return json(401,{ok:false,error:'auth_invalid'});
   let body:any={};try{body=await req.json()}catch{return json(400,{ok:false,error:'invalid_json'})}
   if(body?.action==='management_status'){
-    const tenant=safeText(body?.tenant_ref,100).trim();
-    let allowed=false;
-    if(openai&&/^(club|profile):[0-9a-f-]{36}$/i.test(tenant)){
+    const tenant=safeText(body?.tenant_ref,100).trim(),ticket=safeText(body?.ticket_id,40).trim();
+    let canCreate=false,canContinue=false;
+    if(openai&&/^(club|profile):[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(tenant)){
       const identity=await rpc(base,publishable,bearer,'app_kombax_assist_identity_context_fix16',{p_tenant_ref:tenant}).catch(()=>null);
       if(identityTenant(identity)===tenant){
         const credits=await rpc(base,publishable,bearer,'app_kombax_ai_credits_r97',{p_tenant_ref:tenant}).catch(()=>null);
-        const allowance=await rpc(base,publishable,bearer,'app_kombax_assistance_allowance_v213',{p_tenant_ref:tenant}).catch(()=>null);
-        allowed=credits?.tenant_ref===tenant&&Number(credits.available)>0&&allowance?.exhausted===false&&Number(allowance?.allowance_remaining)>0;
+        // Management has a separate case counter. The historical allowance_v213
+        // does not represent it; use the authoritative dashboard_v227.
+        const dashboard=await rpc(base,publishable,bearer,'app_kombax_assist_dashboard_v227',{p_tenant_ref:tenant}).catch(()=>null);
+        const remaining=dashboard?.assistance?.remaining;
+        const eligible=credits?.tenant_ref===tenant&&Number.isSafeInteger(credits.available)&&credits.available>0&&Number.isSafeInteger(remaining)&&remaining>=0;
+        canCreate=eligible&&remaining>0;
+        if(eligible&&ticket){
+          const tickets=await rpc(base,publishable,bearer,'app_kombax_customer_ops_tickets_r60',{p_tenant_ref:tenant,p_limit:100}).catch(()=>null);
+          const exact=Array.isArray(tickets)&&tickets.some((t:any)=>t?.ticket_id===ticket&&t?.category==='MANAGEMENT'&&t?.tenant_ref===tenant&&!['CLOSED','CANCELLED','RESOLVED','ARCHIVED'].includes(String(t.status||'').toUpperCase()));
+          if(exact){
+            const messages=await rpc(base,publishable,bearer,'app_kombax_assist_messages_v227',{p_ticket_id:ticket,p_limit:120}).catch(()=>null);
+            const cap=credits?.pilot===true?12:dashboard?.assistance?.messages_per_conversation;
+            const completed=Array.isArray(messages)?messages.filter((m:any)=>String(m?.role||'').toUpperCase()==='ASSISTANT').length:null;
+            const prior=Array.isArray(messages)&&messages.some((m:any)=>['USER','ASSISTANT'].includes(String(m?.role||'').toUpperCase()));
+            // The server message read is own-ticket-only; no transcript is
+            // returned or forwarded to a provider. Status only permits an
+            // attempt on that ticket; reserve_v227 rechecks current-period
+            // case, actual turns and all cost limits, even if prior is stale.
+            canContinue=Number.isSafeInteger(cap)&&cap>0&&completed!==null&&completed<cap&&(canCreate||prior);
+          }
+        }
       }
     }
-    return json(200,{ok:true,management:'20231',ai_configured:Boolean(openai),management_allowed:allowed,tenant_ref:tenant,user_id:String(user.id)});
+    return json(200,{ok:true,management:'20231',ai_configured:Boolean(openai),management_allowed:ticket?canContinue:canCreate,management_can_create:canCreate,management_can_continue:canContinue,ticket_id:ticket||null,tenant_ref:tenant,user_id:String(user.id)});
   }
   if(body?.action==='usage_status'){
     const access=await rpc(base,publishable,bearer,'app_kombax_usage_help_access_r272',{p_tenant_ref:safeText(body?.tenant_ref,100),p_ticket_id:null}).catch(()=>({ai_allowed:false}));
