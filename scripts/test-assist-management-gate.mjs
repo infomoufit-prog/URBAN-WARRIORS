@@ -1,3 +1,4 @@
+import * as assistContext from '../supabase/functions/_shared/assist-authorized-context.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
@@ -63,7 +64,7 @@ const fetch=async(url,options={})=>{
 function mount(file){
  const source=readFileSync(file,'utf8').replace(/^import .*;\r?\n/gm,'');
  let handler;
- vm.runInNewContext(stripTypeScriptTypes(source),{...gate,migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,catalog,selectHelpTopics,Deno:{env:{get:k=>({SUPABASE_URL:'https://mock.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:configured?'mock-provider':''}[k])},serve:fn=>handler=fn},fetch,Request,Response,URL,AbortSignal,Uint8Array,btoa,console});
+ vm.runInNewContext(stripTypeScriptTypes(source),{...assistContext,...gate,migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,catalog,selectHelpTopics,Deno:{env:{get:k=>({SUPABASE_URL:'https://mock.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:configured?'mock-provider':''}[k])},serve:fn=>handler=fn},fetch,Request,Response,URL,AbortSignal,Uint8Array,btoa,console});
  return handler;
 }
 const assist=mount('supabase/functions/kombax-assist-r38/index.ts'),free=mount('supabase/functions/kombax-usage-help/index.ts');

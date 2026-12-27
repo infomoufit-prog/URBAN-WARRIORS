@@ -8,7 +8,7 @@ assert.deepEqual(migrationAggregate(null),{available:false,files_total:null,file
 const src=readFileSync(new URL('../supabase/functions/kombax-assist-r38/index.ts',import.meta.url),'utf8');
 assert(!src.includes('app_kombax_migration_records_v271'));
 assert(!src.includes('migrationRows'));
-assert(src.includes("const transcript=migration?'':history.filter"));
+assert(src.includes("const transcript=migration?'':recognition?scopedHistory.map"));
 assert(src.includes('JSON.stringify(migrationCounts)'));
 assert(src.includes('app_kombax_assist_turn_reserve_v227'));
 assert(src.includes('app_kombax_assist_turn_complete_v103'));

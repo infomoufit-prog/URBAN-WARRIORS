@@ -1,3 +1,4 @@
+import * as assistContext from '../supabase/functions/_shared/assist-authorized-context.mjs';
 import * as managementGate from '../supabase/functions/_shared/assist-management-gate.mjs';
 import {migrationAggregate} from '../supabase/functions/_shared/migration-aggregate.mjs';
 import {USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap} from '../supabase/functions/_shared/usage-help-guide.ts';
@@ -19,7 +20,7 @@ const fetch=async(url,opts={})=>{
  if(url.endsWith('/app_kombax_migration_preview_v228'))return new Response('{"files_total":2,"files_pending":2,"detected_records":0,"files":[{"original_name":"PRIVATE_RECORD"}]}');
  return new Response('{"ok":true}');
 };
-vm.runInNewContext(js,{...managementGate,migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:n=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'qa',SUPABASE_SERVICE_ROLE_KEY:'qa-secret',OPENAI_API_KEY:'mock-only'}[n])},serve:fn=>handler=fn},fetch,Response,Request,URL,AbortSignal,Uint8Array,btoa,console});
+vm.runInNewContext(js,{...assistContext,...managementGate,migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:n=>({SUPABASE_URL:'https://qa.invalid',SUPABASE_ANON_KEY:'qa',SUPABASE_SERVICE_ROLE_KEY:'qa-secret',OPENAI_API_KEY:'mock-only'}[n])},serve:fn=>handler=fn},fetch,Response,Request,URL,AbortSignal,Uint8Array,btoa,console});
 const request=(extra={})=>new Request('https://edge.invalid',{method:'POST',headers:{authorization:'Bearer qa','content-type':'application/json'},body:JSON.stringify({ticket_id:'ticket-a',message:'Revisa mis datos',client_request_id:'request-a',tenant_ref:'club-b',identity_context:{entity_name:'Club Beta'},...extra})});
 let checks=0;const ok=(v,msg)=>{assert.ok(v,msg);checks++;};
 let response=await handler(request());let out=await response.json();ok(response.status===200,'migration completed');ok(out.files_processed===2,'both files processed');ok(maxReads===2,'downloads run concurrently');ok(captured.model==='test-existing-model','model remains server selected');ok(captured.input[0].content[0].text.includes('Club Alpha')&&!captured.input[0].content[0].text.includes('Club Beta'),'client cannot inject another tenant context');ok(captured.instructions.includes('No pidas autorización en assistant_message'),'single interface confirmation');ok(captured.instructions.includes('No repitas datos ni confirmaciones'),'avoid repeated questions');ok(captured.instructions.includes('No inventes asociaciones'),'preserve ambiguous data handling');ok(captured.store===false,'no provider conversation storage');ok(calls.some(x=>x.endsWith('/app_kombax_assist_turn_complete_v103')),'usage accounting preserved');
