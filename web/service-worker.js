@@ -35,7 +35,7 @@ self.addEventListener('fetch',event=>{
   // Revocable public media and private event/club assets must revalidate every access.
   if(url.pathname.startsWith('/.netlify/functions/')||req.headers.has('authorization')){event.respondWith(fetch(req,{cache:'no-store'}));return;}
   // Preserve native range semantics for the intro MP4; never cache partial video responses.
-  if(url.pathname.endsWith('/assets/brand/kombax-intro-r329.mp4')){event.respondWith(fetch(req));return;}
+  if(url.pathname.endsWith('/assets/brand/kombax-intro-r329.mp4')||url.pathname.endsWith('/assets/brand/kombax-corporate-123391.mp4')){event.respondWith(fetch(req));return;}
   // Only versioned CSS has a network-first fallback for its exact URL; never cache HTML or scripts.
   if(url.pathname.startsWith(new URL('css/',self.registration.scope).pathname)&&url.pathname.endsWith('.css')&&url.searchParams.has('v')){event.respondWith(loadVersionedCss(req));return;}
   if(req.mode==='navigate'||/\.(?:js|css|html)$/.test(url.pathname)||url.pathname.endsWith('/config.js')||url.pathname.endsWith('/service-worker.js')){event.respondWith(fetch(req,{cache:'no-store'}));return;}
