@@ -9,6 +9,8 @@ const fileWork=/\b(?:analiz\w*|lee\w*|leer|extra\w*|interpret\w*|revis\w*|import
 const managed=/\b(?:analiz\w*|interpret\w*|resum\w*|calcula\w*|compara\w*|detect\w*|comprueba\w*|consult\w*|revisa\w*|evalua\w*|organiza\w*|prepara\w*|planifica\w*|redacta\w*|automatiza\w*|genera\w*|decide\w*|recomienda\w*|que debo|cuanto (?:debo|hemos|tengo|he cobrado)|cuantos? (?:alumnos|socios|pagos)|(?:mis|nuestros?|del club|de mi club|de la federacion) (?:datos|cuentas|alumnos|cobros|pagos|finanzas|deudas|documentos|informes)|balances?|estadisticas|informe de|listado de|analy[sz]\w*|interpret\w*|summari[sz]\w*|calculate|review|draft|compare|prepare|report on|my (?:payments|accounts|students|data)|analyse|résum\w*|berechne|prufe|analizza|prepara|analise|resuma|suriin)\b|วิเคราะห์|สรุป/u;
 const mutation=/\b(?:crea\w*|registra\w*|dar de alta|inscrib\w*|añad\w*|anad\w*|sube|editar?|modifica\w*|borr\w*|elimina\w*|envia\w*|publica\w*|cobrar?|pagar?|transfiere|transferir|create|add|delete|send|publish|pay|charge|edit)\b/u;
 const sensitive=/\b(?:password|contrasena|clave privada|api key|token de acceso|pin|cvv|codigo de verificacion)\s*(?:es|:|=)\s*\S+|\b(?:[A-Z]{2}\d{2}[\s-]?(?:\d[\s-]?){12,30})\b|\b(?:\d[ -]?){15,19}\b/i;
+// Explicit archive lookup only; analysis, mutations, attachments and ambiguous text never use this path.
+const nativeDocumentSearch=/^(?:busca|buscar|localiza|localizar|encuentra|find|search for) (?:una? |la |las |los |mis |my |the )?(?:facturas?|documentos?|justificantes?|gastos?|archivos?|invoices?|documents?|receipts?)(?: (?:de |del |en )?20[0-9]{2})?$/;
 const simpleNative=/^(?:(?:crea|crear|anade|registra) (?:un|una)|nuevo|nueva) (?:alumno|socio|clase|sesion|evento|aviso(?: para alumnos)?|campana de marketing|producto)$/;
 export function classifyAssistRequest(text,{fileSelected=false}={}){
  const raw=String(text||'').trim().slice(0,4000),q=clean(raw);if(!q)return 'clarify';
@@ -20,6 +22,7 @@ export function classifyAssistRequest(text,{fileSelected=false}={}){
  if(infoNoun.test(q))return 'information';
  // A question framed as 'how can I analyze my data' still requests actual work.
  if(information.test(q)){if(/\b(?:analiz\w*|interpret\w*|resum\w*|calcula\w*|compara\w*|revisa\w*|review|analyse|analyze|summarize|calculate)\b/.test(q)&&/\b(?:mis|mi|nuestro|nuestros|estos|estas|adjunto|my|our|these|this|mes|mon|meine)\b/.test(q))return file.test(q)||fileSelected?'file':'management';return 'information';}
+ if(!fileSelected&&nativeDocumentSearch.test(q))return 'native';
  if(simpleNative.test(q)||/^(?:emite|emitir|genera|generar|crea|crear) (?:un |una )?(?:recibo|factura)$/.test(q))return 'native';
  if(managed.test(q)||mutation.test(q))return 'management';
  if(file.test(q))return 'file';
