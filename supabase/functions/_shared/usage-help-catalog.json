@@ -1515,7 +1515,8 @@
         "Busca por producto o marca, elige una categoría y abre el detalle.",
         "Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.",
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
-        "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido."
+        "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
+        "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1559,7 +1560,8 @@
         "Revisa organizador, lugar, fecha, condiciones y entradas disponibles.",
         "Si hay ticketing activo, selecciona la entrada y sigue el proceso de compra mostrado.",
         "Conserva la confirmación y consulta tus entradas desde el acceso disponible en tu cuenta.",
-        "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor."
+        "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor.",
+        "En el área personal de Events abre Mis entradas y usa Ver o descargar PDF para guardar el ticket en tu dispositivo; el acceso se confirma en el servidor con su QR único. El grupo Consultas del evento aparece si el organizador lo ha abierto y puedes unirte voluntariamente con cuenta adulta elegible; también se accede desde Mensajería."
       ],
       "source": {
         "file": "web/js/modules/kombax-events.js",
@@ -1587,7 +1589,8 @@
         "Publicado en Kombax y visible en Descubrir son estados distintos; comprueba el canal efectivo.",
         "La preparación DEMO 20211 distingue interno (club, privado, sin Ticketing), abierto y federado. Un borrador federado requiere aval y revisión institucional; sigue bloqueada la publicación oficial hasta comprobar oficiales, seguro cuando proceda y reglas de publicación. No activa ventas ni traslada inscripciones automáticamente.",
         "En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.",
-        "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes."
+        "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes.",
+        "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

@@ -154,7 +154,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -289,7 +289,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "95b5828d82e37449bea451d8751c83b8196da17292a8bf8be5b94d6ecadbccd9",
+          "sha256": "d26fa015aa8e6d6b9145adebf7e0b48b28a334b47d66bf24c622a2c6a0787189",
           "line": 121
         },
         {
@@ -960,6 +960,11 @@
           "path": "web/js/modules/event-communications.js",
           "sha256": "3a5405f66557af7c89355971b49f1b55f2254c243c64e4f9dedb7bc7ecdff64c",
           "line": 11
+        },
+        {
+          "path": "web/js/modules/event-information-groups.js",
+          "line": 1,
+          "sha256": "5392e0edb2ba26f17f2b6aebc84ec2ce134f24350ce9bd0f96f04a16aa7fd756"
         }
       ],
       "review_status": "source_reviewed",
@@ -1011,7 +1016,7 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "sha256": "eea8b27e0ff8d2f55b02fa2515c5f40a1761d83509f1718202ef7d98d8975845",
           "line": 923
         },
         {
@@ -1187,7 +1192,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
           "line": 148
         },
         {
@@ -1242,7 +1247,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
           "line": 148
         }
       ],
@@ -1529,12 +1534,12 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "ffb7998d9322c881fe1a067b50d14b88ba87634d699080589baecc614f6f00ce",
+          "sha256": "59c6eec9672c613a94f918dbee32ea19b0a9913e65d7e5cecda943c709c5fdcf",
           "line": 75
         },
         {
           "path": "web/js/core/sport-id-photo.js",
-          "sha256": "7b4d483c68a6ffa475de1c22b0869e394efa630fe34fabfd3207444ea5b2a0b0",
+          "sha256": "8a68950a3d761203800162a2ab1e682d191e09d58c0d98187672f13ef62d6f2d",
           "line": 4
         },
         {
@@ -1544,7 +1549,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "95b5828d82e37449bea451d8751c83b8196da17292a8bf8be5b94d6ecadbccd9",
+          "sha256": "d26fa015aa8e6d6b9145adebf7e0b48b28a334b47d66bf24c622a2c6a0787189",
           "line": 121
         },
         {
@@ -1559,7 +1564,7 @@
         },
         {
           "path": "web/js/core/support-privacy-rpc.js",
-          "sha256": "9a14150bd827dc97207f097d549758bb2399a046e9d5c17bf9bb6e269294f8d2",
+          "sha256": "e427f5c27a2938ab846c29f7da661a3ee175915db9e0ebe48f789995a8c6ad5e",
           "line": 15
         },
         {
@@ -1934,7 +1939,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
           "line": 148
         },
         {
@@ -2087,17 +2092,17 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "ffb7998d9322c881fe1a067b50d14b88ba87634d699080589baecc614f6f00ce",
+          "sha256": "59c6eec9672c613a94f918dbee32ea19b0a9913e65d7e5cecda943c709c5fdcf",
           "line": 75
         },
         {
           "path": "web/js/core/sport-id-photo.js",
-          "sha256": "7b4d483c68a6ffa475de1c22b0869e394efa630fe34fabfd3207444ea5b2a0b0",
+          "sha256": "8a68950a3d761203800162a2ab1e682d191e09d58c0d98187672f13ef62d6f2d",
           "line": 4
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "95b5828d82e37449bea451d8751c83b8196da17292a8bf8be5b94d6ecadbccd9",
+          "sha256": "d26fa015aa8e6d6b9145adebf7e0b48b28a334b47d66bf24c622a2c6a0787189",
           "line": 121
         },
         {
@@ -2190,7 +2195,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -2247,7 +2252,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -2295,7 +2300,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -2437,7 +2442,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "9ac3bb461b623fc2f43a6fbeec5c8ef2c0a39abdf88d9fa667bb5797bf714795",
+          "sha256": "fb0989d915c5c1d181047d3a23c2576e53ca2dfd404146ee73a67817bd1b334c",
           "line": 63
         },
         {
@@ -2452,12 +2457,12 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "ffb7998d9322c881fe1a067b50d14b88ba87634d699080589baecc614f6f00ce",
+          "sha256": "59c6eec9672c613a94f918dbee32ea19b0a9913e65d7e5cecda943c709c5fdcf",
           "line": 75
         },
         {
           "path": "web/js/core/sport-id-photo.js",
-          "sha256": "7b4d483c68a6ffa475de1c22b0869e394efa630fe34fabfd3207444ea5b2a0b0",
+          "sha256": "8a68950a3d761203800162a2ab1e682d191e09d58c0d98187672f13ef62d6f2d",
           "line": 4
         },
         {
@@ -2467,7 +2472,7 @@
         },
         {
           "path": "web/js/modules/directory-web-portrait.js",
-          "sha256": "b7251e33e692e268715edbecfa3c1aea0e465afda70b43c2a282ed66842e8024",
+          "sha256": "7007663d3e1ace816684439d07c07666efa7963e5f8f3137ea1b906ab251beb3",
           "line": 1
         }
       ],
@@ -2507,7 +2512,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
           "line": 148
         },
         {
@@ -2563,7 +2568,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "sha256": "eea8b27e0ff8d2f55b02fa2515c5f40a1761d83509f1718202ef7d98d8975845",
           "line": 923
         },
         {
@@ -2735,7 +2740,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "9ac3bb461b623fc2f43a6fbeec5c8ef2c0a39abdf88d9fa667bb5797bf714795",
+          "sha256": "fb0989d915c5c1d181047d3a23c2576e53ca2dfd404146ee73a67817bd1b334c",
           "line": 63
         },
         {
@@ -3337,7 +3342,8 @@
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "Distingue Escaparate · Consultar, Venta · Comprar y Venta pendiente. Para consultar al vendedor de una ficha auténtica publicada inicia sesión; no hace falta Commerce activo para la consulta. Las fichas DEMO son informativas y no se convierten en pedidos.",
         "En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada.",
-        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor.",
+        "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3358,7 +3364,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
           "line": 148
         },
         {
@@ -3368,12 +3374,12 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "3be4302fc2ffe5648534662cde679860052a101d4622afe2630fd70d1873f7d9",
+          "sha256": "207389f2366b6bc76ea5521e07ccb424a5be95de2e136e37c167603445c9e811",
           "line": 2
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -3434,7 +3440,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
           "line": 148
         },
         {
@@ -3457,7 +3463,8 @@
         "Si hay ticketing activo, selecciona la entrada y sigue el proceso de compra mostrado.",
         "Conserva la confirmación y consulta tus entradas desde el acceso disponible en tu cuenta.",
         "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor.",
-        "Dentro de Events, Mi actividad reúne Mis entradas, favoritos, inscripciones y pendientes de revisión de la cuenta cuando la función esté disponible. La gestión del organizador se abre por separado con la identidad autorizada. Un evento privado o retirado puede aparecer como no disponible sin revelar datos restringidos."
+        "Dentro de Events, Mi actividad reúne Mis entradas, favoritos, inscripciones y pendientes de revisión de la cuenta cuando la función esté disponible. La gestión del organizador se abre por separado con la identidad autorizada. Un evento privado o retirado puede aparecer como no disponible sin revelar datos restringidos.",
+        "En el área personal de Events abre Mis entradas y usa Ver o descargar PDF para guardar el ticket en tu dispositivo; el acceso se confirma en el servidor con su QR único. El grupo Consultas del evento aparece si el organizador lo ha abierto y puedes unirte voluntariamente con cuenta adulta elegible; también se accede desde Mensajería."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3478,7 +3485,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "sha256": "eea8b27e0ff8d2f55b02fa2515c5f40a1761d83509f1718202ef7d98d8975845",
           "line": 923
         },
         {
@@ -3490,6 +3497,11 @@
           "path": "web/js/core/commerce-context-guard.js",
           "sha256": "b3947775c68fcc4c783e4223083ca4dda4521482335c19982c230d835d8f293d",
           "line": 14
+        },
+        {
+          "path": "web/js/modules/event-information-groups.js",
+          "line": 1,
+          "sha256": "5392e0edb2ba26f17f2b6aebc84ec2ce134f24350ce9bd0f96f04a16aa7fd756"
         }
       ],
       "review_status": "source_reviewed",
@@ -3512,7 +3524,8 @@
         "La preparación DEMO 20211 distingue interno (club, privado, sin Ticketing), abierto y federado. Un borrador federado requiere aval y revisión institucional; sigue bloqueada la publicación oficial hasta comprobar oficiales, seguro cuando proceda y reglas de publicación. No activa ventas ni traslada inscripciones automáticamente.",
         "En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.",
         "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes.",
-        "En Mis Eventos del organizador filtra todos, borradores, publicados, cancelados e historial. Si no está habilitada la creación, selecciona una identidad autorizada o solicita el servicio correspondiente; no des por aprobada la solicitud."
+        "En Mis Eventos del organizador filtra todos, borradores, publicados, cancelados e historial. Si no está habilitada la creación, selecciona una identidad autorizada o solicita el servicio correspondiente; no des por aprobada la solicitud.",
+        "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -3533,7 +3546,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "sha256": "eea8b27e0ff8d2f55b02fa2515c5f40a1761d83509f1718202ef7d98d8975845",
           "line": 923
         },
         {
@@ -3555,6 +3568,11 @@
           "path": "web/js/modules/event-ticket-access-reader.js",
           "sha256": "724a83c3a3bdc8efd81fa33cc14fc4e38a81bc5cdd63a18adcf4f8aae604f034",
           "line": 13
+        },
+        {
+          "path": "web/js/modules/event-information-groups.js",
+          "line": 1,
+          "sha256": "5392e0edb2ba26f17f2b6aebc84ec2ce134f24350ce9bd0f96f04a16aa7fd756"
         }
       ],
       "review_status": "source_reviewed",
@@ -3613,7 +3631,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -3698,7 +3716,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -3746,7 +3764,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
@@ -3798,12 +3816,12 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
+          "sha256": "31c9d890ea3eb68e7ca17f0ef47d49cbc56a09e2044a3616e0c362da18de918e",
           "line": 140
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "3be4302fc2ffe5648534662cde679860052a101d4622afe2630fd70d1873f7d9",
+          "sha256": "207389f2366b6bc76ea5521e07ccb424a5be95de2e136e37c167603445c9e811",
           "line": 2
         },
         {

@@ -9,11 +9,30 @@
 # Candidate branch: GitHub QA only, no Netlify build/deploy credits.
 [context."review/kombax-crests-showcase-20261227"]
   ignore = "exit 0"
+[context."review/kombax-showcase-mini-chat-20261227"]
+  ignore = "exit 0"
+[context."review/sport-id-portrait-20261227"]
+  ignore = "exit 0"
+[context."review/kombax-accumulated-20229-20261227"]
+  ignore = "exit 0"
+[context."review/events-ticket-20229"]
+  ignore = "exit 0"
+[context."review/club-directory-save-20261227"]
+  ignore = "exit 0"
+[context."review/sport-id-portrait-replacement-20261227"]
+  ignore = "exit 0"
 [context.deploy-preview]
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
 [context.production.environment]
   KX_ENABLE_EVENT_WORKSPACE_PRODUCTION = "true"
+  # Event admission reader only; server authorizes exact event before camera is requested.
+  KX_ENABLE_EVENT_TICKET_CAMERA_20212_PRODUCTION = "true"
+  # Requires the independent event information groups migration and exact role QA before publication.
+  KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION = "true"
+  # Requires both private portrait Edge functions and fresh OIDC maintenance proof before publication.
+  KX_ENABLE_SPORT_ID_PRIVATE_PORTRAIT_WITHDRAWALS_PRODUCTION = "true"
+  KX_ENABLE_SPORT_ID_PRIVATE_PORTRAIT_PRODUCTION = "true"
   KX_ENABLE_EVENT_MEDIA_RELEASE = "false"
   # Public, read-only discovery; isolated previews remain closed.
   KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION = "true"

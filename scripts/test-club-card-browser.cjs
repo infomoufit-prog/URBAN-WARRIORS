@@ -96,7 +96,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
    }
    window.qa={open,writes,rpcCalls,setEligibility:x=>{eligibility=x;},getToken:()=>token,denyPrint:()=>{deniedCheck=true;},allowPrint:()=>{deniedCheck=false;},denyPortrait:()=>{deniedPortrait=true;},allowPortrait:()=>{deniedPortrait=false;},setCross:x=>{cross=x;},clearConsent:()=>{consentState='missing';consentVersion=0;printConsent=false;portraitConsent=false;},setNoPrint:()=>{printConsent=false;},setCardForPrint:()=>{consentState='approved';printConsent=true;issue();},newDelay:()=>{let resolve;wait=new Promise(r=>resolve=r);return window.qa.finishDelay=()=>{wait=null;resolve();};},switchAccount:()=>{state.session={...state.session,id:other};client.session={...client.session,user:{id:other}};window.dispatchEvent(new CustomEvent(accountContextChanged));}};
    window.qa.enablePersistentFixture=()=>{
-    const savedFresh=client.fresh,savedFetch=window.fetch;let image=null,photoId=null,photoWrites=0;clearPersistentMock=()=>{image=null;photoId=null;};
+    const savedFresh=client.fresh,savedFetch=window.fetch;let image=null,photoId=null,photoWrites=0,failReplacement=false;clearPersistentMock=()=>{image=null;photoId=null;};
     window.UW_CONFIG.release.backendCapabilities.privateClubCardPersistentPortrait=true;
     consentState='approved';printConsent=true;portraitConsent=false;issue();
     client.fresh=async()=>client.session;
@@ -110,12 +110,12 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
      }
      if((mode!=='portal'&&!(mode==='manager'&&portraitAuthorization==='approved'))||args.expected!==photoId)return answer({ok:false},403);
      if(args.action==='save'&&portraitStorageEnabled&&portraitHealth&&args.card===card.card_id&&args.revision===revision&&args.consent===true&&args.consentVersion==='club-card-persistent-portrait-v1'){
-      photoWrites++;image=args.jpeg;photoId=id(777+photoWrites);return answer({ok:true,id:photoId});
+      if(failReplacement)return answer({ok:false},503);photoWrites++;image=args.jpeg;photoId=id(777+photoWrites);return answer({ok:true,id:photoId});
      }
      if(args.action==='remove'){photoWrites++;image=null;photoId=null;return answer({ok:true,id:null});}
      return answer({ok:false},400);
     };
-    window.qa.persistentWrites=()=>photoWrites;
+    window.qa.persistentWrites=()=>photoWrites;window.qa.failPersistent=v=>{failReplacement=v};
     window.qa.setPersistentAvailability=(active,healthy)=>{portraitStorageEnabled=active;portraitHealth=healthy;};
     window.qa.startManagerPhotoFixture=()=>{portraitAuthorization='missing';consentState='approved';printConsent=true;portraitConsent=true;issue();open('manager');};
     window.qa.finishPersistentFixture=()=>{controller?.dispose();client.fresh=savedFresh;window.fetch=savedFetch;window.UW_CONFIG.release.backendCapabilities.privateClubCardPersistentPortrait=false;};
@@ -261,8 +261,12 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 
   await page.locator('[data-cc-persistent-file]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-1.png'));await ready('.kxcc-portrait-photo img');assert.equal(await page.evaluate(()=>window.qa.persistentWrites()),3);
   assert.ok((await page.locator('.kxcc-portrait-photo img').getAttribute('src')).startsWith('data:image/jpeg;base64,'));assert.equal(await page.locator('.kxcc-qr svg').count(),0);await noOverflow();
-  await click('refresh');await ready('.kxcc-portrait-photo img');await ready('[data-cc-persistent-file]');assert.equal(await page.locator('[data-cc-persistent-file]').isDisabled(),false);
-  await page.locator('[data-cc-persistent-file]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-1.png'));await page.waitForFunction(()=>window.qa.persistentWrites()===4&&!!document.querySelector('[data-cc-persistent-file]'));
+  const beforeStored=await page.locator('.kxcc-portrait-photo img').getAttribute('src');assert.ok(await page.locator('[data-cc-persistent-primary]').count());assert.equal(await page.locator('[data-cc-temporary-photo]').getAttribute('open'),null);
+  await page.locator('[data-cc-individual-preset="red-black"]').click();await ready('[data-cc-design-unsaved]');page.once('dialog',d=>d.dismiss());await click('refresh');assert.equal(await page.locator('[data-cc-design-unsaved]').isVisible(),true);await click('save-individual');await page.waitForFunction(()=>document.querySelector('[data-cc-action="save-individual"]').disabled);assert.equal(await page.locator('.kxcc-portrait-photo img').getAttribute('src'),beforeStored);
+  await click('refresh');await ready('.kxcc-portrait-photo img');await ready('[data-cc-persistent-file]');assert.equal(await page.locator('[data-cc-individual-preset="red-black"]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-cc-persistent-file]').isDisabled(),false);
+  await page.evaluate(()=>window.qa.failPersistent(true));await page.locator('[data-cc-persistent-file]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-2.png'));await ready('[data-cc-persistent-file]');await page.waitForFunction(()=>!document.querySelector('[data-cc-persistent-file]').disabled);assert.equal(await page.evaluate(()=>window.qa.persistentWrites()),3);assert.equal(await page.locator('.kxcc-portrait-photo img').getAttribute('src'),beforeStored);
+  await page.evaluate(()=>window.qa.failPersistent(false));await page.locator('[data-cc-persistent-file]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-2.png'));await page.waitForFunction(()=>window.qa.persistentWrites()===4&&!!document.querySelector('[data-cc-persistent-file]'));
+  const replacement=await page.locator('.kxcc-portrait-photo img').getAttribute('src');assert.notEqual(replacement,beforeStored);await click('refresh');await ready('[data-cc-persistent-file]');assert.equal(await page.locator('.kxcc-portrait-photo img').getAttribute('src'),replacement);
   await ready('[data-cc-photo-confirm]');await page.locator('[data-cc-photo-confirm]').check();await click('print-rotate');await confirm();await ready('[data-cc-action="print"]');assert.equal(await page.locator('[data-cc-action="print"]').isDisabled(),false);
   const [persistPopup]=await Promise.all([page.waitForEvent('popup'),click('print')]);await persistPopup.waitForSelector('.kxcc-portrait-photo img');await persistPopup.waitForSelector('html[data-qa-printed=true]');
   if(width===390){await persistPopup.evaluate(()=>{window.close=()=>{};});await persistPopup.pdf({path:path.join(captures,'DEMO-gestor-retrato-persistente-390.pdf'),format:'A4',printBackground:true});}

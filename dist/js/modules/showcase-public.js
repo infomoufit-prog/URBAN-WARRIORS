@@ -19,16 +19,28 @@ en:['Explore combat','gear','Find products from clubs and brands. Browse without
 };
 const listCopy=()=>strings[getLocale().split('-')[0]]||strings.en;
 const uuid=value=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(String(value||''));
-const safeImage=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password&&!/\/storage\/v1\/object\/(sign|authenticated)\//i.test(u.pathname)&&!u.searchParams.has('token')?u.href:'';}catch{return '';}};
+export const safeImage=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'&&!u.username&&!u.password&&!/\/storage\/v1\/object\/(sign|authenticated)\//i.test(u.pathname)&&!u.searchParams.has('token')?u.href:'';}catch{return '';}};
 const currency=value=>/^[A-Z]{3}$/.test(String(value||''))?value:'EUR';
 const isInternal=r=>r?.demo===true||SAMPLE_SLUGS.has(r?.slug)||/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST|\bfictici[oa]\b|\bde demostraci[oó]n\b)/i.test([r?.nombre,r?.resumen].join(' '));
 const marketMode=value=>['demo','showcase','sale','sale_pending','info'].includes(value)?value:'info';
 const marketModeHtml=mode=>`<span class="kx-showcase-mode kx-showcase-mode--${esc(marketMode(mode))}">${esc(buyerActionCopy(marketMode(mode)))}</span>`;
-async function browseShowcaseMode(read,args){try{return await read('app_kx_public_showcase_browse_v2',args);}catch(error){if(!/PGRST202|42883|could not find the function|does not exist/i.test([error?.code,error?.message].join(' ')))throw error;return read('app_kx_public_showcase_browse_r335',args);}}
+const pendingReason=value=>['salePendingPrice','salePendingStock','salePendingPlan','salePendingPayment'].includes(value)?value:null;
+async function browseShowcaseMode(read,args){
+  // Only v3 proves the readiness of the card-payment, plan and available-stock gates.
+  // Older/missing/error reads remain consultable but never imply readiness for purchase.
+  try{const rows=await read('app_kx_public_showcase_browse_v3',args);if(!Array.isArray(rows))throw Error('SHOWCASE_CATALOG_READ_INVALID');return rows;}
+  catch{try{const rows=await read('app_kx_public_showcase_browse_v2',args);if(!Array.isArray(rows))throw Error('SHOWCASE_CATALOG_READ_INVALID');return rows.map(r=>r?.commercial_mode==='sale'?{...r,commercial_mode:'sale_pending',commercial_pending_reason:'salePendingPayment'}:r);}catch(error){if(!/PGRST202|42883|could not find the function|does not exist/i.test([error?.code,error?.message].join(' ')))throw error;return read('app_kx_public_showcase_browse_r335',args);}}
+}
 function selectProduct(r,{demo=false,publicDemoCatalog=false}={}){
   const publicDemo=publicDemoCatalog&&r?.demo===true&&r?.can_continue===false&&!/(?:\[QA(?:\s+TEST)?\]|QA[-_ ]TEST)/i.test([r?.slug,r?.nombre,r?.resumen].join(' '));
   if(!uuid(r?.id)||!String(r?.nombre||'').trim()||(!publicDemo&&!String(r?.resumen||r?.descripcion||'').trim())||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&!publicDemo&&isInternal(r)))return null;
-  return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda),commercialMode:publicDemo?'demo':marketMode(r.commercial_mode),demo:publicDemo,canContinue:!publicDemo&&(publicDemoCatalog?r.can_continue===true:r.can_continue!==false)};
+  return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda),commercialMode:publicDemo?'demo':marketMode(r.commercial_mode),commercialPendingReason:pendingReason(r.commercial_pending_reason),demo:publicDemo,canContinue:!publicDemo&&(publicDemoCatalog?r.can_continue===true:r.can_continue!==false)};
+}
+// Local demo never calls a repository or sends/stores a message.
+function openShowcaseDemoInquiry(item){
+ if(item?.demo!==true)return;
+ const modal=openDetail({title:buyerActionCopy('demoTitle'),subtitle:item.name||item.nombre||'Showcase',width:'520px',body:`<section class="kx-showcase-demo-inquiry"><p>${esc(buyerActionCopy('demoExplain'))}</p><label><span>${esc(buyerActionCopy('demoTitle'))}</span><textarea rows="4" maxlength="1000">${esc(buyerActionCopy('demoExample'))}</textarea></label><p data-kx-demo-inquiry-result role="status" hidden></p></section>`,actions:`<button type="button" class="btn btn-showcase" id="kx-showcase-demo-rehearse">${esc(buyerActionCopy('demoSubmit'))}</button>`});
+ modal.wrap.querySelector('#kx-showcase-demo-rehearse')?.addEventListener('click',()=>{const result=modal.wrap.querySelector('[data-kx-demo-inquiry-result]');if(result){result.textContent=buyerActionCopy('demoDone');result.hidden=false;}});
 }
 function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
   const copy=listCopy(),entry=publicEntryCopy(getLocale());
@@ -52,6 +64,16 @@ function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.public
   };
   const displayPrice=(item)=>new Intl.NumberFormat(getLocale(),{style:'currency',currency:item.currency}).format(item.price);
   const image=(item)=>item.image?`<img src="${esc(item.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div>${icon('shoppingBag',{size:32})}<span>${esc(item.category||'Showcase')}</span></div>`;
+  async function cardInquiry(item,purchaseIntent=null){
+    const generation=++detailSerial,session=state.session;let fresh;
+    try{const {data,publicDemoCatalog}=await browse({p_id:item.id,p_query:'',p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE},true);fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo,publicDemoCatalog})).find(r=>r?.id===item.id);}catch{if(generation===detailSerial&&grid.isConnected)status.textContent=copy[12];return;}
+    if(generation!==detailSerial||!host.isConnected||!grid.isConnected||state.session!==session)return;
+    if(!fresh){status.textContent=copy[10];onUnavailable(item.id);return;}
+    if(fresh.demo){if(!purchaseIntent)openShowcaseDemoInquiry(fresh);return;}
+    if(!fresh.canContinue||(purchaseIntent&&fresh.commercialMode!=='sale')){status.textContent=purchaseIntent?buyerActionCopy('salePendingNote'):extra.info;return;}
+    if(onSelected(fresh.id,{restored:false})===false)return;
+    onPurchase?.({id:fresh.id,name:fresh.name,inquiry:!purchaseIntent,purchaseIntent:purchaseIntent||null});
+  }
   async function productDetail(item,{restored=false}={}){
     const generation=++detailSerial;let fresh,failed=false;
     try{const {data,publicDemoCatalog}=await browse({p_id:item.id,p_query:item.name||'',p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE},true);fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo,publicDemoCatalog})).find(r=>r?.id===item.id);}catch{failed=true}
@@ -59,11 +81,13 @@ function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.public
     if(!fresh){status.textContent=failed?copy[12]:copy[10];if(!failed)onUnavailable(item.id);return;}item=fresh;if(item.canContinue&&onSelected(item.id,{restored})===false)return;
     const detail=openDetail({title:item.name,subtitle:item.brand||'Showcase',width:'820px',className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${image(item)}</div><div><span class="page-kicker">${esc(item.category||'Showcase')}</span>${marketModeHtml(item.commercialMode)}<p>${esc(item.description)}</p>${item.price===null?'':`<div class="showcase-reference-price"><span>${esc(copy[15])}</span><strong>${esc(displayPrice(item))}</strong></div>`}<p>${esc(item.canContinue?copy[17]:item.demo?extra.demo:extra.info)}</p></div></div>`,actions:item.canContinue?`${item.commercialMode==='sale'?`<button type="button" class="btn btn-showcase" id="kx-public-shop-buy">${esc(state.session?.id?entry.purchase:entry.purchaseGate)}</button>`:''}<button type="button" class="btn btn-ghost" id="kx-public-shop-contact">${esc(state.session?.id?entry.contact:entry.contactGate)}</button>`:''});
     if(!item.canContinue)return;
-    for(const action of ['buy','contact'])detail.wrap.querySelector('#kx-public-shop-'+action)?.addEventListener('click',()=>{detail.close();onPurchase?.({id:item.id,name:item.name});});
+    for(const action of ['buy','contact'])detail.wrap.querySelector('#kx-public-shop-'+action)?.addEventListener('click',()=>{detail.close();onPurchase?.({id:item.id,name:item.name,inquiry:action==='contact'});});
   }
   function draw(){
-    grid.innerHTML=rows.map(item=>`<article class="showcase-item"><div class="showcase-item-visual">${image(item)}</div><div class="showcase-item-body"><span class="page-kicker">${esc(item.brand)}${item.demo?` · ${esc(copy[16])}`:''}</span>${marketModeHtml(item.commercialMode)}<h3>${esc(item.name)}</h3><p>${esc(item.summary)}</p>${item.price===null?'':`<p><strong>${esc(displayPrice(item))}</strong> <small>${esc(copy[15])}</small></p>`}${item.canContinue?'':`<small class="kx-public-item-state">${esc(item.demo?extra.demo:extra.info)}</small>`}<button type="button" class="btn ${item.canContinue?'btn-showcase':'btn-ghost'}" data-public-product="${esc(item.id)}" aria-label="${esc(copy[7]+': '+item.name)}">${esc(copy[7])} ${icon('arrowUpRight',{size:14})}</button></div></article>`).join('');
+    grid.innerHTML=rows.map(item=>`<article class="showcase-item"><div class="showcase-item-visual">${image(item)}</div><div class="showcase-item-body"><span class="page-kicker">${esc(item.brand)}${item.demo?` · ${esc(copy[16])}`:''}</span>${marketModeHtml(item.commercialMode)}<h3>${esc(item.name)}</h3><p>${esc(item.summary)}</p>${item.price===null?'':`<p><strong>${esc(displayPrice(item))}</strong> <small>${esc(copy[15])}</small></p>`}${item.canContinue?'':`<small class="kx-public-item-state">${esc(item.demo?extra.demo:extra.info)}</small>`}<button type="button" class="btn ${item.canContinue?'btn-showcase':'btn-ghost'}" data-public-product="${esc(item.id)}" aria-label="${esc(copy[7]+': '+item.name)}">${esc(copy[7])} ${icon('arrowUpRight',{size:14})}</button>${item.canContinue&&item.commercialMode==='sale'?`<button type="button" class="btn btn-showcase" data-public-purchase="cart" data-product-id="${esc(item.id)}">${esc(buyerActionCopy(state.session?.id?'chooseForCart':'signInCart'))}</button><button type="button" class="btn btn-primary" data-public-purchase="buy" data-product-id="${esc(item.id)}">${esc(buyerActionCopy(state.session?.id?'chooseForPurchase':'signInBuy'))}</button>`:''}${item.commercialMode==='sale_pending'?`<p class="kx-showcase-card-pending">${esc(buyerActionCopy(item.commercialPendingReason||'salePendingNote'))}</p>`:''}${item.demo||item.canContinue?`<button type="button" class="btn btn-ghost kx-showcase-card-inquiry" data-public-inquiry="${esc(item.id)}">${icon('message',{size:16})} ${esc(buyerActionCopy(item.demo?'demoAsk':state.session?.id?'askInfo':'signInAsk'))}</button>`:''}</div></article>`).join('');
     grid.querySelectorAll('[data-public-product]').forEach(button=>button.addEventListener('click',()=>{const item=rows.find(x=>x.id===button.dataset.publicProduct);if(item)productDetail(item);}));
+    grid.querySelectorAll('[data-public-inquiry]').forEach(button=>button.addEventListener('click',()=>{const item=rows.find(x=>x.id===button.dataset.publicInquiry);if(item)void cardInquiry(item);}));
+    grid.querySelectorAll('[data-public-purchase]').forEach(button=>button.addEventListener('click',()=>{const item=rows.find(x=>x.id===button.dataset.productId);if(item)void cardInquiry(item,button.dataset.publicPurchase);}));
   }
   function action(label,fn){more.innerHTML='';const button=document.createElement('button');button.type='button';button.className='btn btn-ghost';button.textContent=label;button.addEventListener('click',fn);more.append(button);}
   async function load(append=false){
@@ -100,4 +124,4 @@ function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.public
 export { mountPublicShowcase, selectProduct };
 
 
-export {browseShowcaseMode,marketModeHtml};
+export {browseShowcaseMode,marketModeHtml,openShowcaseDemoInquiry};

@@ -1,8 +1,7 @@
-import {backend} from './backend.js';
-import {withdrawSportIdAccountScoped} from './support-privacy-rpc.js';
+import {withdrawSportIdAccountScoped,sportIdPortraitScoped} from './support-privacy-rpc.js';
 import {sportIdActive,sportIdUuid} from './sport-id-model.js';
 export const SPORT_ID_PHOTO_CONSENT='sid-photo-private-adult-v1';
-const MAX=524288,EDGE='sport-id-portrait-v1';
+const MAX=524288;
 const jpegData=/^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/;
 export const sportIdPhotoPayload=photo=>{
  const m=typeof photo==='string'&&photo.match(jpegData);
@@ -13,22 +12,22 @@ export const sportIdPhotoPayload=photo=>{
 export const sportIdPhotoAdultReady=card=>sportIdActive(card)&&card.can_share_public===true&&typeof card.updated_at==='string'&&Number.isFinite(Date.parse(card.updated_at));
 function args(card,action){if(!sportIdPhotoAdultReady(card))throw Error('SID_PHOTO_UNAVAILABLE');return {action,card:card.id,token:card.token,revision:card.updated_at};}
 export function sportIdPhotoSameCard(a,b){return !!(a&&b&&a.id===b.id&&a.token===b.token&&a.updated_at===b.updated_at&&(a.profile_id??null)===(b.profile_id??null)&&a.role===b.role);}
-export async function readSportIdPortrait(card){
- const value=await backend.invokeFunction(EDGE,args(card,'read'));
+export async function readSportIdPortrait(card,assertCurrent){
+ const value=await sportIdPortraitScoped(args(card,'read'),assertCurrent);
  if(value?.ok!==true)throw Error('SID_PHOTO_UNAVAILABLE');
- if(value.id===null&&value.photo===null)return {id:null,photo:''};
- if(sportIdUuid(value.id)&&value.photo===null&&value.unavailable===true)return {id:value.id,photo:'',unavailable:true};
+ if(value.id===null&&value.photo===null)return {id:null,photo:'',writeReady:value.write_ready===true};
+ if(sportIdUuid(value.id)&&value.photo===null&&value.unavailable===true)return {id:value.id,photo:'',unavailable:true,writeReady:value.write_ready===true};
  const photo='data:image/jpeg;base64,'+String(value.photo||'');
- if(!sportIdUuid(value.id)||!sportIdPhotoPayload(photo))throw Error('SID_PHOTO_UNAVAILABLE');return {id:value.id,photo};
+ if(!sportIdUuid(value.id)||!sportIdPhotoPayload(photo))throw Error('SID_PHOTO_UNAVAILABLE');return {id:value.id,photo,writeReady:value.write_ready===true};
 }
-export async function saveSportIdPortrait(card,photo,expected,consent,requestId=crypto.randomUUID()){
+export async function saveSportIdPortrait(card,photo,expected,consent,requestId,assertCurrent){
  const jpeg=sportIdPhotoPayload(photo);if(!jpeg||consent!==true||(expected!==null&&!sportIdUuid(expected))||!sportIdUuid(requestId))throw Error('SID_PHOTO_INPUT');
- const value=await backend.invokeFunction(EDGE,{...args(card,'save'),jpeg,expected,requestId,consent:true,consentVersion:SPORT_ID_PHOTO_CONSENT});
+ const value=await sportIdPortraitScoped({...args(card,'save'),jpeg,expected,requestId,consent:true,consentVersion:SPORT_ID_PHOTO_CONSENT},assertCurrent);
  if(value?.ok!==true||!sportIdUuid(value.id))throw Error('SID_PHOTO_UNAVAILABLE');return value.id;
 }
-export async function removeSportIdPortrait(card,expected){
+export async function removeSportIdPortrait(card,expected,assertCurrent){
  if(!sportIdUuid(expected))throw Error('SID_PHOTO_INPUT');
- const value=await backend.invokeFunction(EDGE,{...args(card,'remove'),expected});
+ const value=await sportIdPortraitScoped({...args(card,'remove'),expected},assertCurrent);
  if(value?.ok!==true||value.id!==null)throw Error('SID_PHOTO_UNAVAILABLE');return true;
 }
 

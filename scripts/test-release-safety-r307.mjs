@@ -74,6 +74,10 @@ for(const [flag,name] of [['eventModel20211','EVENT_MODEL_20211'],['eventFederat
  assert.equal(capabilities({...isolated,[camera]:'true',KX_ENABLE_EVENT_SPORT_CONTROL_PREVIEW:'true',KX_ENABLE_EVENT_SPORT_CONTROL_WITHDRAWALS_PREVIEW:'true'}).eventSportCamera20212,true);
  const prod=capabilities({CONTEXT:'production',[report]:'true',[camera]:'true',KX_ENABLE_EVENT_COMPETITION_REPORT_20212_PRODUCTION:'true',KX_ENABLE_EVENT_SPORT_CAMERA_20212_PRODUCTION:'true',KX_ENABLE_EVENT_SPORT_CONTROL_PRODUCTION:'true',KX_ENABLE_EVENT_SPORT_CONTROL_WITHDRAWALS_PRODUCTION:'true'});
  assert.equal(prod.eventCompetitionReport20212,false);assert.equal(prod.eventSportCamera20212,false);
+ assert.equal(capabilities(isolated).eventInformationGroups,false);
+ assert.equal(capabilities({CONTEXT:'production'}).eventInformationGroups,false);
+ assert.equal(capabilities({...isolated,KX_ENABLE_EVENT_INFORMATION_GROUPS_PREVIEW:'true'}).eventInformationGroups,true);
+ assert.equal(capabilities({CONTEXT:'production',KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION:'true'}).eventInformationGroups,true);
  const ticket='KX_ENABLE_EVENT_TICKET_CAMERA_20212_PREVIEW';
  assert.equal(capabilities(isolated).eventTicketCamera20212,false);
  const ticketCfg=releaseConfig(window.UW_CONFIG,{...isolated,[ticket]:'true'});
@@ -194,7 +198,7 @@ if(await fs.stat(target).catch(()=>null)){
  const artifact=JSON.parse(await fs.readFile(path.join(root,'artifacts/RELEASE_R307.json'),'utf8'));const nativeCfg={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'android/app/src/main/assets/www/config.js'),'utf8'),nativeCfg);if(['deploy-preview','branch-deploy'].includes(artifact.context)){assert.equal(nativeCfg.window.UW_CONFIG.supabase.enabled,false);assert.equal(nativeCfg.window.UW_CONFIG.supabase.anonKey,'');assert.equal(nativeCfg.window.UW_CONFIG.supabase.url,'');}
  const csp=await fs.readFile(path.join(target,'_headers'),'utf8');assert.match(csp,/Content-Security-Policy/);assert.match(csp,/frame-src 'self' blob:;/);assert.match(csp,/object-src 'none';/);
  assert.match(csp,/Permissions-Policy: camera=\((?:self)?\), geolocation=\(\), microphone=\(\)/);
- if(artifact.context==='production')assert.match(csp,/Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);
+ if(artifact.context==='production'){assert.ok(csp.includes('Permissions-Policy: '+releasePermissionsPolicy(nativeCfg.window.UW_CONFIG,{CONTEXT:'production'})));assert.equal(nativeCfg.window.UW_CONFIG.release.backendCapabilities.eventSportCamera20212,false);if(artifact.backendCapabilities.eventTicketCamera20212===true)assert.match(csp,/Permissions-Policy: camera=\(self\), geolocation=\(\), microphone=\(\)/);else assert.match(csp,/Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);}
 }
 console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded; three isolated teaching cards');
 
