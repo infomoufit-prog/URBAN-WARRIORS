@@ -16,7 +16,7 @@ const scope=(session,workspace,tenantRef)=>{
 };
 const same=(a,b)=>a&&b&&a.id===b.id&&a.actor===b.actor&&a.account===b.account&&a.kind===b.kind&&a.role===b.role&&a.tenantRef===b.tenantRef;
 const photoOkay=f=>typeof File!=='undefined'&&f instanceof File&&f.size>0&&f.size<=35*1024*1024&&(imageTypes.includes(String(f.type).toLowerCase())||(!f.type||f.type==='application/octet-stream')&&extTypes.test(f.name));
-const slugify=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'producto';
+const slugify=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'item';
 const safePublicUrl=(url,path)=>{try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname.endsWith('/storage/v1/object/public/kombax-public-media/'+path);}catch{return false;}};
 const localDrafts=new WeakMap();
 function valueList(v){if(!Array.isArray(v))deny();return v;}
