@@ -27,8 +27,14 @@ function shell(){
  const nav=node('div','','ew-exit');const close=node('a','×','ew-back ew-close');close.href=back.href;close.setAttribute('aria-label',t('common.actions.close'));nav.append(back,close);
  const hero=node('header','','ew-brand');hero.append(node('strong',C.brand),node('h1',C.title),node('p',C.about));root.append(nav,hero,note);
 }
-function work(op,r,p={}){return api.rpc('app_kx_event_workspace_r323',{p_event:event,p_room:r,p_action:op,p});}
-function invite(op,r,p={}){return api.rpc('app_kx_event_invite_r322',{p_event:event||null,p_room:r,p_action:op,p});}
+function scopedEventRpc(name,body){
+ const captured=api,actor=user?.id,g=epoch,e=event;
+ const current=()=>g===epoch&&event===e&&api===captured&&captured?.session?.user?.id===actor&&!!actor;
+ if(!current())throw Error('EVENT_WORK_CONTEXT_CHANGED');
+ return captured.rpc(name,body,current);
+}
+function work(op,r,p={}){return scopedEventRpc('app_kx_event_workspace_r323',{p_event:event,p_room:r,p_action:op,p});}
+function invite(op,r,p={}){return scopedEventRpc('app_kx_event_invite_r322',{p_event:event||null,p_room:r,p_action:op,p});}
 async function mediaRequest(q,file,requestId){
  if(!releaseReady('eventWorkspaceMedia'))throw Error();
  await api.fresh();if(api.session?.user?.id!==user?.id||!api.session?.access_token)throw Error();
@@ -52,14 +58,19 @@ async function load(){
  if(!api.session?.access_token){signIn();return;}
  try{const u=await api.request('/auth/v1/user');if(g!==epoch)return;user=u;}catch{if(g===epoch)signIn();return;}
  if(!user?.id||user.is_anonymous||!user.email_confirmed_at){signIn(C.verified);return;}
- const index=await api.rpc('app_kx_event_workspace_index_r323',{p_limit:40}).catch(()=>[]);if(g!==epoch)return;
+ const index=await scopedEventRpc('app_kx_event_workspace_index_r323',{p_limit:60}).catch(()=>[]);if(g!==epoch)return;
  if(token){
   const panel=node('section','','ew-notice');panel.append(node('p',C.invitation),node('p',C.current+': '+String(user.email||'')));
   panel.append(button(C.claim,async()=>{const r=await invite('claimLink',null,{token,notice:'event-work-v1'});if(g!==epoch)return;token=null;event=uuid.test(r?.event_id||'')?r.event_id:'';selected=r?.room_id||null;await load();},'ew-primary'));
   root.append(panel);
  }
  if(!Array.isArray(index)||!index.length){root.append(node('p',C.none));return;}
- if(!index.some(x=>x.event_id===event)){event=index[0].event_id;selected=null;}
+ if(event&&!index.some(x=>x.event_id===event)){
+  // An explicit deep link (including an accepted invitation) never silently opens
+  // a different event. Only an explicit user choice may change workspace.
+  const panel=node('section','','ew-notice');panel.append(node('p',C.notAvailable),button(C.all,async()=>{event='';selected=null;history.replaceState(null,'',location.pathname);await load();},'ew-primary'));root.append(panel);return;
+ }
+ if(!event){event=index[0].event_id;selected=null;}
  const picker=node('select');for(const r of index)if(uuid.test(r.event_id))picker.append(opt(r.event_id,r.title));picker.value=event;
  picker.onchange=()=>{event=picker.value;selected=null;void load();};const pl=label(C.event,picker);pl.className='ew-picker';root.append(pl);
  const data=await work('rooms',null).catch(()=>null);if(g!==epoch)return;if(!data){note.textContent=C.notAvailable;return;}
