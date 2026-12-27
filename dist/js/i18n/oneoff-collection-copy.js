@@ -1,6 +1,7 @@
 import {getLocale} from './index.js';
 export const collectionCopies={
   "es": {
+    "receiptHistoryEmpty": "No hay recibos de cobros puntuales emitidos.",
     "title": "Cobros puntuales",
     "new": "Crear cobro puntual",
     "lead": "Registra cobros a alumnos o clientes externos, con vencimiento y método.",
@@ -95,6 +96,7 @@ export const collectionCopies={
     "qrExpired": "El QR ya no está disponible. Actualiza el cobro antes de continuar."
   },
   "en": {
+    "receiptHistoryEmpty": "No issued one-off payment receipts.",
     "title": "One-off collections",
     "new": "Create one-off charge",
     "lead": "Record fees for students or external customers with due date and method.",
@@ -189,6 +191,7 @@ export const collectionCopies={
     "qrExpired": "QR no longer available. Refresh the collection before continuing."
   },
   "fr": {
+    "receiptHistoryEmpty": "Aucun reçu de paiement ponctuel émis.",
     "title": "Encaissements ponctuels",
     "new": "Créer un encaissement",
     "lead": "Enregistrez les règlements des élèves ou clients externes, avec échéance et mode.",
@@ -283,6 +286,7 @@ export const collectionCopies={
     "qrExpired": "QR indisponible. Actualisez le paiement avant de continuer."
   },
   "pt": {
+    "receiptHistoryEmpty": "Não existem recibos emitidos de pagamentos pontuais.",
     "title": "Cobranças pontuais",
     "new": "Criar cobrança",
     "lead": "Registe cobranças a alunos ou clientes externos, com vencimento e método.",
@@ -377,6 +381,7 @@ export const collectionCopies={
     "qrExpired": "QR indisponível. Atualize a cobrança antes de continuar."
   },
   "it": {
+    "receiptHistoryEmpty": "Nessuna ricevuta di pagamento singolo emessa.",
     "title": "Incassi occasionali",
     "new": "Crea incasso",
     "lead": "Registra incassi per allievi o clienti esterni con scadenza e metodo.",
@@ -471,6 +476,7 @@ export const collectionCopies={
     "qrExpired": "QR non disponibile. Aggiorna l’incasso prima di continuare."
   },
   "de": {
+    "receiptHistoryEmpty": "Keine ausgestellten Belege für Einzelzahlungen.",
     "title": "Einzelzahlungen",
     "new": "Einzelzahlung erstellen",
     "lead": "Erfasse Zahlungen von Mitgliedern oder externen Kunden mit Fälligkeit und Methode.",
@@ -565,6 +571,7 @@ export const collectionCopies={
     "qrExpired": "QR nicht mehr verfügbar. Aktualisiere die Zahlung, bevor du fortfährst."
   },
   "th": {
+    "receiptHistoryEmpty": "ยังไม่มีใบเสร็จการชำระเงินครั้งเดียวที่ออกแล้ว",
     "title": "การเรียกเก็บเงินครั้งเดียว",
     "new": "สร้างรายการเรียกเก็บ",
     "lead": "บันทึกการเรียกเก็บจากนักเรียนหรือลูกค้าภายนอกพร้อมวันครบกำหนดและวิธีชำระ",
@@ -659,6 +666,7 @@ export const collectionCopies={
     "qrExpired": "QR ไม่พร้อมใช้งานแล้ว โปรดรีเฟรชรายการเรียกเก็บเงินก่อนดำเนินการต่อ"
   },
   "fil": {
+    "receiptHistoryEmpty": "Wala pang naisyung resibo ng minsanang bayad.",
     "title": "Minsanang singil",
     "new": "Gumawa ng singil",
     "lead": "Itala ang singil sa estudyante o panlabas na customer kasama ang takdang araw at paraan.",

@@ -2135,8 +2135,8 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
-      "lines": 313,
+      "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
+      "lines": 314,
       "exports": [
         {
           "name": "shouldUseFinancePremium",
@@ -2204,8 +2204,8 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
-      "lines": 337,
+      "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
+      "lines": 338,
       "exports": [
         {
           "name": "renderFinance",
@@ -2213,7 +2213,7 @@
         },
         {
           "name": "renderReminders",
-          "line": 305
+          "line": 306
         }
       ],
       "repositories": [
@@ -3465,24 +3465,28 @@
     },
     {
       "path": "web/js/modules/oneoff-collections.js",
-      "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
-      "lines": 194,
+      "sha256": "b2cdf2b7fd68be7082d174a2174d97d774dca059ce149ae2073e0cf1322ceff4",
+      "lines": 227,
       "exports": [
         {
           "name": "openCollectionCenter",
-          "line": 172
+          "line": 174
         },
         {
           "name": "collectionAdminButton",
-          "line": 183
+          "line": 185
         },
         {
           "name": "bindCollectionAdmin",
-          "line": 184
+          "line": 186
         },
         {
           "name": "mountMemberCollections",
-          "line": 185
+          "line": 187
+        },
+        {
+          "name": "mountCollectionReceiptHistory",
+          "line": 201
         }
       ],
       "repositories": [
@@ -5482,23 +5486,23 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "029403120c7cda1c350e026d3cbe68b3f4ac9412a114a685737013e529728924"
+      "sha256": "c9a1da56d077df2bcb6ff44c99641cb17fa8dd17edac22a63077ab0d1e28d03d"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "8e68616d95b33b178ca5bdc90c02de3e36918f836ae6ae2ae23bf5237e04c09a"
+      "sha256": "47c63dc8b3df0a7a8606210b4ed9daa69dddf575fea1af135a75a36b299a25a0"
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "196949c176fb6deb9e369bf1c0faf3d9ebdce97880d57668f2da08f3e5fbad74"
+      "sha256": "b70dbb53274cb56128929ea44ad2845f6b98b7f39852d0c4421dce09a665fc6f"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
-      "sha256": "4a58e6ae509d73424223499a845ed6d9595be55e189231744f0e76d13d9e7ad8"
+      "sha256": "f64b185d510ddc58e5354dfefdff1dd3f0cdb1cc894fa2aeef0b113e0477d549"
     },
     {
       "path": "supabase/functions/_shared/usage-help-knowledge.js",
-      "sha256": "4a58e6ae509d73424223499a845ed6d9595be55e189231744f0e76d13d9e7ad8"
+      "sha256": "f64b185d510ddc58e5354dfefdff1dd3f0cdb1cc894fa2aeef0b113e0477d549"
     },
     {
       "path": "supabase/functions/_shared/usage-help-guide.ts",
@@ -5518,11 +5522,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "d56b049d5882d1eb859314fea6043d4c3b993daeec06d97550dcd164e12811d3"
+      "sha256": "abb028f3aa936b81d857137aaac4e4a86d26e894ca69f5ae2563b6a4cb054d55"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "d56b049d5882d1eb859314fea6043d4c3b993daeec06d97550dcd164e12811d3"
+      "sha256": "abb028f3aa936b81d857137aaac4e4a86d26e894ca69f5ae2563b6a4cb054d55"
     }
   ]
 }

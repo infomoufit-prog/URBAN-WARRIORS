@@ -23,6 +23,8 @@
   ignore = "exit 0"
 [context."review/kombax-assist-20230-20261227"]
   ignore = "exit 0"
+[context."review/kombax-assist-20231-20261227"]
+  ignore = "exit 0"
 
 [context.deploy-preview]
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.

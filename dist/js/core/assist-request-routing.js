@@ -15,6 +15,7 @@ const simpleNative=/^(?:(?:crea|crear|anade|registra) (?:un|una)|nuevo|nueva) (?
 export function classifyAssistRequest(text,{fileSelected=false}={}){
  const raw=String(text||'').trim().slice(0,4000),q=clean(raw);if(!q)return 'clarify';
  if(sensitive.test(raw.normalize('NFD').replace(/\p{M}/gu,'')))return 'sensitive';
+ if(isPlatformBillingQuestion(raw)&&!fileSelected)return 'information';
  // A neutral usage question may mention records, but a request to interpret
  // or summarize actual files is never sanitized and sent to a generic guide.
  if(fileSelected&&(fileWork.test(q)||file.test(q))&&!information.test(q))return 'file';
@@ -38,3 +39,6 @@ export function managementEntitlement({status,dashboard,credits,tenantRef,userId
  return 'ready';
 }
 export function isReportPreviewRequest(value){const q=clean(value);return /^(?:genera|generar|crea|crear|prepara|muestra|muestrame|descarga|abrir|abre|ver|show|generate|download|prepare|ouvrir|voir|generer|mostra|gerar|anzeigen)\b.*\b(?:informe(?:s)?|report(?:s)?|relatorio|rapport|bericht)\b/u.test(q)&&!file.test(q.replace(/\bpdf\b/g,''));}
+
+// The club archive is not the subscription billing ledger. Never claim a platform invoice based on club data.
+export function isPlatformBillingQuestion(text){const q=clean(text);return /\b(?:facturas?|facturacion|invoices?|billing|factures?|fatture?|faturas?|rechnung(?:en)?)\b/.test(q)&&/\b(?:plan(?:es)?|suscripcion(?:es)?|subscription(?:s)?|abonnement(?:s)?|assist|migrations|creditos?|credits?|tarifa de kombax)\b/.test(q);}

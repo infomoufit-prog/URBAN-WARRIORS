@@ -82,8 +82,10 @@ async function showCheckoutQR(c,r,{checkoutResult=null}={}){
  d.wrap.addEventListener('kx:modal-before-close',()=>{closed=true;clearInterval(timer);clearTimeout(expiryTimer)},{once:true});
  return d;
 }
-async function showPdf(c,id,kind){
- const r=await fresh(c,id),input=kind==='invoice'?collectionInvoiceInput(r):collectionReceiptInput(r,{preview:kind==='preview'});
+async function showPdf(c,id,kind,{receiptHistory=false}={}){
+ const r=receiptHistory?rows(await read(c,'receipts',{p_id:id,p_limit:1,p_offset:0}))[0]:await fresh(c,id);
+ if(!r||r.id!==id)throw Error('COLLECTION_RECEIPT_UNAVAILABLE');
+ const input=kind==='invoice'?collectionInvoiceInput(r):collectionReceiptInput(r,{preview:kind==='preview'});
  const blob=await financePdf(input);guard(c);
  const d=detail(c,{title:input.title,body:'<div data-collection-pdf></div>',actions:kind==='preview'&&c.manager&&!r.receipt_no?button('receipt','issue',true):''});
  if(kind==='preview'&&c.manager&&!r.receipt_no)bind(d,'issue',()=>form(c,L('receipt'),check('receiptConfirm'),async fd=>{if(!fd.has('confirmed'))throw Error('COLLECTION_CONFIRM');const current=await fresh(c,id);if(current.state!=='paid')throw Error('COLLECTION_RECEIPT');const updated=await mutation(c,id,'receipt');closeModal();await showRow(c,updated||await fresh(c,id));toast(L('done'))}));
@@ -191,4 +193,35 @@ export async function mountMemberCollections(root){
   root.innerHTML=`<h2>${esc(L('title'))}</h2><div class="kx-collection-list">${all.map(x=>collectionCard(x,{summaryOnly:true})).join('')||`<p>${esc(L('empty'))}</p>`}</div>`;
   root.querySelectorAll('[data-collection-action="detail"]').forEach(b=>b.onclick=async()=>{try{await showRow(c,await fresh(c,b.closest('[data-collection-id]').dataset.collectionId))}catch{safeError(c)}});
  }catch{if(c.valid()&&root.isConnected)root.textContent=L('error')}
+}
+
+
+// Canonical issued receipts, separate from member-fee documents and totals.
+// Uses guarded exact server re-read before regenerating the original receipt PDF.
+export function mountCollectionReceiptHistory(host,{active=()=>true}={}){
+ if(!host||!canManager())return ()=>{};
+ const c=context(true);let alive=true,seq=0,offset=0,query='';
+ const valid=()=>alive&&active()&&c.valid()&&host.isConnected;
+ const PAGE=20,fmt=value=>new Intl.DateTimeFormat(undefined,{dateStyle:'short'}).format(new Date(value));
+ const cleanup=()=>{alive=false;seq++;host.replaceChildren();for(const event of events)window.removeEventListener(event,invalidate);};
+ const invalidate=()=>{if(!valid())cleanup();};
+ for(const event of events)window.addEventListener(event,invalidate);
+ host.innerHTML=`<section class="panel kx-collection-receipt-history"><h2>${esc(L('title'))} · ${esc(L('receiptTitle'))}</h2><form data-cph-form class="row-actions"><label>${esc(L('number'))} / ${esc(L('buyer'))} / ${esc(L('concept'))} <input name="query" maxlength="120" type="search"></label><button type="submit" class="btn btn-ghost">${esc(L('refresh'))}</button></form><div data-cph-list aria-live="polite"></div></section>`;
+ const form=host.querySelector('[data-cph-form]'),list=host.querySelector('[data-cph-list]');
+ async function draw(){
+  if(!valid())return;const own=++seq;list.textContent=L('loading');
+  try{
+   const data=await read(c,'receipts',{p_query:query||null,p_limit:PAGE,p_offset:offset});
+   if(!valid()||own!==seq)return;
+   const records=rows(data),total=Number(data?.total);
+   if(!Number.isSafeInteger(total)||total<0)throw Error('COLLECTION_RECEIPT_HISTORY');
+   if(offset>0&&!records.length){offset=Math.max(0,offset-PAGE);return draw();}
+   list.innerHTML=`<div class="kx-collection-list">${records.map(r=>`<article class="kx-collection-card"><strong>${esc(r.receipt_no)}</strong><small>${esc(fmt(r.receipt_at))} · ${esc(L(r.method))}</small><span data-user-content>${esc(r.buyer_name)} · ${esc(r.concept)}</span><b>${esc(money(r.amount_minor/100))}</b>${r.demo?`<p class="kx-collection-note">${esc(L('demo'))}</p>`:''}<button class="btn btn-primary" type="button" data-cph-pdf="${esc(r.id)}">${esc(L('pdf'))}</button></article>`).join('')||`<p>${esc(L('receiptHistoryEmpty'))}</p>`}</div><div class="row-actions"><span>${esc(total)}</span>${offset>0?`<button class="btn btn-ghost" type="button" data-cph-prev>${esc(L('prev'))}</button>`:''}${offset+records.length<total?`<button class="btn btn-ghost" type="button" data-cph-next>${esc(L('next'))}</button>`:''}</div>`;
+   list.querySelector('[data-cph-prev]')?.addEventListener('click',()=>{offset=Math.max(0,offset-PAGE);void draw();});
+   list.querySelector('[data-cph-next]')?.addEventListener('click',()=>{offset+=PAGE;void draw();});
+   for(const b of list.querySelectorAll('[data-cph-pdf]'))b.onclick=async()=>{if(!valid()||b.disabled)return;b.disabled=true;try{await showPdf({...c,valid},b.dataset.cphPdf,'pdf',{receiptHistory:true});}catch{if(valid())safeError(c);}finally{b.disabled=false;}};
+  }catch{if(valid()&&own===seq)list.textContent=L('error');}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;query=form.elements.query.value.trim();offset=0;void draw();});
+ void draw();return cleanup;
 }

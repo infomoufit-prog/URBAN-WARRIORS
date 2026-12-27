@@ -44,6 +44,18 @@ export function helpAudienceAllowed(topic,context={}){
 export function selectHelpTopics(guides=[],query='',context={},limit=3){
  guides=guides.filter(g=>helpAudienceAllowed(g,context));
  const tokens=helpQueryTokens(guides,query);if(!tokens.length)return [];
+ // Billing terminology must not fall through to an unrelated public overview.
+ // Keep the existing audience/role gate and let callers show no-guide if denied.
+ if(new Set(guides.map(g=>g.id)).size>1&&/\b(factur(?:a|as|acion)|invoice(?:s)?|rechnung(?:en)?|fattur(?:a|e)|fatur(?:a|as))\b/.test(normalizeHelpText(query))){
+   if(context.kind==='club'){
+     const priority=['alumno','familia'].includes(context.role)?['member-finance','receipts']:['receipts','documents','finance'];
+     const scoped=guides.filter(g=>priority.includes(g.id)&&g.scope==='club'&&(g.memberOnly===undefined||g.memberOnly===['alumno','familia'].includes(context.role)));
+     return scoped.sort((a,b)=>priority.indexOf(a.id)-priority.indexOf(b.id)).slice(0,limit);
+   }
+   if(context.kind!=='profile'||!context.userId)return [];
+   // Preserve the verified identity's own finance/document guides, not club invoices or public browsing.
+   guides=guides.filter(g=>g.scope==='profile'&&(!g.types?.length||g.types.includes(context.type)));
+ }
  const broadFinance=context.kind==='club'&&!['alumno','familia'].includes(context.role)&&/\b(finanza|finanzas|finance|finances)\b/.test(normalizeHelpText(query))&&!/\b(cargo|pago|tarifa|recibo|informe|automatizacion|deuda|charge|payment|report|receipt)\b/.test(normalizeHelpText(query));
  if(broadFinance){const priority=['finance','charge-create','payment-record','tariff-change','receipts','finance-report','automation-prepare','payment-validate','reminders'];return guides.filter(g=>g.category==='finance'&&helpTopicAllowed(g,context)&&g.memberOnly!==true).sort((a,b)=>priority.indexOf(a.id)-priority.indexOf(b.id)).slice(0,limit);}
  return guides.filter(g=>{

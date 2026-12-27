@@ -211,9 +211,9 @@ function resetFinanceFilters(){Object.assign(filters,{year:String(new Date().get
 function premiumPanel(kicker,title,subtitle,body,extra=''){return `<section class="fv2-card-panel"><div class="fv2-panel-head"><div><span class="fv2-panel-kicker">${esc(kicker)}</span><h3>${esc(title)}</h3>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div>${extra}</div>${body}</section>`}
 function activateKeyboardButtons(){document.querySelectorAll('[role="button"][tabindex="0"]').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}))}
 
-let disposeManualFinanceProjection=()=>{},disposeManualReconciliation=()=>{};
+let disposeManualFinanceProjection=()=>{},disposeManualReconciliation=()=>{},disposeCollectionReceiptHistory=()=>{};
 export async function renderFinancePremium({openNewCharge=false,restoreNav=false}={}){
-  disposeManualFinanceProjection();disposeManualFinanceProjection=()=>{};disposeManualReconciliation();disposeManualReconciliation=()=>{};
+  disposeCollectionReceiptHistory();disposeCollectionReceiptHistory=()=>{};disposeManualFinanceProjection();disposeManualFinanceProjection=()=>{};disposeManualReconciliation();disposeManualReconciliation=()=>{};
   const chargeContext=openNewCharge?state.session:null;
   const session=state.session,key=accountContextKey(session),route=state.route;
   if(renderContextKey!==key){renderContextKey=key;tab='summary';resetFinanceFilters();openedFilterTabs.clear();breakdownMode='groups';Object.values(explorerState).forEach(s=>Object.assign(s,{query:'',scope:'active',status:'',offset:0}));}
@@ -247,7 +247,7 @@ export async function renderFinancePremium({openNewCharge=false,restoreNav=false
     if(tab==='automations')content=`${qaPanel(Q,P)}${automation(R)}`;
     if(tab==='payments')content=`${manualReconciliationHost()}${explorerToolbar(X)}${card('Pagos',payments(X?.rows||[])+explorerPager(X))}${integrityPanel(I)}`;
     if(tab==='methods')content=paymentCenterSummaryHtml(connect,{subjectType:'club',title:t('payments.title')});
-    if(tab==='receipts')content=`${explorerToolbar(X)}${card('Recibos',receipts(X?.rows||[])+explorerPager(X))}`;
+    if(tab==='receipts')content=`${canCollection?'<section id="kx-oneoff-receipt-history"></section>':''}${explorerToolbar(X)}${card('Recibos',receipts(X?.rows||[])+explorerPager(X))}`;
     if(tab==='archive'&&canArchive)content=entityDocumentsCard({fiscalOnly:true});
     if(tab==='reports')content=`${explorerToolbar(X)}${reportsPanel(F,H,R)}${explorerPager(X)}`;
     const manualProjectionAllowed=releaseReady('manualFinanceProjection')&&!session?.support_mode&&['direccion','economia'].includes(session?.rol)&&['summary','payments','reports'].includes(tab);
@@ -269,6 +269,7 @@ export async function renderFinancePremium({openNewCharge=false,restoreNav=false
     open('fv2-tab-expenses',()=>openExpenseCenter());
     open('fv2-tab-budget',()=>openFinanceBudget());
     if(tab==='archive'&&canArchive)attachEntityDocuments({fiscalOnly:true,isActive:valid});
+    if(tab==='receipts'&&canCollection)disposeCollectionReceiptHistory=oneoff.mountCollectionReceiptHistory(document.getElementById('kx-oneoff-receipt-history'),{active:valid});
     if(tab==='payments')disposeManualReconciliation=mountManualReconciliation(document.getElementById('kx-manual-reconciliation'),{active:valid})||(()=>{});
     if(manualProjectionAllowed&&valid())disposeManualFinanceProjection=mountManualFinanceProjection(document.getElementById('kx-manual-finance-projection'),{club:session.club_id,filters:{year:filters.year,month:filters.month},brand:{name:session.club?.nombre||'KOMBAX',logo:session.club?.logo_url},showRows:tab==='payments'});
     bindFederationClubFinanceButton();

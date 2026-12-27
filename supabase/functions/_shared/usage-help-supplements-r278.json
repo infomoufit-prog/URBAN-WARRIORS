@@ -326,7 +326,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 48
         }
       ],
@@ -348,7 +348,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 35
         }
       ],
@@ -370,7 +370,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 40
         }
       ],
@@ -414,7 +414,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 122
         }
       ],
@@ -436,7 +436,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 128
         }
       ],
@@ -885,7 +885,7 @@
         },
         {
           "path": "web/js/ui/assist-workspace-tasks.js",
-          "sha256": "bfded26cae9d00b51132ae2b6163673dedee95c1fad403f6beed6cb3456500fc",
+          "sha256": "7412d4db30efb2ca0ec4f19dbd85e125a9082fb195e5df7711ba02b555f60229",
           "line": 1
         },
         {
@@ -946,7 +946,7 @@
         },
         {
           "path": "web/js/ui/assist-workspace-tasks.js",
-          "sha256": "bfded26cae9d00b51132ae2b6163673dedee95c1fad403f6beed6cb3456500fc",
+          "sha256": "7412d4db30efb2ca0ec4f19dbd85e125a9082fb195e5df7711ba02b555f60229",
           "line": 1
         },
         {
