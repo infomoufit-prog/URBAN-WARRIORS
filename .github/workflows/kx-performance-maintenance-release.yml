@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - review/performance-maintenance-20261227
+concurrency:
+  group: kx-maintenance-release-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -25,6 +28,6 @@ jobs:
           node scripts/test-release-safety-r307.mjs
           node scripts/verify-build-compatibility.mjs
       - name: Run existing local release gate
-        run: node scripts/release-netlify-r104-3.mjs
+        run: npm run release:build
         env:
           CI: 'true'
