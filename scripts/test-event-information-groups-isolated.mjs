@@ -1,16 +1,17 @@
 import {PGlite} from '@electric-sql/pglite';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 const db=new PGlite(),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 try{
-await db.exec(`create role anon;create role authenticated;create role service_role;create schema auth;create schema kx_event_lifecycle_private;
+await db.exec(`create role anon;create role authenticated;create role service_role;create schema auth;create schema kx_event_lifecycle_private;create schema kx_public_explorer_r316;
+create table kx_public_explorer_r316.modes(kind text primary key,enabled boolean not null);insert into kx_public_explorer_r316.modes values ('events',true),('social',true);
 create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
-create table auth.users(id uuid primary key,deleted_at timestamptz,is_anonymous boolean,banned_until timestamptz);
+create table auth.users(id uuid primary key,deleted_at timestamptz,is_anonymous boolean,banned_until timestamptz,email_confirmed_at timestamptz);
 create table public.kombax_account_private_r117(perfil_id uuid,fecha_nacimiento date);
-create table public.kombax_eventos_publicos(id uuid primary key,nombre text,estado text,visibilidad text,publicado_en timestamptz,mode text);
+create table public.kombax_eventos_publicos(id uuid primary key,nombre text,estado text,visibilidad text,publicado_en timestamptz,mode text,fecha_inicio timestamptz);
 create function public.app_kombax_event_visibility_mode_v236(uuid) returns text language sql stable as $$select mode from public.kombax_eventos_publicos where id=$1$$;
 create function kx_event_lifecycle_private.principal(uuid,text,uuid) returns boolean language sql stable as $$select auth.uid()='${id(10)}'::uuid and $1='${id(1)}'::uuid and $2='club' and $3='${id(20)}'::uuid$$;
-insert into auth.users values('${id(10)}',null,false,null),('${id(11)}',null,false,null),('${id(12)}',null,false,null),('${id(13)}',null,false,null),('${id(14)}',null,true,null),('${id(15)}',null,false,now()+interval '1 day');
-insert into public.kombax_account_private_r117 values('${id(10)}','1990-01-01'),('${id(11)}','1990-01-01'),('${id(12)}','1990-01-01'),('${id(13)}',current_date-interval '15 years'),('${id(14)}','1990-01-01'),('${id(15)}','1990-01-01');
-insert into public.kombax_eventos_publicos values('${id(1)}','OPEN','publicado','publico',now(),'public'),('${id(2)}','PRIVATE','publicado','publico',now(),'club'),('${id(3)}','OTHER','publicado','publico',now(),'public');
+insert into auth.users values('${id(10)}',null,false,null,now()),('${id(11)}',null,false,null,now()),('${id(12)}',null,false,null,now()),('${id(13)}',null,false,null,now()),('${id(14)}',null,true,null,now()),('${id(15)}',null,false,now()+interval '1 day',now()),('${id(16)}',null,false,null,null);
+insert into public.kombax_account_private_r117 values('${id(10)}','1990-01-01'),('${id(11)}','1990-01-01'),('${id(12)}','1990-01-01'),('${id(13)}',current_date-interval '15 years'),('${id(14)}','1990-01-01'),('${id(15)}','1990-01-01'),('${id(16)}','1990-01-01');
+insert into public.kombax_eventos_publicos values('${id(1)}','OPEN','publicado','publico',now(),'public',now()),('${id(2)}','PRIVATE','publicado','publico',now(),'club',now()),('${id(3)}','OTHER','publicado','publico',now(),'public',now());
 `);
 await db.exec(readFileSync(new URL('../supabase/deploy/core_2027_event_information_groups_REVIEW.sql',import.meta.url),'utf8'));
 const as=async n=>{await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id(n)]);await db.exec('set role authenticated')};
@@ -25,8 +26,12 @@ let history=await call('history');assert.equal(history.length,1);assert.equal(hi
 await as(12);await assert.rejects(call('history'),/JOIN_REQUIRED/);assert.equal((await index()).length,0);await call('join',{consent:'event-info-v1'});assert.equal((await call('history'))[0].mine,false);await assert.rejects(call('history',{},3),/UNAVAILABLE/);
 await as(10);await call('join',{consent:'event-info-v1'});const reply=await call('send',{...scope,body:'Response',request_id:id(102)});assert.equal((await call('history')).find(x=>x.id===reply.id).organizer,true);await call('hide',{...scope,message_id:first.id});assert.equal((await call('history')).length,1);await call('close',scope);await assert.rejects(call('history'),/UNAVAILABLE/);
 await as(12);assert.equal((await index()).length,0);assert.equal((await call('leave')).ok,true);await as(10);await call('enable',scope);await as(12);assert.equal((await call('status')).joined,false);await assert.rejects(call('history'),/JOIN_REQUIRED/);
-for(const n of [13,14,15]){await as(n);await assert.rejects(call('join',{consent:'event-info-v1'}),/REQUIRED|UNAVAILABLE/);assert.equal((await index()).length,0);}
+for(const n of [13,14,15,16]){await as(n);await assert.rejects(call('join',{consent:'event-info-v1'}),/REQUIRED|UNAVAILABLE/);assert.equal((await index()).length,0);}
+await as(11);await db.exec('reset role');await db.exec("update kx_public_explorer_r316.modes set enabled=false where kind='events'");await as(11);assert.equal((await call('status')).available,false);assert.equal((await index()).length,0);await assert.rejects(call('history'),/UNAVAILABLE/);await assert.rejects(call('join',{consent:'event-info-v1'}),/UNAVAILABLE/);
+await db.exec('reset role');await db.exec("update kx_public_explorer_r316.modes set enabled=true where kind='events'; update public.kombax_eventos_publicos set fecha_inicio=null where id='"+id(1)+"'");await as(11);assert.equal((await call('status')).available,false);assert.equal((await index()).length,0);await assert.rejects(call('history'),/UNAVAILABLE/);await assert.rejects(call('send',{body:'Blocked',request_id:id(105)}),/UNAVAILABLE/);
+await db.exec('reset role');await db.exec("update public.kombax_eventos_publicos set fecha_inicio=now() where id='"+id(1)+"'; update auth.users set email_confirmed_at=null where id='"+id(11)+"'");await as(11);assert.equal((await index()).length,0);await assert.rejects(call('history'),/ADULT_REQUIRED/);assert.equal((await call('leave')).ok,true);
+await db.exec('reset role');await db.exec("update auth.users set email_confirmed_at=now() where id='"+id(11)+"'");await as(11);await call('join',{consent:'event-info-v1'});assert.equal((await index()).length,1);
 await as(11);await db.exec('reset role');await db.exec("update public.kombax_eventos_publicos set estado='cancelado' where id='"+id(1)+"'");await as(11);assert.equal((await index()).length,0);await assert.rejects(call('history'),/UNAVAILABLE/);
 await db.exec('set role anon');await assert.rejects(call('status'),/permission denied/);await assert.rejects(index(),/permission denied/);await db.exec('set role service_role');await assert.rejects(index(),/permission denied/);await db.exec('set role authenticated');await assert.rejects(db.query('select * from kx_event_information_private.messages'),/permission denied/);
-console.log('PASS information room exact event+organizer, opt-in, adult active auth, shared message history, replay and rate, hide/close/leave, cancellation and private scope, RLS/no direct DML, anonymous/service denial');
+console.log('PASS information room exact event+organizer, opt-in, adult active auth, shared message history, replay and rate, hide/close/leave, cancellation, private scope, mode OFF, no date, unconfirmed email, withdrawal, RLS/no direct DML, anonymous/service denial');
 }finally{await db.close()}

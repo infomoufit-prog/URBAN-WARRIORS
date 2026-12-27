@@ -29,13 +29,14 @@ ALTER TABLE kx_event_information_private.messages ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON ALL TABLES IN SCHEMA kx_event_information_private FROM PUBLIC,anon,authenticated,service_role;
 CREATE FUNCTION kx_event_information_private.adult(a uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path=''
-AS $$ SELECT a IS NOT NULL AND EXISTS(SELECT 1 FROM auth.users u WHERE u.id=a AND u.deleted_at IS NULL AND NOT coalesce(u.is_anonymous,false) AND (u.banned_until IS NULL OR u.banned_until<=now()))
+AS $$ SELECT a IS NOT NULL AND EXISTS(SELECT 1 FROM auth.users u WHERE u.id=a AND u.email_confirmed_at IS NOT NULL AND u.deleted_at IS NULL AND NOT coalesce(u.is_anonymous,false) AND (u.banned_until IS NULL OR u.banned_until<=now()))
  AND EXISTS(SELECT 1 FROM public.kombax_account_private_r117 g WHERE g.perfil_id=a AND g.fecha_nacimiento<=(current_date-interval '18 years')::date) $$;
 CREATE FUNCTION kx_event_information_private.public_open(e uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path=''
-AS $$ SELECT EXISTS(SELECT 1 FROM public.kombax_eventos_publicos v WHERE v.id=e
+AS $$ SELECT EXISTS(SELECT 1 FROM kx_public_explorer_r316.modes m WHERE m.kind='events' AND m.enabled)
+ AND EXISTS(SELECT 1 FROM public.kombax_eventos_publicos v WHERE v.id=e
  AND v.visibilidad='publico' AND public.app_kombax_event_visibility_mode_v236(v.id)='public'
- AND v.publicado_en<=now() AND v.estado IN ('publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','en_curso')) $$;
+ AND v.publicado_en<=now() AND v.fecha_inicio IS NOT NULL AND v.estado IN ('publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','en_curso')) $$;
 REVOKE ALL ON FUNCTION kx_event_information_private.adult(uuid),kx_event_information_private.public_open(uuid) FROM PUBLIC,anon,authenticated,service_role;
 CREATE FUNCTION public.app_kx_event_information_v1(p_event uuid,p_action text,p jsonb DEFAULT '{}'::jsonb) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=''
