@@ -2,16 +2,16 @@ const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
 (async()=>{let browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
-for(const width of [360,390,430,540,768,1280]){
- const page=await browser.newPage({viewport:{width,height:900},locale:'es-ES',serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+for(const width of [360,390,430,540,768,844,1280]){
+ const page=await browser.newPage({viewport:{width,height:width===844?390:900},locale:'es-ES',serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.route('**/*',async r=>{let u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.fulfill({status:200,contentType:'application/json',body:'[]'});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"><div id="main-view"></div></div></body></html>'});let f=path.resolve(root,'web','.'+u.pathname);if(!f.startsWith(path.resolve(root,'web')+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
  await page.goto('http://127.0.0.1:4189/');
  await page.evaluate(async()=>{
   const {state}=await import('/js/core/state.js'),{repos}=await import('/js/core/repositories.js'),{backend}=await import('/js/core/backend.js'),{renderShowcase}=await import('/js/modules/showcase.js'),{mountPublicShowcase}=await import('/js/modules/showcase-public.js'),{installUsageHelp}=await import('/js/ui/usage-help.js');
   const rows=Array.from({length:14},(_,i)=>({id:'c3c4bcdc-abcd-4567-8012-'+String(i+1).padStart(12,'0'),nombre:'Producto demo '+i,slug:'demo-'+i,resumen:'Descripción',descripcion:'Información',demo:true,can_continue:false,marca_nombre:'Demo',categoria_nombre:'Equipamiento',categoria_slug:'equipamiento',precio_orientativo:10,moneda:'EUR',publicado_en:'2026-12-20'}));
-  let track=0,detailReads=0;repos.kombaxShowcase.list=async()=>[{id:'private',nombre:'Oculto privado',resumen:'No mostrar'}];repos.kombaxShowcase.categories=async()=>[];repos.kombaxShowcase.track=async()=>{track++};repos.kombaxShowcase.exactDetail=async()=>{detailReads++;throw Error('must not fetch detail for demo')};
-  backend.publicRpc=async(name,args)=>name==='app_kx_public_showcase_browse_r335'?rows.filter(x=>!args.p_id||x.id===args.p_id):[];
-  window.qa={state,rows,renderShowcase,mountPublicShowcase,installUsageHelp,counts:()=>({track,detailReads})};
+  let track=0,detailReads=0;repos.kombaxShowcase.list=async()=>[{id:'private',nombre:'Oculto privado',resumen:'No mostrar'}];repos.kombaxShowcase.categories=async()=>[];repos.kombaxShowcase.track=async()=>{track++};const originalDetail=repos.kombaxShowcase.exactDetail;repos.kombaxShowcase.exactDetail=async()=>{detailReads++;throw Error('must not fetch detail for demo')};
+  backend.publicRpc=async(name,args)=>['app_kx_public_showcase_browse_v2','app_kx_public_showcase_browse_r335'].includes(name)?rows.filter(x=>!args.p_id||x.id===args.p_id):[];
+  window.qa={state,rows,originalDetail,renderShowcase,mountPublicShowcase,installUsageHelp,counts:()=>({track,detailReads})};
   mountPublicShowcase({read:backend.publicRpc});
  });
  await page.waitForFunction(()=>document.querySelectorAll('[data-public-product]').length===14);
@@ -34,29 +34,35 @@ for(const width of [360,390,430,540,768,1280]){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
  await page.evaluate(async()=>{
   const {repos}=await import('/js/core/repositories.js'),{backend}=await import('/js/core/backend.js');
-  const real={id:'c3c4bcdc-abcd-4567-8012-000000000099',nombre:'Producto real de prueba',slug:'producto-real',resumen:'Ficha comercial',descripcion:'Descripción comercial',marca_nombre:'Marca',categoria_nombre:'Equipamiento',categoria_slug:'equipamiento',publicado_en:'2026-12-20',demo:false,can_continue:true,moneda:'EUR'};
+  const real={id:'c3c4bcdc-abcd-4567-8012-000000000099',nombre:'Producto real de prueba',slug:'producto-real',resumen:'Ficha comercial',descripcion:'Descripción comercial',marca_nombre:'Marca',categoria_nombre:'Equipamiento',categoria_slug:'equipamiento',publicado_en:'2026-12-20',demo:false,can_continue:true,commercial_mode:'sale',moneda:'EUR'};
   const service={id:'c3c4bcdc-abcd-4567-8012-000000000098',nombre:'Servicio profesional',resumen:'Entrenador personal',listing_kind:'professional_service',marca_nombre:'Profesional',publicado_en:'2026-12-20'};
   let saved=false,reads=0,writes=0;window.qa.real=real;
-  backend.publicRpc=async(name,args)=>name==='app_kx_public_showcase_browse_r335'?[...window.qa.rows,real].filter(x=>!args.p_id||x.id===args.p_id):[];
-  backend.globalReadRpc=async(name,args)=>name==='app_kombax_content_visible_r119'?args.p_ids:[];
+  backend.publicRpc=async(name,args)=>['app_kx_public_showcase_browse_v2','app_kx_public_showcase_browse_r335'].includes(name)?[...window.qa.rows,real].filter(x=>!args.p_id||x.id===args.p_id):name==='app_kx_public_showcase_detail_r330'&&args.p_id===real.id?[real]:[];
+  backend.globalReadRpc=async(name,args)=>name==='app_kombax_content_visible_r119'?args.p_ids:name==='app_kx_showcase_account_detail_r330'&&args.p_id===real.id?(reads++,[{...real,guardado:saved,cta_tipo:'info',marca_id:'seller'}]):name==='app_showcase_commerce_details_v259'?[{id:real.id,commerce_enabled:true,precio_venta:20,stock:10,seller_payments_active:true}]:[];
   repos.kombaxShowcase.list=async()=>[service];
-  repos.kombaxShowcase.exactDetail=async id=>{if(id!==real.id)throw Error('wrong id');reads++;return {...real,guardado:saved,cta_tipo:'info',commerce_enabled:true,seller_account_active:true,precio_venta:20,marca_id:'seller',stock:10};};
+  repos.kombaxShowcase.exactDetail=window.qa.originalDetail;
   repos.kombaxShowcase.toggleSaved=async(id,next)=>{if(id!==real.id)throw Error('wrong id on save');saved=next;writes++;};
   window.qa.realCounts=()=>({reads,writes,saved});
   await window.qa.renderShowcase();
  });
  await page.waitForFunction(()=>document.querySelectorAll('[data-showcase-detail]').length===16);
  const realCard=page.locator('[data-showcase-detail="c3c4bcdc-abcd-4567-8012-000000000099"]');
- await realCard.locator('[data-showcase-save]').click();
+ assert.equal(await realCard.locator('.kx-showcase-mode--sale').count(),1);await realCard.locator('[data-showcase-save]').click();
  await page.waitForFunction(()=>window.qa.realCounts().saved===true);
  assert.deepEqual(await page.evaluate(()=>window.qa.realCounts()),{reads:1,writes:1,saved:true});
  await realCard.click();await page.waitForSelector('#showcase-buy');
- assert.equal(await page.locator('#showcase-add-cart').count(),1);
+ assert.equal(await page.locator('#showcase-add-cart').count(),1);assert.equal(await page.locator('#showcase-add-cart').isEnabled(),true);assert.equal(await page.locator('#showcase-transfer-inquiry').count(),1);
+ await page.locator('#showcase-add-cart').click();await page.locator('#modal-close').click();await page.locator('#showcase-cart').click();await page.waitForSelector('.kx-cart-line');assert.equal(await page.locator('.kx-cart-line').count(),1);assert.ok(await page.locator('#showcase-cart-checkout').isEnabled());
+ await page.locator('#showcase-cart-close').click();await page.locator('#showcase-cart').click();await page.waitForSelector('.kx-cart-line');await page.evaluate(async()=>{const {cartRows}=await import('/js/modules/showcase-cart.js');const {accountContextChanged}=await import('/js/core/account-context.js');let current=window.qa.state.session;window.qa.state.session={...current,id:'qa-other'};dispatchEvent(new Event(accountContextChanged));if(cartRows().length!==0)throw Error('foreign cart');window.qa.state.session=current;dispatchEvent(new Event(accountContextChanged));if(cartRows().length!==1)throw Error('own cart lost');});await page.waitForFunction(()=>!document.querySelector('.kx-showcase-cart-modal'));
+ await page.locator('#showcase-cart').click();await page.waitForSelector('.kx-cart-line');await page.locator('[data-cart-qty]').fill('2');await page.locator('[data-cart-qty]').press('Tab');await page.waitForFunction(()=>document.querySelector('[data-cart-qty]')?.value==='2');await page.locator('#showcase-cart-close').click();await page.locator('#showcase-cart').click();await page.waitForSelector('.kx-cart-line');assert.equal(await page.locator('[data-cart-qty]').inputValue(),'2');await page.locator('#showcase-cart-close').click();
+ await realCard.click();await page.waitForSelector('#showcase-buy');
  assert.equal(await page.locator('#showcase-detail-save').count(),1);
  await page.evaluate(async()=>{const {closeModal}=await import('/js/ui/components.js');closeModal();window.qa.real.can_continue=false;});
  await realCard.click();await page.waitForSelector('#modal-layer');assert.equal(await page.locator('#showcase-buy').count(),0);
- assert.deepEqual(await page.evaluate(()=>window.qa.realCounts()),{reads:2,writes:1,saved:true});
+ assert.deepEqual(await page.evaluate(()=>window.qa.realCounts()),{reads:3,writes:1,saved:true});
+ await page.evaluate(async()=>{const {closeModal}=await import('/js/ui/components.js');const {backend}=await import('/js/core/backend.js');closeModal();window.qa.state.session=null;const storefront={...window.qa.real,can_continue:true,commercial_mode:'showcase'};backend.publicRpc=async(name,args)=>['app_kx_public_showcase_browse_v2','app_kx_public_showcase_browse_r335'].includes(name)?[storefront].filter(x=>!args.p_id||x.id===args.p_id):[];window.qa.mountPublicShowcase({read:backend.publicRpc});});
+ await page.waitForSelector('[data-public-product]');assert.equal(await page.locator('.kx-showcase-mode--showcase').count(),1);await page.locator('[data-public-product]').click();await page.waitForSelector('#kx-public-shop-contact');assert.equal(await page.locator('#kx-public-shop-buy').count(),0);assert.equal(await page.locator('#showcase-add-cart').count(),0);
  assert.deepEqual(errors,[]);
- console.log('PASS',width,'public parity 14, demo info only, private exclusion, Assist in-flow, real exact/save/commerce eligibility and revocation');await page.close();
+ console.log('PASS',width,'public parity 14, demo info only, private exclusion, Assist in-flow, real exact/save, seller readiness contract, account cart persistence/isolation, transfer inquiry visible, eligibility and revocation');await page.close();
 }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

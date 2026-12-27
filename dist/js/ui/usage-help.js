@@ -45,10 +45,14 @@ function syncDock(){if(!root)return;root.dataset.assistSide=dockSide;const toggl
 function moveDock(){dockSide=dockSide==='left'?'right':'left';try{localStorage.setItem(dockPreference,dockSide);}catch{}syncDock();}
 let launcherOrigin=null,replyTimer=0;
 // Keep a dismissed invitation quiet across navigation and ordinary reloads.
-const launcherDismissKey='kombax.assist.launcher.dismissed.v1';
+// v1 also persisted ordinary chat closing as a dismissal. Reset that
+// ambiguous legacy value once; only the invitation's own X can dismiss v2.
+const launcherDismissKey='kombax.assist.launcher.dismissed.v2';
 let launcherDismissed=false;
 try{launcherDismissed=sessionStorage.getItem(launcherDismissKey)==='1'||localStorage.getItem(launcherDismissKey)==='1';}catch{}
 function dismissLauncher(){launcherDismissed=true;try{sessionStorage.setItem(launcherDismissKey,'1');localStorage.setItem(launcherDismissKey,'1');}catch{}setLauncherLabel(false,{focus:true});}
+function restoreLauncher(){launcherDismissed=false;try{sessionStorage.removeItem(launcherDismissKey);localStorage.removeItem(launcherDismissKey);}catch{}setLauncherLabel(true);}
+
 function setLauncherLabel(expanded,{focus=false}={}){
  if(!root)return;
  root.dataset.assistLabel=expanded?'expanded':'collapsed';
@@ -156,10 +160,10 @@ function mount(){
  root.innerHTML=`<div class="kx-assist-launcher-shell"><button type="button" class="kx-usage-help-launcher" aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span></button><button type="button" class="kx-assist-dismiss-label" data-assist-dismiss-label aria-label="${esc(dockText().dismiss)}">×</button></div><section id="kx-usage-help-panel" class="kx-usage-help-panel" role="dialog" aria-modal="false" aria-label="${esc(L('Ayuda KOMBAX'))}" hidden></section>`;
  document.body.appendChild(root);setLauncherLabel(!launcherDismissed);
  root.querySelector('[data-assist-dismiss-label]').addEventListener('click',dismissLauncher);
- root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{opened?close():open(root.querySelector('.kx-usage-help-launcher'));});
+ root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{if(opened){close();return;}if(launcherDismissed)restoreLauncher();open(root.querySelector('.kx-usage-help-launcher'));});
  if(opened)renderPanel();
 }
-function close(){launcherDismissed=true;try{sessionStorage.setItem(launcherDismissKey,'1');localStorage.setItem(launcherDismissKey,'1');}catch{}setLauncherLabel(false);if(busy){const origin=launcherOrigin;resetInteraction();launcherOrigin=origin;}opened=false;clearReply();setAvatarState();root.querySelector('#kx-usage-help-panel').hidden=true;const button=root.querySelector('.kx-usage-help-launcher');button.setAttribute('aria-expanded','false');launcherOrigin?.setAttribute('aria-expanded','false');(launcherOrigin?.isConnected&&launcherOrigin.getClientRects().length?launcherOrigin:button).focus();launcherOrigin=null;}
+function close(){setLauncherLabel(!launcherDismissed);if(busy){const origin=launcherOrigin;resetInteraction();launcherOrigin=origin;}opened=false;clearReply();setAvatarState();root.querySelector('#kx-usage-help-panel').hidden=true;const button=root.querySelector('.kx-usage-help-launcher');button.setAttribute('aria-expanded','false');launcherOrigin?.setAttribute('aria-expanded','false');(launcherOrigin?.isConnected&&launcherOrigin.getClientRects().length?launcherOrigin:button).focus();launcherOrigin=null;}
 async function open(origin){sync();if(!usageHelpVisible(context)||root.hidden)return;if(origin){launcherOrigin?.setAttribute('aria-expanded','false');launcherOrigin=origin;origin.setAttribute('aria-expanded','true');}opened=true;setAvatarState();const panel=root.querySelector('#kx-usage-help-panel');if(panel.dataset.helpEpoch!==String(epoch))renderPanel();else panel.hidden=false;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','true');const captured=epoch;quotaLine();panel.scrollIntoView({block:'nearest'});root.querySelector("textarea")?.focus({preventScroll:true});
  try{if(!catalog)catalog=await loadGuideCatalog();if(sameScope(captured)){suggest();root.querySelector('textarea')?.focus({preventScroll:true});}}catch{if(sameScope(captured))message(L('No se pudo cargar la guía. Puedes contactar con Soporte.'),'assistant');}
  loadQuota();loadOrgModes();

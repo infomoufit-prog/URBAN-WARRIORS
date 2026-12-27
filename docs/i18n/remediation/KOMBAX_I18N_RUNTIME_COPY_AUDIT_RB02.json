@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:06:17.999Z",
+  "generated_at": "2026-12-27T08:32:03.211Z",
   "targets": [
     "web/js/modules/showcase.js",
     "web/js/modules/kombax-events.js",
@@ -9,22 +9,22 @@
     "web/js/modules/finance-premium.js",
     "web/js/app.js"
   ],
-  "phrases": 1516,
-  "covered": 1516,
+  "phrases": 1518,
+  "covered": 1518,
   "unresolved": 0,
   "coverage": 100,
-  "skipped": 181,
+  "skipped": 182,
   "files": {
     "web/js/modules/showcase.js": {
-      "total": 327,
-      "covered": 327,
+      "total": 326,
+      "covered": 326,
       "skipped": 16,
       "coverage": 100
     },
     "web/js/modules/kombax-events.js": {
-      "total": 396,
-      "covered": 396,
-      "skipped": 92,
+      "total": 397,
+      "covered": 397,
+      "skipped": 93,
       "coverage": 100
     },
     "web/js/modules/kombax-social.js": {
@@ -34,8 +34,8 @@
       "coverage": 100
     },
     "web/js/modules/platform-admin.js": {
-      "total": 212,
-      "covered": 212,
+      "total": 214,
+      "covered": 214,
       "skipped": 19,
       "coverage": 100
     },

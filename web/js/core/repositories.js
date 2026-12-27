@@ -268,7 +268,7 @@ async function enrichShowcaseMedia(rows=[]){
     ]);
     const byId=new Map((Array.isArray(commerce)?commerce:[]).map(x=>[String(x.id),x]));
     const listingById=new Map((Array.isArray(listing)?listing:[]).map(x=>[String(x.id),x]));
-    return out.map(x=>({...x,...(byId.get(String(x.id))||{}),...(listingById.get(String(x.id))||{})}));
+    return out.map(x=>({...x,...(byId.get(String(x.id))||{}),...(listingById.get(String(x.id))||{}),seller_account_active:byId.get(String(x.id))?.seller_payments_active===true}));
   }catch(error){if(!isMissingRpc(error,'app_showcase_commerce_details_v259'))console.warn('Showcase Commerce:',error);return out;}
 }
 
@@ -883,6 +883,7 @@ export const repos={
     setVisibility:(id,payload)=>backend.globalWriteRpc('app_kombax_event_visibility_mutate_v236',{p_evento_id:id,p_payload:payload}),
     organizerContexts:()=>session()?.club_id?backend.globalReadRpc('app_kombax_eventos_organizador_contexto_v171',{p_club_id:session().club_id}):backend.globalReadRpc('app_kombax_eventos_mis_organizadores_v160',{}),
     myManagedEvents:(limit=100)=>backend.globalReadRpc('app_kombax_event_center_list_r69',{p_limit:Math.min(200,Math.max(1,Number(limit)||100))}),
+    myActivity:(limit=200)=>backend.globalReadRpc('app_kx_my_events_activity_v1',{p_limit:Math.min(200,Math.max(1,Number(limit)||100))}),
     myManagedEventsLifecycle:(limit,context)=>backend.globalReadRpc('app_kx_my_managed_events_lifecycle_v1',{p_limit:limit,p_type:context.type,p_subject:context.id}),
     lifecycle:(id,context,operation,reason)=>backend.globalWriteRpc('app_kx_event_lifecycle_v1',{p_event:id,p_type:context.type,p_subject:context.id,p_operation:operation,p_reason:reason,p_request:crypto.randomUUID()}),
     community:(event_id,limit=100)=>backend.publicRpc('app_kombax_event_community_r73',{p_event_id:event_id,p_limit:Math.min(200,Math.max(1,Number(limit)||100))}),

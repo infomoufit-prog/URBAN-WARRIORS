@@ -1599,3 +1599,14 @@ body:has(.kx-attendance-premium) #kx-usage-help-root:not(:has(.kx-usage-help-lau
 .kx-owner-chart-plot{display:grid;grid-template-columns:minmax(24px,auto) minmax(0,1fr);gap:8px;align-items:start;padding:.35rem 0;color:#d4e4f4}.kx-owner-chart-scale{height:clamp(128px,25vw,220px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;max-width:95px;overflow-wrap:anywhere;font-size:.75rem}
 .kx-owner-trend-chart{min-height:0}.kx-owner-chart-plot svg{height:clamp(128px,25vw,220px);min-height:0;width:100%;overflow:visible}.kx-owner-chart-plot .axis,.kx-owner-chart-plot .gridline,.kx-owner-chart-plot .series{vector-effect:non-scaling-stroke}.kx-owner-chart-plot .gridline{stroke:#456279;stroke-dasharray:3 5;stroke-width:1}.kx-owner-chart-plot .series{stroke-width:2}.kx-owner-chart-dates{display:flex;justify-content:space-between;gap:6px;margin:.4rem 0;font-size:.75rem;line-height:1.3;flex-wrap:wrap}
 .kx-owner-chart-values .kx-owner-data-table{min-width:0}.kx-owner-chart-empty{padding:.75rem;min-height:0;color:#d4e4f4}.kx-owner-cohort-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.8rem;margin:.5rem 0}.kx-owner-cohort-legend span:before{content:'';display:inline-block;width:10px;height:10px;background:#35d5ff;margin-right:5px;border-radius:2px}.kx-owner-cohort-legend span+span:before{background:#a8e36b}
+
+/* Account activity is separate from the exact-context organizer workspace. */
+.kx-event-account-nav{margin:14px 0;padding:16px;border:1px solid #3c6177;border-radius:16px;background:linear-gradient(140deg,#14263a,#0d1828);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;min-width:0}
+.kx-event-account-nav h2{margin:4px 0}.kx-event-account-nav p{color:#c0d3e2;margin:0;line-height:1.45}
+.kx-event-account-nav .row-actions,.kx-my-events-filters{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.kx-event-account-nav button,.kx-my-events-filters button,.kx-event-account-list button{white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.kx-my-events-filters{margin:12px 0}.kx-my-events-filters button[aria-pressed=true]{border-color:#64c8f4;background:#123d56;color:white}
+.kx-my-events-list [hidden]{display:none!important}.kx-event-account-list{display:grid;gap:10px;min-width:0}
+.kx-event-account-list article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #3c6177;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.kx-event-account-list article>div{display:grid;gap:4px;min-width:0}.kx-event-account-list article small{color:#c0d3e2}
+@media(max-width:720px){.kx-event-account-nav{grid-template-columns:minmax(0,1fr)}.kx-event-account-nav .row-actions button{flex:1 1 40%}.kx-event-account-list article{flex-wrap:wrap}}

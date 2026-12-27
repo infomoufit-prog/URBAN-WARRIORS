@@ -1,9 +1,13 @@
 import { t } from '../i18n/index.js';
 import { esc, money } from '../core/utils.js';
 import { openDetail, toast } from '../ui/components.js';
+import {state} from '../core/state.js';
+import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import { icon } from '../ui/icons.js';
 
-const STORAGE_KEY='kombax_showcase_cart_v2';
+// Account-owned carts; never import the unscoped v2 cart of an unknown account.
+const STORAGE_KEY='kombax_showcase_cart_v3';
+const storageKey=()=>state.session?.id&&!state.session.support_mode?`${STORAGE_KEY}:${encodeURIComponent(state.session.id)}`:null;
 const safeNumber=v=>Number.isFinite(Number(v))?Number(v):0;
 const cleanQuantity=(value,stock=null)=>{
   const qty=Math.max(1,Math.floor(safeNumber(value)||1));
@@ -22,10 +26,11 @@ export function variantOptionsHtml(item){
   return `<label class="kx-cart-option"><span>${esc(t('commerce.variant'))}</span><select id="showcase-variant">${variants.map((v,i)=>`<option value="${i}">${esc(variantLabel(v,i))}</option>`).join('')}</select></label>`;
 }
 function read(){
-  try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(raw)?raw.filter(x=>x&&x.product_id&&x.seller_provider_id):[];}catch{return [];}
+  try{const key=storageKey();if(!key)return [];const raw=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(raw)?raw.filter(x=>x&&x.product_id&&x.seller_provider_id):[];}catch{return [];}
 }
 function write(rows){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(rows));}catch{}
+  const key=storageKey();if(!key)throw Error('KX_CONTEXT_CHANGED');
+  try{localStorage.setItem(key,JSON.stringify(rows));}catch{}
   if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('kombax:showcase-cart-change',{detail:{count:rows.reduce((n,x)=>n+safeNumber(x.quantity),0)}}));
   return rows;
 }
@@ -41,7 +46,7 @@ export function purchaseSelection(item,root=document){
   return {quantity:cleanQuantity(rawQty,stock),variant};
 }
 export function addShowcaseCartItem(item,{quantity=1,variant=null}={}){
-  if(!item?.id||!item?.marca_id)throw new Error(t('commerce.cartInvalidProduct'));
+  if(!storageKey()||!item?.id||!item?.marca_id||item.commerce_enabled!==true||item.seller_account_active!==true||item.stock===0)throw new Error(t('commerce.cartInvalidProduct'));
   let rows=read();
   const other=rows.find(x=>String(x.seller_provider_id)!==String(item.marca_id));
   if(other)throw new Error(t('commerce.singleSellerOnly'));
@@ -55,19 +60,20 @@ export function addShowcaseCartItem(item,{quantity=1,variant=null}={}){
 export function cartBadgeHtml(){const count=cartCount();return `${icon('shoppingBag',{size:17})} ${esc(t('commerce.cart'))}${count?` <b class="kx-cart-badge">${count}</b>`:''}`;}
 
 export function openShowcaseCart({onCheckout}={}){
+  const valid=captureCommerceContext();if(!valid())return;
   let rows=read();
   const paint=(wrap)=>{
     const total=rows.reduce((sum,row)=>sum+safeNumber(row.unit_amount)*safeNumber(row.quantity),0);
     const seller=rows[0]?.seller_name||'';
     wrap.querySelector('.detail-modal-body').innerHTML=rows.length?`<div class="kx-showcase-cart"><div class="kx-cart-head"><div><span>${esc(t('commerce.seller'))}</span><strong>${esc(seller)}</strong></div><small>${esc(t('commerce.singleSellerNotice'))}</small></div><div class="kx-cart-lines">${rows.map((row,index)=>`<article class="kx-cart-line" data-cart-index="${index}">${row.image_url?`<img src="${esc(row.image_url)}" alt="">`:`<div class="kx-cart-placeholder">${icon('package',{size:22})}</div>`}<div><strong>${esc(row.name)}</strong>${row.variant?`<small>${esc(variantLabel(row.variant,index))}</small>`:''}<span>${money(row.unit_amount)}</span></div><label><span>${esc(t('commerce.quantity'))}</span><input type="number" min="1" ${row.stock!=null?`max="${Math.max(1,Number(row.stock))}"`:''} value="${Number(row.quantity)||1}" data-cart-qty="${index}"></label><button type="button" class="btn btn-ghost btn-sm" data-cart-remove="${index}">${esc(t('commerce.remove'))}</button></article>`).join('')}</div><div class="kx-cart-total"><span>${esc(t('commerce.total'))}</span><strong>${money(total)}</strong></div><div class="kx-cart-checkout-note">${esc(t('commerce.checkoutNotice'))}</div></div>`:`<div class="kx-cart-empty">${icon('shoppingBag',{size:30})}<strong>${esc(t('commerce.emptyCart'))}</strong><p>${esc(t('commerce.emptyCartBody'))}</p></div>`;
-    const actions=wrap.querySelector('.modal-actions');
+    const actions=wrap.querySelector('.detail-actions')||wrap.querySelector('.modal-actions');
     if(actions)actions.innerHTML=(rows.length?`<button type="button" class="btn btn-primary" id="showcase-cart-checkout">${esc(t('commerce.checkout'))}</button><button type="button" class="btn btn-ghost" id="showcase-cart-clear">${esc(t('commerce.clearCart'))}</button>`:'')+`<button type="button" class="btn btn-ghost" id="showcase-cart-close">${esc(t('common.actions.close'))}</button>`;
     wrap.querySelector('#showcase-cart-close')?.addEventListener('click',()=>back());
-    wrap.querySelectorAll('[data-cart-qty]').forEach(input=>input.addEventListener('change',()=>{const i=Number(input.dataset.cartQty);if(!rows[i])return;rows[i].quantity=cleanQuantity(input.value,rows[i].stock);rows=write(rows);paint(wrap);}));
-    wrap.querySelectorAll('[data-cart-remove]').forEach(button=>button.addEventListener('click',()=>{rows.splice(Number(button.dataset.cartRemove),1);rows=write(rows);paint(wrap);}));
-    wrap.querySelector('#showcase-cart-clear')?.addEventListener('click',()=>{rows=write([]);paint(wrap);});
-    wrap.querySelector('#showcase-cart-checkout')?.addEventListener('click',async()=>{if(typeof onCheckout!=='function')return;const button=wrap.querySelector('#showcase-cart-checkout');button.disabled=true;try{await onCheckout(rows.map(({variant_key,...row})=>row));}finally{if(button.isConnected)button.disabled=false;}});
+    wrap.querySelectorAll('[data-cart-qty]').forEach(input=>input.addEventListener('change',()=>{if(!valid())return;const i=Number(input.dataset.cartQty);if(!rows[i])return;rows[i].quantity=cleanQuantity(input.value,rows[i].stock);rows=write(rows);paint(wrap);}));
+    wrap.querySelectorAll('[data-cart-remove]').forEach(button=>button.addEventListener('click',()=>{if(!valid())return;rows.splice(Number(button.dataset.cartRemove),1);rows=write(rows);paint(wrap);}));
+    wrap.querySelector('#showcase-cart-clear')?.addEventListener('click',()=>{if(!valid())return;rows=write([]);paint(wrap);});
+    wrap.querySelector('#showcase-cart-checkout')?.addEventListener('click',async()=>{if(!valid()||typeof onCheckout!=='function')return;const button=wrap.querySelector('#showcase-cart-checkout');button.disabled=true;try{await onCheckout(rows.map(({variant_key,...row})=>row));}finally{if(button.isConnected)button.disabled=false;}});
   };
-  const {wrap,back}=openDetail({title:t('commerce.cart'),subtitle:t('commerce.cartSubtitle'),className:'kx-showcase-cart-modal',body:'<div class="loading-card"></div>',actions:'<span></span>',width:'920px',closeMode:'back'});
-  paint(wrap);return wrap;
+  const modal=openDetail({title:t('commerce.cart'),subtitle:t('commerce.cartSubtitle'),className:'kx-showcase-cart-modal',body:'<div class="loading-card"></div>',actions:'<span></span>',width:'920px',closeMode:'back'});
+  const {wrap,back}=modal;bindCommerceViewGuard(valid,modal);if(!valid())return;paint(wrap);return wrap;
 }

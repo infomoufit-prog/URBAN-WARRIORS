@@ -19,17 +19,24 @@ const fixture = "   const {state}=await import('/js/core/state.js'),{repos}=awai
     const base=state.session,baseId=base.id;
     window.qa.set=id=>{state.session={...base,id};client.session={user:{id},access_token:'FIXTURE-NOT-REAL-'+id,expires_at:Math.floor(Date.now()/1000)+3600};dispatchEvent(new Event(accountContextChanged))};
     window.qa.baseId=baseId;window.qa.set(baseId);client.url=location.origin+'/mock';client.fresh=async()=>client.session;
-    const product={id:'c3c4bcdc-abcd-4567-8012-000000000099',nombre:'Producto DEMO',slug:'producto-qa-inquiry',resumen:'Ficha comercial QA',descripcion:'Descripción QA',marca_nombre:'Marca DEMO',categoria_nombre:'Equipamiento',categoria_slug:'equipamiento',publicado_en:'2026-12-20',demo:false,can_continue:true,moneda:'EUR'};
-    backend.publicRpc=async(name,args)=>name==='app_kx_public_showcase_browse_r335'?[product].filter(x=>!args.p_id||x.id===args.p_id):[];
+    const product={id:'c3c4bcdc-abcd-4567-8012-000000000099',nombre:'Producto DEMO',slug:'producto-qa-inquiry',resumen:'Ficha comercial QA',descripcion:'Descripción QA',marca_nombre:'Marca DEMO',categoria_nombre:'Equipamiento',categoria_slug:'equipamiento',publicado_en:'2026-12-20',demo:false,can_continue:true,commercial_mode:'sale',moneda:'EUR'};
+    backend.publicRpc=async(name,args)=>['app_kx_public_showcase_browse_v2','app_kx_public_showcase_browse_r335'].includes(name)?[product].filter(x=>!args.p_id||x.id===args.p_id):[];
     backend.globalReadRpc=async(name,args)=>name==='app_kombax_content_visible_r119'?args.p_ids:[];
     repos.kombaxShowcase.categories=async()=>[];repos.kombaxShowcase.list=async()=>[];repos.kombaxShowcase.track=async()=>{};
-    repos.kombaxShowcase.exactDetail=async id=>({...product,guardado:false,cta_tipo:'info',commerce_enabled:true,precio_venta:20,seller_account_active:true,stock:10,marca_id:'seller'});
+    window.qa.setDisplay=display=>{product.commercial_mode=display?'showcase':'sale';window.qa.isDisplay=display};
+    repos.kombaxShowcase.exactDetail=async id=>({...product,guardado:false,cta_tipo:'info',commerce_enabled:!window.qa.isDisplay,precio_venta:window.qa.isDisplay?null:20,seller_account_active:!window.qa.isDisplay,stock:10,marca_id:'seller'});
     repos.kombaxShowcase.myInquiries=async()=>[{id:'inquiry-a',producto_nombre:'Producto DEMO',marca_nombre:'Marca DEMO',estado:'abierta',mensajes:1}];
     repos.kombaxShowcase.inquiryMessages=async id=>[{autor_nombre:'Cuenta QA',texto:'Mensaje QA privado',propio:true}];
     window.qa.renderCatalogue=async()=>{setAppHtml('<main id="main-view"></main>');await renderShowcase()};
     await window.qa.renderCatalogue();
   });
   const detail=page.locator('[data-showcase-detail]').first();
+  // An informational storefront is consultable even without payment activation.
+  await page.evaluate(async()=>{window.qa.setDisplay(true);await window.qa.renderCatalogue()});
+  assert.equal(await detail.locator('.kx-showcase-mode--showcase').count(),1);await detail.click();await page.waitForSelector('#showcase-primary-cta');assert.equal(await page.locator('#showcase-buy').count(),0);assert.equal(await page.locator('#showcase-add-cart').count(),0);await page.locator('#showcase-primary-cta').click();await page.waitForSelector('#f-mensaje');await page.locator('#f-mensaje').fill('Consulta QA de escaparate sin Commerce');await page.locator('#modal-submit').click();await page.waitForSelector('[data-kx-open-inquiry="inquiry-a"]');await page.waitForFunction(()=>!document.getElementById('modal-layer'));assert.equal(posts.length,1);assert.equal(posts[0].name,'app_kombax_showcase_inquiry_request_r58');posts.length=0;
+  await page.evaluate(async()=>{window.qa.setDisplay(false);await window.qa.renderCatalogue()});
+  // Transfer is an explicit inquiry only: opening it never creates an order or writes.
+  await detail.click();await page.waitForSelector('#showcase-transfer-inquiry');await page.locator('#showcase-transfer-inquiry').click();await page.waitForSelector('#f-mensaje');assert.match(await page.locator('#f-mensaje').inputValue(),/transferencia bancaria/i);assert.equal(posts.length,0);await page.evaluate(async()=>{(await import('/js/ui/components.js')).closeModal()});
   const openInquiry=async()=>{await detail.click();await page.waitForSelector('#showcase-chat-cta');await page.locator('#showcase-chat-cta').click();await page.waitForSelector('#f-mensaje');await page.locator('#f-mensaje').fill('Mensaje QA de producto, sin compra');};
   await openInquiry();assert.equal(posts.length,0);await page.locator('#modal-submit').click();await page.waitForSelector('[data-kx-open-inquiry="inquiry-a"]');await page.waitForFunction(()=>!document.getElementById('modal-layer'));
   assert.equal(posts.length,1);assert.equal(posts[0].name,'app_kombax_showcase_inquiry_request_r58');assert.equal(posts[0].body.p_elemento_id,'c3c4bcdc-abcd-4567-8012-000000000099');assert.equal(posts[0].body.p_mensaje,'Mensaje QA de producto, sin compra');
