@@ -1,3 +1,4 @@
+import {sealAssistResume,openAssistResume,resumedAssistHistory,appendedAssistMessage,exactAssistMessages,activeManagementTicket} from '../_shared/assist-resume-token.mjs';
 import {collectAssistContext,ownedAssistHistory,assistIdentityProjection,nativeAssistReadPlan} from '../_shared/assist-authorized-context.mjs';
 import {containsPrivateHelpData,requiresManagement,managementConsentState,identityTenant,validateManagementProposal,managementRecognitionInstructions} from '../_shared/assist-management-gate.mjs';
 import {migrationAggregate} from "../_shared/migration-aggregate.mjs";
@@ -25,6 +26,19 @@ async function rpc(base:string,key:string,bearer:string,name:string,payload:Reco
   const text=await r.text();let data:any=null;try{data=text?JSON.parse(text):null}catch{data=text}
   if(!r.ok)throw new Error(typeof data==='object'&&data?.message?String(data.message):`RPC ${name} ${r.status}`);
   return data;
+}
+async function resumeRole(base:string,key:string,bearer:string,userId:string,tenant:string,audience:any){
+  if(audience?.userId!==userId)return null;
+  if(tenant.startsWith('club:')&&audience?.kind==='club'&&audience?.type==='club'&&['direccion','coordinacion','secretaria','economia'].includes(audience.role))return {role:String(audience.role),binding:String(audience.role)};
+  if(tenant.startsWith('profile:')&&audience?.kind==='profile'&&['marca','federacion','competidor','profesional'].includes(audience.type)){
+    // Audience's profile type is not the manager's actual role. Only resume
+    // when the current native manager RPC confirms that exact actor/role;
+    // editor/team-only routes lacking this proof proceed without memory.
+    const managers=await rpc(base,key,bearer,'app_kombax_profile_managers_v070',{p_perfil_directo_id:tenant.slice(8)}).catch(()=>null);
+    const own=Array.isArray(managers)?managers.filter((m:any)=>m?.perfil_id===userId&&m?.estado==='activo'&&['owner','admin','editor','comunicacion'].includes(m.rol)):[];
+    if(own.length===1)return {role:String(audience.type),binding:String(audience.type)+':'+String(own[0].rol)};
+  }
+  return null;
 }
 async function assistExactCount(base:string,key:string,bearer:string,kind:string,club:string){
   const paths:Record<string,string>={active_members:'socios?select=id&estado=eq.activo',active_groups:'grupos?select=id&activo=eq.true'};
@@ -112,6 +126,28 @@ Deno.serve(async(req:Request)=>{
   const bearer=req.headers.get('authorization')||'';if(!bearer.toLowerCase().startsWith('bearer '))return json(401,{ok:false,error:'auth_required'});
   const user=await getUser(base,publishable,bearer);if(!user?.id||user.is_anonymous===true)return json(401,{ok:false,error:'auth_invalid'});
   let body:any={};try{body=await req.json()}catch{return json(400,{ok:false,error:'invalid_json'})}
+  if(body?.action==='management_resume'){
+    // Reopening never calls the provider or creates/reserves a case. Without
+    // an authenticated encrypted role-bound token there is no legacy restore.
+    if(Object.keys(body).some(k=>!['action','tenant_ref','resume_token'].includes(k)))return json(400,{ok:false,error:'resume_invalid'});
+    const tenant=safeText(body?.tenant_ref,100).trim(),token=body?.resume_token;
+    if(!/^(club|profile):[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(tenant))return json(403,{ok:false,error:'management_context_mismatch'});
+    const empty=(role:string|null=null)=>json(200,{ok:true,tenant_ref:tenant,user_id:String(user.id),ticket_id:null,role,updated_at:null});
+    if(typeof token!=='string'||!token)return empty();
+    const identity=await rpc(base,publishable,bearer,'app_kombax_assist_identity_context_fix16',{p_tenant_ref:tenant}).catch(()=>null);
+    if(identityTenant(identity)!==tenant)return json(403,{ok:false,error:'management_context_mismatch'});
+    const audience=await rpc(base,publishable,bearer,'app_usage_help_audience_r274',{p_tenant_ref:tenant,p_ticket_id:null}).catch(()=>null);
+    const scopeRole=await resumeRole(base,publishable,bearer,String(user.id),tenant,audience);
+    if(!scopeRole)return empty();
+    const binding=await openAssistResume(secret,token,{actor:String(user.id),tenant,role:scopeRole.binding});
+    if(!binding)return empty(scopeRole.role);
+    const tickets=await rpc(base,publishable,bearer,'app_kombax_customer_ops_tickets_r60',{p_tenant_ref:tenant,p_limit:100}).catch(()=>null);
+    const exact=activeManagementTicket(tickets,tenant,binding.ticket);
+    if(!exact)return empty(scopeRole.role);
+    const rows=await rpc(base,publishable,bearer,'app_kombax_assist_messages_v227',{p_ticket_id:binding.ticket,p_limit:120}).catch(()=>null);
+    if(!resumedAssistHistory(rows,binding))return empty(scopeRole.role);
+    return json(200,{ok:true,tenant_ref:tenant,user_id:String(user.id),ticket_id:binding.ticket,role:scopeRole.role,updated_at:typeof exact.updated_at==='string'?exact.updated_at:null});
+  }
   if(body?.action==='management_read'){
     // Explicit deterministic aggregate query only; no text, model, tools,
     // message history, ticket creation, reserve or provider accounting.
@@ -175,6 +211,8 @@ Deno.serve(async(req:Request)=>{
   const managementConsent=managementConsentState(body);
   if(specialty==='usage'&&(requiresManagement(message,body)||(Array.isArray(body.usage_history)&&body.usage_history.some((entry:any)=>(entry?.role==='user'&&requiresManagement(entry?.content)||entry?.role==='assistant'&&containsPrivateHelpData(entry?.content))))))return json(409,{ok:false,error:'management_consent_required'});
   if(managementConsent.wants&&(!managementConsent.approved||specialty==='usage'||!String(body?.tenant_ref||'').trim()))return json(409,{ok:false,error:'management_consent_required'});
+  let resumeBinding:any=null,resumeScopeRole:any=null,resumeBefore:any=null,resumeAfterUser:any=null,resumeAnchor:string|null=null;
+  if(body?.resume_token!==undefined&&body?.resume_token!==null&&body?.resume_token!==''&&(!managementConsent.approved||typeof body.resume_token!=='string'))return json(409,{ok:false,error:'resume_invalid'});
   if(managementConsent.wants){
     // Validate the captured ticket and exact tenant before recording the user's
     // potentially sensitive request or reserving any allowance. No fallback identity.
@@ -182,6 +220,18 @@ Deno.serve(async(req:Request)=>{
     if(!/^(club|profile):[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(tenant))return json(403,{ok:false,error:'management_context_mismatch'});
     const tickets=await rpc(base,publishable,bearer,'app_kombax_customer_ops_tickets_r60',{p_tenant_ref:tenant,p_limit:100}).catch(()=>null);
     if(!Array.isArray(tickets)||!tickets.some((t:any)=>t?.ticket_id===ticketId&&t?.category==='MANAGEMENT'&&t?.tenant_ref===tenant))return json(403,{ok:false,error:'management_context_mismatch'});
+    const exact=activeManagementTicket(tickets,tenant,ticketId);
+    if(exact){
+      const audience=await rpc(base,publishable,bearer,'app_usage_help_audience_r274',{p_tenant_ref:tenant,p_ticket_id:ticketId}).catch(()=>null);
+      resumeScopeRole=await resumeRole(base,publishable,bearer,String(user.id),tenant,audience);
+      if(resumeScopeRole)resumeBefore=exactAssistMessages(await rpc(base,publishable,bearer,'app_kombax_assist_messages_v227',{p_ticket_id:ticketId,p_limit:120}).catch(()=>null));
+    }
+    if(body?.resume_token){
+      resumeBinding=resumeScopeRole?await openAssistResume(secret,body.resume_token,{actor:String(user.id),tenant,role:resumeScopeRole.binding,ticket:ticketId}):null;
+      if(!resumeBinding||!resumedAssistHistory(resumeBefore,resumeBinding))return json(409,{ok:false,error:'resume_stale'});
+      resumeAnchor=resumeBinding.anchor;
+    }
+
   }
   let usageAudience:any={};
   if(specialty==='usage'){
@@ -225,7 +275,25 @@ Deno.serve(async(req:Request)=>{
   // The explicitly authorized management flow obtains history using the
   // caller JWT and the exact previously validated ticket. No client memory,
   // service-role transcript fallback or another tenant's conversation.
-  const scopedHistory=recognition?ownedAssistHistory(await rpc(base,publishable,bearer,'app_kombax_assist_messages_v227',{p_ticket_id:ticketId,p_limit:120}).catch(()=>[]),message):[];
+  let scopedHistory:any[]=[];
+  if(recognition&&resumeScopeRole&&resumeBefore){
+    const currentScopeRole=await resumeRole(base,publishable,bearer,String(user.id),String(body.tenant_ref),recognitionAudience);
+    resumeAfterUser=exactAssistMessages(await rpc(base,publishable,bearer,'app_kombax_assist_messages_v227',{p_ticket_id:ticketId,p_limit:120}).catch(()=>null));
+    const appended=appendedAssistMessage(resumeBefore,resumeAfterUser,'USER',message);
+    if(!appended||currentScopeRole?.binding!==resumeScopeRole.binding){
+      if(resumeBinding){
+        await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'MANAGEMENT_RESUME_STALE'}).catch(()=>{});
+        return json(409,{ok:false,error:'resume_stale'});
+      }
+      resumeAfterUser=null;
+    }else if(resumeBinding){
+      const previous=resumedAssistHistory(resumeBefore,resumeBinding);
+      if(previous)scopedHistory=ownedAssistHistory(previous,'');
+    }else resumeAnchor=appended.message_id;
+  }
+  // With no valid token, never replay a legacy transcript with unknown
+  // historical role. A successful current turn may establish a new anchor.
+
   const authorizedContext=recognition?await collectAssistContext({identity:ctx?.identity_context,role:recognitionRole,message,history:scopedHistory,locale:userLocale,read:(name:string,args:Record<string,unknown>)=>rpc(base,publishable,bearer,name,args,12000),readCount:(kind:string,club:string)=>assistExactCount(base,publishable,bearer,kind,club)}):null;
   const transcript=migration?'':recognition?scopedHistory.map(m=>`${m.role.toUpperCase()}: ${m.content}`).join('\n'):history.filter((m:any)=>String(m.turn_id||'')!==turnId).slice(-8).map((m:any)=>`${String(m.role||'user').toUpperCase()}: ${safeText(m.content,1600)}`).join('\n');
   const managementSnapshot=recognition?safeText(JSON.stringify(authorizedContext),14000):management&&ctx?.management_context&&typeof ctx.management_context==='object'?safeText(JSON.stringify(ctx.management_context),7000):'';
@@ -294,6 +362,15 @@ Deno.serve(async(req:Request)=>{
   },15000);}
   catch(error){await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'METERING_WRITE_ERROR'}).catch(()=>{});return json(500,{ok:false,error:'ledger_write_failed'});}
   if(usageHelp&&['faq_gap','correction'].includes(helpLearning.reason))await rpc(base,secret,`Bearer ${secret}`,'app_kombax_help_learning_observe_r277',{p_turn_id:turnId,p_channel:'paid',p_guide_ids:helpLearning.guide_ids||[],p_reason:helpLearning.reason},1200).catch(()=>{});
-  return json(200,{ok:true,ticket_id:ticketId,turn_id:turnId,message:assistantText,specialty,files_processed:analyses.length,field_updates:migration?fieldUpdates:[],turns_remaining:reserved?.turns_remaining??null,user_locale:userLocale,...(recognition&&authorizedContext?.sources?.length?{sources:authorizedContext.sources}:{}),...(workflowProposal?{action:workflowProposal}:paymentActivationIntent&&!recognition?{action:{type:'stripe_connect_onboarding',requires_confirmation:true}}:{})});
+  let nextResumeToken:string|null=null;
+  if(recognition&&resumeAnchor&&resumeAfterUser&&resumeScopeRole){
+    const tenant=String(body.tenant_ref);
+    const freshAudience=await rpc(base,publishable,bearer,'app_usage_help_audience_r274',{p_tenant_ref:tenant,p_ticket_id:ticketId}).catch(()=>null);
+    const freshRole=await resumeRole(base,publishable,bearer,String(user.id),tenant,freshAudience);
+    const finalRows=await rpc(base,publishable,bearer,'app_kombax_assist_messages_v227',{p_ticket_id:ticketId,p_limit:120}).catch(()=>null);
+    const appended=appendedAssistMessage(resumeAfterUser,finalRows,'ASSISTANT',assistantText.trim());
+    if(appended&&freshRole?.binding===resumeScopeRole.binding)nextResumeToken=await sealAssistResume(secret,{actor:String(user.id),tenant,role:resumeScopeRole.binding,ticket:ticketId,anchor:resumeAnchor,tail:appended.message_id});
+  }
+  return json(200,{ok:true,ticket_id:ticketId,turn_id:turnId,message:assistantText,specialty,files_processed:analyses.length,field_updates:migration?fieldUpdates:[],turns_remaining:reserved?.turns_remaining??null,user_locale:userLocale,...(nextResumeToken?{resume_token:nextResumeToken}:{}),...(recognition&&authorizedContext?.sources?.length?{sources:authorizedContext.sources}:{}),...(workflowProposal?{action:workflowProposal}:paymentActivationIntent&&!recognition?{action:{type:'stripe_connect_onboarding',requires_confirmation:true}}:{})});
 });
 

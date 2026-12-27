@@ -1,3 +1,4 @@
+import * as resumeToken from '../supabase/functions/_shared/assist-resume-token.mjs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {stripTypeScriptTypes} from 'node:module';
@@ -92,7 +93,7 @@ const fetch=async(url,options={})=>{
  if(name==='app_kombax_assist_turn_complete_v103'||name==='app_kombax_assist_turn_fail_v227')return Response.json({ok:true});
  return Response.json(await rpc(name,body));
 };
-vm.runInNewContext(stripTypeScriptTypes(source),{...C,...gate,migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:k=>({SUPABASE_URL:'https://mock.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:'mock-provider'}[k])},serve:fn=>handler=fn},fetch,Request,Response,URL,AbortSignal,Uint8Array,btoa,console});
+vm.runInNewContext(stripTypeScriptTypes(source),{...resumeToken,...C,...gate,migrationAggregate,USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap,Deno:{env:{get:k=>({SUPABASE_URL:'https://mock.invalid',SUPABASE_ANON_KEY:'mock-anon',SUPABASE_SERVICE_ROLE_KEY:'mock-service',OPENAI_API_KEY:'mock-provider'}[k])},serve:fn=>handler=fn},fetch,Request,Response,URL,AbortSignal,Uint8Array,btoa,console});
 const invoke=async body=>{net=[];const resp=await handler(new Request('https://mock.invalid',{method:'POST',headers:{authorization:'Bearer qa'},body:JSON.stringify(body)}));return [resp.status,await resp.json()];};
 let out=await invoke({action:'management_read',tenant_ref:tenant,query_kind:'club_people'});
 check(out[0]===200&&out[1].data.people.active_members===12&&out[1].provider_used===false,'native direct read exact counts');
@@ -105,7 +106,7 @@ check(out[0]===400&&!net.some(x=>/dashboard|reserve|openai/.test(x.url)),'native
 out=await invoke({ticket_id:'ticket1',client_request_id:'r1',specialty:'management',tenant_ref:tenant,message:'y cuotas y prepara aviso',management_requested:true,management_consent:true});
 check(out[0]===200&&out[1].action?.type==='club_workflow_proposal'&&out[1].sources?.length,'combined query and action returns sources and separate proposal');
 const content=JSON.stringify(captured.input);
-check(content.includes('respuesta anterior de este ticket')&&!content.includes('PRIVATE_')&&!content.includes(foreign),'exact owned history fresh projected data, no service transcript or identity IDs');
+check(!content.includes('respuesta anterior de este ticket')&&!content.includes('PRIVATE_')&&!content.includes(foreign),'unbound legacy history omitted; fresh projected data no service transcript or identity IDs');
 check(net.filter(x=>x.url.includes('dashboard_v150')).every(x=>x.authorization==='Bearer qa'),'financial read under caller JWT not service');
 check(net.find(x=>x.url.includes('reserve_v227'))&&net.find(x=>x.url.includes('complete_v103')),'paid context existing reserve and ledger');
 check(!net.some(x=>/mutate|save|create/.test(x.url)),'no operational writes');

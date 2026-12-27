@@ -16,7 +16,7 @@ Flujo explícito de 20231, ticket MANAGEMENT y consentimiento exactos. El Edge u
 - Periodo: mes/año/día/semana explícitos en español/inglés, día de Madrid. La fecha es adicionalmente visible, el saldo por cuotas no se extrapola a intervalos diarios. Fechas ambiguas o rangos no soportados requieren aclaración. Si no se indica periodo, muestra mes actual por defecto.
 
 ## Memoria
-La conversación opt-in usa app_kombax_assist_messages_v227, autenticado con JWT cliente y el ticket exacto validado antes de reserva. El backend devuelve mensajes únicamente del actor que lo abrió. Últimos ocho mensajes, roles user/assistant, sin duplicar turno actual. No acepta memoria del cliente ni reutiliza transcript de migración, ni contexto del otro actor/club. Gestión no recupera historia si la consulta falla; no pretende recordar datos ausentes.
+La conversación opt-in usa app_kombax_assist_messages_v227, autenticado con JWT cliente y ticket exacto validado antes de reserva. Desde la fase Resume, solo conserva memoria de los últimos ocho mensajes de un ancla nueva con referencia opaca y rol verificado; no reproduce el historial legacy sin ese token. Véase la documentación de continuación.
 La memoria se conserva en las tablas de conversación existentes, no se introduce una tabla nueva ni historial transversal entre cuentas.
 
 ## Pruebas y límites
