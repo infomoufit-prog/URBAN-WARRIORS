@@ -83,9 +83,9 @@ export function createPortraitTransport({enabled,origins,authenticate,rpc,storag
   }
   if(!['read','save','remove'].includes(body.action)||!uuid(body.card)||!uuid(body.token)||!validRevision(body.revision))return json({ok:false,error:'invalid_input'},400);
   // The disabled feature must not prevent a previously authorized holder's withdrawal.
-  if(body.action!=='remove'&&!enabled())return json({ok:false,error:'unavailable'},503);
   let actor;try{actor=await authenticate(request);}catch{actor=null;}
   if(!uuid(actor?.id)||!uuid(actor?.session))return json({ok:false,error:'unavailable'},401);
+  if(body.action!=='remove'){try{if(await enabled()!==true)return json({ok:false,error:'unavailable'},503);}catch{return json({ok:false,error:'unavailable'},503);}}
   const stillAuthenticated=async()=>{const current=await authenticate(request);return current?.id===actor.id&&current?.session===actor.session;};
   const args={p_actor:actor.id,p_session:actor.session,p_card:body.card,p_token:body.token,p_revision:body.revision};
   const read=()=>rpc('kx_sid_portrait_read_v1',args);

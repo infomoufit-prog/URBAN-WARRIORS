@@ -39,7 +39,7 @@ jobs:
   cleanup:
     # The independent DB switch and exact OIDC claims authorize cleanup. No Owner secret or variable required.
     # Optional repo kill-switch must never be set while photos require purging.
-    if: github.ref == 'refs/heads/main' && (vars.KX_CC_PHOTO_MAINTENANCE_DISABLED != 'true' || vars.KX_SID_PHOTO_MAINTENANCE_ENABLED == 'true') && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.project == 'poggsobhtutbuagjiydc' && inputs.confirm_cleanup == true))
+    if: github.ref == 'refs/heads/main' && (vars.KX_CC_PHOTO_MAINTENANCE_DISABLED != 'true' || vars.KX_SID_PHOTO_MAINTENANCE_ENABLED != 'false') && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.project == 'poggsobhtutbuagjiydc' && inputs.confirm_cleanup == true))
     environment: club-card-maintenance
     runs-on: ubuntu-latest
     timeout-minutes: 4
@@ -140,7 +140,7 @@ jobs:
               stop("Maintenance failed; no aggregate result certified.")
           PY
       - name: Sport ID independent maintenance batch (aggregate results only)
-        if: always() && vars.KX_SID_PHOTO_MAINTENANCE_ENABLED == 'true'
+        if: always() && vars.KX_SID_PHOTO_MAINTENANCE_ENABLED != 'false'
         continue-on-error: true
         shell: bash
         run: |

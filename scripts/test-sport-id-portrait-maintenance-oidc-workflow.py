@@ -20,7 +20,7 @@ assert not re.search(r"^\s+(uses|contents):", workflow, re.M)
 assert "secrets." not in workflow
 scripts = re.findall(r"^          python3 - <<'PY'\n(.*?)^          PY$", workflow, re.M | re.S)
 assert len(scripts)==2 and "sport_id_only" in workflow and "continue-on-error: true" in workflow
-assert "vars.KX_SID_PHOTO_MAINTENANCE_ENABLED == 'true'" in workflow
+assert "vars.KX_SID_PHOTO_MAINTENANCE_ENABLED != 'false'" in workflow
 code = compile(textwrap.dedent(scripts[1]), "maintenance-workflow-inline", "exec")
 host = "poggsobhtutbuagjiydc.supabase.co"
 token_host = "pipelines.actions.githubusercontent.com"

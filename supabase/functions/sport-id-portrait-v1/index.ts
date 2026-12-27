@@ -31,4 +31,4 @@ const storage={read,putIfAbsent:async(key:string,bytes:Uint8Array)=>{
 },remove:async(key:string)=>{
  const r=await call('/storage/v1/object/'+bucket,{method:'DELETE',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[key]})});return r.ok;
 }};
-Deno.serve(createPortraitTransport({enabled:()=>ready()&&Deno.env.get('KX_ENABLE_SPORT_ID_PORTRAIT')==='true',origins,authenticate:auth,rpc,storage,codec:jpeg,maintenanceAuthorized:async()=>false,writeReady:async()=>await rpc('kx_sid_portrait_write_ready_v2',{})===true}));
+Deno.serve(createPortraitTransport({enabled:async()=>ready()&&Deno.env.get('KX_ENABLE_SPORT_ID_PORTRAIT')!=='false'&&await rpc('kx_sid_portrait_transport_enabled_v3',{})===true,origins,authenticate:auth,rpc,storage,codec:jpeg,maintenanceAuthorized:async()=>false,writeReady:async()=>await rpc('kx_sid_portrait_write_ready_v2',{})===true}));
