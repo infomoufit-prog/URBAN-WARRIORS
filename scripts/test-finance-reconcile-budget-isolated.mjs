@@ -6,7 +6,7 @@ const as=async(id,role='authenticated')=>e(`reset role;set app.actor='${id}';set
 const read=p=>fs.readFileSync(new URL('../supabase/'+p,import.meta.url),'utf8');
 const uuid=n=>'50000000-0000-0000-0000-'+String(n).padStart(12,'0');
 try{
-await e(`create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key,deleted_at timestamptz,is_anonymous boolean,banned_until timestamptz);create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.actor',true),'')::uuid $$;
+await e(`set time zone 'Europe/Madrid';create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key,deleted_at timestamptz,is_anonymous boolean,banned_until timestamptz);create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.actor',true),'')::uuid $$;
 create table public.clubes(id uuid primary key,nombre text,logo_url text,activo boolean);create table public.miembros_club(club_id uuid,perfil_id uuid,rol text,activo boolean);create table public.socios(id uuid primary key,club_id uuid,perfil_id uuid,nombre text,apellidos text,estado text);create table public.notificaciones(club_id uuid,perfil_id uuid,clave text,tipo text,titulo text,cuerpo text,ruta text,datos jsonb,unique(club_id,perfil_id,clave));
 create schema kombax_payments;create schema kx_finance_private;create function public.tiene_rol_club(p uuid,variadic roles text[]) returns boolean language sql stable security definer as $$select exists(select 1 from public.miembros_club where club_id=p and perfil_id=auth.uid() and activo and rol=any(roles))$$;
 
@@ -56,7 +56,7 @@ await as(V);await deny(budget('club',C),/FINANCE_ENTITY_FORBIDDEN/);await deny(b
 await as('', 'anon');await deny(budget('club',C),/permission denied/);await deny('select * from kx_finance_private.manual_transfer_claims_v2',/permission denied/);
 await e(`reset role;update public.miembros_club set rol='economia' where club_id='${C}' and perfil_id='${V}'`);await as(V);eq((await q(budget('club',C))).can_write,false);await deny(save('club',C,2),/FINANCE_ENTITY_FORBIDDEN/);await e(`reset role;update auth.users set banned_until=now()+interval '1 day' where id='${V}'`);await as(V);await deny(budget('club',C),/FINANCE_ENTITY_FORBIDDEN/);await deny(recon(),/NOT_AUTHORIZED/);await e('reset role');eq(await q('select count(*)::int v from kx_finance_private.manual_transfer_claims_v2'),3);eq(await q('select count(*)::int v from kx_finance_private.annual_cash_plan_audit_v1'),3);eq(await q(`select count(*)::int v from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='kx_finance_private' and c.relname in ('manual_transfer_claims_v2','annual_cash_plans_v1','annual_cash_plan_audit_v1') and c.relrowsecurity`),3);
 if(secondConnection){
- await as(U);const first=await q(ref(11)),second=await q(counter(12));await secondConnection.query(`set app.actor='${U}';set role authenticated`);
+ await as(U);const first=await q(ref(11)),second=await q(counter(12));await secondConnection.query(`set time zone 'Europe/Madrid';set app.actor='${U}';set role authenticated`);
  await e('begin');await q(confirm(first.id,'concurrent transfer'));
  const rival=secondConnection.query(verify(second.id,'CONCURRENT TRANSFER')).then(()=>({ok:true}),error=>({ok:false,error}));
  await e('reset role');const locked=await waitForLock(db,secondConnection);await e('commit');await as(U);

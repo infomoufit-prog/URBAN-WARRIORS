@@ -1,7 +1,7 @@
 # Escaneo de secretos del candidato KOMBAX 20232 (revisión nocturna)
 Build: 20232
-Commit analizado: 01dfa019b1588563004b29be7e7881e69bd4f1d0
-Huella SHA256 de cobertura: 928e9db6476898f1617a705fd7d9c959ea254d699921d024174b0080313b2423
+Commit analizado: ae95377c73a35e973a73a143b178271711d20373
+Huella SHA256 de cobertura: ecdeb1c75e4df9fa5a990690daa22410c3ebb9f04f56587faa7f1d76c563919b
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 7607 archivos rastreados, 6614 UTF-8 escaneados, 993 binarios inventariados; huella del árbol sincronizado salvo el informe.
