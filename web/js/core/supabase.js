@@ -56,21 +56,22 @@ export class SupabaseClient {
   }
   async request(path, options={}, retry=true){
     const opts={...options}; const useAuth=opts.useAuth!==false; delete opts.useAuth;
+    const assertCurrent=opts.assertCurrent;delete opts.assertCurrent;const actor=this.session?.user?.id;const assertScope=()=>{if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor||!this.session?.access_token))throw Error('KX_ASSIST_CONTEXT_CHANGED');};assertScope();
     const authPath=path.startsWith('/auth/v1/token')||path.startsWith('/auth/v1/signup');
-    if(useAuth&&!authPath)await this.fresh();
+    if(useAuth&&!authPath)await this.fresh();assertScope();
     const ctrl=new AbortController(); const timeout=setTimeout(()=>ctrl.abort(),Number(opts.timeoutMs||25000));
     let res;
     try{res=await fetch(`${this.url}${path}`,{...opts,signal:opts.signal||ctrl.signal,headers:this.headers(opts.headers,useAuth,{prefer:path.startsWith('/rest/v1/')})});}
     catch(e){if(e?.name==='AbortError')throw new Error('La operación ha superado el tiempo de espera y no se considera confirmada.');throw e;}
     finally{clearTimeout(timeout)}
-    const text=await res.text(); let body=null; if(text){try{body=JSON.parse(text)}catch{body=text}}
+    const text=await res.text();assertScope(); let body=null; if(text){try{body=JSON.parse(text)}catch{body=text}}
     if(!res.ok){
       const message=body&&typeof body==='object'?[body.message,body.detail,body.details,body.hint,body.msg,body.error_description,body.error].filter(Boolean).join(' · '):String(body||`HTTP ${res.status}`);
       const refreshFailure=path.includes('/auth/v1/token?grant_type=refresh_token')&&/invalid\s*refresh\s*token|refresh\s*token\s*(?:not\s*found|invalid|expired)|refresh_token_not_found|refresh_token.*(?:invalid|expired)/i.test(message);
       const anonymousAuth=!useAuth&&!path.includes('/auth/v1/token?grant_type=refresh_token')&&path.startsWith('/auth/v1/');
       const expired=!anonymousAuth&&(res.status===401||/jwt.*expired|token.*expired|invalid.*jwt/i.test(message)||refreshFailure);
-      if(expired&&retry&&this.session?.refresh_token&&!authPath){await this.refresh();return this.request(path,options,false)}
-      if(expired){this.clear();throw new AuthExpiredError()}
+      if(expired&&retry&&!assertCurrent&&this.session?.refresh_token&&!authPath){await this.refresh();return this.request(path,options,false)}
+      if(expired){if(!assertCurrent)this.clear();throw new AuthExpiredError()}
       const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;err.code=body?.code||body?.error_code;err.details=body?.details;err.hint=body?.hint;throw err;
     }
     return body;
@@ -85,8 +86,8 @@ export class SupabaseClient {
   async updateUserMetadata(data={}){if(!this.session?.access_token)throw new AuthExpiredError();const user=await this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({data})},false);if(this.session){this.#save({...this.session,user:{...(this.session.user||{}),...(user||{}),user_metadata:{...(this.session.user?.user_metadata||{}),...(user?.user_metadata||data)}}});}return user;}
   async signOut({localOnly=false}={}){try{if(this.session)await this.request(localOnly?'/auth/v1/logout?scope=local':'/auth/v1/logout',{method:'POST'},false)}catch(e){console.warn('Logout remoto:',humanError(e))}finally{this.clear()}}
   async select(table,query='select=*',useAuth=true){return this.request(`/rest/v1/${table}?${query}`,{method:'GET',useAuth})}
-  async rpc(name,payload={}){return this.request(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(payload)})}
-  async invokeFunction(name,payload={},timeoutMs=30000){return this.request(`/functions/v1/${encodeURIComponent(name)}`,{method:'POST',body:JSON.stringify(payload),timeoutMs})}
+  async rpc(name,payload={},assertCurrent=null){return this.request(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(payload),assertCurrent})}
+  async invokeFunction(name,payload={},timeoutMs=30000,assertCurrent=null){return this.request(`/functions/v1/${encodeURIComponent(name)}`,{method:'POST',body:JSON.stringify(payload),timeoutMs,assertCurrent})}
   async downloadFunction(name,payload={},timeoutMs=30000,retry=true){
     await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();
     const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),Number(timeoutMs||30000));let res;

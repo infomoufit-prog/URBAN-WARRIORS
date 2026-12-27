@@ -948,7 +948,7 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "df6553f31b61282e0e6762492f8e0126d41d1b89ed69fee62a1611b62f7f6ed7",
+          "sha256": "d029ae14d9e9aed32d1e0850f8d7464f272125ad7d141652669bd18063d241bc",
           "line": 1295
         },
         {
@@ -3230,7 +3230,7 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "df6553f31b61282e0e6762492f8e0126d41d1b89ed69fee62a1611b62f7f6ed7",
+          "sha256": "d029ae14d9e9aed32d1e0850f8d7464f272125ad7d141652669bd18063d241bc",
           "line": 1223
         }
       ],
@@ -3596,6 +3596,7 @@
         "En el chat, «Añadir un alumno» abre una preinscripción o ficha privada de un alumno ya matriculado (si tu rol lo permite). Revisa los datos, tutor cuando corresponda y disciplinas; confirma el guardado. No crea una cuenta ni envía una invitación automáticamente.",
         "«Crear un producto» abre una ficha de Showcase con título, descripción, categoría, tipo, precio orientativo e imágenes. Confirma la vista previa para guardar el borrador y sus fotos; publicar o activar la venta requiere el proceso autorizado del módulo.",
         "«Generar informe» permite consultar el resumen financiero autorizado de Club, Marca o Federación y el informe federativo disponible en Events. Revisa la vista previa PDF y descarga solo mientras el permiso y el contexto sigan vigentes. Otros informes enlazan al módulo que los genera.",
+        "Adjunta JPG, JPEG, PNG, WebP, XLSX, CSV o PDF compatible en el chat. La inspección local no gasta IA. Con el plan y permisos adecuados, revisa el consumo de cupo de migración antes de la carga privada y confirma aparte la estimación de créditos para analizar con GPT; el resultado aparece en el chat. Revisa las filas en Migrations antes de incorporar datos. No hay importación automática ni garantía de lectura de todos los documentos; los formatos no admitidos y los escaneos ilegibles requieren revisión.",
         "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
         "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
@@ -3657,7 +3658,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "f75435e119f179eec5d3a5ca0339ebb5caa7c34fee9c63f9a40b2bb940738dbf",
+          "sha256": "196949c176fb6deb9e369bf1c0faf3d9ebdce97880d57668f2da08f3e5fbad74",
           "line": 369
         },
         {

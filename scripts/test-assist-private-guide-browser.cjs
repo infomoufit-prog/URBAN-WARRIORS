@@ -15,7 +15,7 @@ for(const width of [390,768,1280]){
   repos.customerOps.usageHelpStatus=async()=>({usage_help:'r272',ai_configured:true,ai_allowed:false});
   repos.customerOps.freeHelpStatus=async()=>({version:'r274',configured:true,remaining:2,audience:{kind:'club',role:state.session.rol,type:'club',userId:state.session.id,paid:false,premium:false,verified:true}});
   repos.customerOps.guideAccess=async()=>({allowed:false});
-  repos.customerOps.managementStatus=async ref=>({ok:true,management:'20231',user_id:state.session.id,tenant_ref:ref,ai_configured:true,management_allowed:false});repos.customerOps.allowance=async()=>({allowance_remaining:0});repos.customerOps.aiCredits=async ref=>({tenant_ref:ref,available:0,trial:false});
+  repos.customerOps.managementStatus=async ref=>({ok:true,management:'20231',user_id:state.session.id,tenant_ref:ref,ai_configured:true,management_allowed:false,management_can_create:false,management_can_continue:false,ticket_id:null});repos.customerOps.dashboard=async()=>({assistance:{remaining:0}});repos.customerOps.aiCredits=async ref=>({tenant_ref:ref,available:0,trial:false});
   repos.customerOps.freeHelpChat=async(...args)=>{calls.push(['AI',...args]);return {message:'Guía genérica QA'}};
   installUsageHelp();window.qa={state,id};
  });

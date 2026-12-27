@@ -25,14 +25,13 @@ export function classifyAssistRequest(text,{fileSelected=false}={}){
  if(file.test(q))return 'file';
  return 'clarify';
 }
-export function managementEntitlement({status,allowance,credits,tenantRef,userId,existingTicket=false}={}){
- if(status?.management!=='20231'||status?.ok!==true||status.tenant_ref!==tenantRef||status.user_id!==userId)return 'scope';
+export function managementEntitlement({status,dashboard,credits,tenantRef,userId,ticketId=null}={}){
+ if(status?.management!=='20231'||status?.ok!==true||status.tenant_ref!==tenantRef||status.user_id!==userId||(status.ticket_id||null)!==(ticketId||null))return 'scope';
  if(status.ai_configured!==true)return 'configuration';
  if(credits?.tenant_ref!==tenantRef)return 'permission';
  if(credits?.trial!==false||!Number.isFinite(Number(credits?.available))||Number(credits.available)<=0)return 'credits';
- if(!existingTicket&&(!Number.isFinite(Number(allowance?.allowance_remaining))||Number(allowance.allowance_remaining)<=0))return 'allowance';
- if(status.management_allowed!==true)return 'permission';
+ if(!ticketId&&(!Number.isFinite(Number(dashboard?.assistance?.remaining))||Number(dashboard.assistance.remaining)<=0))return 'allowance';
+ if(status.management_allowed!==true||(!ticketId&&status.management_can_create!==true)||(ticketId&&status.management_can_continue!==true))return 'permission';
  return 'ready';
 }
-
 export function isReportPreviewRequest(value){const q=clean(value);return /^(?:genera|generar|crea|crear|prepara|muestra|muestrame|descarga|abrir|abre|ver|show|generate|download|prepare|ouvrir|voir|generer|mostra|gerar|anzeigen)\b.*\b(?:informe(?:s)?|report(?:s)?|relatorio|rapport|bericht)\b/u.test(q)&&!file.test(q.replace(/\bpdf\b/g,''));}

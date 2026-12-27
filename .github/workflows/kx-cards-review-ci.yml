@@ -183,6 +183,7 @@ jobs:
           node scripts/test-assist-attachment-browser.cjs || status=1
           node scripts/test-assist-report-preview-browser.cjs || status=1
           node scripts/test-assist-request-routing-browser.cjs || status=1
+          node scripts/test-assist-inline-file-analysis-browser.cjs || status=1
           node scripts/test-assist-product-form-browser.cjs || status=1
           node scripts/test-assist-member-form-browser.mjs || status=1
           node scripts/test-assist-private-guide-browser.cjs || status=1

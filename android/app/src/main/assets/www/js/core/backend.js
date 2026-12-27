@@ -673,10 +673,10 @@ export const backend={
       catch(error){state.pushTrace({kind:'read',ok:false,label:`GLOBAL RPC ${name}`,ms:Math.round(performance.now()-t0),error:technicalError(error)});throw error;}
     });
   },
-  async invokeFunction(name,payload={},timeoutMs=30000){
+  async invokeFunction(name,payload={},timeoutMs=30000,assertCurrent=null){
     if(!client.session?.access_token)throw new AuthExpiredError();
     const t0=performance.now();state.pushTrace({kind:'mutation',stage:'request',ok:null,label:`EDGE ${name}`});
-    try{const data=await client.invokeFunction(name,payload,timeoutMs);state.pushTrace({kind:'mutation',stage:'response',ok:true,label:`EDGE ${name}`,ms:Math.round(performance.now()-t0)});return data;}
+    try{const data=await client.invokeFunction(name,payload,timeoutMs,assertCurrent);state.pushTrace({kind:'mutation',stage:'response',ok:true,label:`EDGE ${name}`,ms:Math.round(performance.now()-t0)});return data;}
     catch(error){state.pushTrace({kind:'mutation',stage:'response',ok:false,label:`EDGE ${name}`,ms:Math.round(performance.now()-t0),error:technicalError(error)});throw error;}
   },
   async downloadFunction(name,payload={},timeoutMs=30000){
@@ -705,10 +705,10 @@ export const backend={
       return blob;
     }finally{clearTimeout(timer);}
   },
-  async globalWriteRpc(name,args={}){
+  async globalWriteRpc(name,args={},assertCurrent=null){
     if(!client.session?.access_token)throw new AuthExpiredError();
     const t0=performance.now();state.pushTrace({kind:'mutation',stage:'request',ok:null,label:`GLOBAL RPC ${name}`});
-    try{const data=await client.rpc(name,args);state.pushTrace({kind:'mutation',stage:'response',ok:true,label:`GLOBAL RPC ${name}`,ms:Math.round(performance.now()-t0)});return data;}
+    try{const data=await client.rpc(name,args,assertCurrent);state.pushTrace({kind:'mutation',stage:'response',ok:true,label:`GLOBAL RPC ${name}`,ms:Math.round(performance.now()-t0)});return data;}
     catch(error){state.pushTrace({kind:'mutation',stage:'response',ok:false,label:`GLOBAL RPC ${name}`,ms:Math.round(performance.now()-t0),error:technicalError(error)});throw error;}
   },
   async readRpc(name,args={}){
