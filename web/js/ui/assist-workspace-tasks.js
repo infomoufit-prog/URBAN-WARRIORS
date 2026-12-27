@@ -1,3 +1,5 @@
+import {federationCompetitionCopy} from '../i18n/federation-competitions-copy.js';
+import {assistConversationCopy} from '../i18n/assist-conversation-copy.js';
 import {suggestAssistWorkflow} from '../core/assist-workflow-intent.js';
 // The only entry point from the Assist chat to deterministic native tasks.
 // A proposal never takes commands from the conversational model, and a prepared
@@ -87,4 +89,34 @@ export function mountWorkspaceTasks({target,results,locale,isCurrent,onTab,close
  cleanup.suggest=question=>{if(!live()||prepared)return false;const id=suggestAssistWorkflow(question,entries.map(spec=>({id:spec.id,label:label(spec,spec.labelKey,locale)})));if(!id)return false;picker.value=id;select();return true;};
  cleanup.selectId=id=>{if(!live()||prepared||!entries.some(spec=>spec.id===id))return false;picker.value=id;select();return true;};
  return cleanup;
+}
+
+// Conversation adapter uses the very same catalog, role checks and one-shot
+// mutation primitives as the existing task UI, without rendering a picker.
+export async function conversationWorkflowAdapter(id,locale,isCurrent){
+ const base=source(locale,isCurrent),key=scopeKey(base),live=()=>isCurrent()&&scopeKey(source(locale,isCurrent))===key;
+ const spec=[...clubWorkflows,...brandWorkflows,...federationEventWorkflows,...personalWorkflows].find(s=>s.id===id&&matches(s,base));
+ if(!spec||!live())return null;
+ let direct=(isClub(spec)&&spec.mode==='draft')||(isBrand(spec)&&spec.mutation===true)||spec.id==='federation.competition.draft';
+ const fields=[];for(const f of spec.fields||[]){
+   let options=(f.options||[]).map(o=>{const val=typeof o==='object'?o.value:o;return {value:val,label:label(spec,typeof o==='object'?o.labelKey:String(val),locale)};});
+   if(f.type==='entity'){const rows=await federationCompetitionOptions(source(locale,live));if(!live())return null;options=rows.filter(r=>id!=='federation.competition.draft'||r.revision===0).map(r=>({value:r.id,label:r.label}));if(!options.length)direct=false;}
+   if(f.type==='json'&&id==='federation.competition.draft'){
+     const Q=k=>assistConversationCopy(k,locale);const opts=['bracket','round_robin','individual','custom'].map(v=>({value:v,label:federationCompetitionCopy(v==='round_robin'?'roundRobin':v,locale)}));
+     fields.push({key:'format',type:'choice',label:Q('formatChoice'),required:true,options:opts},{key:'rings',type:'integer',label:Q('ringCount'),min:1,max:100},{key:'official_slots',type:'integer',label:Q('officialCount'),min:0,max:500},{key:'category',type:'text',label:Q('categoryLabel'),max:64});continue;
+   }
+   if(['json','uuid'].includes(f.type)){direct=false;continue;}
+   fields.push({...f,label:label(spec,f.labelKey,locale),options});
+ }
+ let prepared=null,used=false;
+ return {id,label:label(spec,spec.labelKey,locale),fields,direct,live,
+   async prepare(values){if(!live())throw Error('scope');used=false;const safe=id==='federation.competition.draft'?{eventId:values.eventId,draft:{format:values.format,rings:values.rings??null,official_slots:values.official_slots??null,categories:values.category?[{label:values.category,min_kg:null,max_kg:null,capacity:null}]:[]}}:values;prepared=await spec.prepare({...source(locale,live),fields:safe});if(!live()||!prepared||prepared.actionId!==spec.id&&!(prepared.actionId===null&&(prepared.readOnly||prepared.formOnly)))throw Error('invalid');return prepared;},
+   canExecute(p){return direct&&p===prepared&&!p.formOnly&&!p.readOnly&&!used&&live();},
+   renderPreview(host,p){if(!live()||p!==prepared)return;renderValue(host,p.preview,spec,locale);},
+   async execute(p,confirmed){if(!this.canExecute(p)||confirmed!==true)throw Error('confirmation');used=true;const runtime=source(locale,live);let oneUse=false;
+     if(isClub(spec))return executeClubWorkflow({prepared:p,getCurrent:()=>source(locale,live),assertConfirmed:d=>d===p&&live()&&!oneUse&&(oneUse=true),assertCurrent:live,repos});
+     if(isBrand(spec))return executeBrandWorkflow(p,{...runtime,confirmed:true});
+     const requestId=crypto.randomUUID();return executeFederationCompetitionDraft({ctx:runtime,prepared:p,requestId,consumeConfirmation:proof=>{if(oneUse||!live()||proof?.requestId!==requestId||proof?.actionId!==p.actionId||JSON.stringify(proof.scope)!==JSON.stringify(p.scope)||JSON.stringify(proof.normalized)!==JSON.stringify(p.normalized))return false;oneUse=true;return true;}});
+   },cancel(){if(prepared&&isBrand(spec))cancelBrandWorkflow(prepared);prepared=null;used=true;}
+ };
 }

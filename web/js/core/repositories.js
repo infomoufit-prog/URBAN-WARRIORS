@@ -1500,6 +1500,8 @@ export const repos={
     freeHelpChat:(message,request_id,tenant_ref,usage_history=[])=>backend.invokeFunction('kombax-usage-help',{message,request_id,tenant_ref,usage_history,locale:getLocale()},65000),
     usageHelpStatus:(tenant_ref)=>backend.invokeFunction('kombax-assist-r38',{action:'usage_status',tenant_ref},15000),
     managementStatus:(tenant_ref,ticket_id=null)=>backend.invokeFunction('kombax-assist-r38',{action:'management_status',tenant_ref,...(ticket_id?{ticket_id}:{})},15000),
+    managementRead:(tenant_ref,query_kind,{year,month}={})=>backend.invokeFunction('kombax-assist-r38',{action:'management_read',tenant_ref,query_kind,...(year===undefined?{}:{year}),...(month===undefined?{}:{month}),user_locale:getLocale()},40000),
+    managementResume:(tenant_ref,resume_token)=>backend.invokeFunction('kombax-assist-r38',{action:'management_resume',tenant_ref,resume_token},15000),
     tickets:(tenant_ref=null,limit=50)=>backend.globalReadRpc('app_kombax_customer_ops_tickets_r60',{p_tenant_ref:tenant_ref,p_limit:Math.min(100,Math.max(1,Number(limit)||50))}),
     supportTickets:(limit=50)=>backend.globalReadRpc('app_kombax_customer_ops_tickets_v211',{p_limit:Math.min(100,Math.max(1,Number(limit)||50))}),
     supportGuidedStatus:(ticket_id)=>backend.globalReadRpc('app_kombax_support_guided_status_r60',{p_ticket_id:ticket_id}),
@@ -1518,7 +1520,7 @@ export const repos={
     migrationCatalog:(tenantRef)=>backend.globalReadRpc('app_kombax_assist_identity_context_fix16',{p_tenant_ref:tenantRef}),
     migrationRecords:(ticket_id)=>backend.globalReadRpc('app_kombax_migration_records_v271',{p_ticket_id:ticket_id}),
     migrationImport:(ticket_id,request_id,records)=>backend.globalWriteRpc('app_kombax_migration_import_v271',{p_ticket_id:ticket_id,p_request_id:request_id,p_records:records}),
-    chat:(ticket_id,message,specialty='management',client_request_id=(crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`),usage_history=[],options={})=>backend.invokeFunction('kombax-assist-r38',{ticket_id,message,specialty,client_request_id,user_locale:getLocale(),...(specialty==='usage'?{usage_history}:{}),...(options?.management_requested===true&&options?.management_consent===true&&specialty!=='usage'?{management_requested:true,management_consent:true,tenant_ref:options.tenant_ref}:{})},70000,options?.assertCurrent||null),
+    chat:(ticket_id,message,specialty='management',client_request_id=(crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`),usage_history=[],options={})=>backend.invokeFunction('kombax-assist-r38',{ticket_id,message,specialty,client_request_id,user_locale:getLocale(),...(specialty==='usage'?{usage_history}:{}),...(options?.management_requested===true&&options?.management_consent===true&&specialty!=='usage'?{management_requested:true,management_consent:true,tenant_ref:options.tenant_ref,...(typeof options.resume_token==='string'&&options.resume_token.length<=4096?{resume_token:options.resume_token}:{})}:{})},70000,options?.assertCurrent||null),
     async stageMigrationFiles(ticket_id,files=[],onProgress=null,isCurrent=()=>true){
       const uid=session()?.id;if(!uid)throw new Error('AUTH_REQUIRED');const scoped=()=>isCurrent()===true&&session()?.id===uid;
       const mimeByExt={pdf:'application/pdf',csv:'text/csv',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
