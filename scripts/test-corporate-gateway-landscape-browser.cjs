@@ -10,9 +10,11 @@ const WEB=path.resolve(__dirname,'../web');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg','.png':'image/png','.woff2':'font/woff2','.mp4':'video/mp4'};
 const MP4='/assets/brand/kombax-corporate-123391.mp4';
 const substitute=process.env.KOMBAX_VIDEO_TEST_WEBM;
+let rejectMedia=false,rejectedMediaRequests=0;
 const server=http.createServer(async(req,res)=>{
  try{
   const pathname=new URL(req.url,'http://localhost').pathname;
+  if(pathname===MP4&&rejectMedia){rejectedMediaRequests++;res.statusCode=404;res.setHeader('Cache-Control','no-store');return res.end();}
   const filename=path.resolve(WEB,'.'+decodeURIComponent(pathname==='/'?'/index.html':pathname));
   if(!filename.startsWith(WEB+path.sep)){res.statusCode=404;return res.end();}
   const b=await fs.readFile(pathname===MP4&&substitute?substitute:filename);
@@ -130,10 +132,14 @@ const server=http.createServer(async(req,res)=>{
    console.log('PASS corporate route geometry (actual Home + module fixtures) '+width+'x'+height);
   }
   // Broken MP4 leaves the exact same stage geometry, no retrying or source.
-  const failPage=await browser.newPage({viewport:{width:844,height:390},locale:'es-ES'});
+  rejectMedia=true;
+  const failPage=await browser.newPage({viewport:{width:844,height:390},locale:'es-ES',reducedMotion:'no-preference',serviceWorkers:'block'});
   await failPage.route('**/*',route=>route.request().url().startsWith(origin+'/')||route.request().url().startsWith('blob:')?route.continue():route.abort());
-  await failPage.route('**/kombax-corporate-123391.mp4',r=>r.fulfill({status:404,body:''}));
-  await Promise.all([failPage.waitForResponse(r=>r.url().endsWith(MP4)&&r.status()===404),failPage.goto(origin+'/')]);
+  await failPage.goto(origin+'/');
+  // Native media requests may not emit Playwright response events. Verify the
+  // real HTTP server received the MP4 request and deliberately returned 404.
+  for(let i=0;i<100&&rejectedMediaRequests===0;i++)await new Promise(r=>setTimeout(r,100));
+  assert.ok(rejectedMediaRequests>0,'Local server received and rejected original MP4');
   await failPage.locator('.gateway-entry-media img').waitFor({state:'visible'});
   await failPage.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v&&!v.classList.contains('kx-corporate-cover-playing')&&!v.getAttribute('src');});
   const poster=await failPage.locator('.gateway-entry-media img').evaluate(img=>({naturalWidth:img.naturalWidth,fit:getComputedStyle(img).objectFit,transform:getComputedStyle(img).transform,r:img.getBoundingClientRect().toJSON()}));
