@@ -30,19 +30,9 @@ import { createAdaptivePoller } from './core/adaptive-poller.js';
 import { bindAccountModeFields } from './ui/account-mode-fields.js';
 import { shell, setAppHtml, bindDismissAlerts, setError, openForm, openDetail, closeModal, toast, setNotificationBadge, setKombaxNotificationBadge, setMessageBadge } from './ui/components.js';
 import { navIcon, icon } from './ui/icons.js';
-import { renderDashboard, renderCatalog } from './modules/dashboard-catalog.js';
-import { renderGroups, renderMembers, renderEnrollments } from './modules/groups-members.js';
-import { renderSessions, renderAttendance, renderTracking, renderProgress } from './modules/training.js';
-import { renderFinance, renderReminders } from './modules/finance.js';
-import { renderCommunications, renderMaterial, renderNotifications } from './modules/comms-material.js';
-import { renderUsers, renderSettings, renderProfile, renderInstall } from './modules/admin.js';
 import { initPwaInstall, requestPwaInstall } from './modules/pwa-install.js';
-import { renderPortalDashboard, renderPortalSchedule, renderPortalRequests, renderPortalProfile } from './modules/portal.js';
-import { renderEvents } from './modules/events.js';
-import { renderHelpLegal } from './modules/help-legal.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
 import { renderKombaxGateway, openGatewayPublicExplorer, openGatewayShowcaseReturn, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector, restoreWorkspaceLocation } from './modules/gateway.js';
-import { renderClubKombaxHub, renderClubStaffProfile } from './modules/club-kombax-hub.js';
 import { renderPlatformAdminAccess, renderPlatformAdminConsole } from './modules/platform-admin-access.js';
 import { openPasswordRecovery } from './modules/auth-recovery.js';
 import { normalizeInvitationEmail, readConfirmedStudentInvitation, readPersonalStudentEntry, withoutInvitationParameters, validateStudentEntryDetails, requireInvitationAccount, registerFutureStudentInvitation } from './core/club-invite-entry.js';
@@ -73,14 +63,41 @@ function lazyModule(path){
 }
 // Keep secondary workspace modules out of the eager startup graph. A late
 // import must never open a view after the user has left its route/context.
+let navigationEpoch=0;
 function deferredWorkspaceRenderer(path,name){
   return async (...args)=>{
-    const context=accountContextKey(state.session),route=state.route;
+    const context=accountContextKey(state.session),route=state.route,epoch=navigationEpoch;
     const module=await lazyModule(path);
-    if(context!==accountContextKey(state.session)||route!==state.route)return;
+    if(epoch!==navigationEpoch||context!==accountContextKey(state.session)||route!==state.route)return;
     return module[name](...args);
   };
 }
+const renderDashboard=deferredWorkspaceRenderer('./modules/dashboard-catalog.js','renderDashboard');
+const renderCatalog=deferredWorkspaceRenderer('./modules/dashboard-catalog.js','renderCatalog');
+const renderGroups=deferredWorkspaceRenderer('./modules/groups-members.js','renderGroups');
+const renderMembers=deferredWorkspaceRenderer('./modules/groups-members.js','renderMembers');
+const renderEnrollments=deferredWorkspaceRenderer('./modules/groups-members.js','renderEnrollments');
+const renderSessions=deferredWorkspaceRenderer('./modules/training.js','renderSessions');
+const renderAttendance=deferredWorkspaceRenderer('./modules/training.js','renderAttendance');
+const renderTracking=deferredWorkspaceRenderer('./modules/training.js','renderTracking');
+const renderProgress=deferredWorkspaceRenderer('./modules/training.js','renderProgress');
+const renderFinance=deferredWorkspaceRenderer('./modules/finance.js','renderFinance');
+const renderReminders=deferredWorkspaceRenderer('./modules/finance.js','renderReminders');
+const renderCommunications=deferredWorkspaceRenderer('./modules/comms-material.js','renderCommunications');
+const renderMaterial=deferredWorkspaceRenderer('./modules/comms-material.js','renderMaterial');
+const renderNotifications=deferredWorkspaceRenderer('./modules/comms-material.js','renderNotifications');
+const renderUsers=deferredWorkspaceRenderer('./modules/admin.js','renderUsers');
+const renderSettings=deferredWorkspaceRenderer('./modules/admin.js','renderSettings');
+const renderProfile=deferredWorkspaceRenderer('./modules/admin.js','renderProfile');
+const renderInstall=deferredWorkspaceRenderer('./modules/admin.js','renderInstall');
+const renderPortalDashboard=deferredWorkspaceRenderer('./modules/portal.js','renderPortalDashboard');
+const renderPortalSchedule=deferredWorkspaceRenderer('./modules/portal.js','renderPortalSchedule');
+const renderPortalRequests=deferredWorkspaceRenderer('./modules/portal.js','renderPortalRequests');
+const renderPortalProfile=deferredWorkspaceRenderer('./modules/portal.js','renderPortalProfile');
+const renderEvents=deferredWorkspaceRenderer('./modules/events.js','renderEvents');
+const renderHelpLegal=deferredWorkspaceRenderer('./modules/help-legal.js','renderHelpLegal');
+const renderClubKombaxHub=deferredWorkspaceRenderer('./modules/club-kombax-hub.js','renderClubKombaxHub');
+const renderClubStaffProfile=deferredWorkspaceRenderer('./modules/club-kombax-hub.js','renderClubStaffProfile');
 const renderGuides=deferredWorkspaceRenderer('./modules/guides.js','renderGuides');
 const renderConsulting=deferredWorkspaceRenderer('./modules/consulting.js','renderConsulting');
 const renderPrivateTraining=deferredWorkspaceRenderer('./modules/private-training.js','renderPrivateTraining');
@@ -256,6 +273,7 @@ function recordMaintenanceDuration(name,started){
   }catch{}
 }
 async function navigate(id,{replace=false,openNewCharge=false,openNewEvent=false}={}){
+  ++navigationEpoch;
   const started=performance.now();
   id=canonicalKombaxRoute(id);
   if(id==='guides'||id==='consulting'){try{sessionStorage.setItem('kx_resource_section',id==='guides'?'knowledge':'consulting')}catch{}id='resources';}
