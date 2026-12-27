@@ -27,7 +27,7 @@ import { has } from './core/permissions.js';
 import { availableClubSpaces, CLUB_SPACE_LABELS } from './core/club-workspaces.js';
 import { createAdaptivePoller } from './core/adaptive-poller.js';
 import { bindAccountModeFields } from './ui/account-mode-fields.js';
-import { shell, setAppHtml, bindDismissAlerts, setError, openForm, openDetail, closeModal, toast, setNotificationBadge, setKombaxNotificationBadge, setMessageBadge } from './ui/components.js';
+import { shell, setAppHtml, setMainHtml, bindDismissAlerts, setError, openForm, openDetail, closeModal, toast, setNotificationBadge, setKombaxNotificationBadge, setMessageBadge } from './ui/components.js';
 import { navIcon, icon } from './ui/icons.js';
 import { initPwaInstall, requestPwaInstall } from './modules/pwa-install.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
@@ -63,11 +63,20 @@ function lazyModule(path){
 // Keep secondary workspace modules out of the eager startup graph. A late
 // import must never open a view after the user has left its route/context.
 let navigationEpoch=0;
+window.addEventListener(accountContextChanged,()=>{++navigationEpoch;});
 function deferredWorkspaceRenderer(path,name){
   return async (...args)=>{
     const context=accountContextKey(state.session),route=state.route,epoch=navigationEpoch;
-    const module=await lazyModule(path);
-    if(epoch!==navigationEpoch||context!==accountContextKey(state.session)||route!==state.route)return;
+    const valid=()=>epoch===navigationEpoch&&context===accountContextKey(state.session)&&route===state.route;
+    if(!lazyModules.has(path))setMainHtml('<div class="loading-card" role="status">'+esc(t('common.states.loading'))+'</div>');
+    let module;
+    try{module=await lazyModule(path);}catch(error){
+      if(!valid())return;
+      setMainHtml('<div class="empty-card"><p>'+esc(t('common.states.error'))+'</p><button class="btn btn-ghost" id="kx-module-retry">'+esc(t('common.actions.retry'))+'</button></div>');
+      document.getElementById('kx-module-retry')?.addEventListener('click',()=>{if(valid())void navigate(route,{replace:true}).catch(setError);});
+      setError(error);return;
+    }
+    if(!valid())return;
     return module[name](...args);
   };
 }
