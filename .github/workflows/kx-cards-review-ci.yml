@@ -90,6 +90,14 @@ jobs:
           report.write_text('\n'.join(result)+'\n')
           print('PASS coverage digest '+sha.hexdigest())
           PY
+      - name: Diagnose translation coverage before full gate
+        run: |
+          node scripts/i18n-r79-full-product-audit.mjs
+          python3 - <<'PY'
+          import json
+          for row in json.load(open('docs/i18n/R79_FULL_PRODUCT_AUDIT.json'))['unresolved_rows']:
+              print(json.dumps(row,ensure_ascii=False))
+          PY
       - run: npm run release:build
         env:
           CI: 'true'
