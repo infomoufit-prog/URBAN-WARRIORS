@@ -9,6 +9,8 @@
 # Candidate branch: GitHub QA only, no Netlify build/deploy credits.
 [context."review/kombax-crests-showcase-20261227"]
   ignore = "exit 0"
+[context."review/sport-id-portrait-20261227"]
+  ignore = "exit 0"
 [context.deploy-preview]
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"

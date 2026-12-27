@@ -31,10 +31,4 @@ const storage={read,putIfAbsent:async(key:string,bytes:Uint8Array)=>{
 },remove:async(key:string)=>{
  const r=await call('/storage/v1/object/'+bucket,{method:'DELETE',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[key]})});return r.ok;
 }};
-async function maintenanceAuthorized(request:Request){
- const secret=Deno.env.get('KX_SID_PHOTO_MAINTENANCE_SECRET')||'',provided=request.headers.get('x-kx-sid-photo-maintenance')||'';
- if(!secret||!provided||provided.length>512||secret.length<32)return false;
- const encode=(s:string)=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(a=>new Uint8Array(a));
- const [a,b]=await Promise.all([encode(secret),encode(provided)]);let diff=0;for(let i=0;i<a.length;i++)diff|=a[i]^b[i];return diff===0;
-}
-Deno.serve(createPortraitTransport({enabled:()=>ready()&&Deno.env.get('KX_ENABLE_SPORT_ID_PORTRAIT')==='true',origins,authenticate:auth,rpc,storage,codec:jpeg,maintenanceAuthorized}));
+Deno.serve(createPortraitTransport({enabled:()=>ready()&&Deno.env.get('KX_ENABLE_SPORT_ID_PORTRAIT')==='true',origins,authenticate:auth,rpc,storage,codec:jpeg,maintenanceAuthorized:async()=>false,writeReady:async()=>await rpc('kx_sid_portrait_write_ready_v2',{})===true}));

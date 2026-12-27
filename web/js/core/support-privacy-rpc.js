@@ -20,3 +20,9 @@ export function supportPrivacyScopedRpc(name,args,assertCurrent){
 export function withdrawSportIdAccountScoped(assertCurrent){
  return scopedRequest('/functions/v1/sport-id-portrait-v1',{action:'withdraw_account'},assertCurrent);
 }
+
+// Fixed Sport ID endpoint; no transparent refresh/retry after transmission.
+export function sportIdPortraitScoped(args,assertCurrent){
+ if(!['read','save','remove'].includes(args?.action))throw Error('SID_PHOTO_INPUT');
+ return scopedRequest('/functions/v1/sport-id-portrait-v1',args,assertCurrent);
+}
