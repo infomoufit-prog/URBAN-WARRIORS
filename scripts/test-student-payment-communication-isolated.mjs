@@ -81,7 +81,35 @@ assert.equal(await get('select estado::text from cuotas where id=$1',[q]),'pendi
 assert.equal(await get('select count(*)::int from recibos_cuota where cuota_id=$1',[q]),0);
 assert.equal(await get("select count(*)::int from notificaciones where rol_destino is not null and datos->>'cuota_id'=$1",[q]),3);
 await as(other);await assert.rejects(validate(p.data.id,B),/FINANCE_PAYMENT_NOT_FOUND/);
+// Reproduce production protection, which the earlier payment fixture omitted.
+await db.exec(`reset role;alter table notificaciones add column restaurar_hasta timestamptz;
+create function public.app_guard_ciclo_v038() returns trigger language plpgsql as $$
+begin
+  if (new.ciclo_estado,new.archivado_en,new.archivado_por,new.papelera_en,new.papelera_por,new.restaurar_hasta)
+     is distinct from
+     (old.ciclo_estado,old.archivado_en,old.archivado_por,old.papelera_en,old.papelera_por,old.restaurar_hasta)
+     and coalesce(current_setting('kombax.lifecycle_gateway',true),'')<>'on' then
+    raise exception 'LIFECYCLE_GATEWAY_REQUIRED';
+  end if;
+  return new;
+end $$;
+create trigger notificaciones_guard_ciclo_v038 before update on public.notificaciones for each row execute function app_guard_ciclo_v038();
+`);
+await as(actor);await assert.rejects(validate(p.data.id),/LIFECYCLE_GATEWAY_REQUIRED/);
+await db.exec('reset role');assert.equal(await get('select estado_validacion from pagos where id=$1',[p.data.id]),'pendiente');
+assert.equal(await get('select estado::text from cuotas where id=$1',[q]),'pendiente_validacion');
+assert.equal(await get('select count(*)::int from recibos_cuota where cuota_id=$1',[q]),0);
+const sourceHash=await get("select md5(prosrc) from pg_proc where oid='private.kombax_payment_validation_notification_sync_r117()'::regprocedure");
+assert.equal(sourceHash,'dba33f0264d07635903fba318b2d5117','exact live notification trigger');
+await db.exec(await readFile(new URL('../supabase/deploy/core_2027_payment_notification_lifecycle_REVIEW.sql',import.meta.url),'utf8'));
+// A lookalike key and a different club must remain unaffected by the repair.
+await db.exec(`insert into notificaciones(club_id,rol_destino,clave,datos) values('${A}','direccion','pago-pendiente-falso',jsonb_build_object('pago_id','${p.data.id}')),('${B}','direccion','pago-pendiente-${p.data.id}-direccion',jsonb_build_object('pago_id','${p.data.id}'));`);
 await as(actor);await validate(p.data.id);await db.exec('reset role');
+assert.equal(await get("select coalesce(current_setting('kombax.lifecycle_gateway',true),'')"),'');
+assert.equal(await get("select count(*)::int from notificaciones where clave='pago-pendiente-falso' and ciclo_estado='activo'"),1);
+assert.equal(await get("select count(*)::int from notificaciones where club_id=$1 and ciclo_estado='activo'",[B]),1);
+await assert.rejects(db.exec("update notificaciones set ciclo_estado='archivado' where clave='pago-pendiente-falso'"),/LIFECYCLE_GATEWAY_REQUIRED/);
+console.log('PASS production lifecycle guard regression: review now archives only exact notices, restores guard, leaves unrelated records and payment security untouched');
 assert.equal(await get('select estado::text from cuotas where id=$1',[q]),'pagada');
 assert.equal(await get('select count(*)::int from recibos_cuota where cuota_id=$1',[q]),1);
 await as(actor);await assert.rejects(validate(p.data.id),/ALREADY_REVIEWED/);
