@@ -50,7 +50,7 @@ export function sanitizePortrait(jpeg,base64){
  if(!validJpeg(clean))throw Error('PHOTO_FORMAT');return clean;
 }
 const samePhoto=(row,other)=>row?.id===other?.id&&row?.key===other?.key&&row?.sha256===other?.sha256&&row?.size===other?.size;
-export function createPortraitTransport({enabled,origins,authenticate,rpc,storage,codec,maintenanceAuthorized}){
+export function createPortraitTransport({enabled,origins,authenticate,rpc,storage,codec,maintenanceAuthorized,writeReady=async()=>true}){
  return async request=>{
   const origin=request.headers.get('origin')||'',allowed=!origin||origins.has(origin);
   const headers={'cache-control':'private, no-store','content-type':'application/json; charset=utf-8','referrer-policy':'no-referrer','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; frame-ancestors 'none'",vary:'Origin'};
@@ -97,12 +97,12 @@ export function createPortraitTransport({enabled,origins,authenticate,rpc,storag
   };
   try{
    if(body.action==='read'){
-    const row=await read();if(row===null)return json({ok:true,id:null,photo:null});
-    let bytes;try{bytes=await verifyBytes(row);}catch{if(!samePhoto(row,await read())||!await stillAuthenticated()||!samePhoto(row,await read()))throw Error('UNAVAILABLE');return json({ok:true,id:row.id,photo:null,unavailable:true});}
+    const write_ready=await writeReady().catch(()=>false);const row=await read();if(row===null)return json({ok:true,id:null,photo:null,write_ready});
+    let bytes;try{bytes=await verifyBytes(row);}catch{if(!samePhoto(row,await read())||!await stillAuthenticated()||!samePhoto(row,await read()))throw Error('UNAVAILABLE');return json({ok:true,id:row.id,photo:null,unavailable:true,write_ready});}
     // Fresh permission/scope/consent check AFTER private Storage read; never serve stale row.
     if(!samePhoto(row,await read())||!await stillAuthenticated())throw Error('UNAVAILABLE');
     if(!samePhoto(row,await read()))throw Error('UNAVAILABLE');
-    return json({ok:true,id:row.id,photo:b64(bytes)});
+    return json({ok:true,id:row.id,photo:b64(bytes),write_ready});
    }
    if(body.expected!==null&&!uuid(body.expected))return json({ok:false,error:'invalid_input'},400);
    if(body.action==='remove'){
@@ -111,6 +111,7 @@ export function createPortraitTransport({enabled,origins,authenticate,rpc,storag
    }
    // Explicit affirmative, versioned consent. A checkbox on another scope is not reused.
    if(body.consent!==true||body.consentVersion!==CONSENT||!uuid(body.requestId))return json({ok:false,error:'consent_required'},400);
+   if(!await writeReady())return json({ok:false,error:'maintenance_unavailable'},503);
    const epoch=await rpc('kx_sid_portrait_save_epoch_v1',args); // authorization + withdrawal generation before decoding
    if(epoch!==null&&!uuid(epoch))throw Error('UNAVAILABLE');
    let bytes;try{bytes=sanitizePortrait(codec,body.jpeg);}catch{return json({ok:false,error:'invalid_image'},400);}

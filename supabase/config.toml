@@ -98,6 +98,10 @@ verify_jwt = true
 [functions.sport-id-portrait-v1]
 verify_jwt = true
 
+# Maintenance-only handler verifies exact signed GitHub OIDC itself; no public mutation or user endpoint.
+[functions.sport-id-portrait-maintenance-v2]
+verify_jwt = false
+
 [functions.directory-web-portrait-v1]
 verify_jwt = true
 
