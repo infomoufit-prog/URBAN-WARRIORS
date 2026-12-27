@@ -237,15 +237,27 @@ async function enterOwnerSupportMode({context,data,name}={}){
 }
 window.addEventListener('uw-owner-support-enter',event=>enterOwnerSupportMode(event.detail).catch(setError));
 
+// Local-only bounded performance measures. No payloads, account IDs or network telemetry.
+function recordMaintenanceDuration(name,started){
+  try{
+    performance.measure(name,{start:started,end:performance.now()});
+    const entries=performance.getEntriesByName(name,'measure');
+    if(entries.length>20){performance.clearMeasures(name);performance.measure(name,{start:started,end:performance.now()});}
+  }catch{}
+}
 async function navigate(id,{replace=false,openNewCharge=false,openNewEvent=false}={}){
+  const started=performance.now();
   id=canonicalKombaxRoute(id);
   if(id==='guides'||id==='consulting'){try{sessionStorage.setItem('kx_resource_section',id==='guides'?'knowledge':'consulting')}catch{}id='resources';}
   if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(state.session?.club_id&&!isPortal())allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
   if(replace)history.replaceState({route:id},'',`#${id}`);else if(location.hash!==`#${id}`)history.pushState({route:id},'',`#${id}`);
   const resourceSection=(()=>{try{return sessionStorage.getItem('kx_resource_section')||'usage'}catch{return 'usage'}})();
-  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session))return renderFinance({openNewCharge:true});
-  if(id==='events'&&openNewEvent&&clubInternalEventAllowed(state.session))return renderEvents({create:true});
-  await routes[id]();
+  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';
+  try{
+    if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session))return await renderFinance({openNewCharge:true});
+    if(id==='events'&&openNewEvent&&clubInternalEventAllowed(state.session))return await renderEvents({create:true});
+    await routes[id]();
+  }finally{recordMaintenanceDuration('kx:route:'+id,started);}
 }
 // Wrap the shared action dispatcher with real navigation and account context.
 async function navigateClubQuickAction(actionId){
@@ -625,7 +637,8 @@ async function boot(){
   });
   window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(!after?.club_id){renderGatewayRoot();return;}if(before.rol!==after.rol||before.club_id!==after.club_id)renderShell();else notificationPoller?.trigger();});
   try{
-    const session=await backend.restore();
+    const restoreStarted=performance.now();
+    const session=await backend.restore().finally(()=>recordMaintenanceDuration('kx:session-restore',restoreStarted));
     const paymentsEntry=String(entryParams.get('payments')||''),connectType=String(entryParams.get('connect_type')||''),connectId=String(entryParams.get('connect_id')||''),paymentEntry=String(entryParams.get('payment')||''),paymentKind=String(entryParams.get('payment_kind')||'');
     const validConnect=['club','showcase_provider','federation','event_organizer'].includes(connectType)&&/^[0-9a-f-]{36}$/i.test(connectId);let connectNotice='',paymentNotice='';
     if(session&&paymentsEntry==='refresh'&&validConnect){
@@ -656,6 +669,7 @@ async function boot(){
 }
 window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route,{openNewEvent:event.detail.route==='events'&&event.detail.openNewEvent===true}).catch(setError);});
 installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});
-boot();
+const bootStarted=performance.now();
+boot().finally(()=>recordMaintenanceDuration('kx:boot',bootStarted));
 
 
