@@ -1612,6 +1612,9 @@
       "steps": [
         "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
         "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
+        "Distingue Consulta gratuita, que explica el uso de KOMBAX, de Gestión con GPT, que interpreta información autorizada y prepara acciones. Una petición de gestión puede iniciar desde la conversación gratuita; antes de procesar con GPT comprueba permiso, saldo y autorización de consumo.",
+        "Si necesitas interpretar una fotografía JPG, un lote de documentos, una consulta de cuentas o una orden ambigua, usa Gestión con GPT o Migrations en el mismo chat; conserva las fuentes y confirma los datos, no inventes una cifra ni la registres hasta revisar. Si no puede leer un dato, pregunta solo por el dato faltante.",
+        "Las tareas locales y los formularios existentes no requieren una llamada GPT cuando la persona escribe los datos directamente; las gestiones asistidas por interpretación de GPT se registran en el canal de consumo autorizado. No uses la cuota de guía gratuita para procesar datos privados de una organización.",
         "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
         "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
         "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
@@ -1667,7 +1670,8 @@
         "El análisis general de Assist no admite cualquier formato ni sustituye OCR. Para un CSV revisa el resultado local y confirma en el formulario. PDF de archivo de club solo texto seleccionable e indexado; Marca/Federación consultan metadatos. No afirmes que una imagen escaneada se ha leído.",
         "Si las inscripciones ya constan en Club o Events, no vuelvas a cargar Excel ni introducirlas a mano. Desde Compartir inscripciones, Assist orienta sobre el evento correcto y las fichas ya disponibles; el responsable revisa y confirma. Si el registro o la autorización no existe, la guía indica el paso pendiente; no crea una ficha ficticia ni activa la transferencia automática.",
         "En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales.",
-        "En los adjuntos del chatbot Assist, analiza primero XLSX y CSV, PDF con texto e imágenes compatibles, con revisión local. Un PDF escaneado, XLS antiguo o DOCX no se da por leído; usa un formato compatible o la vía de revisión autorizada."
+        "En los adjuntos del chatbot Assist, analiza primero XLSX y CSV, PDF con texto e imágenes compatibles, con revisión local. Un PDF escaneado, XLS antiguo o DOCX no se da por leído; usa un formato compatible o la vía de revisión autorizada.",
+        "Los documentos complejos, fotos de listados y archivos múltiples se preparan en Migrations; antes del análisis GPT verifica la autorización y consumo de tokens. Revisa cada fila, dato incompleto o duplicado antes de incorporar."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

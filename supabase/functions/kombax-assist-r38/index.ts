@@ -1,3 +1,4 @@
+import {requiresManagement,managementConsentState,identityTenant,validateManagementProposal,managementRecognitionInstructions} from '../_shared/assist-management-gate.mjs';
 import {migrationAggregate} from "../_shared/migration-aggregate.mjs";
 import {USAGE_HELP_INSTRUCTIONS,usageHelpContent,usageOutputCap} from '../_shared/usage-help-guide.ts';
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
@@ -101,8 +102,21 @@ Deno.serve(async(req:Request)=>{
   if(req.method!=='POST')return json(405,{ok:false,error:'method_not_allowed'});
   if(!base||!publishable||!secret)return json(503,{ok:false,error:'backend_not_configured'});
   const bearer=req.headers.get('authorization')||'';if(!bearer.toLowerCase().startsWith('bearer '))return json(401,{ok:false,error:'auth_required'});
-  const user=await getUser(base,publishable,bearer);if(!user?.id)return json(401,{ok:false,error:'auth_invalid'});
+  const user=await getUser(base,publishable,bearer);if(!user?.id||user.is_anonymous===true)return json(401,{ok:false,error:'auth_invalid'});
   let body:any={};try{body=await req.json()}catch{return json(400,{ok:false,error:'invalid_json'})}
+  if(body?.action==='management_status'){
+    const tenant=safeText(body?.tenant_ref,100).trim();
+    let allowed=false;
+    if(openai&&/^(club|profile):[0-9a-f-]{36}$/i.test(tenant)){
+      const identity=await rpc(base,publishable,bearer,'app_kombax_assist_identity_context_fix16',{p_tenant_ref:tenant}).catch(()=>null);
+      if(identityTenant(identity)===tenant){
+        const credits=await rpc(base,publishable,bearer,'app_kombax_ai_credits_r97',{p_tenant_ref:tenant}).catch(()=>null);
+        const allowance=await rpc(base,publishable,bearer,'app_kombax_assistance_allowance_v213',{p_tenant_ref:tenant}).catch(()=>null);
+        allowed=credits?.tenant_ref===tenant&&Number(credits.available)>0&&allowance?.exhausted===false&&Number(allowance?.allowance_remaining)>0;
+      }
+    }
+    return json(200,{ok:true,management:'20231',ai_configured:Boolean(openai),management_allowed:allowed,tenant_ref:tenant,user_id:String(user.id)});
+  }
   if(body?.action==='usage_status'){
     const access=await rpc(base,publishable,bearer,'app_kombax_usage_help_access_r272',{p_tenant_ref:safeText(body?.tenant_ref,100),p_ticket_id:null}).catch(()=>({ai_allowed:false}));
     const audience=await rpc(base,publishable,bearer,'app_usage_help_audience_r274',{p_tenant_ref:safeText(body?.tenant_ref,100),p_ticket_id:null}).catch(()=>({kind:'public',paid:false}));
@@ -114,6 +128,17 @@ Deno.serve(async(req:Request)=>{
   const requestedSpecialty=safeText(body?.specialty,40).trim().toLowerCase();
   const specialty=ALLOWED_SPECIALTIES.has(requestedSpecialty)?requestedSpecialty:'management';
   if(specialty==='usage'&&message.length>1500)return json(400,{ok:false,error:'usage_message_too_long'});
+  const managementConsent=managementConsentState(body);
+  if(specialty==='usage'&&(requiresManagement(message,body)||(Array.isArray(body.usage_history)&&body.usage_history.some((entry:any)=>entry?.role==='user'&&requiresManagement(entry?.content)))))return json(409,{ok:false,error:'management_consent_required'});
+  if(managementConsent.wants&&(!managementConsent.approved||specialty==='usage'||!String(body?.tenant_ref||'').trim()))return json(409,{ok:false,error:'management_consent_required'});
+  if(managementConsent.wants){
+    // Validate the captured ticket and exact tenant before recording the user's
+    // potentially sensitive request or reserving any allowance. No fallback identity.
+    const tenant=String(body.tenant_ref);
+    if(!/^(club|profile):[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(tenant))return json(403,{ok:false,error:'management_context_mismatch'});
+    const tickets=await rpc(base,publishable,bearer,'app_kombax_customer_ops_tickets_r60',{p_tenant_ref:tenant,p_limit:100}).catch(()=>null);
+    if(!Array.isArray(tickets)||!tickets.some((t:any)=>t?.ticket_id===ticketId&&t?.category==='MANAGEMENT'&&t?.tenant_ref===tenant))return json(403,{ok:false,error:'management_context_mismatch'});
+  }
   let usageAudience:any={};
   if(specialty==='usage'){
     const access=await rpc(base,publishable,bearer,'app_kombax_usage_help_access_r272',{p_tenant_ref:null,p_ticket_id:ticketId}).catch(()=>({ai_allowed:false}));
@@ -128,13 +153,20 @@ Deno.serve(async(req:Request)=>{
   const turnId=String(reserved.turn_id||'');if(!turnId)return json(500,{ok:false,error:'turn_not_created'});
   if(reserved.reused===true){
     const prior=await rpc(base,secret,`Bearer ${secret}`,'app_kombax_ai_turn_result_r103',{p_turn_id:turnId,p_user_id:user.id}).catch(()=>null);
-    if(prior?.status==='COMPLETED')return json(200,{ok:true,ticket_id:ticketId,turn_id:turnId,message:String(prior.message||''),reused:true,turns_remaining:reserved?.turns_remaining??null});
+    if(prior?.status==='COMPLETED'&&(!managementConsent.wants||prior?.ticket_id===ticketId))return json(200,{ok:true,ticket_id:ticketId,turn_id:turnId,message:String(prior.message||''),reused:true,turns_remaining:reserved?.turns_remaining??null});
     return json(409,{ok:false,error:prior?.status==='RESERVED'?'turn_in_progress':'turn_retry_required'});
   }
   if(!openai){await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'OPENAI_API_KEY_MISSING'}).catch(()=>{});return json(503,{ok:false,error:'ai_not_configured'});}
   let ctx:any;
   try{ctx=await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_internal_v227',{p_turn_id:turnId},15000);}catch(error){await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'CONTEXT_ERROR'}).catch(()=>{});return json(500,{ok:false,error:'context_error'});}
   const migration=String(ctx?.category||'')==='MIGRATION';const management=String(ctx?.category||'')==='MANAGEMENT';const usageHelp=management&&specialty==='usage';const files=Array.isArray(ctx?.files)?ctx.files:[];const history=Array.isArray(ctx?.messages)?ctx.messages:[];
+  if(managementConsent.wants&&(!management||identityTenant(ctx?.identity_context)!==body.tenant_ref||files.length)){
+    await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'MANAGEMENT_CONTEXT_MISMATCH'}).catch(()=>{});
+    return json(403,{ok:false,error:'management_context_mismatch'});
+  }
+  const recognition=management&&managementConsent.approved;
+  const recognitionAudience=recognition?await rpc(base,publishable,bearer,'app_usage_help_audience_r274',{p_tenant_ref:body.tenant_ref,p_ticket_id:ticketId}).catch(()=>null):null;
+  const recognitionRole=recognitionAudience?.kind==='club'&&recognitionAudience?.type==='club'?String(recognitionAudience.role||''):recognitionAudience?.kind==='profile'&&recognitionAudience?.type===ctx?.identity_context?.entity_type?String(recognitionAudience.type):'';
   if(specialty==='usage'&&(!management||!['club','marca','federacion'].includes(String(ctx?.identity_context?.entity_type||'')))){await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'USAGE_HELP_IDENTITY_NOT_ELIGIBLE'}).catch(()=>{});return json(403,{ok:false,error:'usage_help_identity_not_eligible'});}
   if(usageHelp&&files.length){await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'USAGE_HELP_FILES_NOT_ALLOWED'}).catch(()=>{});return json(422,{ok:false,error:'usage_help_files_not_allowed'});}
   const personalMigration=migration&&['profesional','competidor'].includes(String(ctx?.identity_context?.entity_type||''));
@@ -165,7 +197,7 @@ Deno.serve(async(req:Request)=>{
     content.splice(0,content.length,...helpContent);
   }
   const baseInstructions=usageHelp?USAGE_HELP_INSTRUCTIONS:migration?`${MIGRATION_INSTRUCTIONS}\n\n${MIGRATION_FOLLOWUP_INSTRUCTIONS}`:management?`${MANAGEMENT_INSTRUCTIONS}\n\n${SPECIALTY_INSTRUCTIONS[specialty]}\n\n${MANAGEMENT_CONVERSATION_R276}\n\n${OPERATIONAL_WORKSPACE_GUIDE}`:SUPPORT_GUIDED_INSTRUCTIONS;
-  const instructions=`${baseInstructions}\n\n${HUMAN_LANGUAGE_GUIDE}\n\n${migration?MIGRATION_DOCUMENT_GUIDE:''}\n\n${!usageHelp&&(management||migration)?PLATFORM_WORKFLOW_FIX16:''}\n\n${migration?MIGRATION_FAST_FLOW_FIX16:''}\n\n${personalMigration?'PREPARACIÓN DOCUMENTAL PERSONAL: analiza trayectoria, experiencia, diplomas y acreditaciones de la identidad autorizada. No conviertas documentos personales en alumnos, cargos o pagos de un club. Devuelve preview.records=[], detected_records=0 y field_updates=[]. Puedes resumir los documentos y señalar datos ilegibles; no concedas verificaciones ni acreditaciones. Explica que este canal prepara y revisa documentación, sin importación automática.':''}\n\n${localeInstruction(userLocale,migration)}\n\n${management?MANAGEMENT_R281_ADDENDUM:''}\n\n${migration?MIGRATION_R281_ADDENDUM:''}`;
+  const instructions=`${baseInstructions}\n\n${HUMAN_LANGUAGE_GUIDE}\n\n${migration?MIGRATION_DOCUMENT_GUIDE:''}\n\n${!usageHelp&&(management||migration)?PLATFORM_WORKFLOW_FIX16:''}\n\n${migration?MIGRATION_FAST_FLOW_FIX16:''}\n\n${personalMigration?'PREPARACIÓN DOCUMENTAL PERSONAL: analiza trayectoria, experiencia, diplomas y acreditaciones de la identidad autorizada. No conviertas documentos personales en alumnos, cargos o pagos de un club. Devuelve preview.records=[], detected_records=0 y field_updates=[]. Puedes resumir los documentos y señalar datos ilegibles; no concedas verificaciones ni acreditaciones. Explica que este canal prepara y revisa documentación, sin importación automática.':''}\n\n${localeInstruction(userLocale,migration)}\n\n${management?MANAGEMENT_R281_ADDENDUM:''}\n\n${recognition?managementRecognitionInstructions(ctx?.identity_context,recognitionRole):''}\n\n${migration?MIGRATION_R281_ADDENDUM:''}`;
   // Migration responses contain structured rows for several files. The ordinary
   // chat limit can truncate the JSON before the first record is returned.
   const requestBody:any={model:String(ctx?.model_alias||'gpt-5.6-luna'),instructions,input:[{role:'user',content}],max_output_tokens:usageHelp?usageOutputCap(ctx?.max_output_tokens):migration?6000:management?Math.max(1600,Number(ctx?.max_output_tokens||500)+1000):Number(ctx?.max_output_tokens||500),store:false,...(management||migration?{reasoning:{effort:'medium'}}:{})};
@@ -176,6 +208,17 @@ Deno.serve(async(req:Request)=>{
     if(!r.ok)throw new Error(safeText(response?.error?.message||`OPENAI_${r.status}`,240));
   }catch(error){await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'MODEL_ERROR'}).catch(()=>{});return json(502,{ok:false,error:'assistant_temporarily_unavailable'});}
   const output=safeText(responseText(response),12000);let assistantText=output||FALLBACK_COPY[userLocale].reviewed;let analyses:any[]=[],fieldUpdates:any[]=[];
+  let workflowProposal:any=null;
+  if(recognition){
+    const parsed=cleanJsonText(output);
+    if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed)&&Object.keys(parsed).sort().join(',')==='assistant_message,proposal'&&typeof parsed.assistant_message==='string'&&parsed.assistant_message.trim()){
+      assistantText=safeText(parsed.assistant_message,12000);
+      workflowProposal=validateManagementProposal(parsed.proposal,ctx?.identity_context,recognitionRole);
+    }else{
+      // Do not display malformed model JSON as a usable action or persist fake results.
+      assistantText=FALLBACK_COPY[userLocale].issue;
+    }
+  }
   if(migration){const parsed=cleanJsonText(output);if(parsed&&typeof parsed==='object'){assistantText=safeText(parsed.assistant_message||FALLBACK_COPY[userLocale].batch,12000);analyses=Array.isArray(parsed.file_analyses)?parsed.file_analyses.filter((a:any)=>fileMap.has(String(a?.file_id||''))).map((a:any)=>{const fileId=String(a.file_id);const preview=a.preview&&typeof a.preview==='object'?a.preview:{};const allowed=new Set(['name','surname','birth_date','email','phone','guardian_name','discipline_name','group_name','tariff_name','student_source_ref','charge_source_ref','period','due_date','amount','concept','date','method','reference']);const records=(Array.isArray(preview.records)?preview.records:[]).slice(0,5).map((r:any,i:number)=>{const fields:any={};for(const [k,v] of Object.entries(r?.fields||{}))if(allowed.has(k)&&['string','number'].includes(typeof v))fields[k]=safeText(v,240);return {source_ref:`${fileId}:${i+1}`,kind:['student','charge','payment'].includes(String(r?.kind))?String(r.kind):'student',fields,needs_review:r?.needs_review!==false,issues:Array.isArray(r?.issues)?r.issues.slice(0,8).map((x:any)=>safeText(x,240)):[]};});return {file_id:fileId,summary:safeText(a.summary||FALLBACK_COPY[userLocale].file,4000),detected_records:records.length||Math.max(0,Number(a.detected_records||0)||0),confidence:Math.min(1,Math.max(0,Number(a.confidence||0.7)||0.7)),needs_review:a.needs_review!==false||records.some((r:any)=>r.needs_review),preview:{fields_detected:Array.isArray(preview.fields_detected)?preview.fields_detected.slice(0,40).map((x:any)=>safeText(x,120)):[],issues:Array.isArray(preview.issues)?preview.issues.slice(0,20).map((x:any)=>safeText(x,240)):[],records}};}):[];}
     // Existing records are edited in the native human review UI, not via a model.
     fieldUpdates=[];
@@ -186,7 +229,7 @@ Deno.serve(async(req:Request)=>{
   // Personal documents never become club records, even if a model returns them.
   if(personalMigration){analyses=analyses.map(a=>({...a,detected_records:0,needs_review:true,preview:{...a.preview,records:[]}}));fieldUpdates=[];}
   const usage=response?.usage,model=String(ctx?.model_alias||'gpt-5.6-luna');
-  if(!usage||!Number.isFinite(Number(usage.input_tokens))||!Number.isFinite(Number(usage.output_tokens))||!response?.id){
+  if(!usage||!Number.isSafeInteger(usage.input_tokens)||usage.input_tokens<0||!Number.isSafeInteger(usage.output_tokens)||usage.output_tokens<0||!response?.id){
     await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'OFFICIAL_USAGE_MISSING'}).catch(()=>{});
     return json(502,{ok:false,error:'assistant_usage_unavailable'});
   }
@@ -198,6 +241,6 @@ Deno.serve(async(req:Request)=>{
   },15000);}
   catch(error){await rpc(base,secret,`Bearer ${secret}`,'app_kombax_assist_turn_fail_v227',{p_turn_id:turnId,p_error_code:'METERING_WRITE_ERROR'}).catch(()=>{});return json(500,{ok:false,error:'ledger_write_failed'});}
   if(usageHelp&&['faq_gap','correction'].includes(helpLearning.reason))await rpc(base,secret,`Bearer ${secret}`,'app_kombax_help_learning_observe_r277',{p_turn_id:turnId,p_channel:'paid',p_guide_ids:helpLearning.guide_ids||[],p_reason:helpLearning.reason},1200).catch(()=>{});
-  return json(200,{ok:true,ticket_id:ticketId,turn_id:turnId,message:assistantText,specialty,files_processed:analyses.length,field_updates:migration?fieldUpdates:[],turns_remaining:reserved?.turns_remaining??null,user_locale:userLocale,...(paymentActivationIntent?{action:{type:'stripe_connect_onboarding',requires_confirmation:true}}:{})});
+  return json(200,{ok:true,ticket_id:ticketId,turn_id:turnId,message:assistantText,specialty,files_processed:analyses.length,field_updates:migration?fieldUpdates:[],turns_remaining:reserved?.turns_remaining??null,user_locale:userLocale,...(workflowProposal?{action:workflowProposal}:paymentActivationIntent&&!recognition?{action:{type:'stripe_connect_onboarding',requires_confirmation:true}}:{})});
 });
 

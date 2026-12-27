@@ -5518,11 +5518,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "2ea6f33bf07bf865890e7b01e7b88b9b1a2e7569ba64a37110105f4b86c09d54"
+      "sha256": "ac970b1d4abf39ee3e4811862064af7423085f48f19a6ce5c705bea828ddb855"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "2ea6f33bf07bf865890e7b01e7b88b9b1a2e7569ba64a37110105f4b86c09d54"
+      "sha256": "ac970b1d4abf39ee3e4811862064af7423085f48f19a6ce5c705bea828ddb855"
     }
   ]
 }
