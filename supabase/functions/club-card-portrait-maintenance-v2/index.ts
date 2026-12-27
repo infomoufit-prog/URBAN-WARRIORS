@@ -38,4 +38,4 @@ async function probe(){
 }
 const storage={remove,probe};
 const getKeys=githubKeys();
-Deno.serve(createMaintenanceHandler({verify:(token:string)=>verifyGitHubOIDC(token,{getKeys}),rpc,storage}));
+Deno.serve(createMaintenanceHandler({verify:(token:string)=>verifyGitHubOIDC(token,{getKeys}),rpc,storage,onReject:(code:string)=>console.warn('club_card_maintenance_oidc_rejected '+code)}));
