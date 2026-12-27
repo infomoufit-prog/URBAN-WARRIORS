@@ -1,3 +1,5 @@
+import {inlineAnalysisBatch,createInlineFileAnalysis} from '../core/assist-inline-file-analysis.js';
+import {inlineFileCopy} from '../i18n/assist-inline-file-copy.js';
 import {classifyAssistRequest,managementEntitlement,isReportPreviewRequest} from '../core/assist-request-routing.js';
 import {assistRoutingCopy} from '../i18n/assist-routing-copy.js';
 import {assistWorkspaceCopy} from '../i18n/assist-workspace-copy.js';
@@ -203,24 +205,48 @@ function renderPanel(){
 }
 function bindHelpAttachments(panel){
  const input=panel.querySelector('[data-help-files]'),prepare=panel.querySelector('[data-help-file-prepare]'),status=panel.querySelector('[data-help-file-status]'),list=panel.querySelector('[data-help-file-list]'),clear=panel.querySelector('[data-help-file-clear]');
- if(!input)return;let checked=null,revision=0;
+ if(!input)return;let checked=null,revision=0,controller=null,working=false,reviewRunning=false;
  const attachedScope=()=>attachmentScope(state.session,usageWorkspaceContext(),context.tenantRef);
- const currentScope=attachedScope(),captured=epoch;
+ const currentScope=attachedScope(),captured=epoch,snapshot=context;
  const current=()=>panel.isConnected&&opened&&sameScope(captured)&&currentScope&&attachedScope()===currentScope;
- clear.onclick=()=>{revision++;checked=null;input.value='';prepare.disabled=true;list.replaceChildren();status.textContent='';};
- input.onchange=async()=>{const rev=++revision;checked=null;prepare.disabled=true;list.replaceChildren();status.textContent='';
+ const F=k=>inlineFileCopy(k,helpLocale());const reason=e=>['scope','configuration','permission','credits','allowance'].includes(e?.message)?R(e.message):F(e?.message==='unsupported'?'unsupported':e?.message==='changed'?'changed':'partial');
+ const button=(key,data)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.dataset[data]='true';b.textContent=F(key);b.hidden=true;return b;};
+ const stage=button('stage','helpFileStageInline'),analyze=button('analyze','helpFileAnalyzeInline'),review=button('review','helpFileReviewInline');prepare.after(stage,analyze,review);
+ const details=input.closest('details');
+ const setWorking=value=>{working=value;busy=value;input.disabled=value||Boolean(controller?.hasTicket());clear.disabled=input.disabled;prepare.disabled=value||Boolean(controller?.hasTicket())||!checked;stage.disabled=prepare.disabled;analyze.disabled=value;review.disabled=value;if(current())quotaLine();};
+ const clearLocal=()=>{revision++;checked=null;input.value='';prepare.disabled=true;list.replaceChildren();status.textContent='';stage.hidden=true;analyze.hidden=review.hidden=true;controller=null;};
+ clear.onclick=()=>{if(!working&&!controller?.hasTicket())clearLocal();};
+ input.onchange=async()=>{if(working||controller?.hasTicket())return;const rev=++revision;checked=null;prepare.disabled=true;stage.hidden=true;analyze.hidden=review.hidden=true;controller=null;list.replaceChildren();status.textContent='';
   const inspect=await inspectMigrationFiles(input.files,{localReview:true});if(rev!==revision||!current())return;
   if(!inspect.ok){status.textContent=A({format:7,size:8,count:9}[inspect.reason]||7);return;}
-  checked=inspect;for(const row of inspect.rows){const li=document.createElement('li');li.textContent=row.name+' · '+Math.ceil(row.size/1024)+' KB';li.dataset.userContent='';if(row.summary){const info=document.createElement('small');const P=i=>attachmentPreviewCopy(i,helpLocale());const summary=row.summary;info.textContent=[A(18)+': '+summary.rows,summary.duplicates===null?'':P(0)+': '+summary.duplicates,summary.missingNames===null?'':P(1)+': '+summary.missingNames,!summary.studentColumns?P(2):'',P(3)].filter(Boolean).join(' · ');li.append(info);}if(row.localReview){const review=document.createElement('small');review.textContent=assistAttachmentReviewCopy(row.localReview.reason,helpLocale());li.append(review);}list.append(li);}status.textContent=A(6);prepare.disabled=false;
+  checked=inspect;for(const row of inspect.rows){const li=document.createElement('li');li.textContent=row.name+' · '+Math.ceil(row.size/1024)+' KB';li.dataset.userContent='';if(row.summary){const info=document.createElement('small');const P=i=>attachmentPreviewCopy(i,helpLocale());const summary=row.summary;info.textContent=[A(18)+': '+summary.rows,summary.duplicates===null?'':P(0)+': '+summary.duplicates,summary.missingNames===null?'':P(1)+': '+summary.missingNames,!summary.studentColumns?P(2):'',P(3)].filter(Boolean).join(' · ');li.append(info);}if(row.localReview){const reviewText=document.createElement('small');reviewText.textContent=assistAttachmentReviewCopy(row.localReview.reason,helpLocale());li.append(reviewText);}list.append(li);}status.textContent=A(6);prepare.disabled=false;
+  if(inlineAnalysisBatch(inspect)){stage.hidden=false;stage.disabled=false;}else status.textContent+=' '+F('unsupported');
  };
- prepare.onclick=async()=>{if(!current()||!checked)return;prepare.disabled=true;const snapshot=context;const ref=snapshot.tenantRef;
+ // Original local handoff is unchanged; native Migrations owns final import.
+ prepare.onclick=async()=>{if(!current()||!checked||working||controller?.hasTicket())return;prepare.disabled=true;stage.disabled=true;const ref=snapshot.tenantRef;
   try{const permission=await (await customerOps()).guideAccess(ref);if(!current()||permission?.allowed!==true)throw Error('KX_ATTACH_DENIED');
    if(!migrationAttachmentHandoff.put(currentScope,checked))throw Error('KX_ATTACH_DENIED');
-   clear.click();close();
+   clearLocal();close();
    if(snapshot.kind==='club')window.dispatchEvent(new CustomEvent('kx-club-route',{detail:{route:'migrations'}}));
    else{const gateway=await import('../modules/gateway.js');if(attachedScope()!==currentScope)throw Error('KX_ATTACH_DENIED');await gateway.openProfileAssistArea({profileId:ref.slice(8),profileType:snapshot.type,mode:'migration'});}
-  }catch{migrationAttachmentHandoff.clear();if(current()){status.textContent=A(10);prepare.disabled=!checked;}}
+  }catch{migrationAttachmentHandoff.clear();if(current()){status.textContent=A(10);prepare.disabled=stage.disabled=!checked;}}
  };
+ const nativeReview=async(target=controller)=>{if(!current()||!target?.hasTicket()||working||reviewRunning)return;reviewRunning=true;review.disabled=true;try{const id=await target.reviewTicket(),mod=await import('../modules/customer-operations.js');if(!current())return;close();if(attachedScope()!==currentScope)return;await mod.openKombaxMigrations(id,{tenantRef:snapshot.tenantRef,profileType:snapshot.type,...(snapshot.kind==='profile'?{profileId:snapshot.tenantRef.slice(8)}:{})});}catch(e){if(current())status.textContent=reason(e);}finally{reviewRunning=false;if(current())review.disabled=false;}};review.onclick=()=>void nativeReview(controller);
+ stage.onclick=async()=>{if(!current()||working||busy||!checked||controller?.hasTicket())return;const rev=revision;try{setWorking(true);status.textContent=F('processing');const ops=await customerOps(),{client}=await import('../core/backend.js');if(!current()||rev!==revision)return;
+  const live=()=>current()&&rev===revision&&client.session?.user?.id===snapshot.userId&&Boolean(client.session?.access_token);
+  controller=createInlineFileAnalysis({ops,tenantRef:snapshot.tenantRef,userId:snapshot.userId,isCurrent:live,authenticate:async()=>{if(!live())return false;await client.fresh();return live();},prompt:F('prompt')});
+  const ready=await controller.inspect(checked);if(!live())return;status.textContent=F('quota')+': '+ready.available+' · '+F('estimate')+': '+ready.estimate;
+  if(!window.confirm([F('confirmStage'),A(15),status.textContent].join('\n\n'))||!live()){controller=null;return;}
+  await controller.stage({confirmed:true,progress:p=>{if(live())status.textContent=p.done+' / '+p.total;}});if(!live())return;checked=null;input.value='';status.textContent=F('uploaded');stage.hidden=true;analyze.hidden=false;review.hidden=false;
+ }catch(e){if(current()){status.textContent=reason(e);if(controller?.hasTicket()){checked=null;input.value='';stage.hidden=true;analyze.hidden=true;review.hidden=false;}else controller=null;}}
+ finally{if(current())setWorking(false);}};
+ analyze.onclick=async()=>{if(!current()||working||busy||!controller?.hasTicket())return;let sent=false;try{setWorking(true);status.textContent=F('processing');const quota=await controller.analysisStatus();if(!current())return;const line=F('quota')+': '+quota.available+' · '+F('estimate')+': '+quota.hold;status.textContent=line;
+  if(!window.confirm([F('confirmAnalyze'),A(16),line].join('\n\n'))||!current())return;
+  status.textContent=F('analyzing');sent=true;const result=await controller.analyze({confirmed:true,expectedHold:quota.hold});if(!current())return;analyze.hidden=true;review.hidden=false;details.open=false;
+  // Private analysis is deliberately not inserted into generic guide history.
+  const thread=panel.querySelector('.kx-help-thread'),article=document.createElement('article');article.className='kx-help-message assistant';article.dataset.helpPrivateAnalysis='true';const title=document.createElement('strong');title.textContent=F('result')+': '+result.analyzed+' / '+result.count;const text=document.createElement('div');text.textContent=result.message;const finalController=controller,open=helpButton(F('review'),()=>void nativeReview(finalController));article.append(title,text,open);thread.append(article);scrollInline(thread,article);status.textContent=title.textContent;
+ }catch(e){if(current()){status.textContent=reason(e);if(sent)analyze.hidden=true;review.hidden=false;}}
+ finally{if(current())setWorking(false);}};
 }
 function message(text,role='assistant',html=''){
  if(role==='assistant')signalReply();else if(role==='user')clearReply();
@@ -306,16 +332,17 @@ async function showReportPreview(){const captured=epoch, article=message(W('prev
 async function replyFree(text,captured){if(!sameScope(captured))return;if(!catalog)try{catalog=await loadGuideCatalog();}catch{}if(!sameScope(captured))return;const audience=audienceContext(),topics=helpConversationTopics(catalog||[],text,audience,[],4);if(topics.length){guideMemory.remember(context,topics[0],catalog||[],audience);localReply(text,topics);}else message(R('noGuide'));}
 function offerClarification(text){const captured=epoch,revision=++managementRevision,article=message(R('clarify'));managementOffer=article;const valid=()=>sameScope(captured)&&revision===managementRevision&&article.isConnected;const choose=async kind=>{if(!valid())return;clearPendingManagement();if(kind==='information')await replyFree(text,captured);else await routeManagementRequest(text);quotaLine();};article.append(helpButton(R('infoChoice'),()=>void choose('information')),helpButton(R('managementChoice'),()=>void choose('management')));}
 function managementScope(){const ref=context.tenantRef;return !publicOnly&&!context.initial&&context.userId&&ref&&(context.kind==='club'&&['direccion','coordinacion','secretaria','economia'].includes(context.role)||context.kind==='profile'&&['marca','federacion','competidor','profesional'].includes(context.type))&&!state.session?.support_mode&&!state.session?.platform_legal_required&&!state.session?.birth_date_required?{ref,userId:context.userId}:null;}
-async function verifyManagement(scope,current){if(!scope||!current())return {reason:'scope'};try{const ops=await customerOps();if(!current())return {reason:'scope'};const status=await ops.managementStatus(scope.ref);if(!current())return {reason:'scope'};if(status?.ok!==true||status.management!=='20231'||status.tenant_ref!==scope.ref||status.user_id!==scope.userId)return {reason:'scope'};if(status.ai_configured!==true)return {reason:'configuration'};const [allowance,credits]=await Promise.all([ops.allowance(scope.ref),ops.aiCredits(scope.ref)]);if(!current())return {reason:'scope'};return {reason:managementEntitlement({status,allowance,credits,tenantRef:scope.ref,userId:scope.userId,existingTicket:Boolean(managementTicketId)}),credits,ops};}catch{return {reason:'permission'};}}
+async function verifyManagement(scope,current){if(!scope||!current())return {reason:'scope'};try{const ops=await customerOps();if(!current())return {reason:'scope'};const ticketId=managementTicketId||null;const status=await ops.managementStatus(scope.ref,ticketId);if(!current())return {reason:'scope'};if(status?.ok!==true||status.management!=='20231'||status.tenant_ref!==scope.ref||status.user_id!==scope.userId)return {reason:'scope'};if(status.ai_configured!==true)return {reason:'configuration'};const [dashboard,credits]=await Promise.all([ops.dashboard(scope.ref),ops.aiCredits(scope.ref)]);if(!current())return {reason:'scope'};return {reason:managementEntitlement({status,dashboard,credits,tenantRef:scope.ref,userId:scope.userId,ticketId}),credits,ops};}catch{return {reason:'permission'};}}
+function walletLine(credits,tenantRef){if(credits?.tenant_ref!==tenantRef||credits.available==null||credits.available===''||typeof credits.available==='boolean'||!Number.isFinite(Number(credits.available))||Number(credits.available)<0)return '';const total=Number(credits.plan_total);return R('ready')+': '+String(credits.available)+(credits.plan_total!=null&&Number.isFinite(total)&&total>=0?' / '+String(total):'')+'\n'+R('sharedWallet');}
 async function routeManagementRequest(text){
  const intent=classifyAssistRequest(text);if(intent==='sensitive'){message(R('sensitive'));return;}if(intent==='file'){offerFileRoute();return;}if(intent==='information'){await replyFree(text,epoch);return;}
  clearPendingManagement();const captured=epoch,revision=++managementRevision,scope=managementScope(),article=message(R('processing'));managementOffer=article;const status=article.querySelector('div');const current=()=>sameScope(captured)&&revision===managementRevision&&article.isConnected;
- const stop=reason=>{if(!current())return;status.textContent=R(reason);article.querySelectorAll('button').forEach(button=>button.disabled=true);nativeHandoff(article,captured);managementOffer=null;};
- const checked=await verifyManagement(scope,current);if(!current())return;if(checked.reason!=='ready'){stop(checked.reason);return;}
- status.textContent=R('managementLabel')+' · '+String(context.name||'KOMBAX')+'\n'+R('ready')+': '+String(checked.credits.available)+'\n'+R('consentNotice');
+ const stop=(reason,credits)=>{if(!current())return;const balance=walletLine(credits,scope?.ref);status.textContent=R(reason)+(balance?'\n'+balance:'');article.querySelectorAll('button').forEach(button=>button.disabled=true);nativeHandoff(article,captured);managementOffer=null;};
+ const checked=await verifyManagement(scope,current);if(!current())return;if(checked.reason!=='ready'){stop(checked.reason,checked.credits);return;}
+ status.textContent=R('managementLabel')+' · '+String(context.name||'KOMBAX')+'\n'+walletLine(checked.credits,scope.ref)+'\n'+R('consentNotice');
  let consumed=false;const cancel=helpButton(R('cancel'),()=>{if(!current()||consumed)return;clearPendingManagement();quotaLine();});const consent=helpButton(R('consent'),async()=>{
   if(!current()||consumed||busy)return;consumed=true;consent.disabled=cancel.disabled=true;busy=true;quotaLine();status.textContent=R('processing');
-  try{const auth=await verifyManagement(scope,current);if(!current())return;if(auth.reason!=='ready'){stop(auth.reason);return;}
+  try{const auth=await verifyManagement(scope,current);if(!current())return;if(auth.reason!=='ready'){stop(auth.reason,auth.credits);return;}
    if(!managementTicketId){const created=await auth.ops.createTicket({category:'MANAGEMENT',subject:'KOMBAX Assist',module:'assist',tenant_ref:scope.ref});if(!current())return;if(typeof created?.ticket_id!=='string'||!created.ticket_id)throw Error('management_ticket_unverified');managementTicketId=created.ticket_id;}
    const requestId=crypto.randomUUID();if(!current())return;
    const result=await auth.ops.chat(managementTicketId,text,'management',requestId,[],{management_requested:true,management_consent:true,tenant_ref:scope.ref});
