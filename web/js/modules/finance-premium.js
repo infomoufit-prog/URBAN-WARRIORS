@@ -223,12 +223,12 @@ export async function renderFinancePremium({openNewCharge=false,restoreNav=false
   const canCharge=canUseClubChargeShortcut(session);
   styles();setMainHtml('<div class="loading-card">Cargando Finanzas Premium…</div>');
   try{
-    const [F,D,R,connect]=await Promise.all([flags(),dash(),dict(),repos.payments.paymentMethodsStatus('club',cid()).catch(()=>({status:'not_configured',details_submitted:false,charges_enabled:false,payouts_enabled:false,card_enabled:true,sepa_enabled:false,backend_pending:true}))]);
+    const [F,D,R,connect]=await Promise.all([flags(),dash(),dict(),tab==='methods'?repos.payments.paymentMethodsStatus('club',cid()).catch(()=>({status:'not_configured',details_submitted:false,charges_enabled:false,payouts_enabled:false,card_enabled:true,sepa_enabled:false,backend_pending:true})):Promise.resolve(null)]);
     if(!valid())return;
     if(!F.finance_v2_enabled||!F.finance_dashboard_v2_enabled)throw Error('FINANCE_V2_DISABLED');
     if(Number(D.analytics_version||0)<150)throw Error('FINANCE_ANALYTICS_BACKEND_REQUIRED');
     const [X,I,Q,P]=await Promise.all([
-      explorerLoad(),integrityLoad(),
+      explorerLoad(),tab==='payments'?integrityLoad():Promise.resolve(null),
       tab==='automations'?qaStatus().catch(()=>null):Promise.resolve(null),
       tab==='automations'?pilotStatus().catch(()=>null):Promise.resolve(null)
     ]);
