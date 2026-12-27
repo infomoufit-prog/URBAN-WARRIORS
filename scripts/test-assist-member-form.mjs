@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {assistMemberScope,assistMemberAge,normalizeAssistMember,verifyAssistMemberReceipt,assistMemberCopy} from '../web/js/ui/assist-member-form.js';
+import {assistMemberScope,assistMemberAge,normalizeAssistMember,verifyAssistMemberReceipt,assistMemberCopy,parseAssistMemberInput,sanitizeAssistMemberRecords} from '../web/js/ui/assist-member-form.js';
 const id=n=>'11111111-1111-4111-8111-'+String(n).padStart(12,'0'),club=id(1),actor=id(2),discipline=id(3),group=id(4),tariff=id(5),member=id(6),requestId=id(7);
 const ctx={session:{id:actor,club_id:club,rol:'direccion'},tenantRef:'club:'+club},scope=assistMemberScope(ctx),catalog={disciplines:[{id:discipline,club_id:club}],groups:[{id:group,club_id:club,disciplina_id:discipline}],tariffs:[{id:tariff,club_id:club}]};
 assert.equal(assistMemberScope({...ctx,tenantRef:'club:'+id(9)}),null);assert.equal(assistMemberScope({...ctx,session:{...ctx.session,rol:'alumno'}}),null);assert.equal(assistMemberScope({...ctx,session:{...ctx.session,support_mode:true}}),null);
@@ -14,3 +14,12 @@ assert.equal(verifyAssistMemberReceipt(p,requestId,response,[row]).verified,true
 const hr={ok:true,request_id:requestId,operation:h.operation,data:{socio_id:member,selected:1}},hrow={...row,estado:'activo',fecha_alta:'2020-01-01'};assert.throws(()=>verifyAssistMemberReceipt(h,requestId,hr,[hrow],[]),/unverified/);assert.equal(verifyAssistMemberReceipt(h,requestId,hr,[hrow],[{club_id:club,socio_id:member,disciplina_id:discipline,grupo_id:group,activa:true}]).verified,true);
 for(const l of ['es','en','fr','pt','it','de','th','fil'])for(const k of ['heading','review','save','newNotice','historyNotice','consent','success'])assert.notEqual(assistMemberCopy(k,l),k);
 console.log('PASS exact club and roles, adult/tutor policy, consent, valid dates, enrollment scoping, verified receipts and 8 locales');
+
+const input='Alumno 1:\nNombre: DEMOA\nApellidos: QA\nFecha de nacimiento: 01/01/1990\nCorreo: a@example.invalid\nAlumno 2:\nNombre: DEMOB\nApellidos: QA\nFecha de nacimiento: 1991-02-02\nCorreo: b@example.invalid';
+const parsed=parseAssistMemberInput(input);assert.equal(parsed.records.length,2);assert.equal(parsed.records[0].values.fecha_nacimiento,'1990-01-01');assert.equal(parsed.records[1].values.nombre,'DEMOB');assert.equal(parsed.ambiguous,false);
+assert.equal(parseAssistMemberInput('Crea dos alumnos DEMOA y DEMOB').records.length,0);
+assert.equal(parseAssistMemberInput('Nombre: A; Nombre: B; Apellidos: QA').records[0].values.nombre,undefined);
+assert.equal(parseAssistMemberInput('Nombre: QA; Fecha de nacimiento: 31/02/1990; Confirmar: sí').ambiguous,true);
+assert.deepEqual(sanitizeAssistMemberRecords([{mode:'new',values:{nombre:'QA',club_id:id(99),disciplina_id:id(99),email:'a@example.invalid'}}])[0].values,{nombre:'QA',email:'a@example.invalid'});
+for(const l of ['es','en','fr','pt','it','de','th','fil'])for(const k of ['savedPending','savedMember','next','duplicate','openNative','permission','connection'])assert.notEqual(assistMemberCopy(k,l),k);
+console.log('PASS local labels, two separate reviewed records, invalid/ambiguous inputs, no model IDs or consent, 8 locale status text');
