@@ -22,3 +22,7 @@ El cierre ordinario del chat ya no oculta permanentemente la invitación. Se rei
 ## Events
 
 Centro de actividad personal dentro de Events: entradas, favoritos, inscripciones y pendientes. Separado de gestión del organizador, filtros por borrador/publicado/cancelado/historial y acceso a creación o solicitud de servicio según identidad. Conserva QR, permisos, consultar eventos internos desde su ámbito y rutas existentes. Migración aditiva `supabase/deploy/core_2027_my_events_activity_REVIEW.sql` únicamente lectura de actividades de la propia cuenta; eventos privados/no públicos/moderados redactados, sin exponer terceros. Pendiente aplicar migración autorizada y revisar cuenta real. Pruebas SQL aisladas y navegador 6 geometrías, sin red ni escrituras.
+
+## Conocimiento Assist
+
+La regresión acumulativa detectó referencias desactualizadas; se revisaron las fuentes nuevas y se actualizaron las instrucciones de escaparate/venta/transferencia, Events, escudos y cierre de Assist en el corpus local y servidor sin eliminar funciones históricas. 1582 comprobaciones de frescura, recuperación y aislamiento PASS. Si se autoriza el release, sincronizar también las Edge Functions que importan ese corpus (`kombax-usage-help`, `kombax-assist-r38`, `kombax-owner-agents-r105`) respetando su configuración y verificar versión/estado junto a health. No afirmar despliegue actual.

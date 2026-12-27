@@ -2810,40 +2810,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
-      "lines": 1744,
+      "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+      "lines": 1757,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 911
+          "line": 923
         },
         {
           "name": "buyEventTickets",
-          "line": 949
+          "line": 961
         },
         {
           "name": "openMyEventTickets",
-          "line": 999
+          "line": 1011
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1075
+          "line": 1087
         },
         {
           "name": "openEvent",
-          "line": 1427
+          "line": 1440
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1624
+          "line": 1637
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1721
+          "line": 1734
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1736
+          "line": 1749
         }
       ],
       "repositories": [
@@ -2876,6 +2876,7 @@
         "kombaxEvents.media",
         "kombaxEvents.mediaQuota",
         "kombaxEvents.mediaUrl",
+        "kombaxEvents.myActivity",
         "kombaxEvents.myManagedEvents",
         "kombaxEvents.myManagedEventsLifecycle",
         "kombaxEvents.myTickets",
@@ -2935,6 +2936,7 @@
         "payments.refundEventBatch"
       ],
       "imports": [
+        "../i18n/event-my-activity-copy.js",
         "./event-ticket-access-reader.js",
         "../i18n/event-publication-copy.js",
         "./event-publication.js",
@@ -4473,44 +4475,44 @@
     },
     {
       "path": "web/js/modules/showcase-cart.js",
-      "sha256": "b37632c8d0e9674f5bf4f4dc3028457860bf75566d203ce270ab1f84dab6448c",
-      "lines": 73,
+      "sha256": "17967647064a7f48bcef351449c94c84534f1418f5497750a8511776fd567803",
+      "lines": 79,
       "exports": [
         {
           "name": "productVariants",
-          "line": 19
+          "line": 23
         },
         {
           "name": "variantOptionsHtml",
-          "line": 20
+          "line": 24
         },
         {
           "name": "cartRows",
-          "line": 32
+          "line": 37
         },
         {
           "name": "cartCount",
-          "line": 33
+          "line": 38
         },
         {
           "name": "clearShowcaseCart",
-          "line": 34
+          "line": 39
         },
         {
           "name": "purchaseSelection",
-          "line": 35
+          "line": 40
         },
         {
           "name": "addShowcaseCartItem",
-          "line": 43
+          "line": 48
         },
         {
           "name": "cartBadgeHtml",
-          "line": 55
+          "line": 60
         },
         {
           "name": "openShowcaseCart",
-          "line": 57
+          "line": 62
         }
       ],
       "repositories": [],
@@ -4518,6 +4520,8 @@
         "../i18n/index.js",
         "../core/utils.js",
         "../ui/components.js",
+        "../core/state.js",
+        "../core/commerce-context-guard.js",
         "../ui/icons.js"
       ],
       "guide_ids": [
@@ -4593,11 +4597,12 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "f5bd11a3e91cdf17cc99311693b9f2fb7f9f1654479b84f28852a8942da23480",
-      "lines": 97,
+      "sha256": "3be4302fc2ffe5648534662cde679860052a101d4622afe2630fd70d1873f7d9",
+      "lines": 103,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../i18n/showcase-buyer-actions-copy.js",
         "../i18n/public-entry-r334-copy.js",
         "../i18n/r339-release-copy.js",
         "../ui/public-entry-r334.js",
@@ -4656,32 +4661,32 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
-      "lines": 845,
+      "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
+      "lines": 855,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 144
+          "line": 147
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 195
+          "line": 198
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 299
+          "line": 302
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 768
+          "line": 778
         },
         {
           "name": "renderMyShowcase",
-          "line": 773
+          "line": 783
         },
         {
           "name": "renderShowcase",
-          "line": 818
+          "line": 828
         }
       ],
       "repositories": [
@@ -4757,6 +4762,7 @@
         "../core/showcase-continuation-r330.js",
         "../ui/product-catalog-view.js",
         "./showcase-compliance.js",
+        "../i18n/showcase-buyer-actions-copy.js",
         "../i18n/showcase-buyer-copy.js",
         "../i18n/core-buyer-age-copy.js",
         "./showcase-buyer-center.js",
@@ -5410,7 +5416,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "dfa45db37094b151f2147c45e0db6f97350d7072249af252a5ec832288fb07e2"
+      "sha256": "9d46147c35daa7690ec91abe3f041c6f9925b5b24cb5f3d5556b09e085c28d7d"
     },
     {
       "path": "web/js/app.js",
@@ -5418,7 +5424,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "a97e2b1fab4d6286787d9162899da072f8de08d58468f5e87533f52a0984a86b"
+      "sha256": "c62fbd4ef3dffa9ca1edd86ab623a54e61873fb2b332845aaf59bf2c8ec1b271"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

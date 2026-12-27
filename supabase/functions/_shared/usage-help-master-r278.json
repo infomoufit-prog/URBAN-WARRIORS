@@ -244,7 +244,8 @@
         "Dentro del carnet privado del alumno, Diseño individual del carnet permite a Dirección/Coordinación escoger 13 paletas, combinar dos HEX o utilizar los colores de la plantilla del club. Los colores elegidos se guardan por carnet en la emisión y se editan independientemente, sin cambiar el QR ni las demás credenciales. La acción Seleccionar foto del alumno está junto a la vista previa; requiere autorización específica de retrato y copia imprimible vigente. La foto se procesa solo en el dispositivo y no sube a Storage.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
         "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
-        "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas."
+        "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
+        "En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -285,12 +286,12 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "2d58a28a60375cce98c4bd4ba6dc677ed770f418aaf005f8f3fc024b0724ed54",
-          "line": 119
+          "sha256": "2f6551bc254630a554d63bea3979c4132b4628b547a7514fc81ef0e83b1e7a29",
+          "line": 121
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "55b71d6fb96e7ce54cd874ed466446198e820ce578333b68741d1713c0bfa9aa",
+          "sha256": "9954ef452795a5a1b35e99ffd41d94a5bbceac893883f122d10a06b270be7b6d",
           "line": 1
         },
         {
@@ -943,8 +944,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "c3d7995fa79c8f98face5160595151a5314a2d476e7a5ff942eee0f17d1719ca",
-          "line": 1294
+          "sha256": "31d1362f6569fb7463588fc715470bdfdfb9899f9cd868685290c31d09557292",
+          "line": 1295
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -978,7 +979,8 @@
         "Revisión aislada 20212: para una competición federada, comprueba el panel de autorizaciones, política deportiva, oficiales y pruebas requeridas. La autorización se liga al evento y versión vigentes; confirmar la publicación es una acción independiente y la falta de evidencia o su revocación impide considerar el evento oficial.",
         "El club con participación vigente puede preparar la propuesta de inscripción de su propio competidor adulto elegible. El titular revisa, confirma o retira desde su identidad deportiva; una propuesta no es alta ni licencia confirmada. La confirmación canónica mantiene la inscripción pendiente hasta que el responsable autorizado la revise. No se cobra ni se publica automáticamente.",
         "En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física.",
-        "En Mis Eventos → Centro, el control deportivo (llegada y pesaje oficial) es independiente de los tickets. Si la capacidad de control deportivo está cerrada, consulta Participantes y la opción de pesaje legado solo si tus permisos la habilitan. El lector QR de entradas sigue sujeto a Ticketing."
+        "En Mis Eventos → Centro, el control deportivo (llegada y pesaje oficial) es independiente de los tickets. Si la capacidad de control deportivo está cerrada, consulta Participantes y la opción de pesaje legado solo si tus permisos la habilitan. El lector QR de entradas sigue sujeto a Ticketing.",
+        "Separa Mis Eventos del organizador y la actividad de la cuenta (favoritos, inscripciones y entradas). La autorización de gestión no depende de la compra de un ticket."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1005,8 +1007,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
-          "line": 911
+          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "line": 923
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1157,7 +1159,8 @@
       "steps": [
         "Explora fichas publicadas o abre el espacio de tu Club/Marca autorizado.",
         "Crea una ficha con imagen, descripción y CTA cuando puedas gestionarlo.",
-        "Publica, comparte o guarda los elementos de interés."
+        "Publica, comparte o guarda los elementos de interés.",
+        "Escaparate y venta directa aparecen diferenciados. Una ficha de escaparate publicada puede recibir consultas auténticas sin Commerce; los pedidos requieren activación de venta y pago."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1179,8 +1182,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
-          "line": 144
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
+          "line": 147
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -1228,8 +1231,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
-          "line": 144
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
+          "line": 147
         }
       ],
       "review_status": "source_reviewed",
@@ -1530,12 +1533,12 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "2d58a28a60375cce98c4bd4ba6dc677ed770f418aaf005f8f3fc024b0724ed54",
-          "line": 119
+          "sha256": "2f6551bc254630a554d63bea3979c4132b4628b547a7514fc81ef0e83b1e7a29",
+          "line": 121
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "55b71d6fb96e7ce54cd874ed466446198e820ce578333b68741d1713c0bfa9aa",
+          "sha256": "9954ef452795a5a1b35e99ffd41d94a5bbceac893883f122d10a06b270be7b6d",
           "line": 1
         },
         {
@@ -1896,7 +1899,8 @@
       "steps": [
         "Abre KOMBAX Showcase.",
         "Explora fichas públicas de clubes, marcas y elementos destacados.",
-        "Guarda o comparte contenido cuando la ficha ofrezca esa acción."
+        "Guarda o comparte contenido cuando la ficha ofrezca esa acción.",
+        "Mi espacio de compra reúne consultas, cesta por cuenta, pedidos y seguimiento. Escaparate permite contactar sin crear pedido; solo compra una ficha habilitada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1918,8 +1922,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
-          "line": 144
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
+          "line": 147
         }
       ],
       "review_status": "source_reviewed",
@@ -2075,12 +2079,12 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "2d58a28a60375cce98c4bd4ba6dc677ed770f418aaf005f8f3fc024b0724ed54",
-          "line": 119
+          "sha256": "2f6551bc254630a554d63bea3979c4132b4628b547a7514fc81ef0e83b1e7a29",
+          "line": 121
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "55b71d6fb96e7ce54cd874ed466446198e820ce578333b68741d1713c0bfa9aa",
+          "sha256": "9954ef452795a5a1b35e99ffd41d94a5bbceac893883f122d10a06b270be7b6d",
           "line": 1
         },
         {
@@ -2462,7 +2466,8 @@
         "Revisa la solicitud de vendedor y los requisitos comerciales; la cuenta o marca verificada no implica venta ni Stripe activo.",
         "Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda.",
         "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
-        "Pedidos y tesorería: revisa estado real de pago, reembolso y documentación. La factura borrador PDF no es una factura fiscal SIF; no se emite por el mero intento de pago. Si cambias de contexto, reabre el pedido de la identidad correcta."
+        "Pedidos y tesorería: revisa estado real de pago, reembolso y documentación. La factura borrador PDF no es una factura fiscal SIF; no se emite por el mero intento de pago. Si cambias de contexto, reabre el pedido de la identidad correcta.",
+        "El catálogo y las consultas de escaparate son independientes de activar Commerce o Stripe. La venta directa y el seguimiento financiero requieren los permisos correspondientes."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2483,8 +2488,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
-          "line": 144
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
+          "line": 147
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -2512,7 +2517,8 @@
         "Completa los requisitos comerciales antes de publicar o cobrar entradas.",
         "Ventas y entradas requieren organizador exacto. Los documentos conservan la marca y banner autorizados; los tickets DEMO no sirven para el acceso. Los recibos de pago requieren evidencia conciliada; la factura PDF voluntaria es un borrador no fiscal.",
         "En el candidato DEMO 20211 aislado, el organizador puede revisar la coordinación institucional y proponer encuentros privados, con requisitos explícitos de edad, peso, licencia, modalidad y experiencia. Se exige revisión humana; la función no publica ni certifica una fight card oficial. No se ha certificado el circuito completo.",
-        "En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar."
+        "En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar.",
+        "Elige Crear evento o Solicitar servicio según la capacidad de esa identidad; los filtros del centro organizador mantienen los estados y el historial de los eventos."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2533,8 +2539,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
-          "line": 911
+          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "line": 923
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -3189,8 +3195,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "c3d7995fa79c8f98face5160595151a5314a2d476e7a5ff942eee0f17d1719ca",
-          "line": 1222
+          "sha256": "31d1362f6569fb7463588fc715470bdfdfb9899f9cd868685290c31d09557292",
+          "line": 1223
         }
       ],
       "review_status": "source_reviewed",
@@ -3302,7 +3308,9 @@
         "Busca por producto o marca, elige una categoría y abre el detalle.",
         "Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.",
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
-        "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido."
+        "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
+        "Distingue Escaparate · Consultar, Venta · Comprar y Venta pendiente. Para consultar al vendedor de una ficha auténtica publicada inicia sesión; no hace falta Commerce activo para la consulta. Las fichas DEMO son informativas y no se convierten en pedidos.",
+        "En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3323,18 +3331,18 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
-          "line": 144
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
+          "line": 147
         },
         {
           "path": "web/js/modules/showcase-cart.js",
-          "sha256": "b37632c8d0e9674f5bf4f4dc3028457860bf75566d203ce270ab1f84dab6448c",
-          "line": 19
+          "sha256": "17967647064a7f48bcef351449c94c84534f1418f5497750a8511776fd567803",
+          "line": 23
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "f5bd11a3e91cdf17cc99311693b9f2fb7f9f1654479b84f28852a8942da23480",
-          "line": 1
+          "sha256": "3be4302fc2ffe5648534662cde679860052a101d4622afe2630fd70d1873f7d9",
+          "line": 2
         },
         {
           "path": "web/js/modules/gateway.js",
@@ -3372,7 +3380,8 @@
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
         "Un perfil público gratuito no habilita por sí solo la venta ni el cobro.",
         "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos.",
-        "En Centro de vendedor, el entorno Stripe se consulta para el proveedor exacto. Sandbox es un modo de prueba, no confirma que la cuenta esté activada ni permite cobros reales. Entorno sin confirmar indica que no se pudo comprobar el modo; revisa la cuenta, contrato, plan y métodos antes de operar."
+        "En Centro de vendedor, el entorno Stripe se consulta para el proveedor exacto. Sandbox es un modo de prueba, no confirma que la cuenta esté activada ni permite cobros reales. Entorno sin confirmar indica que no se pudo comprobar el modo; revisa la cuenta, contrato, plan y métodos antes de operar.",
+        "Deja desmarcada la opción Activar venta directa en KOMBAX para publicar una ficha de escaparate cuando cumpla los requisitos de catálogo y seguridad. La consulta privada no exige activar Stripe. La venta directa exige Commerce y vendedor habilitados, stock/precio y validación del cobro."
       ],
       "checks": [
         "Comprueba la identidad vendedora seleccionada.",
@@ -3393,8 +3402,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
-          "line": 144
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
+          "line": 147
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -3415,7 +3424,8 @@
         "Revisa organizador, lugar, fecha, condiciones y entradas disponibles.",
         "Si hay ticketing activo, selecciona la entrada y sigue el proceso de compra mostrado.",
         "Conserva la confirmación y consulta tus entradas desde el acceso disponible en tu cuenta.",
-        "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor."
+        "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor.",
+        "Dentro de Events, Mi actividad reúne Mis entradas, favoritos, inscripciones y pendientes de revisión de la cuenta cuando la función esté disponible. La gestión del organizador se abre por separado con la identidad autorizada. Un evento privado o retirado puede aparecer como no disponible sin revelar datos restringidos."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3436,8 +3446,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
-          "line": 911
+          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "line": 923
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -3469,7 +3479,8 @@
         "Publicado en Kombax y visible en Descubrir son estados distintos; comprueba el canal efectivo.",
         "La preparación DEMO 20211 distingue interno (club, privado, sin Ticketing), abierto y federado. Un borrador federado requiere aval y revisión institucional; sigue bloqueada la publicación oficial hasta comprobar oficiales, seguro cuando proceda y reglas de publicación. No activa ventas ni traslada inscripciones automáticamente.",
         "En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.",
-        "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes."
+        "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes.",
+        "En Mis Eventos del organizador filtra todos, borradores, publicados, cancelados e historial. Si no está habilitada la creación, selecciona una identidad autorizada o solicita el servicio correspondiente; no des por aprobada la solicitud."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -3490,8 +3501,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd",
-          "line": 911
+          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67",
+          "line": 923
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -3541,7 +3552,8 @@
         "¿Necesitas ayuda? es un panel único, que conserva su estado recogido. Al cambiar cuenta, espacio o rol, Assist elimina la conversación privada anterior e ignora respuestas que llegan tarde. Solo propone opciones compatibles con permisos actuales.",
         "La guía contextual gratuita de la bandeja de inscripciones muestra qué requisitos faltan: relación y coordinación, evento y selección, confirmación y revisión. Enfoca los registros disponibles del propio espacio; no selecciona, transmite ni cobra por tu cuenta, ni envía nombres o fichas a GPT. Si la capacidad no está habilitada, consulta a Dirección.",
         "Para coordinación federación-club-evento, las guías gratuitas indican la identidad exacta, aval, afiliación, licencia, inscripción, consentimiento y control deportivo pendientes. En la revisión aislada DEMO 20211, Assist orienta hacia cada módulo y prepara, sin ejecutar una publicación, comunicación, cargo, migración real o alta delegada; no necesita enviar datos personales a GPT.",
-        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica."
+        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica.",
+        "La invitación ¿Necesitas ayuda? tiene su propia X para plegarla. Pulsar el avatar la recupera y abre Assist; cerrar el chat no vuelve a ocultarla permanentemente."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -3584,8 +3596,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "a97e2b1fab4d6286787d9162899da072f8de08d58468f5e87533f52a0984a86b",
-          "line": 365
+          "sha256": "c62fbd4ef3dffa9ca1edd86ab623a54e61873fb2b332845aaf59bf2c8ec1b271",
+          "line": 369
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -3732,7 +3744,8 @@
         "En Descubrir, sin registrarte, abre el carnet deportivo digital público que su titular adulto haya publicado voluntariamente. El detalle ampliado puede mostrar disciplinas, récord, licencias verificadas vigentes e historial si se autorizó, con QR al carnet web. Sin consentimiento de publicación no aparece. No se publica automáticamente el Sport ID físico, carnet privado de club, menores ni datos administrativos.",
         "El directorio web empieza con todos los países. Si no encuentras una ficha, restablece los filtros; si aún no hay fichas autorizadas para web, el titular adulto elegible debe usar Crear y publicar ficha deportiva o publicar una ficha existente desde su carnet. No crees consentimientos en nombre de terceros.",
         "En Descubrir público, selecciona Ver ficha o Ver carnet de ejemplo para abrir el diseño completo, con retrato sin recorte y bloques deportivos. Los ejemplos se marcan siempre como datos ficticios y no representan perfiles registrados, licencias válidas ni verificaciones reales; no tienen QR público ni permiten contacto. Si todavía no hay fichas autorizadas para web, se muestra un aviso y ejemplos separados, nunca como resultados reales.",
-        "Al girar el móvil, la portada separa el vídeo corporativo de su texto y conserva los botones de cuenta, ayuda e instalación. En horizontal bajo abre Assist desde ¿Necesitas ayuda? en cabecera, sin un botón flotante que tape el vídeo."
+        "Al girar el móvil, la portada separa el vídeo corporativo de su texto y conserva los botones de cuenta, ayuda e instalación. En horizontal bajo abre Assist desde ¿Necesitas ayuda? en cabecera, sin un botón flotante que tape el vídeo.",
+        "Las fichas distinguen escaparate, venta y venta pendiente; las DEMO son informativas. Para consultar o comprar una ficha auténtica inicia sesión y confirma la acción disponible."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3758,8 +3771,8 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "f5bd11a3e91cdf17cc99311693b9f2fb7f9f1654479b84f28852a8942da23480",
-          "line": 1
+          "sha256": "3be4302fc2ffe5648534662cde679860052a101d4622afe2630fd70d1873f7d9",
+          "line": 2
         },
         {
           "path": "web/js/modules/public-directory.js",

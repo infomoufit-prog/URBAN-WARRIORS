@@ -569,7 +569,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 7,
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46"
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98"
         }
       ],
       "review_status": "source_reviewed"
@@ -612,8 +612,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 41,
-          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46"
+          "line": 42,
+          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98"
         }
       ],
       "review_status": "source_reviewed"
@@ -626,7 +626,8 @@
       "meaning": "Guardar un producto, consultar al vendedor y realizar un pedido son acciones diferentes. Un carrito no confirma que el pago haya terminado.",
       "steps": [
         "Revisa producto, vendedor y condiciones.",
-        "Comprueba el estado final del pedido o pago en su flujo."
+        "Comprueba el estado final del pedido o pago en su flujo.",
+        "Conserva la cesta en el mismo navegador y cuenta. Escaparate permite consultar sin Commerce; consultar transferencia no es un cobro."
       ],
       "checks": [
         "No repitas una compra si no sabes si la operación anterior se completó."
@@ -634,8 +635,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase-cart.js",
-          "line": 6,
-          "sha256": "b37632c8d0e9674f5bf4f4dc3028457860bf75566d203ce270ab1f84dab6448c"
+          "line": 8,
+          "sha256": "17967647064a7f48bcef351449c94c84534f1418f5497750a8511776fd567803"
         }
       ],
       "review_status": "source_reviewed"
@@ -648,7 +649,8 @@
       "meaning": "La ficha del evento muestra la información publicada y las opciones disponibles. Ver el evento no significa tener una inscripción o entrada confirmada.",
       "steps": [
         "Revisa fecha, lugar y condiciones.",
-        "Usa el flujo de entrada o inscripción que esté habilitado."
+        "Usa el flujo de entrada o inscripción que esté habilitado.",
+        "Usa Mis entradas, favoritos, inscripciones y pendientes desde Mi actividad de Events; el centro de organización es distinto."
       ],
       "checks": [
         "Comprueba el estado final antes de considerar confirmada la asistencia."
@@ -656,8 +658,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1,
-          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd"
+          "line": 2,
+          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67"
         }
       ],
       "review_status": "source_reviewed"
@@ -700,8 +702,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1,
-          "sha256": "460600679083b028fba2739785ba4e9c30467bfff7fa07853de93d42365b35fd"
+          "line": 2,
+          "sha256": "6e49751abbe81f730877daea8352a00eb3b74efbd6bc2468c962edd898e9af67"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",

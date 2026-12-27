@@ -3300,3 +3300,15 @@ Guías para revisión local; no acreditan despliegue.
 - El club puede registrar una autorización documental previa específica con referencia, fecha y alcance, sin subir documentación externa. La delegación deportiva es distinta del carnet privado y de las fotos; no publica datos ajenos sin alcance registrado.
 - Foto pública de ficha del titular: carga propia, vista previa, publicación y retirada; almacenamiento independiente no público, distinto de Sport ID y carnet privado.
 - Owner: 22 series agregadas, siete tipos de informe, barras/evolución, filtros, CSV y PDF A4 por categoría con fuentes y cobertura. Marketing externo sin métricas se indica como no conectado.
+
+## Revisión candidata 20228 (27/12/2026)
+
+- En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional.
+- Distingue Escaparate · Consultar, Venta · Comprar y Venta pendiente. Para consultar al vendedor de una ficha auténtica publicada inicia sesión; no hace falta Commerce activo para la consulta. Las fichas DEMO son informativas y no se convierten en pedidos.
+- En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada.
+- Deja desmarcada la opción Activar venta directa en KOMBAX para publicar una ficha de escaparate cuando cumpla los requisitos de catálogo y seguridad. La consulta privada no exige activar Stripe. La venta directa exige Commerce y vendedor habilitados, stock/precio y validación del cobro.
+- Dentro de Events, Mi actividad reúne Mis entradas, favoritos, inscripciones y pendientes de revisión de la cuenta cuando la función esté disponible. La gestión del organizador se abre por separado con la identidad autorizada. Un evento privado o retirado puede aparecer como no disponible sin revelar datos restringidos.
+- En Mis Eventos del organizador filtra todos, borradores, publicados, cancelados e historial. Si no está habilitada la creación, selecciona una identidad autorizada o solicita el servicio correspondiente; no des por aprobada la solicitud.
+- La invitación ¿Necesitas ayuda? tiene su propia X para plegarla. Pulsar el avatar la recupera y abre Assist; cerrar el chat no vuelve a ocultarla permanentemente.
+
+La guía refleja el código candidato; la nueva migración y el acceso de usuario real deben verificarse antes de certificar producción.
