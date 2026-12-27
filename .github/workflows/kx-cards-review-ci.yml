@@ -181,6 +181,11 @@ jobs:
           node scripts/test-assist-local-file-reading-browser.cjs || status=1
           node scripts/test-assist-creation-browser.cjs || status=1
           node scripts/test-assist-attachment-browser.cjs || status=1
+          node scripts/test-assist-report-preview-browser.cjs || status=1
+          node scripts/test-assist-request-routing-browser.cjs || status=1
+          node scripts/test-assist-product-form-browser.cjs || status=1
+          node scripts/test-assist-member-form-browser.mjs || status=1
+          node scripts/test-assist-private-guide-browser.cjs || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()

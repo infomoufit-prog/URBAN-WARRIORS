@@ -1,0 +1,14 @@
+# KOMBAX Assist: informes privados dentro del chat (review 27-12-2026)
+
+Base 510941e37bcb43c3b632409bc0ff01d2c67549eb, árbol 64b452ab36442c99a18892837cd10c33bac26f42. Ningún cambio en producción, Supabase real o Netlify.
+
+- `mountAssistReportPreview(host,{tenantRef,kind,eventId,isCurrent,onNavigate,locale})` devuelve disposer. Generar exige click explícito; PDF local, no mutaciones de base, no IA, no publicación/recibo/factura fiscal. Fecha de datos y fuente en PDF.
+- Club: roles dirección/secretaría/economía, flags v143 (Finance v2/dashboard/reports), dashboard v150 con club_id exacto y cantidades verificadas. Solo agregado de **cuotas**, no tesorería total. Histórico detallado y archivo formal requieren módulo nativo.
+- Marca/federación: bandera backend, identidad exacta y verificada con organization_finance, app_kx_org_finance_v1 y brandFinanceProjection, fuente manual y totales en moneda separada. Reutiliza motor financePdf, resumen o detalle completo hasta 200 movimientos. No mezcla ventas/tickets/Stripe; no fabrica un gráfico si el número supera precisión representable.
+- Events federado: ID de evento explícito seleccionado en contexto nativo, flag y roles, app_kx_event_federated_competition_report_v1 y modelo agregado estricto; PDF premium existente. Sin ID se abre módulo nativo. Eventos no federados no se certifican como informe federativo.
+- Personal/otros roles: si no hay informe directo autorizado, botón "Abrir informes originales" al contexto nativo. No expone datos de otro espacio; alumno/familia no consultan tesorería de club.
+- Frozen bearer no retry, autorización en cada lectura, verificación de cuenta/rol/perfil/locale y cambio A→B→A. Generación reconsulta antes de mostrar. Descarga reconsulta y compara huella, no descarga una vista antigua ni con permiso retirado; si datos cambiaron se limpia y requiere nueva generación. Expira a 60s, se destruye PDF/contenido al cerrar/cambiar contexto. private-pdf-viewer añade opción downloadEnabled=false: canvas PDF.js mismo origen, sin href/blob URL de bypass; otras vistas mantienen comportamiento por defecto.
+- 8 locales; no texto de registros en GPT. Se respeta configuración de flags vigente, no nuevo flag de producción. Integración del chat se coordina en rama del agente de routing.
+
+## Evidencia
+`KOMBAX_PUPPETEER_PATH=... KOMBAX_CHROMIUM_PATH=... node scripts/test-assist-report-preview-browser.cjs` en Chromium real con puppeteer-core 26.3.0: 5/5 PASS 360/390/430/768/1280. PDF A4 generado por motor real, canvas PDF.js, bytes reales en descarga interceptada; club/Marca/Federación/Events; cambio datos bloquea, 403 revocado, ABA destruye, DTO ajeno no se muestra, alumno handoff finanzas, 8 idiomas, sin red externa, sin mutaciones. Transporte RPC sintético y datos DEMO. No certifica Supabase real, Android físico ni todos los tipos de informes; no se ha emitido ni guardado documento fiscal.

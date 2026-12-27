@@ -948,7 +948,7 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "31d1362f6569fb7463588fc715470bdfdfb9899f9cd868685290c31d09557292",
+          "sha256": "df6553f31b61282e0e6762492f8e0126d41d1b89ed69fee62a1611b62f7f6ed7",
           "line": 1295
         },
         {
@@ -1192,7 +1192,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
           "line": 148
         },
         {
@@ -1247,7 +1247,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
           "line": 148
         }
       ],
@@ -1939,7 +1939,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
           "line": 148
         },
         {
@@ -2513,7 +2513,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
           "line": 148
         },
         {
@@ -3230,7 +3230,7 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "31d1362f6569fb7463588fc715470bdfdfb9899f9cd868685290c31d09557292",
+          "sha256": "df6553f31b61282e0e6762492f8e0126d41d1b89ed69fee62a1611b62f7f6ed7",
           "line": 1223
         }
       ],
@@ -3344,10 +3344,8 @@
         "Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.",
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
-        "Distingue Escaparate · Consultar, Venta · Comprar y Venta pendiente. Para consultar al vendedor de una ficha auténtica publicada inicia sesión; no hace falta Commerce activo para la consulta. Las fichas DEMO son informativas y no se convierten en pedidos.",
-        "En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada.",
-        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor.",
-        "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales."
+        "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
+        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3368,7 +3366,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
           "line": 148
         },
         {
@@ -3378,7 +3376,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "207389f2366b6bc76ea5521e07ccb424a5be95de2e136e37c167603445c9e811",
+          "sha256": "092d0346b7e850fb8ab02866a12053a50a19da207183e8403ffa5571feef0f81",
           "line": 2
         },
         {
@@ -3444,7 +3442,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
           "line": 148
         },
         {
@@ -3594,7 +3592,10 @@
         "Si necesitas interpretar una fotografía JPG, un lote de documentos, una consulta de cuentas o una orden ambigua, usa Gestión con GPT o Migrations en el mismo chat; conserva las fuentes y confirma los datos, no inventes una cifra ni la registres hasta revisar. Si no puede leer un dato, pregunta solo por el dato faltante.",
         "Las tareas locales y los formularios existentes no requieren una llamada GPT cuando la persona escribe los datos directamente; las gestiones asistidas por interpretación de GPT se registran en el canal de consumo autorizado. No uses la cuota de guía gratuita para procesar datos privados de una organización.",
         "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
-        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "En el chat, «Añadir un alumno» abre una preinscripción o ficha privada de un alumno ya matriculado (si tu rol lo permite). Revisa los datos, tutor cuando corresponda y disciplinas; confirma el guardado. No crea una cuenta ni envía una invitación automáticamente.",
+        "«Crear un producto» abre una ficha de Showcase con título, descripción, categoría, tipo, precio orientativo e imágenes. Confirma la vista previa para guardar el borrador y sus fotos; publicar o activar la venta requiere el proceso autorizado del módulo.",
+        "«Generar informe» permite consultar el resumen financiero autorizado de Club, Marca o Federación y el informe federativo disponible en Events. Revisa la vista previa PDF y descarga solo mientras el permiso y el contexto sigan vigentes. Otros informes enlazan al módulo que los genera.",
         "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
         "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
@@ -3613,8 +3614,7 @@
         "¿Necesitas ayuda? es un panel único, que conserva su estado recogido. Al cambiar cuenta, espacio o rol, Assist elimina la conversación privada anterior e ignora respuestas que llegan tarde. Solo propone opciones compatibles con permisos actuales.",
         "La guía contextual gratuita de la bandeja de inscripciones muestra qué requisitos faltan: relación y coordinación, evento y selección, confirmación y revisión. Enfoca los registros disponibles del propio espacio; no selecciona, transmite ni cobra por tu cuenta, ni envía nombres o fichas a GPT. Si la capacidad no está habilitada, consulta a Dirección.",
         "Para coordinación federación-club-evento, las guías gratuitas indican la identidad exacta, aval, afiliación, licencia, inscripción, consentimiento y control deportivo pendientes. En la revisión aislada DEMO 20211, Assist orienta hacia cada módulo y prepara, sin ejecutar una publicación, comunicación, cargo, migración real o alta delegada; no necesita enviar datos personales a GPT.",
-        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica.",
-        "La invitación ¿Necesitas ayuda? tiene su propia X para plegarla. Pulsar el avatar la recupera y abre Assist; cerrar el chat no vuelve a ocultarla permanentemente."
+        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -3637,7 +3637,7 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2",
+          "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db",
           "line": 380
         },
         {
@@ -3657,7 +3657,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "7978a7d571390eabc8c4eadda1ba7d0164f568d03578a8e80cab022c68de9c3c",
+          "sha256": "f75435e119f179eec5d3a5ca0339ebb5caa7c34fee9c63f9a40b2bb940738dbf",
           "line": 369
         },
         {
@@ -3682,7 +3682,7 @@
         },
         {
           "path": "web/js/ui/assist-workspace-tasks.js",
-          "sha256": "6090d1468ed03a7bdb98de3a1d597c5d80970f63854b7d406f0f87e082ec5133",
+          "sha256": "bfded26cae9d00b51132ae2b6163673dedee95c1fad403f6beed6cb3456500fc",
           "line": 1
         },
         {
@@ -3759,7 +3759,7 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2",
+          "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db",
           "line": 380
         },
         {
@@ -3869,7 +3869,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "207389f2366b6bc76ea5521e07ccb424a5be95de2e136e37c167603445c9e811",
+          "sha256": "092d0346b7e850fb8ab02866a12053a50a19da207183e8403ffa5571feef0f81",
           "line": 2
         },
         {

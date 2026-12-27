@@ -745,7 +745,7 @@ export const backend={
       throw new Error(humanError(error));
     }
   },
-  async upload(bucket,path,file,upsert=false){const out=await client.upload(bucket,path,file,upsert);state.pushTrace({kind:'storage',ok:true,label:`UPLOAD ${bucket}`,detail:path});return out;},
+  async upload(bucket,path,file,upsert=false,assertCurrent=null){const out=await client.upload(bucket,path,file,upsert,assertCurrent);state.pushTrace({kind:'storage',ok:true,label:`UPLOAD ${bucket}`,detail:path});return out;},
   async uploadResumable(bucket,path,file,{upsert=false,onProgress=null}={}){
     const started=performance.now();
     try{
@@ -757,7 +757,7 @@ export const backend={
       throw error;
     }
   },
-  async remove(bucket,path){const out=await client.remove(bucket,path);state.pushTrace({kind:'storage',ok:true,label:`DELETE ${bucket}`,detail:path});return out;},
+  async remove(bucket,path,assertCurrent=null){const out=await client.remove(bucket,path,assertCurrent);state.pushTrace({kind:'storage',ok:true,label:`DELETE ${bucket}`,detail:path});return out;},
   async signedUrl(bucket,path,expires=600){return client.signedUrl(bucket,path,expires)},
   async download(bucket,path,expires=600){const blob=await client.downloadSigned(bucket,path,expires);state.pushTrace({kind:'storage',ok:true,label:`DOWNLOAD ${bucket}`,detail:path});return blob;},
   async localAssetFile(path,options={}){return client.localAssetFile(path,options)},

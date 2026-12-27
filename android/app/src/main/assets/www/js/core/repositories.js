@@ -1,5 +1,6 @@
 import {saveInternalEventScoped} from './event-model-rpc.js';
 import {showcaseInquiryScopedRpc} from './showcase-inquiry-rpc.js';
+import {showcaseDraftScopedRpc} from './showcase-draft-scoped-rpc.js';
 import {inspectMigrationFiles} from './assist-attachments.js';
 import { backend } from './backend.js';
 import {supportPrivacyScopedRpc} from './support-privacy-rpc.js';
@@ -99,9 +100,10 @@ async function kombaxSocialMutation(operation,payload={}){
   invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);
   return response.data;
 }
-async function kombaxShowcaseMutation(operation,payload={}){
+async function kombaxShowcaseMutation(operation,payload={},assertCurrent=null){
   const requestId=crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  const response=await backend.globalWriteRpc('app_kombax_showcase_mutate_v067',{p_operation:operation,p_payload:{...payload,club_id:session()?.club_id||null},p_request_id:requestId});
+  const args={p_operation:operation,p_payload:{...payload,club_id:session()?.club_id||null},p_request_id:requestId};
+  const response=assertCurrent?await showcaseDraftScopedRpc('app_kombax_showcase_mutate_v067',args,assertCurrent):await backend.globalWriteRpc('app_kombax_showcase_mutate_v067',args);
   if(!response?.ok||response.operation!==operation||response.request_id!==requestId)throw new Error(`Respuesta KOMBAX Showcase no verificable para ${operation}.`);
   invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);
   return response.data;
@@ -198,7 +200,10 @@ async function syncPrivateAvatarToKombaxSocial(socialId,sourcePath=session()?.av
   const file=new File([blob],`avatar-publico-kombax.${ext}`,{type:mime,lastModified:Date.now()});
   return uploadKombaxSocialMedia(socialId,'avatar',file,{enAlbum:false});
 }
-async function uploadKombaxShowcaseImage(brandId,file){
+async function uploadKombaxShowcaseImage(brandId,file,assertCurrent=null){
+  const actor=session()?.id,account=accountContextKey(session());
+  const guard=()=>session()?.id===actor&&accountContextKey(session())===account&&(!assertCurrent||assertCurrent()===true);
+  if(!guard())throw Error('KX_ASSIST_CONTEXT_CHANGED');
   if(!session()?.id)throw new Error('Inicia sesión en KOMBAX.');
   if(!brandId)throw new Error('Selecciona el espacio de Showcase.');
   if(!file?.size)throw new Error('Selecciona una imagen.');
@@ -213,8 +218,9 @@ async function uploadKombaxShowcaseImage(brandId,file){
   if(!['image/jpeg','image/png','image/webp'].includes(prepared.file.type))throw new Error('No se pudo convertir la foto a un formato compatible con Showcase.');
   const ext=prepared.file.type==='image/png'?'png':prepared.file.type==='image/webp'?'webp':'jpg';
   const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
-  const path=`${session().id}/showcase/${brandId}/${Date.now()}-${token}.${ext}`;
-  await backend.upload('kombax-public-media',path,prepared.file,false);
+  if(!guard())throw Error('KX_ASSIST_CONTEXT_CHANGED');
+  const path=`${actor}/showcase/${brandId}/${Date.now()}-${token}.${ext}`;
+  await backend.upload('kombax-public-media',path,prepared.file,false,guard);
   return {path,url:backend.publicUrl('kombax-public-media',path)};
 }
 
@@ -1388,9 +1394,9 @@ export const repos={
     myItems:async(marca_id,limit=60)=>enrichShowcaseMedia(await rpcWithFallback(()=>backend.globalReadRpc('app_kombax_showcase_mis_elementos_v133',{p_marca_id:marca_id,p_limit:Math.min(200,Math.max(20,Number(limit)||60))}),()=>backend.globalReadRpc('app_kombax_showcase_mis_elementos_v054',{p_marca_id:marca_id}),'app_kombax_showcase_mis_elementos_v133')),
     saveBrand:(payload)=>kombaxShowcaseMutation('kombax.showcase.marca.guardar',payload),
     brandState:(marca_id,estado,verificada=false)=>kombaxShowcaseMutation('kombax.showcase.marca.estado',{marca_id,estado,verificada:verificada===true}),
-    saveItem:(payload)=>kombaxShowcaseMutation('kombax.showcase.elemento.guardar',payload),
-    uploadImage:(marca_id,file)=>uploadKombaxShowcaseImage(marca_id,file),
-    removeUploadedImage:(path)=>path&&String(path).startsWith(`${session()?.id}/showcase/`)?backend.remove('kombax-public-media',path):Promise.resolve(false),
+    saveItem:(payload,assertCurrent=null)=>kombaxShowcaseMutation('kombax.showcase.elemento.guardar',payload,assertCurrent),
+    uploadImage:(marca_id,file,assertCurrent=null)=>uploadKombaxShowcaseImage(marca_id,file,assertCurrent),
+    removeUploadedImage:(path,assertCurrent=null)=>path&&String(path).startsWith(`${session()?.id}/showcase/`)?backend.remove('kombax-public-media',path,assertCurrent):Promise.resolve(false),
     itemState:(elemento_id,estado,options={})=>kombaxShowcaseMutation('kombax.showcase.elemento.estado',{elemento_id,estado,destacado:options.destacado===true,etiqueta_destacada:options.etiqueta_destacada||''}),
     capacity:(provider_id,reconcile=true)=>backend.globalReadRpc('app_kombax_showcase_capacity_r72',{p_provider_id:provider_id,p_reconcile:reconcile===true}),
     reviews:(product_id,filter='recent',limit=50)=>backend.publicRpc('app_kombax_showcase_reviews_r73',{p_product_id:product_id,p_filter:filter,p_limit:Math.min(100,Math.max(1,Number(limit)||50))}),
@@ -1407,7 +1413,7 @@ export const repos={
     inquiryMessages:(inquiry_id,limit=150)=>backend.globalReadRpc('app_kx_showcase_history_r329',{p_inquiry_id:inquiry_id,p_limit:Math.min(300,Math.max(1,Number(limit)||150))}),
     inquirySend:(inquiry_id,mensaje,assertCurrent)=>showcaseInquiryScopedRpc('app_kombax_showcase_inquiry_send_r58',{p_inquiry_id:inquiry_id,p_mensaje:String(mensaje||'').trim()},assertCurrent),
     saveCommerce:(item_id,payload)=>backend.globalWriteRpc('app_showcase_commerce_mutate_v259',{p_item_id:item_id,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
-    saveListingMeta:(item_id,payload)=>backend.globalWriteRpc('app_showcase_listing_meta_mutate_r628',{p_item_id:item_id,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
+    saveListingMeta:(item_id,payload,assertCurrent=null)=>{const args={p_item_id:item_id,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`};return assertCurrent?showcaseDraftScopedRpc('app_showcase_listing_meta_mutate_r628',args,assertCurrent):backend.globalWriteRpc('app_showcase_listing_meta_mutate_r628',args);},
     sellerDashboard:(provider_id)=>backend.globalReadRpc('app_showcase_seller_dashboard_r628',{p_provider_id:provider_id}),
     finance:(provider_id)=>backend.globalReadRpc('app_kombax_showcase_finance_r65',{p_provider_id:provider_id}),
     stockMovements:(provider_id,product_id=null,limit=150)=>backend.globalReadRpc('app_kombax_showcase_stock_movements_r65',{p_provider_id:provider_id,p_product_id:product_id,p_limit:limit}),
@@ -1493,6 +1499,7 @@ export const repos={
     freeHelpStatus:(tenant_ref)=>backend.invokeFunction('kombax-usage-help',{action:'status',tenant_ref},15000),
     freeHelpChat:(message,request_id,tenant_ref,usage_history=[])=>backend.invokeFunction('kombax-usage-help',{message,request_id,tenant_ref,usage_history,locale:getLocale()},65000),
     usageHelpStatus:(tenant_ref)=>backend.invokeFunction('kombax-assist-r38',{action:'usage_status',tenant_ref},15000),
+    managementStatus:(tenant_ref)=>backend.invokeFunction('kombax-assist-r38',{action:'management_status',tenant_ref},15000),
     tickets:(tenant_ref=null,limit=50)=>backend.globalReadRpc('app_kombax_customer_ops_tickets_r60',{p_tenant_ref:tenant_ref,p_limit:Math.min(100,Math.max(1,Number(limit)||50))}),
     supportTickets:(limit=50)=>backend.globalReadRpc('app_kombax_customer_ops_tickets_v211',{p_limit:Math.min(100,Math.max(1,Number(limit)||50))}),
     supportGuidedStatus:(ticket_id)=>backend.globalReadRpc('app_kombax_support_guided_status_r60',{p_ticket_id:ticket_id}),
@@ -1511,7 +1518,7 @@ export const repos={
     migrationCatalog:(tenantRef)=>backend.globalReadRpc('app_kombax_assist_identity_context_fix16',{p_tenant_ref:tenantRef}),
     migrationRecords:(ticket_id)=>backend.globalReadRpc('app_kombax_migration_records_v271',{p_ticket_id:ticket_id}),
     migrationImport:(ticket_id,request_id,records)=>backend.globalWriteRpc('app_kombax_migration_import_v271',{p_ticket_id:ticket_id,p_request_id:request_id,p_records:records}),
-    chat:(ticket_id,message,specialty='management',client_request_id=(crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`),usage_history=[])=>backend.invokeFunction('kombax-assist-r38',{ticket_id,message,specialty,client_request_id,user_locale:getLocale(),...(specialty==='usage'?{usage_history}:{})},70000),
+    chat:(ticket_id,message,specialty='management',client_request_id=(crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`),usage_history=[],options={})=>backend.invokeFunction('kombax-assist-r38',{ticket_id,message,specialty,client_request_id,user_locale:getLocale(),...(specialty==='usage'?{usage_history}:{}),...(options?.management_requested===true&&options?.management_consent===true&&specialty!=='usage'?{management_requested:true,management_consent:true,tenant_ref:options.tenant_ref}:{})},70000),
     async stageMigrationFiles(ticket_id,files=[],onProgress=null,isCurrent=()=>true){
       const uid=session()?.id;if(!uid)throw new Error('AUTH_REQUIRED');
       const mimeByExt={pdf:'application/pdf',csv:'text/csv',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};

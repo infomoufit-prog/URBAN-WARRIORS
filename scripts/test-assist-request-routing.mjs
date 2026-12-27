@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {classifyAssistRequest as R,managementEntitlement as E,isReportPreviewRequest as P} from '../web/js/core/assist-request-routing.js';
+import {assistRoutingCopy} from '../web/js/i18n/assist-routing-copy.js';
+for(const q of ['Qué es una cuota','Cómo funciona Showcase','Dónde veo mis pagos','Cuánto cuesta Premium','Recuperar contraseña','What is a fee','How do I create a club'])assert.equal(R(q),'information',q);
+for(const q of ['Analiza mis cuentas','Interpreta el balance de mi club','Cuánto debo','Prepara una campaña de marketing para el evento con una estrategia','Crea un evento y cobra 15 euros','Analyze my payments','Resume los pagos pendientes'])assert.equal(R(q),'management',q);
+for(const q of ['Crea un alumno','Crea una clase','Crea un producto','Crea una campaña de marketing'])assert.equal(R(q),'native',q);
+for(const q of ['Lee este JPG','Analiza el PDF','Importa el Excel','Revisa los archivos adjuntos'])assert.equal(R(q),'file',q);
+assert.equal(R('Necesito ayuda'),'clarify');assert.equal(R('contraseña: abc123'),'sensitive');assert.equal(R('lee esto',{fileSelected:true}),'file');
+assert.equal(P('Generar informe financiero PDF'),true);assert.equal(P('Interpreta informe financiero'),false);
+const base={tenantRef:'club:a',userId:'actor',status:{ok:true,management:'20231',tenant_ref:'club:a',user_id:'actor',ai_configured:true,management_allowed:true},credits:{tenant_ref:'club:a',available:20,trial:false},allowance:{allowance_remaining:2}};
+assert.equal(E(base),'ready');assert.equal(E({...base,status:{...base.status,user_id:'other'}}),'scope');assert.equal(E({...base,status:{...base.status,tenant_ref:'club:b'}}),'scope');assert.equal(E({...base,status:{...base.status,ai_configured:false}}),'configuration');assert.equal(E({...base,status:{...base.status,management_allowed:false}}),'permission');assert.equal(E({...base,credits:{...base.credits,available:0}}),'credits');assert.equal(E({...base,allowance:{allowance_remaining:0}}),'allowance');assert.equal(E({...base,credits:{...base.credits,trial:true}}),'credits');assert.equal(E({...base,credits:{...base.credits,tenant_ref:'club:b'}}),'permission');
+for(const loc of ['es','en','fr','it','pt','de','fil','th'])for(const k of ['modeNote','consent','permission','configuration','credits','fileNotice','clarify','native','failed'])assert.ok(assistRoutingCopy(k,loc));
+console.log('PASS free info, native handoff, management, attachments, ambiguity, sensitive data and exact entitlement');

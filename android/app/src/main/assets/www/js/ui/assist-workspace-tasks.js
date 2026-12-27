@@ -57,6 +57,7 @@ function renderValue(parent,value,spec,locale,depth=0){
  if(['number','string','boolean'].includes(typeof value)&&!UUID.test(String(value))){parent.append(element('p',String(value)));}
 }
 export function workspaceTaskAvailable(locale='es'){const ctx=source(locale,()=>false);return [...clubWorkflows,...brandWorkflows,...federationEventWorkflows,...personalWorkflows].some(spec=>matches(spec,ctx));}
+export function workspaceTaskIdAvailable(id,locale='es'){const ctx=source(locale,()=>false);return [...clubWorkflows,...brandWorkflows,...federationEventWorkflows,...personalWorkflows].some(spec=>spec.id===id&&matches(spec,ctx));}
 export function workspaceTaskSuggestion(question,locale='es'){const ctx=source(locale,()=>false);const entries=[...clubWorkflows,...brandWorkflows,...federationEventWorkflows,...personalWorkflows].filter(s=>matches(s,ctx));return suggestAssistWorkflow(question,entries.map(spec=>({id:spec.id,label:label(spec,spec.labelKey,locale)})));}
 export function mountWorkspaceTasks({target,results,locale,isCurrent,onTab,close,clubRoutes,enabled=true}){
  const C=k=>assistWorkspaceCopy(k,locale);let generation=0,prepared=null,chosen=null,active=true;
@@ -84,5 +85,6 @@ export function mountWorkspaceTasks({target,results,locale,isCurrent,onTab,close
  picker.onchange=select;
  const cleanup=()=>{active=false;discard();};
  cleanup.suggest=question=>{if(!live()||prepared)return false;const id=suggestAssistWorkflow(question,entries.map(spec=>({id:spec.id,label:label(spec,spec.labelKey,locale)})));if(!id)return false;picker.value=id;select();return true;};
+ cleanup.selectId=id=>{if(!live()||prepared||!entries.some(spec=>spec.id===id))return false;picker.value=id;select();return true;};
  return cleanup;
 }

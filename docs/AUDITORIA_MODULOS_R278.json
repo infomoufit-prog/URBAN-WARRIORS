@@ -817,7 +817,7 @@
     },
     {
       "path": "web/js/modules/customer-operations.js",
-      "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2",
+      "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db",
       "lines": 651,
       "exports": [
         {
@@ -4627,8 +4627,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "207389f2366b6bc76ea5521e07ccb424a5be95de2e136e37c167603445c9e811",
-      "lines": 127,
+      "sha256": "092d0346b7e850fb8ab02866a12053a50a19da207183e8403ffa5571feef0f81",
+      "lines": 131,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -4724,32 +4724,32 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439",
-      "lines": 887,
+      "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6",
+      "lines": 889,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 172
+          "line": 174
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 223
+          "line": 225
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 327
+          "line": 329
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 810
+          "line": 812
         },
         {
           "name": "renderMyShowcase",
-          "line": 815
+          "line": 817
         },
         {
           "name": "renderShowcase",
-          "line": 860
+          "line": 862
         }
       ],
       "repositories": [
@@ -5490,7 +5490,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "7978a7d571390eabc8c4eadda1ba7d0164f568d03578a8e80cab022c68de9c3c"
+      "sha256": "f75435e119f179eec5d3a5ca0339ebb5caa7c34fee9c63f9a40b2bb940738dbf"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
@@ -5518,11 +5518,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "ac970b1d4abf39ee3e4811862064af7423085f48f19a6ce5c705bea828ddb855"
+      "sha256": "fe59b27b9742f39fe29f697f257319893f888ec7f0282a5b66037fc933b1bd7e"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "ac970b1d4abf39ee3e4811862064af7423085f48f19a6ce5c705bea828ddb855"
+      "sha256": "fe59b27b9742f39fe29f697f257319893f888ec7f0282a5b66037fc933b1bd7e"
     }
   ]
 }

@@ -19,6 +19,8 @@ export default {
     "messages": "Up to {{count}} messages from you per conversation."
   },
   "thread": {
+    "verifiedSubtitle": "Intelligente Verwaltungshilfe · geprüfte Fragen und Aufgaben im Chat.",
+    "managementBanner": "Ihr Verwaltungsassistent: Kontext analysieren und Aufgaben zur Prüfung und Bestätigung vorbereiten.",
     "assistant": "KOMBAX ASSIST",
     "you": "YOU",
     "copilot": "Management copilot",

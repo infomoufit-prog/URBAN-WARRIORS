@@ -1520,7 +1520,8 @@
         "Para comprar o hacer un pedido, inicia sesión o crea una cuenta. Abrir el detalle no genera un pedido.",
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
-        "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales."
+        "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
+        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1612,8 +1613,14 @@
       "steps": [
         "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
         "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
+        "Distingue Consulta gratuita, que explica el uso de KOMBAX, de Gestión con GPT, que interpreta información autorizada y prepara acciones. Una petición de gestión puede iniciar desde la conversación gratuita; antes de procesar con GPT comprueba permiso, saldo y autorización de consumo.",
+        "Si necesitas interpretar una fotografía JPG, un lote de documentos, una consulta de cuentas o una orden ambigua, usa Gestión con GPT o Migrations en el mismo chat; conserva las fuentes y confirma los datos, no inventes una cifra ni la registres hasta revisar. Si no puede leer un dato, pregunta solo por el dato faltante.",
+        "Las tareas locales y los formularios existentes no requieren una llamada GPT cuando la persona escribe los datos directamente; las gestiones asistidas por interpretación de GPT se registran en el canal de consumo autorizado. No uses la cuota de guía gratuita para procesar datos privados de una organización.",
         "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
-        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "En el chat, «Añadir un alumno» abre una preinscripción o ficha privada de un alumno ya matriculado (si tu rol lo permite). Revisa los datos, tutor cuando corresponda y disciplinas; confirma el guardado. No crea una cuenta ni envía una invitación automáticamente.",
+        "«Crear un producto» abre una ficha de Showcase con título, descripción, categoría, tipo, precio orientativo e imágenes. Confirma la vista previa para guardar el borrador y sus fotos; publicar o activar la venta requiere el proceso autorizado del módulo.",
+        "«Generar informe» permite consultar el resumen financiero autorizado de Club, Marca o Federación y el informe federativo disponible en Events. Revisa la vista previa PDF y descarga solo mientras el permiso y el contexto sigan vigentes. Otros informes enlazan al módulo que los genera.",
         "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
         "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
@@ -1667,7 +1674,8 @@
         "El análisis general de Assist no admite cualquier formato ni sustituye OCR. Para un CSV revisa el resultado local y confirma en el formulario. PDF de archivo de club solo texto seleccionable e indexado; Marca/Federación consultan metadatos. No afirmes que una imagen escaneada se ha leído.",
         "Si las inscripciones ya constan en Club o Events, no vuelvas a cargar Excel ni introducirlas a mano. Desde Compartir inscripciones, Assist orienta sobre el evento correcto y las fichas ya disponibles; el responsable revisa y confirma. Si el registro o la autorización no existe, la guía indica el paso pendiente; no crea una ficha ficticia ni activa la transferencia automática.",
         "En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales.",
-        "En los adjuntos del chatbot Assist, analiza primero XLSX y CSV, PDF con texto e imágenes compatibles, con revisión local. Un PDF escaneado, XLS antiguo o DOCX no se da por leído; usa un formato compatible o la vía de revisión autorizada."
+        "En los adjuntos del chatbot Assist, analiza primero XLSX y CSV, PDF con texto e imágenes compatibles, con revisión local. Un PDF escaneado, XLS antiguo o DOCX no se da por leído; usa un formato compatible o la vía de revisión autorizada.",
+        "Los documentos complejos, fotos de listados y archivos múltiples se preparan en Migrations; antes del análisis GPT verifica la autorización y consumo de tokens. Revisa cada fila, dato incompleto o duplicado antes de incorporar."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

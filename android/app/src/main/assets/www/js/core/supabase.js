@@ -97,8 +97,9 @@ export class SupabaseClient {
     if(!res.ok){const text=await res.text().catch(()=>'');let body=null;try{body=text?JSON.parse(text):null}catch{body=text}const message=body&&typeof body==='object'?[body.message,body.detail,body.error].filter(Boolean).join(' · '):String(body||`HTTP ${res.status}`);if(res.status===401){this.clear();throw new AuthExpiredError();}const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;throw err;}
     return res.blob();
   }
-  async upload(bucket,path,file,upsert=false){
-    await this.fresh(); if(!this.session?.access_token)throw new AuthExpiredError();
+  async upload(bucket,path,file,upsert=false,assertCurrent=null){
+    const actor=this.session?.user?.id;const check=()=>{if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor))throw Error('KX_ASSIST_CONTEXT_CHANGED');};check();
+    await this.fresh();check(); if(!this.session?.access_token)throw new AuthExpiredError();
     const url=`${this.url}/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`;
     const ctrl=new AbortController();const timeoutMs=Math.min(120000,Math.max(30000,30000+Math.ceil(Number(file.size||0)/262144)*1000));const timeout=setTimeout(()=>ctrl.abort(),timeoutMs);let res;
     try{res=await fetch(url,{method:'POST',headers:{apikey:this.key,Authorization:`Bearer ${this.session.access_token}`,'Content-Type':file.type||'application/octet-stream','x-upsert':upsert?'true':'false'},body:file,signal:ctrl.signal});}
@@ -169,7 +170,7 @@ export class SupabaseClient {
     onProgress?.(Number(file.size),Number(file.size));
     return {Key:path,resumable:true};
   }
-  async remove(bucket,path){await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();return this.request(`/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`,{method:'DELETE'});}
+  async remove(bucket,path,assertCurrent=null){const target=`/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`;if(assertCurrent){const actor=this.session?.user?.id;const check=()=>{if(assertCurrent()!==true||!actor||this.session?.user?.id!==actor||!this.session?.access_token)throw Error('KX_ASSIST_CONTEXT_CHANGED');};check();await this.fresh();check();const authorization=`Bearer ${this.session.access_token}`;const res=await fetch(this.url+target,{method:'DELETE',headers:{apikey:this.key,Authorization:authorization},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(25000)});check();if(!res.ok)throw Error('KX_ASSIST_CLEANUP_UNCONFIRMED');return res.json().catch(()=>({}));}await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();return this.request(target,{method:'DELETE'});}
   async signedUrl(bucket,path,expiresIn=600){const b=await this.request(`/storage/v1/object/sign/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`,{method:'POST',body:JSON.stringify({expiresIn})});const u=b.signedURL||b.signedUrl||b.url;return u?.startsWith('http')?u:`${this.url}/storage/v1${u}`}
   async downloadSigned(bucket,path,expiresIn=600){const url=await this.signedUrl(bucket,path,expiresIn);const res=await fetch(url);if(!res.ok)throw new Error(`No se pudo descargar el archivo (HTTP ${res.status})`);return res.blob()}
   async localAssetFile(path,{name='',type=''}={}){const res=await fetch(path,{cache:'no-store'});if(!res.ok)throw new Error(`No se pudo leer el asset local (HTTP ${res.status}).`);const blob=await res.blob();const fileName=name||String(path||'asset').split('/').pop()||'asset';return new File([blob],fileName,{type:type||blob.type||'application/octet-stream'});}

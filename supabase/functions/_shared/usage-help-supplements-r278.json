@@ -569,7 +569,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 8,
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439"
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6"
         }
       ],
       "review_status": "source_reviewed"
@@ -613,7 +613,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 43,
-          "sha256": "cdf030b16bb5f04d9a006f1d287dd33dc1967cee4cd72e943431b31d1c6c9439"
+          "sha256": "73c8563265d4b20f3abf15c5987c6a7f5edd883c4d6bee0770149f0c94ddb8d6"
         }
       ],
       "review_status": "source_reviewed"
@@ -881,11 +881,11 @@
         {
           "path": "web/js/modules/customer-operations.js",
           "line": 3,
-          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2"
+          "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db"
         },
         {
           "path": "web/js/ui/assist-workspace-tasks.js",
-          "sha256": "6090d1468ed03a7bdb98de3a1d597c5d80970f63854b7d406f0f87e082ec5133",
+          "sha256": "bfded26cae9d00b51132ae2b6163673dedee95c1fad403f6beed6cb3456500fc",
           "line": 1
         },
         {
@@ -942,11 +942,11 @@
         {
           "path": "web/js/modules/customer-operations.js",
           "line": 56,
-          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2"
+          "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db"
         },
         {
           "path": "web/js/ui/assist-workspace-tasks.js",
-          "sha256": "6090d1468ed03a7bdb98de3a1d597c5d80970f63854b7d406f0f87e082ec5133",
+          "sha256": "bfded26cae9d00b51132ae2b6163673dedee95c1fad403f6beed6cb3456500fc",
           "line": 1
         },
         {
@@ -1000,7 +1000,7 @@
         {
           "path": "web/js/modules/customer-operations.js",
           "line": 3,
-          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2"
+          "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db"
         }
       ],
       "review_status": "source_reviewed"
