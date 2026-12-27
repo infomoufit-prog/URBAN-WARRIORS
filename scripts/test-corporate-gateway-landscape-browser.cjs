@@ -45,6 +45,7 @@ const server=http.createServer(async(req,res)=>{
    await page.setViewportSize({width,height});
    await page.evaluate(()=>window.scrollTo(0,0));
    await video.waitFor({state:'attached'});
+   await video.scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v&&!v.paused&&v.readyState>=2&&v.classList.contains('kx-corporate-cover-playing');});
    const info=await page.evaluate(()=>{
     const v=document.querySelector('.kx-corporate-cover-video'),m=document.querySelector('.gateway-entry-media'),s=document.querySelector('.gateway-entry-visual'),i=document.querySelector('.gateway-intro'),t=document.querySelector('.gateway-topline'),p=document.querySelector('.gateway-paths');
@@ -57,7 +58,10 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(info.fit,'contain');assert.equal(info.posterFit,'contain');assert.equal(info.transform,'none');assert.equal(info.position,'relative');
     assert.ok(Math.abs(info.v.width/info.v.height-16/9)<0.035,'Video geometry is 16:9');
     if(width<=620||(width<height&&width<=900))assert.ok(info.i.top>=info.s.bottom-1,'Stacked intro below video');
-    else assert.ok(info.i.right<=info.s.left+1,'Intro and video do not overlap');
+    else {
+     assert.ok(Math.abs(info.s.left-info.p.left)<2&&Math.abs(info.s.width-info.p.width)<2,'Video spans full hero width');
+     assert.ok(info.i.bottom<=info.s.top+1,'Intro and video remain in flow, without occlusion');
+    }
     assert.ok(info.s.top>=info.t.bottom-1&&info.p.top>=Math.max(info.s.bottom,info.i.bottom)-1,'Header, stage and actions follow document flow');
     assert.ok(info.s.left>=0&&info.s.right<=width&&info.v.bottom<=info.s.bottom+1,'Entire video inside stage');
     if(width>height&&height<=700){
@@ -71,15 +75,17 @@ const server=http.createServer(async(req,res)=>{
     await page.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v.paused&&!v.getAttribute('src');});
     assert.ok(await page.locator('.gateway-entry-media img').isVisible(),'Static fallback remains visible');
     await page.emulateMedia({reducedMotion:'no-preference'});
+    await video.scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>!document.querySelector('.kx-corporate-cover-video').paused);
    }
+   await video.scrollIntoViewIfNeeded();
    await page.locator('.kx-corporate-cover-toggle').waitFor({state:'visible'});
    for(const selector of ['.kx-corporate-cover-toggle','#gateway-account-login','#gateway-club','#gateway-direct','#gateway-marketplace','#gateway-events-entry']){
     const el=page.locator(selector);await el.scrollIntoViewIfNeeded();
     assert.ok(await el.isVisible(),selector+' accessible');
     const r=await el.boundingBox();assert.ok(r.x>=-1&&r.x+r.width<=width+1,selector+' no clipping');
    }
-   await page.evaluate(()=>window.scrollTo(0,0));
+   await video.scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v&&!v.paused&&v.readyState>=2&&v.classList.contains('kx-corporate-cover-playing');});
    if(process.env.KOMBAX_GATEWAY_SCREENSHOTS)await page.screenshot({path:path.join(process.env.KOMBAX_GATEWAY_SCREENSHOTS,`gateway-${width}x${height}.png`)});
    console.log(`PASS actual public gateway ${width}x${height} (${substitute?'local WebM transcode':'committed MP4'})`);
@@ -136,6 +142,8 @@ const server=http.createServer(async(req,res)=>{
   const failPage=await browser.newPage({viewport:{width:844,height:390},locale:'es-ES',reducedMotion:'no-preference',serviceWorkers:'block'});
   await failPage.route('**/*',route=>route.request().url().startsWith(origin+'/')||route.request().url().startsWith('blob:')?route.continue():route.abort());
   await failPage.goto(origin+'/');
+  await failPage.bringToFront();
+  await failPage.locator('.gateway-entry-visual').scrollIntoViewIfNeeded();
   // Native media requests may not emit Playwright response events. Verify the
   // real HTTP server received the MP4 request and deliberately returned 404.
   for(let i=0;i<100&&rejectedMediaRequests===0;i++)await new Promise(r=>setTimeout(r,100));

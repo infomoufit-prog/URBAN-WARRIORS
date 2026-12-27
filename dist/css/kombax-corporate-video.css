@@ -23,14 +23,14 @@
   .kx-corporate-cover-video{display:none!important;}
 }
 
-/* Corporate gateway: a dedicated 16:9 stage at all widths, with copy and
-   actions in document flow. Neither poster nor video is magnified to cover
-   the full scrollable gateway. */
+/* Corporate gateway: full-width 16:9 video below the introduction.
+   Header, text, media and access cards stay in document flow. No text
+   covers the media; portrait keeps the existing media-first order. */
   .kombax-gateway.gateway-premium[data-kombax-view="gateway"]{
     padding:max(clamp(8px,1.3vw,24px),env(safe-area-inset-top)) max(clamp(8px,1.3vw,24px),env(safe-area-inset-right)) max(clamp(8px,1.3vw,24px),env(safe-area-inset-bottom)) max(clamp(8px,1.3vw,24px),env(safe-area-inset-left));
   }
   .kombax-gateway.gateway-premium[data-kombax-view="gateway"]>.gateway-brand-stage{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto;
     grid-auto-rows:auto;
     align-content:start;
@@ -52,7 +52,7 @@
     grid-column:2;grid-row:1;max-width:100%;margin:0;
   }
   .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-entry-visual{
-    position:relative;inset:auto;grid-column:2;grid-row:2;
+    position:relative;inset:auto;grid-column:1/-1;grid-row:3;
     width:100%;height:auto;min-height:0;aspect-ratio:16/9;
     align-self:start;margin:0;border-radius:16px;
     mask-image:none;background:#07090c;
@@ -73,8 +73,10 @@
     display:none;
   }
   .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-intro{
-    grid-column:1;grid-row:2;align-self:center;max-width:none;
+    grid-column:1/-1;grid-row:2;align-self:start;justify-self:start;
+    width:100%;max-width:100%;box-sizing:border-box;
     margin:0;padding:0;background:none;
+    color:#fff;
   }
   .kombax-gateway[data-kombax-view="gateway"] .gateway-intro h1{
     font-size:clamp(28px,3.5vw,44px);line-height:1.04;margin-block:8px 12px;
@@ -100,13 +102,24 @@
     min-height:44px;
   }
 
+/* Pause/resume stays close to the visible video rather than the intro
+   above the fold: its only occlusion is a small explicit control. */
+@media(min-width:621px) and (orientation:landscape),(min-width:901px){
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-intro>.kx-corporate-cover-toggle{
+    position:absolute;top:calc(100% + clamp(12px,2vw,24px) + 10px);
+    right:10px;margin:0;z-index:5;
+  }
+}
+
 /* Stack at narrow widths and on portrait tablets; never shrink text to fit. */
 @media (max-width:620px),(orientation:portrait) and (max-width:900px){
   .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-entry-visual{
     grid-column:1/-1;grid-row:2;
   }
   .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-intro{
-    grid-column:1/-1;grid-row:3;
+    grid-column:1/-1;grid-row:3;align-self:start;
+    width:100%;margin:0;padding:0;border:0;border-radius:0;
+    background:none;box-shadow:none;
   }
 }
 
