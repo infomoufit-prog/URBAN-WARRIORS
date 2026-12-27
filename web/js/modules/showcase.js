@@ -98,7 +98,8 @@ async function openCatalogItem(item,{purchaseIntent=null}={}){
       if(detail?.id===fresh.id&&!isInternalShowcaseItem(detail))return openItem(detail,{isCurrent:active,publicCommercialMode:fresh.commercialMode,publicPendingReason:fresh.commercialPendingReason,purchaseIntent});
       fresh.canContinue=false;
     }
-    openDetail({title:fresh.nombre,subtitle:fresh.marca_nombre,className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${fresh.imagen_url?`<img src="${esc(fresh.imagen_url)}" alt="" referrerpolicy="no-referrer">`:categoryIcon(fresh.categoria_slug)}</div><div>${marketModeHtml(fresh.commercialMode)}<p>${esc(fresh.descripcion||fresh.resumen)}</p>${fresh.precio_orientativo==null?'':`<div class="showcase-reference-price"><span>${esc(t('showcase.labels.referencePrice'))}</span><strong>${esc(new Intl.NumberFormat(kxGetLocale(),{style:'currency',currency:fresh.moneda}).format(fresh.precio_orientativo))}</strong></div>`}<p>${esc(publicInfo(fresh))}</p></div></div>`,actions:''});
+    const modal=openDetail({title:fresh.nombre,subtitle:fresh.marca_nombre,className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${fresh.imagen_url?`<img src="${esc(fresh.imagen_url)}" alt="" referrerpolicy="no-referrer">`:categoryIcon(fresh.categoria_slug)}</div><div>${marketModeHtml(fresh.commercialMode)}<p>${esc(fresh.descripcion||fresh.resumen)}</p>${fresh.precio_orientativo==null?'':`<div class="showcase-reference-price"><span>${esc(t('showcase.labels.referencePrice'))}</span><strong>${esc(new Intl.NumberFormat(kxGetLocale(),{style:'currency',currency:fresh.moneda}).format(fresh.precio_orientativo))}</strong></div>`}<p>${esc(publicInfo(fresh))}</p></div></div>`,actions:fresh.demo?`<button type="button" class="btn btn-showcase kx-showcase-card-inquiry" id="kx-showcase-detail-demo-inquiry">${icon('message',{size:16})} ${esc(buyerActionCopy('demoAsk'))}</button>`:''});
+    if(fresh.demo)modal.wrap.querySelector('#kx-showcase-detail-demo-inquiry')?.addEventListener('click',()=>{modal.close();void openCatalogInquiry(fresh);});
   }catch(error){if(active())setError(error);}
 }
 
@@ -115,6 +116,7 @@ async function openCatalogInquiry(item){
     if(!visible())return;
     if(!fresh){toast(t('showcase.empty.catalogTitle'),'warning');return;}
     if(fresh.demo){openShowcaseDemoInquiry(fresh);return;}
+    if(item.demo){toast(buyerActionCopy('demoChanged'),'warning');return;}
     if(!fresh.canContinue||!current())return;
     const detail=await repos.kombaxShowcase.exactDetail(fresh.id);
     if(!visible()||!current())return;
