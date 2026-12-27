@@ -19,6 +19,8 @@ export default {
     "messages": "Up to {{count}} messages from you per conversation."
   },
   "thread": {
+    "verifiedSubtitle": "Assistência inteligente à gestão · consultas e tarefas verificadas no chat.",
+    "managementBanner": "O seu copiloto de gestão: analisa o contexto e prepara tarefas para rever e confirmar.",
     "assistant": "KOMBAX ASSIST",
     "you": "YOU",
     "copilot": "Management copilot",
