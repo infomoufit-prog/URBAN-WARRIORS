@@ -1,7 +1,7 @@
-// Corporate visual covers only. The original, authorized MP4 is not yet attached.
-// Do not turn this on until the verified 123391.mp4 derivative is committed at src.
+// Corporate visual covers only. CEO-authorized 123392.mp4, optimized web derivative.
+// Keep the existing versioned URL; candidate QA must verify actual playback.
 export const CORPORATE_COVER = Object.freeze({
-  ready: false,
+  ready: true,
   src: new URL('../../assets/brand/kombax-corporate-123391.mp4', import.meta.url).href,
   poster: new URL('../../assets/brand-heroes/gateway-kombax-community.webp', import.meta.url).href
 });

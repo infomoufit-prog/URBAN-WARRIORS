@@ -6,7 +6,7 @@ const http=require('node:http');
 const fs=require('node:fs/promises');
 const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
 const WEB=path.resolve(__dirname,'../web');
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg','.png':'image/png','.woff2':'font/woff2'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg','.png':'image/png','.woff2':'font/woff2','.mp4':'video/mp4'};
 const fixture='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">'+
  ['app.css','kombax-premium.css','kombax-prepilot-r88.css','kombax-ux-r93.css','kombax-ui-stabilization-r60.css','kombax-corporate-video.css'].map(n=>'<link rel="stylesheet" href="/css/'+n+'">').join('')+
  '</head><body><div id="app"></div><div style="height:1400px" aria-hidden="true"></div></body></html>';
@@ -16,7 +16,14 @@ const server=http.createServer(async(req,res)=>{
   if(pathname==='/'){res.setHeader('content-type','text/html');return res.end(fixture);}
   const filename=path.resolve(WEB,'.'+decodeURIComponent(pathname));
   if(!filename.startsWith(WEB+path.sep)){res.statusCode=404;return res.end();}
-  const b=await fs.readFile(filename);res.setHeader('content-type',types[path.extname(filename)]||'application/octet-stream');res.end(b);
+  const b=await fs.readFile(filename);res.setHeader('content-type',types[path.extname(filename)]||'application/octet-stream');
+  if(path.extname(filename)==='.mp4'){
+   res.setHeader('Accept-Ranges','bytes');
+   const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+   if(range){const start=Number(range[1]),end=range[2]?Math.min(Number(range[2]),b.length-1):b.length-1;if(start>end||start>=b.length){res.statusCode=416;res.setHeader('Content-Range','bytes */'+b.length);return res.end();}res.statusCode=206;res.setHeader('Content-Range','bytes '+start+'-'+end+'/'+b.length);res.setHeader('Content-Length',end-start+1);return res.end(b.subarray(start,end+1));}
+   res.setHeader('Content-Length',b.length);
+  }
+  res.end(b);
  }catch{res.statusCode=404;res.end();}
 });
 (async()=>{
@@ -89,8 +96,25 @@ const server=http.createServer(async(req,res)=>{
    await page.evaluate(()=>window.kxStop());
    assert.equal(await page.locator('.kx-corporate-cover-video').count(),0);
    assert.equal(remoteMedia.length,0,'Original absent: never fetch a substitute or nonexistent asset');
+   // Test the committed MP4 via the real controller, not only a synthetic recording.
+   await page.evaluate(async()=>{
+    const {CORPORATE_COVER}=await import('/js/core/corporate-video-model.js');
+    const {installCorporateVideo}=await import('/js/ui/corporate-video.js');
+    if(!CORPORATE_COVER.ready)throw Error('Committed corporate asset must be enabled in candidate');
+    window.kxStop=installCorporateVideo(document.getElementById('app'));
+    window.kxSetRoute('gateway');
+   });
+   await page.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v&&!v.paused&&v.readyState>=2&&v.currentTime>0.15;});
+   const real=page.locator('.kx-corporate-cover-video');
+   assert.ok(await real.evaluate(v=>v.loop&&v.muted&&v.playsInline&&Math.abs(v.duration-16)<0.15&&v.videoWidth===960&&v.videoHeight===540),'Authorized MP4 metadata and loop');
+   assert.ok(remoteMedia.length>0,'Committed MP4 requested');
+   if(width===390){
+    await real.evaluate(v=>{v.currentTime=v.duration-0.7;});
+    await page.waitForFunction(()=>{const v=document.querySelector('.kx-corporate-cover-video');return v&&!v.seeking&&v.currentTime<1.5&&!v.paused;},{},{timeout:20000});
+   }
+   await page.evaluate(()=>window.kxStop());
    await page.close();
-   console.log('PASS corporate video fixture '+width+'px');
+   console.log('PASS corporate video synthetic + authorized MP4 '+width+'px');
   }
  }finally{await browser.close();server.close();}
 })().catch(err=>{console.error(err);server.close();process.exitCode=1;});

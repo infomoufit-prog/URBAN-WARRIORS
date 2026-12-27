@@ -22,3 +22,7 @@ The component uses muted, looping, inline playback with lazy loading and no play
 - `node scripts/test-corporate-cover-video.mjs` reruns the isolated test. No production, Netlify, Stripe or Supabase changes.
 
 **Independent parent QA:** actual Chromium headless fixtures passed 360/390/430/768/1280, including real synthetic silent media playback plus routes, fallback and preferences. Build 989 files synchronized. Original 123391.mp4 is still missing, ready remains false.
+
+## Update: CEO-authorized replacement 123392.mp4
+
+Original replaced by the file explicitly authorized in the current conversation. Original 13,043,836 bytes, SHA-256 eed89eabe2c052a8b44c9a4cfd0db8cbbe609a144ac537315f42a9d96bbce993. Web derivative 960×540, 16 seconds, silent H.264, Git blob d26f8a9920356d347e2967303348c92b3fe063be, verified in separate branch commit 6df1cd2583c4b27a2abb04c176645062a4b467ae. Kept the existing 123391.mp4 destination for compatibility. Ready flag enabled only in review candidate. Added real asset playback and loop assertions to the responsive CI test, preserving all prior synthetic tests. New CI result pending; this is not production certification.
