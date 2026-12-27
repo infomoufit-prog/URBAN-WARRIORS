@@ -3,6 +3,7 @@ const db=new PGlite(),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'
 const exec=s=>db.exec(s),q=(s,p=[])=>db.query(s,p),val=async(s,p=[])=> (await q(s,p)).rows[0].v,read=n=>fs.readFileSync(new URL('../supabase/deploy/'+n,import.meta.url),'utf8');
 const as=async a=>exec(`reset role;set app.actor='${a}';set role authenticated`);
 try{
+ await exec("set time zone 'Europe/Madrid'");
  await exec(`create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key,deleted_at timestamptz,is_anonymous boolean,banned_until timestamptz);create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.actor',true),'')::uuid $$;
  create table public.clubes(id uuid primary key,nombre text,logo_url text,activo boolean);create table public.miembros_club(club_id uuid,perfil_id uuid,rol text,activo boolean);create table public.socios(id uuid primary key,club_id uuid,perfil_id uuid,nombre text,apellidos text,estado text);create table public.notificaciones(club_id uuid,perfil_id uuid,clave text,tipo text,titulo text,cuerpo text,ruta text,datos jsonb,unique(club_id,perfil_id,clave));
  create table public.pagos(club_id uuid,estado_validacion text,importe numeric,fecha date);
