@@ -14,7 +14,6 @@ import {takePublicExplorerContinuation} from './core/public-explorer-continuatio
 import {offerMobilePush} from './ui/mobile-push-offer.js';
 import {syncPushForWorkspace} from './core/context-isolation-20083.js';
 import {releaseReady} from './core/release-readiness.js';
-import {installUsageHelp} from './ui/usage-help.js';
 import { backend, client } from './core/backend.js';
 import { state } from './core/state.js';
 import {clearPersonalWorkspaceNavigation} from './ui/personal-navigation.js';
@@ -696,8 +695,38 @@ async function boot(){
   if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r338-shell`).catch(e=>console.warn('Service worker:',e));
 }
 window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route,{openNewEvent:event.detail.route==='events'&&event.detail.openNewEvent===true}).catch(setError);});
-installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});
+// The heavy Assist implementation is not required for the first gateway frame.
+// Preserve immediate access from existing buttons even while its module is loading.
+let assistInstall=null,assistInstalled=false,pendingAssist=null;
+function loadUsageHelp(){
+  if(assistInstall)return assistInstall;
+  assistInstall=lazyModule('./ui/usage-help.js').then(async module=>{
+    if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+    module.installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});
+    assistInstalled=true;document.removeEventListener('click',captureEarlyAssist,true);
+    const pending=pendingAssist;pendingAssist=null;
+    pending?.trigger.removeAttribute('aria-busy');
+    if(pending?.trigger.isConnected&&pending.context===accountContextKey(state.session)&&pending.epoch===navigationEpoch)pending.trigger.click();
+  }).catch(error=>{
+    assistInstall=null;pendingAssist?.trigger.removeAttribute('aria-busy');pendingAssist=null;
+    console.warn('Assist:',humanError(error));
+  });
+  return assistInstall;
+}
+function captureEarlyAssist(event){
+  const trigger=event.target?.closest?.('[data-kx-open-assist]');
+  if(assistInstalled||!trigger)return;
+  event.preventDefault();event.stopImmediatePropagation();
+  pendingAssist?.trigger.removeAttribute('aria-busy');
+  pendingAssist={trigger,context:accountContextKey(state.session),epoch:navigationEpoch};
+  trigger.setAttribute('aria-busy','true');void loadUsageHelp();
+}
+document.addEventListener('click',captureEarlyAssist,true);
 const bootStarted=performance.now();
-boot().finally(()=>recordMaintenanceDuration('kx:boot',bootStarted));
+boot().finally(()=>{
+  recordMaintenanceDuration('kx:boot',bootStarted);
+  // Let the first interactive surface paint before warming Assist.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{void loadUsageHelp();}));
+});
 
 
