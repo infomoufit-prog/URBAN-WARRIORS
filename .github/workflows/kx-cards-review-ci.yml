@@ -25,8 +25,11 @@ jobs:
       - run: npm ci
       - run: node scripts/test-kombax-cards-owner-review.mjs
       - run: node scripts/test-club-card-persistent-portrait-isolated.mjs
+      - run: node scripts/test-club-card-portrait-manager-isolated.mjs
       - run: node scripts/test-student-payment-communication-isolated.mjs
       - run: node scripts/test-showcase-payment-mode.mjs
+      - run: node scripts/test-corporate-cover-video.mjs
+      - run: python3 scripts/test-club-card-portrait-maintenance-workflow.py
       - name: Diagnose translation coverage before full gate
         run: |
           node scripts/i18n-r79-full-product-audit.mjs
@@ -135,10 +138,11 @@ jobs:
           export KX_OWNER_EVIDENCE="$RUNNER_TEMP/kx-owner-captures"
           mkdir -p "$KX_CLUB_CARD_CAPTURES" "$KX_OWNER_EVIDENCE"
           status=0
-          node scripts/test-club-card-browser.cjs || status=1
+          for width in 360 390 430 768 1280; do KX_CLUB_CARD_WIDTHS="$width" node scripts/test-club-card-browser.cjs || status=1; done
           node scripts/test-owner-command-center-browser.cjs || status=1
           node scripts/test-hq-media-moderation-browser.cjs || status=1
           node scripts/test-showcase-payment-mode-browser.cjs || status=1
+          node scripts/test-corporate-cover-video-browser.cjs || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()

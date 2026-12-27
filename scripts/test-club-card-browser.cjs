@@ -40,7 +40,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
    const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),club=id(1),socio=id(2),user=id(3),other=id(4),guardianRequest=id(5),enrollment=id(6);
    const branding={id:club,nombre:'DEMO URBAN WARRIORS · NO VÁLIDO',logo_url:'/assets/urban-warriors-logo.png'};
    let template={club_id:club,revision:0,style:'diagonal',primary_color:'#e92d4e',secondary_color:'#d9af66',rules:'Respeta las normas del club. Uso exclusivo interno.'},revision=0,card=null,consentState='approved',consentVersion=1,printConsent=true,portraitConsent=false,guardianState='missing',guardianRevision=0,token=null,mode='manager',controller=null;
-   const rpcCalls=[],writes=[];let deniedCheck=false,deniedPortrait=false,cross=false,wait=null,eligibility='ready';
+   const rpcCalls=[],writes=[];let deniedCheck=false,deniedPortrait=false,cross=false,wait=null,eligibility='ready',portraitAuthorization='unavailable',clearPersistentMock=()=>{};
    function consent(){return {club_id:club,socio_id:socio,state:consentState,version:consentVersion,can_consent:mode==='portal'&&(state.session.rol==='alumno'||guardianState==='verified'),can_manage:mode==='manager',print_copy:printConsent,expires_on:'2099-12-31',policy_version:'club-card-v1',policy_text:'Finalidad interna. No se publica. Retirada disponible. Texto exacto del servidor.',portrait_persistent:false,portrait_local_allowed:portraitConsent,portrait_policy_version:'club-card-portrait-local-20209-v1',portrait_policy_text:'Photo only in local printed holder copy; no storage.',enrollments:[{id:enrollment,discipline:'Kickboxing',group:'Competición',grade:'Nivel 3'}]};}
    const issue=()=>{revision++;token=String(revision).repeat(64);card={card_id:id(100+revision),revision,state:'active',name:'DEMO ALEX NORTE',club_name:branding.nombre,discipline:'Kickboxing',group:'Competición',grade:'Nivel 3',expires_on:'2099-12-31',print_copy:printConsent,portrait_persistent:false,portrait_local_allowed:portraitConsent,logo_url:'/assets/urban-warriors-logo.png',branding_version:1,template:{...template}};return {club_id:club,socio_id:socio,card:{...card},token:printConsent?token:null,replayed:false};};
    async function rpc(name,args){
@@ -52,6 +52,10 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
     case 'kx_club_card_template_save_v1':
      writes.push(name);if(args.p_expected_revision!==template.revision)throw Error('stale template');template={club_id:club,revision:template.revision+1,style:args.p_style,primary_color:args.p_primary_color,secondary_color:args.p_secondary_color,rules:args.p_rules};return {...template};
     case 'kx_club_card_consent_v1':if(eligibility!=='ready'&&mode==='manager')throw Error('blocked eligibility');if(mode==='portal'&&state.session.rol==='familia'&&guardianState!=='verified')throw Error('unverified guardian');return consent();
+    case 'kx_club_card_portrait_permission_status_v2':if(portraitAuthorization==='unavailable')throw Error('not installed');return {club_id:club,socio_id:socio,consent_version:consentVersion,approved:portraitAuthorization==='approved',can_record:portraitAuthorization==='missing'||portraitAuthorization==='revoked'&&mode==='portal',can_revoke:portraitAuthorization==='approved'&&mode==='portal'};
+    case 'kx_club_card_portrait_permission_record_v2':
+     if(args.p_expected_version!==consentVersion||args.p_policy!=='club-card-persistent-manager-v2'||args.p_confirm!==true||mode==='manager'&&(!args.p_document_ref||!args.p_signed_on||portraitAuthorization!=='missing'))throw Error('denied');portraitAuthorization='approved';writes.push(name);return {club_id:club,socio_id:socio,consent_version:consentVersion,approved:true,can_record:false,can_revoke:mode==='portal'};
+    case 'kx_club_card_portrait_permission_revoke_v2':if(mode!=='portal'||portraitAuthorization!=='approved'||args.p_expected_version!==consentVersion)throw Error('denied');portraitAuthorization='revoked';clearPersistentMock();writes.push(name);return true;
     case 'kx_club_card_mine_v1':
      if(eligibility!=='ready'&&mode==='manager')throw Error('blocked eligibility');if(mode==='portal'&&state.session.rol==='familia'&&guardianState!=='verified')throw Error('unverified guardian');return {club_id:club,socio_id:socio,revision,state:card?.state||'missing',card:card?.state==='active'?{...card}:null};
     case 'kx_club_card_issue_v1':case 'kx_club_card_issue_v2':
@@ -87,7 +91,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
    }
    window.qa={open,writes,rpcCalls,setEligibility:x=>{eligibility=x;},getToken:()=>token,denyPrint:()=>{deniedCheck=true;},allowPrint:()=>{deniedCheck=false;},denyPortrait:()=>{deniedPortrait=true;},allowPortrait:()=>{deniedPortrait=false;},setCross:x=>{cross=x;},clearConsent:()=>{consentState='missing';consentVersion=0;printConsent=false;portraitConsent=false;},setNoPrint:()=>{printConsent=false;},setCardForPrint:()=>{consentState='approved';printConsent=true;issue();},newDelay:()=>{let resolve;wait=new Promise(r=>resolve=r);return window.qa.finishDelay=()=>{wait=null;resolve();};},switchAccount:()=>{state.session={...state.session,id:other};client.session={...client.session,user:{id:other}};window.dispatchEvent(new CustomEvent(accountContextChanged));}};
    window.qa.enablePersistentFixture=()=>{
-    const savedFresh=client.fresh,savedFetch=window.fetch;let image=null,photoId=null,photoWrites=0;
+    const savedFresh=client.fresh,savedFetch=window.fetch;let image=null,photoId=null,photoWrites=0;clearPersistentMock=()=>{image=null;photoId=null;};
     window.UW_CONFIG.release.backendCapabilities.privateClubCardPersistentPortrait=true;
     consentState='approved';printConsent=true;portraitConsent=false;issue();
     client.fresh=async()=>client.session;
@@ -97,16 +101,17 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
      if(args.club!==club||args.socio!==socio||options.cache!=='no-store'||options.credentials!=='omit'||state.session.id!==user)return answer({ok:false},403);
      if(args.action==='read'){
       if(args.card!==card.card_id||args.revision!==revision)return answer({ok:false},409);
-      return answer({ok:true,id:photoId,photo:image,can_write:mode==='portal'});
+      return answer({ok:true,id:photoId,photo:image,can_write:mode==='portal'||mode==='manager'&&portraitAuthorization==='approved'});
      }
-     if(mode!=='portal'||args.expected!==photoId)return answer({ok:false},403);
+     if((mode!=='portal'&&!(mode==='manager'&&portraitAuthorization==='approved'))||args.expected!==photoId)return answer({ok:false},403);
      if(args.action==='save'&&args.card===card.card_id&&args.revision===revision&&args.consent===true&&args.consentVersion==='club-card-persistent-portrait-v1'){
-      photoWrites++;image=args.jpeg;photoId=id(777);return answer({ok:true,id:photoId});
+      photoWrites++;image=args.jpeg;photoId=id(777+photoWrites);return answer({ok:true,id:photoId});
      }
      if(args.action==='remove'){photoWrites++;image=null;photoId=null;return answer({ok:true,id:null});}
      return answer({ok:false},400);
     };
     window.qa.persistentWrites=()=>photoWrites;
+    window.qa.startManagerPhotoFixture=()=>{portraitAuthorization='missing';consentState='approved';printConsent=true;portraitConsent=true;issue();open('manager');};
     window.qa.finishPersistentFixture=()=>{controller?.dispose();client.fresh=savedFresh;window.fetch=savedFetch;window.UW_CONFIG.release.backendCapabilities.privateClubCardPersistentPortrait=false;};
     open('portal','alumno');
    };
@@ -234,6 +239,24 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
   await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-action="remove-persistent-photo"]');
   page.once('dialog',d=>d.accept());await click('remove-persistent-photo');await page.waitForFunction(()=>!document.querySelector('.kxcc-portrait-photo img')&&!document.querySelector('[data-cc-action="remove-persistent-photo"]'));
   assert.equal(await page.evaluate(()=>window.qa.persistentWrites()),2);
+  // Manager: prior signed persistent scope is recorded once. Upload and replace free of any per-photo permission dialog.
+  await page.evaluate(()=>window.qa.startManagerPhotoFixture());await ready('[data-cc-action="member"]');await click('member');await ready('[data-cc-portrait-permission-form]');
+  const f=page.locator('[data-cc-portrait-permission-form]');assert.equal(await page.locator('[data-cc-persistent-file]').count(),0);
+  assert.equal(await f.locator('button[type=submit]').isDisabled(),true);
+  await f.locator('input[name=documentRef]').fill(id(909));await f.locator('input[name=signedOn]').fill('2026-12-20');
+  assert.equal(await f.locator('button[type=submit]').isDisabled(),true);await f.locator('input[name=confirmation]').check();await f.locator('button[type=submit]').click();
+  await ready('[data-cc-persistent-file]');assert.equal(await page.locator('[data-cc-persistent-file]').isDisabled(),false);assert.equal(await page.locator('[data-cc-persistent-consent]').count(),0);
+  await page.locator('[data-cc-persistent-file]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-1.png'));await ready('.kxcc-portrait-photo img');assert.equal(await page.evaluate(()=>window.qa.persistentWrites()),3);
+  assert.ok((await page.locator('.kxcc-portrait-photo img').getAttribute('src')).startsWith('data:image/jpeg;base64,'));assert.equal(await page.locator('.kxcc-qr svg').count(),0);await noOverflow();
+  await click('refresh');await ready('.kxcc-portrait-photo img');await ready('[data-cc-persistent-file]');assert.equal(await page.locator('[data-cc-persistent-file]').isDisabled(),false);
+  await page.locator('[data-cc-persistent-file]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-1.png'));await page.waitForFunction(()=>window.qa.persistentWrites()===4&&!!document.querySelector('[data-cc-persistent-file]'));
+  await ready('[data-cc-photo-confirm]');await page.locator('[data-cc-photo-confirm]').check();await click('print-rotate');await confirm();await ready('[data-cc-action="print"]');assert.equal(await page.locator('[data-cc-action="print"]').isDisabled(),false);
+  const [persistPopup]=await Promise.all([page.waitForEvent('popup'),click('print')]);await persistPopup.waitForSelector('.kxcc-portrait-photo img');await persistPopup.waitForFunction(()=>window.__printed===true);
+  if(width===390){await persistPopup.evaluate(()=>{window.close=()=>{};});await persistPopup.pdf({path:path.join(captures,'DEMO-gestor-retrato-persistente-390.pdf'),format:'A4',printBackground:true});}
+  await persistPopup.close();
+  await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-action="withdraw-persistent-permission"]');page.once('dialog',d=>d.accept());await click('withdraw-persistent-permission');await page.waitForFunction(()=>!document.querySelector('.kxcc-portrait-photo img')&&!document.querySelector('[data-cc-action="withdraw-persistent-permission"]'));
+  await page.evaluate(()=>window.qa.open('manager'));await ready('[data-cc-action="member"]');await click('member');await ready('[data-cc-portrait-permission]');assert.equal(await page.locator('[data-cc-persistent-file]').count(),0);assert.equal(await page.locator('[data-cc-portrait-permission-form]').count(),0);
+  console.log('PASS',width,'manager reusable authorization, upload, replacement, reload, PDF and titular withdrawal (mock Edge + RPC)');
   await page.evaluate(()=>window.qa.finishPersistentFixture());
   console.log('PASS',width,'persistent digital photo save, fresh reload, manager read-only and withdrawal (mock Edge, no network)');
   // Wrong-role / feature-off means no new network calls.
