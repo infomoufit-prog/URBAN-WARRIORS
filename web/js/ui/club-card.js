@@ -74,7 +74,7 @@ function callRpc(life,rpc){
  // requests and responses never enter persisted session diagnostics or cache keys.
  return async(name,args={})=>{life.assert();const out=await rpc(name,args,()=>life.assert());life.assert();return out;};
 }
-const rpcNames=new Set(['kx_club_cards_list_v1',...['issue_v2','design_save_v1','consent_v1','consent_decide_v1','consent_decide_v2','consent_withdraw_v1','guardian_request_v1','guardian_status_v1','guardian_queue_v1','guardian_review_v1','template_v1','template_save_v1','issue_v1','mine_v1','revoke_v1','verify_v1','print_check_v1','print_rotate_v1','my_withdrawals_v1','onboarding_pending_v1','onboarding_withdraw_v1','documentary_record_v1','portrait_permission_status_v2','portrait_permission_record_v2','portrait_permission_revoke_v2'].map(x=>prefix+x)]);
+const rpcNames=new Set(['kx_club_cards_list_v1',...['issue_v2','design_save_v1','consent_v1','consent_decide_v1','consent_decide_v2','consent_withdraw_v1','guardian_request_v1','guardian_status_v1','guardian_queue_v1','guardian_review_v1','template_v1','template_save_v1','issue_v1','mine_v1','revoke_v1','verify_v1','print_check_v1','print_rotate_v1','my_withdrawals_v1','onboarding_pending_v1','onboarding_withdraw_v1','documentary_record_v1','portrait_permission_status_v2','portrait_permission_record_v2','portrait_permission_revoke_v2','portrait_availability_v2'].map(x=>prefix+x)]);
 const safeRpcErrors=new Set(['CLUB_CARD_GUARDIAN_REVIEW_REQUIRED','CLUB_CARD_GUARDIAN_EVIDENCE_REQUIRED','CLUB_CARD_STALE','CLUB_CARD_UNAVAILABLE','CLUB_CARD_INVALID','CLUB_CARD_DISABLED','CLUB_CARD_DOCUMENTARY_UNAVAILABLE','CLUB_PORTRAIT_UNAVAILABLE','CLUB_PORTRAIT_INPUT']);
 export async function clubCardAuthenticatedRpc(name,args={},assertCurrent=()=>{}){
  // Refresh first, then freeze the exact account token and context for a single POST.
@@ -119,9 +119,9 @@ async function printCard({snapshot,token,logo,life,call,popup,notice,photo='',ve
 export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,auth=authMatches,onDispose=()=>{}}={}){
  if(!root?.isConnected||!role(mode)||!auth()||mode==='portal'&&(!clubCardUuid(socio)||state.selectedSocioId!==socio))return null;
  const club=checkId(state.session.club_id),clubName=state.session.club?.id===club?(state.session.club.nombre||C('club')):C('club'),logo=sessionLogo(club);
- ensureStyles();const {msg,view}=mountHeader(root,mode,C('title'),C('intro'));let selected=socio,returnMember=null,tab=mode==='portal'?'member':'list',offset=0,total=0,list=[],consent=null,snapshot=null,template=null,guardian=null,token=null,busy=false,popup=null,generation=0,confirmAction=null,noticeText='',noticeTone='',uncertain=false,printing=false,photo='',photoVerified=false,photoSerial=0,photoTimer=null,photoLoading=false,memberFailure=false,individual=null,persistent=null,persistentSerial=0,persistentTimer=null,persistentBusy=false,photoPersistentId=null,portraitPermission=null;
+ ensureStyles();const {msg,view}=mountHeader(root,mode,C('title'),C('intro'));let selected=socio,returnMember=null,tab=mode==='portal'?'member':'list',offset=0,total=0,list=[],consent=null,snapshot=null,template=null,guardian=null,token=null,busy=false,popup=null,generation=0,confirmAction=null,noticeText='',noticeTone='',uncertain=false,printing=false,photo='',photoVerified=false,photoSerial=0,photoTimer=null,photoLoading=false,memberFailure=false,individual=null,persistent=null,persistentSerial=0,persistentTimer=null,persistentBusy=false,photoPersistentId=null,portraitPermission=null,portraitAvailability=null;
  const clearPhoto=()=>{photo='';photoPersistentId=null;photoVerified=false;photoLoading=false;photoSerial++;clearInterval(photoTimer);photoTimer=null;view.querySelectorAll('.kxcc-portrait-photo img').forEach(i=>i.removeAttribute('src'));view.querySelectorAll('.kxcc-portrait-photo').forEach(i=>i.remove());};
- const clearPersistent=()=>{persistentSerial++;clearInterval(persistentTimer);persistentTimer=null;persistent=null;persistentBusy=false;portraitPermission=null;};
+ const clearPersistent=()=>{persistentSerial++;clearInterval(persistentTimer);persistentTimer=null;persistent=null;persistentBusy=false;portraitPermission=null;portraitAvailability=null;};
  const life=createLife(root,{mode,socio,allowHidden:()=>printing&&popup&&!popup.closed,onDispose:()=>{clearPersistent();clearPhoto();token=null;snapshot=null;consent=null;guardian=null;list=[];try{popup?.close();}catch{}onDispose();},auth});
  const call=callRpc(life,rpc);
  const notice=(text='',tone='')=>{if(life.live()){noticeText=text;noticeTone=tone;msg.innerHTML=text?status(text,tone):'';}};
@@ -144,7 +144,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
  function dropPersistentCopy(){if(photoPersistentId){clearPhoto();try{popup?.close();}catch{}popup=null;}}
  async function loadPersistent({redraw=false}={}){
   if(!persistentPortraitEnabled()||!clubPersistentPortraitScope(snapshot)||!life.live())return;
-  const current=snapshot,serial=++persistentSerial,assert=()=>assertPersistent(current,serial),prior=persistent,priorPermission=JSON.stringify(portraitPermission);
+  const current=snapshot,serial=++persistentSerial,assert=()=>assertPersistent(current,serial),prior=persistent,priorPermission=JSON.stringify([portraitPermission,portraitAvailability]);
   try{if(redraw){await loadPortraitPermission();assert();}const out=await readClubPersistentPortrait(current,assert);assert();
    if(photoPersistentId&&(out.id!==photoPersistentId||out.photo!==photo))dropPersistentCopy();
    persistent=out;
@@ -152,11 +152,11 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   }catch{if(!persistentCurrent(current,serial))return;dropPersistentCopy();persistent={error:true};}
   if(!persistentCurrent(current,serial))return;
   if(!persistentTimer)persistentTimer=setInterval(()=>{if(!life.live()){clearPersistent();return;}if(!busy&&!persistentBusy&&snapshot?.card)void loadPersistent({redraw:true});},30000);
-  if(redraw&&(prior?.id!==persistent?.id||prior?.photo!==persistent?.photo||prior?.error!==persistent?.error||prior?.canWrite!==persistent?.canWrite||priorPermission!==JSON.stringify(portraitPermission)))render();
+  if(redraw&&(prior?.id!==persistent?.id||prior?.photo!==persistent?.photo||prior?.error!==persistent?.error||prior?.canWrite!==persistent?.canWrite||priorPermission!==JSON.stringify([portraitPermission,portraitAvailability])))render();
  }
  async function persistSelected(input){
   const file=input.files?.[0],checked=portraitPermission?.approved===true||view.querySelector('[data-cc-persistent-consent]')?.checked===true;input.value='';
-  if(!file||!checked||persistent?.canWrite!==true||persistentBusy||busy||uncertain||!['manager','portal'].includes(mode)||mode==='manager'&&portraitPermission?.approved!==true||!life.live())return;
+  if(!file||!checked||persistent?.canWrite!==true||portraitAvailability?.uploads_ready!==true||persistentBusy||busy||uncertain||!['manager','portal'].includes(mode)||mode==='manager'&&portraitPermission?.approved!==true||!life.live())return;
   const current=snapshot,serial=++persistentSerial,expected=persistent.id,assert=()=>assertPersistent(current,serial);
   persistentBusy=true;notice(C('loading'));render();
   try{const image=await makeClubPortrait(file,()=>persistentCurrent(current,serial));assert();const id=await saveClubPersistentPortrait(current,image,expected,true,assert);assert();const out=await readClubPersistentPortrait(current,assert);assert();if(out.id!==id||!out.photo)throw Error(C('unavailable'));dropPersistentCopy();persistent=out;if(canUsePortrait()){photo=out.photo;photoPersistentId=out.id;photoVerified=false;}notice(C('saved'),'ok');}
@@ -164,7 +164,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   finally{if(persistentCurrent(current,serial)){persistentBusy=false;render();}}
  }
  async function removePersistent(){
-  if(!persistent?.id||persistent.canWrite!==true||persistentBusy||busy||uncertain||!['manager','portal'].includes(mode)||mode==='manager'&&portraitPermission?.approved!==true||!life.live()||!window.confirm(PC(mode==='manager'?18:10)))return;
+  if(!persistent?.id||portraitAvailability?.can_remove!==true||persistentBusy||busy||uncertain||!['manager','portal'].includes(mode)||mode==='manager'&&portraitPermission?.approved!==true||!life.live()||!window.confirm(PC(mode==='manager'?18:10)))return;
   const current=snapshot,serial=++persistentSerial,expected=persistent.id,assert=()=>assertPersistent(current,serial);persistentBusy=true;notice(C('loading'));render();
   try{await removeClubPersistentPortrait(current,expected,assert);assert();dropPersistentCopy();const out=await readClubPersistentPortrait(current,assert);assert();if(out.id!==null)throw Error(C('unavailable'));persistent=out;await loadPortraitPermission();assert();notice(C('saved'),'ok');}
   catch{if(persistentCurrent(current,serial)){dropPersistentCopy();persistent={error:true};notice(C('unknownWrite'),'warn');}}
@@ -176,8 +176,13 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
  async function loadPortraitPermission(){
   if(!persistentPortraitEnabled()||consent?.state!=='approved')return;
   const exact=selected,version=consent.version;
-  try{const value=await call(prefix+'portrait_permission_status_v2',{p_club:club,p_socio:exact});if(life.live()&&selected===exact&&consent?.version===version)portraitPermission=scopedPortraitPermission(value,exact);}
-  catch{if(life.live()&&selected===exact)portraitPermission=null;}
+  const args={p_club:club,p_socio:exact};
+  const results=await Promise.allSettled([call(prefix+'portrait_permission_status_v2',args),call(prefix+'portrait_availability_v2',args)]);
+  if(life.live()&&selected===exact&&consent?.version===version){
+   const value=results[0]?.status==='fulfilled'?results[0].value:null,a=results[1]?.status==='fulfilled'?results[1].value:null;
+   portraitPermission=scopedPortraitPermission(value,exact);
+   portraitAvailability=a?.club_id===club&&a.socio_id===exact&&['storage_enabled','uploads_ready','can_remove'].every(k=>typeof a[k]==='boolean')?a:null;
+  }
  }
  function permissionEntry(){
   if(!persistentPortraitEnabled()||!portraitPermission)return '';
@@ -186,8 +191,9 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
  }
   function persistentEntry(){
   if(!persistentPortraitEnabled()||!clubPersistentPortraitScope(snapshot))return '';
-  const registered=portraitPermission?.approved===true,writable=(mode==='portal'||mode==='manager'&&registered)&&persistent?.canWrite===true&&!persistentBusy&&!busy&&!uncertain;
-  return `<section class="kxcc-panel kxcc-portrait-controls"><h3>${esc(PC(0))}</h3><p class="kxcc-flow-hint">${esc(PC(persistent?.error?1:persistent?.photo?2:persistent?.unavailable?3:4))}</p>${writable?`${registered?'':`<label class="kxcc-check"><input type="checkbox" data-cc-persistent-consent><span>${esc(PC(5))}</span></label>`}<label class="kxcc-form"><span>${esc(PC(6))}</span><input type="file" data-cc-persistent-file accept="image/jpeg,image/png,image/webp" autocomplete="off" ${registered?'':'disabled'}></label>`:''}${writable&&persistent?.id?`<button type="button" class="btn btn-ghost" data-cc-action="remove-persistent-photo">${esc(PC(7))}</button>`:''}${persistent?.photo&&canUsePortrait()&&!photo?`<button type="button" class="btn btn-ghost" data-cc-action="use-persistent-photo">${esc(PC(8))}</button>`:''}${persistent?.photo&&!canUsePortrait()?`<p class="kxcc-flow-hint">${esc(PC(9))}</p>`:''}</section>`;
+  const registered=portraitPermission?.approved===true,authorized=(mode==='portal'||mode==='manager'&&registered)&&!persistentBusy&&!busy&&!uncertain,
+  writable=authorized&&persistent?.canWrite===true&&portraitAvailability?.uploads_ready===true,removable=authorized&&portraitAvailability?.can_remove===true;
+  return `<section class="kxcc-panel kxcc-portrait-controls"><h3>${esc(PC(0))}</h3><p class="kxcc-flow-hint">${esc(PC(!portraitAvailability?21:!portraitAvailability.storage_enabled?19:!portraitAvailability.uploads_ready?20:persistent?.error?1:persistent?.photo?2:persistent?.unavailable?3:4))}</p>${writable?`${registered?'':`<label class="kxcc-check"><input type="checkbox" data-cc-persistent-consent><span>${esc(PC(5))}</span></label>`}<label class="kxcc-form"><span>${esc(PC(6))}</span><input type="file" data-cc-persistent-file accept="image/jpeg,image/png,image/webp" autocomplete="off" ${registered?'':'disabled'}></label>`:''}${removable&&persistent?.id?`<button type="button" class="btn btn-ghost" data-cc-action="remove-persistent-photo">${esc(PC(7))}</button>`:''}${persistent?.photo&&canUsePortrait()&&!photo?`<button type="button" class="btn btn-ghost" data-cc-action="use-persistent-photo">${esc(PC(8))}</button>`:''}${persistent?.photo&&!canUsePortrait()?`<p class="kxcc-flow-hint">${esc(PC(9))}</p>`:''}</section>`;
  }
  function watchPortrait(){clearInterval(photoTimer);if(!photo)return;const serial=photoSerial,current=snapshot,secret=token,still=()=>photoCurrent(serial,current,secret);photoTimer=setInterval(async()=>{if(!still()){if(life.live()&&photoSerial===serial&&!busy){invalidateCopy();notice(C('portraitRevoked'),'warn');}return;}try{if(!await photoCheck(current,secret)&&still()){invalidateCopy();notice(C('portraitRevoked'),'warn');}}catch{if(still()){invalidateCopy();notice(C('portraitRevoked'),'warn');}}},30000);}
 

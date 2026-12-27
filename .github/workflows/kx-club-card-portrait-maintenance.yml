@@ -1,8 +1,14 @@
 name: Club card private portrait maintenance (gated)
 
-# REVIEW: scheduled dispatch is inert until the Owner explicitly enables the repository variable.
-# Manual validation must succeed before enabling either of the production photo flags.
+# REVIEW: DB maintenance switch is OFF on migration; enable separately as operator.
+# Main push of this exact workflow or maintenance adapter provides first authorized proof;
+# photo writes stay OFF until the DB health/probe gate and explicit operator activation.
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kx-club-card-portrait-maintenance.yml'
+      - 'supabase/functions/club-card-portrait-maintenance-v2/**'
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
@@ -17,63 +23,77 @@ on:
         default: false
         type: boolean
 
-# No repository token scopes required and no checkout/third-party actions.
-permissions: {}
+# Only short-lived GitHub OIDC identity; no repository content/token scopes, checkout or third-party actions.
+permissions:
+  id-token: write
 concurrency:
   group: kx-club-card-portrait-maintenance-production
   cancel-in-progress: false
 
 jobs:
   cleanup:
-    # Configure the separate environment, main-only deployments and scoped secrets.
-    # Run manual validation first; the scheduled path requires the explicit variable.
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.project == 'poggsobhtutbuagjiydc' && inputs.confirm_cleanup == true) || (github.event_name == 'schedule' && vars.KX_CC_PHOTO_MAINTENANCE_ENABLED == 'true'))
+    # The independent DB switch and exact OIDC claims authorize cleanup. No Owner secret or variable required.
+    # Optional repo kill-switch must never be set while photos require purging.
+    if: github.ref == 'refs/heads/main' && vars.KX_CC_PHOTO_MAINTENANCE_DISABLED != 'true' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.project == 'poggsobhtutbuagjiydc' && inputs.confirm_cleanup == true))
     environment: club-card-maintenance
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
       - name: Send one private maintenance batch (aggregate results only)
         shell: bash
-        env:
-          KX_CC_PHOTO_MAINTENANCE_SECRET: ${{ secrets.KX_CC_PHOTO_MAINTENANCE_SECRET }}
-          KX_CC_PHOTO_GATEWAY_ANON_JWT: ${{ secrets.KX_CC_PHOTO_GATEWAY_ANON_JWT }}
         run: |
           set -eu
           # Never echo credentials, raw response, request headers, or exception text.
           python3 - <<'PY'
-          import base64
           import http.client
           import json
           import os
           import re
           import ssl
           import sys
-          import time
+          from urllib.parse import urlsplit, parse_qsl, urlencode
 
           PROJECT = "poggsobhtutbuagjiydc"
           HOST = PROJECT + ".supabase.co"
-          PATH = "/functions/v1/club-card-portrait-v1"
+          PATH = "/functions/v1/club-card-portrait-maintenance-v2"
+          AUDIENCE = "urn:kombax:club-card-portrait-maintenance:production:v2"
 
           def stop(message):
               print(message)
               raise SystemExit(1)
 
-          secret = os.environ.get("KX_CC_PHOTO_MAINTENANCE_SECRET", "")
-          gateway = os.environ.get("KX_CC_PHOTO_GATEWAY_ANON_JWT", "")
-          if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", secret):
-              stop("Maintenance unavailable: missing or invalid secret.")
-          if len(gateway) > 4096 or not re.fullmatch(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+", gateway):
-              stop("Maintenance unavailable: missing or invalid gateway anon JWT.")
+          # Ask GitHub for a scoped ephemeral token. Never print the token or request URL.
+          request_url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL", "")
+          request_token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "")
+          oidc = None
           try:
-              segment = gateway.split(".")[1]
-              claims = json.loads(base64.urlsafe_b64decode(segment + "=" * ((4 - len(segment) % 4) % 4)))
-              if (not isinstance(claims, dict) or claims.get("role") != "anon"
-                  or claims.get("ref") != PROJECT or type(claims.get("exp")) is not int
-                  or claims["exp"] <= time.time()):
+              u = urlsplit(request_url)
+              if (u.scheme != "https" or not u.hostname or not u.hostname.endswith(".actions.githubusercontent.com")
+                  or u.port not in (443, None) or u.username or u.password or u.fragment or not u.path
+                  or not request_token or len(request_token) > 16000):
+                  raise ValueError()
+              query = parse_qsl(u.query, keep_blank_values=True, max_num_fields=20)
+              if any(k == "audience" for k, _ in query):
+                  raise ValueError()
+              query.append(("audience", AUDIENCE))
+              oidc = http.client.HTTPSConnection(u.hostname, timeout=20, context=ssl.create_default_context())
+              oidc.request("GET", u.path + "?" + urlencode(query), headers={"Authorization": "Bearer " + request_token,
+                                                                         "Accept": "application/json"})
+              response = oidc.getresponse()
+              payload = response.read(16001)
+              if response.status != 200 or len(payload) > 16000:
+                  raise ValueError()
+              token = json.loads(payload)["value"]
+              if not isinstance(token, str) or not re.fullmatch(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+", token) or len(token) > 12000:
                   raise ValueError()
           except Exception:
-              stop("Maintenance unavailable: gateway token is not the authorized project anon JWT.")
-
+              stop("Maintenance unavailable: no valid scoped GitHub OIDC token.")
+          finally:
+              if oidc is not None:
+                  try:
+                      oidc.close()
+                  except Exception:
+                      pass
           # Fixed HTTPS connection; standard TLS verification, no redirects and no arbitrary URL,
           # no user identifiers, no photo bytes, no service_role key and no retries in this job.
           connection = None
@@ -81,9 +101,7 @@ jobs:
               connection = http.client.HTTPSConnection(HOST, timeout=120, context=ssl.create_default_context())
               connection.request("POST", PATH, body=b'{"action":"maintenance"}', headers={
                   "Content-Type": "application/json",
-                  "Authorization": "Bearer " + gateway,
-                  "apikey": gateway,
-                  "x-kx-cc-photo-maintenance": secret,
+                  "Authorization": "Bearer " + token,
               })
               response = connection.getresponse()
               status = response.status
