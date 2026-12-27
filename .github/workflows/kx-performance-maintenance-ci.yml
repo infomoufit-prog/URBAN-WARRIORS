@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - review/performance-maintenance-20261227
+concurrency:
+  group: kx-maintenance-browser-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -50,5 +53,7 @@ jobs:
           node scripts/test-club-card-onboarding-photo-browser.cjs
           KX_CLUB_CARD_WIDTHS=390 node scripts/test-club-card-browser.cjs
           node scripts/test-corporate-gateway-landscape-browser.cjs
-          KX_PERF_WEB_ROOT=.kx-perf-baseline/web KX_PERF_LABEL=baseline node scripts/test-performance-startup-browser.cjs
-          KX_PERF_LABEL=candidate node scripts/test-performance-startup-browser.cjs
+          cp -a web "$RUNNER_TEMP/kx-perf-packed"
+          node scripts/pack-locale-resources.mjs "$RUNNER_TEMP/kx-perf-packed"
+          KX_PERF_ENCODING=gzip KX_PERF_WEB_ROOT=.kx-perf-baseline/web KX_PERF_LABEL=baseline node scripts/test-performance-startup-browser.cjs
+          KX_PERF_ENCODING=gzip KX_PERF_WEB_ROOT="$RUNNER_TEMP/kx-perf-packed" KX_PERF_LABEL=candidate node scripts/test-performance-startup-browser.cjs
