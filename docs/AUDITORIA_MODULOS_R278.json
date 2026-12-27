@@ -597,24 +597,24 @@
     },
     {
       "path": "web/js/modules/comms-material.js",
-      "sha256": "fb271c8bfc3f781888da56b850fc40fa0b56fe720dee76d2fa325bf13631dfe1",
-      "lines": 227,
+      "sha256": "a2af15ccecfd364678c2dfd30bf6e085c7292f59386c7ae40aeea5fbc6a982c0",
+      "lines": 235,
       "exports": [
         {
           "name": "openAssistNoticeDraft",
-          "line": 74
-        },
-        {
-          "name": "renderCommunications",
           "line": 78
         },
         {
+          "name": "renderCommunications",
+          "line": 82
+        },
+        {
           "name": "renderMaterial",
-          "line": 168
+          "line": 173
         },
         {
           "name": "renderNotifications",
-          "line": 191
+          "line": 199
         }
       ],
       "repositories": [
@@ -647,6 +647,10 @@
         "notifications.markRead"
       ],
       "imports": [
+        "../core/release-readiness.js",
+        "../core/kombax-quick-access.js",
+        "../i18n/r282-counter-copy.js",
+        "./club-counter-sales.js",
         "../ui/product-catalog-view.js",
         "../core/repositories.js",
         "../core/state.js",
@@ -916,16 +920,16 @@
     },
     {
       "path": "web/js/modules/dashboard-catalog.js",
-      "sha256": "9f39e74c1d14f5df28bb182aacebb48b97525420ad6d0227af3f29c1ea4ccaee",
-      "lines": 114,
+      "sha256": "d9a1aa92ddb377a383a2be28f7256cab699d9bd586d3fa6219f36976aa83d737",
+      "lines": 99,
       "exports": [
         {
           "name": "renderDashboard",
-          "line": 24
+          "line": 19
         },
         {
           "name": "renderCatalog",
-          "line": 100
+          "line": 85
         }
       ],
       "repositories": [
@@ -938,14 +942,10 @@
         "dashboard.load"
       ],
       "imports": [
-        "../i18n/oneoff-collection-copy.js",
         "../core/repositories.js",
         "../core/state.js",
-        "./club-counter-sales.js",
         "../core/release-readiness.js",
         "./manual-finance-projection.js",
-        "../i18n/r282-counter-copy.js",
-        "../core/kombax-quick-access.js",
         "../i18n/r281-access-copy.js",
         "../core/kombax-quick-access.js",
         "../core/permissions.js",
@@ -953,11 +953,8 @@
         "../ui/components.js",
         "../ui/icons.js",
         "./customer-operations.js",
-        "../i18n/sport-organization-copy.js",
         "../i18n/index.js",
-        "../core/workspace-visuals.js",
-        "./sport-card-organizations.js",
-        "./oneoff-collections.js"
+        "../core/workspace-visuals.js"
       ],
       "guide_ids": [
         "start",
@@ -5454,7 +5451,7 @@
     },
     {
       "path": "web/js/app.js",
-      "sha256": "00495537b36da8c89aa69eacab6fc878b7998afb930064dec417376c738647b2"
+      "sha256": "6c5e474cebb88b16785ff614dec43a21ce5f1b99b0e01b8c4d9c04e252dc2c2d"
     },
     {
       "path": "web/js/ui/usage-help.js",
@@ -5490,7 +5487,7 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "df888548939f7e7bde558846a2cf4a96ff68f9d30551b44f1074df7536be9c89"
+      "sha256": "6aa3209d527e62c3954cbf4e12fa471d6bdb86ed383eda188a2d74e25fd953b0"
     }
   ]
 }

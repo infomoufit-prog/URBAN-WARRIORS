@@ -3316,3 +3316,11 @@ La guía refleja el código candidato; la nueva migración y el acceso de usuari
 - Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor.
 
 - Al desvincular un escudo institucional puede eliminarse solo su archivo dedicado sin referencias, si el gestor autorizado confirma la retirada y la capacidad está disponible. No se borra el logo oficial ni se modifica un retrato privado.
+
+## Actualización 20228 · Acciones diarias de Mi Club
+
+En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas.
+
+Crear comunicación desde Mi Club abre Nueva publicación: noticia, evento, clase o cartel con texto, imagen JPG/PNG/WebP/GIF hasta 5 MB y audiencia Todo el club, Familias y alumnado o Monitores. Revisa antes de guardar borrador, programar o publicar; para grupos concretos usa Mensajería. Los carteles del bucket público no deben contener datos personales o documentos privados.
+
+La venta en mostrador permanece en Material para Dirección, Secretaría y Economía cuando la capacidad está habilitada; no aparece como acceso rápido adicional. Las fichas deportivas se gestionan desde Alumnos.

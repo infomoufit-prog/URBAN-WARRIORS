@@ -98,12 +98,12 @@ const canUseOrgAssist=(session=state.session)=>Boolean(session?.club_id&&ORG_ASS
 const canManagePrivateShowcase=(session=state.session)=>Boolean(session?.club_id&&PRIVATE_SHOWCASE_ROLES.has(String(session?.rol||'')));
 const canManagePrivateEvents=(session=state.session)=>Boolean(session?.club_id&&has({...session,roles:[session.rol]},'eventManage'));
 import { renderSportDirectory, sportDirectoryTitle } from './modules/sport-directory.js';
-import { canUseClubChargeShortcut, canonicalKombaxRoute } from './core/kombax-quick-access.js';
+import { canUseClubChargeShortcut, canonicalKombaxRoute, openClubQuickAction } from './core/kombax-quick-access.js';
 const routes={
   discovery:()=>renderSportDirectory(),
   discover:()=>renderSportDirectory(),
   'sport-directory':()=>renderSportDirectory({detail:new URLSearchParams(location.search).get('sport_id')}),
-  dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard({onNavigate:id=>id==='create-charge'?navigate('finance',{openNewCharge:true}):navigate(id),allowedRoutes:navFor(state.session).map(x=>x.id),onSpaces:null}),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
+  dashboard:()=>renderKombaxHome({onNavigate:id=>navigate(id)}),workspace:()=>isPortal()?renderPortalDashboard():renderDashboard({onNavigate:navigateClubQuickAction,allowedRoutes:navFor(state.session).map(x=>x.id)}),resources:()=>renderResourceCenter({section:sessionStorage.getItem('kx_resource_section')||'usage'}),guides:renderGuides,consulting:renderConsulting,training:renderPrivateTraining,catalog:renderCatalog,groups:()=>isPortal()?renderPortalSchedule():renderGroups(),members:renderMembers,enrollments:renderEnrollments,
   sessions:renderSessions,attendance:renderAttendance,progress:renderProgress,finance:renderFinance,reminders:renderReminders,communications:renderCommunications,
   tracking:renderTracking,material:renderMaterial,documents:renderDocuments,notifications:renderNotifications,users:renderUsers,settings:renderSettings,requests:renderPortalRequests,install:renderInstall,profile:()=>isPortal()?renderPortalProfile():(['direccion','coordinacion'].includes(state.session?.rol)?renderClubKombaxHub():renderClubStaffProfile()), 'personal-profile':renderProfile,'platform-admin':renderPlatformAdmin,scopes:renderWorkScopes,community:renderCommunity,social:renderKombaxSocial,conversations:renderKombaxConversations,showcase:renderShowcase,'my-showcase':renderMyShowcase,'kombax-events':renderKombaxEvents,'my-events':renderMyEventsCenter,events:renderEvents,archive:renderLifecycle,assist:renderKombaxAssistHome,migrations:renderKombaxMigrationsHome,'plans-services':()=>renderPlanServices({audience:'club',subjectType:'club',subjectId:state.session?.club_id}),support:renderKombaxSupportHome,help:renderHelpLegal,
   'federation-admin':()=>renderClubFederationAdmin(state.session?.club_id,{onBack:()=>navigate('dashboard')}),
@@ -246,6 +246,13 @@ async function navigate(id,{replace=false,openNewCharge=false,openNewEvent=false
   document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session))return renderFinance({openNewCharge:true});
   if(id==='events'&&openNewEvent&&clubInternalEventAllowed(state.session))return renderEvents({create:true});
   await routes[id]();
+}
+// Wrap the shared action dispatcher with real navigation and account context.
+async function navigateClubQuickAction(actionId){
+  const signal=new EventTarget(),changed=()=>signal.dispatchEvent(new Event('change'));
+  window.addEventListener(accountContextChanged,changed);
+  try{return await openClubQuickAction(actionId,{getSession:()=>state.session,getRoutes:()=>navFor(state.session).map(x=>x.id),getContext:accountContextKey,getRoute:()=>state.route,navigate,document,events:signal});}
+  finally{window.removeEventListener(accountContextChanged,changed);}
 }
 // Only opens a normal authorized form after an explicit local preview. The
 // Saving in the native form is the independent write confirmation, not this route.

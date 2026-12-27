@@ -13,7 +13,8 @@
       "steps": [
         "Comprueba el club activo y tu identidad en la cabecera.",
         "Revisa avisos, próximos eventos, sesiones y acciones pendientes.",
-        "Usa las tarjetas y navegación para entrar directamente en cada área."
+        "Usa las tarjetas y navegación para entrar directamente en cada área.",
+        "En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas."
       ],
       "rules": [
         "El contenido del panel cambia según el rol y sus permisos.",
@@ -681,7 +682,8 @@
         "Si cambias de espacio o se revoca un permiso, el listado y el hilo de la identidad anterior se invalidan. Vuelve a abrir la conversación desde el contexto correcto; no se muestran contadores de otro actor.",
         "Cuando la relación está vigente y ambos habilitaron coordinación, desde el intercambio de inscripciones puedes abrir el canal de coordinación existente. Es un trámite bilateral, no un envío automático a todos los clubes. No adjuntes fichas privadas ni datos personales de menores.",
         "En revisión aislada DEMO 20211, las comunicaciones del evento tienen borrador, aprobación, simulación y lectura con destinatarios exclusivamente de demostración. Nunca envía ni contacta personas reales. Revisar identidad, evento, ámbito y confirmación; si falta autorización, detener y remitir al responsable.",
-        "Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia."
+        "Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia.",
+        "Crear comunicación desde Mi Club abre Nueva publicación: noticia, evento, clase o cartel con texto, imagen JPG/PNG/WebP/GIF hasta 5 MB y audiencia Todo el club, Familias y alumnado o Monitores. Revisa antes de guardar borrador, programar o publicar; para grupos concretos usa Mensajería. Los carteles del bucket público no deben contener datos personales o documentos privados."
       ],
       "rules": [
         "Diferencia comunicaciones oficiales de publicaciones sociales.",
@@ -828,7 +830,8 @@
       "steps": [
         "Consulta los materiales disponibles.",
         "Gestiona artículos o solicitudes según tu rol.",
-        "Revisa el estado de cada solicitud."
+        "Revisa el estado de cada solicitud.",
+        "La venta en mostrador permanece en Material para Dirección, Secretaría y Economía cuando la capacidad está habilitada; no aparece como acceso rápido adicional. Las fichas deportivas se gestionan desde Alumnos."
       ],
       "rules": [
         "La gestión de material del club es independiente del Showcase público.",

@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict';
-import {clubQuickRoutes,canonicalKombaxRoute,canUseClubChargeShortcut} from '../web/js/core/kombax-quick-access.js';
-const routes=['enrollments','groups','sessions','discover','finance','documents'];
+import {clubQuickRoutes,clubQuickActions,openClubQuickAction,canonicalKombaxRoute,canUseClubChargeShortcut} from '../web/js/core/kombax-quick-access.js';
+const routes=['members','enrollments','groups','sessions','attendance','discover','finance','documents','communications','material'];
 const context={club_id:'A',rol:'direccion'};
-assert.deepEqual(clubQuickRoutes(context,routes),['enrollments','groups','sessions','create-charge']);
-assert.deepEqual(clubQuickRoutes({...context,rol:'coordinacion'},routes),['enrollments','groups','sessions','finance']);
-assert.deepEqual(clubQuickRoutes({...context,rol:'monitor'},routes),['groups','sessions']);
-assert.deepEqual(clubQuickRoutes(context,['groups','discover']),['groups']);
+assert.deepEqual(clubQuickRoutes(context,routes),['new-student','take-attendance','create-charge','validate-payments','new-communication']);
+assert.deepEqual(clubQuickRoutes({...context,rol:'coordinacion'},routes),['new-student','take-attendance','validate-payments','new-communication']);
+assert.deepEqual(clubQuickRoutes({...context,rol:'secretaria'},routes),clubQuickRoutes(context,routes));
+assert.deepEqual(clubQuickRoutes({...context,rol:'monitor'},routes),['take-attendance']);
+assert.deepEqual(clubQuickRoutes({...context,rol:'economia'},routes),['create-charge','validate-payments']);
+assert.deepEqual(clubQuickRoutes({...context,rol:'comunicacion'},routes),['new-communication']);
+assert.deepEqual(clubQuickRoutes(context,['groups','discover']),[]);
+assert.deepEqual(clubQuickRoutes(context,['finance']),['create-charge','validate-payments']);
+assert.deepEqual(clubQuickRoutes({...context,active_club_role:'monitor'},routes),[]);
+assert.deepEqual(clubQuickRoutes({...context,platform_legal_required:true},routes),[]);
+assert.equal(clubQuickActions(context,routes).find(a=>a.id==='new-student').button,'new-member');
+assert.equal(clubQuickActions(context,routes).find(a=>a.id==='new-communication').button,'new-comm');
 for(const role of ['familia','alumno','owner','constructor'])assert.deepEqual(clubQuickRoutes({...context,rol:role},routes),[]);
 assert.deepEqual(clubQuickRoutes({...context,support_mode:true},routes),[]);
 for(const rol of ['direccion','secretaria','economia'])assert.equal(canUseClubChargeShortcut({...context,rol}),true);
@@ -13,4 +21,16 @@ for(const rol of ['coordinacion','monitor','familia','alumno','owner'])assert.eq
 assert.equal(canUseClubChargeShortcut({...context,support_mode:true}),false);
 assert.equal(canUseClubChargeShortcut({...context,club_id:null}),false);
 for(const key of ['discovery','sport-directory','discover'])assert.equal(canonicalKombaxRoute(key),'discover');
-console.log('PASS access: create-charge restricted to existing roles, finance fallback, directory aliases');
+console.log('PASS access: five direct club actions, scoped roles and routes, no automatic writes or menu duplication');
+
+// Exercise actual dispatcher with canonical route and native controls; never write a payment or send a communication.
+let session={...context,id:'actor'},route='workspace',clicked=[],nav=[],register={open:false,querySelector:q=>q==='summary'?{focus:()=>clicked.push('focus')}:true,scrollIntoView:()=>clicked.push('scroll')};
+const signal=new EventTarget();let changeDuringNav=false;
+const controls={'new-member':{click:()=>clicked.push('new-member')},'new-comm':{click:()=>clicked.push('new-comm')},'pending':{click:()=>clicked.push('pending')},'finance-register':register};
+const env={getSession:()=>session,getRoutes:()=>routes,getContext:s=>s.club_id+':'+s.rol,getRoute:()=>route,navigate:async r=>{nav.push(r);route=r;if(changeDuringNav)signal.dispatchEvent(new Event('change'));},document:{getElementById:id=>controls[id]},events:signal};
+for(const id of clubQuickRoutes(session,routes))assert.equal(await openClubQuickAction(id,env),true,id);
+assert.deepEqual(nav,['members','attendance','finance','finance','communications']);assert.deepEqual(clicked,['new-member','focus','scroll','pending','new-comm']);assert.equal(register.open,true);
+changeDuringNav=true;assert.equal(await openClubQuickAction('new-student',env),false);assert.equal(clicked.filter(x=>x==='new-member').length,1);changeDuringNav=false;
+session={...session,rol:'monitor'};assert.equal(await openClubQuickAction('create-charge',env),false);assert.equal(await openClubQuickAction('new-communication',env),false);
+session={...session,rol:'direccion'};controls['new-comm'].disabled=true;assert.equal(await openClubQuickAction('new-communication',env),false);
+console.log('PASS direct dispatcher: native form buttons, pending queue, no writes, route and context change checks');
