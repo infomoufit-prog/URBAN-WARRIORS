@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+import {credentialDialogueAdapter} from '../web/js/ui/assist-credential-workflows.js';
+import {createConversationFlow} from '../web/js/core/assist-conversation-flow.js';
+globalThis.crypto??=webcrypto;
+const u=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),ctx={session:{id:u(1),club_id:u(2),rol:'direccion'},tenantRef:'club:'+u(2)},row={id:u(3),club_id:u(2),perfil_id:null,nombre:'DEMO',apellidos:'TEST',estado:'activo'};
+let records=[],members=[row],writes=0,live=true,role=true,unverified=false;
+const args={getContext:()=>ctx,isCurrent:()=>live,transportFactory:async()=>({role:async()=>role,members:async()=>members,licenses:async()=>records,save:async(p,requestId)=>{writes++;const r={...p,id:u(4),federation_profile_id:null,status:'Registrada por el club'};records=unverified?[]:[r];return {ok:true,operation:'federation.license.save',request_id:requestId,data:{id:r.id,internal:true,federation_profile_id:null,status:r.status}}}})};
+const open=()=>credentialDialogueAdapter('club.license.internalDraft',args);
+let a=await open();const flow=createConversationFlow(a.fields);
+assert.equal(flow.next().key,'holder');assert.equal(a.fields[0].options,undefined);
+for(const value of ['DEMO TEST','Boxeo','omitir','2027','omitir','01/01/2027','31/12/2027'])assert.notEqual(flow.submit(value).status,'invalid');
+const p=await a.prepare(flow.values());assert.equal(writes,0);assert.equal(p.preview.holder,'DEMO TEST');
+await assert.rejects(a.execute(p,false));assert.equal(writes,0);assert.equal((await a.execute(p,true)).verified,true);assert.equal(writes,1);
+await assert.rejects(a.execute(p,true));assert.equal(writes,1);
+records=[];a=await open();await assert.rejects(a.prepare({...flow.values(),holder:u(3)}));await assert.rejects(a.prepare({...flow.values(),authority:true}));await assert.rejects(a.prepare({...flow.values(),holder:'DEMO'}));
+members=[row,{...row,id:u(9)}];a=await open();await assert.rejects(a.prepare(flow.values()));
+members=[row];a=await open();let draft=await a.prepare(flow.values());members=[{...row,perfil_id:u(7)}];await assert.rejects(a.execute(draft,true));assert.equal(writes,1);
+members=[row];a=await open();draft=await a.prepare(flow.values());live=false;await assert.rejects(a.execute(draft,true));assert.equal(writes,1);live=true;
+a=await open();draft=await a.prepare(flow.values());a.cancel();await assert.rejects(a.execute(draft,true));assert.equal(writes,1);
+a=await open();draft=await a.prepare(flow.values());role=false;await assert.rejects(a.execute(draft,true));assert.equal(writes,1);role=true;
+unverified=true;a=await open();draft=await a.prepare(flow.values());await assert.rejects(a.execute(draft,true),/unverified/);assert.equal(writes,2);await assert.rejects(a.execute(draft,true));assert.equal(writes,2);
+for(const id of ['club.privateCard.manage','personal.sportId','club.sportDirectory.prepare','club.documents','club.license.federationDraft']){const other=await credentialDialogueAdapter(id,args);assert.equal(other.direct,false);assert.ok(other.help.includes('→'));}
+console.log('Assist credential dialogue: exact member name, no roster/IDs, review, one-shot, stale scope/role, readback failure, text-only native route PASS');

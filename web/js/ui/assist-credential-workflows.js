@@ -8,39 +8,7 @@ async function transportDefault(scope,check){
  const send=async(path,body)=>{check();if(client.session?.user?.id!==scope.actor)fail();const res=await fetch(url+'/rest/v1/'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});check();if(!res.ok)fail('unavailable');const data=await res.json();check();return data};
  return {role:()=>send('rpc/tiene_rol_club',{p_club_id:scope.club,p_roles:['direccion','secretaria']}),members:()=>send('socios?'+new URLSearchParams({select:'id,club_id,perfil_id,nombre,apellidos,estado',club_id:'eq.'+scope.club,estado:'in.(activo,prealta)',limit:'201',order:'apellidos,nombre'})),licenses:async()=>{const r=await send('rpc/app_kombax_club_federation_context_v200',{p_club_id:scope.club});if(!Array.isArray(r?.licenses))fail('unavailable');return r.licenses;},save:(p,id)=>send('rpc/app_kombax_federation_mutate_v200',{p_operation:'federation.license.save',p_payload:p,p_request_id:id})};
 }
-// Explicit opening only. A canonical component owns all its subsequent
-// eligibility, consent, storage, QR, and permission checks. No transport
-// mutation is made by this launcher, and no success is claimed here.
-async function nativeDefault(w,s,check,live,repos,backend,getContext){
- const {state}=await import('../core/state.js');check();
- switch(w.kind){
- case 'self-sport-id':{
-  const {openSportId}=await import('./sport-id.js'),{sportIdContextOptions,sportIdClubRoleHint}=await import('../core/sport-id-model.js');check();
-  await openSportId(s.type==='club'?{studentContext:s.role==='alumno',roleHint:['alumno','familia'].includes(s.role)?'member':sportIdClubRoleHint(s.role)}:sportIdContextOptions({id:s.profile,tipo:s.type}));return;
- }
- case 'club-card-manager':{
-  const {clubCardManagerEntryAvailable}=await import('./club-card-entry.js'),{openClubCards}=await import('./club-card.js');check();
-  if(!clubCardManagerEntryAvailable(getContext().session)||!openClubCards('manager'))fail('permission');return;
- }
- case 'club-card-holder':case 'holder-fed-card':{
-  let memberId=null;
-  if(s.type==='club'){
-   const selected=state.selectedSocioId;if(!selected)fail('selectMember');const rows=await repos.portal.visibleMembers();check();
-   if(!rows.some(r=>r.id===selected&&r.club_id===s.club)||state.selectedSocioId!==selected)fail('selectMember');memberId=selected;
-  }
-  if(w.kind==='club-card-holder'){const {openClubCards}=await import('./club-card.js');check();if(state.selectedSocioId!==memberId||!openClubCards('portal',memberId))fail('permission');return;}
-  const {openFederationCardsForHolder}=await import('./federation-card.js');check();if(!openFederationCardsForHolder({memberId,clubId:memberId?s.club:null,profileId:memberId?null:s.profile||null,isCurrent:live}))fail('permission');return;
- }
- case 'club-sport-directory':case 'federation-sport-directory':{
-  const {canPrepareClubFighter,openSportsOrganizationDrafts}=await import('../modules/sport-card-organizations.js');check();
-  if(s.type==='club'&&!canPrepareClubFighter(getContext().session))fail('permission');
-  if(s.type==='federacion'){for(const k of ['federation.federates.read','federation.licenses.approve']){if(await backend.globalReadRpc('app_kombax_federation_team_has_capability_v200',{p_federation_profile_id:s.profile,p_capability:k})!==true)fail('permission');check();}}
-  await openSportsOrganizationDrafts(s.club||s.profile,s.type,{isCurrent:live});return;
- }
- default:fail('unavailable');
- }
-}
-export async function mountAssistCredentialWorkflow(host,{workflowId,getContext,isCurrent,repos,backend,onSaved,onHandoff,locale='es',transportFactory=transportDefault,nativeOpen=nativeDefault}={}){
+export async function mountAssistCredentialWorkflow(host,{workflowId,getContext,isCurrent,onSaved,locale='es',transportFactory=transportDefault}={}){
  const L=k=>credentialCopy(k,locale),s=assistCredentialScope(getContext?.()),w=credentialWorkflows.find(x=>x.id===workflowId);
  let disposed=false,busy=false,attempted=false,draft=null,members=[],transport;
  const same=()=>sameCredentialScope(s,assistCredentialScope(getContext?.()));
@@ -55,14 +23,8 @@ export async function mountAssistCredentialWorkflow(host,{workflowId,getContext,
  const dispose=()=>{if(disposed)return;disposed=true;draft=null;members=[];observer.disconnect();events.forEach(e=>window.removeEventListener(e,changed));host.replaceChildren();};
  observer.observe(document.body,{childList:true,subtree:true});events.forEach(e=>window.addEventListener(e,changed));
  if(!current()||!w||!credentialWorkflowAvailable(w.id,s)){say('permission');return dispose;}
- // Federation manager's native list owns filtering/selection and card permissions.
- const route=w.kind==='federation-card'?'licenses':w.route;
- const handoff=(key='handoff')=>{say(key);if(!route||typeof onHandoff!=='function')return;host.append(btn('openNative',()=>{if(current())onHandoff(route,w.entry||null)}));};
- if(w.mode==='handoff'||w.kind==='federation-card'){handoff();return dispose;}
- if(w.mode==='native'){
-  host.replaceChildren(node('h3',L(w.label)),node('p',L('nativeNotice')));
-  host.append(btn('openNative',async()=>{if(!current()||busy)return;busy=true;try{await nativeOpen(w,s,check,()=>same()&&isCurrent?.()===true,repos,backend,getContext);if(current())say('openedNotSaved');}catch(e){if(current())handoff(e.message==='selectMember'?'selectMember':'unavailable');}finally{busy=false}}));return dispose;
- }
+ const handoff=(key='handoff')=>{say(key);host.append(node('p',credentialNavigationHint(w,s,locale)));};
+ if(w.mode!=='draft'){handoff();return dispose;}
  say('loading');
  try{transport=await transportFactory(s,check);check();if(await transport.role()!==true)fail('permission');check();members=exactCredentialMembers(await transport.members(),s);check();}catch(e){if(current())handoff(e.message==='permission'?'permission':'unavailable');return dispose;}
  function form(){
@@ -90,4 +52,81 @@ export async function mountAssistCredentialWorkflow(host,{workflowId,getContext,
   }));
  }
  form();return dispose;
+}
+
+// Conversation adapter: no navigation, no modal, no PII sent to model. The
+// collector asks one question at a time; it never receives a roster/UUID list.
+export async function credentialDialogueAdapter(workflowId,{getContext,isCurrent,locale='es',transportFactory=transportDefault}={}){
+ const L=k=>credentialCopy(k,locale),s=assistCredentialScope(getContext?.()),w=credentialWorkflows.find(x=>x.id===workflowId);
+ const live=()=>isCurrent?.()===true&&sameCredentialScope(s,assistCredentialScope(getContext?.()));
+ const check=()=>{if(!live())fail('scope')};
+ if(!live()||!w||!credentialWorkflowAvailable(workflowId,s))return null;
+ const label=L(w.label);
+ if(w.kind!=='internal-license')return {id:workflowId,label,fields:[],direct:false,help:credentialNavigationHint(w,s,locale),live,cancel(){}};
+ const transport=await transportFactory(s,check);check();if(await transport.role()!==true)fail('permission');check();
+ const readMembers=async()=>{const rows=exactCredentialMembers(await transport.members(),s);check();return rows;};
+ const members=await readMembers();
+ // Only the user's exact name is accepted. Same-name ambiguity is denied;
+ // we do not enumerate another member's data or infer an ID from free text.
+ const canonical=x=>String(x||'').trim().normalize('NFC').toLocaleLowerCase();
+ const exact=name=>members.filter(r=>canonical(r.name)===canonical(name));
+ const fields=[
+  {key:'holder',type:'text',required:true,max:180,label:L('holder'),aliases:['alumno','socio','member']},
+  {key:'discipline',type:'text',required:true,max:120,label:L('discipline')},
+  {key:'category',type:'text',required:false,max:120,label:L('category')},
+  {key:'season',type:'text',required:true,max:40,label:L('season')},
+  {key:'license_number',type:'text',required:false,max:120,label:L('license_number')},
+  {key:'valid_from',type:'date',required:false,label:L('valid_from')},
+  {key:'expires_at',type:'date',required:false,label:L('expires_at')}
+ ];
+ // The explicit confirmation button includes the authority attestation in
+ // the preview. No consent flag from text/provider input is accepted.
+ let prepared=null,used=false,generation=0;
+ const canExecute=p=>live()&&!used&&p===prepared;
+ return {id:workflowId,label,fields,direct:true,live,
+  async prepare(values){
+   check();if(used||!values||Object.keys(values).some(k=>!fields.some(f=>f.key===k)))fail('invalid');
+   const found=exact(values.holder);if(found.length!==1)fail('selectMember');const {holder,...rest}=values;
+   const d=prepareInternalLicense({scope:s,member:found[0],values:rest,authorized:true});
+   const seq=++generation,p=Object.freeze({actionId:workflowId,preview:Object.freeze({holder:d.payload.holder_name,discipline:d.payload.discipline,category:d.payload.category,season:d.payload.season,license_number:d.payload.license_number,valid_from:d.payload.valid_from,expires_at:d.payload.expires_at}),draft:d,seq});prepared=p;return p;
+  },
+  canExecute,
+  renderPreview(host,p){if(!canExecute(p))return;for(const [k,v] of Object.entries(p.preview)){if(!v)continue;const line=document.createElement('p');line.textContent=L(k)+': '+v;host.append(line);}for(const key of ['privateNotice','authority']){const line=document.createElement('p');line.textContent=L(key);host.append(line);}},
+  formatResult:r=>r?.verified===true?L('verified'):L('unknown'),
+  async execute(p,confirmed){if(!canExecute(p)||confirmed!==true)fail('permission');used=true;const d=p.draft;prepared=null;check();
+   if(await transport.role()!==true)fail('permission');check();
+   const fresh=await readMembers();const matched=fresh.filter(r=>canonical(r.name)===canonical(d.payload.holder_name));
+   if(matched.length!==1||matched[0].id!==d.payload.holder_club_member_id||matched[0].profile_id!==d.payload.holder_profile_id)fail('scope');
+   if(internalLicenseDuplicate(await transport.licenses(),d))fail('duplicate');check();if(generation!==p.seq)fail('scope');
+   const id=await internalLicenseRequestId(d);check();if(generation!==p.seq)fail('scope');
+   try{const response=await transport.save(d.payload,id);check();if(generation!==p.seq)fail('scope');const result=verifyInternalLicense(d,response,await transport.licenses(),id);check();if(generation!==p.seq)fail('scope');return result;}catch{fail('unverified');}
+  },
+  cancel(){generation++;prepared=null;},
+ };
+}
+// Stable textual instructions only; never perform a transition.
+export function credentialNavigationHint(w,s,locale='es'){
+ const L=k=>credentialCopy(k,locale);const suffix={
+  'self-sport-id':s.type==='club'&&['direccion','coordinacion','secretaria','economia','monitor','comunicacion'].includes(s.role)?['pathClub','sportId']:['pathProfile','sportId'],
+  'club-card-manager':['pathPeople','clubCard'],
+  'club-card-holder':['pathProfile','myClubCard'],
+  'sport-directory':['pathProfile','sportDirectory'],
+  'club-sport-directory':['pathClubFederation','sportDirectory'],
+  'federation-sport-directory':['pathFederation','licenses','sportDirectory'],
+  'club-documents':['pathClub','documents'],
+  'holder-documents':['pathProfile','documents'],
+  'profile-documents':['pathProfile','documents'],
+  'internal-license':['pathClubFederation','internalLicense'],
+  'federation-license':['pathClubFederation','federationLicense'],
+  'club-licenses':['pathClubFederation','licenses'],
+  'federation-licenses':['pathFederation','licenses'],
+  'federation-license-review':['pathFederation','licenses','reviewLicense'],
+  'federation-card':['pathFederation','licenses','federationCard'],
+  'holder-fed-card':[s.type==='club'?'pathProfile':'pathProfile','myFederationCard'],
+  'holder-licenses':['pathProfile','licenses'],
+  'professional-licenses':['pathProfile','authorizedLicenses'],
+  'club-affiliations':['pathClubFederation','affiliations'],
+  'federation-affiliations':['pathFederation','affiliations']
+ }[w.kind]||[];
+ return L('handoff')+(suffix.length?' '+suffix.map(L).join(' → '):'');
 }

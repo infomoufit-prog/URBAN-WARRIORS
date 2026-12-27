@@ -28,13 +28,13 @@ try {
   assert.deepEqual(await page.evaluate(()=>[window.test.writes,window.test.readbacks,window.test.saved]),[1,2,1]);
   await page.evaluate(async()=>{window.dispose();window.dispose=await window.mount('personal.sportId')});
   assert.equal(await page.evaluate(()=>window.test.opened),0);
-  await page.getByText('Abrir gestión',{exact:true}).click();
-  assert.equal(await page.evaluate(()=>window.test.opened),1);
+  await page.getByText(/Mi Club → Sport ID personal/).waitFor();
+  assert.equal(await page.locator('main button').count(),0);assert.equal(await page.evaluate(()=>window.test.opened),0);
   await page.evaluate(async()=>{window.dispose();window.dispose=await window.mount('club.license.internalDraft')});
   await page.locator('[name=holder]').selectOption({index:1});await page.locator('[name=discipline]').fill('Boxeo');await page.locator('[name=season]').fill('2027');await page.locator('[name=authorized]').check();await page.getByText('Revisar borrador',{exact:true}).click();
   await page.evaluate(()=>{window.test.valid=false;window.dispatchEvent(new Event('kx:workspace-identity-changed'))});
   assert.equal(await page.locator('main').innerText(),'');assert.equal(await page.evaluate(()=>window.test.writes),1);
   await page.close();
  }
- console.log('Assist credential chat component: 5 widths; consent, preview, confirm once, readback, explicit native and stale scope PASS (synthetic transport)');
+ console.log('Assist credential chat component: 5 widths; consent, preview, confirm once, readback, text route without opening and stale scope PASS (synthetic transport)');
 }finally{await browser.close();server.close();}
