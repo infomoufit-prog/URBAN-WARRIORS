@@ -315,7 +315,7 @@ async function routeManagementRequest(text){
    status.textContent=R('received');const reply=message(result.message);const action=result.action;if(Array.isArray(result.sources))for(const src of result.sources.slice(0,8)){if(typeof src?.label!=='string'||typeof src?.as_of!=='string')continue;const line=document.createElement('p');line.className='kx-assist-source';line.textContent=Q('source')+': '+src.label.slice(0,120)+' · '+src.as_of.slice(0,40);reply.append(line);}
    managementOffer=null;
    if(action?.requires_confirmation===true&&['workflow_handoff','club_workflow_proposal'].includes(action.type)&&typeof action.workflow_id==='string'&&sameScope(captured))await beginTask(action.workflow_id,text);
-  }catch{if(current()){status.textContent=R('failed');nativeHandoff(article,captured);managementOffer=null;}}
+  }catch(error){if(current()){if(error?.status===409&&String(error?.message||error?.code)==='resume_stale'){clearResumeToken(context);managementTicketId='';managementResumeToken='';resumeSuppressed=true;status.textContent=Q('resumeStale');}else{status.textContent=R('failed');nativeHandoff(article,captured);}managementOffer=null;}}
   finally{if(sameScope(captured)){busy=false;quotaLine();}}
  });consent.dataset.helpManagementConsent='true';consent.className='btn btn-primary btn-sm';article.append(consent,cancel);quotaLine();
 }
