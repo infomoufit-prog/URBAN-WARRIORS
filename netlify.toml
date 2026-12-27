@@ -14,6 +14,8 @@
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
 [context.production.environment]
   KX_ENABLE_EVENT_WORKSPACE_PRODUCTION = "true"
+  # Event admission reader only; server authorizes exact event before camera is requested.
+  KX_ENABLE_EVENT_TICKET_CAMERA_20212_PRODUCTION = "true"
   KX_ENABLE_EVENT_MEDIA_RELEASE = "false"
   # Public, read-only discovery; isolated previews remain closed.
   KX_ENABLE_PUBLIC_SOCIAL_PRODUCTION = "true"
