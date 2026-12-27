@@ -38,6 +38,17 @@ const eventObjectFragments=new Map([
  ['),subtitle:publicText(event.nombre,',"t('events.labels.organizationPartners'),subtitle:publicText(event.nombre,'KOMBAX Evento')"]
 ]);
 function isVerifiedCodeFragment(rel,value){
+ // Exact PostgREST column projection and sort query strings, never rendered copy.
+ if(rel==='web/js/core/assist-finance-chat.js'){
+  const source=fs.readFileSync(path.join(root,rel),'utf8');
+  const technical=new Map([
+   ['id,club_id,nombre,apellidos,estado',"select:'id,club_id,nombre,apellidos,estado'"],
+   ['apellidos.asc,nombre.asc,id.asc',"order:'apellidos.asc,nombre.asc,id.asc'"],
+   ['id,club_id,socio_id,lote_cargo_id,concepto_publico,importe,periodo,vencimiento,estado,categoria_financiera',"select:'id,club_id,socio_id,lote_cargo_id,concepto_publico,importe,periodo,vencimiento,estado,categoria_financiera'"]
+  ]);
+  if(technical.has(value))return source.includes(technical.get(value));
+ }
+
  // Exact non-rendered fragment: session expiration guard and localized error invocation.
  if(rel==='web/js/modules/hq-media-portal.js'&&value==='= sessionExpiry){clear();say("loginStatus","Sesión caducada. Accede de nuevo.");}}setInterval(checkSessionExpiry,5000);'){
   const source=fs.readFileSync(path.join(root,rel),'utf8');

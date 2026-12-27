@@ -9,7 +9,7 @@ import {assistReportCopy as copy} from '../i18n/assist-report-copy.js';
 import {getLocale} from '../i18n/index.js';
 const events=[accountContextChanged,workspaceIdentityChanged,'kombax-identity-changed','uw-kombax-private-context-changed','hashchange','popstate','pagehide'];
 const make=(tag,text,className)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(className)n.className=className;return n;};
-export function mountAssistReportPreview(host,{tenantRef,kind='auto',eventId=null,isCurrent=()=>true,onNavigate=null,locale=getLocale()}={}){
+export function mountAssistReportPreview(host,{tenantRef,kind='auto',eventId=null,isCurrent=()=>true,onNavigate=null,allowNavigation=true,locale=getLocale()}={}){
  if(!host?.isConnected)return ()=>{};
  const frozen=captureCommerceContext({anchor:host}),scope=assistReportScope({session:state.session,workspace:usageWorkspaceContext(),tenantRef,kind,eventId}),L=k=>copy(k,locale);
  const sameScope=()=>JSON.stringify(assistReportScope({session:state.session,workspace:usageWorkspaceContext(),tenantRef,kind,eventId}))===JSON.stringify(scope);
@@ -29,7 +29,7 @@ export function mountAssistReportPreview(host,{tenantRef,kind='auto',eventId=nul
  const reset=()=>{empty();status.textContent=L('refresh');};
  const handoff=scope?.kind==='handoff';
  if(!scope){description.textContent=L('denied');actions.append(close);section.append(title,description,actions);host.append(section);close.onclick=dispose;return dispose;}
- actions.append(generate,download,navigate,close);generate.hidden=handoff;download.hidden=true;download.disabled=true;year.hidden=handoff||scope.kind==='event';mode.hidden=handoff||scope.kind==='club';
+ actions.append(generate,download);if(allowNavigation)actions.append(navigate);actions.append(close);generate.hidden=handoff;download.hidden=true;download.disabled=true;year.hidden=handoff||scope.kind==='event';mode.hidden=handoff||scope.kind==='club';
  if(handoff)description.textContent=L('handoff');else if(scope.kind==='club')description.textContent=L('quotaNotice');
  section.append(title,description,year,mode,actions,status,view);host.append(section);
  close.onclick=dispose;year.onchange=mode.onchange=reset;

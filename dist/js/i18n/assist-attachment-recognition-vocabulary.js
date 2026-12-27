@@ -1,0 +1,4 @@
+// Non-rendered bilingual input headers and regular-expression fragments, not UI copy.
+export const attachmentHeaderAliases={name:['nombre','name','producto','product','product name','nombre producto'],summary:['resumen','summary','descripcion corta','short description'],description:['descripcion','description','descripcion completa'],type:['tipo','type','product type','tipo producto'],category:['categoria','category'],price:['precio','price','precio orientativo','reference price'],sku:['sku','referencia','reference'],mode:['modalidad','modo','mode']};
+export const attachmentProductFieldMatchers=[['name','nombre|name',140],['summary','resumen|summary',320],['description','descripci[oó]n|description',1000],['type','tipo|type',80],['category','categor[ií]a|category',120]];
+export const financeHeaderVocabulary={amount:['importe','amount','total','cuota','payment','precio cuota'],description:['fecha','date','concepto','concept','recibo','receipt','factura']};

@@ -26,10 +26,41 @@
 [context."review/kombax-assist-20231-20261227"]
   ignore = "exit 0"
 
+[context."review/assist-context-20232"]
+  ignore = "exit 0"
+
+[context."review/assist-attachments-20232"]
+  ignore = "exit 0"
+[context."review/assist-team-20232"]
+  ignore = "exit 0"
+[context."review/assist-knowledge-20232"]
+  ignore = "exit 0"
+[context."review/finance-document-flex-20232"]
+  ignore = "exit 0"
+[context."review/assist-conversation-20232"]
+  ignore = "exit 0"
+[context."review/assist-finance-chat-20232"]
+  ignore = "exit 0"
+[context."review/assist-legacy-regression-20232"]
+  ignore = "exit 0"
+[context."review/kombax-assist-finance-20232"]
+  ignore = "exit 0"
+[context."review/assist-context-resume-20232"]
+  ignore = "exit 0"
+[context."review/assist-conversation-20232-resume-fix"]
+  ignore = "exit 0"
+[context."review/assist-charge-read-20232"]
+  ignore = "exit 0"
+[context."review/assist-conversation-20232-charge-hook"]
+  ignore = "exit 0"
 [context.deploy-preview]
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
 [context.production.environment]
+  # Activate only after the three independent 20232 migrations pass production verification; review branch never deploys.
+  KX_ENABLE_FINANCE_DOCUMENT_FLEX_PRODUCTION = "true"
+  KX_ENABLE_ASSIST_FINANCE_RECURRENCE_20232_PRODUCTION = "true"
+  KX_ENABLE_ASSIST_CHARGE_READ_20232_PRODUCTION = "true"
   KX_ENABLE_EVENT_WORKSPACE_PRODUCTION = "true"
   # Event admission reader only; server authorizes exact event before camera is requested.
   KX_ENABLE_EVENT_TICKET_CAMERA_20212_PRODUCTION = "true"

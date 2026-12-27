@@ -105,7 +105,7 @@ export async function createAssistProductController({sessionSource,workspaceSour
  return Object.freeze({live,providerName:p.nombre||'',demo:isDemo,categories:Object.freeze(cats),prepare:prep,confirm:committed,cancel:ticket=>localDrafts.delete(ticket)});
 }
 const el=(tag,copy,cls)=>{const x=document.createElement(tag);if(copy!=null)x.textContent=copy;if(cls)x.className=cls;return x;};
-export async function mountAssistProductForm(target,{sessionSource,workspaceSource,tenantRef,repos,backend,assertCurrent,locale='es',onSaved=()=>{}}){
+export async function mountAssistProductForm(target,{sessionSource,workspaceSource,tenantRef,repos,backend,assertCurrent,locale='es',onSaved=()=>{},initialFields={},initialFiles=[]}){
  const L=k=>assistProductCopy(k,typeof locale==='function'?locale():locale);
  const wrap=el('section',null,'kx-assist-product-form'),status=el('p',L('loading'),'kx-assist-product-status');status.setAttribute('role','status');wrap.append(status);target.append(wrap);
  let disposed=false,ticket=null,controller=null,previewUrls=[];
@@ -123,12 +123,25 @@ export async function mountAssistProductForm(target,{sessionSource,workspaceSour
  const mode=field('mode','select','text',true);for(const k of ['showcase','sale']){const o=el('option',L(k));o.value=k;mode.append(o);}
  const price=field('price','input','number');price.min='0';price.step='0.01';price.max='9999999';
  const files=field('photos','input','file');files.multiple=true;files.accept=imageTypes.join(',');form.append(el('p',L('mediaNotice'),'kx-assist-product-notice'));
+ // Prefill only the existing form, never the controller or write RPC.
+ // Any imported/model text is untrusted; fields are still validated on review.
+ const allowedInitial={name:140,summary:320,description:3000,type:80};
+ for(const [k,max] of Object.entries(allowedInitial)){if(typeof initialFields?.[k]==='string'&&initialFields[k].length<=max)fields[k].value=initialFields[k];}
+ const selectedCategory=controller.categories.find(c=>c.id===initialFields?.category||c.name.toLowerCase()===String(initialFields?.category||'').trim().toLowerCase());if(selectedCategory)category.value=selectedCategory.id;
+ if(['showcase','sale'].includes(initialFields?.mode))mode.value=initialFields.mode;
+ if(/^\d{1,7}(?:[.,]\d{1,2})?$/.test(String(initialFields?.price??'')))price.value=String(initialFields.price).replace(',','.');
+ let prefilledFiles=Array.isArray(initialFiles)&&initialFiles.length<=4&&initialFiles.every(photoOkay)?[...initialFiles]:[];
+ const fileNames=el('p',prefilledFiles.map(f=>f.name).join(' · '),'kx-assist-product-notice');fileNames.hidden=prefilledFiles.length===0;form.append(fileNames);
+ const currentFiles=()=>prefilledFiles.length?prefilledFiles:[...files.files];
+ files.addEventListener('change',()=>{prefilledFiles=[];fileNames.hidden=true;fileNames.textContent='';});
+ if(prefilledFiles.length&&typeof DataTransfer==='function'){try{const transfer=new DataTransfer();for(const f of prefilledFiles)transfer.items.add(f);files.files=transfer.files;}catch{}}
+
  const preview=el('div',null,'kx-assist-product-preview');preview.hidden=true;
  const prep=el('button',L('preview'),'btn btn-ghost');prep.type='submit';form.append(prep);wrap.append(form,preview);
  form.addEventListener('input',()=>{if(ticket){controller.cancel(ticket);ticket=null;releasePreview();preview.hidden=true;preview.replaceChildren();}});
  form.addEventListener('submit',e=>{e.preventDefault();if(!live()||!controller.live())return;if(ticket)controller.cancel(ticket);try{
-  ticket=controller.prepare({...Object.fromEntries(Object.entries(fields).filter(([k])=>k!=='photos').map(([k,v])=>[k,v.value])),photos:[...files.files]});
-  const current=ticket,p=ticket.preview;preview.replaceChildren(el('h4',L('review')),el('strong',p.name),el('p',p.summary),el('p',p.description),el('p',p.category+' · '+L(p.mode)),el('p',p.price===null?'—':new Intl.NumberFormat(typeof locale==='function'?locale():locale,{style:'currency',currency:'EUR'}).format(p.price)),el('p',L('photos')+': '+p.photos.length));releasePreview();const gallery=el('div',null,'kx-assist-product-previews');for(const f of files.files){const fig=el('figure');if(['image/jpeg','image/png','image/webp','image/avif'].includes(f.type)){const img=el('img');img.alt=f.name;const url=URL.createObjectURL(f);previewUrls.push(url);img.src=url;fig.append(img);}fig.append(el('small',f.name));gallery.append(fig);}preview.append(gallery);
+  ticket=controller.prepare({...Object.fromEntries(Object.entries(fields).filter(([k])=>k!=='photos').map(([k,v])=>[k,v.value])),photos:currentFiles()});
+  const current=ticket,p=ticket.preview;preview.replaceChildren(el('h4',L('review')),el('strong',p.name),el('p',p.summary),el('p',p.description),el('p',p.category+' · '+L(p.mode)),el('p',p.price===null?'—':new Intl.NumberFormat(typeof locale==='function'?locale():locale,{style:'currency',currency:'EUR'}).format(p.price)),el('p',L('photos')+': '+p.photos.length));releasePreview();const gallery=el('div',null,'kx-assist-product-previews');for(const f of currentFiles()){const fig=el('figure');if(['image/jpeg','image/png','image/webp','image/avif'].includes(f.type)){const img=el('img');img.alt=f.name;const url=URL.createObjectURL(f);previewUrls.push(url);img.src=url;fig.append(img);}fig.append(el('small',f.name));gallery.append(fig);}preview.append(gallery);
   if(p.mode==='sale')preview.append(el('p',L('salePending'),'kx-assist-product-notice'));
   const confirm=el('button',L('confirm'),'btn btn-primary');confirm.type='button';preview.append(confirm);preview.hidden=false;status.textContent='';
   confirm.addEventListener('click',async()=>{if(!live()||ticket!==current||confirm.disabled)return;confirm.disabled=true;ticket=null;form.querySelectorAll('input,textarea,select,button').forEach(x=>x.disabled=true);status.textContent=L('saving');

@@ -3,7 +3,7 @@ const MAX_XML=4*1024*1024,MAX_TOTAL=24*1024*1024,MAX_ROWS=2001,MAX_COLS=200,MAX_
 const fail=()=>{throw Error('KX_XLSX_UNSUPPORTED');};
 const abort=signal=>{if(signal?.aborted)throw Error('KX_ATTACHMENT_ABORTED');};
 const decode=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-function zipIndex(bytes){
+function zipIndex(bytes,requiredEntry='xl/workbook.xml'){
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),u16=i=>v.getUint16(i,true),u32=i=>v.getUint32(i,true);
  let e=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(u32(i)===0x06054b50&&i+22+u16(i+20)===bytes.length){e=i;break;}
  if(e<0||u16(e+4)||u16(e+6)||u16(e+8)!==u16(e+10))fail();
@@ -21,7 +21,7 @@ function zipIndex(bytes){
   if(!(flag&8)&&(u32(start+14)!==crc||u32(start+18)!==compressed||u32(start+22)!==plain))fail();
   items.set(name,{data,compressed,plain,method,crc});ranges.push([start,data+compressed]);at=end;
  }
- ranges.sort((a,b)=>a[0]-b[0]);if(at!==e||ranges.some((r,i)=>i>0&&r[0]<ranges[i-1][1])||!items.has('[Content_Types].xml')||!items.has('xl/workbook.xml'))fail();
+ ranges.sort((a,b)=>a[0]-b[0]);if(at!==e||ranges.some((r,i)=>i>0&&r[0]<ranges[i-1][1])||!items.has('[Content_Types].xml')||!items.has(requiredEntry))fail();
  return items;
 }
 export async function inspectXlsxContainer(file){try{zipIndex(new Uint8Array(await file.arrayBuffer()));return true;}catch{return false;}}
@@ -77,4 +77,28 @@ export async function readAssistXlsx(file,{signal}={}){
   result.push({name:attr(sheet,'name').slice(0,128),...sheetRows});
  }
  if(!result.length)fail();return result;
+}
+
+// Bounded DOCX plain-text subset shares the audited OOXML container/CRC/XML
+// reader. No macro, embedded executable, external relationship, hyperlink
+// fetch, XML entity, OLE/package or embedded file is interpreted.
+export async function readAssistDocx(file,{signal}={}){
+ const bytes=new Uint8Array(await file.arrayBuffer());abort(signal);
+ if(!bytes.length||bytes.length>10*1024*1024)fail();
+ const index=zipIndex(bytes,'word/document.xml'),read=async name=>xml(await zipText(bytes,index,name,signal));
+ if([...index.keys()].some(n=>/^(?:word\/(?:embeddings|activeX|customXml)|customXml)\//i.test(n)||/\.(?:docm|xlsm|vba|ole|zip)$/i.test(n)))fail();
+ const types=await read('[Content_Types].xml');
+ if(!descendants(types,'Override').some(t=>attr(t,'PartName')==='/word/document.xml'&&attr(t,'ContentType')==='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'))fail();
+ for(const path of index.keys())if(path.endsWith('.rels')){
+  const rels=await read(path);for(const rel of descendants(rels,'Relationship'))if(attr(rel,'TargetMode')==='External'||/oleObject|package|attachedTemplate|aFChunk/i.test(attr(rel,'Type')))fail();
+ }
+ const document=await read('word/document.xml');
+ const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+ if(document.documentElement?.namespaceURI!==ns||document.documentElement?.localName!=='document')fail();
+ const forbidden=['altChunk','object','control','instrText','fldSimple'];if(forbidden.some(t=>document.getElementsByTagNameNS(ns,t).length))fail();
+ const paragraphs=Array.from(document.getElementsByTagNameNS(ns,'p'));
+ if(paragraphs.length>10000)fail();
+ const result=paragraphs.map(p=>Array.from(p.getElementsByTagNameNS(ns,'t')).map(t=>t.textContent||'').join('')).join('\n').trim();
+ if(result.length>250000)fail();abort(signal);
+ return {text:result,paragraphs:paragraphs.length};
 }

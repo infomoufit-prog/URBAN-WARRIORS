@@ -264,3 +264,25 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
 #kx-usage-help-root .kx-usage-help-panel[data-help-inline-active="true"]> :is(.kx-help-provider,.kx-help-mode-selector,.kx-help-org-modes,.kx-help-suggestions){display:none!important}
 #kx-usage-help-root .kx-usage-help-panel[data-help-inline-active="true"] .kx-help-thread{min-height:180px}
 #kx-usage-help-root [data-help-tasks][aria-expanded="true"]{text-decoration:underline;text-underline-offset:4px}
+
+/* Conversation 20232: optional full screen, no separate management workflow. */
+#kx-usage-help-root [data-help-expand]{flex:0 0 42px;min-width:42px;min-height:42px;font-size:23px}
+#kx-usage-help-root[data-assist-expanded="true"] .kx-usage-help-panel:not([hidden]){
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ border-radius:0!important;z-index:2147482000;box-sizing:border-box;overflow:hidden;padding-bottom:env(safe-area-inset-bottom);
+}
+#kx-usage-help-root[data-assist-expanded="true"] .kx-help-thread{flex:1 1 0;min-height:80px;overflow:auto;overscroll-behavior:contain}
+#kx-usage-help-root[data-assist-expanded="true"] .kx-help-message{max-width:min(100%,900px)}
+#kx-usage-help-root[data-assist-expanded="true"] .kx-help-message.user{margin-left:auto}
+#kx-usage-help-root[data-assist-expanded="true"] .kx-help-message.assistant{margin-right:auto}
+#kx-usage-help-root[data-assist-expanded="true"] [data-help-composer]{flex-shrink:0}
+#kx-usage-help-root[data-assist-expanded="true"] .kx-help-attachments[open]{max-height:30dvh;overflow:auto}
+#kx-usage-help-root .kx-help-suggestions{display:flex;flex-wrap:wrap;gap:8px}
+#kx-usage-help-root .kx-help-suggestions button{flex:1 1 min(100%,145px);min-height:44px}
+@media(max-height:500px){
+ #kx-usage-help-root[data-assist-expanded="true"] .kx-usage-help-panel>header{padding:5px 12px}
+ #kx-usage-help-root[data-assist-expanded="true"] .kx-help-provider{display:none}
+ #kx-usage-help-root[data-assist-expanded="true"] [data-help-composer] small{display:none}
+ #kx-usage-help-root[data-assist-expanded="true"] [data-help-composer]{padding:5px 8px}
+}
+#kx-usage-help-root .kx-assist-source{display:block;color:#a9bacc;font-size:12px;line-height:1.35;margin:5px 0;overflow-wrap:anywhere}
