@@ -1,0 +1,2 @@
+# Sport ID reemplazo con confirmación
+Incremento sobre dfb32759ba154a449b76a600ea865c5af247464a. El backend existente CAS adjunta los bytes nuevos y solo entonces retira anteriores; si falla, releer exacta credencial titular/rol/revisión, recuperar foto guardada anterior únicamente si el servidor aún la confirma. No afirmar guardado ante error. Prueba real-renderer nueva con sustitución inválida y válida, reapertura y QR/PDF. Estado pruebas: pendiente nuevo executor; no publicación ni cambio de flag.
