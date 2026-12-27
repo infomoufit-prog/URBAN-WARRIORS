@@ -1,6 +1,10 @@
 import {getLocale} from './index.js';
 export const collectionCopies={
   "es": {
+    "receiptNone": "No emitir recibo informativo",
+    "receiptNoneConfirm": "Confirmo que no es obligatorio emitir este justificante. No sustituye una factura o documento exigible.",
+    "receiptNotFiscal": "El cobro siempre se registra. El recibo informativo no es una factura fiscal.",
+    "receiptNoneRecorded": "Cobro confirmado. Sin recibo informativo por elección; puede solicitarse después.",
     "receiptHistoryEmpty": "No hay recibos de cobros puntuales emitidos.",
     "title": "Cobros puntuales",
     "new": "Crear cobro puntual",
@@ -96,6 +100,10 @@ export const collectionCopies={
     "qrExpired": "El QR ya no está disponible. Actualiza el cobro antes de continuar."
   },
   "en": {
+    "receiptNone": "Do not issue an informational receipt",
+    "receiptNoneConfirm": "I confirm this receipt is not required. This does not replace a required invoice or document.",
+    "receiptNotFiscal": "The payment is always recorded. An informational receipt is not a tax invoice.",
+    "receiptNoneRecorded": "Payment confirmed. No informational receipt by choice; one may be requested later.",
     "receiptHistoryEmpty": "No issued one-off payment receipts.",
     "title": "One-off collections",
     "new": "Create one-off charge",
@@ -191,6 +199,10 @@ export const collectionCopies={
     "qrExpired": "QR no longer available. Refresh the collection before continuing."
   },
   "fr": {
+    "receiptNone": "Ne pas émettre de reçu informatif",
+    "receiptNoneConfirm": "Je confirme que ce reçu n’est pas obligatoire. Cela ne remplace pas une facture ou un document requis.",
+    "receiptNotFiscal": "Le paiement est toujours enregistré. Un reçu informatif n’est pas une facture fiscale.",
+    "receiptNoneRecorded": "Paiement confirmé. Reçu informatif non émis par choix ; demande ultérieure possible.",
     "receiptHistoryEmpty": "Aucun reçu de paiement ponctuel émis.",
     "title": "Encaissements ponctuels",
     "new": "Créer un encaissement",
@@ -286,6 +298,10 @@ export const collectionCopies={
     "qrExpired": "QR indisponible. Actualisez le paiement avant de continuer."
   },
   "pt": {
+    "receiptNone": "Não emitir recibo informativo",
+    "receiptNoneConfirm": "Confirmo que este recibo não é obrigatório. Isto não substitui uma fatura ou documento exigível.",
+    "receiptNotFiscal": "O pagamento é sempre registado. Um recibo informativo não é uma fatura fiscal.",
+    "receiptNoneRecorded": "Pagamento confirmado. Recibo informativo não emitido por opção; pode ser solicitado depois.",
     "receiptHistoryEmpty": "Não existem recibos emitidos de pagamentos pontuais.",
     "title": "Cobranças pontuais",
     "new": "Criar cobrança",
@@ -381,6 +397,10 @@ export const collectionCopies={
     "qrExpired": "QR indisponível. Atualize a cobrança antes de continuar."
   },
   "it": {
+    "receiptNone": "Non emettere ricevuta informativa",
+    "receiptNoneConfirm": "Confermo che questa ricevuta non è obbligatoria. Non sostituisce una fattura o documento richiesto.",
+    "receiptNotFiscal": "Il pagamento viene sempre registrato. Una ricevuta informativa non è una fattura fiscale.",
+    "receiptNoneRecorded": "Pagamento confermato. Nessuna ricevuta informativa per scelta; richiedibile in seguito.",
     "receiptHistoryEmpty": "Nessuna ricevuta di pagamento singolo emessa.",
     "title": "Incassi occasionali",
     "new": "Crea incasso",
@@ -476,6 +496,10 @@ export const collectionCopies={
     "qrExpired": "QR non disponibile. Aggiorna l’incasso prima di continuare."
   },
   "de": {
+    "receiptNone": "Keinen Informationsbeleg ausstellen",
+    "receiptNoneConfirm": "Ich bestätige, dass dieser Beleg nicht vorgeschrieben ist. Er ersetzt keine erforderliche Rechnung oder ein Dokument.",
+    "receiptNotFiscal": "Die Zahlung wird stets erfasst. Ein Informationsbeleg ist keine Steuerrechnung.",
+    "receiptNoneRecorded": "Zahlung bestätigt. Informationsbeleg bewusst nicht ausgestellt; später anforderbar.",
     "receiptHistoryEmpty": "Keine ausgestellten Belege für Einzelzahlungen.",
     "title": "Einzelzahlungen",
     "new": "Einzelzahlung erstellen",
@@ -571,6 +595,10 @@ export const collectionCopies={
     "qrExpired": "QR nicht mehr verfügbar. Aktualisiere die Zahlung, bevor du fortfährst."
   },
   "th": {
+    "receiptNone": "ไม่ออกใบรับเงินเพื่อข้อมูล",
+    "receiptNoneConfirm": "ขอยืนยันว่าใบรับเงินนี้ไม่จำเป็นตามกฎหมาย ไม่ใช้แทนใบกำกับภาษีหรือเอกสารที่ต้องออก",
+    "receiptNotFiscal": "บันทึกการชำระเสมอ ใบรับเงินเพื่อข้อมูลไม่ใช่ใบกำกับภาษี",
+    "receiptNoneRecorded": "ยืนยันการชำระแล้ว เลือกไม่ออกใบรับเงินเพื่อข้อมูล แต่ขอภายหลังได้",
     "receiptHistoryEmpty": "ยังไม่มีใบเสร็จการชำระเงินครั้งเดียวที่ออกแล้ว",
     "title": "การเรียกเก็บเงินครั้งเดียว",
     "new": "สร้างรายการเรียกเก็บ",
@@ -666,6 +694,10 @@ export const collectionCopies={
     "qrExpired": "QR ไม่พร้อมใช้งานแล้ว โปรดรีเฟรชรายการเรียกเก็บเงินก่อนดำเนินการต่อ"
   },
   "fil": {
+    "receiptNone": "Huwag mag-isyu ng impormatibong resibo",
+    "receiptNoneConfirm": "Kinukumpirma kong hindi kailangan ang resibong ito. Hindi nito pinapalitan ang kinakailangang invoice o dokumento.",
+    "receiptNotFiscal": "Palaging naitatala ang bayad. Ang impormatibong resibo ay hindi tax invoice.",
+    "receiptNoneRecorded": "Kumpirmado ang bayad. Piniling walang impormatibong resibo; maaari itong hilingin sa ibang pagkakataon.",
     "receiptHistoryEmpty": "Wala pang naisyung resibo ng minsanang bayad.",
     "title": "Minsanang singil",
     "new": "Gumawa ng singil",

@@ -6,6 +6,7 @@ import {state} from '../core/state.js';
 import {accountContextKey,accountContextChanged} from '../core/account-context.js';
 import {esc,money} from '../core/utils.js';
 import {billingCopy as C} from '../i18n/billing-doc-copy.js';
+import {collectionCopy as collectionL} from '../i18n/oneoff-collection-copy.js';
 import {financePdf,downloadFinancePdf,financePdfMoney,financePdfDate,documentBrandLogo} from '../core/private-finance-pdf.js';
 import {financeExpenseCopy as L} from '../i18n/finance-expenses-copy.js';
 import {openDetail} from '../ui/components.js';
@@ -32,15 +33,15 @@ function scopedModal(ctx,opts){
 const categoryOptions=[['*','default'],['cuota','fee'],['matricula','enrollment'],['licencia','license'],['material','material'],['competicion','competition'],['evento','event'],['desplazamiento','travel'],['otro','other']];
 const categoryLabel=(id,key)=>C(key);
 const categorySelect=()=>'<select id="billing-category" aria-label="'+esc(C('category'))+'">'+categoryOptions.map(([id,key])=>'<option value="'+id+'">'+esc(categoryLabel(id,key))+'</option>').join('')+'</select>';
-const modes=()=>[['off',C('off')],['manual',C('manual')],['automatic',C('automatic')]];
+const modes=()=>[['off',collectionL('receiptNone')],['manual',C('manual')],['automatic',C('automatic')]];
 function policyFields(p){const v=p.template||{};return select('mode',modes(),p.receipt_mode)+checkbox('invoice',p.invoice_enabled)+select('delivery',modes().slice(1),p.delivery_mode)+field('series',p.series)+field('name',v.name)+field('cif',v.cif)+checkbox('showCif',v.show_cif===true)+field('address',v.address)+field('logo',v.logo)+field('concept',v.concept)+field('notes',v.notes)+field('vatRate',v.vat_rate??'','number');}
 function values(form){const f=new FormData(form);const get=k=>String(f.get(k)||'').trim();return {receipt_mode:get('mode'),invoice_enabled:f.has('invoice'),delivery_mode:get('delivery'),series:get('series'),template:{name:get('name'),cif:get('cif'),show_cif:f.has('showCif'),address:get('address'),logo:get('logo'),concept:get('concept'),notes:get('notes'),...(get('vatRate')!==''?{vat_rate:Number(get('vatRate'))}:{})}};}
 export async function openBillingPolicy(){
  if(!canManageBillingDocs())return;const ctx=context();
- const wrap=scopedModal(ctx,{title:C('policy'),subtitle:C('notice'),body:categorySelect()+'<form id="billing-policy-form"><div class="form-grid"></div><p>'+esc(C('draftNotice'))+'</p><p>'+esc(C('seriesNotice'))+'</p><button disabled class="btn btn-primary" type="submit">'+esc(C('save'))+'</button></form><p role="status" id="billing-policy-status"></p>'});
+ const wrap=scopedModal(ctx,{title:C('policy'),subtitle:C('notice')+' '+collectionL('receiptNotFiscal'),body:categorySelect()+'<form id="billing-policy-form"><div class="form-grid"></div><p>'+esc(C('draftNotice'))+'</p><p>'+esc(C('seriesNotice'))+'</p><button disabled class="btn btn-primary" type="submit">'+esc(C('save'))+'</button></form><p role="status" id="billing-policy-status"></p>'});
  const selector=wrap.querySelector('#billing-category'),form=wrap.querySelector('form'),status=wrap.querySelector('#billing-policy-status'),submit=form.querySelector('button');let loaded=null,sequence=0;
  const load=async()=>{const category=selector.value,s=++sequence;loaded=null;submit.disabled=true;form.querySelector('.form-grid').replaceChildren();try{ctx.assert();const p=await backend.globalReadRpc('app_kx_billing_doc_policy_v1',{p_club_id:ctx.club,p_category:category});ctx.assert();if(s!==sequence||!wrap.isConnected)return;if(!p||p.club_id!==ctx.club||p.category!==category)throw Error(C('error'));loaded=category;form.querySelector('.form-grid').innerHTML=policyFields(p);submit.disabled=role()!=='direccion';status.textContent='';}catch{status.textContent=C('error');}};
- selector.onchange=load;form.onsubmit=async e=>{e.preventDefault();if(role()!=='direccion'||!loaded||loaded!==selector.value||!form.reportValidity()||submit.disabled)return;const category=loaded,policy=values(form);if(!window.confirm(C('save')))return;submit.disabled=true;selector.disabled=true;try{ctx.assert();await backend.globalWriteRpc('app_kx_billing_doc_policy_save_v1',{p_club_id:ctx.club,p_category:category,p_policy:policy,p_confirm:true});ctx.assert();await load();status.textContent=C('saved');}catch{status.textContent=C('error');}finally{selector.disabled=false;submit.disabled=!loaded||role()!=='direccion';}};
+ selector.onchange=load;form.onsubmit=async e=>{e.preventDefault();if(role()!=='direccion'||!loaded||loaded!==selector.value||!form.reportValidity()||submit.disabled)return;const category=loaded,policy=values(form);if(!window.confirm(policy.receipt_mode==='off'?collectionL('receiptNoneConfirm'):C('save')))return;submit.disabled=true;selector.disabled=true;try{ctx.assert();await backend.globalWriteRpc('app_kx_billing_doc_policy_save_v1',{p_club_id:ctx.club,p_category:category,p_policy:policy,p_confirm:true});ctx.assert();await load();status.textContent=C('saved');}catch{status.textContent=C('error');}finally{selector.disabled=false;submit.disabled=!loaded||role()!=='direccion';}};
  await load();
 }
 const billingBrand=(d,logo='')=>({name:d.issuer_name||'KOMBAX',logo:documentBrandLogo(d.logo)||documentBrandLogo(logo)||documentBrandLogo('/assets/kombax-symbol.png')});
