@@ -327,7 +327,7 @@ async function openShowcaseInquiryThread(inquiry,{onUpdated=()=>{}}={}){
   const paint=()=>{if(!live())return;log.innerHTML=threadHtml();log.scrollTop=log.scrollHeight;};
   const refresh=async()=>{if(!live())return false;const next=await repos.kombaxShowcase.inquiryMessages(inquiry.id,150);if(!live()||!Array.isArray(next))return false;rows=next;paint();return true;};
   paint();
-  modal.wrap.addEventListener('kx:modal-before-close',()=>{if(dirty)setTimeout(()=>{if(current())Promise.resolve(onUpdated()).catch(setError);},0);},{once:true});
+  modal.wrap.addEventListener('kx:modal-before-close',()=>{if(dirty)setTimeout(()=>{if(current()&&!document.getElementById('modal-layer'))Promise.resolve(onUpdated()).catch(setError);},0);},{once:true});
   modal.wrap.querySelector('[data-kx-inquiry-reply]')?.addEventListener('click',()=>{if(live())input.focus();});
   refreshButton?.addEventListener('click',async()=>{if(!live()||running)return;running=true;refreshButton.disabled=true;try{if(await refresh()&&live()){if(uncertain&&rows.some(r=>r.propio===true&&String(r.texto||'').trim()===uncertain.text&&!uncertain.ids.has(String(r.id)))){input.value='';dirty=true;}uncertain=null;status.textContent=buyerActionCopy('chatRefreshed');}}catch{if(live())status.textContent=buyerActionCopy('inquiryReadback');}finally{running=false;if(live()){refreshButton.disabled=false;button.disabled=Boolean(uncertain);}}});
   form.addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();if(!live()||running||uncertain||!form.reportValidity())return;const value=input.value.trim();if(value.length<2||value.length>1000)return;running=true;button.disabled=true;refreshButton.disabled=true;const prior=new Set(rows.map(r=>String(r.id)));status.textContent='';

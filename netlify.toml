@@ -57,7 +57,7 @@
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
 [context.production.environment]
-  # Activate only after the three independent 20232 migrations pass production verification; review branch never deploys.
+  # Activate only after the applicable seven accumulated review migrations pass production verification; review branch never deploys.
   KX_ENABLE_FINANCE_DOCUMENT_FLEX_PRODUCTION = "true"
   KX_ENABLE_ASSIST_FINANCE_RECURRENCE_20232_PRODUCTION = "true"
   KX_ENABLE_ASSIST_CHARGE_READ_20232_PRODUCTION = "true"

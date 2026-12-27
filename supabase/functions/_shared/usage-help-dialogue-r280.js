@@ -19,7 +19,7 @@ export function helpConversationTopics(guides,message,context,history=[],limit=4
  if(/\b(?:instagram|stripe|showcase|migrations|assist|licencias|banner|avatar|album|contrasena)\b/.test(q)&&current.length)return current;
  for(const previous of helpSafeHistory(history).filter(x=>x.role==='user').reverse()){
   const topic=ranked(guides,previous.content,context,1)[0];
-  if(topic)return ranked(guides,`${message} ${topic.title}`,context,limit);
+  if(topic)return ranked(guides,`${previous.content} ${topic.title} ${message}`,context,limit);
  }
  return current;
 }

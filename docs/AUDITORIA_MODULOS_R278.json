@@ -4629,7 +4629,7 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "0061a2e390f05a3da7d2c04f611c2150604af73d5d912a8fae7f0a7125387c30",
+      "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
       "lines": 900,
       "exports": [
         {
@@ -5335,11 +5335,11 @@
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
-      "sha256": "f64b185d510ddc58e5354dfefdff1dd3f0cdb1cc894fa2aeef0b113e0477d549"
+      "sha256": "5804de38d0f2f0745cb5759f9086d4896ccef2370496aa74d14dfb46ca3ae7eb"
     },
     {
       "path": "supabase/functions/_shared/usage-help-knowledge.js",
-      "sha256": "f64b185d510ddc58e5354dfefdff1dd3f0cdb1cc894fa2aeef0b113e0477d549"
+      "sha256": "5804de38d0f2f0745cb5759f9086d4896ccef2370496aa74d14dfb46ca3ae7eb"
     },
     {
       "path": "supabase/functions/_shared/usage-help-guide.ts",

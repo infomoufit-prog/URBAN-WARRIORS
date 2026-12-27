@@ -58,6 +58,7 @@ export function selectHelpTopics(guides=[],query='',context={},limit=3){
  }
  const broadFinance=context.kind==='club'&&!['alumno','familia'].includes(context.role)&&/\b(finanza|finanzas|finance|finances)\b/.test(normalizeHelpText(query))&&!/\b(cargo|pago|tarifa|recibo|informe|automatizacion|deuda|charge|payment|report|receipt)\b/.test(normalizeHelpText(query));
  if(broadFinance){const priority=['finance','charge-create','payment-record','tariff-change','receipts','finance-report','automation-prepare','payment-validate','reminders'];return guides.filter(g=>g.category==='finance'&&helpTopicAllowed(g,context)&&g.memberOnly!==true).sort((a,b)=>priority.indexOf(a.id)-priority.indexOf(b.id)).slice(0,limit);}
+ const sessionCreation=/\b(?:creo|crear|crea|programar|programa|planificar|schedule|create)\b.*\b(?:sesion|sesiones|clase|clases|horario|class|session)\b/.test(normalizeHelpText(query))&&!/\b(?:asistencia|attendance|pasar lista)\b/.test(normalizeHelpText(query));
  return guides.filter(g=>{
   if(g.requiredTerms?.length&&!g.requiredTerms.some(term=>normalizeHelpText(query).includes(term)))return false;
   if(g.scope==='club'&&context.kind!=='club')return false;
@@ -65,7 +66,7 @@ export function selectHelpTopics(guides=[],query='',context={},limit=3){
   if(g.types?.length&&!g.types.includes(context.type))return false;
   if(g.scope==='club'&&g.memberOnly!==undefined&&g.memberOnly!==['alumno','familia'].includes(context.role))return false;
   return true;
- }).map(g=>{const title=words(g.title),primary=words(`${g.title} ${g.keywords}`),secondary=words(`${g.summary} ${(g.steps||[]).join(' ')}`);const score=tokens.reduce((n,t)=>n+(title.includes(t)?8:primary.includes(t)?4:secondary.includes(t)?1:0),0);return {topic:g,score:score?score+(g.scope===context.kind?0.25:0):0};})
+ }).map(g=>{const title=words(g.title),primary=words(`${g.title} ${g.keywords}`),secondary=words(`${g.summary} ${(g.steps||[]).join(' ')}`);const score=tokens.reduce((n,t)=>n+(title.includes(t)?8:primary.includes(t)?4:secondary.includes(t)?1:0),0);return {topic:g,score:score?score+(g.scope===context.kind?0.25:0)+(sessionCreation&&g.id==='sessions'?20:0):0};})
  .filter(x=>x.score>=4).sort((a,b)=>b.score-a.score||a.topic.id.localeCompare(b.topic.id)).slice(0,limit).map(x=>x.topic);
 }
 export function usageHelpVisible(){return true;}
@@ -99,13 +100,14 @@ export function helpSafeHistory(history){
  return (Array.isArray(history)?history:[]).slice(-4).filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').map(x=>({role:x.role,content:x.content.replace(/\u0000/g,'').slice(0,600)}));
 }
 export function helpConversationTopics(guides,message,context,history=[],limit=4){
+ const q=normalizeHelpText(message);if(/\b(?:cambiando de tema|otra pregunta|otra cosa|ahora sobre)\b/.test(q)||/\b(?:instagram|stripe|showcase|migrations|assist|licencias|banner|avatar|album|contrasena)\b/.test(q))return selectHelpTopics(guides,message,context,limit);
  if(helpIsFollowup(message))for(const previous of helpSafeHistory(history).filter(x=>x.role==='user').reverse()){
   const topic=selectHelpTopics(guides,previous.content,context,1)[0];
-  if(topic)return selectHelpTopics(guides,`${message} ${topic.title}`,context,limit);
+  if(topic)return selectHelpTopics(guides,`${previous.content} ${topic.title} ${message}`,context,limit);
  }
  return selectHelpTopics(guides,message,context,limit);
 }
-export function helpIsFollowup(message=''){return /\b(eso|esto|esa|ese|lo anterior|it|that|this)\b/.test(normalizeHelpText(message))||/^(?:necesito mas ayuda|mas ayuda|no (?:lo )?entiendo|no (?:me )?queda claro|explicamelo|i need more help|i do not understand)$/.test(normalizeHelpText(message));}
+export function helpIsFollowup(message=''){const q=normalizeHelpText(message);return /\b(eso|esto|esa|ese|lo anterior|it|that|this)\b/.test(q)||/^(?:necesito mas ayuda|mas ayuda|no (?:lo )?entiendo|no (?:me )?queda claro|explicamelo|i need more help|i do not understand)$/.test(q)||/^(?:y )?(?:ahora|despues|luego|el siguiente paso|cual es el siguiente paso|que hago ahora|ya (?:lo )?(?:he )?(?:hice|hecho|esta)|no (?:me )?(?:sale|aparece|funciona|deja)|donde esta|donde lo encuentro|no veo el boton|puedes poner un ejemplo)(?: por favor)?$/.test(q);}
 
 export function resolveUsageHelpContext(session,workspace,route='',initial=false){
  if(!session?.id)return {kind:'public',initial:true,route};

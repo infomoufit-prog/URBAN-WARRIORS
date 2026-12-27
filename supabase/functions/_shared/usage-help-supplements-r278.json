@@ -568,8 +568,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 9,
-          "sha256": "0061a2e390f05a3da7d2c04f611c2150604af73d5d912a8fae7f0a7125387c30"
+          "line": 10,
+          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8"
         }
       ],
       "review_status": "source_reviewed"
@@ -612,8 +612,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 44,
-          "sha256": "0061a2e390f05a3da7d2c04f611c2150604af73d5d912a8fae7f0a7125387c30"
+          "line": 45,
+          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8"
         }
       ],
       "review_status": "source_reviewed"
@@ -1643,8 +1643,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 3,
-          "sha256": "0061a2e390f05a3da7d2c04f611c2150604af73d5d912a8fae7f0a7125387c30"
+          "line": 4,
+          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8"
         }
       ],
       "review_status": "source_reviewed"

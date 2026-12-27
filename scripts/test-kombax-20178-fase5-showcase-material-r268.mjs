@@ -30,7 +30,7 @@ test('Seller inquiry list is navigable from private workspace',()=>assert.match(
 test('Seller inbox reads only scoped provider RPC',()=>assert.match(s,/providerInquiries\(brand\.id,150\)/));
 test('Buyer inbox uses owner-scoped RPC',()=>assert.match(s,/myInquiries\(100\)/));
 test('Threads fetch messages through authorization RPC',()=>assert.match(s,/inquiryMessages\(inquiry\.id,150\)/));
-test('Both sides reply using existing secure RPC',()=>assert.match(s,/inquirySend\(inquiry\.id,v\.mensaje,assertCurrent\)/));
+test('Both sides reply using existing secure RPC',()=>assert.match(s,/inquirySend\(inquiry\.id,value,assertCurrent\)/));
 test('Replies schedule refresh after modal closes',()=>assert.match(s,/setTimeout\(\(\)=>\{if\(current\(\)&&!document\.getElementById\('modal-layer'\)\)Promise\.resolve\(onUpdated\(\)\)/));
 test('Commerce products still show interested CTA',()=>assert.match(s,/\(commerce\|\|!\['contact','info'\]/));
 test('Showcase delete warning now preserves inquiries',()=>assert.match(s,/conservará todos sus registros y mensajes/));
