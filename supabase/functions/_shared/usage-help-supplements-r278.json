@@ -569,7 +569,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 7,
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492"
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46"
         }
       ],
       "review_status": "source_reviewed"
@@ -612,8 +612,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 40,
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492"
+          "line": 41,
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46"
         }
       ],
       "review_status": "source_reviewed"

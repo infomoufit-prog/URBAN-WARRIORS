@@ -1172,8 +1172,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
-          "line": 143
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
+          "line": 144
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
@@ -1221,8 +1221,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
-          "line": 143
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
+          "line": 144
         }
       ],
       "review_status": "source_reviewed",
@@ -1634,7 +1634,9 @@
       "steps": [
         "Entra en Cuotas.",
         "Comprueba el periodo y el estado de cada mensualidad.",
-        "Abre el recibo o justificante cuando exista un cobro registrado."
+        "Abre el recibo o justificante cuando exista un cobro registrado.",
+        "Si eres titular o tutor vinculado, desde Mis pagos selecciona una cuota propia y pulsa Comunicar pago. Indica el método, fecha e importe que realmente pagaste; puedes adjuntar un justificante de hasta 5 MB si el formulario lo admite.",
+        "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1658,6 +1660,11 @@
           "path": "web/js/modules/portal.js",
           "sha256": "68ce7e048a9b7221328d1ffcd87b6ebbc2262517d731cc3e12e222d33d4e742c",
           "line": 100
+        },
+        {
+          "path": "web/js/modules/finance.js",
+          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "line": 294
         }
       ],
       "review_status": "source_reviewed",
@@ -1897,8 +1904,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
-          "line": 143
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
+          "line": 144
         }
       ],
       "review_status": "source_reviewed",
@@ -2461,8 +2468,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
-          "line": 143
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
+          "line": 144
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -3296,8 +3303,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
-          "line": 143
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
+          "line": 144
         },
         {
           "path": "web/js/modules/showcase-cart.js",
@@ -3344,7 +3351,8 @@
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
         "Un perfil público gratuito no habilita por sí solo la venta ni el cobro.",
-        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos."
+        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos.",
+        "En Centro de vendedor, el entorno Stripe se consulta para el proveedor exacto. Sandbox es un modo de prueba, no confirma que la cuenta esté activada ni permite cobros reales. Entorno sin confirmar indica que no se pudo comprobar el modo; revisa la cuenta, contrato, plan y métodos antes de operar."
       ],
       "checks": [
         "Comprueba la identidad vendedora seleccionada.",
@@ -3365,8 +3373,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
-          "line": 143
+          "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
+          "line": 144
         },
         {
           "path": "web/js/modules/showcase-compliance.js",

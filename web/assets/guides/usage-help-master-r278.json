@@ -1100,7 +1100,9 @@
       "steps": [
         "Entra en Cuotas.",
         "Comprueba el periodo y el estado de cada mensualidad.",
-        "Abre el recibo o justificante cuando exista un cobro registrado."
+        "Abre el recibo o justificante cuando exista un cobro registrado.",
+        "Si eres titular o tutor vinculado, desde Mis pagos selecciona una cuota propia y pulsa Comunicar pago. Indica el método, fecha e importe que realmente pagaste; puedes adjuntar un justificante de hasta 5 MB si el formulario lo admite.",
+        "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club."
       ],
       "rules": [
         "Solo puedes consultar información económica asociada a tu propia ficha.",
@@ -2267,7 +2269,8 @@
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
         "Un perfil público gratuito no habilita por sí solo la venta ni el cobro.",
-        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos."
+        "Después de publicar, comprueba el aviso de visibilidad en Explorar. Las fichas internas, los borradores y las que no cumplen los requisitos no se convierten en productos comerciales públicos.",
+        "En Centro de vendedor, el entorno Stripe se consulta para el proveedor exacto. Sandbox es un modo de prueba, no confirma que la cuenta esté activada ni permite cobros reales. Entorno sin confirmar indica que no se pudo comprobar el modo; revisa la cuenta, contrato, plan y métodos antes de operar."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

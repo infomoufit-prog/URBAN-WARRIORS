@@ -4618,32 +4618,32 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "5ac8b0eb70ffe5ba1f6f10681ff3dd90a9303b3c1e0f80a9c1d7afc049cb4492",
-      "lines": 844,
+      "sha256": "21fde174f266ad0da5474c3e6c4863487a3c2c98e82bb0858191d104b9fc7c46",
+      "lines": 845,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 143
+          "line": 144
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 194
+          "line": 195
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 298
+          "line": 299
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 767
+          "line": 768
         },
         {
           "name": "renderMyShowcase",
-          "line": 772
+          "line": 773
         },
         {
           "name": "renderShowcase",
-          "line": 817
+          "line": 818
         }
       ],
       "repositories": [
@@ -4742,6 +4742,7 @@
         "./plan-services.js",
         "../i18n/user-content-translation.js",
         "./payments-center.js",
+        "../core/seller-payment-status.js",
         "../ui/analytics-reports-r77.js",
         "./showcase-cart.js",
         "./finance-context.js",
@@ -5440,11 +5441,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "43fecbc75079b70de8dd6a12c6ecd0377872f875e2bef1afce0e8beceaa8b852"
+      "sha256": "f8f371aaf51a253da8d2ee0a4c9c7969e32da9277d2e251cfa3a9f92bc85125b"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "43fecbc75079b70de8dd6a12c6ecd0377872f875e2bef1afce0e8beceaa8b852"
+      "sha256": "f8f371aaf51a253da8d2ee0a4c9c7969e32da9277d2e251cfa3a9f92bc85125b"
     }
   ]
 }

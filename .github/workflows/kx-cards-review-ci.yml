@@ -138,6 +138,7 @@ jobs:
           node scripts/test-club-card-browser.cjs || status=1
           node scripts/test-owner-command-center-browser.cjs || status=1
           node scripts/test-hq-media-moderation-browser.cjs || status=1
+          node scripts/test-showcase-payment-mode-browser.cjs || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
