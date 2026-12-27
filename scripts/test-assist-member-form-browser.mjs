@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 const {chromium}=await import(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
 import fs from 'node:fs/promises';
-const source=await fs.readFile(new URL('../web/js/ui/assist-member-form.js',import.meta.url),'utf8');
+const copySource=await fs.readFile(new URL('../web/js/i18n/assist-member-form-copy.js',import.meta.url),'utf8');
+const source=(await fs.readFile(new URL('../web/js/ui/assist-member-form.js',import.meta.url),'utf8')).replace("'../i18n/assist-member-form-copy.js'",()=>JSON.stringify('data:text/javascript;charset=utf-8,'+encodeURIComponent(copySource)));
 const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try{for(const width of [360,390,430,768,1280]){
  const page=await browser.newPage({viewport:{width,height:width===768?1024:800}});
