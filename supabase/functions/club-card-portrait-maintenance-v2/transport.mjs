@@ -34,6 +34,10 @@ export async function storageObjectAbsent(response){
   return status===404&&(code==='NoSuchKey'||code==='not_found'||code==='Not Found');
  }catch{return false;}
 }
+// GitHub documents nbf=iat−600 and exp=iat+300. Earlier nbf is not an extended lifetime:
+// issued-at freshness, actual expiry, max duration and future-not-before still fail closed.
+const temporal=(p,now)=>[p.iat,p.nbf,p.exp].every(Number.isSafeInteger)&&p.exp>now&&p.iat<=now+30&&p.nbf<=now+30&&p.nbf>=p.iat-600&&
+ p.exp>p.iat&&p.exp-p.iat<=600&&p.nbf<p.exp&&now-p.iat<=600;
 export function trustedClaims(p,now){
  return object(p)&&p.iss===ISSUER&&p.aud===AUDIENCE&&subjects.has(p.sub)&&
  p.repository===REPOSITORY&&p.repository_id===REPO_ID&&p.repository_owner_id===OWNER_ID&&
@@ -41,8 +45,7 @@ export function trustedClaims(p,now){
  ['push','schedule','workflow_dispatch'].includes(p.event_name)&&
  (!Object.hasOwn(p,'job_workflow_ref')||p.job_workflow_ref===WORKFLOW)&&p.runner_environment==='github-hosted'&&
  /^\d{1,20}$/.test(p.run_id||'')&&/^\d{1,10}$/.test(p.run_attempt||'')&&typeof p.run_id==='string'&&typeof p.run_attempt==='string'&&uuid(p.jti)&&
- [p.iat,p.nbf,p.exp].every(Number.isSafeInteger)&&p.exp>now&&p.iat<=now+30&&p.nbf<=now+30&&p.nbf>=p.iat-30&&
- p.exp>p.iat&&p.exp-p.iat<=600&&p.nbf<p.exp&&now-p.iat<=600;
+ temporal(p,now);
 }
 export async function verifyGitHubOIDC(token,{getKeys,now=Math.floor(Date.now()/1000)}={}){
  if(typeof token!=='string'||token.length>12000)throw Error('invalid_token');
@@ -50,7 +53,7 @@ export async function verifyGitHubOIDC(token,{getKeys,now=Math.floor(Date.now()/
  const [headerPart,payloadPart,signaturePart]=parts,header=parse(headerPart),claims=parse(payloadPart);
  if(!object(header)||header.alg!=='RS256'||typeof header.kid!=='string'||!/^[A-Za-z0-9_=-]{1,256}$/.test(header.kid)||
   header.typ!==undefined&&header.typ!=='JWT'||['jku','jwk','x5u','crit','b64'].some(k=>Object.hasOwn(header,k))||
-  !trustedClaims(claims,now))throw Error('invalid_token');
+  !object(claims))throw Error('invalid_token');
  const signature=b64url(signaturePart);if(signature.length<256||signature.length>1024)throw Error('invalid_token');
  const jwks=await getKeys();if(!object(jwks)||!Array.isArray(jwks.keys)||jwks.keys.length>32)throw Error('invalid_keyset');
  const matches=jwks.keys.filter(k=>object(k)&&k.kid===header.kid);
@@ -60,6 +63,12 @@ export async function verifyGitHubOIDC(token,{getKeys,now=Math.floor(Date.now()/
   k.key_ops!==undefined&&(!Array.isArray(k.key_ops)||!k.key_ops.includes('verify'))||b64url(k.n).length<256||b64url(k.n).length>1024||b64url(k.e).length>8)throw Error('invalid_key');
  const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:k.n,e:k.e,alg:'RS256',ext:true},{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,signature,new TextEncoder().encode(headerPart+'.'+payloadPart)))throw Error('invalid_signature');
+ // Categorize only signed claims; never log unverified token-derived data or values.
+ if(!trustedClaims(claims,now)){
+  if(!temporal(claims,now))throw Error('oidc_time');
+  if(!uuid(claims.jti)||typeof claims.run_id!=='string'||typeof claims.run_attempt!=='string'||!/^\d{1,20}$/.test(claims.run_id)||!/^\d{1,10}$/.test(claims.run_attempt))throw Error('oidc_run');
+  throw Error('oidc_scope');
+ }
  // No token or actor identifiers returned to callers. Hash of signed issuer/JTI only for replay prevention.
  return {jtiHash:await sha(ISSUER+':'+claims.jti),expiresAt:new Date(claims.exp*1000).toISOString()};
 }
@@ -85,7 +94,7 @@ export function githubKeys(fetcher=fetch,{clock=()=>Date.now()}={}){
  };
 }
 const keyValid=(key,id)=>{const parts=typeof key==='string'?key.split('/'):[];return parts.length===3&&uuid(parts[0])&&uuid(parts[1])&&uuid(id)&&parts[2]===id+'.jpg';};
-export function createMaintenanceHandler({verify,rpc,storage,clock=()=>Date.now()}){
+export function createMaintenanceHandler({verify,rpc,storage,onReject=()=>{},clock=()=>Date.now()}){
  return async request=>{
   const headers={'cache-control':'private, no-store','content-type':'application/json; charset=utf-8','referrer-policy':'no-referrer','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; frame-ancestors 'none'"};
   const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers});
@@ -94,7 +103,12 @@ export function createMaintenanceHandler({verify,rpc,storage,clock=()=>Date.now(
   if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')||Number(request.headers.get('content-length')||0)>64)return json({ok:false,error:'invalid_input'},400);
   const authorization=request.headers.get('authorization')||'';
   if(!/^Bearer [A-Za-z0-9_.-]{1,12000}$/.test(authorization))return json({ok:false,error:'unavailable'},401);
-  let identity;try{identity=await verify(authorization.slice(7));}catch{return json({ok:false,error:'unavailable'},403);}
+  let identity;try{identity=await verify(authorization.slice(7));}catch(e){
+   // Static, bounded category; not the exception text, claim values, JWT, or request.
+   const code=['oidc_time','oidc_run','oidc_scope','invalid_token','invalid_keyset','invalid_key','invalid_signature','keyset_unavailable'].includes(e?.message)?e.message:'oidc_unknown';
+   try{onReject(code);}catch{}
+   return json({ok:false,error:'unavailable'},403);
+  }
   let body;try{body=JSON.parse(await boundedBody(request,64));}catch{return json({ok:false,error:'invalid_input'},400);}
   if(!object(body)||Object.keys(body).length!==1||body.action!=='maintenance')return json({ok:false,error:'invalid_input'},400);
   const lease={p_jti_hash:identity.jtiHash,p_expires_at:identity.expiresAt};

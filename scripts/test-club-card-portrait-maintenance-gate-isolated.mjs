@@ -119,6 +119,16 @@ try{
  const verify=token=>verifyGitHubOIDC(token,{getKeys:async()=>({keys:[jwk]}),now});
  const token=await sign(),identity=await verify(token);eq(identity.jtiHash.length,64);eq(identity.expiresAt,new Date(claims.exp*1000).toISOString());
  const legacy=await sign({...claims,sub:'repo:infomoufit-prog/URBAN-WARRIORS:environment:club-card-maintenance'});eq((await verify(legacy)).jtiHash,identity.jtiHash);
+ // GitHub official sample: not-before 600s before issuance; only the 300s actual lifetime is valid.
+ const providerTiming=await sign({...claims,nbf:now-600,exp:now+300});eq((await verify(providerTiming)).jtiHash,identity.jtiHash);
+ for(const patch of [{nbf:now-601},{nbf:now+31},{iat:now-601,nbf:now-601,exp:now+1},{exp:now+601}]){
+  await assert.rejects(verify(await sign({...claims,...patch})),/oidc_time/);checks++;
+ }
+ const codes=[];const diagnostic=createMaintenanceHandler({verify,rpc:async()=>{throw Error('RPC must not be called on rejected JWT');},storage:{},onReject:c=>codes.push(c)});
+ const rejectReq=jwt=>new Request('https://fixture.invalid',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+jwt},body:'{"action":"maintenance"}'});
+ for(const [patch,code] of [[{nbf:now-601},'oidc_time'],[{jti:'wrong'},'oidc_run'],[{repository_id:'wrong'},'oidc_scope']]){
+  const rejected=await diagnostic(rejectReq(await sign({...claims,...patch})));eq(rejected.status,403);eq(await rejected.json(),{ok:false,error:'unavailable'});eq(codes.at(-1),code);
+ }
  for(const [field,value] of Object.entries({iss:'https://evil.invalid',aud:'wrong',sub:'repo:fork/repo:environment:club-card-maintenance',repository_id:'wrong',repository_owner_id:'wrong',ref:'refs/heads/review',ref_type:'tag',workflow_ref:'other.yml@refs/heads/main',environment:'other',event_name:'pull_request',runner_environment:'self-hosted',jti:'wrong',exp:now-1,iat:now+60,nbf:now+60,job_workflow_ref:'other'})){
   await assert.rejects(verify(await sign({...claims,[field]:value})));checks++;
  }
