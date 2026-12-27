@@ -38,16 +38,12 @@ import { renderCommunications, renderMaterial, renderNotifications } from './mod
 import { renderUsers, renderSettings, renderProfile, renderInstall } from './modules/admin.js';
 import { initPwaInstall, requestPwaInstall } from './modules/pwa-install.js';
 import { renderPortalDashboard, renderPortalSchedule, renderPortalRequests, renderPortalProfile } from './modules/portal.js';
-import { renderDocuments } from './modules/documents.js';
-import { renderCommunity } from './modules/community.js';
 import { renderEvents } from './modules/events.js';
 import { renderHelpLegal } from './modules/help-legal.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
-import { renderLifecycle } from './modules/lifecycle.js';
 import { renderKombaxGateway, openGatewayPublicExplorer, openGatewayShowcaseReturn, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector, restoreWorkspaceLocation } from './modules/gateway.js';
 import { renderClubKombaxHub, renderClubStaffProfile } from './modules/club-kombax-hub.js';
 import { renderPlatformAdminAccess, renderPlatformAdminConsole } from './modules/platform-admin-access.js';
-import { renderWorkScopes } from './modules/work-scopes.js';
 import { openPasswordRecovery } from './modules/auth-recovery.js';
 import { normalizeInvitationEmail, readConfirmedStudentInvitation, readPersonalStudentEntry, withoutInvitationParameters, validateStudentEntryDetails, requireInvitationAccount, registerFutureStudentInvitation } from './core/club-invite-entry.js';
 import { TEAM_INVITE_ROLES, teamInviteRoleLabel } from './core/invitations.js';
@@ -58,10 +54,6 @@ import { promptMissingAccountBirthDate } from './modules/account-birth-date.js';
 import { renderClubFederationAdmin, renderSelfLicenses } from './modules/federation-licenses.js';
 import { renderPlanServices } from './modules/plan-services.js';
 import { renderKombaxHome } from './modules/kombax-home.js';
-import { renderGuides } from './modules/guides.js';
-import { renderConsulting } from './modules/consulting.js';
-import { renderResourceCenter } from './modules/resource-center.js';
-import { renderPrivateTraining } from './modules/private-training.js';
 import { t, getLocale, setLocale } from './i18n/index.js';
 import { languageSelectorHtml, bindLanguageSelectors } from './i18n/ui.js';
 import { installLegacyRuntimeLocalization } from './i18n/legacy-runtime.js';
@@ -79,6 +71,24 @@ function lazyModule(path){
   if(!lazyModules.has(path))lazyModules.set(path,import(path).catch(error=>{lazyModules.delete(path);throw error;}));
   return lazyModules.get(path);
 }
+// Keep secondary workspace modules out of the eager startup graph. A late
+// import must never open a view after the user has left its route/context.
+function deferredWorkspaceRenderer(path,name){
+  return async (...args)=>{
+    const context=accountContextKey(state.session),route=state.route;
+    const module=await lazyModule(path);
+    if(context!==accountContextKey(state.session)||route!==state.route)return;
+    return module[name](...args);
+  };
+}
+const renderGuides=deferredWorkspaceRenderer('./modules/guides.js','renderGuides');
+const renderConsulting=deferredWorkspaceRenderer('./modules/consulting.js','renderConsulting');
+const renderPrivateTraining=deferredWorkspaceRenderer('./modules/private-training.js','renderPrivateTraining');
+const renderResourceCenter=deferredWorkspaceRenderer('./modules/resource-center.js','renderResourceCenter');
+const renderLifecycle=deferredWorkspaceRenderer('./modules/lifecycle.js','renderLifecycle');
+const renderDocuments=deferredWorkspaceRenderer('./modules/documents.js','renderDocuments');
+const renderWorkScopes=deferredWorkspaceRenderer('./modules/work-scopes.js','renderWorkScopes');
+const renderCommunity=deferredWorkspaceRenderer('./modules/community.js','renderCommunity');
 const renderKombaxSocial=(...args)=>lazyModule('./modules/kombax-social.js').then(m=>m.renderKombaxSocial(...args));
 const renderKombaxConversations=(...args)=>lazyModule('./modules/kombax-social.js').then(m=>m.renderKombaxConversations(...args));
 const renderShowcase=(...args)=>lazyModule('./modules/showcase.js').then(m=>m.renderShowcase(...args));
