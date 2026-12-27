@@ -25,6 +25,8 @@ jobs:
       - run: npm ci
       - run: node scripts/test-kombax-cards-owner-review.mjs
       - run: node scripts/test-club-card-persistent-portrait-isolated.mjs
+      - run: node scripts/test-student-payment-communication-isolated.mjs
+      - run: node scripts/test-showcase-payment-mode.mjs
       - name: Diagnose translation coverage before full gate
         run: |
           node scripts/i18n-r79-full-product-audit.mjs
