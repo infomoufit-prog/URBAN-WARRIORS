@@ -286,3 +286,29 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
  #kx-usage-help-root[data-assist-expanded="true"] [data-help-composer]{padding:5px 8px}
 }
 #kx-usage-help-root .kx-assist-source{display:block;color:#a9bacc;font-size:12px;line-height:1.35;margin:5px 0;overflow-wrap:anywhere}
+
+/* Responsive chat reply records: preserve all labels and values without a
+   horizontal table gesture, including provider-generated Markdown tables. */
+#kx-usage-help-root .kx-help-message{min-width:0;max-width:100%;box-sizing:border-box}
+#kx-usage-help-root .kx-help-thread{min-width:0;overflow-x:hidden}
+#kx-usage-help-root .kx-assist-reply-text{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#kx-usage-help-root .kx-assist-records{display:grid;gap:12px;min-width:0;margin:8px 0}
+#kx-usage-help-root .kx-assist-record{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:0;padding:10px;border:1px solid #536a7c;border-radius:10px;background:#101927;min-width:0;white-space:normal}
+#kx-usage-help-root .kx-assist-record>div{min-width:0;padding:5px;border-bottom:1px solid #536a7c55;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-record dt{color:#b7c8dc;font-size:12px;font-weight:650}
+#kx-usage-help-root .kx-assist-record dd{margin:2px 0 0;color:#f6f7fb;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-help-message :is(input,textarea,select,button){max-width:100%;box-sizing:border-box;min-width:0}
+#kx-usage-help-root [data-help-composer] textarea{box-sizing:border-box}
+#kx-usage-help-root[data-assist-expanded="true"] .kx-usage-help-panel:not([hidden]){overflow-y:auto;overflow-x:hidden;padding-top:env(safe-area-inset-top);padding-inline-start:env(safe-area-inset-left);padding-inline-end:env(safe-area-inset-right)}
+/* In landscape the same dialog gets a scrollable thread instead of a short
+   floating card; no viewport listeners reset the active chat or draft. */
+@media (orientation:landscape) and (max-height:600px){
+ #kx-usage-help-root .kx-usage-help-panel:not([hidden]){position:fixed!important;inset:6px!important;width:calc(100vw - 12px)!important;height:calc(100dvh - 12px)!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:12px!important;z-index:2147482000;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ #kx-usage-help-root .kx-usage-help-panel>header{padding:4px 10px;flex-shrink:0}
+ #kx-usage-help-root .kx-help-provider,#kx-usage-help-root [data-help-composer] small{display:none}
+ #kx-usage-help-root .kx-help-thread{flex:1 1 0;min-height:100px!important;max-height:none!important;overflow-y:auto}
+ #kx-usage-help-root [data-help-composer]{flex-shrink:0;padding:4px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px}
+ #kx-usage-help-root [data-help-composer] label{grid-column:1/-1;margin:0}
+ #kx-usage-help-root [data-help-composer] textarea{min-height:44px;max-height:72px;margin:0}
+ #kx-usage-help-root [data-help-composer] .kx-help-composer-actions{margin:0}
+}

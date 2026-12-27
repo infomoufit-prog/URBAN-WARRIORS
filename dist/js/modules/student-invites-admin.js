@@ -16,6 +16,14 @@ const roleCanSend=()=>Boolean(state.session?.id&&!state.session.support_mode&&['
 const date=x=>{const d=new Date(x||'');return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(getLocale(),{dateStyle:'medium',timeStyle:'short'}).format(d):'—'};
 const alive=x=>{const n=Date.parse(x||'');return Number.isFinite(n)&&n>Date.now()};
 const norm=x=>String(x||'').trim().toLowerCase();
+const validEmail=x=>x.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+const inviteContextError='STUDENT_INVITE_CONTEXT_CHANGED';
+const captureInviteContext=()=>{const clubId=state.session?.club_id,key=accountContextKey(state.session);return ()=>{if(key!==accountContextKey(state.session))throw new Error(inviteContextError);current(clubId);};};
+// Only declared invitation errors, not raw database detail, can be shown.
+export function studentInviteFormError(error){
+ const codes={STUDENT_INVITATION_INVALID_EMAIL:'emailRequired',KOMBAX_STUDENT_EMAIL_REQUIRED:'emailRequired',STUDENT_INVITE_NOT_AUTHORIZED:'permission',KOMBAX_MEMBER_INVITE_FORBIDDEN:'permission',AUTH_REQUIRED:'permission',KOMBAX_STUDENT_NOT_FOUND:'context',KOMBAX_STUDENT_NOT_ACTIVE:'inactive',KOMBAX_STUDENT_ALREADY_LINKED:'linked',STUDENT_INVITATION_ACTIVE_CONFLICT:'conflict',STUDENT_INVITE_CONTEXT_CHANGED:'context',STUDENT_INVITE_TUTOR_REQUIRED:'tutor',STUDENT_INVITE_REVIEW_REQUIRED:'review'};
+ const words=[error?.message,error?.code].filter(Boolean).join(' ').split(/[^a-z0-9_]+/i);const code=Object.keys(codes).find(c=>words.includes(c));return S(code?codes[code]:'unknown');
+}
 const byEmail=(rows,email)=>rows.find(r=>norm(r.email)===email&&['pending','sent'].includes(r.status)&&alive(r.expires_at));
 function current(id){requireRelease('studentInvites');if(!roleCanSend()||state.session?.club_id!==id)throw new Error('Vuelve a abrir Alumnos desde el club correcto para gestionar esta invitación.')}
 export async function listStudentInvites(){
@@ -53,12 +61,12 @@ export function studentInvitesPanel(model){
  return card('Invitaciones de alumnos y familias','<p class="muted">Enviada significa que el proveedor aceptó el mensaje, no que la familia lo haya leído.</p><p class="muted">'+esc(S('emailHelp'))+'</p>'+(model.canRevoke===false?'<p role="status" class="muted">'+esc(S('migrationPending'))+'</p>':'')+table(['Correo','Tipo','Estado','Caduca','Acciones'],rows));
 }
 export function memberInviteEmailFields(member,needsTutor){
- return [{name:'email',label:needsTutor?'Correo del tutor responsable':'Correo de acceso del alumno',type:'email',required:true,value:needsTutor?'':member?.kombax_acceso_email||member?.email||'',help:needsTutor?'Introduce el correo de su tutor, no el del menor.':'Usa el mismo correo que el alumno usa o usará en Kombax.'},...(needsTutor?[{name:'confirmed_tutor',type:'checkbox',label:'Confirmo que el correo pertenece al tutor autorizado, no al menor.',value:false,required:true,full:true}]:[])];
+ return [{name:'email',label:needsTutor?'Correo del tutor responsable':'Correo de acceso del alumno',type:'email',required:true,value:needsTutor?'':member?.kombax_acceso_email||member?.email||'',help:S(needsTutor?'tutorEmailHelp':'activationEmailHelp')},...(needsTutor?[{name:'confirmed_tutor',type:'checkbox',label:'Confirmo que el correo pertenece al tutor autorizado, no al menor.',value:false,required:true,full:true}]:[])];
 }
 export function validateSenderEmail(form,needsTutor){
  const email=norm(form.email);
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Indica un correo electrónico válido.');
- if(needsTutor&&form.confirmed_tutor!==true)throw new Error('Confirma que el correo pertenece al tutor autorizado.');
+ if(!validEmail(email))throw new Error('STUDENT_INVITATION_INVALID_EMAIL');
+ if(needsTutor&&form.confirmed_tutor!==true)throw new Error('STUDENT_INVITE_TUTOR_REQUIRED');
  return email;
 }
 export function studentMailFeedback(out,error=null){
@@ -112,41 +120,42 @@ function resultDetail(id,email,message,clubId){
 }
 export function openFutureStudentInvite(model,reload,prefillEmail=''){
  requireRelease('studentInvites');if(!model?.available)throw new Error(t('errors.generic'));
- const clubId=state.session?.club_id;
- openForm({title:'Invitar alumno o familia por email',subtitle:'Para un futuro miembro. Si ya tiene ficha, invítalo desde su ficha. Usa el correo de la persona adulta o de su tutor autorizado.',fields:[
+ const clubId=state.session?.club_id,check=captureInviteContext();
+ openForm({title:'Invitar alumno o familia por email',subtitle:S('futureHelp')+' '+S('scopeHelp'),formatError:studentInviteFormError,fields:[
   {name:'email',label:'Correo electrónico del alumno o tutor',type:'email',required:true,value:norm(prefillEmail),help:S('emailHelp')},
   {name:'confirmed_tutor',type:'checkbox',label:'Confirmo quién recibirá este correo. Si el alumno es menor de 16 años, el destinatario es su tutor autorizado.',value:false,required:true,full:true},
   {name:'nombre',label:'Nombre del destinatario (opcional)'}],
  submitText:'Crear y enviar invitación',onSubmit:async v=>{
-  const email=validateSenderEmail(v,true);
+  check();const email=validateSenderEmail(v,true);
   const existing=byEmail(model.rows,email);
-  if(existing){setTimeout(()=>resultDetail(existing.id,email,'Ya hay una invitación vigente para este correo. No se creó ni se envió otra. Puedes reenviar la existente desde el listado.',clubId),320);return}
-  const out=await futureInvite(clubId,email,v.nombre);
-  if(out.reused){setTimeout(()=>resultDetail(out.id,email,'Ya hay una invitación vigente para este correo. No se creó ni se envió otra.',clubId),320);await reload();return}
-  const feedback=await send(out.id);
-  setTimeout(()=>resultDetail(out.id,email,feedback.text,clubId),320);await reload();
+  if(existing){setTimeout(()=>{try{check();resultDetail(existing.id,email,'Ya hay una invitación vigente para este correo. No se creó ni se envió otra. Puedes reenviar la existente desde el listado.',clubId);}catch{}},320);return}
+  const out=await futureInvite(clubId,email,v.nombre);check();
+  if(out.reused){setTimeout(()=>{try{check();resultDetail(out.id,email,'Ya hay una invitación vigente para este correo. No se creó ni se envió otra.',clubId);}catch{}},320);await reload();return}
+  const feedback=await send(out.id);check();
+  setTimeout(()=>{try{check();resultDetail(out.id,email,feedback.text,clubId);}catch{}},320);await reload();
  }});
 }
 export function openBoundStudentInvite(member,needsTutor,model,reload){
  requireRelease('studentInvites');
- const clubId=state.session?.club_id;
+ const clubId=state.session?.club_id,check=captureInviteContext();
  openForm({title:(needsTutor?'Invitar a su tutor':'Activar ficha existente')+' · '+[member.nombre,member.apellidos].filter(Boolean).join(' '),
-  subtitle:needsTutor?'La ficha del menor se conserva. Verifica quién es el tutor antes de enviar.':'La invitación activa esta ficha sin crear otra.',fields:memberInviteEmailFields(member,needsTutor),submitText:'Crear y enviar activación',onSubmit:async v=>{
-   current(clubId);
-   if(!model.available)throw new Error('No pudimos comprobar las invitaciones vigentes. Actualiza Alumnos antes de intentarlo para no reemplazar otro enlace.');
+  subtitle:S(needsTutor?'boundTutorHelp':'boundHelp')+' '+S('scopeHelp'),formatError:studentInviteFormError,fields:memberInviteEmailFields(member,needsTutor),submitText:'Crear y enviar activación',onSubmit:async v=>{
+   check();
+   if(!model.available)throw new Error('STUDENT_INVITE_REVIEW_REQUIRED');
    const email=validateSenderEmail(v,needsTutor);
    const active=byEmail(model.rows,email);
    if(active){
-    if(active.socio_id!==member.id)throw new Error('Ese correo ya tiene una invitación vigente para otra ficha o solicitud. No se ha reemplazado.');
-    setTimeout(()=>resultDetail(active.id,email,'Esta ficha ya tiene una invitación vigente. Usa Reenviar en el listado si hace falta.',clubId),320);return;
+    if(active.socio_id!==member.id)throw new Error('STUDENT_INVITATION_ACTIVE_CONFLICT');
+    setTimeout(()=>{try{check();resultDetail(active.id,email,'Esta ficha ya tiene una invitación vigente. Usa Reenviar en el listado si hace falta.',clubId);}catch{}},320);return;
    }
-   const latest=await listStudentInvites();
-   if(!latest.available||byEmail(latest.rows,email))throw new Error('Hay una invitación vigente o no se pudo comprobar. Actualiza la lista antes de continuar.');
-   const invitation=await backend.writeRpc('app_kombax_student_invite_get_or_create_bound_r280',{p_club_id:clubId,p_socio_id:member.id,p_email:email});
+   const latest=await listStudentInvites();check();
+   if(!latest.available)throw new Error('STUDENT_INVITE_REVIEW_REQUIRED');
+   if(byEmail(latest.rows,email))throw new Error('STUDENT_INVITATION_ACTIVE_CONFLICT');
+   const invitation=await backend.writeRpc('app_kombax_student_invite_get_or_create_bound_r280',{p_club_id:clubId,p_socio_id:member.id,p_email:email});check();
    if(!invitation?.id)throw new Error('No se pudo confirmar la creación de la invitación.');
-   if(invitation.reused){setTimeout(()=>resultDetail(invitation.id,email,'Ya hay una invitación vigente para esta ficha. Usa Reenviar en el listado si hace falta.',clubId),320);await reload();return}
-   const feedback=await send(invitation.id);
-   setTimeout(()=>resultDetail(invitation.id,email,feedback.text,clubId),320);await reload();
+   if(invitation.reused){setTimeout(()=>{try{check();resultDetail(invitation.id,email,'Ya hay una invitación vigente para esta ficha. Usa Reenviar en el listado si hace falta.',clubId);}catch{}},320);await reload();return}
+   const feedback=await send(invitation.id);check();
+   setTimeout(()=>{try{check();resultDetail(invitation.id,email,feedback.text,clubId);}catch{}},320);await reload();
   }});
 }
 // Review an already-issued personal invitation without creating or replacing it.

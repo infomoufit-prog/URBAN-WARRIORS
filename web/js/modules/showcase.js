@@ -353,7 +353,7 @@ export async function renderShowcaseMyInquiries({messagingBack=null,onLegacy=nul
     const rows=await repos.kombaxShowcase.myInquiries(100);
     if(!live())return;
     box.className='kx-showcase-inquiry-list';
-    box.innerHTML=rows.length?rows.map(i=>`<article>${buyerThumb(i.imagen_url,i.producto_nombre)}<div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.marca_nombre||'Proveedor')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class="btn btn-primary btn-sm" data-kx-open-inquiry="${esc(i.id)}">Abrir consulta</button></article>`).join(''):empty('Todavía no hay consultas','Desde cada producto puedes pulsar «Me interesa» para solicitar información.');
+    box.innerHTML=`<p class="alert" role="note">${esc(buyerActionCopy('demoInboxNotice'))}</p>`+(rows.length?rows.map(i=>`<article>${buyerThumb(i.imagen_url,i.producto_nombre)}<div><strong>${esc(i.producto_nombre||'Producto')}</strong><small>${esc(i.marca_nombre||'Proveedor')} · ${esc(i.estado||'abierta')} · ${Number(i.mensajes)||0} mensajes · ${esc(dtFmt(i.actualizada_en))}</small></div><button class="btn btn-primary btn-sm" data-kx-open-inquiry="${esc(i.id)}">Abrir consulta</button></article>`).join(''):empty('Todavía no hay consultas',buyerActionCopy('inquiryEmptyHelp')));
     box.querySelectorAll('[data-kx-open-inquiry]').forEach(button=>button.addEventListener('click',()=>{const i=rows.find(x=>String(x.id)===String(button.dataset.kxOpenInquiry));if(i&&live())openShowcaseInquiryThread(i,{onUpdated:()=>live()&&refresh()}).catch(setError);}));
   }catch(error){if(!live())return;box.className='';box.innerHTML=empty('No se pudieron cargar tus consultas',humanError(error));}};
   await refresh();

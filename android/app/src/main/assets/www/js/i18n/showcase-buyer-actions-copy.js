@@ -31,4 +31,24 @@ const chatLabels={
  th:['รายการนี้ไม่สามารถสอบถามได้แล้ว','เขียนข้อความ','ส่งข้อความ','อัปเดตการสนทนา','ตอบคำถามนี้','อัปเดตการสนทนาแล้ว','ยืนยันข้อความในการสนทนาแล้ว','ยืนยันการส่งไม่ได้ อัปเดตการสนทนาก่อนส่งอีกครั้ง','ยืนยันคำถามหรือข้อความแล้ว แต่ประวัติยังไม่พร้อม อัปเดตกล่องข้อความ','กำลังตรวจสอบราคาและความพร้อมในตะกร้า…','ราคา สต็อก หรือความพร้อมเปลี่ยนแล้ว ตรวจสอบรายการและเพิ่มสินค้าใหม่ก่อนซื้อ'],
  fil:['Hindi na available ang listing para sa pagtatanong.','Isulat ang mensahe','Ipadala ang mensahe','I-refresh ang pag-uusap','Sagutin ang tanong','Na-refresh ang pag-uusap.','Nakumpirma ang mensahe sa pag-uusap.','Hindi nakumpirma ang pagpapadala. I-refresh bago muling magpadala.','Nakumpirma ang tanong o mensahe ngunit wala pang kasaysayan. I-refresh ang inbox.','Sinusuri ang presyo at availability sa basket…','Nagbago ang presyo, stock o availability. Suriin ang listing at idagdag muli ang produkto.']
 };
-export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};
+const demoInboxNotice={
+ es:'La práctica DEMO solo dura mientras está abierta: no se guarda en Mis consultas ni en Mensajería. Solo las consultas enviadas a vendedores reales aparecen allí.',
+ en:'DEMO practice lasts only while it is open: it is not saved in My inquiries or Messaging. Only inquiries sent to real sellers appear there.',
+ fr:'L’essai DÉMO dure uniquement tant qu’il est ouvert : il ne figure ni dans Mes demandes ni dans Messagerie. Seules les demandes envoyées à de vrais vendeurs y figurent.',
+ pt:'A prática DEMO dura apenas enquanto estiver aberta: não é guardada em Minhas consultas nem em Mensagens. Apenas consultas enviadas a vendedores reais aparecem nesses espaços.',
+ it:'La prova DEMO dura solo finché è aperta: non viene salvata in Le mie richieste o Messaggi. Vi compaiono solo le richieste inviate a venditori reali.',
+ de:'Die DEMO-Übung bleibt nur während der geöffneten Ansicht bestehen: Sie wird weder in Meine Anfragen noch in Nachrichten gespeichert. Dort erscheinen nur Anfragen an echte Verkäufer.',
+ th:'การทดลอง DEMO มีผลเฉพาะขณะที่เปิดอยู่ จะไม่บันทึกในคำถามของฉันหรือข้อความ เฉพาะคำถามที่ส่งถึงผู้ขายจริงจะแสดงที่นั่น',
+ fil:'Ang DEMO na pagsasanay ay habang bukas lamang: hindi ito naka-save sa Aking mga tanong o Mensahe. Mga tanong lamang na ipinadala sa tunay na seller ang makikita roon.'
+};
+const inquiryEmptyHelp={
+ es:'Desde una ficha habilitada puedes pulsar «Preguntar información».',
+ en:'Open an eligible listing and select Ask for information.',
+ fr:'Ouvrez une fiche éligible et demandez des informations.',
+ pt:'Abra um anúncio elegível e selecione Pedir informações.',
+ it:'Apri una scheda idonea e scegli Chiedi informazioni.',
+ de:'Öffne ein verfügbares Angebot und frage nach Informationen.',
+ th:'เปิดรายการที่รองรับและเลือกสอบถามข้อมูล',
+ fil:'Buksan ang eligible na listing at piliin ang Humingi ng impormasyon.'
+};
+export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return key==='inquiryEmptyHelp'?(inquiryEmptyHelp[locale]||inquiryEmptyHelp.en):key==='demoInboxNotice'?(demoInboxNotice[locale]||demoInboxNotice.en):chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};

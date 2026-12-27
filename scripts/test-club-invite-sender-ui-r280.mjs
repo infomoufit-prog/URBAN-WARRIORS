@@ -12,7 +12,7 @@ const {memberInviteEmailFields,validateSenderEmail,studentInvitesPanel,studentMa
 const fake={email:'minor@example.invalid',kombax_acceso_email:'unverified@example.invalid'};
 const tutor=memberInviteEmailFields(fake,true);
 assert.equal(tutor[0].value,'');assert.equal(tutor[1].value,false);assert.equal(tutor[1].required,true);
-assert.throws(()=>validateSenderEmail({email:'qa@example.invalid',confirmed_tutor:false},true),/tutor/);
+assert.throws(()=>validateSenderEmail({email:'qa@example.invalid',confirmed_tutor:false},true),/STUDENT_INVITE_TUTOR_REQUIRED/);
 assert.equal(validateSenderEmail({email:' QA@EXAMPLE.INVALID ',confirmed_tutor:true},true),'qa@example.invalid');
 assert.equal(memberInviteEmailFields(fake,false)[0].value,fake.kombax_acceso_email);
 const statuses=['pending','sent','accepted','expired'];

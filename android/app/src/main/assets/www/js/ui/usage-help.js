@@ -1,3 +1,4 @@
+import {renderAssistReadableReply} from './assist-readable-reply.js';
 import {clubTeamEditIntent,clubTeamReadIntent,readClubTeamOverview} from '../core/assist-team-edits.js';
 import {archiveIntent,archiveCategory,createPrivateArchive} from '../core/assist-private-archive.js';
 import {assistArchiveCopy} from '../i18n/assist-private-archive-copy.js';
@@ -235,7 +236,7 @@ function bindHelpAttachments(panel){
   if(!window.confirm([F('confirmAnalyze'),A(16),line].join('\n\n'))||!current())return;
   status.textContent=F('analyzing');sent=true;const result=await controller.analyze({confirmed:true,expectedHold:quota.hold});if(!current())return;analyze.hidden=true;review.hidden=false;details.open=false;
   // Private analysis is deliberately not inserted into generic guide history.
-  const thread=panel.querySelector('.kx-help-thread'),article=document.createElement('article');article.className='kx-help-message assistant';article.dataset.helpPrivateAnalysis='true';const title=document.createElement('strong');title.textContent=F('result')+': '+result.analyzed+' / '+result.count;const text=document.createElement('div');text.textContent=result.message;const finalController=controller,open=helpButton(F('review'),()=>void nativeReview(finalController));article.append(title,text,open);thread.append(article);scrollInline(thread,article);status.textContent=title.textContent;
+  const thread=panel.querySelector('.kx-help-thread'),article=document.createElement('article');article.className='kx-help-message assistant';article.dataset.helpPrivateAnalysis='true';const title=document.createElement('strong');title.textContent=F('result')+': '+result.analyzed+' / '+result.count;const text=document.createElement('div');renderAssistReadableReply(text,result.message);const finalController=controller,open=helpButton(F('review'),()=>void nativeReview(finalController));article.append(title,text,open);thread.append(article);scrollInline(thread,article);status.textContent=title.textContent;
  }catch(e){if(current()){status.textContent=reason(e);if(sent)analyze.hidden=true;review.hidden=false;}}
  finally{if(current())setWorking(false);}};
 }
@@ -243,7 +244,7 @@ function message(text,role='assistant',html=''){
  if(role==='assistant'){text=neutral(text);signalReply();}else if(role==='user')clearReply();
  conversation=helpSafeHistory([...conversation,{role,content:String(text)}]);
  const thread=root.querySelector('.kx-help-thread'),article=document.createElement('article');article.className=`kx-help-message ${role}`;
- article.innerHTML=`<small>${esc(role==='user'?L('Tú'):L('Ayuda KOMBAX'))}</small><div>${esc(text)}</div>${html}`;thread.appendChild(article);thread.scrollTop=thread.scrollHeight;return article;
+ article.innerHTML=`<small>${esc(role==='user'?L('Tú'):L('Ayuda KOMBAX'))}</small><div data-help-reply></div>${html}`;const body=article.querySelector('[data-help-reply]');if(role==='assistant')renderAssistReadableReply(body,text);else body.textContent=String(text);thread.appendChild(article);thread.scrollTop=thread.scrollHeight;return article;
 }
 function suggest(){const box=root.querySelector('.kx-help-suggestions');if(!box)return;box.hidden=Boolean(question);box.replaceChildren();if(box.hidden)return;const details=root.querySelector('[data-help-attachments]');if(details&&!details.hidden)box.append(helpButton(Q('import'),()=>{if(!sameScope(epoch))return;details.open=true;details.querySelector('input')?.focus();}));box.append(helpButton(Q('help'),()=>{if(!sameScope(epoch))return;message(Q('clarify'));root.querySelector('#kx-help-question')?.focus();}));}
 function guideAction(){return false;}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:06:16.475Z",
+  "generated_at": "2026-12-27T23:12:45.577Z",
   "targets": [
     "web/js/app.js",
     "web/js/core/account-birth-date.js",
@@ -297,6 +297,7 @@
     "web/js/ui/assist-notice-draft.js",
     "web/js/ui/assist-owner-learning.js",
     "web/js/ui/assist-product-form.js",
+    "web/js/ui/assist-readable-reply.js",
     "web/js/ui/assist-report-preview.js",
     "web/js/ui/assist-social-drafts.js",
     "web/js/ui/assist-workspace-tasks.js",
@@ -345,8 +346,8 @@
     "web/js/ui/video-cover.js",
     "web/js/ui/workspace-overview.js"
   ],
-  "phrases": 5084,
-  "covered": 5084,
+  "phrases": 5075,
+  "covered": 5075,
   "unresolved": 0,
   "coverage": 100,
   "skipped": 693,
@@ -1930,8 +1931,8 @@
       "coverage": 100
     },
     "web/js/modules/showcase.js": {
-      "total": 324,
-      "covered": 324,
+      "total": 323,
+      "covered": 323,
       "skipped": 16,
       "coverage": 100
     },
@@ -2008,8 +2009,8 @@
       "coverage": 100
     },
     "web/js/modules/student-invites-admin.js": {
-      "total": 58,
-      "covered": 58,
+      "total": 50,
+      "covered": 50,
       "skipped": 5,
       "coverage": 100
     },
@@ -2125,6 +2126,12 @@
       "total": 0,
       "covered": 0,
       "skipped": 2,
+      "coverage": 100
+    },
+    "web/js/ui/assist-readable-reply.js": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
       "coverage": 100
     },
     "web/js/ui/assist-report-preview.js": {
