@@ -12,7 +12,7 @@ try{
  insert into public.miembros_club values('${club}','${actor}','direccion',true),('${club}','${student}','alumno',true);
  insert into public.socios values('${member}','${club}','${student}','Test','Student','activo');
  insert into kx_entity_docs_private.documents values('${id(20)}','${club}','vigente','facturas'),('${id(21)}','${other}','vigente','facturas'),('${id(22)}','${club}','vigente','gastos');
- insert into public.pagos values('${club}','validado',25,current_date),('${club}','pendiente',15,current_date);
+ insert into public.pagos values('${club}','validado',25,(now() at time zone 'Europe/Madrid')::date),('${club}','pendiente',15,(now() at time zone 'Europe/Madrid')::date);
  create schema kombax_payments;create table kombax_payments.club_counter_sales_r282(club_id uuid,status text,paid_at timestamptz,amount_minor int);
  `);
  await exec(read('core_2027_oneoff_collection_REVIEW.sql'));await exec(read('core_2027_finance_expenses_REVIEW.sql'));await exec(read('core_2027_finance_report_supplier_tax_REVIEW.sql'));await exec(read('core_2027_oneoff_finance_projection_REVIEW.sql'));
@@ -26,7 +26,7 @@ try{
  assert.equal((await val(`select app_kx_collection_totals_v1('${club}') v`)).paid_minor,300);
  await assert.rejects(create('bogus',103));
  const explicit=await val(`select app_kx_collection_action_v1('${club}','${none.id}','receipt',true,null) v`);assert.match(explicit.receipt_no,/^CP-/);
- const d=(await q('select current_date::text d')).rows[0].d, payload={date:d,amount:'7.25',provider:'Fixture paid',concept:'Internal expense',project:'',reason:'Proof not mandatory for this fixture'};
+ const d=(await q("select (now() at time zone 'Europe/Madrid')::date::text d")).rows[0].d, payload={date:d,amount:'7.25',provider:'Fixture paid',concept:'Internal expense',project:'',reason:'Proof not mandatory for this fixture'};
  const write=(p=payload,k=id(200),c=club,confirm=true)=>val('select app_kx_finance_internal_expense_v1($1,$2,$3::jsonb,$4) v',[c,k,JSON.stringify(p),confirm]);
  const a=await write();assert.equal(await write(),a);await assert.rejects(write({...payload,amount:'8'}),/CONFLICT/);await assert.rejects(write(payload,id(201),club,false),/INVALID/);await assert.rejects(write({...payload,reason:'x'},id(202)),/INVALID/);await assert.rejects(write({...payload,vat:'1'},id(203)),/INVALID/);await assert.rejects(write({...payload,payment_document_id:id(21)},id(203)),/FORBIDDEN/);
  const invoice={date:d,provider:'Supplier',provider_tax_id:'DEMO',invoice_number:'DEMO-1',concept:'Supplies',project:'',base:'10.00',vat:'2.10',document_id:id(20)};
