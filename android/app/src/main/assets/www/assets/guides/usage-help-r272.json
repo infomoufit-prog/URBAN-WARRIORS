@@ -13,7 +13,9 @@
       "steps": [
         "Comprueba el club activo y tu identidad en la cabecera.",
         "Revisa avisos, próximos eventos, sesiones y acciones pendientes.",
-        "Usa las tarjetas y navegación para entrar directamente en cada área."
+        "Usa las tarjetas y navegación para entrar directamente en cada área.",
+        "En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "rules": [
         "El contenido del panel cambia según el rol y sus permisos.",
@@ -35,7 +37,8 @@
       "steps": [
         "Entra en Mi perfil desde una cuenta de Gestor o Coordinación.",
         "Actualiza la información pública, imágenes y datos visibles.",
-        "Usa “Ver como público” para comprobar cómo lo verá la comunidad."
+        "Usa “Ver como público” para comprobar cómo lo verá la comunidad.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "rules": [
         "La identidad del Club es distinta de la cuenta personal del Gestor.",
@@ -121,7 +124,8 @@
         "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
         "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
-        "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas."
+        "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "rules": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
@@ -445,7 +449,8 @@
         "Si cambias de espacio o se revoca un permiso, el listado y el hilo de la identidad anterior se invalidan. Vuelve a abrir la conversación desde el contexto correcto; no se muestran contadores de otro actor.",
         "Cuando la relación está vigente y ambos habilitaron coordinación, desde el intercambio de inscripciones puedes abrir el canal de coordinación existente. Es un trámite bilateral, no un envío automático a todos los clubes. No adjuntes fichas privadas ni datos personales de menores.",
         "En revisión aislada DEMO 20211, las comunicaciones del evento tienen borrador, aprobación, simulación y lectura con destinatarios exclusivamente de demostración. Nunca envía ni contacta personas reales. Revisar identidad, evento, ámbito y confirmación; si falta autorización, detener y remitir al responsable.",
-        "Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia."
+        "Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia.",
+        "Crear comunicación desde Mi Club abre Nueva publicación: noticia, evento, clase o cartel con texto, imagen JPG/PNG/WebP/GIF hasta 5 MB y audiencia Todo el club, Familias y alumnado o Monitores. Revisa antes de guardar borrador, programar o publicar; para grupos concretos usa Mensajería. Los carteles del bucket público no deben contener datos personales o documentos privados."
       ],
       "rules": [
         "Diferencia comunicaciones oficiales de publicaciones sociales.",
@@ -568,7 +573,8 @@
       "steps": [
         "Consulta los materiales disponibles.",
         "Gestiona artículos o solicitudes según tu rol.",
-        "Revisa el estado de cada solicitud."
+        "Revisa el estado de cada solicitud.",
+        "La venta en mostrador permanece en Material para Dirección, Secretaría y Economía cuando la capacidad está habilitada; no aparece como acceso rápido adicional. Las fichas deportivas se gestionan desde Alumnos."
       ],
       "rules": [
         "La gestión de material del club es independiente del Showcase público."
@@ -979,7 +985,8 @@
         "Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.",
         "El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
-        "En Mi perfil de la cuenta familiar autorizada, selecciona el carnet privado de cada hijo de forma independiente. La identidad pública de la cuenta no cambia al cambiar de hijo."
+        "En Mi perfil de la cuenta familiar autorizada, selecciona el carnet privado de cada hijo de forma independiente. La identidad pública de la cuenta no cambia al cambiar de hijo.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "rules": [
         "Mi perfil y tu perfil KOMBAX Social son la misma identidad pública; no existe un segundo perfil deportivo visible.",
@@ -1181,7 +1188,8 @@
         "Abre Campañas y patrocinios o Business Hub y selecciona Campañas, Colaboraciones o Patrocinios, según permisos.",
         "Para un borrador de campaña, comprueba título, fechas y presupuesto antes de confirmar. Vuelve a abrir la campaña para comprobar su guardado.",
         "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
-        "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente."
+        "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "rules": [],
       "roles": [
@@ -1212,7 +1220,8 @@
         "En Mis licencias, el titular adulto puede revisar y confirmar autorización para ese evento, inscripción y licencia exactos, y retirarla. Sin licencia vigente, titular, inscripción y consentimiento comprobados no se declara apto. Alta delegada de inscritos y publicación oficial aún no certificadas.",
         "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
         "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
-        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica."
+        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "rules": [],
       "roles": [

@@ -156,6 +156,8 @@ jobs:
           node scripts/test-corporate-cover-video-browser.cjs || status=1
           node scripts/test-corporate-gateway-landscape-browser.cjs || status=1
           node scripts/test-club-quick-actions-browser.cjs || status=1
+          node scripts/test-sport-id-v4-personal-roles-browser.cjs || status=1
+          node scripts/test-sport-id-private-portrait-browser.cjs || status=1
           node scripts/test-public-sport-card-complete-browser.cjs || status=1
           node scripts/test-directory-publication-handoff-browser.cjs || status=1
           node scripts/test-public-directory-print-browser.cjs || status=1

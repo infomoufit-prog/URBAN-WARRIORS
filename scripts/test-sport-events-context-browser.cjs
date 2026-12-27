@@ -10,7 +10,7 @@ for(const width of [390,540,768,1280]){
   const profile={id:'00000000-0000-4000-8000-000000000003',tipo:'competidor',estado:'activo',verificacion_estado:'verificado',nombre_publico:'Competidor QA'};
   state.session={id:'qa',nombre:'Cuenta QA',scope:'kombax',rol:'kombax'};repos.kombaxProfiles.mine=async()=>[profile];repos.kombaxMemberships.active=async()=>[];
   backend.globalReadRpc=async()=>({id:'00000000-0000-4000-8000-000000000001',token:'00000000-0000-4000-8000-000000000002',profile_id:null,name:'Titular antiguo',role:'member',tier:'sport',requested_tier:'sport',state:'active',discipline:'Dato previo',club:'Club anterior',federation:'Federación anterior',share_name:true,show_badge:false,expires_at:'2099-01-01'});
-  await openSportId({profileId:profile.id});
+  {const previousRead=backend.globalReadRpc;backend.globalReadRpc=async(n,...args)=>n==='kx_sport_id_eligibility_v1'?{can_request:true,reason:null,profiles:[profile]}:previousRead(n,...args);}await openSportId({profileId:profile.id});
  });
  assert.equal(await page.$eval('.kx-sid-holder h2',e=>e.textContent),'Competidor QA');
  assert.equal(await page.$eval('[name=discipline]',e=>e.value),'');assert.equal(await page.$eval('[name=share_name]',e=>e.checked),false);
@@ -20,7 +20,8 @@ for(const width of [390,540,768,1280]){
  await page.select('[name=profile]','00000000-0000-4000-8000-000000000003');
  assert.equal(await page.$eval('[name=discipline]',e=>e.value),'');await page.click('#modal-close');
  await page.evaluate(async()=>{const {repos}=await import('/js/core/repositories.js'),{openSportId}=await import('/js/ui/sport-id.js');repos.kombaxMemberships.active=async()=>[{modo:'alumno'}];await openSportId({studentContext:true});});
- assert.equal(await page.$eval('[name=profile]',e=>e.value),'');assert.equal(await page.$eval('[name=profile]',e=>e.disabled),true);assert.equal(await page.$eval('[name=role]',e=>e.value),'athlete');await page.click('#modal-close');
+ assert.equal(await page.$eval('[name=profile]',e=>e.value),'');assert.equal(await page.$eval('[name=profile]',e=>e.disabled),true);assert.equal(await page.$eval('[name=role]',e=>e.value),'member','existing personal card stays intact on entering the student context');assert.equal(await page.$eval('[name=discipline]',e=>e.value),'Dato previo');await page.click('#modal-close');
+ await page.evaluate(async()=>{const {backend}=await import('/js/core/backend.js'),{openSportId}=await import('/js/ui/sport-id.js');const oldRead=backend.globalReadRpc;backend.globalReadRpc=async(n,...args)=>n==='kx_sport_id_mine_v1'?null:oldRead(n,...args);await openSportId({studentContext:true});});assert.equal(await page.$eval('[name=role]',e=>e.value),'athlete','new student card defaults to athlete');await page.click('#modal-close');
  await page.evaluate(async()=>{const {backend}=await import('/js/core/backend.js'),{openSportDetail}=await import('/js/modules/sport-directory.js');backend.globalReadRpc=async n=>n==='kx_sport_card_extensions_r280'?{id:'00000000-0000-4000-8000-000000000004',name:'Ficha QA',licenses:[],history:[]}:null;await openSportDetail('00000000-0000-4000-8000-000000000004');});
  assert.equal(await page.$eval('.kx-card-digital-access a',e=>e.href),'https://kombax.es/?sport_id=00000000-0000-4000-8000-000000000004#discover');
  assert.match(await page.$eval('.kx-card-digital-access',e=>e.textContent),/No acredita Sport ID físico/);

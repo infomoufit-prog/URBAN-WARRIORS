@@ -3324,3 +3324,7 @@ En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar 
 Crear comunicación desde Mi Club abre Nueva publicación: noticia, evento, clase o cartel con texto, imagen JPG/PNG/WebP/GIF hasta 5 MB y audiencia Todo el club, Familias y alumnado o Monitores. Revisa antes de guardar borrador, programar o publicar; para grupos concretos usa Mensajería. Los carteles del bucket público no deben contener datos personales o documentos privados.
 
 La venta en mostrador permanece en Material para Dirección, Secretaría y Economía cuando la capacidad está habilitada; no aparece como acceso rápido adicional. Las fichas deportivas se gestionan desde Alumnos.
+
+## Actualización 20228 · Sport ID personal y elegibilidad
+
+KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto.

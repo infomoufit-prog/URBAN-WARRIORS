@@ -14,7 +14,8 @@
         "Comprueba el club activo y tu identidad en la cabecera.",
         "Revisa avisos, próximos eventos, sesiones y acciones pendientes.",
         "Usa las tarjetas y navegación para entrar directamente en cada área.",
-        "En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas."
+        "En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -74,7 +75,8 @@
       "steps": [
         "Entra en Mi perfil desde una cuenta de Gestor o Coordinación.",
         "Actualiza la información pública, imágenes y datos visibles.",
-        "Usa “Ver como público” para comprobar cómo lo verá la comunidad."
+        "Usa “Ver como público” para comprobar cómo lo verá la comunidad.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -101,12 +103,12 @@
         },
         {
           "path": "web/js/modules/club-kombax-hub.js",
-          "sha256": "986d3c055af60015d014754442c30b1cf851981ac6896615c08b3c5763157a23",
+          "sha256": "c2e66c226954bf9e7180428accc882cc8ada065f381e4c8ba9b0d6ac3c6f291c",
           "line": 33
         },
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "sha256": "d533c2f92e17f860cf18dca582fd478f3927b422080b970d44f119a98108dc58",
           "line": 357
         },
         {
@@ -154,7 +156,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
@@ -247,7 +249,8 @@
         "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
         "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
         "En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional.",
-        "Al desvincular un escudo institucional puede eliminarse solo su archivo dedicado sin referencias, si el gestor autorizado confirma la retirada y la capacidad está disponible. No se borra el logo oficial ni se modifica un retrato privado."
+        "Al desvincular un escudo institucional puede eliminarse solo su archivo dedicado sin referencias, si el gestor autorizado confirma la retirada y la capacidad está disponible. No se borra el logo oficial ni se modifica un retrato privado.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -1528,7 +1531,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "c8b60e4156c0a85c232a6a29731085d597df7dff8fdd11e20c74f35e10e55d25",
+          "sha256": "ffb7998d9322c881fe1a067b50d14b88ba87634d699080589baecc614f6f00ce",
           "line": 75
         },
         {
@@ -2052,7 +2055,8 @@
         "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket.",
         "En KOMBAX Sport ID físico, Elegir foto se muestra junto a la vista previa. El diseño oficial verde es fijo para los tres niveles: no se personalizan sus colores. El nivel, QR y verificación se mantienen independientes. La foto local no cambia el avatar ni se publica.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
-        "En Mi perfil de la cuenta familiar autorizada, selecciona el carnet privado de cada hijo de forma independiente. La identidad pública de la cuenta no cambia al cambiar de hijo."
+        "En Mi perfil de la cuenta familiar autorizada, selecciona el carnet privado de cada hijo de forma independiente. La identidad pública de la cuenta no cambia al cambiar de hijo.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2075,7 +2079,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "sha256": "d533c2f92e17f860cf18dca582fd478f3927b422080b970d44f119a98108dc58",
           "line": 357
         },
         {
@@ -2085,7 +2089,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "c8b60e4156c0a85c232a6a29731085d597df7dff8fdd11e20c74f35e10e55d25",
+          "sha256": "ffb7998d9322c881fe1a067b50d14b88ba87634d699080589baecc614f6f00ce",
           "line": 75
         },
         {
@@ -2188,7 +2192,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
@@ -2245,7 +2249,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
@@ -2293,12 +2297,12 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "c0a873225eb7790e81c5f55da4220367ba360868cd50739ed60b6ef42a0edb5f",
+          "sha256": "a26764a10ac7142fa4bf271f40a4f0b0a55490ba090226069318dfd17f9989ef",
           "line": 100
         },
         {
@@ -2400,7 +2404,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "sha256": "d533c2f92e17f860cf18dca582fd478f3927b422080b970d44f119a98108dc58",
           "line": 357
         },
         {
@@ -2450,7 +2454,7 @@
         },
         {
           "path": "web/js/ui/sport-id.js",
-          "sha256": "c8b60e4156c0a85c232a6a29731085d597df7dff8fdd11e20c74f35e10e55d25",
+          "sha256": "ffb7998d9322c881fe1a067b50d14b88ba87634d699080589baecc614f6f00ce",
           "line": 75
         },
         {
@@ -2638,7 +2642,8 @@
         "Abre Campañas y patrocinios o Business Hub y selecciona Campañas, Colaboraciones o Patrocinios, según permisos.",
         "Para un borrador de campaña, comprueba título, fechas y presupuesto antes de confirmar. Vuelve a abrir la campaña para comprobar su guardado.",
         "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
-        "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente."
+        "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2696,7 +2701,8 @@
         "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
         "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
         "La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado.",
-        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica."
+        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden acceder desde su identidad autorizada. El nivel 1 es personal y autodeclarado si la cuenta está confirmada, tiene 16 años cumplidos y una identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular de la cuenta, no el nombre del club o entidad, es el titular del carnet. Nivel 2/3 mantiene perfil personal activo y verificación Owner; la foto privada y los datos de menores no se publican. No se crea otro carnet al cambiar de contexto."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -3303,7 +3309,7 @@
       "sources": [
         {
           "path": "web/js/modules/public-profile.js",
-          "sha256": "ac84535a46f39b3492b6c2687a98f0f228182e9b5219c6228e94b3827f44f364",
+          "sha256": "d533c2f92e17f860cf18dca582fd478f3927b422080b970d44f119a98108dc58",
           "line": 357
         },
         {
@@ -3369,7 +3375,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
@@ -3609,7 +3615,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
@@ -3694,7 +3700,7 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
@@ -3742,7 +3748,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {
@@ -3794,7 +3800,7 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "ad4893246b8b3725c2c8aaa01561de5f8a844ab707765b2f9463e2fca16f200c",
+          "sha256": "49bdeedd9a1eca43d84158156bb7a60791d793465e1cf0749fa9c6932ea8e8b1",
           "line": 140
         },
         {

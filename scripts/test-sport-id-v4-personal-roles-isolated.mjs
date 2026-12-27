@@ -102,4 +102,22 @@ await assert.rejects(x('select kx_sport_id_private.club_issue($1,$2) x',[id(101)
 await as(0,'anon');ok((await verify(historical.token)).valid);
 await as(9);const personalOnly=await request('referee');ok(personalOnly.role==='referee'&&personalOnly.self_declared&&personalOnly.tier==='sport');ok((await verify(personalOnly.token)).valid);
 await as(10);const converted=await request('athlete');ok(converted.id===historical.id&&converted.self_declared);ok((await verify(converted.token)).valid);
+// New identity policy: spectators alone cannot issue; management and declared identities can.
+await db.exec('reset role');
+await db.exec('create table public.kombax_perfil_gestores(perfil_directo_id uuid,perfil_id uuid,estado text,rol text)');
+await q("insert into public.perfiles_kombax_directos values($1,$2,'activo','normal','espectador','Spectator','no_iniciada',false),($3,$4,'borrador','normal','media','Media draft','no_iniciada',false),($5,$6,'activo','normal','federacion','Federation','verificado',true),($7,$8,'borrador','normal','marca','Brand draft','no_iniciada',false)",[id(311),id(11),id(312),id(12),id(313),id(6),id(316),id(16)]);
+await q("insert into public.kombax_perfil_gestores values($1,$2,'activo','gestor')",[id(313),id(13)]);
+await q("insert into public.miembros_club values($1,$2,'direccion',false,false),($1,$3,'monitor',true,false)",[id(100),id(14),id(3)]);
+await q('insert into public.tutores_socios values($1,$2,$3)',[id(210),id(101),id(15)]);
+await db.exec(sql('supabase/deploy/core_2027_sport_id_identity_eligibility_REVIEW.sql'));
+const eligibility=()=>x('select public.kx_sport_id_eligibility_v1() x');
+await as(11);ok(!(await eligibility()).can_request&&(await eligibility()).reason==='identity');await assert.rejects(request('member'),/SPORT_ID_IDENTITY_REQUIRED/);checks++;
+await as(9);ok(!(await eligibility()).can_request);ok(!(await verify(personalOnly.token)).valid);ok((await mine()).id===personalOnly.id);await assert.rejects(request('referee'),/SPORT_ID_IDENTITY_REQUIRED/);checks++;
+await as(14);ok(!(await eligibility()).can_request);await assert.rejects(request('manager'),/SPORT_ID_IDENTITY_REQUIRED/);checks++;
+for(const [n,role] of [[6,'manager'],[12,'media'],[13,'manager'],[15,'member'],[16,'manager']]){await as(n);const e=await eligibility();ok(e.can_request&&e.profiles.length===0);const card=await request(role);ok(card.tier==='sport'&&card.profile_id===null&&card.self_declared);ok((await verify(card.token)).valid);}
+await as(3);ok((await eligibility()).can_request);const minor=await request('coach');ok(minor.share_name===false&&!minor.show_badge);await as(0,'anon');ok((await verify(minor.token)).valid&&(await verify(minor.token)).name===null);
+await as(7);const e7=await eligibility();ok(e7.can_request&&e7.profiles.length===1&&e7.profiles[0].id===id(300));await assert.rejects(request('member','sport',id(311)),/PROFILE_REQUIRED/);checks++;
+const newHigher=await request('competitor','advanced',id(300));ok(newHigher.tier==='sport'&&newHigher.requested_tier==='advanced');await as(6);await assert.rejects(x("select public.kx_sport_id_owner_review_v1($1,$2,'approve','fixture review') x",[newHigher.id,newHigher.updated_at]),/PLATFORM_ADMIN_REQUIRED/);checks++;await as(8);const newApproved=await x("select public.kx_sport_id_owner_review_v1($1,$2,'approve','fixture review') x",[newHigher.id,newHigher.updated_at]);ok(newApproved.tier==='advanced');
+await as(0,'anon');await assert.rejects(eligibility(),/permission denied/);checks++;
+await as(6);await assert.rejects(x('select kx_sport_id_private.has_sport_identity($1) x',[id(11)]),/permission denied/);checks++;
 await db.close();console.log('PASS Sport ID v4 personal roles: '+checks+' assertions; adult/minor privacy, all roles, one card, historical delegated linkage, personal-only migration, owner, QR/revocation, denied cross-account and table access');
