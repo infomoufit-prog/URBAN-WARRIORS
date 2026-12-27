@@ -227,28 +227,16 @@
         "KOMBAX Sport ID es personal: cada titular elegible lo solicita desde Mi perfil o Mis espacios. En Alumnos el club gestiona únicamente su carnet privado y las propuestas deportivas autorizadas.",
         "En gestión de alumnos prepara altas o revisa archivos; compara las fichas y los posibles duplicados antes de confirmar.",
         "Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.",
-        "En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Con permisos de gestión, el acceso indica si la capacidad está pendiente de activación. La emisión exige capacidad habilitada y consentimiento vigente. No es el Sport ID físico KOMBAX ni el carnet público de deportista.",
+        "En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.",
         "El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.",
         "Tras autorización vigente, el club puede emitir su credencial propia. Impresión y foto local opcional tienen consentimientos separados. El retrato de impresión local no se guarda en Storage; la fotografía privada persistente es una función independiente. Revocación o cambio de vínculo invalida la copia digital/QR.",
         "En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.",
         "Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.",
-        "En Personas → Alumnos, seguimiento de invitaciones, Dirección o Secretaría puede revocar una invitación personal pendiente y crear otra para el correo correcto. El titular debe confirmar exactamente el correo invitado; revocar no elimina la ficha, la cuenta ni la matrícula. Competidor y Profesional son identidades de la cuenta en Mis espacios; los permisos del equipo se gestionan por separado.",
-        "En Personas → Alumnos → Gestionar carnets del club, elige Crear carnets o Diseñar plantilla. El diseño es independiente del alumno, consentimiento y QR; elige una de las 13 paletas o dos colores y guarda la plantilla para futuras emisiones.",
-        "En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento. El adulto titular o tutor legal verificado autoriza desde Mi perfil → Carnet privado del club; vuelve a actualizar requisitos. El gestor no puede consentir por otra persona.",
-        "Con consentimiento y matrícula válidos, emite el carnet individual; si hay una única matrícula se selecciona automáticamente. Para la copia imprimible autorizada se genera el QR privado. Comprobar QR de un carnet emitido es un acceso secundario para verificar vigencia, no un paso para diseñar o emitir.",
-        "En la invitación personal vinculada a una ficha, antes de confirmar el alta, revisa la política de privacidad vigente del club y la información sobre derechos. La autorización del carnet privado y de la copia imprimible se ofrecen como opciones independientes, desmarcadas inicialmente; rechazar el carnet no impide la vinculación. Si el adulto autoriza, queda registrado al vincular y no se vuelve a pedir en emisión. Para tutor de menor, el consentimiento solo se activa tras verificar la representación legal; la intención pendiente puede retirarse en Privacidad y soporte.",
-        "Si la función de foto local está habilitada, el titular adulto o tutor verificado debe autorizar expresamente la impresión con retrato en Mi perfil → Carnet privado del club. El gestor puede elegir una fotografía JPG, PNG o WebP para la copia autorizada, confirmar que corresponde al titular y guardar en PDF o imprimir. No se carga a Storage ni se usa en un QR público. Si falta autorización, el cambio de consentimiento invalida la copia anterior y exige nueva revisión. Si ya hay permiso y QR vigente, modificar la foto es local y no reemite el carnet.",
-        "Para preparar una ficha deportiva digital de un alumno desde el club, entra en Personas → Alumnos → Fichas deportivas de mis alumnos. Selecciona un socio activo y prepara una propuesta privada, incluso si todavía no tiene cuenta; indica el siguiente paso de vinculación. El titular adulto vinculado, desde Descubrir → Crear carnet → Propuestas de mis clubes, puede aceptar o rechazar; necesita su identidad Competidor para generar la ficha. No crea una cuenta ajena ni publica automáticamente una ficha.",
-        "Si ya existe autorización documental específica y vigente, el gestor autorizado de un club puede registrar una vez el respaldo para el socio exacto y los usos autorizados, con referencia y fecha. No subas el documento ni marques más usos de los que constan. Para el carnet privado requiere adulto titular o tutor verificado; para impresión/foto local son alcances separados. La retirada del titular sigue disponible. El sistema no convierte la mera matrícula en autorización de publicación web.",
-        "La delegación de publicar una ficha deportiva digital es distinta del carnet privado del club. El socio adulto vinculado puede autorizar una vez al club exacto en el flujo habilitado y retirarlo; el club también puede registrar evidencia documental específica vigente. No se genera otra ficha ni se publica automáticamente una anterior.",
-        "Si el club acredita documentación previa para publicación deportiva, puede usar una referencia opaca y la fecha de firma y vigencia, sin subir un contrato externo. El sistema exige autorización específica para publicación sin registro y club/socio exactos; nunca usa la autorización interna de matrícula para inferir publicación ni publica fotos por delegación. La retirada está en Propuestas de mis clubes.",
-        "Dentro del carnet privado del alumno, Diseño individual del carnet permite a Dirección/Coordinación escoger 13 paletas, combinar dos HEX o utilizar los colores de la plantilla del club. Los colores elegidos se guardan por carnet en la emisión y se editan independientemente, sin cambiar el QR ni las demás credenciales. La acción Seleccionar foto del alumno está junto a la vista previa; requiere autorización específica de retrato y copia imprimible vigente. La foto se procesa solo en el dispositivo y no sube a Storage.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
         "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
         "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
-        "En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional.",
-        "Al desvincular un escudo institucional puede eliminarse solo su archivo dedicado sin referencias, si el gestor autorizado confirma la retirada y la capacidad está disponible. No se borra el logo oficial ni se modifica un retrato privado.",
-        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto."
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
+        "En Assist, Dar de alta alumno abre un formulario revisable. Elige alta directa de matrícula autorizada o preinscripción pendiente. Una preinscripción pendiente no cuenta todavía como alumno en Personas. Los casos con tutor siguen el procedimiento autorizado del club; no crear cuentas ni enviar invitaciones automáticamente."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -693,12 +681,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
@@ -748,7 +736,7 @@
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "sha256": "b2cdf2b7fd68be7082d174a2174d97d774dca059ce149ae2073e0cf1322ceff4",
           "line": 172
         },
         {
@@ -782,7 +770,8 @@
         "Una Marca o Federación verificada puede configurar justificantes informativos manuales para ingresos administrativos registrados en su propia identidad. No se certifica el cobro bancario o Stripe ni se emite factura fiscal; revisa la fuente antes de emitir.",
         "Revisa la vista previa PDF previa a la emisión. El documento emitido utiliza los importes y destinatario del registro autorizado.",
         "El justificante de pago puede mostrar u ocultar NIF/CIF según la plantilla; no equivale a factura.",
-        "La factura en borrador no está emitida. La facturación fiscal SIF no está activada."
+        "La factura en borrador no está emitida. La facturación fiscal SIF no está activada.",
+        "Finanzas → Recibos y facturas → Recibos de cobros puntuales muestra los justificantes ya emitidos para cobros puntuales confirmados. Busca por número CP, concepto o titular autorizado y abre el PDF original. Este historial es independiente de los recibos de cuotas y no suma importes otra vez a las estadísticas."
       ],
       "checks": [
         "Revisa en PDF titular, concepto, registro económico, importe y fecha antes de confirmar. El recibo descargable es A5 horizontal; el borrador de factura A4 puede tener hasta 50 conceptos con importe bruto e IVA individual, y el servidor impide que la suma difiera del cargo validado.",
@@ -804,12 +793,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
@@ -824,7 +813,7 @@
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "sha256": "b2cdf2b7fd68be7082d174a2174d97d774dca059ce149ae2073e0cf1322ceff4",
           "line": 172
         },
         {
@@ -884,7 +873,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         }
       ],
@@ -1696,7 +1685,7 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 294
         }
       ],
@@ -2336,7 +2325,8 @@
         "Entra en el espacio de la identidad que utilizará el servicio.",
         "Para Marca o Federación consulta Plan y servicios; para una activación puntual abre Events o Mi Showcase.",
         "Completa la verificación que se solicite para ese servicio.",
-        "Revisa y confirma las condiciones en su formulario. La contratación pública puede seguir bloqueada durante el piloto."
+        "Revisa y confirma las condiciones en su formulario. La contratación pública puede seguir bloqueada durante el piloto.",
+        "Planes y facturación distingue contratación de KOMBAX, crédito de Assist y documentos del club. Los recibos de alumnos y cobros puntuales están en Finanzas; no confundas ese historial con facturas de suscripción KOMBAX. No inventes un listado o cobro del proveedor si no está disponible."
       ],
       "checks": [
         "Consulta el catálogo vigente y la identidad a la que se aplicará.",
@@ -2907,17 +2897,17 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "sha256": "b2cdf2b7fd68be7082d174a2174d97d774dca059ce149ae2073e0cf1322ceff4",
           "line": 172
         },
         {
@@ -2966,17 +2956,17 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "0167478a476acd42f286737613180cad0d9f1535e785252b7df8f9c25a587258",
+          "sha256": "b2cdf2b7fd68be7082d174a2174d97d774dca059ce149ae2073e0cf1322ceff4",
           "line": 172
         }
       ],
@@ -3015,12 +3005,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         }
       ],
@@ -3060,12 +3050,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         },
         {
@@ -3117,12 +3107,12 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
           "path": "web/js/modules/finance.js",
-          "sha256": "dd482a112df26aeda8e12ea3b9c1d11c763543b4112ce755f220b6601df0f9e1",
+          "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
           "line": 132
         },
         {
@@ -3176,7 +3166,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "ee8fe07c08ed0500f250ae72683e544f538a6b168c1acec6c3bbd14b2d140cea",
+          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
           "line": 89
         },
         {
@@ -3615,7 +3605,9 @@
         "¿Necesitas ayuda? es un panel único, que conserva su estado recogido. Al cambiar cuenta, espacio o rol, Assist elimina la conversación privada anterior e ignora respuestas que llegan tarde. Solo propone opciones compatibles con permisos actuales.",
         "La guía contextual gratuita de la bandeja de inscripciones muestra qué requisitos faltan: relación y coordinación, evento y selección, confirmación y revisión. Enfoca los registros disponibles del propio espacio; no selecciona, transmite ni cobra por tu cuenta, ni envía nombres o fichas a GPT. Si la capacidad no está habilitada, consulta a Dirección.",
         "Para coordinación federación-club-evento, las guías gratuitas indican la identidad exacta, aval, afiliación, licencia, inscripción, consentimiento y control deportivo pendientes. En la revisión aislada DEMO 20211, Assist orienta hacia cada módulo y prepara, sin ejecutar una publicación, comunicación, cargo, migración real o alta delegada; no necesita enviar datos personales a GPT.",
-        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica."
+        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica.",
+        "Si escribes datos de alumnos con campos etiquetados (nombre, apellidos, nacimiento, correo y demás datos facilitados), Assist prepara la ficha. Revisa cada alumno y confirma su registro por separado. El alta directa requiere confirmar la matrícula autorizada; la preinscripción queda pendiente y no incrementa Personas. No se inventan datos, identificadores ni permisos.",
+        "Si preguntas por el uso de Assist y las facturas, separa el control de créditos del plan KOMBAX, los recibos y borradores del club y los documentos de proveedor del Archivo financiero. Solo muestra cifras o documentos verificados del espacio exacto; si no existe un listado de facturas de suscripción disponible, dilo y ofrece Planes y facturación. No des por emitida una factura fiscal por un PDF informativo."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -3658,7 +3650,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "196949c176fb6deb9e369bf1c0faf3d9ebdce97880d57668f2da08f3e5fbad74",
+          "sha256": "b70dbb53274cb56128929ea44ad2845f6b98b7f39852d0c4421dce09a665fc6f",
           "line": 369
         },
         {
@@ -3683,7 +3675,7 @@
         },
         {
           "path": "web/js/ui/assist-workspace-tasks.js",
-          "sha256": "bfded26cae9d00b51132ae2b6163673dedee95c1fad403f6beed6cb3456500fc",
+          "sha256": "7412d4db30efb2ca0ec4f19dbd85e125a9082fb195e5df7711ba02b555f60229",
           "line": 1
         },
         {

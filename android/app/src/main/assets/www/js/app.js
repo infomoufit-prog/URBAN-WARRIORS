@@ -283,8 +283,8 @@ export async function navigateAssistTask(route,entry,nextEntry,current){
   // Route changes invalidate the Assist conversation, but not the native account.
   const key=accountContextKey(state.session);let changed=false;const guard=()=>{changed=true};window.addEventListener(accountContextChanged,guard);
   try{await navigate(route);const safe=()=>!changed&&key===accountContextKey(state.session)&&state.route===route;
-    if(!safe())return false;for(const id of [entry,nextEntry].filter(Boolean)){const b=document.getElementById(id);if(!safe()||!b||b.disabled||!b.getClientRects().length)return true;b.click();await new Promise(r=>requestAnimationFrame(r));}
-    return safe();
+    const {openAssistNativeEntries}=await import('./core/assist-native-navigation.js');
+    return await openAssistNativeEntries({route,entry,nextEntry,safe});
   }finally{window.removeEventListener(accountContextChanged,guard);}
 }
 function openClubSpaceSelector(){

@@ -45,6 +45,27 @@ window.qa.closeModal=closeModal;installUsageHelp({clubRoutes:()=>['finance','doc
   await page.locator('[data-help-files]').setInputFiles({name:'invalid.pdf',mimeType:'application/pdf',buffer:Buffer.from('MZ')});await page.waitForFunction(()=>document.querySelector('[data-help-file-status]').textContent.includes('no admitido'));assert.ok(await page.locator('[data-help-file-prepare]').isDisabled());
   await page.locator('[data-help-files]').setInputFiles({name:'alumnos-demo.csv',mimeType:'text/csv',buffer:Buffer.from('name,surname,email\nNombreSecretoQA,Fixture,demo@example.invalid')});await page.waitForFunction(()=>!document.querySelector('[data-help-file-prepare]').disabled);assert.match(await page.locator('[data-help-file-list]').innerText(),/Filas de datos detectadas localmente: 1/);assert.doesNotMatch(await page.locator('[data-help-file-list]').innerText(),/NombreSecretoQA|demo@example/);assert.equal(await page.evaluate(()=>qa.writes.length),0);await page.locator('[data-help-file-clear]').click();await page.locator('[data-help-attachments] summary').click();
   await ask('Crea un alumno');await page.waitForSelector('.kx-assist-member-form');assert.equal((await page.evaluate(()=>qa.writes)).length,0);assert.ok(await page.locator('.kx-assist-member-form input[name=nombre]').isVisible());await page.locator('.kx-assist-member-form button').filter({hasText:'Cancelar'}).click();
+  // The actual Tareas -> alumno entry must open the inline protected native form,
+  // with no second browser dialog and no navigation to a blank task.
+  await page.locator('[data-help-tasks]').click();
+  await page.locator('[data-workspace-tasks]>label select').selectOption('club.student.create');
+  await page.locator('.kx-assist-task-form button[type=submit]').click();
+  await page.locator('[data-workspace-results]').getByRole('button',{name:'Abrir formulario',exact:true}).click();
+  await page.waitForSelector('.kx-assist-member-form input[name=nombre]');
+  assert.equal((await page.evaluate(()=>qa.writes)).length,0);
+  await page.locator('.kx-assist-member-form button').filter({hasText:'Cancelar'}).click();
+  await page.locator('[data-help-tasks]').click();
+  await ask('Necesito dar de alta a un alumno:\nNombre: DEMO20230A\nApellidos: PRUEBA\nEmail: demo@example.invalid');
+  await page.waitForSelector('.kx-assist-member-form input[name=nombre]');
+  assert.equal(await page.locator('.kx-assist-member-form select[name=mode]').inputValue(),'existing');assert.equal(await page.locator('.kx-assist-member-form input[name=nombre]').inputValue(),'DEMO20230A');assert.equal(await page.locator('.kx-assist-member-form input[name=apellidos]').inputValue(),'PRUEBA');
+  await page.locator('.kx-assist-member-form button').filter({hasText:'Cancelar'}).click();
+  assert.equal((await page.evaluate(()=>qa.writes)).length,0);
+  await ask('Cómo funciona KOMBAX para crear facturas');
+  await idle();
+  assert.match(await panel.locator('.kx-help-message.assistant').last().innerText(),/Recibos|factura/i);
+  assert.doesNotMatch(await panel.locator('.kx-help-message.assistant').last().innerText(),/Explorar KOMBAX|Descubrir KOMBAX/i);
+  await ask('Dónde veo las facturas del plan KOMBAX y uso Assist');await idle();assert.match(await panel.locator('.kx-help-message.assistant').last().innerText(),/no hay un historial verificado/i);assert.equal((await page.evaluate(()=>qa.calls.filter(c=>c[0]==='AI'))).length,0);
+
   await ask('Busca factura');await page.waitForFunction(()=>document.querySelector('[data-agt-result]')?.textContent.includes('FACTURA DEMO A'));assert.equal((await page.evaluate(()=>qa.writes)).length,0);
   await page.evaluate(()=>qa.wrongDoc=true);await page.locator('[data-agt-doc]').click();await page.waitForFunction(()=>document.querySelector('[data-agt-status]').textContent.includes('KX_ASSIST_DOC_SCOPE'));assert.doesNotMatch(await panel.innerText(),/DOCUMENTO AJENO/);
   await page.evaluate(()=>{qa.change(qa.a,'economia',qa.actorA);qa.wrongDoc=false;qa.wrongCategory=true});assert.equal(await panel.locator('*').count(),0);await open();await ask('Busca factura');await page.waitForFunction(()=>document.querySelector('[data-agt-status]')?.textContent.includes('KX_ASSIST_DOC_SCOPE'));assert.doesNotMatch(await panel.innerText(),/FACTURA DEMO A/);
@@ -63,6 +84,26 @@ window.qa.closeModal=closeModal;installUsageHelp({clubRoutes:()=>['finance','doc
   const profileCleared=await page.evaluate(()=>{qa.profile(qa.b,'federacion');return document.querySelector('#kx-usage-help-panel').childElementCount});assert.equal(profileCleared,0);await page.evaluate(()=>qa.owner=false);await open();assert.match(await panel.innerText(),/FEDERACIÓN DEMO/);const countBefore=await page.evaluate(()=>qa.reads.filter(c=>c[0]==='app_kx_profile_docs_list').length);await ask('Busca factura');await page.waitForFunction(()=>document.querySelector('[data-agt-status]')?.textContent.length>0&&document.querySelector('[data-agt-doc]')&&!document.querySelector('[data-agt-doc]').disabled);assert.equal(await page.evaluate(()=>qa.reads.filter(c=>c[0]==='app_kx_profile_docs_list').length),countBefore);assert.doesNotMatch(await panel.innerText(),/DOCUMENTO PRIVADO DE MARCA/);
   await page.evaluate(()=>{qa.change(qa.a,'direccion',qa.actorA);qa.approve=false;qa.provider=true;qa.paid=true;qa.wrongAudience=false});await open();await idle();assert.ok(await page.locator('[data-help-response-ai]').isDisabled());assert.doesNotMatch(await panel.innerText(),/Créditos disponibles: 5/);await ask('Analiza mis cuentas privadas');await page.waitForSelector('[data-help-management-consent]');assert.match(await panel.innerText(),/Créditos disponibles: 5 \/ 10/);await page.getByRole('button',{name:'Cancelar',exact:true}).last().click();assert.equal(await page.evaluate(()=>qa.writes.length),0);
   await page.evaluate(()=>{qa.change(qa.a,'direccion',qa.actorA);qa.wrongAudience=true;qa.provider=true;qa.paid=false});await open();await page.waitForFunction(()=>document.querySelector('[data-help-response-ai]').disabled);assert.ok(await page.locator('[data-help-response-ai]').isDisabled());
+  // Use the very same finance register and secondary tab HTML as production,
+  // including closed disclosure and an asynchronous report render.
+  const handoffs=await page.evaluate(async()=>{
+    const {openAssistNativeEntries}=await import('/js/core/assist-native-navigation.js');
+    const {financeRegister,financeTabs,bindFinanceRegister}=await import('/js/modules/finance-navigation-layout.js');
+    let live=true,clicks=[];const fixture=document.createElement('div');document.body.append(fixture);
+    const open=(key,html)=>{document.querySelector('[data-muse-native-modal]')?.remove();const modal=document.createElement('div');modal.id='modal-layer';modal.dataset.museNativeModal='';modal.innerHTML=html;fixture.append(modal);clicks.push(key);};
+    const render=()=>{fixture.innerHTML=financeRegister({canCollection:true,canCharge:true})+financeTabs('summary','es',{canCollection:true});bindFinanceRegister(fixture);
+      fixture.querySelector('#new-charge').onclick=()=>open('charge','<section id="wiz">Cargo</section>');
+      fixture.querySelector('#finance-register-oneoff').onclick=()=>open('oneoff','<form class="kx-collection-form">Cobro</form>');
+      fixture.querySelector('#fv2-tab-reports').onclick=()=>{setTimeout(()=>{if(!live)return;const b=document.createElement('button');b.id='report-new';b.onclick=()=>open('report','<form id="modal-form"><select name="tipo"><option>Informe</option></select></form>');fixture.append(b);},120);};
+    };
+    render();const charge=await openAssistNativeEntries({route:'finance',entry:'new-charge',safe:()=>live});
+    render();const oneoff=await openAssistNativeEntries({route:'finance',entry:'finance-register-oneoff',safe:()=>live});
+    render();const report=await openAssistNativeEntries({route:'finance',entry:'fv2-tab-reports',nextEntry:'report-new',safe:()=>live});
+    render();const missing=await openAssistNativeEntries({route:'finance',entry:'nonexistent',safe:()=>live,timeoutMs:100});
+    render();const staleRun=openAssistNativeEntries({route:'finance',entry:'fv2-tab-reports',nextEntry:'report-new',safe:()=>live,timeoutMs:300});live=false;const stale=await staleRun;fixture.remove();
+    return {charge,oneoff,report,missing,stale,clicks};
+  });
+  assert.deepEqual(handoffs,{charge:true,oneoff:true,report:true,missing:false,stale:false,clicks:['charge','oneoff','report']});
   assert.equal(await page.evaluate(()=>qa.writes.length),0);assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));console.log('PASS',width,'Assist non-invasive, persistent, scope/late-response isolation, explicit provider consent and local preview, zero writes/network');await page.close();
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -123,7 +123,8 @@
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
         "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
         "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
-        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto."
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
+        "En Assist, Dar de alta alumno abre un formulario revisable. Elige alta directa de matrícula autorizada o preinscripción pendiente. Una preinscripción pendiente no cuenta todavía como alumno en Personas. Los casos con tutor siguen el procedimiento autorizado del club; no crear cuentas ni enviar invitaciones automáticamente."
       ],
       "rules": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
@@ -391,7 +392,8 @@
         "Una Marca o Federación verificada puede configurar justificantes informativos manuales para ingresos administrativos registrados en su propia identidad. No se certifica el cobro bancario o Stripe ni se emite factura fiscal; revisa la fuente antes de emitir.",
         "Revisa la vista previa PDF previa a la emisión. El documento emitido utiliza los importes y destinatario del registro autorizado.",
         "El justificante de pago puede mostrar u ocultar NIF/CIF según la plantilla; no equivale a factura.",
-        "La factura en borrador no está emitida. La facturación fiscal SIF no está activada."
+        "La factura en borrador no está emitida. La facturación fiscal SIF no está activada.",
+        "Finanzas → Recibos y facturas → Recibos de cobros puntuales muestra los justificantes ya emitidos para cobros puntuales confirmados. Busca por número CP, concepto o titular autorizado y abre el PDF original. Este historial es independiente de los recibos de cuotas y no suma importes otra vez a las estadísticas."
       ],
       "rules": [
         "El recibo debe corresponder a un cobro real y mantener trazabilidad.",
@@ -1093,7 +1095,8 @@
         "Entra en el espacio de la identidad que utilizará el servicio.",
         "Para Marca o Federación consulta Plan y servicios; para una activación puntual abre Events o Mi Showcase.",
         "Completa la verificación que se solicite para ese servicio.",
-        "Revisa y confirma las condiciones en su formulario. La contratación pública puede seguir bloqueada durante el piloto."
+        "Revisa y confirma las condiciones en su formulario. La contratación pública puede seguir bloqueada durante el piloto.",
+        "Planes y facturación distingue contratación de KOMBAX, crédito de Assist y documentos del club. Los recibos de alumnos y cobros puntuales están en Finanzas; no confundas ese historial con facturas de suscripción KOMBAX. No inventes un listado o cobro del proveedor si no está disponible."
       ],
       "rules": [],
       "roles": [
@@ -1640,7 +1643,9 @@
         "¿Necesitas ayuda? es un panel único, que conserva su estado recogido. Al cambiar cuenta, espacio o rol, Assist elimina la conversación privada anterior e ignora respuestas que llegan tarde. Solo propone opciones compatibles con permisos actuales.",
         "La guía contextual gratuita de la bandeja de inscripciones muestra qué requisitos faltan: relación y coordinación, evento y selección, confirmación y revisión. Enfoca los registros disponibles del propio espacio; no selecciona, transmite ni cobra por tu cuenta, ni envía nombres o fichas a GPT. Si la capacidad no está habilitada, consulta a Dirección.",
         "Para coordinación federación-club-evento, las guías gratuitas indican la identidad exacta, aval, afiliación, licencia, inscripción, consentimiento y control deportivo pendientes. En la revisión aislada DEMO 20211, Assist orienta hacia cada módulo y prepara, sin ejecutar una publicación, comunicación, cargo, migración real o alta delegada; no necesita enviar datos personales a GPT.",
-        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica."
+        "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica.",
+        "Si escribes datos de alumnos con campos etiquetados (nombre, apellidos, nacimiento, correo y demás datos facilitados), Assist prepara la ficha. Revisa cada alumno y confirma su registro por separado. El alta directa requiere confirmar la matrícula autorizada; la preinscripción queda pendiente y no incrementa Personas. No se inventan datos, identificadores ni permisos.",
+        "Si preguntas por el uso de Assist y las facturas, separa el control de créditos del plan KOMBAX, los recibos y borradores del club y los documentos de proveedor del Archivo financiero. Solo muestra cifras o documentos verificados del espacio exacto; si no existe un listado de facturas de suscripción disponible, dilo y ofrece Planes y facturación. No des por emitida una factura fiscal por un PDF informativo."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

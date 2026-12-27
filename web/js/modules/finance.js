@@ -125,7 +125,7 @@ async function renderMonitorFinance(){
 
 import { counterCopy } from '../i18n/r282-counter-copy.js';
 
-let disposeLegacyManualProjection=()=>{},disposeLegacyReconciliation=()=>{};
+let disposeLegacyManualProjection=()=>{},disposeLegacyReconciliation=()=>{},disposeLegacyCollectionReceipts=()=>{};
 let financeRouteSequence=0;
 // Select the authorized finance surface before rendering. Shared navigation CSS
 // is not evidence that the Premium renderer has mounted.
@@ -151,7 +151,7 @@ export async function renderFinance({openNewCharge=false}={}){
 }
 
 async function renderFinanceLegacy({premiumError=false}={}){
- disposeLegacyManualProjection();disposeLegacyManualProjection=()=>{};disposeLegacyReconciliation();disposeLegacyReconciliation=()=>{};
+ disposeLegacyCollectionReceipts();disposeLegacyCollectionReceipts=()=>{};disposeLegacyManualProjection();disposeLegacyManualProjection=()=>{};disposeLegacyReconciliation();disposeLegacyReconciliation=()=>{};
   if(state.session?.rol==='monitor')return renderMonitorFinance();
   const source=state.session, key=accountContextKey(source),route=state.route,sequence=++financeSequence;
   const isCurrent=()=>sequence===financeSequence&&state.session===source&&accountContextKey(state.session)===key&&state.route===route;
@@ -243,9 +243,10 @@ async function renderFinanceLegacy({premiumError=false}={}){
         ${card('Tarifas',tariffRows.length?table(['Tarifa','Importe','Matrícula','Periodicidad','Estado','Acciones'],tariffRows):empty('Sin tarifas'))}
         ${card('Cargos y cuotas',feeRows.length?table(['Alumno','Concepto','Origen','Periodo','Importe','Pendiente','Vence','Estado','Acciones'],feeRows):empty('Sin cargos para estos filtros'))}
         <section id="finance-legacy-payments" tabindex="-1">${manualReconciliationHost()}${manualProjectionAllowed?'<section id="kx-legacy-manual-finance-projection"></section>':''}${card('Pagos',paymentRows.length?table(['Fecha','Alumno','Importe','Método','Validación','Acciones'],paymentRows):empty('Sin pagos'))}</section>
-        <section id="finance-legacy-receipts" tabindex="-1">${card('Recibos',receiptRows.length?table(['Número','Alumno','Concepto','Origen','Pago','Periodo','Importe','Estado','Acciones'],receiptRows):empty('Sin recibos'))}</section>
+        <section id="finance-legacy-receipts" tabindex="-1">${canCollection?'<section id="kx-legacy-oneoff-receipts"></section>':''}${card('Recibos',receiptRows.length?table(['Número','Alumno','Concepto','Origen','Pago','Periodo','Importe','Estado','Acciones'],receiptRows):empty('Sin recibos'))}</section>
         ${canArchive?'<section id="finance-legacy-archive" tabindex="-1" hidden></section>':''}`);
       bindFinanceRegister(document);
+      if(canCollection)disposeLegacyCollectionReceipts=oneoff.mountCollectionReceiptHistory(document.getElementById('kx-legacy-oneoff-receipts'),{active:isCurrent});
       disposeLegacyReconciliation=mountManualReconciliation(document.getElementById('kx-manual-reconciliation'),{active:isCurrent})||(()=>{});
       if(manualProjectionAllowed&&isCurrent()){const session=state.session;disposeLegacyManualProjection=mountManualFinanceProjection(document.getElementById('kx-legacy-manual-finance-projection'),{club:session.club_id,filters:{year:financeFilters.year,month:financeFilters.month},brand:{name:session.club?.nombre||'KOMBAX',logo:session.club?.logo_url},showRows:true});}
       const open=(id,fn)=>document.getElementById(id)?.addEventListener('click',()=>{if(isCurrent())Promise.resolve().then(()=>isCurrent()&&fn()).catch(setError)});
