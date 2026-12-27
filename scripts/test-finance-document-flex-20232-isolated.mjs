@@ -16,7 +16,7 @@ try{
  create schema kombax_payments;create table kombax_payments.club_counter_sales_r282(club_id uuid,status text,paid_at timestamptz,amount_minor int);
  `);
  await exec(read('core_2027_oneoff_collection_REVIEW.sql'));await exec(read('core_2027_finance_expenses_REVIEW.sql'));await exec(read('core_2027_finance_report_supplier_tax_REVIEW.sql'));await exec(read('core_2027_oneoff_finance_projection_REVIEW.sql'));
- const create=async(mode,n)=>val(`select app_kx_collection_create_v1('${club}','${id(n)}','${member}',null,'Fixture material',100,'cash',current_date,current_date,${mode===null?'null':"'" + mode+"'"} ,null) v`);
+ const create=async(mode,n)=>val(`select app_kx_collection_create_v1('${club}','${id(n)}','${member}',null,'Fixture material',100,'cash',(now() at time zone 'Europe/Madrid')::date,(now() at time zone 'Europe/Madrid')::date,${mode===null?'null':"'" + mode+"'"} ,null) v`);
  const settle=async(x)=>val(`select app_kx_collection_action_v1('${club}','${x.id}','confirm',true,null) v`);
  await as(actor);const old=await settle(await create('auto',100));assert.match(old.receipt_no,/^CP-/);
  await exec('reset role');await exec(read('core_2027_finance_document_flex_20232_REVIEW.sql'));
