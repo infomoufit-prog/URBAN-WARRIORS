@@ -1121,7 +1121,8 @@
         "Añadir una foto al álbum es una acción distinta de cambiar la foto principal.",
         "No uses datos no guardados como peso, altura, alcance o guardia. El perfil público y el carnet deportivo pueden tener privacidad distinta.",
         "La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada.",
-        "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado."
+        "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado.",
+        "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles."
       ],
       "rules": [],
       "roles": [
@@ -1165,7 +1166,8 @@
         "Completa los requisitos comerciales antes de publicar o cobrar entradas.",
         "Ventas y entradas requieren organizador exacto. Los documentos conservan la marca y banner autorizados; los tickets DEMO no sirven para el acceso. Los recibos de pago requieren evidencia conciliada; la factura PDF voluntaria es un borrador no fiscal.",
         "En el candidato DEMO 20211 aislado, el organizador puede revisar la coordinación institucional y proponer encuentros privados, con requisitos explícitos de edad, peso, licencia, modalidad y experiencia. Se exige revisión humana; la función no publica ni certifica una fight card oficial. No se ha certificado el circuito completo.",
-        "En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar."
+        "En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar.",
+        "el chatbot Assist ayuda a localizar organización, entradas, control deportivo, grupos de consulta e informes; abre los formularios del evento autorizado, sin confirmar accesos ni emitir entradas."
       ],
       "rules": [],
       "roles": [
@@ -1187,7 +1189,8 @@
         "Para un borrador de campaña, comprueba título, fechas y presupuesto antes de confirmar. Vuelve a abrir la campaña para comprobar su guardado.",
         "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
         "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
-        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto."
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
+        "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido."
       ],
       "rules": [],
       "roles": [
@@ -1219,7 +1222,8 @@
         "En un evento federado de revisión aislada 20212, consulta la elegibilidad oficial, reglas de disciplina, categoría, edades y peso; exige que oficiales y evidencia estén actualizados. Una afiliación o invitación aceptada no equivale a publicación, certificado médico o aprobación de licencia.",
         "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
         "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
-        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto."
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
+        "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario."
       ],
       "rules": [],
       "roles": [
@@ -1607,6 +1611,10 @@
       "keywords": "assist deuda alumno cuanto debe proximo evento informacion datos assist GPT tokens ayuda gratis documentos archivos altas memoria rol confirmar assist interconexión federación club transmitir inscritos inscripción datos licencias federadas aval pesaje inscripción consentimiento publicación federada alta club cámara QR informe consolidado",
       "steps": [
         "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
+        "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
+        "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
+        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
         "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
         "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan.",
@@ -1658,7 +1666,8 @@
         "Subir archivos a un espacio privado no es confirmar una importación o enviar contenido a IA. No analices datos personales de alumnos con un proveedor externo; usa copias revisadas y anonimizadas.",
         "El análisis general de Assist no admite cualquier formato ni sustituye OCR. Para un CSV revisa el resultado local y confirma en el formulario. PDF de archivo de club solo texto seleccionable e indexado; Marca/Federación consultan metadatos. No afirmes que una imagen escaneada se ha leído.",
         "Si las inscripciones ya constan en Club o Events, no vuelvas a cargar Excel ni introducirlas a mano. Desde Compartir inscripciones, Assist orienta sobre el evento correcto y las fichas ya disponibles; el responsable revisa y confirma. Si el registro o la autorización no existe, la guía indica el paso pendiente; no crea una ficha ficticia ni activa la transferencia automática.",
-        "En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales."
+        "En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales.",
+        "En los adjuntos del chatbot Assist, analiza primero XLSX y CSV, PDF con texto e imágenes compatibles, con revisión local. Un PDF escaneado, XLS antiguo o DOCX no se da por leído; usa un formato compatible o la vía de revisión autorizada."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

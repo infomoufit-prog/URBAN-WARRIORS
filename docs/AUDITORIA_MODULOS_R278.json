@@ -817,7 +817,7 @@
     },
     {
       "path": "web/js/modules/customer-operations.js",
-      "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09",
+      "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2",
       "lines": 651,
       "exports": [
         {
@@ -5482,15 +5482,15 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "aee64b97c1add600462c57eb25764a658ac617c95134443a2da43dca30a35b0e"
+      "sha256": "029403120c7cda1c350e026d3cbe68b3f4ac9412a114a685737013e529728924"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "6c5e474cebb88b16785ff614dec43a21ce5f1b99b0e01b8c4d9c04e252dc2c2d"
+      "sha256": "8e68616d95b33b178ca5bdc90c02de3e36918f836ae6ae2ae23bf5237e04c09a"
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "c62fbd4ef3dffa9ca1edd86ab623a54e61873fb2b332845aaf59bf2c8ec1b271"
+      "sha256": "7978a7d571390eabc8c4eadda1ba7d0164f568d03578a8e80cab022c68de9c3c"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
@@ -5518,11 +5518,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "a1a4c6e3c9e379fd9240959a38960950276a8dced025c277da362ebdf78d7f14"
+      "sha256": "2ea6f33bf07bf865890e7b01e7b88b9b1a2e7569ba64a37110105f4b86c09d54"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "a1a4c6e3c9e379fd9240959a38960950276a8dced025c277da362ebdf78d7f14"
+      "sha256": "2ea6f33bf07bf865890e7b01e7b88b9b1a2e7569ba64a37110105f4b86c09d54"
     }
   ]
 }

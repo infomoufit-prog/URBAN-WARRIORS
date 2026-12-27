@@ -3,7 +3,7 @@ name: KOMBAX isolated candidate QA
 on:
   push:
     branches:
-      - review/kombax-accumulated-20229-20261227
+      - review/kombax-assist-20230-20261227
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   isolated:
-    if: github.ref == 'refs/heads/review/kombax-accumulated-20229-20261227'
+    if: github.ref == 'refs/heads/review/kombax-assist-20230-20261227'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -41,6 +41,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/kx-deno" --no-audit --no-fund deno@2.5.6
           DENO="$RUNNER_TEMP/kx-deno/node_modules/.bin/deno"
           "$DENO" check --no-lock supabase/functions/sport-id-portrait-v1/index.ts supabase/functions/sport-id-portrait-maintenance-v2/index.ts
+          "$DENO" check --no-lock --config supabase/functions/kombax-assist-r38/deno.json supabase/functions/kombax-assist-r38/index.ts
           "$DENO" bundle --no-lock supabase/functions/sport-id-portrait-v1/index.ts -o "$RUNNER_TEMP/sid-user.bundle.js"
           "$DENO" bundle --no-lock supabase/functions/sport-id-portrait-maintenance-v2/index.ts -o "$RUNNER_TEMP/sid-maintenance.bundle.js"
       - name: Diagnose translation coverage before full gate
@@ -59,14 +60,14 @@ jobs:
           git config user.email "qa@invalid.example"
           git fetch --depth=1 origin 80479d312a997c3a233f8cf2c0f8c1ae33077260
           git diff --exit-code 80479d312a997c3a233f8cf2c0f8c1ae33077260 -- scripts/test-meta-instagram-fix20.mjs qa/test-event-media-modern-keys-r328.mjs
-          mkdir -p docs/qa/muse-20229
-          : > docs/qa/muse-20229/SECRET_SCAN_PATHS_20229.json
-          printf '%s\n' 'PENDING — no scan result' > docs/qa/muse-20229/SECRET_SCAN_20229.md
+          mkdir -p docs/qa/muse-20230
+          : > docs/qa/muse-20230/SECRET_SCAN_PATHS_20230.json
+          printf '%s\n' 'PENDING — no scan result' > docs/qa/muse-20230/SECRET_SCAN_20230.md
           git add -A
           python3 - <<'PY'
           import json,subprocess,pathlib
-          report='docs/qa/muse-20229/SECRET_SCAN_20229.md'
-          manifest='docs/qa/muse-20229/SECRET_SCAN_PATHS_20229.json'
+          report='docs/qa/muse-20230/SECRET_SCAN_20230.md'
+          manifest='docs/qa/muse-20230/SECRET_SCAN_PATHS_20230.json'
           files=sorted(x for x in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if x and x!=report)
           pathlib.Path(manifest).write_text(json.dumps(files,ensure_ascii=False,indent=2)+'\n')
           PY
@@ -94,8 +95,8 @@ jobs:
           sc=d['secretlint_candidates']; extra=d['supplemental_candidates']
           if len(sc)!=1 or sc[0]['file']!='scripts/test-meta-instagram-fix20.mjs' or len(extra)!=1 or extra[0]['file']!='qa/test-event-media-modern-keys-r328.mjs' or extra[0]['rule']!='supabase_secret':
               raise SystemExit('BLOCKED: new or unexpected scanner candidates; manual review required')
-          report=pathlib.Path('docs/qa/muse-20229/SECRET_SCAN_20229.md')
-          manifest=pathlib.Path('docs/qa/muse-20229/SECRET_SCAN_PATHS_20229.json')
+          report=pathlib.Path('docs/qa/muse-20230/SECRET_SCAN_20230.md')
+          manifest=pathlib.Path('docs/qa/muse-20230/SECRET_SCAN_PATHS_20230.json')
           names=json.loads(manifest.read_text())
           sha=hashlib.sha256()
           for f in names:
@@ -103,8 +104,8 @@ jobs:
               if not p.is_file() or p.is_symlink(): raise SystemExit('Unsafe scan path')
               sha.update((f+'\0'+hashlib.sha256(p.read_bytes()).hexdigest()+'\0').encode())
           result=[
-            '# Escaneo de secretos del candidato KOMBAX 20229',
-            'Build: 20229',
+            '# Escaneo de secretos del candidato KOMBAX 20230',
+            'Build: 20230',
             'Commit analizado: '+d['ref'],
             'Huella SHA256 de cobertura: '+sha.hexdigest(),
             'Resultado: PASS',
@@ -122,11 +123,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: kombax-20229-qa-evidence
-          path: docs/qa/muse-20229/
+          name: kombax-20230-qa-evidence
+          path: docs/qa/muse-20230/
           retention-days: 7
   browser:
-    if: github.ref == 'refs/heads/review/kombax-accumulated-20229-20261227'
+    if: github.ref == 'refs/heads/review/kombax-assist-20230-20261227'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -174,11 +175,15 @@ jobs:
           node scripts/test-directory-publication-handoff-browser.cjs || status=1
           node scripts/test-public-directory-print-browser.cjs || status=1
           node scripts/test-directory-full-card-browser.mjs || status=1
+          node scripts/test-assist-workspace-browser.cjs || status=1
+          node scripts/test-assist-local-file-reading-browser.cjs || status=1
+          node scripts/test-assist-creation-browser.cjs || status=1
+          node scripts/test-assist-attachment-browser.cjs || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: kombax-20229-browser-fixtures
+          name: kombax-20230-browser-fixtures
           path: |
             ${{ runner.temp }}/kx-card-captures
             ${{ runner.temp }}/kx-owner-captures

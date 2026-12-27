@@ -744,7 +744,8 @@
       "meaning": "El perfil del competidor reúne su información deportiva y sus herramientas. La aparición verificada y las capacidades dependen del estado autorizado.",
       "steps": [
         "Revisa la identidad Competidor seleccionada.",
-        "Completa su información pública y comprueba la disponibilidad que muestre el perfil."
+        "Completa su información pública y comprueba la disponibilidad que muestre el perfil.",
+        "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles."
       ],
       "checks": [
         "Las excepciones de piloto no deben extenderse a cualquier cuenta nueva."
@@ -766,7 +767,8 @@
       "meaning": "Las campañas y propuestas se gestionan desde la Marca activa y sus capacidades habilitadas. Descubrir colaboradores no autoriza usar cualquier dato privado.",
       "steps": [
         "Usa Business Hub o Campañas y patrocinios desde la Marca activa. Más conserva las acciones secundarias.",
-        "Revisa y confirma el borrador; comprueba el guardado antes de reintentar. Usa únicamente contactos autorizados."
+        "Revisa y confirma el borrador; comprueba el guardado antes de reintentar. Usa únicamente contactos autorizados.",
+        "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido."
       ],
       "checks": [
         "El perfil público gratuito no equivale a un servicio comercial activado."
@@ -794,7 +796,8 @@
       "steps": [
         "Revisa el contexto de Federación.",
         "Consulta el expediente o solicitud que corresponda con tu rol autorizado.",
-        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica."
+        "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
+        "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario."
       ],
       "checks": [
         "No confirmes vigencia o aprobación de una licencia sin el dato verificado."
@@ -865,6 +868,10 @@
       "meaning": "Ayuda explica la plataforma. Assist interpreta datos autorizados del espacio. Migrations prepara la incorporación de archivos para revisión.",
       "steps": [
         "Usa la guía gratuita sin depender de IA; el panel único elimina resultados privados al cambiar de contexto.",
+        "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
+        "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
+        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Indica el objetivo con lenguaje natural, sin copiar secretos."
       ],
       "checks": [
@@ -874,7 +881,42 @@
         {
           "path": "web/js/modules/customer-operations.js",
           "line": 3,
-          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09"
+          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2"
+        },
+        {
+          "path": "web/js/ui/assist-workspace-tasks.js",
+          "sha256": "6090d1468ed03a7bdb98de3a1d597c5d80970f63854b7d406f0f87e082ec5133",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-workflow-intent.js",
+          "sha256": "fce00330ca5e084bc08e522ac987359eaa842314dbf1a7896f2e4df0f96b704a",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-club-workflows.js",
+          "sha256": "f464d8c8a9665438c34f7e4c4895f278c2011283245c6a227a91375e41bf71b8",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-brand-workflows.js",
+          "sha256": "408d6397ffaccd17ad8257de789cd16a4785445eb80ca3e0e338c821d9f455cc",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-federation-event-workflows.js",
+          "sha256": "00f0952a8de40ff0228ef560a9557e3b72f2fc4d09ff9f29f8e3437d66dab387",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-personal-workflows.js",
+          "sha256": "ba7cbe018dca94dac7ce090ba7043fb7c986c135852e69e8b4ece8c774100164",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-xlsx.js",
+          "sha256": "8ace514bd18c1ebc8a3538b821070ced630076d767232a69458393b752ab3665",
+          "line": 1
         }
       ],
       "review_status": "source_reviewed"
@@ -887,6 +929,10 @@
       "meaning": "Las cuentas gratuitas tienen el límite de ayuda IA establecido. En los espacios de pago se aplican el saldo y los límites compartidos que autorice el plan.",
       "steps": [
         "Consulta el saldo disponible en tu espacio.",
+        "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
+        "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
+        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Las guías siguen siendo una alternativa cuando no procede usar IA."
       ],
       "checks": [
@@ -896,7 +942,42 @@
         {
           "path": "web/js/modules/customer-operations.js",
           "line": 56,
-          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09"
+          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2"
+        },
+        {
+          "path": "web/js/ui/assist-workspace-tasks.js",
+          "sha256": "6090d1468ed03a7bdb98de3a1d597c5d80970f63854b7d406f0f87e082ec5133",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-workflow-intent.js",
+          "sha256": "fce00330ca5e084bc08e522ac987359eaa842314dbf1a7896f2e4df0f96b704a",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-club-workflows.js",
+          "sha256": "f464d8c8a9665438c34f7e4c4895f278c2011283245c6a227a91375e41bf71b8",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-brand-workflows.js",
+          "sha256": "408d6397ffaccd17ad8257de789cd16a4785445eb80ca3e0e338c821d9f455cc",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-federation-event-workflows.js",
+          "sha256": "00f0952a8de40ff0228ef560a9557e3b72f2fc4d09ff9f29f8e3437d66dab387",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-personal-workflows.js",
+          "sha256": "ba7cbe018dca94dac7ce090ba7043fb7c986c135852e69e8b4ece8c774100164",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-xlsx.js",
+          "sha256": "8ace514bd18c1ebc8a3538b821070ced630076d767232a69458393b752ab3665",
+          "line": 1
         }
       ],
       "review_status": "source_reviewed"
@@ -909,7 +990,8 @@
       "meaning": "Una extracción o vista previa prepara los datos. La importación solo se considera aplicada cuando el flujo autorizado confirma su resultado.",
       "steps": [
         "Revisa los campos, filas y avisos de duplicados.",
-        "Comprueba disciplinas y grupos antes de confirmar."
+        "Comprueba disciplinas y grupos antes de confirmar.",
+        "En los adjuntos del chatbot Assist, analiza primero XLSX y CSV, PDF con texto e imágenes compatibles, con revisión local. Un PDF escaneado, XLS antiguo o DOCX no se da por leído; usa un formato compatible o la vía de revisión autorizada."
       ],
       "checks": [
         "No importes fichas de menores en un club distinto ni interpretes todo documento como un listado de alumnos."
@@ -918,7 +1000,7 @@
         {
           "path": "web/js/modules/customer-operations.js",
           "line": 3,
-          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09"
+          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2"
         }
       ],
       "review_status": "source_reviewed"

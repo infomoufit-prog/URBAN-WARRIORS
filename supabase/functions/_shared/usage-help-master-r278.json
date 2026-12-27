@@ -2386,7 +2386,8 @@
         "Las fichas antiguas sin publicación web no se hacen públicas retroactivamente. Su titular puede elegir publicar desde la misma ficha; si un club preparó un borrador, el titular lo revisa primero y publica al completar la ficha. El carnet privado de club y Sport ID físico no se convierten en publicaciones.",
         "La impresión de la ficha deportiva digital pública usa el QR web únicamente cuando el directorio confirma la publicación. La foto local para impresión no se sincroniza con un retrato privado ni se publica automáticamente.",
         "Con la capacidad de foto web habilitada, en Mi carnet → Foto pública de la ficha deportiva el titular adulto elegible puede elegir y publicar su propia foto, que se procesa y almacena de manera independiente del carnet privado, con retirada disponible. La ficha web muestra la foto en el detalle y PDF mientras siga publicada. Editar normalmente una ficha pública conserva la foto; retirarla o perder elegibilidad elimina la imagen asociada. No copiar fotos privadas ni publicar por terceros.",
-        "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado."
+        "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado.",
+        "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2547,7 +2548,8 @@
         "Ventas y entradas requieren organizador exacto. Los documentos conservan la marca y banner autorizados; los tickets DEMO no sirven para el acceso. Los recibos de pago requieren evidencia conciliada; la factura PDF voluntaria es un borrador no fiscal.",
         "En el candidato DEMO 20211 aislado, el organizador puede revisar la coordinación institucional y proponer encuentros privados, con requisitos explícitos de edad, peso, licencia, modalidad y experiencia. Se exige revisión humana; la función no publica ni certifica una fight card oficial. No se ha certificado el circuito completo.",
         "En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar.",
-        "Elige Crear evento o Solicitar servicio según la capacidad de esa identidad; los filtros del centro organizador mantienen los estados y el historial de los eventos."
+        "Elige Crear evento o Solicitar servicio según la capacidad de esa identidad; los filtros del centro organizador mantienen los estados y el historial de los eventos.",
+        "el chatbot Assist ayuda a localizar organización, entradas, control deportivo, grupos de consulta e informes; abre los formularios del evento autorizado, sin confirmar accesos ni emitir entradas."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2646,7 +2648,8 @@
         "Para un borrador de campaña, comprueba título, fechas y presupuesto antes de confirmar. Vuelve a abrir la campaña para comprobar su guardado.",
         "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
         "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
-        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto."
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
+        "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2705,7 +2708,8 @@
         "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
         "La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado.",
         "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
-        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto."
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
+        "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -3585,6 +3589,10 @@
       "prerequisites": [],
       "steps": [
         "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
+        "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
+        "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
+        "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
+        "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Para consultar datos del espacio, selecciona Ayuda de gestión cuando tu rol tenga acceso.",
         "Pregunta por información del espacio activo. No significa que se realice un cobro o un cambio.",
         "Para revisar o importar archivos, usa Importar datos en el mismo asistente. Los cupos y créditos siguen los requisitos del plan.",
@@ -3626,7 +3634,7 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09",
+          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2",
           "line": 380
         },
         {
@@ -3646,7 +3654,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "c62fbd4ef3dffa9ca1edd86ab623a54e61873fb2b332845aaf59bf2c8ec1b271",
+          "sha256": "7978a7d571390eabc8c4eadda1ba7d0164f568d03578a8e80cab022c68de9c3c",
           "line": 369
         },
         {
@@ -3668,6 +3676,41 @@
           "path": "web/js/modules/event-club-registration.js",
           "sha256": "5f8e473bf9d077f70193428423b2f4d642eb18490a9a56f48173e09509d03ea1",
           "line": 7
+        },
+        {
+          "path": "web/js/ui/assist-workspace-tasks.js",
+          "sha256": "6090d1468ed03a7bdb98de3a1d597c5d80970f63854b7d406f0f87e082ec5133",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-workflow-intent.js",
+          "sha256": "fce00330ca5e084bc08e522ac987359eaa842314dbf1a7896f2e4df0f96b704a",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-club-workflows.js",
+          "sha256": "f464d8c8a9665438c34f7e4c4895f278c2011283245c6a227a91375e41bf71b8",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-brand-workflows.js",
+          "sha256": "408d6397ffaccd17ad8257de789cd16a4785445eb80ca3e0e338c821d9f455cc",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-federation-event-workflows.js",
+          "sha256": "00f0952a8de40ff0228ef560a9557e3b72f2fc4d09ff9f29f8e3437d66dab387",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-personal-workflows.js",
+          "sha256": "ba7cbe018dca94dac7ce090ba7043fb7c986c135852e69e8b4ece8c774100164",
+          "line": 1
+        },
+        {
+          "path": "web/js/core/assist-xlsx.js",
+          "sha256": "8ace514bd18c1ebc8a3538b821070ced630076d767232a69458393b752ab3665",
+          "line": 1
         }
       ],
       "review_status": "source_reviewed",
@@ -3689,7 +3732,8 @@
         "Subir archivos a un espacio privado no es confirmar una importación o enviar contenido a IA. No analices datos personales de alumnos con un proveedor externo; usa copias revisadas y anonimizadas.",
         "El análisis general de Assist no admite cualquier formato ni sustituye OCR. Para un CSV revisa el resultado local y confirma en el formulario. PDF de archivo de club solo texto seleccionable e indexado; Marca/Federación consultan metadatos. No afirmes que una imagen escaneada se ha leído.",
         "Si las inscripciones ya constan en Club o Events, no vuelvas a cargar Excel ni introducirlas a mano. Desde Compartir inscripciones, Assist orienta sobre el evento correcto y las fichas ya disponibles; el responsable revisa y confirma. Si el registro o la autorización no existe, la guía indica el paso pendiente; no crea una ficha ficticia ni activa la transferencia automática.",
-        "En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales."
+        "En revisión aislada DEMO 20211, la importación deportiva trabaja con CSV de demostración local: mapeo de columnas, validación de licencia y peso, duplicados, diferencias y errores por fila. Revisa antes de confirmar la simulación; el mismo lote no se duplica y se puede deshacer localmente. No guarda datos en Supabase ni importa datos personales reales.",
+        "En los adjuntos del chatbot Assist, analiza primero XLSX y CSV, PDF con texto e imágenes compatibles, con revisión local. Un PDF escaneado, XLS antiguo o DOCX no se da por leído; usa un formato compatible o la vía de revisión autorizada."
       ],
       "checks": [
         "Comprueba columnas, disciplinas, grupos y registros duplicados antes de confirmar.",
@@ -3711,7 +3755,7 @@
       "sources": [
         {
           "path": "web/js/modules/customer-operations.js",
-          "sha256": "ce7457078a747d4e21eaabe902533dc232dce1ae2525edd7ff3c284c0cbe7c09",
+          "sha256": "a254c014f905ba2a472406b3676809515f6b49b8c72cb1e6cb50ef6adcd0fcf2",
           "line": 380
         },
         {

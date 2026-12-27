@@ -277,6 +277,16 @@ export async function navigateAssistCreation(expected){
     button.click();return Boolean(document.querySelector('#modal-layer #modal-form'));
   }finally{window.removeEventListener(accountContextChanged,onChange);}
 }
+// Local Assist form handoff: only routes belonging to the current native navigation.
+export async function navigateAssistTask(route,entry,nextEntry,current){
+  if(typeof current!=='function'||!current()||!navFor(state.session).some(x=>x.id===route))return false;
+  // Route changes invalidate the Assist conversation, but not the native account.
+  const key=accountContextKey(state.session);let changed=false;const guard=()=>{changed=true};window.addEventListener(accountContextChanged,guard);
+  try{await navigate(route);const safe=()=>!changed&&key===accountContextKey(state.session)&&state.route===route;
+    if(!safe())return false;for(const id of [entry,nextEntry].filter(Boolean)){const b=document.getElementById(id);if(!safe()||!b||b.disabled||!b.getClientRects().length)return true;b.click();await new Promise(r=>requestAnimationFrame(r));}
+    return safe();
+  }finally{window.removeEventListener(accountContextChanged,guard);}
+}
 function openClubSpaceSelector(){
   const session=state.session;
   if(!session?.club_id||session.support_mode)return;
