@@ -1,4 +1,5 @@
 import {qrSvg} from './kombax-event-visuals.js';
+import {TEACHING_CARD_COPY} from '../i18n/r339-release-copy.js';
 import {directoryFullCopy} from '../i18n/public-directory-full-copy.js';
 import {publicEntryCopy} from '../i18n/public-entry-r334-copy.js';
 import {DIRECTORY_COPY,DIRECTORY_LANGS,DIRECTORY_LANG_NAMES} from '../i18n/r280-pilot-public-directory-copy.js';
@@ -52,9 +53,10 @@ function saveUrl(slug=''){
 }
 function portrait(r){
  const safePhoto=!fixture&&typeof r.webPortrait==='string'&&r.webPortrait.length<=174764&&r.webPortrait.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(r.webPortrait);
+ const safeTeaching=r.teaching===true&&/^\/assets\/brand\/sport-card-guide\/modelo-[123]\.png$/.test(r.portrait??'');
  const safeDemo=fixture&&/^\/assets\/demo-sport\/directory-adult-[012]\.png$/.test(r.portrait??'');
  const letters=String(r.public_name??'KX').split(/\s+/).slice(0,2).map(p=>[...p][0]||'').join('').toUpperCase();
- return '<div class="d-portrait" aria-hidden="true">'+(safePhoto?'<img src="data:image/jpeg;base64,'+esc(r.webPortrait)+'" alt="">':safeDemo?'<img loading="lazy" src="'+esc(r.portrait)+'" alt="">':'<b>'+esc(letters)+'</b>')+'</div>';
+ return '<div class="d-portrait" aria-hidden="true">'+(safePhoto?'<img src="data:image/jpeg;base64,'+esc(r.webPortrait)+'" alt="">':safeDemo||safeTeaching?'<img loading="lazy" src="'+esc(r.portrait)+'" alt="" width="142" height="206">':'<b>'+esc(letters)+'</b>')+'</div>';
 }
 const locationText=r=>[r.public_club,r.training_region,countryLabel(r.training_country)].filter(Boolean).join(' · ');
 const badge=x=>'<span>'+esc(x)+'</span>';
@@ -68,8 +70,13 @@ function renderRows(hasMore){
 }
 function cardHref(slug){const u=new URL(location.href);u.searchParams.set('carnet',slug);return u.pathname+u.search}
 const sources=Object.freeze(['self_reported','club_confirmed','federation_confirmed']);
-function renderQr(r){if(fixture)return '';const u=new URL('https://kombax.es/directorio-deportivo');u.searchParams.set('carnet',r.slug);return '<section class="c-public-qr"><h3>'+esc(directoryFullCopy(lang)[2])+'</h3><a href="'+esc(u.href)+'">'+(u.href.length<=106?qrSvg(u.href,{size:180,margin:4}):esc(u.href))+'</a></section>';}
-function fullDetails(r){const f=r.full_card;if(!f)return '';const c=directoryFullCopy(lang);const stats=[['fights',4],['wins',5],['losses',6],['draws',7]].filter(([k])=>Number.isSafeInteger(f[k])&&f[k]>=0);return '<section><h3>'+esc(c[1])+'</h3>'+(Array.isArray(f.disciplines)?'<p>'+esc(f.disciplines.join(' · '))+'</p>':'')+(Number.isInteger(f.age)?'<p>'+esc(c[8])+': '+esc(f.age)+'</p>':'')+'<h4>'+esc(c[3])+'</h4>'+stats.map(([k,i])=>'<div class="c-row"><strong>'+esc(c[i])+'</strong><span>'+esc(f[k])+'</span></div>').join('')+'<h4>'+esc(c[9])+'</h4>'+((f.licenses||[]).length?f.licenses.map(l=>'<div class="c-row"><strong>'+esc(l.issuer)+'</strong><span>'+esc([l.discipline,l.category,l.valid_until].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(c[10])+'</p>')+'</section>';}
+function renderQr(r){if(fixture||r.teaching||!/^kx-[a-f0-9]{32}$/.test(r.slug||''))return '';const u=new URL('https://kombax.es/directorio-deportivo');u.searchParams.set('carnet',r.slug);return '<section class="c-public-qr"><h3>'+esc(directoryFullCopy(lang)[2])+'</h3><a href="'+esc(u.href)+'">'+(u.href.length<=106?qrSvg(u.href,{size:180,margin:4}):esc(u.href))+'</a></section>';}
+function fullDetails(r){
+ const f=r.full_card,c=directoryFullCopy(lang),demo=r.teaching===true,teaching=TEACHING_CARD_COPY[lang]||TEACHING_CARD_COPY.en;
+ if(!f)return '<section><h3>'+esc(c[1])+'</h3><p>'+esc(c[10])+'</p></section>';
+ const stats=[['fights',4],['wins',5],['losses',6],['draws',7]].filter(([k])=>Number.isSafeInteger(f[k])&&f[k]>=0),licenses=Array.isArray(f.licenses)?f.licenses:[];
+ return '<section><h3>'+esc(c[1])+'</h3>'+(Array.isArray(f.disciplines)?'<p>'+esc(f.disciplines.join(' · '))+'</p>':'')+(Number.isInteger(f.age)?'<p>'+esc(c[8])+': '+esc(f.age)+'</p>':'')+'<h4>'+esc(c[3])+'</h4>'+(stats.length?'<dl class="c-sport-record">'+stats.map(([k,i])=>'<div><dt>'+esc(c[i])+'</dt><dd>'+esc(f[k])+'</dd></div>').join('')+'</dl>':'<p>'+esc(c[10])+'</p>')+'<h4>'+esc(demo?teaching[10]:c[9])+'</h4>'+(licenses.length?licenses.map(l=>'<div class="c-row"><strong>'+esc(demo?l.discipline:l.issuer)+'</strong><span>'+esc(demo?(l.status==='expired'?teaching[15]:teaching[16]):[l.discipline,l.category,l.valid_until].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(c[10])+'</p>')+'</section>';
+}
 const printLabels={es:'Imprimir / Guardar PDF',en:'Print / Save PDF',fr:'Imprimer / Enregistrer PDF',pt:'Imprimir / Guardar PDF',it:'Stampa / Salva PDF',de:'Drucken / PDF speichern',th:'พิมพ์ / บันทึก PDF',fil:'I-print / I-save bilang PDF'};
 function printPublicCard(slug){
  if(fixture||!/^kx-[a-f0-9]{32}$/.test(slug))return;
@@ -89,22 +96,24 @@ function printPublicCard(slug){
  const stop=()=>{clearInterval(timer);window.removeEventListener('pagehide',stop);close();};const timer=setInterval(()=>{if(!current())stop();},400);window.addEventListener('pagehide',stop,{once:true});
 }
 function renderCard(r){
+ const teaching=r.teaching===true,exampleCopy=TEACHING_CARD_COPY[lang]||TEACHING_CARD_COPY.en;
  const f=r.full_card||{};const list=r.categories||[], pubs=f.history||r.history||[], primary=list.find(c=>categoryMatch(c,fCurrent))||list[0], regions=(r.matching_regions||[]).filter(s=>['europe','asia','usa'].includes(s));
  const dateFormat=new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeZone:'UTC'});
  const fmtDate=(date)=>/^\d{4}-\d{2}-\d{2}$/.test(date||'')&&Number.isFinite(Date.parse(date))?dateFormat.format(new Date(date)):'';
- body.innerHTML='<header class="c-header"><p class="d-kicker">'+esc(directoryText('card'))+'</p><button class="c-close" type="button" aria-label="'+esc(directoryText('close'))+'">×</button></header>'+
- '<div class="c-main">'+portrait(r)+'<div><div class="d-badges">'+(fixture?badge(directoryText('fictionalExample')):'')+(r.matching_available?badge(directoryText('available')):'')+'</div><h2 id="c-name">'+esc(r.public_name)+'</h2>'+(primary?'<p class="c-division">'+esc(catLabel(primary))+'</p>':'')+'<p>'+esc(locationText(r))+'</p>'+(regions.length&&r.matching_available?'<p>'+esc(directoryText('destination'))+': '+esc(regions.map(directoryText).join(' · '))+'</p>':'')+
+ dialog.dataset.sportTone=primary?.mode==='professional'?'professional':'amateur';
+ body.innerHTML='<header class="c-header"><p class="d-kicker c-sport-brand"><img src="/assets/brand/kombax-symbol-white.png" alt="KOMBAX" width="30" height="30">'+esc(directoryFullCopy(lang)[1])+'</p><button class="c-close" type="button" aria-label="'+esc(directoryText('close'))+'">×</button></header>'+
+ '<div class="c-main">'+portrait(r)+'<div><div class="d-badges">'+(teaching?badge(exampleCopy[3]):fixture?badge(directoryText('fictionalExample')):'')+(r.matching_available?badge(directoryText('available')):'')+'</div><h2 id="c-name">'+esc(r.public_name)+'</h2>'+(primary?'<p class="c-division">'+esc(catLabel(primary))+'</p>':'')+'<p>'+esc(locationText(r))+'</p>'+(regions.length&&r.matching_available?'<p>'+esc(directoryText('destination'))+': '+esc(regions.map(directoryText).join(' · '))+'</p>':'')+
  (r.issuer?'<p>'+esc(r.issuer)+(sources.includes(r.representation_source)?' · '+esc(directoryText(r.representation_source)):'')+'</p>':'')+
  '</div></div><div class="c-grid"><section><h3>'+esc(directoryText('classes'))+'</h3>'+(list.length?list.map(c=>'<div class="c-row"><strong>'+esc(dname(c.discipline))+'</strong><span>'+esc([c.mode?directoryText(c.mode):'',weight(c.category_kg,lang)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('noclasses'))+'</p>')+
- '</section>'+fullDetails(r)+renderQr(r)+'<section><h3>'+esc(directoryText('history'))+'</h3>'+(pubs.length?pubs.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([fmtDate(h.date),directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(directoryText('nodata'))+'</p>')+
- '</section><div class="d-actions"><button type="button" class="d-primary" data-capture>'+esc(directoryText('capture'))+'</button>'+(!fixture?'<button type="button" class="d-quick" data-print-public>'+esc(printLabels[lang]||printLabels.es)+'</button>':'')+'<button type="button" class="d-quick" disabled>'+esc(directoryText('contact'))+'</button><p>'+esc(directoryText('soon'))+'</p></div></div>';
+ '</section>'+fullDetails(r)+renderQr(r)+'<section><h3>'+esc(directoryText('history'))+'</h3>'+(pubs.length?pubs.map(h=>'<div class="c-row"><strong>'+esc([h.event,h.opponent].filter(Boolean).join(' · '))+'</strong><span>'+esc([fmtDate(h.date),directoryText(h.outcome)].filter(Boolean).join(' · '))+'</span></div>').join(''):'<p>'+esc(teaching?exampleCopy[14]:directoryText('nodata'))+'</p>')+
+ '</section>'+(teaching?'<p class="c-teaching-warning">'+esc(exampleCopy[2])+'</p>':'<div class="d-actions"><button type="button" class="d-primary" data-capture>'+esc(directoryText('capture'))+'</button>'+(!fixture?'<button type="button" class="d-quick" data-print-public>'+esc(printLabels[lang]||printLabels.es)+'</button>':'')+'<button type="button" class="d-quick" disabled>'+esc(directoryText('contact'))+'</button><p>'+esc(directoryText('soon'))+'</p></div>')+'</div>';
  body.querySelector('[data-print-public]')?.addEventListener('click',()=>printPublicCard(r.slug));
  body.querySelector('.c-close').addEventListener('click',()=>dialog.close());
- body.querySelector('[data-capture]').addEventListener('click',async()=>{const fresh=await readCard(r.slug);if(fresh&&dialog.open&&topRow?.slug===r.slug)renderCapture(fresh);else if(dialog.open)dialog.close();});
+ body.querySelector('[data-capture]')?.addEventListener('click',async()=>{const fresh=await readCard(r.slug);if(fresh&&dialog.open&&topRow?.slug===r.slug)renderCapture(fresh);else if(dialog.open)dialog.close();});
 }
 function renderCapture(r){
  const list=r.categories||[], c=list.find(c=>categoryMatch(c,fCurrent))||list[0];
- body.innerHTML='<header class="c-header"><button type="button" class="d-quick">'+esc(directoryText('backCard'))+'</button><button type="button" class="c-close" aria-label="'+esc(directoryText('close'))+'">×</button></header><div class="c-capture-stage"><article class="c-capture"><header><img src="/assets/brand/kombax-symbol-white.png" alt=""><span>'+esc(directoryText('card'))+'</span></header>'+portrait(r)+'<section><p>'+esc(c?catLabel(c):'')+'</p><h2 id="c-name">'+esc(r.public_name)+'</h2><p>'+esc(locationText(r))+'</p>'+(r.matching_available?'<p>'+esc(directoryText('available'))+'</p>':'')+'</section><footer><span>KOMBAX.ES</span>'+(fixture?'<span>'+esc(directoryText('demoCard'))+'</span>':'')+'</footer>'+renderQr(r)+'</article><p class="c-caption">'+esc(directoryText('caption'))+'</p></div>';
+ body.innerHTML='<header class="c-header"><button type="button" class="d-quick">'+esc(directoryText('backCard'))+'</button><button type="button" class="c-close" aria-label="'+esc(directoryText('close'))+'">×</button></header><div class="c-capture-stage"><article class="c-capture"><header><img src="/assets/brand/kombax-symbol-white.png" alt=""><span>'+esc(directoryText('card'))+'</span></header>'+portrait(r)+'<section><p>'+esc(c?catLabel(c):'')+'</p><h2 id="c-name">'+esc(r.public_name)+'</h2><p>'+esc(locationText(r))+'</p>'+(r.matching_available?'<p>'+esc(directoryText('available'))+'</p>':'')+'</section><div class="c-capture-details">'+fullDetails(r)+'</div><footer><span>KOMBAX.ES</span>'+(fixture?'<span>'+esc(directoryText('demoCard'))+'</span>':'')+'</footer>'+renderQr(r)+'</article><p class="c-caption">'+esc(directoryText('caption'))+'</p></div>';
  body.querySelector('.c-close').onclick=()=>dialog.close();body.querySelector('.c-header .d-quick').onclick=()=>{renderCard(r);body.querySelector('[data-capture]').focus()};
  dialog.scrollTop=0;body.querySelector('.c-header .d-quick').focus();
 }
@@ -152,7 +161,8 @@ form.addEventListener('reset',()=>setTimeout(()=>{form.elements.country.value=de
 $('#quick').addEventListener('click',()=>{form.elements.mode.value='amateur';form.elements.min.value='68';form.elements.max.value='72';form.requestSubmit()});
 $('#next').addEventListener('click',()=>void refresh(true));
 cards.addEventListener('click',e=>{const a=e.target.closest('a[data-slug]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();void openCard(a.dataset.slug)});
-dialog.addEventListener('close',()=>{cardSeq++;topRow=null;saveUrl();returnFocus?.focus()});
+document.addEventListener('kx-teaching-card',event=>{if(!event.detail?.teaching||dialog.open)return;cardSeq++;topRow=event.detail;returnFocus=document.activeElement;renderCard(topRow);dialog.showModal();});
+dialog.addEventListener('close',()=>{cardSeq++;const wasTeaching=topRow?.teaching;topRow=null;if(!wasTeaching)saveUrl();returnFocus?.focus()});
 $('#lang').addEventListener('change',()=>{const next=$('#lang').value;if(!DIRECTORY_LANGS.includes(next))return;lang=next;renderLanguage();saveUrl(topRow?.slug);if(topRow)renderCard(topRow);void refresh()});
 await refresh();
 if(params.has('carnet'))void openCard(params.get('carnet'));

@@ -22,3 +22,16 @@ const reasons={
  fil:['Hindi aktibo o moderated ang identity; tingnan ang My profile.','I-enable ang pampublikong Competitor profile sa My profile.','Kumpletuhin ang identity at birth date verification sa My profile. Hindi ito karagdagang pag-apruba ng card.','Mga nasa edad 18 pataas na may nakatalang edad lamang ang maaaring maglathala.','May card na ang account sa ibang Competitor identity; piliin iyon.','Ang pag-restore ng binawing card ay pribadong draft lamang.']
 };
 export const sportPublicationReason=(lang,reason)=>(reasons[lang]||reasons.es)[['inactive','private_identity','verify_identity','adult_required','other_card','withdrawn'].indexOf(reason)]||'';
+
+// Distinguish an in-app sports card from its public web projection in every supported locale.
+const webStatus={
+ es:['Visible en Descubrir sin cuenta','No publicada en la web. Tu ficha aún no aparece en Descubrir sin cuenta.','Ver mi ficha pública'],
+ en:['Visible in Discover without an account','Not published on the web. Your card does not appear in Discover without an account.','View my public card'],
+ fr:['Visible dans Découvrir sans compte','Non publiée sur le web. Ta fiche ne figure pas dans Découvrir sans compte.','Voir ma fiche publique'],
+ pt:['Visível em Descobrir sem conta','Não publicada na web. A tua ficha ainda não aparece em Descobrir sem conta.','Ver a minha ficha pública'],
+ it:['Visibile in Scopri senza account','Non pubblicata sul web. La scheda non compare ancora in Scopri senza account.','Vedi la mia scheda pubblica'],
+ de:['In Entdecken ohne Konto sichtbar','Nicht im Web veröffentlicht. Dein Profil erscheint noch nicht in Entdecken ohne Konto.','Mein öffentliches Profil ansehen'],
+ th:['มองเห็นในหน้าค้นพบโดยไม่ต้องมีบัญชี','ยังไม่ได้เผยแพร่บนเว็บ บัตรของคุณยังไม่ปรากฏในหน้าค้นพบโดยไม่ต้องมีบัญชี','ดูบัตรสาธารณะของฉัน'],
+ fil:['Nakikita sa Discover nang walang account','Hindi pa nailalathala sa web. Hindi pa lumalabas ang card mo sa Discover nang walang account.','Tingnan ang pampublikong card ko']
+};
+export const sportPublicationWebStatus=(lang)=>webStatus[lang]||webStatus.es;

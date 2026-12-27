@@ -1115,7 +1115,8 @@
         "Guarda y revisa la vista pública.",
         "Añadir una foto al álbum es una acción distinta de cambiar la foto principal.",
         "No uses datos no guardados como peso, altura, alcance o guardia. El perfil público y el carnet deportivo pueden tener privacidad distinta.",
-        "La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada."
+        "La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada.",
+        "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado."
       ],
       "rules": [],
       "roles": [
@@ -1697,7 +1698,9 @@
         "Pulsa Descubrir para buscar peleadores y consultar carnets autorizados. Si el directorio público todavía no está activado, inicia sesión para entrar al espacio Descubrir.",
         "Pulsa Kombax Social para consultar las publicaciones públicas aprobadas cuando la exploración esté habilitada. Para participar, debes iniciar sesión. Abrir la portada no da acceso a perfiles privados ni a mensajes.",
         "Pulsa Kombax Events. Si la exploración pública de eventos todavía no está activada, inicia sesión para consultar los eventos y participar.",
-        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles. El botón muestra «¿Necesitas ayuda?». La X recoge solo el texto; pulsa el avatar para abrir el chat. Al cambiar de pantalla se recupera el mensaje."
+        "Pulsa Ayuda gratis arriba en la primera pantalla, antes de registrarte, o Hablar con Assist debajo de la portada para abrir el mismo chat. En el resto de la aplicación y en el Directorio Deportivo público, usa el botón flotante Kombax Assist. Las consultas de navegación y uso son gratis sin cuenta. Las consultas avanzadas requieren iniciar sesión; GPT y las herramientas dependen de los permisos y créditos disponibles. El botón muestra «¿Necesitas ayuda?». La X recoge solo el texto; pulsa el avatar para abrir el chat. Al cambiar de pantalla se recupera el mensaje.",
+        "En Descubrir público, selecciona Ver ficha o Ver carnet de ejemplo para abrir el diseño completo, con retrato sin recorte y bloques deportivos. Los ejemplos se marcan siempre como datos ficticios y no representan perfiles registrados, licencias válidas ni verificaciones reales; no tienen QR público ni permiten contacto. Si todavía no hay fichas autorizadas para web, se muestra un aviso y ejemplos separados, nunca como resultados reales.",
+        "Al girar el móvil, la portada separa el vídeo corporativo de su texto y conserva los botones de cuenta, ayuda e instalación. En horizontal bajo abre Assist desde ¿Necesitas ayuda? en cabecera, sin un botón flotante que tape el vídeo."
       ],
       "rules": [
         "Que aparezca una tarjeta no activa el directorio público, el catálogo público de eventos, los adjuntos ni los cobros de Stripe.",

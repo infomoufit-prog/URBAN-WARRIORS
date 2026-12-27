@@ -4255,12 +4255,13 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "b1992f19e0199f0f997076c135c21e1237582d6af0057868a53505150d106672",
-      "lines": 160,
+      "sha256": "506abdbb951ef14eb7c24bc0c1b33f45edb5e9639210491e54cd67fa29e7c2a1",
+      "lines": 170,
       "exports": [],
       "repositories": [],
       "imports": [
         "./kombax-event-visuals.js",
+        "../i18n/r339-release-copy.js",
         "../i18n/public-directory-full-copy.js",
         "../i18n/public-entry-r334-copy.js",
         "../i18n/r280-pilot-public-directory-copy.js",
@@ -5029,8 +5030,8 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "984b3aa945a3be1325527dff75f7e3f3426f68a41588835df1d755bdd5feb64e",
-      "lines": 240,
+      "sha256": "9ac3bb461b623fc2f43a6fbeec5c8ef2c0a39abdf88d9fa667bb5797bf714795",
+      "lines": 242,
       "exports": [
         {
           "name": "openSportDetail",
@@ -5050,11 +5051,11 @@
         },
         {
           "name": "openSportIssuer",
-          "line": 219
+          "line": 221
         },
         {
           "name": "renderSportExamples",
-          "line": 228
+          "line": 230
         }
       ],
       "repositories": [
@@ -5409,7 +5410,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "40b75d06bba8a6f1e96ddf0bb165ce6d16657fc464f6ceaffbaca178081f0b98"
+      "sha256": "dfa45db37094b151f2147c45e0db6f97350d7072249af252a5ec832288fb07e2"
     },
     {
       "path": "web/js/app.js",
@@ -5445,11 +5446,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "a5bbda58dc987930df8e3d7027c3b31fdc05f846a3d7a58cf3bbad7c2acdf3cb"
+      "sha256": "df888548939f7e7bde558846a2cf4a96ff68f9d30551b44f1074df7536be9c89"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "a5bbda58dc987930df8e3d7027c3b31fdc05f846a3d7a58cf3bbad7c2acdf3cb"
+      "sha256": "df888548939f7e7bde558846a2cf4a96ff68f9d30551b44f1074df7536be9c89"
     }
   ]
 }

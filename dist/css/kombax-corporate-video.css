@@ -1,8 +1,8 @@
-/* Corporate hero enhancement: motion sits over the original still and behind text.
+/* Corporate hero enhancement: motion replaces the original still within its own stage.
    No styles target public-profile or any personalized workspace cover. */
 .kx-corporate-cover-video{
   position:absolute;inset:0;display:block;width:100%;height:100%;
-  object-fit:cover;object-position:center 35%;opacity:0;pointer-events:none;
+  object-fit:contain;object-position:center;opacity:0;pointer-events:none;
 }
 .kx-corporate-cover-video.kx-corporate-cover-playing{opacity:1;}
 .kx-corporate-cover-toggle{
@@ -16,12 +16,162 @@
 .kx-workspace-cover.kx-corporate-video-mounted>.kx-workspace-cover-actions{z-index:2;}
 .kx-corporate-cover-floating{position:absolute;bottom:10px;right:10px;z-index:2;}
 .kx-corporate-portal-cover{min-height:0;margin:0 0 16px;max-width:1180px;}
-.kx-corporate-portal-cover .kx-workspace-banner{height:clamp(115px,20vw,240px)!important;width:100%;object-fit:cover;object-position:center 35%;aspect-ratio:auto!important;}
 @media(max-width:620px){
-  .kx-corporate-cover-video{object-position:center 30%;}
   .kx-corporate-cover-toggle{min-height:36px;}
-  .kx-corporate-portal-cover .kx-workspace-banner{height:clamp(115px,38vw,180px)!important;}
 }
 @media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){
   .kx-corporate-cover-video{display:none!important;}
+}
+
+/* Corporate gateway: a dedicated 16:9 stage at all widths, with copy and
+   actions in document flow. Neither poster nor video is magnified to cover
+   the full scrollable gateway. */
+  .kombax-gateway.gateway-premium[data-kombax-view="gateway"]{
+    padding:max(clamp(8px,1.3vw,24px),env(safe-area-inset-top)) max(clamp(8px,1.3vw,24px),env(safe-area-inset-right)) max(clamp(8px,1.3vw,24px),env(safe-area-inset-bottom)) max(clamp(8px,1.3vw,24px),env(safe-area-inset-left));
+  }
+  .kombax-gateway.gateway-premium[data-kombax-view="gateway"]>.gateway-brand-stage{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto;
+    grid-auto-rows:auto;
+    align-content:start;
+    gap:clamp(12px,2vw,24px);
+    min-height:0;
+    padding:clamp(12px,1.8vw,24px);
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage> :where(:not(.gateway-brand-watermark):not(.gateway-entry-visual)){
+    grid-column:1/-1;
+    grid-row:auto;
+    min-width:0;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-topline{
+    grid-row:1;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:8px 12px;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-topline .gateway-onboarding-language{
+    grid-column:2;grid-row:1;max-width:100%;margin:0;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-entry-visual{
+    position:relative;inset:auto;grid-column:2;grid-row:2;
+    width:100%;height:auto;min-height:0;aspect-ratio:16/9;
+    align-self:start;margin:0;border-radius:16px;
+    mask-image:none;background:#07090c;
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-entry-media{
+    position:absolute;inset:0;transform:none;filter:none;background:none;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-entry-media img,
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-entry-media .kx-corporate-cover-video{
+    width:100%;height:100%;object-fit:contain;object-position:center;
+    transform:none;filter:none;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-entry-visual::before,
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-entry-visual::after,
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-entry-visual .gateway-entry-smoke,
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-entry-visual .gateway-entry-vignette{
+    display:none;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-intro{
+    grid-column:1;grid-row:2;align-self:center;max-width:none;
+    margin:0;padding:0;background:none;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-intro h1{
+    font-size:clamp(28px,3.5vw,44px);line-height:1.04;margin-block:8px 12px;
+    overflow-wrap:anywhere;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-intro p{
+    font-size:clamp(12px,1.4vw,15px);line-height:1.5;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-paths{
+    margin:0;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage .gateway-top-actions{
+    flex-wrap:wrap;grid-column:1/-1;grid-row:2;
+  }
+  /* The same help action exists in the visible header. Do not cover the
+     video with the duplicate floating launcher; the help panel still opens. */
+  @media (orientation:landscape) and (max-height:700px){
+    body:has(.kombax-gateway[data-kombax-view="gateway"] .gateway-top-actions [data-kx-open-assist]) #kx-usage-help-root .kx-assist-launcher-shell{
+      display:none!important;
+    }
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage .kx-corporate-cover-toggle{
+    min-height:44px;
+  }
+
+/* Stack at narrow widths and on portrait tablets; never shrink text to fit. */
+@media (max-width:620px),(orientation:portrait) and (max-width:900px){
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-entry-visual{
+    grid-column:1/-1;grid-row:2;
+  }
+  .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage>.gateway-intro{
+    grid-column:1/-1;grid-row:3;
+  }
+}
+
+/* Authenticated Home: use wrap based on actual content width (also accounts
+   for the expanded sidebar), not a full-height media background. */
+.kx-prepilot-home-stage{
+  display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,2vw,24px);
+  min-height:0;padding:clamp(14px,2vw,28px);
+  background:linear-gradient(145deg,#131820,#06090e);
+}
+.kx-prepilot-home-stage>.kx-prepilot-home-stage-media{
+  position:relative;inset:auto;order:1;flex:1 1 320px;min-width:0;
+  aspect-ratio:16/9;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;
+  background-color:#07090c;background-size:contain;background-position:center;
+  transform:none;filter:none;
+}
+.kx-prepilot-home-stage::before,
+.kx-prepilot-home-stage>.kx-prepilot-home-stage-grid,
+.kx-prepilot-home-stage>.kx-prepilot-home-stage-glow,
+.kx-prepilot-home-stage>.kx-prepilot-home-stage-sparks{
+  display:none;
+}
+.kx-prepilot-home-stage>.kx-prepilot-home-stage-copy{
+  order:0;flex:1 1 320px;min-width:0;width:auto;min-height:0;padding:0;
+}
+.kx-prepilot-home-stage h1{
+  font-size:clamp(28px,3.8vw,52px);line-height:1.04;overflow-wrap:anywhere;
+}
+.kx-prepilot-home-stage .kx-prepilot-home-lockup{
+  margin-bottom:16px;
+}
+.kx-prepilot-home-stage .kx-prepilot-home-stage-media .kx-corporate-cover-video{
+  object-fit:contain;object-position:center;
+}
+@media(max-width:680px){
+  .kx-prepilot-home-stage>.kx-prepilot-home-stage-media{order:-1;}
+}
+
+/* Default-only managed workspace (club, member, family, federation, brand,
+   professional, competitor, spectator or media): constrain the banner to a
+   16:9 frame up to 568px wide so it stays compact on large monitors.
+   Custom uploaded media never receives kx-corporate-video-mounted.
+   Both still and video use the same grid cell; action controls use a separate
+   row, with no absolute overlay or full-card background crop. */
+.kx-workspace-cover.is-kombax-default:is(.kx-corporate-video-mounted,:has(>.kx-workspace-banner[src$="/assets/brand-heroes/gateway-kombax-community.webp"])){
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
+  min-height:0;background:linear-gradient(145deg,#111721,#07090c);
+  justify-items:center;
+}
+.kx-workspace-cover.is-kombax-default:is(.kx-corporate-video-mounted,:has(>.kx-workspace-banner[src$="/assets/brand-heroes/gateway-kombax-community.webp"]))>.kx-workspace-banner,
+.kx-workspace-cover.is-kombax-default:is(.kx-corporate-video-mounted,:has(>.kx-workspace-banner[src$="/assets/brand-heroes/gateway-kombax-community.webp"]))>.kx-corporate-cover-video{
+  position:relative;inset:auto;grid-area:1/1;align-self:start;
+  width:min(100%,568px)!important;height:auto!important;aspect-ratio:16/9!important;
+  object-fit:contain;object-position:center;transform:none;filter:none;
+  background:#07090c;
+}
+.kx-workspace-cover.is-kombax-default:is(.kx-corporate-video-mounted,:has(>.kx-workspace-banner[src$="/assets/brand-heroes/gateway-kombax-community.webp"]))>.kx-workspace-cover-actions{
+  position:relative;inset:auto;grid-row:2;grid-column:1;width:100%;
+  box-sizing:border-box;min-width:0;
+}
+.kx-workspace-cover.is-kombax-default:is(.kx-corporate-video-mounted,:has(>.kx-workspace-banner[src$="/assets/brand-heroes/gateway-kombax-community.webp"]))>.kx-corporate-cover-floating{
+  position:relative;inset:auto;grid-row:2;grid-column:1;justify-self:end;
+  margin:8px 12px;
+}
+.kx-workspace-cover.is-kombax-default:is(.kx-corporate-video-mounted,:has(>.kx-workspace-banner[src$="/assets/brand-heroes/gateway-kombax-community.webp"])) .kx-corporate-cover-toggle,
+.kx-prepilot-home-stage .kx-corporate-cover-toggle{
+  min-height:44px;
 }

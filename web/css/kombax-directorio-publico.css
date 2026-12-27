@@ -22,3 +22,25 @@ body::before{background:none}.d-header{min-height:64px}.d-logo,.d-kicker,.d-resu
 .c-public-qr{display:grid;place-items:center;gap:8px;text-align:center}.c-public-qr svg{width:156px;height:156px;background:white;border-radius:4px;padding:4px}.c-capture .c-public-qr h3{font-size:.7rem}.c-capture .c-public-qr svg{width:120px;height:120px}
 
 .c-public-qr a{max-width:100%;overflow-wrap:anywhere;min-width:0}.c-public-qr svg{max-width:100%;height:auto;box-sizing:border-box}
+
+/* Public sporting credential: neutral framing, original-size teaching portraits; never crop or stretch a face. */
+.d-teaching-photo{aspect-ratio:auto;min-height:238px;grid-template-rows:206px auto;padding-top:12px;gap:8px;align-content:start}
+.d-teaching-photo img{width:auto;height:auto;max-height:206px;max-width:100%;object-fit:contain;align-self:center;justify-self:center;image-rendering:auto}
+.d-teaching-photo span{position:static;width:100%;padding:7px;overflow-wrap:anywhere}
+.d-teaching-body>[data-teaching-card]{min-height:44px;width:100%;white-space:normal;overflow-wrap:anywhere;border-color:var(--teaching-accent);color:var(--teaching-accent)}
+#credential{--credential-accent:#71eb9b;max-width:calc(100% - 24px);overflow-wrap:anywhere}
+#credential[data-sport-tone="professional"]{--credential-accent:#f6cb78;border-color:#79633d;box-shadow:0 0 18px rgba(246,203,120,.16)}
+#credential .c-header{border-top-color:var(--credential-accent)}
+.c-sport-brand{display:flex;align-items:center;gap:9px;color:var(--credential-accent);min-width:0}
+.c-sport-brand img{flex:none;object-fit:contain}
+.d-card .d-portrait,.c-main .d-portrait,.c-capture .d-portrait{aspect-ratio:auto;min-height:164px;grid-template-columns:minmax(0,1fr);padding:10px}
+.d-card .d-portrait img,.c-main .d-portrait img,.c-capture .d-portrait img{position:static;width:auto;height:auto;max-width:100%;max-height:206px;object-fit:contain;object-position:center;display:block}
+#credential .c-main{background:radial-gradient(ellipse at 70% 5%,color-mix(in srgb,var(--credential-accent) 15%,#101612),transparent 68%)}
+#credential .c-main .c-division,#credential .c-capture header{color:var(--credential-accent)}
+#credential .c-main>div,#credential .c-row,#credential .c-grid{min-width:0}
+.c-sport-record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0 22px}
+.c-sport-record>div{background:#121c16;border:1px solid #405047;border-radius:10px;padding:9px;min-width:0;display:grid;gap:4px}
+.c-sport-record dt{font-size:11px;color:#c5d1c9}.c-sport-record dd{margin:0;color:var(--credential-accent,#197143);font-size:26px;font-weight:900;line-height:1.2}
+.c-teaching-warning{margin-top:16px!important;padding:12px;border:1px solid #79633d;border-radius:10px;color:#fff4bb!important;background:#241e11}
+.c-capture-details{padding:10px 15px}.c-capture-details section{padding:0}.c-capture-details .c-sport-record{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:550px){.c-sport-record{grid-template-columns:repeat(2,minmax(0,1fr))}.c-main{grid-template-columns:minmax(0,105px) minmax(0,1fr)}.c-main .d-portrait{padding:5px;min-height:0}.c-main .d-portrait img{max-width:100%}.c-sport-brand{font-size:10px;letter-spacing:.1em}}
