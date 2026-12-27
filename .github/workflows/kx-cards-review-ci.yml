@@ -186,6 +186,9 @@ jobs:
           node scripts/test-assist-inline-file-analysis-browser.cjs || status=1
           node scripts/test-oneoff-receipt-history-browser.cjs || status=1
           node scripts/test-assist-product-form-browser.cjs || status=1
+          node scripts/test-assist-product-dialogue-browser.cjs || status=1
+          node scripts/test-assist-notice-draft-browser.cjs || status=1
+          node scripts/test-assist-private-archive-browser.cjs || status=1
           node scripts/test-assist-member-form-browser.mjs || status=1
           node scripts/test-assist-private-guide-browser.cjs || status=1
           node scripts/test-assist-conversation-browser.cjs || status=1

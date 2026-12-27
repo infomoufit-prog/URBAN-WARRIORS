@@ -1,3 +1,5 @@
+import {archiveIntent,archiveCategory,createPrivateArchive} from '../core/assist-private-archive.js';
+import {assistArchiveCopy} from '../i18n/assist-private-archive-copy.js';
 import {conversationReadIntent,projectConversationRead} from '../core/assist-conversation-read.js';
 import {createConversationFlow,isConversationCancel,extractConversationLabels} from '../core/assist-conversation-flow.js';
 import {assistConversationCopy,neutralProviderCopy} from '../i18n/assist-conversation-copy.js';
@@ -179,7 +181,7 @@ function renderPanel(){
 }
 function bindHelpAttachments(panel){
  const input=panel.querySelector('[data-help-files]'),prepare=panel.querySelector('[data-help-file-prepare]'),status=panel.querySelector('[data-help-file-status]'),list=panel.querySelector('[data-help-file-list]'),clear=panel.querySelector('[data-help-file-clear]');
- if(!input)return;let checked=null,revision=0,controller=null,working=false,reviewRunning=false;
+ if(!input)return;let checked=null,revision=0,controller=null,working=false,reviewRunning=false,archiveRequested=false,archiveController=null;
  const attachedScope=()=>attachmentScope(state.session,usageWorkspaceContext(),context.tenantRef);
  const currentScope=attachedScope(),captured=epoch,snapshot=context;
  const current=()=>panel.isConnected&&opened&&sameScope(captured)&&currentScope&&attachedScope()===currentScope;
@@ -188,15 +190,26 @@ function bindHelpAttachments(panel){
  const stage=button('stage','helpFileStageInline'),analyze=button('analyze','helpFileAnalyzeInline'),review=button('review','helpFileReviewInline');prepare.after(stage,analyze,review);
  const details=input.closest('details');
  const setWorking=value=>{working=value;busy=value;input.disabled=value||Boolean(controller?.hasTicket());clear.disabled=input.disabled;prepare.disabled=value||Boolean(controller?.hasTicket())||!checked;stage.disabled=prepare.disabled;analyze.disabled=value;review.disabled=value;if(current())quotaLine();};
- const clearLocal=()=>{revision++;clearAttachmentConversation();checked=null;input.value='';prepare.disabled=true;list.replaceChildren();status.textContent='';stage.hidden=true;analyze.hidden=review.hidden=true;controller=null;};
+ const clearLocal=()=>{revision++;archiveRequested=false;archiveController?.dispose();archiveController=null;clearAttachmentConversation();checked=null;input.value='';prepare.disabled=true;list.replaceChildren();status.textContent='';stage.hidden=true;analyze.hidden=review.hidden=true;controller=null;};
  clear.onclick=()=>{if(!working&&!controller?.hasTicket())clearLocal();};
- input.onchange=async()=>{if(working||controller?.hasTicket())return;const rev=++revision;checked=null;prepare.disabled=true;stage.hidden=true;analyze.hidden=review.hidden=true;controller=null;list.replaceChildren();status.textContent='';
+ input.onchange=async()=>{if(working||controller?.hasTicket())return;const rev=++revision;archiveRequested=false;archiveController?.dispose();archiveController=null;checked=null;prepare.disabled=true;stage.hidden=true;analyze.hidden=review.hidden=true;controller=null;list.replaceChildren();status.textContent='';
   clearAttachmentConversation();
   try{const mod=await import('../core/assist-conversational-attachments.js'),copies=await import('../i18n/assist-conversational-attachment-copy.js');if(rev!==revision||!current())return;
    const ctrl=mod.createConversationalAttachments({sessionSource:()=>state.session,workspaceSource:usageWorkspaceContext,tenantRef:snapshot.tenantRef,isCurrent:()=>current()&&rev===revision,locale:helpLocale()});
    const copy=key=>copies.conversationAttachmentCopy(key,helpLocale());const local=await ctrl.attach(input.files);if(rev!==revision||!current()){ctrl.dispose();return;}
    if(local.kind==='blocked'){status.textContent=copy(local.reason)||A(7);ctrl.dispose();return;}
-   attachmentConversation={dispose:()=>ctrl.dispose(),respond:async text=>{if(!current()||rev!==revision)return false;const result=ctrl.respond(text);if(result.kind==='blocked'){message(copy(result.reason));return true;}const article=message(copy(result.reason));if(result.canProduct&&result.target==='product'){const open=helpButton(copy('productHandoff'),async()=>{if(!current()||rev!==revision)return;try{if(!await nativeManagementAllowed(captured)){if(current())message(R('permission'));return;}const data=ctrl.takeProduct(result.token,{confirmed:true});clearLocal();details.open=false;await showNativeInlineForm('product',text,{fields:data.initialFields,files:data.initialFiles});}catch{message(Q('unsupported'));}});article.append(open);return true;}
+   attachmentConversation={dispose:()=>{ctrl.dispose();archiveController?.dispose();archiveController=null;archiveRequested=false;},takeForProduct:()=>{if(!current()||rev!==revision||![...input.files].length||[...input.files].some(f=>!/\.(?:jpg|jpeg|png|webp)$/i.test(f.name)))return [];const result=ctrl.respond('product');if(!result.canProduct||result.target!=='product')return [];const data=ctrl.takeProduct(result.token,{confirmed:true});clearLocal();details.open=false;return data.initialFiles;},respond:async text=>{if(!current()||rev!==revision)return false;
+    if(archiveRequested||archiveIntent(text)){
+     const D=k=>assistArchiveCopy(k,helpLocale());const still=()=>current()&&rev===revision;
+     if(isConversationCancel(text)){archiveRequested=false;archiveController?.dispose();archiveController=null;message(Q('cancelled'));return true;}
+     if(!archiveController){const {backend}=await import('../core/backend.js');if(!still())return true;archiveController=createPrivateArchive({getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:still,allowManagement:()=>nativeManagementAllowed(captured),transport:{write:(name,args,guard)=>backend.globalWriteRpc(name,args,guard),read:(name,args)=>backend.globalReadRpc(name,args),upload:(...args)=>backend.upload(...args)}});}
+     const archive=archiveController;if(!archive.categories.length){message(D('denied'));return true;}archiveRequested=true;const category=archiveCategory(text)||archive.categories.find(k=>D(k).toLocaleLowerCase(helpLocale())===text.trim().toLocaleLowerCase(helpLocale()));
+     if(!category||!archive.categories.includes(category)){message(D('category')+' '+archive.categories.map(D).join(' · '));return true;}
+     try{const offer=await archive.prepare(input.files,category);if(!still())return true;const article=message(D('review'));const list=document.createElement('ul');for(const item of offer.items){const row=document.createElement('li');row.dataset.userContent='';row.textContent=item.name+' · '+Math.ceil(item.size/1024)+' KB';list.append(row);}article.append(list);const info=document.createElement('p');info.textContent=D(category)+' · '+D('private');article.append(info);
+     const confirm=helpButton(D('confirm'),async()=>{if(!still()||working||busy)return;confirm.disabled=true;cancel.disabled=true;setWorking(true);try{const result=await archive.confirm(offer.token,{confirmed:true});if(!still())return;const lines=result.completed.map(x=>x.name).join(' · ');message(D(result.ok?'done':'partial')+' '+(lines||'0'));clearLocal();details.open=false;}catch{if(still())message(D('partial'));}finally{if(current())setWorking(false);}});
+     const cancel=helpButton(D('cancel'),()=>{archive.cancel();archiveRequested=false;confirm.disabled=true;cancel.disabled=true;message(Q('cancelled'));});article.append(confirm,cancel);return true;}catch(error){if(still())message(D(error?.message==='ARCHIVE_FORMAT'||error?.message==='ARCHIVE_DUPLICATE'?'format':'denied'));return true;}
+    }
+    const result=ctrl.respond(text);if(result.kind==='blocked'){message(copy(result.reason));return true;}const article=message(copy(result.reason));if(result.canProduct&&result.target==='product'){const open=helpButton(copy('productHandoff'),async()=>{if(!current()||rev!==revision)return;try{if(!await nativeManagementAllowed(captured)){if(current())message(R('permission'));return;}const data=ctrl.takeProduct(result.token,{confirmed:true});clearLocal();details.open=false;await beginProduct(text,{fields:data.initialFields,files:data.initialFiles});}catch{message(Q('unsupported'));}});article.append(open);return true;}
     if(result.privatePreview){const preview=helpButton(Q('review'),()=>{try{if(!current())return;const data=ctrl.preview(result.token);const card=document.createElement('section');card.className='kx-assist-preview';for(const row of data.studentRows||[]){const node=document.createElement('p');node.textContent=[row.name,row.surname,row.duplicate?'· '+copy('serverDuplicates'):''].filter(Boolean).join(' ');card.append(node);}for(const row of data.productRows||[]){const node=document.createElement('p');node.textContent=[row.fields?.name,row.fields?.price].filter(Boolean).join(' · ');card.append(node);}for(const doc of data.documents||[]){const node=document.createElement('p');node.textContent=doc.name+' · '+doc.excerpt;card.append(node);}article.append(card);preview.disabled=true;}catch{message(Q('unsupported'));}});article.append(preview);}
     if(result.canStage){const inspected=await inspectMigrationFiles(input.files,{localReview:true});if(!current()||rev!==revision)return true;if(inspected.ok&&inlineAnalysisBatch(inspected)){checked=inspected;details.open=true;stage.hidden=false;stage.disabled=false;}else article.append(document.createTextNode(' '+copy('localOnly')));}else article.append(document.createTextNode(' '+copy('localOnly')));return true;}};
    if(!local.canStage){for(const row of local.files){const li=document.createElement('li');li.textContent=row.name+' · '+(copy(row.reason)||row.status);list.append(li);}status.textContent=copy(local.reason);message(copy(local.reason));return;}
@@ -275,7 +288,7 @@ async function loadGuideCatalog(){
 function clearPendingManagement(){managementRevision++;if(managementOffer){managementOffer.querySelectorAll('button').forEach(button=>button.disabled=true);managementOffer=null;}}
 function clearReports(){for(const dispose of reportDisposers.splice(0))try{dispose();}catch{}}
 function nativeNavigate(route,captured){if(sameScope(captured))message(Q('unsupported'));}
-async function showNativeInlineForm(kind,request='',initial=null){const captured=epoch,snapshot=context,article=message(W('prepare'));article.dataset.helpNativeInline=kind;const valid=()=>sameScope(captured)&&article.isConnected;const setup=await import('../core/repositories.js');const {backend}=await import('../core/backend.js');if(!valid())return true;try{let mounted;const onSaved=()=>{if(valid()&&kind!=='student')message(W('completed'));};if(kind==='student'){const module=await import('./assist-member-form.js');if(!valid())return true;mounted=await module.mountAssistMemberForm(article,{getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:snapshot.tenantRef}),repos:setup.repos,backend,isCurrent:valid,initialRecords:initial?.records||module.parseAssistMemberInput?.(request)?.records||[],initialMode:initial?.mode||(/\b(?:preinscripci[oó]n|pre-registration|preenrollment)\b/i.test(request)?'new':'existing'),onSaved,locale:helpLocale()});}else{const module=await import('./assist-product-form.js');if(!valid())return true;mounted=await module.mountAssistProductForm(article,{sessionSource:()=>state.session,workspaceSource:usageWorkspaceContext,tenantRef:snapshot.tenantRef,repos:setup.repos,backend,assertCurrent:valid,initialFields:initial?.fields||{},initialFiles:initial?.files||[],locale:helpLocale(),onSaved});}const dispose=typeof mounted==='function'?mounted:mounted?.dispose;if(!valid()){dispose?.();return true;}if(typeof dispose==='function')reportDisposers.push(dispose);return true;}catch{if(valid())article.remove();return false;}}
+async function showNativeInlineForm(kind,request='',initial=null){const captured=epoch,snapshot=context,article=message(W('prepare'));article.dataset.helpNativeInline=kind;const valid=()=>sameScope(captured)&&article.isConnected;const setup=await import('../core/repositories.js');const {backend}=await import('../core/backend.js');if(!valid())return true;try{let mounted;const onSaved=()=>{if(valid()&&kind!=='student')message(W('completed'));};if(kind==='student'){const module=await import('./assist-member-form.js');if(!valid())return true;mounted=await module.mountAssistMemberForm(article,{getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:snapshot.tenantRef}),repos:setup.repos,backend,isCurrent:valid,initialRecords:initial?.records||module.parseAssistMemberInput?.(request)?.records||[],initialMode:initial?.mode||(/\b(?:preinscripci[oó]n|pre-registration|preenrollment)\b/i.test(request)?'new':'existing'),onSaved,locale:helpLocale()});}else{const module=await import('./assist-product-form.js');if(!valid())return true;mounted=await module.mountAssistProductForm(article,{sessionSource:()=>state.session,workspaceSource:usageWorkspaceContext,tenantRef:snapshot.tenantRef,repos:setup.repos,backend,assertCurrent:valid,initialFields:initial?.fields||{},initialFiles:initial?.files||[],reviewOnMount:initial?.review===true,locale:helpLocale(),onSaved});}const dispose=typeof mounted==='function'?mounted:mounted?.dispose;if(!valid()){dispose?.();return true;}if(typeof dispose==='function')reportDisposers.push(dispose);return true;}catch{if(valid())article.remove();return false;}}
 function helpButton(label,action){const button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=label;button.onclick=action;return button;}
 function showPlatformBilling(){message(R('platformBillingNotice'));}
 function nativeHandoff(article,captured){if(sameScope(captured))article.append(document.createTextNode(' '+Q('unsupported')));}
@@ -326,11 +339,11 @@ function dialoguePrompt(field){
  if(field.options?.length)lines.push(field.options.slice(0,100).map(o=>typeof o==='object'?o.label:o).join(' · '));
  if(!field.required)lines.push(Q('optional'));message(lines.join('\n'));
 }
-async function collectDialogue({fields,initial={},finish,label,dispose=()=>{}}){
+async function collectDialogue({fields,initial={},finish,label,dispose=()=>{},transform=null,intercept=null}){
  cancelDialogue();const captured=epoch,version=conversationVersion,flow=createConversationFlow(fields,initial);
  const current=()=>sameScope(captured)&&version===conversationVersion;let ended=false;
  const complete=async()=>{if(!current()||ended)return;ended=true;activeConversation=null;await finish(flow.values(),current);};
- activeConversation={dispose:()=>{flow.cancel();dispose();},consume:async value=>{if(!current()||ended)return false;const result=flow.submit(value);if(result.status==='cancelled'){cancelDialogue();message(Q('cancelled'));return true;}if(result.status==='invalid'){message(Q('invalid'));dialoguePrompt(result.field);return true;}if(result.status==='done'){await complete();return true;}dialoguePrompt(result.field);return true;}};
+ activeConversation={dispose:()=>{flow.cancel();dispose();},consume:async value=>{if(!current()||ended)return false;if(intercept&&await intercept(value)){if(current()&&flow.next())dialoguePrompt(flow.next());return true;}const result=flow.submit(transform?transform(flow.next(),value):value);if(result.status==='cancelled'){cancelDialogue();message(Q('cancelled'));return true;}if(result.status==='invalid'){message(Q('invalid'));dialoguePrompt(result.field);return true;}if(result.status==='done'){await complete();return true;}dialoguePrompt(result.field);return true;}};
  if(label)message(label);const next=flow.next();if(next)dialoguePrompt(next);else await complete();return true;
 }
 async function nativeManagementAllowed(captured=epoch){
@@ -381,9 +394,21 @@ function extraTaskIntent(text){
  if(/\b(?:crea|prepara|solicita|coordina)\w*\b.*\b(?:coordinacion|afiliacion|club afiliado)\w*\b/.test(t))return context.kind==='club'?'club.coordination.create':context.type==='federacion'?'federation.coordination.create':'';
  return '';
 }
+async function beginNotice(request,notice,providedFile=null){
+ const captured=epoch;if(!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}
+ const [{mountAssistNoticeDraft},{noticeDraftCopy},{clubWorkflowCopy},{noticeImageAllowed}]=await Promise.all([import('./assist-notice-draft.js'),import('../i18n/assist-notice-draft-copy.js'),import('../i18n/assist-club-workflows-copy.js'),import('../core/assist-notice-draft.js')]);if(!sameScope(captured))return true;
+ const copy=k=>clubWorkflowCopy(k,helpLocale());const fields=[{key:'title',label:copy('title'),required:true,type:'text',max:160},{key:'body',label:copy('body'),required:true,type:'textarea',max:4000},{key:'audience',label:copy('audience'),required:true,type:'choice',options:['todos','familias','monitores'].map(value=>({value,label:copy(value)}))}];
+ let file=providedFile;const take=()=>{const files=Array.from(root?.querySelector('[data-help-files]')?.files||[]);if(files.length!==1||!noticeImageAllowed(files[0]))return false;file=files[0];return true;};
+ message(Q('nativeNoCredit'));
+ return collectDialogue({fields,initial:extractConversationLabels(fields,request),intercept:async value=>/^(?:adjunta|añade|anade|usa|attach|use)\b/i.test(value)&&take(),finish:async(values,current)=>{
+ if(!current())return;take();const article=message(Q('review'));const mounted=mountAssistNoticeDraft(article,{getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:()=>current()&&article.isConnected,locale:helpLocale(),fields:{...values,type:notice.type},file,beforeConfirm:()=>nativeManagementAllowed(captured),onSaved:r=>{if(current()){activeConversation=null;if(r?.verified)message(Q('completed'));}},onCancel:()=>{if(current())activeConversation=null;}});
+ activeConversation={dispose:()=>mounted.dispose(),consume:async text=>{if(!current())return false;if(isConversationCancel(text)){cancelDialogue();message(Q('cancelled'));return true;}if(/^(?:adjunta|añade|anade|usa|attach|use)\b/i.test(text)&&take())return mounted.attach(file);message(noticeDraftCopy('review',helpLocale()));return true;}};
+ }});
+}
 async function beginTask(id,request='',initial={}){
  if(!id||!context.userId||publicOnly||context.initial)return false;
  if(id==='club.student.create')return beginMember(request);
+ if(['club.notice.draft','club.notice.coordinator'].includes(id))return beginNotice(request,{kind:'notice',type:/cartel/i.test(request)?'cartel':'noticia'});
  if(/^club\.charge\.(?:oneoff|member|recurring)$/.test(id))return beginFinance(id,request,initial);
  if(id==='club.report.generate'){await showReportPreview();return true;}
  if(id==='brand.catalog.product')return beginProduct(request);
@@ -396,20 +421,30 @@ async function beginTask(id,request='',initial={}){
   let p;try{p=await adapter.prepare(values);if(!current())return;}catch{if(current()){message(Q('invalid'));await ask({});}return;}
   const article=message(Q('review'));adapter.renderPreview(article,p);
   if(!adapter.canExecute(p)){article.append(document.createTextNode(' '+Q('unsupported')));return;}
-  let consumed=false;const live=()=>current()&&article.isConnected&&!consumed;const edit=helpButton(Q('edit'),async()=>{if(!live())return;consumed=true;adapter.cancel();edit.disabled=confirm.disabled=cancel.disabled=true;await ask({});});
+  let consumed=false;const live=()=>current()&&article.isConnected&&!consumed;const edit=helpButton(Q('edit'),async()=>{if(!live())return;consumed=true;adapter.cancel();edit.disabled=confirm.disabled=cancel.disabled=true;await beginTask(id,request,values);});
   const cancel=helpButton(Q('cancel'),()=>{if(!live())return;consumed=true;activeConversation=null;adapter.cancel();edit.disabled=confirm.disabled=cancel.disabled=true;message(Q('cancelled'));});
   const confirm=helpButton(Q('confirm'),async()=>{if(!live()||busy)return;consumed=true;activeConversation=null;edit.disabled=confirm.disabled=cancel.disabled=true;busy=true;quotaLine();try{if(!await nativeManagementAllowed(captured)||!current()){if(current())message(R('permission'));return;}const result=await adapter.execute(p,true);if(current())message(result?.ok===true||result?.verified===true||result?.status==='saved'?(adapter.formatResult?.(result)||Q('completed')):R('failed'));}catch{if(current())message(R('failed'));}finally{if(sameScope(captured)){busy=false;quotaLine();}}});confirm.className='btn btn-primary';article.append(confirm,edit,cancel);
   activeConversation={dispose:()=>{consumed=true;adapter.cancel();},consume:async text=>{if(!current())return false;if(isConversationCancel(text)){cancel.click();activeConversation=null;return true;}message(Q('review'));return true;}};
  }});
  return ask({...extractConversationLabels(adapter.fields,request),...initial});
 }
-async function beginProduct(request){
- const captured=epoch;if(!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}message(Q('nativeNoCredit'));const module=await import('./assist-product-form.js');if(!sameScope(captured))return true;
- const initial=module.inferProductFields?.(request)||{};
- const {assistProductCopy}=await import('../i18n/assist-product-form-copy.js').catch(()=>({assistProductCopy:null}));
- const label=k=>typeof assistProductCopy==='function'?assistProductCopy(k,helpLocale())||k:k;
- const fields=[{key:'name',label:label('name'),type:'text',required:true,max:140},{key:'summary',label:label('summary'),type:'textarea',required:true,max:320},{key:'description',label:label('description'),type:'textarea',required:true,max:3000}];
- return collectDialogue({fields,initial,finish:async values=>{await showNativeInlineForm('product',request,{fields:{...initial,...values}});}});
+async function beginProduct(request,provided={}){
+ const captured=epoch;if(!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}message(Q('nativeNoCredit'));
+ const [module,dialogue,{assistProductCopy},setup,{backend}]=await Promise.all([import('./assist-product-form.js'),import('../core/assist-product-dialogue.js'),import('../i18n/assist-product-form-copy.js'),import('../core/repositories.js'),import('../core/backend.js')]);
+ if(!sameScope(captured))return true;const label=k=>assistProductCopy(k,helpLocale())||k;
+ let controller;try{controller=await module.createAssistProductController({sessionSource:()=>state.session,workspaceSource:usageWorkspaceContext,tenantRef:context.tenantRef,repos:setup.repos,backend,assertCurrent:()=>sameScope(captured)});}catch{if(sameScope(captured))message(label('blocked'));return true;}
+ if(!sameScope(captured))return true;
+ const fields=dialogue.productDialogueFields(controller.categories,label),initial=dialogue.productDialogueSeed(request,fields,provided.fields||{});let files=[...(provided.files||[])];
+ const takePhotos=()=>{try{const selected=attachmentConversation?.takeForProduct?.()||[];if(selected.length){files=selected.slice(0,4);message(label('photos')+': '+files.length);return true;}}catch{}return false;};
+ const intercept=async value=>/^(?:adjunta|anade|añade|usa|utiliza|attach|use|add)\s+(?:esta|estas|la|las|this|these|the)?\s*(?:foto|fotos|imagen|imagenes|imágenes|photo|photos|image|images)\b/i.test(String(value||'').trim())&&takePhotos();
+ return collectDialogue({fields:fields.filter(f=>f.required),initial,transform:dialogue.normalizeProductAnswer,intercept,finish:async values=>{
+  if(!sameScope(captured))return;const price=dialogue.productPriceField(values.mode,label);
+  const review=async priceValues=>{if(!sameScope(captured))return;takePhotos();await showNativeInlineForm('product',request,{fields:{...values,...(initial.type?{type:initial.type}:{}),...priceValues},files,review:true});};
+  // Price is required only for the intended sale. For an informative display,
+  // keep an explicitly supplied reference price, or leave it empty.
+  if(!price.required){await review(initial.price!=null?{price:initial.price}:{});return;}
+  await collectDialogue({fields:[price],initial:{price:initial.price},transform:dialogue.normalizeProductAnswer,intercept,finish:review});
+ }});
 }
 async function beginChargeRead(intent,request,captured,parse){
  const {releaseReady}=await import('../core/release-readiness.js'),{chargeCopy}=await import('../i18n/assist-charge-read-copy.js');const copy=k=>chargeCopy(k,helpLocale());
@@ -446,6 +481,7 @@ async function answer(){
   clearPendingManagement();const fileSelected=Boolean(root.querySelector('[data-help-files]')?.files?.length);
   const intent=classifyAssistRequest(question,{fileSelected});if(intent==='sensitive'){message(R('sensitive'));return;}
   if(activeConversation&&await activeConversation.consume(question))return;
+  if(intent!=='information'&&context.kind==='club'&&context.userId&&!publicOnly&&!context.initial){const {noticeIntent,noticeImageAllowed}=await import('../core/assist-notice-draft.js');if(!sameScope(captured))return;const notice=noticeIntent(question);if(notice?.kind==='social'){const {noticeDraftCopy}=await import('../i18n/assist-notice-draft-copy.js');if(sameScope(captured))message(noticeDraftCopy('social',helpLocale()));return;}if(notice?.kind==='notice'){const files=Array.from(root.querySelector('[data-help-files]')?.files||[]);if(!files.length||files.length===1&&noticeImageAllowed(files[0])){await beginNotice(question,notice,files[0]||null);return;}}}
   if(fileSelected&&attachmentConversation&&await attachmentConversation.respond(question))return;
   const greeting=helpSmallTalk(question);if(greeting){message(neutral(L(greeting)));return;}
   if(!fileSelected&&isPlatformBillingQuestion(question)){showPlatformBilling();return;}

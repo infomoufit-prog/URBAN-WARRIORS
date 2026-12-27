@@ -83,6 +83,22 @@ const inferred=(message,history)=>{
  const previous=follow?norm(history.filter(x=>x.role==='user').at(-1)?.content||''):'';
  return q+' '+previous;
 };
+/**
+ * @typedef {{role:string,content:string}} AssistHistoryEntry
+ * @typedef {{entity_id?:string,entity_type?:string,entity_name?:string,groups?:unknown[],disciplines?:unknown[],tariffs?:unknown[]}} AssistReadIdentity
+ * @typedef {{
+ *   identity?: AssistReadIdentity,
+ *   role?: string,
+ *   message?: string,
+ *   history?: AssistHistoryEntry[],
+ *   locale?: string,
+ *   read?: (name:string, args:Record<string,unknown>)=>Promise<any>,
+ *   readCount?: (kind:string, club:string)=>Promise<number|null>,
+ *   now?: Date,
+ *   desiredKeys?: string[]|null
+ * }} AssistContextOptions
+ */
+/** @param {AssistContextOptions} [options] */
 export async function collectAssistContext({identity,role,message,history=[],locale='es',read,readCount,now=new Date(),desiredKeys=null}={}){
  if(!identityTenant(identity)||typeof read!=='function')return {data:{},sources:[],unavailable:[]};
  const id=identity.entity_id,type=identity.entity_type,q=inferred(message,history),period=assistPeriod(message,history,now),as_of=now.toISOString(),data={},sources=[],unavailable=[];

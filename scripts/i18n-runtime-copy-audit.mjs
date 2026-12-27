@@ -32,6 +32,10 @@ function extract(file){
 }
 // Exact extractor false positives: verify the source context and all corresponding visible copy.
 const verifiedFragments=[
+ // Exact machine field names/order in scoped PostgREST finance queries, not user-facing copy.
+ ['web/js/core/assist-finance-chat.js','id,club_id,nombre,apellidos,estado',"select:'id,club_id,nombre,apellidos,estado'",[]],
+ ['web/js/core/assist-finance-chat.js','apellidos.asc,nombre.asc,id.asc',"order:'apellidos.asc,nombre.asc,id.asc'",[]],
+ ['web/js/core/assist-finance-chat.js','id,club_id,socio_id,lote_cargo_id,concepto_publico,importe,periodo,vencimiento,estado,categoria_financiera',"select:'id,club_id,socio_id,lote_cargo_id,concepto_publico,importe,periodo,vencimiento,estado,categoria_financiera'",[]],
  // Extractor crosses quotes in these exact object keys/translated expressions; no literal UI copy.
  ["web/js/modules/kombax-events.js", "].includes(fresh.estado)?t(", "].includes(fresh.estado)?t('events.cartelera.notPublic'):t('events.cartelera.publicMissing')", []],
  ["web/js/modules/kombax-events.js", ",cartel:", "const previews={banner:'',cartel:''}", []],
