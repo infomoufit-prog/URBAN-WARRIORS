@@ -26,6 +26,7 @@ const server=http.createServer(async(req,res)=>{
       try{
         await context.route('**/*',r=>r.request().url().startsWith(origin+'/')||r.request().url().startsWith('blob:')?r.continue():r.abort());
         const page=await context.newPage(),cdp=await context.newCDPSession(page);
+        await page.addInitScript(()=>performance.setResourceTimingBufferSize(5000));
         await cdp.send('Network.enable');
         await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:625000,uploadThroughput:125000,connectionType:'cellular4g'});
         await cdp.send('Emulation.setCPUThrottlingRate',{rate:2});
@@ -35,10 +36,10 @@ const server=http.createServer(async(req,res)=>{
         const wallMs=Date.now()-start;
         const metrics=await page.evaluate(()=>{
           const resources=performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin+'/'));
-          const staticFiles=resources.filter(r=>/\\.(?:js|css)$/.test(new URL(r.name).pathname));
+          const staticFiles=resources.filter(r=>{const p=new URL(r.name).pathname;return p.endsWith('.js')||p.endsWith('.css');});
           return {elapsedMs:Math.round(performance.now()),staticRequests:staticFiles.length,staticTransferBytes:staticFiles.reduce((sum,r)=>sum+(r.transferSize||0),0),bootMs:performance.getEntriesByName('kx:boot').at(-1)?.duration??null};
         });
-        assert.ok(metrics.staticRequests>0&&wallMs>0);
+        assert.ok(metrics.staticRequests>0&&wallMs>0,JSON.stringify({label,wallMs,...metrics}));
         rows.push({run:i+1,wallMs,...metrics});
       }finally{await context.close();}
     }
