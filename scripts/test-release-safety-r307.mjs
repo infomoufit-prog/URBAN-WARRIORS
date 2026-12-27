@@ -74,6 +74,10 @@ for(const [flag,name] of [['eventModel20211','EVENT_MODEL_20211'],['eventFederat
  assert.equal(capabilities({...isolated,[camera]:'true',KX_ENABLE_EVENT_SPORT_CONTROL_PREVIEW:'true',KX_ENABLE_EVENT_SPORT_CONTROL_WITHDRAWALS_PREVIEW:'true'}).eventSportCamera20212,true);
  const prod=capabilities({CONTEXT:'production',[report]:'true',[camera]:'true',KX_ENABLE_EVENT_COMPETITION_REPORT_20212_PRODUCTION:'true',KX_ENABLE_EVENT_SPORT_CAMERA_20212_PRODUCTION:'true',KX_ENABLE_EVENT_SPORT_CONTROL_PRODUCTION:'true',KX_ENABLE_EVENT_SPORT_CONTROL_WITHDRAWALS_PRODUCTION:'true'});
  assert.equal(prod.eventCompetitionReport20212,false);assert.equal(prod.eventSportCamera20212,false);
+ assert.equal(capabilities(isolated).eventInformationGroups,false);
+ assert.equal(capabilities({CONTEXT:'production'}).eventInformationGroups,false);
+ assert.equal(capabilities({...isolated,KX_ENABLE_EVENT_INFORMATION_GROUPS_PREVIEW:'true'}).eventInformationGroups,true);
+ assert.equal(capabilities({CONTEXT:'production',KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION:'true'}).eventInformationGroups,true);
  const ticket='KX_ENABLE_EVENT_TICKET_CAMERA_20212_PREVIEW';
  assert.equal(capabilities(isolated).eventTicketCamera20212,false);
  const ticketCfg=releaseConfig(window.UW_CONFIG,{...isolated,[ticket]:'true'});

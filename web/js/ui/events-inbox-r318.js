@@ -1,3 +1,5 @@
+import {mountEventInformation,eventInformationReady} from '../modules/event-information-groups.js';
+import {eventInformationCopy as IC} from '../i18n/event-information-copy.js';
 import { icon } from './icons.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
@@ -11,7 +13,7 @@ import { messagingChannelHeader } from './conversation-ui.js';
 import { mountEventParticipantChat } from '../modules/event-participant-chat-r315.js';
 
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-export const eventInboxReady = () => Boolean(state.session?.id&&!state.session.support_mode&&!state.session.platform_legal_required&&!state.session.birth_date_required&&(releaseReady('eventParticipantChat')||releaseReady('eventWorkspace')));
+export const eventInboxReady = () => Boolean(state.session?.id&&!state.session.support_mode&&!state.session.platform_legal_required&&!state.session.birth_date_required&&(releaseReady('eventParticipantChat')||releaseReady('eventWorkspace')||eventInformationReady()));
 export async function renderEventsInbox({context={},onSocial,onShowcase}={}){
  if(!eventInboxReady())return;
  const [coverTitle,,coverBody,loading,emptyLabel,errorLabel,openLabel,consentLabel,backLabel]=eventInboxCopy(getLocale());
@@ -34,6 +36,16 @@ export async function renderEventsInbox({context={},onSocial,onShowcase}={}){
    const link=document.createElement('a');link.className='btn btn-ghost';link.href='./event-workspace.html?event='+encodeURIComponent(row.event_id);link.textContent=row.title.slice(0,180);work.append(link);
   }
   work.hidden=false;
+ }
+ if(eventInformationReady()){
+  const info=document.createElement('section');info.className='card kx-event-info-index';const heading=document.createElement('h2');heading.textContent=IC('title');info.append(heading);const entries=document.createElement('div'),detail=document.createElement('div');entries.className='row-actions';info.append(entries,detail);list.before(info);
+  try{
+   const rows=await backend.globalReadRpc('app_kx_event_information_index_v1',{});if(!live())return;if(!Array.isArray(rows))throw Error('EVENT_INFORMATION_INDEX');
+   for(const r of rows.filter(x=>uuid.test(String(x?.event_id))&&typeof x.title==='string')){
+    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent=r.title.slice(0,180);b.addEventListener('click',()=>{if(!live())return;detail.replaceChildren();const host=document.createElement('div');detail.append(host);void mountEventInformation(host,r.event_id);});entries.append(b);
+   }
+   if(!entries.childElementCount){const note=document.createElement('p');note.textContent=IC('empty');entries.append(note);}
+  }catch{if(live())entries.textContent=IC('unavailable');}
  }
  if(!releaseReady('eventParticipantChat'))return;
  const note=(text)=>{const a=document.createElement('p');a.className='card';a.textContent=text;list.replaceChildren(a);};
