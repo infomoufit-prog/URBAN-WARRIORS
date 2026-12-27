@@ -12,14 +12,14 @@ import {assistReportCopy as report} from '../i18n/assist-report-copy.js';
 import {collectionCopy} from '../i18n/oneoff-collection-copy.js';
 import {getLocale} from '../i18n/index.js';
 const events=[accountContextChanged,workspaceIdentityChanged,'kombax-identity-changed','uw-kombax-private-context-changed','hashchange','popstate','pagehide'];
-const ID=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i,ref=/^(?:DEMO-)?CP-\d{8}$/;
+const ID=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i,ref=/^(?:DEMO-)?CP-\d{8,20}$/;
 const m=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const projection=(raw,reference)=>{if(!raw||!ID.test(raw.id)||raw.receipt_no!==reference||raw.state!=='paid'||!Number.isSafeInteger(raw.amount_minor)||raw.amount_minor<=0||!['cash','card','bank_transfer'].includes(raw.method)||!raw.receipt_at||!raw.settled_at||!Number.isFinite(Date.parse(raw.receipt_at))||!Number.isFinite(Date.parse(raw.settled_at))||raw.demo!==(reference.startsWith('DEMO-')))throw Error('KX_ASSIST_RECEIPT_INVALID');return Object.fromEntries(['id','club_name','club_logo','buyer_name','concept','amount_minor','method','state','reference','receipt_no','receipt_at','settled_at','demo'].map(k=>[k,raw[k]]));};
 export function mountAssistFinanceReceipt(host,{tenantRef,reference='',isCurrent=()=>true,locale=getLocale()}={}){
  if(!host?.isConnected)return ()=>{};
  const frozen=captureCommerceContext({anchor:host}),context=()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef}),scope=financeChatScope(context(),'club.charge.oneoff'),L=k=>report(k,locale);
  const card=m('section',null,'card kx-assist-receipt-preview'),title=m('h3',collectionCopy('receiptTitle')),status=m('p'),input=m('input'),generate=m('button',L('generate'),'btn btn-primary'),download=m('button',L('download'),'btn btn-primary'),close=m('button',L('close'),'btn btn-ghost'),view=m('div'),actions=m('div',null,'row-actions');
- card.dataset.assistFinanceReceipt='';card.style.cssText='max-width:100%;min-width:0;overflow-wrap:anywhere';input.type='text';input.placeholder='CP-00000000';input.value=ref.test(String(reference).toUpperCase())?String(reference).toUpperCase():'';input.setAttribute('aria-label',collectionCopy('number'));input.maxLength=16;
+ card.dataset.assistFinanceReceipt='';card.style.cssText='max-width:100%;min-width:0;overflow-wrap:anywhere';input.type='text';input.placeholder='CP-00000000';input.value=ref.test(String(reference).toUpperCase())?String(reference).toUpperCase():'';input.setAttribute('aria-label',collectionCopy('number'));input.maxLength=28;
  status.setAttribute('role','status');download.hidden=true;for(const b of [generate,download,close])b.type='button';actions.append(generate,download,close);card.append(title,input,actions,status,view);host.append(card);
  let closed=false,busy=false,blob=null,fingerprint='',receiptId='',cleanup=null,timer,guardTimer,observer;
  const current=()=>!closed&&host.isConnected&&frozen()&&isCurrent()&&client.session?.user?.id===scope?.actor&&JSON.stringify(financeChatScope(context(),'club.charge.oneoff'))===JSON.stringify(scope)&&getLocale()===locale;
