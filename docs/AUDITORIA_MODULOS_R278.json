@@ -5484,11 +5484,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "c14f7b5eaf0037d9248fdbd40a0ab9d0bd0d67bf4dffdf28f98093a471799749"
+      "sha256": "72d41baa3df2fb0b0b83a773be754043cea895564d5837a630f149e23fdaff88"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "c14f7b5eaf0037d9248fdbd40a0ab9d0bd0d67bf4dffdf28f98093a471799749"
+      "sha256": "72d41baa3df2fb0b0b83a773be754043cea895564d5837a630f149e23fdaff88"
     }
   ]
 }
