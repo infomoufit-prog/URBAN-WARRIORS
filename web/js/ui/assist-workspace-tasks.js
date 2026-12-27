@@ -1,4 +1,5 @@
-// The only entry point from the full Assist workspace to deterministic native tasks.
+import {suggestAssistWorkflow} from '../core/assist-workflow-intent.js';
+// The only entry point from the Assist chat to deterministic native tasks.
 // A proposal never takes commands from the conversational model, and a prepared
 // object is kept only in the current DOM session, not a local storage or chat log.
 import {assistWorkspaceCopy} from '../i18n/assist-workspace-copy.js';
@@ -55,6 +56,8 @@ function renderValue(parent,value,spec,locale,depth=0){
  }
  if(['number','string','boolean'].includes(typeof value)&&!UUID.test(String(value))){parent.append(element('p',String(value)));}
 }
+export function workspaceTaskAvailable(locale='es'){const ctx=source(locale,()=>false);return [...clubWorkflows,...brandWorkflows,...federationEventWorkflows,...personalWorkflows].some(spec=>matches(spec,ctx));}
+export function workspaceTaskSuggestion(question,locale='es'){const ctx=source(locale,()=>false);const entries=[...clubWorkflows,...brandWorkflows,...federationEventWorkflows,...personalWorkflows].filter(s=>matches(s,ctx));return suggestAssistWorkflow(question,entries.map(spec=>({id:spec.id,label:label(spec,spec.labelKey,locale)})));}
 export function mountWorkspaceTasks({target,results,locale,isCurrent,onTab,close,clubRoutes,enabled=true}){
  const C=k=>assistWorkspaceCopy(k,locale);let generation=0,prepared=null,chosen=null,active=true;
  const base=source(locale,()=>false),key=scopeKey(base),live=()=>active&&target.isConnected&&isCurrent()&&scopeKey(source(locale,()=>false))===key;
@@ -62,11 +65,11 @@ export function mountWorkspaceTasks({target,results,locale,isCurrent,onTab,close
  const picker=element('select'),caption=element('label',C('choose'));caption.append(picker);const blank=element('option',C('choose'));blank.value='';picker.append(blank);for(const spec of entries){const opt=element('option',label(spec,spec.labelKey,locale));opt.value=spec.id;picker.append(opt);}
  const body=element('div'),status=element('p');status.setAttribute('role','status');target.replaceChildren(element('h3',C('tasks')),element('p',C('tasksIntro')),entries.length?caption:element('p',C('taskEmpty')),body,status);
  const outcome=element('p',C('resultsEmpty')),preview=element('div','','kx-assist-preview');results.replaceChildren(element('h3',C('results')),outcome,preview);
- function discard(){generation++;if(prepared&&chosen&&isBrand(chosen))cancelBrandWorkflow(prepared);prepared=null;preview.replaceChildren();outcome.textContent=C('resultsEmpty');}
+ function discard(){generation++;results.hidden=true;if(prepared&&chosen&&isBrand(chosen))cancelBrandWorkflow(prepared);prepared=null;preview.replaceChildren();outcome.textContent=C('resultsEmpty');}
  function select(){discard();chosen=entries.find(x=>x.id===picker.value)||null;body.replaceChildren();status.textContent='';if(!chosen)return;const spec=chosen,form=element('form','','kx-assist-task-form'),{box,values}=makeFields(spec,locale,()=>live()&&chosen===spec),button=action(C('prepare'),'btn btn-primary');button.type='submit';form.append(element('h4',label(spec,spec.labelKey,locale)),box,button);body.append(form);form.addEventListener('input',()=>{discard();button.disabled=false;status.textContent='';});
   form.onsubmit=async e=>{e.preventDefault();if(!live()||!form.reportValidity())return;discard();const gen=generation;const current=()=>live()&&gen===generation&&chosen===spec;button.disabled=true;status.textContent=C('working');try{
     const ctx=source(locale,current);ctx.fields=values();if(!matches(spec,ctx))throw Error('scope');const p=await spec.prepare(ctx);if(!current()||!p||p.actionId!==spec.id&&!(p.actionId===null&&(p.readOnly===true||p.formOnly===true)))return;
-    prepared=p;outcome.textContent=C('preview');status.textContent='';preview.replaceChildren(element('h4',label(spec,spec.labelKey,locale)));if(p.hint)preview.append(element('p',p.hint));renderValue(preview,p.preview,spec,locale);preview.append(element('small',C('localOnly')));const controls=element('div','','row-actions'),cancel=action(C('cancel'));controls.append(cancel);preview.append(controls);cancel.onclick=()=>{discard();onTab('tasks');};
+    prepared=p;results.hidden=false;outcome.textContent=C('preview');status.textContent='';preview.replaceChildren(element('h4',label(spec,spec.labelKey,locale)));if(p.hint)preview.append(element('p',p.hint));renderValue(preview,p.preview,spec,locale);preview.append(element('small',C('localOnly')));const controls=element('div','','row-actions'),cancel=action(C('cancel'));controls.append(cancel);preview.append(controls);cancel.onclick=()=>{discard();onTab('tasks');};
     const direct=(isClub(spec)&&spec.mode==='draft')||(isBrand(spec)&&spec.mutation===true)||spec.id==='federation.competition.draft'&&!p.formOnly;
     const handoff=spec.mode==='form'||p.formOnly===true||p.preview?.kind==='handoff';
     if(direct||handoff){const confirm=action(C(direct?'confirm':'openForm'),'btn btn-primary');controls.prepend(confirm);confirm.onclick=async()=>{
@@ -79,5 +82,7 @@ export function mountWorkspaceTasks({target,results,locale,isCurrent,onTab,close
   }catch{if(current())status.textContent=C('invalid');}finally{if(current())button.disabled=false;}
   };}
  picker.onchange=select;
- return ()=>{active=false;discard();};
+ const cleanup=()=>{active=false;discard();};
+ cleanup.suggest=question=>{if(!live()||prepared)return false;const id=suggestAssistWorkflow(question,entries.map(spec=>({id:spec.id,label:label(spec,spec.labelKey,locale)})));if(!id)return false;picker.value=id;select();return true;};
+ return cleanup;
 }

@@ -241,34 +241,26 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
 .kx-sports-migration-confirm{display:flex;align-items:flex-start;gap:8px;margin:10px 0}
 .kx-sports-migration-confirm input{flex:0 0 auto;margin-top:4px}
 
-/* Expanded Assist, in-flow for authenticated areas and inside ordinary dialogs.
-   No overlay over the underlying app except the explicitly opened public chat. */
-#kx-usage-help-root .kx-help-expand{min-height:44px;max-width:42%;white-space:normal;overflow-wrap:anywhere;line-height:1.15;padding:6px 10px;color:#edddff;border:1px solid #a87fed77;background:#262035;flex-shrink:0}
-#kx-usage-help-root .kx-usage-help-panel [data-help-close]{min-width:44px;min-height:44px;flex-shrink:0}
-#kx-usage-help-root .kx-help-workspace-nav,#kx-usage-help-root .kx-help-workspace-info,#kx-usage-help-root .kx-help-workspace-tab{display:none}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-usage-help-panel{width:min(1120px,calc(100vw - 28px));height:min(880px,calc(100dvh - 26px));max-width:100%;max-height:none;min-width:0;background:linear-gradient(145deg,#172138,#111623 50%,#161323);border-color:#b56cff77}
-#kx-usage-help-root[data-assist-authenticated="true"][data-assist-workspace="expanded"]:not([data-assist-inline="true"]) .kx-usage-help-panel{width:100%;height:min(900px,calc(100dvh - 40px));max-width:1120px;min-height:520px}
-#kx-usage-help-root[data-assist-workspace="expanded"][data-assist-authenticated="false"] .kx-usage-help-panel{position:fixed;inset:12px;width:auto;height:auto;max-width:none;bottom:max(12px,env(safe-area-inset-bottom));z-index:1405}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-help-workspace-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 12px 0;flex-shrink:0}
-#kx-usage-help-root .kx-help-workspace-nav .btn{min-height:44px;font-size:12px;white-space:normal;overflow-wrap:anywhere;color:#d9e3f2;border:1px solid #53637b66;border-radius:10px;padding:8px 4px}
-#kx-usage-help-root .kx-help-workspace-nav .btn[aria-pressed="true"]{background:#b56cff29;border-color:#b56cff;color:#fff;font-weight:700}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-help-workspace-info{display:block;padding:13px 15px;margin:10px 12px;border:1px solid #9a7dc04d;border-radius:12px;background:linear-gradient(130deg,#3b2b5477,#17233844);flex-shrink:0}
-#kx-usage-help-root .kx-help-workspace-info p,#kx-usage-help-root .kx-help-workspace-tab p{margin:5px 0;line-height:1.45;overflow-wrap:anywhere;color:#d0d9eb;font-size:13px}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-usage-help-panel:not([data-help-tab="conversation"]) > :is(.kx-help-provider,.kx-help-mode-selector,.kx-help-org-modes,.kx-help-thread,.kx-help-status,.kx-help-suggestions,form,[data-help-balance]){display:none!important}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-usage-help-panel:not([data-help-tab="files"]) > .kx-help-attachments{display:none!important}
-#kx-usage-help-root[data-assist-workspace="expanded"] [data-help-tab="files"] > [data-workspace-files-note],#kx-usage-help-root[data-assist-workspace="expanded"] [data-help-tab="tasks"] > [data-workspace-tasks],#kx-usage-help-root[data-assist-workspace="expanded"] [data-help-tab="results"] > [data-workspace-results]{display:block;padding:12px;margin:10px 12px;min-width:0;flex:1 0 auto;border:1px solid #53637b66;border-radius:14px;background:#0e1725}
-#kx-usage-help-root [data-help-tab="files"]:has([data-help-attachments]:not([hidden])) [data-workspace-file-unavailable]{display:none}
-#kx-usage-help-root .kx-assist-task-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;min-width:0;margin:12px 0}
-#kx-usage-help-root .kx-assist-task-fields label,#kx-usage-help-root [data-workspace-tasks]>label{display:grid;gap:6px;min-width:0;color:#e3e9f2;font-size:13px}
-#kx-usage-help-root [data-workspace-tasks] :is(input:not([type="checkbox"]),select,textarea){box-sizing:border-box;min-width:0;width:100%;max-width:100%;background:#070c17;border:1px solid #7788a0;border-radius:9px;color:#eff4ff;padding:10px;min-height:44px;font:inherit}
+/* Compact Assist: verified tasks are optional inline chat cards. The launcher,
+   original file drawer, chat dimensions and native page layout stay unchanged. */
+#kx-usage-help-root .kx-assist-inline-task{min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #9a7dc055;background:linear-gradient(145deg,#17263b,#101927);color:#e6f4ff}
+#kx-usage-help-root .kx-assist-inline-task h3,#kx-usage-help-root .kx-assist-inline-task h4{margin:8px 0;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-inline-task p{font-size:12px;line-height:1.45;margin:5px 0;color:#d0d9eb;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-task-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;min-width:0;margin:10px 0}
+#kx-usage-help-root .kx-assist-task-fields label,#kx-usage-help-root [data-workspace-tasks]>label{display:grid;gap:6px;min-width:0;color:#e3e9f2;font-size:12px}
+#kx-usage-help-root [data-workspace-tasks] :is(input:not([type="checkbox"]),select,textarea){box-sizing:border-box;min-width:0;width:100%;max-width:100%;background:#070c17;border:1px solid #7788a0;border-radius:9px;color:#eff4ff;padding:9px;min-height:44px;font:inherit}
 #kx-usage-help-root .kx-assist-task-form{padding:10px 0;border-top:1px solid #53637b66;margin-top:12px}
 #kx-usage-help-root .kx-assist-task-form .btn,#kx-usage-help-root .kx-assist-preview .btn{white-space:normal;min-height:44px;max-width:100%;overflow-wrap:anywhere}
 #kx-usage-help-root .kx-assist-days{display:flex;flex-wrap:wrap;gap:6px}
 #kx-usage-help-root .kx-assist-days label{display:flex;align-items:center;min-height:44px;padding:6px;border:1px solid #53637b66;border-radius:7px}
-#kx-usage-help-root .kx-assist-preview-row{padding:7px 10px;border:1px solid #53637b44;border-radius:8px;margin:5px 0;min-width:0;overflow-wrap:anywhere}
-#kx-usage-help-root .kx-assist-preview .row-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-usage-help-panel footer{margin-top:auto;flex-wrap:wrap}
-@media(max-width:430px){#kx-usage-help-root[data-assist-workspace="expanded"] .kx-help-workspace-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#kx-usage-help-root .kx-usage-help-panel>header{gap:6px;padding:10px}#kx-usage-help-root .kx-help-expand{font-size:11px}#kx-usage-help-root[data-assist-authenticated="true"][data-assist-workspace="expanded"] .kx-usage-help-panel{min-height:0}}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-assist-launcher-shell{display:none!important}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-usage-help-panel>header{position:sticky;top:0;z-index:2;background:#172035;border-bottom:1px solid #53637b66}
-#kx-usage-help-root[data-assist-workspace="expanded"] .kx-help-workspace-tab{flex:1 0 auto}
+#kx-usage-help-root .kx-assist-preview-row{padding:7px 8px;border:1px solid #53637b44;border-radius:8px;margin:5px 0;min-width:0;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-assist-preview .row-actions{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+#kx-usage-help-root .kx-assist-inline-task [data-workspace-results]{border-top:1px solid #7790b066;margin-top:12px;padding-top:8px}
+#kx-usage-help-root [data-help-tasks]{min-height:44px;color:#edd9ff;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+#kx-usage-help-root .kx-usage-help-panel>footer{flex-wrap:wrap;align-items:center}
+/* An active inline form gets the scroll space inside the same compact panel;
+   optional suggestion/management chrome returns when Tareas is closed. File
+   picker, conversation composer, close control and all underlying pages stay. */
+#kx-usage-help-root .kx-usage-help-panel[data-help-inline-active="true"]> :is(.kx-help-provider,.kx-help-mode-selector,.kx-help-org-modes,.kx-help-suggestions){display:none!important}
+#kx-usage-help-root .kx-usage-help-panel[data-help-inline-active="true"] .kx-help-thread{min-height:180px}
+#kx-usage-help-root [data-help-tasks][aria-expanded="true"]{text-decoration:underline;text-underline-offset:4px}
