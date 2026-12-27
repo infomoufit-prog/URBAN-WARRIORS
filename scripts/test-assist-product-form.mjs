@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {File} from 'node:buffer';
+import {createAssistProductController} from '../web/js/ui/assist-product-form.js';
+import {assistProductCopy} from '../web/js/i18n/assist-product-form-copy.js';
+import {SupabaseClient} from '../web/js/core/supabase.js';
+const uuid=n=>`d3c4bcdc-abcd-4567-8012-${String(n).padStart(12,'0')}`;
+const [actor,brand,club,provider,cat,created,other]=[1,2,3,4,5,6,7].map(uuid);
+let session={id:actor,scope:'kombax'},workspace={profileId:brand,type:'marca'},valid=true,mode='brand',ownerName='Marca autorizada',write=[],upload=[],remove=[],rows=[],failUploadAt=0,failSaveAt=0,failCleanup=false,changeDuringUpload=false,changeProvider=false;
+const photo=new File([new Uint8Array([0xff,0xd8,0xff,0xd9])],'test.jpg',{type:'image/jpeg'});
+const fields={name:'Guantes',summary:'Resumen',description:'Descripción de producto',category:cat,type:'Equipamiento',mode:'sale',price:'23.99',photos:[photo,photo]};
+const repos={kombaxShowcase:{categories:async()=>[{id:cat,nombre:'Material',slug:'material'},{id:other,nombre:'Servicios',slug:'servicios'}],
+ saveItem:async(p,guard)=>{assert.equal(guard(),true);write.push({...p});assert.equal(p.estado,'borrador');assert.equal(p.commerce_enabled,false);if(write.length===failSaveAt)throw Error('uncertain');const r={...p,id:p.id||created,listing_kind:'product'};rows=[r];return r;},
+ myItems:async()=>rows,saveListingMeta:async(id,p,guard)=>{assert.ok(guard());return {ok:true,data:{id,product_type:p.product_type}};},
+ uploadImage:async(id,file,guard)=>{assert.ok(guard());assert.equal(id,provider);upload.push(file);if(upload.length===failUploadAt)throw Error('upload');if(changeDuringUpload){valid=false;}const path=`${actor}/showcase/${provider}/${upload.length}.jpg`;return{path,url:'https://test.example/storage/v1/object/public/kombax-public-media/'+path};},
+ removeUploadedImage:async(path,guard)=>{assert.ok(guard());remove.push(path);if(failCleanup)throw Error('error');return true;},saveCommerce:()=>assert.fail('never enable commerce'),itemState:()=>assert.fail('never publish')}};
+const backend={globalReadRpc:async(name,args)=>{if(mode==='brand'){assert.equal(name,'app_kx_brand_showcase_provider_v1');assert.equal(args.p_profile_id,brand);return {id:changeProvider?other:provider,perfil_directo_id:brand,sujeto_tipo:'marca',estado:'publicada',verificada:true,nombre:ownerName};}assert.equal(name,'app_kx_assist_club_showcase_provider_v1');assert.equal(args.p_club_id,club);return {id:provider,club_id:club,sujeto_tipo:'club',estado:'publicada',verificada:true,nombre:ownerName};}};
+const setup=()=>createAssistProductController({sessionSource:()=>session,workspaceSource:()=>workspace,tenantRef:mode==='brand'?'profile:'+brand:'club:'+club,repos,backend,assertCurrent:()=>valid});
+const reset=()=>{write=[];upload=[];remove=[];rows=[];valid=true;failUploadAt=0;failSaveAt=0;failCleanup=false;changeDuringUpload=false;changeProvider=false;ownerName='Marca autorizada';mode='brand';session={id:actor,scope:'kombax'};workspace={profileId:brand,type:'marca'};};
+let n=0;const good=(x,m)=>{assert.ok(x,m);n++;};const no=async(p)=>{await assert.rejects(p);n++;};
+for(const l of ['es','en','fr','pt','it','de','th','fil'])for(const k of ['loading','blocked','title','intro','demo','name','summary','description','type','category','mode','showcase','sale','price','photos','mediaNotice','preview','review','salePending','confirm','saving','saved','partial','uncertain','cleanup','invalid'])good(assistProductCopy(k,l),k);
+let c=await setup();good(c.categories.length===1,'exclude services');let t=c.prepare(fields);good(write.length+upload.length===0,'no writes before confirm');good(t.preview.mode==='sale'&&t.preview.price===23.99,'intent and reference');
+await no(c.confirm({...t},true));await no(c.confirm(t,false));good(write.length===0,'invalid confirmation');
+let out=await c.confirm(t,true);good(out.status==='complete'&&out.images===2&&out.saleIntent&&out.metadata,'verified draft and photos');good(write.length===2&&write[0].id===null&&write[1].id===created&&write[1].imagen_url&&write[1].galeria.length===1,'draft first same id');await no(c.confirm(t,true));
+reset();c=await setup();for(const extra of [{price:'-5'},{price:'3.999'},{mode:'sale',price:''},{category:other},{photos:[new File(['bad'],'bad.svg',{type:'image/svg+xml'})]},{photos:Array(5).fill(photo)},{name:'DEMO sin permiso'},{marca_id:other}]){assert.throws(()=>c.prepare({...fields,...extra}));n++;}
+t=c.prepare(fields);valid=false;await no(c.confirm(t,true));good(write.length===0,'ABA stale context denied');
+reset();c=await setup();t=c.prepare(fields);changeProvider=true;out=await c.confirm(t,true);good(out.status==='unconfirmed'&&write.length===0,'changed provider denied');
+reset();c=await setup();t=c.prepare(fields);failUploadAt=2;out=await c.confirm(t,true);good(out.status==='draft'&&out.id===created&&remove.length===1&&write.length===1,'partial retained clean known unlinked');
+reset();c=await setup();t=c.prepare(fields);failSaveAt=2;out=await c.confirm(t,true);good(out.status==='draft'&&out.cleanupUncertain&&remove.length===0,'uncertain save never delete image');
+reset();c=await setup();t=c.prepare(fields);changeDuringUpload=true;out=await c.confirm(t,true);good(out.status==='draft'&&out.cleanupUncertain&&write.length===1&&remove.length===0,'changed account stops subsequent writes and cleanup');
+reset();mode='club';session={id:actor,scope:'club',club_id:club,rol:'alumno'};workspace=null;await no(setup());session.rol='direccion';c=await setup();t=c.prepare({...fields,mode:'showcase',price:'',photos:[]});out=await c.confirm(t,true);good(out.status==='complete'&&write.length===1&&!out.saleIntent,'club exact scope');
+reset();ownerName='Marca DEMO';c=await setup();t=c.prepare(fields);good(t.preview.name.startsWith('DEMO ·')&&t.preview.demo,'DEMO always tagged');
+const sc=new SupabaseClient({url:'https://test.invalid',anonKey:'example'},{persistAuth:false});sc.session={user:{id:actor},access_token:'token-a'};
+let fetchCalls=0;const original=globalThis.fetch;globalThis.fetch=async()=>{fetchCalls++;return new Response('{}',{status:200});};
+try{sc.fresh=async()=>{sc.session={user:{id:other},access_token:'token-b'};};await no(sc.upload('bucket','path',photo,false,()=>true));good(fetchCalls===0,'auth changed during fresh no transfer');sc.session={user:{id:actor},access_token:'token-a'};sc.fresh=async()=>{};await no(sc.upload('bucket','path',photo,false,()=>false));good(fetchCalls===0,'scope changed preflight no transfer');await sc.upload('bucket','path',photo,false,()=>true);await sc.upload('bucket','path',photo);good(fetchCalls===2,'guarded and old upload contracts');sc.fresh=async()=>{sc.session={user:{id:other},access_token:'token-b'};};await no(sc.remove('bucket','path',()=>true));good(fetchCalls===2,'no cleanup cross-account');}finally{globalThis.fetch=original;}
+console.log(`PASS ${n}: confirmed-only draft and photo upload, role/entity checks, sale intent, DEMO labels, input validation, rollback/reconciliation, scope and refresh guard, eight locales.`);
