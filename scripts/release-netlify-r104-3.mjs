@@ -38,7 +38,7 @@ for(const phase of ['pretest','test']){
     const parts=command.trim().split(/\s+/);
     if(parts[0]!=='node') throw new Error(`Unsupported ${phase} command: ${command}`);
     let result=spawnSync(process.execPath,parts.slice(1),{
-      cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,timeout:parts[1]==='scripts/i18n-r79-full-product-audit.mjs'?300000:120000,
+      cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,timeout:['scripts/i18n-r79-full-product-audit.mjs','scripts/i18n-runtime-copy-audit.mjs'].includes(parts[1])?300000:120000,
     });
     // Retry only a known PGlite WASM startup crash in a fresh process, never an assertion or SQL failure.
     if(parts[1]==='scripts/test-space-trial-quota-db.mjs'&&result.status!==0&&/RuntimeError: memory access out of bounds[\s\S]*at Object\.callMain/.test(result.stderr||'')&&!/AssertionError/.test(result.stderr||'')){console.warn('PGlite initialization crashed; retrying isolated fixture once');result=spawnSync(process.execPath,parts.slice(1),{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024,timeout:120000});}
