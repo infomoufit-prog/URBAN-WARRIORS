@@ -10,11 +10,11 @@ for(const width of [390,768,1280]){
   const {setLocale}=await import('/js/i18n/index.js');setLocale('es',{persist:false});
   const {state}=await import('/js/core/state.js'),{repos}=await import('/js/core/repositories.js'),{installUsageHelp}=await import('/js/ui/usage-help.js');
   const id='11111111-1111-1111-1111-111111111111';
-  state.route='home';state.session={id:'qa-owner',club_id:id,rol:'direccion',active_club_role:'direccion',scope:'club',club:{nombre:'Club test'}};
-  window.calls=[];window.confirm=q=>{calls.push(['confirm',q]);return true};
-  repos.customerOps.usageHelpStatus=async()=>({usage_help:'r272',ai_configured:true,ai_allowed:false});
-  repos.customerOps.freeHelpStatus=async()=>({version:'r274',configured:true,remaining:2,audience:{kind:'club',role:state.session.rol,type:'club',userId:state.session.id,paid:false,premium:false,verified:true}});
-  repos.customerOps.guideAccess=async()=>({allowed:false});
+  state.route='home';state.session={id:'33333333-3333-4333-8333-333333333333',club_id:id,rol:'direccion',active_club_role:'direccion',scope:'club',club:{nombre:'Club test'}};
+  window.nativePaid=true;window.calls=[];window.confirm=q=>{calls.push(['confirm',q]);return true};
+  repos.customerOps.usageHelpStatus=async()=>({usage_help:'r272',ai_configured:true,ai_allowed:false,audience:{kind:'club',role:state.session.rol,type:'club',userId:state.session.id,paid:nativePaid,premium:nativePaid,verified:true}});
+  repos.customerOps.freeHelpStatus=async()=>({version:'r274',configured:true,remaining:2,audience:{kind:'club',role:state.session.rol,type:'club',userId:state.session.id,paid:nativePaid,premium:nativePaid,verified:true}});
+  repos.customerOps.guideAccess=async()=>({allowed:nativePaid});
   repos.customerOps.managementStatus=async ref=>({ok:true,management:'20231',user_id:state.session.id,tenant_ref:ref,ai_configured:true,management_allowed:false,management_can_create:false,management_can_continue:false,ticket_id:null});repos.customerOps.dashboard=async()=>({assistance:{remaining:0}});repos.customerOps.aiCredits=async ref=>({tenant_ref:ref,available:0,trial:false});
   repos.customerOps.freeHelpChat=async(...args)=>{calls.push(['AI',...args]);return {message:'Guía genérica QA'}};
   installUsageHelp();window.qa={state,id};
@@ -23,7 +23,7 @@ for(const width of [390,768,1280]){
  const ask=async q=>{await page.$eval('#kx-help-question',(e,v)=>{e.value=v;},q);await page.$eval('[data-help-composer]',e=>e.requestSubmit());};
  await ask('Crea un alumno');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('Necesito este dato: Nombre'));assert.equal(await page.evaluate(()=>calls.length),0);assert(!(await page.$('[data-help-tasks]')));
  await ask('Cancelar');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('No se ha guardado nada'));
- await ask('Crea un evento y cobra 15 euros');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('No hay créditos'));assert.equal(await page.evaluate(()=>calls.length),0);assert(!(await page.$('[data-help-management-consent]:enabled')));
+ await page.evaluate(()=>window.nativePaid=false);await ask('Crea un evento y registra un cobro');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('Hay varias operaciones'));await ask('Interpreta el balance de mi club');await page.waitForFunction(()=>/No hay créditos|no tiene acceso/.test(document.querySelector('.kx-help-thread')?.textContent));assert.equal(await page.evaluate(()=>calls.length),0);assert(!(await page.$('[data-help-management-consent]:enabled')));
  await ask('Recuperar contraseña');await page.waitForFunction(()=>!document.querySelector('[data-help-composer] button[type=submit]').disabled);assert.equal(await page.evaluate(()=>calls.length),0);
  await ask('Cómo recuperar contraseña: QA-PRIVATE-TEXT con IA');await page.waitForFunction(()=>!document.querySelector('[data-help-composer] button[type=submit]').disabled);assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]==='AI').length),0);await ask('Cómo recuperar contraseña con IA');await page.waitForFunction(()=>calls.some(c=>c[0]==='AI'));
  const sent=await page.evaluate(()=>calls.find(c=>c[0]==='AI'));assert.match(sent[1],/guía/i);assert.ok(!JSON.stringify(sent).includes('QA-PRIVATE-TEXT'));assert.deepEqual(sent[4],[]);
