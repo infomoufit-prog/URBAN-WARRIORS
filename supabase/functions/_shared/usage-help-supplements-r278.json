@@ -568,8 +568,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 7,
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98"
+          "line": 8,
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a"
         }
       ],
       "review_status": "source_reviewed"
@@ -612,8 +612,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "line": 42,
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98"
+          "line": 43,
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a"
         }
       ],
       "review_status": "source_reviewed"
@@ -627,7 +627,8 @@
       "steps": [
         "Revisa producto, vendedor y condiciones.",
         "Comprueba el estado final del pedido o pago en su flujo.",
-        "Conserva la cesta en el mismo navegador y cuenta. Escaparate permite consultar sin Commerce; consultar transferencia no es un cobro."
+        "Conserva la cesta en el mismo navegador y cuenta. Escaparate permite consultar sin Commerce; consultar transferencia no es un cobro.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "checks": [
         "No repitas una compra si no sabes si la operación anterior se completó."
@@ -636,7 +637,7 @@
         {
           "path": "web/js/modules/showcase-cart.js",
           "line": 8,
-          "sha256": "17967647064a7f48bcef351449c94c84534f1418f5497750a8511776fd567803"
+          "sha256": "9ea019ac0f117e24ece06b5d0baa8e7bdda8367f8cd8b6a748234826e7ac2ef0"
         }
       ],
       "review_status": "source_reviewed"

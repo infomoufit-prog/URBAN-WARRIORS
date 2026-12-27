@@ -84,6 +84,15 @@ it[keys.indexOf('crestHint')]+=' La rimozione dal design conserva il file istitu
 de[keys.indexOf('crestHint')]+=' Das Entfernen aus dem Design behält die Vereinsdatei.';
 th[keys.indexOf('crestHint')]+=' การลบออกจากแบบจะเก็บไฟล์ตราสโมสรไว้';
 fil[keys.indexOf('crestHint')]+=' Ang pag-alis sa disenyo ay hindi nagbubura ng sagisag na file.';
+keys.push('crestCleanup','crestCleanupHint','crestCleanupUnavailable','crestDelete','crestDeleteConfirm');
+es.push('Archivos sin uso','Puedes eliminar definitivamente un escudo que ya no esté en uso. No se eliminan logos del perfil ni escudos referenciados.','No se pudo consultar la lista. Actualiza antes de volver a intentarlo.','Eliminar archivo','¿Eliminar definitivamente este archivo institucional sin uso?');
+en.push('Unused files','Permanently remove an unused crest. Profile logos and referenced crests are protected.','Could not check the list. Refresh before trying again.','Delete file','Permanently delete this unused institutional file?');
+fr.push('Fichiers inutilisés','Supprimez un écusson inutilisé. Les logos du profil et les écussons utilisés sont protégés.','Liste indisponible. Actualisez avant de réessayer.','Supprimer le fichier','Supprimer définitivement ce fichier institutionnel inutilisé ?');
+pt.push('Ficheiros sem uso','Elimine um emblema sem uso. Logotipos de perfil e emblemas em uso ficam protegidos.','Lista indisponível. Atualize antes de tentar novamente.','Eliminar ficheiro','Eliminar definitivamente este ficheiro institucional sem uso?');
+it.push('File inutilizzati','Elimina uno stemma inutilizzato. Logo del profilo e stemmi in uso sono protetti.','Elenco non disponibile. Aggiorna prima di riprovare.','Elimina file','Eliminare definitivamente questo file istituzionale inutilizzato?');
+de.push('Ungenutzte Dateien','Ungenutztes Wappen dauerhaft löschen. Profillogos und verwendete Wappen sind geschützt.','Liste nicht verfügbar. Vor erneutem Versuch aktualisieren.','Datei löschen','Diese ungenutzte Vereinsdatei endgültig löschen?');
+th.push('ไฟล์ที่ไม่ใช้','ลบตราที่ไม่ได้ใช้อย่างถาวร โลโก้โปรไฟล์และตราที่ใช้อยู่จะได้รับการปกป้อง','ไม่สามารถโหลดรายการ โปรดรีเฟรชก่อนลองใหม่','ลบไฟล์','ลบไฟล์ตราสโมสรที่ไม่ได้ใช้นี้อย่างถาวรหรือไม่');
+fil.push('Mga file na hindi ginagamit','Permanenteng alisin ang hindi ginagamit na sagisag. Protektado ang profile logo at sagisag na ginagamit.','Hindi makuha ang listahan. I-refresh bago subukan muli.','Burahin ang file','Permanenteng burahin ang hindi ginagamit na file ng club?');
 export const clubCardLocales=Object.freeze({es,en,fr,pt,it,de,th,fil});
 export const clubCardKeys=Object.freeze(keys);
 export function clubCardCopy(key,locale=getLocale()){const i=keys.indexOf(key);return i<0?'':(clubCardLocales[locale]||es)[i]||es[i]||'';}

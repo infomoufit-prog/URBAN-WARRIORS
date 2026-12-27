@@ -168,7 +168,8 @@
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
         "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
         "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
-        "En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional."
+        "En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional.",
+        "Al desvincular un escudo institucional puede eliminarse solo su archivo dedicado sin referencias, si el gestor autorizado confirma la retirada y la capacidad está disponible. No se borra el logo oficial ni se modifica un retrato privado."
       ],
       "rules": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
@@ -796,7 +797,8 @@
         "Explora fichas publicadas o abre el espacio de tu Club/Marca autorizado.",
         "Crea una ficha con imagen, descripción y CTA cuando puedas gestionarlo.",
         "Publica, comparte o guarda los elementos de interés.",
-        "Escaparate y venta directa aparecen diferenciados. Una ficha de escaparate publicada puede recibir consultas auténticas sin Commerce; los pedidos requieren activación de venta y pago."
+        "Escaparate y venta directa aparecen diferenciados. Una ficha de escaparate publicada puede recibir consultas auténticas sin Commerce; los pedidos requieren activación de venta y pago.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "rules": [
         "Los productos comerciales pueden usar checkout Stripe y pedidos; el vendedor identificado es quien vende, prepara, entrega y atiende la posventa. KOMBAX proporciona la plataforma tecnológica.",
@@ -1265,7 +1267,8 @@
         "Abre KOMBAX Showcase.",
         "Explora fichas públicas de clubes, marcas y elementos destacados.",
         "Guarda o comparte contenido cuando la ficha ofrezca esa acción.",
-        "Mi espacio de compra reúne consultas, cesta por cuenta, pedidos y seguimiento. Escaparate permite contactar sin crear pedido; solo compra una ficha habilitada."
+        "Mi espacio de compra reúne consultas, cesta por cuenta, pedidos y seguimiento. Escaparate permite contactar sin crear pedido; solo compra una ficha habilitada.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "rules": [
         "Algunos productos permiten compra y pedido mediante Stripe. Las compras están reservadas a mayores de 18 años; los servicios profesionales siguen siendo de contacto.",
@@ -1606,7 +1609,8 @@
         "Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda.",
         "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
         "Pedidos y tesorería: revisa estado real de pago, reembolso y documentación. La factura borrador PDF no es una factura fiscal SIF; no se emite por el mero intento de pago. Si cambias de contexto, reabre el pedido de la identidad correcta.",
-        "El catálogo y las consultas de escaparate son independientes de activar Commerce o Stripe. La venta directa y el seguimiento financiero requieren los permisos correspondientes."
+        "El catálogo y las consultas de escaparate son independientes de activar Commerce o Stripe. La venta directa y el seguimiento financiero requieren los permisos correspondientes.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "rules": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2234,7 +2238,8 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "Distingue Escaparate · Consultar, Venta · Comprar y Venta pendiente. Para consultar al vendedor de una ficha auténtica publicada inicia sesión; no hace falta Commerce activo para la consulta. Las fichas DEMO son informativas y no se convierten en pedidos.",
-        "En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada."
+        "En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -2267,7 +2272,8 @@
           "steps": [
             "Revisa producto, vendedor y condiciones.",
             "Comprueba el estado final del pedido o pago en su flujo.",
-            "Conserva la cesta en el mismo navegador y cuenta. Escaparate permite consultar sin Commerce; consultar transferencia no es un cobro."
+            "Conserva la cesta en el mismo navegador y cuenta. Escaparate permite consultar sin Commerce; consultar transferencia no es un cobro.",
+            "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
           ],
           "checks": [
             "No repitas una compra si no sabes si la operación anterior se completó."

@@ -245,7 +245,8 @@
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
         "En la invitación personal, cuando aparece la versión de autorización de fotografía, el titular puede marcar opcionalmente guardar el retrato privado, imprimirlo y manifestar su voluntad de publicación de imagen deportiva (solo adulto). Estas elecciones son distintas; dejar las casillas sin marcar no impide aceptar la vinculación. Un tutor requiere representación legal verificada. La foto privada nunca se publica ni se utiliza como avatar; el titular puede retirar el permiso sin abandonar el club.",
         "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
-        "En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional."
+        "En Gestionar carnets del club → Diseño, el gestor autorizado puede recuperar el logo oficial del club, elegir hasta tres escudos institucionales o cargar imágenes nuevas. Previsualiza ambas caras y confirma. Cambiar escudos no cambia el QR ni la foto privada del alumno; retirarlos del diseño no borra el archivo institucional.",
+        "Al desvincular un escudo institucional puede eliminarse solo su archivo dedicado sin referencias, si el gestor autorizado confirma la retirada y la capacidad está disponible. No se borra el logo oficial ni se modifica un retrato privado."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -286,7 +287,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "2f6551bc254630a554d63bea3979c4132b4628b547a7514fc81ef0e83b1e7a29",
+          "sha256": "95b5828d82e37449bea451d8751c83b8196da17292a8bf8be5b94d6ecadbccd9",
           "line": 121
         },
         {
@@ -1160,7 +1161,8 @@
         "Explora fichas publicadas o abre el espacio de tu Club/Marca autorizado.",
         "Crea una ficha con imagen, descripción y CTA cuando puedas gestionarlo.",
         "Publica, comparte o guarda los elementos de interés.",
-        "Escaparate y venta directa aparecen diferenciados. Una ficha de escaparate publicada puede recibir consultas auténticas sin Commerce; los pedidos requieren activación de venta y pago."
+        "Escaparate y venta directa aparecen diferenciados. Una ficha de escaparate publicada puede recibir consultas auténticas sin Commerce; los pedidos requieren activación de venta y pago.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1182,13 +1184,18 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
-          "line": 147
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "line": 148
         },
         {
           "path": "web/js/modules/showcase-compliance.js",
           "sha256": "a0e5f6c8dc4a121a0d307ded6533a596b9eeaac3c6586de26148993b62702b5a",
           "line": 6
+        },
+        {
+          "path": "web/js/modules/showcase-transfer-requests.js",
+          "sha256": "9a2597e688e327dbd0ece717e6f4949c4c51e7ee206f58a2fc7dbda66bc886fe",
+          "line": 10
         }
       ],
       "review_status": "source_reviewed",
@@ -1231,8 +1238,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
-          "line": 147
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "line": 148
         }
       ],
       "review_status": "source_reviewed",
@@ -1533,7 +1540,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "2f6551bc254630a554d63bea3979c4132b4628b547a7514fc81ef0e83b1e7a29",
+          "sha256": "95b5828d82e37449bea451d8751c83b8196da17292a8bf8be5b94d6ecadbccd9",
           "line": 121
         },
         {
@@ -1900,7 +1907,8 @@
         "Abre KOMBAX Showcase.",
         "Explora fichas públicas de clubes, marcas y elementos destacados.",
         "Guarda o comparte contenido cuando la ficha ofrezca esa acción.",
-        "Mi espacio de compra reúne consultas, cesta por cuenta, pedidos y seguimiento. Escaparate permite contactar sin crear pedido; solo compra una ficha habilitada."
+        "Mi espacio de compra reúne consultas, cesta por cuenta, pedidos y seguimiento. Escaparate permite contactar sin crear pedido; solo compra una ficha habilitada.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1922,8 +1930,13 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
-          "line": 147
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "line": 148
+        },
+        {
+          "path": "web/js/modules/showcase-transfer-requests.js",
+          "sha256": "9a2597e688e327dbd0ece717e6f4949c4c51e7ee206f58a2fc7dbda66bc886fe",
+          "line": 10
         }
       ],
       "review_status": "source_reviewed",
@@ -2079,7 +2092,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "2f6551bc254630a554d63bea3979c4132b4628b547a7514fc81ef0e83b1e7a29",
+          "sha256": "95b5828d82e37449bea451d8751c83b8196da17292a8bf8be5b94d6ecadbccd9",
           "line": 121
         },
         {
@@ -2467,7 +2480,8 @@
         "Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda.",
         "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
         "Pedidos y tesorería: revisa estado real de pago, reembolso y documentación. La factura borrador PDF no es una factura fiscal SIF; no se emite por el mero intento de pago. Si cambias de contexto, reabre el pedido de la identidad correcta.",
-        "El catálogo y las consultas de escaparate son independientes de activar Commerce o Stripe. La venta directa y el seguimiento financiero requieren los permisos correspondientes."
+        "El catálogo y las consultas de escaparate son independientes de activar Commerce o Stripe. La venta directa y el seguimiento financiero requieren los permisos correspondientes.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2488,8 +2502,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
-          "line": 147
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "line": 148
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -2500,6 +2514,11 @@
           "path": "web/js/core/commerce-context-guard.js",
           "sha256": "b3947775c68fcc4c783e4223083ca4dda4521482335c19982c230d835d8f293d",
           "line": 14
+        },
+        {
+          "path": "web/js/modules/showcase-transfer-requests.js",
+          "sha256": "9a2597e688e327dbd0ece717e6f4949c4c51e7ee206f58a2fc7dbda66bc886fe",
+          "line": 10
         }
       ],
       "review_status": "source_reviewed",
@@ -3310,7 +3329,8 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "Distingue Escaparate · Consultar, Venta · Comprar y Venta pendiente. Para consultar al vendedor de una ficha auténtica publicada inicia sesión; no hace falta Commerce activo para la consulta. Las fichas DEMO son informativas y no se convierten en pedidos.",
-        "En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada."
+        "En Mi espacio de compra consulta vendedor, pedidos, seguimiento, consultas y guardados. La cesta se conserva por cuenta en ese navegador, no se comparte con otra cuenta. La tarjeta depende de vendedor, stock y elegibilidad. Consultar transferencia no registra pedido, reserva ni pago; la transferencia formal de Showcase no está habilitada.",
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3331,12 +3351,12 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
-          "line": 147
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "line": 148
         },
         {
           "path": "web/js/modules/showcase-cart.js",
-          "sha256": "17967647064a7f48bcef351449c94c84534f1418f5497750a8511776fd567803",
+          "sha256": "9ea019ac0f117e24ece06b5d0baa8e7bdda8367f8cd8b6a748234826e7ac2ef0",
           "line": 23
         },
         {
@@ -3363,6 +3383,11 @@
           "path": "web/js/core/showcase-inquiry-rpc.js",
           "sha256": "7e059df9aee6e0a511d4d040f72a3e011b9d0d93f42eb05936bf236c5e8b4c65",
           "line": 6
+        },
+        {
+          "path": "web/js/modules/showcase-transfer-requests.js",
+          "sha256": "9a2597e688e327dbd0ece717e6f4949c4c51e7ee206f58a2fc7dbda66bc886fe",
+          "line": 10
         }
       ],
       "review_status": "source_reviewed",
@@ -3402,8 +3427,8 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
-          "line": 147
+          "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+          "line": 148
         },
         {
           "path": "web/js/modules/showcase-compliance.js",

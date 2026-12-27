@@ -4475,8 +4475,8 @@
     },
     {
       "path": "web/js/modules/showcase-cart.js",
-      "sha256": "17967647064a7f48bcef351449c94c84534f1418f5497750a8511776fd567803",
-      "lines": 79,
+      "sha256": "9ea019ac0f117e24ece06b5d0baa8e7bdda8367f8cd8b6a748234826e7ac2ef0",
+      "lines": 80,
       "exports": [
         {
           "name": "productVariants",
@@ -4660,33 +4660,66 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/showcase-transfer-requests.js",
+      "sha256": "9a2597e688e327dbd0ece717e6f4949c4c51e7ee206f58a2fc7dbda66bc886fe",
+      "lines": 25,
+      "exports": [
+        {
+          "name": "transferRequestAvailable",
+          "line": 9
+        },
+        {
+          "name": "openTransferRequest",
+          "line": 10
+        },
+        {
+          "name": "openTransferRequests",
+          "line": 17
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/utils.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js",
+        "../i18n/showcase-transfer-copy.js"
+      ],
+      "guide_ids": [
+        "showcase-explore",
+        "showcase",
+        "profile-showcase"
+      ],
+      "review": "source_reviewed"
+    },
+    {
       "path": "web/js/modules/showcase.js",
-      "sha256": "67a66edd2bf4b6a16ea4612219a22cd754a7799c7e428c307bfdcae31f261a98",
-      "lines": 855,
+      "sha256": "97320143fbdcbff10e73e36d6a6e8015f1499d73dd2600293f66aaae4930a56a",
+      "lines": 861,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 147
+          "line": 148
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 198
+          "line": 199
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 302
+          "line": 303
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 778
+          "line": 784
         },
         {
           "name": "renderMyShowcase",
-          "line": 783
+          "line": 789
         },
         {
           "name": "renderShowcase",
-          "line": 828
+          "line": 834
         }
       ],
       "repositories": [
@@ -4755,6 +4788,7 @@
       ],
       "imports": [
         "../core/commerce-context-guard.js",
+        "./showcase-transfer-requests.js",
         "./showcase-payment-documents.js",
         "./showcase-public.js",
         "../i18n/r339-release-copy.js",

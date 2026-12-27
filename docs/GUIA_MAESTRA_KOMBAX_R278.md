@@ -3312,3 +3312,7 @@ Guías para revisión local; no acreditan despliegue.
 - La invitación ¿Necesitas ayuda? tiene su propia X para plegarla. Pulsar el avatar la recupera y abre Assist; cerrar el chat no vuelve a ocultarla permanentemente.
 
 La guía refleja el código candidato; la nueva migración y el acceso de usuario real deben verificarse antes de certificar producción.
+
+- Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor.
+
+- Al desvincular un escudo institucional puede eliminarse solo su archivo dedicado sin referencias, si el gestor autorizado confirma la retirada y la capacidad está disponible. No se borra el logo oficial ni se modifica un retrato privado.
