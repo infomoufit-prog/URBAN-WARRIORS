@@ -21,15 +21,15 @@ for(const width of [390,768,1280]){
  });
  await page.click('.kx-usage-help-launcher');await page.waitForSelector('#kx-help-question');
  const ask=async q=>{await page.$eval('#kx-help-question',(e,v)=>{e.value=v;},q);await page.$eval('[data-help-composer]',e=>e.requestSubmit());};
- await ask('Crea un alumno');await page.waitForFunction(()=>document.querySelector('[data-assist-create-open]')||document.querySelector('[data-help-native-inline="student"]'));assert.equal(await page.evaluate(()=>calls.length),0);
- if(await page.$('[data-assist-create-cancel]')){await page.click('[data-assist-create-cancel]');await page.waitForFunction(()=>!document.querySelector('[data-assist-create-open]'));}
+ await ask('Crea un alumno');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('Necesito este dato: Nombre'));assert.equal(await page.evaluate(()=>calls.length),0);assert(!(await page.$('[data-help-tasks]')));
+ await ask('Cancelar');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('No se ha guardado nada'));
  await ask('Crea un evento y cobra 15 euros');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('No hay créditos'));assert.equal(await page.evaluate(()=>calls.length),0);assert(!(await page.$('[data-help-management-consent]:enabled')));
  await ask('Recuperar contraseña');await page.waitForFunction(()=>!document.querySelector('[data-help-composer] button[type=submit]').disabled);assert.equal(await page.evaluate(()=>calls.length),0);
- await page.click('[data-help-response-ai]');await ask('Recuperar contraseña QA-PRIVATE-TEXT');await page.waitForFunction(()=>!document.querySelector('[data-help-composer] button[type=submit]').disabled);assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]==='AI').length),0);await ask('Recuperar contraseña');await page.waitForFunction(()=>calls.some(c=>c[0]==='AI'));
+ await ask('Cómo recuperar contraseña: QA-PRIVATE-TEXT con IA');await page.waitForFunction(()=>!document.querySelector('[data-help-composer] button[type=submit]').disabled);assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]==='AI').length),0);await ask('Cómo recuperar contraseña con IA');await page.waitForFunction(()=>calls.some(c=>c[0]==='AI'));
  const sent=await page.evaluate(()=>calls.find(c=>c[0]==='AI'));assert.match(sent[1],/guía/i);assert.ok(!JSON.stringify(sent).includes('QA-PRIVATE-TEXT'));assert.deepEqual(sent[4],[]);
  await page.evaluate(()=>{qa.state.session.rol='alumno';qa.state.session.active_club_role='alumno';document.querySelector('#main-view').append(document.createElement('span'));});
  await page.waitForFunction(()=>document.querySelector('#kx-usage-help-panel').hidden);
- await page.click('.kx-usage-help-launcher');await ask('Crea un alumno');await page.waitForFunction(()=>document.querySelector('.kx-assist-creation')?.textContent.includes('no permite esa gestión'));assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]==='AI').length),1);
+ await page.click('.kx-usage-help-launcher');await ask('Crea un alumno');await page.waitForFunction(()=>document.querySelector('.kx-help-thread')?.textContent.includes('no tiene acceso'));assert.equal(await page.evaluate(()=>calls.filter(c=>c[0]==='AI').length),1);
  await page.evaluate(async()=>{
   const {mountOwnerLearning}=await import('/js/ui/assist-owner-learning.js'),{state}=await import('/js/core/state.js');
   const id='22222222-2222-2222-2222-222222222222';
