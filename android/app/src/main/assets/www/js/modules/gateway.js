@@ -1,3 +1,4 @@
+import {mountWebPushSettings} from '../core/web-push.js';
 import {mountPlatformLegalNotice,platformLegalNoticeLabels} from '../ui/platform-legal-notice.js';
 import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey} from '../core/workspace-location.js';
 import {accountSpacesTitle,accountCenterCopy} from '../i18n/r283-workspace-copy.js';
@@ -1336,6 +1337,7 @@ function organizeAccountSections({management=false,section=null}={}){
     const detail=document.createElement('details');detail.className='kx-account-panel';detail.dataset.accountPanel=item.key;
     detail.innerHTML=`<summary>${icon(item.symbol,{size:20})}<span>${esc(accountCenterCopy(item.label))}</span>${icon('chevronDown',{size:16})}</summary><div class="kx-account-panel-body"></div>`;
     const body=detail.querySelector('.kx-account-panel-body');
+    if(item.key==='settings'){const pushAccount=client.session?.user?.id;void mountWebPushSettings(body,{account:pushAccount,rpc:(name,args)=>client.rpc(name,args),locale:document.documentElement.lang,current:()=>!!pushAccount&&client.session?.user?.id===pushAccount&&!state.session?.support_mode});}
     if(item.key==='identities'){if(filters)body.append(filters);if(invite)body.append(invite);const onboarding=root.querySelector('[data-profile-onboarding]');if(onboarding)body.append(onboarding);}
     if(item.key==='settings'&&accountActions){
       const privateDetails=document.createElement('div');privateDetails.className='kx-account-private-info';

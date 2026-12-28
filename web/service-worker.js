@@ -47,3 +47,20 @@ self.addEventListener('fetch',event=>{
   if(url.pathname.startsWith(new URL('assets/',self.registration.scope).pathname)&&!req.headers.has('range'))event.respondWith((async()=>{const cache=await caches.open(STATIC_CACHE);const hit=await cache.match(req);if(hit)return hit;const res=await fetch(req);const control=res.headers.get('cache-control')||'',vary=res.headers.get('vary')||'',type=res.headers.get('content-type')||'';if(res.status===200&&!res.redirected&&!/^text\/html\b/i.test(type)&&!/(?:^|,)\s*(?:private|no-store)\b/i.test(control)&&!/(?:^|,)\s*(?:authorization|cookie|\*)\s*(?:,|$)/i.test(vary)){try{await cache.put(req,res.clone());}catch{}}return res;})());
 });
 
+
+// A push contains no user, club, conversation or financial details. The app
+// reauthorizes the session and its inbox after every click.
+self.addEventListener('push',event=>event.waitUntil((async()=>{
+  let kind='notice';try{kind=event.data?.json()?.kind==='message'?'message':'notice'}catch{}
+  const copy={es:['Tienes mensajes nuevos en KOMBAX.','Tienes una nueva notificación en KOMBAX.'],en:['You have new messages in KOMBAX.','You have a new KOMBAX notification.'],fr:['Vous avez de nouveaux messages sur KOMBAX.','Vous avez une nouvelle notification KOMBAX.'],pt:['Tem novas mensagens no KOMBAX.','Tem uma nova notificação KOMBAX.'],it:['Hai nuovi messaggi in KOMBAX.','Hai una nuova notifica KOMBAX.'],de:['Du hast neue Nachrichten in KOMBAX.','Du hast eine neue KOMBAX-Mitteilung.'],th:['คุณมีข้อความใหม่ใน KOMBAX','คุณมีการแจ้งเตือนใหม่ใน KOMBAX'],fil:['May mga bagong mensahe ka sa KOMBAX.','May bagong abiso ka sa KOMBAX.']};
+  const language=String(self.navigator?.language||'es').split('-')[0];
+  const text=(copy[language]||copy.es)[kind==='message'?0:1];
+  await self.registration.showNotification('KOMBAX',{body:text,tag:'kx-'+kind,icon:'/assets/icons/icon-192.png',data:{kind}});
+})()));
+self.addEventListener('notificationclick',event=>event.waitUntil((async()=>{
+  event.notification.close();
+  const target=new URL(event.notification.data?.kind==='message'?'#conversations':'#notifications',self.registration.scope);
+  const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  const app=clients.find(c=>new URL(c.url).origin===target.origin&&new URL(c.url).pathname===target.pathname);
+  if(app){await app.navigate(target.href);await app.focus()}else await self.clients.openWindow(target.href);
+})()));

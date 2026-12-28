@@ -1,3 +1,4 @@
+import {markPushSeen} from '../core/web-push.js';
 import {state} from '../core/state.js';
 import {backend} from '../core/backend.js';
 import {accountContextChanged} from '../core/account-context.js';
@@ -33,6 +34,7 @@ export async function mountEventInformation(host,eventId,{subject=null,api=backe
    if(status.joined!==true){controls.append(button('join',()=>void mutate('join',{consent:'event-info-v1'}),true));return;}
    controls.append(button('refresh',()=>{if(!busy)void draw()}));
    const history=await rpc('history');if(!live()||seq!==renderSeq)return;if(!Array.isArray(history))throw Error('EVENT_INFORMATION_HISTORY');
+   markPushSeen((name,args)=>api.globalWriteRpc(name,args),'event_info',eventId,history,live);
    messages.append(el('small',C('recent')));
    if(!history.length)messages.append(el('p',C('empty')));
    for(const m of history){if(!UUID.test(String(m.id))||typeof m.body!=='string')continue;

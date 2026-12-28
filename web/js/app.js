@@ -206,7 +206,7 @@ async function refreshHeaderSummary({announce=true}={}){
       if(announce&&unreadItems)toast(unreadGroups===1?`Tienes ${unreadItems} aviso${unreadItems===1?'':'s'} en 1 grupo pendiente`:`Tienes ${unreadItems} avisos en ${unreadGroups} grupos pendientes`);
     }else if(announce&&latestId&&latestId!==knownLatestNotificationId&&(!knownLatestNotificationAt||latestAt>knownLatestNotificationAt)){
       const title=String(data.club_latest_title||'Nueva notificación');toast(`Nueva notificación: ${title}`);
-      if('Notification' in window&&Notification.permission==='granted'&&document.hidden){try{new Notification(title,{body:String(data.club_latest_body||'Tienes una nueva notificación.'),icon:'./assets/icons/icon-192.png'})}catch{}}
+      if(!('PushManager' in window)&&'Notification' in window&&Notification.permission==='granted'&&document.hidden){try{new Notification('KOMBAX',{body:'Tienes una nueva notificación en KOMBAX.',icon:'./assets/icons/icon-192.png'})}catch{}}
     }
     knownLatestNotificationId=latestId;knownLatestNotificationAt=latestAt;notificationPrimed=true;
     const afterSignature=`${state.unreadNotificationCount||0}:${state.unreadKombaxCount||0}:${state.unreadMessageCount||0}:${knownLatestNotificationId}:${knownLatestNotificationAt}`;

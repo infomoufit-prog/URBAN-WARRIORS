@@ -923,7 +923,9 @@
         "En revisión aislada DEMO 20211, las comunicaciones del evento tienen borrador, aprobación, simulación y lectura con destinatarios exclusivamente de demostración. Nunca envía ni contacta personas reales. Revisar identidad, evento, ámbito y confirmación; si falta autorización, detener y remitir al responsable.",
         "Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia.",
         "Crear comunicación desde Mi Club abre Nueva publicación: noticia, evento, clase o cartel con texto, imagen JPG/PNG/WebP/GIF hasta 5 MB y audiencia Todo el club, Familias y alumnado o Monitores. Revisa antes de guardar borrador, programar o publicar; para grupos concretos usa Mensajería. Los carteles del bucket público no deben contener datos personales o documentos privados.",
-        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo."
+        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.",
+        "En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.",
+        "Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar."
       ],
       "rules": [
         "Diferencia comunicaciones oficiales de publicaciones sociales.",
@@ -1240,7 +1242,9 @@
       "steps": [
         "Abre Notificaciones y revisa los grupos de avisos.",
         "Marca como leídos los informativos que ya hayas revisado.",
-        "Abre individualmente los avisos que requieren acción."
+        "Abre individualmente los avisos que requieren acción.",
+        "En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.",
+        "Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar."
       ],
       "rules": [
         "“Marcar todo como leído” no debe ocultar notificaciones que requieren una acción real.",
@@ -1295,7 +1299,9 @@
       "steps": [
         "Pulsa Instalar Kombax en la portada, sin registrarte, o abre Instalar app desde el menú.",
         "Instala la PWA desde el navegador compatible o utiliza el canal Android del club.",
-        "Gestor/Coordinación/Secretaría pueden abrir el cartel genérico y completar QR/código cuando proceda."
+        "Gestor/Coordinación/Secretaría pueden abrir el cartel genérico y completar QR/código cuando proceda.",
+        "En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.",
+        "Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar."
       ],
       "rules": [
         "El cartel es genérico para cualquier club y no contiene nombres fijos de un tenant.",
@@ -1338,7 +1344,9 @@
         "Retirar consentimiento del carnet privado del club sigue disponible desde Privacidad y soporte de tu cuenta aun si perdiste el vínculo, cuando la capacidad de retirada esté activada. La revocación no permite emitir otra copia sin consentimiento vigente; la foto local no se sube a ningún bucket. La foto local solo se habilita con la capacidad correspondiente y autorización específica de retrato; la retirada continúa disponible independientemente.",
         "La información de privacidad y los derechos se muestran en la vinculación personal, junto con la política vigente del club. El permiso de carnet, impresión y publicación pública no se confunden con la vinculación. Las autorizaciones de tutor pendientes y consentimientos vigentes pueden retirarse desde Gestionar cuenta → Privacidad y soporte, incluso si se desactiva emisión.",
         "El titular o tutor puede retirar el permiso de almacenamiento persistente del retrato privado; la retirada invalida nuevas cargas y pone en cola la eliminación privada del archivo. La función debe estar disponible con su permiso de retirada, incluso si se desactiva la emisión.",
-        "En Gestionar cuenta → Privacidad y soporte, revisa las autorizaciones de fotografía de alta/vinculación. Puedes retirar el uso privado y la intención de publicación por separado; el permiso de impresión con foto queda retirado junto con el privado. La cuenta y la vinculación permanecen. La retirada de una intención no equivale a borrar una publicación pública ya existente: utiliza su propia opción de retirada."
+        "En Gestionar cuenta → Privacidad y soporte, revisa las autorizaciones de fotografía de alta/vinculación. Puedes retirar el uso privado y la intención de publicación por separado; el permiso de impresión con foto queda retirado junto con el privado. La cuenta y la vinculación permanecen. La retirada de una intención no equivale a borrar una publicación pública ya existente: utiliza su propia opción de retirada.",
+        "En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.",
+        "Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar."
       ],
       "rules": [
         "Autorización de imagen y normas de comunidad son consentimientos diferenciados.",
@@ -1621,7 +1629,9 @@
       "steps": [
         "Abre Notificaciones.",
         "Marca como leídos los avisos informativos que ya hayas revisado.",
-        "Abre individualmente cualquier notificación que requiera una acción."
+        "Abre individualmente cualquier notificación que requiera una acción.",
+        "En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.",
+        "Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar."
       ],
       "rules": [
         "“Marcar todo como leído” no elimina las acciones pendientes importantes.",
@@ -1719,7 +1729,9 @@
       "steps": [
         "Abre Instalar app.",
         "Acepta el cuadro del navegador si aparece. En iPhone, desde Safari usa Compartir → Añadir a pantalla de inicio y activa Abrir como app web si aparece.",
-        "Una vez instalada, entra con la misma cuenta de tu club."
+        "Una vez instalada, entra con la misma cuenta de tu club.",
+        "En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.",
+        "Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar."
       ],
       "rules": [
         "La instalación no crea una cuenta nueva ni cambia tus permisos.",

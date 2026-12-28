@@ -17,6 +17,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
+      - name: Web Push Edge compatibility
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kx-deno" --no-audit --no-fund deno@2.5.6
+          DENO="$RUNNER_TEMP/kx-deno/node_modules/.bin/deno"
+          "$DENO" check --no-lock --node-modules-dir=none supabase/functions/notification-dispatch/index.ts supabase/functions/payment-reminders/index.ts
       - run: npm run release:build
   browser:
     if: github.ref == 'refs/heads/fix/club-card-simple-20261228'

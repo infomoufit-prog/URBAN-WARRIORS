@@ -1,3 +1,4 @@
+import { allowedPushAccounts } from '../_shared/push-preferences.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.112.3'
 import { importPKCS8, SignJWT } from 'npm:jose@6.2.9'
 import { authorizeCronRequest, jsonResponse, validIsoDate, validUuid } from '../_shared/cron-security.ts'
@@ -203,6 +204,7 @@ Deno.serve(async (request) => {
       }
 
       for (const notification of notifications || []) {
+        if(!(await allowedPushAccounts(supabase,[notification.perfil_id],String(notification.tipo||'cuota'))).length)continue;
         const tokens = devicesByProfile.get(notification.club_id+':'+notification.perfil_id) || []
         if (!tokens.length) continue
         const {data:membership,error:membershipError}=await supabase.from('miembros_club').select('perfil_id').eq('club_id',notification.club_id).eq('perfil_id',notification.perfil_id).eq('activo',true).limit(1)
