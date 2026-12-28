@@ -1,3 +1,6 @@
+import {memberSportDocAgeCopy as DOCAGE} from '../i18n/member-sport-doc-age-copy.js';
+import {memberSportAgeCopy as AGE} from '../i18n/member-sport-age-copy.js';
+import {memberSportCopy as MS} from '../i18n/member-sport-record-copy.js';
 import {sportRecordCopy as recordCopy} from '../i18n/sport-record-copy.js';
 import {accountContextKey} from '../core/account-context.js';
 import { state } from '../core/state.js';
@@ -125,6 +128,10 @@ export async function openClubFighterDrafts(clubId){
       const updated=await refresh();if(!live())return;
       if(verify)msg.textContent=verify(result,updated)?F('draftSaved'):F('draftUnconfirmed');
     }catch(error){if(live()&&turn===generation){msg.textContent=draftError(error);b.disabled=false;}}};actions.append(b);};
+    if(releaseReady('memberSportRecord20237')){
+      const internal=document.createElement('button');internal.type='button';internal.className='btn btn-primary btn-sm';internal.dataset.memberSportRecord='';internal.textContent=MS('entry');internal.onclick=()=>{if(live())void import('./member-sport-record.js').then(m=>live()&&m.openMemberSportRecord(clubId,row.id));};actions.append(internal);
+      if(row.eligibility==='minor')meta.textContent=MS('minorPrivate');
+    }
     const hasDraft=row.status==='requested'&&isId(row.draft_id);
     const editable=row.eligibility!=='minor'&&(row.can_propose===true||hasDraft&&row.can_edit!==false);
     if(editable){
@@ -219,6 +226,8 @@ export async function openClubFighterDelegation(){
   const host=wrap.querySelector('[data-delegation-list]'),grants=list(data.grants),active=grants.find(g=>g.active===true);
   const add= (title,action,callback)=>{const a=document.createElement('article'),label=document.createElement('strong'),b=document.createElement('button');label.textContent=title;b.textContent=action;b.type='button';b.className='btn btn-ghost btn-sm';b.onclick=()=>{if(current()&&wrap.isConnected)callback();};a.append(label,b);host.append(a);};
   if(active&&isId(active.id))add(String(active.club_name)+' · '+D('statusGranted')+(active.valid_until?' · '+D('until')+': '+String(active.valid_until):''),D('withdraw'),()=>confirmDialog(D('withdraw'),D('withdrawConfirm'),async()=>{if(!current())throw Error(D('review'));if(await write('kx_club_fighter_revoke_v1',{p_grant:active.id})!==true)throw Error(D('review'));if(current())toast(D('statusInactive'),'ok');},{confirmText:D('withdraw'),danger:true}));
+  if(active&&isId(active.id)&&releaseReady('memberSportAgeEvidence20237'))add(String(active.club_name),AGE('title'),()=>{void import('../ui/member-sport-age-review.js').then(m=>current()&&wrap.isConnected&&m.openMemberSportAgeChoice(active.id)).catch(()=>{});});
+  if(active&&isId(active.id)&&releaseReady('memberSportDocumentAge20237'))add(String(active.club_name),DOCAGE('title'),()=>{void import('../ui/member-sport-doc-age-review.js').then(m=>current()&&wrap.isConnected&&m.openMemberSportDocAgeHolder(active.id)).catch(()=>{});});
   // A stale grant can remain revoked/invalid; withdrawal independent of member linkage.
   for(const g of grants.filter(g=>g.active!==true&&g.revoked!==true&&isId(g.id)))add(String(g.club_name)+' · '+D('statusInactive'),D('withdraw'),()=>confirmDialog(D('withdraw'),D('withdrawConfirm'),async()=>{if(!current())throw Error(D('review'));await write('kx_club_fighter_revoke_v1',{p_grant:g.id});}));
   if(!active&&releaseReady('clubFighterDelegation20220'))for(const club of list(data.clubs).filter(c=>isId(c.club_id)&&isId(c.socio_id))){

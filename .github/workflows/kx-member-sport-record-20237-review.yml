@@ -1,0 +1,61 @@
+name: KOMBAX club member sports record isolated review
+on:
+  push:
+    branches: [review/member-sports-record-20237]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node scripts/test-club-member-sport-record-20237-isolated.mjs
+      - run: node scripts/test-member-sport-public-transition-contract-20237.mjs
+      - run: node scripts/test-member-sport-adult-evidence-20237-isolated.mjs
+      - run: node scripts/test-member-sport-document-age-20237-isolated.mjs
+      - run: node scripts/test-member-sport-transition-pointer-20237-isolated.mjs
+      - run: node scripts/test-member-sport-directory-projection-20237-isolated.mjs
+      - run: node scripts/test-club-fighter-drafts-isolated.mjs
+      - run: node scripts/test-sport-record-scope-20236-isolated.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          export KX_MEMBER_DIRECTORY_FIXTURE="$RUNNER_TEMP/member-directory-fixture.json"
+          export KX_MEMBER_DIRECTORY_SCREENSHOTS="$RUNNER_TEMP/member-directory-screenshots"
+          node scripts/test-member-sport-directory-projection-20237-isolated.mjs
+          node scripts/test-member-sport-directory-20237-browser.cjs
+          node scripts/test-club-member-sport-record-20237-browser.cjs
+          node scripts/test-member-sport-age-evidence-20237-browser.cjs
+          node scripts/test-member-sport-document-age-20237-browser.cjs
+          node scripts/test-sport-record-scope-20236-browser.cjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: member-directory-DEMO-visuals
+          path: ${{ runner.temp }}/member-directory-screenshots
+          if-no-files-found: warn
+          retention-days: 7

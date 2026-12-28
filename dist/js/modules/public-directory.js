@@ -80,7 +80,7 @@ function fullDetails(r){
 }
 const printLabels={es:'Imprimir / Guardar PDF',en:'Print / Save PDF',fr:'Imprimer / Enregistrer PDF',pt:'Imprimir / Guardar PDF',it:'Stampa / Salva PDF',de:'Drucken / PDF speichern',th:'พิมพ์ / บันทึก PDF',fil:'I-print / I-save bilang PDF'};
 function printPublicCard(slug){
- if(fixture||!/^kx-[a-f0-9]{32}$/.test(slug))return;
+ if(fixture||! /^(kx|km)-[a-f0-9]{32}$/.test(slug))return;
  const popup=window.open('','_blank','width=800,height=1000');if(!popup)return;popup.opener=null;
  const version=cardSeq;const current=()=>dialog.open&&cardSeq===version&&topRow?.slug===slug&&!popup.closed;
  const close=()=>{try{if(!popup.closed){popup.document.body?.replaceChildren();popup.close();}}catch{}};
