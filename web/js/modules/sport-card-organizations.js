@@ -19,6 +19,12 @@ export async function openSportsOrganizationDrafts(orgId,kind,{isCurrent=()=>tru
  const {wrap}=openDetail({title:c(0),subtitle:c(1),body:'<form data-org-find><label>'+esc(c(2))+' <input type="search" name="q" maxlength="80"></label><button class="btn btn-ghost">'+esc(c(2))+'</button></form><p data-org-status role="status"></p><div data-org-roster class="kx-fed-table"></div>'});
  const mode={p_org:orgId,p_kind:kind};const form=wrap.querySelector('[data-org-find]'),msg=wrap.querySelector('[data-org-status]'),roster=wrap.querySelector('[data-org-roster]');let turn=0;
  const live=()=>wrap.isConnected&&state.session===actor&&accountContextKey(state.session)===context&&!state.session?.support_mode&&isCurrent();
+ if(kind==='federacion'&&releaseReady('federationDirectoryDelegation20234')&&releaseReady('federationDirectoryDelegationWithdrawals20234')){
+  const {federationDirectoryCopy}=await import('../i18n/federation-directory-publication-copy.js');
+  if(live()){const publish=document.createElement('button');publish.type='button';publish.className='btn btn-primary';publish.dataset.fedDirectoryOpen='';publish.textContent=federationDirectoryCopy('entry');form.before(publish);
+  publish.onclick=async()=>{if(!live())return;const m=await import('./federation-directory-publication.js');if(live())await m.openFederationDirectoryPublication(orgId,{isCurrent});};}
+ }
+
  async function load(query=''){
   if(!live())return;
   const n=++turn;roster.replaceChildren();msg.textContent='';
