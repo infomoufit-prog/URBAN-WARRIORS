@@ -1,9 +1,10 @@
 import {enrollmentSheetCopy as C} from '../i18n/enrollment-sheet-copy.js';
+import {localeTag} from '../i18n/formatters.js';
 
 export const enrollmentSheetApi=name=>'app_kx_enrollment_sheet_'+name+'_20235';
 const clean=v=>String(v??'').trim();
-export const dateES=v=>!v?C.dash:/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('/'):new Date(v).toLocaleString('es-ES',{timeZone:'Europe/Madrid'})+' (Madrid)';
-export const money=v=>v==null?C.dash:Number(v).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+export const dateES=v=>!v?C.dash:/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('/'):new Date(v).toLocaleString(localeTag('es'),{timeZone:'Europe/Madrid'})+' (Madrid)';
+export const money=v=>v==null?C.dash:Number(v).toLocaleString(localeTag('es'),{style:'currency',currency:'EUR'});
 export const choice=v=>v===true?C.yes:v===false?C.no:C.notChosen;
 export const relationship=v=>({titular:C.self,madre:C.mother,padre:C.father,tutor_legal:C.guardianRole})[v]||C.dash;
 export const sha256Bytes=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
