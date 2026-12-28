@@ -46,7 +46,7 @@ begin
  if p_action='list' then
   return jsonb_build_object('event_id',p_event_id,'drafts',coalesce((select jsonb_agg(to_jsonb(x)-'created_by'-'updated_by' order by x.updated_at desc) from (select * from kx_event_promotions_private.drafts where event_id=p_event_id and status='draft' order by updated_at desc limit 100) x),'[]'::jsonb));
  end if;
- if p_action not in ('save','archive') or p_payload is null or jsonb_typeof(p_payload)<>'object' then raise exception 'PROMOTION_INVALID';end if;
+ if p_action is null or p_action not in ('save','archive') or p_payload is null or jsonb_typeof(p_payload)<>'object' then raise exception 'PROMOTION_INVALID';end if;
  if exists(select 1 from jsonb_object_keys(p_payload) k where k not in ('id','revision','kind','sponsor_id','media_id','title','description','instructions','prize','prize_count','starts_at','ends_at','draw_at')) then raise exception 'PROMOTION_INVALID';end if;
  v_id:=nullif(p_payload->>'id','')::uuid;v_revision:=nullif(p_payload->>'revision','')::integer;
  -- Serialize limits and edits within a single event. No cross-event upsert.
