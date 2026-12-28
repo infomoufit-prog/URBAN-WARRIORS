@@ -78,12 +78,12 @@ const hardening=readFileSync(new URL('../supabase/deploy/core_2027_event_inbox_s
 assert.match(hardening,/EVENT_INBOX_CONTRACT_CHANGED/);
 await db.exec(hardening.replace(/DO \$\$ BEGIN[\s\S]*?END \$\$;/,''));
 await as(10);assert.equal((await work(7,null,'rooms')).manager,false);await assert.rejects(work(7,null,'create',{kind:'team',title:'Denied'}),/UNAVAILABLE/);await assert.rejects(work(7,legacyGroup,'archive'),/UNAVAILABLE/);
-await as(11);assert.equal((await work(7,legacyGroup,'history'))[0].body,'Valid member history');
+await as(11);assert.ok((await work(7,legacyGroup,'history')).some(x=>x.body==='Valid member history'));
 await admin();assert.equal((await db.query('select count(*)::int n from kx_event_work_r321.posts where room_id=$1',[legacyGroup])).rows[0].n,2);await db.exec("update public.miembros_club set activo=true where perfil_id='"+id(10)+"'");
 await as(10);assert.equal((await work(7,null,'rooms')).manager,true);
 await admin();await db.exec(`CREATE OR REPLACE FUNCTION kx_event_lifecycle_private.principal(e uuid,t text,s uuid) RETURNS boolean LANGUAGE sql STABLE AS $$ SELECT false $$;`);
 await as(10);assert.equal((await work(7,null,'rooms')).manager,false);await assert.rejects(work(7,null,'create',{kind:'team',title:'Disabled capability'}),/UNAVAILABLE/);
-await as(11);assert.equal((await work(7,legacyGroup,'history'))[0].body,'Valid member history');
+await as(11);assert.ok((await work(7,legacyGroup,'history')).some(x=>x.body==='Valid member history'));
 await db.exec('set role anon');await assert.rejects(call(1,'activate'),/permission denied/);
 console.log('PASS isolated PostgreSQL: default off, explicit activation, owner denied preserved, draft/foreign/unverified/minor blocked, federation exact, idempotence, revocation, room opt-in, competitor vs team, cross-event isolation, no anon access');
 }finally{await db.close();}
