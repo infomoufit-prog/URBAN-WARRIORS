@@ -31,9 +31,10 @@ export function eventPromotionPayload(kind,values,event,current=null){
  return {...(current?{id:current.id,revision:current.revision}:{}),kind,title,sponsor_id,media_id,description:trim(values.description,3000),instructions:trim(values.instructions,6000),prize:kind==='giveaway'?trim(values.prize,1200):'',prize_count,starts_at,ends_at,draw_at};
 }
 export async function openEventPromotions(event,{kind='giveaway',onMedia,onPartners,onSponsorship}={}){
- if(!releaseReady('eventPromotions2027')||!state.session?.id||!uuid.test(event?.id)||!event?.can_manage||!['giveaway','sponsor'].includes(kind))return;
+ if(!releaseReady('eventPromotions2027')||state.session?.support_mode||!state.session?.id||!uuid.test(event?.id)||!event?.can_manage||!['giveaway','sponsor'].includes(kind))return;
+ if(!document.getElementById('kx-event-promotions-css')){const link=document.createElement('link');link.id='kx-event-promotions-css';link.rel='stylesheet';link.href=new URL('../../css/event-promotions-studio.css',import.meta.url).href;document.head.appendChild(link);}
  const eventId=event.id,scope=accountContextKey(state.session),actor=state.session.id;
- const sameScope=()=>state.session?.id===actor&&accountContextKey(state.session)===scope&&releaseReady('eventPromotions2027');
+ const sameScope=()=>!state.session?.support_mode&&state.session?.id===actor&&accountContextKey(state.session)===scope&&releaseReady('eventPromotions2027');
  const title=kind==='giveaway'?'Sorteos Premium':'Patrocinadores Premium';
  const modal=openDetail({title,subtitle:String(event.nombre||'KOMBAX Events'),body:'<div class="loading-card" role="status">Cargando espacio…</div>',width:'820px',closeMode:'back',className:'kx-event-promotions-modal'});
  const wrap=modal.wrap,host=wrap.querySelector('.detail-modal-body');
