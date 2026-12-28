@@ -1,3 +1,4 @@
+import {sponsorWorkspaceCopy} from '../i18n/event-sponsor-workspace-copy.js';
 import {backend} from '../core/backend.js';
 import {repos} from '../core/repositories.js';
 import {state} from '../core/state.js';
@@ -67,6 +68,7 @@ export async function openEventPromotions(event,{kind='giveaway',onMedia,onPartn
    '<section class="card"><h3>Borradores ('+own.length+')</h3>'+(own.map(x=>'<article class="kx-promo-row"><div><strong>'+esc(x.title)+'</strong><p>Borrador · '+esc(sponsors.find(s=>s.id===x.sponsor_id)?label(sponsors.find(s=>s.id===x.sponsor_id)):'Organizador / marca no disponible')+'</p></div><div class="kx-promo-actions"><button type="button" class="btn btn-ghost btn-sm" data-edit="'+esc(x.id)+'">Editar</button><button type="button" class="btn btn-ghost btn-sm" data-archive="'+esc(x.id)+'">Archivar</button></div></article>').join('')||'<p>Todavía no hay borradores.</p>')+'</section>';
   host.querySelector('[data-promo-partners]').onclick=()=>{if(valid())onPartners?.(fresh)};
   host.querySelector('[data-promo-proposals]').onclick=()=>{if(valid())onSponsorship?.(fresh)};
+  if(kind==='sponsor'&&releaseReady('eventSponsorWorkspace2027')){const b=document.createElement('button');b.type='button';b.className='btn btn-primary';b.dataset.sponsorWorkspace='';b.textContent=sponsorWorkspaceCopy('title');host.querySelector('[data-promo-proposals]').parentElement.appendChild(b);b.onclick=async()=>{if(!valid())return;try{const m=await import('./event-sponsor-workspace.js');if(valid())await m.openEventSponsorWorkspace({event:fresh});}catch{if(valid())toast(sponsorWorkspaceCopy('unavailable'),'error');}};}
   host.querySelector('[data-promo-media]').onclick=()=>{if(valid())onMedia?.(fresh)};
   host.querySelector('[data-promo-refresh]').onclick=async()=>{if(busy||!valid())return;try{const next=await repos.kombaxEvents.detail(eventId);if(!valid())return;if(!next?.can_manage||next.id!==eventId)throw Error();fresh=next;const select=host.querySelector('[name="media_id"]'),value=select.value;editing={...(editing||{}),media_id:value};select.innerHTML=mediaOptions();}catch{if(valid())error('No se pudieron actualizar las fotos.');}};
   host.querySelector('[data-promo-new]').onclick=()=>{editing=null;render()};
