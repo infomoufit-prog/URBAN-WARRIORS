@@ -65,7 +65,7 @@ export class SupabaseClient {
     if(useAuth&&!authPath)await this.fresh();assertScope();
     const ctrl=new AbortController(); const timeout=setTimeout(()=>ctrl.abort(),Number(opts.timeoutMs||25000));
     let res;
-    try{res=await fetch(`${this.url}${path}`,{...opts,signal:opts.signal||ctrl.signal,headers:this.headers(opts.headers,useAuth,{prefer:path.startsWith('/rest/v1/')})});}
+    try{res=await fetch(`${this.url}${path}`,{...opts,cache:'no-store',credentials:'omit',redirect:'error',signal:opts.signal||ctrl.signal,headers:this.headers(opts.headers,useAuth,{prefer:path.startsWith('/rest/v1/')})});}
     catch(e){if(e?.name==='AbortError')throw new Error('La operación ha superado el tiempo de espera y no se considera confirmada.');throw e;}
     finally{clearTimeout(timeout)}
     const text=await res.text();assertScope(); let body=null; if(text){try{body=JSON.parse(text)}catch{body=text}}
@@ -93,24 +93,25 @@ export class SupabaseClient {
   async rpc(name,payload={},assertCurrent=null){return this.request(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(payload),assertCurrent})}
   async invokeFunction(name,payload={},timeoutMs=30000,assertCurrent=null){return this.request(`/functions/v1/${encodeURIComponent(name)}`,{method:'POST',body:JSON.stringify(payload),timeoutMs,assertCurrent})}
   async downloadFunction(name,payload={},timeoutMs=30000,retry=true){
-    await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();
+    const epoch=this.authEpoch;await this.fresh();this.#assertAuthEpoch(epoch);if(!this.session?.access_token)throw new AuthExpiredError();
     const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),Number(timeoutMs||30000));let res;
-    try{res=await fetch(`${this.url}/functions/v1/${encodeURIComponent(name)}`,{method:'POST',headers:{apikey:this.key,Authorization:`Bearer ${this.session.access_token}`,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});}
+    try{res=await fetch(`${this.url}/functions/v1/${encodeURIComponent(name)}`,{method:'POST',headers:{apikey:this.key,Authorization:`Bearer ${this.session.access_token}`,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});}
     catch(error){if(error?.name==='AbortError')throw new Error('La descarga ha superado el tiempo de espera.');throw error;}
     finally{clearTimeout(timer);}
-    if(res.status===401&&retry&&this.session?.refresh_token){await this.refresh();return this.downloadFunction(name,payload,timeoutMs,false);}
+    this.#assertAuthEpoch(epoch);
+    if(res.status===401&&retry&&this.session?.refresh_token){await this.refresh();this.#assertAuthEpoch(epoch);return this.downloadFunction(name,payload,timeoutMs,false);}
     if(!res.ok){const text=await res.text().catch(()=>'');let body=null;try{body=text?JSON.parse(text):null}catch{body=text}const message=body&&typeof body==='object'?[body.message,body.detail,body.error].filter(Boolean).join(' · '):String(body||`HTTP ${res.status}`);if(res.status===401){this.clear();throw new AuthExpiredError();}const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;throw err;}
-    return res.blob();
+    const blob=await res.blob();this.#assertAuthEpoch(epoch);return blob;
   }
   async upload(bucket,path,file,upsert=false,assertCurrent=null){
-    const actor=this.session?.user?.id;const check=()=>{if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor))throw Error('KX_ASSIST_CONTEXT_CHANGED');};check();
+    const epoch=this.authEpoch;const actor=this.session?.user?.id;const check=()=>{this.#assertAuthEpoch(epoch);if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor))throw Error('KX_ASSIST_CONTEXT_CHANGED');};check();
     await this.fresh();check(); if(!this.session?.access_token)throw new AuthExpiredError();
     const url=`${this.url}/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`;
     const ctrl=new AbortController();const timeoutMs=Math.min(120000,Math.max(30000,30000+Math.ceil(Number(file.size||0)/262144)*1000));const timeout=setTimeout(()=>ctrl.abort(),timeoutMs);let res;
-    try{res=await fetch(url,{method:'POST',headers:{apikey:this.key,Authorization:`Bearer ${this.session.access_token}`,'Content-Type':file.type||'application/octet-stream','x-upsert':upsert?'true':'false'},body:file,signal:ctrl.signal});}
+    try{res=await fetch(url,{method:'POST',headers:{apikey:this.key,Authorization:`Bearer ${this.session.access_token}`,'Content-Type':file.type||'application/octet-stream','x-upsert':upsert?'true':'false'},body:file,cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});}
     catch(error){if(error?.name==='AbortError')throw new Error('La subida ha superado el tiempo de espera y no se considera confirmada.');throw new Error('No se pudo conectar con Storage para subir el archivo. Comprueba la conexión e inténtalo de nuevo.');}
     finally{clearTimeout(timeout);}
-    const body=await res.json().catch(()=>({})); if(!res.ok)throw new Error(body.message||body.error||`Storage HTTP ${res.status}`);return body;
+    const body=await res.json().catch(()=>({}));check(); if(!res.ok)throw new Error(body.message||body.error||`Storage HTTP ${res.status}`);return body;
   }
   async uploadResumable(bucket,path,file,{upsert=false,onProgress=null}={}){
     const epoch=this.authEpoch;const check=()=>this.#assertAuthEpoch(epoch);
