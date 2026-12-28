@@ -1,3 +1,6 @@
+import {qrReaderAvailable} from '../core/qr-reader-center-model.js';
+import {qrReaderCenterCopy} from '../i18n/qr-reader-center-copy.js';
+import {captureCommerceContext} from '../core/commerce-context-guard.js';
 import {clubAreasHtml,clubAreaNavigationHtml,bindClubAreaNavigation} from './club-area-navigation.js';
 import { personalNavigationHtml, bindPersonalNavigation, clearPersonalWorkspaceNavigation, messagingNavHtml } from './personal-navigation.js';
 import {watchContentVisibility} from '../core/content-visibility.js';
@@ -104,6 +107,24 @@ export function setAppHtml(html){
       }
     }
     bindPersonalNavigation(app);
+    if(qrReaderAvailable(state.session)){
+      const nav=app.querySelector('.nav-global,.kx-personal-sidebar nav');
+      if(nav&&!nav.querySelector('[data-kx-qr-reader-entry]')){
+        const entry=document.createElement('button');entry.type='button';entry.className='nav-item nav-primary';entry.dataset.kxQrReaderEntry='';
+        entry.innerHTML='<span aria-hidden="true">'+icon('qr',{size:20})+'</span><b>'+esc(qrReaderCenterCopy('title'))+'</b>';
+        nav.insertBefore(entry,nav.querySelector('.kx-personal-account')||null);
+        entry.addEventListener('click',async()=>{
+          const valid=captureCommerceContext();if(!valid()||entry.disabled)return;
+          if(app.querySelector('.app-shell.sidebar-open'))app.querySelector('#sidebar-scrim')?.click();
+          if(app.querySelector('.kx-personal-shell.menu-open'))app.querySelector('[data-kx-personal-menu-close]')?.click();
+          entry.disabled=true;
+          try{const {openQrReaderCenter}=await import('./qr-reader-center.js');if(valid()&&entry.isConnected)openQrReaderCenter();}
+          catch{if(valid())toast(qrReaderCenterCopy('unavailable'),'warning');}
+          finally{if(entry.isConnected)entry.disabled=false;}
+        });
+      }
+    }
+
   }
   requestAnimationFrame(()=>{app.classList.add('app-view-enter');enhanceSubviewExitControls(app);});
 }
