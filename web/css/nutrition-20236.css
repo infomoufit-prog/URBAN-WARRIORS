@@ -63,3 +63,5 @@
 .kx-nutrition .nut-create-actions .btn-ghost{border-color:#548b79;color:#c5f6e1;background:#18372f}
 @media(max-width:720px){.kx-nutrition .nut-desktop-overview{display:none}.kx-nutrition .nut-evolution{display:block}}
 @media(max-width:430px){.kx-nutrition .nut-hero{padding:13px 15px}.kx-nutrition .nut-hero h2{margin-top:8px}.kx-nutrition .nut-period-tag{margin-top:6px}.kx-nutrition .nut-stat{padding:9px 10px;gap:3px}.kx-nutrition .nut-stat strong{font-size:1.35rem}.kx-nutrition .nut-stat small{font-size:.77rem;line-height:1.4}.kx-nutrition .nut-tabs{margin:8px 0}.kx-nutrition .nut-card{margin-top:10px}}
+.kx-nutrition .nut-log.is-weight{border-left-color:#b1a0e9}
+.kx-nutrition .nut-create-actions .btn-ghost:last-child{border-color:#8278b0;color:#e5ddff;background:#26253d}

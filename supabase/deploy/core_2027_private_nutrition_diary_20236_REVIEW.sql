@@ -9,11 +9,12 @@ create table kx_nutrition_private.consents(
 create table kx_nutrition_private.entries(
  id uuid primary key,owner_id uuid not null references public.perfiles(id) on delete cascade,
  scope_kind text not null check(scope_kind in ('member','competitor','prep')),scope_id uuid not null,
- kind text not null check(kind in ('meal','training')),day date not null,
+ kind text not null check(kind in ('meal','training','weight')),day date not null,
  meal text,food text,quantity numeric(12,3),unit text,method text,
- activity text,minutes int,intensity text,created_at timestamptz not null default now(),updated_at timestamptz not null default now(),revision int not null default 1,
- check((kind='meal' and meal in('breakfast','lunch','dinner','snack','other') and length(food) between 1 and 160 and quantity>0 and quantity<=100000 and unit in('g','kg','ml','l','unit','portion','cup','spoon','other') and (method is null or length(method)<=180) and activity is null and minutes is null and intensity is null) or
- (kind='training' and meal is null and food is null and quantity is null and unit is null and method is null and length(activity) between 1 and 120 and minutes between 1 and 1440 and intensity in('light','moderate','vigorous','unknown')))
+ activity text,minutes int,intensity text,weight_kg numeric(6,3),measurement_time time(0),created_at timestamptz not null default now(),updated_at timestamptz not null default now(),revision int not null default 1,
+ check(coalesce((kind='meal' and meal in('breakfast','lunch','dinner','snack','other') and length(food) between 1 and 160 and quantity>0 and quantity<=100000 and unit in('g','kg','ml','l','unit','portion','cup','spoon','other') and (method is null or length(method)<=180) and activity is null and minutes is null and intensity is null and weight_kg is null and measurement_time is null) or
+ (kind='training' and meal is null and food is null and quantity is null and unit is null and method is null and length(activity) between 1 and 120 and minutes between 1 and 1440 and intensity in('light','moderate','vigorous','unknown') and weight_kg is null and measurement_time is null) or
+ (kind='weight' and meal is null and food is null and quantity is null and unit is null and method is null and activity is null and minutes is null and intensity is null and weight_kg between 15 and 300 and measurement_time is not null),false))
 );
 create index nutrition_entry_scope on kx_nutrition_private.entries(owner_id,scope_kind,scope_id,day,id);
 create table kx_nutrition_private.grants(
@@ -105,7 +106,7 @@ create function kx_nutrition_private.valid_range(a date,b date) returns boolean 
  select a is not null and b is not null and a<=b and b-a<=61 and a>=current_date-interval '5 years' and b<=current_date
 $$;
 create function kx_nutrition_private.projection(x kx_nutrition_private.entries) returns jsonb language sql stable set search_path='' as $$
- select jsonb_build_object('id',x.id,'kind',x.kind,'day',x.day,'meal',x.meal,'food',x.food,'quantity',x.quantity,'unit',x.unit,'method',x.method,'activity',x.activity,'minutes',x.minutes,'intensity',x.intensity,'revision',x.revision)
+ select jsonb_build_object('id',x.id,'kind',x.kind,'day',x.day,'meal',x.meal,'food',x.food,'quantity',x.quantity,'unit',x.unit,'method',x.method,'activity',x.activity,'minutes',x.minutes,'intensity',x.intensity,'weight_kg',x.weight_kg,'measurement_time',to_char(x.measurement_time,'HH24:MI'),'revision',x.revision)
 $$;
 create function kx_nutrition_private.report(k text,i uuid,a date,b date) returns jsonb language plpgsql stable set search_path='' as $$
 declare s record; items jsonb; weigh jsonb; attended jsonb;n int;
@@ -155,7 +156,7 @@ begin
  return kx_nutrition_private.report(p_kind,p_id,p_from,p_to);
 end$$;
 create function public.app_kx_nutrition_mutate_20236(p_kind text,p_id uuid,p_operation text,p_data jsonb,p_request uuid) returns jsonb language plpgsql security definer set search_path='' as $$
-declare s record;o uuid:=auth.uid();h text;prev kx_nutrition_private.requests;row0 kx_nutrition_private.entries;r kx_nutrition_private.entries;g kx_nutrition_private.grants;rid uuid;rev int;day0 date;typ text;out jsonb;meal0 text;food0 text;qty numeric;unit0 text;method0 text;act0 text;mins int;intensity0 text;coach uuid;from0 date;to0 date;
+declare s record;o uuid:=auth.uid();h text;prev kx_nutrition_private.requests;row0 kx_nutrition_private.entries;r kx_nutrition_private.entries;g kx_nutrition_private.grants;rid uuid;rev int;day0 date;typ text;out jsonb;meal0 text;food0 text;qty numeric;unit0 text;method0 text;act0 text;mins int;intensity0 text;weight0 numeric;time0 time;coach uuid;from0 date;to0 date;
 begin
  if not kx_event_publication_private.session_live() or p_request is null or jsonb_typeof(p_data) is distinct from 'object' or octet_length(p_data::text)>10000 then raise exception 'NUTRITION_DENIED' using errcode='42501';end if;
  -- Revocation remains possible for the original grant owner even after losing
@@ -187,17 +188,21 @@ begin
    delete from kx_nutrition_private.entries where id=rid and owner_id=o;out:=jsonb_build_object('id',rid,'deleted',true);
   else
    day0:=(p_data->>'day')::date;typ:=p_data->>'kind';
-   if not kx_nutrition_private.valid_range(day0,day0) or typ is null or typ not in('meal','training') or (row0.id is not null and row0.kind<>typ) then raise exception 'NUTRITION_INVALID';end if;
+   if not kx_nutrition_private.valid_range(day0,day0) or typ is null or typ not in('meal','training','weight') or (row0.id is not null and row0.kind<>typ) then raise exception 'NUTRITION_INVALID';end if;
    if typ='meal' then meal0:=p_data->>'meal';food0:=btrim(coalesce(p_data->>'food',''));qty:=(p_data->>'quantity')::numeric;unit0:=p_data->>'unit';method0:=nullif(btrim(coalesce(p_data->>'method','')),'');
     if meal0 is null or meal0 not in('breakfast','lunch','dinner','snack','other') or length(food0) not between 1 and 160 or qty is null or qty<=0 or qty>100000 or scale(qty)>3 or unit0 is null or unit0 not in('g','kg','ml','l','unit','portion','cup','spoon','other') or length(coalesce(method0,''))>180 then raise exception 'NUTRITION_INVALID';end if;
-   else act0:=btrim(coalesce(p_data->>'activity',''));mins:=(p_data->>'minutes')::int;intensity0:=p_data->>'intensity';
+   elsif typ='training' then act0:=btrim(coalesce(p_data->>'activity',''));mins:=(p_data->>'minutes')::int;intensity0:=p_data->>'intensity';
     if length(act0) not between 1 and 120 or mins is null or mins not between 1 and 1440 or intensity0 is null or intensity0 not in('light','moderate','vigorous','unknown') then raise exception 'NUTRITION_INVALID';end if;
+   else
+    if p_data->>'measurement_time' is null or p_data->>'measurement_time' !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then raise exception 'NUTRITION_INVALID';end if;
+    time0:=(p_data->>'measurement_time')::time;weight0:=(p_data->>'weight_kg')::numeric;
+    if weight0 is null or weight0 not between 15 and 300 or scale(weight0)>3 or (day0+time0)>date_trunc('minute',now() at time zone 'Europe/Madrid') then raise exception 'NUTRITION_INVALID';end if;
    end if;
    if row0.id is null then
     if (select count(*) from kx_nutrition_private.entries where owner_id=o and day=day0)>=50 then raise exception 'NUTRITION_DAILY_LIMIT';end if;
-    insert into kx_nutrition_private.entries(id,owner_id,scope_kind,scope_id,kind,day,meal,food,quantity,unit,method,activity,minutes,intensity) values(rid,o,p_kind,p_id,typ,day0,meal0,food0,qty,unit0,method0,act0,mins,intensity0) returning * into r;
+    insert into kx_nutrition_private.entries(id,owner_id,scope_kind,scope_id,kind,day,meal,food,quantity,unit,method,activity,minutes,intensity,weight_kg,measurement_time) values(rid,o,p_kind,p_id,typ,day0,meal0,food0,qty,unit0,method0,act0,mins,intensity0,weight0,time0) returning * into r;
    else
-    update kx_nutrition_private.entries set day=day0,meal=meal0,food=food0,quantity=qty,unit=unit0,method=method0,activity=act0,minutes=mins,intensity=intensity0,updated_at=now(),revision=revision+1 where id=rid returning * into r;
+    update kx_nutrition_private.entries set day=day0,meal=meal0,food=food0,quantity=qty,unit=unit0,method=method0,activity=act0,minutes=mins,intensity=intensity0,weight_kg=weight0,measurement_time=time0,updated_at=now(),revision=revision+1 where id=rid returning * into r;
    end if;
    out:=kx_nutrition_private.projection(r);
   end if;
@@ -239,8 +244,7 @@ begin
  perform pg_advisory_xact_lock(hashtextextended('nutrition:'||auth.uid()::text,0));
  delete from kx_nutrition_private.entries where owner_id=auth.uid() and scope_kind=p_kind and scope_id=p_id;
  delete from kx_nutrition_private.grants where owner_id=auth.uid() and scope_kind=p_kind and scope_id=p_id;
- -- Idempotency receipts contain this person's own references; erase them.
- delete from kx_nutrition_private.requests where actor=auth.uid();
+ -- Keep minimal idempotency receipts until full consent withdrawal to prevent late replay.
  return true;
 end$$;
 create function public.app_kx_nutrition_consent_20236(p_kind text,p_id uuid,p_version text,p_confirm boolean) returns boolean language plpgsql security definer set search_path='' as $$

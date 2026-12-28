@@ -107,4 +107,18 @@ await act(COMP);pass(await q('public.app_kx_nutrition_withdraw_20236(true)'),'wi
 await act(PRO);await denied(()=>coachReport(PG,null,'prep',PUBPREP));await act(COMP);pass(!(await context('competitor',CP)).consented,'withdraw persists');await denied(()=>report('competitor',CP));
 await db.exec('reset role');pass((await q("(select count(*)::int from kx_nutrition_private.entries where owner_id='"+COMP+"')"))===0,'withdraw erased logs');
 pass((await q("(select count(*)::int from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='kx_nutrition_private' and c.relname in ('entries','grants','requests','consents') and c.relrowsecurity)"))===4,'all tables RLS');
+// Personal weights are independent of official preparation measurements.
+const previousDay=await q("(current_date-1)::text");
+const personal=(x={})=>({id:id(),kind:'weight',day:previousDay,measurement_time:'08:15',weight_kg:71.125,revision:0,...x});
+await act(A);const W1=personal(),WR=id();pass((await mutate('member',M,'save',W1,WR)).revision===1,'personal weight saved standalone');
+const standalone=await report('member',M);pass(standalone.entries.some(x=>x.kind==='weight'&&x.weight_kg===71.125&&x.measurement_time==='08:15')&&standalone.weights.length===0,'personal weight readback separate from official');
+pass((await mutate('member',M,'save',W1,WR)).revision===1,'weight retry stable');
+await denied(()=>mutate('member',M,'save',personal({weight_kg:0})));await denied(()=>mutate('member',M,'save',personal({weight_kg:301})));await denied(()=>mutate('member',M,'save',personal({weight_kg:70.1234})));await denied(()=>mutate('member',M,'save',personal({measurement_time:'25:00'})));await denied(()=>mutate('member',M,'save',personal({measurement_time:null})));
+await denied(()=>mutate('prep',PREP,'save',{...W1,revision:1,weight_kg:70}));pass((await report('prep',PREP)).weights[0].weight_kg===70.25,'canonical prep unaffected');
+pass((await mutate('member',M,'save',{...W1,revision:1,weight_kg:71.3})).revision===2,'edit personal weight');
+await act(COACH);await denied(()=>report('member',M));await act(A);const grantWeight=id();await mutate('member',M,'share',{coach_id:COACH,date_from:start,date_to:today,confirmed:true},grantWeight);
+await act(COACH);const sharedWeight=await coachReport(grantWeight,C,'member',M);pass(sharedWeight.entries.some(x=>x.kind==='weight'&&x.weight_kg===71.3)&&sharedWeight.weights.length===0,'explicit coach scope reads only shared weight');await denied(()=>coachReport(grantWeight,D,'member',M));await denied(()=>mutate('member',M,'delete',{id:W1.id,revision:2,confirmed:true}));
+await act(A);await mutate('member',M,'revoke',{id:grantWeight,confirmed:true});await act(COACH);await denied(()=>coachReport(grantWeight,C,'member',M));await act(A);pass((await mutate('member',M,'delete',{id:W1.id,revision:2,confirmed:true})).deleted,'weight delete');
+const W2=personal(),WR2=id();await mutate('member',M,'save',W2,WR2);pass(await q('public.app_kx_nutrition_erase_20236($1,$2,true)',['member',M]),'erase scope');await mutate('member',M,'save',W2,WR2);pass(!(await report('member',M)).entries.some(x=>x.id===W2.id),'late retry cannot resurrect erased data');
+await act(COMP);pass(await consent('competitor',CP),'competitor standalone consent');await mutate('competitor',CP,'save',personal());pass((await report('competitor',CP)).entries.some(x=>x.kind==='weight'),'competitor standalone weight');await act(MIN);await denied(()=>mutate('member',YM,'save',personal()));await act('','anon');await denied(()=>mutate('member',M,'save',personal()));
 console.log('PASS',checks,'private nutrition SQL isolated checks');await db.close();

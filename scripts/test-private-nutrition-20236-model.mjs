@@ -16,4 +16,5 @@ for(const bad of [{...raw.entries[0],quantity:0},{...raw.entries[0],unit:'kcal'}
 }
 assert.throws(()=>normalizeNutritionReport(raw,{id:'11111111-2222-4333-8444-555555555999'}));n++;
 assert.throws(()=>normalizeNutritionReport({...raw,weights:[{...raw.weights[0],weight_kg:0}]}));n++;
+const w={id:'11111111-2222-4333-8444-555555555553',revision:1,kind:'weight',day:today,weight_kg:70.125,measurement_time:'08:15'};const rw=normalizeNutritionReport({...raw,entries:[...raw.entries,w]});ok(nutritionSummary(rw).personalWeights===1&&nutritionSummary(rw).weights===1,'personal and official separate');ok(nutritionReportRows(rw,'es').some(x=>x[1]==='Peso personal autodeclarado'&&x[2]==='08:15'),'report source explicit');for(const bad of [{...w,weight_kg:0},{...w,weight_kg:301},{...w,measurement_time:'24:00'},{...w,weight_kg:70.1234}]){assert.throws(()=>nutritionEntry(bad));n++;}
 console.log('PASS',n,'nutrition model and locale checks');

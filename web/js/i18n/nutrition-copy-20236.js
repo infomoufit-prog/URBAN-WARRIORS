@@ -34,5 +34,17 @@ th:['บันทึก','พัฒนาการ','รายงาน','กา
 fil:['Talaarawan','Pag-unlad','Ulat','Aktibong paghahanda','Pagkain at pagsasanay']
 };
 for(const [locale,values] of Object.entries(tabs))rows[locale].push(...values);
+keys.push('personalWeight','logWeight','personalWeightSeries','weightKg','measurementTime','weightPrivacy','weightSharing','personalScope');
+const weights={
+es:['Peso personal autodeclarado','Registrar peso','Evolución de peso personal','Peso (kg)','Hora (Madrid)','También puedes anotar voluntariamente tu peso personal. No equivale a un pesaje oficial ni se publica.','El informe incluye tus registros personales de peso del periodo, si existen.','Mi seguimiento personal'],
+en:['Self-reported personal weight','Log weight','Personal weight history','Weight (kg)','Time (Madrid)','You may also voluntarily record personal weight. It is not an official weigh-in and is not published.','The report includes your personal weight records in the period, if any.','My personal tracking'],
+fr:['Poids personnel autodéclaré','Noter le poids','Évolution du poids personnel','Poids (kg)','Heure (Madrid)','Vous pouvez aussi noter votre poids personnel volontairement. Ce n’est pas une pesée officielle et il reste privé.','Le rapport inclut vos poids personnels notés sur la période, le cas échéant.','Mon suivi personnel'],
+pt:['Peso pessoal autodeclarado','Registar peso','Evolução do peso pessoal','Peso (kg)','Hora (Madrid)','Pode registar voluntariamente o peso pessoal. Não equivale a uma pesagem oficial e não é publicado.','O relatório inclui os registos pessoais de peso do período, se existirem.','O meu acompanhamento pessoal'],
+it:['Peso personale autodichiarato','Registra peso','Evoluzione del peso personale','Peso (kg)','Ora (Madrid)','Puoi annotare volontariamente il peso personale. Non è una pesata ufficiale e non è pubblicato.','Il rapporto include i tuoi pesi personali del periodo, se presenti.','Il mio monitoraggio personale'],
+de:['Selbst erfasstes persönliches Gewicht','Gewicht erfassen','Persönlicher Gewichtsverlauf','Gewicht (kg)','Uhrzeit (Madrid)','Du kannst dein persönliches Gewicht freiwillig erfassen. Es ist keine offizielle Wägung und wird nicht veröffentlicht.','Der Bericht enthält ggf. deine persönlichen Gewichtseinträge im Zeitraum.','Meine persönliche Übersicht'],
+th:['น้ำหนักส่วนตัวที่บันทึกเอง','บันทึกน้ำหนัก','ประวัติน้ำหนักส่วนตัว','น้ำหนัก (กก.)','เวลา (มาดริด)','สามารถบันทึกน้ำหนักส่วนตัวโดยสมัครใจ ไม่ใช่การชั่งน้ำหนักอย่างเป็นทางการและไม่เผยแพร่','รายงานรวมน้ำหนักส่วนตัวที่บันทึกในช่วงเวลาหากมี','การติดตามส่วนตัว'],
+fil:['Sariling iniulat na timbang','Itala ang timbang','Kasaysayan ng personal na timbang','Timbang (kg)','Oras (Madrid)','Maaari mong kusang itala ang personal na timbang. Hindi ito opisyal na pagtimbang at hindi inilalathala.','Kasama sa ulat ang mga personal na tala ng timbang sa panahon, kung mayroon.','Aking personal na pagsubaybay']
+};
+for(const [locale,values] of Object.entries(weights))rows[locale].push(...values);
 export const nutritionCopy=(key,locale=getLocale())=>{const idx=keys.indexOf(key);return (rows[locale]||rows.es)[idx]||'';};
 export const nutritionCopyMatrix={keys,rows};
