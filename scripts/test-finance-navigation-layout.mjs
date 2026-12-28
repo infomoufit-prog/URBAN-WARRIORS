@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { financeNavigationView, financeTabs, showPendingFinance, financeRegister, bindFinanceRegister, bindFinanceModal } from '../web/js/modules/finance-navigation-layout.js';
+import {financeCorrectionRoles,isFeeVoidable,financePremiumRows} from '../web/js/core/finance-corrections.js';
 const module=new URL('../web/js/modules/finance-premium.js',import.meta.url);
 let html='',styles=false, mutations=0, reports=false, methods=0, recorded=0,guide=0,download=0,pending=2,qa=0,projectionReady=false,projections=0;
 const calls=[];let listeners=new Map();let qaData=null,pilotData=null;
@@ -21,6 +22,7 @@ const safe=s=>String(s??'').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const noWrite=()=>{mutations++;throw Error('Money/API write blocked by fixture');};
 const paymentHtml='<section data-kx-payments-center><h2>Tarjeta, SEPA y presencial</h2><button data-kx-connect>Stripe</button><button data-kx-payments-guide>Guía</button><button data-kx-payments-assist>Assist</button></section>';
 const services={
+ '../core/finance-corrections.js':{financeCorrectionRoles,isFeeVoidable,financePremiumRows},
  './billing-documents.js':{billingDocButton:()=>'',billingReviewButton:()=>'',bindBillingDocs(){}},
  '../core/private-finance-pdf.js':{financePdf:noWrite},
  '../core/finance-report-formats.js':{executiveReportInput:noWrite},

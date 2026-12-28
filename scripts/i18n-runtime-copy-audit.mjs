@@ -1,3 +1,4 @@
+import {eventStaffCopy} from '../web/js/i18n/event-staff-copy.js';
 import { isSportFixtureName } from './i18n-sport-fixture-names.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,6 +51,11 @@ const verifiedFragments=[
  ["web/js/ui/assist-credential-workflows.js", "id,club_id,perfil_id,nombre,apellidos,estado", "id,club_id,perfil_id,nombre,apellidos,estado", []],
  ["web/js/ui/assist-credential-workflows.js", "apellidos,nombre", "apellidos,nombre", []],
  ["web/js/ui/usage-help.js", ",type:/cartel/i.test(request)?", "type:/cartel/i.test(request)?'cartel':'noticia'", []],
+ // Exact PostgREST fee-waiver transport, not rendered UI.
+ ['web/js/core/assist-fee-void.js','id,club_id,socio_id,origen,estado,importe,stripe_payment_intent_id,pagada_en,concepto_publico,periodo,vencimiento',"const feeFields='id,club_id,socio_id,origen,estado,importe,stripe_payment_intent_id,pagada_en,concepto_publico,periodo,vencimiento'",[]],
+ ['web/js/core/assist-fee-void.js','id,club_id,nombre,apellidos,estado',"read('socios','id,club_id,nombre,apellidos,estado'",[]],
+ ['web/js/core/assist-fee-void.js','in.(pendiente,vencida)',"estado:'in.(pendiente,vencida)'",[]],
+ ['web/js/core/assist-fee-void.js','apellidos.asc,nombre.asc,id.asc',"order:'apellidos.asc,nombre.asc,id.asc'",[]],
  // Exact machine field names/order in scoped PostgREST finance queries, not user-facing copy.
  ['web/js/core/assist-finance-chat.js','id,club_id,nombre,apellidos,estado',"select:'id,club_id,nombre,apellidos,estado'",[]],
  ['web/js/core/assist-finance-chat.js','apellidos.asc,nombre.asc,id.asc',"order:'apellidos.asc,nombre.asc,id.asc'",[]],
@@ -67,6 +73,10 @@ const verifiedFragments=[
  ['web/js/modules/groups-members.js',"Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'","return '<small class=\"muted\">Acceso KOMBAX: '+esc(label)+(note?' · '+esc(note):'')+'</small>';",['Acceso KOMBAX: Acceso activo','Acceso KOMBAX: Pendiente de correo de acceso · Completa el correo desde la ficha del alumno.','Acceso KOMBAX: Pendiente de alta en KOMBAX · Revisa la invitación desde esta solicitud.','Acceso KOMBAX: Invitación pendiente de aceptación · Revisa la invitación desde esta solicitud.','Acceso KOMBAX: Estado de acceso sin confirmar']]
 ];
 function isVerifiedFragment(file,value){
+ if(file==='web/js/modules/event-staff-20235.js'&&value==='roles'){
+  const txt=fs.readFileSync(path.join(root,file),'utf8');
+  return txt.includes("C('roles')")&&['es','en','fr','pt','it','de','th','fil'].every(l=>{const v=eventStaffCopy('roles',l);return typeof v==='string'&&v.trim()&&v!=='roles';});
+ }
  const row=verifiedFragments.find(r=>r[0]===file&&r[1]===value);
  if(!row||!fs.readFileSync(path.join(root,file),'utf8').includes(row[2]))return false;
  return row[3].every(copy=>localizeSystemText(copy,'en')!==copy);

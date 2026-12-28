@@ -252,7 +252,7 @@
         "En Assist, Dar de alta alumno abre un formulario revisable. Elige alta directa de matrícula autorizada o preinscripción pendiente. Una preinscripción pendiente no cuenta todavía como alumno en Personas. Los casos con tutor siguen el procedimiento autorizado del club; no crear cuentas ni enviar invitaciones automáticamente.",
         "En Personas → Alumnos → Gestionar carnets del club, elige la ficha activa del propio club y comprueba su autorización vigente. La disciplina, grupo, grado y fotografía son opcionales: despliega Datos deportivos solo si quieres incluirlos. Guardar carnet registra la ficha privada y el diseño sin exigir QR ni foto.",
         "Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.",
-        "Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.",
+        "Gestionar vigencia y QR es una sección separada. Si está habilitada la copia persistente, el gestor pulsa Añadir y guardar QR; vuelve a abrir e imprimir el mismo código sin renovar el carnet ni la foto. Solo una sustitución legacy expresamente confirmada invalida el QR anterior. Si falla la lectura, actualiza; no prepares otro. Un carnet de ficha sin cuenta vinculada con autorización documental de solo impresión sigue sin QR hasta revalidar el alcance. Revocar nunca forma parte de Guardar carnet.",
         "Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.",
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.",
@@ -316,8 +316,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 292,
-          "sha256": "51a03eb5b41f7ebda71d363927862379b93d615500638fd5498a5e93aad05348"
+          "line": 304,
+          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -337,7 +337,7 @@
         {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 24,
-          "sha256": "a94b8c7eae0c762d233005c9c24d06a9edac14362882b14cf8cec0278aef7737"
+          "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_qr_member_20234_REVIEW.sql",
@@ -723,7 +723,8 @@
         "En Presupuesto, si está habilitado el nuevo panel anual, selecciona ejercicio y consulta previsión frente a cobros confirmados y gastos pagados. Sin previsión registrada se muestra «Sin previsión», no cero. Sigue disponible el presupuesto por proyecto.",
         "En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.",
         "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan.",
-        "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal."
+        "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.",
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -751,8 +752,8 @@
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/historical-finance.js",
@@ -796,12 +797,12 @@
         },
         {
           "path": "web/js/modules/manual-reconciliation.js",
-          "sha256": "5ae46e8d0c4180b5e238e04fd4c2c16d3f7cb335da4f2d853afc4d77a1a7d98e",
+          "sha256": "58cf03f2c72ccc511cd889ca3b57d2e4e97e054b57e60e3b5079bdc8ad4ab995",
           "line": 19
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf",
+          "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff",
           "line": 200
         },
         {
@@ -823,6 +824,11 @@
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
           "sha256": "42493367acc95975eced01786c11a074a50ed2a6beb876a9e77604fb365e9867"
+        },
+        {
+          "path": "web/js/core/finance-corrections.js",
+          "line": 2,
+          "sha256": "bdafb3b922633ed018c7ecd23bd63046b7fc89dede72d634ba6185adf187d72b"
         }
       ],
       "review_status": "source_reviewed",
@@ -874,8 +880,8 @@
         },
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/profile-operations.js",
@@ -884,7 +890,7 @@
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf",
+          "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff",
           "line": 200
         },
         {
@@ -1084,7 +1090,9 @@
         "En Mis Eventos → Centro, el control deportivo (llegada y pesaje oficial) es independiente de los tickets. Si la capacidad de control deportivo está cerrada, consulta Participantes y la opción de pesaje legado solo si tus permisos la habilitan. El lector QR de entradas sigue sujeto a Ticketing.",
         "Separa Mis Eventos del organizador y la actividad de la cuenta (favoritos, inscripciones y entradas). La autorización de gestión no depende de la compra de un ticket.",
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
-        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo."
+        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.",
+        "Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.",
+        "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1111,8 +1119,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668",
-          "line": 925
+          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
+          "line": 929
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1162,7 +1170,7 @@
         {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 24,
-          "sha256": "a94b8c7eae0c762d233005c9c24d06a9edac14362882b14cf8cec0278aef7737"
+          "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_qr_member_20234_REVIEW.sql",
@@ -1178,6 +1186,16 @@
           "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
           "line": 47,
           "sha256": "013cfde1d45aa9879a9a6ba6b8cf6212f244eed89796d23a7b9ca5a0151e45d2"
+        },
+        {
+          "path": "web/js/modules/event-staff-20235.js",
+          "line": 16,
+          "sha256": "71b625f836a5cb07332cb6e66d7678b60f5921ddcd66bf57af5d76c437a3f218"
+        },
+        {
+          "path": "web/js/modules/event-ops-20235.js",
+          "line": 8,
+          "sha256": "d13b36b0d272e44783c31497d63ae110581dfe61e3effea786b1b2267c0a2922"
         }
       ],
       "review_status": "source_reviewed",
@@ -1387,7 +1405,8 @@
         "En el archivo del club, el texto seleccionable de un PDF se extrae localmente, se revisa antes de guardar y se puede retirar del índice. Los escaneos sin texto requieren OCR todavía no habilitado.",
         "Elige Facturas, Gastos, Fiscalidad, Federativas, Subvenciones u Otro. El archivo interno no es público.",
         "Busca por nombre, proveedor, proyecto y, cuando se haya indexado, texto del PDF autorizado.",
-        "Archivar, restaurar y sustituir conservan el historial; verifica el alcance antes de descargar."
+        "Archivar, restaurar y sustituir conservan el historial; verifica el alcance antes de descargar.",
+        "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1426,6 +1445,11 @@
           "path": "web/js/modules/finance-navigation-layout.js",
           "sha256": "47af5450ba98fae3e65fc3f7675bc55e558fc58cfaced950a93ac67c88211b77",
           "line": 53
+        },
+        {
+          "path": "web/js/ui/usage-help.js",
+          "line": 3,
+          "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1"
         }
       ],
       "review_status": "source_reviewed",
@@ -1710,8 +1734,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 138,
-          "sha256": "51a03eb5b41f7ebda71d363927862379b93d615500638fd5498a5e93aad05348"
+          "line": 142,
+          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2236,7 +2260,7 @@
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
         "En Personas → Alumnos → Gestionar carnets del club, elige la ficha activa del propio club y comprueba su autorización vigente. La disciplina, grupo, grado y fotografía son opcionales: despliega Datos deportivos solo si quieres incluirlos. Guardar carnet registra la ficha privada y el diseño sin exigir QR ni foto.",
         "Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.",
-        "Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.",
+        "Gestionar vigencia y QR es una sección separada. Si está habilitada la copia persistente, el gestor pulsa Añadir y guardar QR; vuelve a abrir e imprimir el mismo código sin renovar el carnet ni la foto. Solo una sustitución legacy expresamente confirmada invalida el QR anterior. Si falla la lectura, actualiza; no prepares otro. Un carnet de ficha sin cuenta vinculada con autorización documental de solo impresión sigue sin QR hasta revalidar el alcance. Revocar nunca forma parte de Guardar carnet.",
         "Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.",
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
@@ -2294,8 +2318,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 292,
-          "sha256": "51a03eb5b41f7ebda71d363927862379b93d615500638fd5498a5e93aad05348"
+          "line": 304,
+          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -2315,7 +2339,7 @@
         {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 24,
-          "sha256": "a94b8c7eae0c762d233005c9c24d06a9edac14362882b14cf8cec0278aef7737"
+          "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_qr_member_20234_REVIEW.sql",
@@ -2613,7 +2637,8 @@
         "Con la capacidad de foto web habilitada, en Mi carnet → Foto pública de la ficha deportiva el titular adulto elegible puede elegir y publicar su propia foto, que se procesa y almacena de manera independiente del carnet privado, con retirada disponible. La ficha web muestra la foto en el detalle y PDF mientras siga publicada. Editar normalmente una ficha pública conserva la foto; retirarla o perder elegibilidad elimina la imagen asociada. No copiar fotos privadas ni publicar por terceros.",
         "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado.",
         "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles.",
-        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado."
+        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
+        "Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2711,6 +2736,11 @@
           "path": "web/js/modules/sport-card-creation.js",
           "line": 17,
           "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
+        },
+        {
+          "path": "web/js/ui/qr-reader-center.js",
+          "line": 24,
+          "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
         }
       ],
       "review_status": "source_reviewed",
@@ -2808,8 +2838,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668",
-          "line": 925
+          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
+          "line": 929
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -2874,7 +2904,7 @@
         {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 24,
-          "sha256": "a94b8c7eae0c762d233005c9c24d06a9edac14362882b14cf8cec0278aef7737"
+          "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_qr_member_20234_REVIEW.sql",
@@ -3172,8 +3202,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/finance.js",
@@ -3182,7 +3212,7 @@
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf",
+          "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff",
           "line": 200
         },
         {
@@ -3231,8 +3261,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/finance.js",
@@ -3241,7 +3271,7 @@
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf",
+          "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff",
           "line": 200
         }
       ],
@@ -3280,8 +3310,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/finance.js",
@@ -3298,12 +3328,13 @@
       "meaning": "Validar pagos comunicados no equivale a recibir dinero. La cola manual, cuando se habilite, separa referencia comunicada y referencia comprobada; el explorador de pagos de cuotas se conserva.",
       "prerequisites": [],
       "steps": [
-        "Abre Finanzas → Conciliar pagos; usa el explorador histórico para la validación de pagos de cuotas. El panel Conciliación manual de transferencias para cobros puntuales y ventas de mostrador solo aparece si está habilitada la capacidad manualReconciliation y tienes permiso.",
+        "Abre Finanzas → Conciliar pagos; el explorador de cuotas permite validar comunicaciones. Si está habilitada la conciliación manual v2, puedes consultar cobros puntuales en efectivo y transferencia y ventas de mostrador por transferencia. Usa Pendientes, Cobrados o Todos, según el estado. Solo confirma efectivo recibido realmente o transferencia verificada; el efectivo no requiere referencia bancaria.",
         "Localiza al alumno y comprueba importe, cargo y justificante cuando exista.",
         "Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo.",
         "Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.",
         "En la cola manual habilitada, una referencia comunicada por el cliente no acredita el abono. Comprueba en tu banco el importe exacto, escribe la referencia comprobada y confirma explícitamente; el panel no se conecta al banco. Los programados y pagados no admiten confirmación.",
-        "Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción."
+        "Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción.",
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
       ],
       "checks": [
         "Comprueba club activo, rol y método de pago.",
@@ -3325,8 +3356,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/finance.js",
@@ -3335,7 +3366,7 @@
         },
         {
           "path": "web/js/modules/manual-reconciliation.js",
-          "sha256": "5ae46e8d0c4180b5e238e04fd4c2c16d3f7cb335da4f2d853afc4d77a1a7d98e",
+          "sha256": "58cf03f2c72ccc511cd889ca3b57d2e4e97e054b57e60e3b5079bdc8ad4ab995",
           "line": 19
         },
         {
@@ -3382,8 +3413,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/finance.js",
@@ -3418,7 +3449,7 @@
         "En Finanzas, abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente.",
         "Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios. Ejemplo mensual: generar el día 1 y vencer el día 10; genera cargos pendientes, no ejecuta cobros.",
         "Guarda la regla en pausa durante el piloto; preparar la regla no cobra al alumno.",
-        "La generación automática exige comprobaciones y autorización del titular. Las automatizaciones de cobro siguen desactivadas.",
+        "La generación automática de cargos exige seguridad del piloto y habilitación expresa de Dirección tras revisar la simulación. El programador diario, si está instalado, solo pide generación para clubes activos con todos los controles activados. Repetir un ciclo no duplica cuotas. No ejecuta cobros bancarios; la generación se mantiene protegida mientras falte aprobación.",
         "Para operar ahora, usa + Registrar → Cargo a socio si está habilitado y revisa destinatarios antes de confirmar."
       ],
       "checks": [
@@ -3441,8 +3472,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 89
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 90
         },
         {
           "path": "web/js/modules/finance-navigation-layout.js",
@@ -3752,8 +3783,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668",
-          "line": 925
+          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
+          "line": 929
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -3795,7 +3826,9 @@
         "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo.",
         "Los complementos Sorteos y Patrocinadores se preparan en Gestionar evento, solo cuando Owner conceda acceso al evento y el complemento esté habilitado. Guardar un borrador no publica, cobra ni elige un ganador. El ciclo público gratuito y las propuestas del patrocinador están reservados a revisión aislada; no se ofrecen como activos en producción.",
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
-        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo."
+        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.",
+        "Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.",
+        "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -3816,8 +3849,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668",
-          "line": 925
+          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
+          "line": 929
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -3847,7 +3880,7 @@
         {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 24,
-          "sha256": "a94b8c7eae0c762d233005c9c24d06a9edac14362882b14cf8cec0278aef7737"
+          "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_qr_member_20234_REVIEW.sql",
@@ -3863,6 +3896,16 @@
           "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
           "line": 47,
           "sha256": "013cfde1d45aa9879a9a6ba6b8cf6212f244eed89796d23a7b9ca5a0151e45d2"
+        },
+        {
+          "path": "web/js/modules/event-staff-20235.js",
+          "line": 16,
+          "sha256": "71b625f836a5cb07332cb6e66d7678b60f5921ddcd66bf57af5d76c437a3f218"
+        },
+        {
+          "path": "web/js/modules/event-ops-20235.js",
+          "line": 8,
+          "sha256": "d13b36b0d272e44783c31497d63ae110581dfe61e3effea786b1b2267c0a2922"
         }
       ],
       "review_status": "source_reviewed",
@@ -3876,9 +3919,9 @@
       "steps": [
         "Pulsa ¿Necesitas ayuda? para abrir Kombax Assist.",
         "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
-        "Distingue Consulta gratuita, que explica el uso de KOMBAX, de Gestión con GPT, que interpreta información autorizada y prepara acciones. Una petición de gestión puede iniciar desde la conversación gratuita; antes de procesar con GPT comprueba permiso, saldo y autorización de consumo.",
-        "Si necesitas interpretar una fotografía JPG, un lote de documentos, una consulta de cuentas o una orden ambigua, usa Gestión con GPT o Migrations en el mismo chat; conserva las fuentes y confirma los datos, no inventes una cifra ni la registres hasta revisar. Si no puede leer un dato, pregunta solo por el dato faltante.",
-        "Las tareas locales y los formularios existentes no requieren una llamada GPT cuando la persona escribe los datos directamente; las gestiones asistidas por interpretación de GPT se registran en el canal de consumo autorizado. No uses la cuota de guía gratuita para procesar datos privados de una organización.",
+        "Distingue Consulta gratuita de Gestión con IA. Escribe naturalmente; cuando se necesita IA, autoriza una vez el consumo para tu cuenta, identidad y rol en ese navegador. Si se recuerda la preferencia, las siguientes consultas de gestión usan los créditos disponibles sin interrupción repetida. El indicador discreto muestra saldo real y permite revocar. Antes de cada uso se comprueban permisos, saldo y autorización; confirmar una operación sigue siendo distinto.",
+        "Si necesitas interpretar un archivo, cuentas u orden ambigua, usa el mismo chat. Comprobaciones de archivo y consentimiento de análisis son independientes del consumo recordado; no prometas lectura si el formato o el acceso no están admitidos. Conserva fuentes y confirma datos, pregunta únicamente lo que falte.",
+        "Las tareas locales y los formularios existentes no consumen créditos de IA cuando no requieren interpretación del proveedor. La guía gratuita no procesa datos privados de la organización; los créditos de gestión se consumen solo en el canal autorizado.",
         "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
         "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
         "En el chat, «Añadir un alumno» abre una preinscripción o ficha privada de un alumno ya matriculado (si tu rol lo permite). Revisa los datos, tutor cuando corresponda y disciplinas; confirma el guardado. No crea una cuenta ni envía una invitación automáticamente.",
@@ -3905,7 +3948,9 @@
         "Para coordinación federación-club-evento, las guías gratuitas indican la identidad exacta, aval, afiliación, licencia, inscripción, consentimiento y control deportivo pendientes. En la revisión aislada DEMO 20211, Assist orienta hacia cada módulo y prepara, sin ejecutar una publicación, comunicación, cargo, migración real o alta delegada; no necesita enviar datos personales a GPT.",
         "En el candidato de revisión 20212 la guía gratuita orienta por la identidad exacta y los requisitos de publicación, propuesta/consentimiento/inscripción, QR online, control e informe. Si falta revisión oficial, la indica, no la inventa. No envía datos privados a GPT, no confirma por el titular ni publica.",
         "Si escribes datos de alumnos con campos etiquetados (nombre, apellidos, nacimiento, correo y demás datos facilitados), Assist prepara la ficha. Revisa cada alumno y confirma su registro por separado. El alta directa requiere confirmar la matrícula autorizada; la preinscripción queda pendiente y no incrementa Personas. No se inventan datos, identificadores ni permisos.",
-        "Si preguntas por el uso de Assist y las facturas, separa el control de créditos del plan KOMBAX, los recibos y borradores del club y los documentos de proveedor del Archivo financiero. Solo muestra cifras o documentos verificados del espacio exacto; si no existe un listado de facturas de suscripción disponible, dilo y ofrece Planes y facturación. No des por emitida una factura fiscal por un PDF informativo."
+        "Si preguntas por el uso de Assist y las facturas, separa el control de créditos del plan KOMBAX, los recibos y borradores del club y los documentos de proveedor del Archivo financiero. Solo muestra cifras o documentos verificados del espacio exacto; si no existe un listado de facturas de suscripción disponible, dilo y ofrece Planes y facturación. No des por emitida una factura fiscal por un PDF informativo.",
+        "En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición.",
+        "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -3948,8 +3993,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "4ee1cd44c5f9a42adc1f60c0c6177e09c3e0dfb802ecdae4da09d4f5f05d9a31",
-          "line": 426
+          "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1",
+          "line": 447
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4005,6 +4050,11 @@
           "path": "web/js/core/assist-xlsx.js",
           "sha256": "139da379c18aeb3a33d00c1acdfb9cdd3753e594d5229f9dd2d322379d6ddf63",
           "line": 1
+        },
+        {
+          "path": "web/js/ui/assist-fee-void.js",
+          "line": 7,
+          "sha256": "33cd7fc8f25a1ece162bb3350137c6ee5cd2bdb841162f90e2fe3e1c960d9cbd"
         }
       ],
       "review_status": "source_reviewed",

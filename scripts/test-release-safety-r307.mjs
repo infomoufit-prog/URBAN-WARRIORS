@@ -78,6 +78,20 @@ for(const [flag,name] of [['eventModel20211','EVENT_MODEL_20211'],['eventFederat
  assert.equal(capabilities({CONTEXT:'production'}).eventInformationGroups,false);
  assert.equal(capabilities({...isolated,KX_ENABLE_EVENT_INFORMATION_GROUPS_PREVIEW:'true'}).eventInformationGroups,true);
  assert.equal(capabilities({CONTEXT:'production',KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION:'true'}).eventInformationGroups,true);
+ for(const flag of ['eventStaff20235','eventOps20235'])assert.equal(window.UW_CONFIG.release.backendCapabilities[flag],false);
+ const eventTeam=env=>capabilities(env);
+ assert.equal(eventTeam({CONTEXT:'production',KX_ENABLE_EVENT_STAFF_20235_PRODUCTION:'true'}).eventStaff20235,false);
+ const teamProd={CONTEXT:'production',KX_ENABLE_EVENT_WORKSPACE_PRODUCTION:'true',KX_ENABLE_EVENT_STAFF_20235_PRODUCTION:'true'};
+ assert.equal(eventTeam(teamProd).eventStaff20235,true);
+ assert.equal(eventTeam(teamProd).eventOps20235,false);
+ assert.equal(eventTeam({...teamProd,KX_ENABLE_EVENT_OPS_20235_PRODUCTION:'true'}).eventOps20235,true);
+ assert.equal(eventTeam({CONTEXT:'production',KX_ENABLE_EVENT_WORKSPACE_PRODUCTION:'true',KX_ENABLE_EVENT_OPS_20235_PRODUCTION:'true'}).eventOps20235,false);
+ const teamPreview={...isolated,KX_ENABLE_EVENT_WORKSPACE_PREVIEW:'true',KX_ENABLE_EVENT_STAFF_20235_PREVIEW:'true',KX_ENABLE_EVENT_OPS_20235_PREVIEW:'true'};
+ assert.equal(eventTeam(teamPreview).eventOps20235,true);
+ const teamAndroid=androidArtifactConfig(releaseConfig(window.UW_CONFIG,teamPreview),teamPreview);
+ assert.equal(teamAndroid.release.backendCapabilities.eventStaff20235,false);
+ assert.equal(teamAndroid.release.backendCapabilities.eventOps20235,false);
+
  const ticket='KX_ENABLE_EVENT_TICKET_CAMERA_20212_PREVIEW';
  assert.equal(capabilities(isolated).eventTicketCamera20212,false);
  const ticketCfg=releaseConfig(window.UW_CONFIG,{...isolated,[ticket]:'true'});

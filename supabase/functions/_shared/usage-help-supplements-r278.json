@@ -326,8 +326,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 48
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 49
         }
       ],
       "review_status": "source_reviewed"
@@ -348,8 +348,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 35
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 36
         }
       ],
       "review_status": "source_reviewed"
@@ -370,8 +370,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 40
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 41
         }
       ],
       "review_status": "source_reviewed"
@@ -414,8 +414,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 122
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 123
         }
       ],
       "review_status": "source_reviewed"
@@ -436,8 +436,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-          "line": 128
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "line": 160
         }
       ],
       "review_status": "source_reviewed"
@@ -659,8 +659,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 4,
-          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668"
+          "line": 8,
+          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3"
         }
       ],
       "review_status": "source_reviewed"
@@ -703,8 +703,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 4,
-          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668"
+          "line": 8,
+          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -933,7 +933,8 @@
         "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
         "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
         "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
-        "Las guías siguen siendo una alternativa cuando no procede usar IA."
+        "Las guías siguen siendo una alternativa cuando no procede usar IA.",
+        "En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición."
       ],
       "checks": [
         "No prometas consultas ilimitadas ni cambies al contexto de otra entidad para consumir su saldo."
@@ -978,6 +979,11 @@
           "path": "web/js/core/assist-xlsx.js",
           "sha256": "139da379c18aeb3a33d00c1acdfb9cdd3753e594d5229f9dd2d322379d6ddf63",
           "line": 1
+        },
+        {
+          "path": "web/js/ui/usage-help.js",
+          "line": 326,
+          "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1"
         }
       ],
       "review_status": "source_reviewed"
@@ -1013,7 +1019,8 @@
       "meaning": "La documentación tiene su ámbito de acceso y su ciclo de vida. Archivar no implica necesariamente eliminar el archivo de almacenamiento.",
       "steps": [
         "Selecciona el documento correcto.",
-        "Revisa la acción y el estado resultante."
+        "Revisa la acción y el estado resultante.",
+        "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado."
       ],
       "checks": [
         "No borres historial financiero o legal para ocultar un movimiento."
@@ -1134,8 +1141,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 125,
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
+          "line": 126,
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
         }
       ],
       "review_status": "source_reviewed"
@@ -1244,7 +1251,8 @@
       "steps": [
         "Identifica el destinatario, concepto, importe, moneda y vencimiento.",
         "Comprueba los métodos realmente disponibles.",
-        "Confirma una única creación y comprueba su referencia y estado."
+        "Confirma una única creación y comprueba su referencia y estado.",
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
       ],
       "checks": [
         "No hagas un segundo cargo si el primero tiene resultado incierto."
@@ -1253,7 +1261,7 @@
         {
           "path": "web/js/modules/oneoff-collections.js",
           "line": 202,
-          "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf"
+          "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff"
         }
       ],
       "review_status": "source_reviewed"
@@ -1267,7 +1275,8 @@
       "steps": [
         "Revisa el cargo, importe, método y justificante permitido.",
         "El responsable autorizado contrasta la recepción.",
-        "Comprueba el estado y la política documental antes de emitir."
+        "Comprueba el estado y la política documental antes de emitir.",
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
       ],
       "checks": [
         "No autorices al alumno a validar su propio pago."
@@ -1275,8 +1284,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 125,
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
+          "line": 126,
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
         }
       ],
       "review_status": "source_reviewed"
@@ -1299,7 +1308,7 @@
         {
           "path": "web/js/modules/oneoff-collections.js",
           "line": 202,
-          "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf"
+          "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff"
         }
       ],
       "review_status": "source_reviewed"
@@ -1368,8 +1377,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 125,
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
+          "line": 126,
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
         }
       ],
       "review_status": "source_reviewed"
@@ -1391,8 +1400,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "line": 170,
-          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
+          "line": 202,
+          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
         }
       ],
       "review_status": "source_reviewed"
@@ -1605,7 +1614,7 @@
         {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 87,
-          "sha256": "a94b8c7eae0c762d233005c9c24d06a9edac14362882b14cf8cec0278aef7737"
+          "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
         }
       ],
       "review_status": "source_reviewed"
@@ -1689,7 +1698,8 @@
       "steps": [
         "Identifica el documento y titular que se desea gestionar.",
         "Comprueba elegibilidad, vinculación y alcance de datos.",
-        "Revisa vista, vigencia y QR."
+        "Revisa vista, vigencia y QR.",
+        "Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada."
       ],
       "checks": [
         "No publiques el carnet interno ni uses QR como requisito de creación; el QR de verificación no concede acceso."
@@ -1699,6 +1709,11 @@
           "path": "web/js/modules/sport-card-creation.js",
           "line": 12,
           "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
+        },
+        {
+          "path": "web/js/ui/club-card.js",
+          "line": 154,
+          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
         }
       ],
       "review_status": "source_reviewed"
@@ -1999,7 +2014,8 @@
         "Desde Mis eventos abre Centro del evento o ficha",
         "El organizador elegible activa los grupos si están habilitados",
         "Gestiona cada grupo y sus miembros",
-        "El asistente puede usar la consulta pública desde ficha y Mensajería"
+        "El asistente puede usar la consulta pública desde ficha y Mensajería",
+        "Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto."
       ],
       "checks": [
         "Las invitaciones no dan acceso sin aceptación; no exponer grupos de trabajo a espectadores."
@@ -2009,6 +2025,11 @@
           "path": "web/js/modules/event-workspace-entry-20233.js",
           "line": 11,
           "sha256": "a50b4a39c14e2bff17807c6537a82b6d4ea61e20d815d6a14342dfacc3863bd8"
+        },
+        {
+          "path": "web/js/modules/event-staff-20235.js",
+          "line": 16,
+          "sha256": "71b625f836a5cb07332cb6e66d7678b60f5921ddcd66bf57af5d76c437a3f218"
         }
       ],
       "review_status": "source_reviewed"
@@ -2215,7 +2236,8 @@
         "Elige el registro exacto y los datos pendientes",
         "Comprueba vista previa",
         "Confirma o vuelve al paso anterior",
-        "Verifica resultado"
+        "Verifica resultado",
+        "En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición."
       ],
       "checks": [
         "Si una escritura queda incierta, no se duplica: consultar el historial antes de reintentar."
@@ -2224,7 +2246,7 @@
         {
           "path": "web/js/core/assist-conversation-flow.js",
           "line": 48,
-          "sha256": "55709d1b780580e0d4f2553bee8208bb580ee2240e571ecfc30e88b0101edef4"
+          "sha256": "e7824e33bd709ad54beb21e8fe1f2491ffcdb51d939fd68f6d214aa21a0891bb"
         }
       ],
       "review_status": "source_reviewed"
@@ -2248,7 +2270,7 @@
         {
           "path": "web/js/modules/oneoff-collections.js",
           "line": 147,
-          "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf"
+          "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff"
         }
       ],
       "review_status": "source_reviewed"

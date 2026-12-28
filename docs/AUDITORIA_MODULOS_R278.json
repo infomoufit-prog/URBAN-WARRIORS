@@ -1266,6 +1266,28 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/event-ops-20235.js",
+      "sha256": "d13b36b0d272e44783c31497d63ae110581dfe61e3effea786b1b2267c0a2922",
+      "lines": 57,
+      "exports": [
+        {
+          "name": "openEventOps20235",
+          "line": 8
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js",
+        "../i18n/event-ops-copy.js"
+      ],
+      "guide_ids": [
+        "events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/event-participant-chat-r315.js",
       "sha256": "a5d8a8755e96622c06d8dd283f8414998ff8fd4c4d9a1bf6482f6780c830d437",
       "lines": 35,
@@ -1390,6 +1412,32 @@
       "guide_ids": [
         "events",
         "profile-events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/event-staff-20235.js",
+      "sha256": "71b625f836a5cb07332cb6e66d7678b60f5921ddcd66bf57af5d76c437a3f218",
+      "lines": 68,
+      "exports": [
+        {
+          "name": "openEventStaff20235",
+          "line": 16
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js",
+        "../i18n/event-staff-copy.js",
+        "./event-ticket-access-reader.js",
+        "../core/release-readiness.js",
+        "../core/utils.js"
+      ],
+      "guide_ids": [
+        "events"
       ],
       "review": "source_indexed_not_live_certification"
     },
@@ -2140,20 +2188,20 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-      "lines": 314,
+      "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+      "lines": 347,
       "exports": [
         {
           "name": "shouldUseFinancePremium",
-          "line": 89
+          "line": 90
         },
         {
           "name": "openReportPdf",
-          "line": 170
+          "line": 202
         },
         {
           "name": "renderFinancePremium",
-          "line": 215
+          "line": 247
         }
       ],
       "repositories": [
@@ -2187,6 +2235,7 @@
         "../core/utils.js",
         "../ui/components.js",
         "./finance.js",
+        "../core/finance-corrections.js",
         "../core/tester-fixes-r337.js",
         "./payments-center.js",
         "./finance-guide.js",
@@ -2771,40 +2820,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668",
-      "lines": 1823,
+      "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
+      "lines": 1827,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 931
+          "line": 933
         },
         {
           "name": "buyEventTickets",
-          "line": 969
+          "line": 971
         },
         {
           "name": "openMyEventTickets",
-          "line": 1028
+          "line": 1030
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1104
+          "line": 1106
         },
         {
           "name": "openEvent",
-          "line": 1470
+          "line": 1473
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1686
+          "line": 1690
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1800
+          "line": 1804
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1815
+          "line": 1819
         }
       ],
       "repositories": [
@@ -2817,6 +2866,8 @@
         "payments"
       ],
       "imports": [
+        "./event-staff-20235.js",
+        "../i18n/event-staff-copy.js",
         "../i18n/event-promotions-copy.js",
         "./event-workspace-entry-20233.js",
         "./event-information-groups.js",
@@ -3131,9 +3182,17 @@
     },
     {
       "path": "web/js/modules/manual-reconciliation.js",
-      "sha256": "5ae46e8d0c4180b5e238e04fd4c2c16d3f7cb335da4f2d853afc4d77a1a7d98e",
+      "sha256": "58cf03f2c72ccc511cd889ca3b57d2e4e97e054b57e60e3b5079bdc8ad4ab995",
       "lines": 82,
       "exports": [
+        {
+          "name": "reconciliationAllowed",
+          "line": 13
+        },
+        {
+          "name": "manualReconciliationHost",
+          "line": 14
+        },
         {
           "name": "mountManualReconciliation",
           "line": 19
@@ -3254,7 +3313,7 @@
     },
     {
       "path": "web/js/modules/oneoff-collections.js",
-      "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf",
+      "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff",
       "lines": 255,
       "exports": [
         {
@@ -5187,15 +5246,15 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "24a193fca0c4bbb1699e6383fe78f40534e8c30fe37bab64a35012321f197edb"
+      "sha256": "e94d0637a01ae18341e8aa1675293f89f1991cba3c7485bc17ebbf4d0ddff2da"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "01d42ea7fe47df9114db8a54d6245980b541d5c587f3337a17325e12741cffc1"
+      "sha256": "b93233099e33413d86d0ab96fb00b97b0e7375af30f198d9a26f303847305658"
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "4ee1cd44c5f9a42adc1f60c0c6177e09c3e0dfb802ecdae4da09d4f5f05d9a31"
+      "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

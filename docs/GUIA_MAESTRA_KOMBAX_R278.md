@@ -1947,7 +1947,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre Finanzas → Conciliar pagos; usa el explorador histórico para la validación de pagos de cuotas. El panel Conciliación manual de transferencias para cobros puntuales y ventas de mostrador solo aparece si está habilitada la capacidad manualReconciliation y tienes permiso.
+1. Abre Finanzas → Conciliar pagos; el explorador de cuotas permite validar comunicaciones. Si está habilitada la conciliación manual v2, puedes consultar cobros puntuales en efectivo y transferencia y ventas de mostrador por transferencia. Usa Pendientes, Cobrados o Todos, según el estado. Solo confirma efectivo recibido realmente o transferencia verificada; el efectivo no requiere referencia bancaria.
 2. Localiza al alumno y comprueba importe, cargo y justificante cuando exista.
 3. Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo.
 4. Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.
@@ -2021,7 +2021,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 1. En Finanzas, abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente.
 2. Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios. Ejemplo mensual: generar el día 1 y vencer el día 10; genera cargos pendientes, no ejecuta cobros.
 3. Guarda la regla en pausa durante el piloto; preparar la regla no cobra al alumno.
-4. La generación automática exige comprobaciones y autorización del titular. Las automatizaciones de cobro siguen desactivadas.
+4. La generación automática de cargos exige seguridad del piloto y habilitación expresa de Dirección tras revisar la simulación. El programador diario, si está instalado, solo pide generación para clubes activos con todos los controles activados. Repetir un ciclo no duplica cuotas. No ejecuta cobros bancarios; la generación se mantiene protegida mientras falte aprobación.
 5. Para operar ahora, usa + Registrar → Cargo a socio si está habilitado y revisa destinatarios antes de confirmar.
 
 ### Comprobación y resolución
@@ -4026,7 +4026,7 @@ En Personas → Alumnos → Gestionar carnets del club, elige la ficha activa de
 
 Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.
 
-Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.
+Gestionar vigencia y QR es una sección separada. Si está habilitada la copia persistente, el gestor pulsa Añadir y guardar QR; vuelve a abrir e imprimir el mismo código sin renovar el carnet ni la foto. Solo una sustitución legacy expresamente confirmada invalida el QR anterior. Si falla la lectura, actualiza; no prepares otro. Un carnet de ficha sin cuenta vinculada con autorización documental de solo impresión sigue sin QR hasta revalidar el alcance. Revocar nunca forma parte de Guardar carnet.
 
 Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.
 
@@ -4053,3 +4053,17 @@ En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, e
 Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar.
 
 En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.
+
+## Finanzas, Assist y equipo por evento · 20235 (cuando esté habilitado)
+
+Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.
+
+En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición.
+
+Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado.
+
+Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada.
+
+Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.
+
+El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.
