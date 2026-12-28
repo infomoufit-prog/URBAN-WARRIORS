@@ -50,8 +50,13 @@ begin
  if exists(select 1 from jsonb_object_keys(p_payload) k where k not in ('id','revision','kind','sponsor_id','media_id','title','description','instructions','prize','prize_count','starts_at','ends_at','draw_at')) then raise exception 'PROMOTION_INVALID';end if;
  v_id:=nullif(p_payload->>'id','')::uuid;v_revision:=nullif(p_payload->>'revision','')::integer;
  -- Serialize limits and edits within a single event. No cross-event upsert.
+ -- Hold the authoritative event row while a draft is changed: cancellation
+ -- and event deletion cannot slip between initial checks and mutation.
+ perform 1 from public.kombax_eventos_publicos where id=p_event_id and estado<>'cancelado' for share;
+ if not found then raise exception 'EVENT_PROMOTIONS_NOT_ENABLED';end if;
  perform 1 from kx_event_promotions_private.entitlements where event_id=p_event_id and enabled for update;
  if not found then raise exception 'EVENT_PROMOTIONS_NOT_ENABLED';end if;
+ if not coalesce(kombax_payments.can_manage_event_r65(actor,p_event_id),false) then raise exception 'EVENT_MANAGE_REQUIRED' using errcode='42501';end if;
  if v_id is not null then
   select * into d from kx_event_promotions_private.drafts where id=v_id and event_id=p_event_id and status='draft' for update;
   if not found or v_revision is distinct from d.revision then raise exception 'PROMOTION_CONFLICT';end if;
