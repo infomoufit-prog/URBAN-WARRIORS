@@ -25,14 +25,24 @@ const fixture = "   const {state}=await import('/js/core/state.js'),{repos}=awai
   for(const type of ['competidor','profesional','marca','federacion','media','espectador']){await enter(type);await page.reload();await page.waitForFunction(()=>window.qaReady);assert.equal(await page.locator(`.kx-managed-hub[data-profile-type="${type}"]`).count(),1);const nav=page.locator('#kx-personal-sidebar');assert.equal(await nav.locator('[data-module="identity_profile"]').count(),1);for(const mod of ['social','discover','events','showcase'])assert.equal(await nav.locator(`[data-module="${mod}"]`).count(),1,`${type} missing ${mod}`);
    const quick=page.locator('.kx-managed-quick');assert.equal(await quick.count(),1);assert.equal(await quick.locator('.kx-club-quick-link').count(),await quick.locator('[data-module]').count());
    const modules=await quick.locator('[data-module]').evaluateAll(xs=>xs.map(x=>x.dataset.module));assert.equal(modules.length,new Set(modules).size);
-   if(type==='marca'){for(const m of ['brand_business','brand_campaigns','brand_collaborations','brand_sponsorships','organization_finance'])assert.ok(modules.includes(m));assert.ok(!modules.includes('federates'));assert.match(await page.locator('.kx-workspace-summary').innerText(),/Campañas activas/i);}
-   if(type==='federacion'){for(const m of ['federation_admin','federates','licenses','affiliated_clubs','organization_finance'])assert.ok(modules.includes(m));assert.ok(!modules.includes('brand_campaigns'));assert.match(await page.locator('.kx-workspace-summary').innerText(),/Federados activos/i);}
+   if(type==='marca'){assert.deepEqual(modules,['brand_business','brand_orders','brand_catalog','brand_campaigns','organization_finance']);assert.ok(!modules.includes('federates'));assert.match(await page.locator('.kx-workspace-summary').innerText(),/Campañas activas/i);for(const m of ['brand_collaborations','brand_sponsorships'])assert.equal(await nav.locator(`[data-module="${m}"]`).count(),1);}
+   if(type==='federacion'){assert.deepEqual(modules,['federation_admin','federates','licenses','affiliated_clubs','organization_finance']);assert.ok(!modules.includes('brand_campaigns'));assert.match(await page.locator('.kx-workspace-summary').innerText(),/Federados activos/i);}
    if(type==='espectador'){assert.ok(modules.every(m=>['public_profile','social','events','showcase','discover'].includes(m)));assert.equal(await page.locator('.kx-workspace-summary .metric').count(),0);}
    assert.ok(await quick.evaluate(n=>n.scrollWidth<=n.clientWidth+2));
    if(width<800)await page.locator('#kx-personal-menu').click();
    const geometry=await nav.evaluate(n=>{const target=q=>n.querySelector(q),selectors=['[data-module="social"]','.events-product-nav','.showcase-product-nav','[data-module="discover"]','[data-kx-open-messaging]','.kx-premium-nav-caption','.kx-sidebar-resources'];return {top:selectors.map(q=>target(q).getBoundingClientRect().top),width:n.clientWidth,scroll:n.scrollWidth,selectorCount:n.querySelectorAll('[data-kx-workspace-select]').length,navColors:['[data-module="social"]','[data-module="discover"]','[data-kx-open-messaging]'].map(q=>getComputedStyle(target(q)).getPropertyValue('--kx-nav-rgb').trim())};});
    assert.ok(geometry.top.every((x,i)=>i===0||x>geometry.top[i-1]),JSON.stringify(geometry));assert.ok(geometry.scroll<=geometry.width+2,JSON.stringify(geometry));assert.equal(geometry.selectorCount,1);assert.deepEqual(geometry.navColors,['255,83,122','97,255,112','181,108,255']);
    if(width<800)await page.locator('.kx-personal-close').click();
+   // Secondary Brand actions moved from the five approved shortcuts to the sidebar.
+   // Verify both actual destinations and return to the same active identity.
+   if(type==='marca')for(const [route,section] of [['brand_collaborations','proposals'],['brand_sponsorships','sponsorships']]){
+      if(width<800)await page.locator('#kx-personal-menu').click();
+      const target=nav.locator(`[data-module="${route}"]`);
+      await target.evaluate(button=>{for(let node=button.parentElement;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;});
+      await target.click();await page.waitForSelector(`[data-brand-section="${section}"].active`);
+      assert.equal(await page.locator('.kx-brand-business').getAttribute('data-brand-profile'),'qa-marca');
+      await page.locator('[data-brand-back]').click();await page.waitForSelector('.kx-managed-hub[data-profile-type="marca"]');
+   }
    await openSpaces();}
   await enter('competidor');
   await page.evaluate(async()=>{await (await import('/js/modules/gateway.js')).openWorkspaceIdentitySelector();});await page.waitForSelector('.kx-account-quick-panel');

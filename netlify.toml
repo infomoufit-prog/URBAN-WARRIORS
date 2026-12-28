@@ -79,6 +79,8 @@
   KX_ENABLE_EVENT_TICKET_CAMERA_20212_PRODUCTION = "true"
   # Explicit on-device credential verification; no server scope changes.
   KX_ENABLE_CREDENTIAL_CAMERA_20233_PRODUCTION = "true"
+  # Release only after P0 and Owner migration verification; no entitlement is seeded. P1/P2 stay preview-only.
+  KX_ENABLE_EVENT_PROMOTIONS_DRAFT_P0_PRODUCTION = "true"
   # Requires the independent event information groups migration and exact role QA before publication.
   KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION = "true"
   # Requires both private portrait Edge functions and fresh OIDC maintenance proof before publication.

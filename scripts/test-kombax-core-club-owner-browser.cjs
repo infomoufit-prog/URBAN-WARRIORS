@@ -12,10 +12,13 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
    const {state}=await import('/js/core/state.js'),{repos}=await import('/js/core/repositories.js'),{backend}=await import('/js/core/backend.js'),{shell,setAppHtml}=await import('/js/ui/components.js'),{navFor,mobileNavFor,bindShellNavigation}=await import('/js/app.js');
    const {renderPlatformAdmin}=await import('/js/modules/platform-admin.js');
    const club={id:'qa-club',slug:'qa-club',nombre:'Club QA',activo:true};
-   backend.globalReadRpc=async()=>[];backend.setPreferredLocale=async()=>{};backend.accountClubs=async()=>[];repos.kombaxProfiles.mine=async()=>[];repos.kombaxProfiles.workspaceSettings=async()=>[];repos.kombaxSocial.myProfiles=async()=>[];repos.notifications.headerSummary=async()=>[];
+   let grantedRole=null;backend.globalReadRpc=async()=>[];backend.setPreferredLocale=async()=>{};
+   // The account catalog is authoritative after revocation; the synthetic server
+   // must return the separately granted role, not an empty catalog for active members.
+   backend.accountClubs=async()=>grantedRole?[{club_id:club.id,club,roles:[grantedRole]}]:[];repos.kombaxProfiles.mine=async()=>[];repos.kombaxProfiles.workspaceSettings=async()=>[];repos.kombaxSocial.myProfiles=async()=>[];repos.notifications.headerSummary=async()=>[];
    for(const n of Object.keys(repos.platformAdmin))if(typeof repos.platformAdmin[n]==='function')repos.platformAdmin[n]=async()=>null;
    repos.platformAdmin.dashboard=async()=>({counts:{},clubs:[],recent_audit:[],pending_verifications:[],open_reports:[]});repos.platformAdmin.clientIncidents=async()=>[];repos.platformAdmin.profiles=async()=>[];repos.platformAdmin.deletionQueue=async()=>[];
-   window.qa={state,club,renderPlatformAdmin,draw:role=>{state.session={id:'qa-'+role,club_id:club.id,club,rol:role,active_club_role:role,roles:[role],nombre:'QA '+role,scope:'club',memberships:[{club_id:club.id,rol:role}],birth_date_age:35};state.route='dashboard';const nav=navFor(state.session);setAppHtml(shell(nav,'dashboard',mobileNavFor(state.session)));bindShellNavigation();return nav.map(x=>x.id)}};
+   window.qa={state,club,renderPlatformAdmin,revoke:()=>{grantedRole=null;},restoreGrant:role=>{grantedRole=role;},draw:role=>{grantedRole=role;state.session={id:'qa-'+role,club_id:club.id,club,rol:role,active_club_role:role,roles:[role],nombre:'QA '+role,scope:'club',memberships:[{club_id:club.id,rol:role}],birth_date_age:35};state.route='dashboard';const nav=navFor(state.session);setAppHtml(shell(nav,'dashboard',mobileNavFor(state.session)));bindShellNavigation();return nav.map(x=>x.id)}};
   });
   for(const role of ['direccion','coordinacion','secretaria','economia','comunicacion','monitor','alumno','familia']){
    const navIds=await page.evaluate(role=>window.qa.draw(role),role);const side=page.locator('#sidebar');assert.ok(navIds.includes('profile'));assert.ok(navIds.includes('discover'));assert.ok(navIds.includes('conversations'));
@@ -30,7 +33,22 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
    assert.equal(await page.locator('.bottom-nav [data-nav="profile"]').count(),1);
    await side.locator('[data-kx-account-center]').click();await page.waitForSelector('.kx-account-quick-panel');
    assert.equal(await page.locator('[data-account-action="account"]').count(),1);assert.equal(await page.locator('[data-account-action="owner"]').count(),0);
-   assert.equal(await page.locator('[data-workspace-target][aria-current="true"]').count(),1);if(role==='direccion'&&process.env.KOMBAX_QA_SCREENSHOTS)await page.screenshot({path:path.join(process.env.KOMBAX_QA_SCREENSHOTS,`quick-${width}.png`)});
+   assert.equal(await page.locator('[data-workspace-target][aria-current="true"]').count(),1);
+   assert.match(await page.locator('[data-workspace-target][aria-current="true"]').innerText(),/Club QA/);
+   if(['direccion','alumno'].includes(role)){
+    await page.evaluate(async()=>{(await import('/js/ui/components.js')).closeModal();window.qa.revoke();});
+    // A cached session must never recreate a revoked server membership.
+    if(drawer){await page.locator('#menu-btn').click();await page.waitForFunction(()=>document.getElementById('sidebar')?.getBoundingClientRect().left>=-1);}
+    await side.locator('[data-kx-account-center]').click();await page.waitForSelector('.kx-account-quick-panel');
+    assert.equal(await page.locator('[data-workspace-target][aria-current="true"]').count(),0);
+    assert.equal(await page.locator('[data-workspace-target]').count(),1); // neutral personal account only
+    assert.doesNotMatch(await page.locator('[data-workspace-target]').innerText(),/Club QA/);
+    await page.evaluate(async role=>{(await import('/js/ui/components.js')).closeModal();window.qa.restoreGrant(role);},role);
+    if(drawer){await page.locator('#menu-btn').click();await page.waitForFunction(()=>document.getElementById('sidebar')?.getBoundingClientRect().left>=-1);}
+    await side.locator('[data-kx-account-center]').click();await page.waitForSelector('.kx-account-quick-panel');
+    assert.equal(await page.locator('[data-workspace-target][aria-current="true"]').count(),1);
+   }
+   if(role==='direccion'&&process.env.KOMBAX_QA_SCREENSHOTS)await page.screenshot({path:path.join(process.env.KOMBAX_QA_SCREENSHOTS,`quick-${width}.png`)});
    assert.equal(await page.locator('[data-account-action="personal"]').count(),['direccion','coordinacion'].includes(role)?1:0);
    if(role==='direccion'){await page.locator('[data-account-action="personal"]').click();await page.locator('#main-view h1').waitFor();assert.match(await page.locator('#main-view h1').innerText(),/Mi perfil/i);}
    else await page.evaluate(async()=>{(await import('/js/ui/components.js')).closeModal()});
@@ -44,6 +62,6 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
   }
   await page.evaluate(async()=>{window.qa.state.session={id:'qa-ordinary',scope:'kombax',rol:'kombax',platform_admin:false};document.getElementById('app').innerHTML='<main id="main-view"></main>';await window.qa.renderPlatformAdmin();});assert.equal(await page.locator('.kx-owner-control-nav').count(),0);
   await page.evaluate(async()=>{window.qa.state.session={id:'qa-owner',scope:'platform-admin',rol:'platform-admin',platform_admin:true};await window.qa.renderPlatformAdmin();});
-  await page.waitForSelector('.kx-owner-control-nav',{timeout:5000});const ownerNav=page.locator('[data-owner-jump]');assert.equal(await ownerNav.count(),11);const targets=await ownerNav.evaluateAll(bs=>bs.map(b=>[b.dataset.ownerJump,Boolean(document.getElementById(b.dataset.ownerJump))]));assert.ok(targets.every(x=>x[1]),JSON.stringify(targets));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);console.log('PASS',width,'Owner navigation targets and ordinary user denied');assert.deepEqual(errors,[]);await page.close();
+  await page.waitForSelector('.kx-owner-control-nav',{timeout:5000});const ownerNav=page.locator('.kx-owner-control-nav [data-owner-jump]');assert.deepEqual(await ownerNav.evaluateAll(bs=>bs.map(b=>b.dataset.ownerJump)),['owner-summary','owner-pilot','owner-agents','owner-ai-economy','owner-analytics','owner-verifications','owner-professional-credentials','owner-sport-id','owner-showcase','owner-commercial','owner-operations']);const targets=await page.locator('[data-owner-jump]').evaluateAll(bs=>bs.map(b=>[b.dataset.ownerJump,Boolean(document.getElementById(b.dataset.ownerJump))]));assert.ok(targets.every(x=>x[1]),JSON.stringify(targets));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);console.log('PASS',width,'Owner navigation targets and ordinary user denied');assert.deepEqual(errors,[]);await page.close();
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

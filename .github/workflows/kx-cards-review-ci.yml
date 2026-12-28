@@ -230,3 +230,31 @@ jobs:
             ${{ runner.temp }}/kx-owner-captures
           if-no-files-found: warn
           retention-days: 7
+  navigation:
+    if: github.ref == 'refs/heads/review/kx-integrated-night-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/kx-navigation" --no-audit --no-fund playwright@1.51.1
+      - name: Run cross-identity navigation and role isolation
+        shell: bash
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-navigation/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-navigation/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e "console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())")"
+          fi
+          status=0
+          node scripts/test-kombax-recovery-workspace-location.cjs || status=1
+          node scripts/test-kombax-core-club-owner-browser.cjs || status=1
+          node scripts/test-identity-phase5-browser.cjs || status=1
+          node scripts/test-identity-phase5-social-browser.cjs || status=1
+          exit "$status"
