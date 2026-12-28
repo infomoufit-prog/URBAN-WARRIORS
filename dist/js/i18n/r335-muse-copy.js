@@ -351,14 +351,14 @@ export const R335_COPY={
     "หากต้องการเผยแพร่กิจกรรมนี้ ให้เปิดใช้แผนผู้จัดหรือการเผยแพร่แบบครั้งเดียว คุณสามารถบันทึกเป็นฉบับร่างได้",
     "Para i-publish ang event, i-activate ang organizer plan o isang beses na publication. Maaari itong i-save bilang draft."
   ],
-  "Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Puedes guardar el evento como borrador.": [
-    "You have reached your plan’s monthly event publication limit. You can save the event as a draft.",
-    "Vous avez atteint la limite mensuelle de publications d’événements de votre offre. Vous pouvez enregistrer l’événement en brouillon.",
-    "Atingiu o limite mensal de publicações de eventos do seu plano. Pode guardar o evento como rascunho.",
-    "Hai raggiunto il limite mensile di pubblicazioni eventi del tuo piano. Puoi salvare l’evento come bozza.",
-    "Du hast das monatliche Veranstaltungslimit deines Tarifs erreicht. Du kannst die Veranstaltung als Entwurf speichern.",
-    "คุณถึงขีดจำกัดการเผยแพร่กิจกรรมรายเดือนของแผนแล้ว สามารถบันทึกกิจกรรมเป็นฉบับร่างได้",
-    "Naabot mo na ang buwanang limitasyon ng event publication sa iyong plan. Maaari mong i-save ang event bilang draft."
+  "Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Selecciona Borrador y guarda los cambios. Revisa Plan y servicios o consulta a Owner antes de publicar.": [
+    "You have reached your plan’s monthly event publication limit. Select Draft and save the changes. Review Plan and services or contact Owner before publishing.",
+    "Vous avez atteint la limite mensuelle de publications d’événements de votre offre. Sélectionnez Brouillon et enregistrez les modifications. Consultez Offre et services ou contactez Owner avant de publier.",
+    "Atingiu o limite mensal de publicações de eventos do seu plano. Selecione Rascunho e guarde as alterações. Consulte Plano e serviços ou contacte Owner antes de publicar.",
+    "Hai raggiunto il limite mensile di pubblicazioni eventi del tuo piano. Seleziona Bozza e salva le modifiche. Consulta Piano e servizi o contatta Owner prima di pubblicare.",
+    "Du hast das monatliche Veranstaltungslimit deines Tarifs erreicht. Wähle Entwurf und speichere die Änderungen. Prüfe Tarif und Dienste oder kontaktiere Owner vor der Veröffentlichung.",
+    "คุณถึงขีดจำกัดการเผยแพร่กิจกรรมรายเดือนของแผนแล้ว เลือกฉบับร่างและบันทึกการเปลี่ยนแปลง ตรวจสอบแผนและบริการหรือติดต่อ Owner ก่อนเผยแพร่",
+    "Naabot mo na ang buwanang limitasyon ng event publication sa iyong plan. Piliin ang Draft at i-save ang mga pagbabago. Suriin ang Plan at mga serbisyo o makipag-ugnayan sa Owner bago mag-publish."
   ],
   "No tienes permiso para gestionar eventos con la identidad activa. Selecciona una identidad organizadora autorizada.": [
     "The active identity does not have permission to manage events. Select an authorized organizer identity.",

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {openIsolatedPg} from './test-embedded-pg-helper.mjs';
-import {resolveClubFeedScope} from '../web/js/core/social-club-feed-scope.js';
+import {resolveClubFeedScope,socialAudienceWritable} from '../web/js/core/social-club-feed-scope.js';
 const {db}=await openIsolatedPg({label:'kx-social-scope'});
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const A=id(1),B=id(2),u=id(3),actor=id(4),other=id(5),member=id(6),blocked=id(7),hidden=id(8),memberActor=id(31),spectator=id(32),competitor=id(33),memberB=id(34),foreignMember=id(35),otherUser=id(36);
 const c=s=>"'"+s+"'";
+assert.equal(socialAudienceWritable('club',false),false);assert.equal(socialAudienceWritable('red',false),false);assert.equal(socialAudienceWritable('publica',false),true);assert.equal(socialAudienceWritable('club',true),true);
 const session={id:u,club_id:A},profile={id:actor,club_id:A,sujeto_tipo:'club',network_enabled:true};
 assert.deepEqual(resolveClubFeedScope(session,profile),{clubId:A,socialId:actor});
 assert.equal(resolveClubFeedScope(session,{...profile,sujeto_tipo:'espectador'}),null);
@@ -126,6 +127,22 @@ try{
  await db.query("update public.miembros_club set role='alumno' where club_id=$1",[A]);await assert.rejects(broad(A,actor),/CLUB_SOCIAL_SCOPE_FORBIDDEN/);assert.ok((await broad(A,memberActor)).rows.some(x=>x.id===id(10)));
  await db.query("update public.miembros_club set role='direccion' where club_id=$1",[A]);
  await db.query("update public.identidades_sociales set estado='revocada' where id=$1",[memberActor]);await assert.rejects(broad(A,memberActor),/CLUB_SOCIAL_SCOPE_FORBIDDEN/);
+ // Independent same-club member and different-club actor, not just another identity of the author.
+ const peer=id(37),outsider=id(38),peerSocial=id(39),outsideSocial=id(40);
+ await db.query("insert into auth.users values ($1,null,false,null),($2,null,false,null)",[peer,outsider]);
+ await db.query("insert into public.miembros_club values ($1,$2,true,'alumno'),($3,$4,true,'direccion')",[A,peer,B,outsider]);
+ await db.query("insert into public.identidades_sociales values ($1,$2,$3,'activa'),($4,$5,$6,'activa')",[peerSocial,peer,A,outsideSocial,outsider,B]);
+ await db.query("insert into public.kombax_social_perfiles(id,sujeto_tipo,nombre_publico,visible,estado,affiliate,identidad_social_id) values ($1,'miembro','Peer fixture',true,'activo',$2,$1),($3,'miembro','Outside fixture',true,'activo',$4,$3)",[peerSocial,A,outsideSocial,B]);
+ // The mock allowlist now admits the exact actors; real membership/identity enforcement is still the deployed helper.
+ await db.exec("create or replace function public.app_kombax_social_network_actor_allowed_v255(p_social uuid) returns boolean language sql stable as $$select exists(select 1 from public.kombax_social_perfiles where id=p_social and visible and estado='activo')$$");
+ await db.query("select set_config('request.jwt.claim.sub',$1,false)",[peer]);
+ for(const rows of [(await broad(A,peerSocial)).rows,(await feed(A,peerSocial)).rows])assert.ok(rows.some(x=>x.id===id(10))&&!rows.some(x=>x.id===id(12)));
+ await assert.rejects(broad(A,actor),/CLUB_SOCIAL_SCOPE_FORBIDDEN/);
+ await db.query("select set_config('request.jwt.claim.sub',$1,false)",[outsider]);
+ for(const rows of [(await broad(B,outsideSocial)).rows,(await feed(B,outsideSocial)).rows,(await broad(null,null)).rows])assert.ok(!rows.some(x=>x.id===id(10)));
+ await assert.rejects(broad(A,peerSocial),/CLUB_SOCIAL_SCOPE_FORBIDDEN/);
+ await db.query("select set_config('request.jwt.claim.sub',$1,false)",[u]);
+ await db.exec(`create or replace function public.app_kombax_social_network_actor_allowed_v255(p_social uuid) returns boolean language sql stable as $$select p_social in ('${actor}'::uuid,'${other}'::uuid,'${memberActor}'::uuid,'${memberB}'::uuid,'${foreignMember}'::uuid,'${spectator}'::uuid,'${competitor}'::uuid)$$`);
  // The exact inbox reuses the actual historical profile_contacts RPC and never
  // trusts its account-wide direction/management/read-count fields for two own actors.
  await db.query("update public.identidades_sociales set estado='activa' where id=$1",[memberActor]);

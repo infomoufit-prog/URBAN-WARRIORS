@@ -22,3 +22,18 @@ console.log('PASS conversational fields, exact choices, cancellation, sensitive 
 
 assert.deepEqual(extractConversationLabels([{key:'nombre',label:'Nombre'},{key:'apellidos',label:'Apellidos'}],'Alta alumno Nombre: Ana, Apellidos: Demo'),{nombre:'Ana',apellidos:'Demo'});
 assert.deepEqual(extractConversationLabels([{key:'nombre',label:'Nombre'}],'Nombre: Ana; Nombre: Otra'),{});
+
+const {extractFinanceFields,nativeGuideOnlyIntent}=await import('../web/js/core/assist-conversation-flow.js');
+assert.deepEqual(extractFinanceFields('Crea un cargo de 30 euros a Ana Fixture por material'),{amount:'30',buyerHint:'Ana Fixture',concept:'material'});
+assert.deepEqual(extractFinanceFields('Crea cargo alumno: Ana Fixture, concepto: Guantes, importe: 30 €'),{amount:'30',buyerHint:'Ana Fixture',concept:'Guantes'});
+assert.equal(extractFinanceFields('Crea cargo concepto: A; concepto: B').concept,undefined);
+assert.equal(extractFinanceFields('Crea cargo alumno: 00000000-0000-4000-8000-000000000001').buyerHint,undefined);
+assert.equal(nativeGuideOnlyIntent('Crear un grupo'),'group');assert.equal(nativeGuideOnlyIntent('Crear un evento'),'event');assert.equal(nativeGuideOnlyIntent('Invitar alumno'),'invite');assert.equal(nativeGuideOnlyIntent('No crear grupo'),'');
+assert.equal(conversationReadIntent('Dame un resumen financiero',{kind:'club',type:'club'}).kind,'club_finance');
+const {clubTeamReadIntent,readClubTeamOverview}=await import('../web/js/core/assist-team-edits.js');
+assert.equal(clubTeamReadIntent('¿Qué alumnos tengo?'),'student');
+const club='00000000-0000-4000-8000-000000000001',id='00000000-0000-4000-8000-000000000002',backend={globalReadRpc:async(n,a)=>({club_id:a.p_club_id,kind:a.p_kind,rows:[{id,name:'Ana Fixture',telefono:'private'}]})};
+assert.deepEqual(await readClubTeamOverview({backend,scope:{id:club,role:'direccion'},kind:'student',isCurrent:()=>true}),[{name:'Ana Fixture'}]);
+await assert.rejects(readClubTeamOverview({backend,scope:{id:club,role:'alumno'},kind:'student',isCurrent:()=>true}));
+await assert.rejects(readClubTeamOverview({backend:{globalReadRpc:async()=>({club_id:id,kind:'student',rows:[]})},scope:{id:club,role:'direccion'},kind:'student',isCurrent:()=>true}));
+console.log('PASS explicit charge fields, safe native fallbacks, scoped roster privacy');

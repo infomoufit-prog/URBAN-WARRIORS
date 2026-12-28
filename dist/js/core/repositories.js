@@ -625,6 +625,25 @@ export const repos={
   },
   sessions:{
     list:(limit=180)=>read('sesiones_entrenamiento',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=fecha.desc,hora_inicio.desc&limit=${Math.min(500,Math.max(60,Number(limit)||180))}`),
+    // Attendance needs the sessions nearest the local day of the club, not the last
+    // 180 dates in descending order (a large recurring series hides today).
+    attendanceList:async(day,preferred='')=>{
+      const actor=session(),context=accountContextKey(actor);
+      if(!actor?.club_id||!/^\d{4}-\d{2}-\d{2}$/.test(day))return [];
+      const base=`select=*&${filterClub()}&ciclo_estado=eq.activo`;
+      const [next,previous]=await Promise.all([
+        read('sesiones_entrenamiento',`${base}&fecha=gte.${enc(day)}&order=fecha.asc,hora_inicio.asc,id.asc&limit=120`),
+        read('sesiones_entrenamiento',`${base}&fecha=lte.${enc(day)}&order=fecha.desc,hora_inicio.desc,id.asc&limit=120`)
+      ]);
+      const rows=new Map([...next,...previous].map(row=>[row.id,row]));
+      if(session()!==actor||accountContextKey(session())!==context)return [];
+      if(preferred&&!rows.has(preferred)){
+        const exact=await read('sesiones_entrenamiento',`${base}&id=eq.${enc(preferred)}&limit=1`);
+        if(session()!==actor||accountContextKey(session())!==context)return [];
+        if(exact.length===1&&exact[0].id===preferred)rows.set(preferred,exact[0]);
+      }
+      return [...rows.values()];
+    },
     series:(limit=120)=>read('series_sesiones',`select=*&${filterClub()}&order=creado_en.desc&limit=${Math.min(300,Math.max(30,Number(limit)||120))}`),
     saveSeries:(p)=>mutation('sesion.serie.guardar',{id:p.id||null,grupo_id:p.grupo_id,dias_semana:p.dias_semana||[],hora_inicio:p.hora_inicio,hora_fin:p.hora_fin||null,monitor_nombre:p.monitor_nombre||'',sala:p.sala||'',codigo_acceso:p.codigo_acceso||'',fecha_inicio:p.fecha_inicio||isoDate(),fecha_fin:p.fecha_fin||null,activa:p.activa!==false}),
     endSeries:(serie_id,fecha_fin=isoDate())=>mutation('sesion.serie.finalizar',{serie_id,fecha_fin}),

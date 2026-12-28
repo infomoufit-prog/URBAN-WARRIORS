@@ -140,12 +140,13 @@ export async function renderAttendance(preferredSessionId=''){
   const tx=(key)=>t(['club','attendance',key].join('.'));
   const scope=()=>JSON.stringify([state.session?.id,state.session?.club_id,state.session?.rol]);
   const openedScope=scope();
+  const zone=state.session?.club?.zona_horaria||state.session?.zona_horaria||'Europe/Madrid';
+  const day=localAttendanceClock(new Date(),zone).slice(0,10);
   setMainHtml('<div class="loading-card">'+esc(tx('saving'))+'</div>');
   try{
-    const [sessions,groups,members,enrollments,initialAttendance,reservations]=await Promise.all([repos.sessions.list(),repos.groups.list(),repos.members.list(),repos.members.enrollments(),repos.sessions.attendance(),repos.sessions.reservations()]);
+    const [sessions,groups,members,enrollments,initialAttendance,reservations]=await Promise.all([repos.sessions.attendanceList(day,preferredSessionId),repos.groups.list(),repos.members.list(),repos.members.enrollments(),repos.sessions.attendance(),repos.sessions.reservations()]);
     if(!current()||scope()!==openedScope||state.route!=='attendance')return;
     let attendance=initialAttendance.slice();
-    const zone=state.session?.club?.zona_horaria||state.session?.zona_horaria||'Europe/Madrid';
     const {options:activeSessions,selected}=selectAttendanceSessions(sessions,preferredSessionId,new Date(),zone);
     const canAttendance=has(state.session,'attendance'),canCheckin=has(state.session,'checkin');
     const statusKeys={presente:'present',ausente:'absent',retraso:'late',ausencia_justificada:'excused',pendiente:'pending'};

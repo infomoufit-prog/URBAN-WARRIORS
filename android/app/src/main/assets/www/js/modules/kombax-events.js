@@ -10,7 +10,7 @@ import {eventPublicationCopy as ep} from '../i18n/event-publication-copy.js';
 import {eventPublicationAvailable,openEventPublication} from './event-publication.js';
 import {eventCreationCopy as ec} from '../i18n/event-creation-copy.js';
 import {clubInternalEventAllowed,eventOrganizerScope,eventAudience} from '../core/event-creation-model.js';
-import {eventModelRpc,savePublicEventScoped} from '../core/event-model-rpc.js';
+import {eventModelRpc,savePublicEventScoped,isDefinitiveEventPublicationRejection} from '../core/event-model-rpc.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {discardModalLayer} from '../ui/components.js';
 import {openEventSportControl,openSportControlConsent,sportControlEnabled,sportControlConsentEnabled,sportControlScope} from './event-sport-control.js';
@@ -1104,8 +1104,8 @@ function openLifecycle(event,context){
 export async function renderMyEventsCenter(){
   if(!state.session){toast('Entra en KOMBAX para gestionar tus eventos.','error');return;}
   setMainHtml('<div class="loading-card">Abriendo Mis Eventos…</div>');
-  try{
-    const context=lifecycleContext(),valid=captureCommerceContext({anchor:null});const [rows,contexts]=await Promise.all([context.id?repos.kombaxEvents.myManagedEventsLifecycle(150,context):Promise.resolve([]),repos.kombaxEvents.organizerContexts().catch(()=>[])]),events=Array.isArray(rows)?rows:[];if(!stillLifecycleContext(context)||!valid())return;organizerContexts=Array.isArray(contexts)?contexts:[];
+  const context=lifecycleContext(),valid=captureCommerceContext();
+  try{const [rows,contexts]=await Promise.all([context.id?repos.kombaxEvents.myManagedEventsLifecycle(150,context):Promise.resolve([]),repos.kombaxEvents.organizerContexts().catch(()=>[])]),events=Array.isArray(rows)?rows:[];if(!stillLifecycleContext(context)||!valid())return;organizerContexts=Array.isArray(contexts)?contexts:[];
     const published=events.filter(e=>e.publicado_en&&['publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','en_curso'].includes(e.estado)).length,ticketing=events.filter(e=>e.ticketing_active===true&&e.ticketing_enabled===true&&e.ticketing_mode==='kombax').length,upcoming=events.filter(e=>e.fecha_inicio&&new Date(e.fecha_inicio).getTime()>Date.now()&&!['cancelado','finalizado'].includes(e.estado)).length;
     setMainHtml(`<div class="kombax-events-page kx-my-events-page"><section class="kx-events-ops-page-head"><button type="button" class="btn btn-ghost" id="kx-my-events-back">${icon('chevronLeft',{size:15})} KOMBAX Events</button><div><span class="page-kicker">MIS EVENTOS · CENTRO DEL ORGANIZADOR</span><h1>Todos tus eventos, en un solo espacio.</h1><p>Gestiona la creación por separado de la operación: publicación, estadísticas, Ticketing, entradas, QR, asistentes, finanzas y reembolsos.</p></div><button type="button" class="btn btn-primary" id="kx-my-events-create">${icon('plus',{size:15})} ${esc(currentOrganizerCandidate()?.puede_organizar===true||clubInternalEventAllowed(state.session)?ec("choose"):ac("request"))}</button></section><section class="kx-my-events-summary"><article><small>Eventos gestionables</small><strong>${events.length}</strong></article><article><small>Publicados</small><strong>${published}</strong></article><article><small>Próximos</small><strong>${upcoming}</strong></article><article><small>Ticketing activo</small><strong>${ticketing}</strong></article></section><section class="kx-my-events-explainer"><strong>Dos espacios para organizar tu evento</strong><p><b>Gestionar evento</b> abre constructor, cartel, Fight Card, multimedia y configuración. <b>Centro del evento</b> controla la operación y el negocio una vez creado.</p></section><nav class="kx-my-events-filters" aria-label="${esc(ac("status"))}">${["all","drafts","published","closed","history"].map((k,i)=>`<button type="button" class="btn btn-ghost btn-sm" data-kx-my-event-filter="${k}" aria-pressed="${i===0}">${esc(ac(k))}</button>`).join("")}</nav><section class="kx-my-events-list">${events.length?events.map(eventCenterCard).join(''):'<div class="empty-state"><h2>Todavía no gestionas ningún evento</h2><p>Crea el primero y KOMBAX separará su construcción de la operación.</p></div>'}</section></div>`);
     document.querySelectorAll('[data-kx-my-event-filter]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.kxMyEventFilter;document.querySelectorAll('[data-kx-my-event-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-kx-my-event-card]').forEach(card=>{const e=events.find(x=>sameId(x.id,card.dataset.kxMyEventCard));if(!e)return;card.hidden=!(f==='all'||(f==='drafts'&&e.estado==='borrador')||(f==='published'&&e.publicado_en&&['publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','en_curso'].includes(e.estado))||(f==='closed'&&['cancelado','archivado'].includes(e.estado))||(f==='history'&&e.estado==='finalizado'));});}));
@@ -1115,7 +1115,7 @@ export async function renderMyEventsCenter(){
     document.querySelectorAll('[data-kx-event-center]').forEach(b=>b.addEventListener('click',()=>void renderEventOperationsCenter(b.dataset.kxEventCenter,events.find(e=>String(e.id)===String(b.dataset.kxEventCenter)))));
     document.querySelectorAll('[data-kx-event-builder]').forEach(b=>b.addEventListener('click',async()=>{const row=events.find(e=>String(e.id)===String(b.dataset.kxEventBuilder));const event=await repos.kombaxEvents.detail(b.dataset.kxEventBuilder).catch(()=>row);if(event)openEventBuilder(event);}));
     document.querySelectorAll('[data-kx-event-open-managed]').forEach(b=>b.addEventListener('click',()=>void openEvent(b.dataset.kxEventOpenManaged)));
-  }catch(error){setMainHtml(`<div class="empty-state"><h2>No se pudo abrir Mis Eventos</h2><p>${esc(error?.message||'Revisa tu conexión y permisos de organización.')}</p><button type="button" class="btn btn-primary" id="kx-my-events-back-error">Volver a Events</button></div>`);document.getElementById('kx-my-events-back-error')?.addEventListener('click',()=>void renderKombaxEvents());}
+  }catch(error){if(!valid()||!stillLifecycleContext(context))return;setMainHtml(`<div class="empty-state"><h2>No se pudo abrir Mis Eventos</h2><p>${esc(error?.message||'Revisa tu conexión y permisos de organización.')}</p><button type="button" class="btn btn-primary" id="kx-my-events-back-error">Volver a Events</button></div>`);document.getElementById('kx-my-events-back-error')?.addEventListener('click',()=>void renderKombaxEvents());}
 }
 
 async function renderEventOperationsCenter(eventId,seed=null){
@@ -1697,6 +1697,15 @@ function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false,ass
   let pendingEventId=event?.id||null,modelKey=null,modelPayload=null,legacyKey=null,legacyPayload=null;const createModel=newModel&&!event&&!assistScope;
   const enabled=assistScope?[assistOrganizer]:eligibleOrganizerContexts(event);if(event?.estado==='cancelado'){toast(lc('cancelledTicket'),'error');return;}if(event?.can_manage===false){toast(eventManagementDenied(event),'error');return;}if(!enabled.length){toast(organizerUnavailableMessage(currentOrganizerCandidate()),'error');return;}
   const current=assistScope?assistOrganizer:enabled[0];const editorContext=lifecycleContext(),validEditor=captureCommerceContext();
+  const managedList=document.querySelector('#main-view > .kx-my-events-page');
+  const validAccount=captureCommerceContext({anchor:null});
+  // Refresh the actual management projection after a confirmed save, rather
+  // than leaving the previous date/state card behind the editor.
+  const reopenSaved=(id,builder)=>setTimeout(async()=>{
+    if(!id||!validEditor())return;
+    if(managedList?.isConnected){await renderMyEventsCenter();if(!validAccount()||!stillLifecycleContext(editorContext)||!document.querySelector('#main-view > .kx-my-events-page'))return;}
+    if(builder)void openEventBuilder(id);else void openEvent(id,{forceRefresh:true});
+  },350);
   let stale=false;const currentAssist=()=>!assistScope||(!stale&&sameCreationScope(assistScope,creationScope(state.session,assistScope.tenantRef,'event',usageWorkspaceContext())));
   const fields=[
     {name:'sujeto',label:'Organiza como',type:'select',required:true,options:enabled.map(x=>({value:`${x.sujeto_tipo}:${x.sujeto_id}`,label:`${x.nombre_publico} · ${x.perfil_tipo}`})),full:true,disabled:Boolean(event)},
@@ -1757,18 +1766,26 @@ function openEventEditor(event=null,{visualFirst=false,returnToBuilder=false,ass
       const args={p_event_id:null,p_subject_type:sujeto_tipo,p_subject_id:sujeto_id,p_action:'create',p_payload:{...modelPayload,request_key:modelKey}};
       const out=await eventModelRpc(args,state.session.id,validEditor);
       if(!out?.event_id||out.organizer_type!==sujeto_tipo||!sameId(out.organizer_id,sujeto_id)||out.event_class!==eventClass||out.audience!==values.audience||out.request_key!==modelKey||out.estado!=='borrador'||out.visibilidad!=='invitacion')throw Error('EVENT_MODEL_UNVERIFIED');
-      invalidateEventDetail(out.event_id);toast(ec('saveDraft'));if(validEditor())setTimeout(()=>{if(validEditor())void openEventBuilder(out.event_id);},350);return;
+      invalidateEventDetail(out.event_id);toast(ec('saveDraft'));reopenSaved(out.event_id,true);return;
     }
     if(!legacyKey){legacyKey=crypto.randomUUID();legacyPayload=JSON.stringify(basePayload);}else if(legacyPayload!==JSON.stringify(basePayload))throw Error(ec('changed'));
     const saveScope={clubId:state.session.club_id||null,actorId:state.session.id,requestId:legacyKey,valid:validEditor};
-    let saved=await savePublicEventScoped(basePayload,saveScope);if(!validEditor())return;legacyKey=null;pendingEventId=saved?.id||pendingEventId;let cartelUrl=basePayload.cartel_url,bannerUrl=basePayload.banner_url;let changed=false;
+    let saved;
+    try{saved=await savePublicEventScoped(basePayload,saveScope);}catch(error){
+      // A server-rejected transaction did not consume this request. The user
+      // can switch back to Draft and save the edited fields in a new request.
+      // Unknown network failures keep their original idempotency key/payload.
+      if(isDefinitiveEventPublicationRejection(error)&&validEditor()){legacyKey=null;legacyPayload=null;}
+      throw error;
+    }
+    if(!validEditor())return;legacyKey=null;pendingEventId=saved?.id||pendingEventId;let cartelUrl=basePayload.cartel_url,bannerUrl=basePayload.banner_url;let changed=false;
     if(values.cartel_file){if(!validEditor())return;const uploaded=await repos.kombaxEvents.uploadVisual(saved.id,'cartel',values.cartel_file);if(!validEditor())return;cartelUrl=uploaded.url;changed=true;}
     if(values.banner_file){if(!validEditor())return;const uploaded=await repos.kombaxEvents.uploadVisual(saved.id,'banner',values.banner_file);if(!validEditor())return;bannerUrl=uploaded.url;changed=true;}
     if(changed)saved=await savePublicEventScoped({...basePayload,id:saved.id,cartel_url:cartelUrl,banner_url:bannerUrl},{...saveScope,requestId:crypto.randomUUID()});if(!validEditor())return;
     if(saved?.id&&!assistScope&&values.visibilidad==='publico'&&values.estado!=='borrador')void Promise.all([prewarmUserContentTranslations({contentId:saved.id,contentType:'event_name',fieldName:'name',text:values.nombre||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_summary',fieldName:'summary',text:values.resumen||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'description',text:values.descripcion||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'access_info',text:values.acceso_info||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'registration_info',text:values.inscripciones_info||'',visibility:'public'}),prewarmUserContentTranslations({contentId:saved.id,contentType:'event_description',fieldName:'ticket_info',text:values.entradas_info||'',visibility:'public'})]);
     if(validEditor()&&values.cartel_album===true&&safeExternal(cartelUrl))await repos.kombaxEvents.addMediaReference(saved.id,{source_kind:'poster',source_id:saved.id,titulo:'Cartel oficial',momento:'previo'});
     if(validEditor()&&values.banner_album===true&&safeExternal(bannerUrl))await repos.kombaxEvents.addMediaReference(saved.id,{source_kind:'banner',source_id:saved.id,titulo:'Banner oficial',momento:'previo'});
-    invalidateEventDetail(saved?.id);if(assistScope){toast(t('common.actions.saved'));if(currentAssist())void renderMyEventsCenter();return;}if(saved?.id&&values.visibilidad==='publico'&&['publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','finalizado'].includes(values.estado)){const visibility=await readPublicVisibility(backend,'events',saved.id);toast(publicationFeedback('events',visibility),visibility.visible?'ok':'warning');}else toast(event?'Evento actualizado.':(isTrainingEvent(saved)?'Evento creado. Continuamos con ponentes, programa y álbum.':'Evento creado. Continuamos con participantes, Fight Card y álbum.'));void loadDiscovery({append:false}).catch(()=>{});setTimeout(()=>saved?.id&&validEditor()&&(returnToBuilder||!event?openEventBuilder(saved.id):openEvent(saved.id,{forceRefresh:true})),120);
+    invalidateEventDetail(saved?.id);if(assistScope){toast(t('common.actions.saved'));if(currentAssist())void renderMyEventsCenter();return;}if(saved?.id&&values.visibilidad==='publico'&&['publicado','inscripciones_abiertas','inscripciones_cerradas','proximo','finalizado'].includes(values.estado)){const visibility=await readPublicVisibility(backend,'events',saved.id);toast(publicationFeedback('events',visibility),visibility.visible?'ok':'warning');}else toast(event?'Evento actualizado.':(isTrainingEvent(saved)?'Evento creado. Continuamos con ponentes, programa y álbum.':'Evento creado. Continuamos con participantes, Fight Card y álbum.'));void loadDiscovery({append:false}).catch(()=>{});reopenSaved(saved?.id,returnToBuilder||!event);
   },closeOnlyOwned:true});
   bindCommerceViewGuard(validEditor,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
   if(assistScope){modal.wrap.querySelector('.modal-head p')?.setAttribute('data-user-content','');const invalidate=()=>{stale=true;};window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});}

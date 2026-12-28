@@ -126,29 +126,40 @@ async function showRow(c,r,{guestLink='',checkoutResult=null}={}){
  });
  return d;
 }
-async function bankCenter(c){
- const banks=rows(await read(c,'transfer_accounts')).filter(x=>x.active===true);
- const d=detail(c,{title:L('bankAccounts'),body:`<div class="kx-collection-list">${banks.map(x=>`<article class="kx-collection-card"><strong data-user-content>${esc(x.label)}</strong><span>•••• ${esc(x.last4)}</span><span data-user-content>${esc(x.beneficiary)}</span><button type="button" class="btn btn-ghost" data-disable-bank="${esc(x.id)}">${esc(L('disable'))}</button></article>`).join('')}</div>${button('addBank','add',true)}`});
- bind(d,'add',()=>form(c,L('addBank'),field('bankLabel','label','text','required maxlength="100"')+field('beneficiary','beneficiary','text','required maxlength="150"')+field('iban','iban','text','required maxlength="42" autocomplete="off"')+check('bankConfirm'),async fd=>{
+const activeBanks=value=>rows(value).filter(x=>x.active===true);
+function addBankAccount(c,afterSave){
+ return form(c,L('addBank'),field('bankLabel','label','text','required maxlength="100"')+field('beneficiary','beneficiary','text','required maxlength="150"')+field('iban','iban','text','required maxlength="42" autocomplete="off"')+check('bankConfirm'),async (fd,f,modal)=>{
   if(!fd.has('confirmed'))throw Error('COLLECTION_CONFIRM');
-  await write(c,'transfer_account_save',{p_label:fd.get('label'),p_beneficiary:fd.get('beneficiary'),p_iban:fd.get('iban'),p_confirm:true});closeModal();await bankCenter(c);toast(L('done'));
- }));
- d.wrap.querySelectorAll('[data-disable-bank]').forEach(b=>b.onclick=()=>form(c,L('disable'),check('verify'),async fd=>{if(!fd.has('confirmed'))throw Error('COLLECTION_CONFIRM');await write(c,'transfer_account_disable',{p_account_id:b.dataset.disableBank,p_confirm:true});closeModal();await bankCenter(c);toast(L('done'))}));
+  const saved=row(await write(c,'transfer_account_save',{p_label:fd.get('label'),p_beneficiary:fd.get('beneficiary'),p_iban:fd.get('iban'),p_confirm:true}));
+  // Trust only a fresh, masked, authorized catalog; never implicitly trust a submitted IBAN.
+  const banks=activeBanks(await read(c,'transfer_accounts'));
+  if(!saved?.id||!banks.some(b=>b.id===saved.id))throw Error('COLLECTION_BANK_READBACK');
+  guard(c);modal.back();await afterSave(banks,saved.id);toast(L('done'));
+ });
+}
+async function bankCenter(c){
+ const banks=activeBanks(await read(c,'transfer_accounts'));
+ const d=detail(c,{title:L('bankAccounts'),body:`<div class="kx-collection-list">${banks.map(x=>`<article class="kx-collection-card"><strong data-user-content>${esc(x.label)}</strong><span>•••• ${esc(x.last4)}</span><span data-user-content>${esc(x.beneficiary)}</span><button type="button" class="btn btn-ghost" data-disable-bank="${esc(x.id)}">${esc(L('disable'))}</button></article>`).join('')||`<p>${esc(L('transferSetupRequired'))}</p>`}</div>${button('addBank','add',true)}`});
+ const reload=async()=>{guard(c);d.back();await bankCenter(c);};
+ bind(d,'add',()=>addBankAccount(c,reload));
+ d.wrap.querySelectorAll('[data-disable-bank]').forEach(b=>b.onclick=()=>form(c,L('disable'),check('verify'),async (fd,f,modal)=>{if(!fd.has('confirmed'))throw Error('COLLECTION_CONFIRM');await write(c,'transfer_account_disable',{p_account_id:b.dataset.disableBank,p_confirm:true});modal.back();await reload();toast(L('done'))}));
 }
 async function newCollection(c,members,banks,methods){
  const requestId=crypto.randomUUID(), raw=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join(''),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
  guard(c);
  const validMembers=members.filter(m=>m.estado==='activo');
  const options=[option('',L('external')),...validMembers.map(m=>option(m.id,[m.nombre,m.apellidos].filter(Boolean).join(' ')))];
- const bankOptions=banks.map(x=>option(x.id,x.label+' · •••• '+x.last4));
- const methodOptions=[option('cash',L('cash')),...(banks.length?[option('bank_transfer',L('bank_transfer'))]:[]),...(stripeReady(methods)?[option('card',L('card'))]:[])];
+ const bankOptions=()=>banks.map(x=>option(x.id,x.label+' · •••• '+x.last4));
+ const methodOptions=[option('cash',L('cash')),banks.length?option('bank_transfer',L('bank_transfer')):`<option value="bank_transfer" disabled>${esc(L('bank_transfer')+' · '+L('transferUnavailable'))}</option>`,...(stripeReady(methods)?[option('card',L('card'))]:[])];
  const day=today();
  const latest=new Date(Date.parse(day+'T12:00:00Z')+366*86400000).toISOString().slice(0,10);
- const body=select('buyer','member',options)+field('external','buyer','text','maxlength="150" required')+field('concept','concept','text','required maxlength="200"')+field('amount','amount','number','required min="0.01" max="100000" step="0.01"')+select('method','method',methodOptions)+`<div data-bank>${select('bankAccounts','bank',bankOptions)}</div>`+field('available','available','date',`required value="${day}" min="${day}" max="${latest}"`)+field('due','due','date',`required value="${day}" min="${day}" max="${latest}"`)+select('receiptMode','receiptMode',[option('auto',L('auto')),option('manual',L('manual')),...(releaseReady('financeDocumentFlex')?[option('none',L('receiptNone'))]:[])])+`<div data-none-receipt hidden>${check('receiptNoneConfirm','noReceiptConfirmed')}</div><p>${esc(L('receiptNotFiscal'))}</p><div data-received>${check('received','received')}</div><div data-bank-ref>${field('receivedRef','reference','text','minlength="3" maxlength="120"')}</div>`;
+ const body=select('buyer','member',options)+field('external','buyer','text','maxlength="150" required')+field('concept','concept','text','required maxlength="200"')+field('amount','amount','number','required min="0.01" max="100000" step="0.01"')+select('method','method',methodOptions)+`<div data-bank>${select('bankAccounts','bank',bankOptions())}</div><div data-bank-setup ${banks.length?'hidden':''}><p>${esc(L('transferSetupRequired'))}</p>${button('bankAccounts','configure-bank')}</div>`+field('available','available','date',`required value="${day}" min="${day}" max="${latest}"`)+field('due','due','date',`required value="${day}" min="${day}" max="${latest}"`)+select('receiptMode','receiptMode',[option('auto',L('auto')),option('manual',L('manual')),...(releaseReady('financeDocumentFlex')?[option('none',L('receiptNone'))]:[])])+`<div data-none-receipt hidden>${check('receiptNoneConfirm','noReceiptConfirmed')}</div><p>${esc(L('receiptNotFiscal'))}</p><div data-received>${check('received','received')}</div><div data-bank-ref>${field('receivedRef','reference','text','minlength="3" maxlength="120"')}</div>`;
  let lockedArgs=null;
  const {f}=form(c,L('new'),body,async(fd,formNode)=>{
   const member=String(fd.get('member')||''),method=String(fd.get('method')||''),available=String(fd.get('available')||''),due=String(fd.get('due')||''),amount=Math.round(Number(fd.get('amount'))*100);
   if((fd.get('receiptMode')==='none'&&(!releaseReady('financeDocumentFlex')||!fd.has('noReceiptConfirmed')))||!methodsAllowed(method)||!Number.isSafeInteger(amount)||amount<=0||available<day||due<available||due>latest||(!member&&!String(fd.get('buyer')||'').trim())||(fd.has('received')&&(available!==day||method==='card'||(method==='bank_transfer'&&String(fd.get('reference')||'').trim().length<3))))throw Error('COLLECTION_INPUT');
+  // The account may have been revoked since this form opened; recheck it before any write.
+  if(method==='bank_transfer'){const latestBanks=activeBanks(await read(c,'transfer_accounts'));if(!latestBanks.some(b=>b.id===fd.get('bank')))throw Error('COLLECTION_BANK_UNAVAILABLE');}
   const args={p_request_id:requestId,p_member_id:member||null,p_buyer_name:member?null:String(fd.get('buyer')||'').trim(),p_concept:String(fd.get('concept')||'').trim(),p_amount_minor:amount,p_method:method,p_available_on:available,p_due_on:due,p_receipt_mode:fd.get('receiptMode'),p_guest_hash:member?null:hash,p_transfer_account_id:method==='bank_transfer'?fd.get('bank'):null};
   if(lockedArgs&&JSON.stringify(args)!==lockedArgs)throw Error('COLLECTION_RETRY_CHANGED');lockedArgs=JSON.stringify(args);
   let result=row(await write(c,'create',args));if(!result?.id)throw Error('COLLECTION_CREATE');
@@ -170,15 +181,20 @@ async function newCollection(c,members,banks,methods){
   const noReceipt=f.elements.receiptMode.value==='none'; f.querySelector('[data-none-receipt]').hidden=!noReceipt;f.elements.noReceiptConfirmed.disabled=!noReceipt;f.elements.noReceiptConfirmed.required=noReceipt;if(!noReceipt)f.elements.noReceiptConfirmed.checked=false;
   f.elements.due.min=available;if(f.elements.due.value<available)f.elements.due.value=available;
  }
+ f.querySelector('[data-kx-oneoff="configure-bank"]')?.addEventListener('click',()=>{try{guard(c);addBankAccount(c,async(freshBanks,id)=>{
+  guard(c);if(!f.isConnected)return;
+  banks=freshBanks;const method=f.elements.method.querySelector('option[value="bank_transfer"]');method.disabled=false;method.textContent=L('bank_transfer');
+  f.elements.bank.innerHTML=bankOptions().join('');f.elements.bank.value=id;f.elements.method.value='bank_transfer';f.querySelector('[data-bank-setup]').hidden=true;toggle();
+ });}catch{safeError(c);}});
  f.addEventListener('change',toggle);toggle();
 }
 export async function openCollectionCenter({createImmediately=false}={}){
  const c=context(true);
- const [all,members,totals,methods,banks]=await Promise.all([read(c,'list'),repos.members.list(250),read(c,'totals'),repos.payments.paymentMethodsStatus('club',c.club).catch(()=>null),read(c,'transfer_accounts')]);guard(c);
+ const [all,members,totals,methods]=await Promise.all([read(c,'list'),repos.members.list(250),read(c,'totals'),repos.payments.paymentMethodsStatus('club',c.club).catch(()=>null)]);guard(c);
  const totalsRow=row(totals)||{};
  const metrics=['paid','pending','overdue','scheduled','review','demo'].map(k=>`<div><small>${esc(L(k==='review'?'provider_review':k))}</small><strong>${esc(money((Number(totalsRow[k+'_minor'])||0)/100))}</strong></div>`).join('');
  const d=detail(c,{title:L('title'),subtitle:L('lead'),body:`<section class="kx-collection-kpis">${metrics}</section><div class="kx-collection-actions">${button('new','new',true)}${button('bankAccounts','banks')}${button('refresh','refresh')}</div><div class="kx-collection-list">${rows(all).map(x=>collectionCard(x,{manager:true,summaryOnly:true})).join('')||`<p>${esc(L('empty'))}</p>`}</div>`});
- const create=()=>newCollection(c,rows(members),rows(banks).filter(x=>x.active===true),methods);
+ const create=async()=>{const freshBanks=activeBanks(await read(c,'transfer_accounts'));guard(c);return newCollection(c,rows(members),freshBanks,methods);};
  bind(d,'new',create);bind(d,'banks',()=>bankCenter(c));bind(d,'refresh',async()=>{d.back();await openCollectionCenter()});
  d.wrap.querySelectorAll('[data-collection-action="detail"]').forEach(b=>b.onclick=async()=>{try{await showRow(c,await fresh(c,b.closest('[data-collection-id]').dataset.collectionId))}catch{safeError(c)}});
  if(createImmediately)await create();

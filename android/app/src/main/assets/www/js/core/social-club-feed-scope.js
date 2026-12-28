@@ -15,3 +15,9 @@ export function resolveSocialFeedScope(session,profile,onlyClub=false){
  const directId=session?.id&&!session.support_mode&&!session.club_id&&profile?.network_enabled===true&&type==='perfil_directo'?profile.id:null;
  return {clubId:null,socialId:directId||null,onlyClub:false};
 }
+
+// Do not accept new restricted publication while the only safe reader is disabled.
+// Never fall back to a public audience or broaden the audience chosen by the author.
+export function socialAudienceWritable(audience,exactFeedEnabled){
+ return audience==='publica'||exactFeedEnabled===true;
+}

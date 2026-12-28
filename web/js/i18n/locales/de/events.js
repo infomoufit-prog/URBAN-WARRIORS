@@ -1,5 +1,6 @@
 export default {
   "freeAdmission": {
+    "blockedRequirements": "Reservierungen können noch nicht aktiviert werden. Veröffentliche die Veranstaltung, bestätige Veranstaltungsort und Kapazität und vervollständige die Storno-, Erstattungs- und Sicherheitsregeln. Sind sie vollständig, bitte Owner um Prüfung. Kostenlose Reservierungen benötigen kein Stripe.",
     "title": "Kostenlose Tickets",
     "separate": "Kostenlose Reservierungen sind von Stripe und kostenpflichtigen Verkäufen getrennt. Bestände dürfen nicht gemischt werden.",
     "requirements": "Erfordert eine öffentliche Veranstaltung, verifizierten Veranstalter, bestätigten Ort und Kapazität sowie erfüllte Sicherheitsanforderungen.",

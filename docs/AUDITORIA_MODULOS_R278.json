@@ -45,8 +45,8 @@
     },
     {
       "path": "web/js/modules/admin.js",
-      "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a",
-      "lines": 213,
+      "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2",
+      "lines": 221,
       "exports": [
         {
           "name": "renderUsers",
@@ -54,23 +54,23 @@
         },
         {
           "name": "renderSettings",
-          "line": 77
+          "line": 85
         },
         {
           "name": "renderProfile",
-          "line": 106
+          "line": 114
         },
         {
           "name": "renderInstall",
-          "line": 136
+          "line": 144
         },
         {
           "name": "renderDiagnostics",
-          "line": 148
+          "line": 156
         },
         {
           "name": "renderCertification",
-          "line": 166
+          "line": 174
         }
       ],
       "repositories": [
@@ -1728,8 +1728,8 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "08963ee710c38328a7d9bbcb31933f03acaac2ec502d26ef21178ca8b4de4228",
-      "lines": 306,
+      "sha256": "18305b3a630421446954be520b0c0fe3022e745154ccac2fc8c38ce67e9133db",
+      "lines": 307,
       "exports": [
         {
           "name": "federationCsvCell",
@@ -1745,19 +1745,19 @@
         },
         {
           "name": "renderClubFederationAdmin",
-          "line": 191
+          "line": 192
         },
         {
           "name": "renderSelfLicenses",
-          "line": 278
+          "line": 279
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 298
+          "line": 299
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 303
+          "line": 304
         }
       ],
       "repositories": [
@@ -2028,8 +2028,8 @@
     },
     {
       "path": "web/js/modules/finance-navigation-layout.js",
-      "sha256": "6c74f0e0faef8ec69e827c89b543fc9249c8e9999fe621580f6bbcb2d012d910",
-      "lines": 80,
+      "sha256": "47af5450ba98fae3e65fc3f7675bc55e558fc58cfaced950a93ac67c88211b77",
+      "lines": 82,
       "exports": [
         {
           "name": "financeNavigationView",
@@ -2468,7 +2468,7 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0",
+      "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70",
       "lines": 201,
       "exports": [
         {
@@ -2762,8 +2762,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea",
-      "lines": 1806,
+      "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668",
+      "lines": 1823,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -2791,11 +2791,11 @@
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1783
+          "line": 1800
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1798
+          "line": 1815
         }
       ],
       "repositories": [
@@ -2911,85 +2911,29 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc",
-      "lines": 926,
+      "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+      "lines": 927,
       "exports": [
         {
           "name": "openInstagramPostComposer",
-          "line": 385
+          "line": 386
         },
         {
           "name": "renderKombaxConversations",
-          "line": 793
+          "line": 794
         },
         {
           "name": "renderKombaxSocial",
-          "line": 898
+          "line": 899
         }
       ],
       "repositories": [
-        "clubPublic.album",
-        "clubPublic.removeAlbumMedia",
-        "clubPublic.uploadAlbumMedia",
-        "kombaxIdentity.activateMember",
-        "kombaxProfiles.album",
-        "kombaxProfiles.removeMedia",
-        "kombaxProfiles.uploadMedia",
-        "kombaxSocial.activateDirect",
-        "kombaxSocial.attachAlbumMedia",
-        "kombaxSocial.audiences",
-        "kombaxSocial.block",
-        "kombaxSocial.comment",
-        "kombaxSocial.comments",
-        "kombaxSocial.contact",
-        "kombaxSocial.contactMessages",
-        "kombaxSocial.contactStatus",
-        "kombaxSocial.decideMinorConsent",
-        "kombaxSocial.deleteContact",
-        "kombaxSocial.deletePost",
-        "kombaxSocial.directory",
-        "kombaxSocial.feed",
-        "kombaxSocial.like",
-        "kombaxSocial.markContactRead",
-        "kombaxSocial.media",
-        "kombaxSocial.mediaAccessUrl",
-        "kombaxSocial.minorConsentStatus",
-        "kombaxSocial.moderationDecide",
-        "kombaxSocial.moderationQueue",
-        "kombaxSocial.myProfiles",
-        "kombaxSocial.networkProfiles",
-        "kombaxSocial.neutralComment",
-        "kombaxSocial.neutralCommentBlock",
-        "kombaxSocial.neutralCommentBlocks",
-        "kombaxSocial.neutralCommentEligible",
-        "kombaxSocial.neutralCommentRemove",
-        "kombaxSocial.neutralCommentReview",
-        "kombaxSocial.neutralCommentReviewStatus",
-        "kombaxSocial.neutralCommentUnblock",
-        "kombaxSocial.preference",
-        "kombaxSocial.profileContacts",
-        "kombaxSocial.promotionImpression",
-        "kombaxSocial.promotions",
-        "kombaxSocial.publish",
-        "kombaxSocial.quota",
-        "kombaxSocial.relationState",
-        "kombaxSocial.relations",
-        "kombaxSocial.removeComment",
-        "kombaxSocial.removeMedia",
-        "kombaxSocial.report",
-        "kombaxSocial.reportMessage",
-        "kombaxSocial.reportOffTopic",
-        "kombaxSocial.requestMinorConsent",
-        "kombaxSocial.save",
-        "kombaxSocial.saved",
-        "kombaxSocial.sendContactMessage",
-        "kombaxSocial.setVideoCover",
-        "kombaxSocial.setVisibility",
-        "kombaxSocial.status",
-        "kombaxSocial.uploadMedia",
-        "kombaxSocial.visibilityConfig",
-        "mediaFraming.set",
-        "socialGeneral.rules"
+        "clubPublic",
+        "kombaxIdentity",
+        "kombaxProfiles",
+        "kombaxSocial",
+        "mediaFraming",
+        "socialGeneral"
       ],
       "imports": [
         "./kombax-discovery.js",
@@ -3022,11 +2966,7 @@
         "../i18n/index.js",
         "../i18n/user-content-translation.js",
         "../core/verification-visual.js",
-        "./instagram-integration.js",
-        "./gateway.js",
-        "./gateway.js",
-        "./showcase.js",
-        "./owner-content-moderation.js"
+        "./instagram-integration.js"
       ],
       "guide_ids": [
         "explore-landing",
@@ -3301,33 +3241,37 @@
     },
     {
       "path": "web/js/modules/oneoff-collections.js",
-      "sha256": "984edf7839739a0bda4521d49d23bae8d29be663fb1b58d18e8238475feb1de7",
-      "lines": 228,
+      "sha256": "985e9cb5212afcd52f88008559f0e6070cff00fb773e61b3cdaf7d27e4e33f95",
+      "lines": 244,
       "exports": [
         {
+          "name": "canManager",
+          "line": 15
+        },
+        {
           "name": "openCollectionCenter",
-          "line": 175
+          "line": 191
         },
         {
           "name": "collectionAdminButton",
-          "line": 186
+          "line": 202
         },
         {
           "name": "bindCollectionAdmin",
-          "line": 187
+          "line": 203
         },
         {
           "name": "mountMemberCollections",
-          "line": 188
+          "line": 204
         },
         {
           "name": "mountCollectionReceiptHistory",
-          "line": 202
+          "line": 218
         }
       ],
       "repositories": [
-        "members.list",
-        "payments.paymentMethodsStatus"
+        "members",
+        "payments"
       ],
       "imports": [
         "../core/backend.js",
@@ -4445,32 +4389,40 @@
     },
     {
       "path": "web/js/modules/showcase-seller-journey.js",
-      "sha256": "b81ae80073d367bf330f850ee8fbb42dd8d79180297de8d31d06ec8869bf5bd2",
-      "lines": 76,
+      "sha256": "f279797181b13d47e57baacd45b2e980fd07cabfb46f0a49f9c08f118c1d7f59",
+      "lines": 79,
       "exports": [
         {
           "name": "sellerVerificationSteps",
           "line": 9
         },
         {
+          "name": "sellerStepLabel",
+          "line": 18
+        },
+        {
           "name": "sellerJourneyHtml",
           "line": 19
         },
         {
-          "name": "bindSellerJourney",
+          "name": "focusSellerJourneyStep",
           "line": 27
         },
         {
+          "name": "bindSellerJourney",
+          "line": 34
+        },
+        {
           "name": "groupSellerEditorFields",
-          "line": 35
+          "line": 38
         },
         {
           "name": "sellerCatalogControlsHtml",
-          "line": 56
+          "line": 59
         },
         {
           "name": "bindSellerCatalogControls",
-          "line": 61
+          "line": 64
         }
       ],
       "repositories": [],
@@ -4517,8 +4469,8 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
-      "lines": 900,
+      "sha256": "01bbe1eb1fc381d4bbc2f6ac9c30e2fd8a9a2b9e8bfdafe9bc8858d2215c3934",
+      "lines": 903,
       "exports": [
         {
           "name": "openSellerCenter",
@@ -4526,23 +4478,23 @@
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 226
+          "line": 228
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 339
+          "line": 341
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 823
+          "line": 826
         },
         {
           "name": "renderMyShowcase",
-          "line": 828
+          "line": 831
         },
         {
           "name": "renderShowcase",
-          "line": 873
+          "line": 876
         }
       ],
       "repositories": [
@@ -5016,7 +4968,7 @@
     },
     {
       "path": "web/js/modules/student-invites-admin.js",
-      "sha256": "42b7ca9ed420aa883af2d46fa652e6e26baf8ca529b8f3a7ae3d89df0dee7837",
+      "sha256": "970ba032f10ac89e2b1e70e278cc5ff31b128d0856e78c20f8b183fe251b4d11",
       "lines": 212,
       "exports": [
         {
@@ -5138,8 +5090,8 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "78d69e2717bb9505dfb4b2b21303818af252148f1ac290ef9d102f4d65723a9c",
-      "lines": 233,
+      "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450",
+      "lines": 234,
       "exports": [
         {
           "name": "renderSessions",
@@ -5151,11 +5103,11 @@
         },
         {
           "name": "renderTracking",
-          "line": 208
+          "line": 209
         },
         {
           "name": "renderProgress",
-          "line": 221
+          "line": 222
         }
       ],
       "repositories": [
@@ -5224,7 +5176,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "9eac699a9e04ad818942ca25cf1bc88daed52e8a1deb783688dfa73d72f5836d"
+      "sha256": "4ee1cd44c5f9a42adc1f60c0c6177e09c3e0dfb802ecdae4da09d4f5f05d9a31"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

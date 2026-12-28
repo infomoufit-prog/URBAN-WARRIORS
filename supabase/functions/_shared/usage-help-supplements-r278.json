@@ -129,7 +129,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 81,
-          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
+          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70"
         }
       ],
       "review_status": "source_reviewed"
@@ -151,7 +151,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 39,
-          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
+          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70"
         }
       ],
       "review_status": "source_reviewed"
@@ -173,7 +173,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 39,
-          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
+          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70"
         }
       ],
       "review_status": "source_reviewed"
@@ -217,7 +217,7 @@
         {
           "path": "web/js/modules/admin.js",
           "line": 36,
-          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a"
+          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2"
         }
       ],
       "review_status": "source_reviewed"
@@ -239,7 +239,7 @@
         {
           "path": "web/js/modules/admin.js",
           "line": 11,
-          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a"
+          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2"
         }
       ],
       "review_status": "source_reviewed"
@@ -283,7 +283,7 @@
         {
           "path": "web/js/modules/training.js",
           "line": 22,
-          "sha256": "78d69e2717bb9505dfb4b2b21303818af252148f1ac290ef9d102f4d65723a9c"
+          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450"
         }
       ],
       "review_status": "source_reviewed"
@@ -305,7 +305,7 @@
         {
           "path": "web/js/modules/training.js",
           "line": 134,
-          "sha256": "78d69e2717bb9505dfb4b2b21303818af252148f1ac290ef9d102f4d65723a9c"
+          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450"
         }
       ],
       "review_status": "source_reviewed"
@@ -458,8 +458,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 898,
-          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc"
+          "line": 899,
+          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974"
         }
       ],
       "review_status": "source_reviewed"
@@ -480,8 +480,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 898,
-          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc"
+          "line": 899,
+          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974"
         }
       ],
       "review_status": "source_reviewed"
@@ -502,8 +502,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 898,
-          "sha256": "a5d1e40552b69791607fb044600ff7efc4a0d1d039a2f2ea00dc7f9f2e8afdbc"
+          "line": 899,
+          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974"
         }
       ],
       "review_status": "source_reviewed"
@@ -569,7 +569,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 10,
-          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7"
+          "sha256": "01bbe1eb1fc381d4bbc2f6ac9c30e2fd8a9a2b9e8bfdafe9bc8858d2215c3934"
         }
       ],
       "review_status": "source_reviewed"
@@ -613,7 +613,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 45,
-          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7"
+          "sha256": "01bbe1eb1fc381d4bbc2f6ac9c30e2fd8a9a2b9e8bfdafe9bc8858d2215c3934"
         }
       ],
       "review_status": "source_reviewed"
@@ -660,7 +660,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 4,
-          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea"
+          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668"
         }
       ],
       "review_status": "source_reviewed"
@@ -704,7 +704,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 4,
-          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea"
+          "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -805,7 +805,7 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "08963ee710c38328a7d9bbcb31933f03acaac2ec502d26ef21178ca8b4de4228",
+          "sha256": "18305b3a630421446954be520b0c0fe3022e745154ccac2fc8c38ce67e9133db",
           "line": 54
         },
         {
@@ -1182,7 +1182,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 81,
-          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
+          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70"
         }
       ],
       "review_status": "source_reviewed"
@@ -1207,7 +1207,7 @@
         {
           "path": "web/js/modules/student-invites-admin.js",
           "line": 29,
-          "sha256": "42b7ca9ed420aa883af2d46fa652e6e26baf8ca529b8f3a7ae3d89df0dee7837"
+          "sha256": "970ba032f10ac89e2b1e70e278cc5ff31b128d0856e78c20f8b183fe251b4d11"
         }
       ],
       "review_status": "source_reviewed"
@@ -1252,8 +1252,8 @@
       "sources": [
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "line": 175,
-          "sha256": "984edf7839739a0bda4521d49d23bae8d29be663fb1b58d18e8238475feb1de7"
+          "line": 191,
+          "sha256": "985e9cb5212afcd52f88008559f0e6070cff00fb773e61b3cdaf7d27e4e33f95"
         }
       ],
       "review_status": "source_reviewed"
@@ -1298,8 +1298,8 @@
       "sources": [
         {
           "path": "web/js/modules/oneoff-collections.js",
-          "line": 175,
-          "sha256": "984edf7839739a0bda4521d49d23bae8d29be663fb1b58d18e8238475feb1de7"
+          "line": 191,
+          "sha256": "985e9cb5212afcd52f88008559f0e6070cff00fb773e61b3cdaf7d27e4e33f95"
         }
       ],
       "review_status": "source_reviewed"
@@ -1646,7 +1646,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 4,
-          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7"
+          "sha256": "01bbe1eb1fc381d4bbc2f6ac9c30e2fd8a9a2b9e8bfdafe9bc8858d2215c3934"
         }
       ],
       "review_status": "source_reviewed"
@@ -1763,7 +1763,7 @@
         {
           "path": "web/js/modules/admin.js",
           "line": 47,
-          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a"
+          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2"
         }
       ],
       "review_status": "source_reviewed"
@@ -1787,7 +1787,7 @@
         {
           "path": "web/js/core/assist-team-edits.js",
           "line": 7,
-          "sha256": "68312fd4f9f4ce5a0e12c37da24f5784c546edcc40e03bddd8031cc5ac9c719f"
+          "sha256": "ad43b3b28f34713ca9dd19cc7870a1e206c429da46e71704bca7cf08c5f58014"
         }
       ],
       "review_status": "source_reviewed"
@@ -1811,7 +1811,7 @@
         {
           "path": "web/js/core/assist-team-edits.js",
           "line": 8,
-          "sha256": "68312fd4f9f4ce5a0e12c37da24f5784c546edcc40e03bddd8031cc5ac9c719f"
+          "sha256": "ad43b3b28f34713ca9dd19cc7870a1e206c429da46e71704bca7cf08c5f58014"
         }
       ],
       "review_status": "source_reviewed"
@@ -2051,6 +2051,222 @@
           "path": "web/js/ui/assist-credential-workflows.js",
           "line": 59,
           "sha256": "72a58dd4eb7fcbbe1deb8e89bf3a753a0f341b5c0b568b31dae0a73a854df1b8"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-01",
+      "guide_id": "events-create",
+      "title": "Límite mensual de publicaciones de eventos",
+      "keywords": "cuota publicación evento plan borrador fecha",
+      "meaning": "El rechazo por límite mensual o por falta de plan no elimina el borrador ni se confunde con un error de red.",
+      "steps": [
+        "Abre Mis eventos y Gestionar evento",
+        "Si aparece límite revisa Plan y servicios u Owner",
+        "Selecciona Borrador y guarda",
+        "Comprueba fecha actualizada antes de publicar"
+      ],
+      "checks": [
+        "No alterar la cuota ni insistir automáticamente tras un resultado incierto."
+      ],
+      "sources": [
+        {
+          "path": "web/js/core/event-model-rpc.js",
+          "line": 4,
+          "sha256": "084d80d5a9f2ef607092323b2a51dd2a185637fddb9ef256fe5a344142ed4523"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-02",
+      "guide_id": "social-publish",
+      "title": "Publicación privada visible a su club",
+      "keywords": "social solo mi club audiencia privada feed no aparece",
+      "meaning": "Solo mi club muestra el contenido mediante el lector autorizado de contexto exacto. Si ese lector no está disponible, se bloquea una publicación nueva sin ampliar audiencia.",
+      "steps": [
+        "Selecciona el club activo",
+        "Elige Solo mi club",
+        "Publica únicamente si está habilitado",
+        "Comprueba listado del club y ausencia en vista ajena"
+      ],
+      "checks": [
+        "El modo público no debe utilizarse como alternativa a una audiencia privada."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/kombax-social.js",
+          "line": 70,
+          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-03",
+      "guide_id": "students",
+      "title": "Buscar personas de un club",
+      "keywords": "buscar filtrar alumnos nombre estado grupo disciplina",
+      "meaning": "El buscador y el contador filtran la misma lista autorizada, también con pantalla horizontal.",
+      "steps": [
+        "Mi Club → Personas → Alumnos",
+        "Escribe nombre o disciplina y elige estado",
+        "Limpia el filtro para recuperar la lista"
+      ],
+      "checks": [
+        "Monitor solo consulta las personas de su ámbito; el filtro no aumenta permisos."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/groups-members.js",
+          "line": 75,
+          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-04",
+      "guide_id": "attendance",
+      "title": "Seleccionar sesión próxima o histórica",
+      "keywords": "asistencia selector hoy clase próxima histórica",
+      "meaning": "La selección consulta sesiones próximas y pasadas respecto al día local del club sin depender de un listado de fechas futuras.",
+      "steps": [
+        "Abre Mi Club → Entrenamiento → Asistencia",
+        "Elige una sesión autorizada",
+        "Comprueba fecha y grupo",
+        "Registra solo los estados permitidos"
+      ],
+      "checks": [
+        "No activar check-in de una sesión futura, cancelada o fuera del ámbito."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/training.js",
+          "line": 147,
+          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-05",
+      "guide_id": "showcase-publish",
+      "title": "Siguiente paso de verificación del vendedor",
+      "keywords": "showcase vendedor activar 1/4 tienda pedidos",
+      "meaning": "El centro del vendedor muestra el paso pendiente y abre su trámite; no sustituye la verificación ni la pasarela.",
+      "steps": [
+        "Mi Showcase → Verificación vendedor",
+        "Pulsa siguiente paso",
+        "Completa los requisitos reales",
+        "Comprueba el estado antes de vender"
+      ],
+      "checks": [
+        "Un producto DEMO o escaparate no se convierte en pedido o pago real."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/showcase-seller-journey.js",
+          "line": 19,
+          "sha256": "f279797181b13d47e57baacd45b2e980fd07cabfb46f0a49f9c08f118c1d7f59"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-06",
+      "guide_id": "team",
+      "title": "Invitación histórica bloqueada por destinatario",
+      "keywords": "invitación correo reservado ejemplo bloqueado nueva dirección",
+      "meaning": "Una dirección reservada o inválida no puede recibir una invitación. El estado se diferencia de un rechazo de correo efectivamente registrado.",
+      "steps": [
+        "Abre historial de invitaciones",
+        "Revisa estado y dirección enmascarada",
+        "Revoca si el contrato lo permite",
+        "Crea nueva invitación con el correo correcto"
+      ],
+      "checks": [
+        "No reenviar a una dirección bloqueada ni declarar entrega o revocación no confirmada."
+      ],
+      "sources": [
+        {
+          "path": "web/js/core/invitation-recipient.js",
+          "line": 22,
+          "sha256": "58394eec2761c09bc3bb7ec2a30567ee04bc6112fb750da5ac0800f76cee67b0"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-07",
+      "guide_id": "finance",
+      "title": "Precargar un cargo mediante conversación",
+      "keywords": "assist cargo concepto destinatario importe cobro cancelar volver",
+      "meaning": "Assist interpreta los campos explícitos de un cargo; la pista de nombre no decide el destinatario. Se requiere selección del registro autorizado y confirmación.",
+      "steps": [
+        "Indica importe concepto y destinatario",
+        "Elige el registro exacto y los datos pendientes",
+        "Comprueba vista previa",
+        "Confirma o vuelve al paso anterior",
+        "Verifica resultado"
+      ],
+      "checks": [
+        "Si una escritura queda incierta, no se duplica: consultar el historial antes de reintentar."
+      ],
+      "sources": [
+        {
+          "path": "web/js/core/assist-conversation-flow.js",
+          "line": 48,
+          "sha256": "55709d1b780580e0d4f2553bee8208bb580ee2240e571ecfc30e88b0101edef4"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-08",
+      "guide_id": "finance",
+      "title": "Configurar transferencia para cobro puntual",
+      "keywords": "transferencia cuenta bancaria IBAN métodos cobro puntual",
+      "meaning": "El cobro por transferencia exige una cuenta bancaria activa del club. El formulario muestra el método y conserva sus datos durante la configuración autorizada.",
+      "steps": [
+        "Finanzas Premium → Cobro puntual",
+        "Abre Cuentas bancarias si la transferencia no está habilitada",
+        "Registra la cuenta del club con confirmación",
+        "Verifica método y referencia antes de guardar"
+      ],
+      "checks": [
+        "No registrar un IBAN por inferencia, no mover dinero ni marcar pago sin comprobación."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/oneoff-collections.js",
+          "line": 136,
+          "sha256": "985e9cb5212afcd52f88008559f0e6070cff00fb773e61b3cdaf7d27e4e33f95"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "hq-20233-09",
+      "guide_id": "students",
+      "title": "Listado privado de nombres de alumnos del club",
+      "keywords": "qué alumnos tengo lista nombres contexto club",
+      "meaning": "La lista de nombres se muestra únicamente en el contexto de la cuenta y club que cuentan con permisos, no se guarda en el historial del chat.",
+      "steps": [
+        "Selecciona el espacio autorizado",
+        "Pregunta qué alumnos tienes",
+        "Consulta el resultado del servidor",
+        "Si no hay permiso, usa Personas con el rol apropiado"
+      ],
+      "checks": [
+        "No adivinar nombres ni acceder a otro club."
+      ],
+      "sources": [
+        {
+          "path": "web/js/core/assist-team-edits.js",
+          "line": 61,
+          "sha256": "ad43b3b28f34713ca9dd19cc7870a1e206c429da46e71704bca7cf08c5f58014"
         }
       ],
       "review_status": "source_reviewed"

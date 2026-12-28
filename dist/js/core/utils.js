@@ -69,7 +69,7 @@ function humanErrorSpanish(error) {
   const raw=technicalError(error).trim();
   if(error?.code==='KX_MEDIA_UPLOAD'&&/^(Portada del evento|Cartel del evento|Retrato de participante|Multimedia Social):/.test(raw)&&raw.length<=240)return raw;
   if(/EVENT_PUBLICATION_PLAN_OR_ACTIVATION_REQUIRED/i.test(raw))return 'Para publicar este evento, activa un plan de organización o una publicación puntual. Puedes guardarlo como borrador.';
-  if(/EVENT_MONTHLY_PUBLICATION_LIMIT_REACHED/i.test(raw))return 'Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Puedes guardar el evento como borrador.';
+  if(/EVENT_MONTHLY_PUBLICATION_LIMIT_REACHED/i.test(raw))return 'Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Selecciona Borrador y guarda los cambios. Revisa Plan y servicios o consulta a Owner antes de publicar.';
   if(/EVENT_WORKSPACE_MANAGEMENT_FORBIDDEN|EVENT_ORGANIZER_FORBIDDEN|EVENT_ORGANIZER_NOT_ALLOWED/i.test(raw))return 'No tienes permiso para gestionar eventos con la identidad activa. Selecciona una identidad organizadora autorizada.';
   if(/KOMBAX_OTHER_LINK_REQUEST_PENDING/i.test(raw))return 'Ya existe otra solicitud de vinculación pendiente con este club. Revisa esa solicitud antes de enviar otra.';
   if(/KOMBAX_MEMBER_AGE_REQUIRED/i.test(raw))return 'Confirma tu fecha de nacimiento. La vinculación autónoma como miembro requiere 16 años o más.';

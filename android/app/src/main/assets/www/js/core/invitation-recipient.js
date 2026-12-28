@@ -16,3 +16,12 @@ export function invitationDeliveryCode(error){
  const words=[error?.error,error?.code,error?.message].filter(Boolean).join(' ').split(/[^a-z0-9_]+/i);
  return ['invite_recipient_reserved','email_recipient_rejected','email_send_failed','delivery_unconfirmed'].find(x=>words.includes(x))||'delivery_unconfirmed';
 }
+
+// A legacy record's delivery restriction is not a recorded provider rejection.
+// Never alter the stored lifecycle; callers may show the result as an overlay.
+export function invitationHistoryRecipient(row,now=Date.now()){
+ const status=String(row?.status??row?.estado??''),expiry=Date.parse(row?.expires_at??row?.expira_en??''),kind=invitationRecipientStatus(row?.email);
+ const pending=['pending','sent','pendiente'].includes(status),expired=Number.isFinite(expiry)&&expiry<=now,live=pending&&Number.isFinite(expiry)&&!expired;
+ const blocked=pending&&!expired&&kind!=='ok';
+ return {kind,blocked,live,expired:pending&&expired,canDeliver:live&&kind==='ok',labelKey:blocked?(kind==='invalid'?'historyBlockedInvalid':'historyBlockedReserved'):null};
+}

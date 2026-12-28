@@ -43,3 +43,30 @@ export function extractConversationLabels(fields,text){
  }
  return safe;
 }
+
+// Only explicit labels or a single unambiguous Spanish charge sentence. No IDs.
+export function extractFinanceFields(request){
+ const value=String(request||'').slice(0,1500),fields=[{key:'concept',label:'concepto'},{key:'buyerHint',label:'destinatario',aliases:['alumno','socio','cliente']},{key:'amount',label:'importe',aliases:['cantidad']},{key:'due',label:'vencimiento'}];
+ const raw=extractConversationLabels(fields,value),out={};
+ const validText=(v,max)=>typeof v==='string'&&v.length<=max&&!/[\u0000-\u001f\u007f]/.test(v)&&!/^([a-f\d]{8}-){1}[a-f\d-]{27}$/i.test(v);
+ if(validText(raw.concept,160))out.concept=raw.concept;
+ if(validText(raw.buyerHint,100))out.buyerHint=raw.buyerHint;
+ if(/^\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|EUR|euros?)?$/i.test(raw.amount||''))out.amount=raw.amount.replace(/\s*(?:€|EUR|euros?)$/i,'').trim();
+ if(/^\d{4}-\d{2}-\d{2}$/.test(raw.due||''))out.due=raw.due;
+ const figures=[...value.matchAll(/\b(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:€|euros?\b|EUR\b)/gi)];
+ if(!raw.amount&&!out.amount&&figures.length===1)out.amount=figures[0][1].replace(',','.');
+ const natural=value.match(/^(?:crea|crear|prepara|registra|genera)\s+(?:un\s+)?(?:cargo|cobro)\s+(?:puntual\s+)?de\s+\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|euros?|EUR)\s+(?:a|para)\s+(?:(?:el\s+)?(?:alumno|socio|cliente)\s+)?([^;\n,]{1,100}?)\s+(?:por|en concepto de)\s+([^;\n]{1,160})$/i);
+ if(natural&&!/\b(?:y luego|despu[eé]s|tamb[ié]n|y (?:crea|registra|prepara|env[ií]a))\b/i.test(value)){if(!out.buyerHint&&validText(natural[1],100))out.buyerHint=natural[1].trim();if(!out.concept&&validText(natural[2],160))out.concept=natural[2].trim();}
+ return out;
+}
+
+// Simple operations without a chat transaction get an honest route, not a paid-model fallback.
+export function nativeGuideOnlyIntent(value){
+ const q=normalize(value).replace(/^[¿¡]+|[?!]+$/g,'');
+ if(/\b(?:no|nunca|borra|elimina|envia|publica|y luego|despues|tambien)\b/.test(q))return '';
+ if(/^(?:crea|crear|prepara|nuevo|nueva)\s+(?:(?:un|una)\s+)?grupo(?:\s+(?:de|para)\s+[^;]{1,100})?$/.test(q))return 'group';
+ if(/^(?:crea|crear|prepara|nuevo)\s+(?:un\s+)?evento$/.test(q))return 'event';
+ if(/^(?:invita|invitar|enviar invitacion a)\s+(?:un\s+)?(?:alumno|socio)(?:\s+[^;]{1,100})?$/.test(q))return 'invite';
+ if(/^(?:invita|invitar|crear invitacion|crea una invitacion)$/.test(q))return 'inviteChoice';
+ return '';
+}

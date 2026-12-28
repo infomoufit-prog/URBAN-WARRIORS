@@ -1,5 +1,6 @@
 export default {
   "freeAdmission": {
+    "blockedRequirements": "Hindi pa maaaring i-enable ang reservation. I-publish ang event, kumpirmahin ang venue at capacity, at kumpletuhin ang cancellation, refund at safety policies. Kung kumpleto na, humiling ng review sa Owner. Hindi kailangan ang Stripe para sa libreng reservation.",
     "title": "Libreng tickets",
     "separate": "Hiwalay ang libreng booking sa Stripe at paid sales. Hindi maaaring paghaluin ang dalawang inventory.",
     "requirements": "Kailangan ng pampublikong event, verified organizer, kumpirmadong venue at capacity, at kumpletong safety requirements.",

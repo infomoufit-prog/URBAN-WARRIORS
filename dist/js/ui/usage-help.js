@@ -3,8 +3,8 @@ import {clubTeamEditIntent,clubTeamReadIntent,readClubTeamOverview} from '../cor
 import {archiveIntent,archiveCategory,createPrivateArchive} from '../core/assist-private-archive.js';
 import {assistArchiveCopy} from '../i18n/assist-private-archive-copy.js';
 import {conversationReadIntent,projectConversationRead} from '../core/assist-conversation-read.js';
-import {createConversationFlow,isConversationCancel,extractConversationLabels} from '../core/assist-conversation-flow.js';
-import {assistConversationCopy,neutralProviderCopy} from '../i18n/assist-conversation-copy.js';
+import {createConversationFlow,isConversationCancel,extractConversationLabels,extractFinanceFields,nativeGuideOnlyIntent} from '../core/assist-conversation-flow.js';
+import {assistConversationCopy,neutralProviderCopy,nativeGuideRouteCopy} from '../i18n/assist-conversation-copy.js';
 import {inlineAnalysisBatch,createInlineFileAnalysis} from '../core/assist-inline-file-analysis.js';
 import {inlineFileCopy} from '../i18n/assist-inline-file-copy.js';
 import {classifyAssistRequest,managementEntitlement,isReportPreviewRequest,isPlatformBillingQuestion} from '../core/assist-request-routing.js';
@@ -366,13 +366,10 @@ async function beginMember(request){
  const fields=[{key:'nombre',label:Q('memberName'),type:'text',required:true,max:120},{key:'apellidos',label:Q('memberSurname'),type:'text',required:true,max:160},{key:'fecha_nacimiento',label:Q('memberDob'),type:'date',required:true},{key:'email',label:Q('memberEmail'),type:'email',required:actualMode==='new',max:254},{key:'telefono',label:Q('memberPhone'),type:'text',required:false,max:50}];
  return collectDialogue({fields,initial:{...extractConversationLabels(fields,request),...initial},finish:async values=>{await showNativeInlineForm('student',request,{records:[{mode:actualMode,values}],mode:actualMode});}});
 }
-const financeLabelBoundary=/[,\s]+(?=(?:concepto|alumno|cliente|destinatario|importe|cantidad|vencimiento)\s*:)/gi;
-const financeBuyerPattern=/(?:^|[;\n])\s*(?:alumno|cliente|destinatario)\s*:\s*([^;\n]{1,100})/i;
-function financeFields(request){const value=String(request||'').slice(0,1500).replace(financeLabelBoundary,';'),out={};const patterns=[['concept',/(?:^|[;\n])\s*concepto\s*:\s*([^;\n]{1,160})/i],['buyerHint',financeBuyerPattern],['amount',/\b(?:importe|cantidad)\s*:?\s*(\d{1,6}(?:[.,]\d{1,2})?)/i],['due',/\bvencimiento\s*:\s*(\d{4}-\d{2}-\d{2})/i]];for(const [k,re] of patterns){const match=value.match(re);if(match)out[k]=match[1].replace(/[,;]+$/,'').trim();}if(!out.amount){const figures=[...value.matchAll(/\b(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:€|euros?\b|EUR\b)/gi)];if(figures.length===1)out.amount=figures[0][1].replace(',','.');}return out;}
-async function beginFinance(id,request,fields={}){fields={...financeFields(request),...fields};
+async function beginFinance(id,request,fields={}){fields={...extractFinanceFields(request),...fields};
  cancelDialogue();const captured=epoch;if(!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}message(Q('nativeNoCredit'));const version=conversationVersion,article=message(Q('review'));const current=()=>sameScope(captured)&&version===conversationVersion&&article.isConnected;
- try{const module=await import('./assist-finance-chat.js');if(!current())return true;let ended=false;const end=()=>{ended=true;if(current())activeConversation=null;};const mounted=await module.mountAssistFinanceForm(article,{workflowId:id,fields,getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:current,locale:helpLocale(),onSaved:result=>{if(current()){end();if(result?.verified===true||result?.ok===true)message(Q('completed'));}},onCancel:end});
- if(!current()){mounted?.dispose?.();return true;}if(!ended)activeConversation={dispose:()=>mounted?.dispose?.(),consume:async value=>{if(!current())return false;if(isConversationCancel(value)){cancelDialogue();message(Q('cancelled'));return true;}return mounted?.consume?.(value)??false;}};return true;}catch{if(current())article.querySelector('div').textContent=Q('unsupported');return true;}
+ try{const module=await import('./assist-finance-chat.js');if(!current())return true;let ended=false;const end=()=>{ended=true;if(current())activeConversation=null;};const mounted=await module.mountAssistFinanceForm(article,{workflowId:id,fields,getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:current,locale:helpLocale(),onSaved:result=>{if(current()){end();if(result?.verified===true||result?.ok===true)message(Q('completed'));}},onCancel:explicit=>{end();if(explicit&&current())message(Q('cancelled'));}});
+ if(!current()){mounted?.dispose?.();return true;}if(!ended)activeConversation={dispose:()=>mounted?.dispose?.(),consume:async value=>{if(!current())return false;if(isConversationCancel(value)){if(mounted?.requestCancel)mounted.requestCancel();else{cancelDialogue();message(Q('cancelled'));}return true;}return mounted?.consume?.(value)??false;}};return true;}catch{if(current())article.querySelector('div').textContent=Q('unsupported');return true;}
 }
 async function teamAdapter(id,locale,current){
  const mod=await import('../core/assist-team-federation-workflows.js');if(!current())return null;
@@ -400,7 +397,7 @@ function extraTaskIntent(text){
  if(context.kind==='club'&&/\b(?:crea|crear|prepara)\w*\b.*\bevento\b.*\binterno\b/.test(t))return 'club.event.internal.create';
  if(context.kind==='club'&&/\b(?:inscribe|inscribir|proponer|propone)\w*\b.*\b(?:federad[oa]|competidor|inscripcion)\w*\b/.test(t))return 'club.registration.propose';
  if(context.kind==='club'&&/\b(?:crea|prepara|redacta|escribe)\w*\b.*\b(?:aviso|comunicado)\w*\b/.test(t)&&!/\b(?:evento|competicion)\w*\b/.test(t))return workspaceTaskIdAvailable('club.notice.draft',helpLocale())?'club.notice.draft':'club.notice.coordinator';
- if(context.kind==='club'&&/\b(?:crea|registra|prepara)\w*\b.*\b(?:cobro|cargo|cuota)\w*\b/.test(t)){if(/\b(?:recurrente|mensual|automatizado)\b/.test(t))return 'club.charge.recurring';if(/\b(?:puntual|inmediato|externo)\b/.test(t))return 'club.charge.oneoff';if(/\b(?:alumno|socio)\w*\b/.test(t))return 'club.charge.member';}
+ if(context.kind==='club'&&/\b(?:crea|registra|prepara|genera)\w*\b.*\b(?:cobro|cargo|cuota)\w*\b/.test(t)){if(/\b(?:recurrente|mensual|automatizado)\b/.test(t))return 'club.charge.recurring';if(/\b(?:puntual|inmediato|externo)\b/.test(t))return 'club.charge.oneoff';if(/\b(?:alumno|socio)\w*\b/.test(t))return 'club.charge.member';if(/\b(?:cobro|cargo)\b/.test(t))return 'club.charge.oneoff';}
 
  if(/\b(?:invita|invitar|incorpora|anade|crea)\w*\b.*\b(?:equipo|administrador|secretari[oa]|tesorer[oa]|monitor|tecnic[oa]|colaborador)\w*\b/.test(t))return context.kind==='club'?'club.team.invite':context.type==='federacion'?'federation.team.invite':'profile.team.invite';
  if(/\b(?:solicita|tramita|presenta)\w*\b.*\blicencia\w*\b/.test(t)&&context.kind==='club')return 'club.license.submit';
@@ -513,7 +510,7 @@ async function answer(){
   if(!fileSelected&&isPlatformBillingQuestion(question)){showPlatformBilling();return;}
   if(intent==='file'){offerFileRoute();return;}
   if(!fileSelected&&context.userId&&!publicOnly&&!context.initial&&context.kind==='club'){
-    const kind=clubTeamReadIntent(question);if(kind){const {releaseReady}=await import('../core/release-readiness.js'),{backend}=await import('../core/backend.js');if(!sameScope(captured))return;if(!releaseReady('assistTeamEdit20232')){message(Q('unsupported'));return;}try{const rows=await readClubTeamOverview({backend,scope:{id:state.session.club_id,role:context.role},kind,isCurrent:()=>sameScope(captured)});if(sameScope(captured))message(rows.length?rows.valueOf().map(x=>x.name+(x.roles?.length?' · '+x.roles.map(roleLabel).join(', '):'')).join('\n'):Q('partial'));}catch{if(sameScope(captured))message(R('permission'));}return;}
+    const kind=clubTeamReadIntent(question);if(kind){const {releaseReady}=await import('../core/release-readiness.js'),{backend}=await import('../core/backend.js');if(!sameScope(captured))return;if(!releaseReady('assistTeamEdit20232')){message(Q('unsupported'));return;}try{const rows=await readClubTeamOverview({backend,scope:{id:state.session.club_id,role:context.role},kind,isCurrent:()=>sameScope(captured)});if(sameScope(captured)){if(rows.length){const card=message(C('localRead'));const list=document.createElement('ul');for(const row of rows){const item=document.createElement('li');item.textContent=row.name+(row.roles?.length?' · '+row.roles.map(roleLabel).join(', '):'');list.append(item);}card.append(list);}else message(Q('partial'));}}catch{if(sameScope(captured))message(R('permission'));}return;}
     const edit=clubTeamEditIntent(question);if(edit&&intent!=='information'){await beginTask(edit,question);return;}
   }
   if(!fileSelected&&context.userId&&!publicOnly&&!context.initial&&context.tenantRef){const {assistFinanceAuditIntent}=await import('../core/assist-finance-audit.js');if(!sameScope(captured))return;const finance=assistFinanceAuditIntent(question,context);if(finance){const article=message(C('localRead'));const ui=await import('./assist-finance-audit.js');if(!sameScope(captured))return;const mounted=ui.mountAssistFinanceAudit(article,{intent:finance,tenantRef:context.tenantRef,isCurrent:()=>sameScope(captured)&&article.isConnected,locale:helpLocale(),beforeWrite:()=>nativeManagementAllowed(captured),onSaved:r=>{if(sameScope(captured)&&r?.verified===true)message(Q('completed'));}});if(mounted?.dispose)reportDisposers.push(mounted.dispose);return;}}
@@ -527,7 +524,8 @@ async function answer(){
   if(!fileSelected&&intent!=='information'&&context.userId&&!publicOnly&&!context.initial){
     if(creation?.kind==='student'&&!creation.blocked){await beginMember(question);return;}
     if(isReportPreviewRequest(question)&&!/\b(?:asistencia|entrenamiento|alumnos|socios|marketing|usuarios|uso|attendance|students)\b/i.test(question)){await showReportPreview();return;}
-    if(/^(?:(?:crea|crear|anade|registra|sube) (?:un|una)|nuevo) producto\b/i.test(question.trim())){await beginProduct(question);return;}
+    if(/^(?:(?:crea|crear|anade|registra|sube|prepara|genera)(?: (?:un|una))?|nuevo) producto\b/i.test(question.trim().normalize('NFD').replace(/\p{M}/gu,''))){await beginProduct(question);return;}
+    const routeOnly=context.kind==='club'&&nativeGuideOnlyIntent(question);if(routeOnly){message(nativeGuideRouteCopy(routeOnly,helpLocale()));return;}
     const directTask=extraTaskIntent(question);
     if(!directTask||/\bintern[ao]\b/i.test(question)||!/^(?:club\.license\.submit|federation\.license\.review)$/.test(directTask)){
      const {credentialIntent}=await import('../core/assist-credential-workflows.js');if(!sameScope(captured))return;const getContext=()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),credential=credentialIntent(question,getContext());

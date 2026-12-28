@@ -1,9 +1,9 @@
 import {assistConversationReadLabels as labels} from '../i18n/assist-conversation-read-copy.js';
 const norm=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 const requests=[
- [/^(?:cuantos|cuantas|numero de|total de) (?:alumnos|socios|miembros|grupos)(?: activos)?(?: hay| tenemos| del club)?$/, 'club_people'],
+ [/^(?:cuantos|cuantas|numero de|total de) (?:alumnos|socios|miembros|grupos)(?: activos)?(?: hay| tenemos| tengo| del club)?$/, 'club_people'],
  [/^(?:cuantos|cuantas|numero de|total de) (?:empleados|miembros del equipo|miembros de equipo)(?: activos)?(?: hay| tenemos| del club)?$/, 'club_team'],
- [/^(?:cuanto (?:hemos cobrado|hemos generado|queda pendiente|queda vencido)|(?:muestra|ver|consulta) (?:el )?(?:saldo de cuotas|resumen de cuotas|balance de cuotas))(?: del club)?$/, 'club_finance'],
+ [/^(?:cuanto (?:hemos cobrado|hemos generado|queda pendiente|queda vencido)|(?:muestra|ver|consulta|dame) (?:el |un )?(?:saldo de cuotas|resumen de cuotas|balance de cuotas|resumen de finanzas|resumen financiero))(?: del club)?$/, 'club_finance'],
  [/^(?:cuantos|numero de|total de) recibos(?: activos)?(?: hay| tenemos| del club)?$/, 'club_receipts'],
  [/^(?:cuantas|numero de|total de) transferencias (?:pendientes|sin conciliar)(?: hay| tenemos)?$/, 'club_reconciliation'],
  [/^(?:muestra|consulta|ver) (?:el )?presupuesto(?: anual)?$/, 'club_budget'],

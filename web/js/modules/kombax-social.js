@@ -2,7 +2,7 @@ import {renderDiscoverPage} from './kombax-discovery.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
-import {resolveClubFeedScope,resolveSocialFeedScope} from '../core/social-club-feed-scope.js';
+import {resolveClubFeedScope,resolveSocialFeedScope,socialAudienceWritable} from '../core/social-club-feed-scope.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {usageWorkspaceContext,workspaceIdentityChanged} from '../ui/personal-navigation.js';
 import { backend } from '../core/backend.js';
@@ -67,6 +67,7 @@ const audienceKey=a=>`${a?.audiencia||'publica'}|${a?.target_social_id||''}|${a?
 const audienceOptions=id=>audiencesByProfile.get(String(id))||[{audiencia:'publica',target_social_id:null,target_club_id:null,label:t('social.audience.publicAll'),descripcion:t('social.audience.publicDescription'),predeterminada:true}];
 const simpleAudienceOptions=id=>audienceOptions(id).filter(a=>!COMPLEX_AUDIENCE_MODES.has(a.audiencia));
 const audienceSelectOptions=id=>audienceOptions(id).map(a=>`<option value="${esc(audienceKey(a))}">${esc(a.label)}</option>`).join('');
+const ensureAudienceReadable=aud=>{if(!socialAudienceWritable(aud.audiencia,releaseReady('socialClubFeed'))){const message=fc('privateUnavailable');toast(message,'error');throw new Error(message);}};
 const parseAudience=value=>{const [audiencia='publica',social='',club='']=String(value||'publica||').split('|');return {audiencia,audiencia_federacion_social_id:social||null,audiencia_club_id:club||null};};
 const audienceChip=p=>`<span class="kx-audience-chip ${p?.audiencia&&p.audiencia!=='publica'?'restricted':'public'}" title="${esc(p?.audiencia==='publica'?t('social.audience.publicDescription'):t('social.audience.restricted'))}">${icon(p?.audiencia==='publica'?'globe':'lock',{size:13})} ${esc(p?.audiencia_label||t('social.audience.public'))}</span>`;
 
@@ -326,7 +327,7 @@ async function openPublisher({preferredSocialId=null,instagramFirst=false}={}){
     onSubmit:async v=>{
       const profile=allowed.find(x=>x.id===v.autor);if(!profile)throw new Error('La identidad seleccionada ya no está disponible.');
       let socialMediaId=null,newSocialMedia=null,newClubMedia=null,newDirectMedia=null;
-      const aud=parseAudience(v.audiencia);
+      const aud=parseAudience(v.audiencia);ensureAudienceReadable(aud);
       const restricted=aud.audiencia!=='publica';
       if(v.enviar_instagram){
         if(restricted)throw new Error('Instagram requiere una publicación pública de KOMBAX Social. Selecciona audiencia pública.');
@@ -613,7 +614,7 @@ function bindQuickComposer(){
     const profile=activeIdentity();const text=String(input?.value||'').trim();
     if(!profile||!text||button.disabled)return;
     button.disabled=true;const original=button.innerHTML;button.textContent='Publicando…';
-    try{const aud=parseAudience(document.getElementById('kx-social-quick-audience')?.value);const published=await repos.kombaxSocial.publish(profile.id,'actualizacion',text,{comentarios_estado:'open',...aud});const publishedId=published?.id||published?.post_id||published?.data?.id;if(publishedId)void prewarmUserContentTranslations({contentId:publishedId,contentType:'social_post',fieldName:'text',text,visibility:aud.audiencia==='publica'?'public':'tenant'});input.value='';toast(`Publicado como ${profile.nombre_publico}`);await refreshActiveQuota();update();await loadFeed(false);document.getElementById('kombax-social-feed-top')?.scrollIntoView({behavior:'smooth',block:'start'});}
+    try{const aud=parseAudience(document.getElementById('kx-social-quick-audience')?.value);if(!socialAudienceWritable(aud.audiencia,releaseReady('socialClubFeed'))){toast(fc('privateUnavailable'),'error');return;}const published=await repos.kombaxSocial.publish(profile.id,'actualizacion',text,{comentarios_estado:'open',...aud});const publishedId=published?.id||published?.post_id||published?.data?.id;if(publishedId)void prewarmUserContentTranslations({contentId:publishedId,contentType:'social_post',fieldName:'text',text,visibility:aud.audiencia==='publica'?'public':'tenant'});input.value='';toast(`Publicado como ${profile.nombre_publico}`);await refreshActiveQuota();update();await loadFeed(false);document.getElementById('kombax-social-feed-top')?.scrollIntoView({behavior:'smooth',block:'start'});}
     catch(error){const msg=String(humanError(error)||'');if(msg.includes('KOMBAX_POST_ACTIVE_LIMIT_30')){toast('Has alcanzado tus 30 publicaciones activas. Elimina una para poder publicar otra.','error');openKombaxPostManager(profile,{onChanged:async()=>{await refreshActiveQuota();await loadFeed(false);}});}else if(msg.includes('KOMBAX_POST_DAILY_LIMIT_3'))toast('Has alcanzado el máximo de 3 publicaciones de hoy. Podrás volver a publicar mañana.','error');else{setError(error);toast(msg||'No se pudo publicar.','error');}}
     finally{if(button){button.innerHTML=original;update();}}
   });

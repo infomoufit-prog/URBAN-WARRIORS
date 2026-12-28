@@ -161,7 +161,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "alumnos ficha socio datos perfil menor tutor sport id carnet físico imprimible alta alumno archivo csv excel duplicados importar preparación ficha madre padre tutor hermanos varios hijos carnet privado del club consentimiento tutor menor QR retrato local paleta fondo colores carnet club plantilla matriculado alta directa persona nuevo alumno preinscripcion pendiente crear ficha editar alumno nombre apellidos teléfono ficha datos",
+      "keywords": "alumnos ficha socio datos perfil menor tutor sport id carnet físico imprimible alta alumno archivo csv excel duplicados importar preparación ficha madre padre tutor hermanos varios hijos carnet privado del club consentimiento tutor menor QR retrato local paleta fondo colores carnet club plantilla matriculado alta directa persona nuevo alumno preinscripcion pendiente crear ficha editar alumno nombre apellidos teléfono ficha datos buscar filtrar alumnos nombre estado grupo disciplina qué alumnos tengo lista nombres contexto club",
       "steps": [
         "Busca al alumno por nombre o grupo.",
         "Abre su ficha para consultar datos y contexto deportivo.",
@@ -230,6 +230,33 @@
           "checks": [
             "Correo de acceso, fecha de nacimiento, tutor y cambios de cuenta requieren el flujo protegido."
           ]
+        },
+        {
+          "title": "Buscar personas de un club",
+          "keywords": "buscar filtrar alumnos nombre estado grupo disciplina",
+          "meaning": "El buscador y el contador filtran la misma lista autorizada, también con pantalla horizontal.",
+          "steps": [
+            "Mi Club → Personas → Alumnos",
+            "Escribe nombre o disciplina y elige estado",
+            "Limpia el filtro para recuperar la lista"
+          ],
+          "checks": [
+            "Monitor solo consulta las personas de su ámbito; el filtro no aumenta permisos."
+          ]
+        },
+        {
+          "title": "Listado privado de nombres de alumnos del club",
+          "keywords": "qué alumnos tengo lista nombres contexto club",
+          "meaning": "La lista de nombres se muestra únicamente en el contexto de la cuenta y club que cuentan con permisos, no se guarda en el historial del chat.",
+          "steps": [
+            "Selecciona el espacio autorizado",
+            "Pregunta qué alumnos tienes",
+            "Consulta el resultado del servidor",
+            "Si no hay permiso, usa Personas con el rol apropiado"
+          ],
+          "checks": [
+            "No adivinar nombres ni acceder a otro club."
+          ]
         }
       ]
     },
@@ -243,7 +270,7 @@
         "coordinacion",
         "secretaria"
       ],
-      "keywords": "equipo roles monitor secretaria tesoreria comunicación coordinación solicitud duplicar roles cuatro coordinadores secretarios monitor coordinación secretaría retirar revocar equipo añadir equipo secretaria tesoreria coordinador monitor entrenador invitar colaborador equipo invitar rol correo envío seguimiento pendiente revocar",
+      "keywords": "equipo roles monitor secretaria tesoreria comunicación coordinación solicitud duplicar roles cuatro coordinadores secretarios monitor coordinación secretaría retirar revocar equipo añadir equipo secretaria tesoreria coordinador monitor entrenador invitar colaborador equipo invitar rol correo envío seguimiento pendiente revocar invitación correo reservado ejemplo bloqueado nueva dirección",
       "steps": [
         "Revisa las solicitudes pendientes de acceso del equipo.",
         "Aprueba la persona y asigna el rol operativo correspondiente.",
@@ -308,6 +335,20 @@
           ],
           "checks": [
             "No reenviar automáticamente ni cambiar roles sin permiso."
+          ]
+        },
+        {
+          "title": "Invitación histórica bloqueada por destinatario",
+          "keywords": "invitación correo reservado ejemplo bloqueado nueva dirección",
+          "meaning": "Una dirección reservada o inválida no puede recibir una invitación. El estado se diferencia de un rechazo de correo efectivamente registrado.",
+          "steps": [
+            "Abre historial de invitaciones",
+            "Revisa estado y dirección enmascarada",
+            "Revoca si el contrato lo permite",
+            "Crea nueva invitación con el correo correcto"
+          ],
+          "checks": [
+            "No reenviar a una dirección bloqueada ni declarar entrega o revocación no confirmada."
           ]
         }
       ]
@@ -527,7 +568,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "asistencia presencia ausencia checkin clase sesión asistencia ausencias lista alumnos sesión asistencia retraso ausencia presente sesión alumno",
+      "keywords": "asistencia presencia ausencia checkin clase sesión asistencia ausencias lista alumnos sesión asistencia retraso ausencia presente sesión alumno asistencia selector hoy clase próxima histórica",
       "steps": [
         "Abre Asistencia. Se selecciona la próxima sesión por fecha y hora del club, o una sesión en curso; puedes consultar el historial. No marques presencia, ausencia sin justificar, retraso ni check-in antes de que comience. La ausencia justificada sí puede registrarse por adelantado.",
         "Marca la presencia de los alumnos autorizados.",
@@ -568,6 +609,20 @@
           ],
           "checks": [
             "No pasar lista futura ni para otro grupo."
+          ]
+        },
+        {
+          "title": "Seleccionar sesión próxima o histórica",
+          "keywords": "asistencia selector hoy clase próxima histórica",
+          "meaning": "La selección consulta sesiones próximas y pasadas respecto al día local del club sin depender de un listado de fechas futuras.",
+          "steps": [
+            "Abre Mi Club → Entrenamiento → Asistencia",
+            "Elige una sesión autorizada",
+            "Comprueba fecha y grupo",
+            "Registra solo los estados permitidos"
+          ],
+          "checks": [
+            "No activar check-in de una sesión futura, cancelada o fuera del ámbito."
           ]
         }
       ]
@@ -642,7 +697,7 @@
         "familia",
         "alumno"
       ],
-      "keywords": "finanzas cuotas pagos cobros cartera tesorería mensualidad saldo pendiente vencimiento vencido gastos presupuesto informe antigüedad fecha ingreso histórico cargos antiguos registrar cobro puntual cargo a socio archivo fiscal presupuesto gasto proveedor factura recibida salida dinero presupuesto balance categorías",
+      "keywords": "finanzas cuotas pagos cobros cartera tesorería mensualidad saldo pendiente vencimiento vencido gastos presupuesto informe antigüedad fecha ingreso histórico cargos antiguos registrar cobro puntual cargo a socio archivo fiscal presupuesto gasto proveedor factura recibida salida dinero presupuesto balance categorías assist cargo concepto destinatario importe cobro cancelar volver transferencia cuenta bancaria IBAN métodos cobro puntual",
       "steps": [
         "En la navegación club revisada, + Registrar ofrece Cobro puntual, Cargo a socio o Gasto según permisos y capacidades activas. Los cuatro accesos directos son Cobros puntuales, Conciliar pagos, Recibos y facturas y Gastos y presupuesto. Más herramientas conserva Resumen, Cargos, Métodos de cobro, Cuotas recurrentes e Informes. Usa los filtros disponibles de periodo, alumno y estado.",
         "Registra o revisa el cobro según tu permiso.",
@@ -693,6 +748,35 @@
           ],
           "checks": [
             "No inventes factura de proveedor ni IVA deducible."
+          ]
+        },
+        {
+          "title": "Precargar un cargo mediante conversación",
+          "keywords": "assist cargo concepto destinatario importe cobro cancelar volver",
+          "meaning": "Assist interpreta los campos explícitos de un cargo; la pista de nombre no decide el destinatario. Se requiere selección del registro autorizado y confirmación.",
+          "steps": [
+            "Indica importe concepto y destinatario",
+            "Elige el registro exacto y los datos pendientes",
+            "Comprueba vista previa",
+            "Confirma o vuelve al paso anterior",
+            "Verifica resultado"
+          ],
+          "checks": [
+            "Si una escritura queda incierta, no se duplica: consultar el historial antes de reintentar."
+          ]
+        },
+        {
+          "title": "Configurar transferencia para cobro puntual",
+          "keywords": "transferencia cuenta bancaria IBAN métodos cobro puntual",
+          "meaning": "El cobro por transferencia exige una cuenta bancaria activa del club. El formulario muestra el método y conserva sus datos durante la configuración autorizada.",
+          "steps": [
+            "Finanzas Premium → Cobro puntual",
+            "Abre Cuentas bancarias si la transferencia no está habilitada",
+            "Registra la cuenta del club con confirmación",
+            "Verifica método y referencia antes de guardar"
+          ],
+          "checks": [
+            "No registrar un IBAN por inferencia, no mover dinero ni marcar pago sin comprobación."
           ]
         }
       ]
@@ -2527,7 +2611,7 @@
       "summary": "Publicar en KOMBAX Social",
       "route": "social",
       "scope": "public",
-      "keywords": "social publicar foto video post publicacion autor publicación identidad club miembro espectador likes comentarios guardar miembro verificado instagram facebook meta conectar compartir historia instagram desconectar desautorizar borrar datos conexión social post publicación borrador editar contenido marketing",
+      "keywords": "social publicar foto video post publicacion autor publicación identidad club miembro espectador likes comentarios guardar miembro verificado instagram facebook meta conectar compartir historia instagram desconectar desautorizar borrar datos conexión social post publicación borrador editar contenido marketing social solo mi club audiencia privada feed no aparece",
       "steps": [
         "Abre KOMBAX Social y comprueba la identidad desde la que vas a publicar.",
         "Utiliza Crear publicación si esa identidad tiene publicación habilitada.",
@@ -2606,6 +2690,20 @@
           ],
           "checks": [
             "No publicar ni enviar automáticamente; no afirmar persistencia de una foto local."
+          ]
+        },
+        {
+          "title": "Publicación privada visible a su club",
+          "keywords": "social solo mi club audiencia privada feed no aparece",
+          "meaning": "Solo mi club muestra el contenido mediante el lector autorizado de contexto exacto. Si ese lector no está disponible, se bloquea una publicación nueva sin ampliar audiencia.",
+          "steps": [
+            "Selecciona el club activo",
+            "Elige Solo mi club",
+            "Publica únicamente si está habilitado",
+            "Comprueba listado del club y ausencia en vista ajena"
+          ],
+          "checks": [
+            "El modo público no debe utilizarse como alternativa a una audiencia privada."
           ]
         }
       ]
@@ -2751,7 +2849,7 @@
       "summary": "Publicar o retirar un producto",
       "route": "my-showcase",
       "scope": "public",
-      "keywords": "showcase producto material vender publicar eliminar catalogo vendedor autorizado verificación solicitud ecommerce dos marcas tienda identidad seleccionada productos crear producto subir foto descripción categoría precio stock escaparate borrador",
+      "keywords": "showcase producto material vender publicar eliminar catalogo vendedor autorizado verificación solicitud ecommerce dos marcas tienda identidad seleccionada productos crear producto subir foto descripción categoría precio stock escaparate borrador showcase vendedor activar 1/4 tienda pedidos",
       "steps": [
         "Entra en Mi Showcase de la identidad propietaria del catálogo.",
         "Comprueba que la verificación y el servicio correspondiente están habilitados para esa operación.",
@@ -2808,6 +2906,20 @@
           ],
           "checks": [
             "No habilites comercio ni envíes contenido público sin autorización."
+          ]
+        },
+        {
+          "title": "Siguiente paso de verificación del vendedor",
+          "keywords": "showcase vendedor activar 1/4 tienda pedidos",
+          "meaning": "El centro del vendedor muestra el paso pendiente y abre su trámite; no sustituye la verificación ni la pasarela.",
+          "steps": [
+            "Mi Showcase → Verificación vendedor",
+            "Pulsa siguiente paso",
+            "Completa los requisitos reales",
+            "Comprueba el estado antes de vender"
+          ],
+          "checks": [
+            "Un producto DEMO o escaparate no se convierte en pedido o pago real."
           ]
         }
       ]
@@ -2874,7 +2986,7 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial promotora profesional organizar seminario puntual logo ticket entradas imagen organizador evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara evento interno privado club abierto federado aval organizador ticketing deportivo crear evento interno inscripción federada competidor evento",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial promotora profesional organizar seminario puntual logo ticket entradas imagen organizador evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara evento interno privado club abierto federado aval organizador ticketing deportivo crear evento interno inscripción federada competidor evento cuota publicación evento plan borrador fecha",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
@@ -2950,6 +3062,20 @@
           ],
           "checks": [
             "No publicar o cobrar y no confundir propuesta con inscripción confirmada."
+          ]
+        },
+        {
+          "title": "Límite mensual de publicaciones de eventos",
+          "keywords": "cuota publicación evento plan borrador fecha",
+          "meaning": "El rechazo por límite mensual o por falta de plan no elimina el borrador ni se confunde con un error de red.",
+          "steps": [
+            "Abre Mis eventos y Gestionar evento",
+            "Si aparece límite revisa Plan y servicios u Owner",
+            "Selecciona Borrador y guarda",
+            "Comprueba fecha actualizada antes de publicar"
+          ],
+          "checks": [
+            "No alterar la cuota ni insistir automáticamente tras un resultado incierto."
           ]
         }
       ]

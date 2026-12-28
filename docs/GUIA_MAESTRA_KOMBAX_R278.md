@@ -3898,3 +3898,124 @@ La licencia interna se prepara con nombre exacto de titular autorizado, discipli
 Comprobación: No omitir la aprobación de Federación u Owner cuando corresponda.
 
 Fuente: web/js/ui/assist-credential-workflows.js.
+
+## Casos nocturnos HQ · 20233
+
+Casos revisados contra el candidato; la publicación y los permisos de servidor prevalecen.
+
+### Límite mensual de publicaciones de eventos
+
+El rechazo por límite mensual o por falta de plan no elimina el borrador ni se confunde con un error de red.
+
+1. Abre Mis eventos y Gestionar evento
+2. Si aparece límite revisa Plan y servicios u Owner
+3. Selecciona Borrador y guarda
+4. Comprueba fecha actualizada antes de publicar
+
+Comprobación: No alterar la cuota ni insistir automáticamente tras un resultado incierto.
+
+Fuente: web/js/core/event-model-rpc.js.
+
+### Publicación privada visible a su club
+
+Solo mi club muestra el contenido mediante el lector autorizado de contexto exacto. Si ese lector no está disponible, se bloquea una publicación nueva sin ampliar audiencia.
+
+1. Selecciona el club activo
+2. Elige Solo mi club
+3. Publica únicamente si está habilitado
+4. Comprueba listado del club y ausencia en vista ajena
+
+Comprobación: El modo público no debe utilizarse como alternativa a una audiencia privada.
+
+Fuente: web/js/modules/kombax-social.js.
+
+### Buscar personas de un club
+
+El buscador y el contador filtran la misma lista autorizada, también con pantalla horizontal.
+
+1. Mi Club → Personas → Alumnos
+2. Escribe nombre o disciplina y elige estado
+3. Limpia el filtro para recuperar la lista
+
+Comprobación: Monitor solo consulta las personas de su ámbito; el filtro no aumenta permisos.
+
+Fuente: web/js/modules/groups-members.js.
+
+### Seleccionar sesión próxima o histórica
+
+La selección consulta sesiones próximas y pasadas respecto al día local del club sin depender de un listado de fechas futuras.
+
+1. Abre Mi Club → Entrenamiento → Asistencia
+2. Elige una sesión autorizada
+3. Comprueba fecha y grupo
+4. Registra solo los estados permitidos
+
+Comprobación: No activar check-in de una sesión futura, cancelada o fuera del ámbito.
+
+Fuente: web/js/modules/training.js.
+
+### Siguiente paso de verificación del vendedor
+
+El centro del vendedor muestra el paso pendiente y abre su trámite; no sustituye la verificación ni la pasarela.
+
+1. Mi Showcase → Verificación vendedor
+2. Pulsa siguiente paso
+3. Completa los requisitos reales
+4. Comprueba el estado antes de vender
+
+Comprobación: Un producto DEMO o escaparate no se convierte en pedido o pago real.
+
+Fuente: web/js/modules/showcase-seller-journey.js.
+
+### Invitación histórica bloqueada por destinatario
+
+Una dirección reservada o inválida no puede recibir una invitación. El estado se diferencia de un rechazo de correo efectivamente registrado.
+
+1. Abre historial de invitaciones
+2. Revisa estado y dirección enmascarada
+3. Revoca si el contrato lo permite
+4. Crea nueva invitación con el correo correcto
+
+Comprobación: No reenviar a una dirección bloqueada ni declarar entrega o revocación no confirmada.
+
+Fuente: web/js/core/invitation-recipient.js.
+
+### Precargar un cargo mediante conversación
+
+Assist interpreta los campos explícitos de un cargo; la pista de nombre no decide el destinatario. Se requiere selección del registro autorizado y confirmación.
+
+1. Indica importe concepto y destinatario
+2. Elige el registro exacto y los datos pendientes
+3. Comprueba vista previa
+4. Confirma o vuelve al paso anterior
+5. Verifica resultado
+
+Comprobación: Si una escritura queda incierta, no se duplica: consultar el historial antes de reintentar.
+
+Fuente: web/js/core/assist-conversation-flow.js.
+
+### Configurar transferencia para cobro puntual
+
+El cobro por transferencia exige una cuenta bancaria activa del club. El formulario muestra el método y conserva sus datos durante la configuración autorizada.
+
+1. Finanzas Premium → Cobro puntual
+2. Abre Cuentas bancarias si la transferencia no está habilitada
+3. Registra la cuenta del club con confirmación
+4. Verifica método y referencia antes de guardar
+
+Comprobación: No registrar un IBAN por inferencia, no mover dinero ni marcar pago sin comprobación.
+
+Fuente: web/js/modules/oneoff-collections.js.
+
+### Listado privado de nombres de alumnos del club
+
+La lista de nombres se muestra únicamente en el contexto de la cuenta y club que cuentan con permisos, no se guarda en el historial del chat.
+
+1. Selecciona el espacio autorizado
+2. Pregunta qué alumnos tienes
+3. Consulta el resultado del servidor
+4. Si no hay permiso, usa Personas con el rol apropiado
+
+Comprobación: No adivinar nombres ni acceder a otro club.
+
+Fuente: web/js/core/assist-team-edits.js.

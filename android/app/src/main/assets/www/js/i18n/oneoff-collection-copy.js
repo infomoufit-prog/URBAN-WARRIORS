@@ -1,6 +1,8 @@
 import {getLocale} from './index.js';
 export const collectionCopies={
   "es": {
+    "transferUnavailable": "Sin cuenta configurada",
+    "transferSetupRequired": "Para solicitar una transferencia, configura primero una cuenta bancaria del club. No se moverá dinero.",
     "receiptNone": "No emitir recibo informativo",
     "receiptNoneConfirm": "Confirmo que no es obligatorio emitir este justificante. No sustituye una factura o documento exigible.",
     "receiptNotFiscal": "El cobro siempre se registra. El recibo informativo no es una factura fiscal.",
@@ -100,6 +102,8 @@ export const collectionCopies={
     "qrExpired": "El QR ya no está disponible. Actualiza el cobro antes de continuar."
   },
   "en": {
+    "transferUnavailable": "No account configured",
+    "transferSetupRequired": "To request a transfer, first configure a bank account belonging to the club. No money will move.",
     "receiptNone": "Do not issue an informational receipt",
     "receiptNoneConfirm": "I confirm this receipt is not required. This does not replace a required invoice or document.",
     "receiptNotFiscal": "The payment is always recorded. An informational receipt is not a tax invoice.",
@@ -199,6 +203,8 @@ export const collectionCopies={
     "qrExpired": "QR no longer available. Refresh the collection before continuing."
   },
   "fr": {
+    "transferUnavailable": "Aucun compte configuré",
+    "transferSetupRequired": "Pour demander un virement, configurez d’abord un compte bancaire du club. Aucun argent ne sera transféré.",
     "receiptNone": "Ne pas émettre de reçu informatif",
     "receiptNoneConfirm": "Je confirme que ce reçu n’est pas obligatoire. Cela ne remplace pas une facture ou un document requis.",
     "receiptNotFiscal": "Le paiement est toujours enregistré. Un reçu informatif n’est pas une facture fiscale.",
@@ -298,6 +304,8 @@ export const collectionCopies={
     "qrExpired": "QR indisponible. Actualisez le paiement avant de continuer."
   },
   "pt": {
+    "transferUnavailable": "Nenhuma conta configurada",
+    "transferSetupRequired": "Para solicitar uma transferência, configure primeiro uma conta bancária do clube. Nenhum dinheiro será movimentado.",
     "receiptNone": "Não emitir recibo informativo",
     "receiptNoneConfirm": "Confirmo que este recibo não é obrigatório. Isto não substitui uma fatura ou documento exigível.",
     "receiptNotFiscal": "O pagamento é sempre registado. Um recibo informativo não é uma fatura fiscal.",
@@ -397,6 +405,8 @@ export const collectionCopies={
     "qrExpired": "QR indisponível. Atualize a cobrança antes de continuar."
   },
   "it": {
+    "transferUnavailable": "Nessun conto configurato",
+    "transferSetupRequired": "Per richiedere un bonifico, configura prima un conto bancario del club. Non verrà trasferito denaro.",
     "receiptNone": "Non emettere ricevuta informativa",
     "receiptNoneConfirm": "Confermo che questa ricevuta non è obbligatoria. Non sostituisce una fattura o documento richiesto.",
     "receiptNotFiscal": "Il pagamento viene sempre registrato. Una ricevuta informativa non è una fattura fiscale.",
@@ -496,6 +506,8 @@ export const collectionCopies={
     "qrExpired": "QR non disponibile. Aggiorna l’incasso prima di continuare."
   },
   "de": {
+    "transferUnavailable": "Kein Konto eingerichtet",
+    "transferSetupRequired": "Um eine Überweisung anzufordern, richte zuerst ein Bankkonto des Vereins ein. Es wird kein Geld bewegt.",
     "receiptNone": "Keinen Informationsbeleg ausstellen",
     "receiptNoneConfirm": "Ich bestätige, dass dieser Beleg nicht vorgeschrieben ist. Er ersetzt keine erforderliche Rechnung oder ein Dokument.",
     "receiptNotFiscal": "Die Zahlung wird stets erfasst. Ein Informationsbeleg ist keine Steuerrechnung.",
@@ -595,6 +607,8 @@ export const collectionCopies={
     "qrExpired": "QR nicht mehr verfügbar. Aktualisiere die Zahlung, bevor du fortfährst."
   },
   "th": {
+    "transferUnavailable": "ยังไม่ได้ตั้งค่าบัญชี",
+    "transferSetupRequired": "หากต้องการขอชำระด้วยการโอน ให้ตั้งค่าบัญชีธนาคารของสโมสรก่อน ระบบจะไม่โอนเงิน",
     "receiptNone": "ไม่ออกใบรับเงินเพื่อข้อมูล",
     "receiptNoneConfirm": "ขอยืนยันว่าใบรับเงินนี้ไม่จำเป็นตามกฎหมาย ไม่ใช้แทนใบกำกับภาษีหรือเอกสารที่ต้องออก",
     "receiptNotFiscal": "บันทึกการชำระเสมอ ใบรับเงินเพื่อข้อมูลไม่ใช่ใบกำกับภาษี",
@@ -694,6 +708,8 @@ export const collectionCopies={
     "qrExpired": "QR ไม่พร้อมใช้งานแล้ว โปรดรีเฟรชรายการเรียกเก็บเงินก่อนดำเนินการต่อ"
   },
   "fil": {
+    "transferUnavailable": "Walang nakatakdang account",
+    "transferSetupRequired": "Para humiling ng bank transfer, mag-set up muna ng bank account ng club. Walang perang ililipat.",
     "receiptNone": "Huwag mag-isyu ng impormatibong resibo",
     "receiptNoneConfirm": "Kinukumpirma kong hindi kailangan ang resibong ito. Hindi nito pinapalitan ang kinakailangang invoice o dokumento.",
     "receiptNotFiscal": "Palaging naitatala ang bayad. Ang impormatibong resibo ay hindi tax invoice.",
