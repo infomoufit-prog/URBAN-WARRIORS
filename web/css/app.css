@@ -1027,3 +1027,24 @@ body:has(.fv2-workspace-nav):has(#modal-layer) #kx-usage-help-root:not([data-ass
  .event-detail-modal .event-fight{grid-template-columns:auto minmax(0,1fr)}
  .event-detail-modal .event-fight-result,.event-detail-modal .event-fight>.row-actions{grid-column:1/-1}
 }
+
+/* Custom class plan: responsive within the same class and attendance views. */
+.kx-custom-class-editor{border:1px solid var(--kx-line,#3c3e48);border-radius:14px;padding:12px;margin:0;min-width:0}
+.kx-custom-class-editor legend{font-weight:750;color:var(--kx-white,#fff);padding:0 6px}
+.kx-custom-class-editor [data-kx-exercise-list]{display:grid;gap:12px;margin:0 0 12px}
+.kx-custom-class-editor [data-kx-exercise-row]{min-width:0;border:1px solid var(--kx-line,#3c3e48);border-radius:11px;padding:10px;background:var(--kx-panel,#171a24)}
+.kx-custom-class-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.kx-custom-class-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;min-width:0}
+.kx-custom-class-inputs label{display:grid;gap:4px;min-width:0;font-size:.84rem;font-weight:650}
+.kx-custom-class-inputs label[hidden]{display:none!important}
+.kx-custom-class-inputs input,.kx-custom-class-inputs select{box-sizing:border-box;min-width:0;width:100%;min-height:44px}
+.kx-custom-class-editor button,.kx-custom-plan-detail button{min-height:44px}
+.kx-custom-plan-detail ol{display:grid;gap:10px;padding-left:22px}
+.kx-custom-plan-detail li{padding:10px;border:1px solid var(--kx-line,#3c3e48);border-radius:10px;overflow-wrap:anywhere;min-width:0}
+.kx-custom-class-metrics{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+.kx-custom-class-metrics span{display:grid;gap:2px;min-width:60px;padding:7px;border-radius:8px;background:var(--kx-panel,#171a24)}
+.kx-custom-class-metrics small{font-size:.76rem}
+@media(max-width:600px){
+ .kx-custom-class-inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kx-custom-class-inputs>label:first-child,.kx-custom-class-inputs>[data-kx-custom-name]{grid-column:1/-1}
+}

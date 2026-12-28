@@ -1,0 +1,101 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {PGlite} from '@electric-sql/pglite';
+const db=new PGlite(),id=n=>'13000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const A=id(1),B=id(2),manager=id(11),monitor=id(12),pupil=id(13),other=id(14),coord=id(15),g1=id(21),g2=id(22),g3=id(23),inactive=id(24);
+let n=0;
+const e=sql=>db.exec(sql),q=async(sql,params=[]) => (await db.query(sql,params)).rows[0]?.v;
+const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
+const deny=async(f,regex)=>{await assert.rejects(f,regex);n++;};
+const as=async (u,role='authenticated')=>e(`reset role;set test.actor='${u}';set role ${role}`);
+const exercise=(kind,extra={})=>({kind,name:null,duration_min:null,rounds:null,reps:null,intensity:null,...extra});
+const minimal={version:1,title:null,exercises:[exercise('jump_rope')]};
+const rich={version:1,title:'DEMO acondicionamiento',exercises:[exercise('burpees',{rounds:3,reps:12,intensity:'high'}),exercise('running',{duration_min:20,intensity:'moderate'}),exercise('custom',{name:'DEMO movilidad'})]};
+const call=(p={})=>{
+ const d={club:A,role:'direccion',request:id(200),session:null,group:g1,revision:0,date:'2027-01-02',start:'10:00',end:'11:00',monitor:'DEMO',status:'programada',observation:'DEMO',code:'',plan:minimal,...p};
+ return q('select public.kx_club_custom_class_save_v1($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::jsonb) v',[d.club,d.role,d.request,d.session,d.group,d.revision,d.date,d.start,d.end,d.monitor,d.status,d.observation,d.code,JSON.stringify(d.plan)]);
+};
+try{
+ await e(`create role anon;create role authenticated;create role service_role;
+ create schema auth;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('test.actor',true),'')::uuid$$;
+ create table public.clubes(id uuid primary key,activo boolean);
+ create table public.miembros_club(id uuid primary key default gen_random_uuid(),club_id uuid,perfil_id uuid,rol text,activo boolean,coordinacion boolean default false);
+ create table public.grupos(id uuid primary key,club_id uuid,activo boolean,monitor_principal_id uuid);
+ create table public.sesiones_entrenamiento(id uuid primary key default gen_random_uuid(),club_id uuid not null,grupo_id uuid not null,fecha date not null,hora_inicio time not null,hora_fin time,monitor_nombre text,estado text,observacion_general text,codigo_acceso text,serie_id uuid,ciclo_estado text not null default 'activo');
+ create table public.asistencias(id uuid primary key default gen_random_uuid(),sesion_id uuid references public.sesiones_entrenamiento(id),socio_id uuid);
+ create table public.reservas_sesion(id uuid primary key default gen_random_uuid(),sesion_id uuid references public.sesiones_entrenamiento(id),socio_id uuid);
+ create table public.app_mutation_requests(request_id uuid primary key,user_id uuid,club_id uuid,operation text,result jsonb);
+ create table public.club_ambito_grupos(ambito_id uuid,club_id uuid,grupo_id uuid,activo boolean);
+ create table public.club_ambitos_trabajo(id uuid,club_id uuid,activo boolean);
+ create table public.club_ambito_equipo(ambito_id uuid,club_id uuid,perfil_id uuid,activo boolean);
+ create table public.test_enrolled(club_id uuid,group_id uuid,actor uuid);
+ create function public.tiene_rol_club(p_club uuid, variadic roles text[]) returns boolean language sql stable security definer as $$select exists(select 1 from public.miembros_club m where m.club_id=p_club and m.perfil_id=auth.uid() and m.activo and m.rol=any(roles))$$;
+ insert into public.clubes values('${A}',true),('${B}',true);
+ insert into public.miembros_club(club_id,perfil_id,rol,activo,coordinacion) values('${A}','${manager}','direccion',true,false),('${A}','${monitor}','monitor',true,false),('${A}','${pupil}','alumno',true,false),('${B}','${other}','direccion',true,false),('${A}','${coord}','monitor',true,true);
+ insert into public.grupos values('${g1}','${A}',true,'${monitor}'),('${g2}','${A}',true,null),('${g3}','${B}',true,null),('${inactive}','${A}',false,null);
+ insert into public.test_enrolled values('${A}','${g1}','${pupil}');
+ alter table public.sesiones_entrenamiento enable row level security;
+ create policy read_session on public.sesiones_entrenamiento for select to authenticated using (public.tiene_rol_club(club_id,'direccion','secretaria') or exists(select 1 from public.test_enrolled where club_id=sesiones_entrenamiento.club_id and group_id=grupo_id and actor=auth.uid()) or exists(select 1 from public.grupos where id=grupo_id and monitor_principal_id=auth.uid()));
+ grant select on public.sesiones_entrenamiento,public.test_enrolled,public.grupos to authenticated;
+ revoke all on public.app_mutation_requests from public,anon,authenticated,service_role;`);
+ const old=await fs.readFile('supabase/migration_archive/R306_no_ejecutar/007_operational_v130.sql','utf8');
+ const oldSession=old.slice(old.indexOf('create or replace function public.app_guardar_sesion('),old.indexOf('revoke all on function public.app_guardar_sesion('));
+ await e(oldSession);await e("revoke all on function public.app_guardar_sesion(uuid,uuid,uuid,date,time,time,text,text,text,text) from public,anon,authenticated,service_role");
+ const scope=await fs.readFile('supabase/migration_archive/R306_no_ejecutar/057_club_work_scopes_finance_privacy.sql','utf8');
+ await e(scope.slice(scope.indexOf('create or replace function public.monitor_asignado_a_grupo_v057('),scope.indexOf('create or replace function public.monitor_puede_ver_socio_v057(')));
+ // Fixture only: same existing governed endpoint signature, idempotency, exact low-level source and response contract.
+ await e(`create function public.app_mutate_v160(p_operation text,p_payload jsonb,p_request_id uuid) returns jsonb language plpgsql security definer as $$
+ declare sid uuid; result jsonb;
+ begin
+  if p_operation<>'sesion.guardar' then raise exception 'FIXTURE_UNKNOWN_OPERATION';end if;
+  select r.result into result from public.app_mutation_requests r where r.request_id=p_request_id and r.user_id=auth.uid();
+  if found then return result;end if;
+  sid:=public.app_guardar_sesion((p_payload->>'club_id')::uuid,(p_payload->>'id')::uuid,(p_payload->>'grupo_id')::uuid,(p_payload->>'fecha')::date,(p_payload->>'hora_inicio')::time,(p_payload->>'hora_fin')::time,p_payload->>'monitor_nombre',p_payload->>'estado',p_payload->>'observacion_general',p_payload->>'codigo_acceso');
+  result:=jsonb_build_object('ok',true,'backend_version','1.6.0','operation',p_operation,'request_id',p_request_id,'data',jsonb_build_object('id',sid));
+  insert into public.app_mutation_requests values(p_request_id,auth.uid(),(p_payload->>'club_id')::uuid,p_operation,result);
+  if p_payload->>'monitor_nombre'='fixture-reject' then return '{}'::jsonb;end if;
+  return result;
+ end$$;`);
+ let migration=await fs.readFile('supabase/deploy/core_2027_club_custom_classes_REVIEW.sql','utf8');
+ // Exact production guard must reject a fixture source; never weaken the deployed file.
+ await deny(()=>e(migration),/CUSTOM_CLASS_SOURCE_DRIFT/);await e('rollback');
+ for(const [oldHash,name] of [['a1b6236acc130b8a9243b2fbb495e00a','app_guardar_sesion'],['30d4c328caa1d75fdec88681ddfc7503','app_mutate_v160'],['91976cd0db9a488b784bfb1611309f8c','monitor_asignado_a_grupo_v057']]){
+  const hash=await q('select md5(prosrc) v from pg_proc where proname=$1',[name]);migration=migration.replace(oldHash,hash);
+ }
+ await e(migration);
+ await as('', 'anon');await deny(()=>call(),/permission denied/);
+ await as(pupil);await deny(()=>call(),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ await deny(()=>q("select count(*) v from kx_custom_class_private.requests"),/permission denied/);
+ await deny(()=>e("update public.sesiones_entrenamiento set custom_plan='{}'"),/permission denied/);
+ await as(other);await deny(()=>call(),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ await as(manager);await deny(()=>call({group:null}),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ await deny(()=>call({group:g3}),/CUSTOM_CLASS_GROUP_REQUIRED/);await deny(()=>call({group:inactive}),/CUSTOM_CLASS_GROUP_REQUIRED/);
+ await deny(()=>call({role:'monitor'}),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ const saved=await call();eq(saved.revision,1);eq(saved.plan,minimal);eq(await call(),saved);
+ await deny(()=>call({plan:rich}),/CUSTOM_CLASS_REQUEST_REUSED/);
+ eq(await q('select count(*)::int v from public.sesiones_entrenamiento'),1);
+ await e(`reset role;insert into public.asistencias(sesion_id,socio_id) values('${saved.id}','${pupil}');insert into public.reservas_sesion(sesion_id,socio_id) values('${saved.id}','${pupil}');`);
+ await as(manager);
+ const changed=await call({request:id(201),session:saved.id,revision:1,plan:rich});eq(changed.id,saved.id);eq(changed.revision,2);eq(changed.plan,rich);
+ eq(await call({request:id(201),session:saved.id,revision:1,plan:rich}),changed);
+ await deny(()=>call({request:id(202),session:saved.id,revision:1,plan:minimal}),/CUSTOM_CLASS_STALE/);
+ await deny(()=>call({request:id(203),session:saved.id,revision:2,group:g2,plan:minimal}),/CUSTOM_CLASS_STALE/);
+ await deny(()=>call(),/CUSTOM_CLASS_STALE/);
+ await as(pupil);eq(await q('select custom_plan v from public.sesiones_entrenamiento where id=$1',[saved.id]),rich);
+ await as(monitor);eq(await q('select custom_plan v from public.sesiones_entrenamiento where id=$1',[saved.id]),rich);await deny(()=>call({request:id(204),role:'monitor',group:g2}),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ const monitorSave=await call({request:id(205),role:'monitor',plan:rich});eq(monitorSave.revision,1);
+ await as(coord);eq((await call({request:id(206),role:'coordinacion',group:g2})).revision,1);
+ await as(other);eq(await q('select custom_plan v from public.sesiones_entrenamiento where id=$1',[saved.id]),undefined);
+ await as(manager);
+ for(const plan of [null,{}, {version:2,title:null,exercises:[exercise('running')]},{...minimal,extra:true},{...minimal,exercises:[]},{...minimal,exercises:Array(13).fill(exercise('running'))},{...minimal,exercises:[exercise('bad')]},{...minimal,exercises:[exercise('custom')]},{...minimal,exercises:[exercise('burpees',{reps:0})]},{...minimal,exercises:[exercise('burpees',{reps:1001})]},{...minimal,exercises:[exercise('burpees',{duration_min:2.5})]},{...minimal,exercises:[exercise('burpees',{rounds:'3'})]},{...minimal,exercises:[exercise('running',{intensity:'extreme'})]}])await deny(()=>call({request:id(209),plan}),/CUSTOM_CLASS_INVALID/);
+ await deny(()=>call({request:id(209),end:'09:00'}),/CUSTOM_CLASS_INVALID/);
+ await deny(()=>call({request:id(209),monitor:'fixture-reject'}),/CUSTOM_CLASS_UNCONFIRMED/);
+ await e('reset role');eq(await q("select count(*)::int v from public.sesiones_entrenamiento"),3);eq(await q('select count(*)::int v from public.app_mutation_requests where request_id=$1',[id(209)]),0);
+ eq(await q('select count(*)::int v from public.asistencias where sesion_id=$1',[saved.id]),1);eq(await q('select count(*)::int v from public.reservas_sesion where sesion_id=$1',[saved.id]),1);
+ await e(`insert into public.sesiones_entrenamiento(id,club_id,grupo_id,fecha,hora_inicio,estado) values('${id(301)}','${A}','${g1}','2027-01-04','12:00','programada');insert into public.sesiones_entrenamiento(id,club_id,grupo_id,fecha,hora_inicio,estado,serie_id) values('${id(302)}','${A}','${g1}','2027-01-05','12:00','programada','${id(303)}');update public.sesiones_entrenamiento set estado='completada' where id='${saved.id}';`);
+ await as(manager);await deny(()=>call({request:id(210),session:id(301),revision:1}),/CUSTOM_CLASS_STALE/);await deny(()=>call({request:id(210),session:id(302),revision:1}),/CUSTOM_CLASS_STALE/);
+ await deny(()=>call({request:id(211),session:saved.id,revision:2}),/CUSTOM_CLASS_STALE/);
+ await e('reset role');await deny(()=>e(`update public.sesiones_entrenamiento set grupo_id='${g2}' where id='${saved.id}'`),/CUSTOM_CLASS_GROUP_IMMUTABLE/);eq(await q('select custom_plan v from public.sesiones_entrenamiento where id=$1',[id(301)]),null);eq(await q('select custom_plan v from public.sesiones_entrenamiento where id=$1',[id(302)]),null);
+ eq(await q('select count(*)::int v from kx_custom_class_private.requests'),4);
+ console.log('RESULT '+n+' PASS personalized class atomic canonical session + group permission + idempotency + exercise validation + attendance/weekly preservation');
+}finally{await db.close();}

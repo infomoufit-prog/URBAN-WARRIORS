@@ -6,6 +6,11 @@ import { accountContextKey } from '../core/account-context.js';
 import { has } from '../core/permissions.js';
 import { esc, dateFmt, isoDate, weekRange, sortSessionsForWeek, humanError } from '../core/utils.js';
 import { pageHeader, card, table, empty, badge, openForm, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
+import {releaseReady} from '../core/release-readiness.js';
+import {customClassCopy as C} from '../i18n/custom-class-copy.js';
+import {customClassRole,customClassName,customClassSummary,readCustomPlan} from '../core/custom-class-model.js';
+import {openCustomClass,openCustomClassDetail,customClassViewButton} from '../ui/custom-class.js';
+
 
 const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(el=>el.addEventListener('click',()=>fn(el.dataset.id,el)));
 let trackingLimit=100;
@@ -26,6 +31,7 @@ export async function renderSessions(){
     ]);
     if(!current())return;
     const can=has(state.session,'session');
+    const canCustom=Boolean(customClassRole(state.session)&&releaseReady('customClasses20236'));
     const dayName=n=>({1:'Lun',2:'Mar',3:'Mié',4:'Jue',5:'Vie',6:'Sáb',7:'Dom'})[Number(n)]||String(n);
     const seriesRows=series.map(sr=>{
       const g=groups.find(x=>x.id===sr.grupo_id);
@@ -35,17 +41,24 @@ export async function renderSessions(){
     const range=weekRange(sessionWeekOffset);const weekSessions=sortSessionsForWeek(sessions.filter(se=>String(se.fecha)>=range.start&&String(se.fecha)<=range.end),sessionWeekOffset);
     const rows=weekSessions.map(se=>{
       const g=groups.find(x=>x.id===se.grupo_id);const confirmed=reservations.filter(r=>r.sesion_id===se.id&&r.estado==='confirmada').length;
-      let actions='';
-      if(can){actions='<div class="row-actions">';if(!se.serie_id)actions+=`<button class="btn btn-ghost btn-sm edit-session" data-id="${esc(se.id)}">Editar</button>`;actions+=`<button class="btn btn-ghost btn-sm exception-session" data-id="${esc(se.id)}">Cambios / cancelar</button><button class="btn btn-danger btn-sm delete-session" data-id="${esc(se.id)}">Eliminar</button>`;actions+='</div>';}
-      return `<tr><td>${dateFmt(se.fecha)}<br><small>${esc(String(se.hora_inicio||'').slice(0,5))}${se.hora_fin?'–'+esc(String(se.hora_fin).slice(0,5)):''}</small></td><td><strong>${esc(g?.nombre||'—')}</strong>${se.serie_id?'<br><small>Recurrente</small>':''}</td><td>${esc(se.monitor_nombre||'—')}${se.sala?'<br><small>'+esc(se.sala)+'</small>':''}</td><td>${badge(se.estado,se.estado==='completada'?'ok':se.estado==='cancelada'?'danger':se.estado==='en_curso'?'warn':'neutral')}</td><td><strong>${confirmed}</strong>${g?.plazas?' / '+esc(g.plazas):''}<br><small>confirmados</small></td><td>${actions}</td></tr>`;
+      const plan=readCustomPlan(se),title=customClassName(se,g?.nombre||'—');
+      let actions=customClassViewButton(se);
+      if(can){if(plan){if(canCustom&&g?.activo&&['programada','en_curso'].includes(se.estado))actions+='<button type="button" class="btn btn-ghost btn-sm" data-kx-custom-edit="'+esc(se.id)+'">'+esc(C('edit'))+'</button>';}else if(!se.serie_id)actions+=`<button class="btn btn-ghost btn-sm edit-session" data-id="${esc(se.id)}">Editar</button>`;actions+=`<button class="btn btn-ghost btn-sm exception-session" data-id="${esc(se.id)}">Cambios / cancelar</button><button class="btn btn-danger btn-sm delete-session" data-id="${esc(se.id)}">Eliminar</button>`;}
+      if(actions)actions='<div class="row-actions">'+actions+'</div>';
+      return `<tr><td>${dateFmt(se.fecha)}<br><small>${esc(String(se.hora_inicio||'').slice(0,5))}${se.hora_fin?'–'+esc(String(se.hora_fin).slice(0,5)):''}</small></td><td><strong>${esc(title)}</strong>${plan?'<br><small>'+esc([g?.nombre,customClassSummary(se)].filter(Boolean).join(' · '))+'</small>':''}${se.serie_id?'<br><small>Recurrente</small>':''}</td><td>${esc(se.monitor_nombre||'—')}${se.sala?'<br><small>'+esc(se.sala)+'</small>':''}</td><td>${badge(se.estado,se.estado==='completada'?'ok':se.estado==='cancelada'?'danger':se.estado==='en_curso'?'warn':'neutral')}</td><td><strong>${confirmed}</strong>${g?.plazas?' / '+esc(g.plazas):''}<br><small>confirmados</small></td><td>${actions}</td></tr>`;
     });
-    const headerActions=`${can?'<button class="btn btn-primary" id="new-class">Crear clase</button>':''}<a class="btn btn-ghost" href="#archive">Histórico</a>`;
+    const headerActions=`${can?'<button class="btn btn-primary" id="new-class">Crear clase</button>':''}${canCustom?'<button type="button" class="btn btn-ghost" id="new-custom-class">'+esc(C('title'))+'</button>':''}<a class="btn btn-ghost" href="#archive">Histórico</a>`;
     const weekActions=`<div class="week-nav"><button class="btn btn-ghost btn-sm" id="session-week-prev">← Semana anterior</button><button class="btn btn-ghost btn-sm" id="session-week-current" ${sessionWeekOffset===0?'disabled':''}>Esta semana</button><button class="btn btn-ghost btn-sm" id="session-week-next">Semana siguiente →</button></div>`;
     const weekSummary=`<div class="week-summary"><strong>${esc(weekTitle(sessionWeekOffset,range.start,range.end))}</strong><span>${dateFmt(range.start)} – ${dateFmt(range.end)} · ${weekSessions.length} ${weekSessions.length===1?'sesión':'sesiones'}</span></div>`;
     setMainHtml(`${pageHeader('Clases','Programa una clase puntual o un horario semanal',headerActions)}${card('Clases semanales',seriesRows.length?table(['Grupo','Días','Hora','Monitor','Estado','Acciones'],seriesRows):empty('Sin series recurrentes','Crea una clase semanal y KOMBAX mantendrá 12 semanas futuras generadas automáticamente.'))}${weekSummary}${card('Clases de la semana',rows.length?table(['Fecha','Grupo','Monitor / sala','Estado','Reservas','Acciones'],rows):empty('Sin sesiones esta semana','Usa Semana anterior / siguiente para revisar otras semanas.'),weekActions)}`);
 
     const fields=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha',label:'Fecha',type:'date',required:true,value:isoDate()},{name:'hora_inicio',label:'Inicio',type:'time',required:true},{name:'hora_fin',label:'Fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'estado',label:'Estado',type:'select',required:true,options:['programada','en_curso','completada','cancelada'].map(x=>({value:x,label:x}))},{name:'codigo_acceso',label:'Código de acceso'},{name:'observacion_general',label:'Observación',type:'textarea',full:true}];
     const reload=()=>current()?renderSessions():undefined;
+    const customEditor=(existing=null)=>{if(current()&&canCustom)openCustomClass({groups,existing,isCurrent:current,onSaved:reload});};
+    document.getElementById('new-custom-class')?.addEventListener('click',()=>customEditor());
+    document.querySelectorAll('[data-kx-custom-edit]').forEach(button=>button.addEventListener('click',()=>{const row=sessions.find(x=>x.id===button.dataset.kxCustomEdit);if(row&&current())customEditor(row);}));
+    document.querySelectorAll('[data-kx-custom-plan]').forEach(button=>button.addEventListener('click',()=>{const row=sessions.find(x=>x.id===button.dataset.kxCustomPlan);if(row&&current())openCustomClassDetail(row,groups.find(g=>g.id===row.grupo_id)?.nombre);}));
+
     const openSession=(se={fecha:isoDate(),estado:'programada'})=>openForm({title:se.id?'Editar sesión':'Nueva sesión puntual',fields,initial:se,onSubmit:async v=>{await repos.sessions.save({...se,...v,id:se.id||null});toast('Sesión guardada');await reload();}});
     const openSeries=(sr={})=>{
       const f=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha_inicio',label:'Inicio de la serie',type:'date',required:true,value:sr.fecha_inicio||isoDate()},{name:'fecha_fin',label:'Fin opcional',type:'date'},{name:'hora_inicio',label:'Hora de inicio',type:'time',required:true},{name:'hora_fin',label:'Hora de fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'sala',label:'Sala'}];
@@ -61,7 +74,7 @@ export async function renderSessions(){
         title:'Crear clase',subtitle:'Elige el grupo y programa una clase puntual o varias cada semana.',submitText:'Crear clase',width:'680px',
         initial:{grupo_id:active.length===1?active[0].id:'',monitor_nombre:active.length===1?active[0].monitor_nombre||'':'',sala:active.length===1?active[0].sala||'':''},
         fields:[
-          {name:'frecuencia',label:'Frecuencia',type:'select',required:true,value:'puntual',options:[{value:'puntual',label:'Una sola vez'},{value:'semanal',label:'Cada semana'}]},
+          {name:'frecuencia',label:'Frecuencia',type:'select',required:true,value:'puntual',options:[{value:'puntual',label:'Una sola vez'},{value:'semanal',label:'Cada semana'},...(canCustom?[{value:'personalizada',label:C('title')}]:[])]},
           {name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(active)},
           {name:'inicio',label:'Fecha',type:'date',required:true,value:isoDate()},
           {name:'hora_inicio',label:'Hora de inicio',type:'time',required:true},{name:'hora_fin',label:'Hora de fin (opcional)',type:'time'},
@@ -124,7 +137,7 @@ export async function renderSessions(){
         form.querySelector('label[for="f-inicio"]').textContent=weekly?'Repetir desde':'Fecha';
         form.querySelector('#modal-submit').textContent=weekly?'Crear clase semanal':'Crear clase';
       };
-      field('frecuencia').addEventListener('change',refresh);refresh();
+      field('frecuencia').addEventListener('change',()=>{if(canCustom&&field('frecuencia').value==='personalizada'){field('frecuencia').value='puntual';refresh();customEditor();return;}refresh();});refresh();
     };
     document.getElementById('new-class')?.addEventListener('click',openClass);
     document.getElementById('session-week-prev')?.addEventListener('click',()=>{sessionWeekOffset-=1;renderSessions();});document.getElementById('session-week-current')?.addEventListener('click',()=>{sessionWeekOffset=0;renderSessions();});document.getElementById('session-week-next')?.addEventListener('click',()=>{sessionWeekOffset+=1;renderSessions();});
@@ -153,7 +166,7 @@ export async function renderAttendance(preferredSessionId=''){
     const label=st=>statusKeys[st]?tx(statusKeys[st]):attendanceStateLabel(st);
     const cancelled=ses=>['cancelada','cancelado'].includes(ses?.estado);
     const upcoming=activeSessions.find(s=>!cancelled(s)&&attendanceStartKey(s)>=localAttendanceClock(new Date(),zone));
-    const sessionOptions=activeSessions.map(s=>({value:s.id,label:`${String(s.fecha).slice(0,10)} · ${groups.find(g=>g.id===s.grupo_id)?.nombre||'—'} · ${String(s.hora_inicio||'').slice(0,5)}`}));
+    const sessionOptions=activeSessions.map(s=>({value:s.id,label:`${String(s.fecha).slice(0,10)} · ${customClassName(s,groups.find(g=>g.id===s.grupo_id)?.nombre||'—')} · ${String(s.hora_inicio||'').slice(0,5)}`}));
     setMainHtml(`<section class="kx-attendance-premium"><header class="kx-attendance-head"><div><h1>${esc(tx('title'))}</h1><p>${esc(tx('subtitle'))}</p></div><button type="button" class="kx-att-help" data-kx-open-assist>${esc(tx('help'))} · Kombax Assist</button></header><section class="kx-att-session"><div id="attendance-summary"></div><label class="kx-att-select" for="attendance-session"><span>${esc(tx('session'))}</span><select id="attendance-session"><option value="">${esc(tx('select'))}</option>${sessionOptions.map(o=>`<option value="${esc(o.value)}" ${o.value===selected?'selected':''}>${esc(o.label)}</option>`).join('')}</select></label></section><div id="attendance-board"></div></section>`);
     const board=document.getElementById('attendance-board'),summary=document.getElementById('attendance-summary'),selector=document.getElementById('attendance-session');
     const alive=()=>current()&&board.isConnected&&scope()===openedScope&&state.route==='attendance';
@@ -196,7 +209,8 @@ export async function renderAttendance(preferredSessionId=''){
       const ses=sessions.find(s=>s.id===sid);if(!ses){summary.innerHTML='';board.innerHTML=empty(tx('noSession'));return;}
       const future=!cancelled(ses)&&!canRecordAttendance(ses,'presente',new Date(),zone);
       const ids=new Set(enrollments.filter(e=>e.grupo_id===ses.grupo_id&&e.activa).map(e=>e.socio_id));const list=members.filter(m=>ids.has(m.id));const confirmedCount=reservations.filter(r=>r.sesion_id===sid&&r.estado==='confirmada').length;const g=groups.find(x=>x.id===ses.grupo_id);
-      summary.innerHTML=`<div class="kx-att-session-badges">${upcoming?.id===sid?`<span class="kx-att-next">${esc(tx('next'))}</span>`:''}<span>${esc(tx(cancelled(ses)?'cancelled':future?'future':'current'))}</span></div><div class="kx-att-session-title"><strong>${esc(g?.nombre||'—')}</strong><span>${esc(dateFmt(ses.fecha))} · ${esc(String(ses.hora_inicio||'').slice(0,5))}${ses.hora_fin?' – '+esc(String(ses.hora_fin).slice(0,5)):''}</span></div>`;
+      summary.innerHTML=`<div class="kx-att-session-badges">${upcoming?.id===sid?`<span class="kx-att-next">${esc(tx('next'))}</span>`:''}<span>${esc(tx(cancelled(ses)?'cancelled':future?'future':'current'))}</span></div><div class="kx-att-session-title"><strong>${esc(customClassName(ses,g?.nombre||'—'))}</strong><span>${esc(dateFmt(ses.fecha))} · ${esc(String(ses.hora_inicio||'').slice(0,5))}${ses.hora_fin?' – '+esc(String(ses.hora_fin).slice(0,5)):''}</span></div>${customClassViewButton(ses)}`;
+      summary.querySelector('[data-kx-custom-plan]')?.addEventListener('click',()=>{if(alive()&&selector.value===sid)openCustomClassDetail(ses,g?.nombre);});
       const rows=list.map(m=>{const st=record(sid,m.id)?.estado||'pendiente',r=reservations.find(x=>x.sesion_id===sid&&x.socio_id===m.id);const rLabel=r?.estado==='confirmada'?tx('confirmed'):r?.estado==='cancelada'?tx('cancelled'):tx('unconfirmed');return `<article class="kx-att-member" data-att-member="${esc(m.id)}" aria-busy="${pending.has(key(sid,m.id))}"><div class="kx-att-person"><span class="kx-att-avatar" aria-hidden="true">${esc(String(m.nombre||'').slice(0,1)+String(m.apellidos||'').slice(0,1))}</span><strong>${esc([m.nombre,m.apellidos].filter(Boolean).join(' '))}</strong></div><div class="kx-att-facts"><div><small>${esc(tx('reservation'))}</small><span class="kx-att-pill" data-state="${r?.estado==='confirmada'?'presente':r?.estado==='cancelada'?'ausente':'pendiente'}">${esc(rLabel)}</span></div><div><small>${esc(tx('status'))}</small><span class="kx-att-pill" data-att-state data-state="${statusKeys[st]?st:'pendiente'}" aria-live="polite">${esc(label(st))}</span></div></div><div class="kx-att-actions">${canAttendance?states.map(st=>buttonHtml(ses,m.id,st,record(sid,m.id)?.estado)).join(''):''}${canCheckin?buttonHtml(ses,m.id,'checkin'):''}</div></article>`;});
       board.innerHTML=`${future||cancelled(ses)?`<p class="kx-att-note" role="status">${esc(tx(cancelled(ses)?'cancelledHint':'futureHint'))}</p>`:''}${canCheckin&&!canRecordClassCheckin(ses,new Date(),zone)?`<p class="kx-att-note" role="status">${esc(tx('checkinDayHint'))}</p>`:''}<div class="kx-att-metrics"><div><span>${esc(tx('confirmed'))}</span><strong>${confirmedCount}${g?.plazas?'/'+esc(g.plazas):''}</strong></div><div><span>${esc(tx('enrolled'))}</span><strong>${list.length}</strong></div></div><div class="kx-att-list">${rows.length?rows.join(''):empty(tx('noMembers'))}</div>`;
       board.querySelectorAll('.set-att').forEach(b=>b.addEventListener('click',async()=>{try{await save(ses,b.dataset.id,b.dataset.status);}catch(e){if(alive())toast(humanError(e),'error');}}));
