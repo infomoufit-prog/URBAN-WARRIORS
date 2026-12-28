@@ -14,7 +14,7 @@ const {renderMembers}=await import('/js/modules/groups-members.js');
 state.session={id:'fixture-account',club_id:'club-fixture',scope:'club',rol:'direccion'};
 state.route='members';
 const members=[{id:'bound-fixture',nombre:'Ficha',apellidos:'de prueba',email:'qa@fixture-kombax-mail.com',fecha_nacimiento:'1995-03-05',estado:'activo'}];
-const row={id:'pending-fixture',socio_id:null,email:'alumno-futuro@fixture-kombax-mail.com',status:'pending',expires_at:'2099-12-01'};
+const row={id:'pending-fixture',socio_id:null,email:location.search.includes('reserved')?'alumno-futuro@example.com':'alumno-futuro@fixture-kombax-mail.com',status:'pending',expires_at:'2099-12-01'};
 for(const obj of [repos.members,repos.documents,repos.catalog,repos.groups,repos.tariffs])for(const k of Object.keys(obj))if(typeof obj[k]==='function')obj[k]=async()=>[];
 repos.members.list=async()=>members;
 repos.accessCodes.get=async()=>({});
@@ -35,7 +35,7 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const width of [360,390,430,768,1280]){
+  for(const width of [360,390,430,768,1280])for(const reserved of [false,true]){
    const page=await browser.newPage({viewport:{width,height:1000},locale:'es-ES',reducedMotion:'reduce'}),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
    await page.route('**/*',async r=>{
@@ -48,9 +48,10 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
     if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});
     return r.fulfill({path:f,contentType:mime[path.extname(f)]});
    });
-   await page.goto('http://127.0.0.1:4189/');
+   await page.goto('http://127.0.0.1:4189/'+(reserved?'?reserved=1':''));
    await page.waitForFunction(()=>window.qaReady);
    await page.locator('[data-student-revoke]').waitFor({state:'attached'});
+   if(reserved){assert.equal(await page.locator('[data-student-copy],[data-student-mail]').count(),0);assert.match(await page.locator('body').innerText(),/Bloqueada · dirección reservada o de prueba/);assert.doesNotMatch(await page.locator('body').innerText(),/alumno-futuro@example\.com|Correo rechazado/);}
    await page.locator('details.kx-invite-actions summary').click();
    await page.locator('[data-student-revoke]').click();
    await page.locator('#modal-cancel').click();
@@ -75,13 +76,13 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
    await page.locator('[data-student-renew]').click();
    await page.locator('#modal-form').waitFor();
    const email=page.locator('#modal-form input[name=email]');
-   assert.equal(await email.inputValue(),'alumno-futuro@fixture-kombax-mail.com','renewal must permit correction, not send old link');
+   assert.equal(await email.inputValue(),reserved?'':'alumno-futuro@fixture-kombax-mail.com','renewal must permit correction, not send old link');
    await email.fill('corrected@fixture-kombax-mail.com');
    await page.locator('#modal-cancel').click();
    assert.equal(await page.evaluate(()=>window.qa.writes.length),1,'opening renewal must not send');
    assert.deepEqual(errors,[]);
    await page.close();
-   console.log('PASS',width,'actual Alumnos renderer: cancel, stale actor blocked, revoke once and editable renewal (synthetic transport)');
+   console.log('PASS',width,reserved?'reserved':'valid','actual Alumnos renderer: cancel, stale actor blocked, revoke once and editable renewal (synthetic transport)');
   }
  }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

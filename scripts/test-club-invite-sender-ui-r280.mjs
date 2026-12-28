@@ -45,3 +45,15 @@ const recovery=await readFile(new URL('../web/js/modules/auth-recovery.js',impor
 assert.match(recovery,/pattern='\[0-9\]\{6\}'/);assert.match(recovery,/autocomplete='one-time-code'/);
 assert.doesNotMatch(recovery,/name:'token'.+maxLength:6/);
 console.log('PASS seguimiento, tutor, estado de correo y recuperacion local de 6 digitos.');
+
+state.session.rol='direccion';
+const {setLocale}=await import('../web/js/i18n/index.js');const {studentInviteCopy}=await import('../web/js/i18n/student-invite-copy.js');
+for(const locale of ['es','en','fr','pt','it','de','th','fil']){
+ setLocale(locale,{persist:false});const r={id:'legacy',email:'student@example.com',status:'pending',expires_at:'2099-12-01',delivery_status:'not_sent'},html=studentInvitesPanel({available:true,canRevoke:true,rows:[r]});
+ assert.ok(html.includes(studentInviteCopy('historyBlockedReserved')),locale);assert.ok(html.includes(studentInviteCopy('historyStudentFix')),locale);assert.ok(!html.includes(studentInviteCopy('deliveryRejected')),locale);assert.ok(!html.includes(r.email),locale);assert.match(html,/data-student-revoke="legacy"/);assert.doesNotMatch(html,/data-student-(?:mail|copy|renew)="legacy"/);
+ assert.doesNotMatch(studentInvitesPanel({available:true,canRevoke:false,rows:[r]}),/data-student-revoke=/);
+ const revoked=studentInvitesPanel({available:true,canRevoke:true,rows:[{...r,status:'revoked'}]});assert.ok(revoked.includes(studentInviteCopy('historyNewReal')),locale);assert.doesNotMatch(revoked,/data-student-(?:mail|copy|revoke)=/);
+ assert.equal(memberInviteEmailFields({email:r.email},false)[0].value,'');
+}
+const fedView=await readFile(new URL('../web/js/modules/federation-licenses.js',import.meta.url),'utf8');for(const code of [teamView,fedView]){assert.match(code,/invitationHistoryRecipient\(r\)|invitationHistoryRecipient\(i\)/);assert.match(code,/historyTeamFix/);assert.match(code,/historyNewReal/);}
+console.log('PASS legacy history in 8 locales, masked recipient, no invented rejection, revocation only through available RPC, corrected renewal');

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {stripTypeScriptTypes} from 'node:module';
 import {readFileSync} from 'node:fs';
-import {invitationRecipientStatus,requireInvitationRecipient,invitationDeliveryCode} from '../web/js/core/invitation-recipient.js';
+import {invitationRecipientStatus,requireInvitationRecipient,invitationDeliveryCode,invitationHistoryRecipient} from '../web/js/core/invitation-recipient.js';
 const blocked=['x@example.com','x@EXAMPLE.ORG','x@a.b.example.net','x@foo.invalid','x@foo.test','x@localhost','x@a.localhost','x@test','x@a.example','x@example.com.','x@sub.EXAMPLE.COM.','x@resend.dev','delivered@resend.dev','x@a.resend.dev'];
 for(const email of blocked){assert.notEqual(invitationRecipientStatus(email),'ok');assert.throws(()=>requireInvitationRecipient(email),/INVITATION_EMAIL_RESERVED/);}
 assert.equal(requireInvitationRecipient(' QA@fixture-kombax-mail.com '),'qa@fixture-kombax-mail.com');
@@ -11,6 +11,12 @@ assert.equal(invitationRecipientStatus('x@example.com.fixture-kombax-mail.com'),
 assert.throws(()=>requireInvitationRecipient('x@bad'),/INVALID_EMAIL/);
 assert.equal(invitationDeliveryCode({message:'email_recipient_rejected · private'}),'email_recipient_rejected');
 assert.equal(invitationDeliveryCode({message:'arbitrary private error'}),'delivery_unconfirmed');
+
+for(const address of blocked){const row={status:'pending',email:address,expires_at:'2099-12-01'};const state=invitationHistoryRecipient(row);assert.equal(state.blocked,true);assert.equal(state.live,true);assert.equal(state.canDeliver,false);assert.equal(state.labelKey,'historyBlockedReserved');assert.equal(row.status,'pending');}
+assert.deepEqual(invitationHistoryRecipient({estado:'pendiente',email:'broken',expira_en:'2099-12-01'}),{kind:'invalid',blocked:true,live:true,expired:false,canDeliver:false,labelKey:'historyBlockedInvalid'});
+assert.equal(invitationHistoryRecipient({status:'accepted',email:'qa@example.com',expires_at:'2099-12-01'}).blocked,false);
+assert.equal(invitationHistoryRecipient({status:'pending',email:'qa@example.com',expires_at:'2000-01-01'}).expired,true);
+assert.equal(invitationHistoryRecipient({status:'pending',email:'qa@fixture-kombax-mail.com',expires_at:'2099-12-01'}).canDeliver,true);
 const src=readFileSync('supabase/functions/invite-email/index.ts','utf8').replace(/^import .*edge-runtime.*;\r?\n/,'');
 let handler,email,kind,provider=200,failNetwork=false,sends=0,claims=0,finishes=[],updates=[],testEnv=false,base='https://mock.invalid',web='https://mock.invalid';
 const env=k=>({SUPABASE_URL:base,KOMBAX_WEB_URL:web,SUPABASE_ANON_KEY:'mock',SUPABASE_SERVICE_ROLE_KEY:'mock-service',RESEND_API_KEY:'mock',KOMBAX_INVITE_RESEND_TEST_ALLOWED:testEnv?'true':undefined}[k]);
