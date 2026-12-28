@@ -39,3 +39,8 @@
 .kx-enrollment-sheet .es-member-option .es-muted{grid-column:1;overflow-wrap:anywhere}
 .kx-enrollment-sheet .es-member-option button{grid-column:2;grid-row:1/3;min-height:44px;white-space:normal}
 @media(max-width:480px){.kx-enrollment-sheet .es-member-option{grid-template-columns:1fr}.kx-enrollment-sheet .es-member-option button{grid-column:1;grid-row:auto}}
+
+/* Respect native visibility even when button display is restyled. */
+.kx-enrollment-sheet [data-enrollment-more][hidden],.kx-enrollment-sheet [data-es-action=new-version][hidden]{display:none!important}
+.kx-enrollment-sheet select[data-enrollment-group]{display:block;width:100%;margin-top:5px;border:1px solid #526478;border-radius:9px;padding:11px;color:var(--es-ink);background:#0b1521;font:inherit;min-width:0;color-scheme:dark;min-height:44px}
+.kx-enrollment-sheet select[data-enrollment-group]:focus-visible{outline:2px solid var(--es-accent);outline-offset:2px}
