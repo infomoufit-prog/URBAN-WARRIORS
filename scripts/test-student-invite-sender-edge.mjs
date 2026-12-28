@@ -3,7 +3,7 @@ const src=readFileSync('supabase/functions/invite-email/index.ts','utf8').replac
 const id='00000000-0000-4000-8000-000000000001';let handler,provider=200,tracking=true,claim='claimed',expiry='2099-12-01T10:00:00Z',mails=[],finishes=[],claims=[],providerFailure=false;
 const fakeFetch=async(url,opts)=>{
   if(url.includes('email_payload')) {
-    assert.equal(opts.headers.authorization,'Bearer caller');return Response.json({tipo:'alumno',estado:'pendiente',email:'qa@example.invalid',club_slug:'club-qa',club_nombre:'QA',codigo:'ALU-0123456789',expira_en:expiry});
+    assert.equal(opts.headers.authorization,'Bearer caller');return Response.json({tipo:'alumno',estado:'pendiente',email:'qa@fixture-kombax-mail.com',club_slug:'club-qa',club_nombre:'QA',codigo:'ALU-0123456789',expira_en:expiry});
   }
   if(url.includes('invite_claim_email')) {
     assert.equal(opts.headers.authorization,'Bearer mock-service');claims.push(JSON.parse(opts.body));return Response.json({status:claim,attempt_id:'mock-attempt'});
@@ -23,7 +23,7 @@ let out=await send();assert.equal(out.provider_accepted,true);assert.equal(out.t
 claim='already_sent';out=await send();assert.equal(out.deduped,true);assert.equal(mails.length,1);claim='claimed';
 tracking=false;out=await send(true);assert.equal(claims.at(-1).p_resend,true);assert.equal(out.status,'sent');assert.equal(out.tracking_recorded,false);assert.equal(out.provider_accepted,true);assert.equal(JSON.parse(mails[1].body).text,JSON.parse(mails[0].body).text);tracking=true;
 claim='delivery_unconfirmed';assert.equal((await send(true)).error,'delivery_unconfirmed');assert.equal(mails.length,2);claim='claimed';
-provider=422;assert.equal((await send(true)).error,'email_send_failed');assert.equal(finishes.at(-1).p_outcome,'rejected');
+provider=422;assert.equal((await send(true)).error,'email_recipient_rejected');assert.equal(finishes.at(-1).p_outcome,'rejected');
 provider=500;assert.equal((await send(true)).error,'delivery_unconfirmed');assert.equal(finishes.at(-1).p_outcome,'uncertain');
 providerFailure=true;assert.equal((await send(true)).error,'delivery_unconfirmed');assert.equal(finishes.at(-1).p_outcome,'uncertain');
 console.log('PASS student email sender mock (expiry, service-only claim, dedupe, same-link resend, provider/log distinction, unknown failure)');

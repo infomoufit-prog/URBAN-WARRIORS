@@ -277,8 +277,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "bfee811d2e02e055378c473720e8032eee5f2d0eb5a1b53fe8fdd2622abcfeaf",
-          "line": 121
+          "sha256": "a03a4037ba645987cacf61065596c04f32550b54f1b7eed1ad69165471184a68",
+          "line": 122
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -343,8 +343,8 @@
         },
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1",
-          "line": 31
+          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a",
+          "line": 32
         }
       ],
       "review_status": "source_reviewed",
@@ -1418,8 +1418,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1",
-          "line": 31
+          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a",
+          "line": 32
         }
       ],
       "review_status": "source_reviewed",
@@ -1538,8 +1538,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "bfee811d2e02e055378c473720e8032eee5f2d0eb5a1b53fe8fdd2622abcfeaf",
-          "line": 121
+          "sha256": "a03a4037ba645987cacf61065596c04f32550b54f1b7eed1ad69165471184a68",
+          "line": 122
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -2091,8 +2091,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "bfee811d2e02e055378c473720e8032eee5f2d0eb5a1b53fe8fdd2622abcfeaf",
-          "line": 121
+          "sha256": "a03a4037ba645987cacf61065596c04f32550b54f1b7eed1ad69165471184a68",
+          "line": 122
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -2729,8 +2729,8 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "219ce37ed64f647d38c047d1f57ca84dd189a55ad22a34f4859d52225a6e43ea",
-          "line": 52
+          "sha256": "08963ee710c38328a7d9bbcb31933f03acaac2ec502d26ef21178ca8b4de4228",
+          "line": 54
         },
         {
           "path": "web/js/modules/sport-directory.js",

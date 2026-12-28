@@ -45,32 +45,32 @@
     },
     {
       "path": "web/js/modules/admin.js",
-      "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1",
-      "lines": 212,
+      "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a",
+      "lines": 213,
       "exports": [
         {
           "name": "renderUsers",
-          "line": 31
+          "line": 32
         },
         {
           "name": "renderSettings",
-          "line": 76
+          "line": 77
         },
         {
           "name": "renderProfile",
-          "line": 105
+          "line": 106
         },
         {
           "name": "renderInstall",
-          "line": 135
+          "line": 136
         },
         {
           "name": "renderDiagnostics",
-          "line": 147
+          "line": 148
         },
         {
           "name": "renderCertification",
-          "line": 165
+          "line": 166
         }
       ],
       "repositories": [
@@ -93,6 +93,7 @@
         "users"
       ],
       "imports": [
+        "../core/invitation-recipient.js",
         "../i18n/student-invite-copy.js",
         "../core/team-admin-verified.js",
         "../core/account-context.js",
@@ -1733,54 +1734,45 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "219ce37ed64f647d38c047d1f57ca84dd189a55ad22a34f4859d52225a6e43ea",
-      "lines": 304,
+      "sha256": "08963ee710c38328a7d9bbcb31933f03acaac2ec502d26ef21178ca8b4de4228",
+      "lines": 306,
       "exports": [
         {
           "name": "federationCsvCell",
-          "line": 52
+          "line": 54
         },
         {
           "name": "federationLicenseCsv",
-          "line": 57
+          "line": 59
         },
         {
           "name": "renderFederationAdmin",
-          "line": 80
+          "line": 82
         },
         {
           "name": "renderClubFederationAdmin",
-          "line": 189
+          "line": 191
         },
         {
           "name": "renderSelfLicenses",
-          "line": 276
+          "line": 278
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 296
+          "line": 298
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 301
+          "line": 303
         }
       ],
       "repositories": [
-        "federationLicenses.clubContext",
-        "federationLicenses.directory",
-        "federationLicenses.documentUrl",
-        "federationLicenses.documents",
-        "federationLicenses.federationContext",
-        "federationLicenses.mutate",
-        "federationLicenses.pendingInvitations",
-        "federationLicenses.professional",
-        "federationLicenses.saveRelationship",
-        "federationLicenses.self",
-        "federationLicenses.sendInvitation",
-        "federationLicenses.uploadDocument",
-        "kombaxProfiles.workspace"
+        "federationLicenses",
+        "kombaxProfiles"
       ],
       "imports": [
+        "../core/invitation-recipient.js",
+        "../i18n/student-invite-copy.js",
         "../i18n/sport-organization-copy.js",
         "../i18n/event-club-registration-copy.js",
         "../i18n/event-license-consent-copy.js",
@@ -1808,31 +1800,7 @@
         "../ui/icons.js",
         "./customer-operations.js",
         "../core/internal-club-license.js",
-        "./sport-directory.js",
-        "./gateway.js",
-        "./sport-card-organizations.js",
-        "./federation-affiliations.js",
-        "./federation-renewals.js",
-        "./federation-competitions.js",
-        "./federation-event-transfer.js",
-        "./federation-finance.js",
-        "./federation-coordination.js",
-        "./event-federation-coordination.js",
-        "./event-communications.js",
-        "./federation-statistics.js",
-        "../ui/federation-card.js",
-        "./federation-renewals.js",
-        "./federation-affiliations.js",
-        "./federation-finance.js",
-        "./federation-event-transfer.js",
-        "./sport-card-organizations.js",
-        "./event-club-registration.js",
-        "./event-federation-coordination.js",
-        "./event-communications.js",
-        ",label:",
-        "../ui/federation-card.js",
-        "./event-club-registration.js",
-        "./event-license-consent.js"
+        "./sport-directory.js"
       ],
       "guide_ids": [
         "profile-federation"
@@ -5110,8 +5078,8 @@
     },
     {
       "path": "web/js/modules/student-invites-admin.js",
-      "sha256": "64140460fb7e7a2c637da06a7c7f8cd7e3872feca20bfb95de741cf9b23efc8d",
-      "lines": 210,
+      "sha256": "42b7ca9ed420aa883af2d46fa652e6e26baf8ca529b8f3a7ae3d89df0dee7837",
+      "lines": 212,
       "exports": [
         {
           "name": "studentInviteFormError",
@@ -5139,33 +5107,34 @@
         },
         {
           "name": "futureInvite",
-          "line": 102
+          "line": 104
         },
         {
           "name": "openFutureStudentInvite",
-          "line": 121
+          "line": 123
         },
         {
           "name": "openBoundStudentInvite",
-          "line": 138
+          "line": 140
         },
         {
           "name": "reviewStudentInvitation",
-          "line": 162
+          "line": 164
         },
         {
           "name": "revokeStudentInvitation",
-          "line": 181
+          "line": 183
         },
         {
           "name": "bindStudentInvitePanel",
-          "line": 197
+          "line": 199
         }
       ],
       "repositories": [
         "users"
       ],
       "imports": [
+        "../core/invitation-recipient.js",
         "../core/admin-display-privacy.js",
         "../core/release-readiness.js",
         "../i18n/index.js",

@@ -216,8 +216,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 35,
-          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1"
+          "line": 36,
+          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a"
         }
       ],
       "review_status": "source_reviewed"
@@ -238,8 +238,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 10,
-          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1"
+          "line": 11,
+          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a"
         }
       ],
       "review_status": "source_reviewed"
@@ -805,8 +805,8 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "219ce37ed64f647d38c047d1f57ca84dd189a55ad22a34f4859d52225a6e43ea",
-          "line": 52
+          "sha256": "08963ee710c38328a7d9bbcb31933f03acaac2ec502d26ef21178ca8b4de4228",
+          "line": 54
         },
         {
           "path": "web/js/ui/federation-card.js",
@@ -1197,7 +1197,8 @@
         "Consulta el estado de la invitación y la fecha de caducidad.",
         "Si la dirección es errónea, utiliza revocación y nueva invitación cuando esté disponible.",
         "Confirma el vínculo antes de atribuir permisos.",
-        "Correo rechazado no significa pendiente de envío. Revisa la dirección, conserva el historial y no reenvíes automáticamente."
+        "Correo rechazado no significa pendiente de envío. Revisa la dirección, conserva el historial y no reenvíes automáticamente.",
+        "Los dominios reservados de ejemplo no se admiten para enviar invitaciones. Usa el correo real autorizado del titular o tutor; no confundas un rechazo con un envío pendiente."
       ],
       "checks": [
         "No compartas códigos secretos ni cambies el correo del usuario por inferencia."
@@ -1206,7 +1207,7 @@
         {
           "path": "web/js/modules/student-invites-admin.js",
           "line": 29,
-          "sha256": "64140460fb7e7a2c637da06a7c7f8cd7e3872feca20bfb95de741cf9b23efc8d"
+          "sha256": "42b7ca9ed420aa883af2d46fa652e6e26baf8ca529b8f3a7ae3d89df0dee7837"
         }
       ],
       "review_status": "source_reviewed"
@@ -1752,7 +1753,8 @@
         "Pide el correo y rol exactos",
         "Revisa invitación pendiente e historial en Equipo",
         "Envía correo solo si se elige expresamente",
-        "Un error de envío registrado no certifica entrega. Revisa el historial y el destinatario antes de solicitar otro envío."
+        "Un error de envío registrado no certifica entrega. Revisa el historial y el destinatario antes de solicitar otro envío.",
+        "El correo reservado o rechazado requiere corregir el destinatario. No reintentes automáticamente un rechazo definitivo ni un envío incierto."
       ],
       "checks": [
         "No reenviar automáticamente ni cambiar roles sin permiso."
@@ -1760,8 +1762,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 46,
-          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1"
+          "line": 47,
+          "sha256": "86b09ecc352db0b71df57c41d9ba8f76fc1b6b92ada534901df365af7d57218a"
         }
       ],
       "review_status": "source_reviewed"

@@ -89,6 +89,15 @@ for(const [flag,name] of [['eventModel20211','EVENT_MODEL_20211'],['eventFederat
  assert.equal(ticketProd.release.backendCapabilities.eventTicketCamera20212,true);
  assert.equal(releasePermissionsPolicy(ticketProd,{CONTEXT:'production'}),'camera=(self), geolocation=(), microphone=()');
  assert.equal(releasePermissionsPolicy({...ticketProd,release:{...ticketProd.release,webUrl:'https://staging.invalid'}},{CONTEXT:'production'}),'camera=(), geolocation=(), microphone=()');
+ const credentialProd=releaseConfig(window.UW_CONFIG,{CONTEXT:'production',KX_ENABLE_CREDENTIAL_CAMERA_20233_PRODUCTION:'true'});
+ assert.equal(credentialProd.release.backendCapabilities.credentialCamera20233,true);
+ assert.equal(credentialProd.release.backendCapabilities.eventSportCamera20212,false);
+ assert.equal(releasePermissionsPolicy(credentialProd,{CONTEXT:'production'}),'camera=(self), geolocation=(), microphone=()');
+ const credentialPreview=releaseConfig(window.UW_CONFIG,{...isolated,KX_ENABLE_CREDENTIAL_CAMERA_20233_PREVIEW:'true'});
+ assert.equal(credentialPreview.release.backendCapabilities.credentialCamera20233,true);
+ assert.equal(releasePermissionsPolicy(credentialPreview,isolated),'camera=(self), geolocation=(), microphone=()');
+ assert.equal(releasePermissionsPolicy(androidArtifactConfig(credentialPreview,isolated),isolated),'camera=(), geolocation=(), microphone=()');
+
  const cfg=releaseConfig(window.UW_CONFIG,{...isolated,[camera]:'true',KX_ENABLE_EVENT_SPORT_CONTROL_PREVIEW:'true',KX_ENABLE_EVENT_SPORT_CONTROL_WITHDRAWALS_PREVIEW:'true'});
  assert.equal(releasePermissionsPolicy(cfg,isolated),'camera=(self), geolocation=(), microphone=()');
  assert.equal(releasePermissionsPolicy(cfg,{CONTEXT:'production'}),'camera=(), geolocation=(), microphone=()');
@@ -198,7 +207,7 @@ if(await fs.stat(target).catch(()=>null)){
  const artifact=JSON.parse(await fs.readFile(path.join(root,'artifacts/RELEASE_R307.json'),'utf8'));const nativeCfg={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'android/app/src/main/assets/www/config.js'),'utf8'),nativeCfg);if(['deploy-preview','branch-deploy'].includes(artifact.context)){assert.equal(nativeCfg.window.UW_CONFIG.supabase.enabled,false);assert.equal(nativeCfg.window.UW_CONFIG.supabase.anonKey,'');assert.equal(nativeCfg.window.UW_CONFIG.supabase.url,'');}
  const csp=await fs.readFile(path.join(target,'_headers'),'utf8');assert.match(csp,/Content-Security-Policy/);assert.match(csp,/frame-src 'self' blob:;/);assert.match(csp,/object-src 'none';/);
  assert.match(csp,/Permissions-Policy: camera=\((?:self)?\), geolocation=\(\), microphone=\(\)/);
- if(artifact.context==='production'){assert.ok(csp.includes('Permissions-Policy: '+releasePermissionsPolicy(nativeCfg.window.UW_CONFIG,{CONTEXT:'production'})));assert.equal(nativeCfg.window.UW_CONFIG.release.backendCapabilities.eventSportCamera20212,false);if(artifact.backendCapabilities.eventTicketCamera20212===true)assert.match(csp,/Permissions-Policy: camera=\(self\), geolocation=\(\), microphone=\(\)/);else assert.match(csp,/Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);}
+ if(artifact.context==='production'){assert.ok(csp.includes('Permissions-Policy: '+releasePermissionsPolicy(nativeCfg.window.UW_CONFIG,{CONTEXT:'production'})));assert.equal(nativeCfg.window.UW_CONFIG.release.backendCapabilities.eventSportCamera20212,false);if(artifact.backendCapabilities.eventTicketCamera20212===true||artifact.backendCapabilities.credentialCamera20233===true)assert.match(csp,/Permissions-Policy: camera=\(self\), geolocation=\(\), microphone=\(\)/);else assert.match(csp,/Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);}
 }
 console.log('PASS R307: legacy/new push and denied fallback; capabilities closed; examples loopback only; previews reject missing/production configuration; public demo assets excluded; three isolated teaching cards');
 
