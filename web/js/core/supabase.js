@@ -31,7 +31,7 @@ export class SupabaseClient {
   constructor(config,{persistAuth=true}={}) {
     this.persistAuth=persistAuth;
     this.url=(config.url||'').replace(/\/$/,''); this.key=config.anonKey||'';
-    this.session=persistAuth?this.#read():null; this.refreshPromise=null;
+    this.session=persistAuth?this.#read():null; this.refreshPromise=null; this.authEpoch=0;
   }
   #read(){ try{return JSON.parse(localStorage.getItem(AUTH_STORAGE)||'null')}catch{return null} }
   #save(s){
@@ -39,14 +39,18 @@ export class SupabaseClient {
     const c={...s}; if(!c.expires_at&&c.expires_in)c.expires_at=Math.floor(Date.now()/1000)+Number(c.expires_in);
     this.session=c; if(this.persistAuth)localStorage.setItem(AUTH_STORAGE,JSON.stringify(c)); return c;
   }
-  clear(){this.#save(null)}
+  #nextAuthEpoch(){this.authEpoch++;this.refreshPromise=null;return this.authEpoch;}
+  #assertAuthEpoch(epoch){if(epoch!==this.authEpoch)throw new AuthExpiredError();}
+  clear(){this.#nextAuthEpoch();this.#save(null)}
   expiring(){return !!(this.session?.expires_at && Number(this.session.expires_at)<=Math.floor(Date.now()/1000)+75)}
   async refresh(){
     if(!this.session?.refresh_token)throw new AuthExpiredError();
     if(this.refreshPromise)return this.refreshPromise;
-    this.refreshPromise=this.request('/auth/v1/token?grant_type=refresh_token',{method:'POST',useAuth:false,body:JSON.stringify({refresh_token:this.session.refresh_token})},false)
-      .then(b=>{if(!b?.access_token)throw new AuthExpiredError();return this.#save(b)}).finally(()=>this.refreshPromise=null);
-    return this.refreshPromise;
+    const epoch=this.authEpoch;
+    const pending=this.request('/auth/v1/token?grant_type=refresh_token',{method:'POST',useAuth:false,body:JSON.stringify({refresh_token:this.session.refresh_token})},false)
+      .then(b=>{this.#assertAuthEpoch(epoch);if(!b?.access_token)throw new AuthExpiredError();return this.#save(b)})
+      .finally(()=>{if(this.refreshPromise===pending)this.refreshPromise=null;});
+    this.refreshPromise=pending;return pending;
   }
   async fresh(){if(this.expiring())await this.refresh();return this.session}
   headers(extra={},useAuth=true,{prefer=false}={}){
@@ -56,7 +60,7 @@ export class SupabaseClient {
   }
   async request(path, options={}, retry=true){
     const opts={...options}; const useAuth=opts.useAuth!==false; delete opts.useAuth;
-    const assertCurrent=opts.assertCurrent;delete opts.assertCurrent;const actor=this.session?.user?.id;const assertScope=()=>{if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor||!this.session?.access_token))throw Error('KX_ASSIST_CONTEXT_CHANGED');};assertScope();
+    const assertCurrent=opts.assertCurrent;delete opts.assertCurrent;const epoch=this.authEpoch;const actor=this.session?.user?.id;const assertScope=()=>{this.#assertAuthEpoch(epoch);if(assertCurrent&&(assertCurrent()!==true||!actor||this.session?.user?.id!==actor||!this.session?.access_token))throw Error('KX_ASSIST_CONTEXT_CHANGED');};assertScope();
     const authPath=path.startsWith('/auth/v1/token')||path.startsWith('/auth/v1/signup');
     if(useAuth&&!authPath)await this.fresh();assertScope();
     const ctrl=new AbortController(); const timeout=setTimeout(()=>ctrl.abort(),Number(opts.timeoutMs||25000));
@@ -70,21 +74,21 @@ export class SupabaseClient {
       const refreshFailure=path.includes('/auth/v1/token?grant_type=refresh_token')&&/invalid\s*refresh\s*token|refresh\s*token\s*(?:not\s*found|invalid|expired)|refresh_token_not_found|refresh_token.*(?:invalid|expired)/i.test(message);
       const anonymousAuth=!useAuth&&!path.includes('/auth/v1/token?grant_type=refresh_token')&&path.startsWith('/auth/v1/');
       const expired=!anonymousAuth&&(res.status===401||/jwt.*expired|token.*expired|invalid.*jwt/i.test(message)||refreshFailure);
-      if(expired&&retry&&!assertCurrent&&this.session?.refresh_token&&!authPath){await this.refresh();return this.request(path,options,false)}
+      if(expired&&retry&&!assertCurrent&&this.session?.refresh_token&&!authPath){await this.refresh();assertScope();return this.request(path,options,false)}
       if(expired){if(!assertCurrent)this.clear();throw new AuthExpiredError()}
       const err=new Error(message||`HTTP ${res.status}`);err.status=res.status;err.code=body?.code||body?.error_code;err.details=body?.details;err.hint=body?.hint;throw err;
     }
     return body;
   }
-  async signIn(email,password){const b=await this.request('/auth/v1/token?grant_type=password',{method:'POST',useAuth:false,body:JSON.stringify({email:String(email??'').trim().toLowerCase(),password})},false);return this.#save(b)}
-  async signUp(email,password,data={}){const b=await this.request('/auth/v1/signup',{method:'POST',useAuth:false,body:JSON.stringify({email,password,data})},false);if(b?.access_token)this.#save(b);return b}
+  async signIn(email,password){const epoch=this.#nextAuthEpoch();const b=await this.request('/auth/v1/token?grant_type=password',{method:'POST',useAuth:false,body:JSON.stringify({email:String(email??'').trim().toLowerCase(),password})},false);this.#assertAuthEpoch(epoch);return this.#save(b)}
+  async signUp(email,password,data={}){const epoch=this.#nextAuthEpoch();const b=await this.request('/auth/v1/signup',{method:'POST',useAuth:false,body:JSON.stringify({email,password,data})},false);this.#assertAuthEpoch(epoch);if(b?.access_token)this.#save(b);return b}
   async requestPasswordRecovery(email){return this.request('/auth/v1/recover',{method:'POST',useAuth:false,body:JSON.stringify({email})},false)}
   async requestEmailOtp(email){return this.request('/auth/v1/otp',{method:'POST',useAuth:false,body:JSON.stringify({email,create_user:false})},false)}
-  async verifyEmailOtp(email,token){const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'email',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de acceso.');return this.#save(b)}
-  async verifyPasswordRecovery(email,token){const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'recovery',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de recuperación.');return this.#save(b)}
+  async verifyEmailOtp(email,token){const epoch=this.#nextAuthEpoch();const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'email',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de acceso.');this.#assertAuthEpoch(epoch);return this.#save(b)}
+  async verifyPasswordRecovery(email,token){const epoch=this.#nextAuthEpoch();const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'recovery',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de recuperación.');this.#assertAuthEpoch(epoch);return this.#save(b)}
   async updatePassword(password){if(!this.session?.access_token)throw new AuthExpiredError('El código de recuperación debe validarse antes de cambiar la contraseña.');return this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({password})},false)}
   async updateUserMetadata(data={}){if(!this.session?.access_token)throw new AuthExpiredError();const user=await this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({data})},false);if(this.session){this.#save({...this.session,user:{...(this.session.user||{}),...(user||{}),user_metadata:{...(this.session.user?.user_metadata||{}),...(user?.user_metadata||data)}}});}return user;}
-  async signOut({localOnly=false}={}){try{if(this.session)await this.request(localOnly?'/auth/v1/logout?scope=local':'/auth/v1/logout',{method:'POST'},false)}catch(e){console.warn('Logout remoto:',humanError(e))}finally{this.clear()}}
+  async signOut({localOnly=false}={}){const epoch=this.#nextAuthEpoch();try{if(this.session)await this.request(localOnly?'/auth/v1/logout?scope=local':'/auth/v1/logout',{method:'POST'},false)}catch(e){console.warn('Logout remoto:',humanError(e))}finally{if(epoch===this.authEpoch)this.clear()}}
   async select(table,query='select=*',useAuth=true){return this.request(`/rest/v1/${table}?${query}`,{method:'GET',useAuth})}
   async rpc(name,payload={},assertCurrent=null){return this.request(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(payload),assertCurrent})}
   async invokeFunction(name,payload={},timeoutMs=30000,assertCurrent=null){return this.request(`/functions/v1/${encodeURIComponent(name)}`,{method:'POST',body:JSON.stringify(payload),timeoutMs,assertCurrent})}
@@ -109,29 +113,31 @@ export class SupabaseClient {
     const body=await res.json().catch(()=>({})); if(!res.ok)throw new Error(body.message||body.error||`Storage HTTP ${res.status}`);return body;
   }
   async uploadResumable(bucket,path,file,{upsert=false,onProgress=null}={}){
-    await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();
+    const epoch=this.authEpoch;const check=()=>this.#assertAuthEpoch(epoch);
+    await this.fresh();check();if(!this.session?.access_token)throw new AuthExpiredError();
     if(!file?.size)throw new Error('El archivo está vacío.');
     const directBase=storageDirectBase(this.url);
     const endpoint=`${directBase}/storage/v1/upload/resumable`;
-    const resumeKey=tusResumeKey(directBase,bucket,path,file);
-    const authHeaders=()=>({apikey:this.key,Authorization:`Bearer ${this.session?.access_token||''}`,'Tus-Resumable':TUS_VERSION});
+    const resumeKey=tusResumeKey(directBase,bucket,path,file)+'|'+String(this.session?.user?.id||'');
+    const trustedUploadUrl=value=>{try{const u=new URL(value,endpoint);if(u.username||u.password||u.hash||u.protocol!=='https:'||![new URL(directBase).origin,new URL(this.url).origin].includes(u.origin)||!(u.pathname==='/storage/v1/upload/resumable'||u.pathname.startsWith('/storage/v1/upload/resumable/')))return '';return u.href;}catch{return '';}};
+    const authHeaders=()=>{check();return {apikey:this.key,Authorization:`Bearer ${this.session?.access_token||''}`,'Tus-Resumable':TUS_VERSION};};
     const timedFetch=async(url,options={},timeoutMs=180000)=>{
       const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
-      try{return await fetch(url,{...options,signal:options.signal||ctrl.signal});}
+      try{check();const safe=trustedUploadUrl(url);if(!safe)throw Error('Destino de subida no autorizado.');const response=await fetch(safe,{...options,cache:'no-store',credentials:'omit',redirect:'error',signal:options.signal||ctrl.signal});check();return response;}
       finally{clearTimeout(timer);}
     };
-    const readOffset=async(uploadUrl)=>{
+    const readOffset=async(uploadUrl,retry=true)=>{
       try{
         await this.fresh();
         const res=await timedFetch(uploadUrl,{method:'HEAD',headers:authHeaders()},45000);
         if(res.status===404||res.status===410)return null;
-        if(res.status===401&&this.session?.refresh_token){await this.refresh();return readOffset(uploadUrl);}
+        if(res.status===401&&retry&&this.session?.refresh_token){await this.refresh();check();return readOffset(uploadUrl,false);}
         if(!res.ok)throw Object.assign(new Error(`TUS HEAD HTTP ${res.status}`),{status:res.status});
         const offset=Number(res.headers.get('Upload-Offset')||0);return Number.isFinite(offset)?Math.max(0,offset):0;
       }catch(error){if(error?.name==='AbortError')return null;throw error;}
     };
     let uploadUrl='';let offset=0;
-    try{uploadUrl=localStorage.getItem(resumeKey)||'';}catch{}
+    try{uploadUrl=trustedUploadUrl(localStorage.getItem(resumeKey)||'')||'';if(!localStorage.getItem(resumeKey)||uploadUrl===endpoint)uploadUrl='';}catch{}
     if(uploadUrl){
       const previous=await readOffset(uploadUrl).catch(()=>null);
       if(previous==null){try{localStorage.removeItem(resumeKey);}catch{}uploadUrl='';}
@@ -141,10 +147,10 @@ export class SupabaseClient {
       await this.fresh();
       const metadata=[['bucketName',bucket],['objectName',path],['contentType',file.type||'application/octet-stream'],['cacheControl','3600']].map(([k,v])=>`${k} ${tusBase64(v)}`).join(',');
       const res=await timedFetch(endpoint,{method:'POST',headers:{...authHeaders(),'Upload-Length':String(file.size),'Upload-Metadata':metadata,'x-upsert':upsert?'true':'false'}},60000);
-      if(res.status===401&&this.session?.refresh_token){await this.refresh();return this.uploadResumable(bucket,path,file,{upsert,onProgress});}
+      if(res.status===401&&this.session?.refresh_token){await this.refresh();check();throw new AuthExpiredError('La sesión de subida requiere reintentar la operación.');}
       if(!res.ok){const text=await res.text().catch(()=>'');throw new Error(text||`TUS CREATE HTTP ${res.status}`);}
       const location=res.headers.get('Location');if(!location)throw new Error('Storage no devolvió una URL de subida reanudable.');
-      uploadUrl=new URL(location,endpoint).href;offset=Number(res.headers.get('Upload-Offset')||0)||0;
+      uploadUrl=trustedUploadUrl(location);if(!uploadUrl||uploadUrl===endpoint)throw Error('Destino de subida no autorizado.');offset=Number(res.headers.get('Upload-Offset')||0)||0;
       try{localStorage.setItem(resumeKey,uploadUrl);}catch{}
     }
     onProgress?.(offset,Number(file.size));
@@ -161,14 +167,14 @@ export class SupabaseClient {
           const next=Number(res.headers.get('Upload-Offset')||end);offset=Number.isFinite(next)?Math.max(offset,next):end;
           onProgress?.(Math.min(offset,Number(file.size)),Number(file.size));completed=true;break;
         }catch(error){
-          lastError=error;const status=Number(error?.status||0);if(!retryableTusStatus(status)&&error?.name!=='AbortError')break;
+          lastError=error;const status=Number(error?.status||0);check();if(!retryableTusStatus(status)&&error?.name!=='AbortError')break;
           const remote=await readOffset(uploadUrl).catch(()=>null);if(remote!=null){offset=Math.min(Number(file.size),remote);if(offset>=end){completed=true;onProgress?.(offset,Number(file.size));break;}}
         }
       }
       if(!completed)throw new Error(lastError?.name==='AbortError'?'La conexión se interrumpió durante la subida. El progreso queda preparado para reanudarse.':(lastError?.message||'No se pudo completar la subida reanudable.'));
     }
     try{localStorage.removeItem(resumeKey);}catch{}
-    onProgress?.(Number(file.size),Number(file.size));
+    check();onProgress?.(Number(file.size),Number(file.size));
     return {Key:path,resumable:true};
   }
   async remove(bucket,path,assertCurrent=null){const target=`/storage/v1/object/${encodeURIComponent(bucket)}/${path.split('/').map(encodeURIComponent).join('/')}`;if(assertCurrent){const actor=this.session?.user?.id;const check=()=>{if(assertCurrent()!==true||!actor||this.session?.user?.id!==actor||!this.session?.access_token)throw Error('KX_ASSIST_CONTEXT_CHANGED');};check();await this.fresh();check();const authorization=`Bearer ${this.session.access_token}`;const res=await fetch(this.url+target,{method:'DELETE',headers:{apikey:this.key,Authorization:authorization},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(25000)});check();if(!res.ok)throw Error('KX_ASSIST_CLEANUP_UNCONFIRMED');return res.json().catch(()=>({}));}await this.fresh();if(!this.session?.access_token)throw new AuthExpiredError();return this.request(target,{method:'DELETE'});}
