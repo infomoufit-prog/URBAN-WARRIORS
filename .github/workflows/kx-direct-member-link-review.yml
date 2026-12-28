@@ -1,0 +1,43 @@
+name: KOMBAX direct member linkage review
+on:
+  push:
+    branches: [review/student-link-20261228]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --check web/js/ui/club-member-link-resolution.js && node --check web/js/modules/groups-members.js && node --check web/js/core/repositories.js
+      - run: node scripts/test-club-link-existing-member-isolated.mjs
+      - run: node scripts/test-member-batch-family-r120.mjs && node scripts/test-student-invite-activation-20233.mjs && node scripts/test-kombax-core-private-membership.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - name: Isolated browser QA
+        shell: bash
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-club-link-existing-member-browser.cjs
+          node scripts/test-student-invite-activation-20233-browser.cjs
