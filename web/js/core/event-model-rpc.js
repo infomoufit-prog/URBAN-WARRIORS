@@ -1,10 +1,21 @@
 import {backend,client} from './backend.js';
+// Only exact, known PostgreSQL publication guards are safe to expose as a
+// definite rejected transaction; never surface arbitrary backend details.
+const definitivePublicationErrors=new Set(['EVENT_MONTHLY_PUBLICATION_LIMIT_REACHED','EVENT_PUBLICATION_PLAN_OR_ACTIVATION_REQUIRED']);
+export const isDefinitiveEventPublicationRejection=error=>definitivePublicationErrors.has(error?.code);
+async function eventModelFailure(response,name,args,assert){
+ if(name==='app_kombax_eventos_mutate_v253'&&args?.p_operation==='event.save'&&response.status===400){
+  const body=await response.json().catch(()=>null);assert();
+  if(body?.code==='P0001'&&definitivePublicationErrors.has(body.message))throw Object.assign(Error(body.message),{code:body.message});
+ }
+ throw Error('EVENT_MODEL_UNAVAILABLE');
+}
 export async function eventModelRpc(args,actorId,valid,name='app_kx_event_model_v1'){
  if(!['app_kx_event_model_v1','app_kx_event_federation_coord_v1','app_kx_event_publication_v1','app_kombax_event_visibility_mutate_v236','app_kombax_eventos_mutate_v253'].includes(name))throw Error('EVENT_CONTEXT_CHANGED');
  const assert=()=>{if(!valid()||client.session?.user?.id!==actorId||!client.session?.access_token)throw Error('EVENT_CONTEXT_CHANGED');};
  assert();await client.fresh();assert();
  const response=await fetch(client.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:client.key,'Content-Type':'application/json',Authorization:'Bearer '+client.session.access_token},body:JSON.stringify(args),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});
- assert();if(!response.ok)throw Error('EVENT_MODEL_UNAVAILABLE');
+ assert();if(!response.ok)await eventModelFailure(response,name,args,assert);
  const out=await response.json();assert();return out;
 }
 

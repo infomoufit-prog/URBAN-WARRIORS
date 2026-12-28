@@ -1,5 +1,6 @@
 export default {
   "freeAdmission": {
+    "blockedRequirements": "Non è ancora possibile abilitare le prenotazioni. Pubblica l’evento, conferma sede e capienza e completa le politiche di cancellazione, rimborso e sicurezza. Se complete, chiedi una revisione a Owner. Le prenotazioni gratuite non richiedono Stripe.",
     "title": "Biglietti gratuiti",
     "separate": "La prenotazione gratuita è separata da Stripe e dalle vendite a pagamento. I due inventari non possono essere combinati.",
     "requirements": "Richiede evento pubblico, organizzatore verificato, luogo e capienza confermati e requisiti di sicurezza soddisfatti.",

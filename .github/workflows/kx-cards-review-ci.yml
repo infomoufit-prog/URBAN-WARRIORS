@@ -171,6 +171,7 @@ jobs:
           node scripts/test-my-events-activity-browser.cjs || status=1
           node scripts/test-commerce-context-browser.cjs || status=1
           node scripts/test-event-ticket-camera-browser.cjs || status=1
+          node scripts/test-event-publication-quota-recovery-browser.cjs || status=1
           node scripts/test-event-sport-qr-camera-browser.cjs || status=1
           node scripts/test-event-promotions-draft-browser.cjs || status=1
           node scripts/test-event-promotions-owner-browser.cjs || status=1

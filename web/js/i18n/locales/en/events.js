@@ -1,5 +1,6 @@
 export default {
   "freeAdmission": {
+    "blockedRequirements": "Reservations cannot be enabled yet. Publish the event, confirm venue and capacity, and complete the cancellation, refund and safety policies. If complete, ask Owner to review. Free reservations do not require Stripe.",
     "title": "Free tickets",
     "separate": "Free booking is separate from Stripe and paid sales. The two inventories cannot be mixed.",
     "requirements": "Requires a public event, verified organizer, confirmed venue and capacity, and completed safety requirements.",
