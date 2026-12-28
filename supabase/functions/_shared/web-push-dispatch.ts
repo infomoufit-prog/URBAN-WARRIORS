@@ -1,3 +1,4 @@
+// @ts-types="npm:@types/web-push@3.6.4"
 import webPush from 'npm:web-push@3.6.7'
 import { validPushEndpoint, pushResult } from './web-push-policy.mjs'
 

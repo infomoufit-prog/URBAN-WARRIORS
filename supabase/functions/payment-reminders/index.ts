@@ -1,3 +1,4 @@
+import { claimLegacyNative, runLegacyNative, requireFcmAcceptance } from '../_shared/legacy-native-lease.mjs'
 import { allowedPushAccounts } from '../_shared/push-preferences.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.112.3'
 import { importPKCS8, SignJWT } from 'npm:jose@6.2.9'
@@ -89,6 +90,7 @@ async function sendFcm(
     `https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`,
     {
       method: 'POST',
+      signal: AbortSignal.timeout(8000),
       headers: {
         authorization: `Bearer ${accessToken}`,
         'content-type': 'application/json'
@@ -112,9 +114,7 @@ async function sendFcm(
       })
     }
   )
-  const payload = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(JSON.stringify(payload))
-  return payload
+  return await requireFcmAcceptance(response)
 }
 
 Deno.serve(async (request) => {
@@ -175,6 +175,9 @@ Deno.serve(async (request) => {
         .in('tipo', ['cuota','aviso_cobro','pago','validacion_pago','recibo'])
         .in('club_id', pushClubIds)
         .is('push_enviado_en', null)
+        .eq('ciclo_estado','activo')
+        .eq('leida',false)
+        .lt('push_intentos',5)
         .gte('creado_en', since)
         .limit(500)
       if (notificationsError) throw notificationsError
@@ -204,41 +207,23 @@ Deno.serve(async (request) => {
       }
 
       for (const notification of notifications || []) {
-        if(!(await allowedPushAccounts(supabase,[notification.perfil_id],String(notification.tipo||'cuota'))).length)continue;
-        const tokens = devicesByProfile.get(notification.club_id+':'+notification.perfil_id) || []
-        if (!tokens.length) continue
-        const {data:membership,error:membershipError}=await supabase.from('miembros_club').select('perfil_id').eq('club_id',notification.club_id).eq('perfil_id',notification.perfil_id).eq('activo',true).limit(1)
-        if(membershipError)throw membershipError
-        if(!membership?.length)continue
-        let delivered = false
-        const errors: string[] = []
-        for (const device of tokens) {
-          try {
-            await sendFcm(account, accessToken, device.token, {
-              title: clubNames.get(String(notification.club_id)) || 'KOMBAX',
-              body: FINANCE_COPY[localeByProfile.get(String(notification.perfil_id))||'es']||FINANCE_COPY.es,
-              route: notification.ruta,
-              data: { type: notification.tipo }
-            })
-            delivered = true
-            pushSent += 1
-          } catch (error) {
-            pushErrors += 1
-            const message = error instanceof Error ? error.message : String(error)
-            errors.push(message)
-            if (/UNREGISTERED|registration-token-not-registered|not found/i.test(message)) {
-              await supabase.from('dispositivos_push').update({ activo: false }).eq('id', device.id)
-            }
-          }
-        }
-        await supabase
-          .from('notificaciones')
-          .update({
-            push_enviado_en: delivered ? new Date().toISOString() : null,
-            push_intentos: Number(notification.push_intentos || 0) + 1,
-            push_error: errors.length ? errors.join(' | ').slice(0, 2000) : null
-          })
-          .eq('id', notification.id)
+        const lease=await claimLegacyNative(supabase,notification.id)
+        if(!lease)continue
+        const eligible=(await allowedPushAccounts(supabase,[notification.perfil_id],String(notification.tipo||'cuota'))).length>0
+        const tokens=eligible?(devicesByProfile.get(notification.club_id+':'+notification.perfil_id)||[]):[]
+        // Both workers claim the same canonical row. A missing or disabled lease
+        // is not permission to send; the notice remains visible in-app.
+        const result=await runLegacyNative({
+          db:supabase,notificationId:notification.id,lease,targets:tokens,
+          emptyResult:eligible?'no_active_push_devices':'preferences_disabled',
+          send:(token:string)=>sendFcm(account,accessToken,token,{
+            title:clubNames.get(String(notification.club_id))||'KOMBAX',
+            body:FINANCE_COPY[localeByProfile.get(String(notification.perfil_id))||'es']||FINANCE_COPY.es,
+            route:notification.ruta,data:{type:notification.tipo}
+          }),
+          deactivate:async(id:string)=>{await supabase.from('dispositivos_push').update({activo:false}).eq('id',id)}
+        })
+        pushSent+=result.accepted;pushErrors+=result.errors+(result.finalized?0:1)
       }
     }
 

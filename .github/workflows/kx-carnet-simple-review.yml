@@ -54,6 +54,7 @@ jobs:
           node scripts/test-event-central-inbox-browser.cjs
           node scripts/test-club-fighter-delegation-browser.cjs
           node scripts/test-directory-publication-handoff-browser.cjs
+          node scripts/test-club-card-roster-document-browser.cjs
       - uses: actions/upload-artifact@v4
         if: success()
         with:

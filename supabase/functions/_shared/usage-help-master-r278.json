@@ -258,7 +258,8 @@
         "El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.",
         "Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.",
         "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.",
-        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado."
+        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
+        "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -299,7 +300,7 @@
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "9954ef452795a5a1b35e99ffd41d94a5bbceac893883f122d10a06b270be7b6d",
+          "sha256": "27820be42da39f93ab4658fc761e6ff98508735b1ef48144a2d3b5d52cd439e1",
           "line": 1
         },
         {
@@ -314,13 +315,18 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 291,
-          "sha256": "eecc58947c0c76b4b096fe1d0a96b57e765d06c36392ab7d7e2f1f54dc492006"
+          "line": 292,
+          "sha256": "443facf894a8d5a51c8e9f00f8eec7e18ce0f0725783a5d94eed702857fff306"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
           "line": 136,
           "sha256": "0f4f2f58a90b3e8bdf63767ada29694140076315d0cf9e09e990db00cf82fe99"
+        },
+        {
+          "path": "supabase/deploy/core_2027_club_card_roster_document_REVIEW.sql",
+          "line": 28,
+          "sha256": "f70cf884b58819dc0fc3a81c3b46ac2044a63a3e7d2bfc33dbd37c0dac6e41a9"
         },
         {
           "path": "web/js/ui/qr-reader-center.js",
@@ -1651,7 +1657,7 @@
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "9954ef452795a5a1b35e99ffd41d94a5bbceac893883f122d10a06b270be7b6d",
+          "sha256": "27820be42da39f93ab4658fc761e6ff98508735b1ef48144a2d3b5d52cd439e1",
           "line": 1
         },
         {
@@ -1671,8 +1677,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 137,
-          "sha256": "eecc58947c0c76b4b096fe1d0a96b57e765d06c36392ab7d7e2f1f54dc492006"
+          "line": 138,
+          "sha256": "443facf894a8d5a51c8e9f00f8eec7e18ce0f0725783a5d94eed702857fff306"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2189,7 +2195,8 @@
         "Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.",
         "Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.",
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
-        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado."
+        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
+        "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2232,7 +2239,7 @@
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "9954ef452795a5a1b35e99ffd41d94a5bbceac893883f122d10a06b270be7b6d",
+          "sha256": "27820be42da39f93ab4658fc761e6ff98508735b1ef48144a2d3b5d52cd439e1",
           "line": 1
         },
         {
@@ -2242,13 +2249,18 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 291,
-          "sha256": "eecc58947c0c76b4b096fe1d0a96b57e765d06c36392ab7d7e2f1f54dc492006"
+          "line": 292,
+          "sha256": "443facf894a8d5a51c8e9f00f8eec7e18ce0f0725783a5d94eed702857fff306"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
           "line": 136,
           "sha256": "0f4f2f58a90b3e8bdf63767ada29694140076315d0cf9e09e990db00cf82fe99"
+        },
+        {
+          "path": "supabase/deploy/core_2027_club_card_roster_document_REVIEW.sql",
+          "line": 28,
+          "sha256": "f70cf884b58819dc0fc3a81c3b46ac2044a63a3e7d2bfc33dbd37c0dac6e41a9"
         },
         {
           "path": "web/js/ui/qr-reader-center.js",
