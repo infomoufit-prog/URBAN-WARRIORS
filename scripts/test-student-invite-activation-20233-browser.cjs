@@ -14,7 +14,7 @@ const {renderMembers}=await import('/js/modules/groups-members.js');
 state.session={id:'fixture-account',club_id:'club-fixture',scope:'club',rol:'direccion'};
 state.route='members';
 const members=[{id:'bound-fixture',nombre:'Ficha',apellidos:'de prueba',email:'',fecha_nacimiento:'1995-03-05',estado:'activo'}];
-const row={id:'pending-fixture',socio_id:null,email:'alumno-futuro@example.invalid',status:'pending',expires_at:'2099-12-01'};
+const row={id:'pending-fixture',socio_id:null,email:'alumno-futuro@fixture-kombax-mail.com',status:'pending',expires_at:'2099-12-01'};
 for(const obj of [repos.members,repos.documents,repos.catalog,repos.groups,repos.tariffs])for(const k of Object.keys(obj))if(typeof obj[k]==='function')obj[k]=async()=>[];
 repos.members.list=async()=>members;
 repos.accessCodes.get=async()=>({});
@@ -25,7 +25,7 @@ backend.writeRpc=async(name,args)=>{
  if(name==='app_kombax_student_invite_revoke_r281'&&args.p_club_id==='club-fixture'&&args.p_invitation_id===row.id){
   row.status='revoked';return {id:row.id,status:'revoked',ok:true};
  }
- if(name==='app_kombax_student_invite_get_or_create_bound_r280'){if(args.p_email==='conflict@example.invalid')throw Error('STUDENT_INVITATION_ACTIVE_CONFLICT');return {id:'new-fixture',reused:false};}
+ if(name==='app_kombax_student_invite_get_or_create_bound_r280'){if(args.p_email==='conflict@fixture-kombax-mail.com')throw Error('STUDENT_INVITATION_ACTIVE_CONFLICT');return {id:'new-fixture',reused:false};}
  throw Error('Unexpected mocked write');
 };
 repos.users.sendStudentInvitation=async()=>{window.qa.sends++;return {ok:true,status:'sent'}};
@@ -59,11 +59,14 @@ const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','
    assert.match(await page.locator('#modal-layer').innerText(),/grupo y tarifa/);
    await page.locator('#modal-submit').click();
    assert.equal(await page.evaluate(()=>window.qa.writes.length),0);
-   await email.fill('conflict@example.invalid');await page.locator('#modal-submit').click();
+   await email.fill('qa@sub.example.com');await page.locator('#modal-submit').click();
+   await page.locator('#modal-error:not([hidden])').waitFor();assert.match(await page.locator('#modal-error').innerText(),/dominios reservados/i);
+   assert.equal(await page.evaluate(()=>window.qa.writes.length),0);assert.equal(await page.evaluate(()=>window.qa.sends),0);
+   await email.fill('conflict@fixture-kombax-mail.com');await page.locator('#modal-submit').click();
    await page.locator('#modal-error:not([hidden])').waitFor();
    assert.match(await page.locator('#modal-error').innerText(),/invitación vigente/i);
    assert.equal(await page.evaluate(()=>window.qa.sends),0);
-   await email.fill('qa@example.invalid');
+   await email.fill('qa@fixture-kombax-mail.com');
    await page.evaluate(()=>window.qa.switchActor());
    await page.locator('#modal-submit').click();
    await page.locator('#modal-error:not([hidden])').waitFor();

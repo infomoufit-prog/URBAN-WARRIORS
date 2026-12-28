@@ -41,6 +41,21 @@ async function callerRpc(base:string,key:string,bearer:string,name:string,payloa
   return data;
 }
 
+function invitationRecipientStatus(value:unknown){
+ const email=String(value??'').trim().toLowerCase(),at=email.lastIndexOf('@');
+ if(at<1||email.length>254||!/^[^\s@]+@[^\s@]+$/.test(email))return 'invalid';
+ const domain=email.slice(at+1).replace(/\.$/,'');
+ if(['example.com','example.org','example.net','example','invalid','test','localhost'].some(x=>domain===x||domain.endsWith('.'+x)))return 'reserved';
+ if(domain==='resend.dev'||domain.endsWith('.resend.dev'))return 'test';
+ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&!email.endsWith('.')?'ok':'invalid';
+}
+
+// Exact official test mailbox only, with explicit server-side opt-in and local QA URL.
+// A request parameter cannot enable this, and production is always excluded.
+function controlledTestRecipient(email:unknown,base:string,web:string){
+ if(String(email).trim().toLowerCase()!=='delivered@resend.dev'||Deno.env.get('KOMBAX_INVITE_RESEND_TEST_ALLOWED')!=='true')return false;
+ try{return ['localhost','127.0.0.1','[::1]','kong'].includes(new URL(base).hostname)&&['localhost','127.0.0.1','[::1]'].includes(new URL(web).hostname);}catch{return false;}
+}
 Deno.serve(async(req:Request)=>{
   if(req.method==='OPTIONS')return new Response('ok',{headers:CORS});
   if(req.method!=='POST')return json(405,{ok:false,error:'method_not_allowed'});
@@ -77,6 +92,8 @@ Deno.serve(async(req:Request)=>{
     ?callerRpc(base,key,bearer,'app_kombax_federation_invitation_email_state_v200',{p_invitation_id:invitationId,p_status:status,p_error:error})
     :callerRpc(base,key,bearer,'app_kombax_invitacion_email_estado_v059',{p_invitacion_id:invitationId,p_estado:status==='sent'?'enviado':status==='error'?'error':'pendiente',p_error:error});
   if(student&&(!Number.isFinite(Date.parse(String(invite.expira_en||'')))||Date.parse(String(invite.expira_en))<=Date.now()))return json(409,{ok:false,error:'invite_expired'});
+  const recipientStatus=invitationRecipientStatus(invite.email);
+  if(recipientStatus!=='ok'&&!(recipientStatus==='test'&&controlledTestRecipient(invite.email,base,web)))return json(422,{ok:false,error:'invite_recipient_reserved'});
   let attemptId='',serviceKey='',serviceBearer='';
   if(student){
     if(!resend)return json(503,{ok:false,error:'email_not_configured'});
@@ -145,23 +162,27 @@ Deno.serve(async(req:Request)=>{
     if(!response.ok){
       const definitive=[400,401,403,404,405,413,415,422,429].includes(response.status);
       const tracking=await finish(definitive?'rejected':'uncertain');
-      return json(502,{ok:false,error:definitive&&tracking?'email_send_failed':'delivery_unconfirmed'});
+      return json(502,{ok:false,error:definitive&&tracking?(response.status===422?'email_recipient_rejected':'email_send_failed'):'delivery_unconfirmed'});
     }
     const output=await response.json().catch(()=>({}));
     const tracked=await finish('accepted');
     return json(200,{ok:true,invitation_id:invitationId,status:'sent',provider_accepted:true,tracking_recorded:tracked,provider_id:output?.id||null,type:inviteType,user_locale:locale});
   }
 
+  let response:Response;
   try{
-    const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${resend}`,'content-type':'application/json'},body:JSON.stringify({from,to:[invite.email],subject,html,text}),signal:AbortSignal.timeout(12000)});
-    const out=await r.json().catch(()=>({}));if(!r.ok)throw new Error(JSON.stringify(out));
-    // Provider acceptance and database tracking are separate outcomes.
-    // Never mark an accepted email as failed merely because tracking failed.
-    const tracked=await updateEmailState('sent',null).then(result=>result===true).catch(()=>false);
-    return json(200,{ok:true,invitation_id:invitationId,email:invite.email,status:'sent',provider_accepted:true,tracking_recorded:tracked,provider_id:out?.id||null,type:inviteType,user_locale:locale});
-  }catch(error){
-    const message=(error instanceof Error?error.message:String(error)).slice(0,900);
-    await updateEmailState('error',message).catch(()=>{});
-    return json(502,{ok:false,error:'email_send_failed'});
+    response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${resend}`,'content-type':'application/json'},body:JSON.stringify({from,to:[invite.email],subject,html,text}),signal:AbortSignal.timeout(12000)});
+  }catch{
+    await updateEmailState('pending','delivery_unconfirmed').catch(()=>{});
+    return json(502,{ok:false,error:'delivery_unconfirmed'});
   }
+  if(!response.ok){
+    const definitive=[400,401,403,404,405,413,415,422,429].includes(response.status);
+    const code=definitive?(response.status===422?'email_recipient_rejected':'email_send_failed'):'delivery_unconfirmed';
+    const tracked=await updateEmailState(definitive?'error':'pending',code).then(result=>result===true).catch(()=>false);
+    return json(502,{ok:false,error:definitive&&tracked?code:'delivery_unconfirmed'});
+  }
+  const out=await response.json().catch(()=>({}));
+  const tracked=await updateEmailState('sent',null).then(result=>result===true).catch(()=>false);
+  return json(200,{ok:true,invitation_id:invitationId,email:invite.email,status:'sent',provider_accepted:true,tracking_recorded:tracked,provider_id:out?.id||null,type:inviteType,user_locale:locale});
 });

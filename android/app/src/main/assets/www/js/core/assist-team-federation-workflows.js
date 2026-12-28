@@ -1,3 +1,4 @@
+import {invitationRecipientStatus,invitationDeliveryCode} from './invitation-recipient.js';
 // Native Assist operations. No arbitrary RPC, inferred record ID, auto-approval or hidden email.
 // All requests are account+identity bound, prepared locally and require a one-use UI confirmation.
 import {clubTeamEditSpecs,isClubTeamEdit,clubTeamEditOptions,prepareClubTeamEdit,refreshClubTeamEdit,performClubTeamEdit} from './assist-team-edits.js';
@@ -16,7 +17,7 @@ const fail=(key='ASSIST_TEAM_SCOPE')=>{throw Error(key)};
 const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x)}return x};
 const uuid=x=>typeof x==='string'&&U.test(x)?x:fail('ASSIST_TEAM_FIELDS');
 const txt=(x,max,min=0)=>{if(typeof x!=='string')fail('ASSIST_TEAM_FIELDS');const t=x.trim();if(t.length<min||t.length>max||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(t))fail('ASSIST_TEAM_FIELDS');return t};
-const mail=x=>{const t=txt(x,254,3).toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t))fail('ASSIST_TEAM_FIELDS');return t};
+const mail=x=>{const t=txt(x,254,3).toLowerCase();if(invitationRecipientStatus(t)!=='ok')fail('ASSIST_TEAM_FIELDS');return t};
 const choice=(x,options)=>options.includes(x)?x:fail('ASSIST_TEAM_FIELDS');
 export function teamFederationScope({session:s,workspace:w,tenantRef}={}){
  if(!U.test(s?.id||'')||s.support_mode||s.platform_legal_required||s.birth_date_required||['platform-admin','owner-support'].includes(s.scope))return null;
@@ -43,7 +44,7 @@ const rows=[
 async function defaultTransport(s,assert){
  const {client}=await import('./backend.js');assert();if(client.session?.user?.id!==s.actor)fail();await client.fresh();assert();if(client.session?.user?.id!==s.actor||!client.session.access_token)fail();
  const url=client.url,headers={apikey:client.key,Authorization:'Bearer '+client.session.access_token,'Content-Type':'application/json'};
- const send=async(path,body)=>{assert();if(client.session?.user?.id!==s.actor)fail();const res=await fetch(url+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});assert();if(!res.ok)fail('ASSIST_TEAM_SERVER');const v=await res.json();assert();return v};
+ const send=async(path,body)=>{assert();if(client.session?.user?.id!==s.actor)fail();const res=await fetch(url+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});assert();if(!res.ok){if(path==='/functions/v1/invite-email'){const err=await res.json().catch(()=>({}));fail(invitationDeliveryCode(err));}fail('ASSIST_TEAM_SERVER');}const v=await res.json();assert();return v};
  const rpc=(name,args)=>send('/rest/v1/rpc/'+name,args);
  return {rpc,clubInvites:async email=>send('/rest/v1/invitaciones_club?'+new URLSearchParams({select:['id','club_id','email','rol','coordinacion','estado','tipo_invitacion','expira_en','email_estado'].join(','),club_id:'eq.'+s.id,email:'eq.'+email,tipo_invitacion:'eq.equipo',limit:'101'}).toString()),
  sendEmail:(id,target,locale)=>send('/functions/v1/invite-email',{[target==='federation'?'federation_invitation_id':'invitation_id']:id,user_locale:locale})};
@@ -121,7 +122,7 @@ export async function executeTeamFederationWorkflow({ctx,prepared,consumeConfirm
      delivery='unconfirmed';try{live(ctx,s);if(typeof t.sendEmail!=='function')fail('ASSIST_TEAM_UNAVAILABLE');const r=await t.sendEmail(id,kind,ctx.locale||'es');live(ctx,s);const verified=matchInvite(await teamRows(ctx,s,t,n.email),id,n);
        if(r?.ok===true&&r.invitation_id===id&&r.type===(kind==='club'?'equipo':'federation_team')&&r.provider_accepted===true&&r.tracking_recorded===true&&verified?.emailStatus===(kind==='club'?'enviado':'sent'))delivery='provider_accepted';
        else if(r?.ok===true&&r.invitation_id===id&&r.type===(kind==='club'?'equipo':'federation_team')&&r.provider_accepted===true)delivery='provider_accepted_tracking_unconfirmed';
-     }catch{live(ctx,s);}
+     }catch(error){live(ctx,s);const code=invitationDeliveryCode(error);if(['email_recipient_rejected','email_send_failed','invite_recipient_reserved'].includes(code))delivery='rejected';}
    }
    return {verified:true,actionId:spec.id,invitationId:id,status:'pending_acceptance',delivery};
  }

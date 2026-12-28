@@ -1,3 +1,4 @@
+import {invitationRecipientStatus,requireInvitationRecipient} from '../core/invitation-recipient.js';
 import {maskContactEmail} from '../core/admin-display-privacy.js';
 import {releaseReady,requireRelease} from '../core/release-readiness.js';
 import {t} from '../i18n/index.js';
@@ -16,12 +17,11 @@ const roleCanSend=()=>Boolean(state.session?.id&&!state.session.support_mode&&['
 const date=x=>{const d=new Date(x||'');return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(getLocale(),{dateStyle:'medium',timeStyle:'short'}).format(d):'—'};
 const alive=x=>{const n=Date.parse(x||'');return Number.isFinite(n)&&n>Date.now()};
 const norm=x=>String(x||'').trim().toLowerCase();
-const validEmail=x=>x.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
 const inviteContextError='STUDENT_INVITE_CONTEXT_CHANGED';
 const captureInviteContext=()=>{const clubId=state.session?.club_id,key=accountContextKey(state.session);return ()=>{if(key!==accountContextKey(state.session))throw new Error(inviteContextError);current(clubId);};};
 // Only declared invitation errors, not raw database detail, can be shown.
 export function studentInviteFormError(error){
- const codes={STUDENT_INVITATION_INVALID_EMAIL:'emailRequired',KOMBAX_STUDENT_EMAIL_REQUIRED:'emailRequired',STUDENT_INVITE_NOT_AUTHORIZED:'permission',KOMBAX_MEMBER_INVITE_FORBIDDEN:'permission',AUTH_REQUIRED:'permission',KOMBAX_STUDENT_NOT_FOUND:'context',KOMBAX_STUDENT_NOT_ACTIVE:'inactive',KOMBAX_STUDENT_ALREADY_LINKED:'linked',STUDENT_INVITATION_ACTIVE_CONFLICT:'conflict',STUDENT_INVITE_CONTEXT_CHANGED:'context',STUDENT_INVITE_TUTOR_REQUIRED:'tutor',STUDENT_INVITE_REVIEW_REQUIRED:'review'};
+ const codes={INVITATION_EMAIL_RESERVED:'reservedEmail',STUDENT_INVITATION_INVALID_EMAIL:'emailRequired',KOMBAX_STUDENT_EMAIL_REQUIRED:'emailRequired',STUDENT_INVITE_NOT_AUTHORIZED:'permission',KOMBAX_MEMBER_INVITE_FORBIDDEN:'permission',AUTH_REQUIRED:'permission',KOMBAX_STUDENT_NOT_FOUND:'context',KOMBAX_STUDENT_NOT_ACTIVE:'inactive',KOMBAX_STUDENT_ALREADY_LINKED:'linked',STUDENT_INVITATION_ACTIVE_CONFLICT:'conflict',STUDENT_INVITE_CONTEXT_CHANGED:'context',STUDENT_INVITE_TUTOR_REQUIRED:'tutor',STUDENT_INVITE_REVIEW_REQUIRED:'review'};
  const words=[error?.message,error?.code].filter(Boolean).join(' ').split(/[^a-z0-9_]+/i);const code=Object.keys(codes).find(c=>words.includes(c));return S(code?codes[code]:'unknown');
 }
 const byEmail=(rows,email)=>rows.find(r=>norm(r.email)===email&&['pending','sent'].includes(r.status)&&alive(r.expires_at));
@@ -50,8 +50,8 @@ export function studentInvitesPanel(model){
  if(!model.rows.length)return card('Invitaciones de alumnos y familias','<p class="muted">Aún no hay invitaciones. Usa «Invitar alumno por email» o la acción de la ficha.</p>');
  const rows=model.rows.map(r=>{
   const active=['pending','sent'].includes(r.status)&&alive(r.expires_at);
-  const resend=active&&r.delivery_status!=='unconfirmed'?'<button class="btn btn-ghost btn-sm" data-student-mail="'+esc(r.id)+'">'+(r.status==='sent'?'Reenviar':'Enviar correo')+'</button>':'';
-  const deliveryNote=r.delivery_status==='unconfirmed'?' <small class="muted">Envío sin confirmar</small>':'';
+  const resend=active&&invitationRecipientStatus(r.email)==='ok'&&r.delivery_status!=='unconfirmed'?'<button class="btn btn-ghost btn-sm" data-student-mail="'+esc(r.id)+'">'+(r.status==='sent'?'Reenviar':'Enviar correo')+'</button>':'';
+  const deliveryNote=active&&invitationRecipientStatus(r.email)!=='ok'?' <small class="muted">'+esc(S('reservedEmail'))+'</small>':r.delivery_status==='unconfirmed'?' <small class="muted">Envío sin confirmar</small>':'';
   const copy=active?'<button class="btn btn-ghost btn-sm" data-student-copy="'+esc(r.id)+'">Copiar enlace privado</button>':'';
   const revoke=active&&model.canRevoke===true?'<button type="button" class="btn btn-danger btn-sm" data-student-revoke="'+esc(r.id)+'">'+esc(S('revoke'))+'</button>':'';
   const renew=['expired','revoked'].includes(r.status)?'<button class="btn btn-ghost btn-sm" data-student-renew="'+esc(r.id)+'">Crear invitación nueva</button>':'';
@@ -65,7 +65,7 @@ export function memberInviteEmailFields(member,needsTutor){
 }
 export function validateSenderEmail(form,needsTutor){
  const email=norm(form.email);
- if(!validEmail(email))throw new Error('STUDENT_INVITATION_INVALID_EMAIL');
+ requireInvitationRecipient(email);
  if(needsTutor&&form.confirmed_tutor!==true)throw new Error('STUDENT_INVITE_TUTOR_REQUIRED');
  return email;
 }
@@ -76,6 +76,8 @@ export function studentMailFeedback(out,error=null){
   if(out.status==='sent'||out.status==='provider_accepted')return {accepted:true,uncertain:false,text:'Correo enviado. El destinatario aún debe aceptar la invitación.'};
  }
  const messages={
+  invite_recipient_reserved:{uncertain:false,text:S('reservedEmail')},
+  email_recipient_rejected:{uncertain:false,text:S('recipientRejected')},
   email_not_configured:{uncertain:false,text:'No se ha enviado el correo. El proveedor de correo no está configurado. [email_not_configured]'},
   tracking_not_configured:{uncertain:false,text:'No se ha enviado el correo. Falta configurar el seguimiento seguro. [tracking_not_configured]'},
   tracking_unavailable:{uncertain:true,text:'No se ha iniciado el envío: el seguimiento seguro no está disponible. Revisa la invitación antes de reenviar. [tracking_unavailable]'},
@@ -100,7 +102,7 @@ async function send(id,resend=false){
  catch(error){return studentMailFeedback(null,error)}
 }
 export async function futureInvite(clubId,email,nombre){
- current(clubId);
+ current(clubId);requireInvitationRecipient(email);
  const out=await backend.writeRpc('app_kombax_student_invite_get_or_create_r280',{p_club_id:clubId,p_email:email,p_nombre:String(nombre||'').trim()||null,p_expira_horas:168});
  if(!out?.id)throw new Error('No se pudo confirmar la creación de la invitación.');
  return out;
@@ -167,7 +169,7 @@ export async function reviewStudentInvitation({id,memberId,clubId,actorId},reloa
  const row=model.rows.find(r=>r.id===id&&r.socio_id===memberId);
  if(!row||!['pending','sent'].includes(row.status)||!alive(row.expires_at))return false;
  if(row.delivery_status==='unconfirmed'){toast(studentMailFeedback({error:'delivery_unconfirmed'}).text,'warn');return true;}
- const email=norm(row.email);
+ const email=norm(row.email);if(invitationRecipientStatus(email)!=='ok'){toast(S('reservedEmail'),'warn');return true;}
  confirmDialog(row.status==='sent'?'Reenviar el mismo enlace':'Enviar invitación','No se creará otra invitación. Comprueba el destinatario: '+email,async()=>{
   context();const latest=await listStudentInvites();context();
   const fresh=latest.available&&latest.rows.find(r=>r.id===id&&r.socio_id===memberId&&norm(r.email)===email);
@@ -200,7 +202,7 @@ export function bindStudentInvitePanel(model,members,ageFromDob,reload){
  const bind=(attr,handler)=>document.querySelectorAll('['+attr+']').forEach(el=>el.addEventListener('click',()=>{const row=model.rows.find(r=>r.id===el.getAttribute(attr));if(row&&sameContext())handler(row)}));
  bind('data-student-copy',r=>confirmDialog('Copiar enlace privado','Solo la persona invitada debe recibir este enlace.',()=>copyPrivate(r.id,norm(r.email),clubId),{confirmText:'Copiar enlace'}));
  bind('data-student-mail',r=>confirmDialog(r.status==='sent'?'Reenviar el mismo enlace':'Enviar invitación','No se creará otra invitación. Comprueba el destinatario: '+r.email,async()=>{
-  current(clubId);const feedback=await send(r.id,r.status==='sent'||r.delivery_status==='failed');toast(feedback.text,feedback.accepted?'ok':'warn');await reload();
+  current(clubId);requireInvitationRecipient(r.email);const feedback=await send(r.id,r.status==='sent'||r.delivery_status==='failed');toast(feedback.text,feedback.accepted?'ok':'warn');await reload();
  },{confirmText:r.status==='sent'?'Reenviar':'Enviar correo'}));
  bind('data-student-revoke',r=>{if(context.canRevoke&&['pending','sent'].includes(r.status)&&alive(r.expires_at))confirmDialog(S('revokeTitle'),S('revokeBody'),()=>revokeStudentInvitation(r,context,reload),{confirmText:S('revoke'),danger:true});});
  bind('data-student-renew',r=>{
