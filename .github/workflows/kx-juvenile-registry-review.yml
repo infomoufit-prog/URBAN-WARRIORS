@@ -1,0 +1,21 @@
+name: KOMBAX juvenile registry isolated review
+on:
+  push:
+    branches: [review/juvenile-account-foundation-20261229]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node scripts/test-juvenile-foundation-isolated.mjs
+      - run: node scripts/test-juvenile-boundary-oracle.mjs
+      - run: node scripts/test-juvenile-registry-isolated.mjs
