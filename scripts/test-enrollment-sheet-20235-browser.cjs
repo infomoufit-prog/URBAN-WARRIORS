@@ -17,7 +17,7 @@ try{for(const [width,height] of [[360,800],[390,844],[430,932],[768,1024],[844,3
  const segment=(f)=>/app_kx_enrollment_sheet_(\w+)_20235$/.exec(f)?.[1];
  async function rpc(action,x){
   if(action==='prepare'){
-   managerWrites.push(action);assert.equal(x.p_member,member);assert.equal(x.p_club,club);assert.equal(x.p_identity_checked,true);assert.match(x.p_token_hash,/^[0-9a-f]{64}$/);assert.equal(x.p_settings.title,demoSnapshot.title);assert.equal(x.p_settings.guardian_expected,'Madre Demo');
+   managerWrites.push(action);assert.equal(x.p_member,member);assert.equal(x.p_club,club);assert.equal(x.p_identity_checked,true);assert.match(x.p_token_hash,/^[0-9a-f]{64}$/);assert.equal(x.p_settings.title,demoSnapshot.title);assert.equal(x.p_settings.guardian_expected,'Madre Demo');assert.match(x.p_settings.terms,/autorizo la participación del menor/);
    token=x.p_token_hash;record={id:x.p_id,member_id:member,state:'pending',title:demoSnapshot.title,snapshot:{...demoSnapshot,title:x.p_settings.title,fee_note:x.p_settings.fee,guardian_name:x.p_settings.guardian_expected},snapshot_hash:pHash,prepared_at:'2026-12-28T18:00:00Z',expires_at:'2026-12-28T18:20:00Z'};return record;
   }
   if(action==='list')return record?[{id:record.id,member_id:member,state:record.state,title:record.title,member_name:record.snapshot.member_name,prepared_at:record.prepared_at,signed_at:record.signed_at,pdf_hash:record.pdf_hash}]:[];
@@ -39,6 +39,7 @@ try{for(const [width,height] of [[360,800],[390,844],[430,932],[768,1024],[844,3
   }
   if(u.hostname!=='127.0.0.1'){outbound.push(u.hostname);return r.abort();}
   if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><main id="main-view"><div></div></main><div id="toast-container"></div></body></html>'});
+  if(u.pathname==='/js/core/enrollment-sheet-pdf-20235-fixture.js')return r.fulfill({path:path.resolve(root,'scripts/fixtures/enrollment-sheet-pdf-20235.mjs'),contentType:'text/javascript'});
   const f=path.resolve(root,'web','.'+u.pathname);if(!f.startsWith(path.resolve(root,'web')+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});
   return r.fulfill({path:f,contentType:mime(f)});
  });
@@ -79,7 +80,28 @@ try{for(const [width,height] of [[360,800],[390,844],[430,932],[768,1024],[844,3
  assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1);
  await page.evaluate(()=>qa.closeModal());await page.evaluate(async()=>{document.querySelector('#main-view').innerHTML='<div id="es-archive"></div>';await qa.mountEnrollmentSheetArchive(document.querySelector('#es-archive'));});
  await page.getByText('Inscripciones firmadas',{exact:true}).waitFor();await page.getByRole('button',{name:'Ver / guardar PDF'}).click();await page.getByText('Copia PDF archivada y comprobada',{exact:true}).waitFor({timeout:20000});assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1,'no duplicate archive');
- if(width===390){await page.evaluate(()=>qa.closeModal());const historical=pdfBytes,oldHash=record.pdf_hash;pdfBytes=Buffer.concat([historical,Buffer.from('DEMO mismatch')]);record.pdf_hash=hash(pdfBytes);await page.getByRole('button',{name:'Ver / guardar PDF'}).click();await page.getByText('La copia histórica tiene una huella distinta',{exact:false}).waitFor();assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1,'never overwrite mismatched artifact');pdfBytes=historical;record.pdf_hash=oldHash;}
+ if(width===390){
+  async function downloadedExact(expected){
+   const link=page.locator('#modal-layer .kx-private-pdf-viewer a[download]');await link.waitFor({state:'visible'});
+   const event=page.waitForEvent('download');await link.click();const downloaded=await event;
+   assert.deepEqual(fs.readFileSync(await downloaded.path()),expected,'download is byte-for-byte stored PDF');
+  }
+  await downloadedExact(pdfBytes);
+  await page.evaluate(()=>qa.closeModal());const current=pdfBytes,currentHash=record.pdf_hash;
+  const previous=await page.evaluate(async rec=>{const {enrollmentSheetPdf}=await import('/js/core/enrollment-sheet-pdf-20235-fixture.js');return Array.from(new Uint8Array(await (await enrollmentSheetPdf(rec)).arrayBuffer()));},record);
+  pdfBytes=Buffer.from(previous);record.pdf_hash=hash(pdfBytes);assert.notEqual(record.pdf_hash,currentHash,'old renderer differs from approved A');
+  await page.getByRole('button',{name:'Ver / guardar PDF'}).click();await page.getByText('Copia PDF archivada y comprobada',{exact:true}).waitFor();await downloadedExact(pdfBytes);
+  assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1,'historic PDF preserved without overwrite');
+  await page.evaluate(()=>qa.closeModal());
+  const historical=pdfBytes,oldHash=record.pdf_hash;
+  pdfBytes=Buffer.concat([historical,Buffer.from('DEMO mismatch')]);record.pdf_hash=hash(pdfBytes); // matching hash but damaged evidence marker
+  await page.getByRole('button',{name:'Ver / guardar PDF'}).click();await page.getByText('La copia histórica no supera la comprobación de integridad.',{exact:false}).waitFor();assert.equal(await page.locator('#modal-layer .kx-private-pdf-viewer a[download]').count(),0);
+  assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1,'never overwrite damaged artifact');
+  await page.evaluate(()=>qa.closeModal());
+  pdfBytes=historical;record.pdf_hash='c'.repeat(64); // marker valid; stored hash mismatch
+  await page.getByRole('button',{name:'Ver / guardar PDF'}).click();await page.getByText('La copia histórica no supera la comprobación de integridad.',{exact:false}).waitFor();assert.equal(await page.locator('#modal-layer .kx-private-pdf-viewer a[download]').count(),0);
+  pdfBytes=historical;record.pdf_hash=oldHash;
+ }
  await page.evaluate(()=>window.dispatchEvent(new Event('kombax-identity-changed')));assert.equal(await page.locator('#modal-layer').count(),0,'context change removes private preview');
  assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);console.log('PASS',width,height,'Nuevo alumno optional, handover, guardian signed, downloadable PDF, archive persisted/readback, context guard');
  await context.close();

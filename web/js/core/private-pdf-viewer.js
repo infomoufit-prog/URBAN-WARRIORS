@@ -50,7 +50,9 @@ export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=
 // A club receipt is printed from its generated A5 PDF pages, never from a
 // separate responsive HTML mock-up. Open the window synchronously on the
 // user's click, then render the exact approved bytes with the same local worker.
-export async function printPrivateClubReceipt(popup,blob,{valid=()=>true,title='KOMBAX'}={}){
+export function printPrivateClubReceipt(popup,blob,options={}){return printPrivatePages(popup,blob,options,false);}
+export function printPrivateA4Report(popup,blob,options={}){return printPrivatePages(popup,blob,options,true);}
+async function printPrivatePages(popup,blob,{valid=()=>true,title='KOMBAX'}={},a4=false){
  const safe=()=>{if(!popup||popup.closed||!valid())throw Error('KX_PRINT_CONTEXT');};
  let port,worker,task,renderTask;
  try{
@@ -61,13 +63,13 @@ export async function printPrivateClubReceipt(popup,blob,{valid=()=>true,title='
   task=parser.getDocument({data:new Uint8Array(await blob.arrayBuffer()),worker,isEvalSupported:false,useWasm:false,enableXfa:false,useWorkerFetch:false,useSystemFonts:true,disableFontFace:true,disableRange:true,disableStream:true,disableAutoFetch:true,stopAtErrors:true,verbosity:0});
   const pdf=await task.promise;safe();if(pdf.numPages<1||pdf.numPages>30)throw Error('KX_PRINT_PAGE_LIMIT');
   const doc=popup.document;doc.title=title;doc.head.replaceChildren();doc.body.replaceChildren();
-  const style=doc.createElement('style');style.textContent='@page{size:A5 landscape;margin:0}html,body{margin:0;padding:0;background:#fff}section{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:209.8mm;height:147.8mm;margin:0 auto;break-after:page;page-break-after:always;overflow:hidden}section:last-child{break-after:auto;page-break-after:auto}img{display:block;width:100%;height:100%;object-fit:contain} @media screen{body{background:#e8ebee}section{max-width:100%;height:auto;aspect-ratio:210/148;margin:12px auto}}';
+  const style=doc.createElement('style');style.textContent='@page{size:'+(a4?'A4 portrait':'A5 landscape')+';margin:0}html,body{margin:0;padding:0;background:#fff}section{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:209.8mm;height:'+(a4?'296.8':'147.8')+'mm;margin:0 auto;break-after:page;page-break-after:always;overflow:hidden}section:last-child{break-after:auto;page-break-after:auto}img{display:block;width:100%;height:100%;object-fit:contain} @media screen{body{background:#e8ebee}section{max-width:100%;height:auto;aspect-ratio:210/'+(a4?'297':'148')+';margin:12px auto}}';
   doc.head.append(style);
   for(let n=1;n<=pdf.numPages;n++){
    const page=await pdf.getPage(n);safe();const base=page.getViewport({scale:1});
    // Reject anything except actual A5-landscape receipt pages; no cropping,
    // scaling of A4 invoices, or misclassified documents.
-   if(Math.abs(base.width-595.28)>1||Math.abs(base.height-419.53)>1)throw Error('KX_PRINT_RECEIPT_SIZE');
+   if(Math.abs(base.width-595.28)>1||Math.abs(base.height-(a4?841.89:419.53))>1)throw Error('KX_PRINT_RECEIPT_SIZE');
    const scale=Math.min(2.5,Math.sqrt(MAX_PIXELS/(base.width*base.height)));
    const viewport=page.getViewport({scale}),canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
    try{

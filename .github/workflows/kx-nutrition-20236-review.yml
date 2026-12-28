@@ -1,0 +1,38 @@
+name: KOMBAX private nutrition 20236 isolated review
+on:
+  push:
+    branches: [review/nutrition-20236-final-report, review/nutrition-20236-interactive-report]
+permissions:
+  contents: read
+jobs:
+  nutrition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: |
+          node scripts/test-private-nutrition-20236-isolated.mjs
+          node scripts/test-private-nutrition-20236-model.mjs
+          node scripts/test-private-nutrition-20236-pdf.mjs
+          node scripts/test-kombax-fase4-premium-navigation.mjs
+          node scripts/test-private-finance-pdf.mjs
+          node scripts/test-event-payment-documents-pdf.mjs
+          node scripts/i18n-validate.mjs
+          node scripts/i18n-r79-full-product-audit.mjs --strict
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-private-nutrition-20236-browser.mjs
+          node scripts/test-club-receipt-landscape-browser.cjs

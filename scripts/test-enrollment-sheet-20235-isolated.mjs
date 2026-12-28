@@ -89,4 +89,49 @@ pass((await q('(select count(*)::int from kx_enrollment_sheet_private.records wh
 await db.exec("set app.owner='yes'");
 await db.query('delete from socios where id=$1',[M]);
 pass((await q('(select count(*)::int from kx_enrollment_sheet_private.records where state=\'signed\')'))===1,'deliberate Owner erasure cascades');
-console.log('PASS',checks,'enrollment sheet SQL checks');await db.close();
+// Distinct minor records from one explicitly reviewed guardian. Never infer
+// a relationship from names: manager checks each declaration and guest signs each.
+await db.exec(`reset role;set app.owner='no';
+insert into socios values
+('30000000-0000-4000-8000-000000000005','${C}','Hija','Demo','2014-03-01','2026-12-01',null,null,'Madre Demo',null,null,null,'activo'),
+('30000000-0000-4000-8000-000000000006','${C}','Hijo','Demo','2016-04-02','2026-12-01',null,null,'Madre Demo',null,null,null,'activo');`);
+const childA='30000000-0000-4000-8000-000000000005',childB='30000000-0000-4000-8000-000000000006';
+const ra=id(),rb=id(),ta=token(11),tb=token(12),drawA=[[[.11,.22],[.42,.71],[.8,.22]]],drawB=[[[.18,.25],[.52,.62],[.9,.27]]];
+await act(A);
+await denied(()=>prepare(childA,ra,ta,settings,C,true,false));
+const a=await prepare(childA,ra,ta),b=await prepare(childB,rb,tb);
+pass(a.id!==b.id&&a.snapshot_hash!==b.snapshot_hash&&a.snapshot.guardian_name===b.snapshot.guardian_name&&a.snapshot.member_name!==b.snapshot.member_name,'two exact children, same declared tutor, separate snapshots');
+pass((await list(childA)).length===1&&(await list(childB)).length===1,'one pending record per actual ficha');
+await denied(()=>prepare(childB,ra,ta));
+await denied(()=>get(childB,ra));await denied(()=>get(childA,rb));
+await act('','anon');
+pass((await guest(ta)).id===ra&&(await guest(tb)).id===rb,'both links remain independently live');
+await denied(()=>sign(ta,b.snapshot_hash,'Madre Demo','madre',true,false,drawA));
+await denied(()=>sign(tb,a.snapshot_hash,'Madre Demo','madre',false,true,drawB));
+await denied(()=>sign(ta,a.snapshot_hash,'Otra Persona','madre',true,false,drawA));
+await denied(()=>sign(ta,a.snapshot_hash,'Madre Demo','titular',true,false,drawA));
+await denied(()=>sign(tb,b.snapshot_hash,'Madre Demo','madre',false,true,[]));
+const sa=await sign(ta,a.snapshot_hash,'Madre Demo','madre',true,false,drawA);
+await denied(()=>sign(ta,a.snapshot_hash,'Madre Demo','madre',true,false,drawA));
+pass((await guest(tb)).state==='pending','first child signing does not sign or invalidate other child');
+const sb=await sign(tb,b.snapshot_hash,'Madre Demo','madre',false,true,drawB);
+await denied(()=>sign(tb,b.snapshot_hash,'Madre Demo','madre',false,true,drawB));
+pass(sa.signer.internal_image===true&&sa.signer.public_image===false&&sb.signer.internal_image===false&&sb.signer.public_image===true,'different voluntary decisions preserved');
+pass(sa.evidence_hash!==sb.evidence_hash&&JSON.stringify(sa.strokes)!==JSON.stringify(sb.strokes),'different personal signature and proof per child');
+const bytesFor=(record)=>Buffer.from('%PDF-1.7\n'+'DEMO'.repeat(60)+'\n%%EOF\n%KOMBAX-EVIDENCE:'+record.evidence_hash+'\n','utf8');
+const pa=bytesFor(sa),pb=bytesFor(sb);
+await act(A);
+await denied(()=>archive(childA,ra,sb.evidence_hash,pb.toString('base64')));
+await denied(()=>archive(childA,ra,sa.evidence_hash,pb.toString('base64')));
+await denied(()=>archive(childB,ra,sa.evidence_hash,pa.toString('base64')));
+pass((await archive(childA,ra,sa.evidence_hash,pa.toString('base64'))).pdf_hash===hash(pa),'first PDF archived');
+pass((await archive(childB,rb,sb.evidence_hash,pb.toString('base64'))).pdf_hash===hash(pb),'second PDF archived');
+await denied(()=>q('public.app_kx_enrollment_sheet_pdf_20235($1,$2,$3)',[C,childA,rb]));
+await denied(()=>q('public.app_kx_enrollment_sheet_pdf_20235($1,$2,$3)',[C,childB,ra]));
+pass(Buffer.from((await q('public.app_kx_enrollment_sheet_pdf_20235($1,$2,$3)',[C,childA,ra])).pdf_base64,'base64').equals(pa),'first PDF exact');
+pass(Buffer.from((await q('public.app_kx_enrollment_sheet_pdf_20235($1,$2,$3)',[C,childB,rb])).pdf_base64,'base64').equals(pb),'second PDF exact');
+const signedRows=await list(null);
+pass(signedRows.find(x=>x.id===ra).member_id===childA&&signedRows.find(x=>x.id===rb).member_id===childB,'archive index retains separate ficha IDs');
+await db.exec('reset role');pass((await q('(select count(*)::int from socios)'))===5,'no duplicate student rows from signatures');
+pass((await q(`(select count(*)::int from kx_enrollment_sheet_private.records where socio_id in ('${childA}','${childB}') and state='signed' and token_hash is null)`))===2,'two immutable records with consumed unique tokens');
+console.log('PASS',checks,'enrollment sheet SQL checks including two minors with same declared tutor');await db.close();

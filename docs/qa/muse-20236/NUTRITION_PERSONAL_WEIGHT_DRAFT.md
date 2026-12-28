@@ -1,0 +1,8 @@
+# Extensión revisada: peso personal voluntario
+Estado: propuesta en rama aislada, a la espera de aprobación estética. No desplegada ni aplicada a producción.
+- Registro personal fecha, hora Madrid (minutos), kg (hasta tres decimales). Validación de rango físico por el contrato existente y fechas/horas no futuras; no proporciona objetivos, diagnóstico, consejos ni cálculo de calorías.
+- Puede existir en el diario de miembro vinculado o competidor propio sin competición. Los pesajes del evento permanecen en la entidad canónica v216, solo lectura. El gráfico y las filas separan fuentes.
+- Edad inicial 18+, consentimiento explícito, acceso privado, autorización temporal revocable y restricciones de entrenador/club/ámbito. No requiere foto ni dato público. Edición y borrado con revisión y confirmación; borrado de ámbito conserva únicamente recibos técnicos mínimos hasta retirada total para impedir reintentos antiguos.
+- Pruebas SQL PGlite 90/90, modelo/idiomas 29/29. Casos: miembro y competidor propios, creación/edición/borrado, validación, alcance exacto, rechazo a terceros/club diferente/menores/anon, acceso de entrenador exclusivamente con concesión vigente, revocación, peso canónico intacto y retry tardío no recrea dato tras borrar ámbito.
+- Vista previa Chromium 360, 390, 844 horizontal, 768, 1280 sin overflow; caso personal sin evento a 390: registra peso, readback exacto por fixture simulada, gráfica separada. No equivale a prueba de integración browser→SQL real ni a PWA física instalada, pendiente fase 3 tras aprobación.
+- Archivos locales DEMO: /tmp/KOMBAX-nutrition-DEMO-personal.png, /tmp/KOMBAX-nutrition-DEMO-personal-evolution.png, /tmp/KOMBAX-nutrition-report-DEMO.pdf. Datos inventados para demostración, sin acceso a registros reales.

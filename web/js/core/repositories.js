@@ -18,6 +18,7 @@ import { cached, cacheValue, peekCache, invalidateCache } from './query-cache.js
 import { tenantKey } from './platform.js';
 import {combineIdentityRecords} from './social-identity-resolution.js';
 import {releaseReady} from './release-readiness.js';
+import {customClassRole,normalizeCustomPlan} from './custom-class-model.js';
 
 const enc=(v)=>encodeURIComponent(String(v??''));
 const session=()=>state.session;
@@ -651,6 +652,21 @@ export const repos={
     generateRecurring:(horizonte_dias=84)=>mutation('sesiones.recurrentes.generar',{horizonte_dias:Number(horizonte_dias||84)}),
     exception:(p)=>mutation('sesion.excepcion.guardar',{sesion_id:p.sesion_id,estado:p.estado||null,monitor_nombre:p.monitor_nombre||null,hora_inicio:p.hora_inicio||null,hora_fin:p.hora_fin||null,sala:p.sala||null,motivo:p.motivo||'',observacion_general:p.observacion_general||null}),
     save:(p)=>mutation('sesion.guardar',{id:p.id||null,grupo_id:p.grupo_id,fecha:p.fecha,hora_inicio:p.hora_inicio,hora_fin:p.hora_fin||null,monitor_nombre:p.monitor_nombre||'',estado:p.estado||'programada',observacion_general:p.observacion_general||'',codigo_acceso:p.codigo_acceso||''}),
+    // New one-off plan uses the existing canonical session, never a parallel enrollment/attendance record.
+    saveCustom:async(p,{requestId,assertCurrent=()=>true}={})=>{
+      const actor=session(),scope=accountContextKey(actor),role=customClassRole(actor);
+      const current=()=>releaseReady('customClasses20236')&&!!role&&actor===session()&&scope===accountContextKey(session())&&customClassRole(session())===role&&assertCurrent();
+      if(!current())throw Error('CUSTOM_CLASS_CONTEXT');
+      const plan=normalizeCustomPlan(p.custom_plan),args={p_club:actor.club_id,p_role:role,p_request:requestId,p_session:p.id||null,p_group:p.grupo_id,p_expected_revision:p.custom_plan_revision||0,p_date:p.fecha,p_start:p.hora_inicio,p_end:p.hora_fin||null,p_monitor:p.monitor_nombre||'',p_status:p.estado||'programada',p_observation:p.observacion_general||'',p_code:p.codigo_acceso||'',p_plan:plan};
+      const response=await backend.globalWriteRpc('kx_club_custom_class_save_v1',args,current);
+      if(!current())throw Error('CUSTOM_CLASS_CONTEXT');
+      if(response?.request_id!==requestId||!/^[-0-9a-f]{36}$/i.test(response?.id||'')||(p.id&&response.id!==p.id)||response.revision!==args.p_expected_revision+1||JSON.stringify(normalizeCustomPlan(response.plan))!==JSON.stringify(plan))throw Error('CUSTOM_CLASS_UNCONFIRMED');
+      const rows=await backend.select('sesiones_entrenamiento',`select=id,club_id,grupo_id,fecha,hora_inicio,hora_fin,estado,custom_plan,custom_plan_revision&club_id=eq.${enc(actor.club_id)}&id=eq.${enc(response.id)}&ciclo_estado=eq.activo&limit=1`);
+      if(!current())throw Error('CUSTOM_CLASS_CONTEXT');
+      const row=rows?.length===1?rows[0]:null;
+      if(row?.id!==response.id||row.club_id!==actor.club_id||row.grupo_id!==p.grupo_id||row.fecha!==p.fecha||String(row.hora_inicio).slice(0,5)!==String(p.hora_inicio).slice(0,5)||(row.hora_fin?String(row.hora_fin).slice(0,5):null)!==(p.hora_fin?String(p.hora_fin).slice(0,5):null)||row.estado!==args.p_status||row.custom_plan_revision!==response.revision||JSON.stringify(normalizeCustomPlan(row.custom_plan))!==JSON.stringify(plan))throw Error('CUSTOM_CLASS_UNCONFIRMED');
+      invalidateCache(`${actor.club_id}:${actor.id}:`);return row;
+    },
     attendance:(limit=400)=>read('asistencias',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=registrado_en.desc&limit=${Math.min(800,Math.max(100,Number(limit)||400))}`),
     reservations:(limit=400)=>read('reservas_sesion',`select=*&${filterClub()}&order=creado_en.desc&limit=${Math.min(800,Math.max(100,Number(limit)||400))}`),
     reserve:(sesion_id,socio_id)=>mutation('sesion.reserva.confirmar',{sesion_id,socio_id}),
