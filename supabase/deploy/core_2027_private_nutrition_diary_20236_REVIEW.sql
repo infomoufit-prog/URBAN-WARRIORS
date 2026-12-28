@@ -28,6 +28,19 @@ create index nutrition_coach_grants on kx_nutrition_private.grants(coach_id,club
 create table kx_nutrition_private.requests(
  id uuid primary key,actor uuid not null references public.perfiles(id) on delete cascade,operation text not null,payload_hash text not null,result jsonb not null,created_at timestamptz not null default now()
 );
+create table kx_nutrition_private.goals(
+ id uuid primary key,owner_id uuid not null references public.perfiles(id) on delete cascade,
+ scope_kind text not null check(scope_kind in ('member','competitor','prep')),scope_id uuid not null,
+ goal_kind text not null check(goal_kind in ('training_log','meal_log','qualitative')),
+ title text not null check(length(btrim(title)) between 1 and 120),notes text not null default '' check(length(notes)<=250),
+ starts_on date not null,ends_on date not null,goal_count int,
+ status text not null default 'active' check(status in ('active','paused','completed')),
+ revision int not null default 1,created_at timestamptz not null default now(),updated_at timestamptz not null default now(),
+ check(ends_on>=starts_on and ends_on-starts_on<=365),
+ check(coalesce((goal_kind='qualitative' and goal_count is null) or (goal_kind in ('training_log','meal_log') and goal_count between 1 and 100),false))
+);
+create index nutrition_goals_scope on kx_nutrition_private.goals(owner_id,scope_kind,scope_id,starts_on,id);
+alter table kx_nutrition_private.goals enable row level security;
 alter table kx_nutrition_private.consents enable row level security;
 alter table kx_nutrition_private.entries enable row level security;
 alter table kx_nutrition_private.grants enable row level security;
@@ -131,7 +144,7 @@ begin
  return jsonb_build_object('scope_kind',k,'scope_id',i,'label',s.label,'subject_name',s.subject_name,'date_from',a,'date_to',b,'entries',items,'weights',weigh,'attendance',attended);
 end$$;
 create function public.app_kx_nutrition_context_20236(p_kind text,p_id uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
-declare s record; extras jsonb; candidates jsonb; grants jsonb;
+declare s record; extras jsonb; candidates jsonb; grants jsonb; goals jsonb;
 begin
  if not kx_event_publication_private.session_live() then raise exception 'NUTRITION_DENIED' using errcode='42501';end if;
  select * into s from kx_nutrition_private.subject(p_kind,p_id);
@@ -145,7 +158,12 @@ begin
   union select g.perfil_id from public.kombax_preparation_access_v216 g where g.preparation_id=s.prep_id and g.status='active' and g.role_code in('trainer','preparer')
  ) a on a.perfil_id=pp.id where kx_nutrition_private.coach_allowed(p_kind,p_id,pp.id) limit 100) q;
  select coalesce(jsonb_agg(jsonb_build_object('id',g.id,'coach_id',g.coach_id,'name',btrim(concat_ws(' ',pp.nombre,pp.apellidos)),'date_from',g.date_from,'date_to',g.date_to,'expires_at',g.expires_at,'revoked_at',g.revoked_at,'active',g.revoked_at is null and g.expires_at>now() and kx_nutrition_private.coach_allowed(p_kind,p_id,g.coach_id)) order by g.created_at desc),'[]') into grants from (select * from kx_nutrition_private.grants where owner_id=auth.uid() and scope_kind=p_kind and scope_id=p_id order by created_at desc limit 100) g join public.perfiles pp on pp.id=g.coach_id;
- return jsonb_build_object('label',s.label,'scope_kind',p_kind,'scope_id',p_id,'preparations',extras,'candidates',candidates,'grants',grants,'consented',kx_nutrition_private.consented(s.owner_id));
+ select coalesce(jsonb_agg(jsonb_build_object('id',g.id,'goal_kind',g.goal_kind,'title',g.title,'notes',g.notes,'starts_on',g.starts_on,'ends_on',g.ends_on,'goal_count',g.goal_count,'status',g.status,'revision',g.revision,'progress',case
+ when g.goal_kind='training_log' then (select count(*) from kx_nutrition_private.entries e where e.owner_id=g.owner_id and e.scope_kind=g.scope_kind and e.scope_id=g.scope_id and e.kind='training' and e.day between g.starts_on and g.ends_on)
+ when g.goal_kind='meal_log' then (select count(distinct e.day) from kx_nutrition_private.entries e where e.owner_id=g.owner_id and e.scope_kind=g.scope_kind and e.scope_id=g.scope_id and e.kind='meal' and e.day between g.starts_on and g.ends_on)
+ else null end) order by g.starts_on,g.id),'[]') into goals
+ from kx_nutrition_private.goals g where g.owner_id=auth.uid() and g.scope_kind=p_kind and g.scope_id=p_id and kx_nutrition_private.consented(s.owner_id);
+ return jsonb_build_object('goals',goals,'label',s.label,'scope_kind',p_kind,'scope_id',p_id,'preparations',extras,'candidates',candidates,'grants',grants,'consented',kx_nutrition_private.consented(s.owner_id));
 end$$;
 create function public.app_kx_nutrition_report_20236(p_kind text,p_id uuid,p_from date,p_to date) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare s record;
@@ -156,7 +174,7 @@ begin
  return kx_nutrition_private.report(p_kind,p_id,p_from,p_to);
 end$$;
 create function public.app_kx_nutrition_mutate_20236(p_kind text,p_id uuid,p_operation text,p_data jsonb,p_request uuid) returns jsonb language plpgsql security definer set search_path='' as $$
-declare s record;o uuid:=auth.uid();h text;prev kx_nutrition_private.requests;row0 kx_nutrition_private.entries;r kx_nutrition_private.entries;g kx_nutrition_private.grants;rid uuid;rev int;day0 date;typ text;out jsonb;meal0 text;food0 text;qty numeric;unit0 text;method0 text;act0 text;mins int;intensity0 text;weight0 numeric;time0 time;coach uuid;from0 date;to0 date;
+declare s record;o uuid:=auth.uid();h text;prev kx_nutrition_private.requests;row0 kx_nutrition_private.entries;r kx_nutrition_private.entries;g kx_nutrition_private.grants;rid uuid;rev int;day0 date;typ text;out jsonb;meal0 text;food0 text;qty numeric;unit0 text;method0 text;act0 text;mins int;intensity0 text;weight0 numeric;time0 time;coach uuid;from0 date;to0 date;goal0 kx_nutrition_private.goals;goal_kind0 text;goal_title text;goal_notes text;goal_status text;goal_target int;
 begin
  if not kx_event_publication_private.session_live() or p_request is null or jsonb_typeof(p_data) is distinct from 'object' or octet_length(p_data::text)>10000 then raise exception 'NUTRITION_DENIED' using errcode='42501';end if;
  -- Revocation remains possible for the original grant owner even after losing
@@ -177,7 +195,29 @@ begin
   return prev.result;
  end if;
  rid:=(p_data->>'id')::uuid;
- if p_operation in('save','delete') then
+ if p_operation in ('goal_save','goal_delete') then
+  if rid is null then raise exception 'NUTRITION_INVALID';end if;
+  rev:=coalesce((p_data->>'revision')::int,0);
+  select * into goal0 from kx_nutrition_private.goals where id=rid for update;
+  if found and (goal0.owner_id<>o or goal0.scope_kind<>p_kind or goal0.scope_id<>p_id or goal0.revision<>rev) then raise exception 'NUTRITION_CONFLICT';end if;
+  if goal0.id is null and rev<>0 then raise exception 'NUTRITION_CONFLICT';end if;
+  if p_operation='goal_delete' then
+   if goal0.id is null or p_data->>'confirmed' is distinct from 'true' then raise exception 'NUTRITION_CONFIRM';end if;
+   delete from kx_nutrition_private.goals where id=rid and owner_id=o;
+   out:=jsonb_build_object('id',rid,'deleted',true);
+  else
+   goal_kind0:=p_data->>'goal_kind';goal_title:=btrim(coalesce(p_data->>'title',''));goal_notes:=btrim(coalesce(p_data->>'notes',''));
+   from0:=(p_data->>'starts_on')::date;to0:=(p_data->>'ends_on')::date;goal_target:=(p_data->>'goal_count')::int;goal_status:=p_data->>'status';
+   if goal_kind0 is null or goal_kind0 not in ('training_log','meal_log','qualitative') or goal_status is null or goal_status not in ('active','paused','completed') or length(goal_title) not between 1 and 120 or length(goal_notes)>250 or from0 is null or to0 is null or from0<((now() at time zone 'Europe/Madrid')::date-365) or from0>((now() at time zone 'Europe/Madrid')::date+365) or to0<from0 or to0-from0>365 or (goal_kind0='qualitative' and goal_target is not null) or (goal_kind0<>'qualitative' and (goal_target is null or goal_target not between 1 and 100)) then raise exception 'NUTRITION_INVALID';end if;
+   if goal0.id is null then
+    if (select count(*) from kx_nutrition_private.goals where owner_id=o and scope_kind=p_kind and scope_id=p_id)>=100 then raise exception 'NUTRITION_GOAL_LIMIT';end if;
+    insert into kx_nutrition_private.goals(id,owner_id,scope_kind,scope_id,goal_kind,title,notes,starts_on,ends_on,goal_count,status) values(rid,o,p_kind,p_id,goal_kind0,goal_title,goal_notes,from0,to0,goal_target,goal_status) returning * into goal0;
+   else
+    update kx_nutrition_private.goals set goal_kind=goal_kind0,title=goal_title,notes=goal_notes,starts_on=from0,ends_on=to0,goal_count=goal_target,status=goal_status,revision=revision+1,updated_at=now() where id=rid returning * into goal0;
+   end if;
+   out:=jsonb_build_object('id',goal0.id,'revision',goal0.revision);
+  end if;
+ elsif p_operation in('save','delete') then
   if rid is null then raise exception 'NUTRITION_INVALID';end if;
   rev:=coalesce((p_data->>'revision')::int,0);
   select * into row0 from kx_nutrition_private.entries where id=rid for update;
@@ -243,6 +283,7 @@ begin
  if not kx_event_publication_private.session_live() or p_confirm is not true then raise exception 'NUTRITION_DENIED' using errcode='42501';end if;
  perform pg_advisory_xact_lock(hashtextextended('nutrition:'||auth.uid()::text,0));
  delete from kx_nutrition_private.entries where owner_id=auth.uid() and scope_kind=p_kind and scope_id=p_id;
+ delete from kx_nutrition_private.goals where owner_id=auth.uid() and scope_kind=p_kind and scope_id=p_id;
  delete from kx_nutrition_private.grants where owner_id=auth.uid() and scope_kind=p_kind and scope_id=p_id;
  -- Keep minimal idempotency receipts until full consent withdrawal to prevent late replay.
  return true;
@@ -265,6 +306,7 @@ begin
  delete from kx_nutrition_private.consents where owner_id=a;
  delete from kx_nutrition_private.grants where owner_id=a;
  delete from kx_nutrition_private.entries where owner_id=a;
+ delete from kx_nutrition_private.goals where owner_id=a;
  delete from kx_nutrition_private.requests where actor=a;
  return true;
 end$$;
