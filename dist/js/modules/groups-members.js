@@ -39,7 +39,8 @@ const ageFromDob=(dob)=>{if(!dob)return null;const d=new Date(`${String(dob).sli
 const memberSearchKey=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
 const memberMatches=(text,query)=>memberSearchKey(query).split(/\s+/).every(word=>memberSearchKey(text).includes(word));
 const memberGroupMatches=(ids,group)=>!group||(group==='none'?!ids.length:ids.includes(group));
-const memberGroupOptions=groups=>'<option value="">Todos los grupos</option><option value="none">Sin grupo asignado</option>'+groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.nombre+(g.activo?'':' (archivado)'))+'</option>').join('');
+const memberGroupLabel=g=>g.nombre+(g.activo?'':' (archivado)');
+const memberGroupOptions=groups=>'<option value="">Todos los grupos</option><option value="none">Sin grupo asignado</option>'+groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(memberGroupLabel(g))+'</option>').join('');
 function openEnrollmentMemberSelector({members,groups,activeLinks,current,onExisting,onNew}){
   if(!current()||!enrollmentSheetAllowed())return;
   const session=state.session,context=accountContextKey(session),scopeValid=captureCommerceContext();
@@ -56,7 +57,8 @@ function openEnrollmentMemberSelector({members,groups,activeLinks,current,onExis
     count.textContent=matched.length+' fichas encontradas';more.hidden=matched.length<=limit;
     host.innerHTML=matched.slice(0,limit).map(m=>{
       const labels=[...new Set((activeLinks.get(m.id)||[]).map(l=>names.get(l.grupo_id)).filter(Boolean))].join(', ')||'Sin grupo asignado';
-      return '<div class="es-record es-member-option"><strong>'+esc([m.nombre,m.apellidos].join(' '))+'</strong><span class="es-muted">'+esc(labels+' · '+(m.estado||'')+' · Alta: '+dateFmt(m.fecha_alta)+' · Ref. '+String(m.id).slice(-8))+'</span><button type="button" class="btn btn-ghost" data-enrollment-member="'+esc(m.id)+'">Usar esta ficha</button></div>';
+      const nameLabel=[m.nombre,m.apellidos].join(' ');
+      return '<div class="es-record es-member-option"><strong>'+esc(nameLabel)+'</strong><span class="es-muted">'+esc(labels+' · '+(m.estado||'')+' · Alta: '+dateFmt(m.fecha_alta)+' · Ref. '+String(m.id).slice(-8))+'</span><button type="button" class="btn btn-ghost" data-enrollment-member="'+esc(m.id)+'">Usar esta ficha</button></div>';
     }).join('')||'<p class="es-muted">No hay alumnos que coincidan. Revisa los filtros antes de crear una ficha.</p>';
   };
   search.addEventListener('input',()=>{limit=30;refresh();});group.addEventListener('change',()=>{limit=30;refresh();});more.addEventListener('click',()=>{limit+=30;refresh();});

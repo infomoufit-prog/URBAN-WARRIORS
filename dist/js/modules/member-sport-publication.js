@@ -1,7 +1,8 @@
 import {backend} from '../core/backend.js';
 import {releaseReady} from '../core/release-readiness.js';
 const spanish=()=>document.documentElement.lang.toLowerCase().startsWith('es');
-const t=(es,en)=>spanish()?es:en;
+import {localizeReview20237} from '../i18n/review-20237-copy.js';
+const t=(es,en)=>spanish()?es:(localizeReview20237(es,document.documentElement.lang)||en);
 const uuid=x=>typeof x==='string'&&/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(x);
 const rev=x=>Number.isSafeInteger(x)&&x>=0;
 export async function mountMemberSportPublication(host,{args,record,live,form}){
