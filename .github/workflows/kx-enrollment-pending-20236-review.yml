@@ -1,0 +1,38 @@
+name: KOMBAX pending enrollment signature 20236 review
+on:
+  push:
+    branches: [review/enrollment-pending-final-20236]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: |
+          node scripts/test-enrollment-sheet-20235-isolated.mjs
+          node scripts/test-club-card-enrollment-reuse-20236-isolated.mjs
+          node scripts/i18n-validate.mjs
+          node scripts/i18n-r79-full-product-audit.mjs --strict
+      - run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils)
+          npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-enrollment-sheet-20235-browser.cjs
+          node scripts/test-enrollment-two-minors-browser.cjs
+          node scripts/test-enrollment-pending-20236-browser.cjs
+          node scripts/test-assist-enrollment-sheet-20236-browser.cjs
+          KX_PENDING_ASSIST=1 node scripts/test-assist-enrollment-sheet-20236-browser.cjs

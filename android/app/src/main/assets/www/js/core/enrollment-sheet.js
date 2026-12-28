@@ -1,7 +1,7 @@
 import {enrollmentSheetCopy as C} from '../i18n/enrollment-sheet-copy.js';
 import {localeTag} from '../i18n/formatters.js';
 
-export const enrollmentSheetApi=name=>'app_kx_enrollment_sheet_'+name+'_20235';
+export const enrollmentSheetApi=name=>'app_kx_enrollment_sheet_'+name+(['draft','resume','pending_list'].includes(name)?'_20236':'_20235');
 const clean=v=>String(v??'').trim();
 export const dateES=v=>!v?C.dash:/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('/'):new Date(v).toLocaleString(localeTag('es'),{timeZone:'Europe/Madrid'})+' (Madrid)';
 export const money=v=>v==null?C.dash:Number(v).toLocaleString(localeTag('es'),{style:'currency',currency:'EUR'});
