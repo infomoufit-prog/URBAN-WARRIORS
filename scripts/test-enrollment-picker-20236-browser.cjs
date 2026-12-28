@@ -70,6 +70,7 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
  await page.locator('#member-group').selectOption('');await page.locator('#member-search').fill('dEmo MenÓr');assert.equal(await page.locator('[data-member-row]:visible').count(),2);
  await create.click();await page.locator('[data-enrollment-search]').fill('Demo Menór');
  assert.equal(await page.locator('[data-enrollment-member]').count(),2,'homonyms remain separate');
+ if(width===390&&process.env.KX_PENDING_CAPTURES)await page.screenshot({path:path.join(process.env.KX_PENDING_CAPTURES,'01-enrollment-selector-390.png')});
  await page.locator('[data-enrollment-group]').selectOption(group);assert.equal(await page.locator('[data-enrollment-member]').count(),1);
  assert.equal(await page.locator('[data-enrollment-member]').getAttribute('data-enrollment-member'),other);
  await page.locator('[data-enrollment-group]').selectOption('none');assert.equal(await page.locator('[data-enrollment-member]').count(),1);
@@ -78,6 +79,7 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
  await page.locator('[data-enrollment-member]').click();await page.getByText('Personaliza el documento',{exact:true}).waitFor();
  assert.equal(await page.evaluate(()=>window.savedMember),undefined,'existing student selected without saving another member');
  assert.equal(await page.locator('[name=guardian_expected]').inputValue(),'Madre Demo');
+ if(width===390&&process.env.KX_PENDING_CAPTURES)await page.screenshot({path:path.join(process.env.KX_PENDING_CAPTURES,'02-enrollment-form-390.png')});
  await page.evaluate(()=>qa.closeModal());await create.click();
  await page.locator('[data-enrollment-new]').click();assert.equal(await page.locator('[name=enrollment_sheet_after]').isChecked(),true);
  await page.locator('#f-nombre').fill('Menor');await page.locator('#f-apellidos').fill('Demo');await page.locator('#f-fecha_nacimiento').fill('2015-01-01');

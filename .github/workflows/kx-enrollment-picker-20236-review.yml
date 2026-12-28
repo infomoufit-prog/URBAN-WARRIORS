@@ -28,6 +28,13 @@ jobs:
             "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
             export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
           fi
-          node scripts/test-enrollment-picker-20236-browser.cjs
+          mkdir -p "$RUNNER_TEMP/kx-picker-evidence"
+          KX_PENDING_CAPTURES="$RUNNER_TEMP/kx-picker-evidence" node scripts/test-enrollment-picker-20236-browser.cjs
           node scripts/test-enrollment-pending-20236-browser.cjs
           node scripts/test-enrollment-two-minors-browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enrollment-picker-demo-evidence
+          path: ${{ runner.temp }}/kx-picker-evidence
+          if-no-files-found: error
+          retention-days: 7
