@@ -35,6 +35,8 @@ qr_step='En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del
 link_steps=['El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.',
  'Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.',
  'Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.']
+event_chat_step='En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.'
+fighter_step='En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.'
 replace_old={
  'En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.':'En Alumnos, el Carnet privado del club pertenece al socio activo del propio club, con autorización vigente; los datos deportivos y la foto son opcionales. No es Sport ID ni la ficha deportiva pública.',
  'El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.':'El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.'
@@ -57,13 +59,21 @@ for a in master['articles']:
    if step not in a['steps']:a['steps'].append(step)
   add_source(a,'web/js/ui/club-member-link-resolution.js','export function openMemberClubLinkResolution')
   add_source(a,'supabase/deploy/core_2027_club_link_existing_member_REVIEW.sql','CREATE OR REPLACE FUNCTION public.app_kombax_club_link_resolve_r307')
+ if g in ('communications','events','profile-events','events-create'):
+  if event_chat_step not in a['steps']:a['steps'].append(event_chat_step)
+  add_source(a,'web/js/ui/events-inbox-r318.js','export async function renderEventsInbox')
+  add_source(a,'supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql','CREATE FUNCTION public.app_kx_event_inbox_subject_20234')
+ if g in ('students','member-profile','profile-public'):
+  if fighter_step not in a['steps']:a['steps'].append(fighter_step)
+  add_source(a,'web/js/modules/sport-card-organizations.js','export async function openClubFighterPublication')
+  add_source(a,'web/js/modules/sport-card-creation.js','export async function openSportCreation')
 for a in supp['articles']:
  for s in a['sources']:refresh(s)
  if a.get('id')=='supplement-20232-022':
   a['steps']=[qr_step]+[x for x in a['steps'] if x!=qr_step];add_source(a,'web/js/ui/qr-reader-center.js','async function tickets')
 for g in web['guides']:
  a=next((x for x in master['articles'] if x['guide_id']==g['id']),None)
- if a and g['id'] in {'students','enrollments','member-profile','privacy','events','profile-events','events-create'}:g['steps']=a['steps']
+ if a and g['id'] in {'students','enrollments','member-profile','profile-public','communications','privacy','events','profile-events','events-create'}:g['steps']=a['steps']
  for e in g.get('explanations',[]):
   if e['title']=='Entrada con QR único y control de acceso':e['steps']=next(x['steps'] for x in supp['articles'] if x.get('id')=='supplement-20232-022')
 modules={m['path']:m for m in inventory['modules']}
@@ -79,5 +89,5 @@ for p,d in [(mp,master),(sp,supp),(wp,web),(ip,inventory)]:save(p,d)
 doc=root/'docs/GUIA_MAESTRA_KOMBAX_R278.md';marker='## Carnet privado y lector QR · 20234';prior=doc.read_text().split(marker)[0].rstrip()
 for old,new in replace_old.items():prior=prior.replace(old,new)
 prior=prior.replace('En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento.','En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento y consentimiento. La disciplina, grupo y grado no son obligatorios.')
-doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[qr_step]+link_steps)+'\n',encoding='utf-8')
+doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[qr_step]+link_steps+[event_chat_step,fighter_step])+'\n',encoding='utf-8')
 print(f"{len(master['articles'])+len(supp['articles'])} temas revisados; carnet privado y lector QR.")

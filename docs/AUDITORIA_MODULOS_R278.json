@@ -2468,20 +2468,20 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
-      "lines": 202,
+      "sha256": "9a28b20f1eb2e467987ca4196efec996a30c2ffc7efc0fbbb68cc37fa7695e82",
+      "lines": 203,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 40
+          "line": 41
         },
         {
           "name": "renderMembers",
-          "line": 82
+          "line": 83
         },
         {
           "name": "renderEnrollments",
-          "line": 150
+          "line": 151
         }
       ],
       "repositories": [
@@ -2498,6 +2498,7 @@
       "imports": [
         "../i18n/student-invite-copy.js",
         "../i18n/club-fighter-copy.js",
+        "../i18n/club-fighter-delegation-copy.js",
         "./sport-card-organizations.js",
         "../ui/club-card-entry.js",
         "../i18n/chus-admin-copy.js",
@@ -2912,7 +2913,7 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+      "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
       "lines": 927,
       "exports": [
         {
@@ -4644,18 +4645,24 @@
     },
     {
       "path": "web/js/modules/sport-card-creation.js",
-      "sha256": "ee07c2e583f54338b1ee71c29bddb836bb1f00bb3bcc8b01bfbfcb1069e47a8b",
-      "lines": 37,
+      "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d",
+      "lines": 39,
       "exports": [
         {
+          "name": "sportCreationChoices",
+          "line": 12
+        },
+        {
           "name": "openSportCreation",
-          "line": 15
+          "line": 17
         }
       ],
       "repositories": [
-        "kombaxProfiles.mine"
+        "kombaxProfiles"
       ],
       "imports": [
+        "../core/release-readiness.js",
+        "../i18n/club-fighter-delegation-copy.js",
         "../i18n/club-fighter-copy.js",
         "../core/state.js",
         "../core/account-context.js",
@@ -4663,11 +4670,7 @@
         "../core/repositories.js",
         "../core/utils.js",
         "../ui/components.js",
-        "../i18n/sport-creation-copy.js",
-        "./sport-card-organizations.js",
-        "./sport-card-organizations.js",
-        "./sport-card-organizations.js",
-        "./sport-directory.js"
+        "../i18n/sport-creation-copy.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -4714,9 +4717,13 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "48c176eef54e896de3da3ca957877058d4ac0c89790d053d39b94ccd04f09ae5",
+      "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d",
       "lines": 182,
       "exports": [
+        {
+          "name": "canPrepareClubFighter",
+          "line": 14
+        },
         {
           "name": "openSportsOrganizationDrafts",
           "line": 15
@@ -4747,7 +4754,7 @@
         }
       ],
       "repositories": [
-        "kombaxProfiles.mine"
+        "kombaxProfiles"
       ],
       "imports": [
         "../core/account-context.js",
@@ -4758,9 +4765,7 @@
         "../i18n/sport-organization-copy.js",
         "../core/release-readiness.js",
         "../i18n/club-fighter-delegation-copy.js",
-        "../i18n/club-fighter-copy.js",
-        "../core/repositories.js",
-        "./sport-directory.js"
+        "../i18n/club-fighter-copy.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"

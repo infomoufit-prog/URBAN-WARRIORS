@@ -1,3 +1,5 @@
+import {releaseReady} from '../core/release-readiness.js';
+import {clubFighterDelegationCopy as D} from '../i18n/club-fighter-delegation-copy.js';
 import {clubFighterCopy as F} from '../i18n/club-fighter-copy.js';
 import {state} from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
@@ -15,7 +17,7 @@ import {sportCreationCopy as C} from '../i18n/sport-creation-copy.js';
 export async function openSportCreation(){
  const session=state.session, context=accountContextKey(state.session);
  if(!session?.id||session.support_mode)return;
- const {wrap}=openDetail({title:C('title'),subtitle:C('subtitle'),body:`<section class="card"><h3>${esc(C('needs'))}</h3><ul>${['age','photo','links','history'].map(k=>'<li>'+esc(C(k))+'</li>').join('')}</ul><p>${esc(C('private'))}</p></section><section class="card"><h3>${esc(C('athlete'))}</h3><div data-kx-create-self><p role="status">${esc(C('loading'))}</p></div></section><section class="card"><h3>${esc(C('club'))}</h3><p>${esc(C('clubBody'))}</p><div data-kx-create-club></div></section>`});
+ const {wrap}=openDetail({title:C('title'),subtitle:C('subtitle'),body:`<section class="card"><h3>${esc(C('needs'))}</h3><ul>${['age','photo','links','history'].map(k=>'<li>'+esc(C(k))+'</li>').join('')}</ul><p>${esc(C('private'))}</p></section><section class="card"><h3>${esc(C('athlete'))}</h3><div data-kx-create-self><p role="status">${esc(C('loading'))}</p></div></section><section class="card"><h3>${esc(C('club'))}</h3><p>${esc(releaseReady('clubFighterDelegation20220')?D('managerFlow'):C('clubBody'))}</p><div data-kx-create-club></div></section>`});
  const inbox=document.createElement('button');inbox.type='button';inbox.className='btn btn-ghost';inbox.textContent=F('inbox');wrap.querySelector('[data-kx-create-self]').parentElement.append(inbox);
  inbox.onclick=async()=>{const {openClubFighterInbox}=await import('./sport-card-organizations.js');if(current())await openClubFighterInbox();};
  const self=wrap.querySelector('[data-kx-create-self]'),club=wrap.querySelector('[data-kx-create-club]');
@@ -24,14 +26,14 @@ export async function openSportCreation(){
  proposals.onclick=async()=>{const {openSportAthleteOrganizationInbox}=await import('./sport-card-organizations.js');if(current())await openSportAthleteOrganizationInbox();};
  const {clubId}=sportCreationChoices(session);
  if(clubId){
-  club.innerHTML=`<button type="button" class="btn btn-ghost">${esc(C('clubAction'))}</button>`;
+  club.innerHTML=`<button type="button" class="btn btn-ghost">${esc(releaseReady('clubFighterDelegation20220')?F('entry'):C('clubAction'))}</button>`;
   club.querySelector('button').onclick=async()=>{const {openSportsOrganizationDrafts}=await import('./sport-card-organizations.js');if(current())await openSportsOrganizationDrafts(clubId,'club');};
  }else club.textContent=C('clubDenied');
  try{
   const {athletes}=sportCreationChoices(session,await repos.kombaxProfiles.mine());
   if(!current())return;
   proposals.hidden=!athletes.length;
-  self.innerHTML=athletes.length?athletes.map((p,i)=>'<button type="button" class="btn btn-primary" data-kx-create-athlete="'+i+'">'+esc(p.nombre_publico||C('competitor'))+'</button>').join(' '):esc(C('noAthlete'));
+  self.innerHTML=athletes.length?athletes.map((p,i)=>'<button type="button" class="btn btn-primary" data-kx-create-athlete="'+i+'">'+esc(C('selfAction')+' · '+(p.nombre_publico||C('competitor')))+'</button>').join(' '):esc(C('noAthlete'));
   self.querySelectorAll('button').forEach(button=>button.onclick=async()=>{const {openSportEditor}=await import('./sport-directory.js');if(current())await openSportEditor(athletes[Number(button.dataset.kxCreateAthlete)]);});
  }catch{if(current())self.textContent=C('error');}
 }

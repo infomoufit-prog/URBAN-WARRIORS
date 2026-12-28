@@ -202,8 +202,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
-          "line": 150
+          "sha256": "9a28b20f1eb2e467987ca4196efec996a30c2ffc7efc0fbbb68cc37fa7695e82",
+          "line": 152
         },
         {
           "path": "web/js/modules/portal.js",
@@ -257,7 +257,8 @@
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.",
         "Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.",
-        "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club."
+        "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.",
+        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -288,8 +289,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
-          "line": 82
+          "sha256": "9a28b20f1eb2e467987ca4196efec996a30c2ffc7efc0fbbb68cc37fa7695e82",
+          "line": 84
         },
         {
           "path": "web/js/modules/portal.js",
@@ -305,11 +306,6 @@
           "path": "web/js/core/club-card-portrait.js",
           "sha256": "4b8ff05373d9105f91765d03c40a795916c6d118d175348162667b1501e7a7db",
           "line": 3
-        },
-        {
-          "path": "web/js/modules/sport-card-organizations.js",
-          "sha256": "48c176eef54e896de3da3ca957877058d4ac0c89790d053d39b94ccd04f09ae5",
-          "line": 78
         },
         {
           "path": "web/js/ui/club-card-onboarding.js",
@@ -340,6 +336,16 @@
           "path": "supabase/deploy/core_2027_club_link_existing_member_REVIEW.sql",
           "line": 18,
           "sha256": "a323baee286a5e16f1efd98739d9cb0df72353bd52ab08418671cc9f56fb1169"
+        },
+        {
+          "path": "web/js/modules/sport-card-organizations.js",
+          "line": 131,
+          "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d"
+        },
+        {
+          "path": "web/js/modules/sport-card-creation.js",
+          "line": 17,
+          "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
         }
       ],
       "review_status": "source_reviewed",
@@ -504,8 +510,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
-          "line": 40
+          "sha256": "9a28b20f1eb2e467987ca4196efec996a30c2ffc7efc0fbbb68cc37fa7695e82",
+          "line": 42
         }
       ],
       "review_status": "source_reviewed",
@@ -939,7 +945,8 @@
         "Cuando la relación está vigente y ambos habilitaron coordinación, desde el intercambio de inscripciones puedes abrir el canal de coordinación existente. Es un trámite bilateral, no un envío automático a todos los clubes. No adjuntes fichas privadas ni datos personales de menores.",
         "En revisión aislada DEMO 20211, las comunicaciones del evento tienen borrador, aprobación, simulación y lectura con destinatarios exclusivamente de demostración. Nunca envía ni contacta personas reales. Revisar identidad, evento, ámbito y confirmación; si falta autorización, detener y remitir al responsable.",
         "Los avisos de la revisión 20212 siguen siendo simulaciones locales explícitas cuando se usan los módulos DEMO. El informe de competición no afirma entrega real ni contacto a personas reales cuando no existe evidencia.",
-        "Crear comunicación desde Mi Club abre Nueva publicación: noticia, evento, clase o cartel con texto, imagen JPG/PNG/WebP/GIF hasta 5 MB y audiencia Todo el club, Familias y alumnado o Monitores. Revisa antes de guardar borrador, programar o publicar; para grupos concretos usa Mensajería. Los carteles del bucket público no deben contener datos personales o documentos privados."
+        "Crear comunicación desde Mi Club abre Nueva publicación: noticia, evento, clase o cartel con texto, imagen JPG/PNG/WebP/GIF hasta 5 MB y audiencia Todo el club, Familias y alumnado o Monitores. Revisa antes de guardar borrador, programar o publicar; para grupos concretos usa Mensajería. Los carteles del bucket público no deben contener datos personales o documentos privados.",
+        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo."
       ],
       "checks": [
         "Abre Mensajería y elige el canal.",
@@ -973,7 +980,7 @@
         },
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+          "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
           "line": 899
         },
         {
@@ -995,6 +1002,16 @@
           "path": "web/js/modules/event-information-groups.js",
           "line": 1,
           "sha256": "5392e0edb2ba26f17f2b6aebc84ec2ce134f24350ce9bd0f96f04a16aa7fd756"
+        },
+        {
+          "path": "web/js/ui/events-inbox-r318.js",
+          "line": 30,
+          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+        },
+        {
+          "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
+          "line": 47,
+          "sha256": "013cfde1d45aa9879a9a6ba6b8cf6212f244eed89796d23a7b9ca5a0151e45d2"
         }
       ],
       "review_status": "source_reviewed",
@@ -1020,7 +1037,8 @@
         "En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física.",
         "En Mis Eventos → Centro, el control deportivo (llegada y pesaje oficial) es independiente de los tickets. Si la capacidad de control deportivo está cerrada, consulta Participantes y la opción de pesaje legado solo si tus permisos la habilitan. El lector QR de entradas sigue sujeto a Ticketing.",
         "Separa Mis Eventos del organizador y la actividad de la cuenta (favoritos, inscripciones y entradas). La autorización de gestión no depende de la compra de un ticket.",
-        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso."
+        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
+        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1099,6 +1117,16 @@
           "path": "web/js/ui/qr-reader-center.js",
           "line": 23,
           "sha256": "b86a063892aa415a15b899843b3bca77087b77f12f1c0fe3f69cb5e1494aa321"
+        },
+        {
+          "path": "web/js/ui/events-inbox-r318.js",
+          "line": 30,
+          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+        },
+        {
+          "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
+          "line": 47,
+          "sha256": "013cfde1d45aa9879a9a6ba6b8cf6212f244eed89796d23a7b9ca5a0151e45d2"
         }
       ],
       "review_status": "source_reviewed",
@@ -1181,7 +1209,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+          "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
           "line": 899
         },
         {
@@ -1933,7 +1961,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+          "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
           "line": 899
         }
       ],
@@ -2100,7 +2128,8 @@
         "Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.",
         "Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.",
         "Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.",
-        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso."
+        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
+        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2152,11 +2181,6 @@
           "line": 3
         },
         {
-          "path": "web/js/modules/sport-card-organizations.js",
-          "sha256": "48c176eef54e896de3da3ca957877058d4ac0c89790d053d39b94ccd04f09ae5",
-          "line": 110
-        },
-        {
           "path": "web/js/ui/club-card.js",
           "line": 291,
           "sha256": "eecc58947c0c76b4b096fe1d0a96b57e765d06c36392ab7d7e2f1f54dc492006"
@@ -2170,6 +2194,16 @@
           "path": "web/js/ui/qr-reader-center.js",
           "line": 23,
           "sha256": "b86a063892aa415a15b899843b3bca77087b77f12f1c0fe3f69cb5e1494aa321"
+        },
+        {
+          "path": "web/js/modules/sport-card-organizations.js",
+          "line": 131,
+          "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d"
+        },
+        {
+          "path": "web/js/modules/sport-card-creation.js",
+          "line": 17,
+          "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
         }
       ],
       "review_status": "source_reviewed",
@@ -2439,7 +2473,8 @@
         "La impresión de la ficha deportiva digital pública usa el QR web únicamente cuando el directorio confirma la publicación. La foto local para impresión no se sincroniza con un retrato privado ni se publica automáticamente.",
         "Con la capacidad de foto web habilitada, en Mi carnet → Foto pública de la ficha deportiva el titular adulto elegible puede elegir y publicar su propia foto, que se procesa y almacena de manera independiente del carnet privado, con retirada disponible. La ficha web muestra la foto en el detalle y PDF mientras siga publicada. Editar normalmente una ficha pública conserva la foto; retirarla o perder elegibilidad elimina la imagen asociada. No copiar fotos privadas ni publicar por terceros.",
         "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado.",
-        "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles."
+        "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles.",
+        "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2527,6 +2562,16 @@
           "path": "web/js/modules/directory-web-portrait.js",
           "sha256": "7007663d3e1ace816684439d07c07666efa7963e5f8f3137ea1b906ab251beb3",
           "line": 1
+        },
+        {
+          "path": "web/js/modules/sport-card-organizations.js",
+          "line": 131,
+          "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d"
+        },
+        {
+          "path": "web/js/modules/sport-card-creation.js",
+          "line": 17,
+          "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
         }
       ],
       "review_status": "source_reviewed",
@@ -2602,7 +2647,8 @@
         "En la revisión aislada 20212, el organizador puede abrir el informe consolidado de competición autorizado; distingue registro, control deportivo, licencias, propuestas de combates y comunicaciones simuladas. El informe no equivale a resultados arbitrales oficiales, y la ausencia de datos no se convierte en cero. Previsualiza antes de descargar.",
         "Elige Crear evento o Solicitar servicio según la capacidad de esa identidad; los filtros del centro organizador mantienen los estados y el historial de los eventos.",
         "el chatbot Assist ayuda a localizar organización, entradas, control deportivo, grupos de consulta e informes; abre los formularios del evento autorizado, sin confirmar accesos ni emitir entradas.",
-        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso."
+        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
+        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2690,6 +2736,16 @@
           "path": "web/js/ui/qr-reader-center.js",
           "line": 23,
           "sha256": "b86a063892aa415a15b899843b3bca77087b77f12f1c0fe3f69cb5e1494aa321"
+        },
+        {
+          "path": "web/js/ui/events-inbox-r318.js",
+          "line": 30,
+          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+        },
+        {
+          "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
+          "line": 47,
+          "sha256": "013cfde1d45aa9879a9a6ba6b8cf6212f244eed89796d23a7b9ca5a0151e45d2"
         }
       ],
       "review_status": "source_reviewed",
@@ -3279,7 +3335,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+          "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
           "line": 899
         },
         {
@@ -3327,7 +3383,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+          "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
           "line": 899
         },
         {
@@ -3588,7 +3644,8 @@
         "En Mis Eventos del organizador filtra todos, borradores, publicados, cancelados e historial. Si no está habilitada la creación, selecciona una identidad autorizada o solicita el servicio correspondiente; no des por aprobada la solicitud.",
         "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo.",
         "Los complementos Sorteos y Patrocinadores se preparan en Gestionar evento, solo cuando Owner conceda acceso al evento y el complemento esté habilitado. Guardar un borrador no publica, cobra ni elige un ganador. El ciclo público gratuito y las propuestas del patrocinador están reservados a revisión aislada; no se ofrecen como activos en producción.",
-        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso."
+        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
+        "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -3641,6 +3698,16 @@
           "path": "web/js/ui/qr-reader-center.js",
           "line": 23,
           "sha256": "b86a063892aa415a15b899843b3bca77087b77f12f1c0fe3f69cb5e1494aa321"
+        },
+        {
+          "path": "web/js/ui/events-inbox-r318.js",
+          "line": 30,
+          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+        },
+        {
+          "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
+          "line": 47,
+          "sha256": "013cfde1d45aa9879a9a6ba6b8cf6212f244eed89796d23a7b9ca5a0151e45d2"
         }
       ],
       "review_status": "source_reviewed",
@@ -3948,7 +4015,7 @@
         },
         {
           "path": "web/js/modules/kombax-social.js",
-          "sha256": "5563a7e5000ab034fce09e9c715f2ec4c76c0b41db0b609ff79ca478cb1b0974",
+          "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
           "line": 899
         }
       ],

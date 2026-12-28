@@ -3,6 +3,9 @@ import {eventInformationCopy as IC} from '../i18n/event-information-copy.js';
 import { icon } from './icons.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
+import { captureCommerceContext, bindCommerceViewGuard } from '../core/commerce-context-guard.js';
+import { eventOrganizerScope } from '../core/event-creation-model.js';
+import { usageWorkspaceContext } from './personal-navigation.js';
 import { esc } from '../core/utils.js';
 import { releaseReady } from '../core/release-readiness.js';
 import { getLocale,t } from '../i18n/index.js';
@@ -14,8 +17,20 @@ import { mountEventParticipantChat } from '../modules/event-participant-chat-r31
 
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const eventInboxReady = () => Boolean(state.session?.id&&!state.session.support_mode&&!state.session.platform_legal_required&&!state.session.birth_date_required&&(releaseReady('eventParticipantChat')||releaseReady('eventWorkspace')||eventInformationReady()));
+// Personal participation/invitations belong to the account, not to an arbitrary
+// selected organization. An organizer view gets only the exact active subject.
+export function eventInboxScope(context={}){
+ if(!eventInboxReady())return null;
+ const workspace=usageWorkspaceContext();
+ if(!state.session.club_id&&!workspace?.profileId&&!context.profileId)return {kind:'account'};
+ const subject=eventOrganizerScope(state.session,workspace);
+ if(!subject||!uuid.test(String(subject.id))||(context.profileId&&context.profileId!==workspace?.profileId))return null;
+ return {kind:'organizer',subject};
+}
 export async function renderEventsInbox({context={},onSocial,onShowcase}={}){
- if(!eventInboxReady())return;
+ const scope=eventInboxScope(context);
+ if(!scope)return;
+ const subject=scope.subject||null,account=scope.kind==='account';
  const [coverTitle,,coverBody,loading,emptyLabel,errorLabel,openLabel,consentLabel,backLabel]=eventInboxCopy(getLocale());
  const session=state.session, tools=eventWorkCopy(getLocale());
  setMainHtml('<div class="kx-conversations-page kx-events-inbox">'+messagingChannelHeader('events','<button type="button" class="btn btn-ghost" id="kx-events-inbox-back" data-event-inbox-back>'+icon('chevronLeft',{size:16})+esc(backLabel)+'</button><button type="button" class="icon-btn kx-subview-close" data-event-inbox-close aria-label="'+esc(t('common.actions.close'))+'">'+icon('close',{size:18})+'</button>',{title:coverTitle,body:coverBody})+'<section class="kx-event-workspace-index" data-events-workspace hidden></section><div class="kx-inbox-event-workspace"><section class="kx-inbox-event-list"></section><div class="kx-inbox-event-pane"></div></div></div>');
@@ -23,31 +38,38 @@ export async function renderEventsInbox({context={},onSocial,onShowcase}={}){
  const list=page?.querySelector('.kx-inbox-event-list');
  const pane=page?.querySelector('.kx-inbox-event-pane');
  if(!list||!pane)return;
- const live=()=>page.isConnected&&state.session===session&&eventInboxReady();
+ const valid=captureCommerceContext({anchor:page});
+ const live=()=>valid()&&page.isConnected&&state.session===session&&eventInboxReady()&&JSON.stringify(eventInboxScope(context))===JSON.stringify(scope);
+ bindCommerceViewGuard(live,{wrap:page});
  let dispose=null,sequence=0;
  page.querySelectorAll('[data-event-inbox-back],[data-event-inbox-close]').forEach(control=>control.addEventListener('click',()=>typeof context.onBack==='function'?context.onBack():goBackOrFallback('#kombax-events')));
  const work=page.querySelector('[data-events-workspace]');
+ let scopedRows=[];
+ if(!account){
+  try{const rows=await backend.globalReadRpc('app_kx_event_inbox_subject_20234',{p_subject_type:subject.type,p_subject_id:subject.id});if(!live())return;if(!Array.isArray(rows))throw Error('EVENT_INBOX_INDEX');scopedRows=rows.filter(r=>uuid.test(String(r?.event_id||''))&&typeof r.title==='string');}
+  catch{if(live())list.textContent=errorLabel;return;}
+ }
  if(work&&releaseReady('eventWorkspace')){
-  const rows=await backend.globalReadRpc('app_kx_event_workspace_index_r323',{p_limit:40}).catch(()=>[]);
+  const rows=account?await backend.globalReadRpc('app_kx_event_workspace_index_r323',{p_limit:40}).catch(()=>[]):scopedRows.filter(r=>r.work===true);
   if(!live())return;
   const heading=document.createElement('h2');heading.textContent=tools.title;work.append(heading);
-  const a=document.createElement('a');a.className='btn btn-ghost';a.href='./event-workspace.html';a.textContent=tools.all;work.append(a);
+  const a=document.createElement('a');a.className='btn btn-ghost';a.href='./event-workspace.html';a.textContent=tools.all;if(account)work.append(a);
   for(const row of Array.isArray(rows)?rows:[]){if(!uuid.test(String(row?.event_id||''))||typeof row.title!=='string')continue;
-   const link=document.createElement('a');link.className='btn btn-ghost';link.href='./event-workspace.html?event='+encodeURIComponent(row.event_id);link.textContent=row.title.slice(0,180);work.append(link);
+   const link=document.createElement('a');link.className='btn btn-ghost';link.href='./event-workspace.html?event='+encodeURIComponent(row.event_id);link.textContent=row.title.slice(0,180);link.onclick=e=>{if(!live())e.preventDefault();};work.append(link);
   }
   work.hidden=false;
  }
  if(eventInformationReady()){
   const info=document.createElement('section');info.className='card kx-event-info-index';const heading=document.createElement('h2');heading.textContent=IC('title');info.append(heading);const entries=document.createElement('div'),detail=document.createElement('div');entries.className='row-actions';info.append(entries,detail);list.before(info);
   try{
-   const rows=await backend.globalReadRpc('app_kx_event_information_index_v1',{});if(!live())return;if(!Array.isArray(rows))throw Error('EVENT_INFORMATION_INDEX');
+   const rows=account?await backend.globalReadRpc('app_kx_event_information_index_v1',{}):scopedRows.filter(r=>r.information===true);if(!live())return;if(!Array.isArray(rows))throw Error('EVENT_INFORMATION_INDEX');
    for(const r of rows.filter(x=>uuid.test(String(x?.event_id))&&typeof x.title==='string')){
-    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent=r.title.slice(0,180);b.addEventListener('click',()=>{if(!live())return;detail.replaceChildren();const host=document.createElement('div');detail.append(host);void mountEventInformation(host,r.event_id);});entries.append(b);
+    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent=r.title.slice(0,180);b.addEventListener('click',()=>{if(!live())return;detail.replaceChildren();const host=document.createElement('div');detail.append(host);void mountEventInformation(host,r.event_id,{subject});});entries.append(b);
    }
    if(!entries.childElementCount){const note=document.createElement('p');note.textContent=IC('empty');entries.append(note);}
   }catch{if(live())entries.textContent=IC('unavailable');}
  }
- if(!releaseReady('eventParticipantChat'))return;
+ if(!account||!releaseReady('eventParticipantChat'))return;
  const note=(text)=>{const a=document.createElement('p');a.className='card';a.textContent=text;list.replaceChildren(a);};
  note(loading);
  try{
