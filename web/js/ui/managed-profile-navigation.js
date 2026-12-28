@@ -10,7 +10,7 @@ import { icon, featureIcon, navIcon } from './icons.js';
 
 const SECTIONS={
   competidor:[
-    {title:'Actividad deportiva',icon:'fighter',items:['preparation','fight_opportunities','my_licenses','discovery_availability','sport_profile','fight_cards']},
+    {title:'Actividad deportiva',icon:'fighter',items:['nutrition','preparation','fight_opportunities','my_licenses','discovery_availability','sport_profile','fight_cards']},
     {title:'Oportunidades y equipo',icon:'users',items:['representation_requests','brand_opportunities','conversations','profile_team']}
   ],
   federacion:[
@@ -43,7 +43,7 @@ const DEFAULT_ICONS={
   representation_requests:'users',federation_admin:'federation',federates:'users',licenses:'idCard',
   identity_admin:'shieldCheck',activation_checklist:'clipboard',brand_orders:'receipt',brand_catalog:'shoppingBag',federation_team:'users',my_licenses:'idCard',account_licenses:'idCard',authorized_licenses:'shieldCheck',
   affiliated_clubs:'dojo',payments:'wallet',plans_services:'layers',assist_management:'sparkles',
-  migration_guide:'folder',discovery_availability:'mapPin',preparation:'fighter',fight_opportunities:'fighter',
+  nutrition:'activity',migration_guide:'folder',discovery_availability:'mapPin',preparation:'fighter',fight_opportunities:'fighter',
   brand_business:'brandMark',brand_discovery:'search',brand_campaigns:'megaphone',brand_collaborations:'network',
   brand_sponsorships:'heart',brand_analytics:'chart',brand_team:'users',brand_opportunities:'network',
   content_center:'image',profile_team:'users',saved:'heart',event_interests:'calendar',
@@ -55,7 +55,7 @@ const DEFAULT_ICONS={
 const HOME_ROUTES={
   federacion:['federation_admin','federates','licenses','affiliated_clubs','organization_finance'],
   marca:['brand_business','brand_orders','brand_catalog','brand_campaigns','organization_finance'],
-  competidor:['sport_card','preparation','my_licenses','fight_opportunities','discovery_availability'],
+  competidor:['sport_card','preparation','nutrition','my_licenses','fight_opportunities'],
   profesional:['professional_operations','professional_finance','my_licenses','discovery_availability','operational_planning'],
   media:['content_center','seller_center'],
   espectador:['social','events','showcase','discover']
