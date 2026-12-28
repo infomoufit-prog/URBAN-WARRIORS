@@ -1,0 +1,15 @@
+.kx-sponsor-workspace .detail-modal-body{display:grid;gap:12px;min-width:0}
+.kx-sponsor-intro,.kx-sponsor-link,.kx-sponsor-proposal{min-width:0;overflow-wrap:anywhere}
+.kx-sponsor-link>header,.kx-sponsor-proposal>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kx-sponsor-link>header h3{margin:0 0 6px}
+.kx-sponsor-proposal{margin-top:12px;background:rgba(255,255,255,.025)}
+.kx-sponsor-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.kx-sponsor-links .card{display:grid;gap:8px;align-content:start}
+.kx-sponsor-text,.kx-sponsor-proposal dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.kx-sponsor-proposal dt{color:var(--muted,#aeb8c9);font-size:.82rem;margin-top:8px}
+.kx-sponsor-proposal dd{margin:2px 0 0}
+.kx-sponsor-workspace [data-sponsor-error]:empty{display:none}
+.kx-sponsor-workspace [data-sponsor-error]{color:#ffb5ad}
+.kx-sponsor-workspace .field{min-width:0}
+.kx-sponsor-workspace input,.kx-sponsor-workspace textarea{max-width:100%}
+@media(max-width:550px){.kx-sponsor-workspace .form-grid{grid-template-columns:minmax(0,1fr)}.kx-sponsor-workspace .row-actions{display:flex;flex-wrap:wrap}.kx-sponsor-link>header button{width:100%}}

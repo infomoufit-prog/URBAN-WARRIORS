@@ -1,8 +1,11 @@
+import {releaseReady} from '../core/release-readiness.js';
+import {sponsorPreviewReady} from '../core/event-sponsor-preview.js';
+import {sponsorWorkspaceCopy} from '../i18n/event-sponsor-workspace-copy.js';
 import {backend} from '../core/backend.js';
 import {repos} from '../core/repositories.js';
 import {state} from '../core/state.js';
 import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
-import {releaseReady} from '../core/release-readiness.js';
+import {promotionsDraftReady} from './event-promotions-owner.js';
 import {esc} from '../core/utils.js';
 import {promotionCopy as C} from '../i18n/event-promotions-copy.js';
 import {openDetail,toast} from './components.js';
@@ -31,18 +34,18 @@ export function eventPromotionPayload(kind,values,event,current=null){
  if(!Number.isInteger(prize_count)||prize_count<1||prize_count>100)throw Error(C("introduce_entre_1_y_100_premios"));
  return {...(current?{id:current.id,revision:current.revision}:{}),kind,title,sponsor_id,media_id,description:trim(values.description,3000),instructions:trim(values.instructions,6000),prize:kind==='giveaway'?trim(values.prize,1200):'',prize_count,starts_at,ends_at,draw_at};
 }
-export async function openEventPromotions(event,{kind='giveaway',onMedia,onPartners,onSponsorship}={}){
- if(!releaseReady('eventPromotions2027')||state.session?.support_mode||!state.session?.id||!uuid.test(event?.id)||!event?.can_manage||!['giveaway','sponsor'].includes(kind))return;
+export async function openEventPromotions(event,{kind='giveaway',subject=null,onMedia,onPartners,onSponsorship}={}){
+ if(!promotionsDraftReady()||state.session?.support_mode||!state.session?.id||!uuid.test(event?.id)||!event?.can_manage||!['giveaway','sponsor'].includes(kind))return;
  if(!document.getElementById('kx-event-promotions-css')){const link=document.createElement('link');link.id='kx-event-promotions-css';link.rel='stylesheet';link.href=new URL('../../css/event-promotions-studio.css',import.meta.url).href;document.head.appendChild(link);}
  const eventId=event.id,context=captureCommerceContext({anchor:null});
- const sameScope=()=>context()&&releaseReady('eventPromotions2027');
+ const sameScope=()=>context()&&promotionsDraftReady();
  const title=kind==='giveaway'?C("sorteos_premium"):C("patrocinadores_premium");
  const modal=openDetail({title,subtitle:String(event.nombre||'KOMBAX Events'),body:'<div class="loading-card" role="status">'+esc(C("cargando_espacio"))+'</div>',width:'820px',closeMode:'back',className:'kx-event-promotions-modal'});
  const wrap=modal.wrap,host=wrap.querySelector('.detail-modal-body');
- let closed=false,busy=false,uncertain=false,fresh=event,items=[],editing=null;
+ let closed=false,busy=false,uncertain=false,fresh=event,items=[],editing=null,giveawayMount=null;
  const valid=()=>!closed&&wrap.isConnected&&sameScope();
  bindCommerceViewGuard(sameScope,modal);
- wrap.addEventListener('kx:modal-before-close',()=>{closed=true;},{once:true});
+ wrap.addEventListener('kx:modal-before-close',()=>{closed=true;giveawayMount?.dispose();giveawayMount=null;},{once:true});
  const args=(action,payload={})=>({p_event_id:eventId,p_action:action,p_payload:payload});
  const field=(name,title,type='text',extra='')=>'<label class="field"><span>'+esc(title)+'</span><input name="'+name+'" type="'+type+'" '+extra+' value="'+esc(type==='datetime-local'?localDate(editing?.[name]):editing?.[name]??(name==='prize_count'?1:''))+'"></label>';
  const area=(name,title,max)=>'<label class="field"><span>'+esc(title)+'</span><textarea name="'+name+'" maxlength="'+max+'" rows="3">'+esc(editing?.[name]||'')+'</textarea></label>';
@@ -52,7 +55,7 @@ export async function openEventPromotions(event,{kind='giveaway',onMedia,onPartn
  const errorCopy=e=>{const m=String(e?.message||'');if(m.includes('PROMOTION_CONFLICT'))return C('el_borrador_cambio_reabre_el_espacio_y_rev');if(m.includes('PROMOTION_LIMIT'))return C('se_alcanzo_el_limite_de_borradores_archiva');if(m.includes('SPONSOR_INVALID')||m.includes('SPONSOR_REQUIRED'))return C('selecciona_un_patrocinador_aceptado_de_est');if(m.includes('MEDIA_INVALID'))return C('selecciona_una_foto_visible_de_este_evento');if(m.includes('NOT_ENABLED')||m.includes('MANAGE_REQUIRED'))return C('revisa_los_permisos_del_organizador_o_soli');return null;};
  function setBusy(v){busy=v;host.querySelectorAll('button,input,textarea,select').forEach(el=>{el.disabled=v});host.querySelector('form')?.setAttribute('aria-busy',String(v));}
  function render(){
-  if(!valid())return;
+  if(!valid())return;giveawayMount?.dispose();giveawayMount=null;
   const sponsors=acceptedSponsors(fresh);
   const own=items.filter(x=>x.kind===kind);
   const sponsorCards=sponsors.map(s=>{const logo=safeHttps(s.logo_url||s.logo_url_externo);const count=items.filter(x=>x.kind==='sponsor'&&x.sponsor_id===s.id).length;const draws=items.filter(x=>x.kind==='giveaway'&&x.sponsor_id===s.id).length;return '<article class="card"><div class="kx-promo-sponsor-head">'+(logo?'<img loading="lazy" width="56" height="56" style="object-fit:contain" src="'+esc(logo)+'" alt="">':'')+'<div><strong>'+esc(label(s))+'</strong><p>'+esc(roleNames[s.rol])+' · '+count+' '+esc(C('activaciones'))+' · '+draws+' '+esc(C('sorteos'))+'</p></div></div><button type="button" class="btn btn-ghost btn-sm" data-new-sponsor="'+esc(s.id)+'">'+esc(C("crear_activacion"))+'</button></article>'}).join('');
@@ -66,8 +69,13 @@ export async function openEventPromotions(event,{kind='giveaway',onMedia,onPartn
    field('starts_at',C("inicio"),'datetime-local')+field('ends_at',C("cierre"),'datetime-local')+(kind==='giveaway'?field('draw_at',C("fecha_del_sorteo"),'datetime-local'):'')+
    '</div><p><small>'+esc(C("horas_en_la_zona_del_dispositivo_guardar_n"))+'</small></p><p role="alert" tabindex="-1" data-promo-error></p><div class="kx-promo-actions"><button class="btn btn-primary" type="submit">'+esc(C("guardar_borrador"))+'</button><button class="btn btn-ghost" type="button" data-promo-new>'+esc(C("nuevo_borrador"))+'</button></div></form></section>'+
    '<section class="card"><h3>'+esc(C('borradores'))+' ('+own.length+')</h3>'+(own.map(x=>'<article class="kx-promo-row"><div><strong>'+esc(x.title)+'</strong><p>'+esc(C('borrador'))+' · '+esc(sponsors.find(s=>s.id===x.sponsor_id)?label(sponsors.find(s=>s.id===x.sponsor_id)):C("organizador_marca_no_disponible"))+'</p></div><div class="kx-promo-actions"><button type="button" class="btn btn-ghost btn-sm" data-edit="'+esc(x.id)+'">'+esc(C("p_edit"))+'</button><button type="button" class="btn btn-ghost btn-sm" data-archive="'+esc(x.id)+'">'+esc(C("archivar"))+'</button></div></article>').join('')||'<p>'+esc(C("todavia_no_hay_borradores"))+'</p>')+'</section>';
+  if(kind==='giveaway'&&subject&&releaseReady('eventGiveawayLifecyclePreview')){
+   const lifecycleHost=document.createElement('section');host.appendChild(lifecycleHost);
+   void import('./event-giveaway-lifecycle.js').then(m=>{if(valid()&&lifecycleHost.isConnected&&m.giveawayPreviewReady())giveawayMount=m.mountEventGiveaway(lifecycleHost,{eventId,drafts:items,subject,isCurrent:valid});}).catch(()=>{});
+  }
   host.querySelector('[data-promo-partners]').onclick=()=>{if(valid())onPartners?.(fresh)};
   host.querySelector('[data-promo-proposals]').onclick=()=>{if(valid())onSponsorship?.(fresh)};
+  if(kind==='sponsor'&&sponsorPreviewReady()){const b=document.createElement('button');b.type='button';b.className='btn btn-primary';b.dataset.sponsorWorkspace='';b.textContent=sponsorWorkspaceCopy('title');host.querySelector('[data-promo-proposals]').parentElement.appendChild(b);b.onclick=async()=>{if(!valid())return;try{const m=await import('./event-sponsor-workspace.js');if(valid())await m.openEventSponsorWorkspace({event:fresh});}catch{if(valid())toast(sponsorWorkspaceCopy('unavailable'),'error');}};}
   host.querySelector('[data-promo-media]').onclick=()=>{if(valid())onMedia?.(fresh)};
   host.querySelector('[data-promo-refresh]').onclick=async()=>{if(busy||!valid())return;try{const next=await repos.kombaxEvents.detail(eventId);if(!valid())return;if(!next?.can_manage||next.id!==eventId){closed=true;host.replaceChildren();toast(C('revisa_los_permisos_del_organizador_o_soli'),'error');return;}fresh=next;const select=host.querySelector('[name="media_id"]'),value=select.value;editing={...(editing||{}),media_id:value};select.innerHTML=mediaOptions();}catch{if(valid())error(C("no_se_pudieron_actualizar_las_fotos"));}};
   host.querySelector('[data-promo-new]').onclick=()=>{editing=null;render()};

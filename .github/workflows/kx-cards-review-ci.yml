@@ -107,9 +107,11 @@ jobs:
               p=pathlib.Path(f)
               if not p.is_file() or p.is_symlink(): raise SystemExit('Unsafe scan path')
               sha.update((f+'\0'+hashlib.sha256(p.read_bytes()).hexdigest()+'\0').encode())
+          import re
+          build=re.search(r'build:\s*(\d+)',pathlib.Path('web/config.js').read_text()).group(1)
           result=[
-            '# Escaneo de secretos del candidato KOMBAX 20232',
-            'Build: 20232',
+            '# Escaneo de secretos del candidato KOMBAX '+build,
+            'Build: '+build,
             'Commit analizado: '+d['ref'],
             'Huella SHA256 de cobertura: '+sha.hexdigest(),
             'Resultado: PASS',
@@ -171,6 +173,10 @@ jobs:
           node scripts/test-event-ticket-camera-browser.cjs || status=1
           node scripts/test-event-sport-qr-camera-browser.cjs || status=1
           node scripts/test-event-promotions-draft-browser.cjs || status=1
+          node scripts/test-event-promotions-owner-browser.cjs || status=1
+          node scripts/test-event-giveaway-lifecycle-browser.cjs || status=1
+          node scripts/test-event-sponsor-workspace-browser.cjs || status=1
+          node scripts/test-event-promotions-integrated-browser.cjs || status=1
           node scripts/test-credential-qr-reader-browser.cjs || status=1
           node scripts/test-event-information-groups-browser.cjs || status=1
           node scripts/test-directory-web-portrait-browser.cjs || status=1

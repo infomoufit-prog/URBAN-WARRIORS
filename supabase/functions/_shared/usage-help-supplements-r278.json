@@ -660,7 +660,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 4,
-          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f"
+          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea"
         }
       ],
       "review_status": "source_reviewed"
@@ -704,7 +704,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 4,
-          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f"
+          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -776,8 +776,8 @@
       "sources": [
         {
           "path": "web/js/modules/brand-business.js",
-          "line": 18,
-          "sha256": "9a3e4aff614b8034d992e39f625daa9d7870fd798f0237fa35b4fd18990e3fd5"
+          "line": 20,
+          "sha256": "580469b6ce157c89e70dd2b46efb0a2c7eaa2161f079eaa36b463519258aeaa9"
         },
         {
           "path": "web/js/ui/brand-home.js",

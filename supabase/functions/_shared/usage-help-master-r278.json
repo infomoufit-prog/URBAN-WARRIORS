@@ -1005,7 +1005,7 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f",
+          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea",
           "line": 925
         },
         {
@@ -2560,7 +2560,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f",
+          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea",
           "line": 925
         },
         {
@@ -2639,7 +2639,8 @@
         "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
         "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
-        "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido."
+        "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido.",
+        "El espacio de patrocinio de un evento requiere que el organizador vincule y autorice la marca exacta. La colaboración privada y su revisión están en fase de vista previa; no permiten acceder a datos de otros patrocinadores o participantes."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2666,8 +2667,8 @@
         },
         {
           "path": "web/js/modules/brand-business.js",
-          "sha256": "9a3e4aff614b8034d992e39f625daa9d7870fd798f0237fa35b4fd18990e3fd5",
-          "line": 92
+          "sha256": "580469b6ce157c89e70dd2b46efb0a2c7eaa2161f079eaa36b463519258aeaa9",
+          "line": 94
         },
         {
           "path": "web/js/ui/brand-home.js",
@@ -3477,7 +3478,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f",
+          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea",
           "line": 925
         },
         {
@@ -3517,7 +3518,8 @@
         "En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.",
         "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes.",
         "En Mis Eventos del organizador filtra todos, borradores, publicados, cancelados e historial. Si no está habilitada la creación, selecciona una identidad autorizada o solicita el servicio correspondiente; no des por aprobada la solicitud.",
-        "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo."
+        "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo.",
+        "Los complementos Sorteos y Patrocinadores se preparan en Gestionar evento, solo cuando Owner conceda acceso al evento y el complemento esté habilitado. Guardar un borrador no publica, cobra ni elige un ganador. El ciclo público gratuito y las propuestas del patrocinador están reservados a revisión aislada; no se ofrecen como activos en producción."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -3538,7 +3540,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f",
+          "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea",
           "line": 925
         },
         {

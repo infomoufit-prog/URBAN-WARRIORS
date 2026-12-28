@@ -1,3 +1,5 @@
+import {sponsorPreviewReady} from '../core/event-sponsor-preview.js';
+import {sponsorWorkspaceCopy} from '../i18n/event-sponsor-workspace-copy.js';
 import { getLocale as kxGetLocale } from '../i18n/index.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
@@ -187,6 +189,7 @@ export async function openBrandBusinessHub(profile,{focus='overview',onBack,onNa
  };
  wrap.querySelector('#brand-discovery-run').onclick=()=>runDiscovery();
  wrap.querySelector('#brand-sponsorship-discover').onclick=()=>runDiscovery('event');
+ if(access.edit&&access.active&&sponsorPreviewReady()){const b=document.createElement('button');b.type='button';b.className='btn btn-primary';b.dataset.sponsorWorkspace='';b.textContent=sponsorWorkspaceCopy('title');wrap.querySelector('#brand-sponsorship-discover').parentElement.appendChild(b);b.onclick=async()=>{if(!valid())return;try{const m=await import('../ui/event-sponsor-workspace.js');if(valid())await m.openEventSponsorWorkspace({brandId:id});}catch{if(valid())toast(sponsorWorkspaceCopy('unavailable'),'error');}};}
  wrap.querySelectorAll('[data-brand-report]').forEach(button=>button.onclick=async()=>{
   if(!valid())return;button.disabled=true;
   try{const latest=await read();if(JSON.stringify(latest.analytics)!==JSON.stringify(ws.analytics)||JSON.stringify(brandCharts(latest))!==JSON.stringify(brandCharts(ws))){toast(L('changed'));return refresh('analytics');}

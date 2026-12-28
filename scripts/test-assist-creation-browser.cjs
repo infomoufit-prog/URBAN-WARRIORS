@@ -1,5 +1,7 @@
 const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {isolateAppBootstrap}=require('./isolated-app-bootstrap.cjs');
+const isolatedAppSource=isolateAppBootstrap(fs.readFileSync(path.resolve('web/js/app.js'),'utf8'),{exposeNavigation:false});
 const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
 for(const width of [390,540,768,1280]){
@@ -13,7 +15,7 @@ for(const width of [390,540,768,1280]){
    const p=args.p_payload;assert.equal(p.workspace_club_id,active.club);assert.equal(p.sujeto_tipo,active.club?'club':'perfil_directo');assert.equal(p.sujeto_id,active.organizer);assert.equal(p.estado,'borrador');assert.equal(p.visibilidad,'invitacion');assert.equal(p.ticket_precio_desde,null);assert.equal(p.tickets_url,null);
    await page.evaluate(row=>window.calls.push(row),{op:'event',p,request:args.p_request_id,name:'app_kombax_eventos_mutate_v253'});
    return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,backend_version:'1.6.0',operation:'event.save',request_id:args.p_request_id,data:{id:active.club?'88888888-8888-4888-8888-888888888888':'99999999-9999-4999-8999-999999999999'}})});
-  }if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<main id="app"><div id="main-view"></div></main>'});const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});if(u.pathname==='/js/app.js'){const src=fs.readFileSync(f,'utf8').replace(/\nboot\(\);\s*$/,'');return r.fulfill({body:src,contentType:'text/javascript'});}return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
+  }if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<main id="app"><div id="main-view"></div></main>'});const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});if(u.pathname==='/js/app.js'){const src=isolatedAppSource;return r.fulfill({body:src,contentType:'text/javascript'});}return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
  await page.goto('http://127.0.0.1:4189/');
  await page.evaluate(async()=>{
   const {setLocale}=await import('/js/i18n/index.js');setLocale('es',{persist:false});

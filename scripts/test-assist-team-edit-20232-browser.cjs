@@ -1,6 +1,6 @@
 const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve('web');const fixture=`
-const {state}=await import('/js/core/state.js');const {backend}=await import('/js/core/backend.js');const {repos}=await import('/js/core/repositories.js');const {renderUsers}=await import('/js/modules/admin.js');const {renderWorkScopes}=await import('/js/modules/work-scopes.js');
+const {setLocale}=await import('/js/i18n/index.js');setLocale('es');const {state}=await import('/js/core/state.js');const {backend}=await import('/js/core/backend.js');const {repos}=await import('/js/core/repositories.js');const {renderUsers}=await import('/js/modules/admin.js');const {renderWorkScopes}=await import('/js/modules/work-scopes.js');
 const id=n=>'11111111-1111-4111-8111-'+String(n).padStart(12,'0'),club=id(1),actor=id(2),team=id(3),student=id(4),scope=id(5),invite=id(6);state.session={id:actor,club_id:club,scope:'club',rol:'direccion',active_club_role:'direccion',club:{nombre:'Club test',slug:'club-test'}};state.route='users';window.UW_CONFIG.release.backendCapabilities.assistTeamEdit20232=true;
 let role='monitor',invites=[],scopeRows=[{id:scope,nombre:'Scope test',activo:true,tipo:'monitor',equipo:[],socios:[],grupos:[]}];const writes=[],mails=[];
 const teamRow=()=>({club_id:club,perfil_id:team,rol:role,coordinacion:false,activo:true,perfiles:{id:team,nombre:'Team',apellidos:'Test'},creado_en:'2026-01-01'});

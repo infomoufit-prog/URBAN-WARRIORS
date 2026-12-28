@@ -36,8 +36,19 @@ await renderFinance();(await import('/js/ui/usage-help.js')).installUsageHelp({c
   const exp=page.locator('#modal-layer form').last();
   assert.equal(await exp.locator('[name=vat],[name=provider_tax_id],[name=invoice_number]').count(),0);
   for(const [name,value] of Object.entries({provider:'Fixture paid',concept:'Fixture expense',amount:'7.25',reason:'No mandatory document in test fixture'}))await exp.locator('[name='+name+']').fill(value);
+  // Test actual native form validation before and after the explicit confirmation.
+  // This is not a requestSubmit bypass: use the same visible CTA and verify its event.
+  await exp.evaluate(form=>{window.qa.expenseEvents={submit:0,invalid:[]};form.addEventListener('submit',()=>window.qa.expenseEvents.submit++);form.addEventListener('invalid',e=>window.qa.expenseEvents.invalid.push(e.target.name),true);});
   await exp.locator('button[type=submit]').click();assert.equal(await page.evaluate(()=>window.qa.writes.length),2);
-  await exp.locator('[name=confirm]').check();await exp.locator('button[type=submit]').click();await page.waitForFunction(()=>window.qa.writes.length===3);
+  assert.deepEqual(await page.evaluate(()=>window.qa.expenseEvents),{submit:0,invalid:['confirm']});
+  await exp.locator('[name=confirm]').check();
+  assert.equal(await exp.locator('[name=confirm]').isChecked(),true);
+  const validity=await exp.evaluate(form=>Array.from(form.elements).filter(e=>e.willValidate&&!e.validity.valid).map(e=>({name:e.name,message:e.validationMessage})));
+  assert.deepEqual(validity,[],'Confirmed expense form must be natively valid');
+  await exp.locator('button[type=submit]').click();
+  try{await page.waitForFunction(()=>window.qa.writes.length===3);}
+  catch(error){const diagnostic=await page.evaluate(()=>({events:window.qa.expenseEvents,writes:window.qa.writes.map(x=>Array.isArray(x)?x[0]:x),alert:document.querySelector('[data-expense-alert]')?.textContent||'',invalid:Array.from(document.querySelectorAll('#modal-layer :invalid')).map(e=>e.name).filter(Boolean)}));throw new Error('Expense confirmation did not record exactly one RPC: '+JSON.stringify(diagnostic),{cause:error});}
+  assert.equal(await page.evaluate(()=>window.qa.expenseEvents.submit),1);
   await page.waitForSelector('#kx-fin-new-expense');
   assert.match(await page.locator('#modal-layer').innerText(),/Gasto interno registrado/);assert.match(await page.locator('#modal-layer').innerText(),/Sin desglose fiscal determinado/);assert.equal(await page.locator('#modal-layer [data-expense-doc]').count(),0);
   const x=(await page.evaluate(()=>window.qa.writes))[2];assert.equal(x[0],'app_kx_finance_internal_expense_v1');assert.equal(x[1].p_payload.amount,'7.25');assert.equal(x[1].p_confirm,true);

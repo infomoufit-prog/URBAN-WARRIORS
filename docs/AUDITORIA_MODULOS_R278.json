@@ -245,39 +245,33 @@
     },
     {
       "path": "web/js/modules/brand-business.js",
-      "sha256": "9a3e4aff614b8034d992e39f625daa9d7870fd798f0237fa35b4fd18990e3fd5",
-      "lines": 232,
+      "sha256": "580469b6ce157c89e70dd2b46efb0a2c7eaa2161f079eaa36b463519258aeaa9",
+      "lines": 235,
       "exports": [
         {
           "name": "openBrandBusinessHub",
-          "line": 92
+          "line": 94
         },
         {
           "name": "openBrandCollaborationCenter",
-          "line": 211
-        },
-        {
-          "name": "openClubBrandCollaborationSettings",
           "line": 214
         },
         {
+          "name": "openClubBrandCollaborationSettings",
+          "line": 217
+        },
+        {
           "name": "openEventBrandSponsorshipSettings",
-          "line": 224
+          "line": 227
         }
       ],
       "repositories": [
-        "brandBusiness.discovery",
-        "brandBusiness.inbox",
-        "brandBusiness.mutate",
-        "brandBusiness.openCampaigns",
-        "brandBusiness.preferences",
-        "brandBusiness.saveTargetPreferences",
-        "brandBusiness.targetPreferences",
-        "brandBusiness.workspace",
-        "kombaxProfiles.managers",
-        "kombaxProfiles.operationsAccess"
+        "brandBusiness",
+        "kombaxProfiles"
       ],
       "imports": [
+        "../core/event-sponsor-preview.js",
+        "../i18n/event-sponsor-workspace-copy.js",
         "../i18n/index.js",
         "../i18n/formatters.js",
         "../core/repositories.js",
@@ -2768,8 +2762,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f",
-      "lines": 1786,
+      "sha256": "13636e9aa8a65c054137cc2aecb637c206fbcb45edd5b8ad6dcdc617b897caea",
+      "lines": 1806,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -2789,19 +2783,19 @@
         },
         {
           "name": "openEvent",
-          "line": 1468
+          "line": 1470
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1666
+          "line": 1686
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1763
+          "line": 1783
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1778
+          "line": 1798
         }
       ],
       "repositories": [
@@ -3633,70 +3627,21 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "bcad4ca8342d4bd3b01191fc702130c68e05b238241dc95504f590ffcee011e6",
-      "lines": 523,
+      "sha256": "7c0f5ccdd32c5309fecff6348e5981a87872620100636ef4c14b1affacb72d8b",
+      "lines": 525,
       "exports": [
         {
           "name": "renderPlatformAdmin",
-          "line": 441
+          "line": 442
         }
       ],
       "repositories": [
-        "commercial.requestPlan",
-        "kombaxSocial.moderate",
-        "platformAdmin.activateCommercialPlan",
-        "platformAdmin.aiCreditGrant",
-        "platformAdmin.aiMetrics",
-        "platformAdmin.application",
-        "platformAdmin.clientIncidents",
-        "platformAdmin.club",
-        "platformAdmin.commercialRequests",
-        "platformAdmin.commercialServiceReview",
-        "platformAdmin.commercialServices",
-        "platformAdmin.createClub",
-        "platformAdmin.dashboard",
-        "platformAdmin.decideCommercialEntitlement",
-        "platformAdmin.deletionQueue",
-        "platformAdmin.entities",
-        "platformAdmin.entityDetail",
-        "platformAdmin.entitySessionEnd",
-        "platformAdmin.entitySessionStart",
-        "platformAdmin.entityStatus",
-        "platformAdmin.executeDeletion",
-        "platformAdmin.founderBenefit",
-        "platformAdmin.marketplace",
-        "platformAdmin.marketplaceBuyerDetail",
-        "platformAdmin.marketplaceBuyerReview",
-        "platformAdmin.marketplaceSellerReview",
-        "platformAdmin.metrics",
-        "platformAdmin.ownerAgentChat",
-        "platformAdmin.ownerAgentConversation",
-        "platformAdmin.ownerAgentConversations",
-        "platformAdmin.ownerAgentDocumentUpload",
-        "platformAdmin.ownerAgents",
-        "platformAdmin.ownerAlerts",
-        "platformAdmin.ownerInsights",
-        "platformAdmin.ownerReport",
-        "platformAdmin.pilotAssign",
-        "platformAdmin.pilotMetrics",
-        "platformAdmin.pilotReadiness",
-        "platformAdmin.pilotRequests",
-        "platformAdmin.professionalCredentialQueue",
-        "platformAdmin.professionalCredentialReview",
-        "platformAdmin.profiles",
-        "platformAdmin.rejectCommercialPlan",
-        "platformAdmin.releaseContract",
-        "platformAdmin.reviewApplication",
-        "platformAdmin.reviewDeletion",
-        "platformAdmin.setModerator",
-        "platformAdmin.setPilotReadiness",
-        "platformAdmin.setProfileService",
-        "platformAdmin.setTeamPermission",
-        "platformAdmin.setVerifier",
-        "platformAdmin.supportAudit",
-        "platformAdmin.verificationDocumentUrl"
+        "commercial",
+        "kombaxSocial",
+        "platformAdmin"
       ],
       "imports": [
+        "../i18n/event-promotions-owner-copy.js",
         "../ui/owner-command-center.js",
         "../i18n/owner-analytics-visual-copy.js",
         "../core/owner-analytics-visuals.js",
@@ -3719,11 +3664,7 @@
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "./public-profile.js",
-        "../core/owner-dashboard-report.js",
-        "../ui/sport-id-owner.js",
-        "../ui/club-card.js",
-        "./owner-agent-approvals.js"
+        "./public-profile.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -5275,7 +5216,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "4689516ac1133c699d2bd1ab54e611850f90b007d63da18497328abfb862b509"
+      "sha256": "1965044bc1b769e7c8ed3ea59513f1e255da291cd418696a4a3f580303196315"
     },
     {
       "path": "web/js/app.js",
