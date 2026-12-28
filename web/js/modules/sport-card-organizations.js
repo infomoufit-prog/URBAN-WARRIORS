@@ -1,3 +1,4 @@
+import {memberSportCopy as MS} from '../i18n/member-sport-record-copy.js';
 import {sportRecordCopy as recordCopy} from '../i18n/sport-record-copy.js';
 import {accountContextKey} from '../core/account-context.js';
 import { state } from '../core/state.js';
@@ -125,6 +126,10 @@ export async function openClubFighterDrafts(clubId){
       const updated=await refresh();if(!live())return;
       if(verify)msg.textContent=verify(result,updated)?F('draftSaved'):F('draftUnconfirmed');
     }catch(error){if(live()&&turn===generation){msg.textContent=draftError(error);b.disabled=false;}}};actions.append(b);};
+    if(releaseReady('memberSportRecord20237')){
+      const internal=document.createElement('button');internal.type='button';internal.className='btn btn-primary btn-sm';internal.dataset.memberSportRecord='';internal.textContent=MS('entry');internal.onclick=()=>{if(live())void import('./member-sport-record.js').then(m=>live()&&m.openMemberSportRecord(clubId,row.id));};actions.append(internal);
+      if(row.eligibility==='minor')meta.textContent=MS('minorPrivate');
+    }
     const hasDraft=row.status==='requested'&&isId(row.draft_id);
     const editable=row.eligibility!=='minor'&&(row.can_propose===true||hasDraft&&row.can_edit!==false);
     if(editable){

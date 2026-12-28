@@ -1,0 +1,26 @@
+import {state} from '../core/state.js';
+import {backend} from '../core/backend.js';
+import {accountContextKey} from '../core/account-context.js';
+import {releaseReady} from '../core/release-readiness.js';
+import {openDetail} from '../ui/components.js';
+import {esc} from '../core/utils.js';
+import {memberSportCopy as T} from '../i18n/member-sport-record-copy.js';
+const id=x=>typeof x==='string'&&/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(x);
+const fields=[['sporting_name','name','text',100],['discipline','discipline','text',80],['category_kg','weight','number'],['fights','fights','number'],['wins','wins','number'],['losses','losses','number'],['draws','draws','number'],['no_contests','nc','number']];
+export async function openMemberSportRecord(club,socio){
+ const session=state.session,context=accountContextKey(session);
+ if(!releaseReady('memberSportRecord20237')||!id(club)||!id(socio)||session?.club_id!==club||session.support_mode||!['direccion','secretaria'].includes(session.rol))return;
+ const {wrap}=openDetail({title:T('title'),subtitle:T('subtitle'),body:'<p data-msr-status role="status">'+esc(T('loading'))+'</p><div data-msr-host></div>'});
+ const live=()=>wrap.isConnected&&state.session===session&&accountContextKey(state.session)===context&&releaseReady('memberSportRecord20237');
+ const host=wrap.querySelector('[data-msr-host]'),status=wrap.querySelector('[data-msr-status]'),args={p_club:club,p_socio:socio};
+ const valid=r=>r?.member===socio&&r.private===true&&Number.isSafeInteger(r.revision)&&r.revision>=0;
+ function render(r){if(!live()||!valid(r))return;host.replaceChildren();status.textContent='';
+  const heading=document.createElement('h3');heading.textContent=r.name+' · '+T('amateur');host.append(heading);
+  if(!r.editable){status.textContent=T(r.canonical?'canonical':'unavailable');}
+  const form=document.createElement('form');form.dataset.msrForm='';form.style.display='grid';form.style.gap='.7rem';
+  for(const [key,copy,type,max] of fields){const label=document.createElement('label'),input=document.createElement('input');label.textContent=T(copy);input.name=key;input.type=type;input.style.width='100%';input.style.boxSizing='border-box';input.value=r.record?.[key]??(key==='sporting_name'&&!r.record?r.name:'');input.disabled=!r.editable;if(type==='text'){input.required=true;input.maxLength=max;}else{input.min=key==='category_kg'?'0.01':'0';input.max=key==='category_kg'?'400':'99999';input.step=key==='category_kg'?'.01':'1';}label.append(input);form.append(label);}
+  if(r.editable){const button=document.createElement('button');button.type='submit';button.className='btn btn-primary';button.textContent=T('save');form.append(button);form.onsubmit=async e=>{e.preventDefault();if(!live()||button.disabled)return;const f=new FormData(form),num=k=>f.get(k)===''?null:Number(f.get(k)),val=k=>String(f.get(k)||'').trim();const payload={...args,p_revision:r.revision,p_name:val('sporting_name'),p_discipline:val('discipline'),p_weight:num('category_kg'),p_fights:num('fights'),p_wins:num('wins'),p_losses:num('losses'),p_draws:num('draws'),p_nc:num('no_contests')};const results=[payload.p_wins,payload.p_losses,payload.p_draws,payload.p_nc];if(!payload.p_name||!payload.p_discipline||results.some(x=>x!==null)&&(payload.p_fights===null||results.reduce((a,x)=>a+(x||0),0)>payload.p_fights)){status.textContent=T('invalid');return;}button.disabled=true;try{const saved=await backend.globalWriteRpc('kx_club_member_sport_record_save_20237',payload,live);if(!live())return;if(!valid(saved)||saved.revision!==r.revision+1)throw Error('UNCONFIRMED');const checked=await backend.globalReadRpc('kx_club_member_sport_record_read_20237',args);if(!live())return;const expected={sporting_name:payload.p_name,discipline:payload.p_discipline,category_kg:payload.p_weight,fights:payload.p_fights,wins:payload.p_wins,losses:payload.p_losses,draws:payload.p_draws,no_contests:payload.p_nc};if(!valid(checked)||checked.revision!==saved.revision||!Object.entries(expected).every(([k,v])=>checked.record?.[k]===v))throw Error('UNCONFIRMED');render(checked);status.textContent=T('saved');}catch(error){if(live()){status.textContent=T(String(error?.message||'').includes('STALE')?'stale':'unavailable');button.disabled=false;}}};}
+  host.append(form);
+ }
+ try{const result=await backend.globalReadRpc('kx_club_member_sport_record_read_20237',args);if(!live())return;if(!valid(result))throw Error();render(result);}catch{if(live())status.textContent=T('unavailable');}
+}
