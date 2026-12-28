@@ -49,7 +49,7 @@ try{
  ok('all failed operations preserve open request and no membership',await q("select estado='abierta' v from kombax_club_interest_threads_r58 where id=$1",[thread])&&await q('select count(*)=0 v from socios where club_id=$1 and perfil_id=$2',[club,adult]));
  await db.exec(`insert into socios(id,club_id,estado,nombre,apellidos,email,kombax_acceso_estado) values('${u(88)}','${club}','activo','Different name','QA','adult@example.invalid','sin_activar');`);
  await fail('exact email in another record cannot be ignored to create or mis-link',()=>resolve(thread,hist),/EXPLICIT_EXISTING_STUDENT_REVIEW_REQUIRED/);
- await db.query('update socios set perfil_id=$1 where id=$2',[otherAccount,u(88)]);
+ await db.query('update socios set perfil_id=$1 where id=$2',[u(86),u(88)]);
  await fail('exact email already attached to other account cannot be mis-linked',()=>resolve(thread,hist),/EMAIL_MISMATCH/);
  await db.query('delete from socios where id=$1',[u(88)]);
  const linked=await resolve(thread,hist);
