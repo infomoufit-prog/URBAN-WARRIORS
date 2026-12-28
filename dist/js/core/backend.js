@@ -1,3 +1,4 @@
+import {releaseWebPush} from './web-push.js';
 import {makeStudentInvitationHint} from './club-invite-entry.js';
 import {PLATFORM_LEGAL_VERSIONS,platformLegalIntent,matchingPlatformLegalIntent} from './platform-legal-intent.js';
 import { SupabaseClient, AuthExpiredError } from './supabase.js';
@@ -650,6 +651,9 @@ export const backend={
   hasCapability(operation){return state.can(operation)},
   async signOut({preserveTrace=false}={}){
     const prior=state.session;
+    if(prior?.id&&client.session?.access_token){
+      try{await releaseWebPush({rpc:(name,args)=>client.rpc(name,args)});}catch{console.warn('WEB_PUSH_RELEASE_UNCONFIRMED');}
+    }
     if(prior?.id&&!prior.support_mode&&client.session?.access_token){
       try{
         const native=window.UrbanWarriorsNative, token=String(native?.getPushToken?.()||'').trim();

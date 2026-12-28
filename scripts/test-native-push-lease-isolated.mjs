@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {claimLegacyNative,runLegacyNative,FcmRejected,requireFcmAcceptance} from '../supabase/functions/_shared/legacy-native-lease.mjs';
+const {PGlite}=createRequire(import.meta.url)('@electric-sql/pglite');
+const db=new PGlite(),run=sql=>db.exec(sql),q=async(sql,params=[])=>(await db.query(sql,params)).rows;
+await run(readFileSync(new URL('./fixtures/web-push-schema-only.sql',import.meta.url),'utf8'));
+await run('alter table public.notificaciones add primary key(id)');
+await run(readFileSync(new URL('../supabase/deploy/core_20234_web_push_REVIEW.sql',import.meta.url),'utf8'));
+await run(readFileSync(new URL('../supabase/deploy/core_20234_native_push_lease_REVIEW.sql',import.meta.url),'utf8'));
+const id=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`,A=id(1),B=id(2),club=id(3),device=id(4),other=id(5);
+await run(`insert into auth.users(id,is_anonymous) values('${A}',false),('${B}',false);insert into public.clubes(id,activo) values('${club}',true);insert into public.miembros_club(club_id,perfil_id,activo,rol) values('${club}','${A}',true,'alumno'),('${club}','${B}',true,'alumno');insert into public.dispositivos_push(id,club_id,perfil_id,activo,plataforma,token,creado_en,ultimo_uso) values('${device}','${club}','${A}',true,'android','synthetic-A',now(),now()),('${other}','${club}','${B}',true,'android','synthetic-B',now(),now());`);
+const add=async(n,{attempts=0,read=false,cycle='activo',when='now()',profile=A}={})=>run(`insert into public.notificaciones(id,club_id,perfil_id,tipo,ciclo_estado,leida,creado_en,programada_para,push_intentos) values('${id(n)}','${club}','${profile}','cuota','${cycle}',${read},now(),${when},${attempts});`);
+const claim=async(n)=>(await q('select public.app_kx_legacy_native_claim_internal_v1($1) as r',[id(n)]))[0].r;
+const begin=async(n,lease,d=device)=>(await q('select public.app_kx_legacy_native_begin_internal_v1($1,$2,$3) as r',[id(n),lease,d]))[0].r;
+const finish=async(n,lease,result)=>(await q('select public.app_kx_legacy_native_finish_internal_v1($1,$2,$3) as r',[id(n),lease,result]))[0].r;
+const row=async(n)=>(await q('select push_intentos,push_enviado_en,push_error,leida,ciclo_estado from public.notificaciones where id=$1',[id(n)]))[0];
+await add(10);assert.equal(await claim(10),null);
+await run('update kx_web_push_private.config set legacy_native_enabled=true');
+// Competing asynchronous claim calls from both synthetic worker identities.
+// PGlite serializes its DB connection; the SQL locks canonical row FOR UPDATE
+// and lease PK across real PostgreSQL transactions. No provider traffic used.
+const claims=await Promise.all(Array.from({length:20},()=>claim(10)));
+const lease=claims.find(Boolean);assert.ok(lease);assert.equal(claims.filter(Boolean).length,1);
+assert.equal(await begin(10,id(99)),null);assert.equal(await begin(10,lease,other),null);
+assert.equal(await begin(10,lease),'synthetic-A');assert.equal((await row(10)).push_intentos,1);
+assert.equal(await begin(10,lease),'synthetic-A');assert.equal((await row(10)).push_intentos,1);
+assert.equal(await finish(10,id(99),'accepted'),false);assert.equal(await finish(10,lease,'accepted'),true);
+assert.ok((await row(10)).push_enviado_en);assert.equal((await row(10)).leida,false);assert.equal((await row(10)).ciclo_estado,'activo');assert.equal(await claim(10),null);
+await add(11);const expiredClaim=await claim(11);await run(`update kx_web_push_private.legacy_native_leases set expires_at=now()-interval '1 second' where notification_id='${id(11)}';`);
+const renewed=await claim(11);assert.ok(renewed);assert.notEqual(renewed,expiredClaim);assert.equal(await begin(11,expiredClaim),null);assert.equal((await row(11)).push_intentos,0);
+assert.equal(await begin(11,renewed),'synthetic-A');await run(`update kx_web_push_private.legacy_native_leases set expires_at=now()-interval '1 second' where notification_id='${id(11)}';`);
+assert.equal(await claim(11),null);assert.equal((await row(11)).push_error,'delivery_outcome_unknown');assert.equal((await row(11)).push_intentos,5);assert.equal((await row(11)).push_enviado_en,null);assert.equal(await finish(11,renewed,'failed'),false);assert.equal(await finish(11,renewed,'accepted'),true);assert.ok((await row(11)).push_enviado_en);
+await add(12,{attempts:4});const final=await claim(12);assert.ok(final);assert.equal(await begin(12,final),'synthetic-A');assert.equal(await finish(12,final,'failed'),true);assert.equal((await row(12)).push_intentos,5);assert.equal(await claim(12),null);assert.equal((await row(12)).push_enviado_en,null);
+await add(13);const failed=await claim(13);assert.ok(failed);assert.equal(await finish(13,failed,'no_active_push_devices'),true);assert.equal((await row(13)).push_intentos,1);assert.ok(await claim(13));
+await add(14,{cycle:'archivado'});assert.equal(await claim(14),null);await add(15,{read:true});assert.equal(await claim(15),null);await add(16,{when:"now()+interval '1 hour'"});assert.equal(await claim(16),null);
+await add(17);const muted=await claim(17);await run(`insert into kx_web_push_private.preferences(account_id,category,enabled) values('${A}','finance',false)`);assert.equal(await begin(17,muted),null);assert.equal(await finish(17,muted,'preferences_disabled'),true);assert.equal((await row(17)).push_enviado_en,null);await run('delete from kx_web_push_private.preferences');
+await add(18);const read=await claim(18);await run(`insert into public.notificaciones_lecturas(notificacion_id,perfil_id,leida_en) values('${id(18)}','${A}',now());`);assert.equal(await begin(18,read),null);assert.equal(await finish(18,read,'revoked'),true);
+await add(19);const revoked=await claim(19);await run(`update public.miembros_club set activo=false where perfil_id='${A}'`);assert.equal(await begin(19,revoked),null);await run(`update public.miembros_club set activo=true where perfil_id='${A}'`);
+await run(`update public.notificaciones set tipo='aviso_cobro' where id='${id(19)}';insert into public.configuracion_avisos_cuota(club_id,canal_push) values('${club}',false);`);assert.equal(await begin(19,revoked),null);
+await run("delete from public.configuracion_avisos_cuota");
+assert.equal((await q("select has_function_privilege('authenticated','public.app_kx_legacy_native_claim_internal_v1(uuid)','EXECUTE') as allowed"))[0].allowed,false);
+assert.equal((await q("select has_function_privilege('anon','public.app_kx_legacy_native_begin_internal_v1(uuid,uuid,uuid)','EXECUTE') as allowed"))[0].allowed,false);
+assert.equal((await q("select has_table_privilege('authenticated','kx_web_push_private.legacy_native_leases','SELECT') as allowed"))[0].allowed,false);
+// Transport mocked; missing SQL or closed gate must not invoke send.
+const noDb={rpc:async()=>({data:null,error:{code:'PGRST202'}})};assert.equal(await claimLegacyNative(noDb,id(99)),null);
+let calls=0;assert.equal((await runLegacyNative({db:noDb,notificationId:id(99),lease:null,targets:[{id:device}],send:async()=>{calls++}})).result,'unclaimed');assert.equal(calls,0);
+const transportDb={rpc:async(name)=>({error:null,data:name.includes('begin')?'synthetic-token':true})};
+let revokedCount=0;let outcome=await runLegacyNative({db:transportDb,notificationId:id(10),lease:id(100),targets:[{id:device},{id:other}],send:async()=>{calls++;return true},deactivate:async()=>{}});
+assert.equal(calls,1);assert.equal(outcome.result,'accepted');assert.equal(outcome.accepted,1);
+outcome=await runLegacyNative({db:transportDb,notificationId:id(10),lease:id(100),targets:[{id:device}],send:async()=>{throw new FcmRejected(404,true)},deactivate:async()=>{revokedCount++}});
+assert.equal(outcome.result,'failed');assert.equal(revokedCount,1);
+outcome=await runLegacyNative({db:transportDb,notificationId:id(10),lease:id(100),targets:[{id:device}],send:async()=>{throw Error('network timeout')}});
+assert.equal(outcome.result,'delivery_outcome_unknown');assert.equal(outcome.accepted,0);
+await assert.rejects(requireFcmAcceptance(new Response(JSON.stringify({error:{details:[{errorCode:'UNREGISTERED'}]}}),{status:404})),/FCM_UNREGISTERED/);
+await assert.rejects(requireFcmAcceptance(new Response('{"error":"unavailable"}',{status:503})),/OUTCOME_UNKNOWN/);
+assert.equal((await requireFcmAcceptance(new Response('{"name":"synthetic"}',{status:200}))).name,'synthetic');
+const sources=['notification-dispatch','payment-reminders'].map(name=>readFileSync(new URL('../supabase/functions/'+name+'/index.ts',import.meta.url),'utf8'));
+for(const src of sources){assert.ok(src.includes('claimLegacyNative(supabase,notification.id)'));assert.ok(src.includes('runLegacyNative({'));assert.ok(src.includes("lt('push_intentos',5)"));assert.ok(!/\.from\('notificaciones'\)\s*\.update\(/.test(src));}
+console.log('PASS competing claims, lease recovery/stale token/unknown outcome, max attempts, role/read/pref gates, explicit rejection, acceptance vs unknown, fail-closed worker contracts');
+await db.close();

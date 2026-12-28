@@ -1,3 +1,4 @@
+import {markPushSeen} from '../core/web-push.js';
 import {validateCheckoutLines} from '../core/showcase-cart-readiness.js';
 import {captureCommerceContext,requireCommerceContext,checkoutDestination,checkoutEligible,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import {transferRequestAvailable,openTransferRequest,openTransferRequests,transferRequestsLabel,transferRequestLabel} from './showcase-transfer-requests.js';
@@ -326,7 +327,7 @@ async function openShowcaseInquiryThread(inquiry,{onUpdated=()=>{}}={}){
   bindInquiryView(current,modal);
   const form=modal.wrap.querySelector('.kx-showcase-chat-compose'),input=form.querySelector('textarea'),button=form.querySelector('#modal-submit'),status=form.querySelector('[role=status]'),log=modal.wrap.querySelector('[role=log]'),refreshButton=modal.wrap.querySelector('[data-kx-inquiry-refresh]');
   const live=()=>current()&&modal.wrap.isConnected&&document.getElementById('modal-layer')===modal.wrap;
-  const paint=()=>{if(!live())return;log.innerHTML=threadHtml();log.scrollTop=log.scrollHeight;};
+  const paint=()=>{if(!live())return;log.innerHTML=threadHtml();log.scrollTop=log.scrollHeight;markPushSeen((name,args)=>backend.globalWriteRpc(name,args),'showcase',inquiry.id,rows,live);};
   const refresh=async()=>{if(!live())return false;const next=await repos.kombaxShowcase.inquiryMessages(inquiry.id,150);if(!live()||!Array.isArray(next))return false;rows=next;paint();return true;};
   paint();
   modal.wrap.addEventListener('kx:modal-before-close',()=>{if(dirty)setTimeout(()=>{if(current()&&!document.getElementById('modal-layer'))Promise.resolve(onUpdated()).catch(setError);},0);},{once:true});

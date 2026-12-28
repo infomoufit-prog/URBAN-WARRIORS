@@ -1188,6 +1188,8 @@ export const repos={
     myLinkRequests:()=>backend.globalReadRpc('app_kx_my_club_link_requests_r335',{}),
     requestClaim:(socio_id)=>backend.globalWriteRpc('app_kombax_membresia_solicitar_r58',{p_socio_id:socio_id}),
     contactClub:(club_id,mensaje,request_kind='member',target_socio_id=null)=>rpcWithFallback(()=>backend.globalWriteRpc('app_kombax_club_link_request_r307',{p_club_id:club_id,p_request_kind:request_kind,p_mensaje:String(mensaje||'').trim(),p_target_socio_id:target_socio_id||null}),()=>backend.globalWriteRpc('app_kombax_club_link_request_r117',{p_club_id:club_id,p_request_kind:request_kind,p_mensaje:String(mensaje||'').trim(),p_target_socio_id:target_socio_id||null}),'app_kombax_club_link_request_r307'),
+    memberLinkCandidates:(thread_id,query='',offset=0)=>backend.globalReadRpc('app_kx_club_link_candidates_r20234',{p_thread_id:thread_id,p_query:String(query||'').trim(),p_offset:offset}),
+    resolveMemberClubLink:(thread_id,socio_id)=>backend.globalWriteRpc('app_kombax_club_link_resolve_r307',{p_thread_id:thread_id,p_approve:true,p_socio_id:socio_id||null}),
     resolveClubLink:(thread_id,approve=true,socio_id=null)=>rpcWithFallback(()=>backend.globalWriteRpc('app_kombax_club_link_resolve_r307',{p_thread_id:thread_id,p_approve:approve===true,p_socio_id:socio_id||null}),()=>backend.globalWriteRpc('app_kombax_club_link_resolve_r117',{p_thread_id:thread_id,p_approve:approve===true,p_socio_id:socio_id||null}),'app_kombax_club_link_resolve_r307')
   },
   federationLicenses:{

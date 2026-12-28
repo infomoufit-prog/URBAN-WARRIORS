@@ -23,7 +23,7 @@ import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js'
 import { openVideoCoverEditor } from '../ui/video-cover.js';
 import { RELATION_LABEL, possibleRelations, requestNetworkConnection } from './social-network.js';
 import { bindConversationChannelTabs, messagingCards, messagingChannelHeader, messagingHeader, chatProfileAvatar, threadIdentityCard } from '../ui/conversation-ui.js';
-import { eventInboxReady, renderEventsInbox } from '../ui/events-inbox-r318.js';
+import { eventInboxScope, renderEventsInbox } from '../ui/events-inbox-r318.js';
 import { eventInboxCopy } from '../i18n/explorers-r316-copy.js';
 import { getLocale,t } from '../i18n/index.js';
 import { contentTranslationAttrs, prewarmUserContentTranslations } from '../i18n/user-content-translation.js';
@@ -781,7 +781,7 @@ function renderMessagingOverview(context={}){
   context=inboxContext(context);
   const eventCopy=eventInboxCopy(getLocale());
   const back=()=>renderMessagingOverview(context);
-  const links=messagingCards({showEvents:eventInboxReady()&&accountInboxScope(context),showGroups:Boolean(state.session?.club_id&&!state.session.support_mode),eventCopy:{title:'Events',body:eventCopy[2]}});
+  const links=messagingCards({showEvents:Boolean(eventInboxScope(context)),showGroups:Boolean(state.session?.club_id&&!state.session.support_mode),eventCopy:{title:'Events',body:eventCopy[2]}});
   const assist='<button type="button" class="kx-messaging-help" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false"><img src="./assets/assist/assistant-avatar.webp" alt="" decoding="async" width="40" height="40"><span><strong>Kombax Assist</strong><small>'+esc(t('navigation.routes.help'))+'</small></span></button>';
   setMainHtml('<div class="kx-conversations-page kx-messaging-home">'+messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')}))+links+(!accountInboxScope(context)?'<div class="alert" role="note">'+esc(fc('accountOnly'))+'</div>':'')+assist+'</div>');
   const page=document.querySelector('.kx-messaging-home');
@@ -800,7 +800,7 @@ export async function renderKombaxConversations({context={},channel=null,legacyS
     else if(sessionStorage.getItem('kombax_social_open_contact'))channel=sessionStorage.getItem('kombax_conversation_channel')==='showcase'?'showcase':'social';
   }catch{}
   if(!channel)return renderMessagingOverview(context);
-  if(channel==='events')return eventInboxReady()&&accountInboxScope(context)?renderEventsInbox({context:{...context,onBack:()=>renderMessagingOverview(context)}}):renderMessagingOverview(context);
+  if(channel==='events')return eventInboxScope(context)?renderEventsInbox({context:{...context,onBack:()=>renderMessagingOverview(context)}}):renderMessagingOverview(context);
   if(channel!=='social'&&channel!=='showcase')return renderMessagingOverview(context);
 
   if(channel==='showcase'&&!legacyShowcase&&accountInboxScope(context)){

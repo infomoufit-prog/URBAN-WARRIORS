@@ -234,13 +234,13 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, monitor.
 4. Si tu rol permite emitir Sport ID, abre Alumnos y elige KOMBAX Sport ID; verifica los alumnos elegibles antes de emitir un carnet de nivel 1.
 5. En gestión de alumnos prepara altas o revisa archivos; compara las fichas y los posibles duplicados antes de confirmar.
 6. Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.
-7. En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.
+7. En Alumnos, el Carnet privado del club pertenece al socio activo del propio club, con autorización vigente; los datos deportivos y la foto son opcionales. No es Sport ID ni la ficha deportiva pública.
 8. El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.
 9. Tras autorización vigente, el club puede emitir una credencial propia. Impresión y foto local opcional tienen consentimientos separados. Si se autoriza retrato, revisa que corresponde al titular; se conserva solo en el dispositivo durante la vista, no se guarda en Storage. Revocación o cambio de vínculo invalida la copia digital/QR.
 10. En la plantilla del carnet privado, elige una paleta de fondo (petróleo/plata, noche/cian o borgoña/champán), o personaliza los dos colores. Ambos afectan a las dos caras; el contraste del texto y el QR blanco se protegen. Previsualiza, confirma y guarda la versión antes de emitir.
 11. Si el club tiene habilitado su carnet privado, Dirección puede elegir entre once paletas combinadas y negro o blanco puros, o mezclar dos valores de color. La vista previa no contiene un QR válido; confirma y guarda la plantilla para futuras emisiones autorizadas.
 12. En Personas → Alumnos → Gestionar carnets del club, elige Crear carnets o Diseñar plantilla. El diseño es independiente del alumno, consentimiento y QR; elige una de las 13 paletas o dos colores y guarda la plantilla para futuras emisiones.
-13. En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento. El adulto titular o tutor legal verificado autoriza desde Mi perfil → Carnet privado del club; vuelve a actualizar requisitos. El gestor no puede consentir por otra persona.
+13. En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento y consentimiento. La disciplina, grupo y grado no son obligatorios. El adulto titular o tutor legal verificado autoriza desde Mi perfil → Carnet privado del club; vuelve a actualizar requisitos. El gestor no puede consentir por otra persona.
 14. Con consentimiento y matrícula válidos, emite el carnet individual; si hay una única matrícula se selecciona automáticamente. Para la copia imprimible autorizada se genera el QR privado. Comprobar QR de un carnet emitido es un acceso secundario para verificar vigencia, no un paso para diseñar o emitir.
 
 ### Comprobación y resolución
@@ -1443,7 +1443,7 @@ Contexto: club. Roles de la guía: alumno. Tipos: según contexto. Las restricci
 8. Sport ID físico: nivel 1 automático cuando reúne los requisitos; los niveles 2 y 3 pasan por Owner. Una copia impresa o descargada anteriormente no puede retirarse del papel, pero el QR se invalida con revocación.
 9. El retrato de Sport ID es independiente del avatar y del carnet digital. La foto local no se sube; el guardado privado opcional para titular adulto exige consentimiento específico y la nueva capacidad verificada. Para 16 y 17 años, foto exclusivamente local y sin publicación automática. No se ha habilitado persistencia en producción.
 10. Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.
-11. El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.
+11. El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.
 
 ### Comprobación y resolución
 - Comprueba la cuenta, el espacio y la identidad activos.
@@ -4019,3 +4019,37 @@ La lista de nombres se muestra únicamente en el contexto de la cuenta y club qu
 Comprobación: No adivinar nombres ni acceder a otro club.
 
 Fuente: web/js/core/assist-team-edits.js.
+
+## Carnet privado y lector QR · 20234
+
+En Personas → Alumnos → Gestionar carnets del club, elige la ficha activa del propio club y comprueba su autorización vigente. La disciplina, grupo, grado y fotografía son opcionales: despliega Datos deportivos solo si quieres incluirlos. Guardar carnet registra la ficha privada y el diseño sin exigir QR ni foto.
+
+Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.
+
+Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.
+
+Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.
+
+Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.
+
+El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública.
+
+En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.
+
+El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.
+
+Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.
+
+Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.
+
+En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.
+
+En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.
+
+En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva.
+
+En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.
+
+Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar.
+
+En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.

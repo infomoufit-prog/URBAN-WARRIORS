@@ -1,3 +1,6 @@
+import { claimLegacyNative, runLegacyNative, requireFcmAcceptance } from '../_shared/legacy-native-lease.mjs'
+import { allowedPushAccounts } from '../_shared/push-preferences.ts'
+import { dispatchWebPush } from '../_shared/web-push-dispatch.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.112.3'
 import { importPKCS8, SignJWT } from 'npm:jose@6.2.9'
 import { authorizeCronRequest, jsonResponse, validUuid } from '../_shared/cron-security.ts'
@@ -69,6 +72,7 @@ const SESSION_COPY:Record<string,{title:string;body:string}>={
 function normalizeLocale(value:unknown){const raw=String(value||'').trim().toLowerCase().replace('_','-');const base=raw.split('-')[0];return SUPPORTED_LOCALES.has(raw)?raw:SUPPORTED_LOCALES.has(base)?base:'es'}
 function systemNotificationCopy(notification: Json, clubName='KOMBAX',locale='es'){
   const type=String(notification.tipo||''),resolved=normalizeLocale(locale)
+  if(type==='mensaje')return {title:'KOMBAX',body:'Tienes mensajes nuevos en KOMBAX.'}
   if(notification.club_id==null)return {title:'KOMBAX',body:'Tienes una nueva notificación en KOMBAX.'}
   if(FINANCE_TYPES.has(type))return {title:clubName,body:FINANCE_COPY[resolved]||FINANCE_COPY.es}
   if(SESSION_TYPES.has(type)){const copy=SESSION_COPY[resolved]||SESSION_COPY.es;return {title:`${clubName} · ${copy.title}`,body:copy.body}}
@@ -79,8 +83,8 @@ function systemNotificationCopy(notification: Json, clubName='KOMBAX',locale='es
 async function sendFcm(account: FirebaseServiceAccount, accessToken: string, token: string, notification: Json, clubName='KOMBAX',locale='es') {
   const route=String(notification.ruta||'notifications')
   const copy=systemNotificationCopy(notification,clubName,locale)
-  const response=await fetch(`https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`,{method:'POST',headers:{authorization:`Bearer ${accessToken}`,'content-type':'application/json'},body:JSON.stringify({message:{token,notification:copy,data:{route,payload:JSON.stringify({notification_id:notification.id||null,tipo:notification.tipo||null})},android:{priority:'high',notification:{channel_id:'urban_warriors_alerts',visibility:'PRIVATE'}},webpush:{fcm_options:{link:`/#/${route}`}}}})})
-  const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(JSON.stringify(payload));return payload
+  const response=await fetch(`https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`,{method:'POST',signal:AbortSignal.timeout(8000),headers:{authorization:`Bearer ${accessToken}`,'content-type':'application/json'},body:JSON.stringify({message:{token,notification:copy,data:{route,payload:JSON.stringify({notification_id:notification.id||null,tipo:notification.tipo||null})},android:{priority:'high',notification:{channel_id:'urban_warriors_alerts',visibility:'PRIVATE'}},webpush:{fcm_options:{link:`/#/${route}`}}}})})
+  return await requireFcmAcceptance(response)
 }
 
 Deno.serve(async (request) => {
@@ -122,11 +126,33 @@ Deno.serve(async (request) => {
     // 4) KOMBAX Commerce / Events transactional outbox. Independent from Firebase.
     const commerceEmail=await dispatchCommerceEmails(supabase)
 
+    let webPush={configured:false,claimed:0,accepted:0,errors:0}
+    if(!requestedClub){try{webPush=await dispatchWebPush(supabase)}catch{console.error('web_push_dispatch_failed');webPush.errors++}}
     const firebaseRaw=Deno.env.get('FIREBASE_SERVICE_ACCOUNT_JSON')
-    if(!firebaseRaw)return jsonResponse({ok:true,firebase_configured:false,recurring_generated:recurringGenerated,community_deleted:(expired||[]).length,scheduled_published:scheduledPublished||0,class_reminders:classReminders||0,commerce_email:commerceEmail,sent:0,errors:commerceEmail.errors},200,requestId)
+    if(!firebaseRaw)return jsonResponse({ok:true,firebase_configured:false,recurring_generated:recurringGenerated,community_deleted:(expired||[]).length,scheduled_published:scheduledPublished||0,class_reminders:classReminders||0,commerce_email:commerceEmail,web_push:webPush,sent:0,errors:commerceEmail.errors},200,requestId)
     const account=JSON.parse(firebaseRaw) as FirebaseServiceAccount, accessToken=await firebaseAccessToken(account)
+    // Reuse the canonical recipient checks and existing Firebase transport;
+    // no duplicate legacy notification rows, no message text in lock-screen payload.
+    let nativeMessages={claimed:0,accepted:0,errors:0}
+    if(!requestedClub&&Deno.env.get('KX_ENABLE_NATIVE_MESSAGE_PUSH')==='true'){
+      try{
+        const {data:rows,error}=await supabase.rpc('app_kx_native_message_push_claim_internal_v1',{p_limit:30})
+        if(error)throw Error('NATIVE_MESSAGE_PUSH_CLAIM')
+        for(const row of rows||[]){
+          nativeMessages.claimed++
+          let result='failed'
+          try{
+            const eligible=await supabase.rpc('app_kx_native_message_push_confirm_internal_v1',{p_delivery:row.delivery_id})
+            if(eligible.error||eligible.data!==true)result='revoked'
+            else{await sendFcm(account,accessToken,row.token,{tipo:'mensaje',ruta:'conversations'});result='accepted';nativeMessages.accepted++}
+          }catch(error){if(/UNREGISTERED|registration-token-not-registered/i.test(String(error)))result='expired'}
+          if(result!=='accepted')nativeMessages.errors++
+          await supabase.rpc('app_kx_native_message_push_finalize_internal_v1',{p_delivery:row.delivery_id,p_result:result})
+        }
+      }catch{nativeMessages.errors++;console.error('native_message_push_failed')}
+    }
     const since=new Date(Date.now()-14*24*60*60*1000).toISOString()
-    let notificationQuery=supabase.from('notificaciones').select('id,club_id,perfil_id,rol_destino,audiencia,tipo,titulo,cuerpo,ruta,datos,push_intentos,programada_para').is('push_enviado_en',null).lt('push_intentos',5).gte('creado_en',since).order('creado_en',{ascending:true}).limit(300)
+    let notificationQuery=supabase.from('notificaciones').select('id,club_id,perfil_id,rol_destino,audiencia,tipo,titulo,cuerpo,ruta,datos,push_intentos,programada_para').is('push_enviado_en',null).eq('ciclo_estado','activo').eq('leida',false).lt('push_intentos',5).gte('creado_en',since).order('creado_en',{ascending:true}).limit(300)
     if(requestedClub)notificationQuery=notificationQuery.eq('club_id',requestedClub)
     const {data:notifications,error:notificationError}=await notificationQuery;if(notificationError)throw notificationError
 
@@ -135,6 +161,8 @@ Deno.serve(async (request) => {
     for(const notification of due){
       if(notification.club_id!=null&&!validUuid(notification.club_id))continue
       if(notification.club_id==null&&!validUuid(notification.perfil_id))continue
+      const lease=await claimLegacyNative(supabase,notification.id)
+      if(!lease)continue
       const recipientIds=new Set<string>()
       if(notification.perfil_id){
         if(notification.club_id){
@@ -147,7 +175,7 @@ Deno.serve(async (request) => {
         if(notification.rol_destino)memberQuery=memberQuery.eq('rol',notification.rol_destino)
         const {data:members,error}=await memberQuery;if(error)throw error;for(const m of members||[])recipientIds.add(m.perfil_id)
       }
-      const ids=[...recipientIds]
+      const ids=await allowedPushAccounts(supabase,[...recipientIds],String(notification.tipo||''))
       const localeByProfile=new Map<string,string>()
       if(ids.length){
         try{const {data:profiles,error}=await supabase.from('perfiles').select('id,preferred_locale').in('id',ids);if(error)throw error;for(const profile of profiles||[])localeByProfile.set(String(profile.id),normalizeLocale(profile.preferred_locale))}
@@ -177,10 +205,14 @@ Deno.serve(async (request) => {
         }
         tokens=candidates.filter((device,index,all)=>all.findIndex(candidate=>candidate.token===device.token)===index)
       }
-      let delivered=false;const itemErrors:string[]=[]
-      for(const device of tokens){try{await sendFcm(account,accessToken,device.token,notification as Json,clubNames.get(String(notification.club_id))||'KOMBAX',localeByProfile.get(String(device.perfil_id))||'es');delivered=true;sent++}catch(error){errors++;const message=error instanceof Error?error.message:String(error);itemErrors.push(message);if(/UNREGISTERED|registration-token-not-registered|not found/i.test(message))await supabase.from('dispositivos_push').update({activo:false}).eq('id',device.id)}}
-      await supabase.from('notificaciones').update({push_enviado_en:delivered?new Date().toISOString():null,push_intentos:Number(notification.push_intentos||0)+1,push_error:itemErrors.length?itemErrors.join(' | ').slice(0,2000):(tokens.length?null:'no_active_push_devices')}).eq('id',notification.id)
+      const result=await runLegacyNative({
+        db:supabase,notificationId:notification.id,lease,targets:tokens,
+        emptyResult:recipientIds.size&&!ids.length?'preferences_disabled':'no_active_push_devices',
+        send:(token:string,device:{perfil_id:string})=>sendFcm(account,accessToken,token,notification as Json,clubNames.get(String(notification.club_id))||'KOMBAX',localeByProfile.get(String(device.perfil_id))||'es'),
+        deactivate:async(id:string)=>{await supabase.from('dispositivos_push').update({activo:false}).eq('id',id)}
+      })
+      sent+=result.accepted;errors+=result.errors+(result.finalized?0:1)
     }
-    return jsonResponse({ok:true,firebase_configured:true,recurring_generated:recurringGenerated,community_deleted:(expired||[]).length,scheduled_published:scheduledPublished||0,class_reminders:classReminders||0,commerce_email:commerceEmail,notifications:due.length,sent,errors:errors+commerceEmail.errors},200,requestId)
+    return jsonResponse({ok:true,firebase_configured:true,recurring_generated:recurringGenerated,community_deleted:(expired||[]).length,scheduled_published:scheduledPublished||0,class_reminders:classReminders||0,commerce_email:commerceEmail,web_push:webPush,native_message_push:nativeMessages,notifications:due.length,sent,errors:errors+commerceEmail.errors},200,requestId)
   }catch(error){console.error(`[${requestId}]`,error);return jsonResponse({error:'internal_error',request_id:requestId},500,requestId)}
 })

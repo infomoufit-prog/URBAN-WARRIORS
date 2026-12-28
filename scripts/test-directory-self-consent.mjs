@@ -6,3 +6,20 @@ assert.match(sql,/p_consent is distinct from true/);assert.match(sql,/p.fecha_na
 const {sportPublicationCopy,sportPublicationReason,SPORT_WEB_NOTICE_VERSION}=await import('../web/js/i18n/sport-publication-copy.js');
 for(const l of ['es','en','fr','pt','it','de','th','fil']){const c=(await import('../web/js/i18n/locales/'+l+'/profile.js')).default.sportId;assert.ok(c?.directoryConsent&&c?.directoryWithdraw&&c?.directoryEligibility);assert.equal(sportPublicationCopy(l).length,17);for(const reason of ['inactive','private_identity','verify_identity','adult_required','other_card','withdrawn'])assert.ok(sportPublicationReason(l,reason));}
 assert.equal(SPORT_WEB_NOTICE_VERSION,'directory-public-v3-20261226');console.log('PASS existing publication safeguards and single-action versioned notice, all 8 locales.');
+
+const {sportCreationCopy}=await import('../web/js/i18n/sport-creation-copy.js');
+for(const lang of ['es','en','fr','pt','it','de','th','fil'])for(const key of ['title','selfAction','private'])assert.ok(sportCreationCopy(key,lang));
+assert.match(sportCreationCopy('private','es'),/Descubrir sin cuenta.*Publicar ficha deportiva.*un paso.*foto pública.*por separado/);
+assert.match(sportCreationCopy('selfAction','es'),/publicar ficha/);
+assert.match(r('web/js/modules/sport-card-creation.js'),/C\('selfAction'\).*p.nombre_publico/);
+for(const name of ['js/i18n/sport-creation-copy.js','js/modules/sport-card-creation.js'])assert.equal(r('web/'+name),r('android/app/src/main/assets/www/'+name));
+console.log('PASS clarified public publication handoff and web portrait choice in all 8 locales; Android assets match web.');
+
+const {clubFighterDelegationCopy}=await import('../web/js/i18n/club-fighter-delegation-copy.js');
+for(const lang of ['es','en','fr','pt','it','de','th','fil'])for(const key of ['managerFlow','publishInDiscover','reviewPublication','published','grantSaved'])assert.ok(clubFighterDelegationCopy(key,lang));
+assert.match(clubFighterDelegationCopy('managerFlow','es'),/propuesta privada.*Descubrir.*adulto.*verificada.*autorización vigente/);
+assert.match(r('web/js/modules/sport-card-organizations.js'),/dataset\.fighterPublication/);
+assert.match(r('web/js/modules/sport-card-organizations.js'),/row\.eligibility==='eligible'\?'publishInDiscover':'reviewPublication'/);
+assert.match(r('web/js/modules/sport-card-organizations.js'),/submitText:D\('publishInDiscover'\).*kx_club_fighter_publish_v1/);
+for(const name of ['js/i18n/club-fighter-delegation-copy.js','js/modules/sport-card-organizations.js','js/modules/groups-members.js'])assert.equal(r('web/'+name),r('android/app/src/main/assets/www/'+name));
+console.log('PASS club publication CTA distinguished from private proposal, authorization gate and Android mirror.');

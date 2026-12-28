@@ -1,5 +1,6 @@
-import {studentInviteCopy as SI} from '../i18n/student-invite-copy.js';
+import {studentInviteCopy as SI,optionalStudentEmailCopy} from '../i18n/student-invite-copy.js';
 import {clubFighterCopy as F} from '../i18n/club-fighter-copy.js';
+import {clubFighterDelegationCopy as D} from '../i18n/club-fighter-delegation-copy.js';
 import {canPrepareClubFighter} from './sport-card-organizations.js';
 import {clubCardManagerEntryHtml,clubCardManagerEntryAvailable} from '../ui/club-card-entry.js';
 import {chusAdminCopy} from '../i18n/chus-admin-copy.js';
@@ -7,15 +8,18 @@ import {maskContactEmail} from '../core/admin-display-privacy.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {listStudentInvites,studentInvitesPanel,bindStudentInvitePanel,openFutureStudentInvite,openBoundStudentInvite,reviewStudentInvitation} from './student-invites-admin.js';
 import { repos } from '../core/repositories.js';
+import {backend,client} from '../core/backend.js';
+import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import { state } from '../core/state.js';
 import {accountContextKey,accountContextChanged} from '../core/account-context.js';
 import { has } from '../core/permissions.js';
 import { esc, byName, dateFmt, isoDate, humanError } from '../core/utils.js';
-import { pageHeader, progress, quickRow, card, table, empty, badge, openForm, openDetail, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
+import { pageHeader, progress, quickRow, card, table, empty, badge, openForm, openDetail, discardModalLayer, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { clubInviteUrl, studentInviteText, shareInvitation, copyInvitation } from '../core/invitations.js';
 import { migrationAssistBanner, openMigrationPreparation } from './customer-operations.js';
 import {mountMemberEnrollmentPicker} from '../ui/member-enrollment-picker.js';
+import {openMemberClubLinkResolution} from '../ui/club-member-link-resolution.js';
 import {bindEnrollmentGroups,validateEnrollmentSelection} from '../core/member-enrollment.js';
 
 const DAYS=['','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
@@ -55,7 +59,7 @@ async function loadMemberRelations(){const [disciplines,grades,groups,tariffs]=a
 function memberFields(r){return [
   {name:'fecha_alta',label:'Fecha de incorporación al club',type:'date',help:'Puede ser anterior al registro en KOMBAX. No cambia la fecha de creación de la cuenta.'},
   {name:'nombre',label:'Nombre',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date'},
-  {name:'telefono',label:'Teléfono'},{name:'email',label:'Email',type:'email',help:'Opcional para fichas históricas/migradas. Las nuevas altas de adultos deben usar Preinscripciones y llevan email obligatorio.'},{name:'tutor_nombre',label:'Tutor/a'},
+  {name:'telefono',label:'Teléfono'},{name:'email',label:'Email',type:'email',help:optionalStudentEmailCopy()},{name:'tutor_nombre',label:'Tutor/a'},
   {name:'disciplina_id',label:'Disciplina · opcional',type:'select',options:options(r.disciplines.filter(d=>d.activa)),help:'La ficha puede guardarse sin disciplina y completarse después.'},{name:'grupo_id',label:'Grupo · opcional',type:'select',options:options(r.groups.filter(g=>g.activo)),help:'No es necesario asignar grupo para registrar al alumno.'},
   {name:'grado_id',label:'Grado',type:'select',options:options(r.grades.filter(g=>g.activo),g=>`${r.disciplines.find(d=>d.id===g.disciplina_id)?.nombre||''} · ${g.nombre}`)},
   {name:'tarifa_id',label:'Tarifa',type:'select',options:options(r.tariffs.filter(t=>t.activa),t=>`${t.nombre} · ${Number(t.importe||0).toFixed(2)} €`)},
@@ -77,6 +81,35 @@ async function renderMonitorMembers(){
   }catch(e){setError(e);setMainHtml(`${pageHeader('Mis alumnos')} ${empty('No se pudieron cargar tus alumnos',humanError(e))}`)}
 }
 
+function openMemberEditor(m,relations,enrollments,reload){
+      const openedIn=accountContextKey(state.session);let stale=false;const invalidate=()=>{stale=true;};
+      let selection=()=>[];
+      const modal=openForm({title:m.id?'Editar alumno y matrículas':'Nuevo alumno',subtitle:'Una sola ficha. Puedes añadir varias disciplinas y varios grupos sin sustituir las matrículas anteriores.',fields:memberFields(relations).filter(f=>!['disciplina_id','grupo_id','grado_id'].includes(f.name)),initial:m,onSubmit:async v=>{
+        if(stale||openedIn!==accountContextKey(state.session)||!has(state.session,'member'))throw Error('KOMBAX_CONTEXT_CHANGED');
+        await repos.members.saveBatch({...m,...v,id:m.id||null},selection());toast('Ficha y matrículas guardadas');await reload();
+      },width:'900px'});
+      window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
+      selection=mountMemberEnrollmentPicker(modal.form,{...relations,enrollments,memberId:m.id,allowWithoutGroup:true});
+      modal.form.querySelector('.form-grid')?.insertAdjacentHTML('beforeend',`<div class="field full alert alert-info"><span>${esc(SI('identityHelp'))}</span></div>`);
+      return modal;
+    }
+// The QR reader opens the same member editor, not a second member database.
+export async function openMemberRecordFromQr(memberId,clubId,isCurrent=()=>true){
+  const session=state.session,context=accountContextKey(session),scopeValid=captureCommerceContext();
+  const current=()=>client.session?.user?.id===session?.id&&scopeValid()&&isCurrent()&&state.session===session&&accountContextKey(state.session)===context&&state.session?.club_id===clubId&&has(state.session,'member');
+  if(!current()||!/^[-0-9a-f]{36}$/i.test(memberId)||!/^[-0-9a-f]{36}$/i.test(clubId))return false;
+  const [rows,relations,enrollments]=await Promise.all([
+    backend.select('socios','select=*&club_id=eq.'+encodeURIComponent(clubId)+'&id=eq.'+encodeURIComponent(memberId)+'&limit=1'),
+    loadMemberRelations(),
+    backend.select('socio_disciplinas','select=*&club_id=eq.'+encodeURIComponent(clubId)+'&socio_id=eq.'+encodeURIComponent(memberId))
+  ]);
+  if(!current()||!Array.isArray(rows)||rows.length!==1||rows[0].id!==memberId||rows[0].club_id!==clubId)return false;
+  const editor=openMemberEditor(rows[0],relations,enrollments,()=>{});
+  editor.discard=()=>discardModalLayer(editor.wrap);
+  bindCommerceViewGuard(()=>scopeValid()&&client.session?.user?.id===session.id&&has(state.session,'member'),editor);
+  return true;
+}
+
 let memberRenderSequence=0;
 export async function renderMembers(){
   const sequence=++memberRenderSequence,session=state.session,context=accountContextKey(session),route=state.route;
@@ -95,7 +128,7 @@ export async function renderMembers(){
     const rowFor=(m)=>{const links=activeLinks.get(m.id)||[];const names=[...new Set(links.map(l=>disciplineNames.get(l.disciplina_id)).filter(Boolean))].join(', ');const groups=links.map(l=>groupNames.get(l.grupo_id)).filter(Boolean).join(', ');const docs=activeDocs.get(m.id)||[];const access=m.kombax_acceso_estado||(m.perfil_id?'activo':'sin_activar');const age=ageFromDob(m.fecha_nacimiento);const needsTutor=age!=null&&age<16;const noAccessEmail=!String(m.kombax_acceso_email||m.email||'').trim();const displayAccess=access==='sin_activar'&&noAccessEmail?(needsTutor?'Tutor pendiente':'Falta email'):accessLabel[access]||access;const tone=access==='activo'?'ok':access==='vinculacion_pendiente'||access==='invitacion_pendiente'||(access==='sin_activar'&&noAccessEmail)?'warn':'neutral';return `<tr data-member-row data-search="${esc(`${m.nombre} ${m.apellidos} ${m.email||''} ${m.telefono||''} ${names} ${groups}`.toLowerCase())}" data-status="${esc(m.estado)}"><td><strong>${esc(m.apellidos)}, ${esc(m.nombre)}</strong><br><small>${esc(m.email?maskContactEmail(m.email):(m.telefono||''))}</small></td><td>${esc(names||'—')}<br><small>${esc(groups||'')}</small></td><td>${badge(m.estado,m.estado==='activo'?'ok':m.estado==='suspendido'?'warn':m.estado==='baja'?'neutral':'warn')}</td><td>${badge(displayAccess,tone)}<br><small>${esc(m.kombax_acceso_modo==='tutor'?'Acceso mediante tutor':maskContactEmail(m.kombax_acceso_email)||(needsTutor?'El menor de 16 no necesita email propio':''))}</small></td><td>${dateFmt(m.fecha_alta)}</td><td>${badge(`${docs.length} docs`,docs.length?'ok':'warn')}</td><td>${can?`<div class="row-actions"><button class="btn btn-ghost btn-sm edit-member" data-id="${esc(m.id)}">Editar</button>${studentInvites.available&&access!=='activo'&&m.estado!=='baja'&&m.estado!=='suspendido'?`<button class="btn btn-primary btn-sm activate-kombax-member" data-id="${esc(m.id)}">${needsTutor?'Vincular tutor':noAccessEmail?SI('addEmailAndActivate'):'Activar KOMBAX'}</button>`:''}<button class="btn btn-ghost btn-sm enroll-member" data-id="${esc(m.id)}">Matrícula</button>${links.length?`<button class="btn btn-ghost btn-sm deactivate-enrollment" data-id="${esc(m.id)}">Baja matrícula</button>`:''}<button class="btn btn-ghost btn-sm graduate-member" data-id="${esc(m.id)}">Graduación</button><button class="btn btn-ghost btn-sm document-member" data-id="${esc(m.id)}">Documento</button>${m.estado!=='baja'?`<button class="btn btn-ghost btn-sm archive-member" data-id="${esc(m.id)}">Dar de baja</button>`:''}<button class="btn btn-danger btn-sm delete-member" data-id="${esc(m.id)}">Eliminar</button></div>`:''}</td></tr>`};
     const claimRows=(claims||[]).map(c=>quickRow(icon('link'),`${c.nombre} ${c.apellidos}`,`Cuenta verificada: ${maskContactEmail(c.account_email)||'—'}`,`<div class="row-actions"><button class="btn btn-primary btn-sm approve-member-claim" data-id="${esc(c.claim_id)}">Aprobar vínculo</button><button class="btn btn-ghost btn-sm reject-member-claim" data-id="${esc(c.claim_id)}">Rechazar</button></div>`)).join('');
     const interestRows=(interests||[]).map(item=>{const family=item.request_kind==='family';return quickRow(icon('userPlus'),item.account_name||maskContactEmail(item.account_email)||'',`${family?'Familiar / tutor':'Miembro / Practicante'} · ${maskContactEmail(item.account_email)||''} · ${item.message||''}`,`<div class="row-actions"><button class="btn btn-primary btn-sm approve-club-link" data-id="${esc(item.thread_id)}" data-kind="${family?'family':'member'}">${family?'Vincular a alumno':'Autorizar miembro'}</button><button class="btn btn-ghost btn-sm reject-club-link" data-id="${esc(item.thread_id)}">Rechazar</button></div><small>No hace falta código: la autorización del club puede completar la vinculación.</small>`)}).join('');
-    const headerActions=(can||canCodes)?`<div class="row-actions">${can&&studentInvites.available?'<button class="btn btn-primary" id="student-email-invite">Invitar alumno por email</button>':''}${canCodes?'<button class="btn btn-ghost" id="student-access-code">Código alumnos/familias</button>':''}${can?'<button class="btn btn-ghost" id="new-member">Nuevo alumno</button>':''}</div>`:'';setMainHtml(`${pageHeader(state.session?.rol==='monitor'?'Mis alumnos':'Alumnos','Fichas, matrículas, grados y expediente documental',headerActions,'Gestión')}${clubCardManagerEntryHtml(state.session)}${canPrepareClubFighter(state.session)?'<section class="card"><h3>'+esc(F('title'))+'</h3><p>'+esc(F('entryHint'))+'</p><button class="btn btn-ghost" id="club-fighter-drafts">'+esc(F('entry'))+'</button></section>':''}${claimRows?card(`Solicitudes de vinculación · ${claims.length}`,claimRows):''}${interestRows?card(`Consultas de acceso · ${interests.length}`,interestRows):''}<div class="filter-bar"><input id="member-search" type="search" placeholder="Buscar por nombre, email, disciplina o grupo…"><select id="member-status"><option value="">Todos los estados</option>${['activo','prealta','suspendido','baja'].map(x=>`<option value="${x}">${x}</option>`).join('')}</select><span class="badge badge-neutral" id="member-count" role="status" aria-live="polite">${members.length} alumnos</span></div>${card('Alumnos',members.length?table(['Alumno','Actividad','Estado','Acceso KOMBAX','Alta','Expediente','Acciones'],members.map(rowFor)):empty('Sin alumnos'))}${can?studentInvitesPanel(studentInvites):''}`);
+    const headerActions=(can||canCodes)?`<div class="row-actions">${can&&studentInvites.available?'<button class="btn btn-primary" id="student-email-invite">Invitar alumno por email</button>':''}${canCodes?'<button class="btn btn-ghost" id="student-access-code">Código alumnos/familias</button>':''}${can?'<button class="btn btn-ghost" id="new-member">Nuevo alumno</button>':''}</div>`:'';setMainHtml(`${pageHeader(state.session?.rol==='monitor'?'Mis alumnos':'Alumnos','Fichas, matrículas, grados y expediente documental',headerActions,'Gestión')}${clubCardManagerEntryHtml(state.session)}${canPrepareClubFighter(state.session)?'<section class="card"><h3>'+esc(F('title'))+'</h3><p>'+esc(releaseReady('clubFighterDelegation20220')?D('managerFlow'):F('entryHint'))+'</p><button class="btn btn-ghost" id="club-fighter-drafts">'+esc(F('entry'))+'</button></section>':''}${claimRows?card(`Solicitudes de vinculación · ${claims.length}`,claimRows):''}${interestRows?card(`Consultas de acceso · ${interests.length}`,interestRows):''}<div class="filter-bar"><input id="member-search" type="search" placeholder="Buscar por nombre, email, disciplina o grupo…"><select id="member-status"><option value="">Todos los estados</option>${['activo','prealta','suspendido','baja'].map(x=>`<option value="${x}">${x}</option>`).join('')}</select><span class="badge badge-neutral" id="member-count" role="status" aria-live="polite">${members.length} alumnos</span></div>${card('Alumnos',members.length?table(['Alumno','Actividad','Estado','Acceso KOMBAX','Alta','Expediente','Acciones'],members.map(rowFor)):empty('Sin alumnos'))}${can?studentInvitesPanel(studentInvites):''}`);
     document.querySelectorAll('[data-member-row] td:last-child .row-actions').forEach(actions=>{
       const buttons=[...actions.children].filter(node=>node.tagName==='BUTTON');if(buttons.length<=3)return;
       const more=document.createElement('details');more.className='kx-member-more';more.open=!window.matchMedia('(max-width:600px)').matches;
@@ -109,17 +142,7 @@ export async function renderMembers(){
     headerNode?.insertAdjacentHTML('afterend',migrationAssistBanner({title:'¿Ya tienes tus alumnos en Excel, CSV o fichas?',body:'Súbelos a KOMBAX Migrations y revisa la propuesta de importación antes de crear o actualizar fichas.'}));
     document.querySelector('#main-view [data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);
     const applyFilter=()=>{const q=String(document.getElementById('member-search')?.value||'').trim().toLowerCase(),st=document.getElementById('member-status')?.value||'';let visible=0;document.querySelectorAll('[data-member-row]').forEach(row=>{const show=(!q||row.dataset.search.includes(q))&&(!st||row.dataset.status===st);row.hidden=!show;if(show)visible++;});const c=document.getElementById('member-count');if(c)c.textContent=`${visible} alumnos`;};document.getElementById('member-search')?.addEventListener('input',applyFilter);document.getElementById('member-status')?.addEventListener('change',applyFilter);
-    const reload=()=>current()?renderMembers():undefined;const openMember=(m={estado:'activo'})=>{
-      const openedIn=accountContextKey(state.session);let stale=false;const invalidate=()=>{stale=true;};
-      let selection=()=>[];
-      const modal=openForm({title:m.id?'Editar alumno y matrículas':'Nuevo alumno',subtitle:'Una sola ficha. Puedes añadir varias disciplinas y varios grupos sin sustituir las matrículas anteriores.',fields:memberFields(relations).filter(f=>!['disciplina_id','grupo_id','grado_id'].includes(f.name)),initial:m,onSubmit:async v=>{
-        if(stale||openedIn!==accountContextKey(state.session)||!has(state.session,'member'))throw Error('KOMBAX_CONTEXT_CHANGED');
-        await repos.members.saveBatch({...m,...v,id:m.id||null},selection());toast('Ficha y matrículas guardadas');await reload();
-      },width:'900px'});
-      window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
-      selection=mountMemberEnrollmentPicker(modal.form,{...relations,enrollments,memberId:m.id,allowWithoutGroup:true});
-      modal.form.querySelector('.form-grid')?.insertAdjacentHTML('beforeend',`<div class="field full alert alert-info"><span>${esc(SI('identityHelp'))}</span></div>`);
-    };
+    const reload=()=>current()?renderMembers():undefined;const openMember=(m={estado:'activo'})=>openMemberEditor(m,relations,enrollments,reload);
     document.getElementById('student-email-invite')?.addEventListener('click',()=>openFutureStudentInvite(studentInvites,reload));
     if(can)bindStudentInvitePanel(studentInvites,members,ageFromDob,reload);
     document.getElementById('new-member')?.addEventListener('click',()=>openMember());
@@ -127,7 +150,7 @@ export async function renderMembers(){
     bind('.activate-kombax-member',id=>{const m=members.find(x=>x.id===id);if(!m)return;const age=ageFromDob(m.fecha_nacimiento);if(age==null){setError(new Error('Completa la fecha de nacimiento antes de activar KOMBAX.'));return;}openBoundStudentInvite(m,age<16,studentInvites,reload);});
     bind('.approve-member-claim',id=>confirmDialog('Aprobar vinculación','La cuenta KOMBAX verificada quedará vinculada a esta ficha administrativa del club. El histórico no se duplica ni se mueve.',async()=>{await repos.members.resolveClaim(id,true);toast('Cuenta vinculada a la ficha');await reload();},{confirmText:'Aprobar vínculo'}));
     bind('.reject-member-claim',id=>confirmDialog('Rechazar vinculación','La solicitud se cerrará y la ficha seguirá sin activar en KOMBAX.',async()=>{await repos.members.resolveClaim(id,false);toast('Solicitud rechazada');await reload();},{confirmText:'Rechazar'}));
-    bind('.approve-club-link',(id,el)=>{const kind=el.dataset.kind||'member';if(kind==='family'){openForm({title:'Autorizar acceso familiar',subtitle:'Selecciona el alumno/a al que esta cuenta tendrá acceso como familiar o tutor.',fields:[{name:'socio_id',label:'Alumno/a',type:'select',required:true,options:members.filter(m=>m.estado==='activo').map(m=>({value:m.id,label:`${m.nombre} ${m.apellidos}${m.email?` · ${m.email}`:''}`}))}],submitText:'Autorizar vínculo familiar',onSubmit:async v=>{await repos.kombaxMemberships.resolveClubLink(id,true,v.socio_id);toast('Acceso familiar autorizado');await reload();}});}else{confirmDialog('Autorizar miembro','El club confirma que esta persona forma parte del club. Si no existe una ficha compatible, KOMBAX creará una ficha básica que podrás completar después.',async()=>{await repos.kombaxMemberships.resolveClubLink(id,true,null);toast('Membresía autorizada');await reload();},{confirmText:'Autorizar miembro'});}});
+    bind('.approve-club-link',(id,el)=>{const kind=el.dataset.kind||'member';if(kind==='family'){openForm({title:'Autorizar acceso familiar',subtitle:'Selecciona el alumno/a al que esta cuenta tendrá acceso como familiar o tutor.',fields:[{name:'socio_id',label:'Alumno/a',type:'select',required:true,options:members.filter(m=>m.estado==='activo').map(m=>({value:m.id,label:`${m.nombre} ${m.apellidos}${m.email?` · ${m.email}`:''}`}))}],submitText:'Autorizar vínculo familiar',onSubmit:async v=>{await repos.kombaxMemberships.resolveClubLink(id,true,v.socio_id);toast('Acceso familiar autorizado');await reload();}});}else{const request=interests.find(item=>item.thread_id===id&&item.request_kind==='member');if(request)openMemberClubLinkResolution(request,reload);}});
     bind('.reject-club-link',id=>confirmDialog('Rechazar solicitud','La cuenta conservará su perfil público KOMBAX, pero no tendrá acceso privado a este club.',async()=>{await repos.kombaxMemberships.resolveClubLink(id,false,null);toast('Solicitud rechazada');await reload();},{confirmText:'Rechazar'}));
     bind('.edit-member',id=>openMember(members.find(x=>x.id===id)));
     bind('.enroll-member',id=>{
