@@ -45,32 +45,32 @@
     },
     {
       "path": "web/js/modules/admin.js",
-      "sha256": "af80c76c972cd80485c92ce9cc65d9194b28da52c784b5b13e7c3fdd0355a820",
-      "lines": 211,
+      "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1",
+      "lines": 212,
       "exports": [
         {
           "name": "renderUsers",
-          "line": 30
+          "line": 31
         },
         {
           "name": "renderSettings",
-          "line": 75
+          "line": 76
         },
         {
           "name": "renderProfile",
-          "line": 104
+          "line": 105
         },
         {
           "name": "renderInstall",
-          "line": 134
+          "line": 135
         },
         {
           "name": "renderDiagnostics",
-          "line": 146
+          "line": 147
         },
         {
           "name": "renderCertification",
-          "line": 164
+          "line": 165
         }
       ],
       "repositories": [
@@ -93,6 +93,7 @@
         "users"
       ],
       "imports": [
+        "../i18n/student-invite-copy.js",
         "../core/team-admin-verified.js",
         "../core/account-context.js",
         "../i18n/chus-admin-copy.js",
@@ -2509,7 +2510,7 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+      "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99",
       "lines": 192,
       "exports": [
         {
@@ -2526,37 +2527,15 @@
         }
       ],
       "repositories": [
-        "accessCodes.get",
-        "accessCodes.rotate",
-        "catalog.disciplines",
-        "catalog.grades",
-        "documents.list",
-        "documents.upload",
-        "groups.delete",
-        "groups.list",
-        "groups.save",
-        "groups.schedules",
-        "kombaxMemberships.resolveClubLink",
-        "members.archive",
-        "members.claims",
-        "members.deactivateEnrollment",
-        "members.delete",
-        "members.enrollments",
-        "members.graduation",
-        "members.interests",
-        "members.list",
-        "members.resolveClaim",
-        "members.saveBatch",
-        "preenrollments.approve",
-        "preenrollments.cancel",
-        "preenrollments.create",
-        "preenrollments.delete",
-        "preenrollments.list",
-        "preenrollments.reject",
-        "preenrollments.reviewState",
-        "preenrollments.wait",
-        "scopes.students",
-        "tariffs.list"
+        "accessCodes",
+        "catalog",
+        "documents",
+        "groups",
+        "kombaxMemberships",
+        "members",
+        "preenrollments",
+        "scopes",
+        "tariffs"
       ],
       "imports": [
         "../i18n/student-invite-copy.js",
@@ -2577,9 +2556,7 @@
         "../core/invitations.js",
         "./customer-operations.js",
         "../ui/member-enrollment-picker.js",
-        "../core/member-enrollment.js",
-        "./sport-card-organizations.js",
-        "../ui/club-card.js"
+        "../core/member-enrollment.js"
       ],
       "guide_ids": [
         "enrollments",
@@ -2827,8 +2804,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "b7e6e2ecf7246ba621367f414e2fc8520953ed2ca14f39640ad22621342650a4",
-      "lines": 1781,
+      "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440",
+      "lines": 1784,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -2848,19 +2825,19 @@
         },
         {
           "name": "openEvent",
-          "line": 1463
+          "line": 1466
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1661
+          "line": 1664
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1758
+          "line": 1761
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1773
+          "line": 1776
         }
       ],
       "repositories": [
@@ -4532,9 +4509,14 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "092d0346b7e850fb8ab02866a12053a50a19da207183e8403ffa5571feef0f81",
+      "sha256": "479ae0fe7fbe522120a7ac022a193db202de8c8f625e4f9853640b8f54400b61",
       "lines": 131,
-      "exports": [],
+      "exports": [
+        {
+          "name": "safeImage",
+          "line": 22
+        }
+      ],
       "repositories": [],
       "imports": [
         "../i18n/showcase-buyer-actions-copy.js",
@@ -4629,7 +4611,7 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
+      "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
       "lines": 900,
       "exports": [
         {
@@ -5128,56 +5110,60 @@
     },
     {
       "path": "web/js/modules/student-invites-admin.js",
-      "sha256": "8b69f1d9f61b1cc2b3749f6c23317789aaebccedf069e2bdaf96b61ccab3ec93",
-      "lines": 201,
+      "sha256": "64140460fb7e7a2c637da06a7c7f8cd7e3872feca20bfb95de741cf9b23efc8d",
+      "lines": 210,
       "exports": [
         {
+          "name": "studentInviteFormError",
+          "line": 23
+        },
+        {
           "name": "listStudentInvites",
-          "line": 21
+          "line": 29
         },
         {
           "name": "studentInvitesPanel",
-          "line": 38
+          "line": 46
         },
         {
           "name": "memberInviteEmailFields",
-          "line": 55
+          "line": 63
         },
         {
           "name": "validateSenderEmail",
-          "line": 58
+          "line": 66
         },
         {
           "name": "studentMailFeedback",
-          "line": 64
+          "line": 72
         },
         {
           "name": "futureInvite",
-          "line": 94
+          "line": 102
         },
         {
           "name": "openFutureStudentInvite",
-          "line": 113
+          "line": 121
         },
         {
           "name": "openBoundStudentInvite",
-          "line": 130
+          "line": 138
         },
         {
           "name": "reviewStudentInvitation",
-          "line": 153
+          "line": 162
         },
         {
           "name": "revokeStudentInvitation",
-          "line": 172
+          "line": 181
         },
         {
           "name": "bindStudentInvitePanel",
-          "line": 188
+          "line": 197
         }
       ],
       "repositories": [
-        "users.sendStudentInvitation"
+        "users"
       ],
       "imports": [
         "../core/admin-display-privacy.js",
@@ -5331,7 +5317,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "ffbb3dc124c0cecd8c7d45639524cdcb80dd72ddab200383db3afd42ee317138"
+      "sha256": "9eac699a9e04ad818942ca25cf1bc88daed52e8a1deb783688dfa73d72f5836d"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

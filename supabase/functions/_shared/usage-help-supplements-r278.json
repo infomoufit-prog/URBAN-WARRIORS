@@ -129,7 +129,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 80,
-          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277"
+          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
         }
       ],
       "review_status": "source_reviewed"
@@ -151,7 +151,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 39,
-          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277"
+          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
         }
       ],
       "review_status": "source_reviewed"
@@ -173,7 +173,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 39,
-          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277"
+          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
         }
       ],
       "review_status": "source_reviewed"
@@ -216,8 +216,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 34,
-          "sha256": "af80c76c972cd80485c92ce9cc65d9194b28da52c784b5b13e7c3fdd0355a820"
+          "line": 35,
+          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1"
         }
       ],
       "review_status": "source_reviewed"
@@ -238,8 +238,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 9,
-          "sha256": "af80c76c972cd80485c92ce9cc65d9194b28da52c784b5b13e7c3fdd0355a820"
+          "line": 10,
+          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1"
         }
       ],
       "review_status": "source_reviewed"
@@ -569,7 +569,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 10,
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8"
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7"
         }
       ],
       "review_status": "source_reviewed"
@@ -613,7 +613,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 45,
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8"
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7"
         }
       ],
       "review_status": "source_reviewed"
@@ -660,7 +660,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 3,
-          "sha256": "b7e6e2ecf7246ba621367f414e2fc8520953ed2ca14f39640ad22621342650a4"
+          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440"
         }
       ],
       "review_status": "source_reviewed"
@@ -704,7 +704,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 3,
-          "sha256": "b7e6e2ecf7246ba621367f414e2fc8520953ed2ca14f39640ad22621342650a4"
+          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -1182,7 +1182,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 80,
-          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277"
+          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
         }
       ],
       "review_status": "source_reviewed"
@@ -1196,7 +1196,8 @@
       "steps": [
         "Consulta el estado de la invitación y la fecha de caducidad.",
         "Si la dirección es errónea, utiliza revocación y nueva invitación cuando esté disponible.",
-        "Confirma el vínculo antes de atribuir permisos."
+        "Confirma el vínculo antes de atribuir permisos.",
+        "Correo rechazado no significa pendiente de envío. Revisa la dirección, conserva el historial y no reenvíes automáticamente."
       ],
       "checks": [
         "No compartas códigos secretos ni cambies el correo del usuario por inferencia."
@@ -1204,8 +1205,8 @@
       "sources": [
         {
           "path": "web/js/modules/student-invites-admin.js",
-          "line": 21,
-          "sha256": "8b69f1d9f61b1cc2b3749f6c23317789aaebccedf069e2bdaf96b61ccab3ec93"
+          "line": 29,
+          "sha256": "64140460fb7e7a2c637da06a7c7f8cd7e3872feca20bfb95de741cf9b23efc8d"
         }
       ],
       "review_status": "source_reviewed"
@@ -1644,7 +1645,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 4,
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8"
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7"
         }
       ],
       "review_status": "source_reviewed"
@@ -1750,7 +1751,8 @@
       "steps": [
         "Pide el correo y rol exactos",
         "Revisa invitación pendiente e historial en Equipo",
-        "Envía correo solo si se elige expresamente"
+        "Envía correo solo si se elige expresamente",
+        "Un error de envío registrado no certifica entrega. Revisa el historial y el destinatario antes de solicitar otro envío."
       ],
       "checks": [
         "No reenviar automáticamente ni cambiar roles sin permiso."
@@ -1758,8 +1760,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 45,
-          "sha256": "af80c76c972cd80485c92ce9cc65d9194b28da52c784b5b13e7c3fdd0355a820"
+          "line": 46,
+          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1"
         }
       ],
       "review_status": "source_reviewed"

@@ -199,7 +199,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99",
           "line": 140
         },
         {
@@ -267,7 +267,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99",
           "line": 80
         },
         {
@@ -277,7 +277,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "d26fa015aa8e6d6b9145adebf7e0b48b28a334b47d66bf24c622a2c6a0787189",
+          "sha256": "bfee811d2e02e055378c473720e8032eee5f2d0eb5a1b53fe8fdd2622abcfeaf",
           "line": 121
         },
         {
@@ -343,8 +343,8 @@
         },
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "af80c76c972cd80485c92ce9cc65d9194b28da52c784b5b13e7c3fdd0355a820",
-          "line": 30
+          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1",
+          "line": 31
         }
       ],
       "review_status": "source_reviewed",
@@ -463,7 +463,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "89a5c8a2362b397b1ec95cbc94ea3f03dd0fdada6fef038656d6f00bdd744277",
+          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99",
           "line": 39
         }
       ],
@@ -1005,7 +1005,7 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b7e6e2ecf7246ba621367f414e2fc8520953ed2ca14f39640ad22621342650a4",
+          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440",
           "line": 924
         },
         {
@@ -1181,7 +1181,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
           "line": 149
         },
         {
@@ -1236,7 +1236,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
           "line": 149
         }
       ],
@@ -1418,8 +1418,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "af80c76c972cd80485c92ce9cc65d9194b28da52c784b5b13e7c3fdd0355a820",
-          "line": 30
+          "sha256": "b3b498e326989a63688840262185fdeb2cf6cd9301b141073d05bdcafee981b1",
+          "line": 31
         }
       ],
       "review_status": "source_reviewed",
@@ -1538,7 +1538,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "d26fa015aa8e6d6b9145adebf7e0b48b28a334b47d66bf24c622a2c6a0787189",
+          "sha256": "bfee811d2e02e055378c473720e8032eee5f2d0eb5a1b53fe8fdd2622abcfeaf",
           "line": 121
         },
         {
@@ -1928,7 +1928,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
           "line": 149
         },
         {
@@ -2091,7 +2091,7 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "sha256": "d26fa015aa8e6d6b9145adebf7e0b48b28a334b47d66bf24c622a2c6a0787189",
+          "sha256": "bfee811d2e02e055378c473720e8032eee5f2d0eb5a1b53fe8fdd2622abcfeaf",
           "line": 121
         },
         {
@@ -2503,7 +2503,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
           "line": 149
         },
         {
@@ -2560,7 +2560,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b7e6e2ecf7246ba621367f414e2fc8520953ed2ca14f39640ad22621342650a4",
+          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440",
           "line": 924
         },
         {
@@ -3356,7 +3356,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
           "line": 149
         },
         {
@@ -3366,7 +3366,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "092d0346b7e850fb8ab02866a12053a50a19da207183e8403ffa5571feef0f81",
+          "sha256": "479ae0fe7fbe522120a7ac022a193db202de8c8f625e4f9853640b8f54400b61",
           "line": 2
         },
         {
@@ -3432,7 +3432,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "d5e55eea5a89bdad280bee93224d01790359228c9d226261c6fdf8242c44f6b8",
+          "sha256": "7008d66ed4717b48604635da05db7d50f23d40b0448405c7615eaaa9381ae2b7",
           "line": 149
         },
         {
@@ -3477,7 +3477,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b7e6e2ecf7246ba621367f414e2fc8520953ed2ca14f39640ad22621342650a4",
+          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440",
           "line": 924
         },
         {
@@ -3538,7 +3538,7 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "b7e6e2ecf7246ba621367f414e2fc8520953ed2ca14f39640ad22621342650a4",
+          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440",
           "line": 924
         },
         {
@@ -3650,8 +3650,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "ffbb3dc124c0cecd8c7d45639524cdcb80dd72ddab200383db3afd42ee317138",
-          "line": 428
+          "sha256": "9eac699a9e04ad818942ca25cf1bc88daed52e8a1deb783688dfa73d72f5836d",
+          "line": 429
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -3862,7 +3862,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "092d0346b7e850fb8ab02866a12053a50a19da207183e8403ffa5571feef0f81",
+          "sha256": "479ae0fe7fbe522120a7ac022a193db202de8c8f625e4f9853640b8f54400b61",
           "line": 2
         },
         {
