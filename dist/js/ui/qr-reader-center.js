@@ -8,14 +8,13 @@ import {sportQrToken,sportControlUuid} from '../core/event-sport-control-model.j
 import {clubCardDate} from '../core/club-card-model.js';
 import {credentialQrControls,bindCredentialQrReader} from './credential-qr-reader.js';
 import {clubQrMemberCopy as M} from '../i18n/club-qr-member-copy.js';
-import {getLocale} from '../i18n/index.js';
 import {qrReaderCenterCopy as C} from '../i18n/qr-reader-center-copy.js';
 import {clubCardCopy as CC} from '../i18n/club-card-copy.js';
 import {sportIdCopy as SID} from '../core/sport-id-model.js';
 import {eventTicketCameraCopy as TC} from '../i18n/event-ticket-camera-copy.js';
 import {usageWorkspaceContext} from './personal-navigation.js';
 import {openDetail,discardModalLayer,card} from './components.js';
-import {esc} from '../core/utils.js';
+import {esc,money} from '../core/utils.js';
 import {icon} from './icons.js';
 const text=k=>esc(C(k));
 const labels={sport_id:'sportId',club_card:'clubCard',event_ticket:'tickets'};
@@ -65,7 +64,7 @@ export function openQrReaderCenter(){
     result.textContent=verified?(type==='club_card'?CC('valid')+' · '+value.expires_on:SID('active')):CC('invalid');
     if(verified&&type==='club_card'&&sportControlUuid(value.member_id)&&typeof value.member_name==='string'&&value.member_state==='activo'){
      const f=value.finance, label=f&&['clear','overdue','pending'].includes(f.status)?M(f.status==='clear'?'accountClear':f.status):M('restricted');
-     const safeAmount=n=>Number.isSafeInteger(n)&&n>=0?new Intl.NumberFormat(getLocale()==='es'?'es-ES':getLocale(),{style:'currency',currency:'EUR'}).format(n/100):'—';
+     const safeAmount=n=>Number.isSafeInteger(n)&&n>=0?money(n/100):'—';
      const safeCount=n=>Number.isSafeInteger(n)&&n>=0?String(n):'—';
      member.innerHTML=card(M('member'),`<div class="detail-grid"><div><small>${esc(M('member'))}</small><h3>${esc(value.member_name)}</h3></div><div><small>${esc(M('noAdmission'))}</small><strong class="badge ${f?.status==='overdue'?'badge-danger':f?.status==='clear'?'badge-ok':'badge-neutral'}">${esc(label)}</strong></div>${f?.amounts_visible===true?`<div><small>${esc(M('overdueAmount'))}</small><strong>${esc(safeAmount(f.overdue_minor))}</strong></div><div><small>${esc(M('pendingAmount'))}</small><strong>${esc(safeAmount(f.pending_minor))}</strong></div><div><small>${esc(M('reported'))}</small><strong>${esc(safeCount(f.reported_count))}</strong></div>`:''}</div>${value.can_open_record===true&&['direccion','secretaria','coordinacion'].includes(state.session.rol)?`<button data-kx-qr-open-member type="button" class="btn btn-primary">${esc(M('record'))}</button>`:''}`);
      const button=member.querySelector('[data-kx-qr-open-member]');

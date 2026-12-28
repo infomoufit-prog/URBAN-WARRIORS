@@ -1604,8 +1604,8 @@
         },
         {
           "path": "web/js/ui/qr-reader-center.js",
-          "line": 88,
-          "sha256": "45d91b85c9e19d6bbf841b661ac695c7a7d35a6d744ee2d64072745208cdd5b7"
+          "line": 87,
+          "sha256": "a94b8c7eae0c762d233005c9c24d06a9edac14362882b14cf8cec0278aef7737"
         }
       ],
       "review_status": "source_reviewed"

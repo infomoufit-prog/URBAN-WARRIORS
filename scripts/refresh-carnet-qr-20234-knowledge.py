@@ -14,7 +14,7 @@ def add_source(a,path,anchor):
 def refresh(s):
  path=s['path']; newhash=fp(path)
  if s['sha256']==newhash:return
- oldref='40c33fbdc0ad9d67df216b72c595a7081b5b803e'
+ oldref='cab55faa6c1b17715cb9d5cd0acf620d73ee432e'
  oldresult=subprocess.run(['git','show',oldref+':'+path],cwd=root,text=True,capture_output=True)
  if oldresult.returncode:oldresult=subprocess.run(['git','show',base+':'+path],cwd=root,text=True,capture_output=True,check=True)
  old=oldresult.stdout.splitlines()
