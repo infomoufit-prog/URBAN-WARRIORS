@@ -1,3 +1,4 @@
+import {sportRecordCopy as recordCopy} from '../i18n/sport-record-copy.js';
 import {accountContextKey} from '../core/account-context.js';
 import { state } from '../core/state.js';
 import { backend } from '../core/backend.js';
@@ -136,6 +137,7 @@ export async function openClubFighterDrafts(clubId){
     if(releaseReady('clubFighterDelegation20220')&&['eligible','competitor_required','age_required'].includes(row.eligibility)){
       const readyToPublish=row.eligibility==='eligible'&&row.publication_ready!==false;
       const b=document.createElement('button');b.type='button';b.className='btn '+(readyToPublish?'btn-primary':'btn-ghost')+' btn-sm';b.dataset.fighterPublication='';b.textContent=D(readyToPublish?'publishInDiscover':'reviewPublication');b.onclick=()=>{if(live())void openClubFighterPublication(clubId,row.id,row.eligibility);};actions.append(b);
+      if(releaseReady('sportRecordScope20236')&&readyToPublish){const record=document.createElement('button');record.type='button';record.className='btn btn-ghost btn-sm';record.dataset.fighterRecord='';record.textContent=recordCopy('title');record.onclick=()=>{if(live())void import('./sport-record-editor.js').then(m=>live()&&m.openClubSportRecord(clubId,row.id));};actions.append(record);}
     }
     if(row.eligibility==='link_required'){
       hint('privateUnlinked');hint('linkHint');
@@ -183,7 +185,7 @@ export async function openClubFighterPublication(clubId,socioId,eligibility=null
     {name:'disciplines',label:D('disciplines'),required:true,maxLength:970,value:list(grant.disciplines).join(', ')},
     {name:'level',label:D('level'),type:'select',required:true,value:grant.level||'amateur',options:[{value:'amateur',label:D('amateur')},{value:'professional',label:D('professional')}]},
     {name:'weight',label:D('weight'),type:'number',min:0.01,max:400,step:'0.01',value:grant.weight??''}
-   ],submitText:D('publishInDiscover'),onSubmit:async v=>{if(!live())throw Error(D('review'));const out=await write('kx_club_fighter_publish_v1',{p_club:clubId,p_socio:socioId,p_grant:grant.id,p_revision:grant.revision,p_name:String(v.name||'').trim(),p_disciplines:String(v.disciplines||'').split(',').map(x=>x.trim()).filter(Boolean),p_level:v.level,p_weight:v.weight==null||v.weight===''?null:Number(v.weight)},live);if(out?.published!==true)throw Error(D('review'));if(live())toast(D('published'),'ok');}});return;
+   ],submitText:D('publishInDiscover'),onSubmit:async v=>{if(!live())throw Error(D('review'));const out=await write('kx_club_fighter_publish_v1',{p_club:clubId,p_socio:socioId,p_grant:grant.id,p_revision:grant.revision,p_name:String(v.name||'').trim(),p_disciplines:String(v.disciplines||'').split(',').map(x=>x.trim()).filter(Boolean),p_level:v.level,p_weight:v.weight==null||v.weight===''?null:Number(v.weight)},live);if(out?.published!==true)throw Error(D('review'));if(releaseReady('sportRecordScope20236')){if(!isId(out.id))throw Error(D('review'));const saved=await read('kx_club_fighter_manager_grant_v1',{p_club:clubId,p_socio:socioId});if(!live()||saved?.id!==grant.id||saved.published!==true||saved.name!==String(v.name||'').trim())throw Error(D('review'));}if(live())toast(D('published'),'ok');}});return;
   }
   if(grant?.eligible!==true){openDetail({title:D('title'),subtitle:D('private'),body:'<p>'+esc(eligibility==='age_required'?F('age_required'):F('publicationIneligible'))+'</p>'});return;}
   // Explicit false is provided by the verified backend preflight; old compatible

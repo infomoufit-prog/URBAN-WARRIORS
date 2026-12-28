@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {PGlite} from '@electric-sql/pglite';
+const {PGlite}=await import(process.env.KX_PGLITE_PATH||'@electric-sql/pglite');
 const db=new PGlite(),id=n=>'13000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const A=id(1),B=id(2),manager=id(11),monitor=id(12),pupil=id(13),other=id(14),coord=id(15),g1=id(21),g2=id(22),g3=id(23),inactive=id(24);
 let n=0;
@@ -97,5 +97,37 @@ try{
  await deny(()=>call({request:id(211),session:saved.id,revision:2}),/CUSTOM_CLASS_STALE/);
  await e('reset role');await deny(()=>e(`update public.sesiones_entrenamiento set grupo_id='${g2}' where id='${saved.id}'`),/CUSTOM_CLASS_GROUP_IMMUTABLE/);eq(await q('select custom_plan v from public.sesiones_entrenamiento where id=$1',[id(301)]),null);eq(await q('select custom_plan v from public.sesiones_entrenamiento where id=$1',[id(302)]),null);
  eq(await q('select count(*)::int v from kx_custom_class_private.requests'),4);
- console.log('RESULT '+n+' PASS personalized class atomic canonical session + group permission + idempotency + exercise validation + attendance/weekly preservation');
+ const groupedChecks=n;
+ await e(`create schema kx_event_publication_private;create function kx_event_publication_private.session_live() returns boolean language sql stable as $$select auth.uid() is not null and current_setting('test.live',true) is distinct from 'no'$$;
+ create table public.perfiles(id uuid primary key,nombre text,apellidos text);
+ insert into public.perfiles values('${manager}','Gestor','DEMO'),('${monitor}','Monitor','DEMO'),('${pupil}','Alumno','DEMO'),('${other}','Otro','DEMO'),('${coord}','Coordinador','DEMO');`);
+ await e(await fs.readFile('supabase/deploy/core_2027_club_standalone_custom_classes_REVIEW.sql','utf8'));
+ const independent=(p={})=>{const d={club:A,role:'direccion',request:id(400),session:null,revision:0,date:'2027-01-02',start:'10:00',end:'11:00',monitor:null,status:'programada',observation:'DEMO sin grupo',plan:minimal,...p};return q('select public.kx_club_custom_standalone_save_v1($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb) v',[d.club,d.role,d.request,d.session,d.revision,d.date,d.start,d.end,d.monitor,d.status,d.observation,JSON.stringify(d.plan)]);};
+ const list=(club=A,role='direccion',from='2027-01-02',to='2027-01-02')=>q('select public.kx_club_custom_standalone_list_v1($1,$2,$3,$4) v',[club,role,from,to]);
+ const monitors=(club=A,role='direccion')=>q('select public.kx_club_custom_standalone_monitors_v1($1,$2) v',[club,role]);
+ await as('', 'anon');await deny(()=>independent(),/permission denied/);await deny(()=>list(),/permission denied/);
+ await as(pupil);await deny(()=>independent(),/CUSTOM_CLASS_NOT_AUTHORIZED/);await deny(()=>list(),/CUSTOM_CLASS_NOT_AUTHORIZED/);await deny(()=>monitors(),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ await as(other);await deny(()=>independent(),/CUSTOM_CLASS_NOT_AUTHORIZED/);await deny(()=>list(),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ await as(manager);eq((await monitors()).map(r=>r.id).sort(),[monitor,coord].sort());eq(await list(),[]);
+ const own=await independent();eq(own.grupo_id,null);eq(own.monitor_id,null);eq(own.standalone,true);eq(own.revision,1);eq(own.can_edit,true);eq(await independent(),own);
+ await deny(()=>independent({plan:rich}),/CUSTOM_CLASS_REQUEST_REUSED/);await deny(()=>independent({request:id(400),club:B}),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ eq((await list()).length,1);eq(await list(A,'direccion','2027-01-03','2027-01-03'),[]);await deny(()=>list(A,'direccion','2027-01-01','2027-03-01'),/CUSTOM_CLASS_INVALID/);
+ await deny(()=>independent({request:id(401),monitor:pupil}),/CUSTOM_CLASS_NOT_AUTHORIZED/);await deny(()=>independent({request:id(401),monitor:other}),/CUSTOM_CLASS_NOT_AUTHORIZED/);await deny(()=>independent({request:id(401),end:'09:00'}),/CUSTOM_CLASS_INVALID/);
+ await deny(()=>independent({request:id(401),plan:{...minimal,exercises:[]}}),/CUSTOM_CLASS_INVALID/);
+ const assigned=await independent({request:id(401),session:own.id,revision:1,monitor:monitor,plan:rich});eq(assigned.monitor_id,monitor);eq(assigned.monitor_nombre,'Monitor DEMO');eq(assigned.revision,2);
+ await as(monitor);eq((await monitors(A,'monitor')).map(r=>r.id),[monitor]);eq((await list(A,'monitor'))[0].can_edit,false);
+ await deny(()=>independent({role:'monitor',request:id(402),session:own.id,revision:2,monitor:monitor}),/CUSTOM_CLASS_STALE/);await deny(()=>independent({role:'monitor',request:id(402),monitor:coord}),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ const mine=await independent({role:'monitor',request:id(402)});eq(mine.monitor_id,monitor);eq(mine.can_edit,true);eq((await list(A,'monitor')).length,2);
+ const mineEdit=await independent({role:'monitor',request:id(403),session:mine.id,revision:1,start:'11:15',end:'12:00',plan:rich});eq(mineEdit.hora_inicio,'11:15:00');eq(mineEdit.revision,2);
+ await as(coord);eq(await list(A,'monitor'),[]);await deny(()=>independent({role:'monitor',request:id(404),session:mine.id,revision:2}),/CUSTOM_CLASS_STALE/);
+ await as(manager);const transfer=await independent({request:id(404),session:mine.id,revision:2,monitor:coord,start:'11:15',end:'12:00',plan:rich});eq(transfer.monitor_id,coord);await as(monitor);eq((await list(A,'monitor')).map(r=>r.id),[own.id]);await deny(()=>independent({role:'monitor',request:id(405),session:mine.id,revision:3}),/CUSTOM_CLASS_STALE/);
+ await as(coord);eq((await list(A,'monitor'))[0].can_edit,false);eq((await list(A,'coordinacion')).length,2);
+ await as(manager);const cancelled=await independent({request:id(405),session:own.id,revision:2,monitor:monitor,status:'cancelada',plan:rich});eq(cancelled.estado,'cancelada');eq(cancelled.can_edit,false);await deny(()=>independent({request:id(406),session:own.id,revision:3,monitor:monitor}),/CUSTOM_CLASS_STALE/);
+ await deny(()=>q('select count(*) v from kx_custom_class_private.standalone'),/permission denied/);await deny(()=>q('select count(*) v from kx_custom_class_private.standalone_requests'),/permission denied/);
+ const inactiveLater=await independent({request:id(408),monitor:monitor});
+ await e("reset role;set test.live='no'");await as(manager);await deny(()=>list(),/CUSTOM_CLASS_NOT_AUTHORIZED/);await deny(()=>independent({request:id(407)}),/CUSTOM_CLASS_NOT_AUTHORIZED/);
+ await e(`reset role;set test.live='yes';update public.miembros_club set activo=false where perfil_id='${monitor}' and club_id='${A}'`);await as(monitor);await deny(()=>list(A,'monitor'),/CUSTOM_CLASS_NOT_AUTHORIZED/);await deny(()=>independent({role:'monitor',request:id(407)}),/CUSTOM_CLASS_NOT_AUTHORIZED/);await as(manager);await deny(()=>independent({request:id(409),monitor:monitor}),/CUSTOM_CLASS_NOT_AUTHORIZED/);const archived=await independent({request:id(409),monitor:monitor,session:inactiveLater.id,revision:1,status:'cancelada'});eq(archived.estado,'cancelada');eq(archived.monitor_id,monitor);eq(archived.monitor_nombre,'Monitor DEMO');
+ await e('reset role');eq(await q('select count(*)::int v from public.sesiones_entrenamiento'),5);eq(await q('select count(*)::int v from public.asistencias'),1);eq(await q('select count(*)::int v from public.reservas_sesion'),1);eq(await q("select is_nullable v from information_schema.columns where table_schema='public' and table_name='sesiones_entrenamiento' and column_name='grupo_id'"),'NO');eq(await q("select count(*)::int v from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='kx_custom_class_private' and c.relname in ('standalone','standalone_requests') and relrowsecurity"),2);
+ console.log('RESULT '+n+' PASS ('+groupedChecks+' canonical grouped + '+(n-groupedChecks)+' independent calendar, role/monitor assignment, RLS, idempotency, no attendance)');
+
 }finally{await db.close();}

@@ -242,18 +242,18 @@
       ],
       "keywords": "sesiones clases recurrencia calendario sustitución cancelar horario sesión pasada finalizada sin pasar lista",
       "steps": [
-        "Ve a Clases → Crear clase, selecciona el grupo y elige Una sola vez o Cada semana.",
+        "Ve a Clases → Crear clase. Para clase normal selecciona grupo y Una sola vez o Cada semana. Si Personalizada está habilitada, puedes elegirla y programarla sin grupo obligatorio.",
         "Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.",
         "Registra excepciones, cambios o finalización de series desde la propia sesión.",
         "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos."
       ],
       "rules": [
         "Los cambios de una sesión no deben alterar indebidamente toda la serie.",
-        "Los monitores restringidos solo modifican sesiones dentro de sus grupos autorizados."
+        "Los monitores solo modifican sesiones dentro de sus grupos autorizados o sus propias clases independientes habilitadas; las clases asignadas por un gestor conservan sus permisos de lectura y edición."
       ],
       "scope": "club",
       "memberOnly": false,
-      "concept": "Una sesión es una clase o entrenamiento situado en una fecha y horario, asociado al grupo correspondiente. Puede ser puntual o formar parte de una serie recurrente.",
+      "concept": "Una sesión normal se asocia a un grupo y puede ser puntual o semanal. Si está habilitada Clase personalizada también existe una agenda independiente, con grupo y monitor opcionales, sin inventar inscripciones ni asistencias.",
       "purpose": "Sirve para organizar el calendario y dar seguimiento a las clases del club."
     },
     {

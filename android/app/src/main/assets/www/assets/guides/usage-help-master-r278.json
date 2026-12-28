@@ -296,7 +296,8 @@
           "title": "Ficha deportiva de alumno de club sin cuenta vinculada",
           "meaning": "Prepara un borrador privado y mantiene el historial al vincular al alumno; publicación solo si cumple requisitos.",
           "steps": [
-            "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha."
+            "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha.",
+            "Cuando la edición de historial esté habilitada, desde la ficha deportiva ya creada, Récord e historial de combates permite editar totales declarados (incluido sin resultado, NC, solo si se conoce) y detalle, sin duplicar conteos ni crear resultados oficiales. Club y representante requieren un permiso específico vigente distinto de los permisos básicos; no se presume autorización por pertenencia ni por consentimiento interno. El titular puede revocar el permiso sin borrar su ficha; solo rivales visibles que permiten el enlace pueden aparecer."
           ],
           "checks": [
             "No confundir con carnet privado ni Sport ID.",
@@ -560,21 +561,21 @@
       ],
       "keywords": "sesiones clases recurrencia calendario sustitución cancelar horario sesión pasada finalizada sin pasar lista clases repetidas sesión recurrente calendario crear clase sesión horario semanal grupo monitor fecha hora",
       "steps": [
-        "Ve a Clases → Crear clase, selecciona el grupo y elige Una sola vez o Cada semana.",
+        "Ve a Clases → Crear clase. Para clase normal selecciona grupo y Una sola vez o Cada semana. Si Personalizada está habilitada, puedes elegirla y programarla sin grupo obligatorio.",
         "Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.",
         "Registra excepciones, cambios o finalización de series desde la propia sesión.",
         "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
-        "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada y un grupo existente del propio club. Añade de uno a doce ejercicios (comba, burpees, correr o uno propio), con duración, rondas, repeticiones e intensidad opcionales; rellena horario y revisa antes de guardar. Para trabajo individual, selecciona un grupo individual ya existente. Solo equipo autorizado o monitor asignado: el grupo y el historial de la sesión se conservan; no crea alumnos, matrículas, reservas, asistencias ni nuevas clases semanales. Si la opción no aparece, la capacidad aún no está habilitada para ese espacio."
+        "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada. No requiere grupo: programa fecha/hora y de uno a doce ejercicios (comba, burpees, correr o uno propio) con duración, rondas, repeticiones e intensidad opcionales. Gestor, secretaría o coordinación pueden guardar sin monitor y asignarlo más tarde. Un monitor activo puede crear sus clases independientes propias, con su identidad fija; las asignadas por otro gestor se consultan según permiso. Puedes asociar un grupo real voluntariamente, preservando la sesión canónica. Sin grupo, es una agenda independiente, no crea matrículas, alumnos, reservas ni asistencias. Las clases normales y semanales siguen intactas. Si no aparece Personalizada, no está habilitada."
       ],
       "rules": [
         "Los cambios de una sesión no deben alterar indebidamente toda la serie.",
-        "Los monitores restringidos solo modifican sesiones dentro de sus grupos autorizados.",
+        "Los monitores solo modifican sesiones dentro de sus grupos autorizados o sus propias clases independientes habilitadas; las clases asignadas por un gestor conservan sus permisos de lectura y edición.",
         "Comprueba la cuenta, el espacio y la identidad activos.",
         "Comprueba que tu rol tenga acceso a la opción y revisa los requisitos indicados."
       ],
       "scope": "club",
       "memberOnly": false,
-      "concept": "Una sesión es una clase o entrenamiento situado en una fecha y horario, asociado al grupo correspondiente. Puede ser puntual o formar parte de una serie recurrente.",
+      "concept": "Una sesión normal se asocia a un grupo y puede ser puntual o semanal. Si está habilitada Clase personalizada también existe una agenda independiente, con grupo y monitor opcionales, sin inventar inscripciones ni asistencias.",
       "purpose": "Sirve para organizar el calendario y dar seguimiento a las clases del club.",
       "explanations": [
         {
@@ -605,13 +606,13 @@
         },
         {
           "title": "Clase personalizada: ejercicios, duración y rondas",
-          "meaning": "Plan estructurado de una sesión existente, solo con capacidad habilitada.",
+          "meaning": "Agenda independiente o por grupo con plan de ejercicios, solo con capacidad habilitada.",
           "steps": [
-            "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada y un grupo existente del propio club. Añade de uno a doce ejercicios (comba, burpees, correr o uno propio), con duración, rondas, repeticiones e intensidad opcionales; rellena horario y revisa antes de guardar. Para trabajo individual, selecciona un grupo individual ya existente. Solo equipo autorizado o monitor asignado: el grupo y el historial de la sesión se conservan; no crea alumnos, matrículas, reservas, asistencias ni nuevas clases semanales. Si la opción no aparece, la capacidad aún no está habilitada para ese espacio.",
-            "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
+            "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada. No requiere grupo: programa fecha/hora y de uno a doce ejercicios (comba, burpees, correr o uno propio) con duración, rondas, repeticiones e intensidad opcionales. Gestor, secretaría o coordinación pueden guardar sin monitor y asignarlo más tarde. Un monitor activo puede crear sus clases independientes propias, con su identidad fija; las asignadas por otro gestor se consultan según permiso. Puedes asociar un grupo real voluntariamente, preservando la sesión canónica. Sin grupo, es una agenda independiente, no crea matrículas, alumnos, reservas ni asistencias. Las clases normales y semanales siguen intactas. Si no aparece Personalizada, no está habilitada.",
+            "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario."
           ],
           "checks": [
-            "Comprueba que el grupo y el monitor corresponden al propio club.",
+            "Grupo y monitor son opcionales; si se eligen deben corresponder al propio club y al permiso activo.",
             "No se duplican matrícula, asistencia ni series semanales."
           ]
         }
@@ -634,7 +635,7 @@
         "Marca la presencia de los alumnos autorizados.",
         "Guarda y revisa el resultado antes de salir.",
         "El check-in manual o por código se registra únicamente el día de la sesión (según la fecha del servidor). En una sesión pasada utiliza el registro de asistencia histórico, no Check-in. El formulario no simula una cámara QR o NFC.",
-        "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
+        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario."
       ],
       "rules": [
         "La asistencia está vinculada a sesiones y alumnos reales.",
@@ -1513,7 +1514,7 @@
         "Abre Horarios para consultar tus grupos y clases.",
         "Revisa la próxima sesión y, si está disponible, confirma o cancela tu asistencia.",
         "El día de la clase utiliza Check-in cuando el club lo tenga habilitado.",
-        "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
+        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario."
       ],
       "rules": [
         "Solo aparecen grupos y sesiones vinculados a tu ficha.",

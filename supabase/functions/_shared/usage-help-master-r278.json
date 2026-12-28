@@ -370,8 +370,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 99,
-          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+          "line": 100,
+          "sha256": "fb61a3fb76cf22ce3d22d6a11fc74396508f49540f5db5f0d53b1b7318689349"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
@@ -556,17 +556,17 @@
     {
       "guide_id": "sessions",
       "title": "Sesiones y recurrencia",
-      "meaning": "Una sesión es una clase o entrenamiento situado en una fecha y horario, asociado al grupo correspondiente. Puede ser puntual o formar parte de una serie recurrente.",
+      "meaning": "Una sesión normal se asocia a un grupo y puede ser puntual o semanal. Si está habilitada Clase personalizada también existe una agenda independiente, con grupo y monitor opcionales, sin inventar inscripciones ni asistencias.",
       "prerequisites": [
         "Los cambios de una sesión no deben alterar indebidamente toda la serie.",
-        "Los monitores restringidos solo modifican sesiones dentro de sus grupos autorizados."
+        "Los monitores solo modifican sesiones dentro de sus grupos autorizados o sus propias clases independientes habilitadas; las clases asignadas por un gestor conservan sus permisos de lectura y edición."
       ],
       "steps": [
-        "Ve a Clases → Crear clase, selecciona el grupo y elige Una sola vez o Cada semana.",
+        "Ve a Clases → Crear clase. Para clase normal selecciona grupo y Una sola vez o Cada semana. Si Personalizada está habilitada, puedes elegirla y programarla sin grupo obligatorio.",
         "Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.",
         "Registra excepciones, cambios o finalización de series desde la propia sesión.",
         "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
-        "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada y un grupo existente del propio club. Añade de uno a doce ejercicios (comba, burpees, correr o uno propio), con duración, rondas, repeticiones e intensidad opcionales; rellena horario y revisa antes de guardar. Para trabajo individual, selecciona un grupo individual ya existente. Solo equipo autorizado o monitor asignado: el grupo y el historial de la sesión se conservan; no crea alumnos, matrículas, reservas, asistencias ni nuevas clases semanales. Si la opción no aparece, la capacidad aún no está habilitada para ese espacio."
+        "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada. No requiere grupo: programa fecha/hora y de uno a doce ejercicios (comba, burpees, correr o uno propio) con duración, rondas, repeticiones e intensidad opcionales. Gestor, secretaría o coordinación pueden guardar sin monitor y asignarlo más tarde. Un monitor activo puede crear sus clases independientes propias, con su identidad fija; las asignadas por otro gestor se consultan según permiso. Puedes asociar un grupo real voluntariamente, preservando la sesión canónica. Sin grupo, es una agenda independiente, no crea matrículas, alumnos, reservas ni asistencias. Las clases normales y semanales siguen intactas. Si no aparece Personalizada, no está habilitada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -588,7 +588,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28",
           "line": 25
         },
         {
@@ -599,7 +599,7 @@
         {
           "path": "web/js/ui/custom-class.js",
           "line": 24,
-          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
+          "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
         }
       ],
       "review_status": "source_reviewed",
@@ -618,7 +618,7 @@
         "Marca la presencia de los alumnos autorizados.",
         "Guarda y revisa el resultado antes de salir.",
         "El check-in manual o por código se registra únicamente el día de la sesión (según la fecha del servidor). En una sesión pasada utiliza el registro de asistencia histórico, no Check-in. El formulario no simula una cámara QR o NFC.",
-        "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
+        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -640,13 +640,13 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28",
           "line": 25
         },
         {
           "path": "web/js/ui/custom-class.js",
           "line": 11,
-          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
+          "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
         }
       ],
       "review_status": "source_reviewed",
@@ -687,7 +687,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28",
           "line": 25
         },
         {
@@ -737,7 +737,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28",
           "line": 25
         }
       ],
@@ -1070,8 +1070,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "675a0318965301891aed2b77391e27c161606aad030d32f9e60a58f2e2827a0e",
-          "line": 1352
+          "sha256": "3e5c7bce73660154230c928f1f71a8960c9dcd364054cd7ee5b49a17919123bb",
+          "line": 1380
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1871,7 +1871,7 @@
         "Abre Horarios para consultar tus grupos y clases.",
         "Revisa la próxima sesión y, si está disponible, confirma o cancela tu asistencia.",
         "El día de la clase utiliza Check-in cuando el club lo tenga habilitado.",
-        "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
+        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1899,7 +1899,7 @@
         {
           "path": "web/js/ui/custom-class.js",
           "line": 10,
-          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
+          "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
         }
       ],
       "review_status": "source_reviewed",
@@ -2425,8 +2425,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 173,
-          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+          "line": 175,
+          "sha256": "fb61a3fb76cf22ce3d22d6a11fc74396508f49540f5db5f0d53b1b7318689349"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -2785,8 +2785,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
-          "line": 64
+          "sha256": "e7ead2648a5e1b79e96e61bcea2c394adbf9afc7bed717e1b8834f13fb8ae7fc",
+          "line": 65
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -2830,8 +2830,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 173,
-          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+          "line": 175,
+          "sha256": "fb61a3fb76cf22ce3d22d6a11fc74396508f49540f5db5f0d53b1b7318689349"
         },
         {
           "path": "web/js/modules/nutrition-20236.js",
@@ -2944,8 +2944,8 @@
         },
         {
           "path": "web/js/modules/professional-operations.js",
-          "sha256": "a1a60a02a9fcb84f572435310420ee33fbe84cc5c62df8522376755d1d9c1dc2",
-          "line": 37
+          "sha256": "3830048e11baa78992d0232c22418a2d0c34beccb17ab22a6a746c87a26bee53",
+          "line": 39
         },
         {
           "path": "web/js/modules/competition-preparation.js",
@@ -3136,8 +3136,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
-          "line": 64
+          "sha256": "e7ead2648a5e1b79e96e61bcea2c394adbf9afc7bed717e1b8834f13fb8ae7fc",
+          "line": 65
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -3633,8 +3633,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "675a0318965301891aed2b77391e27c161606aad030d32f9e60a58f2e2827a0e",
-          "line": 1280
+          "sha256": "3e5c7bce73660154230c928f1f71a8960c9dcd364054cd7ee5b49a17919123bb",
+          "line": 1308
         }
       ],
       "review_status": "source_reviewed",
@@ -4203,7 +4203,7 @@
         {
           "path": "web/js/ui/custom-class.js",
           "line": 24,
-          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
+          "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
         },
         {
           "path": "web/js/modules/nutrition-20236.js",
@@ -4369,8 +4369,8 @@
         },
         {
           "path": "web/js/modules/public-directory.js",
-          "sha256": "506abdbb951ef14eb7c24bc0c1b33f45edb5e9639210491e54cd67fa29e7c2a1",
-          "line": 1
+          "sha256": "56717ca3d64e56f4ef8084348673e6aad4cff46b11f08384c4f2c55b6ef54c06",
+          "line": 2
         },
         {
           "path": "web/js/modules/kombax-social.js",

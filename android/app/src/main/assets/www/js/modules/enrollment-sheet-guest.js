@@ -26,7 +26,7 @@ function radios(label,name,{publicBlocked=false}={}){
 }
 async function pdf(record,b){b.disabled=true;try{const blob=await enrollmentSheetPdf(record);downloadEnrollmentBlob(blob,'KOMBAX-inscripcion-'+record.id.slice(0,8)+'.pdf');}catch{status.textContent=C.pdfUnavailable;}finally{b.disabled=false;}}
 function render(record){
- const s=record.snapshot;if(record.state!=='pending'||s.version!=='ES-20235.1')return fail();
+ const s=record.snapshot;if(record.state!=='pending'||!['ES-20235.1','ES-20235.2'].includes(s.version))return fail();
  const logo=documentBrandLogo(s.club_logo);if(logo){const img=document.querySelector('header img');img.src=logo;img.alt=s.club_name;img.referrerPolicy='no-referrer';}
  title.textContent=s.title;status.textContent=s.club_name+' · '+C.draft;host.replaceChildren();
  for(const [heading,rows] of enrollmentSections(s)){const p=panel(heading);for(const [label,value] of rows){if(label){const dl=node('dl','','es-fields');dl.append(node('dt',label),node('dd',value||C.dash));p.append(dl);}else p.append(node('p',value||''));}host.append(p);}

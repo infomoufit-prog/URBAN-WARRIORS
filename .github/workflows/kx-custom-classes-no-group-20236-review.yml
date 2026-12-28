@@ -1,0 +1,35 @@
+name: KOMBAX independent custom classes 20236 review
+on:
+  push:
+    branches: [review/custom-classes-no-group-20236]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: |
+          node scripts/test-club-custom-classes-isolated.mjs
+          node scripts/test-club-custom-class-model.mjs
+          node scripts/test-attendance-premium.mjs
+          node scripts/test-assist-training-event-workflows.mjs
+          node scripts/i18n-validate.mjs
+          node scripts/i18n-r79-full-product-audit.mjs --strict
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-club-custom-classes-browser.cjs
+          node scripts/test-training-route-race-browser.cjs

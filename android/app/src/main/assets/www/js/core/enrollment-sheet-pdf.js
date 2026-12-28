@@ -4,7 +4,7 @@ import {enrollmentSections,enrollmentSignatureDetails,signatureValid,dateES} fro
 
 // Institutional layout A. Preserve record, exact legal copy, signature and evidence contract.
 export async function enrollmentSheetPdf(record){
- const s=record?.snapshot;if(!s||s.version!=='ES-20235.1')throw Error('ENROLLMENT_SHEET_VERSION');
+ const s=record?.snapshot;if(!s||!['ES-20235.1','ES-20235.2'].includes(s.version))throw Error('ENROLLMENT_SHEET_VERSION');
  const signed=record.state==='signed'&&record.signer&&record.evidence_hash&&signatureValid(record.strokes);
  if(record.state==='signed'&&!signed)throw Error('ENROLLMENT_SHEET_INTEGRITY');
  const {PDFDocument,StandardFonts}=await import('../../assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');

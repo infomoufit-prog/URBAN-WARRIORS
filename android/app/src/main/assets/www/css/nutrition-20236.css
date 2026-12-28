@@ -1,0 +1,121 @@
+.kx-nutrition{color:inherit;min-width:0;overflow-wrap:anywhere;--nut-panel:#15212c;--nut-border:#3b4e60;--nut-accent:#7adfbc}
+.kx-nutrition *{box-sizing:border-box;min-width:0}
+.kx-nutrition .nut-card{border:1px solid var(--nut-border);background:var(--nut-panel);border-radius:16px;padding:14px;margin:12px 0}
+.kx-nutrition h3{margin:0 0 9px;color:var(--nut-accent);font-size:16px}
+.kx-nutrition .nut-muted{color:#b0c1d0;font-size:.86rem}
+.kx-nutrition .nut-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kx-nutrition .nut-actions>*{white-space:normal;overflow-wrap:anywhere}
+.kx-nutrition .nut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kx-nutrition .nut-full{grid-column:1/-1}
+.kx-nutrition .nut-grid label{display:block;font-weight:600}
+.kx-nutrition .nut-grid input:not([type=checkbox]),.kx-nutrition .nut-grid select,.kx-nutrition .nut-grid textarea{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #587084;border-radius:8px;background:#0b1521;color:#f4f8fc;font:inherit}
+.kx-nutrition .nut-check{display:flex;align-items:flex-start;gap:9px;padding:10px 0}
+.kx-nutrition input[type=checkbox]{flex-shrink:0;width:19px;height:19px;accent-color:var(--nut-accent)}
+.kx-nutrition .nut-row{padding:10px 0;display:grid;gap:4px;border-bottom:1px solid var(--nut-border)}
+.kx-nutrition .nut-row:last-child{border-bottom:0}
+.kx-nutrition .nut-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0}
+.kx-nutrition .nut-stat{padding:12px;background:#10202a;border:1px solid var(--nut-border);border-radius:12px;display:grid;gap:6px}
+.kx-nutrition .nut-stat strong{font-size:1.55rem;font-weight:800;color:#f5fbfb}
+.kx-nutrition .nut-stat small{color:#afc3cf}
+.kx-nutrition .nut-warning{color:#f4c18e;font-size:.88rem}
+.kx-nutrition .nut-bar{height:8px;background:#263f51;border-radius:8px;overflow:hidden}
+.kx-nutrition .nut-bar span{height:100%;display:block;background:var(--nut-accent)}
+@media(max-width:590px){.kx-nutrition .nut-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.kx-nutrition .nut-grid{grid-template-columns:minmax(0,1fr)}.kx-nutrition .nut-actions>*{flex:1 1 44%}}
+.kx-nutrition .nut-hero{position:relative;background:radial-gradient(ellipse at 92% 10%,#214d46 0%,transparent 48%),linear-gradient(140deg,#172e38,#101923 75%);border:1px solid #41655c;border-radius:20px;padding:20px;margin-top:8px;isolation:isolate}
+.kx-nutrition .nut-hero h2{margin:12px 0 2px;font-size:clamp(23px,3vw,34px);line-height:1.13;color:#f4fffb;letter-spacing:-.03em}
+.kx-nutrition .nut-hero p{color:#c3d6db;margin:8px 0;font-weight:600}
+.kx-nutrition .nut-badge{display:inline-flex;font-size:.73rem;font-weight:800;letter-spacing:.04em;border:1px solid #63b79f;border-radius:999px;padding:6px 10px;color:#b1f4dd;background:#123932}
+.kx-nutrition .nut-period-tag{font-size:.84rem;color:#b0c1d0;margin-top:10px}
+.kx-nutrition .nut-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start}
+.kx-nutrition .nut-log{padding:10px 12px;border:1px solid #36596a;border-radius:12px;margin:9px 0;background:#11202c;border-left:3px solid #6aa9cf}
+.kx-nutrition .nut-log.is-meal{border-left-color:#7adfbc}
+.kx-nutrition .nut-log strong{font-size:.98rem}
+.kx-nutrition .nut-log span{color:#c7e0e9}
+.kx-nutrition .nut-log-caption{color:#b4cad2;font-size:.82rem;font-weight:700;margin:14px 0 4px;letter-spacing:.015em}
+.kx-nutrition .nut-day-nav{display:flex;align-items:center;gap:4px;padding:8px 0}
+.kx-nutrition .nut-day-strip{display:flex;gap:5px;flex:1;overflow-x:auto;scrollbar-width:thin;padding:2px;max-width:100%}
+.kx-nutrition .nut-day-chip{display:grid;min-width:43px;min-height:55px;align-content:center;justify-items:center;flex:none;border:1px solid #375567;background:#101c29;color:#dcebf0;border-radius:11px;font:inherit;padding:5px;cursor:pointer}
+.kx-nutrition .nut-day-chip span{font-size:1.1rem;font-weight:800}
+.kx-nutrition .nut-day-chip small{font-size:.64rem;color:#a6bbc9}
+.kx-nutrition .nut-day-chip.is-selected{border:2px solid #7adfbc;background:#204437;color:#ebfff8}
+.kx-nutrition .nut-day-chip.is-selected small{color:#aff2db}
+.kx-nutrition .nut-day-select{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin-bottom:12px}
+.kx-nutrition .nut-day-select label{font-size:.78rem;color:#c4d2dc;flex:1;display:grid;gap:4px}
+.kx-nutrition .nut-day-select input{width:100%;background:#0b1521;color:#f4f8fc;border:1px solid #587084;border-radius:8px;padding:8px;font:inherit}
+.kx-nutrition .nut-chart svg{display:block;width:100%;height:auto;color:#bcd3de}
+.kx-nutrition .nut-chart text{font:11px system-ui;fill:#c0d0dc}
+.kx-nutrition .nut-chart line{stroke:#5d7b87;stroke-width:1}
+.kx-nutrition .nut-chart line.nut-gridline{stroke:#314654;stroke-dasharray:3 3}
+.kx-nutrition .nut-chart polyline{fill:none;stroke:#77d9bd;stroke-width:2}
+.kx-nutrition .nut-chart circle{fill:#77d9bd;stroke:#11202b;stroke-width:1.5}
+.kx-nutrition .nut-quick-period{margin-bottom:12px}
+.kx-nutrition details summary{cursor:pointer;color:var(--nut-accent);font-weight:700}
+.kx-nutrition .nut-card button:focus-visible,.kx-nutrition input:focus-visible,.kx-nutrition select:focus-visible{outline:2px solid #91f3d4;outline-offset:3px}
+@media(max-width:720px){.kx-nutrition .nut-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.kx-nutrition .nut-day-nav>button{flex:none;padding:7px;min-width:31px}.kx-nutrition .nut-day-chip{min-width:40px}.kx-nutrition .nut-hero{padding:16px}.kx-nutrition .nut-log{padding:10px}.kx-nutrition .nut-day-select>*{max-width:100%}}
+.kx-nutrition .nut-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px;margin:12px 0;background:#0c141c;border:1px solid #293d47;border-radius:13px}
+.kx-nutrition .nut-tab{font:inherit;font-weight:700;color:#b9c9d4;background:transparent;border:1px solid transparent;border-radius:9px;min-height:44px;padding:7px;cursor:pointer;overflow-wrap:anywhere}
+.kx-nutrition .nut-tab[aria-pressed=true]{color:#e5fff4;background:#204437;border-color:#548b79}
+.kx-nutrition .nut-tab:focus-visible{outline:2px solid #91f3d4;outline-offset:2px}
+.kx-nutrition .nut-hero h2{font-size:clamp(21px,2.7vw,30px);margin-top:11px}
+.kx-nutrition .nut-hero p{margin:5px 0}
+.kx-nutrition .nut-create-actions .btn-ghost{border-color:#548b79;color:#c5f6e1;background:#18372f}
+@media(max-width:720px){.kx-nutrition .nut-desktop-overview{display:none}.kx-nutrition .nut-evolution{display:block}}
+@media(max-width:430px){.kx-nutrition .nut-hero{padding:13px 15px}.kx-nutrition .nut-hero h2{margin-top:8px}.kx-nutrition .nut-period-tag{margin-top:6px}.kx-nutrition .nut-stat{padding:9px 10px;gap:3px}.kx-nutrition .nut-stat strong{font-size:1.35rem}.kx-nutrition .nut-stat small{font-size:.77rem;line-height:1.4}.kx-nutrition .nut-tabs{margin:8px 0}.kx-nutrition .nut-card{margin-top:10px}}
+.kx-nutrition .nut-log.is-weight{border-left-color:#b1a0e9}
+.kx-nutrition .nut-create-actions .btn-ghost:last-child{border-color:#8278b0;color:#e5ddff;background:#26253d}
+.kx-nutrition .nut-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kx-nutrition .nut-goal{position:relative;border-left:3px solid #78d6b8}
+.kx-nutrition .nut-goal-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kx-nutrition .nut-goal-heading small{color:#a6c4cd;font-weight:600}
+.kx-nutrition .nut-goal-heading h3{margin:6px 0;color:#e5fff7}
+.kx-nutrition .nut-goal-state{font-size:.77rem;border-radius:20px;padding:5px 8px;border:1px solid #608c7b;background:#204437;color:#c5f6e1;white-space:nowrap}
+.kx-nutrition .nut-goal-state.is-paused{background:#463c2d;border-color:#967b4b;color:#f8dbaa}
+.kx-nutrition .nut-goal-state.is-completed{background:#222f51;border-color:#6d85b0;color:#d0defb}
+.kx-nutrition .nut-goal-progress{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#c5dcd6}
+.kx-nutrition .nut-goal .nut-bar{height:11px}
+.kx-nutrition [data-nut-goal-count][hidden]{display:none}
+@media(max-width:430px){.kx-nutrition .nut-tab{font-size:.8rem;padding:5px 3px}.kx-nutrition .nut-tabs{gap:3px}}
+.kx-nutrition .nut-report-explorer{--nut-meal:#62c7a6;--nut-training:#79a6f2;--nut-personal:#c7a5f2;--nut-official:#f2d284;--nut-attendance:#b8c5d0}
+.kx-nutrition .nut-report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kx-nutrition .nut-report-top h3{margin:0 0 4px}
+.kx-nutrition .nut-report-explorer h4{margin:18px 0 10px;color:#d9ebe7;font-size:1rem}
+.kx-nutrition .nut-report-legend{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.kx-nutrition .nut-source-filter{display:inline-flex;align-items:center;gap:6px;border:1px solid #405864;border-radius:20px;background:#10202a;color:#c5d5da;font:inherit;font-size:.78rem;padding:8px 10px;min-height:36px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.kx-nutrition .nut-source-filter[aria-pressed=true]{background:#24483d;border-color:#76d7bb;color:#f0fff9}
+.kx-nutrition .nut-source-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:#79a5bc}
+.kx-nutrition .nut-source-dot.is-meal{background:var(--nut-meal)}
+.kx-nutrition .nut-source-dot.is-training{background:var(--nut-training)}
+.kx-nutrition .nut-source-dot.is-personal{background:var(--nut-personal)}
+.kx-nutrition .nut-source-dot.is-official{background:var(--nut-official)}
+.kx-nutrition .nut-source-dot.is-attendance{background:var(--nut-attendance)}
+.kx-nutrition .nut-report-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.kx-nutrition .nut-report-day{display:grid;justify-items:center;align-content:center;min-height:52px;gap:5px;min-width:0;background:#101e2a;color:#d2e0e6;border:1px solid #314c5b;border-radius:9px;cursor:pointer;font:inherit;font-size:.75rem;padding:3px 1px}
+.kx-nutrition .nut-report-day.is-selected{border-color:#81e7c7;background:#21483d;color:#f0fff9;box-shadow:inset 0 0 0 1px #81e7c7}
+.kx-nutrition .nut-source-dots{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;min-height:8px;max-width:100%}
+.kx-nutrition .nut-source-dots .nut-source-dot{width:5px;height:5px}
+.kx-nutrition .nut-report-selection{margin-top:10px;font-size:.85rem;font-weight:700;color:#9be3cb}
+.kx-nutrition .nut-report-chart{max-width:100%;margin-bottom:14px}
+.kx-nutrition .nut-report-chart svg{display:block;width:100%;height:auto}
+.kx-nutrition .nut-report-chart line{stroke:#5d7b87;stroke-width:1}
+.kx-nutrition .nut-report-chart text{font:12px system-ui;fill:#d1dce4}
+.kx-nutrition .nut-report-bar{fill:var(--nut-training)}
+.kx-nutrition .nut-chart-highlight{fill:#4a7768;opacity:.7}
+.kx-nutrition .nut-record-count{font-size:.82rem;color:#c2d4d7;margin:6px 0 10px}
+.kx-nutrition .nut-report-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.84rem;overflow-wrap:anywhere}
+.kx-nutrition .nut-report-table th{color:#c3e6dd;background:#172e36;text-align:left;font-size:.76rem}
+.kx-nutrition .nut-report-table :is(th,td){padding:9px 7px;border-bottom:1px solid #304652;vertical-align:top}
+.kx-nutrition .nut-report-table th:first-child{width:20%}.kx-nutrition .nut-report-table th:nth-child(2){width:24%}
+.kx-nutrition .nut-report-table tr:nth-child(even){background:#11232c}
+.kx-nutrition .nut-report-table td{color:#d7e3e7}
+@media(max-width:540px){
+ .kx-nutrition .nut-report-calendar{gap:3px}
+ .kx-nutrition .nut-report-day{font-size:.70rem;min-height:45px;padding:2px 0}
+ .kx-nutrition .nut-report-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .kx-nutrition .nut-report-table,.kx-nutrition .nut-report-table tbody,.kx-nutrition .nut-report-table tr{display:block}
+ .kx-nutrition .nut-report-table tr{padding:9px;border:1px solid #36515e;border-radius:9px;margin-bottom:8px;background:#11202c}
+ .kx-nutrition .nut-report-table td{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:8px;padding:4px 0;border:0;align-items:start}
+ .kx-nutrition .nut-report-table td:before{content:attr(data-label);font-size:.75rem;color:#a8c0c6}
+ .kx-nutrition .nut-report-table td .nut-source-dot{display:none}
+}
