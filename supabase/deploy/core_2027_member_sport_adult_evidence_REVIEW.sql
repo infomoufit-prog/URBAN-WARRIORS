@@ -57,14 +57,14 @@ create function kx_club_fighter_private.member_age_source(p_account uuid,p_reque
  )
 $$;
 -- Holder's permission to reuse one specific age-verification proof for this purpose.
-create function public.kx_member_sport_age_holder_read_20237(p_grant uuid) returns jsonb language plpgsql stable security definer set search_path='' as $
+create function public.kx_member_sport_age_holder_read_20237(p_grant uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare u uuid:=auth.uid();c kx_club_fighter_private.member_age_reuse_choices;
 begin
  if u is null or not kx_event_publication_private.session_live() or not kx_sport_record_private.account_live(u) or not exists(select 1 from kx_club_fighter_private.publication_grants g where g.id=p_grant and g.account_id=u) then raise exception 'MEMBER_AGE_HOLDER_REQUIRED';end if;
  select * into c from kx_club_fighter_private.member_age_reuse_choices where account_id=u;
- return jsonb_build_object('grant',p_grant,'revision',coalesce(c.revision,0),'authorized',coalesce(c.grant_id=p_grant and c.revoked_at is null,false),'sources',coalesce((select jsonb_agg(jsonb_build_object('request',v.request_id,'document',d.id,'verified_at',v.verified_at) order by v.verified_at desc,d.id) from private.kx_core_buyer_age_verification v join kombax_marketplace.buyer_identity_documents d on d.request_id=v.request_id and d.user_id=v.account_id where v.account_id=u and kx_club_fighter_private.member_age_source(u,v.request_id,d.id,v.verified_at)), '[]'::jsonb));
-end$;
-create function public.kx_member_sport_age_holder_choice_20237(p_grant uuid,p_revision bigint,p_request uuid,p_document uuid,p_verified_at timestamptz,p_policy text,p_authorize boolean,p_confirm boolean) returns jsonb language plpgsql security definer set search_path='' as $
+ return jsonb_build_object('grant',p_grant,'revision',coalesce(c.revision,0),'authorized',coalesce(c.grant_id=p_grant and c.revoked_at is null,false),'current',kx_club_fighter_private.member_adult_current(u,p_grant),'sources',coalesce((select jsonb_agg(jsonb_build_object('request',v.request_id,'document',d.id,'verified_at',v.verified_at) order by v.verified_at desc,d.id) from private.kx_core_buyer_age_verification v join kombax_marketplace.buyer_identity_documents d on d.request_id=v.request_id and d.user_id=v.account_id where v.account_id=u and kx_club_fighter_private.member_age_source(u,v.request_id,d.id,v.verified_at)), '[]'::jsonb));
+end$$;
+create function public.kx_member_sport_age_holder_choice_20237(p_grant uuid,p_revision bigint,p_request uuid,p_document uuid,p_verified_at timestamptz,p_policy text,p_authorize boolean,p_confirm boolean) returns jsonb language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid();c kx_club_fighter_private.member_age_reuse_choices;
 begin
  if p_confirm is distinct from true or p_authorize is null or p_policy is distinct from 'member-sport-age-review-20237-v1' or u is null or not kx_event_publication_private.session_live() or not kx_sport_record_private.account_live(u) or not exists(select 1 from kx_club_fighter_private.publication_grants g where g.id=p_grant and g.account_id=u) then raise exception 'MEMBER_AGE_HOLDER_REQUIRED';end if;
@@ -81,10 +81,10 @@ begin
  on conflict(account_id) do update set grant_id=excluded.grant_id,source_request=excluded.source_request,source_document=excluded.source_document,source_verified_at=excluded.source_verified_at,revision=excluded.revision,authorized_at=now(),revoked_at=null;
  end if;
  return public.kx_member_sport_age_holder_read_20237(p_grant);
-end$;
-create function kx_club_fighter_private.member_age_choice_current(p_account uuid,p_grant uuid,p_request uuid,p_document uuid,p_verified_at timestamptz,p_owner_decision timestamptz default null) returns boolean language sql stable set search_path='' as $
+end$$;
+create function kx_club_fighter_private.member_age_choice_current(p_account uuid,p_grant uuid,p_request uuid,p_document uuid,p_verified_at timestamptz,p_owner_decision timestamptz default null) returns boolean language sql stable set search_path='' as $$
 select exists(select 1 from kx_club_fighter_private.member_age_reuse_choices c where c.account_id=p_account and c.grant_id=p_grant and c.source_request=p_request and c.source_document=p_document and c.source_verified_at=p_verified_at and c.revoked_at is null and (p_owner_decision is null or c.authorized_at<=p_owner_decision))
-$;
+$$;
 -- Internal gate only. No public consumer is changed by this migration.
 create function kx_club_fighter_private.member_adult_current(p_account uuid,p_grant uuid) returns boolean language sql stable security definer set search_path='' as $$
  select exists(select 1 from kx_club_fighter_private.member_adult_evidence e join kx_club_fighter_private.publication_grants g on g.id=e.grant_id and g.account_id=e.account_id
@@ -101,7 +101,7 @@ create function public.kx_member_sport_age_owner_read_20237(p_account uuid,p_gra
  begin
  if not kx_club_fighter_private.member_age_owner() or p_account is null or p_account=auth.uid() or not exists(select 1 from kx_club_fighter_private.publication_grants g where g.id=p_grant and g.account_id=p_account) then raise exception 'MEMBER_AGE_OWNER_REQUIRED';end if;
  select * into e from kx_club_fighter_private.member_adult_evidence where account_id=p_account;
- return jsonb_build_object('account',p_account,'grant',p_grant,'revision',coalesce(e.revision,0),'has_decision',e.account_id is not null,'current',kx_club_fighter_private.member_adult_current(p_account,p_grant),'grant_current',kx_club_fighter_private.grant_current(p_grant),'enabled',exists(select 1 from kx_club_fighter_private.member_adult_evidence_config where singleton and enabled),
+ return jsonb_build_object('account',p_account,'grant',p_grant,'revision',coalesce(e.revision,0),'has_decision',coalesce(e.account_id is not null and e.grant_id=p_grant and e.revoked_at is null,false),'current',kx_club_fighter_private.member_adult_current(p_account,p_grant),'grant_current',kx_club_fighter_private.grant_current(p_grant),'enabled',exists(select 1 from kx_club_fighter_private.member_adult_evidence_config where singleton and enabled),
  'sources',coalesce((select jsonb_agg(jsonb_build_object('request',v.request_id,'document',d.id,'verified_at',v.verified_at,'kind','buyer_verified_age_review') order by v.verified_at desc,d.id) from private.kx_core_buyer_age_verification v join kombax_marketplace.buyer_identity_documents d on d.request_id=v.request_id and d.user_id=v.account_id
  where v.account_id=p_account and kx_club_fighter_private.member_age_choice_current(p_account,p_grant,v.request_id,d.id,v.verified_at) and kx_club_fighter_private.member_age_source(p_account,v.request_id,d.id,v.verified_at)), '[]'::jsonb));
  end$$;
@@ -126,6 +126,20 @@ begin
  insert into kx_club_fighter_private.member_adult_evidence_audit(account_id,revision,actor,operation) values(p_account,n,u,'approve');
  return public.kx_member_sport_age_owner_read_20237(p_account,p_grant);
 end$$;
+-- Minimal queue of cases explicitly chosen by holders; only authenticated strong Owner.
+create function public.kx_member_sport_age_owner_queue_20237(p_offset integer default 0,p_limit integer default 30) returns jsonb language plpgsql stable security definer set search_path='' as $$
+begin
+ if not kx_club_fighter_private.member_age_owner() then raise exception 'MEMBER_AGE_OWNER_REQUIRED';end if;
+ if not exists(select 1 from kx_club_fighter_private.member_adult_evidence_config where singleton and enabled) then return '[]'::jsonb;end if;
+ return coalesce((select jsonb_agg(to_jsonb(x)) from (
+ select c.account_id as account,c.grant_id as "grant",c.authorized_at as requested_at,
+ coalesce(e.revision,0) as revision,kx_club_fighter_private.member_adult_current(c.account_id,c.grant_id) as current,
+ coalesce(e.account_id is not null and e.revoked_at is null,false) as has_decision
+ from kx_club_fighter_private.member_age_reuse_choices c left join kx_club_fighter_private.member_adult_evidence e on e.account_id=c.account_id
+ where c.account_id<>auth.uid() and (c.revoked_at is null or (e.account_id is not null and e.revoked_at is null))
+ order by c.authorized_at,c.account_id limit greatest(1,least(coalesce(p_limit,30),50)) offset greatest(0,least(coalesce(p_offset,0),10000))
+ ) x),'[]'::jsonb);
+end$$;
 -- Holder or strong Owner can revoke without needing an active source or feature gate.
 create function public.kx_member_sport_age_revoke_20237(p_account uuid,p_revision bigint) returns boolean language plpgsql security definer set search_path='' as $$
 declare e kx_club_fighter_private.member_adult_evidence;u uuid:=auth.uid();
@@ -137,7 +151,7 @@ begin
  update kx_club_fighter_private.member_adult_evidence set revoked_at=now(),revision=revision+1 where account_id=p_account;
  insert into kx_club_fighter_private.member_adult_evidence_audit(account_id,revision,actor,operation) values(p_account,e.revision+1,u,'revoke');return true;
 end$$;
-revoke all on function kx_club_fighter_private.member_age_owner(),kx_club_fighter_private.member_age_source(uuid,uuid,uuid,timestamptz),kx_club_fighter_private.member_adult_current(uuid,uuid),public.kx_member_sport_age_owner_read_20237(uuid,uuid),public.kx_member_sport_age_owner_decide_20237(uuid,uuid,bigint,uuid,uuid,timestamptz,timestamptz,text,boolean),public.kx_member_sport_age_revoke_20237(uuid,bigint),public.kx_member_sport_age_holder_read_20237(uuid),public.kx_member_sport_age_holder_choice_20237(uuid,bigint,uuid,uuid,timestamptz,text,boolean,boolean),kx_club_fighter_private.member_age_choice_current(uuid,uuid,uuid,uuid,timestamptz,timestamptz) from public,anon,authenticated,service_role;
-grant execute on function public.kx_member_sport_age_owner_read_20237(uuid,uuid),public.kx_member_sport_age_owner_decide_20237(uuid,uuid,bigint,uuid,uuid,timestamptz,timestamptz,text,boolean),public.kx_member_sport_age_revoke_20237(uuid,bigint),public.kx_member_sport_age_holder_read_20237(uuid),public.kx_member_sport_age_holder_choice_20237(uuid,bigint,uuid,uuid,timestamptz,text,boolean,boolean) to authenticated;
+revoke all on function kx_club_fighter_private.member_age_owner(),kx_club_fighter_private.member_age_source(uuid,uuid,uuid,timestamptz),kx_club_fighter_private.member_adult_current(uuid,uuid),public.kx_member_sport_age_owner_read_20237(uuid,uuid),public.kx_member_sport_age_owner_decide_20237(uuid,uuid,bigint,uuid,uuid,timestamptz,timestamptz,text,boolean),public.kx_member_sport_age_revoke_20237(uuid,bigint),public.kx_member_sport_age_holder_read_20237(uuid),public.kx_member_sport_age_holder_choice_20237(uuid,bigint,uuid,uuid,timestamptz,text,boolean,boolean),kx_club_fighter_private.member_age_choice_current(uuid,uuid,uuid,uuid,timestamptz,timestamptz),public.kx_member_sport_age_owner_queue_20237(integer,integer) from public,anon,authenticated,service_role;
+grant execute on function public.kx_member_sport_age_owner_read_20237(uuid,uuid),public.kx_member_sport_age_owner_decide_20237(uuid,uuid,bigint,uuid,uuid,timestamptz,timestamptz,text,boolean),public.kx_member_sport_age_revoke_20237(uuid,bigint),public.kx_member_sport_age_holder_read_20237(uuid),public.kx_member_sport_age_holder_choice_20237(uuid,bigint,uuid,uuid,timestamptz,text,boolean,boolean),public.kx_member_sport_age_owner_queue_20237(integer,integer) to authenticated;
 notify pgrst,'reload schema';
 commit;

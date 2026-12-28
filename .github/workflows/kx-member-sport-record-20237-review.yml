@@ -41,4 +41,5 @@ jobs:
             export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
           fi
           node scripts/test-club-member-sport-record-20237-browser.cjs
+          node scripts/test-member-sport-age-evidence-20237-browser.cjs
           node scripts/test-sport-record-scope-20236-browser.cjs
