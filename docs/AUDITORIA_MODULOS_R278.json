@@ -1385,7 +1385,7 @@
     },
     {
       "path": "web/js/modules/event-ticket-access-reader.js",
-      "sha256": "724a83c3a3bdc8efd81fa33cc14fc4e38a81bc5cdd63a18adcf4f8aae604f034",
+      "sha256": "c1be3fc8d0b571f921d3b463100d4a47a03c80de8ea85903452e51e14fd8a2db",
       "lines": 51,
       "exports": [
         {
@@ -5168,7 +5168,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "1965044bc1b769e7c8ed3ea59513f1e255da291cd418696a4a3f580303196315"
+      "sha256": "24a193fca0c4bbb1699e6383fe78f40534e8c30fe37bab64a35012321f197edb"
     },
     {
       "path": "web/js/app.js",

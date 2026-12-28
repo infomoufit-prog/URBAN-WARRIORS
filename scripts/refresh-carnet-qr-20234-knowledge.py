@@ -1,0 +1,75 @@
+"""Refresh reviewed Assist facts and exact source references for the 20234 candidate."""
+from pathlib import Path
+import difflib,hashlib,json,re,subprocess
+root=Path(__file__).resolve().parents[1]
+base='85fbebcc39ed0de1b1724858d05ab7cc21a1becf'
+def load(p): return json.loads((root/p).read_text(encoding='utf-8'))
+def save(p,v): (root/p).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def fp(p): return hashlib.sha256((root/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+def source(path,anchor):
+ t=(root/path).read_text();assert anchor in t,(path,anchor)
+ return {'path':path,'line':t[:t.index(anchor)].count('\n')+1,'sha256':fp(path)}
+def add_source(a,path,anchor):
+ a['sources']=[s for s in a['sources'] if s['path']!=path]+[source(path,anchor)]
+def refresh(s):
+ path=s['path']; newhash=fp(path)
+ if s['sha256']==newhash:return
+ old=subprocess.run(['git','show',base+':'+path],cwd=root,text=True,capture_output=True,check=True).stdout.splitlines()
+ current=(root/path).read_text().splitlines();i=max(0,min(s['line']-1,len(old)-1));needle=old[i] if old else ''
+ if needle.strip() and current.count(needle)==1:j=current.index(needle)
+ else:
+  j=min(i,len(current)-1)
+  for tag,a,b,c,d in difflib.SequenceMatcher(None,old,current,autojunk=False).get_opcodes():
+   if a<=i<b:j=c+(i-a) if tag=='equal' else c+min(i-a,max(0,d-c-1));break
+  j=max(0,min(j,len(current)-1))
+ s['line']=j+1;s['sha256']=newhash
+mp='supabase/functions/_shared/usage-help-master-r278.json';sp='supabase/functions/_shared/usage-help-supplements-r278.json';wp='web/assets/guides/usage-help-master-r278.json';ip='docs/AUDITORIA_MODULOS_R278.json'
+master,supp,web,inventory=map(load,[mp,sp,wp,ip])
+card_steps=[
+ 'En Personas → Alumnos → Gestionar carnets del club, elige la ficha activa del propio club y comprueba su autorización vigente. La disciplina, grupo, grado y fotografía son opcionales: despliega Datos deportivos solo si quieres incluirlos. Guardar carnet registra la ficha privada y el diseño sin exigir QR ni foto.',
+ 'Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.',
+ 'Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.',
+ 'Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.'
+]
+qr_step='En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.'
+replace_old={
+ 'En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.':'En Alumnos, el Carnet privado del club pertenece al socio activo del propio club, con autorización vigente; los datos deportivos y la foto son opcionales. No es Sport ID ni la ficha deportiva pública.',
+ 'El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.':'El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.'
+}
+for a in master['articles']:
+ for s in a['sources']:refresh(s)
+ a['steps']=[replace_old.get(x,x).replace('con referencia y fecha,','con identificador interno generado automáticamente y fecha,') if 'foto digital persistente del carnet privado' in x else replace_old.get(x,x) for x in a['steps']]
+ g=a['guide_id']
+ if g in ('students','member-profile'):
+  for step in card_steps:
+   if step not in a['steps']:a['steps'].append(step)
+  add_source(a,'web/js/ui/club-card.js','function enrollmentEditor')
+  add_source(a,'supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql','CREATE FUNCTION public.kx_club_card_save_simple_v1')
+ if g in ('students','member-profile','events','profile-events','events-create'):
+  if qr_step not in a['steps']:a['steps'].append(qr_step)
+  add_source(a,'web/js/ui/qr-reader-center.js','export function openQrReaderCenter()')
+ if g=='privacy':add_source(a,'web/js/ui/club-card.js','function mountClubCards')
+for a in supp['articles']:
+ for s in a['sources']:refresh(s)
+ if a.get('id')=='supplement-20232-022':
+  a['steps']=[qr_step]+[x for x in a['steps'] if x!=qr_step];add_source(a,'web/js/ui/qr-reader-center.js','async function tickets')
+for g in web['guides']:
+ a=next((x for x in master['articles'] if x['guide_id']==g['id']),None)
+ if a and g['id'] in {'students','member-profile','privacy','events','profile-events','events-create'}:g['steps']=a['steps']
+ for e in g.get('explanations',[]):
+  if e['title']=='Entrada con QR único y control de acceso':e['steps']=next(x['steps'] for x in supp['articles'] if x.get('id')=='supplement-20232-022')
+modules={m['path']:m for m in inventory['modules']}
+paths=sorted(str(p.relative_to(root)) for p in (root/'web/js/modules').glob('*.js'))
+for p in paths:
+ txt=(root/p).read_text();digest=fp(p);m=modules.get(p)
+ if m and m['sha256']==digest:continue
+ exports=[{'name':x[1],'line':txt[:x.start()].count('\n')+1} for x in re.finditer(r'\bexport\s+(?:async\s+)?(?:function|const|class|let)\s+(\w+)',txt)]
+ modules[p]={'path':p,'sha256':digest,'lines':len(txt.splitlines()),'exports':exports,'repositories':sorted(set(re.findall(r'\brepos\.([A-Za-z0-9_]+)',txt))),'imports':re.findall(r'\bfrom\s*[\'"]([^\'"]+)[\'"]',txt),'guide_ids':m['guide_ids'] if m else ['events'],'review':'source_indexed_not_live_certification'}
+inventory['modules']=[modules[p] for p in paths]
+for a in inventory['navigation_sources']:a['sha256']=fp(a['path'])
+for p,d in [(mp,master),(sp,supp),(wp,web),(ip,inventory)]:save(p,d)
+doc=root/'docs/GUIA_MAESTRA_KOMBAX_R278.md';marker='## Carnet privado y lector QR · 20234';prior=doc.read_text().split(marker)[0].rstrip()
+for old,new in replace_old.items():prior=prior.replace(old,new)
+prior=prior.replace('En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento.','En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento y consentimiento. La disciplina, grupo y grado no son obligatorios.')
+doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[qr_step])+'\n',encoding='utf-8')
+print(f"{len(master['articles'])+len(supp['articles'])} temas revisados; carnet privado y lector QR.")
