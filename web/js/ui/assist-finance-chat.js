@@ -28,11 +28,13 @@ export function mountAssistFinanceForm(host,{workflowId,fields={},getContext=()=
  const next=()=>{const list=steps();step=list[list.indexOf(step)+1]||'preview';return draw();};
  const button=(label,fn,primary=false)=>{const b=make('button',label,'btn '+(primary?'btn-primary':'btn-ghost'));b.type='button';b.onclick=fn;return b;};
  const disableAll=value=>{controls.querySelectorAll('button,input,select').forEach(b=>b.disabled=value);};
- const dispose=()=>{if(closed)return;closed=true;adapter?.dispose();observer?.disconnect();clearInterval(guardTimer);events.forEach(e=>window.removeEventListener(e,dispose));panel.remove();for(const k of Object.keys(draft))delete draft[k];review=null;memberRows=[];methodRows=null;if(!finish)onCancel();};
- cancel.onclick=dispose;reset.onclick=()=>{if(!current()||busy||adapter?.hasAttempt()){if(current())status.textContent=L('uncertain');return;}review=null;step='amount';draw().catch(()=>{if(current())status.textContent=L('invalid');});};
+ const dispose=(explicit=false)=>{if(closed)return;closed=true;adapter?.dispose();observer?.disconnect();clearInterval(guardTimer);events.forEach(e=>window.removeEventListener(e,dispose));panel.remove();for(const k of Object.keys(draft))delete draft[k];review=null;memberRows=[];methodRows=null;if(!finish)onCancel(explicit===true);};
+ const back=make('button',L('back'),'btn btn-ghost');back.type='button';footer.prepend(back);
+ back.onclick=()=>{if(!current()||busy||adapter?.hasAttempt())return;const list=steps().filter(x=>oneoff||x!=='buyerType'),i=list.indexOf(step);if(i>0){step=list[i-1];review=null;draw().catch(()=>{if(current())status.textContent=L('invalid');});}};
+ const requestCancel=()=>{if(adapter?.hasAttempt()&&!finish){status.textContent=L('uncertain');return false;}dispose(true);return true;};cancel.onclick=requestCancel;reset.onclick=()=>{if(!current()||busy||adapter?.hasAttempt()){if(current())status.textContent=L('uncertain');return;}review=null;step='amount';draw().catch(()=>{if(current())status.textContent=L('invalid');});};
  if(!scope){question.textContent=L('denied');notice.textContent=recurring?L('recurringBlocked'):L('denied');queueMicrotask(onCancel);return {dispose,consume:async()=>false};}
  adapter=createFinanceChatAdapter(scope,{assertCurrent});
- const run=async fn=>{if(!current()||busy||finish)return false;busy=true;disableAll(true);status.textContent=L('working');try{await fn();return true;}catch(error){if(current())status.textContent=error?.message==='KX_ASSIST_FINANCE_CHANGED'?L('changed'):adapter.hasAttempt()?L('uncertain'):L('invalid');return false;}finally{busy=false;if(current())disableAll(false);}};
+ const run=async fn=>{if(!current()||busy||finish)return false;busy=true;disableAll(true);status.textContent=L('working');try{await fn();return true;}catch(error){if(current())status.textContent=error?.message==='KX_ASSIST_FINANCE_CHANGED'?L('changed'):adapter.hasAttempt()?L('uncertain'):L('invalid');return false;}finally{busy=false;if(current()){disableAll(false);back.disabled=step==='amount'||adapter.hasAttempt();reset.disabled=adapter.hasAttempt();}}};
  const choices=(items,select)=>{for(const [v,label] of items)controls.append(button(label,()=>run(async()=>{select(v);status.textContent='';await next();})));};
  function field(key,type='text',defaultValue=''){
   const input=make('input');input.type=type;input.setAttribute('aria-label',L(key));input.value=draft[key]||defaultValue;input.style.cssText='max-width:100%;min-width:0';if(type==='number'){input.min='1';input.max='28';input.step='1';}controls.append(input,button(L('continue'),()=>consume(input.value),true));input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void consume(input.value);}});
@@ -40,7 +42,7 @@ export function mountAssistFinanceForm(host,{workflowId,fields={},getContext=()=
  const displayAmount=n=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'}).format(n/100);
  const summary=review=>{const dl=make('dl');const pairs=[['buyer',review.buyer],['concept',review.concept],['amount',displayAmount(review.amount)],...(oneoff?[['method',L(review.method)],['bank',review.bankLabel],['available',review.available],['due',review.due],['receiptMode',L(review.receiptMode)]]:recurring?[['category',L(review.category)],['start',review.start],['periodicity',L(review.periodicity)],['generationDay',String(review.generationDay)],['dueDay',String(review.dueDay)]]:[['category',L(review.category)],['period',review.period],['due',review.due]])];for(const [k,v] of pairs.filter(([,v])=>v)){dl.append(make('dt',L(k)),make('dd',v));}return dl;};
  async function draw(){
-  assertCurrent();controls.replaceChildren();question.textContent=L(step);status.textContent='';
+  assertCurrent();controls.replaceChildren();question.textContent=L(step);status.textContent='';back.disabled=step==='amount'||Boolean(adapter?.hasAttempt());
   if(step==='buyerType'&&!oneoff){draft.buyerType='member';return next();}
   if(step==='amount')return field('amount','text');
   if(step==='concept')return field('concept');
@@ -71,7 +73,7 @@ export function mountAssistFinanceForm(host,{workflowId,fields={},getContext=()=
  }
  async function consume(value){
   if(!current()||finish||busy)return false;
-  const val=String(value??'').trim();if(!val||val.length>500)return true;
+  const val=String(value??'').trim();if(/^(?:volver|atras|back|retour|zuruck|indietro|voltar|bumalik|ย้อนกลับ)$/.test(norm(val))){back.click();return true;}if(!val||val.length>500)return true;
   if(step==='preview'||['buyerType','method','bank','receiptMode','category','periodicity'].includes(step)){status.textContent=L('choose');return true;}
   if(step==='member'){const input=controls.querySelector('input');if(input){input.value=val.slice(0,200);input.dispatchEvent(new Event('input',{bubbles:true}));}status.textContent=L('chooseMember');return true;}
   await run(async()=>{
@@ -85,5 +87,5 @@ export function mountAssistFinanceForm(host,{workflowId,fields={},getContext=()=
  // Starting this component does not query or write. Explicit next actions perform native reads.
  draw().catch(()=>{if(current())status.textContent=L('invalid');});
  if(typeof window!=='undefined'){events.forEach(e=>window.addEventListener(e,dispose));observer=new MutationObserver(()=>{if(!current())dispose();});observer.observe(document.body,{childList:true,subtree:true});guardTimer=setInterval(()=>{if(!current())dispose();},1000);}
- return {dispose,consume};
+ return {dispose,consume,requestCancel};
 }

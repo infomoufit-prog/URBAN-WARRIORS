@@ -53,12 +53,13 @@ export function clubTeamEditIntent(text){
 }
 export function clubTeamReadIntent(text){
  const t=String(text||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/^[¿¡]+|[?!]+$/g,'').trim();
+ if(/^(?:que alumnos (?:tengo|tenemos|hay)|(?:muestra(?:me)?|consulta|ver|lista|dime) (?:los |mis )?(?:alumnos|socios)(?: del club)?)$/.test(t))return 'student';
  if(/^(?:(?:muestra(?:me)?|consulta|ver|lista|dime) (?:los |las |mis )?)?(?:ambitos(?: y privacidad)?|ambitos de trabajo)(?: del club)?$/.test(t))return 'scope';
  if(/^(?:(?:muestra(?:me)?|consulta|ver|lista|dime) (?:los |las |mis )?)?(?:roles(?: del equipo)?|equipo y roles|miembros del equipo)(?: del club)?$/.test(t))return 'roles';
  return '';
 }
 export async function readClubTeamOverview({backend,scope,kind,isCurrent}){
- if(!scope||!['scope','roles'].includes(kind)||typeof isCurrent!=='function'||!isCurrent()||kind==='scope'&&!['direccion','coordinacion'].includes(scope.role)||kind==='roles'&&scope.role!=='direccion')fail();
+ if(!scope||!['scope','roles','student'].includes(kind)||typeof isCurrent!=='function'||!isCurrent()||kind==='scope'&&!['direccion','coordinacion'].includes(scope.role)||kind==='roles'&&scope.role!=='direccion'||kind==='student'&&!['direccion','secretaria','coordinacion'].includes(scope.role))fail();
  const rows=await read(async(n,a)=>{if(!isCurrent())fail();const d=await backend.globalReadRpc(n,a);if(!isCurrent())fail();return d;},scope.id,kind);
  return rows.map(x=>({name:x.name,...(kind==='roles'?{roles:x.coordination?['coordinacion']:x.roles}:{} )}));
 }
