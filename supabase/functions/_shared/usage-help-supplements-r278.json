@@ -659,8 +659,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 8,
-          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3"
+          "line": 11,
+          "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548"
         }
       ],
       "review_status": "source_reviewed"
@@ -703,8 +703,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 8,
-          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3"
+          "line": 11,
+          "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -983,7 +983,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 326,
-          "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1"
+          "sha256": "bc34c6930aca22b13124cf4df9e33d04f677effd54005e936b9b9bb17e4b8604"
         }
       ],
       "review_status": "source_reviewed"
@@ -1856,7 +1856,7 @@
         {
           "path": "web/js/core/assist-training-event-workflows.js",
           "line": 15,
-          "sha256": "e60e0d81818e9aa1470aaec5b74dccd5ae33a7559e68ea2459dcb8b2f2f9da03"
+          "sha256": "458abbf467214b83f0d14929e014f2bbeda20614d738d5b0ff0784a55db0f42c"
         }
       ],
       "review_status": "source_reviewed"
@@ -1880,7 +1880,7 @@
         {
           "path": "web/js/core/assist-training-event-workflows.js",
           "line": 17,
-          "sha256": "e60e0d81818e9aa1470aaec5b74dccd5ae33a7559e68ea2459dcb8b2f2f9da03"
+          "sha256": "458abbf467214b83f0d14929e014f2bbeda20614d738d5b0ff0784a55db0f42c"
         }
       ],
       "review_status": "source_reviewed"
@@ -1999,7 +1999,7 @@
         {
           "path": "web/js/core/assist-training-event-workflows.js",
           "line": 18,
-          "sha256": "e60e0d81818e9aa1470aaec5b74dccd5ae33a7559e68ea2459dcb8b2f2f9da03"
+          "sha256": "458abbf467214b83f0d14929e014f2bbeda20614d738d5b0ff0784a55db0f42c"
         }
       ],
       "review_status": "source_reviewed"

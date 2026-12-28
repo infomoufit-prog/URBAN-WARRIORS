@@ -1043,12 +1043,12 @@
         {
           "path": "web/js/modules/event-information-groups.js",
           "line": 2,
-          "sha256": "3fbf875e2ccbf274c4ddc2c62c7dd05ce4214d487da9b1b0d5b5c0ac6b396ea7"
+          "sha256": "f56e38fdd91c1bce85d728ba7711ef0486a2333ed66aa5dc482c374a3626d7c0"
         },
         {
           "path": "web/js/ui/events-inbox-r318.js",
-          "line": 30,
-          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+          "line": 31,
+          "sha256": "f16285d9cd062db8c2edc20119dfa202ac82679601c785aa1db8d5e2f74f6041"
         },
         {
           "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
@@ -1094,7 +1094,8 @@
         "Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.",
         "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.",
         "En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.",
-        "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre."
+        "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.",
+        "En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1116,8 +1117,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
-          "line": 929
+          "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548",
+          "line": 940
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1176,8 +1177,8 @@
         },
         {
           "path": "web/js/ui/events-inbox-r318.js",
-          "line": 30,
-          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+          "line": 31,
+          "sha256": "f16285d9cd062db8c2edc20119dfa202ac82679601c785aa1db8d5e2f74f6041"
         },
         {
           "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
@@ -1203,6 +1204,11 @@
           "path": "web/js/modules/club-event-cover-20235.js",
           "line": 26,
           "sha256": "64b60c6a14ada19bad173dd1972a7aa1fea0bc734387363ef43e0d733c79227c"
+        },
+        {
+          "path": "web/js/modules/event-professional-participation.js",
+          "line": 7,
+          "sha256": "ef78ac0474d7b4ae5f2307d9c3014658beb503932d818eb550547484af54a3ab"
         }
       ],
       "review_status": "source_reviewed",
@@ -1456,7 +1462,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 3,
-          "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1"
+          "sha256": "bc34c6930aca22b13124cf4df9e33d04f677effd54005e936b9b9bb17e4b8604"
         }
       ],
       "review_status": "source_reviewed",
@@ -2845,8 +2851,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
-          "line": 929
+          "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548",
+          "line": 940
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -2920,8 +2926,8 @@
         },
         {
           "path": "web/js/ui/events-inbox-r318.js",
-          "line": 30,
-          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+          "line": 31,
+          "sha256": "f16285d9cd062db8c2edc20119dfa202ac82679601c785aa1db8d5e2f74f6041"
         },
         {
           "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
@@ -3790,8 +3796,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
-          "line": 929
+          "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548",
+          "line": 940
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -3806,7 +3812,7 @@
         {
           "path": "web/js/modules/event-information-groups.js",
           "line": 2,
-          "sha256": "3fbf875e2ccbf274c4ddc2c62c7dd05ce4214d487da9b1b0d5b5c0ac6b396ea7"
+          "sha256": "f56e38fdd91c1bce85d728ba7711ef0486a2333ed66aa5dc482c374a3626d7c0"
         }
       ],
       "review_status": "source_reviewed",
@@ -3837,7 +3843,8 @@
         "Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.",
         "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.",
         "En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.",
-        "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre."
+        "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.",
+        "En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -3858,8 +3865,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
-          "line": 929
+          "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548",
+          "line": 940
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -3884,7 +3891,7 @@
         {
           "path": "web/js/modules/event-information-groups.js",
           "line": 2,
-          "sha256": "3fbf875e2ccbf274c4ddc2c62c7dd05ce4214d487da9b1b0d5b5c0ac6b396ea7"
+          "sha256": "f56e38fdd91c1bce85d728ba7711ef0486a2333ed66aa5dc482c374a3626d7c0"
         },
         {
           "path": "web/js/ui/qr-reader-center.js",
@@ -3898,8 +3905,8 @@
         },
         {
           "path": "web/js/ui/events-inbox-r318.js",
-          "line": 30,
-          "sha256": "bce27466cfd0b4e18b37f5beec8b0ac9cb38a2cb1e7337fc5172ab760e726169"
+          "line": 31,
+          "sha256": "f16285d9cd062db8c2edc20119dfa202ac82679601c785aa1db8d5e2f74f6041"
         },
         {
           "path": "supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql",
@@ -3925,6 +3932,11 @@
           "path": "web/js/modules/club-event-cover-20235.js",
           "line": 26,
           "sha256": "64b60c6a14ada19bad173dd1972a7aa1fea0bc734387363ef43e0d733c79227c"
+        },
+        {
+          "path": "web/js/modules/event-professional-participation.js",
+          "line": 7,
+          "sha256": "ef78ac0474d7b4ae5f2307d9c3014658beb503932d818eb550547484af54a3ab"
         }
       ],
       "review_status": "source_reviewed",
@@ -3969,7 +3981,8 @@
         "Si escribes datos de alumnos con campos etiquetados (nombre, apellidos, nacimiento, correo y demás datos facilitados), Assist prepara la ficha. Revisa cada alumno y confirma su registro por separado. El alta directa requiere confirmar la matrícula autorizada; la preinscripción queda pendiente y no incrementa Personas. No se inventan datos, identificadores ni permisos.",
         "Si preguntas por el uso de Assist y las facturas, separa el control de créditos del plan KOMBAX, los recibos y borradores del club y los documentos de proveedor del Archivo financiero. Solo muestra cifras o documentos verificados del espacio exacto; si no existe un listado de facturas de suscripción disponible, dilo y ofrece Planes y facturación. No des por emitida una factura fiscal por un PDF informativo.",
         "En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición.",
-        "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado."
+        "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado.",
+        "Assist permite crear un borrador de evento interno o abierto desde una conversación: pregunta los datos, solicita confirmación, comprueba el rol y relee el evento guardado. Para el abierto usa el contrato de producción, privado por invitación y sin consumo de cuota de publicación. El modelo federado avanzado continúa detrás de la capacidad de prueba y usa la ruta guiada cuando no está disponible. Puede preparar productos de Showcase y agregar fotos al borrador compatible. Crear o activar ticketing, publicar productos, subir portada pública o publicar el evento exige la ruta protegida correspondiente; no son escrituras autónomas verificadas."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -4012,8 +4025,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1",
-          "line": 447
+          "sha256": "bc34c6930aca22b13124cf4df9e33d04f677effd54005e936b9b9bb17e4b8604",
+          "line": 498
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4074,6 +4087,11 @@
           "path": "web/js/ui/assist-fee-void.js",
           "line": 7,
           "sha256": "33cd7fc8f25a1ece162bb3350137c6ee5cd2bdb841162f90e2fe3e1c960d9cbd"
+        },
+        {
+          "path": "web/js/core/assist-event-draft.js",
+          "line": 17,
+          "sha256": "6b1aee704b3dec7fb7a4d4bee759072fc00dac03a5df02dddbe462ac70f45a06"
         }
       ],
       "review_status": "source_reviewed",

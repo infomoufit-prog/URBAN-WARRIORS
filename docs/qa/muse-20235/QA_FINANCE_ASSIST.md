@@ -22,6 +22,10 @@ No se aplicaron migraciones, no se cambió main y no se realizaron cobros reales
 - Eventos internos: edición y vuelta al mismo evento, accesos destacados a Inscritos, Peso y preparación y Combates; registro manual, inscripción propia del alumno, estado y no duplicación; backend existente, sin nueva migración para la inscripción. Chromium seis dimensiones y transporte de club/actor exacto, sesión caducada denegada.
 - Cartel interno privado: carga y sustitución con versión anterior preservada ante fallo, miembros activos del club solo lectura de eventos visibles, gestor modifica; vínculo aprobado y elección expresa de cartel público compatible. PGlite 38 comprobaciones y Chromium seis dimensiones; falta Storage real. Bucket privado con tope por evento y por día, cleanup de reservas antiguas. Flag clubEventCover20235 off por defecto.
 
+- Events público: solicitud deportiva de competidor y solicitud de otras funciones (club gestor/federación/profesional con especialidad de catálogo/Marca patrocinadora) separada de ticket y equipo. Espectador y miembro simple no inician consulta organizativa ni solicitud; se conservan grupos de asistentes autorizados. El organizador revisa, sin conceder acreditación, acceso operativo ni publicar de forma automática. SQL exacto y Chromium 5/6 dimensiones aisladas; no se envió ninguna consulta real.
+
+- Assist Events/Showcase: borrador interno y abierto con preguntas, confirmación y lectura canónica del mismo organizador; producción usa contrato v253 sin publicar ni consumir cuota, modelo federado avanzado permanece preview-only. Productos y fotos guardados en borrador mediante flujo previo. Ticketing/portada pública/publicación solo guía protegida: SQL de categoría no garantiza idempotencia/draft y publicación Showcase legacy no valida por sí sola el cumplimiento comercial/demo. Chromium cinco dimensiones en dos modos; PGlite modelo aislado PASS. No se declaran como autónomas acciones que aún no tienen contrato seguro.
+
 ## Migraciones de revisión
 1. `core_2027_finance_void_history_20235_REVIEW.sql` — proyección histórica del saldo.
 2. `core_2027_finance_void_rejected_20235_REVIEW.sql` — anulación tras rechazo manual y cierre de la transición de pago. Guarda hashes exactos y ACL.
@@ -36,6 +40,9 @@ No se aplicaron migraciones, no se cambió main y no se realizaron cobros reales
 
 8. `core_2027_club_event_cover_20235_REVIEW.sql` — carteles internos privados y opción del cartel público explícitamente vinculado.
 
-Los flags de Events deben activarse solo después de comprobar estas migraciones, RLS y contratos: KX_ENABLE_EVENT_STAFF_20235_PRODUCTION (junto con EVENT_WORKSPACE) y KX_ENABLE_EVENT_OPS_20235_PRODUCTION (depende del anterior); ambos siguen off en esta rama. La activación privada futura de legacy_requires_invite queda desactivada. No se crea bucket en producción por ahora. Las dos Edge de conocimiento Assist deben sincronizar sus JSON revisados antes del frontend nuevo; health solo después de verificar frontend publicado.
+9. `core_2027_event_professional_participation_REVIEW.sql` — participación exacta sin privilegios automáticos.
+10. `core_2027_event_organizational_information_REVIEW.sql` — consultas por identidad activa; después de 9 y `inbox_subject_20234`.
+
+Los flags de Events se preparan en netlify.toml para la futura publicación autorizada, únicamente después de aplicar y comprobar las migraciones, RLS y contratos: KX_ENABLE_EVENT_STAFF_20235_PRODUCTION (junto con EVENT_WORKSPACE), KX_ENABLE_EVENT_OPS_20235_PRODUCTION (depende del anterior), KX_ENABLE_CLUB_EVENT_COVER_20235_PRODUCTION y KX_ENABLE_EVENT_PROFESSIONAL_PARTICIPATION_20235_PRODUCTION (depende de ambos SQL de participación). Todos los flags del artefacto fuente siguen off por defecto y el Android de preview no los hereda. La activación privada futura de legacy_requires_invite queda desactivada. No se crea bucket en producción por ahora. Las dos Edge de conocimiento Assist deben sincronizar sus JSON revisados antes del frontend nuevo; health solo después de verificar frontend publicado.
 
 Aplicación y despliegue condicionados a autorización de Bryan, comprobaciones de migración, compilación y regresión acumulativa. No Netlify AI, no gasto ni datos reales. Validación física en Android instalado y Stripe sandbox conectado siguen pendientes.

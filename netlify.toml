@@ -83,6 +83,10 @@
   KX_ENABLE_EVENT_PROMOTIONS_DRAFT_P0_PRODUCTION = "true"
   # Requires the independent event information groups migration and exact role QA before publication.
   KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION = "true"
+  KX_ENABLE_EVENT_STAFF_20235_PRODUCTION = "true"
+  KX_ENABLE_EVENT_OPS_20235_PRODUCTION = "true"
+  KX_ENABLE_CLUB_EVENT_COVER_20235_PRODUCTION = "true"
+  KX_ENABLE_EVENT_PROFESSIONAL_PARTICIPATION_20235_PRODUCTION = "true"
   # Requires both private portrait Edge functions and fresh OIDC maintenance proof before publication.
   KX_ENABLE_SPORT_ID_PRIVATE_PORTRAIT_WITHDRAWALS_PRODUCTION = "true"
   KX_ENABLE_SPORT_ID_PRIVATE_PORTRAIT_PRODUCTION = "true"

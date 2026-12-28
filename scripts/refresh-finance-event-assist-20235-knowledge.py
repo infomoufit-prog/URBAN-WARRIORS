@@ -56,18 +56,23 @@ event='Cuando esté habilitado el equipo de Events, el organizador autorizado in
 event_limits='El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.'
 internal_event='En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.'
 internal_cover='Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.'
-additions={'finance':[waive],'payment-validate':[waive],'assist-data':[assist,archive],'documents':[archive],'events':[event,event_limits,internal_event,internal_cover],'events-create':[event,event_limits,internal_event,internal_cover],'profile-public':[qr]}
+external_event='En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa.'
+assist_event='Assist permite crear un borrador de evento interno o abierto desde una conversación: pregunta los datos, solicita confirmación, comprueba el rol y relee el evento guardado. Para el abierto usa el contrato de producción, privado por invitación y sin consumo de cuota de publicación. El modelo federado avanzado continúa detrás de la capacidad de prueba y usa la ruta guiada cuando no está disponible. Puede preparar productos de Showcase y agregar fotos al borrador compatible. Crear o activar ticketing, publicar productos, subir portada pública o publicar el evento exige la ruta protegida correspondiente; no son escrituras autónomas verificadas.'
+additions={'finance':[waive],'payment-validate':[waive],'assist-data':[assist,archive,assist_event],'documents':[archive],'events':[event,event_limits,internal_event,internal_cover,external_event],'events-create':[event,event_limits,internal_event,internal_cover,external_event],'profile-public':[qr]}
 for a in master['articles']:
  for step in additions.get(a['guide_id'],[]):
   if step not in a['steps']:a['steps'].append(step)
  if a['guide_id']=='finance':add_src(a,'web/js/core/finance-corrections.js','financeCorrectionRoles')
- if a['guide_id']=='assist-data':add_src(a,'web/js/ui/assist-fee-void.js','export ')
+ if a['guide_id']=='assist-data':
+  add_src(a,'web/js/ui/assist-fee-void.js','export ')
+  add_src(a,'web/js/core/assist-event-draft.js','export function createAssistEventDraft')
  if a['guide_id']=='profile-public':add_src(a,'web/js/ui/qr-reader-center.js','export ')
  if a['guide_id'] in ('events','events-create'):
   add_src(a,'web/js/modules/event-staff-20235.js','export function openEventStaff20235')
   add_src(a,'web/js/modules/event-ops-20235.js','export ')
   add_src(a,'web/js/modules/events.js','export async function renderEvents')
   add_src(a,'web/js/modules/club-event-cover-20235.js','export async function mountClubEventCover20235')
+  add_src(a,'web/js/modules/event-professional-participation.js','export ')
  if a['guide_id']=='documents':add_src(a,'web/js/ui/usage-help.js','archive')
 for a in web['guides']:
  for step in additions.get(a['id'],[]):
@@ -101,5 +106,5 @@ for d in ['dist','android/app/src/main/assets/www']:shutil.copyfile(root/wp,root
 doc=root/'docs/GUIA_MAESTRA_KOMBAX_R278.md';marker='## Finanzas, Assist y equipo por evento · 20235 (cuando esté habilitado)'
 prior=doc.read_text().split(marker)[0].rstrip()
 for old,new in replacements.items():prior=prior.replace(old,new)
-doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join([waive,assist,archive,qr,event,event_limits,internal_event,internal_cover])+'\n',encoding='utf-8')
+doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join([waive,assist,archive,qr,event,event_limits,internal_event,internal_cover,external_event,assist_event])+'\n',encoding='utf-8')
 print(f"{len(master['articles'])+len(supp['articles'])} temas revisados; QR, finanzas, equipo y Assist.")

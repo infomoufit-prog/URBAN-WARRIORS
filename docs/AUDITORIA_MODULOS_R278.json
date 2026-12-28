@@ -1197,8 +1197,8 @@
     },
     {
       "path": "web/js/modules/event-information-groups.js",
-      "sha256": "3fbf875e2ccbf274c4ddc2c62c7dd05ce4214d487da9b1b0d5b5c0ac6b396ea7",
-      "lines": 57,
+      "sha256": "f56e38fdd91c1bce85d728ba7711ef0486a2333ed66aa5dc482c374a3626d7c0",
+      "lines": 59,
       "exports": [
         {
           "name": "eventInformationReady",
@@ -1360,6 +1360,26 @@
       "guide_ids": [
         "receipts",
         "events-explore"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/event-professional-participation.js",
+      "sha256": "ef78ac0474d7b4ae5f2307d9c3014658beb503932d818eb550547484af54a3ab",
+      "lines": 33,
+      "exports": [
+        {
+          "name": "mountEventProfessionalParticipation",
+          "line": 7
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../i18n/event-professional-participation-copy.js"
+      ],
+      "guide_ids": [
+        "events"
       ],
       "review": "source_indexed_not_live_certification"
     },
@@ -2832,40 +2852,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
-      "lines": 1827,
+      "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548",
+      "lines": 1842,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 933
+          "line": 942
         },
         {
           "name": "buyEventTickets",
-          "line": 971
+          "line": 980
         },
         {
           "name": "openMyEventTickets",
-          "line": 1030
+          "line": 1039
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1106
+          "line": 1115
         },
         {
           "name": "openEvent",
-          "line": 1473
+          "line": 1482
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1690
+          "line": 1705
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1804
+          "line": 1819
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1819
+          "line": 1834
         }
       ],
       "repositories": [
@@ -2878,6 +2898,7 @@
         "payments"
       ],
       "imports": [
+        "../core/event-participation-scope.js",
         "./event-staff-20235.js",
         "../i18n/event-staff-copy.js",
         "../i18n/event-promotions-copy.js",
@@ -5266,7 +5287,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "749303a0dd8fd27374bb940c6d7a78235eb4801da181fd51100fc316d855f3b1"
+      "sha256": "bc34c6930aca22b13124cf4df9e33d04f677effd54005e936b9b9bb17e4b8604"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

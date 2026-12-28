@@ -42,7 +42,10 @@ jobs:
           node scripts/test-event-ops-20235-browser.cjs
           node scripts/test-club-event-cover-20235-browser.cjs
           node scripts/test-private-club-event-20235-browser.cjs
+          node scripts/test-event-professional-participation-browser.cjs
+          node scripts/test-event-information-groups-browser.cjs
           node scripts/test-assist-fee-void-browser.cjs
+          node scripts/test-assist-event-draft-browser.cjs
           node scripts/test-assist-private-archive-browser.cjs
           node scripts/test-club-card-qr-persist-browser.cjs
           node scripts/test-qr-reader-center-browser.cjs

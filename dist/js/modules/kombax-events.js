@@ -1,3 +1,4 @@
+import {eventParticipationScope} from '../core/event-participation-scope.js';
 import {openEventStaff20235} from './event-staff-20235.js';
 import {eventStaffCopy as staffCopy20235} from '../i18n/event-staff-copy.js';
 import {promotionCopy as promoCopy} from '../i18n/event-promotions-copy.js';
@@ -543,6 +544,14 @@ const resolvedFighterPhoto=(value,name)=>{
 const fighterPhoto=p=>resolvedFighterPhoto(p?.foto_url,p?.nombre_publico);
 const fightTime=f=>{if(!f?.hora_programada)return '';const d=new Date(f.hora_programada);return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat(kxLocaleTag(kxGetLocale()),{hour:'2-digit',minute:'2-digit'}).format(d)};
 const participationContexts=()=>organizerContexts.filter(x=>['club','federacion','profesional','competidor'].includes(x.perfil_tipo));
+function legacyParticipationContexts(event){
+ if(!releaseReady('eventProfessionalParticipation20235'))return participationContexts();
+ // Personal self-services are handled by the separate exact-profile card, never external fighter forms.
+ // Actual event managers retain their existing canonical participant insertion UI.
+ if(event?.can_manage===true&&principalEventScope(event))return participationContexts().filter(x=>x.sujeto_tipo===principalEventScope(event).type&&sameId(x.sujeto_id,principalEventScope(event).id));
+ const active=eventParticipationScope(state.session,usageWorkspaceContext());
+ return active&&['club','federacion'].includes(active.type)?participationContexts().filter(x=>x.perfil_tipo===active.type&&sameId(x.sujeto_id,active.id)):[];
+}
 
 function sportsScopeFor(event){
   const actor=organizerContextForEvent(event);
@@ -1176,7 +1185,7 @@ async function renderEventOperationsCenter(eventId,seed=null){
     const groupHost=document.querySelector('.kx-event-operations-page');
     if(groupHost&&validCenter()){
       void mountEventWorkspaceEntry(groupHost,event.id,{subject:principalScope});
-      void mountEventInformation(groupHost,event.id,{subject:principalScope});
+      void mountEventInformation(groupHost,event.id,{subject:principalScope,actor:releaseReady('eventProfessionalParticipation20235')?eventParticipationScope(state.session,usageWorkspaceContext()):null});
     }
     document.getElementById('kx-event-center-back')?.addEventListener('click',()=>void renderMyEventsCenter());
     document.getElementById('kx-event-center-view')?.addEventListener('click',()=>void openEvent(event.id));
@@ -1477,7 +1486,7 @@ export async function openEvent(id,{forceRefresh=false}={}){
   if(feedbackTimer)clearTimeout(feedbackTimer);setEventCardOpening(key,false);if(openSeq!==eventOpenSeq)return;if(feedbackWrap&&!feedbackWrap.isConnected)return;if(!event){openEventRecovery(key,{missing:true});return;}
   if(state.session)repos.kombaxEvents.track('event_view',event.id,'events').catch(()=>{});
   let ticketAccess=null;if(state.session&&internalTicketing(event)){try{ticketAccess=await repos.kombaxEvents.ticketAccessStatus(event.id);}catch{ticketAccess=null;}}
-  const place=venueLine(event),entities=Array.isArray(event.entities)?event.entities:[],participants=Array.isArray(event.participants)?event.participants:[],fights=Array.isArray(event.fights)?event.fights:[];let media=Array.isArray(event.media)?event.media:[];if(examplesAllowed()&&event.slug===URBAN_WARRIORS_JIUJITSU_DEMO_SLUG){const demoMedia=demoUrbanAlbumMedia(event,fights);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}if(examplesAllowed()&&event.slug===URBAN_WARRIORS_MUAY_THAI_SEMINAR_SLUG){const demoMedia=demoUrbanMuayThaiSeminarMedia(event);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}const actors=participationContexts();const canSubmit=registrationStatus(event)==='abiertas'&&actors.length>0;const status=eventStatus(event);const eventName=publicText(event.nombre,'KOMBAX Evento');const eventSummary=publicText(event.resumen||event.descripcion||'');const heroEvent={...event,entities,fights,main_event:pickMainFight(event,fights)||event.main_event};
+  const place=venueLine(event),entities=Array.isArray(event.entities)?event.entities:[],participants=Array.isArray(event.participants)?event.participants:[],fights=Array.isArray(event.fights)?event.fights:[];let media=Array.isArray(event.media)?event.media:[];if(examplesAllowed()&&event.slug===URBAN_WARRIORS_JIUJITSU_DEMO_SLUG){const demoMedia=demoUrbanAlbumMedia(event,fights);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}if(examplesAllowed()&&event.slug===URBAN_WARRIORS_MUAY_THAI_SEMINAR_SLUG){const demoMedia=demoUrbanMuayThaiSeminarMedia(event);const demoIds=new Set(demoMedia.map(x=>x.id));media=[...demoMedia,...media.filter(x=>!demoIds.has(x.id))];}const actors=legacyParticipationContexts(event);const canSubmit=registrationStatus(event)==='abiertas'&&actors.length>0;const status=eventStatus(event);const eventName=publicText(event.nombre,'KOMBAX Evento');const eventSummary=publicText(event.resumen||event.descripcion||'');const heroEvent={...event,entities,fights,main_event:pickMainFight(event,fights)||event.main_event};
   const actions=`${event.can_manage&&releaseReady('eventStaff20235')?`<button type="button" class="btn btn-primary" id="kx-event-staff-direct">${icon('users',{size:15})} ${esc(staffCopy20235('team'))}</button>`:''}<button type="button" class="btn btn-ghost" id="kx-event-interest">${icon('heart',{size:15})} <span data-kx-event-interest-label>${event.engagement?.mi_estado?'Guardado':'Me interesa'}</span></button><button type="button" class="btn btn-ghost" id="kx-event-share">${icon('arrowUpRight',{size:15})} Compartir</button><button type="button" class="btn btn-ghost" id="kx-event-qr">QR</button><button type="button" class="btn btn-ghost" id="kx-event-report">Reportar</button>${ticketAccess?.can_checkin?`<button type="button" class="btn btn-primary" id="kx-event-access-scan">${icon('checkin',{size:15})} Escanear QR</button>`:''}${!event.can_manage?`<button type="button" class="btn btn-ghost" id="kx-event-visual">${icon('sparkles',{size:15})} Visual</button>`:''}`;
   const training=isTrainingEvent(event),acceptedCount=Number(event.participants_accepted_count??participants.filter(x=>x.estado_inscripcion==='aceptada').length);const preparationRows=[];
   const competitionSections=training?'':`${mainEventFeature(heroEvent,fights)}<section id="kx-event-fight-card">${fightsSection(event,fights,media)}</section>`;
@@ -1485,8 +1494,14 @@ export async function openEvent(id,{forceRefresh=false}={}){
   const detailOptions={title:t('events.labels.events'),subtitle:`${typeLabel(event.tipo)} · ${rangeLabel(event)}`,body,actions,width:'1240px',className:'kx-event-detail-modal kx-event-detail-modal-large'};const opened=feedbackWrap?.isConnected?replaceEventLoadingWithDetail(feedbackWrap,detailOptions):openDetail(detailOptions);if(!opened)return;const {wrap}=opened;
   wrap.classList.add('kx-event-detail-layer');
   wrap.querySelector('#kx-event-staff-direct')?.addEventListener('click',()=>openEventStaff20235(event));
+  if(releaseReady('eventProfessionalParticipation20235')&&state.session?.id&&!state.session.support_mode){
+    const current=captureCommerceContext({anchor:wrap}),principal=principalEventScope(event),workspace=usageWorkspaceContext();
+    const own=eventParticipationScope(state.session,workspace);
+    const scope=principal||own;
+    if(scope){const area=wrap.querySelector('.kx-event-primary-ctas')||wrap.querySelector('.kx-event-detail-hero');if(area){const host=document.createElement('section');host.className='card kx-event-professional-participation';area.after(host);void import('./event-professional-participation.js').then(m=>{if(current())return m.mountEventProfessionalParticipation(host,event,{scope,reviewer:Boolean(principal),isCurrent:current});}).catch(()=>{});}}
+  }
   void mountEventParticipantChat(wrap,event.id,{subject:principalEventScope(event)});
-  void mountEventInformation(wrap.querySelector('.detail-modal-body'),event.id,{subject:principalEventScope(event)});
+  void mountEventInformation(wrap.querySelector('.detail-modal-body'),event.id,{subject:principalEventScope(event),actor:releaseReady('eventProfessionalParticipation20235')?eventParticipationScope(state.session,usageWorkspaceContext()):null});
   if(releaseReady('eventPromotions2027')&&releaseReady('eventGiveawayLifecyclePreview')&&state.session?.id&&!state.session.support_mode){
     const valid=captureCommerceContext({anchor:wrap});
     void import('../ui/event-giveaway-lifecycle.js').then(async m=>{
@@ -1527,7 +1542,7 @@ export async function openEvent(id,{forceRefresh=false}={}){
 function participantOptions(participants=[]){return participants.filter(x=>x.estado_inscripcion==='aceptada').map(x=>({value:x.id,label:[x.nombre_publico,x.club_nombre,x.categoria].filter(Boolean).join(' · ')}));}
 
 function openParticipantSubmission(event,{returnToBuilder=false}={}){
-  const actors=participationContexts();const training=isTrainingEvent(event);
+  const actors=legacyParticipationContexts(event);const training=isTrainingEvent(event);
   if(!actors.length){toast('No hay una identidad habilitada para presentar una inscripción.','error');return;}
   const personLabel=training?'ponente / instructor':'competidor';
   const title=training?'Añadir ponente / instructor':'Inscribir participante';

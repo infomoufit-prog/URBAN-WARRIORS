@@ -1,3 +1,4 @@
+import {eventParticipationScope} from '../core/event-participation-scope.js';
 import {mountEventInformation,eventInformationReady} from '../modules/event-information-groups.js';
 import {eventInformationCopy as IC} from '../i18n/event-information-copy.js';
 import { icon } from './icons.js';
@@ -62,9 +63,12 @@ export async function renderEventsInbox({context={},onSocial,onShowcase}={}){
  if(eventInformationReady()){
   const info=document.createElement('section');info.className='card kx-event-info-index';const heading=document.createElement('h2');heading.textContent=IC('title');info.append(heading);const entries=document.createElement('div'),detail=document.createElement('div');entries.className='row-actions';info.append(entries,detail);list.before(info);
   try{
-   const rows=account?await backend.globalReadRpc('app_kx_event_information_index_v1',{}):scopedRows.filter(r=>r.information===true);if(!live())return;if(!Array.isArray(rows))throw Error('EVENT_INFORMATION_INDEX');
+   const actor=releaseReady('eventProfessionalParticipation20235')?eventParticipationScope(state.session,usageWorkspaceContext()):null;
+   const joined=actor?await backend.globalReadRpc('app_kx_event_information_subject_index_20235',{p_actor_type:actor.type,p_subject_id:actor.id}):[];
+   const sources=account?await backend.globalReadRpc('app_kx_event_information_index_v1',{}):scopedRows.filter(r=>r.information===true);
+   const rows=[...new Map([...sources,...joined].map(r=>[r.event_id,r])).values()];if(!live())return;if(!Array.isArray(rows))throw Error('EVENT_INFORMATION_INDEX');
    for(const r of rows.filter(x=>uuid.test(String(x?.event_id))&&typeof x.title==='string')){
-    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent=r.title.slice(0,180);b.addEventListener('click',()=>{if(!live())return;detail.replaceChildren();const host=document.createElement('div');detail.append(host);void mountEventInformation(host,r.event_id,{subject});});entries.append(b);
+    const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent=r.title.slice(0,180);b.addEventListener('click',()=>{if(!live())return;detail.replaceChildren();const host=document.createElement('div');detail.append(host);void mountEventInformation(host,r.event_id,{subject,actor:releaseReady('eventProfessionalParticipation20235')?eventParticipationScope(state.session,usageWorkspaceContext()):null});});entries.append(b);
    }
    if(!entries.childElementCount){const note=document.createElement('p');note.textContent=IC('empty');entries.append(note);}
   }catch{if(live())entries.textContent=IC('unavailable');}
