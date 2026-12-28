@@ -9,7 +9,7 @@ create table public.kombax_account_private_r117(perfil_id uuid,fecha_nacimiento 
 create table public.kombax_eventos_publicos(id uuid primary key,nombre text,estado text,visibilidad text,publicado_en timestamptz,mode text,fecha_inicio timestamptz);
 create function public.app_kombax_event_visibility_mode_v236(uuid) returns text language sql stable as $$select mode from public.kombax_eventos_publicos where id=$1$$;
 create function kx_event_lifecycle_private.principal(uuid,text,uuid) returns boolean language sql stable as $$select auth.uid()='${id(10)}'::uuid and $1='${id(1)}'::uuid and $2='club' and $3='${id(20)}'::uuid$$;
-create function kx_event_work_r321.event_owner(uuid,uuid) returns boolean language sql stable as $select $1='${id(1)}'::uuid and $2='${id(10)}'::uuid$;
+create function kx_event_work_r321.event_owner(uuid,uuid) returns boolean language sql stable as $$select $1='${id(1)}'::uuid and $2='${id(10)}'::uuid$$;
 insert into auth.users values('${id(10)}',null,false,null,now()),('${id(11)}',null,false,null,now()),('${id(12)}',null,false,null,now()),('${id(13)}',null,false,null,now()),('${id(14)}',null,true,null,now()),('${id(15)}',null,false,now()+interval '1 day',now()),('${id(16)}',null,false,null,null);
 insert into public.kombax_account_private_r117 values('${id(10)}','1990-01-01'),('${id(11)}','1990-01-01'),('${id(12)}','1990-01-01'),('${id(13)}',current_date-interval '15 years'),('${id(14)}','1990-01-01'),('${id(15)}','1990-01-01'),('${id(16)}','1990-01-01');
 insert into public.kombax_eventos_publicos values('${id(1)}','OPEN','publicado','publico',now(),'public',now()),('${id(2)}','PRIVATE','publicado','publico',now(),'club',now()),('${id(3)}','OTHER','publicado','publico',now(),'public',now());
