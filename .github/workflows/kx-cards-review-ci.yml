@@ -44,7 +44,7 @@ jobs:
           "$DENO" check --no-lock supabase/functions/sport-id-portrait-v1/index.ts supabase/functions/sport-id-portrait-maintenance-v2/index.ts
           "$DENO" check --no-lock --config supabase/functions/kombax-assist-r38/deno.json supabase/functions/kombax-assist-r38/index.ts
           "$DENO" check --no-lock --config supabase/functions/kombax-usage-help/deno.json supabase/functions/kombax-usage-help/index.ts
-          "$DENO" check --no-lock supabase/functions/invite-email/index.ts
+          "$DENO" check --no-lock --node-modules-dir=none supabase/functions/invite-email/index.ts
           "$DENO" bundle --no-lock supabase/functions/sport-id-portrait-v1/index.ts -o "$RUNNER_TEMP/sid-user.bundle.js"
           "$DENO" bundle --no-lock supabase/functions/sport-id-portrait-maintenance-v2/index.ts -o "$RUNNER_TEMP/sid-maintenance.bundle.js"
       - name: Diagnose translation coverage before full gate
