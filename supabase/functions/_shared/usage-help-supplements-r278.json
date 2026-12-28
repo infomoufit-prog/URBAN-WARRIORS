@@ -128,8 +128,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 84,
-          "sha256": "ea1d32fce7c41debc06b20771319d3c6379d1347ec1423fcde4d47cfbe6c6de5"
+          "line": 115,
+          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502"
         }
       ],
       "review_status": "source_reviewed"
@@ -150,8 +150,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 42,
-          "sha256": "ea1d32fce7c41debc06b20771319d3c6379d1347ec1423fcde4d47cfbe6c6de5"
+          "line": 44,
+          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502"
         }
       ],
       "review_status": "source_reviewed"
@@ -172,8 +172,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 42,
-          "sha256": "ea1d32fce7c41debc06b20771319d3c6379d1347ec1423fcde4d47cfbe6c6de5"
+          "line": 44,
+          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502"
         }
       ],
       "review_status": "source_reviewed"
@@ -1181,8 +1181,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 84,
-          "sha256": "ea1d32fce7c41debc06b20771319d3c6379d1347ec1423fcde4d47cfbe6c6de5"
+          "line": 115,
+          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502"
         }
       ],
       "review_status": "source_reviewed"
@@ -1588,7 +1588,7 @@
       "keywords": "entrada ticket qr cámara lector acceso repetido duplicado billetera mis entradas",
       "meaning": "Una entrada pertenece a un evento y tiene su propio estado. El lector de acceso verifica el QR; un ticket previamente consumido no debe volver a aprobarse.",
       "steps": [
-        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
+        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "Selecciona el evento autorizado y cámara si está disponible.",
         "Lee el QR y espera la respuesta del servidor.",
         "Distingue válido, consumido, ajeno o inválido."
@@ -1604,8 +1604,8 @@
         },
         {
           "path": "web/js/ui/qr-reader-center.js",
-          "line": 68,
-          "sha256": "b86a063892aa415a15b899843b3bca77087b77f12f1c0fe3f69cb5e1494aa321"
+          "line": 88,
+          "sha256": "45d91b85c9e19d6bbf841b661ac695c7a7d35a6d744ee2d64072745208cdd5b7"
         }
       ],
       "review_status": "source_reviewed"
@@ -2126,8 +2126,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 78,
-          "sha256": "ea1d32fce7c41debc06b20771319d3c6379d1347ec1423fcde4d47cfbe6c6de5"
+          "line": 80,
+          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502"
         }
       ],
       "review_status": "source_reviewed"

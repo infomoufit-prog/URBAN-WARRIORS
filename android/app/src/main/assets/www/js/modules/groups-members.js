@@ -8,11 +8,13 @@ import {maskContactEmail} from '../core/admin-display-privacy.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {listStudentInvites,studentInvitesPanel,bindStudentInvitePanel,openFutureStudentInvite,openBoundStudentInvite,reviewStudentInvitation} from './student-invites-admin.js';
 import { repos } from '../core/repositories.js';
+import {backend,client} from '../core/backend.js';
+import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import { state } from '../core/state.js';
 import {accountContextKey,accountContextChanged} from '../core/account-context.js';
 import { has } from '../core/permissions.js';
 import { esc, byName, dateFmt, isoDate, humanError } from '../core/utils.js';
-import { pageHeader, progress, quickRow, card, table, empty, badge, openForm, openDetail, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
+import { pageHeader, progress, quickRow, card, table, empty, badge, openForm, openDetail, discardModalLayer, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { clubInviteUrl, studentInviteText, shareInvitation, copyInvitation } from '../core/invitations.js';
 import { migrationAssistBanner, openMigrationPreparation } from './customer-operations.js';
@@ -79,6 +81,35 @@ async function renderMonitorMembers(){
   }catch(e){setError(e);setMainHtml(`${pageHeader('Mis alumnos')} ${empty('No se pudieron cargar tus alumnos',humanError(e))}`)}
 }
 
+function openMemberEditor(m,relations,enrollments,reload){
+      const openedIn=accountContextKey(state.session);let stale=false;const invalidate=()=>{stale=true;};
+      let selection=()=>[];
+      const modal=openForm({title:m.id?'Editar alumno y matrículas':'Nuevo alumno',subtitle:'Una sola ficha. Puedes añadir varias disciplinas y varios grupos sin sustituir las matrículas anteriores.',fields:memberFields(relations).filter(f=>!['disciplina_id','grupo_id','grado_id'].includes(f.name)),initial:m,onSubmit:async v=>{
+        if(stale||openedIn!==accountContextKey(state.session)||!has(state.session,'member'))throw Error('KOMBAX_CONTEXT_CHANGED');
+        await repos.members.saveBatch({...m,...v,id:m.id||null},selection());toast('Ficha y matrículas guardadas');await reload();
+      },width:'900px'});
+      window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
+      selection=mountMemberEnrollmentPicker(modal.form,{...relations,enrollments,memberId:m.id,allowWithoutGroup:true});
+      modal.form.querySelector('.form-grid')?.insertAdjacentHTML('beforeend',`<div class="field full alert alert-info"><span>${esc(SI('identityHelp'))}</span></div>`);
+      return modal;
+    }
+// The QR reader opens the same member editor, not a second member database.
+export async function openMemberRecordFromQr(memberId,clubId,isCurrent=()=>true){
+  const session=state.session,context=accountContextKey(session),scopeValid=captureCommerceContext();
+  const current=()=>client.session?.user?.id===session?.id&&scopeValid()&&isCurrent()&&state.session===session&&accountContextKey(state.session)===context&&state.session?.club_id===clubId&&has(state.session,'member');
+  if(!current()||!/^[-0-9a-f]{36}$/i.test(memberId)||!/^[-0-9a-f]{36}$/i.test(clubId))return false;
+  const [rows,relations,enrollments]=await Promise.all([
+    backend.select('socios','select=*&club_id=eq.'+encodeURIComponent(clubId)+'&id=eq.'+encodeURIComponent(memberId)+'&limit=1'),
+    loadMemberRelations(),
+    backend.select('socio_disciplinas','select=*&club_id=eq.'+encodeURIComponent(clubId)+'&socio_id=eq.'+encodeURIComponent(memberId))
+  ]);
+  if(!current()||!Array.isArray(rows)||rows.length!==1||rows[0].id!==memberId||rows[0].club_id!==clubId)return false;
+  const editor=openMemberEditor(rows[0],relations,enrollments,()=>{});
+  editor.discard=()=>discardModalLayer(editor.wrap);
+  bindCommerceViewGuard(()=>scopeValid()&&client.session?.user?.id===session.id&&has(state.session,'member'),editor);
+  return true;
+}
+
 let memberRenderSequence=0;
 export async function renderMembers(){
   const sequence=++memberRenderSequence,session=state.session,context=accountContextKey(session),route=state.route;
@@ -111,17 +142,7 @@ export async function renderMembers(){
     headerNode?.insertAdjacentHTML('afterend',migrationAssistBanner({title:'¿Ya tienes tus alumnos en Excel, CSV o fichas?',body:'Súbelos a KOMBAX Migrations y revisa la propuesta de importación antes de crear o actualizar fichas.'}));
     document.querySelector('#main-view [data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);
     const applyFilter=()=>{const q=String(document.getElementById('member-search')?.value||'').trim().toLowerCase(),st=document.getElementById('member-status')?.value||'';let visible=0;document.querySelectorAll('[data-member-row]').forEach(row=>{const show=(!q||row.dataset.search.includes(q))&&(!st||row.dataset.status===st);row.hidden=!show;if(show)visible++;});const c=document.getElementById('member-count');if(c)c.textContent=`${visible} alumnos`;};document.getElementById('member-search')?.addEventListener('input',applyFilter);document.getElementById('member-status')?.addEventListener('change',applyFilter);
-    const reload=()=>current()?renderMembers():undefined;const openMember=(m={estado:'activo'})=>{
-      const openedIn=accountContextKey(state.session);let stale=false;const invalidate=()=>{stale=true;};
-      let selection=()=>[];
-      const modal=openForm({title:m.id?'Editar alumno y matrículas':'Nuevo alumno',subtitle:'Una sola ficha. Puedes añadir varias disciplinas y varios grupos sin sustituir las matrículas anteriores.',fields:memberFields(relations).filter(f=>!['disciplina_id','grupo_id','grado_id'].includes(f.name)),initial:m,onSubmit:async v=>{
-        if(stale||openedIn!==accountContextKey(state.session)||!has(state.session,'member'))throw Error('KOMBAX_CONTEXT_CHANGED');
-        await repos.members.saveBatch({...m,...v,id:m.id||null},selection());toast('Ficha y matrículas guardadas');await reload();
-      },width:'900px'});
-      window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>window.removeEventListener(accountContextChanged,invalidate),{once:true});
-      selection=mountMemberEnrollmentPicker(modal.form,{...relations,enrollments,memberId:m.id,allowWithoutGroup:true});
-      modal.form.querySelector('.form-grid')?.insertAdjacentHTML('beforeend',`<div class="field full alert alert-info"><span>${esc(SI('identityHelp'))}</span></div>`);
-    };
+    const reload=()=>current()?renderMembers():undefined;const openMember=(m={estado:'activo'})=>openMemberEditor(m,relations,enrollments,reload);
     document.getElementById('student-email-invite')?.addEventListener('click',()=>openFutureStudentInvite(studentInvites,reload));
     if(can)bindStudentInvitePanel(studentInvites,members,ageFromDob,reload);
     document.getElementById('new-member')?.addEventListener('click',()=>openMember());

@@ -2474,20 +2474,24 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "ea1d32fce7c41debc06b20771319d3c6379d1347ec1423fcde4d47cfbe6c6de5",
-      "lines": 203,
+      "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502",
+      "lines": 224,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 41
+          "line": 43
+        },
+        {
+          "name": "openMemberRecordFromQr",
+          "line": 97
         },
         {
           "name": "renderMembers",
-          "line": 83
+          "line": 114
         },
         {
           "name": "renderEnrollments",
-          "line": 151
+          "line": 172
         }
       ],
       "repositories": [
@@ -2512,6 +2516,8 @@
         "../core/release-readiness.js",
         "./student-invites-admin.js",
         "../core/repositories.js",
+        "../core/backend.js",
+        "../core/commerce-context-guard.js",
         "../core/state.js",
         "../core/account-context.js",
         "../core/permissions.js",

@@ -14,7 +14,7 @@ def add_source(a,path,anchor):
 def refresh(s):
  path=s['path']; newhash=fp(path)
  if s['sha256']==newhash:return
- oldref='acbd0c867d1dd085fff5686814eaa4b76ea3c0b9'
+ oldref='40c33fbdc0ad9d67df216b72c595a7081b5b803e'
  oldresult=subprocess.run(['git','show',oldref+':'+path],cwd=root,text=True,capture_output=True)
  if oldresult.returncode:oldresult=subprocess.run(['git','show',base+':'+path],cwd=root,text=True,capture_output=True,check=True)
  old=oldresult.stdout.splitlines()
@@ -34,7 +34,8 @@ card_steps=[
  'Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.',
  'Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.'
 ]
-qr_step='En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.'
+old_qr_step='En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.'
+qr_step='En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.'
 link_steps=['El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.',
  'Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.',
  'Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.']
@@ -46,6 +47,7 @@ roster_card_step='Para una ficha activa aún sin cuenta vinculada, Dirección/Co
 roster_photo_step='El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública.'
 federation_step='En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva.'
 replace_old={
+ old_qr_step:qr_step,
  'En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.':'En Alumnos, el Carnet privado del club pertenece al socio activo del propio club, con autorización vigente; los datos deportivos y la foto son opcionales. No es Sport ID ni la ficha deportiva pública.',
  'El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.':'El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.'
 }
@@ -65,6 +67,7 @@ for a in master['articles']:
  if g in ('students','member-profile','events','profile-events','events-create'):
   if qr_step not in a['steps']:a['steps'].append(qr_step)
   add_source(a,'web/js/ui/qr-reader-center.js','export function openQrReaderCenter()')
+  add_source(a,'supabase/deploy/core_2027_club_card_qr_member_20234_REVIEW.sql','CREATE FUNCTION public.kx_club_card_scan_member_20234')
  if g=='privacy':add_source(a,'web/js/ui/club-card.js','function mountClubCards')
  if g in ('students','enrollments'):
   for step in link_steps:
@@ -90,7 +93,7 @@ for a in master['articles']:
 for a in supp['articles']:
  for s in a['sources']:refresh(s)
  if a.get('id')=='supplement-20232-022':
-  a['steps']=[qr_step]+[x for x in a['steps'] if x!=qr_step];add_source(a,'web/js/ui/qr-reader-center.js','async function tickets')
+  a['steps']=[qr_step]+[x for x in a['steps'] if x not in (qr_step,old_qr_step)];add_source(a,'web/js/ui/qr-reader-center.js','async function tickets')
 for g in web['guides']:
  a=next((x for x in master['articles'] if x['guide_id']==g['id']),None)
  if a and g['id'] in {'students','enrollments','member-profile','profile-public','communications','privacy','events','profile-events','events-create','notifications','member-notifications','install','member-install','profile-federation'}:g['steps']=a['steps']

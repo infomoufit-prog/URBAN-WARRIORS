@@ -3,7 +3,8 @@ import {qrReaderModes,qrReaderEventSlug} from '../web/js/core/qr-reader-center-m
 const actor='10000000-0000-4000-8000-000000000001',club='10000000-0000-4000-8000-000000000002',manager={id:actor,club_id:club,scope:'club',rol:'direccion'};
 assert.deepEqual(qrReaderModes(manager,true),['sport_id','club_card','event_ticket']);
 assert.deepEqual(qrReaderModes(manager,false),['sport_id','event_ticket']);
-for(const role of ['alumno','familia','monitor','secretaria','economia'])assert.deepEqual(qrReaderModes({...manager,rol:role},true),['sport_id','event_ticket']);
+for(const role of ['alumno','familia','economia'])assert.deepEqual(qrReaderModes({...manager,rol:role},true),['sport_id','event_ticket']);
+for(const role of ['monitor','secretaria'])assert.deepEqual(qrReaderModes({...manager,rol:role},true),['sport_id','club_card','event_ticket']);
 assert.deepEqual(qrReaderModes({...manager,active_club_role:'monitor'},true),['sport_id','event_ticket']);
 assert.deepEqual(qrReaderModes({...manager,scope:'kombax'},true),['sport_id','event_ticket']);
 for(const s of [null,{}, {...manager,support_mode:true},{...manager,scope:'platform-admin'}])assert.deepEqual(qrReaderModes(s,true),[]);

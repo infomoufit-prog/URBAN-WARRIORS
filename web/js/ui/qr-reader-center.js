@@ -3,10 +3,12 @@ import {backend,client} from '../core/backend.js';
 import {repos} from '../core/repositories.js';
 import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import {releaseReady} from '../core/release-readiness.js';
-import {qrReaderModes,qrReaderEventSlug} from '../core/qr-reader-center-model.js';
+import {qrReaderModes,qrReaderEventSlug,clubCardLookupAllowed} from '../core/qr-reader-center-model.js';
 import {sportQrToken,sportControlUuid} from '../core/event-sport-control-model.js';
-import {clubCardDate,clubCardManager} from '../core/club-card-model.js';
+import {clubCardDate} from '../core/club-card-model.js';
 import {credentialQrControls,bindCredentialQrReader} from './credential-qr-reader.js';
+import {clubQrMemberCopy as M} from '../i18n/club-qr-member-copy.js';
+import {getLocale} from '../i18n/index.js';
 import {qrReaderCenterCopy as C} from '../i18n/qr-reader-center-copy.js';
 import {clubCardCopy as CC} from '../i18n/club-card-copy.js';
 import {sportIdCopy as SID} from '../core/sport-id-model.js';
@@ -39,21 +41,21 @@ export function openQrReaderCenter(){
  bindCommerceViewGuard(valid,modal);
  function credential(type,ticket){
   const controls=credentialQrControls(),club=state.session?.club_id;
-  content.innerHTML=card(C(labels[type]),`<p>${text(help[type])}</p><form data-kx-qr-check><label class="field"><span>${esc(CC('code'))}</span><input name="token" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="160" required></label><div class="row-actions"><button class="btn btn-primary" type="submit">${esc(CC('verify'))}</button></div>${controls||`<p>${text('noCamera')}</p>`}</form><p data-kx-qr-result role="status" aria-live="polite"></p>`);
-  const form=content.querySelector('form'),input=form.elements.token,submit=form.querySelector('button[type=submit]'),result=content.querySelector('[data-kx-qr-result]');
+  content.innerHTML=card(C(labels[type]),`<p>${type==='club_card'?esc(M('intro')):text(help[type])}</p><form data-kx-qr-check><label class="field"><span>${esc(CC('code'))}</span><input name="token" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="160" required></label><div class="row-actions"><button class="btn btn-primary" type="submit">${esc(CC('verify'))}</button></div>${controls||`<p>${text('noCamera')}</p>`}</form><p data-kx-qr-result role="status" aria-live="polite"></p><div data-kx-qr-member></div>`);
+  const form=content.querySelector('form'),input=form.elements.token,submit=form.querySelector('button[type=submit]'),result=content.querySelector('[data-kx-qr-result]'),member=content.querySelector('[data-kx-qr-member]');
   const check=()=>current(ticket)&&available(type)&&navigator.onLine&&!document.hidden;
-  disposeReader=bindCredentialQrReader(form,{method:type,input,submit,isCurrent:()=>current(ticket)&&available(type),canStart:()=>!busy});
-  form.querySelector('[data-credential-start]')?.addEventListener('click',()=>{result.textContent='';});
+  disposeReader=bindCredentialQrReader(form,{method:type,input,submit,isCurrent:()=>current(ticket)&&available(type),canStart:()=>!busy,autoLookup:type==='club_card'});
+  form.querySelector('[data-credential-start]')?.addEventListener('click',()=>{result.textContent='';member.replaceChildren();});
   form.addEventListener('submit',async e=>{
    e.preventDefault();if(!check()||busy)return;
-   const token=sportQrToken(type,type==='club_card'?input.value.trim().toLowerCase():input.value);input.value='';result.textContent='';if(!token){result.textContent=CC('invalid');return;}
+   const token=sportQrToken(type,type==='club_card'?input.value.trim().toLowerCase():input.value);input.value='';result.textContent='';member.replaceChildren();if(!token){result.textContent=CC('invalid');return;}
    busy=true;submit.disabled=true;result.textContent=CC('loading');form.dispatchEvent(new Event('kx-credential-ready'));
    try{
     let value,verified=false;
     if(type==='club_card'){
      const {clubCardAuthenticatedRpc}=await import('./club-card.js');
-     const assertCurrent=()=>{if(!check()||!clubCardManager(state.session)||state.session.club_id!==club)throw Error('QR_CONTEXT_CHANGED');};
-     assertCurrent();value=await clubCardAuthenticatedRpc('kx_club_card_verify_v1',{p_club:club,p_token:token},assertCurrent);assertCurrent();
+     const assertCurrent=()=>{if(!check()||!clubCardLookupAllowed(state.session)||state.session.club_id!==club)throw Error('QR_CONTEXT_CHANGED');};
+     assertCurrent();value=await clubCardAuthenticatedRpc('kx_club_card_scan_member_20234',{p_club:club,p_token:token,p_role:state.session.rol},assertCurrent);assertCurrent();
      verified=value?.valid===true&&value.club_id===club&&value.state==='active'&&clubCardDate(value.expires_on);
     }else{
      value=await client.request('/rest/v1/rpc/kx_sport_id_verify_v1',{method:'POST',useAuth:false,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',timeoutMs:10000,body:JSON.stringify({p_token:token})},false);
@@ -61,6 +63,24 @@ export function openQrReaderCenter(){
     }
     if(!check())return;
     result.textContent=verified?(type==='club_card'?CC('valid')+' · '+value.expires_on:SID('active')):CC('invalid');
+    if(verified&&type==='club_card'&&sportControlUuid(value.member_id)&&typeof value.member_name==='string'&&value.member_state==='activo'){
+     const f=value.finance, label=f&&['clear','overdue','pending'].includes(f.status)?M(f.status==='clear'?'accountClear':f.status):M('restricted');
+     const safeAmount=n=>Number.isSafeInteger(n)&&n>=0?new Intl.NumberFormat(getLocale()==='es'?'es-ES':getLocale(),{style:'currency',currency:'EUR'}).format(n/100):'—';
+     const safeCount=n=>Number.isSafeInteger(n)&&n>=0?String(n):'—';
+     member.innerHTML=card(M('member'),`<div class="detail-grid"><div><small>${esc(M('member'))}</small><h3>${esc(value.member_name)}</h3></div><div><small>${esc(M('noAdmission'))}</small><strong class="badge ${f?.status==='overdue'?'badge-danger':f?.status==='clear'?'badge-ok':'badge-neutral'}">${esc(label)}</strong></div>${f?.amounts_visible===true?`<div><small>${esc(M('overdueAmount'))}</small><strong>${esc(safeAmount(f.overdue_minor))}</strong></div><div><small>${esc(M('pendingAmount'))}</small><strong>${esc(safeAmount(f.pending_minor))}</strong></div><div><small>${esc(M('reported'))}</small><strong>${esc(safeCount(f.reported_count))}</strong></div>`:''}</div>${value.can_open_record===true&&['direccion','secretaria','coordinacion'].includes(state.session.rol)?`<button data-kx-qr-open-member type="button" class="btn btn-primary">${esc(M('record'))}</button>`:''}`);
+     const button=member.querySelector('[data-kx-qr-open-member]');
+     button?.addEventListener('click',async()=>{
+      if(!check()||button.disabled)return;
+      button.disabled=true;
+      try{
+       const {openMemberRecordFromQr}=await import('../modules/groups-members.js');
+       if(!check())return;
+       if(!await openMemberRecordFromQr(value.member_id,club,check)&&check())result.textContent=M('failed');
+      }catch{if(check())result.textContent=M('failed');}
+      finally{if(check())button.disabled=false;}
+     });
+    }
+
    }catch{if(check())result.textContent=C('unavailable');}
    finally{if(current(ticket)){busy=false;submit.disabled=false;form.dispatchEvent(new Event('kx-credential-ready'));}}
   });
