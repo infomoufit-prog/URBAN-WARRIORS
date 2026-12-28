@@ -7,7 +7,7 @@ const path=require('node:path');
  let browser;
  try {
   for(let i=0;i<30;i++){try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,150));}
-  browser=await chromium.launch({executablePath:process.env.KOMBAX_BROWSER_PATH||'/tmp/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||process.env.KOMBAX_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
   for(const width of [360,390,430,768,1280]){
    const page=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));

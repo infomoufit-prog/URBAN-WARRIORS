@@ -1,7 +1,7 @@
 # Escaneo de secretos del candidato KOMBAX 20233
 Build: 20233
-Commit analizado: 271313fbd6ce6cceeece01aa51899d9c10cd570a
-Huella SHA256 de cobertura: 5e72550ed7f3428e4065f10fb6a7284e2e23938ab4423cc97344033a96c99dd5
+Commit analizado: b98471db245cc0e79124d0b5dcef684ded2fff67
+Huella SHA256 de cobertura: ecc900670e967734747d956e471d6d705328aea3c84accaa06973e967bee5c12
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 7688 archivos rastreados, 6695 UTF-8 escaneados, 993 binarios inventariados; huella del árbol sincronizado salvo el informe.
