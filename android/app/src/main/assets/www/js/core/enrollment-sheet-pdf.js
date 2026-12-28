@@ -60,7 +60,7 @@ export async function enrollmentSheetPdf(record){
  await body(sections[5][1].slice(2));
  await next();
  await section(6,sections[4][0]);await body(sections[4][1]);
- await section(7,C.signature);await para(s.signature_notice,9.3);y-=5;
+ await section(7,C.signature);await para(signed?s.signature_notice:C.pendingSignatureNotice,9.3);y-=5;
  await grid([[C.signatureType,signed?C.signed:draftLabel],...detail.slice(0,4),detail[6]],{columns:2});
  await ensure(103);
  const height=88, box={x:M,y:y-height,width:B*.66,height};
