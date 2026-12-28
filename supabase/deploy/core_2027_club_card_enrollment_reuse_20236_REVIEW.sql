@@ -43,12 +43,23 @@ BEGIN
  RETURN r;
 END $$;
 CREATE FUNCTION public.kx_club_card_enrollment_evidence_v1(p_club uuid,p_socio uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $$
-DECLARE r kx_enrollment_sheet_private.records;
+DECLARE r kx_enrollment_sheet_private.records; prior kx_enrollment_sheet_private.records; latest kx_enrollment_sheet_private.records; con kx_club_card_private.consents; choice text:='unknown';
 BEGIN
  PERFORM kx_club_card_private.require_live();
  IF NOT kx_club_card_private.manager(p_club,auth.uid()) THEN RAISE EXCEPTION 'CLUB_CARD_UNAVAILABLE' USING ERRCODE='42501';END IF;
  r:=kx_enrollment_sheet_private.card_evidence_20236(p_club,p_socio);
- RETURN jsonb_build_object('club_id',p_club,'socio_id',p_socio,'available',r.id IS NOT NULL,'photo',coalesce((r.signer->>'internal_image')::boolean,false),'legacy',r.id IS NULL AND EXISTS(SELECT 1 FROM kx_enrollment_sheet_private.records old WHERE old.club_id=p_club AND old.socio_id=p_socio AND old.state='signed' AND old.snapshot->>'version'='ES-20235.1')); 
+ -- Read status only for an active credential derived from this exact sealed sheet.
+ con:=kx_club_card_private.current_consent(p_club,p_socio);
+ IF kx_club_card_private.consent_current(con) AND con.source_kind IN ('club_document','club_document_roster') THEN
+  SELECT * INTO prior FROM kx_enrollment_sheet_private.records WHERE id=con.document_ref AND club_id=p_club AND socio_id=p_socio AND state='signed' AND snapshot->>'version'='ES-20235.2';
+  IF FOUND AND prior.snapshot_hash=kx_enrollment_sheet_private.hash(prior.snapshot) AND prior.evidence_hash=kx_enrollment_sheet_private.hash(jsonb_build_object('id',prior.id,'club_id',prior.club_id,'socio_id',prior.socio_id,'snapshot_hash',prior.snapshot_hash,'signer',prior.signer,'strokes',prior.strokes,'signed_at',prior.signed_at)) THEN
+   SELECT * INTO latest FROM kx_enrollment_sheet_private.records WHERE club_id=p_club AND socio_id=p_socio AND state='signed' ORDER BY signed_at DESC,id DESC LIMIT 1;
+   IF kx_club_card_private.portrait_permission_current_v2(con) OR kx_club_card_private.portrait_current(con) THEN choice:='approved';
+   ELSIF latest.signer->>'internal_image'='false' AND latest.snapshot_hash=kx_enrollment_sheet_private.hash(latest.snapshot) AND latest.evidence_hash=kx_enrollment_sheet_private.hash(jsonb_build_object('id',latest.id,'club_id',latest.club_id,'socio_id',latest.socio_id,'snapshot_hash',latest.snapshot_hash,'signer',latest.signer,'strokes',latest.strokes,'signed_at',latest.signed_at)) THEN choice:='denied';
+   ELSIF prior.signer->>'internal_image'='false' THEN choice:='denied';END IF;
+  END IF;
+ END IF;
+ RETURN jsonb_build_object('club_id',p_club,'socio_id',p_socio,'available',r.id IS NOT NULL,'photo',coalesce((r.signer->>'internal_image')::boolean,false),'photo_choice',choice,'legacy',r.id IS NULL AND EXISTS(SELECT 1 FROM kx_enrollment_sheet_private.records old WHERE old.club_id=p_club AND old.socio_id=p_socio AND old.state='signed' AND old.snapshot->>'version'='ES-20235.1'));
 END$$;
 -- Existing authorization RPCs are the single source of role, age, representation and withdrawal guards.
 CREATE FUNCTION public.kx_club_card_save_from_enrollment_v1(p_club uuid,p_socio uuid,p_enrollment uuid,p_template_revision integer,p_expected_revision integer,p_request_id uuid,p_confirm_rotation boolean,p_primary_color text,p_secondary_color text) RETURNS jsonb
