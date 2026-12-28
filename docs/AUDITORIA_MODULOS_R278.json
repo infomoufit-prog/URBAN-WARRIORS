@@ -5004,8 +5004,8 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "939c06d1977479213c1d8c3c0c9ccfe1f88a80cf59039b6a84481e32ada8d520",
-      "lines": 256,
+      "sha256": "e7ead2648a5e1b79e96e61bcea2c394adbf9afc7bed717e1b8834f13fb8ae7fc",
+      "lines": 257,
       "exports": [
         {
           "name": "sportDirectoryTitle",
@@ -5033,11 +5033,11 @@
         },
         {
           "name": "openSportIssuer",
-          "line": 235
+          "line": 236
         },
         {
           "name": "renderSportExamples",
-          "line": 244
+          "line": 245
         }
       ],
       "repositories": [
