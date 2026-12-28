@@ -68,7 +68,12 @@ begin
  if monitor0 is not null then
   select left(btrim(concat_ws(' ',p.nombre,p.apellidos)),200) into monitor_name
   from public.miembros_club m join public.perfiles p on p.id=m.perfil_id where m.club_id=p_club and m.perfil_id=monitor0 and m.activo and m.rol::text='monitor' limit 1 for share of m;
-  if not found then raise exception 'CUSTOM_CLASS_NOT_AUTHORIZED';end if;
+  if not found then
+   -- Cancellation preserves the existing monitor label even after their role ended.
+   if p_role='monitor' or p_status is distinct from 'cancelada' or p_session is null then raise exception 'CUSTOM_CLASS_NOT_AUTHORIZED';end if;
+   select x.monitor_nombre into monitor_name from kx_custom_class_private.standalone x where x.id=p_session and x.club_id=p_club and x.monitor_id=monitor0;
+   if not found then raise exception 'CUSTOM_CLASS_NOT_AUTHORIZED';end if;
+  end if;
  end if;
  if p_request is null or p_expected_revision is null or p_expected_revision<0 or (p_session is null and p_expected_revision<>0) or (p_session is not null and p_expected_revision=0)
  or p_date is null or not isfinite(p_date) or p_start is null or extract(second from p_start)<>0 or (p_end is not null and (p_end<=p_start or extract(second from p_end)<>0))
