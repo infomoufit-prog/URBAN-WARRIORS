@@ -370,8 +370,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 99,
-          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+          "line": 100,
+          "sha256": "fb61a3fb76cf22ce3d22d6a11fc74396508f49540f5db5f0d53b1b7318689349"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
@@ -2392,8 +2392,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 173,
-          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+          "line": 175,
+          "sha256": "fb61a3fb76cf22ce3d22d6a11fc74396508f49540f5db5f0d53b1b7318689349"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -2739,8 +2739,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
-          "line": 64
+          "sha256": "939c06d1977479213c1d8c3c0c9ccfe1f88a80cf59039b6a84481e32ada8d520",
+          "line": 65
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -2784,8 +2784,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 173,
-          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+          "line": 175,
+          "sha256": "fb61a3fb76cf22ce3d22d6a11fc74396508f49540f5db5f0d53b1b7318689349"
         }
       ],
       "review_status": "source_reviewed",
@@ -2888,8 +2888,8 @@
         },
         {
           "path": "web/js/modules/professional-operations.js",
-          "sha256": "a1a60a02a9fcb84f572435310420ee33fbe84cc5c62df8522376755d1d9c1dc2",
-          "line": 37
+          "sha256": "3830048e11baa78992d0232c22418a2d0c34beccb17ab22a6a746c87a26bee53",
+          "line": 39
         },
         {
           "path": "web/js/modules/competition-preparation.js",
@@ -3080,8 +3080,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
-          "line": 64
+          "sha256": "939c06d1977479213c1d8c3c0c9ccfe1f88a80cf59039b6a84481e32ada8d520",
+          "line": 65
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -4302,8 +4302,8 @@
         },
         {
           "path": "web/js/modules/public-directory.js",
-          "sha256": "506abdbb951ef14eb7c24bc0c1b33f45edb5e9639210491e54cd67fa29e7c2a1",
-          "line": 1
+          "sha256": "56717ca3d64e56f4ef8084348673e6aad4cff46b11f08384c4f2c55b6ef54c06",
+          "line": 2
         },
         {
           "path": "web/js/modules/kombax-social.js",

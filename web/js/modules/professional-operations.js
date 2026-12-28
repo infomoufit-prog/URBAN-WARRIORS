@@ -1,3 +1,5 @@
+import {releaseReady} from '../core/release-readiness.js';
+import {sportRecordCopy as recordCopy} from '../i18n/sport-record-copy.js';
 import {eventPublicationCopy as ep} from '../i18n/event-publication-copy.js';
 import {eventPublicationAvailable,openEventPublication} from './event-publication.js';
 import {isManagedWorkspaceActive} from '../ui/personal-navigation.js';
@@ -53,7 +55,7 @@ export async function renderProfessionalOperations(profileId,{onBack,onEvents}={
   }
   document.getElementById('pro-back')?.addEventListener('click',onBack);
   document.getElementById('pro-open-events')?.addEventListener('click',onEvents);
-  const proHost=document.querySelector('.kx-professional-ops');document.getElementById('pro-federated-assignments')?.addEventListener('click',()=>{if(proHost?.isConnected&&isManagedWorkspaceActive(profileId))void openEventPublication({subjectType:'perfil_directo',subjectId:profileId,name:profile.nombre_publico,isCurrent:()=>proHost.isConnected&&isManagedWorkspaceActive(profileId)});});
+  const proHost=document.querySelector('.kx-professional-ops');if(w.type!=='competidor'&&capsSet(w).has('professional.delegations.manage')&&releaseReady('sportRecordScope20236')&&proHost){const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.dataset.proSportRecords='';b.textContent=recordCopy('represented');proHost.querySelector('#pro-delegation-form')?.before(b);b.onclick=()=>{if(proHost.isConnected&&isManagedWorkspaceActive(profileId))void import('./sport-record-editor.js').then(m=>{if(proHost.isConnected&&isManagedWorkspaceActive(profileId))void m.openRepresentedSportRecords(profileId);});};}document.getElementById('pro-federated-assignments')?.addEventListener('click',()=>{if(proHost?.isConnected&&isManagedWorkspaceActive(profileId))void openEventPublication({subjectType:'perfil_directo',subjectId:profileId,name:profile.nombre_publico,isCurrent:()=>proHost.isConnected&&isManagedWorkspaceActive(profileId)});});
   const mutate=async(operation,payload)=>{try{await repos.kombaxProfiles.professionalMutate(operation,payload);toast('Guardado');return renderProfessionalOperations(profileId,{onBack,onEvents});}catch(e){setError(e)}};
   document.getElementById('pro-client-form')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);mutate('professional.client.save',{professional_profile_id:profileId,nombre:f.get('nombre'),email:f.get('email'),telefono:f.get('telefono'),notas_operativas:f.get('notas_operativas')})});
   document.getElementById('pro-session-form')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);mutate('professional.session.save',{professional_profile_id:profileId,titulo:f.get('titulo'),starts_at:f.get('starts_at'),ends_at:f.get('ends_at')||null,notas_operativas:f.get('notas_operativas')})});

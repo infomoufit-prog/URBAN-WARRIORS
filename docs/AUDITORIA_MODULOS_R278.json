@@ -4046,22 +4046,20 @@
     },
     {
       "path": "web/js/modules/professional-operations.js",
-      "sha256": "a1a60a02a9fcb84f572435310420ee33fbe84cc5c62df8522376755d1d9c1dc2",
-      "lines": 98,
+      "sha256": "3830048e11baa78992d0232c22418a2d0c34beccb17ab22a6a746c87a26bee53",
+      "lines": 100,
       "exports": [
         {
           "name": "renderProfessionalOperations",
-          "line": 37
+          "line": 39
         }
       ],
       "repositories": [
-        "kombaxProfiles.professionalCredentialMutate",
-        "kombaxProfiles.professionalMutate",
-        "kombaxProfiles.professionalWorkspace",
-        "kombaxProfiles.uploadProfessionalCredentialEvidence",
-        "kombaxProfiles.workspace"
+        "kombaxProfiles"
       ],
       "imports": [
+        "../core/release-readiness.js",
+        "../i18n/sport-record-copy.js",
         "../i18n/event-publication-copy.js",
         "./event-publication.js",
         "../ui/personal-navigation.js",
@@ -4070,8 +4068,7 @@
         "../core/repositories.js",
         "../core/utils.js",
         "../ui/components.js",
-        "../ui/icons.js",
-        "./professional-documents.js"
+        "../ui/icons.js"
       ],
       "guide_ids": [
         "profile-events"
@@ -4225,11 +4222,12 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "506abdbb951ef14eb7c24bc0c1b33f45edb5e9639210491e54cd67fa29e7c2a1",
-      "lines": 170,
+      "sha256": "56717ca3d64e56f4ef8084348673e6aad4cff46b11f08384c4f2c55b6ef54c06",
+      "lines": 171,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../i18n/sport-record-copy.js",
         "./kombax-event-visuals.js",
         "../i18n/r339-release-copy.js",
         "../i18n/public-directory-full-copy.js",
@@ -4237,8 +4235,7 @@
         "../i18n/r280-pilot-public-directory-copy.js",
         "../ui/brand-hero.js",
         "../core/sport-catalog-options.js",
-        "../core/public-directory-model.js",
-        "../core/public-directory-config.js"
+        "../core/public-directory-model.js"
       ],
       "guide_ids": [
         "explore-landing"
@@ -4924,46 +4921,47 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff",
-      "lines": 227,
+      "sha256": "fb61a3fb76cf22ce3d22d6a11fc74396508f49540f5db5f0d53b1b7318689349",
+      "lines": 229,
       "exports": [
         {
           "name": "canPrepareClubFighter",
-          "line": 29
-        },
-        {
-          "name": "openSportsOrganizationDrafts",
           "line": 30
         },
         {
+          "name": "openSportsOrganizationDrafts",
+          "line": 31
+        },
+        {
           "name": "openSportAthleteOrganizationInbox",
-          "line": 65
+          "line": 66
         },
         {
           "name": "insertSportAffiliations",
-          "line": 90
+          "line": 91
         },
         {
           "name": "openClubFighterDrafts",
-          "line": 99
+          "line": 100
         },
         {
           "name": "openClubFighterInbox",
-          "line": 152
+          "line": 154
         },
         {
           "name": "openClubFighterPublication",
-          "line": 173
+          "line": 175
         },
         {
           "name": "openClubFighterDelegation",
-          "line": 211
+          "line": 213
         }
       ],
       "repositories": [
         "kombaxProfiles"
       ],
       "imports": [
+        "../i18n/sport-record-copy.js",
         "../core/account-context.js",
         "../core/state.js",
         "../core/backend.js",
@@ -5006,46 +5004,47 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
-      "lines": 253,
+      "sha256": "939c06d1977479213c1d8c3c0c9ccfe1f88a80cf59039b6a84481e32ada8d520",
+      "lines": 256,
       "exports": [
         {
           "name": "sportDirectoryTitle",
-          "line": 26
+          "line": 27
         },
         {
           "name": "sportLevelTone",
-          "line": 48
+          "line": 49
         },
         {
           "name": "openSportDetail",
-          "line": 70
+          "line": 71
         },
         {
           "name": "renderSportDirectory",
-          "line": 75
+          "line": 76
         },
         {
           "name": "mountSportsCatalog",
-          "line": 77
+          "line": 78
         },
         {
           "name": "openSportEditor",
-          "line": 131
+          "line": 132
         },
         {
           "name": "openSportIssuer",
-          "line": 232
+          "line": 235
         },
         {
           "name": "renderSportExamples",
-          "line": 241
+          "line": 244
         }
       ],
       "repositories": [
         "discovery"
       ],
       "imports": [
+        "../i18n/sport-record-copy.js",
         "../core/release-readiness.js",
         "./directory-web-portrait.js",
         "./kombax-event-visuals.js",
@@ -5086,6 +5085,47 @@
       "guide_ids": [
         "profile-public",
         "profile-federation"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/sport-record-editor.js",
+      "sha256": "1040c261dc2288694ce8e4ac9566c6eba31a4b07e591570289f029d3b27f64c7",
+      "lines": 111,
+      "exports": [
+        {
+          "name": "openSportRecordEditor",
+          "line": 32
+        },
+        {
+          "name": "openSportRecordPermissions",
+          "line": 80
+        },
+        {
+          "name": "openClubSportRecord",
+          "line": 98
+        },
+        {
+          "name": "openRepresentedSportRecords",
+          "line": 107
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../i18n/index.js",
+        "../i18n/formatters.js",
+        "../i18n/sport-record-copy.js",
+        "../core/release-readiness.js",
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/account-context.js",
+        "../core/commerce-context-guard.js",
+        "../core/utils.js",
+        "../ui/components.js"
+      ],
+      "guide_ids": [
+        "students",
+        "profile-public"
       ],
       "review": "source_indexed_not_live_certification"
     },

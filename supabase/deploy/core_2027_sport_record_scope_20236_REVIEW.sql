@@ -7,10 +7,16 @@ do $$begin
  or (select md5(prosrc) from pg_proc where oid='kx_club_fighter_private.grant_current(uuid)'::regprocedure) is distinct from '9e0ce5f47d29df21435800876f2c993d'
  or (select md5(prosrc) from pg_proc where oid='public.kx_sport_save_bout_r280(uuid,uuid,date,text,text,text,uuid,boolean)'::regprocedure) is distinct from 'f754d9d2cafe6f4eda898def00257b8c'
  or (select md5(prosrc) from pg_proc where oid='public.kx_club_fighter_publish_v1(uuid,uuid,uuid,integer,text,text[],text,numeric)'::regprocedure) is distinct from '92ba65f0639a18faae17e01aa1e471d1'
+ or (select md5(prosrc) from pg_proc where oid='public.kx_sport_save_publish_v3(uuid,text,text,boolean,boolean,integer,integer,integer,integer,boolean,boolean,boolean,text,text,text,text[],boolean,boolean,boolean,text,numeric,text)'::regprocedure) is distinct from '211363ff2e5a2f81b1c97aff505a60f0'
  then raise exception 'SPORT_RECORD_SOURCE_DRIFT';end if;
 end$$;
 create schema kx_sport_record_private;
 revoke all on schema kx_sport_record_private from public,anon,authenticated,service_role;
+create table kx_sport_record_private.config(singleton boolean primary key check(singleton),enabled boolean not null default false);
+alter table kx_sport_record_private.config enable row level security;
+revoke all on kx_sport_record_private.config from public,anon,authenticated,service_role;
+insert into kx_sport_record_private.config values(true,false);
+create function kx_sport_record_private.enabled() returns boolean language sql stable set search_path='' as $$select exists(select 1 from kx_sport_record_private.config where singleton and enabled)$$;
 alter table public.kx_sport_athletes_r280 add column no_contests integer check(no_contests between 0 and 99999), add column record_revision bigint not null default 0;
 create table kx_sport_record_private.grants(
  id uuid primary key default gen_random_uuid(), athlete_id uuid not null references public.kx_sport_athletes_r280(id) on delete cascade,
@@ -59,12 +65,12 @@ create function kx_sport_record_private.current_scope(p_id uuid) returns boolean
  or (g.relation_id is not null and kx_sport_record_private.rep_current(g.relation_id,g.athlete_id))))
 $$;
 create function kx_sport_record_private.allowed(p_athlete uuid,p_kind text,p_context uuid,p_scope uuid) returns boolean language sql stable security definer set search_path='' as $$
- select kx_sport_record_private.account_live(auth.uid()) and exists(select 1 from public.kx_sport_athletes_r280 a join public.perfiles_kombax_directos d on d.id=a.competitor_id and d.perfil_id=a.account_id
+ select kx_sport_record_private.enabled() and kx_event_publication_private.session_live() and kx_sport_record_private.account_live(auth.uid()) and exists(select 1 from public.kx_sport_athletes_r280 a join public.perfiles_kombax_directos d on d.id=a.competitor_id and d.perfil_id=a.account_id
  where a.id=p_athlete and a.withdrawn_at is null and d.tipo='competidor' and d.estado='activo' and d.moderacion_estado='normal'
  and ((p_kind='holder' and p_scope is null and a.account_id=auth.uid() and a.competitor_id=p_context)
  or exists(select 1 from kx_sport_record_private.grants g left join kx_club_fighter_private.publication_grants c on c.id=g.club_grant_id
  left join public.kombax_professional_delegations_v198 r on r.id=g.relation_id left join public.perfiles_kombax_directos pp on pp.id=r.professional_profile_id
- where g.id=p_scope and g.athlete_id=a.id and kx_sport_record_private.current_scope(g.id)
+ where g.id=p_scope and g.athlete_id=a.id and kx_sport_record_private.current_scope(g.id) and (p_kind<>'club' or g.allow_public or ((not a.visible or kx_club_fighter_private.delegation_only(a.account_id,a.competitor_id)) and not exists(select 1 from kx_directory.self_publication_v1 l join kx_directory.profiles dp on dp.slug=l.slug where l.account_id=a.account_id and l.competitor_id=a.competitor_id and l.delegation_id is null and l.full_card_opt_in_at>=dp.public_opt_in_at and a.visible)))
  and ((p_kind='club' and c.club_id=p_context and kx_club_fighter_private.manager(c.club_id,auth.uid()))
  or (p_kind='representative' and pp.id=p_context and pp.perfil_id=auth.uid())))))
 $$;
@@ -73,7 +79,7 @@ $$;
 create function public.kx_sport_record_grant_20236(p_athlete uuid,p_club_grant uuid,p_relation uuid,p_document uuid,p_public boolean,p_confirm boolean) returns uuid language plpgsql security definer set search_path='' as $$
 declare a public.kx_sport_athletes_r280; c kx_club_fighter_private.publication_grants; u uuid:=auth.uid(); day date; result uuid; holder boolean;
 begin
- if not kx_sport_record_private.account_live(u) or p_confirm is distinct from true or p_public is null or (p_club_grant is null)=(p_relation is null) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
+ if not kx_sport_record_private.enabled() or not kx_event_publication_private.session_live() or not kx_sport_record_private.account_live(u) or p_confirm is distinct from true or p_public is null or (p_club_grant is null)=(p_relation is null) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
  select * into a from public.kx_sport_athletes_r280 where id=p_athlete for update;
  if not found or not kx_sport_record_private.adult_card(a.id,a.account_id) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
  holder:=a.account_id=u;
@@ -86,7 +92,7 @@ begin
    select fecha_documento into day from public.documentos_socios where id=p_document for share;
    if day is null or not kx_club_fighter_private.valid_document(c.club_id,c.socio_id,p_document,day) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
    -- Revoked scopes are sticky for managers. Only the holder may override a withdrawal.
-   if exists(select 1 from kx_sport_record_private.grants g where g.athlete_id=a.id and g.club_grant_id=c.id and g.revoked_at is not null) then raise exception 'SPORT_RECORD_SCOPE_REVOKED';end if;
+   if exists(select 1 from kx_sport_record_private.grants g join kx_club_fighter_private.publication_grants old on old.id=g.club_grant_id where g.athlete_id=a.id and old.club_id=c.club_id and g.revoked_at is not null) then raise exception 'SPORT_RECORD_SCOPE_REVOKED';end if;
   end if;
  else
   if not holder or p_document is not null or p_public then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
@@ -106,7 +112,7 @@ create function public.kx_sport_record_revoke_20236(p_scope uuid) returns boolea
 declare g kx_sport_record_private.grants;
 begin
  select * into g from kx_sport_record_private.grants where id=p_scope and account_id=auth.uid() for update;
- if not found or not kx_sport_record_private.account_live(auth.uid()) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
+ if not found or not kx_event_publication_private.session_live() or not kx_sport_record_private.account_live(auth.uid()) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
  if g.revoked_at is null then
  update kx_sport_record_private.grants set revoked_at=clock_timestamp(),public_totals=false,public_history=false where id=g.id;
  insert into public.kx_sport_audit_r280(actor,athlete_id,operation) values(auth.uid(),g.athlete_id,'record.revoke');end if;
@@ -115,7 +121,7 @@ end$$;
 create function public.kx_sport_record_scopes_20236(p_kind text,p_context uuid,p_athlete uuid default null,p_member uuid default null) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare result jsonb;
 begin
- if not kx_sport_record_private.account_live(auth.uid()) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
+ if not kx_sport_record_private.enabled() or not kx_event_publication_private.session_live() or not kx_sport_record_private.account_live(auth.uid()) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
  if p_kind='holder' then
  if not kx_sport_record_private.allowed(p_athlete,'holder',p_context,null) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
  select jsonb_build_object('clubs',coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'name',cl.nombre,'scope',g.id,'current',kx_sport_record_private.current_scope(g.id),'allow_public',g.allow_public)) from public.kx_sport_athletes_r280 a join kx_club_fighter_private.publication_grants c on c.account_id=a.account_id join public.clubes cl on cl.id=c.club_id left join kx_sport_record_private.grants g on g.athlete_id=a.id and g.club_grant_id=c.id and g.revoked_at is null where a.id=p_athlete and kx_club_fighter_private.grant_current(c.id)),'[]'::jsonb),
@@ -219,28 +225,45 @@ begin
  return public.kx_sport_record_read_20236(p_athlete,p_kind,p_context,p_scope)||jsonb_build_object('saved_bout',result);
 end$$;
 create function kx_sport_record_private.public_opponent(p_athlete uuid) returns text language sql stable security definer set search_path='' as $$
- select o.display_name from public.kx_sport_athletes_r280 o join kx_directory.self_publication_v1 p on p.account_id=o.account_id and p.competitor_id=o.competitor_id
- where o.id=p_athlete and o.visible and o.allow_opponent_link and o.withdrawn_at is null and kx_sport_record_private.adult_card(o.id,o.account_id)
- and jsonb_array_length(public.kx_sport_directory_r280(o.id))>0 and exists(select 1 from public.kx_directory_profile_v1(p.slug)) limit 1
+ select d.public_name from public.kx_sport_athletes_r280 o join kx_directory.self_publication_v1 p on p.account_id=o.account_id and p.competitor_id=o.competitor_id cross join lateral public.kx_directory_profile_v1(p.slug) d
+ where kx_sport_record_private.enabled() and o.id=p_athlete and o.visible and o.allow_opponent_link and o.withdrawn_at is null and kx_sport_record_private.adult_card(o.id,o.account_id)
+ and jsonb_array_length(public.kx_sport_directory_r280(o.id))>0 limit 1
 $$;
+create function public.kx_sport_save_metadata_20236(p_competitor uuid,p_name text,p_zone text,p_publish boolean,p_social boolean,p_fights integer,p_wins integer,p_losses integer,p_draws integer,p_show_age boolean,p_show_history boolean,p_allow_opponent_link boolean,p_level text,p_club text,p_country text,p_disciplines text[],p_web_country boolean,p_web_region boolean,p_web_club boolean,p_category_discipline text,p_category_weight numeric,p_notice_version text) returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid:=auth.uid(); a public.kx_sport_athletes_r280; result jsonb;
+begin
+ if not kx_sport_record_private.enabled() or not kx_event_publication_private.session_live() then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_competitor::text,701));perform pg_advisory_xact_lock(hashtextextended(u::text,702));
+ select * into a from public.kx_sport_athletes_r280 where account_id=u for update;
+ if found then
+  if a.competitor_id<>p_competitor then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
+  p_fights:=a.fights;p_wins:=a.wins;p_losses:=a.losses;p_draws:=a.draws;
+ end if;
+ result:=public.kx_sport_save_publish_v3(p_competitor,p_name,p_zone,p_publish,p_social,p_fights,p_wins,p_losses,p_draws,p_show_age,p_show_history,p_allow_opponent_link,p_level,p_club,p_country,p_disciplines,p_web_country,p_web_region,p_web_club,p_category_discipline,p_category_weight,p_notice_version);
+ if result is null or (a.id is not null and result->>'id' is distinct from a.id::text) then raise exception 'SPORT_RECORD_SCOPE_REQUIRED';end if;
+ return result;
+end$$;
+revoke all on function public.kx_sport_save_metadata_20236(uuid,text,text,boolean,boolean,integer,integer,integer,integer,boolean,boolean,boolean,text,text,text,text[],boolean,boolean,boolean,text,numeric,text) from public,anon,authenticated,service_role;
+grant execute on function public.kx_sport_save_metadata_20236(uuid,text,text,boolean,boolean,integer,integer,integer,integer,boolean,boolean,boolean,text,text,text,text[],boolean,boolean,boolean,text,numeric,text) to authenticated;
 -- The current public projection remains the eligibility gate, and only explicit
 -- club-record scope can add fields that were deliberately absent from v1.
 create function kx_sport_record_private.club_public(p_athlete uuid,p_club_grant uuid) returns jsonb language sql stable security definer set search_path='' as $$
  select coalesce((select jsonb_build_object('fights',a.fights,'wins',a.wins,'losses',a.losses,'draws',a.draws,'no_contests',a.no_contests,'record_source','declared',
  'history_visible',g.public_history,'history',case when g.public_history then (select coalesce(jsonb_agg(b),'[]'::jsonb) from (select bout_date as date,event_name as event,discipline,outcome,'declared'::text as source,kx_sport_record_private.public_opponent(opponent_athlete_id) as opponent from public.kx_sport_bouts_r280 where athlete_id=a.id order by bout_date desc,id limit 100) b) end)
  from public.kx_sport_athletes_r280 a join kx_sport_record_private.grants g on g.athlete_id=a.id and g.club_grant_id=p_club_grant and g.public_totals
- where a.id=p_athlete and a.visible and kx_sport_record_private.current_scope(g.id) and kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests)),'{}'::jsonb)
+ where kx_sport_record_private.enabled() and a.id=p_athlete and a.visible and kx_sport_record_private.current_scope(g.id) and kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests)),'{}'::jsonb)
 $$;
 do $$declare definition text; original text;begin
  select pg_get_functiondef('public.kx_directory_profile_v2(text)'::regprocedure) into definition;original:=definition;
  definition:=replace(definition,'''licenses'',''[]''::jsonb) when l.full_card_opt_in_at','''licenses'',''[]''::jsonb)||kx_sport_record_private.club_public(a.id,l.delegation_id) when l.full_card_opt_in_at');
  definition:=replace(definition,'discipline,outcome from public.kx_sport_bouts_r280','discipline,outcome,''declared''::text as source,kx_sport_record_private.public_opponent(opponent_athlete_id) as opponent from public.kx_sport_bouts_r280');
- definition:=replace(definition,'''draws'',a.draws,','''draws'',a.draws,''no_contests'',case when kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.no_contests end,''record_source'',''declared'',');
+ definition:=replace(definition,'''draws'',a.draws,','''draws'',case when not kx_sport_record_private.enabled() or kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.draws end,''no_contests'',case when kx_sport_record_private.enabled() and kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.no_contests end,''record_source'',''declared'',');
+ definition:=replace(definition,'''fights'',a.fights,''wins'',a.wins,''losses'',a.losses,','''fights'',case when not kx_sport_record_private.enabled() or kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.fights end,''wins'',case when not kx_sport_record_private.enabled() or kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.wins end,''losses'',case when not kx_sport_record_private.enabled() or kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.losses end,');
  if definition=original or strpos(definition,'club_public')=0 then raise exception 'SPORT_RECORD_SOURCE_DRIFT';end if;execute definition;
  select pg_get_functiondef('public.kx_sport_card_extensions_r280(uuid)'::regprocedure) into definition;original:=definition;
- definition:=replace(definition,'return out_card;','return out_card||case when kx_club_fighter_private.delegation_only(a_account, a_competitor) then kx_sport_record_private.club_public(p_athlete,club_scope) when out_card->>''fights'' is not null then jsonb_build_object(''no_contests'',nc,''record_source'',''declared'') else ''{}''::jsonb end;');
- definition:=replace(definition,'declare base jsonb; out_card jsonb;','declare base jsonb; out_card jsonb; a_account uuid; a_competitor uuid; club_scope uuid; nc integer;');
- definition:=replace(definition,'return out_card||','select a.account_id,a.competitor_id,l.delegation_id,case when kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.no_contests end into a_account,a_competitor,club_scope,nc from public.kx_sport_athletes_r280 a left join kx_directory.self_publication_v1 l on l.account_id=a.account_id and l.competitor_id=a.competitor_id where a.id=p_athlete; return out_card||');
+ definition:=replace(definition,'return out_card;','return out_card||case when kx_club_fighter_private.delegation_only(a_account, a_competitor) then kx_sport_record_private.club_public(p_athlete,club_scope) when kx_sport_record_private.enabled() and not rec_ok then jsonb_build_object(''fights'',null,''wins'',null,''losses'',null,''draws'',null,''no_contests'',null,''record_source'',''declared'') when out_card->>''fights'' is not null then jsonb_build_object(''no_contests'',nc,''record_source'',''declared'') else ''{}''::jsonb end;');
+ definition:=replace(definition,'declare base jsonb; out_card jsonb;','declare base jsonb; out_card jsonb; a_account uuid; a_competitor uuid; club_scope uuid; nc integer; rec_ok boolean;');
+ definition:=replace(definition,'return out_card||','select a.account_id,a.competitor_id,l.delegation_id,case when kx_sport_record_private.enabled() and kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) then a.no_contests end,kx_sport_record_private.coherent(a.id,a.fights,a.wins,a.losses,a.draws,a.no_contests) into a_account,a_competitor,club_scope,nc,rec_ok from public.kx_sport_athletes_r280 a left join kx_directory.self_publication_v1 l on l.account_id=a.account_id and l.competitor_id=a.competitor_id where a.id=p_athlete; return out_card||');
  if definition=original or strpos(definition,'club_public')=0 then raise exception 'SPORT_RECORD_SOURCE_DRIFT';end if;execute definition;
 end$$;
 revoke all on all functions in schema kx_sport_record_private from public,anon,authenticated,service_role;

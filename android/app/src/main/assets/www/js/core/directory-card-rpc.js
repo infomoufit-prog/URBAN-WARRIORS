@@ -2,6 +2,7 @@ import {client} from './backend.js';
 import {state} from './state.js';
 const paths=Object.freeze({
  save:'/rest/v1/rpc/kx_sport_save_publish_v3',
+ saveMetadata:'/rest/v1/rpc/kx_sport_save_metadata_20236',
  withdraw:'/rest/v1/rpc/kx_directory_self_withdraw_v1',
  portrait:'/functions/v1/directory-web-portrait-v1',
  removePortrait:'/rest/v1/rpc/kx_directory_web_portrait_remove_v1',
