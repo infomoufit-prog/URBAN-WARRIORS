@@ -34,6 +34,15 @@ declare c record; g kx_fed_doc_share_private.grants;
 begin
  if p_confirm is distinct from true or p_request is null or not kx_fed_doc_share_private.auth_live() or not kx_entity_docs_private.allowed(p_club,'federativas',true) then raise exception 'FED_DOC_SHARE_DENIED' using errcode='42501';end if;
  select * into c from kx_fed_doc_share_private.candidate(p_club,p_fed,p_doc,p_term,p_purpose);if not found then raise exception 'FED_DOC_SHARE_UNAVAILABLE';end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_doc::text||':'||p_fed::text||':'||p_purpose,0));
+ select * into c from kx_fed_doc_share_private.candidate(p_club,p_fed,p_doc,p_term,p_purpose);if not found then raise exception 'FED_DOC_SHARE_UNAVAILABLE';end if;
+ if exists(select 1 from kx_fed_doc_share_private.grants x where x.request_id=p_request and (x.club_id<>p_club or x.federation_id<>p_fed or x.document_id<>p_doc or x.term_id<>p_term or x.purpose<>p_purpose or x.requested_by<>auth.uid())) then raise exception 'FED_DOC_SHARE_REUSED';end if;
+ -- Existing valid consent is reused for this exact asset, member, counterpart, term and purpose.
+ select * into g from kx_fed_doc_share_private.grants where document_id=p_doc and federation_id=p_fed and purpose=p_purpose and revoked_at is null for update;
+ if found then
+  if g.club_id<>p_club or g.term_id<>p_term or g.scope_version<>c.scope_version or g.consented_at<now()-interval '30 days' then raise exception 'FED_DOC_SHARE_STALE';end if;
+  return jsonb_build_object('id',g.id,'revision',g.revision,'scope_version',g.scope_version,'status',case when g.confirmed_at is not null then 'granted' when g.consented_at is not null then 'holder_consented' else 'awaiting_holder' end);
+ end if;
  insert into kx_fed_doc_share_private.grants(club_id,federation_id,document_id,socio_id,holder_id,term_id,purpose,scope_version,requested_by,request_id) values(p_club,p_fed,p_doc,c.socio,c.holder,p_term,p_purpose,c.scope_version,auth.uid(),p_request) on conflict(request_id) do nothing returning * into g;
  if not found then select * into g from kx_fed_doc_share_private.grants where request_id=p_request;if not found or g.club_id<>p_club or g.federation_id<>p_fed or g.document_id<>p_doc or g.term_id<>p_term or g.purpose<>p_purpose or g.requested_by<>auth.uid() or g.scope_version<>c.scope_version or g.revoked_at is not null then raise exception 'FED_DOC_SHARE_REUSED';end if;
  else insert into kx_fed_doc_share_private.audit(grant_id,actor,operation) values(g.id,auth.uid(),'requested');end if;
@@ -64,7 +73,7 @@ create function public.app_kx_fed_doc_share_list_20236(p_side text,p_subject uui
 returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin
  if not kx_fed_doc_share_private.auth_live() or not kx_fed_doc_share_private.enabled() or p_side not in ('club','holder','federation') or p_side='club' and not kx_entity_docs_private.allowed(p_subject,'federativas',false) or p_side='holder' and p_subject<>auth.uid() or p_side='federation' and not coalesce(public.app_kombax_federation_team_has_capability_v200(p_subject,'federation.licenses.read'),false) then raise exception 'FED_DOC_SHARE_DENIED' using errcode='42501';end if;
- return coalesce((select jsonb_agg(to_jsonb(x) order by x.requested_at desc) from (select g.id,g.revision,g.scope_version,g.purpose,g.federation_id,f.nombre_publico federation_name,c.filename,c.mime_type,g.requested_at,case when g.revoked_at is not null then 'revoked' when c.scope_version is distinct from g.scope_version then 'unavailable' when g.confirmed_at is not null then 'granted' when g.consented_at is not null then 'holder_consented' else 'awaiting_holder' end status
+ return coalesce((select jsonb_agg(to_jsonb(x) order by x.requested_at desc) from (select g.id,g.revision,g.scope_version,g.purpose,g.federation_id,g.document_id,f.nombre_publico federation_name,c.filename,c.mime_type,g.requested_at,case when g.revoked_at is not null then 'revoked' when c.scope_version is distinct from g.scope_version or g.consented_at<now()-interval '30 days' then 'unavailable' when g.confirmed_at is not null then 'granted' when g.consented_at is not null then 'holder_consented' else 'awaiting_holder' end status
  from kx_fed_doc_share_private.grants g join public.perfiles_kombax_directos f on f.id=g.federation_id left join lateral kx_fed_doc_share_private.candidate(g.club_id,g.federation_id,g.document_id,g.term_id,g.purpose)c on true
  where p_side='club' and g.club_id=p_subject or p_side='holder' and g.holder_id=p_subject or p_side='federation' and g.federation_id=p_subject and g.revoked_at is null and g.confirmed_at is not null and g.consented_at>=now()-interval '30 days' and c.scope_version=g.scope_version order by g.requested_at desc limit 100)x),'[]'::jsonb);
 end$$;
