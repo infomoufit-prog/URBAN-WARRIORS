@@ -16,7 +16,7 @@ async function fixture(browser,{width=390,height=844,role='direccion',signed=tru
    else if(name==='kx_club_card_verify_v1'){assert.equal(r.request().headers().authorization,'Bearer synthetic-fixture');assert.equal(a.p_club,club);assert.equal(a.p_token,clubToken);out={valid:true,club_id:club,state:'active',expires_on:'2027-01-30',name:'must not appear'};}
    else if(name==='app_kombax_event_ticket_access_status_r6252'){if(delay)await blocker;out={can_checkin:allowed,event_id:a.p_event_id};}
    else if(name==='app_kombax_event_ticket_dashboard_r6252')out={used:0};
-   else if(name==='app_kombax_event_ticket_checkin_r6252'){assert.equal(a.p_event_id,event);assert.equal(a.p_code,'KXEVT:'+token);out={outcome:'valid',ok:true,status:'used',ticket_id:id(6)};}
+   else if(name==='app_kombax_event_ticket_checkin_r6252'){assert.equal(a.p_event_id,event);assert.equal(a.p_code,'KXEVT:'+token);out={outcome:'valid',ok:true,status:'used',ticket_id:id(6),used_at:'2027-01-01T10:00:00Z'};}
    else throw Error('unexpected RPC '+name);
    return r.fulfill({status:200,contentType:'application/json',headers,body:JSON.stringify(out)});
   }
