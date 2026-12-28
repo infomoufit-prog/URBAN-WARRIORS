@@ -7,6 +7,7 @@ export async function enrollmentSheetPdf(record){
  const s=record?.snapshot;if(!s||!['ES-20235.1','ES-20235.2'].includes(s.version))throw Error('ENROLLMENT_SHEET_VERSION');
  const signed=record.state==='signed'&&record.signer&&record.evidence_hash&&signatureValid(record.strokes);
  if(record.state==='signed'&&!signed)throw Error('ENROLLMENT_SHEET_INTEGRITY');
+ const draftLabel=Object.hasOwn(record,'link_active')?C.draftWatermark:C.draft;
  const {PDFDocument,StandardFonts}=await import('../../assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');
  const pdf=await PDFDocument.create();pdf.setTitle(s.title);pdf.setProducer('KOMBAX');const when=new Date(record.signed_at||record.prepared_at||0);if(Number.isFinite(when.valueOf())){pdf.setCreationDate(when);pdf.setModificationDate(when);}
  const regular=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -30,7 +31,7 @@ export async function enrollmentSheetPdf(record){
   for(const title of lines(s.title,first?17:11,max,true)){await d(title,x,top-5,first?17:11,true,headerInk);top-=first?21:13;}
   if(first){const sub=[record.id?String(record.id):'',record.prepared_at?dateES(record.prepared_at):''].filter(Boolean).join(' · ');for(const t of lines(sub,8.6,max)){await d(t,x,top-3,8.6,false,color(.78,.87,.85));top-=12;}}
   y=Math.min(H-headerHeight-10,top-8);
-  rect(M,y-20,B,20,paper);await d(signed?C.sealed:C.draft,M+8,y-13,8.5,true,jade);y-=32;
+  rect(M,y-20,B,20,paper);await d(signed?C.sealed:draftLabel,M+8,y-13,8.5,true,jade);y-=32;
  }
  async function ensure(h){if(y-h<bottom)await next();}
  async function para(v,size=10,strong=false,tone=ink,indent=0){
@@ -59,17 +60,17 @@ export async function enrollmentSheetPdf(record){
  await body(sections[5][1].slice(2));
  await next();
  await section(6,sections[4][0]);await body(sections[4][1]);
- await section(7,C.signature);await para(s.signature_notice,9.3);y-=5;
- await grid([[C.signatureType,signed?C.signed:C.draft],...detail.slice(0,4),detail[6]],{columns:2});
+ await section(7,C.signature);await para(signed?s.signature_notice:C.pendingSignatureNotice,9.3);y-=5;
+ await grid([[C.signatureType,signed?C.signed:draftLabel],...detail.slice(0,4),detail[6]],{columns:2});
  await ensure(103);
  const height=88, box={x:M,y:y-height,width:B*.66,height};
  rect(box.x,box.y,box.width,box.height,white,rule);
  rect(M+box.width+10,box.y,B-box.width-10,height,white,rule);await d('Espacio para sello del club (opcional)',M+box.width+18,box.y+11,8,false,muted);
  if(signed){for(const stroke of record.strokes)for(let i=1;i<stroke.length;i++){const a=stroke[i-1],b=stroke[i];page.drawLine({start:{x:box.x+7+a[0]*(box.width-14),y:box.y+7+(1-a[1])*(box.height-14)},end:{x:box.x+7+b[0]*(box.width-14),y:box.y+7+(1-b[1])*(box.height-14)},color:ink,thickness:1.55});}}
- else await d(C.draft,box.x+12,box.y+11,8.5,true,muted);
+ else await d(draftLabel,box.x+12,box.y+11,8.5,true,muted);
  y-=height+12;
  await ensure(30);page.drawLine({start:{x:M,y},end:{x:W-M,y},color:jade,thickness:1});y-=8;
- await para(C.evidenceNote,9,false,muted);y-=5;
+ await para(signed?C.evidenceNote:C.pendingExplanation,9,false,muted);y-=5;
  for(const [label,v] of detail.slice(7)){await ensure(26);await para(label,8.7,true,muted);await para(v,8.6,false,ink,0);y-=2;}
  for(const [i,p] of pdf.getPages().entries()){page=p;page.drawLine({start:{x:M,y:36},end:{x:W-M,y:36},color:rule,thickness:.8});await d('KOMBAX · '+s.version,M,22,8,false,muted);if(record.id)await d(String(record.id),M+104,22,7.5,false,muted);await d((i+1)+' / '+pdf.getPageCount(),W-M-34,22,8,true,jade);}
  const bytes=await pdf.save();return new Blob(signed?[bytes,'\n%KOMBAX-EVIDENCE:'+record.evidence_hash+'\n']:[bytes],{type:'application/pdf'});

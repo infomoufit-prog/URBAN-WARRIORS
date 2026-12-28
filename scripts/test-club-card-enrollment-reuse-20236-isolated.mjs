@@ -139,7 +139,11 @@ try{
  await e(sql('supabase/deploy/core_2027_club_card_roster_portrait_activation_REVIEW.sql'));
  const evidence=s=>call('enrollment_evidence',C,s),save=s=>call('save_from_enrollment',C,s,null,0,0,id(n++),false,'#123456','#abcdef');
  await as(mgr);eq((await q(evidence(invited[4].s))).available,false);await deny(save(invited[4].s));
- const a=invited[0],b=invited[1];const pa=await prepare(a.s);eq(pa.r.snapshot.version,'ES-20235.2');eq(pa.r.snapshot.terms.includes('QR opaco'),true);await sign(pa,'DEMO ALUMNO','titular',false);
+ const a=invited[0],b=invited[1];
+ await e('reset role');await e(sql('supabase/deploy/core_2027_enrollment_pending_signature_20236_REVIEW.sql'));await as(mgr);
+ const pendingId=id(n++);const pending=(await db.query('select public.app_kx_enrollment_sheet_draft_20236($1,$2,$3,$4::jsonb,$5::uuid,true) v',[C,b.s,pendingId,JSON.stringify(settings),null])).rows[0].v;
+ eq(pending.snapshot.version,'ES-20235.2');eq(pending.state,'pending');eq(pending.link_active,false);eq(pending.signer,null);eq(pending.evidence_hash,null);eq((await q(evidence(b.s))).available,false);await deny(save(b.s));
+ const pa=await prepare(a.s);eq(pa.r.snapshot.version,'ES-20235.2');eq(pa.r.snapshot.terms.includes('QR opaco'),true);await sign(pa,'DEMO ALUMNO','titular',false);
  const pb=await prepare(b.s);await sign(pb,'DEMO ALUMNO','titular',true);
  await as(mgrB);await deny(evidence(a.s));await deny(save(a.s));await as(mgr);eq((await q(evidence(a.s))).photo,false);let card=await q(save(a.s));eq(card.token,null);eq((await q(call('consent',C,a.s))).state,'approved');eq((await q(call('portrait_permission_status',C,a.s).replace('_v1','_v2'))).approved,false);eq((await q(evidence(a.s))).photo_choice,'denied');
  card=await q(save(b.s));eq(card.token,null);eq((await q(call('portrait_permission_status',C,b.s).replace('_v1','_v2'))).approved,true);eq((await q(evidence(b.s))).photo_choice,'approved');const denial=await prepare(b.s);await sign(denial,'DEMO ALUMNO','titular',false);await as(mgr);eq((await q(call('portrait_permission_status',C,b.s).replace('_v1','_v2'))).approved,false);eq((await q(mine(C,b.s))).state,'active');eq((await q(evidence(b.s))).photo_choice,'denied');const positiveAgain=await prepare(b.s);await sign(positiveAgain,'DEMO ALUMNO','titular',true);await as(mgr);eq((await q(call('portrait_permission_status',C,b.s).replace('_v1','_v2'))).approved,false);eq((await q(evidence(b.s))).available,false);await deny(save(b.s));

@@ -57,7 +57,9 @@ jobs:
           fi
           node scripts/test-enrollment-sheet-20235-browser.cjs
           node scripts/test-enrollment-two-minors-browser.cjs
+          node scripts/test-enrollment-pending-20236-browser.cjs
           node scripts/test-club-custom-classes-browser.cjs
+          node scripts/test-monitor-private-room-browser.cjs
           node scripts/test-club-card-enrollment-reuse-20236-browser.cjs
           node scripts/test-private-nutrition-20236-pdf.mjs
           node scripts/test-private-nutrition-20236-browser.mjs

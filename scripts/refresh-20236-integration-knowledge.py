@@ -68,7 +68,7 @@ for a in supp['articles']:
  if a['id']=='final-20235-fighter-draft':
   a['steps']=[('Cuando la edición de historial esté habilitada, '+x[0].lower()+x[1:]) if x.startswith('Desde la ficha deportiva ya creada, Récord') else x for x in a['steps']]
   add_source(a,'web/js/modules/sport-record-editor.js','export async function openSportRecordEditor')
-enrollmentAssist='En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones, muestra el editor privado y permite ver el PDF de la hoja pendiente tras confirmar presencialmente la identidad. El propio alumno adulto o tutor debe firmar y elegir las autorizaciones; Assist no firma ni selecciona consentimientos.'
+enrollmentAssist='En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones y muestra el editor privado. Si está habilitado Guardar pendiente de firma, puedes guardar y previsualizar el PDF borrador sin firmar. Para abrir después la firma se confirma presencialmente la identidad/representación; el propio alumno adulto o tutor debe firmar y elegir las autorizaciones. Assist no firma ni selecciona consentimientos.'
 federationAssist='En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se comparten documentos automáticamente por archivarlos.'
 for a in supp['articles']:
  if a['id']=='final-20235-enrollment':
@@ -97,6 +97,14 @@ for a in supp['articles']:
  if a['id']=='final-20235-federation-files':
   preview='Revisa el contenido privado original en la vista verificable de PDF completo e imagen válida antes de aceptar la concesión. Si no se puede renderizar el documento o está dañado, no autorices su acceso desde esa vista.'
   if preview not in a['steps']:a['steps'].append(preview)
+pending='Cuando esté habilitado Guardar pendiente de firma, el documento queda en la ficha original sin firma, consentimiento ni enlace emitido. Retómalo desde Personas → Más acciones → Hoja de inscripción, Archivo → Inscripciones y documentos pendientes, o el mismo formulario de Assist, sin reintroducir datos. Puedes previsualizar/imprimir el PDF claramente marcado como borrador; para Abrir para firmar, el gestor verifica presencialmente identidad/representación y crea un nuevo enlace de uso único de 20 minutos. Se conserva ID, snapshot y preparación original; el enlace anterior queda inválido. El adulto/tutor revisa el documento y elige autorizaciones y firma por sí mismo. Un pendiente no habilita foto/carnet ni publicación. Un nuevo documento es una acción explícita que reemplaza el pendiente previo.'
+for a in supp['articles']:
+ if a['id']=='final-20235-enrollment':
+  a['steps']=[x.replace('En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones, muestra el editor privado y permite ver el PDF de la hoja pendiente tras confirmar presencialmente la identidad. El propio alumno adulto o tutor debe firmar y elegir las autorizaciones; Assist no firma ni selecciona consentimientos.','En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones y muestra el editor privado. Si está habilitado Guardar pendiente de firma, puedes guardar y previsualizar el PDF borrador sin firmar. Para abrir después la firma se confirma presencialmente la identidad/representación; el propio alumno adulto o tutor debe firmar y elegir las autorizaciones. Assist no firma ni selecciona consentimientos.') for x in a['steps']]
+  if pending not in a['steps']:a['steps'].append(pending)
+  a['steps']=list(dict.fromkeys(a['steps']))
+  add_source(a,'web/js/modules/enrollment-sheet-admin.js','export async function openEnrollmentSheet')
+  add_source(a,'web/js/core/enrollment-sheet.js','export const newSigningToken')
 by_title={a['title']:a for a in supp['articles']}
 for g in web['guides']:
  for x in g.get('explanations',[]):

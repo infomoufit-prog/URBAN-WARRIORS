@@ -1,0 +1,11 @@
+# Monitor scoped permissions — cumulative review, 20236
+
+Exact integration tree tested: `249a163161fd0e2f3b213b5ea69c131c78bb4634` (GitHub checkpoint `21614f659cd40f9ea6dc8d8f634b18646bf4a708`). No product code or migration changes. Tests are isolated, synthetic; no production requests, real communications, payments or users.
+
+- `test-club-custom-classes-isolated.mjs`: 115 PASS (54 canonical grouped, 61 standalone). Active monitor assigned group, own standalone, other group/club rejected, no reassignment of other staff, membership removal and transfer revoke access, attendance unchanged.
+- `test-club-custom-classes-browser.cjs`: 6 viewport checks PASS. Existing Classes route, grouped and own standalone, ordinary/weekly sessions intact, authorized attendance and roster only.
+- `test-kombax-20030-monitor-scopes.mjs`: legacy static regression PASS; finance remains explicit scope only, no admin data.
+- `test-monitor-private-room.mjs`: 34 SQL checks against actual R299/R329 migrations using isolated PGlite schema/fixtures. Monitor may write ordinary private operational notice in accepted room, not in unrelated room/club or general Notices; no room creation, membership administration, roster access, archives, raw private tables, duplicate posts, or access after invitation/club membership revocation. Under-18 and anon denied. A separate sports group assignment does not imply membership of an invited chat room.
+- `test-monitor-private-room-browser.cjs`: 6 viewports 360, 390, 430, 844 landscape, 768, 1280 PASS. Canonical Messaging tiles binding and club groups renderer using synthetic backend response. No access/send before accepting; expected text send/readback in accepted room, no general admin actions; revoked room/chat cleared on refresh; no network to external service.
+
+Note: The communication is an ordinary private message/notice; there is no structured club-wide publication or independent new group creation for monitor. General communication/finance/team administration stays denied to a monitor unless separately and explicitly granted in a different authorized context. Existing legacy public notices remain read-only. Private rooms require the current club group feature enrollment, adult eligible membership and explicit invitation/acceptance. SQL fixture is not production certification. Physical PWA and real accounts were not used.

@@ -31,7 +31,7 @@ function render(record){
  title.textContent=s.title;status.textContent=s.club_name+' · '+C.draft;host.replaceChildren();
  for(const [heading,rows] of enrollmentSections(s)){const p=panel(heading);for(const [label,value] of rows){if(label){const dl=node('dl','','es-fields');dl.append(node('dt',label),node('dd',value||C.dash));p.append(dl);}else p.append(node('p',value||''));}host.append(p);}
  const preview=button(C.preview,true);preview.onclick=()=>pdf(record,preview);host.append(preview);
- const form=node('form'),p=panel(C.signature);p.append(node('p',s.signature_notice),node('p',C.signHint,'es-muted'));
+ const form=node('form'),p=panel(C.signature);p.tabIndex=-1;p.append(node('p',s.signature_notice),node('p',C.signHint,'es-muted'));if(record.resumed===true){const review=button(C.reviewDocument,true);review.onclick=()=>window.scrollTo({top:0,behavior:'auto'});const copy=button(C.preview,true);copy.onclick=()=>pdf(record,copy);const tools=node('div','','es-actions');tools.append(review,copy);p.append(tools);}
  const [nameLabel,name]=field(C.name,'name');name.value=s.minor?s.guardian_name:s.member_name;name.readOnly=true;p.append(nameLabel);
  const [relLabel,rel]=field(C.relationship,'relationship','select');const option=(v,l)=>{const o=node('option',l);o.value=v;return o;};
  if(s.minor)rel.append(option('',C.dash),option('madre',C.mother),option('padre',C.father),option('tutor_legal',C.guardianRole));else rel.append(option('titular',C.self));p.append(relLabel);
@@ -39,7 +39,7 @@ function render(record){
  p.append(termsLabel,privacyLabel,radios(s.private_image_notice,'internal'),radios(s.public_image_notice,'public',{publicBlocked:!String(s.public_channels||'').trim()}),selfLabel);
  const canvas=node('canvas','','es-signature');canvas.width=900;canvas.height=300;canvas.setAttribute('aria-label',C.draw);p.append(node('p',C.draw),canvas);
  const pad=captureSignature(canvas),clear=button(C.clear,true);clear.onclick=()=>pad.clear();
- const submit=button(C.sign);submit.type='submit';const error=node('p','');error.setAttribute('role','alert');const actions=node('div','','es-actions');actions.append(clear,submit);p.append(actions,error);form.append(p);host.append(form);
+ const submit=button(C.sign);submit.type='submit';const error=node('p','');error.setAttribute('role','alert');const actions=node('div','','es-actions');actions.append(clear,submit);p.append(actions,error);form.append(p);host.append(form);if(record.resumed===true){p.focus({preventScroll:true});p.scrollIntoView({block:'start'});}
  form.onsubmit=async e=>{
   e.preventDefault();if(committed||!form.reportValidity())return;error.textContent='';
   const fd=new FormData(form),strokes=pad.read(),who=name.value;

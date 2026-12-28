@@ -1010,20 +1010,20 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-admin.js",
-      "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa",
-      "lines": 131,
+      "sha256": "f6f1bd422adfc72391f6fad4d7bd6d9375beae50ba67a9cd676dde324a54340a",
+      "lines": 139,
       "exports": [
         {
           "name": "enrollmentSheetAllowed",
-          "line": 13
+          "line": 14
         },
         {
           "name": "openEnrollmentSheet",
-          "line": 69
+          "line": 71
         },
         {
           "name": "mountEnrollmentSheetArchive",
-          "line": 117
+          "line": 125
         }
       ],
       "repositories": [],
@@ -1034,6 +1034,7 @@
         "../core/private-pdf-viewer.js",
         "../core/state.js",
         "../core/permissions.js",
+        "../core/release-readiness.js",
         "../core/backend.js",
         "../core/commerce-context-guard.js",
         "../core/utils.js",
@@ -1048,7 +1049,7 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-guest.js",
-      "sha256": "476fa80e4a17c9526b7f84d2f49e4bbb127b1e855b232930d8021c9c4389517d",
+      "sha256": "79106281224f46f19c4090f63bbcebdf8abac8d4a17d853a1b1c0efb9de8399e",
       "lines": 57,
       "exports": [],
       "repositories": [],
