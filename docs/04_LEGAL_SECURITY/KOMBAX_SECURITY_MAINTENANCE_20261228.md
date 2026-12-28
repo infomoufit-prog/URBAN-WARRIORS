@@ -3,7 +3,7 @@ Fecha 28-12-2026. Revisión defensiva autorizada sobre KOMBAX. No publicación n
 
 ## Evidencia inicial de producción
 - public: 234 tablas con RLS; storage: 10 con RLS; ninguna sin RLS en esas dos áreas.
-- Storage: 30 buckets privados; 2 públicos (club-public-media y kombax-public-media), con límites de tamaño y tipos MIME. Verificar que sus objetos son exclusivamente publicables.
+- Vistas public: 7 de 7 con security_invoker; 0 vistas no invoker con grants de lectura a roles cliente. 129 tablas RLS sin policies en public/storage, revisar intención de denegación.\n- Storage: 30 buckets privados; 2 públicos (club-public-media y kombax-public-media), con límites de tamaño y tipos MIME. Verificar que sus objetos son exclusivamente publicables.
 - Advisor: advertencia de protección de contraseñas filtradas; avisos agregados de funciones SECURITY DEFINER ejecutables por anon/authenticated; info de RLS sin policy (puede ser denegación intencional).
 - 77 funciones SECURITY DEFINER en public ejecutables por anon y 976 por authenticated; ninguna sin search_path explícito. Estos son inventarios de superficie, no 1.053 vulnerabilidades: hay intersección y RPC legítimas.
 - Cliente guarda tokens en localStorage; CSP de producción existente; reautenticación para cambiar contraseña y recuperación por código. No afirmar protección completa contra XSS ni MFA obligatoria sin comprobar configuración real.
@@ -33,3 +33,6 @@ Fecha 28-12-2026. Revisión defensiva autorizada sobre KOMBAX. No publicación n
 
 ## Puerta de salida
 No hacer merge ni deploy hasta verificar CI completa, compatibilidad del candidato con otras ramas, prueba de cuenta/recuperación y carga multimedia en Android físico, cambios Auth coordinados y aprobación de publicación. Ninguna aplicación puede garantizar riesgo cero.
+
+## Evidencia CI inicial
+Run 52384888809: PASS de carreras de sesión, validación de TUS, build 1123 archivos web/dist/Android, regresión de cuenta y seguridad R307, npm audit --omit=dev: 0 vulnerabilidades notificadas. Las pruebas son sintéticas y no certifican ausencia de vulnerabilidades ni cobertura en Android físico. SQL de inventario reutilizable: supabase/audit/security-posture-readonly-20261228.sql.\n
