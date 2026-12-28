@@ -19,3 +19,22 @@ jobs:
       - run: node scripts/test-juvenile-foundation-isolated.mjs
       - run: node scripts/test-juvenile-boundary-oracle.mjs
       - run: node scripts/test-juvenile-registry-isolated.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-juvenile-preview-browser.cjs
