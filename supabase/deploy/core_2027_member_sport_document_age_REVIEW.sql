@@ -7,6 +7,7 @@ alter table kx_club_fighter_private.sport_doc_age_config enable row level securi
 revoke all on kx_club_fighter_private.sport_doc_age_config from public,anon,authenticated,service_role;
 create table kx_club_fighter_private.sport_doc_age_referrals (
  account_id uuid primary key references public.perfiles(id) on delete cascade,
+ case_ref uuid not null unique default gen_random_uuid(),
  grant_id uuid not null references kx_club_fighter_private.publication_grants(id),
  document_id uuid not null, document_fingerprint bytea not null, account_dob_updated_at timestamptz not null,
  policy_version text not null check(policy_version='sport-document-age-review-20237-v1'),
@@ -50,7 +51,7 @@ create function kx_club_fighter_private.sport_doc_age_current(p_account uuid,p_g
 $$;
 create function kx_club_fighter_private.sport_doc_age_status(p_account uuid,p_grant uuid) returns jsonb language sql stable security definer set search_path='' as $$
  select jsonb_build_object('account',p_account,'grant',p_grant,'revision',coalesce(r.revision,0),'state',case when r.grant_id=p_grant then r.state else 'none' end,
- 'current',kx_club_fighter_private.sport_doc_age_current(p_account,p_grant),'document',case when r.grant_id=p_grant then r.document_id else null end,
+ 'current',kx_club_fighter_private.sport_doc_age_current(p_account,p_grant),'document',case when r.grant_id=p_grant then r.document_id else null end,'case_ref',case when r.grant_id=p_grant then r.case_ref else null end,
  'enabled',exists(select 1 from kx_club_fighter_private.sport_doc_age_config where singleton and enabled),
  'review_ready',coalesce(r.grant_id=p_grant and r.state='pending' and r.account_dob_updated_at=kx_club_fighter_private.sport_doc_age_account_epoch(p_account) and r.document_fingerprint=kx_club_fighter_private.sport_doc_age_fingerprint(p_account,p_grant,r.document_id),false))
  from (select 1) x left join kx_club_fighter_private.sport_doc_age_referrals r on r.account_id=p_account
@@ -76,7 +77,7 @@ begin
  if r.state='pending' and r.grant_id=p_grant and r.document_id=p_document and r.document_fingerprint=f and r.account_dob_updated_at=epoch then return public.kx_sport_doc_age_holder_read_20237(p_grant);end if;
  if kx_club_fighter_private.sport_doc_age_current(u,p_grant) then raise exception 'SPORT_DOC_AGE_ALREADY_VERIFIED';end if;n:=p_revision+1;
  insert into kx_club_fighter_private.sport_doc_age_referrals(account_id,grant_id,document_id,document_fingerprint,account_dob_updated_at,policy_version,state,revision) values(u,p_grant,p_document,f,epoch,p_policy,'pending',n)
- on conflict(account_id) do update set grant_id=excluded.grant_id,document_id=excluded.document_id,document_fingerprint=excluded.document_fingerprint,account_dob_updated_at=excluded.account_dob_updated_at,state='pending',revision=excluded.revision,authorized_at=now(),reviewed_by=null,reviewed_at=null,expires_at=null,revoked_at=null;
+ on conflict(account_id) do update set grant_id=excluded.grant_id,document_id=excluded.document_id,document_fingerprint=excluded.document_fingerprint,account_dob_updated_at=excluded.account_dob_updated_at,state='pending',case_ref=gen_random_uuid(),revision=excluded.revision,authorized_at=now(),reviewed_by=null,reviewed_at=null,expires_at=null,revoked_at=null;
  insert into kx_club_fighter_private.sport_doc_age_audit(account_id,revision,actor,action) values(u,n,u,'request');
  return public.kx_sport_doc_age_holder_read_20237(p_grant);
 end$$;
@@ -84,7 +85,7 @@ create function public.kx_sport_doc_age_owner_queue_20237(p_offset integer defau
 begin
  if not kx_club_fighter_private.member_age_owner() then raise exception 'SPORT_DOC_AGE_OWNER_REQUIRED';end if;
  if not exists(select 1 from kx_club_fighter_private.sport_doc_age_config where singleton and enabled) then return '[]'::jsonb;end if;
- return coalesce((select jsonb_agg(to_jsonb(x)) from (select r.account_id as account,r.grant_id as "grant",r.revision,r.state,kx_club_fighter_private.sport_doc_age_current(r.account_id,r.grant_id) as current from kx_club_fighter_private.sport_doc_age_referrals r where r.account_id<>auth.uid() and r.state in ('pending','approved') order by r.authorized_at,r.account_id limit greatest(1,least(coalesce(p_limit,30),50)) offset greatest(0,least(coalesce(p_offset,0),10000))) x),'[]'::jsonb);
+ return coalesce((select jsonb_agg(to_jsonb(x)) from (select r.account_id as account,r.grant_id as "grant",r.case_ref,r.revision,r.state,kx_club_fighter_private.sport_doc_age_current(r.account_id,r.grant_id) as current from kx_club_fighter_private.sport_doc_age_referrals r where r.account_id<>auth.uid() and r.state in ('pending','approved') order by r.authorized_at,r.account_id limit greatest(1,least(coalesce(p_limit,30),50)) offset greatest(0,least(coalesce(p_offset,0),10000))) x),'[]'::jsonb);
 end$$;
 create function public.kx_sport_doc_age_owner_read_20237(p_account uuid,p_grant uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin

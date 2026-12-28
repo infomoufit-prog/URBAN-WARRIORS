@@ -32,5 +32,6 @@ export async function mountSportIdOwner(root){
  }
  form.addEventListener('submit',e=>{e.preventDefault();filter=form.elements.filter.value;level=form.elements.level.value;query=form.elements.query.value.trim();offset=0;void load();});
  form.elements.filter.addEventListener('change',()=>form.requestSubmit());form.elements.level.addEventListener('change',()=>form.requestSubmit());prev.onclick=()=>{offset=Math.max(0,offset-limit);void load();};next.onclick=()=>{offset+=limit;void load();};await load();
+ if(live()&&releaseReady('memberSportDocumentAge20237')&&state.session.platform_level==='owner'){const target=document.createElement('section');target.dataset.memberSportDocAgeOwner='';root.append(target);void import('./member-sport-doc-age-review.js').then(m=>live()&&m.mountMemberSportDocAgeOwner(target)).catch(()=>{});}
  if(live()&&releaseReady('memberSportAgeEvidence20237')&&state.session.platform_level==='owner'){const target=document.createElement('section');target.dataset.memberSportAgeOwner='';root.append(target);void import('./member-sport-age-review.js').then(m=>live()&&m.mountMemberSportAgeOwner(target)).catch(()=>{});}
 }
