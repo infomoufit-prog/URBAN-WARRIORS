@@ -990,7 +990,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 662,
-          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56"
+          "sha256": "564319605c3c985785b84cbb8eb4bf0e5ae59f32cbb6d3b10802c46ea79304f2"
         }
       ],
       "review_status": "source_reviewed"
@@ -2389,7 +2389,6 @@
       "steps": [
         "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos automáticamente con la federación.",
         "En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se comparten documentos automáticamente por archivarlos.",
-        "En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se comparten documentos automáticamente por archivarlos.",
         "Si el intercambio federativo privado está habilitado, Dirección o Secretaría puede solicitar acceso a un documento exacto del expediente de un socio adulto vinculado, para revisión de licencia con una federación de afiliación bilateral vigente. El titular revisa ese documento y acepta ese destinatario y finalidad concretos; después el club confirma el acceso. La federación autorizada ve solo ese documento, no el expediente ni el censo del club. El acceso habilitado dura hasta 30 días y puede revocarse antes; no es prueba de envío ni de descarga. No hay enlace público permanente. Las copias ya descargadas no se pueden retirar a distancia. No aplica a menores ni a fichas sin cuenta vinculada.",
         "Revisa el contenido privado original en la vista verificable de PDF completo e imagen válida antes de aceptar la concesión. Si no se puede renderizar el documento o está dañado, no autorices su acceso desde esa vista."
       ],
@@ -2406,7 +2405,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 176,
-          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56"
+          "sha256": "564319605c3c985785b84cbb8eb4bf0e5ae59f32cbb6d3b10802c46ea79304f2"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
@@ -2468,7 +2467,7 @@
         {
           "path": "web/js/core/assist-custom-class.js",
           "line": 17,
-          "sha256": "dfbef11b52004f6c23f7b8f2db1cccc9ae55faf31262c5982410890643152170"
+          "sha256": "d9bbe3967cafefea8e3affac810d669aaec7764161834f92f51fb0906740cab3"
         }
       ],
       "review_status": "source_reviewed"

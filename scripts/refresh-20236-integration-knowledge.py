@@ -86,6 +86,7 @@ for a in supp['articles']:
   a['steps']=[x.replace('No valida licencias ni comparte datos con la federación.','No valida licencias ni comparte datos automáticamente con la federación.').replace('No se envían documentos a federación desde este flujo.','No se comparten documentos automáticamente por archivarlos.') for x in a['steps']]
   a['checks']=[x.replace('No compartir datos con la federación; lectura de escaneo condicionada a créditos y permiso.','No compartir datos sin concesión específica vigente; lectura de escaneo condicionada a créditos y permiso.') for x in a['checks']]
   if share not in a['steps']:a['steps'].append(share)
+  a['steps']=list(dict.fromkeys(a['steps']))
   add_source(a,'web/js/modules/federation-document-share.js','export function mountFederationShare')
 creditCounter='En el chat de una cuenta autenticada, el contador de créditos consulta el saldo real del espacio activo. Si no se puede recuperar, indica que no está disponible; no simula saldo. Puedes abrir el detalle para revisar permiso y revocarlo. Escribe la petición en lenguaje natural; Assist pregunta lo que falta y prepara la acción sin repetir carteles de modo o de consumo en cada turno. El uso de créditos de gestión exige autorización válida del espacio; la revisión y confirmación de las acciones, y los permisos específicos de análisis o transferencia de archivos, se mantienen. La consulta gratuita sin IA no cobra créditos.'
 for a in supp['articles']:

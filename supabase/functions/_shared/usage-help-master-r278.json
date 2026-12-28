@@ -1507,7 +1507,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 3,
-          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56"
+          "sha256": "564319605c3c985785b84cbb8eb4bf0e5ae59f32cbb6d3b10802c46ea79304f2"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -4122,7 +4122,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56",
+          "sha256": "564319605c3c985785b84cbb8eb4bf0e5ae59f32cbb6d3b10802c46ea79304f2",
           "line": 579
         },
         {

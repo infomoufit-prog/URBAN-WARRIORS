@@ -26,7 +26,7 @@ jobs:
           cp supabase/functions/federation-private-document-20236/{index.ts,handler.mjs} "$RUNNER_TEMP/kx-federation-edge-types/"
           printf '%s\n' '{"private":true,"dependencies":{"@supabase/supabase-js":"2.112.3"}}' > "$RUNNER_TEMP/kx-federation-edge-types/package.json"
           (cd "$RUNNER_TEMP/kx-federation-edge-types" && npm install --no-audit --no-fund && "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --node-modules-dir=manual index.ts)
-          "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --config supabase/functions/kombax-assist-r38/deno.json supabase/functions/kombax-assist-r38/index.ts
+          env -u ALL_PROXY -u all_proxy DENO_TLS_CA_STORE=system "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --config supabase/functions/kombax-assist-r38/deno.json supabase/functions/kombax-assist-r38/index.ts
       # Do not call any production API, deploy, install remote databases or activate paid features.
       - run: |
           node scripts/release-netlify-r104-3.mjs
@@ -46,9 +46,10 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
-      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1 puppeteer-core@24.4.0
       - run: |
           export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_PUPPETEER_PATH="$RUNNER_TEMP/kx-browser/node_modules/puppeteer-core"
           export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
           if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
             "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
@@ -68,6 +69,7 @@ jobs:
           node scripts/test-assist-conversation-browser.cjs
           node scripts/test-assist-conversational-attachments-browser.cjs
           node scripts/test-assist-inline-file-analysis-browser.cjs
+          node scripts/test-assist-attachment-browser.cjs
           node scripts/test-assist-request-routing-browser.cjs
           node scripts/test-club-federation-document-intake-browser.cjs
           node scripts/test-federation-private-document-sharing-browser.cjs
