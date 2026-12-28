@@ -61,8 +61,8 @@
       "sources": [
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "a26764a10ac7142fa4bf271f40a4f0b0a55490ba090226069318dfd17f9989ef",
-          "line": 12
+          "sha256": "69a42054ff94e7a8ee5cfb9324af2dd79c0204a7cb0a8f897df16b17f6bfb2c0",
+          "line": 13
         }
       ],
       "review_status": "source_reviewed"
@@ -105,8 +105,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 105,
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52"
+          "line": 109,
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544"
         }
       ],
       "review_status": "source_reviewed"
@@ -128,8 +128,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 120,
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46"
+          "line": 123,
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc"
         }
       ],
       "review_status": "source_reviewed"
@@ -150,8 +150,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 49,
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46"
+          "line": 51,
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc"
         }
       ],
       "review_status": "source_reviewed"
@@ -172,8 +172,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 49,
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46"
+          "line": 51,
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc"
         }
       ],
       "review_status": "source_reviewed"
@@ -282,8 +282,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 22,
-          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450"
+          "line": 27,
+          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434"
         }
       ],
       "review_status": "source_reviewed"
@@ -304,8 +304,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 134,
-          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450"
+          "line": 147,
+          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434"
         }
       ],
       "review_status": "source_reviewed"
@@ -1195,8 +1195,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 120,
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46"
+          "line": 123,
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc"
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
@@ -1727,7 +1727,8 @@
         "Identifica el documento y titular que se desea gestionar.",
         "Comprueba elegibilidad, vinculación y alcance de datos.",
         "Revisa vista, vigencia y QR.",
-        "Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada."
+        "Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada.",
+        "Cuando la nueva emisión desde inscripción firmada esté habilitada, abre Mi Club → Personas → ficha privada del alumno → Carnet privado del club. Si la matrícula contiene el alcance vigente de carnet, impresión y QR, verás «Crear carnet desde inscripción firmada». No hace falta pedir otra autorización para ese mismo alcance. Se guardará con un identificador automático; el QR privado se genera para un miembro vinculado elegible. No es obligatorio elegir grupo ni foto. Solo usa o sustituye una foto si existe autorización de imagen separada vigente; si falta, guarda sin foto y consulta únicamente el alcance faltante. Una matrícula anterior no amplía automáticamente los permisos y conserva su validez anterior. La revocación sigue disponible y nunca se publica este carnet."
       ],
       "checks": [
         "No publiques el carnet interno ni uses QR como requisito de creación; el QR de verificación no concede acceso."
@@ -1740,8 +1741,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 154,
-          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
+          "line": 329,
+          "sha256": "efbe8b1479c51104be04e129499456070560b659930e9ca43c543c39563612f8"
         }
       ],
       "review_status": "source_reviewed"
@@ -2197,8 +2198,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 85,
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46"
+          "line": 88,
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc"
         }
       ],
       "review_status": "source_reviewed"
@@ -2221,8 +2222,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 147,
-          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450"
+          "line": 160,
+          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434"
         }
       ],
       "review_status": "source_reviewed"
@@ -2356,7 +2357,8 @@
       "keywords": "hoja inscripción documento pdf matrícula firma digital manuscrita móvil tutor padres protección imagen título logo cuota",
       "meaning": "Prepara y firma una hoja de inscripción de la misma ficha; no es una firma cualificada.",
       "steps": [
-        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental. Las nuevas hojas usan el diseño institucional A4 con el logo del club; los PDF firmados ya archivados conservan su copia histórica exacta, si supera la verificación de integridad."
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental. Las nuevas hojas usan el diseño institucional A4 con el logo del club; los PDF firmados ya archivados conservan su copia histórica exacta, si supera la verificación de integridad.",
+        "Cuando la nueva emisión desde inscripción firmada esté habilitada, abre Mi Club → Personas → ficha privada del alumno → Carnet privado del club. Si la matrícula contiene el alcance vigente de carnet, impresión y QR, verás «Crear carnet desde inscripción firmada». No hace falta pedir otra autorización para ese mismo alcance. Se guardará con un identificador automático; el QR privado se genera para un miembro vinculado elegible. No es obligatorio elegir grupo ni foto. Solo usa o sustituye una foto si existe autorización de imagen separada vigente; si falta, guarda sin foto y consulta únicamente el alcance faltante. Una matrícula anterior no amplía automáticamente los permisos y conserva su validez anterior. La revocación sigue disponible y nunca se publica este carnet."
       ],
       "checks": [
         "El firmante acepta condiciones y decide uso de imagen separado.",
@@ -2367,6 +2369,11 @@
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
           "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+        },
+        {
+          "path": "web/js/ui/club-card.js",
+          "line": 329,
+          "sha256": "efbe8b1479c51104be04e129499456070560b659930e9ca43c543c39563612f8"
         }
       ],
       "review_status": "source_reviewed"
@@ -2411,6 +2418,115 @@
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 99,
           "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20236-custom-class",
+      "guide_id": "sessions",
+      "title": "Clase personalizada: ejercicios, duración y rondas",
+      "keywords": "clase personalizada circuito ejercicio comba burpees correr duración rondas repeticiones intensidad",
+      "meaning": "Plan estructurado de una sesión existente, solo con capacidad habilitada.",
+      "steps": [
+        "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada y un grupo existente del propio club. Añade de uno a doce ejercicios (comba, burpees, correr o uno propio), con duración, rondas, repeticiones e intensidad opcionales; rellena horario y revisa antes de guardar. Para trabajo individual, selecciona un grupo individual ya existente. Solo equipo autorizado o monitor asignado: el grupo y el historial de la sesión se conservan; no crea alumnos, matrículas, reservas, asistencias ni nuevas clases semanales. Si la opción no aparece, la capacidad aún no está habilitada para ese espacio.",
+        "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
+      ],
+      "checks": [
+        "Comprueba que el grupo y el monitor corresponden al propio club.",
+        "No se duplican matrícula, asistencia ni series semanales."
+      ],
+      "sources": [
+        {
+          "path": "web/js/ui/custom-class.js",
+          "line": 24,
+          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20236-nutrition-member",
+      "guide_id": "member-profile",
+      "title": "Mi alimentación y nutrición privada de alumno adulto",
+      "keywords": "nutrición alimentación dieta diario peso personal alimentos cantidad actividad objetivo informe calendario",
+      "meaning": "Diario voluntario personal privado, no consejo médico; solo con capacidad habilitada.",
+      "steps": [
+        "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto en su propia ficha puede abrirlo desde Mi perfil, y un Competidor adulto desde sus accesos de actividad. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
+        "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF se genera del periodo autorizado completo, no del filtro temporal de la vista. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
+      ],
+      "checks": [
+        "No se publican registros personales ni de menores.",
+        "La consulta de ayuda no puede leer ni modificar tus registros."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/nutrition-20236.js",
+          "line": 96,
+          "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317"
+        },
+        {
+          "path": "web/js/modules/nutrition-report-explorer.js",
+          "line": 9,
+          "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20236-nutrition-competitor",
+      "guide_id": "profile-public",
+      "title": "Mi alimentación y nutrición del Competidor adulto",
+      "keywords": "competidor nutrición alimentación peso personal diario calendario ejercicio informe privado preparación",
+      "meaning": "Diario privado distinto de la ficha deportiva pública, solo para el titular adulto elegible y con capacidad habilitada.",
+      "steps": [
+        "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto en su propia ficha puede abrirlo desde Mi perfil, y un Competidor adulto desde sus accesos de actividad. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
+        "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF se genera del periodo autorizado completo, no del filtro temporal de la vista. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
+      ],
+      "checks": [
+        "Verifica identidad Competidor propia; otros perfiles no adquieren acceso.",
+        "Los pesajes de competición son una fuente separada, no objetivo de pérdida de peso."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/nutrition-20236.js",
+          "line": 96,
+          "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317"
+        },
+        {
+          "path": "web/js/modules/nutrition-report-explorer.js",
+          "line": 9,
+          "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20236-nutrition-coach",
+      "guide_id": "tracking",
+      "title": "Informe privado de nutrición del alumno autorizado al entrenador",
+      "keywords": "monitor entrenador informe privado nutrición alimentación alumno permiso concesión revocar informe pdf periodo",
+      "meaning": "Acceso de lectura expresamente concedido, no potestad general del club ni del entrenador.",
+      "steps": [
+        "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF se genera del periodo autorizado completo, no del filtro temporal de la vista. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
+      ],
+      "checks": [
+        "Si no hay concesión vigente específica, no puedes consultar su diario ni el informe.",
+        "No se comparte el objetivo personal, ni se prescriben dietas."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/nutrition-20236.js",
+          "line": 211,
+          "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317"
+        },
+        {
+          "path": "web/js/modules/nutrition-report-explorer.js",
+          "line": 9,
+          "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf"
         }
       ],
       "review_status": "source_reviewed"

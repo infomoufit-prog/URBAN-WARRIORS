@@ -41,8 +41,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -203,13 +203,13 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
-          "line": 180
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc",
+          "line": 183
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -300,13 +300,13 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
-          "line": 120
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc",
+          "line": 123
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -325,8 +325,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 304,
-          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
+          "line": 307,
+          "sha256": "efbe8b1479c51104be04e129499456070560b659930e9ca43c543c39563612f8"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -546,8 +546,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
-          "line": 49
+          "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc",
+          "line": 51
         }
       ],
       "review_status": "source_reviewed",
@@ -565,7 +565,8 @@
         "Ve a Clases → Crear clase, selecciona el grupo y elige Una sola vez o Cada semana.",
         "Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.",
         "Registra excepciones, cambios o finalización de series desde la propia sesión.",
-        "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos."
+        "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
+        "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada y un grupo existente del propio club. Añade de uno a doce ejercicios (comba, burpees, correr o uno propio), con duración, rondas, repeticiones e intensidad opcionales; rellena horario y revisa antes de guardar. Para trabajo individual, selecciona un grupo individual ya existente. Solo equipo autorizado o monitor asignado: el grupo y el historial de la sesión se conservan; no crea alumnos, matrículas, reservas, asistencias ni nuevas clases semanales. Si la opción no aparece, la capacidad aún no está habilitada para ese espacio."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -587,13 +588,18 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450",
-          "line": 20
+          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "line": 25
         },
         {
           "path": "web/js/modules/private-training.js",
           "sha256": "9bbcab53864e0145e79253ebb780e3a1c5181503b395976d005e3eeb4fc77e2e",
           "line": 8
+        },
+        {
+          "path": "web/js/ui/custom-class.js",
+          "line": 24,
+          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
         }
       ],
       "review_status": "source_reviewed",
@@ -611,7 +617,8 @@
         "Abre Asistencia. Se selecciona la próxima sesión por fecha y hora del club, o una sesión en curso; puedes consultar el historial. No marques presencia, ausencia sin justificar, retraso ni check-in antes de que comience. La ausencia justificada sí puede registrarse por adelantado.",
         "Marca la presencia de los alumnos autorizados.",
         "Guarda y revisa el resultado antes de salir.",
-        "El check-in manual o por código se registra únicamente el día de la sesión (según la fecha del servidor). En una sesión pasada utiliza el registro de asistencia histórico, no Check-in. El formulario no simula una cámara QR o NFC."
+        "El check-in manual o por código se registra únicamente el día de la sesión (según la fecha del servidor). En una sesión pasada utiliza el registro de asistencia histórico, no Check-in. El formulario no simula una cámara QR o NFC.",
+        "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -633,8 +640,13 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450",
-          "line": 20
+          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "line": 25
+        },
+        {
+          "path": "web/js/ui/custom-class.js",
+          "line": 11,
+          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
         }
       ],
       "review_status": "source_reviewed",
@@ -651,7 +663,9 @@
       "steps": [
         "Busca al alumno autorizado.",
         "Registra la observación o seguimiento pertinente.",
-        "Consulta el histórico para mantener continuidad entre sesiones."
+        "Consulta el histórico para mantener continuidad entre sesiones.",
+        "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF se genera del periodo autorizado completo, no del filtro temporal de la vista. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -673,8 +687,18 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450",
-          "line": 20
+          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "line": 25
+        },
+        {
+          "path": "web/js/modules/nutrition-20236.js",
+          "line": 211,
+          "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317"
+        },
+        {
+          "path": "web/js/modules/nutrition-report-explorer.js",
+          "line": 9,
+          "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf"
         }
       ],
       "review_status": "source_reviewed",
@@ -713,8 +737,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450",
-          "line": 20
+          "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+          "line": 25
         }
       ],
       "review_status": "source_reviewed",
@@ -842,7 +866,7 @@
         {
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
-          "sha256": "42493367acc95975eced01786c11a074a50ed2a6beb876a9e77604fb365e9867"
+          "sha256": "75486f971084ee5a7cea5e1dff7e29126bdb13a3dcde2cf094884cb021a2d608"
         },
         {
           "path": "web/js/core/finance-corrections.js",
@@ -935,7 +959,7 @@
         {
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
-          "sha256": "42493367acc95975eced01786c11a074a50ed2a6beb876a9e77604fb365e9867"
+          "sha256": "75486f971084ee5a7cea5e1dff7e29126bdb13a3dcde2cf094884cb021a2d608"
         }
       ],
       "review_status": "source_reviewed",
@@ -1046,8 +1070,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "d224af05aa6858eaf0dab8d33de3dfef3ccbc5f846fcfda37f5b6b94ce9c9d32",
-          "line": 1336
+          "sha256": "675a0318965301891aed2b77391e27c161606aad030d32f9e60a58f2e2827a0e",
+          "line": 1352
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1573,8 +1597,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1778,8 +1802,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 142,
-          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
+          "line": 143,
+          "sha256": "efbe8b1479c51104be04e129499456070560b659930e9ca43c543c39563612f8"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1828,8 +1852,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         }
       ],
       "review_status": "source_reviewed",
@@ -1846,7 +1870,8 @@
       "steps": [
         "Abre Horarios para consultar tus grupos y clases.",
         "Revisa la próxima sesión y, si está disponible, confirma o cancela tu asistencia.",
-        "El día de la clase utiliza Check-in cuando el club lo tenga habilitado."
+        "El día de la clase utiliza Check-in cuando el club lo tenga habilitado.",
+        "Cuando la clase personalizada esté habilitada, abre Ver plan en una sesión existente; el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de su grupo. Los ejercicios y sus datos no modifican por sí mismos la asistencia, la reserva o el horario."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1868,8 +1893,13 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
+        },
+        {
+          "path": "web/js/ui/custom-class.js",
+          "line": 10,
+          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
         }
       ],
       "review_status": "source_reviewed",
@@ -1911,8 +1941,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         },
         {
           "path": "web/js/modules/finance.js",
@@ -1927,7 +1957,7 @@
         {
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
-          "sha256": "42493367acc95975eced01786c11a074a50ed2a6beb876a9e77604fb365e9867"
+          "sha256": "75486f971084ee5a7cea5e1dff7e29126bdb13a3dcde2cf094884cb021a2d608"
         }
       ],
       "review_status": "source_reviewed",
@@ -2216,8 +2246,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2266,8 +2296,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-          "line": 101
+          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+          "line": 105
         }
       ],
       "review_status": "source_reviewed",
@@ -2309,7 +2339,10 @@
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
         "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.",
-        "El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública."
+        "El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública.",
+        "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto en su propia ficha puede abrirlo desde Mi perfil, y un Competidor adulto desde sus accesos de actividad. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
+        "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF se genera del periodo autorizado completo, no del filtro temporal de la vista. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2362,8 +2395,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 304,
-          "sha256": "aa584653cd6e1b7c8659cf0826168f4f2a531f5a5e9c019aa27a026cd65d2b16"
+          "line": 307,
+          "sha256": "efbe8b1479c51104be04e129499456070560b659930e9ca43c543c39563612f8"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -2399,6 +2432,16 @@
           "path": "web/js/modules/sport-card-creation.js",
           "line": 17,
           "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
+        },
+        {
+          "path": "web/js/modules/nutrition-20236.js",
+          "line": 96,
+          "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317"
+        },
+        {
+          "path": "web/js/modules/nutrition-report-explorer.js",
+          "line": 9,
+          "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf"
         }
       ],
       "review_status": "source_reviewed",
@@ -2597,8 +2640,8 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "sha256": "a26764a10ac7142fa4bf271f40a4f0b0a55490ba090226069318dfd17f9989ef",
-          "line": 100
+          "sha256": "69a42054ff94e7a8ee5cfb9324af2dd79c0204a7cb0a8f897df16b17f6bfb2c0",
+          "line": 103
         },
         {
           "path": "web/js/modules/kombax-home.js",
@@ -2683,7 +2726,10 @@
         "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles.",
         "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
         "Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada.",
-        "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha."
+        "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha.",
+        "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto en su propia ficha puede abrirlo desde Mi perfil, y un Competidor adulto desde sus accesos de actividad. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
+        "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF se genera del periodo autorizado completo, no del filtro temporal de la vista. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2786,6 +2832,16 @@
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 173,
           "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+        },
+        {
+          "path": "web/js/modules/nutrition-20236.js",
+          "line": 96,
+          "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317"
+        },
+        {
+          "path": "web/js/modules/nutrition-report-explorer.js",
+          "line": 9,
+          "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf"
         }
       ],
       "review_status": "source_reviewed",
@@ -2893,8 +2949,8 @@
         },
         {
           "path": "web/js/modules/competition-preparation.js",
-          "sha256": "3bedcafe22645d9d7e22f0d0ec697a5b6b4c8ae3564e7f9a12c6a83aac3e4dcb",
-          "line": 78
+          "sha256": "86956714a0f354200824d06ee55051fb7c53896c643c825d9c76a31be3a08c15",
+          "line": 82
         },
         {
           "path": "web/js/modules/kombax-event-visuals.js",
@@ -3577,8 +3633,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "d224af05aa6858eaf0dab8d33de3dfef3ccbc5f846fcfda37f5b6b94ce9c9d32",
-          "line": 1264
+          "sha256": "675a0318965301891aed2b77391e27c161606aad030d32f9e60a58f2e2827a0e",
+          "line": 1280
         }
       ],
       "review_status": "source_reviewed",
@@ -4022,7 +4078,8 @@
         "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado.",
         "Assist permite crear un borrador de evento interno o abierto desde una conversación: pregunta los datos, solicita confirmación, comprueba el rol y relee el evento guardado. Para el abierto usa el contrato de producción, privado por invitación y sin consumo de cuota de publicación. El modelo federado avanzado continúa detrás de la capacidad de prueba y usa la ruta guiada cuando no está disponible. Puede preparar productos de Showcase y agregar fotos al borrador compatible. Crear o activar ticketing, publicar productos, subir portada pública o publicar el evento exige la ruta protegida correspondiente; no son escrituras autónomas verificadas.",
         "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
-        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental."
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
+        "Si buscas una clase personalizada o el diario de nutrición, sigue la ruta autorizada de la interfaz cuando esté habilitada. Assist no puede crear automáticamente un plan estructurado de clase ni consultar o modificar un diario de nutrición privado; no adjuntes información sanitaria o peso personal a la consulta de ayuda."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -4142,6 +4199,16 @@
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
           "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+        },
+        {
+          "path": "web/js/ui/custom-class.js",
+          "line": 24,
+          "sha256": "8b87713980459fb35c3067ac31fb95dfdf7a1464db180ce61bf64fb01e067003"
+        },
+        {
+          "path": "web/js/modules/nutrition-20236.js",
+          "line": 96,
+          "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317"
         }
       ],
       "review_status": "source_reviewed",

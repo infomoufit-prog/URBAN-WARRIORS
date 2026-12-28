@@ -720,27 +720,30 @@
     },
     {
       "path": "web/js/modules/competition-preparation.js",
-      "sha256": "3bedcafe22645d9d7e22f0d0ec697a5b6b4c8ae3564e7f9a12c6a83aac3e4dcb",
-      "lines": 123,
+      "sha256": "86956714a0f354200824d06ee55051fb7c53896c643c825d9c76a31be3a08c15",
+      "lines": 127,
       "exports": [
         {
           "name": "registerOfficialWeighIn",
-          "line": 76
+          "line": 80
         },
         {
           "name": "renderCompetitionPreparation",
-          "line": 90
+          "line": 94
         },
         {
           "name": "migrationAssistBanner",
-          "line": 123
+          "line": 127
         }
       ],
       "repositories": [
         "competitionPreparation"
       ],
       "imports": [
+        "../core/release-readiness.js",
         "../i18n/internal-event-copy-20235.js",
+        "./nutrition-20236.js",
+        "../i18n/nutrition-copy-20236.js",
         "../core/repositories.js",
         "../core/commerce-context-guard.js",
         "../core/state.js",
@@ -1045,7 +1048,7 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-guest.js",
-      "sha256": "b3ef3134935c534679d7e4dafe61ac8224c2664e043fcc7610ef75b8c0eba04c",
+      "sha256": "476fa80e4a17c9526b7f84d2f49e4bbb127b1e855b232930d8021c9c4389517d",
       "lines": 57,
       "exports": [],
       "repositories": [],
@@ -2647,24 +2650,24 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
-      "lines": 231,
+      "sha256": "a2fe5b2b44afca7c5764c82b0509fc5ea55a938fce01eeb3aed09a2d4d11aedc",
+      "lines": 234,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 48
+          "line": 50
         },
         {
           "name": "openMemberRecordFromQr",
-          "line": 102
+          "line": 105
         },
         {
           "name": "renderMembers",
-          "line": 119
+          "line": 122
         },
         {
           "name": "renderEnrollments",
-          "line": 179
+          "line": 182
         }
       ],
       "repositories": [
@@ -2679,6 +2682,8 @@
         "tariffs"
       ],
       "imports": [
+        "./nutrition-20236.js",
+        "../i18n/nutrition-copy-20236.js",
         "./federation-document-intake.js",
         "../i18n/federation-document-intake-copy.js",
         "../i18n/index.js",
@@ -3203,22 +3208,23 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "a26764a10ac7142fa4bf271f40a4f0b0a55490ba090226069318dfd17f9989ef",
-      "lines": 243,
+      "sha256": "69a42054ff94e7a8ee5cfb9324af2dd79c0204a7cb0a8f897df16b17f6bfb2c0",
+      "lines": 246,
       "exports": [
         {
           "name": "renderManagedProfileHub",
-          "line": 100
+          "line": 103
         },
         {
           "name": "managedHubTitle",
-          "line": 241
+          "line": 244
         }
       ],
       "repositories": [
-        "kombaxProfiles.workspace"
+        "kombaxProfiles"
       ],
       "imports": [
+        "../core/release-readiness.js",
         "../i18n/federation-20211-copy.js",
         "../core/commerce-context-guard.js",
         "../ui/activation-checklist.js",
@@ -3247,6 +3253,8 @@
         "./professional-finance.js",
         "./federation-licenses.js",
         "./competition-preparation.js",
+        "./nutrition-20236.js",
+        "../i18n/nutrition-copy-20236.js",
         "./customer-operations.js",
         "./fighter-discovery.js",
         "./brand-business.js",
@@ -3262,13 +3270,7 @@
         "./profile-team.js",
         "./profile-operations.js",
         "./profile-administration.js",
-        "./sport-directory.js",
-        "../ui/sport-id.js",
-        "../core/sport-id-model.js",
-        "./gateway.js",
-        "./kombax-events.js",
-        "./showcase.js",
-        "./gateway.js"
+        "./sport-directory.js"
       ],
       "guide_ids": [
         "identity-choose"
@@ -3399,6 +3401,68 @@
       ],
       "guide_ids": [
         "privacy"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/nutrition-20236.js",
+      "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317",
+      "lines": 230,
+      "exports": [
+        {
+          "name": "openNutritionDiary",
+          "line": 96
+        },
+        {
+          "name": "openNutritionCoachReports",
+          "line": 211
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/release-readiness.js",
+        "./nutrition-report-explorer.js",
+        "../i18n/nutrition-copy-20236.js",
+        "../core/nutrition-model-20236.js",
+        "../core/nutrition-pdf-20236.js",
+        "../core/private-pdf-viewer.js",
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/commerce-context-guard.js",
+        "../core/utils.js",
+        "../ui/components.js",
+        ",",
+        ",from,{type:",
+        "),b=fd.get("
+      ],
+      "guide_ids": [
+        "member-profile",
+        "profile-public",
+        "tracking"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/nutrition-report-explorer.js",
+      "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf",
+      "lines": 42,
+      "exports": [
+        {
+          "name": "mountNutritionReportExplorer",
+          "line": 9
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../i18n/nutrition-copy-20236.js",
+        "../core/nutrition-model-20236.js",
+        "../core/nutrition-pdf-20236.js",
+        "../core/utils.js"
+      ],
+      "guide_ids": [
+        "member-profile",
+        "profile-public",
+        "tracking"
       ],
       "review": "source_indexed_not_live_certification"
     },
@@ -3846,64 +3910,45 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
-      "lines": 231,
+      "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
+      "lines": 241,
       "exports": [
         {
           "name": "renderPortalDashboard",
-          "line": 101
+          "line": 105
         },
         {
           "name": "renderPortalSchedule",
-          "line": 131
+          "line": 135
         },
         {
           "name": "renderPortalRequests",
-          "line": 157
+          "line": 165
         },
         {
           "name": "renderPortalProfile",
-          "line": 181
+          "line": 189
         }
       ],
       "repositories": [
-        "catalog.disciplines",
-        "catalog.grades",
-        "documents.download",
-        "documents.upload",
-        "documents.url",
-        "groups.list",
-        "mediaFraming.set",
-        "notifications.headerSummary",
-        "portal.cancelSessionReservation",
-        "portal.checkin",
-        "portal.documents",
-        "portal.enrollments",
-        "portal.fees",
-        "portal.graduations",
-        "portal.notifications",
-        "portal.requestEnrollmentBatch",
-        "portal.requestMinor",
-        "portal.reservations",
-        "portal.reserveSession",
-        "portal.schedules",
-        "portal.sessions",
-        "portal.tracking",
-        "portal.visibleMembers",
-        "progress.list",
-        "settings.avatarUrl",
-        "settings.removeAvatar",
-        "settings.uploadAvatar",
-        "socialGeneral.activate",
-        "socialGeneral.rules",
-        "socialGeneral.status",
-        "tariffs.list"
+        "catalog",
+        "documents",
+        "groups",
+        "mediaFraming",
+        "notifications",
+        "portal",
+        "progress",
+        "settings",
+        "socialGeneral",
+        "tariffs"
       ],
       "imports": [
         "../i18n/federation-card-copy.js",
         "../i18n/club-card-copy.js",
         "../core/club-card-model.js",
         "../core/release-readiness.js",
+        "../core/custom-class-model.js",
+        "../ui/custom-class.js",
         "../core/portal-session-display.js",
         "../i18n/index.js",
         "../ui/brand-hero.js",
@@ -3919,10 +3964,9 @@
         "./account-security.js",
         "../ui/media-framing.js",
         "./competition-preparation.js",
-        "../core/member-enrollment.js",
-        "../ui/sport-id.js",
-        "../ui/federation-card.js",
-        "../ui/club-card.js"
+        "./nutrition-20236.js",
+        "../i18n/nutrition-copy-20236.js",
+        "../core/member-enrollment.js"
       ],
       "guide_ids": [
         "start",
@@ -5303,24 +5347,24 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "e43ca3c4966694c35666d5065047c2d15e56346bfacba7c1b318ebe632a43450",
-      "lines": 234,
+      "sha256": "2355ed7964c00e8d674973893bc41a0f030f1f467f2c3a248171af83b419e434",
+      "lines": 248,
       "exports": [
         {
           "name": "renderSessions",
-          "line": 20
+          "line": 25
         },
         {
           "name": "renderAttendance",
-          "line": 138
+          "line": 151
         },
         {
           "name": "renderTracking",
-          "line": 209
+          "line": 223
         },
         {
           "name": "renderProgress",
-          "line": 222
+          "line": 236
         }
       ],
       "repositories": [
@@ -5338,7 +5382,11 @@
         "../core/account-context.js",
         "../core/permissions.js",
         "../core/utils.js",
-        "../ui/components.js"
+        "../ui/components.js",
+        "../core/release-readiness.js",
+        "../i18n/custom-class-copy.js",
+        "../core/custom-class-model.js",
+        "../ui/custom-class.js"
       ],
       "guide_ids": [
         "sessions",
@@ -5381,7 +5429,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "33bfcc186f9531f8ca3b63c9573dbfb5ade97ddfb56924c0bb4b02322203bf47"
+      "sha256": "5bab289941c012a816a74980a7a8b2a5105666eac400b9ad4e5c750ff777df81"
     },
     {
       "path": "web/js/app.js",
@@ -5409,7 +5457,7 @@
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",
-      "sha256": "07cd6c7147dbc8490765cda5672bbcbbbf04f1e8daf2564710b8841fc9d089bb"
+      "sha256": "9a24801eaa5cafb5cb4eb337dafc0352c7b6cb947dbdbbb6f623b20ded830728"
     },
     {
       "path": "web/js/ui/workspace-overview.js",

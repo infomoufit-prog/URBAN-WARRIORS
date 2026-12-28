@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===68&&supplements.articles.length===98,'68 core topics plus 98 specialized cases (9 HQ and 3 final)');
+ok(master.articles.length===68&&supplements.articles.length===102,'68 core topics plus 102 specialized cases (including 4 review 20236)');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -81,4 +81,12 @@ for(const [query,id] of [['Cómo preparar hoja de inscripción y firmar con el m
  const items=JSON.parse(t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
  ok(items.some(x=>x.title===expected.title),'actual specialized source '+id);
 }
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 166 topics, six audience layers, Owner isolation, retrieval and bounded context');
+const reviewCases=supplements.articles.filter(a=>a.id.startsWith('review-20236-'));
+ok(reviewCases.length===4,'four new review topics');
+for(const a of reviewCases){
+ const cx=a.guide_id==='member-profile'?contexts[4]:a.guide_id==='profile-public'?{kind:'profile',type:'competidor',verified:true,userId:'qa'}:club;
+ const t=usageHelpContent(a.title,{},'es',cx,[],[],[])[0].text;
+ const items=JSON.parse(t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
+ ok(items.some(x=>x.title===a.title),'actual reviewed 20236 source '+a.id);
+}
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 170 topics, six audience layers, Owner isolation, retrieval and bounded context');
