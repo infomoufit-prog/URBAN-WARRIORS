@@ -129,5 +129,5 @@ export async function executeTrainingEventWorkflow({ctx,prepared,consumeConfirma
   return Object.freeze({ok:true,verified:true,status:'pending',message:C('pendingRegistration',ctx.locale)});
  }
  const out=await r.a.t.mutate(r.operation,r.payload,requestId);check(id,ctx,s);if(!U.test(out?.id||'')||r.payload.id&&r.payload.id!==out.id||!await r.checkSaved(out.id))fail('ASSIST_TRAINING_UNVERIFIED');check(id,ctx,s);
- return Object.freeze({ok:true,verified:true,status:'saved',message:C('verified',ctx.locale)});
+ return Object.freeze({ok:true,verified:true,status:'saved',message:C('verified',ctx.locale),...(id==='club.event.internal.create'?{eventId:out.id}:{})});
 }

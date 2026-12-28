@@ -8,7 +8,7 @@ import {eventInformationCopy as C} from '../i18n/event-information-copy.js';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 export const eventInformationReady=()=>releaseReady('eventInformationGroups')&&!!state.session?.id&&!state.session.support_mode&&!state.session.platform_legal_required&&!state.session.birth_date_required;
-export async function mountEventInformation(host,eventId,{subject=null,api=backend,enabled=releaseReady('eventInformationGroups')}={}){
+export async function mountEventInformation(host,eventId,{subject=null,actor=null,api=backend,enabled=releaseReady('eventInformationGroups')}={}){
  if(!enabled||!host?.isConnected||!UUID.test(String(eventId)))return;
  if(!state.session?.id){host.append(el('p',C('login'),'card'));return;}
  if(!eventInformationReady())return;
@@ -19,7 +19,8 @@ export async function mountEventInformation(host,eventId,{subject=null,api=backe
  const dispose=()=>{if(closed)return;closed=true;clearInterval(timer);observer.disconnect();events.forEach(e=>window.removeEventListener(e,check));window.removeEventListener('pagehide',dispose);room.replaceChildren();room.remove();};
  const check=()=>{if(!live())dispose()};const observer=new MutationObserver(check);observer.observe(document.body,{subtree:true,childList:true});events.forEach(e=>window.addEventListener(e,check));window.addEventListener('pagehide',dispose,{once:true});
  const scope=subject&&['club','perfil_directo'].includes(subject.type)&&UUID.test(String(subject.id))?{subject_type:subject.type,subject_id:subject.id}:{};
- const rpc=(action,p={})=>{if(!live())throw Error('EVENT_CONTEXT_CHANGED');return api[['status','history'].includes(action)?'globalReadRpc':'globalWriteRpc']('app_kx_event_information_v1',{p_event:eventId,p_action:action,p:{...p,...scope}});};
+ const actorScope=actor&&['club','federacion','competidor','profesional','marca'].includes(actor.type)&&UUID.test(String(actor.id))?{actor_type:actor.type,actor_id:actor.id}:{};
+ const rpc=(action,p={})=>{if(!live())throw Error('EVENT_CONTEXT_CHANGED');return api[['status','history'].includes(action)?'globalReadRpc':'globalWriteRpc']('app_kx_event_information_v1',{p_event:eventId,p_action:action,p:{...p,...scope,...actorScope}});};
  const controls=el('div','','row-actions'),messages=el('div','','kx-event-information-messages'),notice=el('p','','kx-event-information-notice');notice.setAttribute('role','status');
  const button=(key,fn,primary=false)=>{const b=el('button',C(key),'btn '+(primary?'btn-primary':'btn-ghost'));b.type='button';b.addEventListener('click',fn);return b;};
  const mutate=async(action,body={})=>{if(busy||!live())return;busy=true;try{const result=await rpc(action,body);if(!live())return;if(result?.ok!==true)throw Error('EVENT_INFORMATION_UNCONFIRMED');await draw();}catch{if(live())notice.textContent=C('error');}finally{busy=false;}};
@@ -27,6 +28,7 @@ export async function mountEventInformation(host,eventId,{subject=null,api=backe
   if(!live())return;
   const seq=++renderSeq;try{
    const status=await rpc('status');if(!live()||seq!==renderSeq)return;joined=status?.available===true&&status?.joined===true;
+   if(releaseReady('eventProfessionalParticipation20235')&&!actor&&!status?.joined&&!status?.manager){room.hidden=true;return;}room.hidden=false;
    room.replaceChildren(el('h3',C('title')),el('p',C('note')),controls,messages,notice);controls.replaceChildren();messages.replaceChildren();notice.textContent='';
    if(status?.manager===true)controls.append(button(status.enabled===true?'close':'enable',()=>void mutate(status.enabled===true?'close':'enable'),true));
    if(status?.joined===true)controls.append(button('leave',()=>void mutate('leave')));

@@ -402,6 +402,35 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/club-event-cover-20235.js",
+      "sha256": "64b60c6a14ada19bad173dd1972a7aa1fea0bc734387363ef43e0d733c79227c",
+      "lines": 63,
+      "exports": [
+        {
+          "name": "mountClubEventCover20235",
+          "line": 26
+        },
+        {
+          "name": "mountClubEventCoverCards20235",
+          "line": 56
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/media.js",
+        "../core/account-context.js",
+        "../core/state.js",
+        "../core/release-readiness.js",
+        "../core/commerce-context-guard.js",
+        "../i18n/club-event-cover-copy.js"
+      ],
+      "guide_ids": [
+        "events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/club-group-access.js",
       "sha256": "41db30321816adf156eab06aa29995a4df6afa8ed17cef83814799afb10f69a1",
       "lines": 57,
@@ -691,34 +720,29 @@
     },
     {
       "path": "web/js/modules/competition-preparation.js",
-      "sha256": "dc1e6250d8c64d7858f5e178391bcf99ba97124e1bf42599ebf568e224e0851c",
-      "lines": 120,
+      "sha256": "3bedcafe22645d9d7e22f0d0ec697a5b6b4c8ae3564e7f9a12c6a83aac3e4dcb",
+      "lines": 123,
       "exports": [
         {
           "name": "registerOfficialWeighIn",
-          "line": 73
+          "line": 76
         },
         {
           "name": "renderCompetitionPreparation",
-          "line": 87
+          "line": 90
         },
         {
           "name": "migrationAssistBanner",
-          "line": 120
+          "line": 123
         }
       ],
       "repositories": [
-        "competitionPreparation.candidates",
-        "competitionPreparation.eventRoster",
-        "competitionPreparation.evidenceUrl",
-        "competitionPreparation.list",
-        "competitionPreparation.measurements",
-        "competitionPreparation.mutate",
-        "competitionPreparation.registrationMutate",
-        "competitionPreparation.uploadEvidence"
+        "competitionPreparation"
       ],
       "imports": [
+        "../i18n/internal-event-copy-20235.js",
         "../core/repositories.js",
+        "../core/commerce-context-guard.js",
         "../core/state.js",
         "../core/utils.js",
         "../ui/components.js",
@@ -951,23 +975,20 @@
     },
     {
       "path": "web/js/modules/documents.js",
-      "sha256": "54ca28aee31886c2bdf55ba1d2afee7c3b5f666ca7daff5f569f8428d164c800",
-      "lines": 83,
+      "sha256": "7aa3d5c44b9eb9cad84fe9f73d88c5aa806f5ab6210b4c8198fb9db0494d0fbd",
+      "lines": 85,
       "exports": [
         {
           "name": "renderDocuments",
-          "line": 38
+          "line": 39
         }
       ],
       "repositories": [
-        "documents.archive",
-        "documents.delete",
-        "documents.download",
-        "documents.update",
-        "documents.upload",
-        "members.list"
+        "documents",
+        "members"
       ],
       "imports": [
+        "./enrollment-sheet-admin.js",
         "./entity-documents.js",
         "../core/repositories.js",
         "../core/backend.js",
@@ -981,6 +1002,61 @@
       ],
       "guide_ids": [
         "documents"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/enrollment-sheet-admin.js",
+      "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7",
+      "lines": 124,
+      "exports": [
+        {
+          "name": "enrollmentSheetAllowed",
+          "line": 13
+        },
+        {
+          "name": "openEnrollmentSheet",
+          "line": 63
+        },
+        {
+          "name": "mountEnrollmentSheetArchive",
+          "line": 110
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../i18n/enrollment-sheet-copy.js",
+        "../core/enrollment-sheet.js",
+        "../core/enrollment-sheet-pdf.js",
+        "../core/private-pdf-viewer.js",
+        "../core/state.js",
+        "../core/permissions.js",
+        "../core/backend.js",
+        "../core/commerce-context-guard.js",
+        "../core/utils.js",
+        "../ui/components.js"
+      ],
+      "guide_ids": [
+        "students",
+        "enrollments",
+        "documents"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/enrollment-sheet-guest.js",
+      "sha256": "b3ef3134935c534679d7e4dafe61ac8224c2664e043fcc7610ef75b8c0eba04c",
+      "lines": 57,
+      "exports": [],
+      "repositories": [],
+      "imports": [
+        "../i18n/enrollment-sheet-copy.js",
+        "../core/enrollment-sheet.js",
+        "../core/enrollment-sheet-pdf.js",
+        "../core/private-finance-pdf.js"
+      ],
+      "guide_ids": [
+        "enrollments"
       ],
       "review": "source_indexed_not_live_certification"
     },
@@ -1173,8 +1249,8 @@
     },
     {
       "path": "web/js/modules/event-information-groups.js",
-      "sha256": "3fbf875e2ccbf274c4ddc2c62c7dd05ce4214d487da9b1b0d5b5c0ac6b396ea7",
-      "lines": 57,
+      "sha256": "f56e38fdd91c1bce85d728ba7711ef0486a2333ed66aa5dc482c374a3626d7c0",
+      "lines": 59,
       "exports": [
         {
           "name": "eventInformationReady",
@@ -1266,6 +1342,28 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/event-ops-20235.js",
+      "sha256": "d13b36b0d272e44783c31497d63ae110581dfe61e3effea786b1b2267c0a2922",
+      "lines": 57,
+      "exports": [
+        {
+          "name": "openEventOps20235",
+          "line": 8
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js",
+        "../i18n/event-ops-copy.js"
+      ],
+      "guide_ids": [
+        "events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/event-participant-chat-r315.js",
       "sha256": "a5d8a8755e96622c06d8dd283f8414998ff8fd4c4d9a1bf6482f6780c830d437",
       "lines": 35,
@@ -1314,6 +1412,26 @@
       "guide_ids": [
         "receipts",
         "events-explore"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/event-professional-participation.js",
+      "sha256": "ef78ac0474d7b4ae5f2307d9c3014658beb503932d818eb550547484af54a3ab",
+      "lines": 33,
+      "exports": [
+        {
+          "name": "mountEventProfessionalParticipation",
+          "line": 7
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../i18n/event-professional-participation-copy.js"
+      ],
+      "guide_ids": [
+        "events"
       ],
       "review": "source_indexed_not_live_certification"
     },
@@ -1394,6 +1512,32 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/event-staff-20235.js",
+      "sha256": "71b625f836a5cb07332cb6e66d7678b60f5921ddcd66bf57af5d76c437a3f218",
+      "lines": 68,
+      "exports": [
+        {
+          "name": "openEventStaff20235",
+          "line": 16
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js",
+        "../i18n/event-staff-copy.js",
+        "./event-ticket-access-reader.js",
+        "../core/release-readiness.js",
+        "../core/utils.js"
+      ],
+      "guide_ids": [
+        "events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/event-ticket-access-reader.js",
       "sha256": "c1be3fc8d0b571f921d3b463100d4a47a03c80de8ea85903452e51e14fd8a2db",
       "lines": 51,
@@ -1452,36 +1596,23 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "6235f1b24384a0a088f75b800fedbe1f71421d409c683b10105639a419e215f3",
-      "lines": 182,
+      "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016",
+      "lines": 200,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 162
+          "line": 179
         }
       ],
       "repositories": [
-        "catalog.disciplines",
-        "communications.save",
-        "competitionPreparation.eventRoster",
-        "eventConnections.get",
-        "events.communications",
-        "events.deleteFight",
-        "events.fights",
-        "events.linkCommunication",
-        "events.listState",
-        "events.participants",
-        "events.requestRegistration",
-        "events.save",
-        "events.saveExternal",
-        "events.saveFight",
-        "events.setRegistrationStatus",
-        "events.withdraw",
-        "lifecycle.action",
-        "lifecycle.deleteForever",
-        "lifecycle.previewDelete",
-        "members.list",
-        "portal.visibleMembers"
+        "catalog",
+        "communications",
+        "competitionPreparation",
+        "eventConnections",
+        "events",
+        "lifecycle",
+        "members",
+        "portal"
       ],
       "imports": [
         "./event-sport-control.js",
@@ -1491,6 +1622,8 @@
         "../i18n/event-creation-copy.js",
         "../core/event-creation-model.js",
         "../core/commerce-context-guard.js",
+        "../core/release-readiness.js",
+        "../i18n/internal-event-copy-20235.js",
         "../i18n/index.js",
         "../i18n/formatters.js",
         "../core/repositories.js",
@@ -1500,8 +1633,7 @@
         "../ui/components.js",
         "../ui/icons.js",
         "./competition-preparation.js",
-        "./event-connections.js",
-        "./federation-event-transfer.js"
+        "./event-connections.js"
       ],
       "guide_ids": [
         "events",
@@ -1680,6 +1812,51 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/federation-document-intake.js",
+      "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7",
+      "lines": 43,
+      "exports": [
+        {
+          "name": "canFederationDocumentIntake",
+          "line": 12
+        },
+        {
+          "name": "federationDocumentPanel",
+          "line": 13
+        },
+        {
+          "name": "mountFederationDocuments",
+          "line": 14
+        },
+        {
+          "name": "openFederationMemberFiles",
+          "line": 43
+        }
+      ],
+      "repositories": [
+        "customerOps"
+      ],
+      "imports": [
+        "../core/backend.js",
+        "../core/repositories.js",
+        "../core/state.js",
+        "../core/account-context.js",
+        "../core/federation-document-intake.js",
+        "../core/assist-inline-file-analysis.js",
+        "../i18n/federation-document-intake-copy.js",
+        "../i18n/index.js",
+        "../core/utils.js",
+        "../ui/components.js"
+      ],
+      "guide_ids": [
+        "profile-federation",
+        "students",
+        "documents",
+        "assist-data"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/federation-event-transfer.js",
       "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
       "lines": 160,
@@ -1779,7 +1956,7 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "18305b3a630421446954be520b0c0fe3022e745154ccac2fc8c38ce67e9133db",
+      "sha256": "f297473f9275264dc79ba8747e01d21956952839c22fdd74ce40e23e232f14e4",
       "lines": 307,
       "exports": [
         {
@@ -1843,7 +2020,7 @@
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "./customer-operations.js",
+        "./federation-document-intake.js",
         "../core/internal-club-license.js",
         "./sport-directory.js"
       ],
@@ -2140,20 +2317,20 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
-      "lines": 314,
+      "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+      "lines": 347,
       "exports": [
         {
           "name": "shouldUseFinancePremium",
-          "line": 89
+          "line": 90
         },
         {
           "name": "openReportPdf",
-          "line": 170
+          "line": 202
         },
         {
           "name": "renderFinancePremium",
-          "line": 215
+          "line": 247
         }
       ],
       "repositories": [
@@ -2187,6 +2364,7 @@
         "../core/utils.js",
         "../ui/components.js",
         "./finance.js",
+        "../core/finance-corrections.js",
         "../core/tester-fixes-r337.js",
         "./payments-center.js",
         "./finance-guide.js",
@@ -2469,24 +2647,24 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502",
-      "lines": 224,
+      "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
+      "lines": 231,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 43
+          "line": 48
         },
         {
           "name": "openMemberRecordFromQr",
-          "line": 97
+          "line": 102
         },
         {
           "name": "renderMembers",
-          "line": 114
+          "line": 119
         },
         {
           "name": "renderEnrollments",
-          "line": 172
+          "line": 179
         }
       ],
       "repositories": [
@@ -2501,6 +2679,9 @@
         "tariffs"
       ],
       "imports": [
+        "./federation-document-intake.js",
+        "../i18n/federation-document-intake-copy.js",
+        "../i18n/index.js",
         "../i18n/student-invite-copy.js",
         "../i18n/club-fighter-copy.js",
         "../i18n/club-fighter-delegation-copy.js",
@@ -2523,7 +2704,9 @@
         "./customer-operations.js",
         "../ui/member-enrollment-picker.js",
         "../ui/club-member-link-resolution.js",
-        "../core/member-enrollment.js"
+        "../core/member-enrollment.js",
+        "./enrollment-sheet-admin.js",
+        "../i18n/enrollment-sheet-copy.js"
       ],
       "guide_ids": [
         "enrollments",
@@ -2771,40 +2954,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "b21b83006429e425ed2692acf1f973f1e2fc70437e25ae6b6da5d5c284dc7668",
-      "lines": 1823,
+      "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548",
+      "lines": 1842,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 931
+          "line": 942
         },
         {
           "name": "buyEventTickets",
-          "line": 969
+          "line": 980
         },
         {
           "name": "openMyEventTickets",
-          "line": 1028
+          "line": 1039
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1104
+          "line": 1115
         },
         {
           "name": "openEvent",
-          "line": 1470
+          "line": 1482
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1686
+          "line": 1705
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1800
+          "line": 1819
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1815
+          "line": 1834
         }
       ],
       "repositories": [
@@ -2817,6 +3000,9 @@
         "payments"
       ],
       "imports": [
+        "../core/event-participation-scope.js",
+        "./event-staff-20235.js",
+        "../i18n/event-staff-copy.js",
         "../i18n/event-promotions-copy.js",
         "./event-workspace-entry-20233.js",
         "./event-information-groups.js",
@@ -3131,9 +3317,17 @@
     },
     {
       "path": "web/js/modules/manual-reconciliation.js",
-      "sha256": "5ae46e8d0c4180b5e238e04fd4c2c16d3f7cb335da4f2d853afc4d77a1a7d98e",
+      "sha256": "58cf03f2c72ccc511cd889ca3b57d2e4e97e054b57e60e3b5079bdc8ad4ab995",
       "lines": 82,
       "exports": [
+        {
+          "name": "reconciliationAllowed",
+          "line": 13
+        },
+        {
+          "name": "manualReconciliationHost",
+          "line": 14
+        },
         {
           "name": "mountManualReconciliation",
           "line": 19
@@ -3254,7 +3448,7 @@
     },
     {
       "path": "web/js/modules/oneoff-collections.js",
-      "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf",
+      "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff",
       "lines": 255,
       "exports": [
         {
@@ -4730,40 +4924,40 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9",
-      "lines": 188,
+      "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff",
+      "lines": 227,
       "exports": [
         {
           "name": "canPrepareClubFighter",
-          "line": 14
+          "line": 29
         },
         {
           "name": "openSportsOrganizationDrafts",
-          "line": 15
+          "line": 30
         },
         {
           "name": "openSportAthleteOrganizationInbox",
-          "line": 50
+          "line": 65
         },
         {
           "name": "insertSportAffiliations",
-          "line": 75
+          "line": 90
         },
         {
           "name": "openClubFighterDrafts",
-          "line": 84
+          "line": 99
         },
         {
           "name": "openClubFighterInbox",
-          "line": 116
+          "line": 152
         },
         {
           "name": "openClubFighterPublication",
-          "line": 137
+          "line": 173
         },
         {
           "name": "openClubFighterDelegation",
-          "line": 172
+          "line": 211
         }
       ],
       "repositories": [
@@ -5187,15 +5381,15 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "24a193fca0c4bbb1699e6383fe78f40534e8c30fe37bab64a35012321f197edb"
+      "sha256": "33bfcc186f9531f8ca3b63c9573dbfb5ade97ddfb56924c0bb4b02322203bf47"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "01d42ea7fe47df9114db8a54d6245980b541d5c587f3337a17325e12741cffc1"
+      "sha256": "b93233099e33413d86d0ab96fb00b97b0e7375af30f198d9a26f303847305658"
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "4ee1cd44c5f9a42adc1f60c0c6177e09c3e0dfb802ecdae4da09d4f5f05d9a31"
+      "sha256": "db3ea1dd4261f23dd6f473160af62b0035c91d90ac9aa102b454f07586e45ad1"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

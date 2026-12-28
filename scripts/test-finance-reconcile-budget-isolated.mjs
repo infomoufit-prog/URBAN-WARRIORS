@@ -21,7 +21,7 @@ insert into public.pagos values('${C}',10,'validado',current_date),('${C}',900,'
 insert into kx_finance_private.expenses values('${C}',3,current_date),('${C}',900,null);
 insert into public.kombax_profile_operations_r120 values('${F}',2000,'EUR','income','done',current_date),('${F}',500,'EUR','expense','done',current_date),('${F}',100,'EUR','refund','done',current_date),('${F}',900,'USD','income','done',current_date),('${F}',700,'EUR','income','cancelled',current_date),('${F2}',9999,'EUR','income','done',current_date);`);
 const finSource=read('deploy/core_2027_finance_expenses_REVIEW.sql');await e(finSource.slice(finSource.indexOf('create or replace function kx_finance_private.assert_manager'),finSource.indexOf('create or replace function public.app_kx_finance_expenses_v1')));await e(read('deploy/core_2027_oneoff_collection_REVIEW.sql'));await e(read('migration_archive/R306_no_ejecutar/20261217162100_kombax_ventas_efectivo_transferencia_r282.sql'));
-await e(read('deploy/core_2027_finance_reconcile_budget_REVIEW.sql'));await e(read('deploy/core_2027_finance_manual_projection_REVIEW.sql'));
+await e(read('deploy/core_2027_finance_reconcile_budget_REVIEW.sql'));await e(read('deploy/core_2027_manual_cash_reconciliation_REVIEW.sql'));await e(read('deploy/core_2027_finance_manual_projection_REVIEW.sql'));
 await as(U);await deny('select * from kx_finance_private.annual_cash_plans_v1',/permission denied/);await deny('select * from kx_finance_private.manual_transfer_claims_v2',/permission denied/);const acc=await q(`select app_kx_collection_transfer_account_save_v1('${C}','Demo bank','Demo beneficiary','GB82 WEST 1234 5698 7654 32',true) v`);
 const ref=n=>`select app_kx_collection_create_v1('${C}','${uuid(n)}','${M}',null,'DEMO transfer',1234,'bank_transfer',(now() at time zone 'Europe/Madrid')::date,(now() at time zone 'Europe/Madrid')::date,'auto',null,'${acc.id}') v`;
 const counter=n=>`select app_kx_counter_sale_create_r282('${C}','${uuid(n)}','${M}',null,'DEMO sale',600,'bank_transfer',false) v`;
@@ -63,5 +63,17 @@ if(secondConnection){
  eq(locked,true);const outcome=await rival;eq(outcome.ok,false);assert.match(outcome.error.message,/FINANCE_TRANSFER_REFERENCE_ALREADY_USED/);checks++;
  eq((await q(recon('open'))).rows.find(x=>x.id===second.id).status,'pending');
 }
+await as(U);
+const cash=await q(`select app_kx_collection_create_v1('${C}','${uuid(999)}','${M}',null,'DEMO cash',3500,'cash',(now() at time zone 'Europe/Madrid')::date,(now() at time zone 'Europe/Madrid')::date,'auto',null,null) v`);
+const manual2=()=>q(`select app_kx_manual_reconciliation_v2('${C}','all',200,0) v`);
+let manual=await manual2();eq(manual.basis,'manual_collection_reconciliation');eq(manual.rows.find(x=>x.id===cash.id).method,'cash');eq(manual.rows.find(x=>x.id===cash.id).status,'pending');
+await as(V);await deny(`select app_kx_manual_reconciliation_v2('${C}','all',200,0)`,/NOT_AUTHORIZED/);await as(U);
+const beforeCash=await q(projection());
+let settled=await q(`select app_kx_collection_action_v1('${C}','${cash.id}','confirm',true,null) v`);eq(settled.state,'paid');eq((await manual2()).rows.find(x=>x.id===cash.id).status,'paid');
+const afterCash=await q(projection());eq(BigInt(afterCash.total_minor)-BigInt(beforeCash.total_minor),3500n);
+const receiptBefore=settled.receipt_no;assert.ok(receiptBefore);checks++;
+const retryCash=await q(`select app_kx_collection_action_v1('${C}','${cash.id}','confirm',true,null) v`);
+eq(retryCash.receipt_no,receiptBefore);eq((await q(projection())).total_minor,afterCash.total_minor);
+await as('', 'anon');await deny(`select app_kx_manual_reconciliation_v2('${C}','all',200,0)`,/permission denied/);
 console.log(`${checks} isolated SQL assertions PASS: cross-path reference, repeat, rollback, annual forecasts, currencies, roles`);
 }finally{await db.close()}

@@ -1,3 +1,4 @@
+import {eventStaffCopy} from '../web/js/i18n/event-staff-copy.js';
 import {WEB_PUSH_NOTICE_COPY} from '../web/js/i18n/web-push-copy.js';
 import vm from 'node:vm';
 import { isSportFixtureName } from './i18n-sport-fixture-names.mjs';
@@ -40,6 +41,10 @@ const eventObjectFragments=new Map([
  ['),subtitle:publicText(event.nombre,',"t('events.labels.organizationPartners'),subtitle:publicText(event.nombre,'KOMBAX Evento')"]
 ]);
 function isVerifiedCodeFragment(rel,value){
+ if(rel==='web/js/modules/event-staff-20235.js'&&value==='roles'){
+  const txt=fs.readFileSync(path.join(root,rel),'utf8');
+  return txt.includes("C('roles')")&&['es','en','fr','pt','it','de','th','fil'].every(l=>{const v=eventStaffCopy('roles',l);return typeof v==='string'&&v.trim()&&v!=='roles';});
+ }
  // A classic service worker has no module imports. Validate the entire localized
  // notification table against the app's independently imported locale catalog.
  if(rel==='web/service-worker.js'&&Object.values(WEB_PUSH_NOTICE_COPY).flat().includes(value)){
@@ -52,6 +57,11 @@ function isVerifiedCodeFragment(rel,value){
 
  // Source-reviewed exact machine literals; never skip actual visible copy.
  const more=[
+  // PostgREST column projection, exact filter and ordering for native fee waiver; never UI copy.
+  ["web/js/core/assist-fee-void.js","id,club_id,socio_id,origen,estado,importe,stripe_payment_intent_id,pagada_en,concepto_publico,periodo,vencimiento","const feeFields='id,club_id,socio_id,origen,estado,importe,stripe_payment_intent_id,pagada_en,concepto_publico,periodo,vencimiento'"],
+  ["web/js/core/assist-fee-void.js","id,club_id,nombre,apellidos,estado","read('socios','id,club_id,nombre,apellidos,estado'"],
+  ["web/js/core/assist-fee-void.js","in.(pendiente,vencida)","estado:'in.(pendiente,vencida)'"],
+  ["web/js/core/assist-fee-void.js","apellidos.asc,nombre.asc,id.asc","order:'apellidos.asc,nombre.asc,id.asc'"],
   ["web/js/core/assist-notice-draft.js", "id,club_id,tipo,titulo,cuerpo,audiencia,estado,imagen_url,creada_por,publicada_en,notificada_en", "id,club_id,tipo,titulo,cuerpo,audiencia,estado,imagen_url,creada_por,publicada_en,notificada_en"],
   ["web/js/core/assist-team-edits.js", "roles", "kind==='roles'"],
   ["web/js/core/assist-training-event-workflows.js", "id,club_id,nombre,activo,monitor_principal_id", "id,club_id,nombre,activo,monitor_principal_id"],

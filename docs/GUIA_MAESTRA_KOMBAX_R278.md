@@ -1947,7 +1947,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 - Revisar contexto y permiso vigente.
 
 ### Procedimiento
-1. Abre Finanzas → Conciliar pagos; usa el explorador histórico para la validación de pagos de cuotas. El panel Conciliación manual de transferencias para cobros puntuales y ventas de mostrador solo aparece si está habilitada la capacidad manualReconciliation y tienes permiso.
+1. Abre Finanzas → Conciliar pagos; el explorador de cuotas permite validar comunicaciones. Si está habilitada la conciliación manual v2, puedes consultar cobros puntuales en efectivo y transferencia y ventas de mostrador por transferencia. Usa Pendientes, Cobrados o Todos, según el estado. Solo confirma efectivo recibido realmente o transferencia verificada; el efectivo no requiere referencia bancaria.
 2. Localiza al alumno y comprueba importe, cargo y justificante cuando exista.
 3. Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo.
 4. Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.
@@ -2021,7 +2021,7 @@ Contexto: club. Roles de la guía: direccion, coordinacion, secretaria, economia
 1. En Finanzas, abre Más herramientas → Cuotas recurrentes → Nueva cuota recurrente.
 2. Completa nombre, categoría, concepto, importe, periodicidad, fechas y destinatarios. Ejemplo mensual: generar el día 1 y vencer el día 10; genera cargos pendientes, no ejecuta cobros.
 3. Guarda la regla en pausa durante el piloto; preparar la regla no cobra al alumno.
-4. La generación automática exige comprobaciones y autorización del titular. Las automatizaciones de cobro siguen desactivadas.
+4. La generación automática de cargos exige seguridad del piloto y habilitación expresa de Dirección tras revisar la simulación. El programador diario, si está instalado, solo pide generación para clubes activos con todos los controles activados. Repetir un ciclo no duplica cuotas. No ejecuta cobros bancarios; la generación se mantiene protegida mientras falte aprobación.
 5. Para operar ahora, usa + Registrar → Cargo a socio si está habilitado y revisa destinatarios antes de confirmar.
 
 ### Comprobación y resolución
@@ -4026,7 +4026,7 @@ En Personas → Alumnos → Gestionar carnets del club, elige la ficha activa de
 
 Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.
 
-Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.
+Gestionar vigencia y QR es una sección separada. Si está habilitada la copia persistente, el gestor pulsa Añadir y guardar QR; vuelve a abrir e imprimir el mismo código sin renovar el carnet ni la foto. Solo una sustitución legacy expresamente confirmada invalida el QR anterior. Si falla la lectura, actualiza; no prepares otro. Un carnet de ficha sin cuenta vinculada con autorización documental de solo impresión sigue sin QR hasta revalidar el alcance. Revocar nunca forma parte de Guardar carnet.
 
 Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.
 
@@ -4053,3 +4053,33 @@ En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, e
 Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar.
 
 En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.
+
+## Finanzas, Assist y equipo por evento · 20235 (cuando esté habilitado)
+
+Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.
+
+En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición.
+
+Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado.
+
+Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada.
+
+Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.
+
+El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.
+
+En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.
+
+Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.
+
+En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa.
+
+Assist permite crear un borrador de evento interno o abierto desde una conversación: pregunta los datos, solicita confirmación, comprueba el rol y relee el evento guardado. Para el abierto usa el contrato de producción, privado por invitación y sin consumo de cuota de publicación. El modelo federado avanzado continúa detrás de la capacidad de prueba y usa la ruta guiada cuando no está disponible. Puede preparar productos de Showcase y agregar fotos al borrador compatible. Crear o activar ticketing, publicar productos, subir portada pública o publicar el evento exige la ruta protegida correspondiente; no son escrituras autónomas verificadas.
+
+## Documentos federativos, ficha deportiva y hoja de inscripción · 20235
+
+En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.
+
+La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha.
+
+En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.

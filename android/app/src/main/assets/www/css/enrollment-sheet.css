@@ -1,0 +1,33 @@
+.kx-enrollment-sheet,.kx-enrollment-guest{--es-ink:#edf3f7;--es-muted:#a4b7c8;--es-surface:#141e2a;--es-accent:#71d7b4;color:var(--es-ink);box-sizing:border-box}
+.kx-enrollment-sheet *, .kx-enrollment-guest *{box-sizing:border-box}
+.kx-enrollment-guest{margin:0;background:#0b111a;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+.kx-enrollment-guest main{max-width:760px;margin:auto;padding:20px 16px 42px}
+.kx-enrollment-guest header{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid #314151;margin-bottom:16px}
+.kx-enrollment-guest header img{width:50px;height:50px;object-fit:contain}
+.kx-enrollment-guest h1{font-size:clamp(20px,4.7vw,32px);line-height:1.15;margin:0}
+.kx-enrollment-sheet .es-panel,.kx-enrollment-guest .es-panel{border:1px solid #334455;background:var(--es-surface);border-radius:16px;padding:clamp(12px,3vw,20px);margin:12px 0;overflow-wrap:anywhere;min-width:0}
+.kx-enrollment-sheet h3,.kx-enrollment-guest h2,.kx-enrollment-guest h3{margin:0 0 12px;color:var(--es-accent);font-size:17px}
+.kx-enrollment-sheet .es-grid,.kx-enrollment-guest .es-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kx-enrollment-sheet .es-full,.kx-enrollment-guest .es-full{grid-column:1/-1}
+.kx-enrollment-sheet label,.kx-enrollment-guest label{display:block;color:var(--es-ink);font-weight:550;min-width:0}
+.kx-enrollment-sheet input:not([type=checkbox]):not([type=radio]),.kx-enrollment-sheet textarea,.kx-enrollment-guest input:not([type=checkbox]):not([type=radio]),.kx-enrollment-guest select{display:block;width:100%;margin-top:5px;border:1px solid #526478;border-radius:9px;padding:11px;color:var(--es-ink);background:#0b1521;font:inherit;min-width:0}
+.kx-enrollment-sheet input[type=checkbox],.kx-enrollment-guest input:is([type=checkbox],[type=radio]){width:19px;height:19px;accent-color:#70d7b4;flex:none;margin:3px 8px 0 0}
+.kx-enrollment-sheet .es-check,.kx-enrollment-guest .es-check{display:flex;align-items:flex-start;padding:12px;border:1px solid #405065;border-radius:10px;margin:12px 0;font-weight:450}
+.kx-enrollment-sheet .es-actions,.kx-enrollment-guest .es-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kx-enrollment-sheet .es-actions>* ,.kx-enrollment-guest .es-actions>*{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.kx-enrollment-guest .es-button{appearance:none;display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:#1a705c;color:white;border:1px solid #54ac95;border-radius:10px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.kx-enrollment-guest .es-button.secondary{background:#1c2936;border-color:#587084}
+.kx-enrollment-guest button:disabled{opacity:.55;cursor:not-allowed}
+.kx-enrollment-guest .es-signature{display:block;touch-action:none;width:100%;height:auto;max-height:210px;aspect-ratio:3/1;border:2px solid #71d7b4;border-radius:10px;background:white;margin:10px 0}
+.kx-enrollment-guest .es-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 14px;margin:0}
+.kx-enrollment-guest .es-fields dt{color:var(--es-muted);font-weight:600}
+.kx-enrollment-guest .es-fields dd{margin:0;overflow-wrap:anywhere}
+.kx-enrollment-guest .es-choice{border:1px solid #4d667a;padding:12px;border-radius:10px;margin:14px 0;min-width:0}
+.kx-enrollment-guest .es-choice legend{max-width:100%;overflow-wrap:anywhere;font-weight:550;padding:0 6px}
+.kx-enrollment-guest .es-choice label{display:flex;align-items:center;margin:10px 0;cursor:pointer}
+.kx-enrollment-guest [role=alert],.kx-enrollment-sheet [role=alert]{color:#ffbcad;font-weight:600}
+.kx-enrollment-guest .es-muted,.kx-enrollment-sheet .es-muted{color:var(--es-muted);font-size:.875rem}
+.kx-enrollment-sheet .es-link{width:100%;overflow-wrap:anywhere;word-break:break-all;color:var(--es-accent)}
+.kx-enrollment-sheet .es-record{border-top:1px solid #405065;padding:12px 0;display:grid;gap:7px;min-width:0}
+.kx-enrollment-sheet .es-record:first-of-type{border-top:0}
+@media(max-width:480px){.kx-enrollment-sheet .es-grid,.kx-enrollment-guest .es-grid{grid-template-columns:minmax(0,1fr)}.kx-enrollment-guest .es-fields{grid-template-columns:minmax(0,1fr)}.kx-enrollment-guest .es-fields dd{margin-bottom:8px}.kx-enrollment-guest .es-actions>*{flex:1 1 100%}}

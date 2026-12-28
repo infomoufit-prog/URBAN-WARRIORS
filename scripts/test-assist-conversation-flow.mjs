@@ -26,6 +26,9 @@ assert.deepEqual(extractConversationLabels([{key:'nombre',label:'Nombre'}],'Nomb
 const {extractFinanceFields,nativeGuideOnlyIntent}=await import('../web/js/core/assist-conversation-flow.js');
 assert.deepEqual(extractFinanceFields('Crea un cargo de 30 euros a Ana Fixture por material'),{amount:'30',buyerHint:'Ana Fixture',concept:'material'});
 assert.deepEqual(extractFinanceFields('Crea cargo alumno: Ana Fixture, concepto: Guantes, importe: 30 €'),{amount:'30',buyerHint:'Ana Fixture',concept:'Guantes'});
+assert.deepEqual(extractFinanceFields('Crea un cargo para la alumna Ana Fixture de 35 euros por cuota especial'),{amount:'35',buyerHint:'Ana Fixture',concept:'cuota especial'});
+assert.deepEqual(extractFinanceFields('Crea un cobro puntual de 35 € por material para el alumno Ana Fixture'),{amount:'35',buyerHint:'Ana Fixture',concept:'material'});
+assert.equal(extractFinanceFields('Crea un cargo de 35 € por material para Ana y luego envía aviso').buyerHint,undefined);
 assert.equal(extractFinanceFields('Crea cargo concepto: A; concepto: B').concept,undefined);
 assert.equal(extractFinanceFields('Crea cargo alumno: 00000000-0000-4000-8000-000000000001').buyerHint,undefined);
 assert.equal(nativeGuideOnlyIntent('Crear un grupo'),'group');assert.equal(nativeGuideOnlyIntent('Crear un evento'),'event');assert.equal(nativeGuideOnlyIntent('Invitar alumno'),'invite');assert.equal(nativeGuideOnlyIntent('No crear grupo'),'');

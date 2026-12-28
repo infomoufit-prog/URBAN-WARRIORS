@@ -21,13 +21,16 @@ export async function eventModelRpc(args,actorId,valid,name='app_kx_event_model_
 
 // Existing private club write, but freeze the club and token after the runtime
 // contract and session refresh. Never retry under a later signed-in actor.
-export async function saveInternalEventScoped(payload,{clubId,actorId,requestId,valid}){
+export async function saveInternalEventScoped(payload,scope){return mutateInternalEventScoped('evento.guardar',payload,scope);}
+const privateEventOperations=new Set(['evento.guardar','evento.participante.externo','evento.inscripcion.solicitar','evento.inscripcion.estado','evento.inscripcion.baja','evento.combate.guardar','evento.combate.eliminar']);
+export async function mutateInternalEventScoped(operation,payload,{clubId,actorId,requestId,valid}){
+ if(!privateEventOperations.has(operation))throw Error('EVENT_CONTEXT_CHANGED');
  const assert=()=>{if(!clubId||!requestId||!valid()||client.session?.user?.id!==actorId||!client.session?.access_token)throw Error('EVENT_CONTEXT_CHANGED');};
  assert();await backend.contract();assert();await client.fresh();assert();
  const release=window.UW_CONFIG?.release;if(!/^app_mutate_v[0-9]+$/.test(release?.mutationEndpoint||''))throw Error('EVENT_MODEL_UNAVAILABLE');
- const response=await fetch(client.url+'/rest/v1/rpc/'+release.mutationEndpoint,{method:'POST',headers:{apikey:client.key,'Content-Type':'application/json',Authorization:'Bearer '+client.session.access_token},body:JSON.stringify({p_operation:'evento.guardar',p_payload:{...payload,club_id:clubId},p_request_id:requestId}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});
+ const response=await fetch(client.url+'/rest/v1/rpc/'+release.mutationEndpoint,{method:'POST',headers:{apikey:client.key,'Content-Type':'application/json',Authorization:'Bearer '+client.session.access_token},body:JSON.stringify({p_operation:operation,p_payload:{...payload,club_id:clubId},p_request_id:requestId}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});
  assert();if(!response.ok)throw Error('EVENT_MODEL_UNAVAILABLE');
- const out=await response.json();assert();if(out?.ok!==true||out.backend_version!==release.backendVersion||out.operation!=='evento.guardar'||out.request_id!==requestId||!out.data)throw Error('EVENT_MODEL_UNVERIFIED');
+ const out=await response.json();assert();if(out?.ok!==true||out.backend_version!==release.backendVersion||out.operation!==operation||out.request_id!==requestId||!out.data)throw Error('EVENT_MODEL_UNVERIFIED');
  return out.data;
 }
 

@@ -1,0 +1,65 @@
+name: KOMBAX Finance and Assist 20235 review
+on:
+  push:
+    branches: [review/finance-assist-20235-20261228]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run release:build
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1 puppeteer-core@24.4.0
+      - name: Finance and Assist flows using synthetic data only
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_PUPPETEER_PATH="$RUNNER_TEMP/kx-browser/node_modules/puppeteer-core"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-club-federation-document-intake-browser.cjs
+          node scripts/test-club-fighter-urban-browser.cjs
+          node scripts/test-enrollment-sheet-20235-browser.cjs
+          node scripts/test-event-team-20235-browser.cjs
+          node scripts/test-event-ops-20235-browser.cjs
+          node scripts/test-club-event-cover-20235-browser.cjs
+          node scripts/test-private-club-event-20235-browser.cjs
+          node scripts/test-event-professional-participation-browser.cjs
+          node scripts/test-event-information-groups-browser.cjs
+          node scripts/test-assist-fee-void-browser.cjs
+          node scripts/test-assist-event-draft-browser.cjs
+          node scripts/test-assist-private-archive-browser.cjs
+          node scripts/test-club-card-qr-persist-browser.cjs
+          node scripts/test-qr-reader-center-browser.cjs
+          node scripts/test-finance-focus-return-browser.cjs
+          node scripts/test-finance-premium-fee-void-browser.cjs
+          node scripts/test-manual-reconciliation-browser.cjs
+          node scripts/test-oneoff-transfer-setup-browser.cjs
+          node tests/test-oneoff-collection-browser.cjs
+          node scripts/test-muse-finance-workspace-browser.cjs
+          node scripts/test-assist-finance-chat-browser.cjs
+          node scripts/test-assist-request-routing-browser.cjs
+          node scripts/test-assist-conversation-browser.cjs
+          node scripts/test-oneoff-receipt-history-browser.cjs
+          node scripts/test-club-receipt-landscape-browser.cjs

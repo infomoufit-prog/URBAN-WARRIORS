@@ -39,6 +39,16 @@ function dedupeRead(key,loader){
 }
 function contractKey(session){return JSON.stringify([accountContextKey(session),cfg.release.backendVersion,cfg.release.schemaEpoch,cfg.release.mutationEndpoint])}
 function clearContractCache(){contractCache.clear();}
+// A successful focus refresh can return an identical identity in a new object.
+// Preserve the original session only if its entire JSON snapshot is equivalent.
+// Consumers intentionally use object identity to reject stale controls.
+function sessionSnapshot(value){
+  if(Array.isArray(value))return value.map(sessionSnapshot);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(key=>[key,sessionSnapshot(value[key])]));
+  return value;
+}
+function sameSessionSnapshot(a,b){return JSON.stringify(sessionSnapshot(a))===JSON.stringify(sessionSnapshot(b));}
+
 
 function persistSession(session){
   const before=accountContextKey(state.session);
@@ -597,7 +607,21 @@ export const backend={
   },
   async refreshClubAccess(){
     const prior=state.session;if(!prior?.club_id||prior.support_mode)return prior;
-    try{await client.fresh();const fresh=await identityFromAuth(client.session.user,prior.club.slug);if(fresh.rol!==prior.rol){invalidateCache(`${prior.club_id}:${prior.id}:`);state.clearTenantState();state.setCapabilities([]);clearContractCache();await this.contract(fresh);}persistSession(fresh);return fresh;}catch(error){state.clearTenantState();state.setCapabilities([]);clearContractCache();await this.switchGlobal().catch(()=>this.signOut());return state.session;}
+    try{
+      await client.fresh();
+      if(state.session!==prior)return state.session;
+      const fresh=await identityFromAuth(client.session.user,prior.club.slug);
+      if(state.session!==prior)return state.session;
+      if(sameSessionSnapshot(prior,fresh))return prior;
+      if(accountContextKey(fresh)!==accountContextKey(prior)||!sameSessionSnapshot(fresh.roles,prior.roles)||fresh.coordinacion!==prior.coordinacion){
+        invalidateCache(`${prior.club_id}:${prior.id}:`);state.clearTenantState();state.setCapabilities([]);clearContractCache();await this.contract(fresh);
+        if(state.session!==prior)return state.session;
+      }
+      persistSession(fresh);return fresh;
+    }catch(error){
+      if(state.session!==prior)return state.session;
+      state.clearTenantState();state.setCapabilities([]);clearContractCache();await this.switchGlobal().catch(()=>this.signOut());return state.session;
+    }
   },
   async accountClubs(){
     if(!client.session?.access_token||!state.session?.id)throw new AuthExpiredError();

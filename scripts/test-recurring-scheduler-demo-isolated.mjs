@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PGlite} from '@electric-sql/pglite';
+const db=new PGlite(),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const club=id(1),foreign=id(2),actor=id(3),other=id(4),member=id(5),otherMember=id(6),rule=id(7),otherRule=id(8);
+const base='supabase/migration_archive/R306_no_ejecutar/';
+const source=n=>readFileSync(base+({143:'143_kombax_finance_premium_v2_20079.sql',146:'146_kombax_finance_premium_qa_v2_20082.sql',148:'148_kombax_finance_premium_final_gate_20083.sql',149:'149_kombax_security_go_live_20084.sql'})[n],'utf8');
+const fn=(n,name)=>{const s=source(n),begin=s.indexOf('create or replace function '+name+'(');assert.ok(begin>=0);return s.slice(begin,s.indexOf('$$;',begin)+3);};
+const e=x=>db.exec(x), q=async(x,args=[])=>db.query(x,args), one=async(x,args=[])=>(await q(x,args)).rows[0].v;
+try{
+ await e(`create role anon;create role authenticated;create role service_role;create schema auth;create schema private;
+ create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+ create function auth.jwt() returns jsonb language sql stable as $$select jsonb_build_object('role',current_setting('request.jwt.claim.role',true))$$;
+ create table public.fixture_memberships(club_id uuid,user_id uuid,role text);
+ create function public.tiene_rol_club(p_club uuid,VARIADIC roles text[]) returns bool language sql stable as $$select exists(select 1 from public.fixture_memberships where club_id=p_club and user_id=auth.uid() and role=any(roles))$$;
+ create table public.clubes(id uuid primary key,activo bool);
+ create table public.perfiles(id uuid primary key);
+ create table public.tarifas(club_id uuid,id uuid,primary key(club_id,id));
+ create table public.socios(club_id uuid,id uuid,estado text,fecha_alta date,perfil_id uuid,primary key(club_id,id));
+ create table public.grupos(club_id uuid,id uuid,primary key(club_id,id));
+ create table public.disciplinas(club_id uuid,id uuid,primary key(club_id,id));
+ create table public.socio_disciplinas(club_id uuid,grupo_id uuid,disciplina_id uuid,socio_id uuid,activa bool,fecha_inicio date,fecha_fin date);
+ create table public.config_club(club_id uuid,clave text,valor jsonb,primary key(club_id,clave));
+ create table public.kombax_security_settings_v149(singleton bool primary key,pilot_security_enabled bool);
+ create table public.cuotas(id uuid primary key default gen_random_uuid(),club_id uuid,socio_id uuid,tarifa_id uuid,periodo date,concepto text,concepto_publico text,importe numeric,vencimiento date,estado text,origen text);
+ create table public.tutores_socios(id uuid,club_id uuid,socio_id uuid,tutor_perfil_id uuid,contacto_principal bool);
+ create table public.notificaciones(club_id uuid,perfil_id uuid,rol_destino text,clave text,tipo text,titulo text,cuerpo text,ruta text,datos jsonb,creada_por uuid);
+ create unique index notice_unique on public.notificaciones(club_id,perfil_id,clave) where clave is not null and perfil_id is not null;
+ create table public.pagos(id uuid);create table public.recibos_cuota(id uuid);`);
+ const base143=source(143);
+ await e(base143.slice(base143.indexOf('create table if not exists public.reglas_cobro ('),base143.indexOf('create index if not exists idx_cuotas_regla_v143')));
+ for(const name of ['private.finance_flag_v143','private.finance_cycle_v143','private.finance_recipients_v143'])await e(fn(143,name));
+ for(const [n,suffix] of [[143,'pre_qa_146'],[146,'pre_final_148'],[148,'pre_security_149']])await e(fn(n,'public.procesar_cargos_recurrentes').replace('public.procesar_cargos_recurrentes(','public.procesar_cargos_recurrentes_'+suffix+'('));
+ await e(fn(149,'public.procesar_cargos_recurrentes'));
+ await e(`revoke all on function public.procesar_cargos_recurrentes(date,uuid,boolean,boolean) from public,anon;
+ grant execute on function public.procesar_cargos_recurrentes(date,uuid,boolean,boolean) to authenticated,service_role;
+ insert into public.clubes values ('${club}',true),('${foreign}',true);
+ insert into public.perfiles values('${actor}'),('${other}');
+ insert into public.socios values('${club}','${member}','activo','2026-12-01','${actor}'),('${foreign}','${otherMember}','activo','2026-12-01','${other}');
+ insert into public.fixture_memberships values('${club}','${actor}','direccion'),('${foreign}','${other}','direccion');
+ insert into public.kombax_security_settings_v149 values(true,false);
+ insert into public.config_club select c.id, k, case when k='finance_v2_enabled' then 'true'::jsonb else 'false'::jsonb end from clubes c cross join unnest(array['finance_v2_enabled','finance_recurring_enabled','finance_qa_shadow_approved','finance_pilot_live_enabled']) k;
+ insert into public.reglas_cobro(id,club_id,nombre,concepto,categoria,importe,periodicidad,fecha_inicio,dia_generacion,dia_vencimiento,zona_horaria,activa) values
+ ('${rule}','${club}','Fixture club monthly','Fixture monthly','cuota',35,'mensual','2026-12-01',1,10,'Europe/Madrid',true),
+ ('${otherRule}','${foreign}','Fixture other monthly','Fixture other','cuota',99,'mensual','2026-12-01',1,10,'Europe/Madrid',true);
+ insert into public.reglas_cobro_destinatarios(club_id,regla_id,tipo,socio_id) values('${club}','${rule}','socio','${member}'),('${foreign}','${otherRule}','socio','${otherMember}');`);
+ const as=async (role,uid='')=>{await e('reset role');await q("select set_config('request.jwt.claim.role',$1,false),set_config('request.jwt.claim.sub',$2,false)",[role,uid]);await e('set role '+role);};
+ const run=(target=club,shadow=false,date='2026-12-01')=>one('select public.procesar_cargos_recurrentes($1::date,$2,$3,false) v',[date,target,shadow]);
+ // Use fixture-only flags; nothing runs against production. The clock is an explicit test cycle, not a payment date.
+ await as('service_role');assert.equal((await run()).reason,'security_pilot_enabled=false');
+ await e('reset role;update public.kombax_security_settings_v149 set pilot_security_enabled=true');await as('service_role');assert.equal((await run()).reason,'finance_recurring_enabled=false');
+ await e(`reset role;update public.config_club set valor='true' where club_id='${club}' and clave='finance_recurring_enabled'`);await as('service_role');assert.equal((await run()).reason,'finance_qa_shadow_approved=false');
+ await as('authenticated',actor);const preview1=await run(club,true),preview2=await run(club,true);assert.equal(preview1.cargos_simulados,1);assert.deepEqual(preview1.preview,preview2.preview);assert.equal(preview1.importe_total,35);
+ await e('reset role');assert.equal(await one('select count(*)::int v from public.cuotas'),0);
+ await e(`update public.config_club set valor='true' where club_id='${club}' and clave='finance_qa_shadow_approved'`);await as('service_role');assert.equal((await run()).reason,'finance_pilot_live_enabled=false');
+ await e(`reset role;update public.config_club set valor='true' where club_id='${club}' and clave='finance_pilot_live_enabled'`);
+ await as('authenticated',other);await assert.rejects(()=>run(),/FINANCE_V2_PROCESS_FORBIDDEN/);
+ await as('service_role');const first=await run(),second=await run();assert.equal(first.ok,true);assert.equal(first.cargos_creados,1);assert.equal(second.ok,true);assert.equal(second.cargos_creados,0);assert.equal(second.cargos_existentes,1);assert.equal((await run(foreign)).reason,'finance_recurring_enabled=false');
+ await e('reset role');const row=(await q('select club_id,socio_id,importe,periodo,vencimiento,estado,generado_automaticamente from public.cuotas')).rows;
+ assert.deepEqual(row,[{club_id:club,socio_id:member,importe:'35.00',periodo:new Date('2026-12-01T00:00:00.000Z'),vencimiento:new Date('2026-12-10T00:00:00.000Z'),estado:'pendiente',generado_automaticamente:true}]);
+ assert.equal(await one('select count(*)::int v from public.notificaciones'),2);assert.equal(await one('select count(*)::int v from public.pagos'),0);assert.equal(await one('select count(*)::int v from public.recibos_cuota'),0);
+ await e(`update public.config_club set valor='false' where club_id='${club}' and clave='finance_recurring_enabled'`);await as('service_role');assert.equal((await run(club,false,'2027-01-01')).reason,'finance_recurring_enabled=false');
+ await as('anon');await assert.rejects(()=>run(),/permission denied/);
+ console.log('PASS isolated recurrence real engine: security+3 gates, equivalent shadows, scoped authorized service scheduler, 35 pending once, rerun dedup, no payments/receipts, pause, cross-tenant and anon deny');
+}finally{await db.close();}

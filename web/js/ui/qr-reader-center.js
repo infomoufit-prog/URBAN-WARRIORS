@@ -21,7 +21,7 @@ const labels={sport_id:'sportId',club_card:'clubCard',event_ticket:'tickets'};
 const help={sport_id:'sportHelp',club_card:'clubHelp',event_ticket:'ticketHelp'};
 const clubEnabled=()=>releaseReady('privateClubCards')&&releaseReady('privateClubCardWithdrawals');
 
-export function openQrReaderCenter(){
+export function openQrReaderCenter({initialMode=null}={}){
  const valid=captureCommerceContext(),modes=qrReaderModes(state.session,clubEnabled());
  if(!valid()||!modes.length)return;
  const modal=openDetail({title:C('title'),subtitle:C('intro'),width:'720px',closeMode:'back',body:`<div class="row-actions" role="group" aria-label="${text('title')}">${modes.map(mode=>`<button class="btn btn-ghost" type="button" aria-pressed="false" data-kx-qr-mode="${mode}">${icon(mode==='event_ticket'?'checkin':'idCard',{size:17})} ${text(labels[mode])}</button>`).join('')}</div><div data-kx-qr-content></div>`});
@@ -124,5 +124,6 @@ export function openQrReaderCenter(){
   host.querySelectorAll('[data-kx-qr-mode]').forEach(x=>{x.setAttribute('aria-pressed',String(x===button));x.classList.toggle('btn-primary',x===button);x.classList.toggle('btn-ghost',x!==button);});
   if(mode==='event_ticket')void tickets(epoch);else credential(mode,epoch);
  }));
+ if(modes.includes(initialMode))host.querySelector(`[data-kx-qr-mode="${initialMode}"]`)?.click();
  return modal;
 }

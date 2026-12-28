@@ -1,4 +1,4 @@
-import {saveInternalEventScoped} from './event-model-rpc.js';
+import {saveInternalEventScoped,mutateInternalEventScoped} from './event-model-rpc.js';
 import {showcaseInquiryScopedRpc} from './showcase-inquiry-rpc.js';
 import {showcaseDraftScopedRpc} from './showcase-draft-scoped-rpc.js';
 import {inspectMigrationFiles} from './assist-attachments.js';
@@ -35,6 +35,7 @@ function invalidateEventMediaUrl(mediaId){const prefix=`${String(mediaId||'')}:`
 
 async function read(table,query){return backend.select(table,query)}
 async function mutation(op,payload,options){const out=await backend.mutate(op,payload,options);invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);return out}
+const privateEventMutation=(op,payload,scope)=>scope?mutateInternalEventScoped(op,payload,scope).then(out=>{invalidateCache(scope.clubId+':'+scope.actorId+':');return out;}):mutation(op,payload);
 const cachedRead=(suffix,loader,ttl=45000,force=false)=>cached(tenantKey(session(),suffix),loader,{ttl,force});
 async function enrichEventTicketing(rows=[]){
   const list=Array.isArray(rows)?rows:[];const ids=[...new Set(list.map(x=>x?.id).filter(Boolean))];if(!ids.length)return list;
@@ -1066,12 +1067,12 @@ export const repos={
     fights:(evento_id)=>backend.readRpc('app_evento_combates_visibles_v033',{p_club_id:session()?.club_id,p_evento_id:evento_id}),
     save:(p,scope=null)=>{const payload={id:p.id||null,disciplina_id:p.disciplina_id||null,nombre:p.nombre,descripcion:p.descripcion||'',fecha:p.fecha,hora_inicio:p.hora_inicio||null,hora_fin:p.hora_fin||null,lugar:p.lugar||'',organizador:p.organizador||'',fecha_limite_inscripcion:p.fecha_limite_inscripcion||null,estado:p.estado||'borrador',edad_min:p.edad_min===''||p.edad_min==null?null:Number(p.edad_min),edad_max:p.edad_max===''||p.edad_max==null?null:Number(p.edad_max),peso_min:p.peso_min===''||p.peso_min==null?null:Number(p.peso_min),peso_max:p.peso_max===''||p.peso_max==null?null:Number(p.peso_max),categoria_texto:p.categoria_texto||'',grado_minimo_texto:p.grado_minimo_texto||'',documentacion_requerida:p.documentacion_requerida||'',autorizacion_requerida:p.autorizacion_requerida===true,cuota_inscripcion:p.cuota_inscripcion===''||p.cuota_inscripcion==null?null:Number(p.cuota_inscripcion),observaciones_requisitos:p.observaciones_requisitos||''};return scope?saveInternalEventScoped(payload,scope).then(out=>{invalidateCache(scope.clubId+':'+scope.actorId+':');return out;}):mutation('evento.guardar',payload);},
     setStatus:(evento_id,estado)=>mutation('evento.estado',{evento_id,estado}),
-    saveExternal:(p)=>mutation('evento.participante.externo',{id:p.id||null,evento_id:p.evento_id,nombre:p.nombre,apellidos:p.apellidos||'',club_origen:p.club_origen||'',disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',peso:p.peso===''||p.peso==null?null:Number(p.peso),grado_texto:p.grado_texto||'',edad:p.edad===''||p.edad==null?null:Number(p.edad),observaciones:p.observaciones||''}),
-    requestRegistration:(p)=>mutation('evento.inscripcion.solicitar',{evento_id:p.evento_id,socio_id:p.socio_id,disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',peso:p.peso===''||p.peso==null?null:Number(p.peso),grado_texto:p.grado_texto||'',observaciones:p.observaciones||''}),
-    setRegistrationStatus:(participante_id,estado,observaciones='')=>mutation('evento.inscripcion.estado',{participante_id,estado,observaciones}),
-    withdraw:(participante_id,observaciones='')=>mutation('evento.inscripcion.baja',{participante_id,observaciones}),
-    saveFight:(p)=>mutation('evento.combate.guardar',{id:p.id||null,evento_id:p.evento_id,participante_a_id:p.participante_a_id,participante_b_id:p.participante_b_id,disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',tatami_ring:p.tatami_ring||'',orden:p.orden===''||p.orden==null?null:Number(p.orden),hora_aprox:p.hora_aprox||null,estado:p.estado||'pendiente',resultado:p.resultado||'',ganador_participante_id:p.ganador_participante_id||null,observaciones:p.observaciones||''}),
-    deleteFight:(combate_id)=>mutation('evento.combate.eliminar',{combate_id})
+    saveExternal:(p,scope=null)=>privateEventMutation('evento.participante.externo',{id:p.id||null,evento_id:p.evento_id,nombre:p.nombre,apellidos:p.apellidos||'',club_origen:p.club_origen||'',disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',peso:p.peso===''||p.peso==null?null:Number(p.peso),grado_texto:p.grado_texto||'',edad:p.edad===''||p.edad==null?null:Number(p.edad),observaciones:p.observaciones||''},scope),
+    requestRegistration:(p,scope=null)=>privateEventMutation('evento.inscripcion.solicitar',{evento_id:p.evento_id,socio_id:p.socio_id,disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',peso:p.peso===''||p.peso==null?null:Number(p.peso),grado_texto:p.grado_texto||'',observaciones:p.observaciones||''},scope),
+    setRegistrationStatus:(participante_id,estado,observaciones='',scope=null)=>privateEventMutation('evento.inscripcion.estado',{participante_id,estado,observaciones},scope),
+    withdraw:(participante_id,observaciones='',scope=null)=>privateEventMutation('evento.inscripcion.baja',{participante_id,observaciones},scope),
+    saveFight:(p,scope=null)=>privateEventMutation('evento.combate.guardar',{id:p.id||null,evento_id:p.evento_id,participante_a_id:p.participante_a_id,participante_b_id:p.participante_b_id,disciplina_texto:p.disciplina_texto||'',categoria_texto:p.categoria_texto||'',tatami_ring:p.tatami_ring||'',orden:p.orden===''||p.orden==null?null:Number(p.orden),hora_aprox:p.hora_aprox||null,estado:p.estado||'pendiente',resultado:p.resultado||'',ganador_participante_id:p.ganador_participante_id||null,observaciones:p.observaciones||''},scope),
+    deleteFight:(combate_id,scope=null)=>privateEventMutation('evento.combate.eliminar',{combate_id},scope)
   },
   community:{
     async listPage(cursor=null,limit=20){
@@ -1505,8 +1506,8 @@ export const repos={
     measurements:(preparation_id,limit=120)=>backend.globalReadRpc('app_kombax_weight_measurements_v216',{p_preparation_id:preparation_id,p_limit:Math.min(500,Math.max(1,Number(limit)||120))}),
     candidates:(preparation_id)=>backend.globalReadRpc('app_kombax_preparation_candidates_v216',{p_preparation_id:preparation_id}),
     eventRoster:(event_source,event_id)=>backend.globalReadRpc('app_kombax_event_preparation_roster_v218',{p_event_source:event_source,p_event_id:event_id}),
-    registrationMutate:(operation,payload={})=>backend.globalWriteRpc('app_kombax_event_preparation_mutate_v218',{p_operation:operation,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
-    mutate:(operation,payload={})=>backend.globalWriteRpc('app_kombax_preparation_mutate_v216',{p_operation:operation,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`}),
+    registrationMutate:(operation,payload={},valid=null)=>backend.globalWriteRpc('app_kombax_event_preparation_mutate_v218',{p_operation:operation,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`},valid),
+    mutate:(operation,payload={},valid=null)=>backend.globalWriteRpc('app_kombax_preparation_mutate_v216',{p_operation:operation,p_payload:payload,p_request_id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`},valid),
     async uploadEvidence(preparation_id,measurement_id,file){
       if(!file||!file.size)return null;if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Usa JPG, PNG o WEBP.');
       const prepared=await optimizeImage(file,{maxEdge:1600,maxBytes:4*1024*1024});if(prepared.file.size>5*1024*1024)throw new Error('La imagen supera 5 MB.');

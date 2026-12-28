@@ -5,12 +5,13 @@ import {canUseClubChargeShortcut} from './kombax-quick-access.js';
 import {accountContextKey} from './account-context.js';
 const UUID=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i;
 export const chargeCategories=['cuota','matricula','licencia','material','competicion','evento','desplazamiento','otro'];
-export const financeChatIds=['club.charge.oneoff','club.charge.member','club.charge.recurring'];
+export const financeChatIds=['club.charge.oneoff','club.charge.member','club.charge.recurring','club.charge.void'];
 const denied=()=>{throw Error('KX_ASSIST_FINANCE_DENIED');};
 const invalid=()=>{throw Error('KX_ASSIST_FINANCE_INVALID');};
 export function financeChatScope(context,workflowId){
  const {session,tenantRef}=context||{},club=session?.club_id,role=session?.rol;
  if(!session?.id||!financeChatIds.includes(workflowId)||!UUID.test(String(club||''))||tenantRef!=='club:'+club||!canUseClubChargeShortcut(session)||session.platform_legal_required||session.birth_date_required||session.scope==='platform-admin'||session.scope==='owner-support'||session.scope==='kombax'||session.active_club_role&&session.active_club_role!==role||!['direccion','secretaria','economia'].includes(role))return null;
+ if(workflowId==='club.charge.void'&&!['direccion','economia'].includes(role))return null;
  if(workflowId==='club.charge.oneoff'&&!releaseReady('oneoffCollections'))return null;
  if(workflowId==='club.charge.recurring'&&!releaseReady('assistFinanceRecurrence20232'))return null;
  return {club,actor:session.id,role,key:accountContextKey(session),workflowId};
