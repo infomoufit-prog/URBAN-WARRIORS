@@ -1,7 +1,7 @@
 # Escaneo de secretos del candidato KOMBAX 20234
 Build: 20234
-Commit analizado: c3721235d123ffa684bb5b053426e8594078cd90
-Huella SHA256 de cobertura: 1ded3ebf57e9d81dd975b05dac7f47e28b836b509de0fdc065718c2a01fdb1f7
+Commit analizado: c94b9a794b8bdf30561fe3d49a964c949d0036b6
+Huella SHA256 de cobertura: 52b5804da90f77dfa8b9331da8ef81b45b592e5a0a06b3904d2f2900f6649b3a
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 7770 archivos rastreados, 6777 UTF-8 escaneados, 993 binarios inventariados; huella del árbol sincronizado salvo el informe.
