@@ -26,7 +26,7 @@ export function openMemberClubLinkResolution(request,reload){
   const contextValid=()=>!closed&&!stale&&openingContext===accountContextKey(state.session)&&state.route===openingRoute&&has(state.session,'member')&&!state.session?.support_mode;
   const assertContext=()=>{if(!contextValid())throw Error('KOMBAX_CONTEXT_CHANGED');};
   const modal=openForm({
-    title:L(0),subtitle:L(1),fields:[
+    title:L(0)+(request.account_name?' · '+String(request.account_name):''),subtitle:L(1),fields:[
       {name:'decision',label:L(2),type:'select',required:true,full:true,options:[{value:'existing',label:L(3)},{value:'new',label:L(4)}]},
       {name:'query',label:L(5),maxLength:120,full:true},
       {name:'socio_id',label:L(7),type:'select',full:true,options:[]},
@@ -40,8 +40,8 @@ export function openMemberClubLinkResolution(request,reload){
       if(values.decision==='new'&&request.target_socio_id)throw Error('KOMBAX_MEMBER_EXPLICIT_TARGET_REQUIRED');
       const out=await repos.kombaxMemberships.resolveMemberClubLink(threadId,target);
       assertContext();
-      if(out?.ok!==true||out.estado!=='aprobada'||out.club_id!==clubId||out.thread_id!==threadId||!uuid(out.socio_id)||(target&&out.socio_id!==target))throw Error('KOMBAX_LINK_RESULT_UNCONFIRMED');
-      toast(target?L(14):L(15));await reload();
+      if(out?.ok!==true||out.estado!=='aprobada'||out.club_id!==clubId||out.thread_id!==threadId||!uuid(out.socio_id)||typeof out.membership_created!=='boolean'||(target&&out.socio_id!==target)||(target&&out.membership_created))throw Error('KOMBAX_LINK_RESULT_UNCONFIRMED');
+      toast(out.membership_created?L(15):L(14));await reload();
     }
   });
   const form=modal.form,wrap=modal.wrap,decision=form.elements.decision,query=form.elements.query,target=form.elements.socio_id,confirmed=form.elements.identity_confirmed,submit=wrap.querySelector('#modal-submit');

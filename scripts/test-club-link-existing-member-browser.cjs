@@ -31,7 +31,7 @@ repos.kombaxMemberships.memberLinkCandidates=async(id,query,offset)=>{
 repos.kombaxMemberships.resolveMemberClubLink=async(id,target)=>{
  window.qa.writes.push({id,target});
  if(window.qa.fail)throw Error('KOMBAX_SELECTED_STUDENT_NOT_FOUND');
- return {ok:true,estado:'aprobada',club_id:club,thread_id:id,socio_id:target||u(50)};
+ return {ok:true,estado:'aprobada',club_id:club,thread_id:id,socio_id:target||u(50),membership_created:!target};
 };
 await renderMembers();window.qaReady=true;
 `;

@@ -24,6 +24,7 @@ try{
  // Exact production precondition must pass before any schema change.
  await db.exec(migration);
  ok('existing resolution permission unchanged',await q("select has_function_privilege('authenticated','public.app_kombax_club_link_resolve_r307(uuid,boolean,uuid)','execute') and not has_function_privilege('anon','public.app_kombax_club_link_resolve_r307(uuid,boolean,uuid)','execute') v"));
+ ok('unique club/account index present',await q("select count(*)=1 v from pg_indexes where schemaname='public' and indexname='kx_socios_one_account_per_club_r20234'"));
  ok('candidate RPC restricted to authenticated',await q("select has_function_privilege('authenticated','public.app_kx_club_link_candidates_r20234(uuid,text,integer)','execute') and not has_function_privilege('anon','public.app_kx_club_link_candidates_r20234(uuid,text,integer)','execute') and not has_function_privilege('service_role','public.app_kx_club_link_candidates_r20234(uuid,text,integer)','execute') v"));
  const hist=u(99),thread=u(98),t2=u(97),foreign=u(96),inactive=u(95),wrongDOB=u(94),wrongEmail=u(93),otherAccount=u(92),wrongBound=u(91);
  await db.exec(`insert into socios(id,club_id,estado,nombre,apellidos,telefono,kombax_acceso_estado) values('${hist}','${club}','activo','Adult','QA','+34000000123','sin_activar'),('${foreign}','${other}','activo','Outside','QA','+34000000456','sin_activar'),('${inactive}','${club}','baja','Inactive','QA',null,'sin_activar'),('${wrongDOB}','${club}','activo','Mismatch DOB','QA',null,'sin_activar'),('${wrongEmail}','${club}','activo','Mismatch Email','QA',null,'sin_activar'),('${wrongBound}','${club}','activo','Other linked','QA',null,'activo');
@@ -48,11 +49,14 @@ try{
  ok('all failed operations preserve open request and no membership',await q("select estado='abierta' v from kombax_club_interest_threads_r58 where id=$1",[thread])&&await q('select count(*)=0 v from socios where club_id=$1 and perfil_id=$2',[club,adult]));
  await db.exec(`insert into socios(id,club_id,estado,nombre,apellidos,email,kombax_acceso_estado) values('${u(88)}','${club}','activo','Different name','QA','adult@example.invalid','sin_activar');`);
  await fail('exact email in another record cannot be ignored to create or mis-link',()=>resolve(thread,hist),/EXPLICIT_EXISTING_STUDENT_REVIEW_REQUIRED/);
+ await db.query('update socios set perfil_id=$1 where id=$2',[otherAccount,u(88)]);
+ await fail('exact email already attached to other account cannot be mis-linked',()=>resolve(thread,hist),/EMAIL_MISMATCH/);
  await db.query('delete from socios where id=$1',[u(88)]);
  const linked=await resolve(thread,hist);
- ok('existing record linked by its exact id',linked.socio_id===hist&&await q('select perfil_id::text v from socios where id=$1',[hist])===adult);
+ ok('existing record linked by its exact id',linked.membership_created===false&&linked.socio_id===hist&&await q('select perfil_id::text v from socios where id=$1',[hist])===adult);
  ok('same historical ficha retains all 3 records and original phone',await q('select count(*)=3 v from qa_history where socio_id=$1',[hist])&&await q('select telefono v from socios where id=$1',[hist])==='+34000000123');
  await fail('repeat approval denied',()=>resolve(thread,hist),/ALREADY_RESOLVED/);
+ await assert.rejects(db.exec(`insert into socios(club_id,perfil_id,nombre,apellidos,estado) values('${club}','${adult}','Duplicate','QA','activo')`),/duplicate key/);ok('unique index rejects competing linked record',true);
  await fail('resolved thread candidates denied',()=>candidates(thread),/NOT_FOUND/);
  // Explicit target on request cannot be ignored or changed.
  await db.query('update kombax_club_interest_threads_r58 set target_socio_id=$1 where id=$2',[child,t2]);
@@ -61,7 +65,11 @@ try{
  await db.query('update kombax_club_interest_threads_r58 set target_socio_id=null where id=$1',[t2]);
  await db.exec(`insert into socios(id,club_id,estado,nombre,apellidos,email,kombax_acceso_estado) values('${u(87)}','${club}','activo','Youth','QA','verified-other-person@fixture-kombax.invalid','sin_activar');`);
  const created=await resolve(t2,null);
- ok('new ficha allowed for distinct homonym with different email',created.socio_id!==hist&&await q('select count(*)=1 v from socios where club_id=$1 and perfil_id=$2',[club,youth]));
+ ok('new ficha allowed for distinct homonym with different email',created.membership_created===true&&created.socio_id!==hist&&await q('select count(*)=1 v from socios where club_id=$1 and perfil_id=$2',[club,youth]));
+ // A stale member request after another path has linked the account reuses the same row.
+ await db.query("update kombax_club_interest_threads_r58 set estado='abierta',target_socio_id=null where id=$1",[thread]);
+ const reused=await resolve(thread,null);
+ ok('already-linked account reuses its record even on new selection',reused.membership_created===false&&reused.socio_id===hist);
  // Family flow and minor protection retain the original behavior.
  const tutorThread=u(85);await db.exec(`insert into kombax_club_interest_threads_r58(id,club_id,account_id,estado,request_kind) values('${tutorThread}','${other}','${adult}','abierta','family');insert into miembros_club values('${other}','${owner}','direccion',true,false);`);
  await fail('family continues requiring an explicit target',()=>resolve(tutorThread,null),/FAMILY_EXPLICIT_TARGET_REQUIRED/);

@@ -5,14 +5,23 @@ DO $$ BEGIN
  IF (select md5(prosrc) from pg_proc where oid='public.app_kombax_club_link_resolve_r307(uuid,boolean,uuid)'::regprocedure) IS DISTINCT FROM 'f8003a7d1ea4e435ac6a472be8385714' THEN
   RAISE EXCEPTION 'KOMBAX_LINK_RESOLVE_SOURCE_DRIFT';
  END IF;
-END $$;
+END $;
+-- One personal account has one administrative student record per club. Unlinked
+-- records remain nullable and tutor relationships stay in their own table.
+-- Refuse migration rather than merging or rewriting any historical duplicates.
+DO $ BEGIN
+ IF EXISTS(select 1 from public.socios where perfil_id is not null group by club_id,perfil_id having count(*)>1) THEN
+  RAISE EXCEPTION 'KOMBAX_DUPLICATE_LINKED_STUDENTS_REVIEW_REQUIRED';
+ END IF;
+END $;
+CREATE UNIQUE INDEX kx_socios_one_account_per_club_r20234 ON public.socios(club_id,perfil_id) WHERE perfil_id IS NOT NULL;
 CREATE OR REPLACE FUNCTION public.app_kombax_club_link_resolve_r307(p_thread_id uuid, p_approve boolean, p_socio_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'auth'
 AS $function$
-declare v_uid uuid:=auth.uid();v_thread public.kombax_club_interest_threads_r58;v_account uuid;v_email text;v_confirmed timestamptz;v_profile public.perfiles;v_socio public.socios;v_other uuid;v_mode text;v_birth date;
+declare v_uid uuid:=auth.uid();v_thread public.kombax_club_interest_threads_r58;v_account uuid;v_email text;v_confirmed timestamptz;v_profile public.perfiles;v_socio public.socios;v_other uuid;v_mode text;v_birth date;v_created boolean:=false;
 begin
   if v_uid is null then raise exception 'AUTH_REQUIRED';end if;
   select * into v_thread from public.kombax_club_interest_threads_r58 where id=p_thread_id for update;
@@ -55,9 +64,13 @@ begin
                    and (s.fecha_nacimiento is null or s.fecha_nacimiento=v_birth)))
       ) then raise exception 'KOMBAX_EXPLICIT_EXISTING_STUDENT_REVIEW_REQUIRED';end if;
     end if;
+    if v_socio.id is null or v_socio.perfil_id is null then
+      if exists(select 1 from public.socios s where s.club_id=v_thread.club_id and s.perfil_id is not null and s.perfil_id<>v_account and lower(btrim(coalesce(s.email,'')))=v_email) then raise exception 'KOMBAX_SELECTED_STUDENT_EMAIL_MISMATCH';end if;
+    end if;
     if v_socio.id is null then
       insert into public.socios(club_id,perfil_id,nombre,apellidos,email,estado,kombax_acceso_estado,kombax_acceso_email,kombax_acceso_modo,kombax_acceso_actualizado_en,kombax_vinculado_en)
       values(v_thread.club_id,v_account,coalesce(nullif(btrim(v_profile.nombre),''),split_part(v_email,'@',1)),coalesce(nullif(btrim(v_profile.apellidos),''),'—'),v_email,'activo','activo',v_email,'alumno',now(),now()) returning * into v_socio;
+      v_created:=true;
     else
       if v_socio.estado is distinct from 'activo' then raise exception 'KOMBAX_STUDENT_NOT_ACTIVE';end if;
       if v_socio.perfil_id is not null and v_socio.perfil_id<>v_account then raise exception 'KOMBAX_STUDENT_ALREADY_LINKED_TO_OTHER_ACCOUNT';end if;
@@ -73,7 +86,7 @@ begin
   update public.kombax_club_interest_threads_r58 set estado='respondida',target_socio_id=v_socio.id,resolved_by=v_uid,resolved_at=now(),resolution='approved',actualizada_en=now() where id=v_thread.id;
   insert into public.notificaciones(club_id,perfil_id,clave,tipo,titulo,cuerpo,ruta,datos,creada_por)
   values(v_thread.club_id,v_account,'club-link-approved-'||v_thread.id,'inscripcion','Vinculación aprobada',case when v_mode='familia' then 'El club ha autorizado tu acceso familiar.' else 'El club ha confirmado tu membresía.' end,case when v_mode='familia' then 'students' else 'social' end,jsonb_build_object('thread_id',v_thread.id,'club_id',v_thread.club_id,'socio_id',v_socio.id,'mode',v_mode),v_uid) on conflict do nothing;
-  return jsonb_build_object('ok',true,'estado','aprobada','thread_id',v_thread.id,'club_id',v_thread.club_id,'socio_id',v_socio.id,'mode',v_mode,'private_club_access_enabled',true);
+  return jsonb_build_object('ok',true,'estado','aprobada','thread_id',v_thread.id,'club_id',v_thread.club_id,'socio_id',v_socio.id,'mode',v_mode,'membership_created',v_created,'private_club_access_enabled',true);
 end $function$
 ;
 CREATE FUNCTION public.app_kx_club_link_candidates_r20234(p_thread_id uuid,p_query text default '',p_offset integer default 0)
@@ -87,7 +100,7 @@ begin
  if v_uid is null or p_offset is null or p_offset<0 or p_offset>100000 or length(v_query)>120 then raise exception 'KOMBAX_LINK_CANDIDATES_INVALID';end if;
  select * into v_thread from public.kombax_club_interest_threads_r58 where id=p_thread_id;
  if v_thread.id is null or v_thread.estado<>'abierta' or v_thread.request_kind<>'member' then raise exception 'KOMBAX_CLUB_LINK_REQUEST_NOT_FOUND';end if;
- if not(public.tiene_rol_club(v_thread.club_id,'direccion','secretaria') or exists(select 1 from public.miembros_club mc where mc.club_id=v_thread.club_id and mc.perfil_id=v_uid and mc.activo and mc.coordinacion)) then raise exception 'KOMBAX_CLUB_LINK_REQUEST_FORBIDDEN';end if;
+ if not exists(select 1 from public.miembros_club mc where mc.club_id=v_thread.club_id and mc.perfil_id=v_uid and mc.activo and (mc.rol::text in ('direccion','secretaria') or mc.coordinacion)) then raise exception 'KOMBAX_CLUB_LINK_REQUEST_FORBIDDEN';end if;
  if not exists(select 1 from public.clubes where id=v_thread.club_id and activo) then raise exception 'KOMBAX_CLUB_NOT_AVAILABLE';end if;
  select lower(btrim(coalesce(u.email,''))),lower(btrim(coalesce(p.nombre,''))),lower(btrim(coalesce(p.apellidos,''))) into v_email,v_name,v_last
  from auth.users u join public.perfiles p on p.id=u.id where u.id=v_thread.account_id and u.email_confirmed_at is not null and u.deleted_at is null;
