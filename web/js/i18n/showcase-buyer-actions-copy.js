@@ -41,6 +41,16 @@ const demoInboxNotice={
  th:'การทดลอง DEMO มีผลเฉพาะขณะที่เปิดอยู่ จะไม่บันทึกในคำถามของฉันหรือข้อความ เฉพาะคำถามที่ส่งถึงผู้ขายจริงจะแสดงที่นั่น',
  fil:'Ang DEMO na pagsasanay ay habang bukas lamang: hindi ito naka-save sa Aking mga tanong o Mensahe. Mga tanong lamang na ipinadala sa tunay na seller ang makikita roon.'
 };
+const demoOrdersNotice={
+ es:'Los productos DEMO son solo escaparate de prueba: no generan pedidos ni cobros. Aquí aparecen las compras registradas de productos habilitados para venta.',
+ en:'DEMO products are for display practice only: they do not create orders or charges. Purchases recorded for listings enabled for sale appear here.',
+ fr:'Les produits DÉMO sont uniquement des exemples de vitrine : ils ne créent ni commandes ni paiements. Les achats enregistrés de produits mis en vente figurent ici.',
+ pt:'Os produtos DEMO são apenas montra de teste: não geram encomendas nem cobranças. Aqui aparecem as compras registadas de produtos habilitados para venda.',
+ it:'I prodotti DEMO sono solo vetrina di prova: non generano ordini o addebiti. Qui compaiono gli acquisti registrati per prodotti abilitati alla vendita.',
+ de:'DEMO-Produkte sind nur zur Übung im Schaufenster: Sie erzeugen keine Bestellungen oder Abbuchungen. Hier erscheinen registrierte Käufe verkaufsberechtigter Angebote.',
+ th:'สินค้า DEMO เป็นเพียงตัวอย่างแค็ตตาล็อก ไม่สร้างคำสั่งซื้อหรือเรียกเก็บเงิน การซื้อที่บันทึกของสินค้าที่เปิดขายจะแสดงที่นี่',
+ fil:'Ang mga produktong DEMO ay pang-display na pagsasanay lamang: walang order o singil. Dito makikita ang mga naitalang pagbili ng mga produktong pinapayagang ibenta.'
+};
 const inquiryEmptyHelp={
  es:'Desde una ficha habilitada puedes pulsar «Preguntar información».',
  en:'Open an eligible listing and select Ask for information.',
@@ -51,4 +61,4 @@ const inquiryEmptyHelp={
  th:'เปิดรายการที่รองรับและเลือกสอบถามข้อมูล',
  fil:'Buksan ang eligible na listing at piliin ang Humingi ng impormasyon.'
 };
-export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return key==='inquiryEmptyHelp'?(inquiryEmptyHelp[locale]||inquiryEmptyHelp.en):key==='demoInboxNotice'?(demoInboxNotice[locale]||demoInboxNotice.en):chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};
+export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return key==='demoOrdersNotice'?(demoOrdersNotice[locale]||demoOrdersNotice.en):key==='inquiryEmptyHelp'?(inquiryEmptyHelp[locale]||inquiryEmptyHelp.en):key==='demoInboxNotice'?(demoInboxNotice[locale]||demoInboxNotice.en):chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};
