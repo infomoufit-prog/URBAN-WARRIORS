@@ -2,7 +2,7 @@ import {backend} from '../core/backend.js';
 import {repos} from '../core/repositories.js';
 import {state} from '../core/state.js';
 import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
-import {releaseReady} from '../core/release-readiness.js';
+import {promotionsDraftReady} from './event-promotions-owner.js';
 import {esc} from '../core/utils.js';
 import {promotionCopy as C} from '../i18n/event-promotions-copy.js';
 import {openDetail,toast} from './components.js';
@@ -32,10 +32,10 @@ export function eventPromotionPayload(kind,values,event,current=null){
  return {...(current?{id:current.id,revision:current.revision}:{}),kind,title,sponsor_id,media_id,description:trim(values.description,3000),instructions:trim(values.instructions,6000),prize:kind==='giveaway'?trim(values.prize,1200):'',prize_count,starts_at,ends_at,draw_at};
 }
 export async function openEventPromotions(event,{kind='giveaway',onMedia,onPartners,onSponsorship}={}){
- if(!releaseReady('eventPromotions2027')||state.session?.support_mode||!state.session?.id||!uuid.test(event?.id)||!event?.can_manage||!['giveaway','sponsor'].includes(kind))return;
+ if(!promotionsDraftReady()||state.session?.support_mode||!state.session?.id||!uuid.test(event?.id)||!event?.can_manage||!['giveaway','sponsor'].includes(kind))return;
  if(!document.getElementById('kx-event-promotions-css')){const link=document.createElement('link');link.id='kx-event-promotions-css';link.rel='stylesheet';link.href=new URL('../../css/event-promotions-studio.css',import.meta.url).href;document.head.appendChild(link);}
  const eventId=event.id,context=captureCommerceContext({anchor:null});
- const sameScope=()=>context()&&releaseReady('eventPromotions2027');
+ const sameScope=()=>context()&&promotionsDraftReady();
  const title=kind==='giveaway'?C("sorteos_premium"):C("patrocinadores_premium");
  const modal=openDetail({title,subtitle:String(event.nombre||'KOMBAX Events'),body:'<div class="loading-card" role="status">'+esc(C("cargando_espacio"))+'</div>',width:'820px',closeMode:'back',className:'kx-event-promotions-modal'});
  const wrap=modal.wrap,host=wrap.querySelector('.detail-modal-body');

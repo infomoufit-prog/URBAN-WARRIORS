@@ -1,0 +1,13 @@
+# Owner: habilitación P0 por evento, revisión cerrada
+Base 18a0322751ffe8642c621fc31ffcec755324eeac.
+
+La migración `core_2027_event_promotions_entitlement_owner_REVIEW.sql` es aditiva respecto de la migración P0 de borradores. Reutiliza `kx_event_publication_private.owner_live()`: sesión viva, actor Owner real, MFA AAL2, permisos actuales. No crea nuevas cuentas, no aplica en producción. La concesión requiere evento exacto no cancelado, vigencia de 1–365 días, motivo/referencia interna y revisión optimista. Revocación incluso en evento cancelado; conserva borradores y auditoría (actor, evento, fecha, acción, revisión, motivo, caducidad). No hay concesión global ni filas habilitadas por defecto; antiguos entitlements de preview sin decisión quedan deshabilitados. La comprobación de vencimiento usa reloj actual en servidor tras el bloqueo.
+
+La RPC pública de borradores conserva firma pero delega en función privada sin grants; verifica sesión y gestor actual, vigencia, evento no cancelado, y serializa con concesión/revocación. Tablas privadas con RLS sin lectura/escritura directa. No usar `enabled` como autorización aislada; otras fases deben usar helper `kx_event_promotions_private.entitled(event_id)` además de sus propios gates y permisos.
+
+Owner → Centro de verificaciones → Autorización de sorteos y patrocinadores: consultar UUID, comprobar nombre/estado, vigencia, motivo/condiciones y confirmación; registro y lectura posterior verificadas. No se publica ni se cobra. El menú gestor solo muestra los dos estudios si el backend devuelve capacidad autorizada exacta para ese evento. Flag P0 independiente OFF por defecto: `KX_ENABLE_EVENT_PROMOTIONS_DRAFT_P0_PRODUCTION=true` será habilitado únicamente tras GO y comprobación de migraciones. Preview explícito `KX_ENABLE_EVENT_PROMOTIONS_DRAFT_P0_PREVIEW=true`. No altera P1/P2 ni abre público.
+
+## Pruebas
+- PGlite: funciones Owner canónicas extraídas de la migración de federated publication y fixture de sus dependencias; gestor exacto; no owner/moderador/AAL1/sesión inexistente; Owner revocado; grants de función y tabla; revocación, expiración, cancelación, CAS y trazabilidad; compatibilidad con borradores antes/después; flags. PASS.
+- Chromium real 360×800, 844×390 y 1280×900: exactitud de UUID, autorización explícita, concesión/revocación con lectura, capacidad true/false, aislamiento de identidad, sin red externa. PASS. Regresión P0 ocho idiomas PASS; strict copy 610/610, sin pendientes.
+- Falta comprobación de Android/PWA física, aplicación de migraciones y lectura del catálogo de funciones/ACL en producción con autorización nueva. No se inicia facturación, no se activa participación ni publicación.
