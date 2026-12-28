@@ -64,7 +64,7 @@ export function openCustomClass({groups=[],monitors=[],allowStandalone=true,exis
      const saved=await (group?repos.sessions.saveCustom(payload,{requestId,assertCurrent:live}):repos.sessions.saveStandaloneCustom(payload,{requestId,assertCurrent:live}));
      if(!live())return;
      if(!saved?.id)throw customError('CUSTOM_CLASS_UNCONFIRMED');
-     toast(C('saved'));await onSaved();
+     await onSaved(C('saved'));
    }
  }));
  if(existing){form.elements.grupo_id.disabled=true;if(existingStandalone)form.elements.grupo_id.closest('.field').hidden=true;}
