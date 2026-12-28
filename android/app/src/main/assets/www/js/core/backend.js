@@ -145,13 +145,14 @@ async function completePendingClubSignup(authUser){
 }
 async function globalIdentityFromAuth(authUser){
   const userId=authUser.id;
-  const profiles=await client.select('perfiles',`select=*&id=eq.${qs(userId)}&limit=1`).catch(()=>[]);
+  const [profiles,directProfiles,applications,platform,platformLegal,birthDate]=await Promise.all([
+    client.select('perfiles',`select=*&id=eq.${qs(userId)}&limit=1`).catch(()=>[]),
+    client.rpc('app_kombax_mis_perfiles_v072',{}).catch(()=>[]),
+    client.rpc('app_kombax_mis_solicitudes_v072',{}).catch(()=>[]),
+    platformContext(),platformLegalStatus(),accountBirthDateStatusSafe()
+  ]);
+  if(!client.session?.access_token||client.session?.user?.id!==userId)throw new AuthExpiredError();
   const profile=profiles?.[0]||{};
-  const directProfiles=await client.rpc('app_kombax_mis_perfiles_v072',{}).catch(()=>[]);
-  const applications=await client.rpc('app_kombax_mis_solicitudes_v072',{}).catch(()=>[]);
-  const platform=await platformContext();
-  const platformLegal=await platformLegalStatus();
-  const birthDate=await accountBirthDateStatusSafe();
   return {
     scope:'kombax',id:userId,email:authUser.email||'',nombre:profile.nombre||authUser.user_metadata?.nombre||authUser.email||'',
     apellidos:profile.apellidos||authUser.user_metadata?.apellidos||'',telefono:profile.telefono||authUser.user_metadata?.telefono||'',preferred_locale:profile.preferred_locale||'',
@@ -179,8 +180,13 @@ async function identityFromAuth(authUser,requestedSlug=''){
   if(requested&&!candidate)throw new Error('Esta cuenta no está vinculada a este club. Vuelve a KOMBAX para localizar tu club o solicita la vinculación.');
   if(candidate?.clubes?.slug)selectClubSlug(candidate.clubes.slug,candidate.clubes);
   // A personal view requires an active role and a verified active own/tutor association.
-  const approved=await client.rpc('app_kombax_mis_membresias_r58',{}).catch(()=>[]);
-  const birthDate=await accountBirthDateStatusSafe();
+  const [approved,birthDate,profiles,platform,platformLegal]=await Promise.all([
+    client.rpc('app_kombax_mis_membresias_r58',{}).catch(()=>[]),
+    accountBirthDateStatusSafe(),
+    client.select('perfiles',`select=*&id=eq.${qs(userId)}&limit=1`).catch(()=>[]),
+    platformContext(),platformLegalStatus()
+  ]);
+  if(!client.session?.access_token||client.session?.user?.id!==userId)throw new AuthExpiredError();
   const validPersonal=m=>Array.isArray(approved)&&approved.some(a=>a.club_id===m.club_id&&a.estado==='activo'&&a.modo===(m.rol==='familia'?'tutor':'alumno'))&&(m.rol!=='familia'||Number(birthDate?.age)>=18);
   memberships=memberships.filter(m=>!['familia','alumno'].includes(m.rol)||validPersonal(m));
   const clubMemberships=memberships.filter(m=>m.club_id===candidate.club_id);
@@ -188,14 +194,11 @@ async function identityFromAuth(authUser,requestedSlug=''){
   const clubRole=clubSessionRole(clubMemberships,clubMemberships[0]);
   const isCoordination=clubRole.coordinacion;
   const chosen=clubRole.chosen;
-  const profiles=await client.select('perfiles',`select=*&id=eq.${qs(userId)}&limit=1`).catch(()=>[]);
   const profile=profiles?.[0]||{};
   // The saved choice is display-only, and is revalidated against current active memberships.
   const effectiveRole=resolveClubSpaceRole({id:userId,club_id:candidate.club_id,rol:clubRole.rol,memberships,club_space_facets:clubSpaceFacets},readClubSpacePreference(userId,candidate.club_id));
   if(!effectiveRole)throw new Error('No hay un espacio de club autorizado.');
   const effectiveRoles=clubRole.roles;
-  const platform=await platformContext();
-  const platformLegal=await platformLegalStatus();
 
   return {
     id:userId,email:authUser.email||'',nombre:profile.nombre||authUser.user_metadata?.nombre||authUser.email||'',

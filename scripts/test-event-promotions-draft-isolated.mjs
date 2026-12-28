@@ -5,6 +5,10 @@ import {PGlite} from '@electric-sql/pglite';
 import {releaseConfig} from './production-artifact.mjs';
 const read=p=>fs.readFile(new URL('../'+p,import.meta.url),'utf8');
 const source=await read('web/js/ui/event-promotions-studio.js');
+const copy=await read('web/js/i18n/event-promotions-copy.js');const rows=JSON.parse(copy.split('export const promotionCopyRows=')[1].split(';\n')[0]);assert.ok(rows.length>=65);assert.ok(rows.every(r=>r.length===9&&r.every(v=>v.trim().length>0)));assert.equal(new Set(rows.map(r=>r[0])).size,rows.length);
+for(const key of [...source.matchAll(/C\(['"]([^'"]+)['"]\)/g)].map(m=>m[1]))assert.ok(rows.some(r=>r[0]===key),key);
+assert.match(source,/uncertain=!known/);assert.match(source,/payload\.id&&row\.id!==payload\.id/);
+
 const configContext={window:{}};vm.runInNewContext(await read('web/config.js'),configContext);
 const cfg=configContext.window.UW_CONFIG;
 assert.equal(cfg.release.backendCapabilities.eventPromotions2027,false);
@@ -15,7 +19,7 @@ assert.equal(releaseConfig(cfg,{...isolated,KX_ENABLE_EVENT_PROMOTIONS_2027_PREV
 const id=n=>'10000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const A=id(1),B=id(2),E=id(10),F=id(11),S=id(20),T=id(21),M=id(30),N=id(31);
 const logic=source.slice(source.indexOf("const sponsorRoles"),source.indexOf("export async function openEventPromotions")).replaceAll("export ","");
-const sandbox=vm.createContext({URL,Date});
+const sandbox=vm.createContext({URL,Date,C:x=>rows.find(r=>r[0]===x)?.[1]??x});
 vm.runInContext(logic+'\nglobalThis.model={acceptedSponsors,eligibleImages,eventPromotionPayload}',sandbox);
 const model=sandbox.model,event={entities:[{id:S,estado:'aceptada',rol:'patrocinador'},{id:T,estado:'pendiente',rol:'patrocinador'}],media:[{id:M,estado:'visible',tipo:'foto'},{id:N,estado:'retirado',tipo:'foto'}]};
 assert.equal(model.acceptedSponsors(event).length,1);assert.equal(model.eligibleImages(event).length,1);
@@ -61,6 +65,10 @@ try{
  const saved=await rpc(E,'save',{...draft,id:created.id,revision:1,title:'Actualizado'});assert.equal(saved.revision,2);
  await as(B);await assert.rejects(rpc(E,'list'),/MANAGE_REQUIRED/);await assert.rejects(rpc(F,'archive',{id:created.id,revision:2}),/PROMOTION_CONFLICT/);
  await as(A);assert.equal((await rpc(E,'archive',{id:created.id,revision:2})).status,'archived');assert.equal((await rpc(E,'list')).drafts.length,1);
+ await exec(`reset role;update public.kombax_eventos_publicos set estado='cancelado' where id='${E}'`);await as(A);await assert.rejects(rpc(E,'save',draft),/NOT_ENABLED/);await assert.rejects(rpc(E,'list'),/NOT_ENABLED/);
+ await exec(`reset role;update public.kombax_eventos_publicos set estado='publicado' where id='${E}';update auth.users set banned_until=now()+interval '1 day' where id='${A}'`);await as(A);await assert.rejects(rpc(E,'list'),/MANAGE_REQUIRED/);
+ await exec(`reset role;update auth.users set banned_until=null where id='${A}';delete from public.fixture_managers where actor='${A}' and event_id='${E}'`);await as(A);await assert.rejects(rpc(E,'save',draft),/MANAGE_REQUIRED/);
+
  await exec('reset role;set role anon');await assert.rejects(rpc(E,'list'),/permission denied/);
  await exec('reset role;set role service_role');await assert.rejects(rpc(E,'list'),/permission denied/);
  console.log('PASS promotional studio: preview only, closed entitlement, exact event scope, sponsor/media checks, draft save/edit/archive, stale revision, blocked publication and draw, denied direct access');

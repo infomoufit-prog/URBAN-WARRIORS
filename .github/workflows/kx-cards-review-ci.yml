@@ -5,6 +5,7 @@ on:
     branches:
       - review/kombax-assist-finance-20232
       - review/qa-20232-midnight-20261228
+      - review/kx-integrated-night-20261228
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   isolated:
-    if: github.ref == 'refs/heads/review/kombax-assist-finance-20232' || github.ref == 'refs/heads/review/qa-20232-midnight-20261228'
+    if: github.ref == 'refs/heads/review/kombax-assist-finance-20232' || github.ref == 'refs/heads/review/qa-20232-midnight-20261228' || github.ref == 'refs/heads/review/kx-integrated-night-20261228'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -44,7 +45,7 @@ jobs:
           "$DENO" check --no-lock supabase/functions/sport-id-portrait-v1/index.ts supabase/functions/sport-id-portrait-maintenance-v2/index.ts
           "$DENO" check --no-lock --config supabase/functions/kombax-assist-r38/deno.json supabase/functions/kombax-assist-r38/index.ts
           "$DENO" check --no-lock --config supabase/functions/kombax-usage-help/deno.json supabase/functions/kombax-usage-help/index.ts
-          "$DENO" check --no-lock supabase/functions/invite-email/index.ts
+          "$DENO" check --no-lock --node-modules-dir=none supabase/functions/invite-email/index.ts
           "$DENO" bundle --no-lock supabase/functions/sport-id-portrait-v1/index.ts -o "$RUNNER_TEMP/sid-user.bundle.js"
           "$DENO" bundle --no-lock supabase/functions/sport-id-portrait-maintenance-v2/index.ts -o "$RUNNER_TEMP/sid-maintenance.bundle.js"
       - name: Diagnose translation coverage before full gate
@@ -130,7 +131,7 @@ jobs:
           path: docs/qa/muse-20232/
           retention-days: 7
   browser:
-    if: github.ref == 'refs/heads/review/kombax-assist-finance-20232' || github.ref == 'refs/heads/review/qa-20232-midnight-20261228'
+    if: github.ref == 'refs/heads/review/kombax-assist-finance-20232' || github.ref == 'refs/heads/review/qa-20232-midnight-20261228' || github.ref == 'refs/heads/review/kx-integrated-night-20261228'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -169,6 +170,7 @@ jobs:
           node scripts/test-commerce-context-browser.cjs || status=1
           node scripts/test-event-ticket-camera-browser.cjs || status=1
           node scripts/test-event-sport-qr-camera-browser.cjs || status=1
+          node scripts/test-event-promotions-draft-browser.cjs || status=1
           node scripts/test-credential-qr-reader-browser.cjs || status=1
           node scripts/test-event-information-groups-browser.cjs || status=1
           node scripts/test-directory-web-portrait-browser.cjs || status=1

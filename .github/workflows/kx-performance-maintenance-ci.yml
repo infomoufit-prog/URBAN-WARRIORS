@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - review/performance-maintenance-20261227
+      - review/kx-integrated-night-20261228
 concurrency:
   group: kx-maintenance-browser-${{ github.ref }}
   cancel-in-progress: true

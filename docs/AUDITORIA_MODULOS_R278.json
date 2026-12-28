@@ -2081,12 +2081,11 @@
     },
     {
       "path": "web/js/modules/finance-premium-bootstrap.js",
-      "sha256": "2fb5593f8c1b5594f02c649dd6b93dc59cde7e9ed63eb3c1b73f082153c0b651",
-      "lines": 6,
+      "sha256": "176313a70c1b16e61418a0672cd3d2462e604432ccbcf05f9fce643f300cee31",
+      "lines": 5,
       "exports": [],
       "repositories": [],
       "imports": [
-        "./finance.js",
         "../core/state.js"
       ],
       "guide_ids": [
@@ -2096,7 +2095,7 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
+      "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
       "lines": 314,
       "exports": [
         {
@@ -2113,10 +2112,8 @@
         }
       ],
       "repositories": [
-        "finance.adminPayment",
-        "finance.validate",
-        "payments.connectOnboarding",
-        "payments.paymentMethodsStatus"
+        "finance",
+        "payments"
       ],
       "imports": [
         "../ui/club-finance-analysis.js",
@@ -2148,8 +2145,7 @@
         "../core/tester-fixes-r337.js",
         "./payments-center.js",
         "./finance-guide.js",
-        "./finance-navigation-layout.js",
-        "./oneoff-collections.js"
+        "./finance-navigation-layout.js"
       ],
       "guide_ids": [
         "finance",
@@ -2478,8 +2474,8 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99",
-      "lines": 192,
+      "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0",
+      "lines": 201,
       "exports": [
         {
           "name": "renderGroups",
@@ -2487,11 +2483,11 @@
         },
         {
           "name": "renderMembers",
-          "line": 80
+          "line": 81
         },
         {
           "name": "renderEnrollments",
-          "line": 140
+          "line": 149
         }
       ],
       "repositories": [
@@ -2772,40 +2768,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440",
-      "lines": 1784,
+      "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f",
+      "lines": 1786,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 930
+          "line": 931
         },
         {
           "name": "buyEventTickets",
-          "line": 968
+          "line": 969
         },
         {
           "name": "openMyEventTickets",
-          "line": 1027
+          "line": 1028
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1103
+          "line": 1104
         },
         {
           "name": "openEvent",
-          "line": 1466
+          "line": 1468
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1664
+          "line": 1666
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1761
+          "line": 1763
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1776
+          "line": 1778
         }
       ],
       "repositories": [
@@ -2818,6 +2814,7 @@
         "payments"
       ],
       "imports": [
+        "../i18n/event-promotions-copy.js",
         "./event-workspace-entry-20233.js",
         "./event-information-groups.js",
         "../i18n/event-information-copy.js",
@@ -5282,7 +5279,7 @@
     },
     {
       "path": "web/js/app.js",
-      "sha256": "47c63dc8b3df0a7a8606210b4ed9daa69dddf575fea1af135a75a36b299a25a0"
+      "sha256": "a81b1f62a78c7a986a1343bf78c21e012f00c25f8e56da8a7c4d08018792d6ce"
     },
     {
       "path": "web/js/ui/usage-help.js",

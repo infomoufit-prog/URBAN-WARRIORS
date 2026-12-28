@@ -20,4 +20,15 @@ jobs:
       - run: node --check web/js/ui/event-promotions-studio.js
       - run: node --check web/js/modules/kombax-events.js
       - run: node scripts/test-event-promotions-draft-isolated.mjs
+      - run: node scripts/i18n-runtime-copy-audit.mjs --strict web/js/ui/event-promotions-studio.js web/js/modules/kombax-events.js
+      - run: npm install --prefix "$RUNNER_TEMP/kx-promotions-browser" --no-audit --no-fund playwright@1.51.1
+      - shell: bash
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-promotions-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-promotions-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e "console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())")"
+          fi
+          node scripts/test-event-promotions-draft-browser.cjs
       - run: node scripts/build.mjs

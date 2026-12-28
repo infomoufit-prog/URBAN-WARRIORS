@@ -128,8 +128,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 80,
-          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
+          "line": 81,
+          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
         }
       ],
       "review_status": "source_reviewed"
@@ -151,7 +151,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 39,
-          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
+          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
         }
       ],
       "review_status": "source_reviewed"
@@ -173,7 +173,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 39,
-          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
+          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
         }
       ],
       "review_status": "source_reviewed"
@@ -326,7 +326,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
           "line": 48
         }
       ],
@@ -348,7 +348,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
           "line": 35
         }
       ],
@@ -370,7 +370,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
           "line": 40
         }
       ],
@@ -414,7 +414,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
           "line": 122
         }
       ],
@@ -436,7 +436,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f",
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5",
           "line": 128
         }
       ],
@@ -659,8 +659,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 3,
-          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440"
+          "line": 4,
+          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f"
         }
       ],
       "review_status": "source_reviewed"
@@ -703,8 +703,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 3,
-          "sha256": "ea1006410a69749ade408b9826337e42476931196b55b65fc4cb678cb99b4440"
+          "line": 4,
+          "sha256": "daaf7d31c0c01a4819c91c011e329cd20f694beb4fbaef12eeeae4c39411e22f"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -1135,7 +1135,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 125,
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f"
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
         }
       ],
       "review_status": "source_reviewed"
@@ -1181,8 +1181,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 80,
-          "sha256": "b5cdf1300314beb166b8aa788b8901644d3ca72d9ccc77e8b14c68989ec8ef99"
+          "line": 81,
+          "sha256": "8f63b675b5faab24ba596c558599b5dc46ac4c4d03fe121f3aa245b79afaa7e0"
         }
       ],
       "review_status": "source_reviewed"
@@ -1276,7 +1276,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 125,
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f"
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
         }
       ],
       "review_status": "source_reviewed"
@@ -1369,7 +1369,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 125,
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f"
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
         }
       ],
       "review_status": "source_reviewed"
@@ -1392,7 +1392,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 170,
-          "sha256": "7e2d0a8325e6c281fcbe3cf3b5e2270f68338352cee0e0e062ad73128837b58f"
+          "sha256": "9db062c3441bc179fbb4a3b7b7e2c88badc9ba06ff094903da9d1a716a04b1d5"
         }
       ],
       "review_status": "source_reviewed"
