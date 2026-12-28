@@ -1002,3 +1002,6 @@ body:has(.fv2-workspace-nav):has(#modal-layer) #kx-usage-help-root:not([data-ass
 .kx-event-publication input:focus-visible,.kx-event-publication select:focus-visible{border-color:#84b5f6;box-shadow:0 0 0 2px rgba(132,181,246,.25)}
 .kx-event-publication input::file-selector-button{border:0;border-radius:8px;background:rgba(132,181,246,.18);color:inherit;padding:.45rem .6rem;margin-inline-end:.6rem;font:inherit}
 .kx-pub-checks li{padding:.35rem 0;color:#e3e9f2}
+
+/* Filtered Personas rows stay hidden even in the forced desktop/table layout. */
+.table-wrap tr[data-member-row][hidden]{display:none!important}
