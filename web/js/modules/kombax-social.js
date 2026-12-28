@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 34112)
+Total output lines: 927
+
 import {renderDiscoverPage} from './kombax-discovery.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
@@ -23,7 +26,7 @@ import { mediaFrameAttrs, openMediaFramingEditor } from '../ui/media-framing.js'
 import { openVideoCoverEditor } from '../ui/video-cover.js';
 import { RELATION_LABEL, possibleRelations, requestNetworkConnection } from './social-network.js';
 import { bindConversationChannelTabs, messagingCards, messagingChannelHeader, messagingHeader, chatProfileAvatar, threadIdentityCard } from '../ui/conversation-ui.js';
-import { eventInboxReady, renderEventsInbox } from '../ui/events-inbox-r318.js';
+import { eventInboxScope, renderEventsInbox } from '../ui/events-inbox-r318.js';
 import { eventInboxCopy } from '../i18n/explorers-r316-copy.js';
 import { getLocale,t } from '../i18n/index.js';
 import { contentTranslationAttrs, prewarmUserContentTranslations } from '../i18n/user-content-translation.js';
@@ -431,131 +434,7 @@ async function openContactThread(contact,{onChanged,mount=null,actor=exactInboxA
   if(mount){root.className='kx-inline-thread-root';root.innerHTML='<div class="loading-card">'+esc(t('common.states.loading'))+'</div>';mount.replaceChildren(root);}
   const refreshMeta=async()=>{if(!ensureAlive())throw Error('KX_CONTEXT_CHANGED');const all=await repos.kombaxSocial.profileContacts(actor.id,200);if(!ensureAlive())throw Error('KX_CONTEXT_CHANGED');const next=all.find(x=>String(x.id)===String(current.id)&&[x.remitente_id,x.destinatario_id].includes(actor.id));if(!next){cleanup();root.replaceChildren();throw Error('KX_CONTEXT_CHANGED');}current=next;return current;};
   const receiptState=m=>m?.leido_en?{state:'read',label:'✓✓ Leído',title:`Leído ${dtFmt(m.leido_en)}`}:{state:'sent',label:'✓ Enviado',title:'Enviado'};
-  const receiptHtml=m=>{if(!m.propio)return '';const r=receiptState(m);return `<span class="kx-contact-message-status" data-read-state="${r.state}" title="${esc(r.title)}" aria-label="${esc(r.title)}">${r.label}</span>`;};
-  const msgHtml=m=>{const report=!m.propio&&!/^\[Mensaje retirado/.test(String(m.texto||''))?(isShowcase()?`<button type="button" class="kx-message-report kx-message-options" data-kx-message-report="${esc(m.id)}" aria-label="Opciones del mensaje" title="Opciones del mensaje">${icon('more',{size:16})}</button>`:`<button type="button" class="kx-message-report" data-kx-message-report="${esc(m.id)}" aria-label="Denunciar mensaje">${icon('alert',{size:13})} Denunciar</button>`):'';return `<article class="kx-contact-message ${m.propio?'own':'other'}" data-message-id="${esc(m.id)}" data-ordinal="${Number(m.ordinal)||0}"><small>${chatProfileAvatar(m.autor_nombre,avatarFor(m.propio?senderFor():null,m.autor_avatar_url,m.autor_avatar_path)||(!m.propio?otherAvatar():''))}${esc(m.autor_nombre)} · ${dtFmt(m.creado_en)}</small><p ${contentTranslationAttrs({contentId:m.id,contentType:'social_message',fieldName:'text',sourceLocale:m.source_locale||m.idioma||'',visibility:'private',auto:false})}>${esc(m.texto).replace(/\n/g,'<br>')}</p><footer>${receiptHtml(m)}${report}</footer></article>`;};
-  const updateReceiptDom=m=>{if(!m?.propio)return;const article=[...root.querySelectorAll('.kx-contact-message[data-message-id]')].find(el=>el.dataset.messageId===String(m.id));const status=article?.querySelector('.kx-contact-message-status');if(!status)return;const r=receiptState(m);status.dataset.readState=r.state;status.textContent=r.label;status.title=r.title;status.setAttribute('aria-label',r.title);};
-  const syncState=(text,kind='ok')=>{const el=root.querySelector('#kx-chat-sync-state');if(el){el.textContent=text;el.dataset.state=kind;}};
-  const cleanup=()=>{if(disposed)return;disposed=true;syncPoller?.stop();syncPoller=null;};
-  const ensureAlive=()=>{if(disposed||!root.isConnected||state.session!==threadSession||threadScope!==socialScope()||threadRevision!==identityRevision||!scopeGuard()){cleanup();if(root.isConnected)root.replaceChildren();return false;}return true;};
-  const bindComposer=()=>{
-    const sender=senderFor(),send=root.querySelector('#kx-contact-send'),area=root.querySelector('#kx-contact-message-text');
-    const submit=async()=>{const text=area?.value.trim()||'';if(!text){toast('Escribe un mensaje.','error');return;}if(!sender||!send||!ensureAlive())return;send.disabled=true;area.disabled=true;try{await repos.kombaxSocial.sendContactMessage(current.id,sender.id,text);area.value='';syncPoller?.markActive();syncState('Mensaje enviado · sincronizando','sync');await syncNew(true);}catch(error){setError(error);}finally{if(send.isConnected)send.disabled=false;if(area?.isConnected){area.disabled=false;area.focus();}}};
-    send?.addEventListener('click',submit);
-    area?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
-  };
-  const renderThread=(scrollBottom=false)=>{
-    if(!ensureAlive())return;
-    const sender=senderFor();const chatOpen=current.estado==='aceptada'&&!!sender&&current.puede_chat!==false;
-    const product=isShowcase()?`<section class="kx-showcase-chat-product">${current.showcase_producto_imagen_url?`<img src="${esc(current.showcase_producto_imagen_url)}" alt="${esc(current.showcase_producto_nombre||'Producto Showcase')}">`:`<div class="kx-showcase-chat-product-fallback">${icon('shoppingBag',{size:24})}</div>`}<div><small>CONVERSACIÓN SHOWCASE</small><strong>${esc(current.showcase_producto_nombre||'Producto Showcase')}</strong><span>${esc(current.showcase_marca_nombre||'KOMBAX Showcase')}</span></div></section>`:'';
-    root.innerHTML=`<section class="kx-contact-thread ${isShowcase()?'showcase-channel':'social-channel'}">${product}<header>${threadIdentityCard(isShowcase()?'showcase':'social',{name:otherName(),avatar:otherAvatar(),subtitle:isShowcase()?current.showcase_marca_nombre:CONTACT_LABEL[current.motivo]||current.motivo})}<span class="kx-chat-live-state" id="kx-chat-sync-state" data-state="ok">Actualización automática</span></header>${olderAvailable?'<div class="kx-chat-history"><button type="button" class="btn btn-ghost btn-sm" id="kx-contact-load-older">Cargar mensajes anteriores</button></div>':''}<div class="kx-contact-message-list">${messages.map(msgHtml).join('')}</div>${chatOpen?`<div class="kx-contact-composer"><textarea id="kx-contact-message-text" maxlength="500" rows="3" placeholder="Escribe un mensaje…" aria-label="Mensaje de chat KOMBAX"></textarea><div><small>Enter para enviar · Shift+Enter para salto de línea</small><button type="button" class="btn btn-primary" id="kx-contact-send">Enviar</button></div></div>`:`<div class="kx-contact-closed">${current.estado==='pendiente'?'Solicitud pendiente. El chat se habilitará cuando la otra persona la acepte.':current.estado==='rechazada'?'La solicitud fue rechazada.':'Esta conversación ya no admite nuevos mensajes.'}</div>`}</section>`;
-    bindComposer();
-    root.querySelectorAll('[data-kx-message-report]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Denunciar mensaje',subtitle:'Moderación recibirá únicamente este mensaje y el contexto que añadas, no acceso general a tu conversación.',fields:[{name:'motivo',label:'Motivo',type:'select',required:true,value:'acoso',options:[{value:'acoso',label:'Acoso'},{value:'odio_discriminacion',label:'Odio o discriminación'},{value:'violencia',label:'Violencia o amenaza'},{value:'sexual_menores',label:'Riesgo o sexualización de menores'},{value:'privacidad',label:'Privacidad'},{value:'spam',label:'Spam'},{value:'suplantacion',label:'Suplantación'},{value:'otro',label:'Otro'}]},{name:'detalle',label:'Contexto adicional',type:'textarea',full:true,rows:4,maxLength:1500}],submitText:'Enviar denuncia',onSubmit:async v=>{await repos.kombaxSocial.reportMessage(b.dataset.kxMessageReport,v.motivo,v.detalle||'');toast('Mensaje denunciado. Moderación recibirá solo la evidencia asociada.');}})));
-    root.querySelector('#kx-contact-load-older')?.addEventListener('click',loadOlder);
-    const list=root.querySelector('.kx-contact-message-list');if(list&&scrollBottom)list.scrollTop=list.scrollHeight;
-  };
-  const loadOlder=async()=>{
-    const button=root.querySelector('#kx-contact-load-older');if(button)button.disabled=true;
-    const before=messages.length?Math.min(...messages.map(m=>Number(m.ordinal)||Number.MAX_SAFE_INTEGER)):null;
-    if(!before){olderAvailable=false;renderThread(false);return;}
-    try{
-      const rows=await repos.kombaxSocial.contactMessages(current.id,{before,limit:PAGE});
-      if(!ensureAlive())return;const known=new Set(messages.map(m=>String(m.id)));const fresh=rows.filter(m=>!known.has(String(m.id)));
-      const list=root.querySelector('.kx-contact-message-list'),oldHeight=list?.scrollHeight||0,oldTop=list?.scrollTop||0;
-      messages=[...fresh,...messages].sort((a,b)=>Number(a.ordinal)-Number(b.ordinal));
-      olderAvailable=rows.length?rows[0].older_available===true:false;
-      renderThread(false);
-      const next=root.querySelector('.kx-contact-message-list');if(next)next.scrollTop=oldTop+(next.scrollHeight-oldHeight);
-    }catch(error){if(button?.isConnected)button.disabled=false;toast(humanError(error)||'No se pudieron cargar mensajes anteriores.','error');}
-  };
-  const appendRows=async rows=>{
-    if(!rows?.length||!ensureAlive())return 0;
-    const known=new Set(messages.map(m=>String(m.id)));const fresh=rows.filter(m=>!known.has(String(m.id))).sort((a,b)=>Number(a.ordinal)-Number(b.ordinal));
-    if(!fresh.length)return 0;
-    const list=root.querySelector('.kx-contact-message-list');if(!list)return;
-    const nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<120;
-    fresh.forEach(m=>list.insertAdjacentHTML('beforeend',msgHtml(m)));
-    messages.push(...fresh);messages.sort((a,b)=>Number(a.ordinal)-Number(b.ordinal));
-    lastOrdinal=Math.max(lastOrdinal,...fresh.map(m=>Number(m.ordinal)||0));
-    await repos.kombaxSocial.markContactRead(current.id).catch(()=>{});
-    if(nearBottom||fresh.some(m=>m.propio))list.scrollTop=list.scrollHeight;
-    return fresh.length;
-  };
-  const syncReadReceipts=async()=>{
-    const rows=await repos.kombaxSocial.contactMessages(current.id,{limit:PAGE});
-    if(!ensureAlive()||!rows?.length)return 0;
-    const latest=new Map(rows.map(m=>[String(m.id),m]));let changed=0;
-    messages=messages.map(m=>{
-      const fresh=latest.get(String(m.id));
-      if(!fresh||String(fresh.leido_en||'')===String(m.leido_en||''))return m;
-      const next={...m,leido_en:fresh.leido_en};changed++;updateReceiptDom(next);return next;
-    });
-    return changed;
-  };
-  const syncNew=async(force=false)=>{
-    if(!ensureAlive()||syncing||(!force&&document.visibilityState==='hidden'))return 'idle';
-    syncing=true;let ok=true,activity=false;
-    try{
-      let rounds=0;
-      while(rounds<10){
-        const rows=await repos.kombaxSocial.contactMessages(current.id,{after:lastOrdinal,limit:50});
-        if(!ensureAlive())return 'idle';if(!rows.length)break;
-        const appended=await appendRows(rows);if(appended>0)activity=true;rounds++;
-        if(rows.length<50)break;
-      }
-      const now=Date.now();
-      if(force||now-lastMetaSyncAt>=12000){
-        lastMetaSyncAt=now;
-        if(await syncReadReceipts()>0)activity=true;
-        const beforeState=String(current.estado);await refreshMeta();
-        if(beforeState!==String(current.estado)){activity=true;renderThread(true);}
-      }
-      syncState(activity?'Actividad sincronizada':'Actualización automática','ok');
-    }catch(error){ok=false;syncState(navigator.onLine?'Reintentando sincronización…':'Sin conexión · reintentando','warn');}
-    finally{syncing=false;}
-    return ok?(activity?true:'idle'):false;
-  };
-  const loadInitial=async()=>{
-    try{
-      await refreshMeta();if(!ensureAlive())return;await repos.kombaxSocial.markContactRead(current.id).catch(()=>{});if(!ensureAlive())return;
-      const rows=await repos.kombaxSocial.contactMessages(current.id,{limit:PAGE});
-      if(!ensureAlive())return;messages=rows.slice().sort((a,b)=>Number(a.ordinal)-Number(b.ordinal));
-      olderAvailable=rows.length?rows[0].older_available===true:false;
-      lastOrdinal=messages.reduce((max,m)=>Math.max(max,Number(m.ordinal)||0),0);
-      renderThread(true);
-    }catch(error){if(ensureAlive())root.innerHTML=empty('No se pudo abrir el chat',humanError(error)||'Revisa la conexión.');}
-  };
-  syncPoller=createAdaptivePoller(()=>syncNew(false),{activeMs:2500,hiddenMs:0,maxMs:30000,idleMaxMs:30000,idleAfter:2,jitterRatio:.18});
-  syncPoller.start({immediate:false});
-  modal?.wrap.querySelector('#modal-close')?.addEventListener('click',cleanup);
-  modal?.wrap.addEventListener('click',e=>{if(e.target===modal.wrap)cleanup();});
-  modal?.wrap.querySelector('#kx-contact-delete-thread')?.addEventListener('click',()=>{const actor=senderFor();if(!actor){toast('No se puede identificar la copia de esta conversación.','error');return;}confirmDialog('Eliminar conversación','Desaparecerá de esta identidad y el hilo quedará cerrado. La otra persona conservará su copia hasta que también la elimine.',async()=>{if(!ensureAlive())throw Error('KX_CONTEXT_CHANGED');await repos.kombaxSocial.deleteContact(current.id,actor.id);if(!ensureAlive())return;toast('Conversación eliminada de tu bandeja');cleanup();modal.close();if(onChanged)await onChanged();else await renderContacts();},{confirmText:'Eliminar conversación',danger:true});});
-  await loadInitial();
-}
-
-function openReport(type,id){
-  const reasons=[...(type==='publicacion'?[{value:'fuera_tematica',label:'Contenido fuera de temática · no relacionado con deportes de contacto'}]:[]),{value:'acoso',label:'Acoso'},{value:'odio_discriminacion',label:'Odio o discriminación'},{value:'violencia',label:'Violencia ilícita'},{value:'sexual_menores',label:'Riesgo o sexualización de menores'},{value:'privacidad',label:'Privacidad'},{value:'spam',label:'Spam'},{value:'suplantacion',label:'Suplantación'},{value:'otro',label:'Otro'}];
-  openForm({title:'Denunciar en KOMBAX Social',subtitle:type==='publicacion'?'Moderación revisará también si el contenido respeta la temática exclusiva de artes marciales y deportes de contacto.':'La denuncia será revisada por moderación global.',fields:[{name:'motivo',label:'Motivo',type:'select',required:true,value:type==='publicacion'?'fuera_tematica':'spam',options:reasons},{name:'detalle',label:'Contexto',type:'textarea',full:true,rows:4,maxLength:1500}],submitText:'Enviar denuncia',onSubmit:async v=>{if(type==='publicacion'&&v.motivo==='fuera_tematica')await repos.kombaxSocial.reportOffTopic(id,v.detalle||'');else await repos.kombaxSocial.report(type,id,v.motivo,v.detalle||'');toast('Denuncia enviada');}});
-}
-
-async function renderInlineComments(postId,replyParentId=null){
-  const panel=document.querySelector(`[data-kx-comments-panel="${CSS.escape(String(postId))}"]`);if(!panel)return;
-  const post=posts.find(x=>String(x.id)===String(postId))||{id:postId,comentarios_estado:'open'};
-  panel.hidden=false;panel.innerHTML='<div class="loading-card">Cargando comentarios…</div>';
-  document.querySelectorAll('[data-social-comments]').forEach(b=>b.setAttribute('aria-expanded',String(String(b.dataset.socialComments)===String(postId))));
-  try{
-    const accountMode=Boolean(state.session?.id)&&!state.session?.club_id&&!state.session?.support_mode&&(personalExplorationSelected()||!ownProfiles.length);
-    const [rows,neutralEligibility]=await Promise.all([repos.kombaxSocial.comments(postId,160),accountMode&&post.audiencia==='publica'&&post.comentarios_estado==='open'?repos.kombaxSocial.neutralCommentEligible().catch(()=>false):false]);
-    if(!panel.isConnected)return;
-    const neutralEligible=neutralEligibility===true;
-    const count=document.querySelector(`[data-social-comments-count="${CSS.escape(String(postId))}"]`);if(count)count.textContent=String(rows.length);
-    const replies=new Map();rows.filter(x=>x.parent_id).forEach(x=>{const arr=replies.get(x.parent_id)||[];arr.push(x);replies.set(x.parent_id,arr);});
-    const roots=rows.filter(x=>!x.parent_id);
-    const replyTarget=replyParentId?rows.find(x=>String(x.id)===String(replyParentId)):null;
-    const allowedProfiles=identityChoices((post.comentarios_estado==='verified_only'?ownProfiles.filter(p=>p.verificado===true):ownProfiles).filter(p=>p.network_enabled===true),activeIdentityId);
-    const one=c=>`<article class="kx-comment ${c.parent_id?'reply':''}">${c.autor_id?'<button type="button" class="kombax-social-avatar kx-comment-author-open" data-social-profile-open="'+esc(c.autor_id)+'" aria-label="'+esc(nc('profileOpen')+' '+c.autor_nombre)+'">':'<span class="kombax-social-avatar" aria-hidden="true">'}${c.autor_avatar_url||c.autor_avatar_path?`<img src="${esc(c.autor_avatar_url||mediaUrl(c.autor_avatar_path))}" alt="">`:`<span>${esc(initials(c.autor_nombre))}</span>`}${c.autor_id?'</button>':'</span>'}<div><header>${c.autor_id?`<button type="button" class="kx-comment-author-name" data-social-profile-open="${esc(c.autor_id)}">${esc(c.autor_nombre)} ${verified(c.autor_verificado,c.autor_tipo)}</button>`:`<strong class="kx-comment-author-name">${esc(nc('spectator'))}</strong>`}<small>${dtFmt(c.creado_en)}</small></header><p ${contentTranslationAttrs({contentId:c.id,contentType:'social_comment',fieldName:'text',sourceLocale:c.source_locale||c.idioma||'',visibility:'public'})}>${esc(c.texto)}</p><footer>${!c.parent_id&&post.comentarios_estado!=='closed'&&(allowedProfiles.length||neutralEligible)?`<button class="btn btn-ghost btn-sm" data-kx-reply="${esc(c.id)}">Responder</button>`:''}${c.propio?`<button class="btn btn-ghost btn-sm" data-kx-comment-remove="${esc(c.id)}" ${!c.autor_id?'data-account-comment="true"':''}>Eliminar</button>`:`<button class="btn btn-ghost btn-sm" data-kx-comment-report="${esc(c.id)}">${icon('alert',{size:14})} Denunciar</button>`}${!c.autor_id&&!c.propio?`<button class="btn btn-ghost btn-sm" data-kx-neutral-block="${esc(c.id)}">${esc(nc('blockTitle'))}</button>`:''}</footer></div></article>`;
-    const body=roots.map(c=>`${one(c)}${(replies.get(c.id)||[]).map(one).join('')}`).join('')||'<div class="empty"><strong>Sin comentarios</strong><p>Sé el primero en participar respetando las normas.</p></div>';
-    let composer='';
-    if(post.comentarios_estado==='closed')composer='<div class="kx-inline-comment-locked">Comentarios cerrados por el autor.</div>';
+  const receiptHtml=m=>{if(!m.propio)return '';const r=receiptState(m);return `…4112 tokens truncated…ost.comentarios_estado==='closed')composer='<div class="kx-inline-comment-locked">Comentarios cerrados por el autor.</div>';
     else if(!allowedProfiles.length&&!neutralEligible)composer=`<div class="kx-inline-comment-locked">${post.comentarios_estado==='verified_only'?'Esta publicación solo admite comentarios de perfiles verificados.':'Necesitas un perfil autorizado para comentar.'}</div>`;
     else composer=`<form class="kx-inline-comment-composer" data-kx-comment-form="${esc(postId)}" data-parent-id="${esc(replyParentId||'')}"><div class="kx-inline-comment-context">${replyTarget?`<span>Respondiendo a <strong>${esc(replyTarget.autor_nombre)}</strong></span><button type="button" class="btn btn-ghost btn-sm" data-kx-reply-cancel>Cancelar respuesta</button>`:'<span>Escribe un comentario en esta publicación</span>'}</div><div class="kx-inline-comment-controls"><select name="autor" aria-label="Comentar como" required>${neutralEligible?`<option value="${PERSONAL_EXPLORATION_ID}" selected>${esc(t('marketing.gateway.actions.continueSpectator'))}</option>`:personalExplorationSelected()?'<option value="" selected disabled>Elige la identidad</option>':''}${allowedProfiles.map(x=>`<option value="${esc(x.id)}" ${!personalExplorationSelected()&&x.id===(activeIdentity()?.id||allowedProfiles[0]?.id)?'selected':''}>${esc(x.nombre_publico)}</option>`).join('')}</select><textarea name="texto" maxlength="800" rows="2" required placeholder="${replyTarget?'Escribe tu respuesta…':'Escribe un comentario…'}" aria-label="Comentario"></textarea><button type="submit" class="btn btn-primary">${replyTarget?'Responder':'Enviar'}</button></div><small>Máximo 800 caracteres.</small></form>`;
     panel.innerHTML=`<div class="kx-inline-comments-head"><strong>Comentarios</strong><button type="button" class="btn btn-ghost btn-sm" data-kx-comments-collapse>Cerrar</button></div><div class="kx-comments">${body}</div>${composer}`;
@@ -781,7 +660,7 @@ function renderMessagingOverview(context={}){
   context=inboxContext(context);
   const eventCopy=eventInboxCopy(getLocale());
   const back=()=>renderMessagingOverview(context);
-  const links=messagingCards({showEvents:eventInboxReady()&&accountInboxScope(context),showGroups:Boolean(state.session?.club_id&&!state.session.support_mode),eventCopy:{title:'Events',body:eventCopy[2]}});
+  const links=messagingCards({showEvents:Boolean(eventInboxScope(context)),showGroups:Boolean(state.session?.club_id&&!state.session.support_mode),eventCopy:{title:'Events',body:eventCopy[2]}});
   const assist='<button type="button" class="kx-messaging-help" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false"><img src="./assets/assist/assistant-avatar.webp" alt="" decoding="async" width="40" height="40"><span><strong>Kombax Assist</strong><small>'+esc(t('navigation.routes.help'))+'</small></span></button>';
   setMainHtml('<div class="kx-conversations-page kx-messaging-home">'+messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')}))+links+(!accountInboxScope(context)?'<div class="alert" role="note">'+esc(fc('accountOnly'))+'</div>':'')+assist+'</div>');
   const page=document.querySelector('.kx-messaging-home');
@@ -800,7 +679,7 @@ export async function renderKombaxConversations({context={},channel=null,legacyS
     else if(sessionStorage.getItem('kombax_social_open_contact'))channel=sessionStorage.getItem('kombax_conversation_channel')==='showcase'?'showcase':'social';
   }catch{}
   if(!channel)return renderMessagingOverview(context);
-  if(channel==='events')return eventInboxReady()&&accountInboxScope(context)?renderEventsInbox({context:{...context,onBack:()=>renderMessagingOverview(context)}}):renderMessagingOverview(context);
+  if(channel==='events')return eventInboxScope(context)?renderEventsInbox({context:{...context,onBack:()=>renderMessagingOverview(context)}}):renderMessagingOverview(context);
   if(channel!=='social'&&channel!=='showcase')return renderMessagingOverview(context);
 
   if(channel==='showcase'&&!legacyShowcase&&accountInboxScope(context)){

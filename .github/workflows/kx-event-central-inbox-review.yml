@@ -1,0 +1,24 @@
+name: KOMBAX event central inbox review
+on:
+  push:
+    branches: ['review/event-central-inbox-20261228']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/test-event-central-inbox-isolated.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/kx-qa" --no-audit --no-fund playwright@1.51.1
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-qa/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          node scripts/test-event-central-inbox-browser.cjs
