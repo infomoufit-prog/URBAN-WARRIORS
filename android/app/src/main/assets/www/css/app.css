@@ -1005,3 +1005,25 @@ body:has(.fv2-workspace-nav):has(#modal-layer) #kx-usage-help-root:not([data-ass
 
 /* Filtered Personas rows stay hidden even in the forced desktop/table layout. */
 .table-wrap tr[data-member-row][hidden]{display:none!important}
+
+/* Private club competition navigation: visible without duplicating public Events. */
+.event-detail-modal .event-internal-tools{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--theme-surface-2,#111820);min-width:0}
+.event-detail-modal .event-internal-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.event-detail-modal .event-internal-nav>.btn{min-width:0;white-space:normal;overflow-wrap:anywhere;flex:0 1 auto;text-align:left}
+.event-detail-modal .event-section-head{flex-wrap:wrap;align-items:center;gap:10px}
+.event-detail-modal .event-section-head .row-actions{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+.event-detail-modal :is(.event-panel,.event-participant,.event-fight,.event-detail-hero,.grid-2){min-width:0;max-width:100%;overflow-wrap:anywhere}
+.event-detail-modal .event-weight-summary{display:block;color:var(--theme-ink,#c5e0d1);margin:.35rem 0}
+.event-detail-modal .event-participant-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.event-detail-modal :is(.event-participant-actions,.event-section-head,.event-registration-buttons) .btn{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.event-detail-modal [id^="event-"]{scroll-margin-block-start:12px}
+@media(max-width:620px){
+ .event-detail-modal .event-internal-nav>.btn{flex:1 1 100%;min-height:44px}
+ .event-detail-modal .event-section-head .row-actions{width:100%}
+ .event-detail-modal .event-section-head .row-actions>.btn{flex:1 1 130px;min-height:40px}
+ .event-detail-modal .event-participant{grid-template-columns:42px minmax(0,1fr);align-items:start}
+ .event-detail-modal .event-participant-status,.event-detail-modal .event-participant-actions{grid-column:1/-1}
+ .event-detail-modal .event-participant-actions>.btn{flex:1 1 100px}
+ .event-detail-modal .event-fight{grid-template-columns:auto minmax(0,1fr)}
+ .event-detail-modal .event-fight-result,.event-detail-modal .event-fight>.row-actions{grid-column:1/-1}
+}

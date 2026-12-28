@@ -40,6 +40,8 @@ jobs:
           fi
           node scripts/test-event-team-20235-browser.cjs
           node scripts/test-event-ops-20235-browser.cjs
+          node scripts/test-club-event-cover-20235-browser.cjs
+          node scripts/test-private-club-event-20235-browser.cjs
           node scripts/test-assist-fee-void-browser.cjs
           node scripts/test-assist-private-archive-browser.cjs
           node scripts/test-club-card-qr-persist-browser.cjs

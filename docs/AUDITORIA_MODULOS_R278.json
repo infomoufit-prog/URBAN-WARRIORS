@@ -402,6 +402,35 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/club-event-cover-20235.js",
+      "sha256": "64b60c6a14ada19bad173dd1972a7aa1fea0bc734387363ef43e0d733c79227c",
+      "lines": 63,
+      "exports": [
+        {
+          "name": "mountClubEventCover20235",
+          "line": 26
+        },
+        {
+          "name": "mountClubEventCoverCards20235",
+          "line": 56
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/media.js",
+        "../core/account-context.js",
+        "../core/state.js",
+        "../core/release-readiness.js",
+        "../core/commerce-context-guard.js",
+        "../i18n/club-event-cover-copy.js"
+      ],
+      "guide_ids": [
+        "events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/club-group-access.js",
       "sha256": "41db30321816adf156eab06aa29995a4df6afa8ed17cef83814799afb10f69a1",
       "lines": 57,
@@ -691,34 +720,29 @@
     },
     {
       "path": "web/js/modules/competition-preparation.js",
-      "sha256": "dc1e6250d8c64d7858f5e178391bcf99ba97124e1bf42599ebf568e224e0851c",
-      "lines": 120,
+      "sha256": "3bedcafe22645d9d7e22f0d0ec697a5b6b4c8ae3564e7f9a12c6a83aac3e4dcb",
+      "lines": 123,
       "exports": [
         {
           "name": "registerOfficialWeighIn",
-          "line": 73
+          "line": 76
         },
         {
           "name": "renderCompetitionPreparation",
-          "line": 87
+          "line": 90
         },
         {
           "name": "migrationAssistBanner",
-          "line": 120
+          "line": 123
         }
       ],
       "repositories": [
-        "competitionPreparation.candidates",
-        "competitionPreparation.eventRoster",
-        "competitionPreparation.evidenceUrl",
-        "competitionPreparation.list",
-        "competitionPreparation.measurements",
-        "competitionPreparation.mutate",
-        "competitionPreparation.registrationMutate",
-        "competitionPreparation.uploadEvidence"
+        "competitionPreparation"
       ],
       "imports": [
+        "../i18n/internal-event-copy-20235.js",
         "../core/repositories.js",
+        "../core/commerce-context-guard.js",
         "../core/state.js",
         "../core/utils.js",
         "../ui/components.js",
@@ -1500,36 +1524,23 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "6235f1b24384a0a088f75b800fedbe1f71421d409c683b10105639a419e215f3",
-      "lines": 182,
+      "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016",
+      "lines": 200,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 162
+          "line": 179
         }
       ],
       "repositories": [
-        "catalog.disciplines",
-        "communications.save",
-        "competitionPreparation.eventRoster",
-        "eventConnections.get",
-        "events.communications",
-        "events.deleteFight",
-        "events.fights",
-        "events.linkCommunication",
-        "events.listState",
-        "events.participants",
-        "events.requestRegistration",
-        "events.save",
-        "events.saveExternal",
-        "events.saveFight",
-        "events.setRegistrationStatus",
-        "events.withdraw",
-        "lifecycle.action",
-        "lifecycle.deleteForever",
-        "lifecycle.previewDelete",
-        "members.list",
-        "portal.visibleMembers"
+        "catalog",
+        "communications",
+        "competitionPreparation",
+        "eventConnections",
+        "events",
+        "lifecycle",
+        "members",
+        "portal"
       ],
       "imports": [
         "./event-sport-control.js",
@@ -1539,6 +1550,8 @@
         "../i18n/event-creation-copy.js",
         "../core/event-creation-model.js",
         "../core/commerce-context-guard.js",
+        "../core/release-readiness.js",
+        "../i18n/internal-event-copy-20235.js",
         "../i18n/index.js",
         "../i18n/formatters.js",
         "../core/repositories.js",
@@ -1548,8 +1561,7 @@
         "../ui/components.js",
         "../ui/icons.js",
         "./competition-preparation.js",
-        "./event-connections.js",
-        "./federation-event-transfer.js"
+        "./event-connections.js"
       ],
       "guide_ids": [
         "events",

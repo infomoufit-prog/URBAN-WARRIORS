@@ -19,6 +19,9 @@ No se aplicaron migraciones, no se cambió main y no se realizaron cobros reales
 
 - Equipo operativo de Events (flags eventStaff20235 y eventOps20235 por defecto off): cuenta KOMBAX confirmada incluso Espectador, código ligado a destinatario un solo uso 24 h, compartir/copy por usuario, roles combinables, edición/revocación auditada. Control QR y contadores canónicos, revalidación post-lock. Taquilla solo recuentos: no existe TPV seguro para cobrar en nombre del comprador; no se amplían ventas/finanzas. Promociones sujetas a habilitación, borradores privados de sorteos/patrocinio (patrocinador aceptado cuando corresponda), sin ejecutar sorteo ni publicar. Coordinación prepara notas, registro de combates propone parejas de inscripciones adultas públicas verificadas sin resultado oficial, multimedia sube imágenes o MP4/WebM hasta 10 MB a bucket privado, revisión del organizador; RLS y reservas vacías cancelables. PGlite y Chromium 4/6 tamaños; falta probar Storage real y cámara física. Legacy de organizador se conserva; nuevo equipo requiere invitación aceptada.
 
+- Eventos internos: edición y vuelta al mismo evento, accesos destacados a Inscritos, Peso y preparación y Combates; registro manual, inscripción propia del alumno, estado y no duplicación; backend existente, sin nueva migración para la inscripción. Chromium seis dimensiones y transporte de club/actor exacto, sesión caducada denegada.
+- Cartel interno privado: carga y sustitución con versión anterior preservada ante fallo, miembros activos del club solo lectura de eventos visibles, gestor modifica; vínculo aprobado y elección expresa de cartel público compatible. PGlite 38 comprobaciones y Chromium seis dimensiones; falta Storage real. Bucket privado con tope por evento y por día, cleanup de reservas antiguas. Flag clubEventCover20235 off por defecto.
+
 ## Migraciones de revisión
 1. `core_2027_finance_void_history_20235_REVIEW.sql` — proyección histórica del saldo.
 2. `core_2027_finance_void_rejected_20235_REVIEW.sql` — anulación tras rechazo manual y cierre de la transición de pago. Guarda hashes exactos y ACL.
@@ -30,6 +33,8 @@ No se aplicaron migraciones, no se cambió main y no se realizaron cobros reales
 
 6. `core_2027_event_staff_invites_20235_REVIEW.sql` — invitaciones, roles auditados y acceso QR, conserva legacy.
 7. `core_2027_event_ops_20235_REVIEW.sql` — staging privado limitado y permisos por rol; requiere migración 6.
+
+8. `core_2027_club_event_cover_20235_REVIEW.sql` — carteles internos privados y opción del cartel público explícitamente vinculado.
 
 Los flags de Events deben activarse solo después de comprobar estas migraciones, RLS y contratos: KX_ENABLE_EVENT_STAFF_20235_PRODUCTION (junto con EVENT_WORKSPACE) y KX_ENABLE_EVENT_OPS_20235_PRODUCTION (depende del anterior); ambos siguen off en esta rama. La activación privada futura de legacy_requires_invite queda desactivada. No se crea bucket en producción por ahora. Las dos Edge de conocimiento Assist deben sincronizar sus JSON revisados antes del frontend nuevo; health solo después de verificar frontend publicado.
 

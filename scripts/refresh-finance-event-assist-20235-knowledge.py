@@ -54,7 +54,9 @@ archive='Attach un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y p
 qr='Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada.'
 event='Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.'
 event_limits='El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.'
-additions={'finance':[waive],'payment-validate':[waive],'assist-data':[assist,archive],'documents':[archive],'events':[event,event_limits],'events-create':[event,event_limits],'profile-public':[qr]}
+internal_event='En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.'
+internal_cover='Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.'
+additions={'finance':[waive],'payment-validate':[waive],'assist-data':[assist,archive],'documents':[archive],'events':[event,event_limits,internal_event,internal_cover],'events-create':[event,event_limits,internal_event,internal_cover],'profile-public':[qr]}
 for a in master['articles']:
  for step in additions.get(a['guide_id'],[]):
   if step not in a['steps']:a['steps'].append(step)
@@ -64,6 +66,8 @@ for a in master['articles']:
  if a['guide_id'] in ('events','events-create'):
   add_src(a,'web/js/modules/event-staff-20235.js','export function openEventStaff20235')
   add_src(a,'web/js/modules/event-ops-20235.js','export ')
+  add_src(a,'web/js/modules/events.js','export async function renderEvents')
+  add_src(a,'web/js/modules/club-event-cover-20235.js','export async function mountClubEventCover20235')
  if a['guide_id']=='documents':add_src(a,'web/js/ui/usage-help.js','archive')
 for a in web['guides']:
  for step in additions.get(a['id'],[]):
@@ -97,5 +101,5 @@ for d in ['dist','android/app/src/main/assets/www']:shutil.copyfile(root/wp,root
 doc=root/'docs/GUIA_MAESTRA_KOMBAX_R278.md';marker='## Finanzas, Assist y equipo por evento · 20235 (cuando esté habilitado)'
 prior=doc.read_text().split(marker)[0].rstrip()
 for old,new in replacements.items():prior=prior.replace(old,new)
-doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join([waive,assist,archive,qr,event,event_limits])+'\n',encoding='utf-8')
+doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join([waive,assist,archive,qr,event,event_limits,internal_event,internal_cover])+'\n',encoding='utf-8')
 print(f"{len(master['articles'])+len(supp['articles'])} temas revisados; QR, finanzas, equipo y Assist.")

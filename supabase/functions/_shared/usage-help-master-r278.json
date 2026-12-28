@@ -1027,8 +1027,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "75d0576243973d66e9a3796de9f44879e69845dda7154f0139b6b95a0f67af94",
-          "line": 1335
+          "sha256": "d224af05aa6858eaf0dab8d33de3dfef3ccbc5f846fcfda37f5b6b94ce9c9d32",
+          "line": 1336
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1092,7 +1092,9 @@
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.",
         "Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.",
-        "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador."
+        "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.",
+        "En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.",
+        "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1112,11 +1114,6 @@
       ],
       "escalation": "Pide ayuda humana si persiste el fallo después de comprobar el contexto o si exige una decisión sensible. Facilita fecha, pantalla y un resumen sin contraseñas, tokens ni datos de menores. No hagas repetir información ya disponible.",
       "sources": [
-        {
-          "path": "web/js/modules/events.js",
-          "sha256": "6235f1b24384a0a088f75b800fedbe1f71421d409c683b10105639a419e215f3",
-          "line": 162
-        },
         {
           "path": "web/js/modules/kombax-events.js",
           "sha256": "149092972e282c30bbd012b343b4c8c3f2293cd6546a0fc477a650653d9ed2a3",
@@ -1196,6 +1193,16 @@
           "path": "web/js/modules/event-ops-20235.js",
           "line": 8,
           "sha256": "d13b36b0d272e44783c31497d63ae110581dfe61e3effea786b1b2267c0a2922"
+        },
+        {
+          "path": "web/js/modules/events.js",
+          "line": 179,
+          "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016"
+        },
+        {
+          "path": "web/js/modules/club-event-cover-20235.js",
+          "line": 26,
+          "sha256": "64b60c6a14ada19bad173dd1972a7aa1fea0bc734387363ef43e0d733c79227c"
         }
       ],
       "review_status": "source_reviewed",
@@ -1962,8 +1969,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "6235f1b24384a0a088f75b800fedbe1f71421d409c683b10105639a419e215f3",
-          "line": 162
+          "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016",
+          "line": 197
         }
       ],
       "review_status": "source_reviewed",
@@ -2848,8 +2855,8 @@
         },
         {
           "path": "web/js/modules/competition-preparation.js",
-          "sha256": "dc1e6250d8c64d7858f5e178391bcf99ba97124e1bf42599ebf568e224e0851c",
-          "line": 73
+          "sha256": "3bedcafe22645d9d7e22f0d0ec697a5b6b4c8ae3564e7f9a12c6a83aac3e4dcb",
+          "line": 78
         },
         {
           "path": "web/js/modules/kombax-event-visuals.js",
@@ -3526,8 +3533,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "75d0576243973d66e9a3796de9f44879e69845dda7154f0139b6b95a0f67af94",
-          "line": 1263
+          "sha256": "d224af05aa6858eaf0dab8d33de3dfef3ccbc5f846fcfda37f5b6b94ce9c9d32",
+          "line": 1264
         }
       ],
       "review_status": "source_reviewed",
@@ -3828,7 +3835,9 @@
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.",
         "Cuando esté habilitado el equipo de Events, el organizador autorizado invita por código de uso único y caducidad; basta una cuenta KOMBAX confirmada, incluso Espectador, sin perfil público. Asigna uno o varios roles del mismo evento y modifica o retira sus funciones. Control de acceso registra entradas únicas de ese evento; taquilla consulta recuentos sin recibir dinero ni ver ingresos. Patrocinio y sorteos permiten preparar borradores privados donde exista habilitación, sin publicar, cobrar, sortear ni aprobar. Las propuestas de combates y multimedia se revisan por el organizador, sin convertirlas en datos oficiales por defecto.",
-        "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador."
+        "El equipo de coordinación entrega notas privadas; el registro deportivo prepara parejas de inscripciones adultas públicas verificadas del mismo evento para revisión, sin resultados oficiales. Multimedia prepara imágenes JPG/PNG/WEBP y vídeo MP4/WEBM hasta 10 MB en un área privada. Taquilla solo consulta recuentos: no existe todavía un TPV de venta delegada ni permite cobrar en nombre del comprador. No publiques ni asignes resultados sin el flujo autorizado del organizador.",
+        "En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.",
+        "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -3906,6 +3915,16 @@
           "path": "web/js/modules/event-ops-20235.js",
           "line": 8,
           "sha256": "d13b36b0d272e44783c31497d63ae110581dfe61e3effea786b1b2267c0a2922"
+        },
+        {
+          "path": "web/js/modules/events.js",
+          "line": 179,
+          "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016"
+        },
+        {
+          "path": "web/js/modules/club-event-cover-20235.js",
+          "line": 26,
+          "sha256": "64b60c6a14ada19bad173dd1972a7aa1fea0bc734387363ef43e0d733c79227c"
         }
       ],
       "review_status": "source_reviewed",
