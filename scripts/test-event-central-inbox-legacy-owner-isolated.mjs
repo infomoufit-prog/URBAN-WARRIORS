@@ -72,6 +72,18 @@ assert.equal((await db.query("select count(*)::int n from pg_class c join pg_nam
 await admin();await db.exec(`CREATE SCHEMA kx_event_information_private;
 CREATE TABLE kx_event_information_private.rooms(event_id uuid);
 CREATE FUNCTION kx_event_information_private.adult(uuid) RETURNS boolean LANGUAGE sql STABLE AS $$ SELECT kx_event_work_r321.adult($1) $$;`);
+await db.exec(`CREATE SCHEMA kombax_commercial;
+CREATE TABLE public.kombax_solicitudes_alta(club_id uuid,tipo text,estado text);
+CREATE TABLE public.kombax_entitlements(sujeto_tipo text,sujeto_id uuid,capacidad_clave text,activa boolean,inicia_en timestamptz,termina_en timestamptz);
+CREATE TABLE public.fixture_event_plan(subject uuid,plan text,punctual uuid);
+CREATE FUNCTION kombax_commercial.active_plan_r64(text,uuid) RETURNS text LANGUAGE sql STABLE AS $$SELECT plan FROM public.fixture_event_plan WHERE subject=$2$$;
+CREATE FUNCTION kombax_commercial.unconsumed_event_publication_entitlement_r64(text,uuid) RETURNS uuid LANGUAGE sql STABLE AS $$SELECT punctual FROM public.fixture_event_plan WHERE subject=$2$$;`);
+await db.query("insert into public.kombax_entitlements values('club',$1,'events.public.organize',true,now(),null)",[id(20)]);
+// Real R322 invitation issue/claim gateway; directory search isn't invoked.
+await db.exec(canonical.slice(canonical.indexOf('create table kx_event_invite_r322.links'),canonical.indexOf('create function kx_event_invite_r322.verified_mail')));
+await db.exec(canonical.slice(canonical.indexOf('create function kx_event_invite_r322.dispatch'),canonical.indexOf('-- supabase/deploy/r322_event_private_media_bucket_STAGED.sql')));
+const invite=async(op,p={})=>(await db.query('select public.app_kx_event_invite_r322($1,$2,$3,$4) r',[id(7),legacyGroup,op,JSON.stringify(p)])).rows[0].r;
+const media=async(a)=>(await db.query("select public.app_kx_event_media_r321($1,$2,$3,'mayUpload',null,null,null,null) r",[id(7),legacyGroup,id(a)])).rows[0].r;
 const hardening=readFileSync(new URL('../supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql',import.meta.url),'utf8');
 // Production preflight pins immutable live source hashes; fixture mocks principal
 // and lack the information RPC. Only omit preflight, execute actual hardening.
@@ -81,9 +93,21 @@ await as(10);assert.equal((await work(7,null,'rooms')).manager,false);await asse
 await as(11);assert.ok((await work(7,legacyGroup,'history')).some(x=>x.body==='Valid member history'));
 await admin();assert.equal((await db.query('select count(*)::int n from kx_event_work_r321.posts where room_id=$1',[legacyGroup])).rows[0].n,2);await db.exec("update public.miembros_club set activo=true where perfil_id='"+id(10)+"'");
 await as(10);assert.equal((await work(7,null,'rooms')).manager,true);
+const validLink=await invite('createLink',{email:'qa@example.invalid'}), staleLink=await invite('createLink',{email:'qa@example.invalid'});
+await as(11);assert.equal((await invite('claimLink',{token:validLink.token,notice:'event-work-v1'})).room_id,legacyGroup);
+await admin();await db.exec('set role service_role');assert.equal(await media(10),true);assert.equal(await media(11),true);
+await admin();await db.exec("update public.kombax_entitlements set activa=false");
+await as(11);await assert.rejects(invite('claimLink',{token:staleLink.token,notice:'event-work-v1'}),/UNAVAILABLE/);
+await admin();await db.exec('set role service_role');assert.equal(await media(10),false);assert.equal(await media(11),true);
+// Match canonical club alternatives: active plan, punctual entitlement or verified signup.
+await admin();await db.query("insert into public.fixture_event_plan values($1,'premium',null)",[id(20)]);
+await db.exec('set role service_role');assert.equal(await media(10),true);
+await admin();await db.query('update public.fixture_event_plan set plan=null,punctual=$1',[id(50)]);await db.exec('set role service_role');assert.equal(await media(10),true);
+await admin();await db.exec('delete from public.fixture_event_plan');await db.query("insert into public.kombax_solicitudes_alta values($1,'club','verified')",[id(20)]);await db.exec('set role service_role');assert.equal(await media(10),true);
+await admin();await db.exec('delete from public.kombax_solicitudes_alta');await db.exec('set role service_role');assert.equal(await media(10),false);
 await admin();await db.exec(`CREATE OR REPLACE FUNCTION kx_event_lifecycle_private.principal(e uuid,t text,s uuid) RETURNS boolean LANGUAGE sql STABLE AS $$ SELECT false $$;`);
 await as(10);assert.equal((await work(7,null,'rooms')).manager,false);await assert.rejects(work(7,null,'create',{kind:'team',title:'Disabled capability'}),/UNAVAILABLE/);
 await as(11);assert.ok((await work(7,legacyGroup,'history')).some(x=>x.body==='Valid member history'));
-await db.exec('set role anon');await assert.rejects(call(1,'activate'),/permission denied/);
-console.log('PASS isolated PostgreSQL: default off, explicit activation, owner denied preserved, draft/foreign/unverified/minor blocked, federation exact, idempotence, revocation, room opt-in, competitor vs team, cross-event isolation, no anon access');
+await db.exec('set role anon');await assert.rejects(call(1,'activate'),/permission denied/);await assert.rejects(invite('claimLink',{token:staleLink.token,notice:'event-work-v1'}),/permission denied/);await assert.rejects(media(10),/permission denied/);
+console.log('PASS isolated PostgreSQL: default off, explicit activation, owner denied preserved, draft/foreign/unverified/minor blocked, federation exact, idempotence, revocation, room opt-in, competitor vs team, cross-event isolation, entitlement/plan/punctual/verified signup gates, stale issuer link denied, trusted media actor denied, no anon access');
 }finally{await db.close();}

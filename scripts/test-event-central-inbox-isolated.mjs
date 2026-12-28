@@ -21,6 +21,12 @@ CREATE TABLE kx_event_work_r321.self_activated_events(event_id uuid,creator uuid
 CREATE FUNCTION kx_event_work_r321.adult(uuid) RETURNS boolean LANGUAGE sql STABLE AS $$SELECT kx_event_information_private.adult($1)$$;
 CREATE FUNCTION kx_event_work_r321.event_open(uuid) RETURNS boolean LANGUAGE sql STABLE AS $$SELECT $1='${id(1)}'::uuid$$;
 CREATE FUNCTION kx_event_work_r321.eligible_creator_20233(uuid,uuid,text,uuid) RETURNS boolean LANGUAGE sql STABLE AS $$SELECT $1='${id(1)}'::uuid AND $2='${id(10)}'::uuid AND $3='club' AND $4='${id(20)}'::uuid$$;`);
+await db.exec(`CREATE SCHEMA kombax_commercial;
+CREATE TABLE public.kombax_solicitudes_alta(club_id uuid,tipo text,estado text);
+CREATE TABLE public.kombax_entitlements(sujeto_tipo text,sujeto_id uuid,capacidad_clave text,activa boolean,inicia_en timestamptz,termina_en timestamptz);
+CREATE TABLE public.fixture_event_plan(subject uuid,plan text,punctual uuid);
+CREATE FUNCTION kombax_commercial.active_plan_r64(text,uuid) RETURNS text LANGUAGE sql STABLE AS $$SELECT plan FROM public.fixture_event_plan WHERE subject=$2$$;
+CREATE FUNCTION kombax_commercial.unconsumed_event_publication_entitlement_r64(text,uuid) RETURNS uuid LANGUAGE sql STABLE AS $$SELECT punctual FROM public.fixture_event_plan WHERE subject=$2$$;`);
 const migration=readFileSync(new URL('../supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql',import.meta.url),'utf8');
 // Fixture substitutes the audited production dependencies; the immutable preflight
 // checks exact source hashes in production. Only the preflight is omitted here.
