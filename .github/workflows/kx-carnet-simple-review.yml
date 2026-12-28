@@ -17,8 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npm test
-      - run: node scripts/build.mjs
+      - run: npm run release:build
   browser:
     if: github.ref == 'refs/heads/fix/club-card-simple-20261228'
     runs-on: ubuntu-latest
@@ -41,8 +40,11 @@ jobs:
             export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
           fi
           export KX_CLUB_CARD_CAPTURES="$RUNNER_TEMP/kx-captures"
-          for width in 360 390 430 768 1280; do KX_CLUB_CARD_WIDTHS="$width" node scripts/test-club-card-browser.cjs; done
+          for width in 360 390 430 768 844 1280; do KX_CLUB_CARD_WIDTHS="$width" node scripts/test-club-card-browser.cjs; done
           node scripts/test-club-card-documentary-browser.cjs
+          node scripts/test-qr-reader-center-browser.cjs
+          node scripts/test-credential-qr-reader-browser.cjs
+          node scripts/test-event-ticket-camera-browser.cjs
       - uses: actions/upload-artifact@v4
         if: success()
         with:

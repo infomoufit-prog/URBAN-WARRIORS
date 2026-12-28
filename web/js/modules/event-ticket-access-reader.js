@@ -11,15 +11,15 @@ import {esc} from '../core/utils.js';
 import {openDetail,toast,discardModalLayer} from '../ui/components.js';
 import {icon} from '../ui/icons.js';
 const label=k=>esc(C(k));
-export async function openTicketAccessReader({eventId,eventName,dashboardHtml}){
+export async function openTicketAccessReader({eventId,eventName,dashboardHtml,isLaunchCurrent=()=>true}){
  const actor=state.session?.id,valid=captureCommerceContext();
- if(!actor||!sportControlUuid(eventId)||!valid()||!navigator.onLine){toast(C('offline'),'warning');return;}
- const initial=()=>{if(!valid()||!navigator.onLine)throw Error('TICKET_CONTEXT_CHANGED');};
+ if(!actor||!sportControlUuid(eventId)||!valid()||!isLaunchCurrent()||!navigator.onLine){toast(C('offline'),'warning');return;}
+ const initial=()=>{if(!valid()||!isLaunchCurrent()||!navigator.onLine)throw Error('TICKET_CONTEXT_CHANGED');};
  const rpc=(name,args,guard=initial)=>ticketCameraScopedRpc(name,args,actor,guard);
- let access;try{access=await rpc('app_kombax_event_ticket_access_status_r6252',{p_event_id:eventId});}catch{if(valid())toast(C('denied'),'warning');return;}
- if(!valid())return;if(access?.can_checkin!==true){toast(C('denied'),'warning');return;}
+ let access;try{access=await rpc('app_kombax_event_ticket_access_status_r6252',{p_event_id:eventId});}catch{if(valid()&&isLaunchCurrent())toast(C('denied'),'warning');return;}
+ if(!valid()||!isLaunchCurrent())return;if(access?.can_checkin!==true){toast(C('denied'),'warning');return;}
  let dashboard=null;try{dashboard=await rpc('app_kombax_event_ticket_dashboard_r6252',{p_event_id:eventId});}catch{}
- if(!valid())return;
+ if(!valid()||!isLaunchCurrent())return;
  const allowCamera=releaseReady('eventTicketCamera20212'),modal=openDetail({title:C('title'),subtitle:eventName,width:'900px',className:'kx-event-checkin-modal',body:`<div data-checkin-dashboard>${dashboard?dashboardHtml(dashboard):''}</div><section class="kx-checkin-reader"><div class="kx-checkin-camera" data-checkin-camera hidden><video id="kx-checkin-video" playsinline muted hidden></video><div class="kx-checkin-frame"><span></span><small>${label('focus')}</small></div></div><div class="kx-checkin-controls"><p>${label('instructions')}</p><label><span>${label('manual')}</span><input id="kx-checkin-code" autocomplete="off" maxlength="160" spellcheck="false" autocapitalize="off" placeholder="KXEVT:… / KXT-… / KXFREE:…"></label><div><button type="button" class="btn btn-primary" id="kx-checkin-manual">${label('confirm')}</button>${allowCamera?`<button type="button" class="btn btn-ghost" id="kx-checkin-camera-start">${label('start')}</button><button type="button" class="btn btn-ghost" id="kx-checkin-camera-stop" disabled>${esc(SC('cameraStop'))}</button>`:''}</div><p role="status" id="kx-checkin-status">${allowCamera?label('privacy'):''}</p></div></section><div id="kx-checkin-result" aria-live="assertive"></div>`});
  modal.discard=()=>discardModalLayer(modal.wrap);
  const host=modal.wrap,q=s=>host.querySelector(s),video=q('#kx-checkin-video'),cameraWrap=q('[data-checkin-camera]'),input=q('#kx-checkin-code'),confirm=q('#kx-checkin-manual'),start=q('#kx-checkin-camera-start'),stop=q('#kx-checkin-camera-stop'),status=q('#kx-checkin-status'),result=q('#kx-checkin-result'),dash=q('[data-checkin-dashboard]');

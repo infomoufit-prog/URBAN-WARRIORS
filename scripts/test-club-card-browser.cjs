@@ -8,7 +8,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
  const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage',...JSON.parse(process.env.KOMBAX_CHROMIUM_ARGS||'[]')]});
  try{
  for(const width of (process.env.KX_CLUB_CARD_WIDTHS?process.env.KX_CLUB_CARD_WIDTHS.split(',').map(Number):[360,390,430,768,1280])){
-  const page=await browser.newPage({viewport:{width,height:1170},locale:'es-ES',serviceWorkers:'block'});let external=0;
+  const page=await browser.newPage({viewport:{width,height:width===844?390:1170},locale:'es-ES',serviceWorkers:'block'});let external=0;
   await page.context().addInitScript(()=>{window.print=()=>{window.__printed=true;document.documentElement?.setAttribute('data-qa-printed','true');};});
   const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
   await page.context().route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname.endsWith('.supabase.co')&&(u.pathname.includes('/public-club-logo/demo-')||u.pathname.includes('/public-club-card-crest/')))return r.fulfill({path:path.join(root,'assets/urban-warriors-logo.png'),contentType:'image/png',headers:{'access-control-allow-origin':'*'}});if(u.hostname!=='127.0.0.1'){external++;return r.abort();}
