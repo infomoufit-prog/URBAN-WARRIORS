@@ -77,3 +77,45 @@
 .kx-nutrition .nut-goal .nut-bar{height:11px}
 .kx-nutrition [data-nut-goal-count][hidden]{display:none}
 @media(max-width:430px){.kx-nutrition .nut-tab{font-size:.8rem;padding:5px 3px}.kx-nutrition .nut-tabs{gap:3px}}
+.kx-nutrition .nut-report-explorer{--nut-meal:#62c7a6;--nut-training:#79a6f2;--nut-personal:#c7a5f2;--nut-official:#f2d284;--nut-attendance:#b8c5d0}
+.kx-nutrition .nut-report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kx-nutrition .nut-report-top h3{margin:0 0 4px}
+.kx-nutrition .nut-report-explorer h4{margin:18px 0 10px;color:#d9ebe7;font-size:1rem}
+.kx-nutrition .nut-report-legend{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.kx-nutrition .nut-source-filter{display:inline-flex;align-items:center;gap:6px;border:1px solid #405864;border-radius:20px;background:#10202a;color:#c5d5da;font:inherit;font-size:.78rem;padding:8px 10px;min-height:36px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.kx-nutrition .nut-source-filter[aria-pressed=true]{background:#24483d;border-color:#76d7bb;color:#f0fff9}
+.kx-nutrition .nut-source-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:#79a5bc}
+.kx-nutrition .nut-source-dot.is-meal{background:var(--nut-meal)}
+.kx-nutrition .nut-source-dot.is-training{background:var(--nut-training)}
+.kx-nutrition .nut-source-dot.is-personal{background:var(--nut-personal)}
+.kx-nutrition .nut-source-dot.is-official{background:var(--nut-official)}
+.kx-nutrition .nut-source-dot.is-attendance{background:var(--nut-attendance)}
+.kx-nutrition .nut-report-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.kx-nutrition .nut-report-day{display:grid;justify-items:center;align-content:center;min-height:52px;gap:5px;min-width:0;background:#101e2a;color:#d2e0e6;border:1px solid #314c5b;border-radius:9px;cursor:pointer;font:inherit;font-size:.75rem;padding:3px 1px}
+.kx-nutrition .nut-report-day.is-selected{border-color:#81e7c7;background:#21483d;color:#f0fff9;box-shadow:inset 0 0 0 1px #81e7c7}
+.kx-nutrition .nut-source-dots{display:flex;align-items:center;justify-content:center;gap:2px;flex-wrap:wrap;min-height:8px;max-width:100%}
+.kx-nutrition .nut-source-dots .nut-source-dot{width:5px;height:5px}
+.kx-nutrition .nut-report-selection{margin-top:10px;font-size:.85rem;font-weight:700;color:#9be3cb}
+.kx-nutrition .nut-report-chart{max-width:100%;margin-bottom:14px}
+.kx-nutrition .nut-report-chart svg{display:block;width:100%;height:auto}
+.kx-nutrition .nut-report-chart line{stroke:#5d7b87;stroke-width:1}
+.kx-nutrition .nut-report-chart text{font:12px system-ui;fill:#d1dce4}
+.kx-nutrition .nut-report-bar{fill:var(--nut-training)}
+.kx-nutrition .nut-chart-highlight{fill:#4a7768;opacity:.7}
+.kx-nutrition .nut-record-count{font-size:.82rem;color:#c2d4d7;margin:6px 0 10px}
+.kx-nutrition .nut-report-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.84rem;overflow-wrap:anywhere}
+.kx-nutrition .nut-report-table th{color:#c3e6dd;background:#172e36;text-align:left;font-size:.76rem}
+.kx-nutrition .nut-report-table :is(th,td){padding:9px 7px;border-bottom:1px solid #304652;vertical-align:top}
+.kx-nutrition .nut-report-table th:first-child{width:20%}.kx-nutrition .nut-report-table th:nth-child(2){width:24%}
+.kx-nutrition .nut-report-table tr:nth-child(even){background:#11232c}
+.kx-nutrition .nut-report-table td{color:#d7e3e7}
+@media(max-width:540px){
+ .kx-nutrition .nut-report-calendar{gap:3px}
+ .kx-nutrition .nut-report-day{font-size:.70rem;min-height:45px;padding:2px 0}
+ .kx-nutrition .nut-report-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .kx-nutrition .nut-report-table,.kx-nutrition .nut-report-table tbody,.kx-nutrition .nut-report-table tr{display:block}
+ .kx-nutrition .nut-report-table tr{padding:9px;border:1px solid #36515e;border-radius:9px;margin-bottom:8px;background:#11202c}
+ .kx-nutrition .nut-report-table td{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:8px;padding:4px 0;border:0;align-items:start}
+ .kx-nutrition .nut-report-table td:before{content:attr(data-label);font-size:.75rem;color:#a8c0c6}
+ .kx-nutrition .nut-report-table td .nut-source-dot{display:none}
+}

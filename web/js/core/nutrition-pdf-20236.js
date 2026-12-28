@@ -24,7 +24,7 @@ export async function nutritionReportPdf(record,locale=getLocale(),mode='detail'
  const start=async(label)=>{page=pdf.addPage([W,H]);page.drawRectangle({x:0,y:H-97,width:W,height:97,color:ink});page.drawRectangle({x:0,y:H-6,width:W,height:6,color:accent});await txt('KOMBAX',M,H-30,11,color(.7,.92,.82),true);await lines(label,M,H-56,W-2*M,21,white,true);};
  const block=async(title,x,y,w,h,body)=>{page.drawRectangle({x,y:y-h,width:w,height:h,color:pale,borderColor:line,borderWidth:.6});let a=await lines(title,x+11,y-15,w-22,9,muted,true);await txt(body,x+11,a-9,19,ink,true);};
  await start(title);
- let y=await lines(subtitle,M,H-120,W-2*M,10,muted,true);y=await lines(privacy+' · '+L('copyWarning'),M,y-5,W-2*M,9,accent);y-=7;
+ let y=await lines(subtitle,M,H-120,W-2*M,10,muted,true);y=await lines(privacy+' · '+L('copyWarning'),M,y-5,W-2*M,9,accent);y=await lines(L('reportFullScope'),M,y-3,W-2*M,8,muted);y-=7;
  const kpis=[['mealCount',s.meals],['trainingCount',s.training],['attendanceCount',s.attendance],['personalWeight',s.personalWeights],...(r.scope_kind==='prep'?[['weightCount',s.weights]]:[])];
  const cw=(W-2*M-16)/3;for(let i=0;i<kpis.length;i++)await block(L(kpis[i][0]),M+(i%3)*(cw+8),y-Math.floor(i/3)*68,cw,60,V(kpis[i][1]));y-=Math.ceil(kpis.length/3)*68+16;
  y=await lines(L('calendarSummary'),M,y,W-2*M,14,ink,true);y=await lines(L('calendarLegend'),M,y-2,W-2*M,8,muted);y-=5;

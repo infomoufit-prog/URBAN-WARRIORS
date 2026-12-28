@@ -1,7 +1,7 @@
 name: KOMBAX private nutrition 20236 isolated review
 on:
   push:
-    branches: [review/nutrition-20236-final-report]
+    branches: [review/nutrition-20236-final-report, review/nutrition-20236-interactive-report]
 permissions:
   contents: read
 jobs:

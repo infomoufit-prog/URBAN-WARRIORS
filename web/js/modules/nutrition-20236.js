@@ -1,3 +1,4 @@
+import {mountNutritionReportExplorer} from './nutrition-report-explorer.js';
 import {nutritionCopy as C} from '../i18n/nutrition-copy-20236.js';
 import {NUTRITION_VERSION,nutritionRpc,validNutritionScope,validNutritionId,nutritionDay,nutritionFromDays,validNutritionRange,meals,units,intensities,nutritionLabel,nutritionDate,nutritionNumber,nutritionEntry,normalizeNutritionReport,nutritionSummary,nutritionGoal,normalizeNutritionGoals,goalKinds,goalStatuses} from '../core/nutrition-model-20236.js';
 import {nutritionReportPdf} from '../core/nutrition-pdf-20236.js';
@@ -65,7 +66,8 @@ function createEditor(kind,row=null){
  const fields=field('date','day',row?.day||today,{type:'date',max:today})+(meal?select('mealType','meal',meals,row?.meal||'breakfast')+field('food','food',row?.food||'',{full:true})+field('quantity','quantity',row?.quantity??'',{type:'number',min:'.001',step:'.001',max:100000})+select('unit','unit',units,row?.unit||'g')+field('method','method',row?.method||'',{required:false,max:180,full:true}):weight?field('weightKg','weight_kg',row?.weight_kg??'',{type:'number',min:15,max:300,step:'.001'})+field('measurementTime','measurement_time',row?.measurement_time||'',{type:'time',max:null,step:60}):field('activity','activity',row?.activity||'',{max:120})+field('minutes','minutes',row?.minutes??'',{type:'number',min:1,step:1,max:1440})+select('intensity','intensity',intensities,row?.intensity||'unknown'));
  return section(meal?L('addMeal'):weight?L('logWeight'):L('addTraining'),'<form class="nut-grid" data-nut-editor>'+fields+'<div class="nut-full nut-actions"><button type="submit" class="btn btn-primary">'+e(L('save'))+'</button>'+btn('back','cancel-edit')+'</div></form>');
 }
-async function previewReport(record,valid,refresh,mode='detail'){
+const reportSignature=r=>JSON.stringify([r.scope_kind,r.scope_id,r.grant_id||null,r.date_from,r.date_to,r.subject_name,r.label,r.entries,r.weights,r.attendance]);
+async function previewReport(record,valid,refresh,mode='detail',onInvalid=()=>{}){
  check(valid);const modal=openDetail({title:L(mode==='summary'?'reportSummary':'reportDetail'),subtitle:L(record.grant_id?'coachPrivate':'private'),width:'820px',closeMode:'back',body:'<div class="kx-nutrition"><div role="status" data-nut-pdf-status>'+e(L('loading'))+'</div><div class="nut-actions">'+btn('downloadPdf','download')+btn('printPdf','print')+'</div><div data-nut-pdf></div></div>'});
  const live=()=>valid()&&(modal.wrap.isConnected||modal.wrap.hasAttribute('data-kx-modal-suspended'));bind(live,modal);
  const status=modal.wrap.querySelector('[data-nut-pdf-status]'),host=modal.wrap.querySelector('[data-nut-pdf]');let dispose,blob,busy=false,popup,invalid=false;
@@ -73,8 +75,7 @@ async function previewReport(record,valid,refresh,mode='detail'){
  const close=()=>{dispose?.();try{popup?.close()}catch{}popup=null;};modal.wrap.addEventListener('kx:modal-before-close',close,{once:true});
  // Only compare allowed normalized fields. An already authorized PDF can be
  // downloaded/printed only if new scoped readback is still identical.
- const signature=r=>JSON.stringify([r.scope_kind,r.scope_id,r.grant_id||null,r.date_from,r.date_to,r.subject_name,r.label,r.entries,r.weights,r.attendance]);
- const expected=signature(record);
+ const expected=reportSignature(record);
  const labels=new Map([['Descargar PDF','downloadPdf'],['Anterior','pdfPrevious'],['Siguiente','pdfNext'],['Cargando vista PDF…','pdfLoading'],['No se puede mostrar la vista previa.','pdfError']]);
  try{blob=await nutritionReportPdf(record,undefined,mode);check(live);status.textContent=L('copyWarning');dispose=mountPrivatePdfViewer(host,blob,{filename:'KOMBAX-nutrition-report.pdf',valid:live,downloadEnabled:false,L:key=>L(labels.get(key)||'pdfError')});controls.forEach(b=>b.disabled=false);}
  catch{if(live())status.textContent=L('error');return;}
@@ -82,11 +83,11 @@ async function previewReport(record,valid,refresh,mode='detail'){
   const button=ev.target.closest('[data-nut-action]');if(!button||!controls.includes(button)||busy||invalid||!live())return;const action=button.dataset.nutAction;busy=true;controls.forEach(b=>b.disabled=true);
   try{
    if(action==='print'){popup=window.open('','_blank');if(!popup)throw Error('NUTRITION_POPUP');}
-   const latest=await refresh();check(live);if(signature(latest)!==expected)throw Error('NUTRITION_STALE');
+   const latest=await refresh();check(live);if(reportSignature(latest)!==expected)throw Error('NUTRITION_STALE');
    if(action==='print'){await printPrivateA4Report(popup,blob,{title:L(mode==='summary'?'reportSummary':'reportDetail'),valid:live});popup=null;}
    else if(action==='download'){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='KOMBAX-nutrition-'+mode+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
    if(live())status.textContent=L('copyWarning');
-  }catch(err){try{popup?.close()}catch{}popup=null;if(live()){status.textContent=L(err?.message==='KX_PRINT_PAGE_LIMIT'?'pdfPrintLimit':'pdfChanged');if(err?.message!=='KX_PRINT_PAGE_LIMIT'){invalid=true;dispose?.();}}}
+  }catch(err){try{popup?.close()}catch{}popup=null;if(live()){status.textContent=L(err?.message==='KX_PRINT_PAGE_LIMIT'?'pdfPrintLimit':'pdfChanged');if(err?.message!=='KX_PRINT_PAGE_LIMIT'){invalid=true;dispose?.();onInvalid();}}}
   finally{busy=false;if(live()&&!invalid)controls.forEach(b=>b.disabled=false);}
  });
 }
@@ -131,9 +132,10 @@ export async function openNutritionDiary({kind,id,coachClub=null,isCurrent=null,
   const charts=report?trainingChart(report)+weightAttendanceHtml(report):'';
   const navigation='<nav class="nut-tabs">'+['diaryTab','evolutionTab','goalsTab','reportTab'].map(k=>'<button type="button" class="nut-tab" data-nut-action="tab" data-id="'+e(k)+'" aria-pressed="'+(k===tab)+'">'+e(L(k))+'</button>').join('')+'</nav>';
   const main=tab==='diaryTab'?'<div class="nut-layout"><div>'+diary+'</div><div class="nut-desktop-overview">'+charts+'</div></div>':tab==='evolutionTab'?'<div class="nut-layout nut-evolution"><div>'+(report?trainingChart(report):'')+'</div><div>'+(report?weightAttendanceHtml(report):'')+'</div></div>':tab==='goalsTab'?section(L('goalsTab'),'<p class="nut-muted">'+e(L('goalPrivate'))+'</p><div class="nut-actions">'+btn('goalAdd','goal-add','',true)+'</div><div data-nut-goal-editor></div>')+(context.goals?.length?context.goals.map(goalCard).join(''):'<p class="nut-muted">'+e(L('goalNone'))+'</p>'):
-    section(L('periodOptions'),datesForm()+'<div class="nut-actions">'+btn('reportSummary','pdf-summary','',true)+btn('reportDetail','pdf-detail')+'</div>')+shareHtml()+
+    section(L('periodOptions'),datesForm()+'<div class="nut-actions">'+btn('reportSummary','pdf-summary','',true)+btn('reportDetail','pdf-detail')+'</div>')+'<div data-nut-report-explorer></div>'+(report?weightAttendanceHtml(report):'')+shareHtml()+
     '<details class="nut-card"><summary>'+e(L('private'))+'</summary><p class="nut-muted">'+e(L('notice')+' '+L('weightPrivacy')+' '+L('goalPrivate'))+'</p><div class="nut-actions">'+btn('eraseScope','erase')+btn('withdraw','withdraw')+'</div></details>';
   holder.innerHTML=hero+(report?summaryHtml(report,false):'')+navigation+main;
+  const explorer=holder.querySelector('[data-nut-report-explorer]');if(explorer&&report)mountNutritionReportExplorer(explorer,report,{valid:live});
  }
  async function refresh(){report=await fetchReport();await reloadContext();if(day&&(day<from||day>to))day=to;if(live())render();}
  async function saveRow(form){
@@ -214,13 +216,14 @@ export async function openNutritionCoachReports({clubId=null,kind,id,isCurrent=n
  const modal=openDetail({title:L('report'),subtitle:L('coachPrivate'),width:'860px',closeMode:'back',body:'<div class="kx-nutrition"><p data-nut-status role="status">'+e(L('loading'))+'</p><div data-nut-grants></div><div data-nut-report></div></div>'});
  const live=()=>initial()&&(modal.wrap.isConnected||modal.wrap.hasAttribute('data-kx-modal-suspended'));bind(live,modal);
  const root=modal.wrap,status=root.querySelector('[data-nut-status]'),grantsHolder=root.querySelector('[data-nut-grants]'),reportHolder=root.querySelector('[data-nut-report]'),args={p_club:clubId,p_kind:kind,p_id:id};
- let selected=null,grants=[];
+ let selected=null,grants=[],disposeExplorer=null;
+ const clearReport=()=>{disposeExplorer?.();disposeExplorer=null;reportHolder.replaceChildren();selected=null;statusText(status,L('noGrant'));};
  const getGrantReport=async row=>normalizeNutritionReport(await rpc('coach_report',{...args,p_grant:row.id},live),{kind:row.scope_kind,id:row.scope_id,from:row.date_from,to:row.date_to,grant:row.id});
  try{const raw=await rpc('coach_grants',args,live);grants=Array.isArray(raw)?raw.filter(g=>validNutritionId(g.id)&&validNutritionScope(g.scope_kind,g.scope_id)&&validNutritionRange(g.date_from,g.date_to)):[];statusText(status,grants.length?'':L('noGrant'));
  grantsHolder.innerHTML=grants.map(g=>section(g.subject_name+' · '+g.label,'<p class="nut-muted">'+e(L('sharingPeriod')+' · '+date(g.date_from)+' – '+date(g.date_to)+' · '+L('expires')+' '+date(g.expires_at))+'</p><div class="nut-actions">'+btn('report','read',g.id,true)+'</div>')).join('');}
  catch{if(live())statusText(status,L('noGrant'));return;}
  root.addEventListener('click',async e0=>{const b=e0.target.closest('[data-nut-action]');if(!b||!live())return;b.disabled=true;try{
-  if(b.dataset.nutAction==='read'){const row=grants.find(g=>g.id===b.dataset.id);if(!row)return;const r=await getGrantReport(row);selected=row;reportHolder.innerHTML=section(L('report'),'<p class="nut-muted">'+e(L('notice'))+'</p><p class="nut-warning">'+e(L('copyWarning'))+'</p><div class="nut-actions">'+btn('reportSummary','pdf-summary',row.id,true)+btn('reportDetail','pdf-detail',row.id)+'</div>')+summaryHtml(r)+section(L('title'),coachDataRows(r))+weightAttendanceHtml(r);}
-  if(['pdf-summary','pdf-detail'].includes(b.dataset.nutAction)&&selected?.id===b.dataset.id){const row=selected,r=await getGrantReport(row);await previewReport(r,live,()=>getGrantReport(row),b.dataset.nutAction==='pdf-summary'?'summary':'detail');}
- }catch{if(live()){reportHolder.replaceChildren();selected=null;statusText(status,L('noGrant'));}}finally{if(live())b.disabled=false;}});
+  if(b.dataset.nutAction==='read'){const row=grants.find(g=>g.id===b.dataset.id);if(!row)return;const r=await getGrantReport(row);selected=row;disposeExplorer?.();reportHolder.innerHTML=section(L('report'),'<p class="nut-muted">'+e(L('notice'))+'</p><p class="nut-warning">'+e(L('copyWarning'))+'</p><div class="nut-actions">'+btn('reportSummary','pdf-summary',row.id,true)+btn('reportDetail','pdf-detail',row.id)+'</div>')+summaryHtml(r,false)+'<div data-nut-report-explorer></div>'+weightAttendanceHtml(r);const expected=reportSignature(r);disposeExplorer=mountNutritionReportExplorer(reportHolder.querySelector('[data-nut-report-explorer]'),r,{valid:()=>live()&&selected?.id===row.id,authorize:async()=>reportSignature(await getGrantReport(row))===expected,onInvalid:clearReport});}
+  if(['pdf-summary','pdf-detail'].includes(b.dataset.nutAction)&&selected?.id===b.dataset.id){const row=selected,r=await getGrantReport(row);await previewReport(r,live,()=>getGrantReport(row),b.dataset.nutAction==='pdf-summary'?'summary':'detail',clearReport);}
+ }catch{if(live())clearReport();}finally{if(live())b.disabled=false;}});
 }

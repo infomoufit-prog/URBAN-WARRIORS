@@ -47,15 +47,16 @@ export function normalizeNutritionReport(raw,expected={}){
  const attendance=r.attendance.map(row=>{const duration=Number(row.scheduled_minutes);if(!inRange(row.day)||!['presente','retraso'].includes(row.attendance)||!Number.isFinite(duration)||duration<=0||duration>1440)throw Error('NUTRITION_READBACK');return {day:row.day,activity:String(row.activity||''),scheduled_minutes:duration,attendance:row.attendance};});
  return {...r,entries,weights,attendance};
 }
-export function nutritionReportRows(report,locale=getLocale()){
+export function nutritionReportRecords(report,locale=getLocale()){
  const L=k=>C(k,locale),V=x=>nutritionNumber(x,locale),D=x=>nutritionDate(x,locale),E=k=>nutritionLabel(k,locale);
  const rows=[
-  ...report.entries.map(x=>x.kind==='meal'?{day:x.day,source:L('meal'),name:E(x.meal)+' · '+x.food,detail:V(x.quantity)+' '+E(x.unit)+(x.method?' · '+x.method:'')}:x.kind==='weight'?{day:x.day,source:L('personalWeight'),name:x.measurement_time,detail:V(x.weight_kg)+' kg'}:{day:x.day,source:L('selfTraining'),name:x.activity,detail:V(x.minutes)+' '+L('minutes')+' · '+E(x.intensity)}),
-  ...report.attendance.map(x=>({day:x.day,source:L('attendance'),name:x.activity||'—',detail:E(x.attendance)+' · '+V(x.scheduled_minutes)+' min · '+L('scheduled')})),
-  ...report.weights.map(x=>({day:nutritionDay(new Date(x.measured_at)),source:L('actualWeights'),name:D(x.measured_at),detail:V(x.weight_kg)+' kg · '+E(x.verification)}))
+  ...report.entries.map(x=>x.kind==='meal'?{day:x.day,sourceKind:'meal',source:L('meal'),name:E(x.meal)+' · '+x.food,detail:V(x.quantity)+' '+E(x.unit)+(x.method?' · '+x.method:'')}:x.kind==='weight'?{day:x.day,sourceKind:'personal',source:L('personalWeight'),name:x.measurement_time,detail:V(x.weight_kg)+' kg'}:{day:x.day,sourceKind:'training',source:L('selfTraining'),name:x.activity,detail:V(x.minutes)+' min · '+E(x.intensity)}),
+  ...report.attendance.map(x=>({day:x.day,sourceKind:'attendance',source:L('attendance'),name:x.activity||'—',detail:E(x.attendance)+' · '+V(x.scheduled_minutes)+' min · '+L('scheduled')})),
+  ...report.weights.map(x=>({day:nutritionDay(new Date(x.measured_at)),sourceKind:'official',source:L('weight'),name:D(x.measured_at),detail:V(x.weight_kg)+' kg · '+E(x.verification)}))
  ];
- return rows.sort((a,b)=>a.day.localeCompare(b.day)).map(x=>[D(x.day),x.source,x.name,x.detail]);
+ return rows.sort((a,b)=>a.day.localeCompare(b.day));
 }
+export function nutritionReportRows(report,locale=getLocale()){return nutritionReportRecords(report,locale).map(x=>[nutritionDate(x.day,locale),x.source,x.name,x.detail]);}
 export function nutritionSummary(r){
  const days=new Map();for(const x of r.entries.filter(x=>x.kind==='training'))days.set(x.day,(days.get(x.day)||0)+x.minutes);
  return {meals:r.entries.filter(x=>x.kind==='meal').length,training:r.entries.filter(x=>x.kind==='training').length,attendance:r.attendance.length,weights:r.weights.length,personalWeights:r.entries.filter(x=>x.kind==='weight').length,trainingDays:[...days].sort((a,b)=>a[0].localeCompare(b[0]))};
