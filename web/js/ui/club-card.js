@@ -1,3 +1,4 @@
+import {clubCardEnrollmentReuseCopy as ER} from '../i18n/club-card-enrollment-reuse-copy.js';
 import {credentialQrControls,bindCredentialQrReader} from './credential-qr-reader.js';
 import {sportIdDesignCopy as D} from '../i18n/sport-id-design-copy.js';
 import {state} from '../core/state.js';
@@ -83,7 +84,7 @@ function callRpc(life,rpc){
  // requests and responses never enter persisted session diagnostics or cache keys.
  return async(name,args={})=>{life.assert();const out=await rpc(name,args,()=>life.assert());life.assert();return out;};
 }
-const rpcNames=new Set(['kx_club_cards_list_v1',...['issue_v2','save_simple_v1','print_plain_v1','design_save_v1','consent_v1','consent_decide_v1','consent_decide_v2','consent_withdraw_v1','guardian_request_v1','guardian_status_v1','guardian_queue_v1','guardian_review_v1','template_v1','template_save_v1','crests_save_v1','crest_orphans_v1','crest_exists_v1','issue_v1','mine_v1','revoke_v1','verify_v1','scan_member_20234','qr_copy_v1','print_check_v1','print_rotate_v1','my_withdrawals_v1','onboarding_pending_v1','onboarding_withdraw_v1','documentary_record_v1','roster_document_record_v1','roster_document_transfer_v1','roster_portrait_record_v1','roster_portrait_revoke_v1','portrait_permission_status_v2','portrait_permission_record_v2','portrait_permission_revoke_v2','portrait_availability_v2'].map(x=>prefix+x)]);
+const rpcNames=new Set(['kx_club_cards_list_v1',...['issue_v2','save_simple_v1','enrollment_evidence_v1','save_from_enrollment_v1','print_plain_v1','design_save_v1','consent_v1','consent_decide_v1','consent_decide_v2','consent_withdraw_v1','guardian_request_v1','guardian_status_v1','guardian_queue_v1','guardian_review_v1','template_v1','template_save_v1','crests_save_v1','crest_orphans_v1','crest_exists_v1','issue_v1','mine_v1','revoke_v1','verify_v1','scan_member_20234','qr_copy_v1','print_check_v1','print_rotate_v1','my_withdrawals_v1','onboarding_pending_v1','onboarding_withdraw_v1','documentary_record_v1','roster_document_record_v1','roster_document_transfer_v1','roster_portrait_record_v1','roster_portrait_revoke_v1','portrait_permission_status_v2','portrait_permission_record_v2','portrait_permission_revoke_v2','portrait_availability_v2'].map(x=>prefix+x)]);
 const safeRpcErrors=new Set(['CLUB_CARD_GUARDIAN_REVIEW_REQUIRED','CLUB_CARD_GUARDIAN_EVIDENCE_REQUIRED','CLUB_CARD_STALE','CLUB_CARD_UNAVAILABLE','CLUB_CARD_INVALID','CLUB_CARD_DISABLED','CLUB_CARD_DOCUMENTARY_UNAVAILABLE','CLUB_PORTRAIT_UNAVAILABLE','CLUB_PORTRAIT_INPUT']);
 export async function clubCardAuthenticatedRpc(name,args={},assertCurrent=()=>{}){
  // Refresh first, then freeze the exact account token and context for a single POST.
@@ -148,7 +149,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
  const life=createLife(root,{mode,socio,allowHidden:()=>printing&&popup&&!popup.closed,onDispose:()=>{stopCredentialReader();draftPortrait='';clearPersistent();clearPhoto();token=null;qrState=null;snapshot=null;consent=null;guardian=null;list=[];try{popup?.close();}catch{}onDispose();},auth});
  const call=callRpc(life,rpc);
  const notice=(text='',tone='')=>{if(life.live()){noticeText=text;noticeTone=tone;msg.innerHTML=text?status(text,tone):'';}};
- const clearMember=()=>{managementOpen=false;plainPhoto=true;draftPortrait='';crestOrphans=null;individual=null;memberFailure=false;clearPersistent();clearPhoto();token=null;qrState=null;snapshot=null;consent=null;guardian=null;confirmAction=null;try{popup?.close();}catch{}popup=null;};
+ const clearMember=()=>{signedEnrollment=null;managementOpen=false;plainPhoto=true;draftPortrait='';crestOrphans=null;individual=null;memberFailure=false;clearPersistent();clearPhoto();token=null;qrState=null;snapshot=null;consent=null;guardian=null;confirmAction=null;try{popup?.close();}catch{}popup=null;};
  const canUsePortrait=()=>portraitEnabled()&&snapshot?.state==='active'&&snapshot.card?.state==='active'&&snapshot.card.print_copy===true&&snapshot.card.portrait_local_allowed===true&&consent?.state==='approved'&&consent.print_copy===true&&consent.portrait_local_allowed===true;
  const canPrintPortrait=()=>canUsePortrait()&&clubCardPrintable(snapshot,token);
  async function readQrCopy(generate=false,replaceLegacy=false){
@@ -270,6 +271,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
     const value=i=>results[i]?.status==='fulfilled'?results[i].value:null;
     consent=clubCardConsent(value(0),club,exact);snapshot=clubCardSnapshot(value(1),{club,socio:exact});
     try{await readQrCopy();}catch{qrState='unavailable';token=null;}
+    if(mode==='manager'&&consent?.state==='missing'&&releaseReady('privateClubCardEnrollmentReuse20236')){try{const e=await call(prefix+'enrollment_evidence_v1',{p_club:club,p_socio:exact});if(clubCardScoped(e,club,exact)&&typeof e.available==='boolean'&&typeof e.photo==='boolean'&&(e.available||e.legacy===true))signedEnrollment=e;}catch{signedEnrollment=null;}}
     if(mode==='manager'){template=clubCardTemplate(value(2),{club});const t=snapshot?.card?.template||template;if(t)individual={primary:t.primary_color,secondary:t.secondary_color};}
     if(mode==='portal'&&state.session.rol==='familia'){const d=value(2);guardian=clubCardScoped(d,club,exact)?clubGuardianRow(d):null;if(clubCardScoped(d,club,exact)&&d.state==='missing'&&d.request_id==null&&d.revision===0)guardian={state:'missing'};}
     if(persistentPortraitEnabled()&&(!consent?.roster_document_only||consent.roster_portrait_enabled||consent.roster_portrait_registered)){await loadPortraitPermission();if(snapshot?.card)await loadPersistent();}
@@ -335,7 +337,10 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
    if(consent&&mode==='manager'&&consent.state==='approved')html+='</details>';
     if(consent?.authorization_source==='club_document_roster'&&consent.state==='approved')html+=`<section class="kxcc-panel"><h3>${esc(C('documentaryRecorded'))}</h3><p>${esc(R(consent.roster_portrait_enabled?7:3))}</p></section>`;
     if(consent?.authorization_source==='club_document')html+=`<section class="kxcc-panel"><h3>${esc(C('documentaryRecorded'))}</h3><p>${esc(C('documentaryRecordedHint'))}</p></section>`;
-   if(mode==='manager'&&consent?.roster_document_available){
+   if(mode==='manager'&&signedEnrollment?.legacy===true&&!signedEnrollment.available)html+=`<section class="kxcc-panel"><p>${esc(ER(4))}</p></section>`;
+   if(mode==='manager'&&signedEnrollment?.available&&snapshot&&template){
+    html+=`<section class="kxcc-panel"><h3>${esc(ER(0))}</h3><p>${esc(ER(signedEnrollment.photo?1:2))}</p><button class="btn btn-primary" type="button" data-cc-action="issue-signed-enrollment" ${disabled}>${esc(ER(3))}</button></section>`;
+   }else if(mode==='manager'&&consent?.roster_document_available){
     html+=`<section class="kxcc-panel"><h3>${esc(R(0))}</h3><p>${esc(R(consent.roster_portrait_enabled?6:1))}</p><form class="kxcc-form" data-cc-roster-documentary tabindex="-1"><input type="hidden" name="documentRef" value="${esc(uuid())}"><label>${esc(C('documentaryDate'))}<input type="date" name="signedOn" required></label><label class="kxcc-check"><input type="checkbox" name="private"><span>${esc(R(consent.roster_document_minor?2:4))}</span></label><label class="kxcc-check"><input type="checkbox" name="print"><span>${esc(C('documentaryPrint'))}</span></label><button class="btn btn-primary" type="submit" disabled>${esc(C('documentaryButton'))}</button></form></section>`;
    }else if(mode==='manager'&&(consent?.can_record_document||consent?.roster_document_transfer_available)){
     html+=`<section class="kxcc-panel"><h3>${esc(C('documentaryTitle'))}</h3><p>${esc(C('documentaryHint'))}</p><form class="kxcc-form" data-cc-documentary tabindex="-1"><input type="hidden" name="documentRef" value="${esc(uuid())}"><p class="kxcc-flow-hint">${esc(S(8))}</p><label>${esc(C('documentaryDate'))}<input type="date" name="signedOn" required></label><label class="kxcc-check"><input type="checkbox" name="private"><span>${esc(C('documentaryPrivate'))}</span></label><label class="kxcc-check"><input type="checkbox" name="print"><span>${esc(C('documentaryPrint'))}</span></label>${portraitEnabled()&&!consent.roster_document_transfer_available?`<label class="kxcc-check"><input type="checkbox" name="portrait" disabled><span>${esc(C('documentaryPortrait'))}</span></label>`:''}<label class="kxcc-check"><input type="checkbox" name="confirmation"><span>${esc(C('documentaryConfirm'))}</span></label><button type="submit" disabled>${esc(C('documentaryButton'))}</button></form></section>`;
@@ -358,7 +363,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   view.innerHTML=html;bind();
   if(busy||persistentBusy||uncertain)view.querySelectorAll('button:not([data-cc-action="refresh"]):not([data-cc-action="list"])').forEach(x=>x.disabled=true);
  }
- let pendingEnrollment=null;
+ let pendingEnrollment=null,signedEnrollment=null;
  async function mutate(fn,{keep=false,carryPhoto=false}={}){
   if(busy||persistentBusy||uncertain||!life.live())return;
   if(!keep&&!allowDiscardDesign())return;
@@ -374,7 +379,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   if(!snapshot||!consent||consent.state!=='approved')return;
   const expected=snapshot.revision,exact=selected,req=uuid(),args={p_club:club,p_socio:exact,p_expected_revision:expected,p_request_id:req,p_confirm_rotation:expected>0};
   args.p_enrollment=pendingEnrollment?checkId(pendingEnrollment):null;args.p_template_revision=template.revision;args.p_primary_color=individual?.primary||template.primary_color;args.p_secondary_color=individual?.secondary||template.secondary_color;
-  void mutate(async()=>{const out=clubCardIssueResult(await call(prefix+'save_simple_v1',args),club,exact,expected);if(!out)throw Error(C('unavailable'));snapshot=out;token=out.token;qrState=null;try{await readQrCopy();}catch{qrState='unavailable';token=null;}if(mode==='manager')individual={primary:out.card.template.primary_color,secondary:out.card.template.secondary_color};}, {keep:true});
+  void mutate(async()=>{const out=clubCardIssueResult(await call(prefix+'save_simple_v1',args),club,exact,expected);if(!out)throw Error(C('unavailable'));snapshot=out;token=out.token;qrState=null;try{await readQrCopy(releaseReady('privateClubCardEnrollmentReuse20236')&&consent?.print_copy===true&&!consent.roster_document_only);}catch{qrState='unavailable';token=null;}if(mode==='manager')individual={primary:out.card.template.primary_color,secondary:out.card.template.secondary_color};}, {keep:true});
  }
  function bind(){
   view.querySelectorAll('[data-cc-action]').forEach(b=>b.onclick=()=>{
@@ -388,6 +393,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
    if(a==='next'){offset+=30;void refresh();return;}
    if(a==='refresh'){void refresh();return;}
    if(a==='cancel'){confirmAction=null;render();return;}
+   if(a==='issue-signed-enrollment'&&mode==='manager'&&signedEnrollment?.available&&consent?.state==='missing'&&snapshot&&template){const exact=selected,expected=snapshot.revision;void mutate(async()=>{const out=clubCardIssueResult(await call(prefix+'save_from_enrollment_v1',{p_club:club,p_socio:exact,p_enrollment:null,p_template_revision:template.revision,p_expected_revision:expected,p_request_id:uuid(),p_confirm_rotation:expected>0,p_primary_color:individual?.primary||template.primary_color,p_secondary_color:individual?.secondary||template.secondary_color}),club,exact,expected);if(!out)throw Error(C('unavailable'));});return;}
    if(a==='open-management'&&mode==='manager'&&snapshot?.card&&consent?.can_manage){if(pendingDesign()){notice(PC(25),'warn');return;}managementOpen=true;render();return;}
    if(a==='close-management'){managementOpen=false;confirmAction=null;render();return;}
    if(a==='discard-photo'&&mode==='manager'){draftPortrait='';render();return;}

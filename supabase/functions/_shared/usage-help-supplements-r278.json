@@ -1206,7 +1206,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7"
+          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1853,7 +1853,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7"
+          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -2356,7 +2356,7 @@
       "keywords": "hoja inscripción documento pdf matrícula firma digital manuscrita móvil tutor padres protección imagen título logo cuota",
       "meaning": "Prepara y firma una hoja de inscripción de la misma ficha; no es una firma cualificada.",
       "steps": [
-        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental."
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental. Las nuevas hojas usan el diseño institucional A4 con el logo del club; los PDF firmados ya archivados conservan su copia histórica exacta, si supera la verificación de integridad."
       ],
       "checks": [
         "El firmante acepta condiciones y decide uso de imagen separado.",
@@ -2366,7 +2366,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7"
+          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
         }
       ],
       "review_status": "source_reviewed"
