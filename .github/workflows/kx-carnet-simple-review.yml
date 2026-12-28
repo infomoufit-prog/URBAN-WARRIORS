@@ -1,0 +1,51 @@
+name: KOMBAX carnet privado simple review
+on:
+  push:
+    branches: [fix/club-card-simple-20261228]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    if: github.ref == 'refs/heads/fix/club-card-simple-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/build.mjs
+  browser:
+    if: github.ref == 'refs/heads/fix/club-card-simple-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - name: Real browser, synthetic data and mocked transport only
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          export KX_CLUB_CARD_CAPTURES="$RUNNER_TEMP/kx-captures"
+          for width in 360 390 430 768 1280; do KX_CLUB_CARD_WIDTHS="$width" node scripts/test-club-card-browser.cjs; done
+          node scripts/test-club-card-documentary-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: carnet-simple-demo-previews
+          path: ${{ runner.temp }}/kx-captures
+          retention-days: 7
