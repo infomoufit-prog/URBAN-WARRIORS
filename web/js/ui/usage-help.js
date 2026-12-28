@@ -102,7 +102,7 @@ async function loadOrgModes(){
   if(!sameScope(captured))return;
   const permission=await ops.guideAccess(snapshot.tenantRef);
   if(!opened||!sameScope(captured)||!holder.isConnected||permission?.allowed!==true)return;
-  if(attachment&&attachmentScope(state.session,usageWorkspaceContext(),snapshot.tenantRef))attachment.hidden=false;suggest();
+  if(attachment&&attachmentScope(state.session,usageWorkspaceContext(),snapshot.tenantRef)&&!root.querySelector('[data-help-federation-files]'))attachment.hidden=false;suggest();
  }catch{/* La guía básica sigue disponible sin acceso de organización. */}
 }
 
@@ -170,6 +170,18 @@ function close(){cancelDialogue();clearAttachmentConversation();setExpanded(fals
 async function open(origin){sync();if(!usageHelpVisible(context)||root.hidden)return;if(origin){launcherOrigin?.setAttribute('aria-expanded','false');launcherOrigin=origin;origin.setAttribute('aria-expanded','true');}opened=true;setAvatarState();const panel=root.querySelector('#kx-usage-help-panel');if(panel.dataset.helpEpoch!==String(epoch))renderPanel();else panel.hidden=false;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','true');const captured=epoch;quotaLine();panel.scrollIntoView({block:'nearest'});root.querySelector("#kx-help-question")?.focus({preventScroll:true});
  try{if(!catalog)catalog=await loadGuideCatalog();if(sameScope(captured)){suggest();root.querySelector('#kx-help-question')?.focus({preventScroll:true});}}catch{if(sameScope(captured))message(L('No se pudo cargar la guía. Puedes contactar con Soporte.'),'assistant');}
  loadQuota();loadOrgModes();void refreshApprovedWallet(captured);void offerResume(captured);
+}
+// Federation files use the exact same Assist chat and canonical private archive; no migration modal.
+let federationIntakeDispose=null;
+async function openFederationFilesInAssist(origin){
+ await open(origin);const captured=epoch,clubId=origin.dataset.kxAssistFederationFiles;
+ if(!sameScope(captured)||context.tenantRef!=='club:'+clubId||state.session?.club_id!==clubId||!origin.isConnected)return;
+ const [{canFederationDocumentIntake,federationDocumentPanel,mountFederationDocuments},{federationIntakeContextCopy}]=await Promise.all([import('../modules/federation-document-intake.js'),import('../i18n/federation-document-intake-copy.js')]);
+ if(!sameScope(captured)||!origin.isConnected||!canFederationDocumentIntake(clubId))return;
+ federationIntakeDispose?.();const article=message(federationIntakeContextCopy('chatIntro',helpLocale()));article.dataset.helpFederationFiles='true';const generic=root.querySelector('[data-help-attachments]');if(generic){generic.hidden=true;generic.open=false;}clearAttachmentConversation();const draftFiles=generic?.querySelector('[data-help-files]');if(draftFiles)draftFiles.value='';suggest();const host=document.createElement('div');host.innerHTML=federationDocumentPanel({contextual:true});article.append(host);
+ const live=()=>sameScope(captured)&&origin.isConnected&&article.isConnected&&context.tenantRef==='club:'+clubId&&canFederationDocumentIntake(clubId);
+ const dispose=mountFederationDocuments(host.querySelector('.kx-fed-file-intake'),{clubId,isCurrent:live,contextual:true});
+ let closed=false;const cleanup=()=>{if(closed)return;closed=true;dispose?.();article.remove();if(federationIntakeDispose===cleanup)federationIntakeDispose=null;};federationIntakeDispose=cleanup;reportDisposers.push(cleanup);article.scrollIntoView({block:'nearest'});
 }
 function renderPanel(){
  const panel=root?.querySelector('#kx-usage-help-panel');if(!panel)return;
@@ -637,6 +649,6 @@ function quotaLine(){
 }
 export function installUsageHelp({clubRoutes=()=>[],locale=getLocale,publicOnly:guestOnly=false,publicSurface:surface='public-directory'}={}){
  if(installed)return;installed=true;getClubRoutes=clubRoutes;helpLocale=locale;publicOnly=guestOnly;publicRoute=["public-directory","event-workspace","legal"].includes(surface)?surface:"public-directory";
- const start=()=>{sync();const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('#kx-usage-help-root')))return;requestAnimationFrame(()=>sync());});const app=document.getElementById('app');if(app)observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kx-open-assist]');if(trigger)void open(trigger);});window.addEventListener('hashchange',()=>requestAnimationFrame(()=>sync()));window.addEventListener('storage',e=>{const scope=managementScope(),k=managementApprovalKey(scope);if(k&&(e.key===k||e.key===null)){managementCreditFallback.delete(k);managementWallet=null;if(!managementApprovalMatches(scope))clearPendingManagement();quotaLine();if(opened)void refreshApprovedWallet(epoch);}});window.addEventListener(accountContextChanged,()=>sync(true));window.addEventListener(workspaceIdentityChanged,()=>sync(true));window.addEventListener('kombax:localechange',()=>{if(opened){renderPanel();loadOrgModes();}syncLauncher();if(root)syncModalHelp(root.hidden);});};
+ const start=()=>{sync();const observer=new MutationObserver(records=>{if(records.every(r=>r.target.closest?.('#kx-usage-help-root')))return;requestAnimationFrame(()=>sync());});const app=document.getElementById('app');if(app)observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('click',event=>{const trigger=event.target.closest?.('[data-kx-open-assist]');if(trigger){if(trigger.dataset.kxAssistFederationFiles)void openFederationFilesInAssist(trigger);else void open(trigger);}});window.addEventListener('hashchange',()=>requestAnimationFrame(()=>sync()));window.addEventListener('storage',e=>{const scope=managementScope(),k=managementApprovalKey(scope);if(k&&(e.key===k||e.key===null)){managementCreditFallback.delete(k);managementWallet=null;if(!managementApprovalMatches(scope))clearPendingManagement();quotaLine();if(opened)void refreshApprovedWallet(epoch);}});window.addEventListener(accountContextChanged,()=>sync(true));window.addEventListener(workspaceIdentityChanged,()=>sync(true));window.addEventListener('kombax:localechange',()=>{if(opened){renderPanel();loadOrgModes();}syncLauncher();if(root)syncModalHelp(root.hidden);});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 }
