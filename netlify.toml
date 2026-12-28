@@ -70,6 +70,8 @@
   KX_ENABLE_EVENT_WORKSPACE_ACTIVATION_20233_PRODUCTION = "true"
   # Event admission reader only; server authorizes exact event before camera is requested.
   KX_ENABLE_EVENT_TICKET_CAMERA_20212_PRODUCTION = "true"
+  # Explicit on-device credential verification; no server scope changes.
+  KX_ENABLE_CREDENTIAL_CAMERA_20233_PRODUCTION = "true"
   # Requires the independent event information groups migration and exact role QA before publication.
   KX_ENABLE_EVENT_INFORMATION_GROUPS_PRODUCTION = "true"
   # Requires both private portrait Edge functions and fresh OIDC maintenance proof before publication.
@@ -118,7 +120,7 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # Camera permissions are generated per artifact; production remains denied.
+    # Camera permissions are generated per artifact for approved verification routes.
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Cross-Origin-Opener-Policy = "same-origin"
     X-Permitted-Cross-Domain-Policies = "none"
