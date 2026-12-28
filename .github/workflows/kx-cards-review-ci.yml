@@ -33,6 +33,8 @@ jobs:
       - run: node scripts/test-club-card-onboarding-photo-ui.mjs
       - run: node scripts/test-federation-card-isolated.mjs
       - run: node scripts/test-federation-card-model.mjs
+      - run: node scripts/test-club-fighter-delegation-isolated.mjs
+      - run: node scripts/test-federation-directory-transport.mjs
       - run: node scripts/test-student-payment-communication-isolated.mjs
       - run: node scripts/test-showcase-payment-mode.mjs
       - run: node scripts/test-free-event-admission.mjs
@@ -195,6 +197,8 @@ jobs:
           node scripts/test-sport-id-private-portrait-browser.cjs || status=1
           node scripts/test-public-sport-card-complete-browser.cjs || status=1
           node scripts/test-directory-publication-handoff-browser.cjs || status=1
+          node scripts/test-club-fighter-delegation-browser.cjs || status=1
+          node scripts/test-federation-directory-publication-browser.cjs || status=1
           node scripts/test-public-directory-print-browser.cjs || status=1
           node scripts/test-directory-full-card-browser.mjs || status=1
           node scripts/test-assist-workspace-browser.cjs || status=1

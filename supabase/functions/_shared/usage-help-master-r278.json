@@ -259,7 +259,8 @@
         "Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.",
         "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.",
         "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
-        "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial."
+        "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.",
+        "El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -300,7 +301,7 @@
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "27820be42da39f93ab4658fc761e6ff98508735b1ef48144a2d3b5d52cd439e1",
+          "sha256": "43ee0858632072d69ab855e65e31bb7f78764002722141152d7d8c967e8eeb49",
           "line": 1
         },
         {
@@ -316,7 +317,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 292,
-          "sha256": "443facf894a8d5a51c8e9f00f8eec7e18ce0f0725783a5d94eed702857fff306"
+          "sha256": "ddbad764b04757f4056089929af27e3a2c59b7a9fa3ba3ea16d7dbe099203b10"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -327,6 +328,11 @@
           "path": "supabase/deploy/core_2027_club_card_roster_document_REVIEW.sql",
           "line": 28,
           "sha256": "f70cf884b58819dc0fc3a81c3b46ac2044a63a3e7d2bfc33dbd37c0dac6e41a9"
+        },
+        {
+          "path": "supabase/deploy/core_2027_club_card_roster_portrait_REVIEW.sql",
+          "line": 37,
+          "sha256": "e96e40deb6d10ead84b229ceea2514fe51fa5ecaca5452acca5716e6cdd47879"
         },
         {
           "path": "web/js/ui/qr-reader-center.js",
@@ -345,8 +351,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 131,
-          "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d"
+          "line": 137,
+          "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -1657,7 +1663,7 @@
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "27820be42da39f93ab4658fc761e6ff98508735b1ef48144a2d3b5d52cd439e1",
+          "sha256": "43ee0858632072d69ab855e65e31bb7f78764002722141152d7d8c967e8eeb49",
           "line": 1
         },
         {
@@ -1678,7 +1684,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 138,
-          "sha256": "443facf894a8d5a51c8e9f00f8eec7e18ce0f0725783a5d94eed702857fff306"
+          "sha256": "ddbad764b04757f4056089929af27e3a2c59b7a9fa3ba3ea16d7dbe099203b10"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2196,7 +2202,8 @@
         "Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.",
         "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
-        "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial."
+        "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.",
+        "El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2239,7 +2246,7 @@
         },
         {
           "path": "web/js/core/club-card-model.js",
-          "sha256": "27820be42da39f93ab4658fc761e6ff98508735b1ef48144a2d3b5d52cd439e1",
+          "sha256": "43ee0858632072d69ab855e65e31bb7f78764002722141152d7d8c967e8eeb49",
           "line": 1
         },
         {
@@ -2250,7 +2257,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 292,
-          "sha256": "443facf894a8d5a51c8e9f00f8eec7e18ce0f0725783a5d94eed702857fff306"
+          "sha256": "ddbad764b04757f4056089929af27e3a2c59b7a9fa3ba3ea16d7dbe099203b10"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -2263,14 +2270,19 @@
           "sha256": "f70cf884b58819dc0fc3a81c3b46ac2044a63a3e7d2bfc33dbd37c0dac6e41a9"
         },
         {
+          "path": "supabase/deploy/core_2027_club_card_roster_portrait_REVIEW.sql",
+          "line": 37,
+          "sha256": "e96e40deb6d10ead84b229ceea2514fe51fa5ecaca5452acca5716e6cdd47879"
+        },
+        {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 23,
           "sha256": "b86a063892aa415a15b899843b3bca77087b77f12f1c0fe3f69cb5e1494aa321"
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 131,
-          "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d"
+          "line": 137,
+          "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -2614,8 +2626,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "fb0989d915c5c1d181047d3a23c2576e53ca2dfd404146ee73a67817bd1b334c",
-          "line": 63
+          "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
+          "line": 64
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -2649,8 +2661,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 131,
-          "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d"
+          "line": 137,
+          "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -2908,7 +2920,8 @@
         "La relación administrativa de club con una federación no equivale a una afiliación institucional bilateral aceptada. El plazo de respuesta de una solicitud es independiente de la duración propuesta, cuya vigencia empieza al aceptar. La bandeja de coordinación contiene trámites de vínculos bilaterales activos, no solicitudes de afiliación o licencias; consulta cada listado.",
         "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
-        "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario."
+        "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario.",
+        "En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -2943,8 +2956,8 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "fb0989d915c5c1d181047d3a23c2576e53ca2dfd404146ee73a67817bd1b334c",
-          "line": 63
+          "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
+          "line": 64
         },
         {
           "path": "web/js/modules/sport-examples.js",
@@ -3030,6 +3043,11 @@
           "path": "web/js/ui/federation-card.js",
           "line": 1,
           "sha256": "54da1e5cd0afa176f409af27ed1a481247d1a64fbedaf5da13f76ef0cbc34238"
+        },
+        {
+          "path": "web/js/modules/federation-directory-publication.js",
+          "line": 20,
+          "sha256": "6f90c77c594b17697cb9f9586049b3cc96a9ad370586317c14aaa9379a7814f5"
         }
       ],
       "review_status": "source_reviewed",

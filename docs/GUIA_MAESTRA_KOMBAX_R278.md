@@ -4032,6 +4032,8 @@ Si falta autorización documental, el club debe comprobar un documento firmado y
 
 Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.
 
+El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública.
+
 En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.
 
 El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.
@@ -4043,6 +4045,8 @@ Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin d
 En Mensajería → Events se consultan las mismas conversaciones del evento, no otro chat. Un organizador habilitado puede abrir/gestionar los grupos y consultas del evento de su club o identidad activa; los participantes y asistentes acceden únicamente a los grupos o consultas autorizados. Si la habilitación de organizador caduca, no se puede administrar ni invitar nuevos miembros, sin borrar el historial legítimo.
 
 En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.
+
+En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva.
 
 En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.
 

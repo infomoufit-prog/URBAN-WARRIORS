@@ -183,5 +183,106 @@ try{
  await as(a.u);const own=await q(`select public.kx_sport_save_publish_v3('${id(990)}','DEMO titular','',true,false,4,3,1,0,false,false,false,'professional','DEMO club',null,array['Judo'],false,false,true,'Judo',75,'directory-public-v3-20261226') v`);
  eq(own.slug,pa3.slug);eq(await revoke(ga3),false);await as(other,'anon');const ownCard=await card(own.slug);eq(ownCard.public_name,'DEMO titular');eq(ownCard.full_card.fights,4);
  await as(mgr);await assert.rejects(publish(a.s,ga3),/DIRECTORY_DELEGATION_REQUIRED/);checks++;
- console.log('RESULT '+checks+' PASS exact directory, proposal, onboarding, delegation chain');
+ const clubChecks=checks;
+ // Federation is a separate authority, never a club grant. This fixture uses only synthetic accounts and exact r280 licences.
+ await e('reset role');
+ await e(`create table public.kombax_federation_team_v200(id uuid primary key default gen_random_uuid(),federation_profile_id uuid,perfil_id uuid,role_code text,status text,accepted_at timestamptz,revoked_at timestamptz);
+ create table public.kombax_federation_role_capabilities_v200(role_code text,capability_key text,primary key(role_code,capability_key));insert into kombax_federation_role_capabilities_v200 values('presidencia','federation.licenses.approve'),('secretaria','federation.licenses.approve'),('coordinacion','federation.licenses.review');
+ `);
+ const f1=id(1101),f2=id(1102),fOwner=id(1103),fOther=id(1104),fSecretary=id(1105),fCoach=id(1106),fedRole=id(1107);
+ const fTargets=[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>({u:id(1200+i),p:id(1300+i),ath:id(1400+i),lic:id(1500+i),ref:id(1600+i)}));
+ for(const u of [fOwner,fOther,fSecretary,fCoach,...fTargets.map(x=>x.u)])await e(`insert into auth.users(id,email_confirmed_at,is_anonymous) values('${u}',now(),false);insert into perfiles values('${u}','DEMO','QA');insert into kombax_account_private_r117 values('${u}',current_date-interval '30 years');`);
+ await e(`insert into perfiles_kombax_directos values('${f1}','${fOwner}','federacion',true,'activo','normal','verificado',null,'DEMO Federación A'),('${f2}','${fOther}','federacion',true,'activo','normal','verificado',null,'DEMO Federación B');
+ insert into kombax_federation_team_v200 values('${fedRole}','${f1}','${fSecretary}','secretaria','active',now(),null),('${id(1108)}','${f1}','${fCoach}','coordinacion','active',now(),null);`);
+ for(const [i,t] of fTargets.entries()){
+ await e(`insert into perfiles_kombax_directos values('${t.p}','${t.u}','competidor',true,'activo','normal','verificado',current_date-interval '${i===1?17:30} years','DEMO Federation fighter ${i}');
+ insert into kx_sport_athletes_r280(id,account_id,competitor_id,display_name,zone,visible,social_opt_in,fights,wins,losses,draws,competition_level,declared_disciplines) values('${t.ath}','${t.u}','${t.p}','DEMO Federation fighter ${i}','PRIVATE ZONE',${i!==2},true,10,7,2,1,'professional',array['Boxeo','PRIVATE DISCIPLINE']);
+ insert into kx_sport_licenses_r280(id,athlete_id,issuer_id,external_ref,discipline,category,season,kind,valid_from,valid_until,status) values('${t.lic}','${t.ath}','${i===3?f2:f1}','PRIVATE-LICENSE-${i}','Boxeo','70kg','DEMO','competitor',current_date-30,${i===4?'current_date-1':'current_date+90'},'verified');`);
+ }
+ await e(`update kombax_account_private_r117 set fecha_nacimiento=current_date-interval '17 years' where perfil_id='${fTargets[1].u}'`);
+ await e(sql('supabase/deploy/core_2027_federation_fighter_delegation_REVIEW.sql'));
+ const att=(t,fd=f1,ref=t.ref,signed='current_date',until='null',allow=true)=>q(`select public.kx_federation_directory_attest_v1('${fd}','${t.p}','${t.lic}','${ref}',${signed},${until},'federation-directory-document-v1',${allow}) v`);
+ const stat=(t,fd=f1)=>q(`select public.kx_federation_directory_status_v1('${fd}','${t.p}','${t.lic}') v`);
+ const fedPub=(t,g,fd=f1,rev=g.revision,weight=70)=>q(`select public.kx_federation_directory_publish_v1('${fd}','${t.p}','${t.lic}','${g.id}',${rev},${weight}) v`);
+ const fedRevoke=g=>q(`select public.kx_federation_directory_revoke_v1('${g.id}') v`);
+ const fedSearch=slug=>q(`select count(*)::int v from public.kx_directory_search_v1(p_slug=>'${slug}')`);
+ const [valid,minor,privateCard,mismatch,expired,roleRevoke,sourceRevoke,takeover,documentExpiry,disciplineChange,clubFirst,fedFirst,pendingTakeover]=fTargets;
+ // Verify the exact pre-existing personal projection and revoked club projection after the federation migration.
+ await as('', 'anon','');eq(await fedSearch(own.slug),1);eq((await card(own.slug)).full_card.fights,4);eq((await card(own.slug)).representation_source,'self_reported');eq(await fedSearch(pubB2.slug),0);
+
+ await as(fOwner);await deny(`select public.kx_federation_directory_attest_v1('${f1}','${valid.p}','${valid.lic}','${valid.ref}',current_date,null,'federation-directory-document-v1',true)`,/FED_DIRECTORY_DISABLED/);
+ await e('reset role');await e(sql('supabase/deploy/core_2027_federation_fighter_delegation_activation_REVIEW.sql'));
+ await as(fOther);await assert.rejects(att(valid),/NOT_AUTHORIZED/);checks++;
+ await as(fCoach);await assert.rejects(att(valid),/NOT_AUTHORIZED/);checks++;
+ await as(fOwner);
+ for(const t of [minor,privateCard,mismatch,expired]){await assert.rejects(att(t),/FED_DIRECTORY_ELIGIBILITY_REQUIRED/);checks++;}
+ await assert.rejects(att(valid,f1,valid.ref,'current_date+1'),/FED_DIRECTORY_DOCUMENT_REQUIRED/);checks++;
+ await assert.rejects(att(valid,f1,valid.ref,'current_date','current_date+365'),/FED_DIRECTORY_DOCUMENT_REQUIRED/);checks++;
+ await assert.rejects(att(valid,f1,valid.ref,'current_date','null',false),/FED_DIRECTORY_NOTICE_REQUIRED/);checks++;
+ const fid=await att(valid);eq(await att(valid),fid);const fg=await stat(valid);eq(fg.active,true);eq(fg.published,false);eq(fg.reason,'ready');
+ await as('', 'anon','');eq(await q(`select count(*)::int v from public.kx_directory_search_v1(p_query=>'DEMO Federation fighter 0')`),0);
+ await deny(`select * from kx_fed_directory_private.grants`,/permission denied/);
+ await deny(`select public.kx_federation_directory_publish_v1('${f1}','${valid.p}','${valid.lic}','${fg.id}',${fg.revision},70)`,/permission denied/);
+ await as(fOther);await assert.rejects(fedPub(valid,fg),/NOT_AUTHORIZED/);checks++;
+ await as(fOwner);const pubF=await fedPub(valid,fg);await assert.rejects(fedPub(valid,fg),/FED_DIRECTORY_GRANT_REQUIRED/);checks++;
+ await as('', 'anon','');eq(await fedSearch(pubF.slug),1);const fc=await card(pubF.slug);eq(fc.representation_source,'federation_confirmed');eq(fc.public_name,'DEMO Federation fighter 0');eq(fc.issuer,'DEMO Federación A');eq(fc.training_region,null);eq(fc.public_club,null);eq(fc.full_card.disciplines,['Boxeo']);eq(fc.full_card.fights,null);eq(fc.full_card.age,null);eq(fc.full_card.history,null);eq(fc.full_card.licenses,[]);eq(fc.google_indexable,false);eq(fc.matching_available,false);eq(await publicPhoto(pubF.slug),null);assert.ok(!JSON.stringify(fc).includes('PRIVATE'));checks++;
+ await e('reset role');await e(sql('supabase/deploy/core_2027_federation_fighter_delegation_deactivation_REVIEW.sql'));
+ await as(fOwner);await assert.rejects(fedPub(valid,fg),/FED_DIRECTORY_DISABLED/);checks++;
+ await as('', 'anon','');eq(await fedSearch(pubF.slug),1);
+ await e(`reset role;insert into auth.sessions values('${uidSession(valid.u)}','${valid.u}',null) on conflict do nothing`);
+ await as(valid.u);eq((await q('select public.kx_federation_directory_mine_v1() v')).length,1);
+ const fedPhoto=await q(`select public.kx_directory_web_portrait_status_v1('${valid.p}') v`);eq(fedPhoto.eligible,true);eq(fedPhoto.present,false);
+ await as(fOwner,'service_role');await assert.rejects(q(`select public.kx_directory_web_portrait_save_v1('${fOwner}','${uidSession(valid.u)}','${valid.p}','${fedPhoto.publication_at}',null,'/9j/2Q==','directory-web-photo-v1') v`),/PORTRAIT_UNAVAILABLE/);checks++;
+ await as(valid.u,'service_role');eq(await q(`select public.kx_directory_web_portrait_save_v1('${valid.u}','${uidSession(valid.u)}','${valid.p}','${fedPhoto.publication_at}',null,'/9j/2Q==','directory-web-photo-v1') v`),true);
+ await as('', 'anon','');eq(await publicPhoto(pubF.slug),'/9j/2Q==');await as(valid.u);eq(await fedRevoke(fg),true);await as('', 'anon','');eq(await card(pubF.slug),null);eq(await fedSearch(pubF.slug),0);eq(await publicPhoto(pubF.slug),null);
+ await e('reset role');await e(sql('supabase/deploy/core_2027_federation_fighter_delegation_activation_REVIEW.sql'));await as(fOwner);await assert.rejects(att(valid),/FED_DIRECTORY_HOLDER_REVIEW_REQUIRED/);checks++;eq((await stat(valid)).reason,'holder_review_required');
+ // Revoking the grant does not alter the athlete's own existing authenticated card.
+ await e('reset role');eq(await q(`select visible v from kx_sport_athletes_r280 where id='${valid.ath}'`),true);
+ // Authority revoked: read denies immediately and cannot silently reactivate when role is restored.
+ await as(fSecretary);await att(roleRevoke);const gr=await stat(roleRevoke),pr=await fedPub(roleRevoke,gr);
+ await e(`reset role;update kombax_federation_team_v200 set status='revoked',revoked_at=now() where id='${fedRole}'`);
+ await as('', 'anon','');eq(await card(pr.slug),null);eq(await fedSearch(pr.slug),0);
+ await e(`reset role;update kombax_federation_team_v200 set status='active',revoked_at=null where id='${fedRole}'`);
+ await as(fSecretary);await assert.rejects(att(roleRevoke),/FED_DIRECTORY_HOLDER_REVIEW_REQUIRED/);checks++;
+ // License revoked, even if subsequently restored, cannot resurrect the projection.
+ await as(fOwner);await att(sourceRevoke);const gs=await stat(sourceRevoke),psrc=await fedPub(sourceRevoke,gs);
+ await e(`reset role;update kx_sport_licenses_r280 set status='revoked' where id='${sourceRevoke.lic}'`);
+ await as('', 'anon','');eq(await card(psrc.slug),null);eq(await fedSearch(psrc.slug),0);eq(await publicPhoto(psrc.slug),null);
+ await e(`reset role;update kx_sport_licenses_r280 set status='verified' where id='${sourceRevoke.lic}'`);
+ await as(fOwner);await assert.rejects(att(sourceRevoke),/FED_DIRECTORY_HOLDER_REVIEW_REQUIRED/);checks++;
+ // Holder can take over, preserving the slug but revoking only the federation grant.
+ await att(takeover);const gt=await stat(takeover),pt=await fedPub(takeover,gt);
+ await as(takeover.u);const selfFed=await q(`select public.kx_sport_save_publish_v3('${takeover.p}','DEMO titular federado','',true,false,4,3,1,0,false,false,false,'professional',null,null,array['Boxeo'],false,false,false,null,null,'directory-public-v3-20261226') v`);
+ eq(selfFed.slug,pt.slug);eq(await fedRevoke(gt),false);
+ await as('', 'anon','');eq((await card(pt.slug)).public_name,'DEMO titular federado');eq((await card(pt.slug)).full_card.fights,4);
+ await as(fOwner);await assert.rejects(fedPub(takeover,gt),/FED_DIRECTORY_GRANT_REQUIRED/);checks++;
+ // A stale documentary expiry also hides without a cron job.
+ await att(documentExpiry);const gd=await stat(documentExpiry),pd=await fedPub(documentExpiry,gd);
+ await e(`reset role;update kx_fed_directory_private.grants set signed_on=current_date-20,valid_until=current_date-1 where id='${gd.id}'`);
+ await as('', 'anon','');eq(await card(pd.slug),null);eq(await fedSearch(pd.slug),0);
+ await as(fOwner);await assert.rejects(fedPub(documentExpiry,gd),/FED_DIRECTORY_GRANT_REQUIRED/);checks++;
+ await att(disciplineChange);const gx=await stat(disciplineChange),px=await fedPub(disciplineChange,gx,f1,gx.revision,'null');
+ await as('', 'anon','');eq(await q(`select count(*)::int v from public.kx_directory_search_v1(p_slug=>'${px.slug}',p_discipline=>'Boxeo')`),1);
+ eq(await q(`select count(*)::int v from public.kx_directory_search_v1(p_slug=>'${px.slug}',p_discipline=>'PRIVATE DISCIPLINE')`),0);
+ await e(`reset role;update kx_sport_licenses_r280 set discipline='Judo' where id='${disciplineChange.lic}'`);
+ await as('', 'anon','');eq(await card(px.slug),null);
+ await e(`reset role;update kx_sport_licenses_r280 set discipline='Boxeo' where id='${disciplineChange.lic}'`);
+ await as(fOwner);await assert.rejects(att(disciplineChange),/FED_DIRECTORY_HOLDER_REVIEW_REQUIRED/);checks++;
+  // Cross-organisation grant exclusivity, checked after the same account lock.
+ await e(`reset role;insert into socios(id,club_id,perfil_id,nombre,apellidos,fecha_nacimiento,estado,kombax_acceso_estado,kombax_acceso_modo) values('${id(1700)}','${C}','${clubFirst.u}','DEMO','Club first',current_date-interval '30 years','activo','activo','alumno'),('${id(1701)}','${C}','${fedFirst.u}','DEMO','Fed first',current_date-interval '30 years','activo','activo','alumno')`);
+ await as(clubFirst.u);eq(!!(await holderGrant(C,id(1700))),true);await as(fOwner);await assert.rejects(att(clubFirst),/FED_DIRECTORY_HOLDER_REVIEW_REQUIRED/);checks++;
+ // A fresh club publication after the federation migration still works through the original exact RPC.
+ await as(mgr);const clubAfterFed=await getGrant(C,id(1700));const projectedClub=await publish(id(1700),clubAfterFed,'DEMO club after federation');
+ await as('', 'anon','');eq(await fedSearch(projectedClub.slug),1);const afterClubCard=await card(projectedClub.slug);eq(afterClubCard.representation_source,'club_confirmed');eq(afterClubCard.full_card.disciplines,['Boxeo','Judo']);eq(afterClubCard.full_card.fights,null);
+ await as(clubFirst.u);eq(await revoke(clubAfterFed),true);await as('', 'anon','');eq(await fedSearch(projectedClub.slug),0);
+ await as(fOwner);
+
+ await att(fedFirst);await as(fedFirst.u);await assert.rejects(holderGrant(C,id(1701)),/DIRECTORY_ALREADY_DELEGATED/);checks++;
+ await as(fOwner);await att(pendingTakeover);const gpnd=await stat(pendingTakeover);
+ await as(pendingTakeover.u);const fromPending=await q(`select public.kx_sport_save_publish_v3('${pendingTakeover.p}','DEMO titular pendiente','',true,false,2,2,0,0,false,false,false,'professional',null,null,array['Boxeo'],false,false,false,null,null,'directory-public-v3-20261226') v`);
+ eq(await fedRevoke(gpnd),false);await as('', 'anon','');eq((await card(fromPending.slug)).full_card.fights,2);await as(fOwner);eq((await stat(pendingTakeover)).reason,'holder_review_required');
+  await as(fOwner,'service_role');await deny(`select public.kx_federation_directory_status_v1('${f1}','${fedFirst.p}','${fedFirst.lic}')`,/permission denied/);
+ await as('', 'anon','');await deny(`select public.kx_federation_directory_mine_v1()`,/permission denied/);
+  console.log('RESULT '+clubChecks+' PASS exact existing directory, proposal, onboarding, club delegation; '+(checks-clubChecks)+' PASS separate federation delegation');
+
 }finally{await db.close();}

@@ -1619,6 +1619,47 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/federation-directory-publication.js",
+      "sha256": "6f90c77c594b17697cb9f9586049b3cc96a9ad370586317c14aaa9379a7814f5",
+      "lines": 81,
+      "exports": [
+        {
+          "name": "federationDirectoryEntryReady",
+          "line": 17
+        },
+        {
+          "name": "federationDirectoryWithdrawalReady",
+          "line": 18
+        },
+        {
+          "name": "publicationPreviewMatches",
+          "line": 19
+        },
+        {
+          "name": "openFederationDirectoryPublication",
+          "line": 20
+        },
+        {
+          "name": "openFederationDirectoryGrants",
+          "line": 71
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/directory-card-rpc.js",
+        "../core/release-readiness.js",
+        "../core/commerce-context-guard.js",
+        "../core/utils.js",
+        "../ui/components.js",
+        "../i18n/federation-directory-publication-copy.js"
+      ],
+      "guide_ids": [
+        "events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/federation-event-transfer.js",
       "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
       "lines": 160,
@@ -4683,8 +4724,8 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "219044ac026c19c6c9c6a9f015409cbe63565ff11cf40e98335deccccb81cb7d",
-      "lines": 182,
+      "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9",
+      "lines": 188,
       "exports": [
         {
           "name": "canPrepareClubFighter",
@@ -4696,27 +4737,27 @@
         },
         {
           "name": "openSportAthleteOrganizationInbox",
-          "line": 44
+          "line": 50
         },
         {
           "name": "insertSportAffiliations",
-          "line": 69
+          "line": 75
         },
         {
           "name": "openClubFighterDrafts",
-          "line": 78
+          "line": 84
         },
         {
           "name": "openClubFighterInbox",
-          "line": 110
+          "line": 116
         },
         {
           "name": "openClubFighterPublication",
-          "line": 131
+          "line": 137
         },
         {
           "name": "openClubFighterDelegation",
-          "line": 166
+          "line": 172
         }
       ],
       "repositories": [
@@ -4765,38 +4806,47 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "fb0989d915c5c1d181047d3a23c2576e53ca2dfd404146ee73a67817bd1b334c",
-      "lines": 246,
+      "sha256": "8d895283c7454d30390f6dd8851c128f548f041685900dfe345d9b45dac3d0c3",
+      "lines": 253,
       "exports": [
         {
+          "name": "sportDirectoryTitle",
+          "line": 26
+        },
+        {
+          "name": "sportLevelTone",
+          "line": 48
+        },
+        {
           "name": "openSportDetail",
-          "line": 69
+          "line": 70
         },
         {
           "name": "renderSportDirectory",
-          "line": 74
+          "line": 75
         },
         {
           "name": "mountSportsCatalog",
-          "line": 76
+          "line": 77
         },
         {
           "name": "openSportEditor",
-          "line": 130
+          "line": 131
         },
         {
           "name": "openSportIssuer",
-          "line": 225
+          "line": 232
         },
         {
           "name": "renderSportExamples",
-          "line": 234
+          "line": 241
         }
       ],
       "repositories": [
-        "discovery.profile"
+        "discovery"
       ],
       "imports": [
+        "../core/release-readiness.js",
         "./directory-web-portrait.js",
         "./kombax-event-visuals.js",
         "../i18n/sport-publication-copy.js",
@@ -4818,16 +4868,7 @@
         "./sport-digital-print.js",
         "../core/utils.js",
         "../ui/components.js",
-        "../core/platform.js",
-        "../ui/sport-id.js",
-        "./sport-card-organizations.js",
-        "./public-profile.js",
-        "./kombax-discovery.js",
-        "./sport-card-creation.js",
-        "./sport-card-organizations.js",
-        "./sport-card-organizations.js",
-        "./sport-card-links.js",
-        "./sport-card-guide-model.js"
+        "../core/platform.js"
       ],
       "guide_ids": [
         "profile-public",

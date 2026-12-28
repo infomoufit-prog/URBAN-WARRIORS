@@ -14,7 +14,10 @@ def add_source(a,path,anchor):
 def refresh(s):
  path=s['path']; newhash=fp(path)
  if s['sha256']==newhash:return
- old=subprocess.run(['git','show',base+':'+path],cwd=root,text=True,capture_output=True,check=True).stdout.splitlines()
+ oldref='acbd0c867d1dd085fff5686814eaa4b76ea3c0b9'
+ oldresult=subprocess.run(['git','show',oldref+':'+path],cwd=root,text=True,capture_output=True)
+ if oldresult.returncode:oldresult=subprocess.run(['git','show',base+':'+path],cwd=root,text=True,capture_output=True,check=True)
+ old=oldresult.stdout.splitlines()
  current=(root/path).read_text().splitlines();i=max(0,min(s['line']-1,len(old)-1));needle=old[i] if old else ''
  if needle.strip() and current.count(needle)==1:j=current.index(needle)
  else:
@@ -40,6 +43,8 @@ fighter_step='En Mi perfil → Carnet deportivo digital, un competidor adulto el
 push_step='En Notificaciones (campana) o Mis espacios → Gestionar cuenta → Seguridad, elige Activar en este dispositivo si Web Push está habilitado y acepta el permiso de Chrome. Instalar la PWA no concede permiso automáticamente. Puedes desactivar avisos externos y elegir cobros, clases, invitaciones, seguridad, mensajería, eventos, comunidad y otros; los avisos internos y su historial se mantienen. La APK utiliza su propio canal Android y conserva las mismas preferencias.'
 push_message_step='Las notificaciones de mensajes de Social, Showcase, Events y Grupos y avisos respetan el destinatario, la pertenencia, el bloqueo, el silencio y las lecturas. El aviso externo muestra información genérica, no texto privado; abre Mensajería y consulta allí la conversación. La aceptación del proveedor no demuestra recepción en un teléfono. Comprueba el permiso y la suscripción del dispositivo antes de diagnosticar.'
 roster_card_step='Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.'
+roster_photo_step='El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública.'
+federation_step='En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva.'
 replace_old={
  'En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.':'En Alumnos, el Carnet privado del club pertenece al socio activo del propio club, con autorización vigente; los datos deportivos y la foto son opcionales. No es Sport ID ni la ficha deportiva pública.',
  'El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.':'El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.'
@@ -55,6 +60,8 @@ for a in master['articles']:
   add_source(a,'supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql','CREATE FUNCTION public.kx_club_card_save_simple_v1')
   if roster_card_step not in a['steps']:a['steps'].append(roster_card_step)
   add_source(a,'supabase/deploy/core_2027_club_card_roster_document_REVIEW.sql','CREATE')
+  if roster_photo_step not in a['steps']:a['steps'].append(roster_photo_step)
+  add_source(a,'supabase/deploy/core_2027_club_card_roster_portrait_REVIEW.sql','CREATE FUNCTION kx_club_card_private.roster_portrait_enabled_v1')
  if g in ('students','member-profile','events','profile-events','events-create'):
   if qr_step not in a['steps']:a['steps'].append(qr_step)
   add_source(a,'web/js/ui/qr-reader-center.js','export function openQrReaderCenter()')
@@ -72,6 +79,9 @@ for a in master['articles']:
   if fighter_step not in a['steps']:a['steps'].append(fighter_step)
   add_source(a,'web/js/modules/sport-card-organizations.js','export async function openClubFighterPublication')
   add_source(a,'web/js/modules/sport-card-creation.js','export async function openSportCreation')
+ if g=='profile-federation':
+  if federation_step not in a['steps']:a['steps'].append(federation_step)
+  add_source(a,'web/js/modules/federation-directory-publication.js','export async function openFederationDirectoryPublication')
  if g in ('notifications','member-notifications','install','member-install','communications','privacy'):
   if push_step not in a['steps']:a['steps'].append(push_step)
   if push_message_step not in a['steps']:a['steps'].append(push_message_step)
@@ -83,7 +93,7 @@ for a in supp['articles']:
   a['steps']=[qr_step]+[x for x in a['steps'] if x!=qr_step];add_source(a,'web/js/ui/qr-reader-center.js','async function tickets')
 for g in web['guides']:
  a=next((x for x in master['articles'] if x['guide_id']==g['id']),None)
- if a and g['id'] in {'students','enrollments','member-profile','profile-public','communications','privacy','events','profile-events','events-create','notifications','member-notifications','install','member-install'}:g['steps']=a['steps']
+ if a and g['id'] in {'students','enrollments','member-profile','profile-public','communications','privacy','events','profile-events','events-create','notifications','member-notifications','install','member-install','profile-federation'}:g['steps']=a['steps']
  for e in g.get('explanations',[]):
   if e['title']=='Entrada con QR único y control de acceso':e['steps']=next(x['steps'] for x in supp['articles'] if x.get('id')=='supplement-20232-022')
 modules={m['path']:m for m in inventory['modules']}
@@ -99,5 +109,5 @@ for p,d in [(mp,master),(sp,supp),(wp,web),(ip,inventory)]:save(p,d)
 doc=root/'docs/GUIA_MAESTRA_KOMBAX_R278.md';marker='## Carnet privado y lector QR · 20234';prior=doc.read_text().split(marker)[0].rstrip()
 for old,new in replace_old.items():prior=prior.replace(old,new)
 prior=prior.replace('En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento.','En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento y consentimiento. La disciplina, grupo y grado no son obligatorios.')
-doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[roster_card_step,qr_step]+link_steps+[event_chat_step,fighter_step,push_step,push_message_step])+'\n',encoding='utf-8')
+doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[roster_card_step,roster_photo_step,qr_step]+link_steps+[event_chat_step,fighter_step,federation_step,push_step,push_message_step])+'\n',encoding='utf-8')
 print(f"{len(master['articles'])+len(supp['articles'])} temas revisados; carnet privado y lector QR.")
