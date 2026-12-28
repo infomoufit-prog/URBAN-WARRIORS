@@ -1,3 +1,5 @@
+import {WEB_PUSH_NOTICE_COPY} from '../web/js/i18n/web-push-copy.js';
+import vm from 'node:vm';
 import { isSportFixtureName } from './i18n-sport-fixture-names.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,6 +40,16 @@ const eventObjectFragments=new Map([
  ['),subtitle:publicText(event.nombre,',"t('events.labels.organizationPartners'),subtitle:publicText(event.nombre,'KOMBAX Evento')"]
 ]);
 function isVerifiedCodeFragment(rel,value){
+ // A classic service worker has no module imports. Validate the entire localized
+ // notification table against the app's independently imported locale catalog.
+ if(rel==='web/service-worker.js'&&Object.values(WEB_PUSH_NOTICE_COPY).flat().includes(value)){
+  const src=fs.readFileSync(path.join(root,rel),'utf8');
+  const match=src.match(/const copy=(\{[^\n]*\});/);
+  if(!match)return false;
+  const table=vm.runInNewContext('('+match[1]+')',{},{timeout:100});
+  return ['es',...locales].every(locale=>Array.isArray(table[locale])&&table[locale].length===2&&JSON.stringify(table[locale])===JSON.stringify(WEB_PUSH_NOTICE_COPY[locale])&&table[locale].every(v=>typeof v==='string'&&v.trim()))&&new Set(Object.values(table).flat()).size===16;
+ }
+
  // Source-reviewed exact machine literals; never skip actual visible copy.
  const more=[
   ["web/js/core/assist-notice-draft.js", "id,club_id,tipo,titulo,cuerpo,audiencia,estado,imagen_url,creada_por,publicada_en,notificada_en", "id,club_id,tipo,titulo,cuerpo,audiencia,estado,imagen_url,creada_por,publicada_en,notificada_en"],

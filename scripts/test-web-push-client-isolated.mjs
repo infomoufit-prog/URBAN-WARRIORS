@@ -1,3 +1,4 @@
+import {WEB_PUSH_SETTINGS_COPY,WEB_PUSH_CATEGORY_COPY,WEB_PUSH_NOTICE_COPY,webPushNoticeCopy} from '../web/js/i18n/web-push-copy.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -40,4 +41,10 @@ vm.runInNewContext(readFileSync(new URL('../web/service-worker.js',import.meta.u
 listeners.push({data:{json:()=>({kind:'message',body:'secret',url:'https://evil.example/'})},waitUntil:p=>waiting=p});await waiting;
 assert.equal(shown[0][0],'KOMBAX');assert.equal(shown[0][1].body,'Tienes mensajes nuevos en KOMBAX.');assert.equal(shown[0][1].data.kind,'message');assert.ok(!JSON.stringify(shown).includes('secret'));
 listeners.notificationclick({notification:{close:()=>closed=true,data:{kind:'message',url:'https://evil.example/'}},waitUntil:p=>waiting=p});await waiting;assert.equal(closed,true);assert.equal(opened[0],'https://kombax.es/#conversations');
+for(const locale of ['es','en','fr','pt','it','de','th','fil']){
+ assert.equal(WEB_PUSH_SETTINGS_COPY[locale].length,7);assert.equal(WEB_PUSH_CATEGORY_COPY[locale].length,8);
+ self.navigator={language:locale};
+ for(const kind of ['message','notice']){listeners.push({data:{json:()=>({kind})},waitUntil:p=>waiting=p});await waiting;assert.equal(shown.at(-1)[1].body,webPushNoticeCopy(locale,kind));}
+}
+assert.equal(new Set(Object.values(WEB_PUSH_NOTICE_COPY).flat()).size,16);
 console.log('PASS mock permission/opt-in/off/denial/account guard, preferences, seen, endpoint allowlist, encrypted request generation (no network), service worker payload/click');

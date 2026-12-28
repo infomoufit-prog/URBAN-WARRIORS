@@ -2474,7 +2474,7 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "9a28b20f1eb2e467987ca4196efec996a30c2ffc7efc0fbbb68cc37fa7695e82",
+      "sha256": "ea1d32fce7c41debc06b20771319d3c6379d1347ec1423fcde4d47cfbe6c6de5",
       "lines": 203,
       "exports": [
         {
@@ -5185,7 +5185,7 @@
     },
     {
       "path": "web/js/app.js",
-      "sha256": "4747c174ff9228146120ec978a731e3fe34d037744114114d8dca8dfa0f2b291"
+      "sha256": "01d42ea7fe47df9114db8a54d6245980b541d5c587f3337a17325e12741cffc1"
     },
     {
       "path": "web/js/ui/usage-help.js",

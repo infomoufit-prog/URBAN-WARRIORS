@@ -652,7 +652,7 @@ export const backend={
   async signOut({preserveTrace=false}={}){
     const prior=state.session;
     if(prior?.id&&client.session?.access_token){
-      try{await releaseWebPush({rpc:(name,args)=>client.rpc(name,args)});}catch{console.warn('No se pudo confirmar la desactivación de avisos web.');}
+      try{await releaseWebPush({rpc:(name,args)=>client.rpc(name,args)});}catch{console.warn('WEB_PUSH_RELEASE_UNCONFIRMED');}
     }
     if(prior?.id&&!prior.support_mode&&client.session?.access_token){
       try{

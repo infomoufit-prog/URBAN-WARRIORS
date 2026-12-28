@@ -1,4 +1,4 @@
-import {studentInviteCopy as SI} from '../i18n/student-invite-copy.js';
+import {studentInviteCopy as SI,optionalStudentEmailCopy} from '../i18n/student-invite-copy.js';
 import {clubFighterCopy as F} from '../i18n/club-fighter-copy.js';
 import {clubFighterDelegationCopy as D} from '../i18n/club-fighter-delegation-copy.js';
 import {canPrepareClubFighter} from './sport-card-organizations.js';
@@ -57,7 +57,7 @@ async function loadMemberRelations(){const [disciplines,grades,groups,tariffs]=a
 function memberFields(r){return [
   {name:'fecha_alta',label:'Fecha de incorporación al club',type:'date',help:'Puede ser anterior al registro en KOMBAX. No cambia la fecha de creación de la cuenta.'},
   {name:'nombre',label:'Nombre',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date'},
-  {name:'telefono',label:'Teléfono'},{name:'email',label:'Email',type:'email',help:'Opcional al guardar la ficha. Para activar la cuenta KOMBAX se necesita correo verificado del alumno o tutor.'},{name:'tutor_nombre',label:'Tutor/a'},
+  {name:'telefono',label:'Teléfono'},{name:'email',label:'Email',type:'email',help:optionalStudentEmailCopy()},{name:'tutor_nombre',label:'Tutor/a'},
   {name:'disciplina_id',label:'Disciplina · opcional',type:'select',options:options(r.disciplines.filter(d=>d.activa)),help:'La ficha puede guardarse sin disciplina y completarse después.'},{name:'grupo_id',label:'Grupo · opcional',type:'select',options:options(r.groups.filter(g=>g.activo)),help:'No es necesario asignar grupo para registrar al alumno.'},
   {name:'grado_id',label:'Grado',type:'select',options:options(r.grades.filter(g=>g.activo),g=>`${r.disciplines.find(d=>d.id===g.disciplina_id)?.nombre||''} · ${g.nombre}`)},
   {name:'tarifa_id',label:'Tarifa',type:'select',options:options(r.tariffs.filter(t=>t.activa),t=>`${t.nombre} · ${Number(t.importe||0).toFixed(2)} €`)},
