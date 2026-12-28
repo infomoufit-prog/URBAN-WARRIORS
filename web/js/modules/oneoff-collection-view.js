@@ -50,7 +50,7 @@ export function collectionCard(row,{manager=false,summaryOnly=false,native=false
 const brand=row=>({name:row.club_name||'KOMBAX',logo:row.club_logo});
 export function collectionReceiptInput(row,{preview=false}={}){
  if(row.state!=='paid'||(!preview&&!row.receipt_no))throw Error('COLLECTION_RECEIPT_UNAVAILABLE');
- return {title:L(preview?'preview':'receiptTitle'),subtitle:preview?L('previewNotice'):row.receipt_no,brand:brand(row),notice:[row.demo?L('demo'):'',preview?L('previewNotice'):L('receiptNotice')].filter(Boolean).join(' · '),documentCard:{label:L('total'),total:money(row.amount_minor/100),fields:[[L('buyer'),row.buyer_name],[L('concept'),row.concept],[L('method'),L(row.method)],[L('settled'),date(row.settled_at)],[L('reference'),row.reference],[L('issued'),preview?'—':date(row.receipt_at)]],notesLabel:L('notes'),notes:L('receiptNotice')}};
+ return {title:L(preview?'preview':'receiptTitle'),subtitle:preview?L('previewNotice'):row.receipt_no,brand:brand(row),notice:[row.demo?L('demo'):'',preview?L('previewNotice'):L('receiptNotice')].filter(Boolean).join(' · '),documentCard:{layout:'club-receipt',label:L('total'),total:money(row.amount_minor/100),fields:[[L('buyer'),row.buyer_name],[L('concept'),row.concept],[L('method'),L(row.method)],[L('settled'),date(row.settled_at)],[L('reference'),row.reference],[L('issued'),preview?'—':date(row.receipt_at)]],notesLabel:L('notes'),notes:L('receiptNotice')}};
 }
 export function collectionInvoiceInput(row){
  if(row.state!=='paid'||!row.receipt_no||row.demo)throw Error('COLLECTION_INVOICE_UNAVAILABLE');

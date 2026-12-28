@@ -77,12 +77,82 @@ async function receiptLandscape(pdf,normal,bold,logo,{title,subtitle='',notice='
  for(const [i,p] of pdf.getPages().entries()){p.drawLine({start:{x:m,y:28},end:{x:w-m,y:28},color:stroke,thickness:.6});await draw(pdf,p,normal,'KOMBAX',m,15,7,muted);const count=(i+1)+' / '+pdf.getPageCount();await draw(pdf,p,normal,count,w-m-width(normal,count,7,false),15,7,muted);}
  return new Blob([await pdf.save()],{type:'application/pdf'});
 }
+// Club receipts use their own A5 horizontal layout. Unlike the browser HTML
+// receipt, this is a fixed physical page and the same bytes feed preview/download/print.
+// Keep Showcase/Event artwork and all A4 reports and invoices on their existing renderers.
+async function clubReceiptLandscape(pdf,normal,bold,logo,{title,subtitle='',notice='',brand=null,documentCard}){
+ const w=595.28,h=419.53,l=164,x=l+18,right=w-19,body=right-x,rail=l-34;
+ const dark=color(.065,.085,.12),darkPanel=color(.12,.15,.20),white=color(1,1,1),paper=color(.985,.989,.995),red=color(.82,.055,.12),dim=color(.72,.77,.83),stroke=color(.87,.89,.92);
+ const issuer=clean(brand?.name||'KOMBAX'),heading=clean(title),reference=clean(subtitle),total=clean(documentCard.total);
+ const headLines=split(bold,heading,18,body,true),refLines=split(normal,reference,10,body,false),issuerLines=split(bold,issuer,13,rail,true);
+ let page,y;
+ async function next(){
+  page=pdf.addPage([w,h]);
+  page.drawRectangle({x:0,y:0,width:w,height:h,color:paper});
+  page.drawRectangle({x:0,y:0,width:l,height:h,color:dark});
+  page.drawRectangle({x:0,y:h-6,width:w,height:6,color:red});
+  page.drawRectangle({x:17,y:h-86,width:57,height:57,color:white});
+  if(logo)containImage(page,logo,21,h-82,49,49);
+  if(!logo){await draw(pdf,page,bold,'KX',31,h-63,19,dark,true);}
+  await draw(pdf,page,bold,'KOMBAX',17,h-104,9,dim,true);
+  let iy=h-126;
+  for(const line of issuerLines.slice(0,4)){await draw(pdf,page,bold,line,17,iy,13,white,true);iy-=16;}
+  if(total){
+   page.drawRectangle({x:12,y:94,width:l-24,height:107,color:darkPanel});
+   page.drawRectangle({x:12,y:94,width:4,height:107,color:red});
+   let ty=181;
+   for(const line of split(bold,documentCard.label||'TOTAL',9,rail,true).slice(0,3)){await draw(pdf,page,bold,line,22,ty,9,dim,true);ty-=12;}
+   let size=25;while(size>14&&width(bold,total,size,true)>rail-6)size--;
+   const parts=split(bold,total,size,rail-6,true);let yy=131;
+   for(const line of parts){await draw(pdf,page,bold,line,22,yy,size,white,true);yy-=size+3;}
+  }
+  await draw(pdf,page,bold,'KOMBAX',17,20,8,dim,true);
+  y=h-30;
+  for(const line of headLines.slice(0,2)){await draw(pdf,page,bold,line,x,y,18,ink,true);y-=21;}
+  for(const line of refLines.slice(0,2)){if(line){await draw(pdf,page,normal,line,x,y,10,muted);y-=12;}}
+  page.drawLine({start:{x,y:y-3},end:{x:right,y:y-3},color:red,thickness:1.2});y-=15;
+ }
+ async function textBlock(value,size=9,strong=false){
+  const f=strong?bold:normal;for(const line of split(f,value,size,body,strong)){if(y<size+38)await next();await draw(pdf,page,f,line,x,y,size,strong?ink:muted,strong);y-=size+4;}
+ }
+ await next();
+ if(notice)await textBlock(notice,8,true);
+ if(documentCard.status)await textBlock(documentCard.status,10,true);
+ // Long header values remain recoverable in the body rather than being clipped.
+ if(issuerLines.length>4)await textBlock(issuer,11,true);
+ if(headLines.length>2)await textBlock(heading,12,true);
+ if(refLines.length>2)await textBlock(reference,10,false);
+ const fields=(documentCard.fields??[]).filter(([,v])=>v!=null&&clean(v)!=='');
+ const gap=8,cw=(body-gap)/2;
+ for(let i=0;i<fields.length;i+=2){
+  const pair=fields.slice(i,i+2),wrapped=pair.map(([k,v])=>({k:split(bold,k,8,cw-16,true),v:split(normal,v,10,cw-16,false)}));
+  const rh=Math.max(...wrapped.map(o=>o.k.length*10+o.v.length*13+13));
+  // Oversized data continues naturally on subsequent A5 pages, never silently truncated.
+  if(rh>h-129){for(const [k,v] of pair){await textBlock(k,8,true);await textBlock(v,10,false);y-=2;}continue;}
+  if(y-rh<33)await next();
+  if(y-rh<33){for(const [k,v] of pair){await textBlock(k,8,true);await textBlock(v,10,false);y-=2;}continue;}
+  for(const [j,o] of wrapped.entries()){
+   const left=x+j*(cw+gap);
+   page.drawRectangle({x:left,y:y-rh,width:cw,height:rh,color:white,borderColor:stroke,borderWidth:.55});
+   let yy=y-11;
+   for(const line of o.k){await draw(pdf,page,bold,line,left+8,yy,8,muted,true);yy-=10;}
+   for(const line of o.v){await draw(pdf,page,normal,line,left+8,yy-2,10,ink);yy-=13;}
+  }y-=rh+6;
+ }
+ if(documentCard.notes){y-=3;await textBlock(documentCard.notesLabel||'',8,true);await textBlock(documentCard.notes,9);}
+ for(const [i,p] of pdf.getPages().entries()){
+  p.drawLine({start:{x,y:24},end:{x:right,y:24},color:stroke,thickness:.55});
+  const count=(i+1)+' / '+pdf.getPageCount();await draw(pdf,p,normal,count,right-width(normal,count,8,false),12,8,muted);
+ }
+ return new Blob([await pdf.save()],{type:'application/pdf'});
+}
 export async function financePdf({title,subtitle='',notice='',provenance='',sections=[],summary=[],bars=[],rows=[],tableHeaders=[],tableKeys=[],cover=false,brand=null,documentCard=null,invoiceCard=null}){
  const {PDFDocument,StandardFonts}=await import('../../assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');
  const pdf=await PDFDocument.create();pdf.setTitle(clean(title));pdf.setProducer('KOMBAX');const normal=await pdf.embedFont(StandardFonts.Helvetica),bold=await pdf.embedFont(StandardFonts.HelveticaBold);
  const dark=color(.06,.08,.105),white=color(1,1,1),red=brand?.banner?color(.86,.67,.29):invoiceCard?.lines?.some(x=>x.image||x.imageBytes)?color(.26,.72,.84):color(.82,.055,.12),lineColor=color(.87,.89,.92), panel=color(.97,.98,.99);
  const logo=brand?(await artworkImage(pdf,brand.logo,brand.logoBytes)||await brandImage(pdf,brand.logo)):null;
  const banner=brand?await artworkImage(pdf,brand.banner,brand.bannerBytes,800):null,partners=[];for(const [i,url] of (brand?.logos||[]).slice(0,4).entries()){const art=await artworkImage(pdf,typeof url==='string'?url:url?.logo||url?.logo_url,brand?.partnerLogoBytes?.[i],200);if(art)partners.push(art);}
+ if(documentCard&&!invoiceCard&&documentCard.layout==='club-receipt')return clubReceiptLandscape(pdf,normal,bold,logo,{title,subtitle,notice,brand,documentCard});
  if(documentCard&&!invoiceCard&&banner)return eventReceiptRail(pdf,normal,bold,logo,{title,subtitle,notice,brand,documentCard,banner,partners});
  if(documentCard&&!invoiceCard)return receiptLandscape(pdf,normal,bold,logo,{title,subtitle,notice,brand,documentCard});
  let page,y;

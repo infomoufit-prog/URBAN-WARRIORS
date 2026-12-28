@@ -195,9 +195,21 @@
     },
     {
       "path": "web/js/modules/billing-documents.js",
-      "sha256": "105b6e4a7bc6a97d7e87cb26938d50ac0d3fea4d454a089d10decbec78846c82",
+      "sha256": "60101ef860cf64bce3dfecc66bf2ab26eca5bf2ccc2b5ee86ee40f5c878aee12",
       "lines": 91,
       "exports": [
+        {
+          "name": "canManageBillingDocs",
+          "line": 15
+        },
+        {
+          "name": "billingDocButton",
+          "line": 16
+        },
+        {
+          "name": "billingReviewButton",
+          "line": 17
+        },
         {
           "name": "openBillingPolicy",
           "line": 39
@@ -357,22 +369,30 @@
     },
     {
       "path": "web/js/modules/club-counter-sales.js",
-      "sha256": "329938b7925e5ae0631e0c761db42defb6f9f48c47223bb01042e9bf4204524f",
-      "lines": 66,
+      "sha256": "59befa473667429fbcd81ac856e8caeb2efc69e9dafdd2112d154d5579be6104",
+      "lines": 83,
       "exports": [
         {
+          "name": "counterReceiptInput",
+          "line": 20
+        },
+        {
           "name": "openClubCounterSales",
-          "line": 34
+          "line": 51
         }
       ],
       "repositories": [
-        "members.list"
+        "members"
       ],
       "imports": [
         "../core/release-readiness.js",
         "../core/backend.js",
         "../core/repositories.js",
         "../core/state.js",
+        "../core/account-context.js",
+        "../core/private-finance-pdf.js",
+        "../core/private-pdf-viewer.js",
+        "../i18n/finance-expenses-copy.js",
         "../core/utils.js",
         "../ui/components.js",
         "../core/kombax-quick-access.js",
@@ -2186,59 +2206,36 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "c06b907f3e53b396899f7ae69576267dc0e43362af56807d2ef6105aad85071c",
-      "lines": 338,
+      "sha256": "5e2ec456db9eccaedfe13f27d0f49bce8ba5d3f2fce63f23cf163df69c12828f",
+      "lines": 350,
       "exports": [
         {
+          "name": "openReceipt",
+          "line": 78
+        },
+        {
           "name": "renderFinance",
-          "line": 132
+          "line": 144
         },
         {
           "name": "renderReminders",
-          "line": 306
+          "line": 318
         }
       ],
       "repositories": [
-        "finance.account",
-        "finance.adminPayment",
-        "finance.annulReceipt",
-        "finance.communicatePayment",
-        "finance.detail",
-        "finance.fees",
-        "finance.generate",
-        "finance.metricsAnnual",
-        "finance.pause",
-        "finance.payments",
-        "finance.proofUrl",
-        "finance.receipts",
-        "finance.resume",
-        "finance.uploadProof",
-        "finance.validate",
-        "finance.voidFee",
-        "finance.years",
-        "members.list",
-        "payments.checkout",
-        "payments.payerOptions",
-        "payments.paymentMethodsStatus",
-        "payments.sepaChargeFee",
-        "payments.sepaSetup",
-        "portal.visibleMembers",
-        "reminders.history",
-        "reminders.load",
-        "reminders.save",
-        "reminders.test",
-        "reminders.testHistory",
-        "scopes.collect",
-        "scopes.context",
-        "scopes.finance",
-        "tariffs.delete",
-        "tariffs.list",
-        "tariffs.save"
+        "finance",
+        "members",
+        "payments",
+        "portal",
+        "reminders",
+        "scopes",
+        "tariffs"
       ],
       "imports": [
         "./federation-finance.js",
         "./billing-documents.js",
         "../core/private-finance-pdf.js",
+        "../core/private-pdf-viewer.js",
         "../i18n/billing-doc-copy.js",
         "../i18n/finance-expenses-copy.js",
         "./finance-expenses.js",
@@ -2264,9 +2261,7 @@
         "./payments-center.js",
         "./finance-context.js",
         "./finance-guide.js",
-        "../i18n/r282-counter-copy.js",
-        "./finance-premium.js",
-        "./oneoff-collections.js"
+        "../i18n/r282-counter-copy.js"
       ],
       "guide_ids": [
         "finance",
@@ -3215,9 +3210,13 @@
     },
     {
       "path": "web/js/modules/oneoff-collection-view.js",
-      "sha256": "b49a0978a2a09d879d7fd398a5a0e4c9bd304625bbf62a91e380054c665200d2",
+      "sha256": "7fbe6dbd62d542107efaaffc97995eea9945a9f17b8063b5fb76dc244c06bd73",
       "lines": 58,
       "exports": [
+        {
+          "name": "checkoutURL",
+          "line": 6
+        },
         {
           "name": "checkoutQR",
           "line": 12
@@ -3255,32 +3254,32 @@
     },
     {
       "path": "web/js/modules/oneoff-collections.js",
-      "sha256": "985e9cb5212afcd52f88008559f0e6070cff00fb773e61b3cdaf7d27e4e33f95",
-      "lines": 244,
+      "sha256": "6e2f64e9b53398bb38a58c3543028d2d86b33f84782858e2ac601f704b8e8faf",
+      "lines": 255,
       "exports": [
         {
           "name": "canManager",
-          "line": 15
+          "line": 16
         },
         {
           "name": "openCollectionCenter",
-          "line": 191
-        },
-        {
-          "name": "collectionAdminButton",
           "line": 202
         },
         {
+          "name": "collectionAdminButton",
+          "line": 213
+        },
+        {
           "name": "bindCollectionAdmin",
-          "line": 203
+          "line": 214
         },
         {
           "name": "mountMemberCollections",
-          "line": 204
+          "line": 215
         },
         {
           "name": "mountCollectionReceiptHistory",
-          "line": 218
+          "line": 229
         }
       ],
       "repositories": [
@@ -3299,6 +3298,7 @@
         "../ui/components.js",
         "../core/private-finance-pdf.js",
         "../core/private-pdf-viewer.js",
+        "../i18n/finance-expenses-copy.js",
         "./oneoff-collection-view.js",
         "./oneoff-native.js",
         "../i18n/oneoff-collection-copy.js"

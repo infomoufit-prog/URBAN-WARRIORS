@@ -46,6 +46,7 @@ push_message_step='Las notificaciones de mensajes de Social, Showcase, Events y 
 roster_card_step='Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.'
 roster_photo_step='El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública.'
 federation_step='En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva.'
+receipt_step='En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.'
 replace_old={
  old_qr_step:qr_step,
  'En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.':'En Alumnos, el Carnet privado del club pertenece al socio activo del propio club, con autorización vigente; los datos deportivos y la foto son opcionales. No es Sport ID ni la ficha deportiva pública.',
@@ -85,6 +86,10 @@ for a in master['articles']:
  if g=='profile-federation':
   if federation_step not in a['steps']:a['steps'].append(federation_step)
   add_source(a,'web/js/modules/federation-directory-publication.js','export async function openFederationDirectoryPublication')
+ if g in ('receipts','finance','member-finance'):
+  if receipt_step not in a['steps']:a['steps'].append(receipt_step)
+  add_source(a,'web/js/modules/billing-documents.js','export function billingPdfInput')
+  add_source(a,'web/js/core/private-pdf-viewer.js','export async function printPrivateClubReceipt')
  if g in ('notifications','member-notifications','install','member-install','communications','privacy'):
   if push_step not in a['steps']:a['steps'].append(push_step)
   if push_message_step not in a['steps']:a['steps'].append(push_message_step)
@@ -96,7 +101,7 @@ for a in supp['articles']:
   a['steps']=[qr_step]+[x for x in a['steps'] if x not in (qr_step,old_qr_step)];add_source(a,'web/js/ui/qr-reader-center.js','async function tickets')
 for g in web['guides']:
  a=next((x for x in master['articles'] if x['guide_id']==g['id']),None)
- if a and g['id'] in {'students','enrollments','member-profile','profile-public','communications','privacy','events','profile-events','events-create','notifications','member-notifications','install','member-install','profile-federation'}:g['steps']=a['steps']
+ if a and g['id'] in {'students','enrollments','member-profile','profile-public','communications','privacy','events','profile-events','events-create','notifications','member-notifications','install','member-install','profile-federation','receipts','finance','member-finance'}:g['steps']=a['steps']
  for e in g.get('explanations',[]):
   if e['title']=='Entrada con QR único y control de acceso':e['steps']=next(x['steps'] for x in supp['articles'] if x.get('id')=='supplement-20232-022')
 modules={m['path']:m for m in inventory['modules']}
@@ -112,5 +117,5 @@ for p,d in [(mp,master),(sp,supp),(wp,web),(ip,inventory)]:save(p,d)
 doc=root/'docs/GUIA_MAESTRA_KOMBAX_R278.md';marker='## Carnet privado y lector QR · 20234';prior=doc.read_text().split(marker)[0].rstrip()
 for old,new in replace_old.items():prior=prior.replace(old,new)
 prior=prior.replace('En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento.','En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento y consentimiento. La disciplina, grupo y grado no son obligatorios.')
-doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[roster_card_step,roster_photo_step,qr_step]+link_steps+[event_chat_step,fighter_step,federation_step,push_step,push_message_step])+'\n',encoding='utf-8')
+doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[roster_card_step,roster_photo_step,qr_step]+link_steps+[event_chat_step,fighter_step,federation_step,push_step,push_message_step,receipt_step])+'\n',encoding='utf-8')
 print(f"{len(master['articles'])+len(supp['articles'])} temas revisados; carnet privado y lector QR.")

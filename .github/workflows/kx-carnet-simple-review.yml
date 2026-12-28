@@ -48,6 +48,7 @@ jobs:
           for width in 360 390 430 768 844 1280; do KX_CLUB_CARD_WIDTHS="$width" node scripts/test-club-card-browser.cjs; done
           node scripts/test-club-card-documentary-browser.cjs
           node scripts/test-qr-reader-center-browser.cjs
+          KX_RECEIPT_CAPTURES="$KX_CLUB_CARD_CAPTURES/receipts" node scripts/test-club-receipt-landscape-browser.cjs
           node scripts/test-credential-qr-reader-browser.cjs
           node scripts/test-event-ticket-camera-browser.cjs
           node scripts/test-club-link-existing-member-browser.cjs

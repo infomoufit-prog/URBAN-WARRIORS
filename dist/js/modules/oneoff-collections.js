@@ -8,7 +8,8 @@ import {esc} from '../core/utils.js';
 import {bindFinanceModal} from './finance-navigation-layout.js';
 import {openDetail,closeModal,toast} from '../ui/components.js';
 import {financePdf,financePdfMoney as money} from '../core/private-finance-pdf.js';
-import {mountPrivatePdfViewer} from '../core/private-pdf-viewer.js';
+import {mountPrivatePdfViewer,printPrivateClubReceipt} from '../core/private-pdf-viewer.js';
+import {financeExpenseCopy} from '../i18n/finance-expenses-copy.js';
 import {collectionCard,collectionReceiptInput,collectionInvoiceInput,checkoutURL,managerCheckoutAllowed,collectionCheckoutQRInput} from './oneoff-collection-view.js';
 import {oneoffNativePlatform,beginOneoffNative} from './oneoff-native.js';
 import {collectionCopy as L,collectionPdfCopy as pdfLabels} from '../i18n/oneoff-collection-copy.js';
@@ -87,10 +88,20 @@ async function showPdf(c,id,kind,{receiptHistory=false}={}){
  if(!r||r.id!==id)throw Error('COLLECTION_RECEIPT_UNAVAILABLE');
  const input=kind==='invoice'?collectionInvoiceInput(r):collectionReceiptInput(r,{preview:kind==='preview'});
  const blob=await financePdf(input);guard(c);
- const d=detail(c,{title:input.title,body:'<div data-collection-pdf></div>',actions:kind==='preview'&&c.manager&&!r.receipt_no?button('receipt','issue',true):''});
+ const printLabel=financeExpenseCopy('Imprimir / PDF');
+ const d=detail(c,{title:input.title,body:'<div data-collection-pdf></div>',actions:kind==='preview'&&c.manager&&!r.receipt_no?button('receipt','issue',true):kind==='pdf'?`<button type="button" class="btn btn-ghost" data-kx-oneoff="print">${esc(printLabel)}</button>`:''});
  if(kind==='preview'&&c.manager&&!r.receipt_no)bind(d,'issue',()=>form(c,L('receipt'),check('receiptConfirm'),async fd=>{if(!fd.has('confirmed'))throw Error('COLLECTION_CONFIRM');const current=await fresh(c,id);if(current.state!=='paid')throw Error('COLLECTION_RECEIPT');const updated=await mutation(c,id,'receipt');closeModal();await showRow(c,updated||await fresh(c,id));toast(L('done'))}));
- const dispose=mountPrivatePdfViewer(d.wrap.querySelector('[data-collection-pdf]'),blob,{filename:'kombax-'+kind+'.pdf',valid:c.valid,L:pdfLabels});
- d.wrap.addEventListener('kx:modal-before-close',dispose,{once:true});
+ const valid=()=>c.valid()&&d.wrap.isConnected;
+ const dispose=mountPrivatePdfViewer(d.wrap.querySelector('[data-collection-pdf]'),blob,{filename:kind==='pdf'?'kombax-receipt-'+r.receipt_no:'kombax-'+kind+'.pdf',valid,L:pdfLabels});
+ let popup=null;
+ const printButton=d.wrap.querySelector('[data-kx-oneoff="print"]');
+ if(printButton)printButton.onclick=async()=>{if(printButton.disabled||!valid())return;printButton.disabled=true;try{
+  popup=window.open('','_blank','width=980,height=700');if(!popup)throw Error('KX_PRINT_BLOCKED');try{popup.opener=null}catch{}
+  const now=receiptHistory?rows(await read(c,'receipts',{p_id:id,p_limit:1,p_offset:0}))[0]:await fresh(c,id);
+  if(!valid()||!now||now.id!==r.id||JSON.stringify(collectionReceiptInput(now))!==JSON.stringify(input))throw Error('COLLECTION_RECEIPT_UNAVAILABLE');
+  await printPrivateClubReceipt(popup,blob,{valid,title:input.title+' '+r.receipt_no});
+ }catch{try{popup?.close()}catch{}popup=null;if(valid())safeError(c);}finally{if(valid())printButton.disabled=false;}};
+ d.wrap.addEventListener('kx:modal-before-close',()=>{dispose();try{popup?.close()}catch{}popup=null;},{once:true});
 }
 async function showRow(c,r,{guestLink='',checkoutResult=null}={}){
  guard(c);

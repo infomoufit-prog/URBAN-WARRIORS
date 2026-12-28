@@ -724,7 +724,8 @@
         "Si no ves un acceso, comprueba el rol y las capacidades activas; no presupongas que Cobros puntuales, informes, checkout ni nueva conciliación están habilitados. El portal alumno/familia no incluye herramientas de gestor. Assist no acredita un cobro.",
         "En Presupuesto, si está habilitado el nuevo panel anual, selecciona ejercicio y consulta previsión frente a cobros confirmados y gastos pagados. Sin previsión registrada se muestra «Sin previsión», no cero. Sigue disponible el presupuesto por proyecto.",
         "En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.",
-        "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan."
+        "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan.",
+        "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal."
       ],
       "rules": [
         "Los roles ven distinta profundidad financiera.",
@@ -820,7 +821,8 @@
         "Revisa la vista previa PDF previa a la emisión. El documento emitido utiliza los importes y destinatario del registro autorizado.",
         "El justificante de pago puede mostrar u ocultar NIF/CIF según la plantilla; no equivale a factura.",
         "La factura en borrador no está emitida. La facturación fiscal SIF no está activada.",
-        "Finanzas → Recibos y facturas → Recibos de cobros puntuales muestra los justificantes ya emitidos para cobros puntuales confirmados. Busca por número CP, concepto o titular autorizado y abre el PDF original. Este historial es independiente de los recibos de cuotas y no suma importes otra vez a las estadísticas."
+        "Finanzas → Recibos y facturas → Recibos de cobros puntuales muestra los justificantes ya emitidos para cobros puntuales confirmados. Busca por número CP, concepto o titular autorizado y abre el PDF original. Este historial es independiente de los recibos de cuotas y no suma importes otra vez a las estadísticas.",
+        "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal."
       ],
       "rules": [
         "El recibo debe corresponder a un cobro real y mantener trazabilidad.",
@@ -1452,7 +1454,8 @@
         "Comprueba el periodo y el estado de cada mensualidad.",
         "Abre el recibo o justificante cuando exista un cobro registrado.",
         "Si eres titular o tutor vinculado, desde Mis pagos selecciona una cuota propia y pulsa Comunicar pago. Indica el método, fecha e importe que realmente pagaste; puedes adjuntar un justificante de hasta 5 MB si el formulario lo admite.",
-        "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club."
+        "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club.",
+        "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal."
       ],
       "rules": [
         "Solo puedes consultar información económica asociada a tu propia ficha.",
