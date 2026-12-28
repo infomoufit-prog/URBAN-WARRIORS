@@ -224,7 +224,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+          "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa"
         }
       ],
       "review_status": "source_reviewed",
@@ -376,12 +376,12 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+          "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 43,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
         }
       ],
       "review_status": "source_reviewed",
@@ -1507,17 +1507,17 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 3,
-          "sha256": "db3ea1dd4261f23dd6f473160af62b0035c91d90ac9aa102b454f07586e45ad1"
+          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 13,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
-          "line": 116,
-          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+          "line": 117,
+          "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa"
         }
       ],
       "review_status": "source_reviewed",
@@ -3131,8 +3131,8 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "f297473f9275264dc79ba8747e01d21956952839c22fdd74ce40e23e232f14e4",
-          "line": 54
+          "sha256": "e7df0b3f310ea7b74b5365c0d19c21d6acc631e82e3cc555bb7a56cabf4a2283",
+          "line": 56
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -3232,7 +3232,7 @@
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 13,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
         }
       ],
       "review_status": "source_reviewed",
@@ -4079,7 +4079,7 @@
         "Assist permite crear un borrador de evento interno o abierto desde una conversación: pregunta los datos, solicita confirmación, comprueba el rol y relee el evento guardado. Para el abierto usa el contrato de producción, privado por invitación y sin consumo de cuota de publicación. El modelo federado avanzado continúa detrás de la capacidad de prueba y usa la ruta guiada cuando no está disponible. Puede preparar productos de Showcase y agregar fotos al borrador compatible. Crear o activar ticketing, publicar productos, subir portada pública o publicar el evento exige la ruta protegida correspondiente; no son escrituras autónomas verificadas.",
         "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
         "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
-        "Si buscas una clase personalizada o el diario de nutrición, sigue la ruta autorizada de la interfaz cuando esté habilitada. Assist no puede crear automáticamente un plan estructurado de clase ni consultar o modificar un diario de nutrición privado; no adjuntes información sanitaria o peso personal a la consulta de ayuda."
+        "Cuando Clases personalizadas esté habilitado y tengas permiso, Assist puede preparar por chat el nombre, fecha, inicio, fin y ejercicios, elegir grupo o monitor opcionales del club y guardar tras tu confirmación y lectura de vuelta. No puede consultar ni modificar un diario de nutrición privado; no adjuntes información sanitaria o peso personal a la consulta de ayuda."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -4122,8 +4122,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "db3ea1dd4261f23dd6f473160af62b0035c91d90ac9aa102b454f07586e45ad1",
-          "line": 549
+          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed",
+          "line": 579
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4198,7 +4198,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+          "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa"
         },
         {
           "path": "web/js/ui/custom-class.js",

@@ -52,5 +52,8 @@ jobs:
           node scripts/test-private-nutrition-20236-pdf.mjs
           node scripts/test-private-nutrition-20236-browser.mjs
           node scripts/test-club-receipt-landscape-browser.cjs
+          node scripts/test-assist-custom-class-20236-browser.cjs
+          node scripts/test-assist-enrollment-sheet-20236-browser.cjs
+          node scripts/test-club-federation-document-intake-browser.cjs
           node scripts/test-sport-record-scope-20236-browser.cjs
           node scripts/test-public-sport-card-complete-browser.cjs

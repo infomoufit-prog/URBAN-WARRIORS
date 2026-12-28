@@ -806,8 +806,8 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "f297473f9275264dc79ba8747e01d21956952839c22fdd74ce40e23e232f14e4",
-          "line": 54
+          "sha256": "e7df0b3f310ea7b74b5365c0d19c21d6acc631e82e3cc555bb7a56cabf4a2283",
+          "line": 56
         },
         {
           "path": "web/js/ui/federation-card.js",
@@ -817,7 +817,7 @@
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 13,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
         }
       ],
       "review_status": "source_reviewed"
@@ -988,8 +988,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 326,
-          "sha256": "db3ea1dd4261f23dd6f473160af62b0035c91d90ac9aa102b454f07586e45ad1"
+          "line": 338,
+          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed"
         }
       ],
       "review_status": "source_reviewed"
@@ -1206,12 +1206,12 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+          "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 43,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
         }
       ],
       "review_status": "source_reviewed"
@@ -1475,7 +1475,7 @@
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 13,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
         }
       ],
       "review_status": "source_reviewed"
@@ -1854,12 +1854,12 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 13,
-          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
+          "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 43,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
         }
       ],
       "review_status": "source_reviewed"
@@ -2358,7 +2358,8 @@
       "meaning": "Prepara y firma una hoja de inscripción de la misma ficha; no es una firma cualificada.",
       "steps": [
         "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental. Las nuevas hojas usan el diseño institucional A4 con el logo del club; los PDF firmados ya archivados conservan su copia histórica exacta, si supera la verificación de integridad.",
-        "Cuando la nueva emisión desde inscripción firmada esté habilitada, abre Mi Club → Personas → ficha privada del alumno → Carnet privado del club. Si la matrícula contiene el alcance vigente de carnet, impresión y QR, verás «Crear carnet desde inscripción firmada». No hace falta pedir otra autorización para ese mismo alcance. Se guardará con un identificador automático; el QR privado se genera para un miembro vinculado elegible. No es obligatorio elegir grupo ni foto. Solo usa o sustituye una foto si existe autorización de imagen separada vigente; si falta, guarda sin foto y consulta únicamente el alcance faltante. Una matrícula anterior no amplía automáticamente los permisos y conserva su validez anterior. La revocación sigue disponible y nunca se publica este carnet."
+        "Cuando la nueva emisión desde inscripción firmada esté habilitada, abre Mi Club → Personas → ficha privada del alumno → Carnet privado del club. Si la matrícula contiene el alcance vigente de carnet, impresión y QR, verás «Crear carnet desde inscripción firmada». No hace falta pedir otra autorización para ese mismo alcance. Se guardará con un identificador automático; el QR privado se genera para un miembro vinculado elegible. No es obligatorio elegir grupo ni foto. Solo usa o sustituye una foto si existe autorización de imagen separada vigente; si falta, guarda sin foto y consulta únicamente el alcance faltante. Una matrícula anterior no amplía automáticamente los permisos y conserva su validez anterior. La revocación sigue disponible y nunca se publica este carnet.",
+        "En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones, muestra el editor privado y permite ver el PDF de la hoja pendiente tras confirmar presencialmente la identidad. El propio alumno adulto o tutor debe firmar y elegir las autorizaciones; Assist no firma ni selecciona consentimientos."
       ],
       "checks": [
         "El firmante acepta condiciones y decide uso de imagen separado.",
@@ -2366,14 +2367,14 @@
       ],
       "sources": [
         {
-          "path": "web/js/modules/enrollment-sheet-admin.js",
-          "line": 13,
-          "sha256": "f22d79f3d21361967b2b044075e8b915c5f0c6f47a54f855db5e09140b3ce9fc"
-        },
-        {
           "path": "web/js/ui/club-card.js",
           "line": 329,
           "sha256": "efbe8b1479c51104be04e129499456070560b659930e9ca43c543c39563612f8"
+        },
+        {
+          "path": "web/js/modules/enrollment-sheet-admin.js",
+          "line": 69,
+          "sha256": "8522520d68fc41538a445c125b19c75723e8fe005b4bbb83fbc2782d2d5e3afa"
         }
       ],
       "review_status": "source_reviewed"
@@ -2385,7 +2386,8 @@
       "keywords": "subir archivos carnets federación federativos licencia documentos certificado Assist vincular alumno miembro OCR escaneo fotos",
       "meaning": "Asocia los documentos al expediente exacto del miembro, sin emitir ni validar licencias.",
       "steps": [
-        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación."
+        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
+        "En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se envían documentos a federación desde este flujo."
       ],
       "checks": [
         "Revisar el alumno y tipo antes de guardar.",
@@ -2395,7 +2397,12 @@
         {
           "path": "web/js/modules/federation-document-intake.js",
           "line": 13,
-          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+        },
+        {
+          "path": "web/js/ui/usage-help.js",
+          "line": 176,
+          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed"
         }
       ],
       "review_status": "source_reviewed"
@@ -2436,7 +2443,8 @@
       "meaning": "Agenda independiente o por grupo con plan de ejercicios, solo con capacidad habilitada.",
       "steps": [
         "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada. No requiere grupo: programa fecha/hora y de uno a doce ejercicios (comba, burpees, correr o uno propio) con duración, rondas, repeticiones e intensidad opcionales. Gestor, secretaría o coordinación pueden guardar sin monitor y asignarlo más tarde. Un monitor activo puede crear sus clases independientes propias, con su identidad fija; las asignadas por otro gestor se consultan según permiso. Puedes asociar un grupo real voluntariamente, preservando la sesión canónica. Sin grupo, es una agenda independiente, no crea matrículas, alumnos, reservas ni asistencias. Las clases normales y semanales siguen intactas. Si no aparece Personalizada, no está habilitada.",
-        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario."
+        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario.",
+        "Cuando Clases personalizadas esté habilitado y tengas permiso, Assist puede preparar por chat el nombre, fecha, inicio, fin y ejercicios, elegir grupo o monitor opcionales del club y guardar tras tu confirmación y lectura de vuelta. No puede consultar ni modificar un diario de nutrición privado; no adjuntes información sanitaria o peso personal a la consulta de ayuda."
       ],
       "checks": [
         "Grupo y monitor son opcionales; si se eligen deben corresponder al propio club y al permiso activo.",
@@ -2447,6 +2455,11 @@
           "path": "web/js/ui/custom-class.js",
           "line": 24,
           "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
+        },
+        {
+          "path": "web/js/core/assist-custom-class.js",
+          "line": 17,
+          "sha256": "dfbef11b52004f6c23f7b8f2db1cccc9ae55faf31262c5982410890643152170"
         }
       ],
       "review_status": "source_reviewed"
