@@ -3,7 +3,7 @@ import {eventInformationCopy as IC} from '../i18n/event-information-copy.js';
 import { icon } from './icons.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
-import { captureCommerceContext } from '../core/commerce-context-guard.js';
+import { captureCommerceContext, bindCommerceViewGuard } from '../core/commerce-context-guard.js';
 import { eventOrganizerScope } from '../core/event-creation-model.js';
 import { usageWorkspaceContext } from './personal-navigation.js';
 import { esc } from '../core/utils.js';
@@ -40,6 +40,7 @@ export async function renderEventsInbox({context={},onSocial,onShowcase}={}){
  if(!list||!pane)return;
  const valid=captureCommerceContext({anchor:page});
  const live=()=>valid()&&page.isConnected&&state.session===session&&eventInboxReady()&&JSON.stringify(eventInboxScope(context))===JSON.stringify(scope);
+ bindCommerceViewGuard(live,{wrap:page});
  let dispose=null,sequence=0;
  page.querySelectorAll('[data-event-inbox-back],[data-event-inbox-close]').forEach(control=>control.addEventListener('click',()=>typeof context.onBack==='function'?context.onBack():goBackOrFallback('#kombax-events')));
  const work=page.querySelector('[data-events-workspace]');
