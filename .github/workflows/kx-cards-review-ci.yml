@@ -64,14 +64,19 @@ jobs:
           git config user.email "qa@invalid.example"
           git fetch --depth=1 origin 80479d312a997c3a233f8cf2c0f8c1ae33077260
           git diff --exit-code 80479d312a997c3a233f8cf2c0f8c1ae33077260 -- scripts/test-meta-instagram-fix20.mjs qa/test-event-media-modern-keys-r328.mjs
-          mkdir -p docs/qa/muse-20232
-          : > docs/qa/muse-20232/SECRET_SCAN_PATHS_20232.json
-          printf '%s\n' 'PENDING — no scan result' > docs/qa/muse-20232/SECRET_SCAN_20232.md
+          BUILD=$(node -p "require('fs').readFileSync('web/config.js','utf8').match(/build:\s*(\d+)/)[1]")
+          [[ "$BUILD" =~ ^[0-9]+$ ]]
+          SCAN_DIR="docs/qa/muse-$BUILD"
+          export KX_SCAN_BUILD="$BUILD" KX_SCAN_DIR="$SCAN_DIR"
+          printf 'KX_SCAN_BUILD=%s\nKX_SCAN_DIR=%s\n' "$BUILD" "$SCAN_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$SCAN_DIR"
+          : > "$SCAN_DIR/SECRET_SCAN_PATHS_$BUILD.json"
+          printf '%s\n' 'PENDING — no scan result' > "$SCAN_DIR/SECRET_SCAN_$BUILD.md"
           git add -A
           python3 - <<'PY'
-          import json,subprocess,pathlib
-          report='docs/qa/muse-20232/SECRET_SCAN_20232.md'
-          manifest='docs/qa/muse-20232/SECRET_SCAN_PATHS_20232.json'
+          import json,subprocess,pathlib,os
+          report=f"{os.environ['KX_SCAN_DIR']}/SECRET_SCAN_{os.environ['KX_SCAN_BUILD']}.md"
+          manifest=f"{os.environ['KX_SCAN_DIR']}/SECRET_SCAN_PATHS_{os.environ['KX_SCAN_BUILD']}.json"
           files=sorted(x for x in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if x and x!=report)
           pathlib.Path(manifest).write_text(json.dumps(files,ensure_ascii=False,indent=2)+'\n')
           PY
@@ -99,8 +104,8 @@ jobs:
           sc=d['secretlint_candidates']; extra=d['supplemental_candidates']
           if len(sc)!=1 or sc[0]['file']!='scripts/test-meta-instagram-fix20.mjs' or len(extra)!=1 or extra[0]['file']!='qa/test-event-media-modern-keys-r328.mjs' or extra[0]['rule']!='supabase_secret':
               raise SystemExit('BLOCKED: new or unexpected scanner candidates; manual review required')
-          report=pathlib.Path('docs/qa/muse-20232/SECRET_SCAN_20232.md')
-          manifest=pathlib.Path('docs/qa/muse-20232/SECRET_SCAN_PATHS_20232.json')
+          report=pathlib.Path(os.environ['KX_SCAN_DIR'],f"SECRET_SCAN_{os.environ['KX_SCAN_BUILD']}.md")
+          manifest=pathlib.Path(os.environ['KX_SCAN_DIR'],f"SECRET_SCAN_PATHS_{os.environ['KX_SCAN_BUILD']}.json")
           names=json.loads(manifest.read_text())
           sha=hashlib.sha256()
           for f in names:
@@ -109,6 +114,7 @@ jobs:
               sha.update((f+'\0'+hashlib.sha256(p.read_bytes()).hexdigest()+'\0').encode())
           import re
           build=re.search(r'build:\s*(\d+)',pathlib.Path('web/config.js').read_text()).group(1)
+          if build != os.environ['KX_SCAN_BUILD']: raise SystemExit('Build changed after scan preparation')
           result=[
             '# Escaneo de secretos del candidato KOMBAX '+build,
             'Build: '+build,
@@ -129,8 +135,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: kombax-20232-qa-evidence
-          path: docs/qa/muse-20232/
+          name: kombax-${{ env.KX_SCAN_BUILD }}-qa-evidence
+          path: ${{ env.KX_SCAN_DIR }}/
           retention-days: 7
   browser:
     if: github.ref == 'refs/heads/review/kombax-assist-finance-20232' || github.ref == 'refs/heads/review/qa-20232-midnight-20261228' || github.ref == 'refs/heads/review/kx-integrated-night-20261228'
