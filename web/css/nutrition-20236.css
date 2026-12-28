@@ -65,3 +65,15 @@
 @media(max-width:430px){.kx-nutrition .nut-hero{padding:13px 15px}.kx-nutrition .nut-hero h2{margin-top:8px}.kx-nutrition .nut-period-tag{margin-top:6px}.kx-nutrition .nut-stat{padding:9px 10px;gap:3px}.kx-nutrition .nut-stat strong{font-size:1.35rem}.kx-nutrition .nut-stat small{font-size:.77rem;line-height:1.4}.kx-nutrition .nut-tabs{margin:8px 0}.kx-nutrition .nut-card{margin-top:10px}}
 .kx-nutrition .nut-log.is-weight{border-left-color:#b1a0e9}
 .kx-nutrition .nut-create-actions .btn-ghost:last-child{border-color:#8278b0;color:#e5ddff;background:#26253d}
+.kx-nutrition .nut-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kx-nutrition .nut-goal{position:relative;border-left:3px solid #78d6b8}
+.kx-nutrition .nut-goal-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kx-nutrition .nut-goal-heading small{color:#a6c4cd;font-weight:600}
+.kx-nutrition .nut-goal-heading h3{margin:6px 0;color:#e5fff7}
+.kx-nutrition .nut-goal-state{font-size:.77rem;border-radius:20px;padding:5px 8px;border:1px solid #608c7b;background:#204437;color:#c5f6e1;white-space:nowrap}
+.kx-nutrition .nut-goal-state.is-paused{background:#463c2d;border-color:#967b4b;color:#f8dbaa}
+.kx-nutrition .nut-goal-state.is-completed{background:#222f51;border-color:#6d85b0;color:#d0defb}
+.kx-nutrition .nut-goal-progress{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#c5dcd6}
+.kx-nutrition .nut-goal .nut-bar{height:11px}
+.kx-nutrition [data-nut-goal-count][hidden]{display:none}
+@media(max-width:430px){.kx-nutrition .nut-tab{font-size:.8rem;padding:5px 3px}.kx-nutrition .nut-tabs{gap:3px}}

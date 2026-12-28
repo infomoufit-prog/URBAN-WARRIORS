@@ -60,3 +60,16 @@ export function nutritionSummary(r){
  const days=new Map();for(const x of r.entries.filter(x=>x.kind==='training'))days.set(x.day,(days.get(x.day)||0)+x.minutes);
  return {meals:r.entries.filter(x=>x.kind==='meal').length,training:r.entries.filter(x=>x.kind==='training').length,attendance:r.attendance.length,weights:r.weights.length,personalWeights:r.entries.filter(x=>x.kind==='weight').length,trainingDays:[...days].sort((a,b)=>a[0].localeCompare(b[0]))};
 }
+
+export const goalKinds=['training_log','meal_log','qualitative'];
+export const goalStatuses=['active','paused','completed'];
+export function nutritionGoal(input,read=false){
+ const {goal_kind,starts_on,ends_on,status}=input,title=String(input.title||'').trim(),notes=String(input.notes||'').trim(),goal_count=goal_kind==='qualitative'?null:Number(input.goal_count);
+ const validDay=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x;
+ if(!goalKinds.includes(goal_kind)||!goalStatuses.includes(status)||!title||title.length>120||notes.length>250||!validDay(starts_on)||!validDay(ends_on)||starts_on>ends_on||Date.parse(ends_on)-Date.parse(starts_on)>365*86400000||(!read&&Math.abs(Date.parse(starts_on)-Date.parse(nutritionDay()))>365*86400000)||(goal_kind!=='qualitative'&&(!Number.isInteger(goal_count)||goal_count<1||goal_count>100)))throw Error('NUTRITION_INVALID');
+ return {goal_kind,title,notes,starts_on,ends_on,goal_count,status};
+}
+export function normalizeNutritionGoals(raw){
+ if(!Array.isArray(raw)||raw.length>100)throw Error('NUTRITION_READBACK');
+ return raw.map(g=>{const out=nutritionGoal(g,true);if(!validNutritionId(g.id)||!Number.isInteger(g.revision)||g.revision<1||(out.goal_kind==='qualitative'?g.progress!==null:(!Number.isInteger(g.progress)||g.progress<0)))throw Error('NUTRITION_READBACK');return {...out,id:g.id,revision:g.revision,progress:g.progress};});
+}

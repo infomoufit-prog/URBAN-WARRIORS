@@ -1,5 +1,5 @@
 import {nutritionCopy as C} from '../i18n/nutrition-copy-20236.js';
-import {NUTRITION_VERSION,nutritionRpc,validNutritionScope,validNutritionId,nutritionDay,nutritionFromDays,validNutritionRange,meals,units,intensities,nutritionLabel,nutritionDate,nutritionNumber,nutritionEntry,normalizeNutritionReport,nutritionSummary} from '../core/nutrition-model-20236.js';
+import {NUTRITION_VERSION,nutritionRpc,validNutritionScope,validNutritionId,nutritionDay,nutritionFromDays,validNutritionRange,meals,units,intensities,nutritionLabel,nutritionDate,nutritionNumber,nutritionEntry,normalizeNutritionReport,nutritionSummary,nutritionGoal,normalizeNutritionGoals,goalKinds,goalStatuses} from '../core/nutrition-model-20236.js';
 import {nutritionReportPdf} from '../core/nutrition-pdf-20236.js';
 import {mountPrivatePdfViewer} from '../core/private-pdf-viewer.js';
 import {client} from '../core/backend.js';
@@ -51,6 +51,15 @@ function summaryHtml(r,includeChart=true){
  return includeChart?stats+chart:stats;
 }
 function trainingChart(r){const s=nutritionSummary(r),max=Math.max(1,...s.trainingDays.map(([,v])=>v));return s.trainingDays.length?section(L('recentTraining'),s.trainingDays.slice(-7).map(([d,n])=>'<div class="nut-row"><span>'+e(date(d)+' · '+num(n)+' min')+'</span><div class="nut-bar" aria-hidden="true"><span style="width:'+Math.min(100,n*100/max).toFixed(2)+'%"></span></div></div>').join('')):'';}
+function goalEditor(row=null){
+ const kind=row?.goal_kind||'qualitative',numeric=kind!=='qualitative';
+ return section(L(row?'edit':'goalAdd'),'<form class="nut-grid" data-nut-goal-form>'+field('goalTitle','title',row?.title||'',{max:120,full:true})+select('goalType','goal_kind',goalKinds,kind)+select('goalStatus','status',goalStatuses,row?.status||'active')+field('goalStart','starts_on',row?.starts_on||nutritionDay(),{type:'date',max:null})+field('goalEnd','ends_on',row?.ends_on||shiftDay(nutritionDay(),29),{type:'date',max:null})+'<div data-nut-goal-count '+(numeric?'':'hidden')+'>'+field('goalCount','goal_count',row?.goal_count??'',{type:'number',required:numeric,min:1,max:100,step:1})+'</div>'+field('goalNotes','notes',row?.notes||'',{max:250,required:false,full:true})+'<div class="nut-full nut-actions"><button class="btn btn-primary" type="submit">'+e(L('save'))+'</button>'+btn('back','goal-cancel')+'</div></form>');
+}
+function goalCard(g){
+ const hasCount=g.goal_kind!=='qualitative',pct=hasCount?Math.min(100,g.progress/g.goal_count*100):0;
+ const progress=hasCount?'<div class="nut-goal-progress"><span>'+e(L('goalProgress'))+'</span><strong>'+e(num(g.progress)+' / '+num(g.goal_count))+'</strong></div><div class="nut-bar" role="presentation" aria-hidden="true"><span style="width:'+pct.toFixed(2)+'%"></span></div><p class="nut-muted">'+e(L('goalExactProgress'))+'</p>':'<p class="nut-muted">'+e(L('goalManual'))+'</p>';
+ return '<article class="nut-card nut-goal"><div class="nut-goal-heading"><div><small>'+e(L(g.goal_kind))+'</small><h3>'+e(g.title)+'</h3></div><span class="nut-goal-state is-'+e(g.status)+'">'+e(L(g.status))+'</span></div><p class="nut-muted">'+e(date(g.starts_on)+' – '+date(g.ends_on))+'</p>'+progress+(g.notes?'<p>'+e(g.notes)+'</p>':'')+'<div class="nut-actions">'+btn('edit','goal-edit',g.id)+(g.status==='active'?btn('goalPause','goal-pause',g.id):g.status==='paused'?btn('goalResume','goal-resume',g.id):'')+(g.status!=='completed'?btn('goalComplete','goal-complete',g.id):'')+btn('goalDelete','goal-delete',g.id)+'</div></article>';
+}
 function createEditor(kind,row=null){
  const meal=kind==='meal',weight=kind==='weight',today=nutritionDay();
  const fields=field('date','day',row?.day||today,{type:'date',max:today})+(meal?select('mealType','meal',meals,row?.meal||'breakfast')+field('food','food',row?.food||'',{full:true})+field('quantity','quantity',row?.quantity??'',{type:'number',min:'.001',step:'.001',max:100000})+select('unit','unit',units,row?.unit||'g')+field('method','method',row?.method||'',{required:false,max:180,full:true}):weight?field('weightKg','weight_kg',row?.weight_kg??'',{type:'number',min:15,max:300,step:'.001'})+field('measurementTime','measurement_time',row?.measurement_time||'',{type:'time',max:null,step:60}):field('activity','activity',row?.activity||'',{max:120})+field('minutes','minutes',row?.minutes??'',{type:'number',min:1,step:1,max:1440})+select('intensity','intensity',intensities,row?.intensity||'unknown'));
@@ -79,9 +88,9 @@ export async function openNutritionDiary({kind,id,coachClub=null,isCurrent=null,
  const modal=openDetail({title:L('title'),width:'860px',closeMode:'back',body:'<div class="kx-nutrition"><p data-nut-status role="status"></p><div data-nut-holder></div></div>'});
  const live=()=>allowed()&&(modal.wrap.isConnected||modal.wrap.hasAttribute('data-kx-modal-suspended'));bind(live,modal);
  const root=modal.wrap,holder=root.querySelector('[data-nut-holder]'),status=root.querySelector('[data-nut-status]');
- let from=nutritionFromDays(29),to=nutritionDay(),day=nutritionDay(),tab='diaryTab',report=null,editor=null,request=null,shareRequest=null,busy=false;
+ let from=nutritionFromDays(29),to=nutritionDay(),day=nutritionDay(),tab='diaryTab',report=null,editor=null,request=null,shareRequest=null,goalDraft=null,goalRequest=null,busy=false;
  const args=()=>baseArgs(kind,id);
- async function reloadContext(){context=await rpc('context',args(),live);if(context.scope_id!==id||context.scope_kind!==kind)throw Error('NUTRITION_CONTEXT');}
+ async function reloadContext(){context=await rpc('context',args(),live);if(context.scope_id!==id||context.scope_kind!==kind)throw Error('NUTRITION_CONTEXT');context.goals=normalizeNutritionGoals(context.goals);}
  async function fetchReport(){const r=await rpc('report',{...args(),p_from:from,p_to:to},live);return normalizeNutritionReport(r,{kind,id,from,to});}
  function datesForm(){return '<div class="nut-actions nut-quick-period">'+btn('quick30','period30')+btn('quick60','period60')+'</div><form class="nut-grid" data-nut-period>'+field('from','from',from,{type:'date',max:nutritionDay()})+field('to','to',to,{type:'date',max:nutritionDay()})+'<div class="nut-full nut-actions"><button type="submit" class="btn btn-ghost">'+e(L('refresh'))+'</button></div></form>';}
  function shareHtml(){
@@ -96,17 +105,17 @@ export async function openNutritionDiary({kind,id,coachClub=null,isCurrent=null,
   check(live);
   const hero='<div class="nut-hero"><span class="nut-badge">'+e(L('private'))+'</span><h2>'+e(context.label)+'</h2><p>'+e(L(kind==='prep'?'activePreparation':'personalScope'))+'</p><div class="nut-period-tag">'+e(date(from)+' – '+date(to))+'</div></div>';
   const scope='<p class="nut-muted">'+e(L('scopeLabel')+' · '+context.label)+'</p>';
-  if(!context.consented){holder.innerHTML=hero+section(L('private'),scope+'<p>'+e(L('notice')+' '+L('weightPrivacy'))+'</p><label class="nut-check"><input type="checkbox" data-nut-consent><span>'+e(L('consent'))+'</span></label><div class="nut-actions">'+btn('save','consent','',true)+'</div>');return;}
+  if(!context.consented){holder.innerHTML=hero+section(L('private'),scope+'<p>'+e(L('notice')+' '+L('weightPrivacy')+' '+L('goalPrivate'))+'</p><label class="nut-check"><input type="checkbox" data-nut-consent><span>'+e(L('consent'))+'</span></label><div class="nut-actions">'+btn('save','consent','',true)+'</div>');return;}
   const options=Array.isArray(context.preparations)?context.preparations.filter(x=>validNutritionId(x.id)):[];
   const linked=options.length?section(L('preparation'),options.map(x=>'<div class="nut-row"><strong>'+e(x.label)+'</strong><div class="nut-actions">'+btn('preparation','prep',x.id)+'</div></div>').join('')):'';
   const days=[];for(let n=-3;n<=3;n++){const d=shiftDay(day||to,n);if(d>=from&&d<=to)days.push(d);}
   const dayStrip='<div class="nut-day-nav"><button type="button" class="btn btn-ghost btn-sm" aria-label="'+e(L('previousDay'))+'" data-nut-action="day-prev">‹</button><div class="nut-day-strip">'+days.map(d=>'<button type="button" aria-pressed="'+(d===day)+'" class="nut-day-chip '+(d===day?'is-selected':'')+'" data-nut-action="day" data-id="'+e(d)+'"><span>'+e(d.slice(8))+'</span><small>'+e(d===nutritionDay()?L('today'):d.slice(8)+'/'+d.slice(5,7))+'</small></button>').join('')+'</div><button type="button" class="btn btn-ghost btn-sm" aria-label="'+e(L('nextDay'))+'" data-nut-action="day-next">›</button></div><div class="nut-day-select"><label>'+e(L('selectedDay')+' · '+date(day||to))+'<input type="date" data-nut-day value="'+e(day||to)+'" min="'+e(from)+'" max="'+e(to)+'"></label>'+btn('wholePeriod','all-days')+'</div>';
   const diary=section(L('dailyRecords'),dayStrip+'<div class="nut-actions nut-create-actions">'+btn('addMeal','add-meal','',true)+btn('addTraining','add-training')+btn('logWeight','add-weight')+'</div><div data-nut-editor-place></div><div class="nut-log-caption">'+e(day?date(day):L('wholePeriod'))+'</div>'+(report?ownDataRows(report,day):''))+linked;
   const charts=report?trainingChart(report)+weightAttendanceHtml(report):'';
-  const navigation='<nav class="nut-tabs">'+['diaryTab','evolutionTab','reportTab'].map(k=>'<button type="button" class="nut-tab" data-nut-action="tab" data-id="'+e(k)+'" aria-pressed="'+(k===tab)+'">'+e(L(k))+'</button>').join('')+'</nav>';
-  const main=tab==='diaryTab'?'<div class="nut-layout"><div>'+diary+'</div><div class="nut-desktop-overview">'+charts+'</div></div>':tab==='evolutionTab'?'<div class="nut-layout nut-evolution"><div>'+(report?trainingChart(report):'')+'</div><div>'+(report?weightAttendanceHtml(report):'')+'</div></div>':
+  const navigation='<nav class="nut-tabs">'+['diaryTab','evolutionTab','goalsTab','reportTab'].map(k=>'<button type="button" class="nut-tab" data-nut-action="tab" data-id="'+e(k)+'" aria-pressed="'+(k===tab)+'">'+e(L(k))+'</button>').join('')+'</nav>';
+  const main=tab==='diaryTab'?'<div class="nut-layout"><div>'+diary+'</div><div class="nut-desktop-overview">'+charts+'</div></div>':tab==='evolutionTab'?'<div class="nut-layout nut-evolution"><div>'+(report?trainingChart(report):'')+'</div><div>'+(report?weightAttendanceHtml(report):'')+'</div></div>':tab==='goalsTab'?section(L('goalsTab'),'<p class="nut-muted">'+e(L('goalPrivate'))+'</p><div class="nut-actions">'+btn('goalAdd','goal-add','',true)+'</div><div data-nut-goal-editor></div>')+(context.goals?.length?context.goals.map(goalCard).join(''):'<p class="nut-muted">'+e(L('goalNone'))+'</p>'):
     section(L('periodOptions'),datesForm()+'<div class="nut-actions">'+btn('pdf','pdf','',true)+'</div>')+shareHtml()+
-    '<details class="nut-card"><summary>'+e(L('private'))+'</summary><p class="nut-muted">'+e(L('notice')+' '+L('weightPrivacy'))+'</p><div class="nut-actions">'+btn('eraseScope','erase')+btn('withdraw','withdraw')+'</div></details>';
+    '<details class="nut-card"><summary>'+e(L('private'))+'</summary><p class="nut-muted">'+e(L('notice')+' '+L('weightPrivacy')+' '+L('goalPrivate'))+'</p><div class="nut-actions">'+btn('eraseScope','erase')+btn('withdraw','withdraw')+'</div></details>';
   holder.innerHTML=hero+(report?summaryHtml(report,false):'')+navigation+main;
  }
  async function refresh(){report=await fetchReport();await reloadContext();if(day&&(day<from||day>to))day=to;if(live())render();}
@@ -118,7 +127,7 @@ export async function openNutritionDiary({kind,id,coachClub=null,isCurrent=null,
   if(value.day<from||value.day>to){from=nutritionFromDays(29,new Date(value.day+'T12:00:00Z'));to=value.day;}
   const fresh=await fetchReport(),found=fresh.entries.find(r=>r.id===payload.id&&r.revision===out.revision);
   if(!found||JSON.stringify(nutritionEntry(found))!==JSON.stringify(value))throw Error('NUTRITION_READBACK');
-  report=fresh;day=value.day;editor=null;request=null;render();statusText(status,L('saved'));
+  report=fresh;day=value.day;editor=null;request=null;await reloadContext();render();statusText(status,L('saved'));
  }
  function beginEdit(k,row=null){editor={kind:k,id:row?.id||crypto.randomUUID(),row};request=null;holder.querySelector('[data-nut-editor-place]').innerHTML=createEditor(k,row||{day:day||to});holder.querySelector('[data-nut-editor-place]').scrollIntoView?.({block:'nearest'});}
  async function share(form){
@@ -127,14 +136,21 @@ export async function openNutritionDiary({kind,id,coachClub=null,isCurrent=null,
   const out=await rpc('mutate',{...args(),p_operation:'share',p_data:data,p_request:shareRequest.id},live);if(out?.id!==shareRequest.id||out.coach_id!==coach||out.date_from!==from||out.date_to!==to)throw Error('NUTRITION_READBACK');
   await reloadContext();if(!context.grants.some(g=>g.id===out.id&&g.active===true))throw Error('NUTRITION_READBACK');shareRequest=null;render();statusText(status,L('granted'));
  }
- holder.addEventListener('change',ev=>{if(ev.target.matches('[data-nut-day]')&&live()&&ev.target.value>=from&&ev.target.value<=to&&validNutritionRange(ev.target.value,ev.target.value)){day=ev.target.value;render();}});
+ function beginGoal(row=null){goalDraft={id:row?.id||crypto.randomUUID(),row};goalRequest=null;holder.querySelector('[data-nut-goal-editor]').innerHTML=goalEditor(row);}
+ async function saveGoal(value,rid,revision){
+  const payload={...nutritionGoal(value),id:rid,revision},key=JSON.stringify(payload);if(!goalRequest||goalRequest.key!==key)goalRequest={key,id:crypto.randomUUID()};
+  const out=await rpc('mutate',{...args(),p_operation:'goal_save',p_data:payload,p_request:goalRequest.id},live);if(out?.id!==rid||out.revision!==revision+1)throw Error('NUTRITION_READBACK');
+  await reloadContext();const g=context.goals.find(x=>x.id===rid&&x.revision===out.revision);if(!g||JSON.stringify(nutritionGoal(g,true))!==JSON.stringify(nutritionGoal(value)))throw Error('NUTRITION_READBACK');
+  goalDraft=null;goalRequest=null;render();statusText(status,L('saved'));
+ }
+ holder.addEventListener('change',ev=>{if(ev.target.name==='goal_kind'&&ev.target.closest('[data-nut-goal-form]')){const box=holder.querySelector('[data-nut-goal-count]'),input=box.querySelector('input'),numeric=ev.target.value!=='qualitative';box.hidden=!numeric;input.required=numeric;}if(ev.target.matches('[data-nut-day]')&&live()&&ev.target.value>=from&&ev.target.value<=to&&validNutritionRange(ev.target.value,ev.target.value)){day=ev.target.value;render();}});
  holder.addEventListener('submit',async ev=>{
-  const f=ev.target;if(!f.matches('form[data-nut-period],form[data-nut-editor],form[data-nut-share]'))return;ev.preventDefault();if(!live()||busy||!f.reportValidity())return;
+  const f=ev.target;if(!f.matches('form[data-nut-period],form[data-nut-editor],form[data-nut-share],form[data-nut-goal-form]'))return;ev.preventDefault();if(!live()||busy||!f.reportValidity())return;
   busy=true;const b=f.querySelector('button[type=submit]');if(b)b.disabled=true;statusText(status,L('loading'));
   try{
    if(f.matches('[data-nut-period]')){const fd=new FormData(f),a=fd.get('from'),b=fd.get('to');if(!validNutritionRange(a,b)){statusText(status,L('rangeError'));return;}from=a;to=b;editor=null;request=null;await refresh();statusText(status,'');}
    else if(f.matches('[data-nut-editor]'))await saveRow(f);
-   else await share(f);
+   else if(f.matches('[data-nut-goal-form]')&&goalDraft)await saveGoal(Object.fromEntries(new FormData(f)),goalDraft.id,goalDraft.row?.revision||0);else await share(f);
   }catch{if(live())statusText(status,L('error'));}finally{busy=false;if(live()&&b)b.disabled=false;}
  });
  holder.addEventListener('click',async ev=>{
@@ -145,7 +161,12 @@ export async function openNutritionDiary({kind,id,coachClub=null,isCurrent=null,
     if(!holder.querySelector('[data-nut-consent]')?.checked)return;const ok=await rpc('consent',{...args(),p_version:NUTRITION_VERSION,p_confirm:true},live);if(ok!==true)throw Error('NUTRITION_READBACK');await refresh();statusText(status,'');return;
    }
    if(!context.consented)return;
-   if(action==='tab'&&['diaryTab','evolutionTab','reportTab'].includes(rid)){tab=rid;editor=null;request=null;render();return;}
+   if(action==='tab'&&['diaryTab','evolutionTab','goalsTab','reportTab'].includes(rid)){tab=rid;editor=null;request=null;goalDraft=null;goalRequest=null;render();return;}
+   if(action==='goal-add'){beginGoal();return;}
+   if(action==='goal-cancel'){goalDraft=null;goalRequest=null;holder.querySelector('[data-nut-goal-editor]').replaceChildren();return;}
+   if(action==='goal-edit'){const g=context.goals.find(x=>x.id===rid);if(g)beginGoal(g);return;}
+   if(['goal-pause','goal-resume','goal-complete'].includes(action)){const g=context.goals.find(x=>x.id===rid);if(g)await saveGoal({...g,status:action==='goal-pause'?'paused':action==='goal-resume'?'active':'completed'},rid,g.revision);return;}
+   if(action==='goal-delete'&&window.confirm(L('goalDeleteConfirm'))){const g=context.goals.find(x=>x.id===rid);if(!g)return;const out=await rpc('mutate',{...args(),p_operation:'goal_delete',p_data:{id:rid,revision:g.revision,confirmed:true},p_request:crypto.randomUUID()},live);if(out?.id!==rid||out.deleted!==true)throw Error('NUTRITION_READBACK');await reloadContext();if(context.goals.some(x=>x.id===rid))throw Error('NUTRITION_READBACK');render();statusText(status,L('saved'));return;}
    if(action==='period30'||action==='period60'){from=nutritionFromDays(action==='period30'?29:59);to=nutritionDay();day=to;await refresh();return;}
    if(action==='day'||action==='day-prev'||action==='day-next'||action==='all-days'){const d=action==='all-days'?null:action==='day'?rid:shiftDay(day||to,action==='day-prev'?-1:1);if(d===null||(d>=from&&d<=to&&validNutritionRange(d,d))){day=d;render();}return;}
    if(action==='add-meal'||action==='add-training'||action==='add-weight'){beginEdit(action==='add-meal'?'meal':action==='add-weight'?'weight':'training');return;}
@@ -165,7 +186,7 @@ function unavailableOwner(initial){
  if(!initial())return;
  const modal=openDetail({title:L('title'),body:'<div class="kx-nutrition"><p>'+e(L('adult'))+'</p><p role="status" data-nut-status></p><div class="nut-actions">'+btn('withdraw','withdraw')+'</div></div>',closeMode:'back'});
  const live=()=>initial()&&modal.wrap.isConnected;bind(live,modal);
- modal.wrap.querySelector('[data-nut-action=withdraw]').onclick=async()=>{if(!live()||!window.confirm(L('withdrawConfirm')))return;try{if(await rpc('withdraw',{p_confirm:true},live)!==true)throw Error('NUTRITION_READBACK');modal.wrap.querySelector('[role=status]').textContent=L('erased');}catch{if(live())modal.wrap.querySelector('[role=status]').textContent=L('error');}};
+ modal.wrap.querySelector('[data-nut-action=withdraw]').onclick=async()=>{if(!live()||!window.confirm(L('withdrawConfirm')))return;try{if(await rpc('withdraw',{p_confirm:true},live)!==true)throw Error('NUTRITION_READBACK');modal.wrap.querySelector('[data-nut-status]').textContent=L('erased');}catch{if(live())modal.wrap.querySelector('[data-nut-status]').textContent=L('error');}};
 }
 export async function openNutritionCoachReports({clubId=null,kind,id,isCurrent=null}={}){
  if(!['member','prep'].includes(kind)||!validNutritionScope(kind,id)||(clubId!==null&&!validNutritionId(clubId)))return;
