@@ -44,3 +44,20 @@
 .kx-enrollment-sheet [data-enrollment-more][hidden],.kx-enrollment-sheet [data-es-action=new-version][hidden]{display:none!important}
 .kx-enrollment-sheet select[data-enrollment-group]{display:block;width:100%;margin-top:5px;border:1px solid #526478;border-radius:9px;padding:11px;color:var(--es-ink);background:#0b1521;font:inherit;min-width:0;color-scheme:dark;min-height:44px}
 .kx-enrollment-sheet select[data-enrollment-group]:focus-visible{outline:2px solid var(--es-accent);outline-offset:2px}
+
+/* KOMBAX corporate red/black on the guided enrollment UI only. The institutional
+ * PDF, club logo/color snapshot and private guest signing stylesheet are unchanged. */
+.kx-enrollment-sheet.es-guided-brand{
+ --es-ink:var(--ink,#f8fafc);--es-muted:#c0c5cd;--es-surface:var(--panel,#0d0f12);
+ --es-accent:#ff8991;--es-brand-red:#e31b23;--es-action-red:#b91c26;
+ --es-form-bg:var(--bg,#050608);--es-rule:#444951;
+}
+.kx-enrollment-sheet.es-guided-brand .es-panel{background:var(--es-surface);border-color:var(--es-rule)}
+.kx-enrollment-sheet.es-guided-brand .es-member-context{background:#1b1114;border-color:#a02b34;border-inline-start:4px solid var(--es-brand-red)}
+.kx-enrollment-sheet.es-guided-brand .es-form-step,.kx-enrollment-sheet.es-guided-brand .es-record{border-color:var(--es-rule)}
+.kx-enrollment-sheet.es-guided-brand :is(input:not([type=checkbox]):not([type=radio]),textarea,select[data-enrollment-group]){background:var(--panel,#0d0f12);border-color:#5c616b;color:var(--es-ink);color-scheme:dark;min-height:44px}
+.kx-enrollment-sheet.es-guided-brand input[type=checkbox]{accent-color:var(--es-brand-red)}
+.kx-enrollment-sheet.es-guided-brand .btn-primary{background:var(--es-action-red);border-color:#f04d58;color:#fff;min-height:44px}
+.kx-enrollment-sheet.es-guided-brand .btn-primary:hover:not(:disabled){background:#a51b26}
+.kx-enrollment-sheet.es-guided-brand .btn-ghost{background:var(--panel-2,#15181d);border-color:#555a65;color:var(--es-ink)}
+.kx-enrollment-sheet.es-guided-brand :is(input,textarea,select,button):focus-visible{outline:2px solid var(--es-accent);outline-offset:3px}
