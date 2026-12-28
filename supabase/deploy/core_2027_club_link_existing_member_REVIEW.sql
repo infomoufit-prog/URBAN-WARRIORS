@@ -5,15 +5,15 @@ DO $$ BEGIN
  IF (select md5(prosrc) from pg_proc where oid='public.app_kombax_club_link_resolve_r307(uuid,boolean,uuid)'::regprocedure) IS DISTINCT FROM 'f8003a7d1ea4e435ac6a472be8385714' THEN
   RAISE EXCEPTION 'KOMBAX_LINK_RESOLVE_SOURCE_DRIFT';
  END IF;
-END $;
+END $$;
 -- One personal account has one administrative student record per club. Unlinked
 -- records remain nullable and tutor relationships stay in their own table.
 -- Refuse migration rather than merging or rewriting any historical duplicates.
-DO $ BEGIN
+DO $$ BEGIN
  IF EXISTS(select 1 from public.socios where perfil_id is not null group by club_id,perfil_id having count(*)>1) THEN
   RAISE EXCEPTION 'KOMBAX_DUPLICATE_LINKED_STUDENTS_REVIEW_REQUIRED';
  END IF;
-END $;
+END $$;
 CREATE UNIQUE INDEX kx_socios_one_account_per_club_r20234 ON public.socios(club_id,perfil_id) WHERE perfil_id IS NOT NULL;
 CREATE OR REPLACE FUNCTION public.app_kombax_club_link_resolve_r307(p_thread_id uuid, p_approve boolean, p_socio_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
