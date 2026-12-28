@@ -17,6 +17,7 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: node scripts/test-club-member-sport-record-20237-isolated.mjs
+      - run: node scripts/test-member-sport-public-transition-contract-20237.mjs
       - run: node scripts/test-club-fighter-drafts-isolated.mjs
       - run: node scripts/test-sport-record-scope-20236-isolated.mjs
   browser:
