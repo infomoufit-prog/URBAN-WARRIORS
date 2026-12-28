@@ -667,6 +667,34 @@ export const repos={
       if(row?.id!==response.id||row.club_id!==actor.club_id||row.grupo_id!==p.grupo_id||row.fecha!==p.fecha||String(row.hora_inicio).slice(0,5)!==String(p.hora_inicio).slice(0,5)||(row.hora_fin?String(row.hora_fin).slice(0,5):null)!==(p.hora_fin?String(p.hora_fin).slice(0,5):null)||row.estado!==args.p_status||row.custom_plan_revision!==response.revision||JSON.stringify(normalizeCustomPlan(row.custom_plan))!==JSON.stringify(plan))throw Error('CUSTOM_CLASS_UNCONFIRMED');
       invalidateCache(`${actor.club_id}:${actor.id}:`);return row;
     },
+    standaloneMonitors:async({assertCurrent=()=>true}={})=>{
+      const actor=session(),scope=accountContextKey(actor),role=customClassRole(actor),live=()=>releaseReady('customClasses20236')&&!!role&&actor===session()&&scope===accountContextKey(session())&&customClassRole(session())===role&&assertCurrent();
+      if(!live())throw Error('CUSTOM_CLASS_CONTEXT');
+      const rows=await backend.globalReadRpc('kx_club_custom_standalone_monitors_v1',{p_club:actor.club_id,p_role:role});
+      if(!live())throw Error('CUSTOM_CLASS_CONTEXT');
+      if(!Array.isArray(rows)||rows.length>300||rows.some(r=>!/^[-0-9a-f]{36}$/i.test(r?.id||'')||typeof r.name!=='string'||(role==='monitor'&&r.id!==actor.id)))throw Error('CUSTOM_CLASS_UNCONFIRMED');
+      return rows;
+    },
+    listStandaloneCustom:async(from,to,{assertCurrent=()=>true}={})=>{
+      const actor=session(),scope=accountContextKey(actor),role=customClassRole(actor),live=()=>releaseReady('customClasses20236')&&!!role&&actor===session()&&scope===accountContextKey(session())&&customClassRole(session())===role&&assertCurrent();
+      if(!live())throw Error('CUSTOM_CLASS_CONTEXT');
+      const rows=await backend.globalReadRpc('kx_club_custom_standalone_list_v1',{p_club:actor.club_id,p_role:role,p_from:from,p_to:to});
+      if(!live())throw Error('CUSTOM_CLASS_CONTEXT');
+      if(!Array.isArray(rows)||rows.length>1000||rows.some(r=>r?.standalone!==true||r.grupo_id!==null||r.club_id!==actor.club_id||!/^[-0-9a-f]{36}$/i.test(r.id||'')||r.fecha<from||r.fecha>to||!Number.isSafeInteger(r.custom_plan_revision)||r.custom_plan_revision<1||!['programada','en_curso','completada','cancelada'].includes(r.estado)||typeof r.can_edit!=='boolean'||(role==='monitor'&&r.monitor_id!==actor.id)))throw Error('CUSTOM_CLASS_UNCONFIRMED');
+      return rows.map(r=>({...r,custom_plan:normalizeCustomPlan(r.custom_plan)}));
+    },
+    saveStandaloneCustom:async(p,{requestId,assertCurrent=()=>true}={})=>{
+      const actor=session(),scope=accountContextKey(actor),role=customClassRole(actor),live=()=>releaseReady('customClasses20236')&&!!role&&actor===session()&&scope===accountContextKey(session())&&customClassRole(session())===role&&assertCurrent();
+      if(!live()||p.grupo_id||(role==='monitor'&&p.monitor_id&&p.monitor_id!==actor.id))throw Error('CUSTOM_CLASS_CONTEXT');
+      const plan=normalizeCustomPlan(p.custom_plan),args={p_club:actor.club_id,p_role:role,p_request:requestId,p_session:p.id||null,p_expected_revision:p.custom_plan_revision||0,p_date:p.fecha,p_start:p.hora_inicio,p_end:p.hora_fin||null,p_monitor:role==='monitor'?actor.id:p.monitor_id||null,p_status:p.estado||'programada',p_observation:p.observacion_general||'',p_plan:plan};
+      const response=await backend.globalWriteRpc('kx_club_custom_standalone_save_v1',args,live);
+      if(!live())throw Error('CUSTOM_CLASS_CONTEXT');
+      if(response?.request_id!==requestId||response.standalone!==true||response.grupo_id!==null||response.club_id!==actor.club_id||!/^[-0-9a-f]{36}$/i.test(response?.id||'')||(p.id&&response.id!==p.id)||response.revision!==args.p_expected_revision+1)throw Error('CUSTOM_CLASS_UNCONFIRMED');
+      const rows=await repos.sessions.listStandaloneCustom(p.fecha,p.fecha,{assertCurrent:live});if(!live())throw Error('CUSTOM_CLASS_CONTEXT');
+      const row=rows.find(x=>x.id===response.id);
+      if(!row||row.custom_plan_revision!==response.revision||row.fecha!==p.fecha||String(row.hora_inicio).slice(0,5)!==String(p.hora_inicio).slice(0,5)||(row.hora_fin?String(row.hora_fin).slice(0,5):null)!==(p.hora_fin?String(p.hora_fin).slice(0,5):null)||row.estado!==args.p_status||row.monitor_id!==args.p_monitor||row.observacion_general!==args.p_observation||JSON.stringify(normalizeCustomPlan(row.custom_plan))!==JSON.stringify(plan))throw Error('CUSTOM_CLASS_UNCONFIRMED');
+      return row;
+    },
     attendance:(limit=400)=>read('asistencias',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=registrado_en.desc&limit=${Math.min(800,Math.max(100,Number(limit)||400))}`),
     reservations:(limit=400)=>read('reservas_sesion',`select=*&${filterClub()}&order=creado_en.desc&limit=${Math.min(800,Math.max(100,Number(limit)||400))}`),
     reserve:(sesion_id,socio_id)=>mutation('sesion.reserva.confirmar',{sesion_id,socio_id}),
