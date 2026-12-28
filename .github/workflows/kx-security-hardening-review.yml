@@ -1,0 +1,30 @@
+name: KOMBAX security hardening review
+on:
+  push:
+    branches:
+      - review/security-hardening-20261228
+permissions:
+  contents: read
+concurrency:
+  group: kx-security-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --check web/js/core/supabase.js
+      - run: node scripts/test-security-hardening-20261228.mjs
+      - run: node scripts/sync-release-build.mjs
+      - run: node scripts/build.mjs
+      - run: node scripts/test-kombax-20050-account-security.mjs
+      - run: node scripts/test-release-safety-r307.mjs
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
