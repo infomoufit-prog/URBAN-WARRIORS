@@ -180,7 +180,8 @@
         "Aprueba o rechaza según el procedimiento del club.",
         "El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.",
         "Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.",
-        "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club."
+        "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.",
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental."
       ],
       "checks": [
         "Comprueba si la persona ya tiene cuenta antes de crear otra.",
@@ -202,8 +203,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502",
-          "line": 173
+          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
+          "line": 180
         },
         {
           "path": "web/js/modules/portal.js",
@@ -219,6 +220,11 @@
           "path": "supabase/deploy/core_2027_club_link_existing_member_REVIEW.sql",
           "line": 18,
           "sha256": "a323baee286a5e16f1efd98739d9cb0df72353bd52ab08418671cc9f56fb1169"
+        },
+        {
+          "path": "web/js/modules/enrollment-sheet-admin.js",
+          "line": 13,
+          "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7"
         }
       ],
       "review_status": "source_reviewed",
@@ -260,7 +266,10 @@
         "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.",
         "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
         "Para una ficha activa aún sin cuenta vinculada, Dirección/Coordinación puede registrar una única autorización documental previa del titular adulto o representante legal que incluya el carnet privado. Completa la fecha de nacimiento si falta, selecciona el permiso de impresión si consta y guarda la tarjeta interna sin QR. No requiere que el alumno acepte en KOMBAX. No se publica ni se invalida una negativa o retirada previa; al vincular cuenta se conserva la ficha y su historial de revisiones, y se revalida el alcance de la credencial.",
-        "El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública."
+        "El gestor autorizado puede subir o sustituir una foto privada en una ficha sin cuenta cuando consta autorización documental específica para la fotografía. La impresión con retrato requiere además su propio permiso. La fotografía queda guardada de forma privada; la retirada o pérdida de autorización invalida el acceso y programa limpieza. No habilita una foto pública.",
+        "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha.",
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
+        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -291,8 +300,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502",
-          "line": 115
+          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
+          "line": 120
         },
         {
           "path": "web/js/modules/portal.js",
@@ -355,14 +364,24 @@
           "sha256": "a323baee286a5e16f1efd98739d9cb0df72353bd52ab08418671cc9f56fb1169"
         },
         {
-          "path": "web/js/modules/sport-card-organizations.js",
-          "line": 137,
-          "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9"
-        },
-        {
           "path": "web/js/modules/sport-card-creation.js",
           "line": 17,
           "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
+        },
+        {
+          "path": "web/js/modules/sport-card-organizations.js",
+          "line": 99,
+          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
+        },
+        {
+          "path": "web/js/modules/enrollment-sheet-admin.js",
+          "line": 13,
+          "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7"
+        },
+        {
+          "path": "web/js/modules/federation-document-intake.js",
+          "line": 43,
+          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
         }
       ],
       "review_status": "source_reviewed",
@@ -527,8 +546,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502",
-          "line": 44
+          "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
+          "line": 49
         }
       ],
       "review_status": "source_reviewed",
@@ -1419,7 +1438,9 @@
         "Elige Facturas, Gastos, Fiscalidad, Federativas, Subvenciones u Otro. El archivo interno no es público.",
         "Busca por nombre, proveedor, proyecto y, cuando se haya indexado, texto del PDF autorizado.",
         "Archivar, restaurar y sustituir conservan el historial; verifica el alcance antes de descargar.",
-        "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado."
+        "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado.",
+        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1441,8 +1462,8 @@
       "sources": [
         {
           "path": "web/js/modules/documents.js",
-          "sha256": "54ca28aee31886c2bdf55ba1d2afee7c3b5f666ca7daff5f569f8428d164c800",
-          "line": 38
+          "sha256": "7aa3d5c44b9eb9cad84fe9f73d88c5aa806f5ab6210b4c8198fb9db0494d0fbd",
+          "line": 39
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -1463,6 +1484,16 @@
           "path": "web/js/ui/usage-help.js",
           "line": 3,
           "sha256": "db3ea1dd4261f23dd6f473160af62b0035c91d90ac9aa102b454f07586e45ad1"
+        },
+        {
+          "path": "web/js/modules/federation-document-intake.js",
+          "line": 13,
+          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
+        },
+        {
+          "path": "web/js/modules/enrollment-sheet-admin.js",
+          "line": 110,
+          "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7"
         }
       ],
       "review_status": "source_reviewed",
@@ -2361,8 +2392,8 @@
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
-          "line": 137,
-          "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9"
+          "line": 173,
+          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -2651,7 +2682,8 @@
         "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado.",
         "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles.",
         "En Mi perfil → Carnet deportivo digital, un competidor adulto elegible puede pulsar Publicar ficha deportiva; Guardar borrador no publica. En Personas → Alumnos → Gestionar fichas deportivas, el club autorizado prepara propuesta privada o usa Guardar y publicar en Descubrir con autorización documental de publicación vigente. El registro documental se realiza una sola vez mientras siga vigente; la fotografía pública tiene su propio alcance y no se toma del bucket privado.",
-        "Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada."
+        "Desde Gestionar carnets del club abre Verificar QR · Ficha del alumno, o Lector QR del menú. Activa la cámara o introduce código de un carnet propio del club; tras validar, el servidor muestra ficha y deuda según rol. Guardar o leer un carnet no registra pago, asistencia ni entrada.",
+        "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2741,11 +2773,6 @@
           "line": 1
         },
         {
-          "path": "web/js/modules/sport-card-organizations.js",
-          "line": 137,
-          "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9"
-        },
-        {
           "path": "web/js/modules/sport-card-creation.js",
           "line": 17,
           "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
@@ -2754,6 +2781,11 @@
           "path": "web/js/ui/qr-reader-center.js",
           "line": 24,
           "sha256": "a5be341b49dd1206e9e2e7c684ced9775838e05c1d5fd4f184fb46fccc586a9d"
+        },
+        {
+          "path": "web/js/modules/sport-card-organizations.js",
+          "line": 173,
+          "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff"
         }
       ],
       "review_status": "source_reviewed",
@@ -3012,7 +3044,8 @@
         "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
         "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario.",
-        "En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva."
+        "En el espacio Federación, la publicación delegada requiere un competidor adulto, identidad verificada, licencia vigente de esa federación y autorización documental específica para el directorio. Se limita a la información autorizada, sin convertir la foto privada en pública. La federación puede retirar su propia delegación; no sustituye una ficha personal ni concede una acreditación nueva.",
+        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -3042,7 +3075,7 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "18305b3a630421446954be520b0c0fe3022e745154ccac2fc8c38ce67e9133db",
+          "sha256": "f297473f9275264dc79ba8747e01d21956952839c22fdd74ce40e23e232f14e4",
           "line": 54
         },
         {
@@ -3139,6 +3172,11 @@
           "path": "web/js/modules/federation-directory-publication.js",
           "line": 20,
           "sha256": "6f90c77c594b17697cb9f9586049b3cc96a9ad370586317c14aaa9379a7814f5"
+        },
+        {
+          "path": "web/js/modules/federation-document-intake.js",
+          "line": 13,
+          "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7"
         }
       ],
       "review_status": "source_reviewed",
@@ -3982,7 +4020,9 @@
         "Si preguntas por el uso de Assist y las facturas, separa el control de créditos del plan KOMBAX, los recibos y borradores del club y los documentos de proveedor del Archivo financiero. Solo muestra cifras o documentos verificados del espacio exacto; si no existe un listado de facturas de suscripción disponible, dilo y ofrece Planes y facturación. No des por emitida una factura fiscal por un PDF informativo.",
         "En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición.",
         "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado.",
-        "Assist permite crear un borrador de evento interno o abierto desde una conversación: pregunta los datos, solicita confirmación, comprueba el rol y relee el evento guardado. Para el abierto usa el contrato de producción, privado por invitación y sin consumo de cuota de publicación. El modelo federado avanzado continúa detrás de la capacidad de prueba y usa la ruta guiada cuando no está disponible. Puede preparar productos de Showcase y agregar fotos al borrador compatible. Crear o activar ticketing, publicar productos, subir portada pública o publicar el evento exige la ruta protegida correspondiente; no son escrituras autónomas verificadas."
+        "Assist permite crear un borrador de evento interno o abierto desde una conversación: pregunta los datos, solicita confirmación, comprueba el rol y relee el evento guardado. Para el abierto usa el contrato de producción, privado por invitación y sin consumo de cuota de publicación. El modelo federado avanzado continúa detrás de la capacidad de prueba y usa la ruta guiada cuando no está disponible. Puede preparar productos de Showcase y agregar fotos al borrador compatible. Crear o activar ticketing, publicar productos, subir portada pública o publicar el evento exige la ruta protegida correspondiente; no son escrituras autónomas verificadas.",
+        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental."
       ],
       "checks": [
         "Usa la vista previa y confirma en el formulario autorizado; preparar una acción no la guarda.",
@@ -4092,6 +4132,16 @@
           "path": "web/js/core/assist-event-draft.js",
           "line": 17,
           "sha256": "6b1aee704b3dec7fb7a4d4bee759072fc00dac03a5df02dddbe462ac70f45a06"
+        },
+        {
+          "path": "web/js/core/federation-document-intake.js",
+          "line": 11,
+          "sha256": "0953dc8550174e7025fc76c868f5d12482f8312948f93189b18ae6bf177587a8"
+        },
+        {
+          "path": "web/js/modules/enrollment-sheet-admin.js",
+          "line": 13,
+          "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7"
         }
       ],
       "review_status": "source_reviewed",

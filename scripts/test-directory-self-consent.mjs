@@ -19,7 +19,8 @@ const {clubFighterDelegationCopy}=await import('../web/js/i18n/club-fighter-dele
 for(const lang of ['es','en','fr','pt','it','de','th','fil'])for(const key of ['managerFlow','publishInDiscover','reviewPublication','published','grantSaved'])assert.ok(clubFighterDelegationCopy(key,lang));
 assert.match(clubFighterDelegationCopy('managerFlow','es'),/propuesta privada.*Descubrir.*adulto.*verificada.*autorización vigente/);
 assert.match(r('web/js/modules/sport-card-organizations.js'),/dataset\.fighterPublication/);
-assert.match(r('web/js/modules/sport-card-organizations.js'),/row\.eligibility==='eligible'\?'publishInDiscover':'reviewPublication'/);
+assert.match(r('web/js/modules/sport-card-organizations.js'),/readyToPublish=row\.eligibility==='eligible'&&row\.publication_ready!==false/);
+assert.match(r('web/js/modules/sport-card-organizations.js'),/readyToPublish\?'publishInDiscover':'reviewPublication'/);
 assert.match(r('web/js/modules/sport-card-organizations.js'),/submitText:D\('publishInDiscover'\).*kx_club_fighter_publish_v1/);
 for(const name of ['js/i18n/club-fighter-delegation-copy.js','js/modules/sport-card-organizations.js','js/modules/groups-members.js'])assert.equal(r('web/'+name),r('android/app/src/main/assets/www/'+name));
 console.log('PASS club publication CTA distinguished from private proposal, authorization gate and Android mirror.');

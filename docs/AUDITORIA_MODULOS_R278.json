@@ -975,23 +975,20 @@
     },
     {
       "path": "web/js/modules/documents.js",
-      "sha256": "54ca28aee31886c2bdf55ba1d2afee7c3b5f666ca7daff5f569f8428d164c800",
-      "lines": 83,
+      "sha256": "7aa3d5c44b9eb9cad84fe9f73d88c5aa806f5ab6210b4c8198fb9db0494d0fbd",
+      "lines": 85,
       "exports": [
         {
           "name": "renderDocuments",
-          "line": 38
+          "line": 39
         }
       ],
       "repositories": [
-        "documents.archive",
-        "documents.delete",
-        "documents.download",
-        "documents.update",
-        "documents.upload",
-        "members.list"
+        "documents",
+        "members"
       ],
       "imports": [
+        "./enrollment-sheet-admin.js",
         "./entity-documents.js",
         "../core/repositories.js",
         "../core/backend.js",
@@ -1005,6 +1002,61 @@
       ],
       "guide_ids": [
         "documents"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/enrollment-sheet-admin.js",
+      "sha256": "af416df790258d6593c865da583a1e5bb9acd6a8d2cdfef32263ef6f2050e3d7",
+      "lines": 124,
+      "exports": [
+        {
+          "name": "enrollmentSheetAllowed",
+          "line": 13
+        },
+        {
+          "name": "openEnrollmentSheet",
+          "line": 63
+        },
+        {
+          "name": "mountEnrollmentSheetArchive",
+          "line": 110
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../i18n/enrollment-sheet-copy.js",
+        "../core/enrollment-sheet.js",
+        "../core/enrollment-sheet-pdf.js",
+        "../core/private-pdf-viewer.js",
+        "../core/state.js",
+        "../core/permissions.js",
+        "../core/backend.js",
+        "../core/commerce-context-guard.js",
+        "../core/utils.js",
+        "../ui/components.js"
+      ],
+      "guide_ids": [
+        "students",
+        "enrollments",
+        "documents"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/enrollment-sheet-guest.js",
+      "sha256": "b3ef3134935c534679d7e4dafe61ac8224c2664e043fcc7610ef75b8c0eba04c",
+      "lines": 57,
+      "exports": [],
+      "repositories": [],
+      "imports": [
+        "../i18n/enrollment-sheet-copy.js",
+        "../core/enrollment-sheet.js",
+        "../core/enrollment-sheet-pdf.js",
+        "../core/private-finance-pdf.js"
+      ],
+      "guide_ids": [
+        "enrollments"
       ],
       "review": "source_indexed_not_live_certification"
     },
@@ -1760,6 +1812,51 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/federation-document-intake.js",
+      "sha256": "24073d3979fd379358054773abd05035295062d993eb2ddc2aaa153e3b294bb7",
+      "lines": 43,
+      "exports": [
+        {
+          "name": "canFederationDocumentIntake",
+          "line": 12
+        },
+        {
+          "name": "federationDocumentPanel",
+          "line": 13
+        },
+        {
+          "name": "mountFederationDocuments",
+          "line": 14
+        },
+        {
+          "name": "openFederationMemberFiles",
+          "line": 43
+        }
+      ],
+      "repositories": [
+        "customerOps"
+      ],
+      "imports": [
+        "../core/backend.js",
+        "../core/repositories.js",
+        "../core/state.js",
+        "../core/account-context.js",
+        "../core/federation-document-intake.js",
+        "../core/assist-inline-file-analysis.js",
+        "../i18n/federation-document-intake-copy.js",
+        "../i18n/index.js",
+        "../core/utils.js",
+        "../ui/components.js"
+      ],
+      "guide_ids": [
+        "profile-federation",
+        "students",
+        "documents",
+        "assist-data"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/federation-event-transfer.js",
       "sha256": "03e3baa696f1d494d39dec1b1a9803473f44ca21b750b2eb59063ba63fae80e1",
       "lines": 160,
@@ -1859,7 +1956,7 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "18305b3a630421446954be520b0c0fe3022e745154ccac2fc8c38ce67e9133db",
+      "sha256": "f297473f9275264dc79ba8747e01d21956952839c22fdd74ce40e23e232f14e4",
       "lines": 307,
       "exports": [
         {
@@ -1923,7 +2020,7 @@
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "./customer-operations.js",
+        "./federation-document-intake.js",
         "../core/internal-club-license.js",
         "./sport-directory.js"
       ],
@@ -2550,24 +2647,24 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "5e3247c50667c91e8cd6053aa31998f0958e8d13c7b976c1f66ac8c46e12a502",
-      "lines": 224,
+      "sha256": "c4e18b6288ad06dae8a1fec62086fd6672351c57640278a0041891cde0083a46",
+      "lines": 231,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 43
+          "line": 48
         },
         {
           "name": "openMemberRecordFromQr",
-          "line": 97
+          "line": 102
         },
         {
           "name": "renderMembers",
-          "line": 114
+          "line": 119
         },
         {
           "name": "renderEnrollments",
-          "line": 172
+          "line": 179
         }
       ],
       "repositories": [
@@ -2582,6 +2679,9 @@
         "tariffs"
       ],
       "imports": [
+        "./federation-document-intake.js",
+        "../i18n/federation-document-intake-copy.js",
+        "../i18n/index.js",
         "../i18n/student-invite-copy.js",
         "../i18n/club-fighter-copy.js",
         "../i18n/club-fighter-delegation-copy.js",
@@ -2604,7 +2704,9 @@
         "./customer-operations.js",
         "../ui/member-enrollment-picker.js",
         "../ui/club-member-link-resolution.js",
-        "../core/member-enrollment.js"
+        "../core/member-enrollment.js",
+        "./enrollment-sheet-admin.js",
+        "../i18n/enrollment-sheet-copy.js"
       ],
       "guide_ids": [
         "enrollments",
@@ -4822,40 +4924,40 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "9b22bdae52eb5310067e5719337cd8584651ca7562151a3a6543ecf1370030d9",
-      "lines": 188,
+      "sha256": "cf2da300169a21ad1ce541ba6acb32568105c45d29616de3b3cf525018287dff",
+      "lines": 227,
       "exports": [
         {
           "name": "canPrepareClubFighter",
-          "line": 14
+          "line": 29
         },
         {
           "name": "openSportsOrganizationDrafts",
-          "line": 15
+          "line": 30
         },
         {
           "name": "openSportAthleteOrganizationInbox",
-          "line": 50
+          "line": 65
         },
         {
           "name": "insertSportAffiliations",
-          "line": 75
+          "line": 90
         },
         {
           "name": "openClubFighterDrafts",
-          "line": 84
+          "line": 99
         },
         {
           "name": "openClubFighterInbox",
-          "line": 116
+          "line": 152
         },
         {
           "name": "openClubFighterPublication",
-          "line": 137
+          "line": 173
         },
         {
           "name": "openClubFighterDelegation",
-          "line": 172
+          "line": 211
         }
       ],
       "repositories": [
@@ -5279,7 +5381,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "e94d0637a01ae18341e8aa1675293f89f1991cba3c7485bc17ebbf4d0ddff2da"
+      "sha256": "33bfcc186f9531f8ca3b63c9573dbfb5ade97ddfb56924c0bb4b02322203bf47"
     },
     {
       "path": "web/js/app.js",

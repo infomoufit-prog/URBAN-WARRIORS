@@ -101,6 +101,51 @@ try{
  await e(sql('supabase/deploy/directory_save_publish_v3_REVIEW.sql'));
  await e(sql('supabase/deploy/core_2027_club_fighter_drafts_REVIEW.sql'));
  await e(sql('supabase/deploy/core_2027_club_fighter_delegation_REVIEW.sql'));
+ // Apply the exact additional candidate migration to isolated Postgres before the existing delegation regressions.
+ await e(sql('supabase/deploy/core_2027_club_fighter_draft_link_REVIEW.sql'));
+ const urbanClub=id(1800),urbanAdult=id(1801),urbanAccount=id(1820),urbanMinor=id(1802);
+ await e(`insert into public.clubes(id,nombre,activo) values('${urbanClub}','DEMO · roster sin cuentas',true);
+ insert into public.miembros_club(club_id,perfil_id,rol,activo) values('${urbanClub}','${mgr}','direccion',true);
+ insert into public.perfiles values('${urbanAccount}','DEMO','ADULT');
+ insert into auth.users(id,email_confirmed_at,is_anonymous,email) values('${urbanAccount}',now(),false,'urban-qa@example.invalid');
+ insert into auth.sessions values('${uidSession(urbanAccount)}','${urbanAccount}',null);
+ insert into public.kombax_account_private_r117 values('${urbanAccount}',current_date-interval '30 years');
+ insert into public.socios(id,club_id,perfil_id,nombre,apellidos,fecha_nacimiento,estado,kombax_acceso_estado,kombax_acceso_modo) values('${urbanAdult}','${urbanClub}',null,'DEMO','Adult',current_date-interval '30 years','activo','sin_activar',null);
+ insert into public.socios(id,club_id,perfil_id,nombre,apellidos,fecha_nacimiento,estado,kombax_acceso_estado,kombax_acceso_modo)
+ select ('10000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,'${urbanClub}',null,'DEMO','Menor',current_date-interval '13 years','activo','sin_activar',null from generate_series(1802,1814) n;`);
+ const uRows=()=>q(`select public.kx_club_fighter_roster_v1('${urbanClub}','') v`);
+ const uPrepare=(name='DEMO deportivo',s=urbanAdult)=>q(`select public.kx_club_fighter_prepare_v1('${urbanClub}','${s}','${name}') v`);
+ const uGrant=()=>q(`select public.kx_club_fighter_manager_grant_v1('${urbanClub}','${urbanAdult}') v`);
+ const uRow=async()=> (await uRows()).find(x=>x.id===urbanAdult);
+ await as(mgr);eq((await uRows()).length,14);eq((await uRows()).filter(x=>x.eligibility==='minor'&&!x.can_propose).length,13);
+ eq((await uRow()).eligibility,'link_required');eq((await uRow()).publication_ready,false);eq((await uRow()).can_propose,true);
+ const uDraft=await uPrepare();eq(!!uDraft,true);eq((await uRow()).draft_id,uDraft);eq((await uRow()).revision,1);
+ eq(await uPrepare(),uDraft);eq((await uRow()).revision,1);eq((await uGrant()).eligible,false);eq((await uGrant()).ready,false);
+ await assert.rejects(uPrepare('DEMO menor',urbanMinor),/NOT_AUTHORIZED/);checks++;
+ // Linked only in the roster is not a completed canonical student membership.
+ await e(`reset role;update public.socios set perfil_id='${urbanAccount}',kombax_acceso_estado='activo',kombax_acceso_modo='alumno' where id='${urbanAdult}'`);
+ await as(mgr);eq((await uRow()).can_edit,false);await assert.rejects(uPrepare('DEMO cambio'),/DRAFT_LINK_CHANGED/);checks++;
+ await e(`reset role;insert into public.miembros_club(club_id,perfil_id,rol,activo) values('${urbanClub}','${urbanAccount}','alumno',true);
+ insert into public.socios(id,club_id,perfil_id,nombre,apellidos,fecha_nacimiento,estado,kombax_acceso_estado,kombax_acceso_modo) values('${id(1819)}','${urbanClub}','${urbanAccount}','DEMO','Duplicado',current_date-interval '30 years','activo','activo','alumno')`);
+ await as(mgr);eq((await uRow()).can_edit,false);await assert.rejects(uPrepare('DEMO cambio'),/DRAFT_LINK_CHANGED/);checks++;
+ await e(`reset role;delete from public.socios where id='${id(1819)}'`);
+ await as(mgr);eq((await uRow()).can_edit,true);eq(await uPrepare('DEMO cambio'),uDraft);eq((await uRow()).revision,2);eq((await uRow()).proposed_name,'DEMO cambio');
+ eq(await uPrepare('DEMO cambio'),uDraft);eq((await uRow()).revision,2);
+ eq((await uGrant()).eligible,true);eq((await uGrant()).ready,false);eq((await uRow()).publication_ready,false); // identity not yet verified
+ await e(`reset role;insert into public.perfiles_kombax_directos values('${id(1821)}','${urbanAccount}','competidor',true,'activo','normal','verificado',current_date-interval '30 years','DEMO SPORT')`);
+ await as(mgr);eq((await uGrant()).ready,true);eq((await uGrant()).active,false);eq((await uRow()).publication_ready,true);
+ await e(`reset role;update public.miembros_club set activo=false where club_id='${urbanClub}' and perfil_id='${urbanAccount}' and rol='alumno'`);
+ await as(mgr);eq((await uRow()).can_edit,false);await assert.rejects(uPrepare('DEMO revoked'),/DRAFT_LINK_CHANGED/);checks++;
+ await e(`reset role;update public.socios set perfil_id='${other}' where id='${urbanAdult}'`);
+ await as(mgr);eq((await uRow()).can_edit,false);await assert.rejects(uPrepare('DEMO rebound'),/DRAFT_LINK_CHANGED/);checks++;
+ eq(await q(`select public.kx_club_fighter_cancel_v1('${urbanClub}','${uDraft}') v`),true);
+ eq((await uRow()).can_propose,false);await assert.rejects(uPrepare('DEMO reopen rebound'),/DRAFT_LINK_CHANGED/);checks++;
+ // Even a rebound row cannot move the old draft, and there is no public athlete/grant.
+ await e('reset role');eq(await q(`select target_account::text v from kx_club_fighter_private.drafts where id='${uDraft}'`),urbanAccount);
+ eq(await q(`select count(*)::int v from public.kx_sport_athletes_r280 where account_id='${urbanAccount}'`),0);
+ eq(await q(`select count(*)::int v from kx_club_fighter_private.publication_grants where club_id='${urbanClub}'`),0);
+ console.log('PASS Urban-shaped roster: 13 minors, one adult private draft, same ID and revision on verified linkage, ambiguous/revoked/rebound link rejected; no public card');
+
  await e(sql('supabase/deploy/directory_web_portrait_v1_REVIEW.sql'));
  await e('update kx_directory.web_portrait_gate_v1 set enabled=true');
  const [a,b,g,h,m]=invited;const version='club-directory-delegation-v1-20261226';

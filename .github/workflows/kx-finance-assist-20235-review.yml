@@ -38,6 +38,9 @@ jobs:
             "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
             export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
           fi
+          node scripts/test-club-federation-document-intake-browser.cjs
+          node scripts/test-club-fighter-urban-browser.cjs
+          node scripts/test-enrollment-sheet-20235-browser.cjs
           node scripts/test-event-team-20235-browser.cjs
           node scripts/test-event-ops-20235-browser.cjs
           node scripts/test-club-event-cover-20235-browser.cjs

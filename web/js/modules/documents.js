@@ -1,3 +1,4 @@
+import {mountEnrollmentSheetArchive} from './enrollment-sheet-admin.js';
 import { entityDocumentsCard, attachEntityDocuments, migrateLegacyDocument } from './entity-documents.js';
 import { repos } from '../core/repositories.js';
 import { backend } from '../core/backend.js';
@@ -61,12 +62,13 @@ export async function renderDocuments(){
       ${migrationAssistBanner({title:'¿Tienes carpetas, fichas o documentos que migrar?',body:'Sube Excel, CSV, PDF o imágenes a KOMBAX Migrations. La IA asistida organiza el contenido por lotes y te muestra una vista previa antes de importar.'})}
       <div class="metrics"><div class="metric"><span>Documentos</span><strong>${docs.length}</strong><small>expediente digital</small></div><div class="metric"><span>Vigentes</span><strong>${active.length}</strong><small>no archivados</small></div><div class="metric"><span>Firmados</span><strong>${signed}</strong><small>confirmados</small></div><div class="metric"><span>Alumnos</span><strong>${new Set(docs.map(d=>d.socio_id)).size}</strong><small>con documentación</small></div></div>
       <div class="filter-bar"><input id="doc-search" type="search" placeholder="Buscar alumno, documento u observaciones…"><select id="doc-type"><option value="">Todos los tipos</option>${TYPES.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select><select id="doc-status"><option value="vigente" ${documentStatusFilter==='vigente'?'selected':''}>Vigentes</option><option value="" ${documentStatusFilter===''?'selected':''}>Todos los estados</option><option value="archivado" ${documentStatusFilter==='archivado'?'selected':''}>Archivados</option><option value="sustituido" ${documentStatusFilter==='sustituido'?'selected':''}>Sustituidos</option></select><span class="badge badge-neutral" id="doc-count">${docs.length} archivos</span></div>
-      ${entityDocumentsCard()}
+      ${entityDocumentsCard()}<div id="enrollment-sheet-archive"></div>
       ${card('Expedientes',`${rows.length?table(['Alumno','Documento','Fecha','Firma','Estado','Visibilidad','Acciones'],rows):empty('Archivo vacío','Sube la inscripción física o documentación de un alumno para crear su expediente digital.')}${docs.length>=documentLimit&&documentLimit<500?'<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-documents">Cargar documentos anteriores</button></div>':''}`)}`);
 
     document.querySelector('[data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);
     const reload=()=>renderDocuments();
     attachEntityDocuments();
+    mountEnrollmentSheetArchive(document.getElementById('enrollment-sheet-archive'));
     document.getElementById('load-more-documents')?.addEventListener('click',()=>{documentLimit=Math.min(500,documentLimit+60);renderDocuments();});
     const apply=()=>{const q=String(document.getElementById('doc-search')?.value||'').toLowerCase().trim(),t=document.getElementById('doc-type')?.value||'',st=document.getElementById('doc-status')?.value||'';let n=0;document.querySelectorAll('[data-doc-row]').forEach(r=>{const ok=(!q||r.dataset.search.includes(q))&&(!t||r.dataset.type===t)&&(!st||r.dataset.status===st);r.style.display=ok?'':'none';if(ok)n++;});document.getElementById('doc-count').textContent=`${n} archivos`;};
     document.getElementById('doc-search')?.addEventListener('input',apply);document.getElementById('doc-type')?.addEventListener('change',apply);document.getElementById('doc-status')?.addEventListener('change',e=>{documentStatusFilter=e.target.value;apply();});apply();

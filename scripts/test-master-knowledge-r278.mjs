@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===68&&supplements.articles.length===95,'68 core topics plus 95 specialized cases (9 new HQ)');
+ok(master.articles.length===68&&supplements.articles.length===98,'68 core topics plus 98 specialized cases (9 HQ and 3 final)');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -75,4 +75,10 @@ for(const a of hqCases){
  const actual=JSON.parse(text.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
  if(helpAudienceAllowed(ids.get(a.guide_id),club))ok(actual.some(row=>row.title===a.title),'HQ case actual source: '+a.title);
 }
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 163 topics, six audience layers, Owner isolation, retrieval and bounded context');
+for(const [query,id] of [['Cómo preparar hoja de inscripción y firmar con el móvil','final-20235-enrollment'],['Subir archivos de carnets federativos desde Mi Club y vincularlos a mis alumnos','final-20235-federation-files'],['Tengo ficha deportiva de alumno sin cuenta vinculada, cómo publicar en Descubrir','final-20235-fighter-draft']]){
+ const expected=supplements.articles.find(x=>x.id===id);
+ const t=usageHelpContent(query,{},'es',{...club,verified:true},[],[],[])[0].text;
+ const items=JSON.parse(t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
+ ok(items.some(x=>x.title===expected.title),'actual specialized source '+id);
+}
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 166 topics, six audience layers, Owner isolation, retrieval and bounded context');
