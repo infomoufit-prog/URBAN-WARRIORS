@@ -55,6 +55,13 @@
   ignore = "exit 0"
 [context."review/qa-20232-midnight-20261228"]
   ignore = "exit 0"
+[context."review/performance-maintenance-20261227"]
+  ignore = "exit 0"
+
+[context."review/events-giveaways-20261228"]
+  ignore = "exit 0"
+[context."review/kx-integrated-night-20261228"]
+  ignore = "exit 0"
 [context.deploy-preview]
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
@@ -144,11 +151,11 @@
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
+    Cache-Control = "no-cache, must-revalidate"
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
+    Cache-Control = "no-cache, must-revalidate"
 [[redirects]]
   from = "/delete-account"
   to = "/delete-account.html"

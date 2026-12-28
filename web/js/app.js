@@ -14,7 +14,6 @@ import {takePublicExplorerContinuation} from './core/public-explorer-continuatio
 import {offerMobilePush} from './ui/mobile-push-offer.js';
 import {syncPushForWorkspace} from './core/context-isolation-20083.js';
 import {releaseReady} from './core/release-readiness.js';
-import {installUsageHelp} from './ui/usage-help.js';
 import { backend, client } from './core/backend.js';
 import { state } from './core/state.js';
 import {clearPersonalWorkspaceNavigation} from './ui/personal-navigation.js';
@@ -28,26 +27,12 @@ import { has } from './core/permissions.js';
 import { availableClubSpaces, CLUB_SPACE_LABELS } from './core/club-workspaces.js';
 import { createAdaptivePoller } from './core/adaptive-poller.js';
 import { bindAccountModeFields } from './ui/account-mode-fields.js';
-import { shell, setAppHtml, bindDismissAlerts, setError, openForm, openDetail, closeModal, toast, setNotificationBadge, setKombaxNotificationBadge, setMessageBadge } from './ui/components.js';
+import { shell, setAppHtml, setMainHtml, bindDismissAlerts, setError, openForm, openDetail, closeModal, toast, setNotificationBadge, setKombaxNotificationBadge, setMessageBadge } from './ui/components.js';
 import { navIcon, icon } from './ui/icons.js';
-import { renderDashboard, renderCatalog } from './modules/dashboard-catalog.js';
-import { renderGroups, renderMembers, renderEnrollments } from './modules/groups-members.js';
-import { renderSessions, renderAttendance, renderTracking, renderProgress } from './modules/training.js';
-import { renderFinance, renderReminders } from './modules/finance.js';
-import { renderCommunications, renderMaterial, renderNotifications } from './modules/comms-material.js';
-import { renderUsers, renderSettings, renderProfile, renderInstall } from './modules/admin.js';
 import { initPwaInstall, requestPwaInstall } from './modules/pwa-install.js';
-import { renderPortalDashboard, renderPortalSchedule, renderPortalRequests, renderPortalProfile } from './modules/portal.js';
-import { renderDocuments } from './modules/documents.js';
-import { renderCommunity } from './modules/community.js';
-import { renderEvents } from './modules/events.js';
-import { renderHelpLegal } from './modules/help-legal.js';
 import { KOMBAX_BRAND, platformFeatures, hasExplicitClubSelection, selectedClubSlug, selectedClubPreview, selectClubSlug, clearSelectedClub, themeDefinition } from './core/platform.js';
-import { renderLifecycle } from './modules/lifecycle.js';
 import { renderKombaxGateway, openGatewayPublicExplorer, openGatewayShowcaseReturn, renderClubDirectory, renderDirectProfiles, renderDirectProfileHub, renderGlobalHome, renderIdentityPresentation, openMyAccount, openWorkspaceIdentitySelector, restoreWorkspaceLocation } from './modules/gateway.js';
-import { renderClubKombaxHub, renderClubStaffProfile } from './modules/club-kombax-hub.js';
 import { renderPlatformAdminAccess, renderPlatformAdminConsole } from './modules/platform-admin-access.js';
-import { renderWorkScopes } from './modules/work-scopes.js';
 import { openPasswordRecovery } from './modules/auth-recovery.js';
 import { normalizeInvitationEmail, readConfirmedStudentInvitation, readPersonalStudentEntry, withoutInvitationParameters, validateStudentEntryDetails, requireInvitationAccount, registerFutureStudentInvitation } from './core/club-invite-entry.js';
 import { TEAM_INVITE_ROLES, teamInviteRoleLabel } from './core/invitations.js';
@@ -58,10 +43,6 @@ import { promptMissingAccountBirthDate } from './modules/account-birth-date.js';
 import { renderClubFederationAdmin, renderSelfLicenses } from './modules/federation-licenses.js';
 import { renderPlanServices } from './modules/plan-services.js';
 import { renderKombaxHome } from './modules/kombax-home.js';
-import { renderGuides } from './modules/guides.js';
-import { renderConsulting } from './modules/consulting.js';
-import { renderResourceCenter } from './modules/resource-center.js';
-import { renderPrivateTraining } from './modules/private-training.js';
 import { t, getLocale, setLocale } from './i18n/index.js';
 import { languageSelectorHtml, bindLanguageSelectors } from './i18n/ui.js';
 import { installLegacyRuntimeLocalization } from './i18n/legacy-runtime.js';
@@ -79,6 +60,60 @@ function lazyModule(path){
   if(!lazyModules.has(path))lazyModules.set(path,import(path).catch(error=>{lazyModules.delete(path);throw error;}));
   return lazyModules.get(path);
 }
+// Keep secondary workspace modules out of the eager startup graph. A late
+// import must never open a view after the user has left its route/context.
+let navigationEpoch=0;
+window.addEventListener(accountContextChanged,()=>{++navigationEpoch;});
+function deferredWorkspaceRenderer(path,name){
+  return async (...args)=>{
+    const context=accountContextKey(state.session),route=state.route,epoch=navigationEpoch;
+    const valid=()=>epoch===navigationEpoch&&context===accountContextKey(state.session)&&route===state.route;
+    if(!lazyModules.has(path))setMainHtml('<div class="loading-card" role="status">'+esc(t('common.states.loading'))+'</div>');
+    let module;
+    try{module=await lazyModule(path);}catch(error){
+      if(!valid())return;
+      setMainHtml('<div class="empty-card"><p>'+esc(t('common.states.error'))+'</p><button class="btn btn-ghost" id="kx-module-retry">'+esc(t('common.actions.retry'))+'</button></div>');
+      document.getElementById('kx-module-retry')?.addEventListener('click',()=>{if(valid())void navigate(route,{replace:true}).catch(setError);});
+      setError(error);return;
+    }
+    if(!valid())return;
+    return module[name](...args);
+  };
+}
+const renderDashboard=deferredWorkspaceRenderer('./modules/dashboard-catalog.js','renderDashboard');
+const renderCatalog=deferredWorkspaceRenderer('./modules/dashboard-catalog.js','renderCatalog');
+const renderGroups=deferredWorkspaceRenderer('./modules/groups-members.js','renderGroups');
+const renderMembers=deferredWorkspaceRenderer('./modules/groups-members.js','renderMembers');
+const renderEnrollments=deferredWorkspaceRenderer('./modules/groups-members.js','renderEnrollments');
+const renderSessions=deferredWorkspaceRenderer('./modules/training.js','renderSessions');
+const renderAttendance=deferredWorkspaceRenderer('./modules/training.js','renderAttendance');
+const renderTracking=deferredWorkspaceRenderer('./modules/training.js','renderTracking');
+const renderProgress=deferredWorkspaceRenderer('./modules/training.js','renderProgress');
+const renderFinance=deferredWorkspaceRenderer('./modules/finance.js','renderFinance');
+const renderReminders=deferredWorkspaceRenderer('./modules/finance.js','renderReminders');
+const renderCommunications=deferredWorkspaceRenderer('./modules/comms-material.js','renderCommunications');
+const renderMaterial=deferredWorkspaceRenderer('./modules/comms-material.js','renderMaterial');
+const renderNotifications=deferredWorkspaceRenderer('./modules/comms-material.js','renderNotifications');
+const renderUsers=deferredWorkspaceRenderer('./modules/admin.js','renderUsers');
+const renderSettings=deferredWorkspaceRenderer('./modules/admin.js','renderSettings');
+const renderProfile=deferredWorkspaceRenderer('./modules/admin.js','renderProfile');
+const renderInstall=deferredWorkspaceRenderer('./modules/admin.js','renderInstall');
+const renderPortalDashboard=deferredWorkspaceRenderer('./modules/portal.js','renderPortalDashboard');
+const renderPortalSchedule=deferredWorkspaceRenderer('./modules/portal.js','renderPortalSchedule');
+const renderPortalRequests=deferredWorkspaceRenderer('./modules/portal.js','renderPortalRequests');
+const renderPortalProfile=deferredWorkspaceRenderer('./modules/portal.js','renderPortalProfile');
+const renderEvents=deferredWorkspaceRenderer('./modules/events.js','renderEvents');
+const renderHelpLegal=deferredWorkspaceRenderer('./modules/help-legal.js','renderHelpLegal');
+const renderClubKombaxHub=deferredWorkspaceRenderer('./modules/club-kombax-hub.js','renderClubKombaxHub');
+const renderClubStaffProfile=deferredWorkspaceRenderer('./modules/club-kombax-hub.js','renderClubStaffProfile');
+const renderGuides=deferredWorkspaceRenderer('./modules/guides.js','renderGuides');
+const renderConsulting=deferredWorkspaceRenderer('./modules/consulting.js','renderConsulting');
+const renderPrivateTraining=deferredWorkspaceRenderer('./modules/private-training.js','renderPrivateTraining');
+const renderResourceCenter=deferredWorkspaceRenderer('./modules/resource-center.js','renderResourceCenter');
+const renderLifecycle=deferredWorkspaceRenderer('./modules/lifecycle.js','renderLifecycle');
+const renderDocuments=deferredWorkspaceRenderer('./modules/documents.js','renderDocuments');
+const renderWorkScopes=deferredWorkspaceRenderer('./modules/work-scopes.js','renderWorkScopes');
+const renderCommunity=deferredWorkspaceRenderer('./modules/community.js','renderCommunity');
 const renderKombaxSocial=(...args)=>lazyModule('./modules/kombax-social.js').then(m=>m.renderKombaxSocial(...args));
 const renderKombaxConversations=(...args)=>lazyModule('./modules/kombax-social.js').then(m=>m.renderKombaxConversations(...args));
 const renderShowcase=(...args)=>lazyModule('./modules/showcase.js').then(m=>m.renderShowcase(...args));
@@ -237,15 +272,28 @@ async function enterOwnerSupportMode({context,data,name}={}){
 }
 window.addEventListener('uw-owner-support-enter',event=>enterOwnerSupportMode(event.detail).catch(setError));
 
+// Local-only bounded performance measures. No payloads, account IDs or network telemetry.
+function recordMaintenanceDuration(name,started){
+  try{
+    performance.measure(name,{start:started,end:performance.now()});
+    const entries=performance.getEntriesByName(name,'measure');
+    if(entries.length>20){performance.clearMeasures(name);performance.measure(name,{start:started,end:performance.now()});}
+  }catch{}
+}
 async function navigate(id,{replace=false,openNewCharge=false,openNewEvent=false}={}){
+  ++navigationEpoch;
+  const started=performance.now();
   id=canonicalKombaxRoute(id);
   if(id==='guides'||id==='consulting'){try{sessionStorage.setItem('kx_resource_section',id==='guides'?'knowledge':'consulting')}catch{}id='resources';}
   if(!routes[id])id='dashboard';const allowed=new Set(navFor(state.session).map(x=>x.id));['conversations','support','workspace','resources','guides','consulting','training'].forEach(x=>allowed.add(x));if(state.session?.club_id&&!isPortal())allowed.add('personal-profile');if(canUseOrgAssist(state.session))allowed.add('migrations');if(!allowed.has(id))id='dashboard';if(state.route&&state.route!==id)closeModal();state.route=id;
   if(replace)history.replaceState({route:id},'',`#${id}`);else if(location.hash!==`#${id}`)history.pushState({route:id},'',`#${id}`);
   const resourceSection=(()=>{try{return sessionStorage.getItem('kx_resource_section')||'usage'}catch{return 'usage'}})();
-  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session))return renderFinance({openNewCharge:true});
-  if(id==='events'&&openNewEvent&&clubInternalEventAllowed(state.session))return renderEvents({create:true});
-  await routes[id]();
+  document.querySelectorAll('[data-nav]').forEach(b=>{const current=(b.dataset.clubRoutes?b.dataset.clubRoutes.split(' ').includes(id):b.dataset.nav===id)&&(!b.dataset.resourceTarget||b.dataset.resourceTarget===resourceSection);b.classList.toggle('active',current);if(b.classList.contains('kx-product-direct')){if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});state.clearError();const alerts=document.getElementById('global-alerts');if(alerts)alerts.innerHTML='';
+  try{
+    if(id==='finance'&&openNewCharge&&canUseClubChargeShortcut(state.session))return await renderFinance({openNewCharge:true});
+    if(id==='events'&&openNewEvent&&clubInternalEventAllowed(state.session))return await renderEvents({create:true});
+    await routes[id]();
+  }finally{recordMaintenanceDuration('kx:route:'+id,started);}
 }
 // Wrap the shared action dispatcher with real navigation and account context.
 async function navigateClubQuickAction(actionId){
@@ -625,7 +673,8 @@ async function boot(){
   });
   window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(!after?.club_id){renderGatewayRoot();return;}if(before.rol!==after.rol||before.club_id!==after.club_id)renderShell();else notificationPoller?.trigger();});
   try{
-    const session=await backend.restore();
+    const restoreStarted=performance.now();
+    const session=await backend.restore().finally(()=>recordMaintenanceDuration('kx:session-restore',restoreStarted));
     const paymentsEntry=String(entryParams.get('payments')||''),connectType=String(entryParams.get('connect_type')||''),connectId=String(entryParams.get('connect_id')||''),paymentEntry=String(entryParams.get('payment')||''),paymentKind=String(entryParams.get('payment_kind')||'');
     const validConnect=['club','showcase_provider','federation','event_organizer'].includes(connectType)&&/^[0-9a-f-]{36}$/i.test(connectId);let connectNotice='',paymentNotice='';
     if(session&&paymentsEntry==='refresh'&&validConnect){
@@ -655,7 +704,38 @@ async function boot(){
   if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register(`./service-worker.js?v=${window.UW_CONFIG.release.build}-pwa-r338-shell`).catch(e=>console.warn('Service worker:',e));
 }
 window.addEventListener('kx-club-route',event=>{if(document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required&&typeof event.detail?.route==='string')navigate(event.detail.route,{openNewEvent:event.detail.route==='events'&&event.detail.openNewEvent===true}).catch(setError);});
-installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});
-boot();
+// The heavy Assist implementation is not required for the first gateway frame.
+// Preserve immediate access from existing buttons even while its module is loading.
+let assistInstall=null,assistInstalled=false,pendingAssist=null;
+function loadUsageHelp(){
+  if(assistInstall)return assistInstall;
+  assistInstall=lazyModule('./ui/usage-help.js').then(async module=>{
+    if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+    module.installUsageHelp({clubRoutes:()=>document.querySelector('.app-shell')&&state.session?.club_id&&!state.session.platform_legal_required&&!state.session.birth_date_required?navFor(state.session).map(x=>x.id):[]});
+    assistInstalled=true;document.removeEventListener('click',captureEarlyAssist,true);
+    const pending=pendingAssist;pendingAssist=null;
+    pending?.trigger.removeAttribute('aria-busy');
+    if(pending?.trigger.isConnected&&pending.context===accountContextKey(state.session)&&pending.epoch===navigationEpoch)pending.trigger.click();
+  }).catch(error=>{
+    assistInstall=null;pendingAssist?.trigger.removeAttribute('aria-busy');pendingAssist=null;
+    console.warn('Assist:',humanError(error));
+  });
+  return assistInstall;
+}
+function captureEarlyAssist(event){
+  const trigger=event.target?.closest?.('[data-kx-open-assist]');
+  if(assistInstalled||!trigger)return;
+  event.preventDefault();event.stopImmediatePropagation();
+  pendingAssist?.trigger.removeAttribute('aria-busy');
+  pendingAssist={trigger,context:accountContextKey(state.session),epoch:navigationEpoch};
+  trigger.setAttribute('aria-busy','true');void loadUsageHelp();
+}
+document.addEventListener('click',captureEarlyAssist,true);
+const bootStarted=performance.now();
+boot().finally(()=>{
+  recordMaintenanceDuration('kx:boot',bootStarted);
+  // Let the first interactive surface paint before warming Assist.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{void loadUsageHelp();}));
+});
 
 

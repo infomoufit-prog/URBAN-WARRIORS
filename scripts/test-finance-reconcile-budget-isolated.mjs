@@ -23,7 +23,7 @@ insert into public.kombax_profile_operations_r120 values('${F}',2000,'EUR','inco
 const finSource=read('deploy/core_2027_finance_expenses_REVIEW.sql');await e(finSource.slice(finSource.indexOf('create or replace function kx_finance_private.assert_manager'),finSource.indexOf('create or replace function public.app_kx_finance_expenses_v1')));await e(read('deploy/core_2027_oneoff_collection_REVIEW.sql'));await e(read('migration_archive/R306_no_ejecutar/20261217162100_kombax_ventas_efectivo_transferencia_r282.sql'));
 await e(read('deploy/core_2027_finance_reconcile_budget_REVIEW.sql'));await e(read('deploy/core_2027_finance_manual_projection_REVIEW.sql'));
 await as(U);await deny('select * from kx_finance_private.annual_cash_plans_v1',/permission denied/);await deny('select * from kx_finance_private.manual_transfer_claims_v2',/permission denied/);const acc=await q(`select app_kx_collection_transfer_account_save_v1('${C}','Demo bank','Demo beneficiary','GB82 WEST 1234 5698 7654 32',true) v`);
-const ref=n=>`select app_kx_collection_create_v1('${C}','${uuid(n)}','${M}',null,'DEMO transfer',1234,'bank_transfer',current_date,current_date,'auto',null,'${acc.id}') v`;
+const ref=n=>`select app_kx_collection_create_v1('${C}','${uuid(n)}','${M}',null,'DEMO transfer',1234,'bank_transfer',(now() at time zone 'Europe/Madrid')::date,(now() at time zone 'Europe/Madrid')::date,'auto',null,'${acc.id}') v`;
 const counter=n=>`select app_kx_counter_sale_create_r282('${C}','${uuid(n)}','${M}',null,'DEMO sale',600,'bank_transfer',false) v`;
 const confirm=(id,r)=>`select app_kx_collection_action_v1('${C}','${id}','confirm',true,'${r}') v`;
 const verify=(id,r)=>`select app_kx_counter_transfer_verify_r282('${C}','${id}','${r}') v`;

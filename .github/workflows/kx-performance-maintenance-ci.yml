@@ -1,0 +1,59 @@
+name: KOMBAX performance maintenance static QA
+on:
+  push:
+    branches:
+      - review/performance-maintenance-20261227
+concurrency:
+  group: kx-maintenance-browser-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-performance-maintenance-20261227.mjs
+      - run: node --experimental-vm-modules scripts/test-finance-navigation-layout.mjs
+      - run: node scripts/test-club-card-ui.mjs
+      - run: node scripts/test-kombax-pwa-universal-r270.mjs
+      - run: node scripts/test-kombax-20101-performance-scale-r22.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - uses: actions/checkout@v4
+        with:
+          ref: '099064e1c18046e098e8e84b3cd9110c4e9af2c1'
+          path: .kx-perf-baseline
+          persist-credentials: false
+      - name: Run isolated mobile browser regressions
+        shell: bash
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-club-quick-actions-browser.cjs
+          node scripts/test-club-card-onboarding-photo-browser.cjs
+          KX_CLUB_CARD_WIDTHS=390 node scripts/test-club-card-browser.cjs
+          node scripts/test-corporate-gateway-landscape-browser.cjs
+          cp -a web "$RUNNER_TEMP/kx-perf-packed"
+          node scripts/pack-locale-resources.mjs "$RUNNER_TEMP/kx-perf-packed"
+          KX_PERF_ENCODING=gzip KX_PERF_WEB_ROOT=.kx-perf-baseline/web KX_PERF_LABEL=baseline node scripts/test-performance-startup-browser.cjs
+          KX_PERF_ENCODING=gzip KX_PERF_WEB_ROOT="$RUNNER_TEMP/kx-perf-packed" KX_PERF_LABEL=candidate node scripts/test-performance-startup-browser.cjs

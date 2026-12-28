@@ -1,0 +1,14 @@
+.kx-event-promotions-modal .detail-modal-body{display:grid;gap:14px;min-width:0}
+.kx-event-promotions-modal .card{min-width:0;overflow-wrap:anywhere}
+.kx-event-promotions-modal h3{margin:0 0 8px}
+.kx-promo-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kx-promo-sponsor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.kx-promo-sponsor-grid .card{border-top:2px solid #c8a75d}
+.kx-promo-sponsor-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.kx-promo-sponsor-head img{border-radius:8px;background:#fff}
+.kx-promo-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border,rgba(150,150,150,.25))}
+.kx-promo-row p,.kx-promo-sponsor-head p{margin:4px 0 0}
+.kx-event-promotions-modal [data-promo-error]:not(:empty){padding:8px;border:1px solid currentColor;border-radius:8px}
+.kx-event-promotions-modal .form-grid>.field{min-width:0}
+.kx-event-promotions-modal input,.kx-event-promotions-modal textarea,.kx-event-promotions-modal select{max-width:100%}
+@media(max-width:600px){.kx-promo-row{align-items:flex-start;flex-direction:column}.kx-event-promotions-modal .form-grid{grid-template-columns:1fr}.kx-promo-actions>.btn{white-space:normal}}

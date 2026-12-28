@@ -14,7 +14,7 @@ try{
  insert into public.finance_document_lifecycle_v155 values('${club}','cuota','${id(33)}','trash');
  `);
  await exec(read('core_2027_oneoff_collection_REVIEW.sql'));await exec(read('core_2027_assist_charge_read_20232_REVIEW.sql'));
- await as(actor);let oneoff=await val(`select app_kx_collection_create_v1('${club}','${id(100)}','${member}',null,'Fixture material',100,'cash',current_date,current_date,'manual',null) v`);
+ await as(actor);let oneoff=await val(`select app_kx_collection_create_v1('${club}','${id(100)}','${member}',null,'Fixture material',100,'cash',(now() at time zone 'Europe/Madrid')::date,(now() at time zone 'Europe/Madrid')::date,'manual',null) v`);
  await exec('reset role');await exec(`update kx_collection_private.operations set created_at='2025-12-31T23:30:00Z' where id='${oneoff.id}'`);await as(actor);
  const get=([c=club,m=null,n=null,r=null,k='all',o='latest',y=null,l=10]=[])=>val('select app_kx_assist_charge_read_v1($1,$2,$3,$4,$5,$6,$7,$8) v',[c,m,n,r,k,o,y,l]);
  let a=await get();assert.equal(a.total,3);assert.equal(a.rows[0].id,id(32));assert.equal(a.rows[1].id,oneoff.id);assert.equal(a.rows[1].amount_minor,100);assert.equal(a.rows[1].state,'pending');assert.deepEqual(Object.keys(a.rows[1]).sort(),['id','kind','created_at','concept','amount_minor','state','reference','demo'].sort());

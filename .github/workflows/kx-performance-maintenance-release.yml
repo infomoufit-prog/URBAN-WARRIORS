@@ -1,0 +1,33 @@
+name: KOMBAX isolated maintenance release build
+on:
+  push:
+    branches:
+      - review/performance-maintenance-20261227
+concurrency:
+  group: kx-maintenance-release-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Legal gate and synchronized web Android build
+        run: |
+          node scripts/release-legal-gate.mjs
+          node scripts/sync-release-build.mjs
+          node scripts/build.mjs
+          node scripts/test-release-safety-r307.mjs
+          node scripts/verify-build-compatibility.mjs
+      - name: Run existing local release gate
+        run: npm run release:build
+        env:
+          CI: 'true'

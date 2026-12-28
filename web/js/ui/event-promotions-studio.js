@@ -1,0 +1,96 @@
+import {backend} from '../core/backend.js';
+import {repos} from '../core/repositories.js';
+import {state} from '../core/state.js';
+import {accountContextKey,accountContextChanged} from '../core/account-context.js';
+import {releaseReady} from '../core/release-readiness.js';
+import {esc} from '../core/utils.js';
+import {openDetail,toast} from './components.js';
+
+const RPC='app_kx_event_promotions_draft_v1';
+const sponsorRoles=new Set(['patrocinador_principal','patrocinador_oficial','patrocinador']);
+const roleNames={patrocinador_principal:'Principal',patrocinador_oficial:'Oficial',patrocinador:'Patrocinador'};
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const label=s=>String(s?.nombre||s?.nombre_externo||s?.nombre_publico||'Patrocinador');
+const safeHttps=v=>{try{const u=new URL(String(v||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
+export const acceptedSponsors=event=>(event?.entities||[]).filter(s=>uuid.test(s.id)&&s.estado==='aceptada'&&sponsorRoles.has(s.rol));
+export const eligibleImages=event=>(event?.media||[]).filter(m=>uuid.test(m.id)&&m.estado==='visible'&&['foto','foto_referencia'].includes(m.tipo)&&(!m.expires_at||Date.parse(m.expires_at)>Date.now()));
+const trim=(v,n)=>{const s=String(v??'').trim();if(s.length>n)throw Error('Texto demasiado largo.');return s};
+const iso=v=>{if(!v)return null;const d=new Date(v);if(!Number.isFinite(d.getTime()))throw Error('Fecha no válida.');return d.toISOString()};
+const localDate=v=>{if(!v)return '';const d=new Date(v);if(!Number.isFinite(d.getTime()))return '';return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+export function eventPromotionPayload(kind,values,event,current=null){
+ if(!['giveaway','sponsor'].includes(kind))throw Error('Tipo de campaña no válido.');
+ const title=trim(values.title,160),sponsor_id=values.sponsor_id||null,media_id=values.media_id||null;
+ if(title.length<3)throw Error('Escribe un título de al menos tres caracteres.');
+ if((kind==='sponsor'||sponsor_id)&&!acceptedSponsors(event).some(s=>s.id===sponsor_id))throw Error('Selecciona un patrocinador aceptado de este evento.');
+ if(media_id&&!eligibleImages(event).some(m=>m.id===media_id))throw Error('Selecciona una foto visible de este evento.');
+ const starts_at=iso(values.starts_at),ends_at=iso(values.ends_at),draw_at=kind==='giveaway'?iso(values.draw_at):null;
+ if(starts_at&&ends_at&&Date.parse(ends_at)<=Date.parse(starts_at))throw Error('El cierre debe ser posterior al inicio.');
+ if(draw_at&&ends_at&&Date.parse(draw_at)<Date.parse(ends_at))throw Error('El sorteo debe realizarse después del cierre.');
+ const prize_count=kind==='giveaway'?Number(values.prize_count||1):1;
+ if(!Number.isInteger(prize_count)||prize_count<1||prize_count>100)throw Error('Introduce entre 1 y 100 premios.');
+ return {...(current?{id:current.id,revision:current.revision}:{}),kind,title,sponsor_id,media_id,description:trim(values.description,3000),instructions:trim(values.instructions,6000),prize:kind==='giveaway'?trim(values.prize,1200):'',prize_count,starts_at,ends_at,draw_at};
+}
+export async function openEventPromotions(event,{kind='giveaway',onMedia,onPartners,onSponsorship}={}){
+ if(!releaseReady('eventPromotions2027')||state.session?.support_mode||!state.session?.id||!uuid.test(event?.id)||!event?.can_manage||!['giveaway','sponsor'].includes(kind))return;
+ if(!document.getElementById('kx-event-promotions-css')){const link=document.createElement('link');link.id='kx-event-promotions-css';link.rel='stylesheet';link.href=new URL('../../css/event-promotions-studio.css',import.meta.url).href;document.head.appendChild(link);}
+ const eventId=event.id,scope=accountContextKey(state.session),actor=state.session.id;
+ const sameScope=()=>!state.session?.support_mode&&state.session?.id===actor&&accountContextKey(state.session)===scope&&releaseReady('eventPromotions2027');
+ const title=kind==='giveaway'?'Sorteos Premium':'Patrocinadores Premium';
+ const modal=openDetail({title,subtitle:String(event.nombre||'KOMBAX Events'),body:'<div class="loading-card" role="status">Cargando espacio…</div>',width:'820px',closeMode:'back',className:'kx-event-promotions-modal'});
+ const wrap=modal.wrap,host=wrap.querySelector('.detail-modal-body');
+ let closed=false,busy=false,fresh=event,items=[],editing=null;
+ const valid=()=>!closed&&wrap.isConnected&&sameScope();
+ const changed=()=>{if(!sameScope()){closed=true;host.replaceChildren();}};
+ window.addEventListener(accountContextChanged,changed);
+ wrap.addEventListener('kx:modal-before-close',()=>{closed=true;window.removeEventListener(accountContextChanged,changed)},{once:true});
+ const args=(action,payload={})=>({p_event_id:eventId,p_action:action,p_payload:payload});
+ const field=(name,title,type='text',extra='')=>'<label class="field"><span>'+esc(title)+'</span><input name="'+name+'" type="'+type+'" '+extra+' value="'+esc(type==='datetime-local'?localDate(editing?.[name]):editing?.[name]??(name==='prize_count'?1:''))+'"></label>';
+ const area=(name,title,max)=>'<label class="field"><span>'+esc(title)+'</span><textarea name="'+name+'" maxlength="'+max+'" rows="3">'+esc(editing?.[name]||'')+'</textarea></label>';
+ const sponsorOptions=()=>'<option value="">'+(kind==='sponsor'?'Seleccionar marca':'Organizador del evento')+'</option>'+acceptedSponsors(fresh).map(s=>'<option value="'+esc(s.id)+'" '+(editing?.sponsor_id===s.id?'selected':'')+'>'+esc(label(s))+'</option>').join('');
+ const mediaOptions=()=>'<option value="">Sin fotografía</option>'+eligibleImages(fresh).map(m=>'<option value="'+esc(m.id)+'" '+(editing?.media_id===m.id?'selected':'')+'>'+esc(m.titulo||'Foto del evento')+'</option>').join('');
+ function error(message){const el=host.querySelector('[data-promo-error]');if(el)el.textContent=message;}
+ function setBusy(v){busy=v;host.querySelectorAll('button,input,textarea,select').forEach(el=>{el.disabled=v});host.querySelector('form')?.setAttribute('aria-busy',String(v));}
+ function render(){
+  if(!valid())return;
+  const sponsors=acceptedSponsors(fresh);
+  const own=items.filter(x=>x.kind===kind);
+  const sponsorCards=sponsors.map(s=>{const logo=safeHttps(s.logo_url||s.logo_url_externo);const count=items.filter(x=>x.kind==='sponsor'&&x.sponsor_id===s.id).length;const draws=items.filter(x=>x.kind==='giveaway'&&x.sponsor_id===s.id).length;return '<article class="card"><div class="kx-promo-sponsor-head">'+(logo?'<img loading="lazy" width="56" height="56" style="object-fit:contain" src="'+esc(logo)+'" alt="">':'')+'<div><strong>'+esc(label(s))+'</strong><p>'+esc(roleNames[s.rol])+' · '+count+' activaciones · '+draws+' sorteos</p></div></div><button type="button" class="btn btn-ghost btn-sm" data-new-sponsor="'+esc(s.id)+'">Crear activación</button></article>'}).join('');
+  host.innerHTML='<section class="card"><h3>'+esc(title)+'</h3><p>'+(kind==='giveaway'?'Campañas promocionales gratuitas. Los borradores no se publican ni admiten participantes.':'Espacio comercial de las marcas aceptadas en este evento. Las activaciones quedan en borrador hasta la revisión de publicación.')+'</p><div class="kx-promo-actions"><button type="button" class="btn btn-ghost" data-promo-partners>Gestionar patrocinadores vinculados</button><button type="button" class="btn btn-ghost" data-promo-proposals>Propuestas de marcas</button></div></section>'+
+   (kind==='sponsor'?'<section class="kx-promo-sponsor-grid">'+(sponsorCards||'<p>No hay patrocinadores aceptados. Vincula primero una marca.</p>')+'</section>':'')+
+   '<section class="card"><h3>'+esc(editing?.id?'Editar borrador':kind==='giveaway'?'Nuevo sorteo':'Nueva activación')+'</h3><form data-promo-form><div class="form-grid">'+field('title','Título','text','required minlength="3" maxlength="160"')+
+   '<label class="field"><span>Patrocinador</span><select name="sponsor_id" '+(kind==='sponsor'?'required':'')+'>'+sponsorOptions()+'</select></label>'+
+   '<label class="field"><span>Foto / cartel del álbum</span><select name="media_id">'+mediaOptions()+'</select></label><div class="field"><span>Multimedia</span><button type="button" class="btn btn-ghost" data-promo-media>Subir foto al álbum</button><button type="button" class="btn btn-ghost" data-promo-refresh>Actualizar fotos</button></div>'+
+   area('description','Descripción',3000)+area('instructions',kind==='giveaway'?'Indicaciones y bases':'Indicaciones y entregables',6000)+
+   (kind==='giveaway'?area('prize','Premio',1200)+field('prize_count','Número de premios','number','min="1" max="100" step="1"'):'')+
+   field('starts_at','Inicio','datetime-local')+field('ends_at','Cierre','datetime-local')+(kind==='giveaway'?field('draw_at','Fecha del sorteo','datetime-local'):'')+
+   '</div><p><small>Horas en la zona del dispositivo. Guardar no publica el contenido.</small></p><p role="alert" data-promo-error></p><div class="kx-promo-actions"><button class="btn btn-primary" type="submit">Guardar borrador</button><button class="btn btn-ghost" type="button" data-promo-new>Nuevo borrador</button></div></form></section>'+
+   '<section class="card"><h3>Borradores ('+own.length+')</h3>'+(own.map(x=>'<article class="kx-promo-row"><div><strong>'+esc(x.title)+'</strong><p>Borrador · '+esc(sponsors.find(s=>s.id===x.sponsor_id)?label(sponsors.find(s=>s.id===x.sponsor_id)):'Organizador / marca no disponible')+'</p></div><div class="kx-promo-actions"><button type="button" class="btn btn-ghost btn-sm" data-edit="'+esc(x.id)+'">Editar</button><button type="button" class="btn btn-ghost btn-sm" data-archive="'+esc(x.id)+'">Archivar</button></div></article>').join('')||'<p>Todavía no hay borradores.</p>')+'</section>';
+  host.querySelector('[data-promo-partners]').onclick=()=>{if(valid())onPartners?.(fresh)};
+  host.querySelector('[data-promo-proposals]').onclick=()=>{if(valid())onSponsorship?.(fresh)};
+  host.querySelector('[data-promo-media]').onclick=()=>{if(valid())onMedia?.(fresh)};
+  host.querySelector('[data-promo-refresh]').onclick=async()=>{if(busy||!valid())return;try{const next=await repos.kombaxEvents.detail(eventId);if(!valid())return;if(!next?.can_manage||next.id!==eventId)throw Error();fresh=next;const select=host.querySelector('[name="media_id"]'),value=select.value;editing={...(editing||{}),media_id:value};select.innerHTML=mediaOptions();}catch{if(valid())error('No se pudieron actualizar las fotos.');}};
+  host.querySelector('[data-promo-new]').onclick=()=>{editing=null;render()};
+  host.querySelectorAll('[data-new-sponsor]').forEach(b=>b.onclick=()=>{editing={sponsor_id:b.dataset.newSponsor};render()});
+  host.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing=items.find(x=>x.id===b.dataset.edit)||null;render()});
+  host.querySelectorAll('[data-archive]').forEach(b=>b.onclick=()=>{const item=items.find(x=>x.id===b.dataset.archive);if(item&&!busy&&valid()&&window.confirm('¿Archivar este borrador?'))void write('archive',{id:item.id,revision:item.revision})});
+  host.querySelector('form').onsubmit=e=>{e.preventDefault();if(busy||!valid())return;try{const payload=eventPromotionPayload(kind,Object.fromEntries(new FormData(e.target)),fresh,editing?.id?editing:null);void write('save',payload);}catch(err){error(err.message)}};
+ }
+ async function write(action,payload){
+  if(!valid()||busy)return;
+  setBusy(true);error('');
+  try{
+   const row=await backend.globalWriteRpc(RPC,args(action,payload),valid);
+   if(!valid())return;
+   if(row?.event_id!==eventId||!uuid.test(row.id)||row.status!==(action==='archive'?'archived':'draft'))throw Error('Readback invalid');
+   items=items.filter(x=>x.id!==row.id);if(action==='save')items.unshift(row);
+   editing=null;render();toast(action==='save'?'Borrador guardado. No publicado.':'Borrador archivado.');
+  }catch{if(valid())error('Operación no confirmada. Reabre el espacio para comprobar el estado antes de reintentar.');}
+  finally{if(valid())setBusy(false);}
+ }
+ try{
+  const [detail,data]=await Promise.all([repos.kombaxEvents.detail(eventId),backend.globalReadRpc(RPC,args('list'))]);
+  if(!valid())return;
+  if(!detail?.can_manage||detail.id!==eventId||data?.event_id!==eventId||!Array.isArray(data.drafts))throw Error();
+  fresh=detail;items=data.drafts.filter(x=>x.event_id===eventId);render();
+ }catch{if(valid())host.innerHTML='<section class="card" role="alert"><h3>Espacio no disponible</h3><p>El complemento Premium debe estar autorizado para este evento. No se han creado borradores.</p></section>';}
+}

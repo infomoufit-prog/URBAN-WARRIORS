@@ -1,0 +1,23 @@
+name: KOMBAX Events promotions isolated QA
+on:
+  push:
+    branches:
+      - review/events-giveaways-20261228
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --check web/js/ui/event-promotions-studio.js
+      - run: node --check web/js/modules/kombax-events.js
+      - run: node scripts/test-event-promotions-draft-isolated.mjs
+      - run: node scripts/build.mjs
