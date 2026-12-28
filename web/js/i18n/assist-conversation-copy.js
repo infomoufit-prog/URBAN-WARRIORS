@@ -32,7 +32,18 @@ const creditRows={
  fil:['Payagan ang pamamahala gamit ang credit para sa pagkakakilanlan at papel sa device na ito. I-off ito sa indicator sa itaas. Hiwalay ang pahintulot sa files.','Pamamahala gamit ang AI credits','I-off ang awtomatikong paggamit ng credits','Libre ang gabay. Isang pahintulot bawat pagkakakilanlan at papel sa device na ito.','Naka-off muna. Hindi na-save ang pagbabago sa device; tingnan ang indicator sa pagbalik.'],
  th:['อนุญาตการจัดการด้วยเครดิตสำหรับตัวตนและบทบาทนี้บนอุปกรณ์นี้ ปิดได้ที่ตัวบ่งชี้ด้านบน ไฟล์ต้องได้รับอนุญาตแยกต่างหาก','การจัดการด้วยเครดิต AI','ปิดการใช้เครดิตอัตโนมัติ','คู่มือใช้งานฟรี อนุญาตการใช้เครดิต AI ครั้งเดียวต่อตัวตนและบทบาทบนอุปกรณ์นี้','ปิดชั่วคราว ไม่สามารถบันทึกการเปลี่ยนแปลงบนอุปกรณ์นี้ได้ โปรดตรวจสอบตัวบ่งชี้เมื่อกลับมา']
 };
-export const assistConversationCopy=(key,locale='es')=>creditKeys.includes(key)?(creditRows[locale.split('-')[0]]||creditRows.en)[creditKeys.indexOf(key)]:extraKeys.includes(key)?(extra[locale.split('-')[0]]||extra.en)[extraKeys.indexOf(key)]||'':(rows[locale.split('-')[0]]||rows.en)[keys.indexOf(key)]||'';
+const walletKeys=['creditCount','creditUnavailable','creditDetails','creditOn','creditOff','creditPlan'];
+const walletRows={
+ es:['Créditos','No disponible','Detalles de créditos','Uso automático autorizado','Uso automático desactivado','Créditos del plan'],
+ en:['Credits','Unavailable','Credit details','Automatic usage authorized','Automatic usage off','Plan credits'],
+ fr:['Crédits','Indisponible','Détails des crédits','Utilisation automatique autorisée','Utilisation automatique désactivée','Crédits du forfait'],
+ it:['Crediti','Non disponibile','Dettagli crediti','Uso automatico autorizzato','Uso automatico disattivato','Crediti del piano'],
+ pt:['Créditos','Indisponível','Detalhes dos créditos','Uso automático autorizado','Uso automático desativado','Créditos do plano'],
+ de:['Guthaben','Nicht verfügbar','Guthabendetails','Automatische Nutzung erlaubt','Automatische Nutzung aus','Tarifguthaben'],
+ fil:['Credits','Hindi available','Mga detalye ng credit','Pinapayagan ang awtomatikong paggamit','Naka-off ang awtomatikong paggamit','Credits ng plano'],
+ th:['เครดิต','ไม่พร้อมใช้งาน','รายละเอียดเครดิต','อนุญาตการใช้อัตโนมัติ','ปิดการใช้อัตโนมัติ','เครดิตในแผน']
+};
+export const assistConversationCopy=(key,locale='es')=>walletKeys.includes(key)?(walletRows[locale.split('-')[0]]||walletRows.en)[walletKeys.indexOf(key)]:creditKeys.includes(key)?(creditRows[locale.split('-')[0]]||creditRows.en)[creditKeys.indexOf(key)]:extraKeys.includes(key)?(extra[locale.split('-')[0]]||extra.en)[extraKeys.indexOf(key)]||'':(rows[locale.split('-')[0]]||rows.en)[keys.indexOf(key)]||'';
 export const neutralProviderCopy=(text,locale='es')=>String(text||'').replace(/\bGPT\b/gi,['es','fr','it','pt'].includes(locale.split('-')[0])?'IA':locale.startsWith('de')?'KI':'AI');
 
 const nativeGuideRoutes={

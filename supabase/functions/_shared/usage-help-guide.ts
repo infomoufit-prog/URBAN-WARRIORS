@@ -2,10 +2,19 @@ import catalog from './usage-help-catalog.json' with {type:'json'};
 import faqCatalog from './usage-help-faq-r277.json' with {type:'json'};
 import masterCatalog from './usage-help-master-r278.json' with {type:'json'};
 import supplements from './usage-help-supplements-r278.json' with {type:'json'};
-import {helpSafeHistory,helpQuestionIntent,usageOutputCap} from './usage-help-knowledge.js';
+import {helpSafeHistory,helpQuestionIntent,usageOutputCap,normalizeHelpText} from './usage-help-knowledge.js';
 import {helpConversationTopics,helpIsFollowup} from './usage-help-dialogue-r280.js';
 export {usageOutputCap};
 const sourceTopics=[...catalog.guides,...supplements.articles.flatMap(s=>{const parent=catalog.guides.find(g=>g.id===s.guide_id);return parent?[{...parent,title:s.title,keywords:s.keywords,summary:s.meaning,concept:s.meaning,steps:s.steps,supplement:s}]:[]})];
+// A specialized 20236 plan augments, never replaces, ordinary session guidance.
+// Only explicit custom exercise / independent class requests (or their short follow-up)
+// should compete for the same canonical guide id. No permission is inferred.
+function sessionSourceTopics(message:string,history:unknown=[]){
+ const explicit=(value:unknown)=>/\b(?:personalizad[ao]s?|custom class(?:es)?|ejercicios|exercises|circuito|burpees|comba|sin grupo|sin monitor|clase independiente|standalone|without group|without coach)\b/.test(normalizeHelpText(String(value||'')));
+ const previous=helpSafeHistory(history).filter(x=>x.role==='user'&&!helpIsFollowup(x.content)).at(-1);
+ const custom=explicit(message)||(helpIsFollowup(message)&&explicit(previous?.content));
+ return custom?sourceTopics:sourceTopics.filter(g=>!('supplement' in g)||g.supplement?.id!=='review-20236-custom-class');
+}
 type FaqGuide=(typeof catalog.guides)[number]&{faq_question?:string;faq_answer?:string};
 const publicHelpKnowledge:FaqGuide[]=[...catalog.guides,...faqCatalog.entries.flatMap(faq=>{
  const guide=catalog.guides.find(g=>g.id===faq.guide_id);
@@ -27,11 +36,11 @@ export function usageHelpContent(message:string,identity:HelpIdentity={},locale=
  // replay operational chat text, amounts, names or previous private responses.
  if(!Array.isArray(history)&&helpIsFollowup(message)){
   for(const previous of helpSafeHistory((Array.isArray(serverHistory)?serverHistory:[]).filter(x=>x?.role==='user')).reverse()){
-   const topic=helpConversationTopics(sourceTopics,previous.content,context,[],1)[0];
+   const topic=helpConversationTopics(sessionSourceTopics(previous.content),previous.content,context,[],1)[0];
    if(topic){safeHistory=[{role:'user',content:`Tema anterior de la guía: ${topic.title}`}];break;}
   }
  }
- const guideTopics=helpConversationTopics(sourceTopics,message,context,safeHistory,5);
+ const guideTopics=helpConversationTopics(sessionSourceTopics(message,safeHistory),message,context,safeHistory,5);
  const selectedIds=new Set<string>(guideTopics.map(g=>g.id));
  if(metadata&&typeof metadata==='object'){
   metadata.guide_ids=[...selectedIds].slice(0,5);

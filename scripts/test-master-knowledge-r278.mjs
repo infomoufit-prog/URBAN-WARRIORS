@@ -89,4 +89,7 @@ for(const a of reviewCases){
  const items=JSON.parse(t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
  ok(items.some(x=>x.title===a.title),'actual reviewed 20236 source '+a.id);
 }
+for(const [query,history,title] of [['Cómo creo una sesión',[], 'Sesiones y recurrencia'],['Y después',[{role:'user',content:'Cómo creo una sesión'}], 'Sesiones y recurrencia'],['Y después',[{role:'user',content:'Crear una clase personalizada sin grupo'},{role:'user',content:'Otra pregunta: cómo creo una sesión'}], 'Sesiones y recurrencia'],['Cómo creo una clase personalizada sin grupo y ejercicios',[], 'Clase personalizada: ejercicios, duración y rondas'],['Y después',[{role:'user',content:'Crear una clase personalizada sin grupo'}], 'Clase personalizada: ejercicios, duración y rondas']]){
+ const t=usageHelpContent(query,{},'es',club,history,[],[])[0].text;const items=JSON.parse(t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);ok(items.some(x=>x.title===title),'session advice stays exact to intent: '+title);
+}
 console.log('PASS '+n+' master knowledge checks: sources, freshness, 170 topics, six audience layers, Owner isolation, retrieval and bounded context');

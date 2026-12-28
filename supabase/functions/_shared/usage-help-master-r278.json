@@ -41,8 +41,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -208,8 +208,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -305,8 +305,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -380,8 +380,8 @@
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 43,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 45,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         }
       ],
       "review_status": "source_reviewed",
@@ -866,7 +866,7 @@
         {
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
-          "sha256": "75486f971084ee5a7cea5e1dff7e29126bdb13a3dcde2cf094884cb021a2d608"
+          "sha256": "2cb0232797ac0b36383ba758433c1c28d9bfe19b1255b4be7fbfcec00854c479"
         },
         {
           "path": "web/js/core/finance-corrections.js",
@@ -959,7 +959,7 @@
         {
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
-          "sha256": "75486f971084ee5a7cea5e1dff7e29126bdb13a3dcde2cf094884cb021a2d608"
+          "sha256": "2cb0232797ac0b36383ba758433c1c28d9bfe19b1255b4be7fbfcec00854c479"
         }
       ],
       "review_status": "source_reviewed",
@@ -1507,12 +1507,12 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 3,
-          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed"
+          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 13,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 15,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
@@ -1597,8 +1597,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1852,8 +1852,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         }
       ],
       "review_status": "source_reviewed",
@@ -1893,8 +1893,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -1941,8 +1941,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         },
         {
           "path": "web/js/modules/finance.js",
@@ -1957,7 +1957,7 @@
         {
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
-          "sha256": "75486f971084ee5a7cea5e1dff7e29126bdb13a3dcde2cf094884cb021a2d608"
+          "sha256": "2cb0232797ac0b36383ba758433c1c28d9bfe19b1255b4be7fbfcec00854c479"
         }
       ],
       "review_status": "source_reviewed",
@@ -2246,8 +2246,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2296,8 +2296,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-          "line": 105
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+          "line": 106
         }
       ],
       "review_status": "source_reviewed",
@@ -3131,8 +3131,8 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "e7df0b3f310ea7b74b5365c0d19c21d6acc631e82e3cc555bb7a56cabf4a2283",
-          "line": 56
+          "sha256": "dc730ffcfafc25e977014a43d57f28e3eb220b2c4aa3aa592d6db577fe9e2f95",
+          "line": 57
         },
         {
           "path": "web/js/modules/sport-directory.js",
@@ -3231,8 +3231,8 @@
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 13,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 15,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         }
       ],
       "review_status": "source_reviewed",
@@ -4122,7 +4122,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed",
+          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56",
           "line": 579
         },
         {

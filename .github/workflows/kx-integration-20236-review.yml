@@ -18,6 +18,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
+      - name: Check modified usage-help Edge types (pinned local checker)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kx-deno" --no-audit --no-fund deno@2.5.6
+          "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --config supabase/functions/kombax-usage-help/deno.json supabase/functions/kombax-usage-help/index.ts
+          mkdir -p "$RUNNER_TEMP/kx-federation-edge-types"
+          cp supabase/functions/federation-private-document-20236/{index.ts,handler.mjs} "$RUNNER_TEMP/kx-federation-edge-types/"
+          printf '%s\n' '{"private":true,"dependencies":{"@supabase/supabase-js":"2.112.3"}}' > "$RUNNER_TEMP/kx-federation-edge-types/package.json"
+          (cd "$RUNNER_TEMP/kx-federation-edge-types" && npm install --no-audit --no-fund && "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --node-modules-dir=manual index.ts)
+          "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --config supabase/functions/kombax-assist-r38/deno.json supabase/functions/kombax-assist-r38/index.ts
       # Do not call any production API, deploy, install remote databases or activate paid features.
       - run: |
           node scripts/release-netlify-r104-3.mjs
@@ -54,6 +63,13 @@ jobs:
           node scripts/test-club-receipt-landscape-browser.cjs
           node scripts/test-assist-custom-class-20236-browser.cjs
           node scripts/test-assist-enrollment-sheet-20236-browser.cjs
+          node scripts/test-assist-expanded-class-20236-browser.cjs
+          node scripts/test-assist-expanded-enrollment-20236-browser.cjs
+          node scripts/test-assist-conversation-browser.cjs
+          node scripts/test-assist-conversational-attachments-browser.cjs
+          node scripts/test-assist-inline-file-analysis-browser.cjs
+          node scripts/test-assist-request-routing-browser.cjs
           node scripts/test-club-federation-document-intake-browser.cjs
+          node scripts/test-federation-private-document-sharing-browser.cjs
           node scripts/test-sport-record-scope-20236-browser.cjs
           node scripts/test-public-sport-card-complete-browser.cjs

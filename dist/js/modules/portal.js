@@ -1,3 +1,4 @@
+import {canFederationShareUI,mountFederationShare} from './federation-document-share.js';
 import {federationCardCopy} from '../i18n/federation-card-copy.js';
 import {clubCardCopy} from '../i18n/club-card-copy.js';
 import {clubCardPortal} from '../core/club-card-model.js';
@@ -213,6 +214,7 @@ export async function renderPortalProfile(){
     const bindPrivate=async root=>{
       if(state.session?.id&&!state.session?.support_mode)root.querySelector('#portal-sport-id')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId({studentContext:isStudent})).catch(setError));
       const cardScope=portalScope();
+      if(isStudent&&canFederationShareUI()){const host=document.createElement('div');root.append(host);mountFederationShare(host,{side:'holder',subjectId:state.session.id,isCurrent:()=>cardScope===portalScope()&&root.isConnected});}
       root.querySelector('#portal-federation-card')?.addEventListener('click',async()=>{const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&root.isConnected;try{if(!current())return;const m=await import('../ui/federation-card.js');if(current())m.openFederationCardsForHolder({memberId:member.id,clubId:member.club_id,isCurrent:current});}catch(e){if(current())setError(e);}});
 
       root.querySelectorAll('[data-portal-club-card]').forEach(button=>button.addEventListener('click',async()=>{if(button.disabled||cardScope!==portalScope()||!button.isConnected||!clubCardPortal(state.session))return;const child=selectApprovedMember(privateCardMembers,button.dataset.portalClubCard,{explicit:true});if(!child)return;button.disabled=true;try{if(String(child.id)!==String(state.selectedSocioId)){state.selectSocio(child.id);await renderPortalProfile();}const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(child.id)&&document.getElementById('portal-private-club-card')?.dataset.portalClubCard===String(child.id);if(!current())return;const m=await import('../ui/club-card.js');if(current())m.openClubCards('portal',child.id);}catch(error){if(cardScope===portalScope()&&button.isConnected)setError(error);}finally{if(button.isConnected)button.disabled=false;}}));

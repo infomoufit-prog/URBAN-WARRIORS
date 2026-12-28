@@ -105,8 +105,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 109,
-          "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544"
+          "line": 110,
+          "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8"
         }
       ],
       "review_status": "source_reviewed"
@@ -806,8 +806,8 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "e7df0b3f310ea7b74b5365c0d19c21d6acc631e82e3cc555bb7a56cabf4a2283",
-          "line": 56
+          "sha256": "dc730ffcfafc25e977014a43d57f28e3eb220b2c4aa3aa592d6db577fe9e2f95",
+          "line": 57
         },
         {
           "path": "web/js/ui/federation-card.js",
@@ -816,8 +816,8 @@
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 13,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 15,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         }
       ],
       "review_status": "source_reviewed"
@@ -936,11 +936,12 @@
       "steps": [
         "Consulta el saldo disponible en tu espacio.",
         "Abre el chatbot de Assist para conversar, preparar tareas y revisar los resultados en el mismo chat.",
-        "Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
+        "Escribe tu petición según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.",
         "Los gestores con permiso pueden guardar borradores de avisos y campañas, y preparar clases y competiciones privadas; los cargos puntuales y recurrentes, las altas, las licencias y las compras se completan en sus formularios protegidos. No se cobran, publican ni envían automáticamente.",
         "En los archivos adjuntos, examina Excel XLSX, CSV, PDF con texto e imágenes compatibles de forma local; detecta duplicados y formatos no admitidos. Importa solo tras revisión y autorización. OCR y Excel antiguo no están certificados.",
         "Las guías siguen siendo una alternativa cuando no procede usar IA.",
-        "En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición."
+        "En el chat puedes decir «Anula la cuota de…», «Crea un cargo de…» o «Prepara una cuota recurrente». Selecciona ficha y cargo exactos, completa lo que falte y confirma antes de guardar. La anulación conserva el historial; la cuota y el cobro puntual en borrador o pendiente no acreditan que se haya recibido dinero. Nunca confirma un pago, emite una factura fiscal o publica automáticamente por interpretar la petición.",
+        "En el chat de una cuenta autenticada, el contador de créditos consulta el saldo real del espacio activo. Si no se puede recuperar, indica que no está disponible; no simula saldo. Puedes abrir el detalle para revisar permiso y revocarlo. Escribe la petición en lenguaje natural; Assist pregunta lo que falta y prepara la acción sin repetir carteles de modo o de consumo en cada turno. El uso de créditos de gestión exige autorización válida del espacio; la revisión y confirmación de las acciones, y los permisos específicos de análisis o transferencia de archivos, se mantienen. La consulta gratuita sin IA no cobra créditos."
       ],
       "checks": [
         "No prometas consultas ilimitadas ni cambies al contexto de otra entidad para consumir su saldo."
@@ -988,8 +989,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 338,
-          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed"
+          "line": 662,
+          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56"
         }
       ],
       "review_status": "source_reviewed"
@@ -1210,8 +1211,8 @@
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 43,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 45,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         }
       ],
       "review_status": "source_reviewed"
@@ -1474,8 +1475,8 @@
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 13,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 15,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         }
       ],
       "review_status": "source_reviewed"
@@ -1858,8 +1859,8 @@
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 43,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 45,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         }
       ],
       "review_status": "source_reviewed"
@@ -2386,23 +2387,31 @@
       "keywords": "subir archivos carnets federación federativos licencia documentos certificado Assist vincular alumno miembro OCR escaneo fotos",
       "meaning": "Asocia los documentos al expediente exacto del miembro, sin emitir ni validar licencias.",
       "steps": [
-        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
-        "En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se envían documentos a federación desde este flujo."
+        "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos automáticamente con la federación.",
+        "En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se comparten documentos automáticamente por archivarlos.",
+        "En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se comparten documentos automáticamente por archivarlos.",
+        "Si el intercambio federativo privado está habilitado, Dirección o Secretaría puede solicitar acceso a un documento exacto del expediente de un socio adulto vinculado, para revisión de licencia con una federación de afiliación bilateral vigente. El titular revisa ese documento y acepta ese destinatario y finalidad concretos; después el club confirma el acceso. La federación autorizada ve solo ese documento, no el expediente ni el censo del club. El acceso habilitado dura hasta 30 días y puede revocarse antes; no es prueba de envío ni de descarga. No hay enlace público permanente. Las copias ya descargadas no se pueden retirar a distancia. No aplica a menores ni a fichas sin cuenta vinculada.",
+        "Revisa el contenido privado original en la vista verificable de PDF completo e imagen válida antes de aceptar la concesión. Si no se puede renderizar el documento o está dañado, no autorices su acceso desde esa vista."
       ],
       "checks": [
         "Revisar el alumno y tipo antes de guardar.",
-        "No compartir datos con la federación; lectura de escaneo condicionada a créditos y permiso."
+        "No compartir datos sin concesión específica vigente; lectura de escaneo condicionada a créditos y permiso."
       ],
       "sources": [
         {
           "path": "web/js/modules/federation-document-intake.js",
-          "line": 13,
-          "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978"
+          "line": 15,
+          "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
         },
         {
           "path": "web/js/ui/usage-help.js",
           "line": 176,
-          "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed"
+          "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56"
+        },
+        {
+          "path": "web/js/modules/federation-document-share.js",
+          "line": 7,
+          "sha256": "499090d6681f5ac04e0c2d3c534bdebf4bd20d2df805c3b76195d0700e0cd596"
         }
       ],
       "review_status": "source_reviewed"

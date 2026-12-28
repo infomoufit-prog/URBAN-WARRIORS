@@ -1816,30 +1816,31 @@
     },
     {
       "path": "web/js/modules/federation-document-intake.js",
-      "sha256": "a273fbab1e457d573516b1204cf5b926cbafc70c42fec2f0f81e0c61e9337978",
-      "lines": 43,
+      "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f",
+      "lines": 45,
       "exports": [
         {
           "name": "canFederationDocumentIntake",
-          "line": 12
-        },
-        {
-          "name": "federationDocumentPanel",
-          "line": 13
-        },
-        {
-          "name": "mountFederationDocuments",
           "line": 14
         },
         {
+          "name": "federationDocumentPanel",
+          "line": 15
+        },
+        {
+          "name": "mountFederationDocuments",
+          "line": 16
+        },
+        {
           "name": "openFederationMemberFiles",
-          "line": 43
+          "line": 45
         }
       ],
       "repositories": [
         "customerOps"
       ],
       "imports": [
+        "../core/private-pdf-viewer.js",
         "../core/backend.js",
         "../core/repositories.js",
         "../core/state.js",
@@ -1849,6 +1850,7 @@
         "../i18n/federation-document-intake-copy.js",
         "../i18n/index.js",
         "../core/utils.js",
+        "./federation-document-share.js",
         "../ui/components.js"
       ],
       "guide_ids": [
@@ -1856,6 +1858,42 @@
         "students",
         "documents",
         "assist-data"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/federation-document-share.js",
+      "sha256": "499090d6681f5ac04e0c2d3c534bdebf4bd20d2df805c3b76195d0700e0cd596",
+      "lines": 31,
+      "exports": [
+        {
+          "name": "canFederationShareUI",
+          "line": 5
+        },
+        {
+          "name": "federationShareLabel",
+          "line": 6
+        },
+        {
+          "name": "mountFederationShare",
+          "line": 7
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/private-pdf-viewer.js",
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/account-context.js",
+        "../ui/personal-navigation.js",
+        "../core/release-readiness.js",
+        "../i18n/index.js",
+        "../i18n/federation-document-share-copy.js"
+      ],
+      "guide_ids": [
+        "documents",
+        "profile-federation",
+        "member-profile"
       ],
       "review": "source_indexed_not_live_certification"
     },
@@ -1959,36 +1997,36 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "e7df0b3f310ea7b74b5365c0d19c21d6acc631e82e3cc555bb7a56cabf4a2283",
-      "lines": 308,
+      "sha256": "dc730ffcfafc25e977014a43d57f28e3eb220b2c4aa3aa592d6db577fe9e2f95",
+      "lines": 311,
       "exports": [
         {
           "name": "federationCsvCell",
-          "line": 56
+          "line": 57
         },
         {
           "name": "federationLicenseCsv",
-          "line": 61
+          "line": 62
         },
         {
           "name": "renderFederationAdmin",
-          "line": 84
+          "line": 85
         },
         {
           "name": "renderClubFederationAdmin",
-          "line": 194
+          "line": 196
         },
         {
           "name": "renderSelfLicenses",
-          "line": 280
+          "line": 282
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 300
+          "line": 303
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 305
+          "line": 308
         }
       ],
       "repositories": [
@@ -2024,6 +2062,7 @@
         "../ui/components.js",
         "../ui/icons.js",
         "./federation-document-intake.js",
+        "./federation-document-share.js",
         "../i18n/federation-document-intake-copy.js",
         "../i18n/index.js",
         "../core/internal-club-license.js",
@@ -3912,24 +3951,24 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "47267c0de7a06b116f7805fe51ae1e2f86d2478f95ed674faa6f2466a23e6544",
-      "lines": 241,
+      "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
+      "lines": 243,
       "exports": [
         {
           "name": "renderPortalDashboard",
-          "line": 105
+          "line": 106
         },
         {
           "name": "renderPortalSchedule",
-          "line": 135
+          "line": 136
         },
         {
           "name": "renderPortalRequests",
-          "line": 165
+          "line": 166
         },
         {
           "name": "renderPortalProfile",
-          "line": 189
+          "line": 190
         }
       ],
       "repositories": [
@@ -3945,6 +3984,7 @@
         "tariffs"
       ],
       "imports": [
+        "./federation-document-share.js",
         "../i18n/federation-card-copy.js",
         "../i18n/club-card-copy.js",
         "../core/club-card-model.js",
@@ -5479,7 +5519,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "cd75c7072928486ca48dc17784ecf6e836ebb03c4c0d9e44185d2d31acb1e3ed"
+      "sha256": "19375a5d587374674fd17e988238277d6286208675c8b7acfada1171e0906d56"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
@@ -5491,7 +5531,7 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-guide.ts",
-      "sha256": "a7a2914fc19c0dae388923b7eeb068cc2cda062c84fad45a3301ead448e4d14d"
+      "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449"
     },
     {
       "path": "web/js/ui/conversation-ui.js",

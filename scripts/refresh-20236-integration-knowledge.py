@@ -69,7 +69,7 @@ for a in supp['articles']:
   a['steps']=[('Cuando la edición de historial esté habilitada, '+x[0].lower()+x[1:]) if x.startswith('Desde la ficha deportiva ya creada, Récord') else x for x in a['steps']]
   add_source(a,'web/js/modules/sport-record-editor.js','export async function openSportRecordEditor')
 enrollmentAssist='En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones, muestra el editor privado y permite ver el PDF de la hoja pendiente tras confirmar presencialmente la identidad. El propio alumno adulto o tutor debe firmar y elegir las autorizaciones; Assist no firma ni selecciona consentimientos.'
-federationAssist='En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se envían documentos a federación desde este flujo.'
+federationAssist='En Subir archivos de Mis federaciones, Assist abre dentro del mismo chat: puedes revisar y adjuntar PDF o imágenes, proponer la ficha exacta y confirmar archivo privado. Las tablas CSV/XLSX se previsualizan localmente hasta 100 filas visibles por hoja; no se archiva ni importa automáticamente la tabla ni el archivo de origen. Se conserva la revisión manual de homónimos y el permiso/crédito de análisis de escaneos. No se comparten documentos automáticamente por archivarlos.'
 for a in supp['articles']:
  if a['id']=='final-20235-enrollment':
   if enrollmentAssist not in a['steps']:a['steps'].append(enrollmentAssist)
@@ -80,6 +80,22 @@ for a in supp['articles']:
  if a['id']=='review-20236-custom-class':
   if adds['assist-data'][0] not in a['steps']:a['steps'].append(adds['assist-data'][0])
   add_source(a,'web/js/core/assist-custom-class.js','export function createAssistCustomClass')
+share='Si el intercambio federativo privado está habilitado, Dirección o Secretaría puede solicitar acceso a un documento exacto del expediente de un socio adulto vinculado, para revisión de licencia con una federación de afiliación bilateral vigente. El titular revisa ese documento y acepta ese destinatario y finalidad concretos; después el club confirma el acceso. La federación autorizada ve solo ese documento, no el expediente ni el censo del club. El acceso habilitado dura hasta 30 días y puede revocarse antes; no es prueba de envío ni de descarga. No hay enlace público permanente. Las copias ya descargadas no se pueden retirar a distancia. No aplica a menores ni a fichas sin cuenta vinculada.'
+for a in supp['articles']:
+ if a['id']=='final-20235-federation-files':
+  a['steps']=[x.replace('No valida licencias ni comparte datos con la federación.','No valida licencias ni comparte datos automáticamente con la federación.').replace('No se envían documentos a federación desde este flujo.','No se comparten documentos automáticamente por archivarlos.') for x in a['steps']]
+  a['checks']=[x.replace('No compartir datos con la federación; lectura de escaneo condicionada a créditos y permiso.','No compartir datos sin concesión específica vigente; lectura de escaneo condicionada a créditos y permiso.') for x in a['checks']]
+  if share not in a['steps']:a['steps'].append(share)
+  add_source(a,'web/js/modules/federation-document-share.js','export function mountFederationShare')
+creditCounter='En el chat de una cuenta autenticada, el contador de créditos consulta el saldo real del espacio activo. Si no se puede recuperar, indica que no está disponible; no simula saldo. Puedes abrir el detalle para revisar permiso y revocarlo. Escribe la petición en lenguaje natural; Assist pregunta lo que falta y prepara la acción sin repetir carteles de modo o de consumo en cada turno. El uso de créditos de gestión exige autorización válida del espacio; la revisión y confirmación de las acciones, y los permisos específicos de análisis o transferencia de archivos, se mantienen. La consulta gratuita sin IA no cobra créditos.'
+for a in supp['articles']:
+ if a['id']=='supplement-040':
+  a['steps']=[x.replace('Selecciona una tarea según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.','Escribe tu petición según la identidad y el rol activo; una instrucción inequívoca puede abrir la propuesta. Revisa los datos antes de confirmar.') for x in a['steps']]
+  if creditCounter not in a['steps']:a['steps'].append(creditCounter)
+  add_source(a,'web/js/ui/usage-help.js','function quotaLine()')
+ if a['id']=='final-20235-federation-files':
+  preview='Revisa el contenido privado original en la vista verificable de PDF completo e imagen válida antes de aceptar la concesión. Si no se puede renderizar el documento o está dañado, no autorices su acceso desde esa vista.'
+  if preview not in a['steps']:a['steps'].append(preview)
 by_title={a['title']:a for a in supp['articles']}
 for g in web['guides']:
  for x in g.get('explanations',[]):
@@ -89,7 +105,7 @@ for g in web['guides']:
 for a in master['articles']+supp['articles']:
  for s in a['sources']:refresh(s)
 modules={m['path']:m for m in inventory['modules']};paths=sorted(p.relative_to(root).as_posix() for p in (root/'web/js/modules').glob('*.js'))
-new_ids={'web/js/modules/nutrition-20236.js':['member-profile','profile-public','tracking'],'web/js/modules/nutrition-report-explorer.js':['member-profile','profile-public','tracking']}
+new_ids={'web/js/modules/nutrition-20236.js':['member-profile','profile-public','tracking'],'web/js/modules/nutrition-report-explorer.js':['member-profile','profile-public','tracking'],'web/js/modules/federation-document-share.js':['documents','profile-federation','member-profile']}
 for p in paths:
  m=modules.get(p);digest=fp(p);txt=(root/p).read_text()
  if m and m['sha256']==digest:continue

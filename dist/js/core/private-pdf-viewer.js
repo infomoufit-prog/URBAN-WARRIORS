@@ -3,7 +3,7 @@
 const vendor=new URL('../../assets/vendor/pdfjs-6.5.438/',import.meta.url);
 const MAX_BYTES=25*1024*1024,MAX_PIXELS=2500000;
 function element(tag,text,cls){const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;}
-export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=>true,L=s=>s,downloadEnabled=true,externalDownloadEnabled=false}={}){
+export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=>true,L=s=>s,downloadEnabled=true,externalDownloadEnabled=false,onPageRendered=()=>{}}={}){
  const area=element('section',null,'kx-private-pdf-viewer');
  const actions=element('div',null,'row-actions'),download=element('a',L('Descargar PDF'),'btn btn-primary');
  const prev=element('button',L('Anterior'),'btn btn-ghost'),next=element('button',L('Siguiente'),'btn btn-ghost');
@@ -12,7 +12,7 @@ export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=
  const canvas=element('canvas');canvas.style.cssText='width:100%;height:auto;max-width:760px;margin:12px auto;background:#fff';canvas.hidden=true;
  prev.type=next.type='button';prev.disabled=next.disabled=true;
  download.download=String(filename).replace(/[^a-zA-Z0-9._-]/g,'_').slice(0,100).replace(/\.pdf$/i,'')+'.pdf';
- download.hidden=true;actions.append(download,prev,counter,next);area.append(actions,status,canvas);host.append(area);
+ download.hidden=true;if(!downloadEnabled)download.style.setProperty('display','none','important');actions.append(download,prev,counter,next);area.append(actions,status,canvas);host.append(area);
  let closed=false,url,port,worker,task,pdf,renderTask,timer,number=1,painting=false;
  let failed=false;const active=()=>!closed&&host.isConnected&&valid();
  const release=()=>{clearTimeout(timer);try{renderTask?.cancel()}catch{}try{task?.destroy()?.catch(()=>{})}catch{}try{worker?.destroy()}catch{}port?.terminate();};
@@ -28,7 +28,7 @@ export function mountPrivatePdfViewer(host,blob,{filename='kombax.pdf',valid=()=
    renderTask=page.render({canvas,canvasContext:canvas.getContext('2d',{alpha:false}),viewport,annotationMode:0});
    await renderTask.promise;if(!active()||failed)return;
    number=n;canvas.hidden=false;counter.textContent=number+' / '+pdf.numPages;status.textContent='';
-   prev.disabled=number<=1;next.disabled=number>=pdf.numPages;
+   prev.disabled=number<=1;next.disabled=number>=pdf.numPages;try{onPageRendered(number,pdf.numPages);}catch{}
   }catch{fail()}finally{painting=false;page?.cleanup();}
  }
  prev.onclick=()=>paint(number-1);next.onclick=()=>paint(number+1);
