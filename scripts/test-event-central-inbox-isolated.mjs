@@ -15,6 +15,12 @@ insert into public.kombax_account_private_r117 values('${id(10)}','1990-01-01'),
 insert into public.kombax_eventos_publicos values('${id(1)}','OPEN','publicado','publico',now(),'public',now()),('${id(2)}','PRIVATE','publicado','publico',now(),'club',now()),('${id(3)}','OTHER','publicado','publico',now(),'public',now());
 `);
 await db.exec(readFileSync(new URL('../supabase/deploy/core_2027_event_information_groups_REVIEW.sql',import.meta.url),'utf8'));
+await db.exec(`ALTER TABLE public.kombax_eventos_publicos ADD COLUMN creado_por uuid, ADD COLUMN creador_tipo text, ADD COLUMN creador_club_id uuid, ADD COLUMN creador_perfil_directo_id uuid;
+UPDATE public.kombax_eventos_publicos SET creado_por='${id(10)}',creador_tipo='club',creador_club_id='${id(20)}' WHERE id='${id(1)}';
+CREATE TABLE kx_event_work_r321.self_activated_events(event_id uuid,creator uuid,subject_type text,subject_id uuid);
+CREATE FUNCTION kx_event_work_r321.adult(uuid) RETURNS boolean LANGUAGE sql STABLE AS $$SELECT kx_event_information_private.adult($1)$$;
+CREATE FUNCTION kx_event_work_r321.event_open(uuid) RETURNS boolean LANGUAGE sql STABLE AS $$SELECT $1='${id(1)}'::uuid$$;
+CREATE FUNCTION kx_event_work_r321.eligible_creator_20233(uuid,uuid,text,uuid) RETURNS boolean LANGUAGE sql STABLE AS $$SELECT $1='${id(1)}'::uuid AND $2='${id(10)}'::uuid AND $3='club' AND $4='${id(20)}'::uuid$$;`);
 const migration=readFileSync(new URL('../supabase/deploy/core_2027_event_inbox_subject_20234_REVIEW.sql',import.meta.url),'utf8');
 // Fixture substitutes the audited production dependencies; the immutable preflight
 // checks exact source hashes in production. Only the preflight is omitted here.
