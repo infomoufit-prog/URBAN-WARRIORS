@@ -29,7 +29,7 @@ await renderFinance();(await import('/js/ui/usage-help.js')).installUsageHelp({c
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   if(process.env.KX_MUSE_FINANCE_CAPTURES){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(process.env.KX_MUSE_FINANCE_CAPTURES,'finance-register-'+width+'.png')});}
   await page.locator('#finance-register-oneoff').click();await page.waitForSelector('.kx-collection-form');assert.equal(await page.locator('#finance-register[open]').count(),0);
-  assert.equal(await page.locator('.kx-collection-form select[name=method] option[value=card]').count(),0);
+  assert.equal(await page.locator('.kx-collection-form select[name=method] option[value=card]').evaluate(e=>e.disabled),true);
   assert.ok(await page.locator('#modal-layer .modal').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
   await page.waitForSelector('#modal-layer [data-assist-modal-entry] button');assert.equal(await page.locator('#kx-usage-help-root').count(),1);
   await page.locator('#modal-layer [data-assist-modal-entry] button').click();await page.waitForSelector('#modal-layer #kx-usage-help-panel:not([hidden])');

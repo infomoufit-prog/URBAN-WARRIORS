@@ -312,3 +312,7 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
  #kx-usage-help-root [data-help-composer] textarea{min-height:44px;max-height:72px;margin:0}
  #kx-usage-help-root [data-help-composer] .kx-help-composer-actions{margin:0}
 }
+
+/* Session credit indicator: compact, non-blocking, keyboard accessible. */
+#kx-usage-help-root .kx-help-credit-chip{flex:0 1 36%;min-width:0;max-width:145px;border:1px solid #b56cff66;border-radius:9px;padding:4px 6px;background:#28213a;color:#eee4ff;font-size:10px;line-height:1.3;overflow-wrap:anywhere;white-space:normal;cursor:pointer}
+#kx-usage-help-root .kx-help-credit-chip:disabled{opacity:.9;cursor:default}

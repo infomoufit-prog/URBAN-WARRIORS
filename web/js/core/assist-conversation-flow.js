@@ -57,6 +57,16 @@ export function extractFinanceFields(request){
  if(!raw.amount&&!out.amount&&figures.length===1)out.amount=figures[0][1].replace(',','.');
  const natural=value.match(/^(?:crea|crear|prepara|registra|genera)\s+(?:un\s+)?(?:cargo|cobro)\s+(?:puntual\s+)?de\s+\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|euros?|EUR)\s+(?:a|para)\s+(?:(?:el\s+)?(?:alumno|socio|cliente)\s+)?([^;\n,]{1,100}?)\s+(?:por|en concepto de)\s+([^;\n]{1,160})$/i);
  if(natural&&!/\b(?:y luego|despu[eé]s|tamb[ié]n|y (?:crea|registra|prepara|env[ií]a))\b/i.test(value)){if(!out.buyerHint&&validText(natural[1],100))out.buyerHint=natural[1].trim();if(!out.concept&&validText(natural[2],160))out.concept=natural[2].trim();}
+ // Safe recipient-first and concept-first phrasing, with a single amount and
+ // no chained instructions. The hint is NOT an identity; selection and review
+ // still require an exact member from the authorized club.
+ if(figures.length===1&&!/\b(?:y luego|despu[eé]s|tamb[ié]n|y (?:crea|registra|prepara|env[ií]a)|no|nunca)\b/i.test(value)){
+  const recipientFirst=value.match(/^(?:crea|crear|prepara|registra|genera|programa)\s+(?:un[ao]?\s+)?(?:cargo|cobro|cuota)\s+(?:(?:puntual|mensual|recurrente)\s+)?(?:a|para)\s+(?:(?:el|la)\s+)?(?:(?:alumno|alumna|socio|socia|cliente)\s+)?([^;,\n]{1,100}?)\s+de\s+\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|euros?|EUR)\s+(?:por|en concepto de)\s+([^;,\n]{1,160})$/i);
+  const conceptFirst=value.match(/^(?:crea|crear|prepara|registra|genera|programa)\s+(?:un[ao]?\s+)?(?:cargo|cobro|cuota)\s+(?:(?:puntual|mensual|recurrente)\s+)?de\s+\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|euros?|EUR)\s+(?:por|en concepto de)\s+([^;,\n]{1,160}?)\s+(?:a|para)\s+(?:(?:el|la)\s+)?(?:(?:alumno|alumna|socio|socia|cliente)\s+)?([^;,\n]{1,100})$/i);
+  const buyer=recipientFirst?.[1]||conceptFirst?.[2],concept=recipientFirst?.[2]||conceptFirst?.[1];
+  if(!out.buyerHint&&validText(buyer,100))out.buyerHint=buyer.trim();
+  if(!out.concept&&validText(concept,160))out.concept=concept.trim();
+ }
  return out;
 }
 

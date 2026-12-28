@@ -672,7 +672,7 @@ async function boot(){
     },
     onError:setError
   });
-  window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(!after?.club_id){renderGatewayRoot();return;}if(before.rol!==after.rol||before.club_id!==after.club_id)renderShell();else notificationPoller?.trigger();});
+  window.addEventListener('focus',async()=>{if(!state.session?.club_id||state.session.support_mode)return;const before=state.session;const after=await backend.refreshClubAccess();if(state.session!==after)return;if(!after?.club_id){closeModal();renderGatewayRoot();return;}if(before!==after){closeModal();renderClubSessionOrLegal();}else notificationPoller?.trigger();});
   try{
     const restoreStarted=performance.now();
     const session=await backend.restore().finally(()=>recordMaintenanceDuration('kx:session-restore',restoreStarted));
