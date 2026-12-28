@@ -45,6 +45,7 @@ jobs:
           node scripts/test-qr-reader-center-browser.cjs
           node scripts/test-credential-qr-reader-browser.cjs
           node scripts/test-event-ticket-camera-browser.cjs
+          node scripts/test-club-link-existing-member-browser.cjs
       - uses: actions/upload-artifact@v4
         if: success()
         with:

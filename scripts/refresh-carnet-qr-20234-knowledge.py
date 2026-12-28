@@ -32,6 +32,9 @@ card_steps=[
  'Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.'
 ]
 qr_step='En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.'
+link_steps=['El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.',
+ 'Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.',
+ 'Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.']
 replace_old={
  'En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.':'En Alumnos, el Carnet privado del club pertenece al socio activo del propio club, con autorización vigente; los datos deportivos y la foto son opcionales. No es Sport ID ni la ficha deportiva pública.',
  'El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.':'El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.'
@@ -49,13 +52,18 @@ for a in master['articles']:
   if qr_step not in a['steps']:a['steps'].append(qr_step)
   add_source(a,'web/js/ui/qr-reader-center.js','export function openQrReaderCenter()')
  if g=='privacy':add_source(a,'web/js/ui/club-card.js','function mountClubCards')
+ if g in ('students','enrollments'):
+  for step in link_steps:
+   if step not in a['steps']:a['steps'].append(step)
+  add_source(a,'web/js/ui/club-member-link-resolution.js','export function openMemberClubLinkResolution')
+  add_source(a,'supabase/deploy/core_2027_club_link_existing_member_REVIEW.sql','CREATE OR REPLACE FUNCTION public.app_kombax_club_link_resolve_r307')
 for a in supp['articles']:
  for s in a['sources']:refresh(s)
  if a.get('id')=='supplement-20232-022':
   a['steps']=[qr_step]+[x for x in a['steps'] if x!=qr_step];add_source(a,'web/js/ui/qr-reader-center.js','async function tickets')
 for g in web['guides']:
  a=next((x for x in master['articles'] if x['guide_id']==g['id']),None)
- if a and g['id'] in {'students','member-profile','privacy','events','profile-events','events-create'}:g['steps']=a['steps']
+ if a and g['id'] in {'students','enrollments','member-profile','privacy','events','profile-events','events-create'}:g['steps']=a['steps']
  for e in g.get('explanations',[]):
   if e['title']=='Entrada con QR único y control de acceso':e['steps']=next(x['steps'] for x in supp['articles'] if x.get('id')=='supplement-20232-022')
 modules={m['path']:m for m in inventory['modules']}
@@ -71,5 +79,5 @@ for p,d in [(mp,master),(sp,supp),(wp,web),(ip,inventory)]:save(p,d)
 doc=root/'docs/GUIA_MAESTRA_KOMBAX_R278.md';marker='## Carnet privado y lector QR · 20234';prior=doc.read_text().split(marker)[0].rstrip()
 for old,new in replace_old.items():prior=prior.replace(old,new)
 prior=prior.replace('En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento, matrícula vigente y consentimiento.','En Crear carnets, selecciona al alumno y revisa los requisitos: acceso activo, fecha de nacimiento y consentimiento. La disciplina, grupo y grado no son obligatorios.')
-doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[qr_step])+'\n',encoding='utf-8')
+doc.write_text(prior+'\n\n'+marker+'\n\n'+'\n\n'.join(card_steps+[qr_step]+link_steps)+'\n',encoding='utf-8')
 print(f"{len(master['articles'])+len(supp['articles'])} temas revisados; carnet privado y lector QR.")

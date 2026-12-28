@@ -177,7 +177,10 @@
       "steps": [
         "Abre Solicitudes y revisa los datos enviados.",
         "Comprueba identidad, contacto y datos deportivos requeridos.",
-        "Aprueba o rechaza según el procedimiento del club."
+        "Aprueba o rechaza según el procedimiento del club.",
+        "El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.",
+        "Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.",
+        "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club."
       ],
       "checks": [
         "Comprueba si la persona ya tiene cuenta antes de crear otra.",
@@ -199,13 +202,23 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70",
-          "line": 149
+          "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
+          "line": 150
         },
         {
           "path": "web/js/modules/portal.js",
           "sha256": "524939727e5d5839d0ae4da9400689a3dc5bbecc881deefcb554992e3d888c52",
           "line": 101
+        },
+        {
+          "path": "web/js/ui/club-member-link-resolution.js",
+          "line": 21,
+          "sha256": "eca19378590562a8d732ec8449e3f1f5fe5a6e7a3d2b7bcd4e888ef25c9dc4be"
+        },
+        {
+          "path": "supabase/deploy/core_2027_club_link_existing_member_REVIEW.sql",
+          "line": 18,
+          "sha256": "a323baee286a5e16f1efd98739d9cb0df72353bd52ab08418671cc9f56fb1169"
         }
       ],
       "review_status": "source_reviewed",
@@ -241,7 +254,10 @@
         "Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.",
         "Gestionar vigencia y QR es una sección separada. Si necesitas un QR verificable, prepara el QR opcional y confirma la operación correspondiente; un QR anterior deja de ser válido al sustituirlo. Revocar nunca forma parte de Guardar carnet.",
         "Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.",
-        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso."
+        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club (solo gestor autorizado del club activo) o Entradas de Events. Activa la cámara voluntariamente o usa el código manual. Para entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
+        "El alta administrativa en Personas permite guardar nombre y apellidos sin correo, fecha de nacimiento, disciplina, grupo ni tarifa. El teléfono es opcional; completa la ficha existente después sin crear otra. Activar acceso personal exige cuenta y requisitos de edad/representación verificados.",
+        "Al aprobar una solicitud de vinculación directa, el gestor autorizado selecciona Vincular a ficha existente o Crear ficha nueva. Busca por nombre, teléfono o correo dentro del propio club, revisa las coincidencias y confirma la identidad exacta. La misma ficha conserva su historial de asistencia, matrículas, documentos y cargos; no se fusiona por nombre automáticamente.",
+        "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -272,8 +288,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70",
-          "line": 81
+          "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
+          "line": 82
         },
         {
           "path": "web/js/modules/portal.js",
@@ -314,6 +330,16 @@
           "path": "web/js/ui/qr-reader-center.js",
           "line": 23,
           "sha256": "b86a063892aa415a15b899843b3bca77087b77f12f1c0fe3f69cb5e1494aa321"
+        },
+        {
+          "path": "web/js/ui/club-member-link-resolution.js",
+          "line": 21,
+          "sha256": "eca19378590562a8d732ec8449e3f1f5fe5a6e7a3d2b7bcd4e888ef25c9dc4be"
+        },
+        {
+          "path": "supabase/deploy/core_2027_club_link_existing_member_REVIEW.sql",
+          "line": 18,
+          "sha256": "a323baee286a5e16f1efd98739d9cb0df72353bd52ab08418671cc9f56fb1169"
         }
       ],
       "review_status": "source_reviewed",
@@ -478,8 +504,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70",
-          "line": 39
+          "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
+          "line": 40
         }
       ],
       "review_status": "source_reviewed",
@@ -952,8 +978,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "465fb35a3440ba59970726390c15ec41d86052aa07619788b12047b5491289dd",
-          "line": 1333
+          "sha256": "75d0576243973d66e9a3796de9f44879e69845dda7154f0139b6b95a0f67af94",
+          "line": 1335
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -3263,8 +3289,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "465fb35a3440ba59970726390c15ec41d86052aa07619788b12047b5491289dd",
-          "line": 1261
+          "sha256": "75d0576243973d66e9a3796de9f44879e69845dda7154f0139b6b95a0f67af94",
+          "line": 1263
         }
       ],
       "review_status": "source_reviewed",

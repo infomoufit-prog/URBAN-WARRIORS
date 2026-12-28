@@ -2468,20 +2468,20 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "3d33284ae1163791bf282211f7a07fa71b4263aeba79b5db0f94fa36e96adb70",
-      "lines": 201,
+      "sha256": "d6f334fea51c32d67be98f705fa1033def3457c61526a59bab1b5e43f385087a",
+      "lines": 202,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 39
+          "line": 40
         },
         {
           "name": "renderMembers",
-          "line": 81
+          "line": 82
         },
         {
           "name": "renderEnrollments",
-          "line": 149
+          "line": 150
         }
       ],
       "repositories": [
@@ -2514,6 +2514,7 @@
         "../core/invitations.js",
         "./customer-operations.js",
         "../ui/member-enrollment-picker.js",
+        "../ui/club-member-link-resolution.js",
         "../core/member-enrollment.js"
       ],
       "guide_ids": [
