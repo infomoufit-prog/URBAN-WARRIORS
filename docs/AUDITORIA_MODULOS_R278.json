@@ -4103,7 +4103,7 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+      "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
       "lines": 251,
       "exports": [
         {

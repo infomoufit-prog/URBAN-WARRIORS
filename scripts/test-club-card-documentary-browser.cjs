@@ -77,13 +77,13 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
     default:throw Error('Unexpected '+name);
     }
    }
-   function open(which,roleName='direccion'){
+   function open(which,roleName='direccion',holderPrivacy=false){
     controller?.dispose();mode=which;state.selectedSocioId=which==='portal'?socio:null;
     const owner=which==='owner',global=owner||which==='withdrawal';
     state.session={id:user,scope:owner?'platform-admin':'kombax',rol:global?'kombax':roleName,active_club_role:global?null:roleName,club_id:global?null:club,club:global?null:branding,platform_admin:owner,platform_level:owner?'owner':null};
     client.session={access_token:'fixture-no-network',user:{id:user}};
     const root=document.getElementById('mount');
-    controller=owner?mountClubCardOwner(root,{rpc}):which==='withdrawal'?mountClubCardWithdrawals(root,{rpc}):mountClubCards(root,{mode:which,socio:which==='portal'?socio:null,rpc});
+    controller=owner?mountClubCardOwner(root,{rpc}):which==='withdrawal'?mountClubCardWithdrawals(root,{rpc}):mountClubCards(root,{mode:which,socio:which==='portal'?socio:null,rpc,holderPrivacy});
     return Boolean(controller);
    }
    window.qa={open,writes,rpcCalls,setDocumentEnabled:x=>{documentEnabled=x;},documentArgs:()=>documentArgs,setEligibility:x=>{eligibility=x;},getToken:()=>token,denyPrint:()=>{deniedCheck=true;},allowPrint:()=>{deniedCheck=false;},denyPortrait:()=>{deniedPortrait=true;},allowPortrait:()=>{deniedPortrait=false;},setCross:x=>{cross=x;},clearConsent:()=>{consentState='missing';consentVersion=0;printConsent=false;portraitConsent=false;},setNoPrint:()=>{printConsent=false;},setCardForPrint:()=>{consentState='approved';printConsent=true;issue();},newDelay:()=>{let resolve;wait=new Promise(r=>resolve=r);return window.qa.finishDelay=()=>{wait=null;resolve();};},switchAccount:()=>{state.session={...state.session,id:other};client.session={...client.session,user:{id:other}};window.dispatchEvent(new CustomEvent(accountContextChanged));}};
@@ -102,7 +102,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
   const noOverflow=async()=>{assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'page overflow');assert.ok(await page.locator('#mount').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'module overflow');};
 
   await ready('[data-cc-action="member"]');await click('member');await ready('[data-cc-action="refresh"]');assert.equal(await page.locator('[data-cc-documentary]').count(),0);
-  await page.evaluate(()=>{window.qa.setDocumentEnabled(true);window.qa.open('portal','alumno');});await ready('[data-cc-action="allow"]');assert.equal(await page.locator('[data-cc-documentary]').count(),0);
+  await page.evaluate(()=>{window.qa.setDocumentEnabled(true);window.qa.open('portal','alumno');});await ready('[data-cc-student-card]');assert.equal(await page.locator('[data-cc-view] input,[data-cc-documentary],[data-cc-action="allow"]').count(),0);await page.evaluate(()=>window.qa.open('portal','alumno',true));await ready('[data-cc-action="allow"]');assert.equal(await page.locator('[data-cc-documentary]').count(),0);
   await page.evaluate(()=>window.qa.open('manager'));await ready('[data-cc-action="member"]');await click('member');await ready('[data-cc-documentary]');await noOverflow();
   const form=page.locator('[data-cc-documentary]'),submit=form.locator('button[type="submit"]');
   assert.equal(await submit.isDisabled(),true);assert.equal(await form.locator('[name=private]').isChecked(),false);assert.equal(await form.locator('[name=print]').isChecked(),false);assert.equal(await form.locator('[name=portrait]').isDisabled(),true);
@@ -112,7 +112,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
   const args=await page.evaluate(()=>window.qa.documentArgs());assert.equal(args.p_document_ref,generated);assert.equal(args.p_signed_on,'2026-01-01');assert.equal(args.p_confirm,true);assert.equal(args.p_print,true);assert.equal(args.p_portrait,true);assert.equal(args.p_private,true);assert.equal(args.p_club,id(1));assert.equal(args.p_socio,id(2));
   assert.equal(await page.evaluate(()=>window.qa.writes.filter(x=>x==='kx_club_card_documentary_record_v1').length),1);
   assert.equal(await page.locator('input[type=file]').count(),0);await page.locator('[data-cc-enrollment] details summary').click();await page.locator('[data-cc-enrollment] select').selectOption(id(6));await page.locator('[data-cc-enrollment] button').click();await ready('[data-cc-photo]');await noOverflow();
-  await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-action="withdraw"]');assert.equal(await page.locator('[data-cc-documentary]').count(),0);assert.match(await page.locator('[data-cc-view]').textContent(),/No es una aceptación digital del titular/);
+  await page.evaluate(()=>window.qa.open('portal','alumno',true));await ready('[data-cc-action="withdraw"]');assert.equal(await page.locator('[data-cc-documentary]').count(),0);assert.match(await page.locator('[data-cc-view]').textContent(),/No es una aceptación digital del titular/);
   assert.equal(external,0);await page.close();console.log('PASS '+width+' exact manager documentary form, unchecked optional scope, no duplicate, photo enabled with explicit scope, holder withdrawal');
  }
  }finally{await browser.close();}

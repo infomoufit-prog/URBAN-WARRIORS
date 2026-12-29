@@ -106,7 +106,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 112,
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e"
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35"
         }
       ],
       "review_status": "source_reviewed"
@@ -1758,7 +1758,8 @@
         "Cuando la nueva emisión desde inscripción firmada esté habilitada, abre Mi Club → Personas → ficha privada del alumno → Carnet privado del club. Si la matrícula contiene el alcance vigente de carnet, impresión y QR, verás «Crear carnet desde inscripción firmada». No hace falta pedir otra autorización para ese mismo alcance. Se guardará con un identificador automático; el QR privado se genera para un miembro vinculado elegible. No es obligatorio elegir grupo ni foto. Solo usa o sustituye una foto si existe autorización de imagen separada vigente; si falta, guarda sin foto y consulta únicamente el alcance faltante. Una matrícula anterior no amplía automáticamente los permisos y conserva su validez anterior. La revocación sigue disponible y nunca se publica este carnet.",
         "Cuando la nueva edición de foto del carnet privado esté habilitada, Dirección/Secretaría abre el carnet del socio, selecciona una imagen y pulsa Guardar foto junto a la vista previa; no necesita cambiar el diseño. Solo se conserva una foto digital en almacenamiento privado si la autorización de imagen y el servicio de almacenamiento están vigentes. Sin foto o sin QR sigue siendo posible imprimir un carnet privado cuando el alcance de impresión lo permite; el QR para ficha vinculada elegible es opcional, nunca se emite para una ficha sin cuenta. La foto temporal de impresión no es una foto guardada y no se conserva al salir. No se repiten permisos ya válidos ni se amplían al publicar.",
         "Cuando la convalidación federativa del carnet privado esté habilitada, el gestor de club puede solicitarla únicamente para un carnet y una licencia federativa activa, vigente, verificada y correspondiente exactamente a dicho alumno, con afiliación activa. La federación emisora, desde Licencias, puede aprobar, rechazar o revocar si dispone de los permisos adecuados. Una licencia no convalida por sí sola el carnet. El sello de texto solo aparece en la copia con QR tras comprobar una aprobación vigente; no es una licencia, no expone documentos, no modifica los colores y no crea acceso público. Los menores requieren la credencial federativa vigente autorizada según el flujo existente. No está habilitada por defecto.",
-        "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo."
+        "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
+        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado."
       ],
       "checks": [
         "No publiques el carnet interno ni uses QR como requisito de creación; el QR de verificación no concede acceso."
@@ -1771,8 +1772,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 386,
-          "sha256": "1c2a0f63292344384d99de7ba543e497f5a1a663769c610029b447d67ba95a8f"
+          "line": 398,
+          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
         },
         {
           "path": "web/js/modules/member-sport-record-holder.js",
@@ -2405,8 +2406,8 @@
       "sources": [
         {
           "path": "web/js/ui/club-card.js",
-          "line": 386,
-          "sha256": "1c2a0f63292344384d99de7ba543e497f5a1a663769c610029b447d67ba95a8f"
+          "line": 398,
+          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",

@@ -41,7 +41,7 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         },
         {
@@ -209,7 +209,7 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         },
         {
@@ -306,7 +306,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         },
         {
@@ -326,8 +326,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 364,
-          "sha256": "1c2a0f63292344384d99de7ba543e497f5a1a663769c610029b447d67ba95a8f"
+          "line": 366,
+          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -1615,7 +1615,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         },
         {
@@ -1821,7 +1821,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 148,
-          "sha256": "1c2a0f63292344384d99de7ba543e497f5a1a663769c610029b447d67ba95a8f"
+          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1870,7 +1870,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         }
       ],
@@ -1911,7 +1911,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         },
         {
@@ -1959,7 +1959,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         },
         {
@@ -2264,7 +2264,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         },
         {
@@ -2314,7 +2314,7 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+          "sha256": "7a38b5dd1bd5b0c8a5fb0751307f22a238d5602e7ff7d8d0684e4db23ccf0e35",
           "line": 108
         }
       ],
@@ -2344,7 +2344,7 @@
         "Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.",
         "El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.",
         "Al aceptar una invitación personal de club, puedes autorizar el carnet privado y su copia imprimible en la misma pantalla de vinculación. No es requisito para entrar al club. Si no autorizaste en esa ocasión, puedes hacerlo desde Mi perfil posteriormente.",
-        "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Carnet privado del club, revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto se procesa en el dispositivo y no se conserva en Storage.",
+        "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Seguridad y acceso → Privacidad del carnet del club (alumno) o Carnet privado del club (tutor), revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto se procesa en el dispositivo y no se conserva en Storage.",
         "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket.",
         "En KOMBAX Sport ID físico, Elegir foto se muestra junto a la vista previa. El diseño oficial verde es fijo para los tres niveles: no se personalizan sus colores. El nivel, QR y verificación se mantienen independientes. La foto local no cambia el avatar ni se publica.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con identificador interno generado automáticamente y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
@@ -2361,7 +2361,8 @@
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto en su propia ficha puede abrirlo desde Mi perfil, y un Competidor adulto desde sus accesos de actividad. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF se genera del periodo autorizado completo, no del filtro temporal de la vista. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
-        "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo."
+        "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
+        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2414,8 +2415,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 364,
-          "sha256": "1c2a0f63292344384d99de7ba543e497f5a1a663769c610029b447d67ba95a8f"
+          "line": 366,
+          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",

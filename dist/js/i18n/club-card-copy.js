@@ -93,6 +93,15 @@ it.push('File inutilizzati','Elimina uno stemma inutilizzato. Logo del profilo e
 de.push('Ungenutzte Dateien','Ungenutztes Wappen dauerhaft löschen. Profillogos und verwendete Wappen sind geschützt.','Liste nicht verfügbar. Vor erneutem Versuch aktualisieren.','Datei löschen','Diese ungenutzte Vereinsdatei endgültig löschen?');
 th.push('ไฟล์ที่ไม่ใช้','ลบตราที่ไม่ได้ใช้อย่างถาวร โลโก้โปรไฟล์และตราที่ใช้อยู่จะได้รับการปกป้อง','ไม่สามารถโหลดรายการ โปรดรีเฟรชก่อนลองใหม่','ลบไฟล์','ลบไฟล์ตราสโมสรที่ไม่ได้ใช้นี้อย่างถาวรหรือไม่');
 fil.push('Mga file na hindi ginagamit','Permanenteng alisin ang hindi ginagamit na sagisag. Protektado ang profile logo at sagisag na ginagamit.','Hindi makuha ang listahan. I-refresh bago subukan muli.','Burahin ang file','Permanenteng burahin ang hindi ginagamit na file ng club?');
+keys.push('holderPrivacy','holderIntro','holderPending','holderPendingHint','holderUnavailableHint');
+es.push('Privacidad del carnet del club','Consulta tu carnet emitido por tu club.','Pendiente de emisión por tu club','Cuando tu club emita el carnet, aparecerá aquí. No tienes que editar ni confirmar nada.','Consulta con tu club si necesitas ayuda con el carnet.');
+en.push('Club card privacy','View the card issued by your club.','Awaiting issue by your club','Your card will appear here when the club issues it. No editing or confirmation is needed.','Contact your club if you need help with your card.');
+fr.push('Confidentialité de la carte du club','Consultez la carte émise par votre club.','Émission en attente par votre club','La carte apparaîtra ici après émission par le club. Aucune modification ni confirmation requise.','Contactez votre club si vous avez besoin d’aide.');
+pt.push('Privacidade do cartão do clube','Consulte o cartão emitido pelo clube.','A aguardar emissão pelo clube','O cartão aparecerá quando for emitido pelo clube. Não precisa editar nem confirmar.','Contacte o clube se precisar de ajuda.');
+it.push('Privacy della tessera del club','Consulta la tessera emessa dal club.','In attesa di emissione dal club','La tessera apparirà dopo l’emissione. Non devi modificare né confermare nulla.','Contatta il club per assistenza.');
+de.push('Datenschutz der Vereinskarte','Sieh die vom Verein ausgestellte Karte an.','Ausstellung durch den Verein ausstehend','Die Karte erscheint nach Ausstellung durch den Verein. Keine Bearbeitung oder Bestätigung nötig.','Wende dich bei Fragen an deinen Verein.');
+th.push('ความเป็นส่วนตัวของบัตรสโมสร','ดูบัตรที่ออกโดยสโมสร','รอสโมสรออกบัตร','บัตรจะปรากฏที่นี่เมื่อสโมสรออกบัตร ไม่ต้องแก้ไขหรือยืนยัน','ติดต่อสโมสรหากต้องการความช่วยเหลือเกี่ยวกับบัตร');
+fil.push('Privacy ng card ng club','Tingnan ang card na inisyu ng club.','Hinihintay ang pag-isyu ng club','Lalabas dito ang card kapag inisyu ng club. Hindi kailangang mag-edit o magkumpirma.','Makipag-ugnayan sa club kung kailangan ng tulong.');
 export const clubCardLocales=Object.freeze({es,en,fr,pt,it,de,th,fil});
 export const clubCardKeys=Object.freeze(keys);
 export function clubCardCopy(key,locale=getLocale()){const i=keys.indexOf(key);return i<0?'':(clubCardLocales[locale]||es)[i]||es[i]||'';}
