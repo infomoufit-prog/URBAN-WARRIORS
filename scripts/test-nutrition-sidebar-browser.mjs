@@ -13,7 +13,7 @@ let checks=0;const ok=(x,m)=>{assert.ok(x,m);checks++;};
 try{
 for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],[390,844],[430,932],[844,390],[768,1024],[1280,900]])){
  const f=await makeNutritionFixture({forceCivilMismatch:true}),{db,act,q,id,A,B,MIN,COACH,C,D,M,OM,YM,COMP,CP,PREP,PREP2}=f;
- const page=await launch.newPage({viewport:{width,height},locale:'es-ES',acceptDownloads:true,serviceWorkers:'block'});let actor=A,external=0,nutritionCalls=0;
+ const page=await launch.newPage({viewport:{width,height},locale:'es-ES',acceptDownloads:true,serviceWorkers:'block'});let actor=A,external=[],nutritionCalls=0;
  await page.context().addInitScript(()=>{window.print=()=>{document.documentElement.dataset.qaPrint='yes';};});
  try{
  await page.exposeFunction('nutritionSql',async(name,args)=>{
@@ -21,7 +21,7 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
   const keys=rpcArgs[match[1]],values=keys.map(k=>k==='p_data'?JSON.stringify(args[k]):args[k]??null),params=keys.map((k,i)=>'$'+(i+1)+(k==='p_data'?'::jsonb':'')).join(',');
   await act(actor);return q('public.'+name+'('+params+')',values);
  });
- await page.context().route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1'){external++;return r.abort();}
+ await page.context().route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1'){external.push({method:r.request().method(),host:u.hostname,path:u.pathname});return r.abort();}
  if(u.pathname==='/js/app.js')return r.fulfill({body:isolatedAppSource,contentType:'text/javascript'});
  if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"><main id="main-view"></main></div></body></html>'});const file=path.resolve(root,'.'+u.pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:file,contentType:/\.m?js$/.test(u.pathname)?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
  await page.goto('http://127.0.0.1:4197/');
@@ -34,6 +34,8 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
   function session(a,role='alumno',club=C){
    state.session={id:a,club_id:club,scope:club?'club':'kombax',rol:role,roles:[role],nombre:'DEMO',club:club?{id:club,nombre:'Club DEMO'}:null};client.session={user:{id:a},access_token:'DEMO-only'};state.selectedSocioId=M;document.getElementById('app').innerHTML='<main id="main-view"></main>';window.dispatchEvent(new Event('kombax-identity-changed'));
   }
+  // Explicit synthetic boundary: unrelated REST/storage/auth transport must never leave the browser. Nutrition RPCs below reach real isolated SQL; all other transports fail closed.
+  client.request=async()=>{throw Error('Isolated nutrition browser: unrelated backend transport blocked');};
   client.rpc=async(name,args)=>{if(/^app_kx_nutrition_[a-z_]+_20236$/.test(name))return window.nutritionSql(name,args);throw Error('Isolated nutrition browser: unrelated RPC blocked '+name);};
   const drawClub=()=>{state.route='profile';setAppHtml(shell(navFor(state.session),'profile',mobileNavFor(state.session)));bindShellNavigation();};
   window.qa={session,drawClub,profileType:(type,modules=[])=>{profileType=type;suppliedModules=modules;},nav:()=>navFor(state.session).map(x=>x.id),gate:value=>{window.UW_CONFIG.release.backendCapabilities.nutrition20236=value;},managed:()=>renderManagedProfileHub(CP),portal:renderPortalProfile,prep:()=>renderCompetitionPreparation({socioId:M,clubId:C}),monitor:renderMembers,diary:(kind,i)=>openNutritionDiary({kind,id:i}),coach:()=>openNutritionCoachReports({clubId:C,kind:'member',id:M}),close:closeModal};
@@ -67,7 +69,7 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
  await page.evaluate(()=>window.qa.close());await page.evaluate(()=>window.qa.managed());if(await page.locator('#kx-personal-menu').isVisible()&&!await page.locator('.kx-personal-shell.menu-open').count())await page.locator('#kx-personal-menu').click();await competitorEntry.click();await page.locator('[data-nut-action=add-meal]').waitFor();ok(await page.locator('[data-nut-consent]').count()===0,'competitor reopen uses same consent and diary');
  await page.evaluate(()=>window.qa.close());await page.evaluate(()=>{window.qa.profileType('espectador',['nutrition']);return window.qa.managed();});ok(await page.locator('[data-module=nutrition]').count()===0,'spectator excludes stale nutrition metadata');
  ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2&&Array.from(document.querySelectorAll('.nut-card')).every(c=>c.scrollWidth<=c.clientWidth+2)),'responsive no overflow');
- ok(external===0,'no external network');
+ ok(external.length===0,'no external network: '+JSON.stringify(external));
  console.log('PASS',width,'real member and competitor sidebar navigation, SQL persistence, gate, roles, age, isolated scopes');
  }finally{await page.close();await db.close();}
 }
