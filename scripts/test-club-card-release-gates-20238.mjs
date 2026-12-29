@@ -13,4 +13,12 @@ for(let f of flags){const i=flags.indexOf(f);const one=releaseConfig(cfg,{...pro
 const pre={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake',KX_ENABLE_PRIVATE_CLUB_CARDS_PREVIEW:'true',KX_ENABLE_PRIVATE_CLUB_CARD_WITHDRAWALS_PREVIEW:'true'};
 allOff(releaseConfig(cfg,{...pre,...prodAll}));const iso=releaseConfig(cfg,{...pre,...previewAll});for(let f of flags)assert.equal(iso.release.backendCapabilities[f],true);allOff(androidArtifactConfig(iso,pre));
 const toml=await fs.readFile(new URL('../netlify.toml',import.meta.url),'utf8');for(let v of vars)assert.doesNotMatch(toml,new RegExp(`KX_ENABLE_${v}_PRODUCTION\\s*=\\s*['"]?true`));
+const holder='memberSportRecordHolder20238',holderEnv='KX_ENABLE_MEMBER_SPORT_RECORD_HOLDER_20238_PRODUCTION';
+assert.equal(cfg.release.backendCapabilities[holder],false);assert.equal(releaseConfig(cfg,prod).release.backendCapabilities[holder],false);
+assert.equal(releaseConfig(cfg,{...prod,[holderEnv]:'true'}).release.backendCapabilities[holder],false);
+assert.equal(releaseConfig(cfg,{...prod,[holderEnv]:'true',KX_ENABLE_MEMBER_SPORT_RECORD_20237_PRODUCTION:'true'}).release.backendCapabilities[holder],true);
+assert.equal(releaseConfig(cfg,{...pre,[holderEnv]:'true',KX_ENABLE_MEMBER_SPORT_RECORD_20237_PREVIEW:'true'}).release.backendCapabilities[holder],false);
+const holderPreview=releaseConfig(cfg,{...pre,KX_ENABLE_MEMBER_SPORT_RECORD_HOLDER_20238_PREVIEW:'true',KX_ENABLE_MEMBER_SPORT_RECORD_20237_PREVIEW:'true'});
+assert.equal(holderPreview.release.backendCapabilities[holder],true);assert.equal(androidArtifactConfig(holderPreview,pre).release.backendCapabilities[holder],false);
+assert.doesNotMatch(toml,/KX_ENABLE_MEMBER_SPORT_RECORD_HOLDER_20238_PRODUCTION\s*=\s*['"]?true/);
 console.log('PASS 20238 club photo/seal source and production OFF, independent flags, club safeguards, preview isolated, native preview off');

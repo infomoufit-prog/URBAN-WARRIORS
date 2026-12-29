@@ -1998,36 +1998,36 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "dc730ffcfafc25e977014a43d57f28e3eb220b2c4aa3aa592d6db577fe9e2f95",
-      "lines": 311,
+      "sha256": "fb0b4a06a558faac2f54c499ebffcdec951d895c6b2b948abc749d0d316eb072",
+      "lines": 318,
       "exports": [
         {
           "name": "federationCsvCell",
-          "line": 57
+          "line": 59
         },
         {
           "name": "federationLicenseCsv",
-          "line": 62
+          "line": 64
         },
         {
           "name": "renderFederationAdmin",
-          "line": 85
+          "line": 87
         },
         {
           "name": "renderClubFederationAdmin",
-          "line": 196
+          "line": 198
         },
         {
           "name": "renderSelfLicenses",
-          "line": 282
+          "line": 284
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 303
+          "line": 310
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 308
+          "line": 315
         }
       ],
       "repositories": [
@@ -2059,6 +2059,8 @@
         "../ui/personal-navigation.js",
         "../core/federation-workspace.js",
         "../i18n/federation-card-copy.js",
+        "../i18n/holder-credential-copy.js",
+        "../core/sport-id-model.js",
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
@@ -3446,6 +3448,34 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/member-sport-record-holder.js",
+      "sha256": "6a564866276eb12711d5110b72500a3fc81b31d4652a19da62185fe71ec119d2",
+      "lines": 28,
+      "exports": [
+        {
+          "name": "mountMemberSportHolder",
+          "line": 11
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/release-readiness.js",
+        "../core/commerce-context-guard.js",
+        "../core/member-sport-record-holder.js",
+        "../i18n/holder-credential-copy.js",
+        "../i18n/member-sport-record-copy.js",
+        "../ui/components.js",
+        "../ui/icons.js",
+        "../core/utils.js"
+      ],
+      "guide_ids": [
+        "member-profile",
+        "profile-public"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/member-sport-record.js",
       "sha256": "5401eac4668fa9a0b73f4c4425c5b509c4219ded61b5ed6ef557eeb1517c8655",
       "lines": 27,
@@ -3998,24 +4028,24 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "0b23ced7e4235d3cf49be0a4bee254c2ce575eb374e10557a9a2ff6c1d280af8",
-      "lines": 243,
+      "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
+      "lines": 251,
       "exports": [
         {
           "name": "renderPortalDashboard",
-          "line": 106
+          "line": 108
         },
         {
           "name": "renderPortalSchedule",
-          "line": 136
+          "line": 138
         },
         {
           "name": "renderPortalRequests",
-          "line": 166
+          "line": 168
         },
         {
           "name": "renderPortalProfile",
-          "line": 190
+          "line": 192
         }
       ],
       "repositories": [
@@ -4033,6 +4063,8 @@
       "imports": [
         "./federation-document-share.js",
         "../i18n/federation-card-copy.js",
+        "../i18n/holder-credential-copy.js",
+        "../core/backend.js",
         "../i18n/club-card-copy.js",
         "../core/club-card-model.js",
         "../core/release-readiness.js",
