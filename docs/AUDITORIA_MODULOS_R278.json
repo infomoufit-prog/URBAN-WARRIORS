@@ -4103,8 +4103,8 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
-      "lines": 251,
+      "sha256": "3a3af2e87adf7923d7c12d892c7a94747f0d602456e69a1cbac565aeaa7e0d9b",
+      "lines": 273,
       "exports": [
         {
           "name": "renderPortalDashboard",
@@ -4119,8 +4119,12 @@
           "line": 168
         },
         {
+          "name": "renderPortalNutrition",
+          "line": 193
+        },
+        {
           "name": "renderPortalProfile",
-          "line": 192
+          "line": 214
         }
       ],
       "repositories": [
@@ -5675,7 +5679,7 @@
     },
     {
       "path": "web/js/app.js",
-      "sha256": "b93233099e33413d86d0ab96fb00b97b0e7375af30f198d9a26f303847305658"
+      "sha256": "d038cdce3bf1d78a4a8e8073c629f15c47336cf811def26cdf9b18278466224b"
     },
     {
       "path": "web/js/ui/usage-help.js",
@@ -5699,7 +5703,7 @@
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",
-      "sha256": "9a24801eaa5cafb5cb4eb337dafc0352c7b6cb947dbdbbb6f623b20ded830728"
+      "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
     },
     {
       "path": "web/js/ui/workspace-overview.js",

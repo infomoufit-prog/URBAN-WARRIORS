@@ -189,6 +189,28 @@ export async function renderPortalRequests(){
   }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Solicitudes')} ${empty('No se pudieron cargar las solicitudes',humanError(e))}`)}
 }
 
+// The sidebar opens the same private diary, never an organizational or family scope.
+export async function renderPortalNutrition(){
+  const permitted=()=>releaseReady('nutrition20236')&&state.session?.rol==='alumno'&&state.session?.id&&state.session?.club_id&&!state.session.support_mode;
+  if(!permitted()){setMainHtml(`${pageHeader(NC('title'))}${empty(NC('adult'))}`);return;}
+  setMainHtml(`<div class="loading-card">${esc(NC('loading'))}</div>`);
+  const guard=portalLoadingGuard();
+  try{
+    const members=await repos.portal.visibleMembers();guard.assert();
+    const member=activeMember(members,guard);
+    if(!isOwnStudent(state.session,member)||String(member.club_id)!==String(state.session?.club_id)||!permitted()){
+      setMainHtml(`${pageHeader(NC('title'))}${empty(NC('adult'))}`);return;
+    }
+    const assertMember=memberActionGuard(member);
+    setMainHtml(`${pageHeader(NC('title'),NC('private'))}${card(NC('title'),quickRow(icon('activity'),NC('personalScope'),NC('adult'),'<button type="button" class="btn btn-primary btn-sm" id="portal-nutrition-reopen">'+esc(NC('title'))+'</button>'))}`);
+    const button=document.getElementById('portal-nutrition-reopen');
+    const valid=()=>{try{assertMember();return Boolean(button?.isConnected&&permitted()&&isOwnStudent(state.session,member));}catch{return false;}};
+    let opening=false;
+    const open=async()=>{if(opening||!valid())return;opening=true;button.disabled=true;try{await openNutritionDiary({kind:'member',id:member.id,isCurrent:valid});}finally{opening=false;if(button.isConnected)button.disabled=false;}};
+    button.addEventListener('click',()=>void open());await open();
+  }catch(e){if(guard.current())setError(e);}
+}
+
 export async function renderPortalProfile(){
   setMainHtml('<div class="loading-card">Cargando Mi perfil…</div>');
   const guard=portalLoadingGuard();

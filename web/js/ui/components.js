@@ -175,8 +175,8 @@ export function shell(navItems,active,mobileItems=[]){
   const hasPersonal=navItems.some(n=>n.id==='personal-profile');
   const personalId=hasPersonal?'personal-profile':'profile';
   const byId=new Map(navItems.map(item=>[item.id,item]));
-  const globalIds=[...new Set(['dashboard','profile',personalId,'social','conversations','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'])];
-  const directGlobalIds=['dashboard','profile',...(s?.support_mode&&hasPersonal?['personal-profile']:[]),'social'];
+  const globalIds=[...new Set(['dashboard','profile',personalId,'nutrition','social','conversations','group-messaging','discover','kombax-events','my-events','showcase','my-showcase'])];
+  const directGlobalIds=['dashboard','profile','nutrition',...(s?.support_mode&&hasPersonal?['personal-profile']:[]),'social'];
   const renderDirectGlobal=ids=>ids.map(id=>byId.get(id)).filter(Boolean).map(n=>{
     if(n.id==='conversations')return messagingNavHtml({active:active===n.id});
     const product=['social','group-messaging','discover'].includes(n.id);

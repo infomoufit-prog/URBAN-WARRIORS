@@ -15,6 +15,7 @@ import {takePublicExplorerContinuation} from './core/public-explorer-continuatio
 import {offerMobilePush} from './ui/mobile-push-offer.js';
 import {syncPushForWorkspace} from './core/context-isolation-20083.js';
 import {releaseReady} from './core/release-readiness.js';
+import {nutritionCopy as nutritionNavCopy} from './i18n/nutrition-copy-20236.js';
 import { backend, client } from './core/backend.js';
 import { state } from './core/state.js';
 import {clearPersonalWorkspaceNavigation} from './ui/personal-navigation.js';
@@ -103,6 +104,7 @@ const renderPortalDashboard=deferredWorkspaceRenderer('./modules/portal.js','ren
 const renderPortalSchedule=deferredWorkspaceRenderer('./modules/portal.js','renderPortalSchedule');
 const renderPortalRequests=deferredWorkspaceRenderer('./modules/portal.js','renderPortalRequests');
 const renderPortalProfile=deferredWorkspaceRenderer('./modules/portal.js','renderPortalProfile');
+const renderPortalNutrition=deferredWorkspaceRenderer('./modules/portal.js','renderPortalNutrition');
 const renderEvents=deferredWorkspaceRenderer('./modules/events.js','renderEvents');
 const renderHelpLegal=deferredWorkspaceRenderer('./modules/help-legal.js','renderHelpLegal');
 const renderClubKombaxHub=deferredWorkspaceRenderer('./modules/club-kombax-hub.js','renderClubKombaxHub');
@@ -143,10 +145,11 @@ const routes={
   sessions:renderSessions,attendance:renderAttendance,progress:renderProgress,finance:renderFinance,reminders:renderReminders,communications:renderCommunications,
   tracking:renderTracking,material:renderMaterial,documents:renderDocuments,notifications:renderNotifications,users:renderUsers,settings:renderSettings,requests:renderPortalRequests,install:renderInstall,profile:()=>isPortal()?renderPortalProfile():(['direccion','coordinacion'].includes(state.session?.rol)?renderClubKombaxHub():renderClubStaffProfile()), 'personal-profile':renderProfile,'platform-admin':renderPlatformAdmin,scopes:renderWorkScopes,community:renderCommunity,social:renderKombaxSocial,conversations:renderKombaxConversations,showcase:renderShowcase,'my-showcase':renderMyShowcase,'kombax-events':renderKombaxEvents,'my-events':renderMyEventsCenter,events:renderEvents,archive:renderLifecycle,assist:renderKombaxAssistHome,migrations:renderKombaxMigrationsHome,'plans-services':()=>renderPlanServices({audience:'club',subjectType:'club',subjectId:state.session?.club_id}),support:renderKombaxSupportHome,help:renderHelpLegal,
   'federation-admin':()=>renderClubFederationAdmin(state.session?.club_id,{onBack:()=>navigate('dashboard')}),
+  nutrition:renderPortalNutrition,
   'my-licenses':()=>renderSelfLicenses(null,{embedded:true,contextLabel:'MI CUENTA',onBack:()=>navigate('dashboard')})
 };
 const NAV_KEY={dashboard:'dashboard',catalog:'catalog',groups:'groups',members:'members',enrollments:'enrollments',sessions:'sessions',attendance:'attendance',progress:'progress',finance:'finance',reminders:'reminders',communications:'communications',tracking:'tracking',material:'material',documents:'documents',notifications:'notifications',users:'users',settings:'settings',profile:'profile',requests:'requests',install:'install',community:'community',social:'social',showcase:'showcase','my-showcase':'myShowcase','kombax-events':'kombaxEvents','my-events':'myEvents','platform-admin':'platformAdmin','personal-profile':'personalProfile',scopes:'scopes',events:'events',archive:'archive',conversations:'conversations',assist:'assist',migrations:'migrations','plans-services':'plansServices',support:'support',help:'help','federation-admin':'federationAdmin','my-licenses':'myLicenses'};
-const navLabel=id=>['discover','sport-directory'].includes(id)?sportDirectoryTitle():t(`navigation.routes.${NAV_KEY[id]||id}`);
+const navLabel=id=>id==='nutrition'?nutritionNavCopy('title'):['discover','sport-directory'].includes(id)?sportDirectoryTitle():t(`navigation.routes.${NAV_KEY[id]||id}`);
 
 function navFor(session){
   const role=session?.rol;let ids;
@@ -156,6 +159,7 @@ function navFor(session){
   else if(role==='comunicacion') ids=['dashboard','communications','community','events','notifications','settings','help','install','profile'];
   else if(role==='monitor') ids=['dashboard','members','groups','sessions','attendance','tracking','progress','finance','community','events','notifications','help','install','profile'];
   else ids=['dashboard','groups','finance','communications','community','events','material','notifications','requests','help','install','profile'];
+  if(role==='alumno'&&session?.id&&session.club_id&&!session.support_mode&&releaseReady('nutrition20236'))ids.push('nutrition');
   ids.push('discover');
   if(session?.id&&!session.support_mode)ids.push('conversations');
   if(platformFeatures().social){const communityIndex=ids.indexOf('community');ids.splice(communityIndex>=0?communityIndex+1:ids.length,0,'social');}
