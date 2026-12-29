@@ -1,7 +1,7 @@
 name: KOMBAX private nutrition 20236 isolated review
 on:
   push:
-    branches: [review/nutrition-20236-final-report, review/nutrition-20236-interactive-report]
+    branches: [review/nutrition-20236-final-report, review/nutrition-20236-interactive-report, review/nutrition-premium-visual-20261229]
 permissions:
   contents: read
 jobs:
@@ -36,3 +36,18 @@ jobs:
           fi
           node scripts/test-private-nutrition-20236-browser.mjs
           node scripts/test-club-receipt-landscape-browser.cjs
+
+      - name: Capture DEMO visual previews
+        if: github.ref_name == 'review/nutrition-premium-visual-20261229'
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/preview-nutrition-20236.cjs
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'review/nutrition-premium-visual-20261229'
+        with:
+          name: nutrition-premium-DEMO
+          path: /tmp/KOMBAX-nutrition-*DEMO*
