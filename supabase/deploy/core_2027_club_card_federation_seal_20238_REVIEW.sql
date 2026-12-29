@@ -141,12 +141,16 @@ begin
  elsif tg_table_name='kombax_federation_club_relationships_v200' then
   if tg_op='DELETE' then perform kx_club_card_private.invalidate_federation_seals_20238(null,null,old.federation_profile_id,old.club_id,null);return old;end if;
   if old.status='active' and (new.status is distinct from 'active' or new.club_id is distinct from old.club_id or new.federation_profile_id is distinct from old.federation_profile_id) then perform kx_club_card_private.invalidate_federation_seals_20238(null,null,old.federation_profile_id,old.club_id,null);end if;
- elsif tg_table_name='cards' then
+ elsif tg_table_name='cards' and tg_table_schema='kx_fed_card_private' then
+  if old.status='active' and (new.status is distinct from 'active' or old.source_digest is distinct from new.source_digest or old.guardian_request_id is distinct from new.guardian_request_id) then perform kx_club_card_private.invalidate_federation_seals_20238(null,old.license_id,null,null,null);end if;
+ elsif tg_table_name='cards' and tg_table_schema='kx_club_card_private' then
   if old.state='active' and (new.state is distinct from 'active' or old.revision is distinct from new.revision) then perform kx_club_card_private.invalidate_federation_seals_20238(old.id,null,null,null,null);end if;
  elsif tg_table_name='perfiles_kombax_directos' then
   if old.tipo='federacion' and (old.estado is distinct from new.estado or old.verificacion_estado is distinct from new.verificacion_estado or old.moderacion_estado is distinct from new.moderacion_estado or old.tipo is distinct from new.tipo) then perform kx_club_card_private.invalidate_federation_seals_20238(null,null,old.id,null,null);end if;
+ elsif tg_table_name='clubes' then
+  if old.activo and not coalesce(new.activo,false) then perform kx_club_card_private.invalidate_federation_seals_20238(null,null,null,old.id,null);end if;
  elsif tg_table_name='socios' then
-  if old.estado is distinct from new.estado or old.perfil_id is distinct from new.perfil_id or old.club_id is distinct from new.club_id or old.fecha_baja is distinct from new.fecha_baja then perform kx_club_card_private.invalidate_federation_seals_20238(null,null,null,old.club_id,old.id);end if;
+  if old.estado is distinct from new.estado or old.perfil_id is distinct from new.perfil_id or old.club_id is distinct from new.club_id or old.fecha_baja is distinct from new.fecha_baja or old.kombax_acceso_estado is distinct from new.kombax_acceso_estado or old.fecha_nacimiento is distinct from new.fecha_nacimiento then perform kx_club_card_private.invalidate_federation_seals_20238(null,null,null,old.club_id,old.id);end if;
  end if;
  return new;
 end$$;
@@ -154,7 +158,9 @@ create trigger kx_club_seal_license_change_20238 after update on public.kombax_f
 create trigger kx_club_seal_affiliation_change_20238 after update or delete on public.kombax_federation_club_relationships_v200 for each row execute function kx_club_card_private.federation_seal_source_changed_20238();
 create trigger kx_club_seal_card_change_20238 after update of state,revision on kx_club_card_private.cards for each row execute function kx_club_card_private.federation_seal_source_changed_20238();
 create trigger kx_club_seal_issuer_change_20238 after update of estado,verificacion_estado,moderacion_estado,tipo on public.perfiles_kombax_directos for each row execute function kx_club_card_private.federation_seal_source_changed_20238();
-create trigger kx_club_seal_holder_change_20238 after update of estado,perfil_id,club_id,fecha_baja on public.socios for each row execute function kx_club_card_private.federation_seal_source_changed_20238();
+create trigger kx_club_seal_federal_card_change_20238 after update of status,source_digest,guardian_request_id on kx_fed_card_private.cards for each row execute function kx_club_card_private.federation_seal_source_changed_20238();
+create trigger kx_club_seal_club_change_20238 after update of activo on public.clubes for each row execute function kx_club_card_private.federation_seal_source_changed_20238();
+create trigger kx_club_seal_holder_change_20238 after update of estado,perfil_id,club_id,fecha_baja,kombax_acceso_estado,fecha_nacimiento on public.socios for each row execute function kx_club_card_private.federation_seal_source_changed_20238();
 
 revoke all on function kx_club_card_private.federation_seal_enabled_20238(),kx_club_card_private.federation_seal_eligible_20238(kx_club_card_private.cards,public.kombax_federation_licenses_v200),kx_club_card_private.federation_seal_current_20238(kx_club_card_private.federation_seals_20238),kx_club_card_private.federation_seal_display_20238(kx_club_card_private.cards),kx_club_card_private.invalidate_federation_seals_20238(uuid,uuid,uuid,uuid,uuid),kx_club_card_private.federation_seal_source_changed_20238() from public,anon,authenticated,service_role;
 revoke all on function public.kx_club_card_federation_seal_status_20238(uuid,uuid,uuid,integer),public.kx_club_card_federation_seal_request_20238(uuid,uuid,uuid,integer,uuid,boolean),public.kx_club_card_federation_seal_withdraw_20238(uuid,uuid,uuid,integer,uuid,integer,boolean),public.kx_federation_club_seal_status_20238(uuid,uuid),public.kx_federation_club_seal_decide_20238(uuid,uuid,uuid,integer,text,boolean) from public,anon,authenticated,service_role;
