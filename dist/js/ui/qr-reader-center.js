@@ -1,3 +1,5 @@
+import {clubFederationSeal} from '../core/club-card-federation-seal-model.js';
+import {clubFederationSealCopy as FS} from '../i18n/club-card-federation-seal-copy.js';
 import {state} from '../core/state.js';
 import {backend,client} from '../core/backend.js';
 import {repos} from '../core/repositories.js';
@@ -67,6 +69,8 @@ export function openQrReaderCenter({initialMode=null}={}){
      const safeAmount=n=>Number.isSafeInteger(n)&&n>=0?money(n/100):'—';
      const safeCount=n=>Number.isSafeInteger(n)&&n>=0?String(n):'—';
      member.innerHTML=card(M('member'),`<div class="detail-grid"><div><small>${esc(M('member'))}</small><h3>${esc(value.member_name)}</h3></div><div><small>${esc(M('noAdmission'))}</small><strong class="badge ${f?.status==='overdue'?'badge-danger':f?.status==='clear'?'badge-ok':'badge-neutral'}">${esc(label)}</strong></div>${f?.amounts_visible===true?`<div><small>${esc(M('overdueAmount'))}</small><strong>${esc(safeAmount(f.overdue_minor))}</strong></div><div><small>${esc(M('pendingAmount'))}</small><strong>${esc(safeAmount(f.pending_minor))}</strong></div><div><small>${esc(M('reported'))}</small><strong>${esc(safeCount(f.reported_count))}</strong></div>`:''}</div>${value.can_open_record===true&&['direccion','secretaria','coordinacion'].includes(state.session.rol)?`<button data-kx-qr-open-member type="button" class="btn btn-primary">${esc(M('record'))}</button>`:''}`);
+     const seal=releaseReady('privateClubCardFederationSeal20238')?clubFederationSeal(value.federation_seal):null;
+     if(seal){const panel=document.createElement('section');panel.dataset.kxQrFederationSeal='';panel.innerHTML=`<strong>${esc(FS(4)+' · '+seal.federation_name)}</strong><p>${esc(FS(6)+' '+seal.expires_on+' · '+FS(5))}</p>`;member.append(panel);}
      const button=member.querySelector('[data-kx-qr-open-member]');
      button?.addEventListener('click',async()=>{
       if(!check()||button.disabled)return;

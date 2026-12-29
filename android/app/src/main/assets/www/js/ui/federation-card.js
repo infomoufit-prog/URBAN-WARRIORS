@@ -1,3 +1,6 @@
+import {releaseReady} from '../core/release-readiness.js';
+import {mountIssuerSeal} from './club-card-federation-seal.js';
+import {clubCardAuthenticatedRpc} from './club-card.js';
 import {client} from '../core/backend.js';
 import {state} from '../core/state.js';
 import {accountContextKey,accountContextChanged} from '../core/account-context.js';
@@ -60,7 +63,7 @@ async function printFederationCard(popup,card,check,logo,onError){
   popup.addEventListener('afterprint',()=>popup.close(),{once:true});
  }catch{try{popup.close();}catch{}onError();}
 }
-export function mountFederationCard(root,{federation=null,license=null,holderFilters=null,isCurrent=()=>true,rpc=federationCardRpc,authCheck=auth,scopeKey=scope,loadLogo=rasterLogo,openPopup=()=>window.open('','_blank','width=800,height=1000')}={}){
+export function mountFederationCard(root,{federation=null,license=null,holderFilters=null,isCurrent=()=>true,rpc=federationCardRpc,sealRpc=clubCardAuthenticatedRpc,authCheck=auth,scopeKey=scope,loadLogo=rasterLogo,openPopup=()=>window.open('','_blank','width=800,height=1000')}={}){
  ensureCss();const initial=scopeKey();let disposed=false,busy=false,card=null,items=null,popup=null,generation=0,printing=false,logo='',notice='';
  const live=()=>!disposed&&root.isConnected&&isCurrent()&&authCheck()&&scopeKey()===initial&&(!document.hidden||printing&&popup&&!popup.closed);
  const check=()=>{if(!live())throw Error(C('error'));};
@@ -77,6 +80,10 @@ export function mountFederationCard(root,{federation=null,license=null,holderFil
   if(!card){root.innerHTML=message+(items?`<div class="kxfc-list">${items.map(row=>`<button type="button" class="btn btn-ghost" data-kxfc-license="${esc(row.license_id)}">${row.can_guardian_withdraw&&!row.holder_name?esc(C('guardian_withdraw')):`${esc(row.federation_name||'—')} · ${esc(row.discipline||'—')} · ${esc(row.license_number||'—')} · ${esc(C(federationCardStatusKey(row.state)))}`}</button>`).join('')||esc(C('none'))}</div>`:'');root.querySelectorAll('[data-kxfc-license]').forEach(b=>b.onclick=()=>{const row=items.find(r=>r.license_id===b.dataset.kxfcLicense);if(!row||busy)return;federation=row.federation_id;license=row.license_id;void reload();});return;}
   const canEdit=card.can_issue||card.can_renew||card.can_design;
   root.innerHTML=message+`<p class="kxfc-status">${esc(C(federationCardStatusKey(card.state)))}</p>${card.guardian_required?`<p class="kxfc-consent">${esc(C('guardian_required'))}</p>`:''}<div data-kxfc-visual>${federationCardFaces(card,{logo,preview:card.state!=='active'})}</div><p>${esc(C('onlyValidity'))}</p>${canEdit?`<div class="kxfc-pair"><label>${esc(C('primary'))}<input type="color" data-kxfc-primary value="${card.primary_color}"></label><label>${esc(C('secondary'))}<input type="color" data-kxfc-secondary value="${card.secondary_color}"></label></div><label>${esc(C('design'))}<select data-kxfc-presets><option value="">—</option>${clubCardPalettes.map(x=>`<option value="${x.id}">${esc(clubCardCopy(x.label))}</option>`).join('')}</select></label>`:''}${card.can_guardian_allow?`<div class="kxfc-consent">${esc(C('guardian_policy'))}</div>`:''}${canEdit||card.can_revoke||card.can_guardian_allow||card.can_guardian_withdraw?`<div class="kxfc-consent"><label><input type="checkbox" data-kxfc-confirm> ${esc(C('confirm'))}</label><div class="kxfc-actions">${card.can_issue?actionButton('issue','issue',true):''}${card.can_renew?actionButton('renew','renew',true):''}${card.can_design?actionButton('design','design',true):''}${card.can_revoke?actionButton('revoke','revoke'):''}${card.can_guardian_allow?actionButton('guardian_allow','guardian_allow',true):''}${card.can_guardian_withdraw?actionButton('guardian_withdraw','guardian_withdraw'):''}</div></div><p>${esc(C('audit'))}</p>`:''}<div class="kxfc-actions">${card.state==='active'?actionButton('print','print',true):''}${items?actionButton('back','back'):''}</div>`;
+  if(!holderFilters&&federation&&license&&releaseReady('privateClubCardFederationSeal20238')){
+   const sealRoot=document.createElement('div');sealRoot.dataset.kxfcClubSeal='';root.append(sealRoot);const currentCard=card,currentFed=federation,currentLicense=license;
+   void mountIssuerSeal(sealRoot,{federation:currentFed,license:currentLicense,rpc:sealRpc,isCurrent:()=>live()&&card===currentCard&&federation===currentFed&&license===currentLicense});
+  }
   const primary=root.querySelector('[data-kxfc-primary]'),secondary=root.querySelector('[data-kxfc-secondary]'),confirm=root.querySelector('[data-kxfc-confirm]');
   const draw=()=>{if(!canEdit||!live())return;const changed=primary.value!==card.primary_color||secondary.value!==card.secondary_color;root.querySelector('[data-kxfc-visual]').innerHTML=federationCardFaces(card,{logo,primary:primary.value,secondary:secondary.value,preview:changed||card.state!=='active'});const p=root.querySelector('[data-kxfc-action="print"]');if(p)p.disabled=changed||busy;};
   primary?.addEventListener('input',()=>{if(confirm)confirm.checked=false;draw();update();});secondary?.addEventListener('input',()=>{if(confirm)confirm.checked=false;draw();update();});

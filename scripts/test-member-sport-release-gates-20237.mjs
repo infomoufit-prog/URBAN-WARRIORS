@@ -4,7 +4,7 @@ import {releaseConfig,androidArtifactConfig} from './production-artifact.mjs';
 const ctx={window:{}};vm.runInNewContext(await fs.readFile(new URL('../web/config.js',import.meta.url),'utf8'),ctx);const cfg=ctx.window.UW_CONFIG;
 const flags=['memberSportRecord20237','memberSportAgeEvidence20237','memberSportDocumentAge20237','memberSportPublication20237'];
 const vars=['MEMBER_SPORT_RECORD_20237','MEMBER_SPORT_AGE_EVIDENCE_20237','MEMBER_SPORT_DOCUMENT_AGE_20237','MEMBER_SPORT_PUBLICATION_20237'];const allOff=c=>flags.forEach(f=>assert.equal(c.release.backendCapabilities[f],false,f));
-assert.equal(cfg.release.build,20237);allOff(cfg);allOff(releaseConfig(cfg,{CONTEXT:'production'}));
+assert.ok(cfg.release.build>=20237);allOff(cfg);allOff(releaseConfig(cfg,{CONTEXT:'production'}));
 const production={CONTEXT:'production'},get=(env,name)=>releaseConfig(cfg,env).release.backendCapabilities[name];
 const prodAll=Object.fromEntries(vars.map(v=>['KX_ENABLE_'+v+'_PRODUCTION','true']));
 const previewAll=Object.fromEntries(vars.map(v=>['KX_ENABLE_'+v+'_PREVIEW','true']));
