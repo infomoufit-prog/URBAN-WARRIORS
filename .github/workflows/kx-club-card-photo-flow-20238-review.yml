@@ -1,0 +1,54 @@
+name: KOMBAX private club photo flow isolated review
+on:
+  push:
+    branches: [review/club-card-photo-federation-20238]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node scripts/test-club-card-persistent-portrait-isolated.mjs
+      - run: node scripts/test-club-card-portrait-maintenance-gate-isolated.mjs
+      - run: node scripts/test-club-card-roster-portrait-isolated.mjs
+      - run: node scripts/test-club-card-enrollment-reuse-20236-isolated.mjs
+      - run: node scripts/test-club-card-qr-persist-isolated.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          export KX_CLUB_CARD_CAPTURES="$RUNNER_TEMP/kx-card-photo-demo"
+          node scripts/test-club-card-enrollment-reuse-20236-browser.cjs
+          node scripts/test-club-card-browser.cjs
+          node scripts/test-club-card-qr-persist-browser.cjs
+          node scripts/test-club-card-roster-portrait-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KOMBAX-club-card-photo-DEMO
+          path: ${{ runner.temp }}/kx-card-photo-demo
+          if-no-files-found: warn
+          retention-days: 7
