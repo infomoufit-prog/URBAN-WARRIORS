@@ -89,4 +89,22 @@ end$$;
 revoke all on all functions in schema kx_fed_bout_private from public,anon,authenticated,service_role;
 revoke all on function public.kx_federation_bout_decide_20239(uuid,uuid,uuid,uuid,bigint,text,boolean),public.kx_federation_bout_candidates_20239(uuid,uuid),public.kx_sport_verified_bouts_20239(uuid,text,uuid,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.kx_federation_bout_decide_20239(uuid,uuid,uuid,uuid,bigint,text,boolean),public.kx_federation_bout_candidates_20239(uuid,uuid),public.kx_sport_verified_bouts_20239(uuid,text,uuid,uuid) to authenticated;
+-- Only augment exact rows already disclosed by the canonical anonymous projection.
+create function public.kx_directory_verified_history_20239(p_slug text) returns jsonb language plpgsql stable security definer set search_path='' as $
+declare card jsonb; aid uuid; result jsonb;
+begin
+ if not kx_fed_bout_private.enabled() or p_slug !~ '^kx-[a-f0-9]{32} then return '[]'::jsonb;end if;
+ card:=public.kx_directory_profile_v2(p_slug)->'full_card';
+ if card->>'history_visible' is distinct from 'true' or jsonb_typeof(card->'history') is distinct from 'array' or card->>'fights' is null then return '[]'::jsonb;end if;
+ select case when count(*)=1 then min(a.id::text)::uuid end into aid from kx_directory.self_publication_v1 l join public.kx_sport_athletes_r280 a on a.account_id=l.account_id and a.competitor_id=l.competitor_id where l.slug=p_slug and kx_sport_record_private.adult_card(a.id,a.account_id);
+ if aid is null then return '[]'::jsonb;end if;
+ select coalesce(jsonb_agg(jsonb_build_object('date',b.bout_date,'event',b.event_name,'discipline',b.discipline,'outcome',b.outcome,'issuer',f.nombre_publico,'source','federation_verified')),'[]'::jsonb) into result
+ from public.kx_sport_bouts_r280 b join kx_fed_bout_private.decisions d on d.declared_id=b.id and d.athlete_id=b.athlete_id join public.perfiles_kombax_directos f on f.id=d.federation_id
+ where b.athlete_id=aid and kx_fed_bout_private.current(d.id)
+ and (select count(*) from jsonb_array_elements(card->'history') x where x->>'date'=b.bout_date::text and x->>'event'=b.event_name and x->>'discipline'=b.discipline and x->>'outcome'=b.outcome)=1
+ and (select count(*) from public.kx_sport_bouts_r280 b2 where b2.athlete_id=aid and b2.bout_date=b.bout_date and b2.event_name=b.event_name and b2.discipline=b.discipline and b2.outcome=b.outcome)=1;
+ return result;
+end$;
+revoke all on function public.kx_directory_verified_history_20239(text) from public,anon,authenticated,service_role;
+grant execute on function public.kx_directory_verified_history_20239(text) to anon,authenticated;
 commit;
