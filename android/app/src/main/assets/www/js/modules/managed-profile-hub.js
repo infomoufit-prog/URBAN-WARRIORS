@@ -111,7 +111,7 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
     if(['marca','federacion'].includes(profile.tipo)&&profile.id===profileId&&!state.session?.support_mode&&await backend.globalReadRpc('app_kx_profile_docs_allowed',{p_profile_id:profile.id}).catch(()=>false)===true)caps.add('profile.archive.owner_manage');
     const connectType=profile.tipo==='federacion'?'federation':profile.tipo==='profesional'&&caps.has('events.public.organize')?'event_organizer':null;
 
-    const modules=mergeModules(mergeModules(workspace?.modules,requiredIdentityModules(profile.tipo,caps)),['social','events','showcase','discover']).filter(m=>m!=='nutrition'||releaseReady('nutrition20236'));const boundaries=workspace?.boundaries||{};
+    const modules=mergeModules(mergeModules(workspace?.modules,requiredIdentityModules(profile.tipo,caps)),['social','events','showcase','discover']).filter(m=>m!=='nutrition'||(profile.tipo==='competidor'&&releaseReady('nutrition20236')));const boundaries=workspace?.boundaries||{};
     const [presentation,summary]=await Promise.all([workspacePresentation(profile).catch(()=>({unavailable:true})),loadWorkspaceSummary(profile,workspace)]);
     if(!currentRender())return;
     if(!profile.id||String(profile.id)!==String(profileId))throw new Error(t('profile.contextual.unavailable'));

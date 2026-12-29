@@ -44,5 +44,6 @@ jobs:
             export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
           fi
           node scripts/test-private-nutrition-20236-pdf.mjs
+          node scripts/test-nutrition-sidebar-browser.mjs
           node scripts/test-private-nutrition-20236-browser.mjs
           node scripts/test-identity-phase5-browser.cjs
