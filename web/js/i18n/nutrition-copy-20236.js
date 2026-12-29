@@ -94,5 +94,7 @@ th:['ปรับแต่ง PDF','เลือกข้อมูลและ�
 fil:['I-customize ang PDF','Piliin ang data at mga elementong isasama. Buod o detalyadong ulat na A4. PDF lang ang binabago, hindi ang diary o mga pahintulot.','Layout ng ulat','Pumili ng kahit isang pinagmulan at wastong petsa sa magagamit na panahon.','Pasadyang ulat: napiling pinagmulan at panahon lamang.','Para sa pagsuri ang mga filter na ito. Gamitin ang I-customize ang PDF para baguhin ang PDF.']
 };
 for(const [locale,values] of Object.entries(adaptable))rows[locale].push(...values);
+keys.push('foodChart');
+for(const [locale,label] of Object.entries({es:'Registros de alimentación por día (incluidas las bebidas anotadas)',en:'Food records per day (including logged drinks)',fr:'Saisies alimentaires par jour (boissons notées incluses)',pt:'Registos alimentares por dia (incluindo bebidas registadas)',it:'Registrazioni alimentari al giorno (incluse bevande annotate)',de:'Ernährungseinträge pro Tag (einschließlich erfasster Getränke)',th:'บันทึกอาหารต่อวัน (รวมเครื่องดื่มที่บันทึกไว้)',fil:'Mga tala ng pagkain bawat araw (kasama ang mga naitalang inumin)'}))rows[locale].push(label);
 export const nutritionCopy=(key,locale=getLocale())=>{const idx=keys.indexOf(key);return (rows[locale]||rows.es)[idx]||'';};
 export const nutritionCopyMatrix={keys,rows};

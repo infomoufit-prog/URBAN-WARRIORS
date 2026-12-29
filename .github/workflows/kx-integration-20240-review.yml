@@ -1,13 +1,13 @@
 name: KOMBAX cumulative 20240 isolated review
 on:
   push:
-    branches: [review/integration-20240-20261229]
+    branches: [review/integration-20240-adaptable-20261229]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   cumulative:
-    if: github.ref == 'refs/heads/review/integration-20240-20261229'
+    if: github.ref == 'refs/heads/review/integration-20240-adaptable-20261229'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -31,12 +31,13 @@ jobs:
           (cd "$RUNNER_TEMP/kx-edge-owner-check" && env -u ALL_PROXY -u all_proxy DENO_TLS_CA_STORE=system "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --node-modules-dir=auto kombax-owner-agents-r105/index.ts health/index.ts)
       # Do not call any production API, deploy, install remote databases or activate paid features.
       - run: |
+          node scripts/test-kombax-20084-cumulative-release.mjs
           node scripts/release-netlify-r104-3.mjs
           node scripts/test-release-safety-r307.mjs
           node scripts/verify-build-compatibility.mjs
           node scripts/i18n-r79-full-product-audit.mjs --strict
   browser:
-    if: github.ref == 'refs/heads/review/integration-20240-20261229'
+    if: github.ref == 'refs/heads/review/integration-20240-adaptable-20261229'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -49,6 +50,23 @@ jobs:
       - run: npm ci
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
       - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1 puppeteer-core@24.4.0
+      - name: Full nutrition DEMO from actual UI
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          export KX_NUT_FULL_CAPTURE_DIR="$RUNNER_TEMP/kx-nutrition-full-demo"
+          node scripts/preview-nutrition-20240-full.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KOMBAX-20240-nutrition-full-DEMO
+          path: ${{ runner.temp }}/kx-nutrition-full-demo
+          if-no-files-found: warn
+          retention-days: 7
       - run: |
           export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
           export KOMBAX_PUPPETEER_PATH="$RUNNER_TEMP/kx-browser/node_modules/puppeteer-core"
