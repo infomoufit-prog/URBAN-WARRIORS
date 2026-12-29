@@ -1207,7 +1207,8 @@
         "Comprueba si ya existe la persona.",
         "Recoge datos de matrícula y autorización conforme al flujo del club.",
         "Revisa el registro guardado y su estado.",
-        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental."
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
+        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto."
       ],
       "checks": [
         "Un menor requiere el flujo autorizado de tutor; no supongas consentimiento ni datos ausentes."
@@ -1226,7 +1227,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "b5e858c5b5ebf2179a80b30b153877b37142bb4b32f2d6a3ccf8ac1a6b629a55"
+          "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1759,7 +1760,8 @@
         "Cuando la nueva edición de foto del carnet privado esté habilitada, Dirección/Secretaría abre el carnet del socio, selecciona una imagen y pulsa Guardar foto junto a la vista previa; no necesita cambiar el diseño. Solo se conserva una foto digital en almacenamiento privado si la autorización de imagen y el servicio de almacenamiento están vigentes. Sin foto o sin QR sigue siendo posible imprimir un carnet privado cuando el alcance de impresión lo permite; el QR para ficha vinculada elegible es opcional, nunca se emite para una ficha sin cuenta. La foto temporal de impresión no es una foto guardada y no se conserva al salir. No se repiten permisos ya válidos ni se amplían al publicar.",
         "Cuando la convalidación federativa del carnet privado esté habilitada, el gestor de club puede solicitarla únicamente para un carnet y una licencia federativa activa, vigente, verificada y correspondiente exactamente a dicho alumno, con afiliación activa. La federación emisora, desde Licencias, puede aprobar, rechazar o revocar si dispone de los permisos adecuados. Una licencia no convalida por sí sola el carnet. El sello de texto solo aparece en la copia con QR tras comprobar una aprobación vigente; no es una licencia, no expone documentos, no modifica los colores y no crea acceso público. Los menores requieren la credencial federativa vigente autorizada según el flujo existente. No está habilitada por defecto.",
         "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
-        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado."
+        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado.",
+        "El club puede registrar una autorización previa firmada y vigente para el carnet privado de un alumno activo sin cuenta vinculada, si consta fecha de nacimiento y se comprueba la representación cuando proceda. La foto requiere alcance documental expreso y vigente; la copia imprimible se habilita solo si está autorizada. Sin cuenta vinculada no se emite QR. No prometas reutilizar automáticamente la inscripción firmada si esa función aún no está habilitada; conserva las autorizaciones anteriores y no pidas otra si el alcance ya consta."
       ],
       "checks": [
         "No publiques el carnet interno ni uses QR como requisito de creación; el QR de verificación no concede acceso."
@@ -1771,14 +1773,14 @@
           "sha256": "7405af5bf25757987800ccc2e64374302df91c80c1d76d69ba51d7e258229f1d"
         },
         {
-          "path": "web/js/ui/club-card.js",
-          "line": 398,
-          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
-        },
-        {
           "path": "web/js/modules/member-sport-record-holder.js",
           "line": 11,
           "sha256": "6a564866276eb12711d5110b72500a3fc81b31d4652a19da62185fe71ec119d2"
+        },
+        {
+          "path": "web/js/ui/club-card.js",
+          "line": 418,
+          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
         }
       ],
       "review_status": "source_reviewed"
@@ -1871,7 +1873,8 @@
         "Indica campo y valor",
         "Revisa y confirma el cambio",
         "Comprueba el registro actualizado",
-        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental."
+        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
+        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto."
       ],
       "checks": [
         "Correo de acceso, fecha de nacimiento, tutor y cambios de cuenta requieren el flujo protegido."
@@ -1890,7 +1893,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "b5e858c5b5ebf2179a80b30b153877b37142bb4b32f2d6a3ccf8ac1a6b629a55"
+          "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -2398,7 +2401,9 @@
         "En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones y muestra el editor privado. Si está habilitado Guardar pendiente de firma, puedes guardar y previsualizar el PDF borrador sin firmar. Para abrir después la firma se confirma presencialmente la identidad/representación; el propio alumno adulto o tutor debe firmar y elegir las autorizaciones. Assist no firma ni selecciona consentimientos.",
         "Cuando esté habilitado Guardar pendiente de firma, el documento queda en la ficha original sin firma, consentimiento ni enlace emitido. Retómalo desde Personas → Más acciones → Hoja de inscripción, Archivo → Inscripciones y documentos pendientes, o el mismo formulario de Assist, sin reintroducir datos. Puedes previsualizar/imprimir el PDF claramente marcado como borrador; para Abrir para firmar, el gestor verifica presencialmente identidad/representación y crea un nuevo enlace de uso único de 20 minutos. Se conserva ID, snapshot y preparación original; el enlace anterior queda inválido. El adulto/tutor revisa el documento y elige autorizaciones y firma por sí mismo. Un pendiente no habilita foto/carnet ni publicación. Un nuevo documento es una acción explícita que reemplaza el pendiente previo.",
         "Cuando Hoja de inscripción esté habilitada, abre Mi Club → Personas / Alumnos → Crear inscripción. Busca por nombre o apellidos, filtra por grupo o Sin grupo asignado y comprueba la referencia de la ficha si hay homónimos. Usa esta ficha para conservar el historial y rellenar el documento con sus datos; solo elige Crear alumno e inscripción si has comprobado que no existe, también sin filtros. La firma pendiente, el documento firmado y su PDF se mantienen ligados a la misma ficha.",
-        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación, destinatarios y canales públicos opcionales. Se abre automáticamente si falta un dato obligatorio. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado."
+        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación, destinatarios y canales públicos opcionales. Se abre automáticamente si falta un dato obligatorio. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
+        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
+        "El club puede registrar una autorización previa firmada y vigente para el carnet privado de un alumno activo sin cuenta vinculada, si consta fecha de nacimiento y se comprueba la representación cuando proceda. La foto requiere alcance documental expreso y vigente; la copia imprimible se habilita solo si está autorizada. Sin cuenta vinculada no se emite QR. No prometas reutilizar automáticamente la inscripción firmada si esa función aún no está habilitada; conserva las autorizaciones anteriores y no pidas otra si el alcance ya consta."
       ],
       "checks": [
         "El firmante acepta condiciones y decide uso de imagen separado.",
@@ -2406,14 +2411,9 @@
       ],
       "sources": [
         {
-          "path": "web/js/ui/club-card.js",
-          "line": 398,
-          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
-        },
-        {
           "path": "web/js/modules/enrollment-sheet-admin.js",
-          "line": 92,
-          "sha256": "b5e858c5b5ebf2179a80b30b153877b37142bb4b32f2d6a3ccf8ac1a6b629a55"
+          "line": 93,
+          "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee"
         },
         {
           "path": "web/js/core/enrollment-sheet.js",
@@ -2424,6 +2424,11 @@
           "path": "web/js/modules/groups-members.js",
           "line": 45,
           "sha256": "8f422f7a84913667e45cb9d9779903f355da7dcd316beaf21eadcd02638a3c29"
+        },
+        {
+          "path": "web/js/ui/club-card.js",
+          "line": 418,
+          "sha256": "bbe69d10244e5832f824aebebbb84a09118c4e78e88bf6e359307f46c48b3410"
         }
       ],
       "review_status": "source_reviewed"
