@@ -1,4 +1,5 @@
 import {state} from '../core/state.js';
+import {mountEventFedCredential} from '../ui/event-federation-credential.js';
 import {eventSportControlScopedRpc} from '../core/event-sport-control-rpc.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
@@ -32,12 +33,12 @@ export async function openEventSportControl(scope,{onBack}={}){
  const live=()=>current()&&wrap.isConnected;
  const actor=state.session.id,assert=()=>{if(!live()||offline||!navigator.onLine)throw Error('SPORT_CONTROL_CONTEXT_CHANGED');};
  const requestBase={p_source:scope.source,p_event:scope.event,p_actor_type:scope.actorType,p_actor_id:scope.actorId};
- let roster=null,selected=null,offset=0,busy=false,offline=!navigator.onLine,localCount=0,stale=false,camera=null,msg='';
+ let roster=null,selected=null,offset=0,busy=false,offline=!navigator.onLine,localCount=0,stale=false,camera=null,msg='',disposeFedCredential=()=>{};
  const stopCamera=()=>{const prior=camera;camera=null;prior?.stop();};
  const cameraStatus=code=>{if(!live())return;const el=host.querySelector('[data-sc-camera-status]');if(el){el.textContent=C(code);el.dataset.cameraState=code;}const opening=code==='cameraOpening'||code==='cameraActive'||code==='cameraMultiple';const start=host.querySelector('[data-sc-camera]'),stop=host.querySelector('[data-sc-camera-stop]');if(start)start.disabled=opening||busy||offline||stale;if(stop)stop.disabled=!opening;const input=host.querySelector('[name=sc-token]'),verify=host.querySelector('[data-sc-qr]');if(input)input.disabled=opening||busy||offline||stale;if(verify)verify.disabled=opening||busy||offline||stale;};
  const clearCameraInput=()=>{stopCamera();const token=host.querySelector('[name=sc-token]');if(token)token.value='';};
  const visibility=()=>{if(document.visibilityState!=='visible'){clearCameraInput();cameraStatus('cameraStopped');}};
- const clearSensitive=()=>{stopCamera();host.querySelector('[name=sc-token]')?.setAttribute('value','');const q=host.querySelector('[name=sc-token]');if(q)q.value='';roster=null;selected=null;};
+ const clearSensitive=()=>{disposeFedCredential();disposeFedCredential=()=>{};stopCamera();host.querySelector('[name=sc-token]')?.setAttribute('value','');const q=host.querySelector('[name=sc-token]');if(q)q.value='';roster=null;selected=null;};
  const cleanup=()=>{clearSensitive();window.removeEventListener('offline',off);window.removeEventListener('online',on);window.removeEventListener('pagehide',clearCameraInput);document.removeEventListener('visibilitychange',visibility);localCount=0;};
  const off=()=>{if(!live())return;offline=true;stale=true;clearSensitive();msg=C('offline');paint();};
  const on=()=>{if(!live())return;offline=false;stale=true;msg=C('reconnect');paint();};
@@ -45,7 +46,7 @@ export async function openEventSportControl(scope,{onBack}={}){
  wrap.addEventListener('kx:modal-before-close',cleanup,{once:true});const watcher=new MutationObserver(()=>{if(!live()){watcher.disconnect();cleanup();}});watcher.observe(document.body,{childList:true,subtree:true});
  window.addEventListener('offline',off);window.addEventListener('online',on);window.addEventListener('pagehide',clearCameraInput);document.addEventListener('visibilitychange',visibility);
  function paint(){
-  if(!live())return;stopCamera();
+  if(!live())return;disposeFedCredential();disposeFedCredential=()=>{};stopCamera();
   const row=roster?.rows.find(x=>x.id===selected),can=!!(roster?.can_write&&!offline&&!busy&&!stale),disable=can?'':' disabled';
   const qrVisible=scope.source==='club_event'?releaseReady('privateClubCards'):sportControlConsentEnabled();
   const cameraVisible=qrVisible&&sportControlCameraEnabled(scope);
@@ -57,7 +58,7 @@ export async function openEventSportControl(scope,{onBack}={}){
    (row?'<section class="kx-sc-detail"><h3>'+esc(row.name)+'</h3><div class="kx-sc-metrics"><article><small>'+label('arrival')+'</small><strong>'+time(row.arrived_at)+'</strong></article><article><small>'+label('declared')+'</small><strong>'+kg(row.declared_weight_kg)+'</strong></article><article><small>'+label('official')+'</small><strong>'+kg(row.official_weight_kg)+'</strong></article></div>'+
     (!row.arrived_at?'<section><button type="button" class="btn '+(qrVisible?'btn-ghost':'btn-primary')+'" data-sc-arrive'+disable+'>'+label('manualArrival')+'</button>'+(qrVisible?'<div class="kx-sc-fields"><label><span>'+label(scope.source==='club_event'?'clubCardArrival':'sportIdArrival')+'</span><input name="sc-token" type="password" maxlength="160" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="'+label('qrCode')+'"'+disable+'></label><p>'+label('qrHelp')+'</p>'+(cameraVisible?'<p>'+label('cameraPrivacy')+'</p><div class="kx-sc-camera-preview"><video hidden autoplay playsinline muted aria-hidden="true"></video></div><p data-sc-camera-status role="status" aria-live="polite"></p><div class="kx-sc-actions"><button type="button" class="btn btn-ghost" data-sc-camera'+disable+'>'+label('camera')+'</button><button type="button" class="btn btn-ghost" data-sc-camera-stop disabled>'+label('cameraStop')+'</button></div>':'')+'<div class="kx-sc-actions"><button type="button" class="btn btn-primary" data-sc-qr'+disable+'>'+label('verifyArrival')+'</button></div></div>':'')+'</section>':'')+
     (row.arrived_at&&row.official_weight_kg===null?'<section class="kx-sc-actions"><label><span>'+label('official')+'</span><input name="sc-weight" type="number" inputmode="decimal" min="15" max="300" step="0.01"'+disable+'></label><button type="button" class="btn btn-primary" data-sc-weigh'+disable+'>'+label('weigh')+'</button></section>':'')+
-    '<section class="kx-sc-review"><p>'+label('licenseManual')+'</p>'+(!roster.classification_known?'<p class="kx-sc-badge" data-tone="pending">'+label('classPending')+'</p>':'')+(roster.federation_required?'<p class="kx-sc-badge" data-tone="'+(row.federation_license_ready?'good':'pending')+'">'+label(row.federation_license_ready?'fedVerified':'fedPending')+'</p>':'')+(roster.federation_required&&row.federation_policy_ready!==true&&!row.weight_outside?'<p class="kx-sc-badge" data-tone="pending">'+label('policyPending')+'</p>':'')+(row.decision_recorded==='apt'&&row.decision!=='apt'?'<p class="kx-sc-badge" data-tone="pending">'+label('previousApt')+'</p>':'')+
+    (scope.source==='kombax_event'&&roster.federation_required&&can&&releaseReady('eventFederationCredential20239')?'<div data-event-fed-credential></div>':'')+'<section class="kx-sc-review"><p>'+label('licenseManual')+'</p>'+(!roster.classification_known?'<p class="kx-sc-badge" data-tone="pending">'+label('classPending')+'</p>':'')+(roster.federation_required?'<p class="kx-sc-badge" data-tone="'+(row.federation_license_ready?'good':'pending')+'">'+label(row.federation_license_ready?'fedVerified':'fedPending')+'</p>':'')+(roster.federation_required&&row.federation_policy_ready!==true&&!row.weight_outside?'<p class="kx-sc-badge" data-tone="pending">'+label('policyPending')+'</p>':'')+(row.decision_recorded==='apt'&&row.decision!=='apt'?'<p class="kx-sc-badge" data-tone="pending">'+label('previousApt')+'</p>':'')+
     '<label><span>'+label('license')+' '+badges(row.license_review)+'</span><select name="sc-license"'+disable+'>'+opts(roster.federation_required?reviewOptions.slice(0,3):reviewOptions,row.license_review)+'</select></label>'+
     '<label><span>'+label('weightReview')+' '+badges(row.weight_review)+'</span><select name="sc-weight-review"'+disable+'>'+opts(reviewOptions.slice(0,3).filter(x=>x[0]!=='pass'||row.official_weight_kg!==null&&!row.weight_outside),row.weight_review)+'</select></label>'+
     (row.weight_outside?'<p class="kx-sc-badge" data-tone="bad">'+label('outside')+'</p>':'')+
@@ -73,6 +74,7 @@ export async function openEventSportControl(scope,{onBack}={}){
   el('[data-sc-prev]')?.addEventListener('click',()=>{offset=Math.max(0,offset-40);selected=null;load();});
   el('[data-sc-next]')?.addEventListener('click',()=>{offset+=40;selected=null;load();});
   if(!row||!can)return;
+  const fedHost=host.querySelector('[data-event-fed-credential]');if(fedHost){const context=()=>live()&&!offline&&!busy&&!stale&&selected===row.id&&fedHost.isConnected;disposeFedCredential=mountEventFedCredential(fedHost,{isCurrent:context,cameraEnabled:sportControlCameraEnabled(scope),verify:(kind,token)=>eventSportControlScopedRpc('app_kx_event_federation_credential_check_20239',{...requestBase,p_registration:row.id,p_kind:kind,p_token:token},actor,()=>{assert();if(!context())throw Error('SPORT_CONTROL_CONTEXT_CHANGED');})});}
   el('[data-sc-arrive]')?.addEventListener('click',()=>{if(window.confirm(C('confirmArrival')))mutate(row,'arrive',{method:'manual'});});
   el('[data-sc-qr]')?.addEventListener('click',()=>{const method=scope.source==='club_event'?'club_card':'sport_id',input=el('[name=sc-token]'),token=sportQrToken(method,input.value);input.value='';stopCamera();if(!token){msg=C('credentialUnavailable');paint();return;}if(window.confirm(C('confirmArrival')+'\n'+row.name))mutate(row,'arrive',{method,token});});
   el('[data-sc-camera]')?.addEventListener('click',()=>startCamera(row.id));
