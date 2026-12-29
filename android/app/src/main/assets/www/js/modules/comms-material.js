@@ -63,7 +63,7 @@ const commFields=[
   {name:'estado',label:'Estado',type:'select',value:'borrador',options:[{value:'borrador',label:'Borrador'},{value:'programada',label:'Programada'},{value:'publicada',label:'Publicar ahora'},{value:'archivada',label:'Archivada'}]},
   {name:'evento_fecha',label:'Fecha/hora del evento o publicación programada',type:'datetime-local'},
   {name:'ubicacion',label:'Ubicación'},
-  {name:'imagen',label:'Imagen de portada',type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',help:'JPG, PNG, WEBP o GIF · máximo 5 MB. Al reemplazarla se elimina el archivo anterior de Storage.'},
+  {name:'imagen',label:'Imagen de portada',type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',help:'JPG, PNG, WEBP o GIF · máximo 5 MB. Al reemplazarla se elimina el archivo anterior.'},
   {name:'quitar_imagen',label:'Quitar imagen actual',type:'checkbox',value:false},
   {name:'cuerpo',label:'Contenido',type:'textarea',full:true,required:true,rows:8}
 ];
@@ -97,7 +97,7 @@ export async function renderCommunications(){
     bind('.frame-comm',id=>{const x=items.find(row=>row.id===id);if(!x?.imagen_url)return;openMediaFramingEditor({title:`Ajustar publicación · ${x.titulo||'Comunidad'}`,subtitle:'El original se conserva; este ajuste controla la tarjeta y la portada.',src:x.imagen_url,initial:x.media_presentation,preset:'community',onSave:async presentation=>{await repos.mediaFraming.set('communication',x.id,presentation);x.media_presentation=presentation;await reload();}});});
     bind('.edit-comm',id=>openCommunicationForm(items.find(x=>x.id===id),reload));
     bind('.archive-comm',id=>{const x=items.find(i=>i.id===id);confirmDialog('Archivar publicación','La publicación se conserva, pero deja de mostrarse en el feed habitual.',async()=>{await repos.communications.save({...x,estado:'archivada'});toast('Publicación archivada');await reload();},{confirmText:'Archivar'})});
-    bind('.delete-comm',id=>{const x=items.find(i=>i.id===id);confirmDialog('Eliminar publicación y contenido','Se borrarán esta publicación, sus avisos vinculados y su imagen física de Storage. Esta acción no se puede deshacer.',async()=>{await repos.communications.delete(id);toast('Publicación e imagen eliminadas');await reload();},{confirmText:'Eliminar definitivamente',danger:true})});
+    bind('.delete-comm',id=>{const x=items.find(i=>i.id===id);confirmDialog('Eliminar publicación y contenido','Se borrarán esta publicación, sus avisos vinculados y su imagen guardada. Esta acción no se puede deshacer.',async()=>{await repos.communications.delete(id);toast('Publicación e imagen eliminadas');await reload();},{confirmText:'Eliminar definitivamente',danger:true})});
   }catch(e){setError(e);setMainHtml(`${pageHeader('Comunicaciones')} ${empty('No se pudieron cargar las comunicaciones',humanError(e))}`)}
 }
 
@@ -151,7 +151,7 @@ const itemFields=(disciplines)=>[
   {name:'disciplina_id',label:'Disciplina',type:'select',options:options(disciplines.filter(d=>d.activa))},
   {name:'nombre',label:'Nombre',required:true},{name:'categoria',label:'Categoría'},
   {name:'precio_compra_medio',label:t('r89.purchaseAvg'),type:'number',step:'0.01',min:0},{name:'precio',label:'Precio de venta',type:'number',step:'0.01',min:0,value:0},{name:'stock_minimo',label:t('r89.minStock'),type:'number',min:0},{name:'proveedor',label:t('r89.supplier')},{name:'stock',label:'Stock base',type:'number',min:0,value:0},{name:'referencia',label:'Referencia'},
-  {name:'imagen',label:'Imagen del producto',type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',help:'JPG, PNG, WEBP o GIF · máximo 5 MB. Si sustituyes la imagen, la anterior se elimina de Storage.'},
+  {name:'imagen',label:'Imagen del producto',type:'file',accept:'image/jpeg,image/png,image/webp,image/gif',help:'JPG, PNG, WEBP o GIF · máximo 5 MB. Si sustituyes la imagen, la anterior se elimina.'},
   {name:'quitar_imagen',label:'Quitar imagen actual',type:'checkbox',value:false},
   {name:'descripcion',label:'Descripción',type:'textarea',full:true,rows:5},{name:'obligatorio',label:'Obligatorio',type:'checkbox',value:false},{name:'activo',label:'Activo',type:'checkbox',value:true}
 ];

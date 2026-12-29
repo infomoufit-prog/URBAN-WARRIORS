@@ -1,0 +1,40 @@
+name: KOMBAX customer-facing wording review
+on:
+  push:
+    branches: [review/customer-copy-audit-20261229]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - run: |
+          node scripts/test-customer-copy-20240.mjs
+          node scripts/test-kombax-20131-r80-stripe-sepa-payments.mjs
+          node scripts/test-kombax-20133-r81-tap-to-pay.mjs
+          node scripts/test-kombax-20161-r108-finance-guide-poster.mjs
+          node scripts/test-event-payment-documents-pdf.mjs
+          node scripts/test-sport-id-design.mjs
+          node scripts/test-kombax-20086-finance-receipts-reports-visuals.mjs
+          node scripts/test-kombax-20089-finance-user-language.mjs
+          node scripts/build.mjs
+      - name: Browser fixture and PDF links
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-customer-copy-browser-20240.cjs
+          node scripts/test-finance-focus-return-browser.cjs

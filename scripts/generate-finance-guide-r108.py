@@ -33,6 +33,8 @@ def register_fonts():
         ("KX-Black", r"C:\Windows\Fonts\impact.ttf"),
     ]
     for name, path in candidates:
+        if not Path(path).exists():
+            path = {"KX":"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "KX-Bold":"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "KX-Black":"/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"}[name]
         if Path(path).exists():
             pdfmetrics.registerFont(TTFont(name, path))
     return (
@@ -343,7 +345,7 @@ story += [matrix(["Perfil", "Uso habitual"], [
     ["Miembro", "Consulta de sus propios cargos, pagos y recibos."],
     ["Tutor", "Gestión autorizada de cargos asociados a menores o dependientes."],
 ], [48*mm, 118*mm])]
-story += [callout("PROTECCIÓN DE MENORES", "Una persona menor de 18 años no debe realizar directamente compras o activaciones comerciales. El pago debe gestionarse mediante el tutor o la persona adulta autorizada y las restricciones deben respetarse también en el backend.")]
+story += [callout("PROTECCIÓN DE MENORES", "Una persona menor de 18 años no debe realizar directamente compras o activaciones comerciales. El pago debe gestionarse mediante el tutor o la persona adulta autorizada y KOMBAX mantiene las restricciones de acceso correspondientes.")]
 story += [callout("DATOS SENSIBLES", "No escribas números completos de tarjeta, CVC, contraseñas, documentos de identidad o información innecesaria en observaciones, referencias o mensajes.")]
 
 story += [p("Ayuda rápida", "h1"), p("Si necesitas resolver una duda mientras trabajas, abre la ayuda desplegable de Finanzas. Para una revisión completa, abre este PDF desde Finanzas Premium o KOMBAX Guías.", "lead")]

@@ -41,7 +41,7 @@ export default {
   "chargeSepa": "เรียกเก็บด้วย SEPA",
   "sepaSetupOpened": "เปิดหน้าการอนุมัติธนาคารแบบปลอดภัยแล้ว",
   "sepaChargeStarted": "ส่งรายการ SEPA เข้าประมวลผลแล้ว",
-  "sepaDelayed": "SEPA ใช้เวลายืนยัน KOMBAX จะอัปเดตสถานะผ่าน webhook",
+  "sepaDelayed": "การยืนยันชำระเงิน SEPA อาจใช้เวลา KOMBAX จะอัปเดตสถานะเมื่อได้รับการยืนยันการชำระเงิน",
   "subjectClub": "คลับ",
   "subjectFederation": "สหพันธ์",
   "subjectBrand": "แบรนด์ / ผู้ขาย",
@@ -111,13 +111,13 @@ export default {
   "tapFailed": "ไม่สามารถทำรายการชำระที่จุดขายได้",
   "tapNativeRequired": "Tap to Pay requires the native KOMBAX app on a compatible phone.",
   "tapSucceeded": "ชำระเงินสำเร็จ",
-  "tapSucceededBody": "Stripe accepted the payment. KOMBAX will reconcile the final status by webhook.",
+  "tapSucceededBody": "Stripe รับการชำระเงินแล้ว KOMBAX จะยืนยันสถานะสุดท้ายโดยอัตโนมัติ",
   "tapQrAlt": "Secure payment QR code",
   "tapQrReady": "Payment QR ready",
   "tapQrBody": "The customer can scan it or open the link. The payment is processed in the commercial identity Stripe account.",
   "tapOpenLink": "Open payment link",
   "tapCopyLink": "Copy link",
   "tapLinkCopied": "Payment link copied.",
-  "backendPendingTitle": 'การอัปเดตระบบหลังบ้านการชำระเงินยังไม่เสร็จ',
-  "backendPendingBody": 'หน้าจอนี้อัปเดตแล้ว แต่ยังต้องอัปเดตระบบหลังบ้านการชำระเงินอย่างปลอดภัยให้เสร็จสิ้น จากนั้นจึงจะใช้งานการตั้งค่าบัตรและ SEPA ได้'
+  "backendPendingTitle": "วิธีชำระเงินยังไม่พร้อมใช้งาน",
+  "backendPendingBody": "อยู่ระหว่างการอัปเดตการชำระเงินอย่างปลอดภัย บัตรและ SEPA จะพร้อมใช้งานเมื่อเสร็จสิ้น"
 };
