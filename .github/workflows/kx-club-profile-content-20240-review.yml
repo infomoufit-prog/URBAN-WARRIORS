@@ -27,3 +27,4 @@ jobs:
             export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
           fi
           node scripts/test-club-profile-content-20240-browser.cjs
+          node scripts/test-identity-phase5-browser.cjs
