@@ -18,6 +18,7 @@ jobs:
       - run: node scripts/test-event-federation-credential-20239-isolated.mjs
       - run: node scripts/test-event-federation-credential-20239-model.mjs
       - run: node scripts/test-release-safety-r307.mjs
+      - run: node scripts/test-event-federation-manual-release-20239.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10

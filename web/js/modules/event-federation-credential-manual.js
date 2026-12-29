@@ -9,7 +9,7 @@ export function openManualEventFederationCredential({eventId,registration,actorT
  const actor=state.session?.id,context=captureCommerceContext({anchor:null});
  const available=()=>!!actor&&!state.session?.support_mode&&state.session?.id===actor&&context()&&isCurrent()&&releaseReady('eventFederationCredentialManual20239');
  if(!available()||![eventId,registration,actorId].every(sportControlUuid)||!['club','perfil_directo'].includes(actorType))return;
- const modal=openDetail({title:'Verificar acreditación',subtitle:'Plan B · solo consulta. No registra llegada, pesaje, aptitud ni entrada.',body:'<div data-event-manual-credential></div>'});
+ const modal=openDetail({title:'Verificar acreditación',subtitle:'Plan B · solo consulta. No registra llegada, pesaje, aptitud ni entrada.',body:'<div data-event-manual-credential><p>Se necesita conexión para verificar la acreditación.</p></div>'});
  const live=()=>available()&&modal.wrap.isConnected;
  const assert=()=>{if(!live()||!navigator.onLine||document.hidden)throw Error('EVENT_CREDENTIAL_SCOPE');};
  const root=modal.wrap.querySelector('[data-event-manual-credential]');
