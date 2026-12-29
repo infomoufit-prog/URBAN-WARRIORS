@@ -1252,6 +1252,35 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/event-federation-credential-manual.js",
+      "sha256": "e577689fbf08a523a3b962f141069928448b4b2129eef3473448b78cbfc6c3b3",
+      "lines": 21,
+      "exports": [
+        {
+          "name": "openManualEventFederationCredential",
+          "line": 10
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../i18n/event-federation-credential-copy.js",
+        "../core/utils.js",
+        "../ui/event-federation-credential.js",
+        "../core/event-sport-control-rpc.js",
+        "../core/event-sport-control-model.js",
+        "../core/release-readiness.js",
+        "../core/state.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js"
+      ],
+      "guide_ids": [
+        "events",
+        "profile-events",
+        "profile-federation"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/event-information-groups.js",
       "sha256": "f56e38fdd91c1bce85d728ba7711ef0486a2333ed66aa5dc482c374a3626d7c0",
       "lines": 59,
@@ -1476,29 +1505,42 @@
     },
     {
       "path": "web/js/modules/event-sport-control.js",
-      "sha256": "83083dfdb1aa23b7dcb20c107de9f1857816eda80afcff3892b44fc1c2ceb35f",
-      "lines": 126,
+      "sha256": "e6377e8b1a153e51f1ddd0d8b31ca91b31e5fac825b9238c895fa7064fd11ce1",
+      "lines": 128,
       "exports": [
         {
-          "name": "withdrawAllSportControlConsents",
+          "name": "sportControlEnabled",
+          "line": 12
+        },
+        {
+          "name": "sportControlConsentEnabled",
+          "line": 13
+        },
+        {
+          "name": "sportControlCameraEnabled",
           "line": 14
         },
         {
-          "name": "sportControlScope",
+          "name": "withdrawAllSportControlConsents",
           "line": 15
         },
         {
+          "name": "sportControlScope",
+          "line": 16
+        },
+        {
           "name": "openEventSportControl",
-          "line": 27
+          "line": 28
         },
         {
           "name": "openSportControlConsent",
-          "line": 118
+          "line": 120
         }
       ],
       "repositories": [],
       "imports": [
         "../core/state.js",
+        "../ui/event-federation-credential.js",
         "../core/event-sport-control-rpc.js",
         "../core/release-readiness.js",
         "../core/commerce-context-guard.js",
@@ -1712,17 +1754,49 @@
       "review": "source_indexed_not_live_certification"
     },
     {
-      "path": "web/js/modules/federation-competitions.js",
-      "sha256": "edd2650da814e6ce1c577a20dc62dbf4ec14cebb2c820d9d5e7fd343ab30b2a6",
-      "lines": 82,
+      "path": "web/js/modules/federation-bout-validation.js",
+      "sha256": "623b4a3f84139f1cb2752f612f0655656ebe15419ba7d3ae8c519a6a0fa8c135",
+      "lines": 37,
       "exports": [
         {
-          "name": "openFederationCompetitions",
-          "line": 20
+          "name": "federationBoutValidationVisible",
+          "line": 10
+        },
+        {
+          "name": "openFederationBoutValidation",
+          "line": 11
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/federation-bout-validation-copy.js",
+        "../core/backend.js",
+        "../core/release-readiness.js",
+        "../ui/components.js",
+        "../ui/personal-navigation.js",
+        "../core/account-context.js",
+        "../core/utils.js"
+      ],
+      "guide_ids": [
+        "profile-federation",
+        "profile-public"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/federation-competitions.js",
+      "sha256": "8cfc08440d28713e6679019baf8cfcd027b0191ac6e46f3471ebafd372adee1e",
+      "lines": 85,
+      "exports": [
+        {
+          "name": "openFederationCompetitions",
+          "line": 22
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../i18n/federation-bout-validation-copy.js",
+        "./federation-bout-validation.js",
         "./federation-event-transfer.js",
         "../i18n/federation-event-transfer-copy.js",
         "../core/backend.js",
@@ -1734,9 +1808,7 @@
         "../ui/components.js",
         "../i18n/legacy-runtime.js",
         "../i18n/federation-competitions-copy.js",
-        "../core/federation-competition-model.js",
-        "./kombax-events.js",
-        "./federation-event-transfer.js"
+        "../core/federation-competition-model.js"
       ],
       "guide_ids": [
         "profile-federation"
@@ -2694,24 +2766,24 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "2a9497e7af9451ff1797c8d3bf4727a6eae22b8e58d6d0703e47828b06dd7093",
-      "lines": 269,
+      "sha256": "8f422f7a84913667e45cb9d9779903f355da7dcd316beaf21eadcd02638a3c29",
+      "lines": 281,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 82
+          "line": 83
         },
         {
           "name": "openMemberRecordFromQr",
-          "line": 137
+          "line": 148
         },
         {
           "name": "renderMembers",
-          "line": 154
+          "line": 165
         },
         {
           "name": "renderEnrollments",
-          "line": 217
+          "line": 229
         }
       ],
       "repositories": [
@@ -2735,6 +2807,7 @@
         "../i18n/club-fighter-copy.js",
         "../i18n/club-fighter-delegation-copy.js",
         "./sport-card-organizations.js",
+        "../i18n/member-sport-record-copy.js",
         "../ui/club-card-entry.js",
         "../i18n/chus-admin-copy.js",
         "../core/admin-display-privacy.js",
@@ -3003,40 +3076,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "7094e486b6cdb94f189c647be30ecc75d1c48ac8f7e7482f0443af08415a5548",
-      "lines": 1842,
+      "sha256": "9b999a5d30ebe79ef372917cb20c37b439079fa47daf88d3faf169c25790ad77",
+      "lines": 1846,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 942
+          "line": 944
         },
         {
           "name": "buyEventTickets",
-          "line": 980
+          "line": 982
         },
         {
           "name": "openMyEventTickets",
-          "line": 1039
+          "line": 1041
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1115
+          "line": 1117
         },
         {
           "name": "openEvent",
-          "line": 1482
+          "line": 1484
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1705
+          "line": 1709
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1819
+          "line": 1823
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1834
+          "line": 1838
         }
       ],
       "repositories": [
@@ -3049,6 +3122,7 @@
         "payments"
       ],
       "imports": [
+        "../i18n/event-federation-credential-copy.js",
         "../core/event-participation-scope.js",
         "./event-staff-20235.js",
         "../i18n/event-staff-copy.js",
@@ -3477,12 +3551,12 @@
     },
     {
       "path": "web/js/modules/member-sport-record.js",
-      "sha256": "5401eac4668fa9a0b73f4c4425c5b509c4219ded61b5ed6ef557eeb1517c8655",
-      "lines": 27,
+      "sha256": "5734e590490c17d2e5b72d59e8eb631d3bc981c8a2d865544ad199fbd1210c5a",
+      "lines": 31,
       "exports": [
         {
           "name": "openMemberSportRecord",
-          "line": 10
+          "line": 11
         }
       ],
       "repositories": [],
@@ -3492,6 +3566,7 @@
         "../core/account-context.js",
         "../core/release-readiness.js",
         "../ui/components.js",
+        "../core/commerce-context-guard.js",
         "../core/utils.js",
         "../i18n/member-sport-record-copy.js"
       ],
@@ -4387,11 +4462,12 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "fa40a12854e8895fdb8756c68f5f462e1dcc3a45e9f888ccb6ef254953003914",
-      "lines": 171,
+      "sha256": "cc2bfc5e22f6e259a4e22126ad66ae1595c7ebe7886e78511f7710116d9162f2",
+      "lines": 175,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../i18n/federation-bout-validation-copy.js",
         "../i18n/sport-record-copy.js",
         "./kombax-event-visuals.js",
         "../i18n/r339-release-copy.js",
@@ -5172,46 +5248,47 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "e7ead2648a5e1b79e96e61bcea2c394adbf9afc7bed717e1b8834f13fb8ae7fc",
-      "lines": 257,
+      "sha256": "a69a5cba27a7ed84526cbaaa066e6907a1af1d5a0cbf3459a41ce68d2ebbd0b0",
+      "lines": 258,
       "exports": [
         {
           "name": "sportDirectoryTitle",
-          "line": 27
+          "line": 28
         },
         {
           "name": "sportLevelTone",
-          "line": 49
+          "line": 50
         },
         {
           "name": "openSportDetail",
-          "line": 71
+          "line": 72
         },
         {
           "name": "renderSportDirectory",
-          "line": 76
+          "line": 77
         },
         {
           "name": "mountSportsCatalog",
-          "line": 78
+          "line": 79
         },
         {
           "name": "openSportEditor",
-          "line": 132
+          "line": 133
         },
         {
           "name": "openSportIssuer",
-          "line": 236
+          "line": 237
         },
         {
           "name": "renderSportExamples",
-          "line": 245
+          "line": 246
         }
       ],
       "repositories": [
         "discovery"
       ],
       "imports": [
+        "../i18n/federation-bout-validation-copy.js",
         "../i18n/sport-record-copy.js",
         "../core/release-readiness.js",
         "./directory-web-portrait.js",
@@ -5258,28 +5335,29 @@
     },
     {
       "path": "web/js/modules/sport-record-editor.js",
-      "sha256": "1040c261dc2288694ce8e4ac9566c6eba31a4b07e591570289f029d3b27f64c7",
-      "lines": 111,
+      "sha256": "e0046f7ba1b66685ca27dcc5a0aaeed6b90ac9696c32239cc506c630da6e3f8f",
+      "lines": 112,
       "exports": [
         {
           "name": "openSportRecordEditor",
-          "line": 32
+          "line": 33
         },
         {
           "name": "openSportRecordPermissions",
-          "line": 80
+          "line": 81
         },
         {
           "name": "openClubSportRecord",
-          "line": 98
+          "line": 99
         },
         {
           "name": "openRepresentedSportRecords",
-          "line": 107
+          "line": 108
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/federation-bout-validation-copy.js",
         "../i18n/index.js",
         "../i18n/formatters.js",
         "../i18n/sport-record-copy.js",
@@ -5593,7 +5671,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "1a369785d4ad7a20237ff00a79066aa6be0087fdbc100af64e7fb781c8218223"
+      "sha256": "998145b6f29b893781cbbd0b371e24d2cb973dfcc28eaa3719f53e307833ec29"
     },
     {
       "path": "web/js/app.js",
@@ -5601,7 +5679,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "564319605c3c985785b84cbb8eb4bf0e5ae59f32cbb6d3b10802c46ea79304f2"
+      "sha256": "5bfa108d5b00ba394ff38c41df02ae11535afe1ecc13441bb1f271ef5cdb53a1"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",

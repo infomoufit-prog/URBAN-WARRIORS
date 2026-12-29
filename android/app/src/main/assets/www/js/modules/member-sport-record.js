@@ -2,7 +2,8 @@ import {state} from '../core/state.js';
 import {backend} from '../core/backend.js';
 import {accountContextKey} from '../core/account-context.js';
 import {releaseReady} from '../core/release-readiness.js';
-import {openDetail} from '../ui/components.js';
+import {openDetail,discardModalLayer} from '../ui/components.js';
+import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import {esc} from '../core/utils.js';
 import {memberSportCopy as T} from '../i18n/member-sport-record-copy.js';
 const id=x=>typeof x==='string'&&/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(x);
@@ -10,8 +11,11 @@ const fields=[['sporting_name','name','text',100],['discipline','discipline','te
 export async function openMemberSportRecord(club,socio){
  const session=state.session,context=accountContextKey(session);
  if(!releaseReady('memberSportRecord20237')||!id(club)||!id(socio)||session?.club_id!==club||session.support_mode||!['direccion','secretaria'].includes(session.rol))return;
- const {wrap}=openDetail({title:T('title'),subtitle:T('subtitle'),body:'<p data-msr-status role="status">'+esc(T('loading'))+'</p><div data-msr-host></div>'});
- const live=()=>wrap.isConnected&&state.session===session&&accountContextKey(state.session)===context&&releaseReady('memberSportRecord20237');
+ const scope=captureCommerceContext({anchor:null});
+ const modal=openDetail({title:T('title'),subtitle:T('subtitle'),body:'<p data-msr-status role="status">'+esc(T('loading'))+'</p><div data-msr-host></div>'});
+ const {wrap}=modal;modal.discard=()=>discardModalLayer(wrap);
+ const live=()=>wrap.isConnected&&scope()&&state.session===session&&accountContextKey(state.session)===context&&releaseReady('memberSportRecord20237');
+ bindCommerceViewGuard(()=>scope()&&state.session===session&&accountContextKey(state.session)===context&&releaseReady('memberSportRecord20237'),modal);
  const host=wrap.querySelector('[data-msr-host]'),status=wrap.querySelector('[data-msr-status]'),args={p_club:club,p_socio:socio};
  const valid=r=>r?.member===socio&&r.private===true&&Number.isSafeInteger(r.revision)&&r.revision>=0;
  function render(r){if(!live()||!valid(r))return;host.replaceChildren();status.textContent='';

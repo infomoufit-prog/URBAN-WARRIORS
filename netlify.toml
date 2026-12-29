@@ -72,6 +72,20 @@ KX_ENABLE_ENROLLMENT_PENDING_20236_PRODUCTION = "true"
 KX_ENABLE_PRIVATE_CLUB_CARD_ENROLLMENT_REUSE_20236_PRODUCTION = "true"
 KX_ENABLE_SPORT_RECORD_SCOPE_20236_PRODUCTION = "true"
 KX_ENABLE_FEDERATION_DOCUMENT_SHARE_20236_PRODUCTION = "true"
+# 20239 approved UX after exact staged SQL/ACL readback; server publication/evidence/seal/bout switches stay OFF until independent activation review.
+KX_ENABLE_MEMBER_SPORT_RECORD_20237_PRODUCTION = "true"
+KX_ENABLE_MEMBER_SPORT_AGE_EVIDENCE_20237_PRODUCTION = "true"
+KX_ENABLE_MEMBER_SPORT_DOCUMENT_AGE_20237_PRODUCTION = "true"
+KX_ENABLE_MEMBER_SPORT_PUBLICATION_20237_PRODUCTION = "true"
+KX_ENABLE_PRIVATE_CLUB_CARD_PHOTO_FLOW_20238_PRODUCTION = "true"
+KX_ENABLE_PRIVATE_CLUB_CARD_FEDERATION_SEAL_20238_PRODUCTION = "true"
+KX_ENABLE_MEMBER_SPORT_RECORD_HOLDER_20238_PRODUCTION = "true"
+KX_ENABLE_FEDERATION_BOUT_VALIDATION_20239_PRODUCTION = "true"
+# Plan B is still preview-only; legacy controls and withdrawal/camera require separate verified rollout.
+KX_ENABLE_EVENT_FEDERATION_CREDENTIAL_20239_PRODUCTION = "false"
+# Manual scoped verifier independent of legacy, no camera or arrival; server config remains OFF.
+KX_ENABLE_EVENT_FEDERATION_CREDENTIAL_MANUAL_20239_PRODUCTION = "true"
+
   # Activate only after the applicable seven accumulated review migrations pass production verification; review branch never deploys.
   KX_ENABLE_FINANCE_DOCUMENT_FLEX_PRODUCTION = "true"
   KX_ENABLE_ASSIST_FINANCE_RECURRENCE_20232_PRODUCTION = "true"

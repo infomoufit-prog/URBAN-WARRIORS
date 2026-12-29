@@ -1,0 +1,81 @@
+const cp=require('node:child_process');
+const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=process.cwd(),club='20000000-0000-4000-8000-000000000001',member='30000000-0000-4000-8000-000000000001',actor='10000000-0000-4000-8000-000000000001';
+const demoSnapshot={version:'ES-20235.2',title:'Asociación club · DEMO 20235',club_name:'Club Demo',club_logo:'/assets/kombax-symbol.png',club_cif:'G00000000',controller:'Club Demo',contact:'demo@example.invalid',address:'Calle Demo',terms:'Condiciones de inscripción de prueba y normas del club.',fee_note:'Cuota acordada: 25 € al mes, sin alterar la tarifa.',retention:'Durante la relación con el club y plazos aplicables.',recipients:'Personal autorizado del club.',member_name:'Menor Demo',dob:'2015-01-01',enrolled_on:'2026-12-28',phone:null,email:null,guardian_name:'Madre Demo',emergency_name:null,emergency_phone:null,minor:true,activities:'Kickboxing / Grupo A',tariff_name:'Cuota Club',tariff_amount:25,tariff_period:'mensual',entry_fee:10,purpose:'Gestionar inscripción y relación con el club.',basis:'Relación solicitada y obligaciones legales; imagen opcional.',rights:'Acceso, rectificación, supresión y retirada; contactar con el club y la AEPD.',private_image_notice:'Foto identificación interna, sin publicación.',public_image_notice:'Fotos y vídeos en web y redes públicas del club.',public_channels:'https://demo.invalid/club',signature_notice:'Firma electrónica simple realizada por el firmante; no cualificada. Identidad comprobada presencialmente por el club.'};
+const pHash='a'.repeat(64),eHash='b'.repeat(64);
+const styles='<link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/enrollment-sheet.css">';
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+const mime=f=>f.endsWith('.mjs')||f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':f.endsWith('.png')?'image/png':f.endsWith('.svg')?'image/svg+xml':f.endsWith('.woff2')?'font/woff2':undefined;
+(async()=>{
+const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,800],[390,844],[430,932],[768,1024],[844,390],[1280,900]])){
+ const context=await browser.newContext({viewport:{width,height},locale:'es-ES',serviceWorkers:'block',acceptDownloads:true});
+ const page=await context.newPage(),errors=[],outbound=[];page.on('pageerror',e=>errors.push(String(e)));
+ let record=null,token=null,pdfBytes=null,managerWrites=[],guestWrites=[],registered=0;
+ const other='30000000-0000-4000-8000-000000000002',group='40000000-0000-4000-8000-000000000003';
+ const student={id:member,club_id:club,nombre:'Menor',apellidos:'Demo',fecha_nacimiento:'2015-01-01',tutor_nombre:'Madre Demo',estado:'activo',fecha_alta:'2026-12-28'};
+ const respond=(r,data,status=200)=>r.fulfill({status,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'apikey,content-type','access-control-allow-methods':'POST,OPTIONS'},contentType:'application/json',body:JSON.stringify(data)});
+ const segment=(f)=>/app_kx_enrollment_sheet_(\w+)_2023[56]$/.exec(f)?.[1];
+ async function rpc(action,x){
+  if(action==='draft'){
+   managerWrites.push(action);assert.equal(x.p_member,member);assert.equal(x.p_club,club);assert.equal(x.p_confirm,true);assert.equal(x.p_token_hash,undefined);assert.equal(x.p_identity_checked,undefined);assert.equal(x.p_settings.title,demoSnapshot.title);assert.equal(x.p_settings.guardian_expected,'Madre Demo');assert.equal(x.p_replace,null);
+   assert.equal(record,null,'no duplicate draft');record={id:x.p_id,member_id:member,state:'pending',title:demoSnapshot.title,snapshot:{...demoSnapshot,title:x.p_settings.title,fee_note:x.p_settings.fee,guardian_name:x.p_settings.guardian_expected},snapshot_hash:pHash,prepared_at:'2026-12-28T18:00:00Z',expires_at:'2026-12-28T18:00:00Z',link_active:false,signer:null,evidence_hash:null,signed_at:null};return record;
+  }
+  if(action==='resume'){managerWrites.push(action);assert.equal(x.p_club,club);assert.equal(x.p_member,member);assert.equal(x.p_id,record.id);assert.equal(x.p_snapshot_hash,pHash);assert.equal(x.p_identity_checked,true);assert.equal(x.p_confirm,true);assert.match(x.p_token_hash,/^[0-9a-f]{64}$/);assert.notEqual(x.p_token_hash,token);token=x.p_token_hash;record={...record,state:'pending',resumed:true,link_active:true,expires_at:new Date(Date.now()+20*60e3).toISOString()};return record;}
+  if(action==='pending_list')return record?[{id:record.id,member_id:member,state:record.state,title:record.title,member_name:record.snapshot.member_name,prepared_at:record.prepared_at,signed_at:record.signed_at,pdf_hash:record.pdf_hash,link_active:record.link_active}]:[];
+  if(action==='list')throw Error('wrong gated read');
+  if(action==='get'){assert.equal(x.p_id,record.id);assert.equal(x.p_member,member);return record;}
+  if(action==='archive_pdf'){managerWrites.push(action);assert.equal(x.p_evidence_hash,eHash);pdfBytes=Buffer.from(x.p_pdf_base64,'base64');assert.equal(pdfBytes.subarray(0,5).toString(),'%PDF-');record.pdf_hash=hash(pdfBytes);return {id:record.id,pdf_hash:record.pdf_hash,created:true};}
+  if(action==='pdf')return {id:record.id,pdf_hash:record.pdf_hash,pdf_base64:pdfBytes.toString('base64')};
+  if(action==='cancel'){record.state='cancelled';return true;}
+  throw Error('unexpected RPC '+action);
+ }
+ await context.route('**/*',async r=>{
+  const u=new URL(r.request().url()),a=segment(u.pathname);
+  if(a&&['guest','sign'].includes(a)){
+   if(r.request().method()==='OPTIONS')return respond(r,{});
+   assert.equal(r.request().headers().authorization,undefined,'never reuse manager auth in guest');
+   const b=r.request().postDataJSON();if(hash(b.p_token)!==token||record?.state!=='pending')return respond(r,{},403);
+   if(a==='guest')return respond(r,record);
+   guestWrites.push(b);assert.equal(b.p_relationship,'madre');assert.equal(b.p_internal_image,true);assert.equal(b.p_public_image,false);assert.equal(b.p_personal_signature,true);assert.equal(b.p_snapshot_hash,pHash);assert.ok(b.p_signature.flat().length>=2);
+   record={...record,state:'signed',link_active:false,signed_at:'2026-12-28T18:05:00Z',evidence_hash:eHash,strokes:b.p_signature,signer:{name:b.p_signer_name,relationship:b.p_relationship,terms_accepted:true,privacy_read:true,internal_image:true,public_image:false}};return respond(r,record);
+  }
+  if(u.hostname!=='127.0.0.1'){outbound.push(u.hostname);return r.abort();}
+  if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><main id="main-view"><div></div></main><div id="toast-container"></div></body></html>'});
+  if(u.pathname==='/js/core/enrollment-sheet-pdf-20235-fixture.js')return r.fulfill({path:path.resolve(root,'scripts/fixtures/enrollment-sheet-pdf-20235.mjs'),contentType:'text/javascript'});
+  const f=path.resolve(root,'web','.'+u.pathname);if(!f.startsWith(path.resolve(root,'web')+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});
+  return r.fulfill({path:f,contentType:mime(f)});
+ });
+ await page.exposeFunction('qaRpc',rpc);
+ await page.goto('http://127.0.0.1:4197/');
+ const bootstrap=()=>page.evaluate(async({club,member,actor,student,other,group})=>{
+ window.UW_CONFIG.release.backendCapabilities.enrollmentPending20236=true;window.UW_CONFIG.release.backendCapabilities.memberSportRecord20237=true;window.UW_CONFIG.release.backendCapabilities.memberSportPublication20237=false;
+  const {state}=await import('/js/core/state.js'),{backend,client}=await import('/js/core/backend.js'),{repos}=await import('/js/core/repositories.js'),{renderMembers}=await import('/js/modules/groups-members.js'),{mountEnrollmentSheetArchive}=await import('/js/modules/enrollment-sheet-admin.js');
+  const {closeModal}=await import('/js/ui/components.js');
+  state.session={id:actor,club_id:club,scope:'club',rol:'secretaria',roles:['secretaria'],club:{nombre:'Club Demo',id:club}};state.route='members';client.session={user:{id:actor},access_token:'demo-only'};
+  client.rpc=async(n,x)=>window.qaRpc(n.match(/app_kx_enrollment_sheet_(\w+)_2023[56]$/)?.[1],x);
+  backend.select=async(table)=>table==='socios'?[student]:table==='clubes'?[{id:club,nombre:'Club Demo',email:'demo@example.invalid',direccion:'Calle Demo'}]:[];
+  const records=new Map(),reads=[],writes=[];const canonical=other,foreign='40000000-0000-4000-8000-000000000009',inactive='40000000-0000-4000-8000-000000000008';
+  const dto=id=>({member:id,name:id===member?'DEMO menor':'DEMO adulto',private:true,canonical:id===canonical,editable:id!==canonical,revision:records.has(id)?1:0,record:records.get(id)||null});
+  backend.globalReadRpc=async(n,a)=>{if(n==='kx_club_member_sport_record_read_20237'){if(a.p_club!==club||![member,other].includes(a.p_socio))throw Error('wrong member');reads.push(a);return dto(a.p_socio);}return [];};
+  backend.globalWriteRpc=async(n,a,guard)=>{if(n!=='kx_club_member_sport_record_save_20237'||a.p_club!==club||a.p_socio!==member||!guard()||a.p_revision!==0)throw Error('forbidden');writes.push(a);records.set(member,{sporting_name:a.p_name,discipline:a.p_discipline,category_kg:a.p_weight,fights:a.p_fights,wins:a.p_wins,losses:a.p_losses,draws:a.p_draws,no_contests:a.p_nc,level:'amateur'});return dto(member);};
+  for(const key of ['enrollments','claims','interests'])repos.members[key]=async()=>[];
+  repos.members.list=async()=>[student,{...student,id:other,nombre:'Adulto',fecha_alta:'2026-12-01',fecha_nacimiento:'1990-01-01'},{...student,id:inactive,estado:'baja'},{...student,id:foreign,club_id:'40000000-0000-4000-8000-000000000007'}];repos.members.enrollments=async()=>[{socio_id:other,grupo_id:group,activa:true}];repos.members.saveBatch=async(v)=>{window.savedMember=v;return {socio_id:member}};
+  repos.catalog.disciplines=async()=>[];repos.catalog.grades=async()=>[];repos.accessCodes.get=async()=>null;repos.groups.list=async()=>[{id:group,nombre:'Grupo Demo',activo:true}];repos.tariffs.list=async()=>[];repos.documents.list=async()=>[];
+  window.open=(url)=>{window.handoff=url;return null;};window.confirm=()=>true;
+  window.qa={state,client,renderMembers,closeModal,mountEnrollmentSheetArchive,reads,writes,foreign,inactive};await renderMembers();
+ },{club,member,actor,student,other,group});await bootstrap();
+ const entry=page.locator('.member-sport-record');await entry.first().waitFor();assert.equal(await entry.count(),2);assert.deepEqual((await entry.evaluateAll(es=>es.map(e=>e.dataset.id))).sort(),[member,other].sort());
+ assert.equal(await entry.first().evaluate(el=>!el.closest('.kx-member-more')),true,'direct visible button');
+ await page.locator('.member-sport-record[data-id="'+member+'"]').click();await page.locator('[data-msr-form]').waitFor();assert.equal(await page.locator('[name=sporting_name]').inputValue(),'DEMO menor');assert.equal(await page.evaluate(()=>qa.writes.length),0);
+ await page.locator('[name=discipline]').fill('Boxeo');await page.locator('[data-msr-form] button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('[data-msr-status]')?.textContent.includes('Guardada y comprobada'));assert.equal(await page.evaluate(()=>qa.writes.length),1);
+ assert.equal(await page.locator('[data-member-publish]').count(),0);await page.evaluate(()=>qa.closeModal());
+ await page.locator('.member-sport-record[data-id="'+other+'"]').click();await page.locator('[data-msr-form]').waitFor();assert.equal(await page.locator('[name=sporting_name]').isDisabled(),true);assert.equal(await page.locator('[data-msr-form] button[type=submit]').count(),0);assert.equal(await page.evaluate(()=>qa.writes.length),1);await page.evaluate(()=>qa.closeModal());
+ await page.locator('.edit-member[data-id="'+member+'"]').click();await page.locator('[data-member-sport-edit]').waitFor();await page.locator('[data-member-sport-edit]').click();await page.locator('[data-msr-form]').waitFor();assert.equal(await page.locator('[name=discipline]').inputValue(),'Boxeo');assert.equal(await page.evaluate(()=>window.savedMember),undefined);
+ await page.evaluate(()=>{qa.state.session={...qa.state.session,rol:'coordinacion',roles:['coordinacion']};window.dispatchEvent(new Event('kombax-account-context-changed'));});await page.locator('[data-msr-form]').waitFor({state:'detached'});
+ assert.equal(await page.evaluate(()=>qa.writes.length),1);await page.evaluate(async()=>{qa.closeModal();qa.closeModal();await qa.renderMembers();});assert.equal(await entry.count(),0);
+ await page.evaluate(async()=>{qa.state.session={...qa.state.session,rol:'secretaria',roles:['secretaria']};window.UW_CONFIG.release.backendCapabilities.memberSportRecord20237=false;await qa.renderMembers();});assert.equal(await entry.count(),0);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);await context.close();console.log('PASS direct same-member sport editor',width+'x'+height,'active exact row, minor private, canonical no duplicate, form shortcut, scope change, OFF, no extra member');
+ }}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

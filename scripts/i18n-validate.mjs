@@ -1,3 +1,5 @@
+import {eventFedManualCopy,EVENT_FED_MANUAL_LANGS} from '../web/js/i18n/event-federation-credential-copy.js';
+import { federationBoutCopy, FEDERATION_BOUT_COPY_KEYS, FEDERATION_BOUT_LANGS } from '../web/js/i18n/federation-bout-validation-copy.js';
 import { localizeReview20237 } from '../web/js/i18n/review-20237-copy.js';
 import { DIRECTORY_COPY, DIRECTORY_LANGS } from '../web/js/i18n/r280-pilot-public-directory-copy.js';
 import fs from 'node:fs';
@@ -56,6 +58,13 @@ for(const locale of locales){
  const missing=pubKeys.filter(k=>!localizeReview20237(k,locale)?.trim());
  if(missing.length)report.errors.push({surface:'member sports publication',locale,missing_active_keys:missing});
 }
+// Dedicated federation bout result phrases support both standalone directory and authenticated app.
+report.federation_bout_copy_keys=FEDERATION_BOUT_COPY_KEYS.length;
+if(JSON.stringify([...FEDERATION_BOUT_LANGS].sort())!==JSON.stringify([...locales].sort()))report.errors.push({surface:'federation bout result',missing_locales:locales.filter(l=>!FEDERATION_BOUT_LANGS.includes(l))});
+for(const locale of locales){const missing=FEDERATION_BOUT_COPY_KEYS.filter(k=>!federationBoutCopy(k,locale)?.trim());if(missing.length)report.errors.push({surface:'federation bout result',locale,missing_active_keys:missing});}
+for(const name of ['federation-bout-validation','federation-competitions','sport-record-editor','sport-directory']){const text=fs.readFileSync(path.join(root,'web/js/modules/'+name+'.js'),'utf8');const missing=[...text.matchAll(/\bB\(\s*['"]([^'"]+)['"]/g)].map(m=>m[1]).filter(k=>!FEDERATION_BOUT_COPY_KEYS.includes(k));if(missing.length)report.errors.push({surface:'federation bout result',module:name,missing_active_keys:missing});}
+report.event_federation_manual_copy_keys=4;
+for(const locale of locales){const missing=[0,1,2,3].filter(k=>!EVENT_FED_MANUAL_LANGS.includes(locale)||!eventFedManualCopy(k,locale)?.trim());if(missing.length)report.errors.push({surface:'manual event credential',locale,missing_active_keys:missing});}
 // Regional hardcodes are forbidden outside the single canonical localeTag map.
 const regional=[];
 const scanRegion=(dir)=>{for(const ent of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,ent.name);if(ent.isDirectory())scanRegion(p);else if(ent.isFile()&&p.endsWith('.js')){const rel=path.relative(root,p).replaceAll('\\','/');if(rel==='web/js/i18n/formatters.js')continue;const src=fs.readFileSync(p,'utf8');if(/["']es-ES["']|["']es_ES["']/.test(src))regional.push(rel);}}};

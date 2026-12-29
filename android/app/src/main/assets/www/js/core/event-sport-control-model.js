@@ -3,9 +3,9 @@ export const sportQrToken=(kind,raw)=>{
  if(typeof raw!=='string'||raw.length>160)return null;
  const token=raw.trim();
  if(kind==='club_card')return /^[0-9a-f]{64}$/.test(token)?token:null;
- if(kind!=='sport_id')return null;
+ if(!['sport_id','federation_card'].includes(kind))return null;
  if(sportControlUuid(token))return token;
- const m=token.match(/^https:\/\/kombax\.es\/sport-id\.html#([a-f0-9-]{36})$/i);
+ const m=token.match(kind==='federation_card'?/^https:\/\/kombax\.es\/federation-card\.html#([a-f0-9-]{36})$/i:/^https:\/\/kombax\.es\/sport-id\.html#([a-f0-9-]{36})$/i);
  return m&&sportControlUuid(m[1])?m[1]:null;
 };
 const validWeight=v=>v===null||typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<500;
@@ -28,6 +28,7 @@ export function sportControlReady(row,roster){
 // ticket scanner code and is intentionally limited to explicit manual entry.
 export function sportCameraQrToken(kind,raw){
  if(kind==='event_ticket')return typeof raw==='string'&&/^KX(?:EVT|FREE):[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(raw)?raw.toUpperCase().split(':')[0]+':'+raw.split(':')[1].toLowerCase():null;
+ if(kind==='federation_card'&&!(typeof raw==='string'&&/^https:\/\/kombax\.es\/federation-card\.html#[0-9a-f-]{36}$/i.test(raw)))return null;
  if(kind==='sport_id'&&!(typeof raw==='string'&&/^https:\/\/kombax\.es\/sport-id\.html#[0-9a-f-]{36}$/i.test(raw)))return null;
  return sportQrToken(kind,raw);
 }

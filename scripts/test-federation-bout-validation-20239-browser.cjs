@@ -1,0 +1,51 @@
+const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
+(async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{for(const width of [360,390,430,844,768,1280]){
+const page=await browser.newPage({viewport:{width,height:width===844?390:900},locale:'es-ES',serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.abort();if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"></div></body></html>'});const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
+await page.goto('http://127.0.0.1:4189/');
+await page.evaluate(async()=>{
+const {state}=await import('/js/core/state.js'),{backend}=await import('/js/core/backend.js'),{setPersonalWorkspaceNavigation}=await import('/js/ui/personal-navigation.js'),{setAppHtml}=await import('/js/ui/components.js'),{openFederationCompetitions}=await import('/js/modules/federation-competitions.js');
+const id=n=>'10000000-0000-4000-8000-'+String(n).padStart(12,'0'),f=id(1),e=id(2);
+state.session={id:id(3),scope:'kombax',rol:'kombax',nombre:'DEMO'};
+const flags=window.UW_CONFIG.release.backendCapabilities;flags.federationCompetitions=true;flags.federationBoutValidation20239=true;
+const events=[{id:e,name:'DEMO Velada',type:'torneo',status:'finalizado',starts_at:'2026-01-01T10:00:00Z',ends_at:'2026-01-01T18:00:00Z',city:'DEMO',can_edit:false,registration_pending:0,registration_accepted:2,scheduled_matches:1,official_results:1,provisional_results:0,plan:null}];
+let row={decision:null,version:0,status:'declared',declared:id(4),fight:id(5),athlete:id(6),date:'2026-01-01',discipline:'Boxeo',outcome:'win'}; const writes=[];
+backend.globalReadRpc=async(n,a)=>{if(n==='app_kx_fed_competitions_v1')return {federation_id:f,total:1,events};if(n==='kx_federation_bout_candidates_20239'&&a.p_fed===f&&a.p_event===e)return [{...row}];throw Error(n);};
+backend.globalWriteRpc=async(n,a,guard)=>{if(n!=='kx_federation_bout_decide_20239'||!guard()||a.p_fed!==f||a.p_fight!==row.fight||a.p_expected!==row.version||a.p_confirm!==true)throw Error('wrong scope');writes.push(a);row={...row,decision:id(7),version:row.version+1,status:a.p_action==='verify'?'verified':'revoked'};return {id:row.decision,version:row.version,status:row.status};};
+setPersonalWorkspaceNavigation({profileId:f,profileType:'federacion',name:'DEMO Federación',title:'Mi Federación'});setAppHtml('<main id="demo-home">DEMO inicio</main>');window.qa={writes,switch:()=>{setPersonalWorkspaceNavigation({profileId:id(100),profileType:'federacion',name:'Otro'});setAppHtml('<main id="other">Otro contexto</main>');}};
+await openFederationCompetitions({profileId:f,name:'DEMO Federación'});
+});
+await page.locator('[data-fedcomp-verify]').click();const host=page.locator('[data-fed-bouts]');await host.getByText('Declarado · sin convalidar',{exact:false}).waitFor();await host.getByRole('button',{name:'Convalidar resultado'}).click();await host.getByRole('button',{name:'Cancelar'}).click();assert.equal(await page.evaluate(()=>window.qa.writes.length),0);
+await host.getByRole('button',{name:'Convalidar resultado'}).click();await host.getByRole('button',{name:'Confirmar'}).click();await host.getByText('Decisión guardada y comprobada.').waitFor();assert.equal(await page.evaluate(()=>window.qa.writes.length),1);if(process.env.KX_FED_BOUT_CAPTURE&&[390,1280].includes(width)){fs.mkdirSync(process.env.KX_FED_BOUT_CAPTURE,{recursive:true});await page.screenshot({path:path.join(process.env.KX_FED_BOUT_CAPTURE,'federation-verified-'+width+'.png')});}await host.getByRole('button',{name:'Retirar convalidación'}).click();await host.getByRole('button',{name:'Confirmar'}).click();await host.getByText('Decisión guardada y comprobada.').waitFor();assert.equal(await page.evaluate(()=>window.qa.writes.length),2);assert.ok(await host.evaluate(h=>h.scrollWidth<=h.clientWidth+2));await page.evaluate(()=>window.qa.switch());assert.equal(await host.count(),0);
+await page.evaluate(async()=>{
+ const {state}=await import('/js/core/state.js'),{backend}=await import('/js/core/backend.js'),{setAppHtml}=await import('/js/ui/components.js'),{mountSportsCatalog,openSportDetail}=await import('/js/modules/sport-directory.js');
+ const id='10000000-0000-4000-8000-000000000006',common={id,name:'DEMO Ficha deportiva',level:'amateur',history_visible:true,fights:4,wins:2,losses:1,draws:1,disciplines:['Boxeo'],licenses:[],history:[{date:'2026-01-01',event:'DEMO Velada',discipline:'Boxeo',outcome:'win'},{date:'2026-02-01',event:'DEMO Open',discipline:'Boxeo',outcome:'loss'}]};
+ let visible=true,marked=true;state.session={id:'10000000-0000-4000-8000-000000000099',scope:'kombax',rol:'kombax'};
+ backend.globalReadRpc=async(n,a)=>{if(n==='kx_sport_catalog_geo_r280')return [common];if(n==='kx_sport_card_extensions_r280')return {...common,history_visible:visible,history:visible?common.history:[]};if(n==='kx_sport_card_verified_history_20239')return marked?[{...common.history[0],source:'federation_verified',issuer:'DEMO Federación A'},{date:'2026-03-01',event:'No corresponde',discipline:'Boxeo',outcome:'win',source:'federation_verified',issuer:'No debería aparecer'}]:[];return [];};
+ setAppHtml('<main id="main-view"><div id="demo-sports"></div></main>');mountSportsCatalog(document.querySelector('#demo-sports'));
+ window.qa.card=()=>openSportDetail(id);window.qa.hide=()=>{visible=false};window.qa.revoke=()=>{marked=false};
+});
+await page.locator('[data-sport-detail]').first().click();await page.locator('#kx-card-full').waitFor();await page.locator('[data-fed-verified-bout]').getByText(/DEMO Federación A/).waitFor();assert.equal(await page.locator('[data-fed-verified-bout]').count(),1);assert.equal(await page.getByText('No debería aparecer').count(),0);
+if(process.env.KX_FED_BOUT_CAPTURE&&[390,1280].includes(width))await page.screenshot({path:path.join(process.env.KX_FED_BOUT_CAPTURE,'discover-verified-'+width+'.png')});
+await page.evaluate(async()=>{window.qa.revoke();await window.qa.card();});assert.equal(await page.locator('[data-fed-verified-bout]').count(),0);
+await page.evaluate(async()=>{window.qa.hide();await window.qa.card();});assert.equal(await page.locator('[data-fed-verified-bout]').count(),0);assert.equal(await page.locator('.kx-card-history').count(),0);
+assert.deepEqual(errors,[]);await page.close();
+const web=await browser.newPage({viewport:{width,height:width===844?390:900},locale:'es-ES',serviceWorkers:'block'});let publicMark=true,publicHistory=true,requests=[];
+const slug='kx-'+'a'.repeat(32),item={slug,public_name:'DEMO Ficha pública',categories:[{discipline:'Boxeo',category_kg:70,mode:'amateur'}],matching_available:false},bout={date:'2026-01-01',event:'DEMO Velada pública',discipline:'Boxeo',outcome:'win'};
+await web.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.abort();
+ if(u.pathname==='/directorio-deportivo')return r.fulfill({contentType:'text/html',body:fs.readFileSync(path.join(root,'directorio-deportivo.html'),'utf8')});
+ if(u.pathname==='/config.js')return r.fulfill({contentType:'text/javascript',body:'window.UW_CONFIG={release:{backendCapabilities:{federationBoutValidation20239:true}}};'});
+ if(u.pathname==='/js/core/public-directory-config.js')return r.fulfill({contentType:'text/javascript',body:'export const publicDirectoryEnabled=true;export const backendUrl=location.origin;export const publishableKey="fixture";'});
+ if(u.pathname.startsWith('/rest/v1/rpc/')){assert(!r.request().headers().authorization);const name=u.pathname.split('/').pop();requests.push(name);let data;
+ if(name==='kx_directory_search_v1')data=[item];else if(name==='kx_directory_profile_v2')data={...item,full_card:{disciplines:['Boxeo'],fights:4,wins:2,losses:1,draws:1,history_visible:publicHistory,record_source:'declared',history:publicHistory?[bout]:[],licenses:[]}};
+ else if(name==='kx_directory_verified_history_20239')data=publicMark?[{...bout,issuer:'DEMO Federación A',source:'federation_verified'}]:[];else throw Error(name);
+ return r.fulfill({contentType:'application/json',body:JSON.stringify(data)});}
+ const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
+ const url='http://127.0.0.1:4189/directorio-deportivo?carnet='+slug;await web.goto(url);const dlg=web.locator('#credential[open]');await dlg.waitFor();await dlg.getByText(/DEMO Federación A/).waitFor();assert.ok(await dlg.getByText(/no equivale al récord completo/).count());
+ if(process.env.KX_FED_BOUT_CAPTURE&&[390,1280].includes(width))await web.screenshot({path:path.join(process.env.KX_FED_BOUT_CAPTURE,'public-verified-'+width+'.png')});
+ publicMark=false;await web.goto(url);await dlg.waitFor();assert.equal(await dlg.getByText(/DEMO Federación A/).count(),0);
+ publicHistory=false;requests=[];await web.goto(url);await dlg.waitFor();assert.equal(await dlg.getByText(/DEMO Velada pública/).count(),0);assert.ok(!requests.includes('kx_directory_verified_history_20239'));await web.close();
+ console.log('PASS',width,'federation competitions / confirmation / revocation / identity change / in-app and anonymous directory history');
+}}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

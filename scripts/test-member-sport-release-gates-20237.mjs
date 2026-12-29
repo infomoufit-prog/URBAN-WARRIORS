@@ -17,6 +17,6 @@ assert.equal(get({...production,...prodAll,KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PR
 assert.equal(get({...production,...prodAll,KX_ENABLE_PUBLIC_FIGHTER_DIRECTORY_PRODUCTION:'true'},flags[3]),true);
 const preview={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
 allOff(releaseConfig(cfg,{...preview,...prodAll}));const isolated=releaseConfig(cfg,{...preview,...previewAll});for(const f of flags)assert.equal(isolated.release.backendCapabilities[f],true);allOff(androidArtifactConfig(isolated,preview));
-const toml=await fs.readFile(new URL('../netlify.toml',import.meta.url),'utf8');for(const v of vars)assert.doesNotMatch(toml,new RegExp('KX_ENABLE_'+v+'_PRODUCTION\\s*=\\s*["\\\']?true'));
+const toml=await fs.readFile(new URL('../netlify.toml',import.meta.url),'utf8');for(const v of vars)(cfg.release.build>=20239?assert.match:assert.doesNotMatch)(toml,new RegExp('KX_ENABLE_'+v+'_PRODUCTION\\s*=\\s*["\\\']?true'));
 for(const v of ['CUSTOM_CLASSES_20236','NUTRITION_20236','ENROLLMENT_PENDING_20236','PRIVATE_CLUB_CARD_ENROLLMENT_REUSE_20236','SPORT_RECORD_SCOPE_20236','FEDERATION_DOCUMENT_SHARE_20236'])assert.match(toml,new RegExp('KX_ENABLE_'+v+'_PRODUCTION\\s*=\\s*["\\\']?true'));
 console.log('PASS 20237 release flags source/production default OFF, dependencies, isolated preview + native disabled, 20236 prod config retained');
