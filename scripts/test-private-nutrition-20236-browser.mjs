@@ -35,7 +35,7 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
   function session(a,role='alumno',club=C){
    state.session={id:a,club_id:club,scope:club?'club':'kombax',rol:role,roles:[role],nombre:'DEMO',club:club?{id:club,nombre:'Club DEMO'}:null};client.session={user:{id:a},access_token:'DEMO-only'};state.selectedSocioId=M;document.getElementById('app').innerHTML='<main id="main-view"></main>';window.dispatchEvent(new Event('kombax-identity-changed'));
   }
-  client.rpc=async(name,args)=>window.nutritionSql(name,args);
+  client.rpc=async(name,args)=>{if(/^app_kx_nutrition_[a-z_]+_20236$/.test(name))return window.nutritionSql(name,args);throw Error('Isolated nutrition browser: unrelated RPC blocked '+name);};
   const drawClub=()=>{state.route='profile';setAppHtml(shell(navFor(state.session),'profile',mobileNavFor(state.session)));bindShellNavigation();};
   window.qa={session,drawClub,nav:()=>navFor(state.session).map(x=>x.id),gate:value=>{window.UW_CONFIG.release.backendCapabilities.nutrition20236=value;},managed:()=>renderManagedProfileHub(CP),portal:renderPortalProfile,prep:()=>renderCompetitionPreparation({socioId:M,clubId:C}),monitor:renderMembers,diary:(kind,i)=>openNutritionDiary({kind,id:i}),coach:()=>openNutritionCoachReports({clubId:C,kind:'member',id:M}),close:closeModal};
   session(A);
