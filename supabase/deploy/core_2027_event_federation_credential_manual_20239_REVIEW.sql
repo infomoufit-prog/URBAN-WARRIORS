@@ -52,12 +52,12 @@ begin
  if p_token!~'^[0-9a-f]{64}$' then return '{"valid":false}'::jsonb;end if;
  select ss.* into g from kx_club_card_private.cards c join kx_club_card_private.federation_seals_20238 ss on ss.card_id=c.id
  join kx_event_fed_credential_private.recognitions y on y.seal_id=ss.id and y.event_id=p_event and y.registration_id=p_registration
- where c.token_digest=sha256(convert_to(p_token,'UTF8')) and kx_event_fed_credential_private.recognition_current(y);
+ where c.token_digest=sha256(convert_to(p_token,'UTF8')) and kx_event_fed_credential_private.recognition_current(y) for share of c,ss,y;
  if not found then return '{"valid":false}'::jsonb;end if;
- select * into l from public.kombax_federation_licenses_v200 where id=g.license_id;
+ select * into l from public.kombax_federation_licenses_v200 where id=g.license_id for share;
  select least(c.expires_on,l.expires_at) into until_date from kx_club_card_private.cards c where c.id=g.card_id;
  end if;
- select c.* into x from kx_event_license_private.consents c where c.event_id=p_event and c.registration_id=p_registration and c.license_id=l.id and c.federation_id=l.federation_profile_id and c.holder_id=l.holder_profile_id and kx_event_fed_credential_private.consent_current(c);
+ select c.* into x from kx_event_license_private.consents c where c.event_id=p_event and c.registration_id=p_registration and c.license_id=l.id and c.federation_id=l.federation_profile_id and c.holder_id=l.holder_profile_id and kx_event_fed_credential_private.consent_current(c) for share;
  if not found or until_date is null or until_date<current_date then return '{"valid":false}'::jsonb;end if;
  if p_kind='club_seal' and not exists(select 1 from kx_event_fed_credential_private.recognitions y where y.event_id=p_event and y.registration_id=p_registration and y.seal_id=g.id and kx_event_fed_credential_private.recognition_current(y)) then return '{"valid":false}'::jsonb;end if;
  select btrim(left(d.nombre_publico,80)) into issuer_name from public.perfiles_kombax_directos d where d.id=l.federation_profile_id;

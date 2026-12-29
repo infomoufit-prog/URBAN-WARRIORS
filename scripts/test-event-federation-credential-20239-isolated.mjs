@@ -134,7 +134,7 @@ alter table public.kombax_eventos_publicos add column creador_tipo text default 
 alter table public.kombax_evento_participantes_publicos add column disciplina text default 'Boxeo',add column categoria text default 'Senior';
 create schema kx_event_lifecycle_private;create table kx_event_lifecycle_private.actions(event_id uuid,operation text);
 create schema kx_event_fed_coord_private;
-create function kx_event_fed_coord_private.organizer(e uuid,t text,o uuid) returns boolean language sql stable as $$select exists(select 1 from public.kombax_eventos_publicos v join public.miembros_club m on m.club_id=v.creador_club_id where v.id=e and v.creador_tipo=t and v.creador_club_id=o and m.perfil_id=auth.uid() and m.activo and (m.rol in('direccion','secretaria') or m.coordinacion))$$;
+create function kx_event_fed_coord_private.organizer(e uuid,t text,o uuid) returns boolean language sql stable as $$select exists(select 1 from public.kombax_eventos_publicos v join public.miembros_club m on m.club_id=v.creador_club_id where v.id=e and v.creador_tipo=t and v.creador_club_id=o and m.perfil_id=auth.uid() and m.activo and (m.rol in('direccion','secretaria') or m.coordinacion)) or exists(select 1 from public.kombax_eventos_publicos v join public.perfiles_kombax_directos d on d.id=v.creador_perfil_directo_id where v.id=e and v.creador_tipo=t and d.id=o and d.perfil_id=auth.uid() and d.tipo='federacion' and d.verificacion_estado='verificado' and d.estado='activo')$$;
 create schema kx_event_publication_private;create table kx_event_publication_private.fixture(event_id uuid,issuer uuid,eligible boolean);
 insert into kx_event_publication_private.fixture values('${EV}','${F}',true),('${EV2}','${F}',true);
 create function kx_event_publication_private.lock_registration_policy(uuid) returns void language sql as $$select null::void$$;
@@ -146,6 +146,10 @@ const manual=(token,kind='federation_card',reg=R1,event=EV,club=C)=>q('public.ap
 await actor(MGR);same(await manual(federal.token),no);await e('reset role;update kx_event_fed_credential_private.config set manual_enabled=true');await actor(MGR);
 const m=await manual(federal.token);same(m.valid,true);same(Object.keys(m).sort(),['valid','kind','expires_on','discipline','category','federation_name'].sort());await deny(()=>check(federal.token));
 same((await manual('a'.repeat(64),'club_seal')).valid,true);same(await manual(other.token),no);same(await manual(federal.token,'federation_card',R2),no);same(await manual(federal.token,'federation_card',R1,EV2),no);same(await manual(federal.token,'federation_card',R1,EV,C2),no);
+await e("reset role;update public.kombax_eventos_publicos set creador_tipo='perfil_directo',creador_perfil_directo_id='"+F+"' where id='"+EV+"'");
+const direct=f=>q('public.app_kx_event_federation_credential_manual_20239($1,$2,$3,$4,$5,$6)',[EV,'perfil_directo',f,R1,'federation_card',federal.token]);
+await actor(A);same((await direct(F)).valid,true);await actor(B);same(await direct(F),no);await actor(A);same(await direct(F2),no);
+await e("reset role;update public.kombax_eventos_publicos set creador_tipo='club',creador_perfil_directo_id=null where id='"+EV+"'");
 await actor(X);same(await manual(federal.token),no);await actor(MGR,'authenticated','no');same(await manual(federal.token),no);await actor(MGR);
 await e("reset role;update kx_event_publication_private.fixture set issuer='"+F2+"' where event_id='"+EV+"'");await actor(MGR);same(await manual(federal.token),no);
 await e("reset role;update kx_event_publication_private.fixture set issuer='"+F+"' where event_id='"+EV+"';update public.kombax_evento_participantes_publicos set estado_inscripcion='rechazada' where id='"+R1+"'");await actor(MGR);same(await manual(federal.token),no);
