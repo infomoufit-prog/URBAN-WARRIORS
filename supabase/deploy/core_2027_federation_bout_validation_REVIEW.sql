@@ -100,7 +100,7 @@ grant execute on function public.kx_federation_bout_decide_20239(uuid,uuid,uuid,
 create function public.kx_directory_verified_history_20239(p_slug text) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare card jsonb; aid uuid; result jsonb;
 begin
- if not kx_fed_bout_private.enabled() or p_slug !~ '^kx-[a-f0-9]{32} then return '[]'::jsonb;end if;
+ if not kx_fed_bout_private.enabled() or p_slug is null or length(p_slug)<>35 or p_slug !~ '^kx-[a-f0-9]{32}$' then return '[]'::jsonb;end if;
  card:=public.kx_directory_profile_v2(p_slug)->'full_card';
  if card->>'history_visible' is distinct from 'true' or jsonb_typeof(card->'history') is distinct from 'array' or card->>'fights' is null then return '[]'::jsonb;end if;
  select case when count(*)=1 then min(a.id::text)::uuid end into aid from kx_directory.self_publication_v1 l join public.kx_sport_athletes_r280 a on a.account_id=l.account_id and a.competitor_id=l.competitor_id where l.slug=p_slug and kx_sport_record_private.adult_card(a.id,a.account_id);
