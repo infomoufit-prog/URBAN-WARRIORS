@@ -28,6 +28,7 @@ create function kx_fed_bout_private.source(p_fed uuid,p_athlete uuid,p_declared 
  where b.id=p_declared and a.id=p_athlete and kx_sport_record_private.adult_card(a.id,a.account_id)
  and e.creador_tipo='perfil_directo' and e.creador_perfil_directo_id=p_fed and kx_fed_directory_private.authority(p_fed,f.perfil_id)
  and r.origen='kombax' and r.estado_inscripcion='aceptada' and o.estado_inscripcion='aceptada'
+ and not exists(select 1 from public.kombax_social_perfiles so where so.id=o.competidor_social_profile_id and so.perfil_directo_id=a.competitor_id)
  and m.estado='finalizado' and m.resultado_estado='oficial' and m.resultado_publicado_en is not null
  and m.ganador_participante_id in (r.id,o.id)
  and b.outcome=case when m.ganador_participante_id=r.id then 'win' else 'loss' end
