@@ -1,0 +1,39 @@
+// Real browser PDF renderer; synthetic records only. No live auth/network.
+const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),cp=require('node:child_process');
+const root=path.resolve('web'),out=fs.mkdtempSync(path.join(os.tmpdir(),'kx-enrollment-layout-'));
+const demoSnapshot={version:'ES-20235.1',title:'Asociación club · DEMO 20235',club_name:'Club Demo',club_logo:'/assets/kombax-symbol.png',club_cif:'G00000000',controller:'Club Demo',contact:'demo@example.invalid',address:'Calle Demo',terms:'Condiciones de inscripción de prueba y normas del club.',fee_note:'Cuota acordada: 25 € al mes, sin alterar la tarifa.',retention:'Durante la relación con el club y plazos aplicables.',recipients:'Personal autorizado del club.',member_name:'Menor Demo',dob:'2015-01-01',enrolled_on:'2026-12-28',phone:null,email:null,guardian_name:'Madre Demo',emergency_name:null,emergency_phone:null,minor:true,activities:'Kickboxing / Grupo A',tariff_name:'Cuota Club',tariff_amount:25,tariff_period:'mensual',entry_fee:10,purpose:'Gestionar inscripción y relación con el club.',basis:'Relación solicitada y obligaciones legales; imagen opcional.',rights:'Acceso, rectificación, supresión y retirada; contactar con el club y la AEPD.',private_image_notice:'Foto identificación interna, sin publicación.',public_image_notice:'Fotos y vídeos en web y redes públicas del club.',public_channels:'https://demo.invalid/club',signature_notice:'Firma electrónica simple realizada por el firmante; no cualificada. Identidad comprobada presencialmente por el club.'};
+
+const common={id:'11111111-2222-4333-8444-555555555555',snapshot:demoSnapshot,snapshot_hash:'a'.repeat(64),prepared_at:'2026-12-29T18:00:00Z',link_active:false};
+const signed={...common,state:'signed',signed_at:'2026-12-29T18:20:00Z',evidence_hash:'b'.repeat(64),strokes:[[[.1,.2],[.4,.7],[.9,.2]]],signer:{name:'Madre Demo',relationship:'madre',terms_accepted:true,privacy_read:true,internal_image:true,public_image:false}};
+const pending={...common,state:'pending'};
+const boundary={...signed,snapshot:{...demoSnapshot,terms:('Condiciones del club. ').repeat(39)+' FINAL CONDICIONES DEMO'}};
+const large={...signed,snapshot:{...demoSnapshot,title:'Asociación deportiva · Condiciones y hoja de inscripción anual DEMO 20240',terms:'Condiciones de inscripción de prueba y normas del club. '.repeat(39)+' FINAL CONDICIONES DEMO',retention:'Retención y conservación conforme condiciones del club. '.repeat(8)+' FINAL RETENCION DEMO',recipients:'Personal autorizado y otros destinatarios identificados. '.repeat(8)+' FINAL DESTINATARIOS DEMO',fee_note:'Cuota acordada adicional. '.repeat(13)+' FINAL CUOTA DEMO',public_channels:'https://demo.invalid/club '.repeat(13)+' FINAL CANALES DEMO'}};
+const cases=[['short-pending',pending,2],['short-signed',signed,2],['boundary-signed',boundary,2],['long-signed',large,4],['long-pending',{...large,state:'pending',signer:null,strokes:null,signed_at:null,evidence_hash:null},4],['adult-empty-optional',{...pending,snapshot:{...demoSnapshot,minor:false,guardian_name:null,activities:'',phone:null,email:null,tariff_name:null,tariff_amount:null,entry_fee:null,fee_note:'',public_channels:''}},2],['long-field',{...pending,snapshot:{...demoSnapshot,club_name:'Club Deportivo Demo Asociación y Centro de Entrenamiento '.repeat(3),title:'Inscripción anual · Asociación deportiva demo · Reglamento, cuotas y protección de datos 20240',member_name:'Nombre Apellidos de prueba para una persona con identificación administrativa larga',activities:('Disciplina / Grupo deportivo muy largo; ').repeat(40)+' FINAL ACTIVIDADES DEMO',terms:'Condiciones de demostración. '.repeat(60)+' FINAL CONDICIONES DEMO'}},5]];
+const mime=f=>f.endsWith('.mjs')||f.endsWith('.js')?'text/javascript':f.endsWith('.png')?'image/png':f.endsWith('.svg')?'image/svg+xml':f.endsWith('.webp')?'image/webp':'application/octet-stream';
+function inspectPdf(file,record,max){
+ const raw=fs.readFileSync(file),text=cp.execFileSync('pdftotext',['-layout',file,'-'],{encoding:'utf8'}),pages=text.split('\f').filter(p=>p.trim());
+ assert.ok(pages.length<=max&&pages.length>=1,'page count '+pages.length+' exceeds '+max);
+ const perPage=pages.map(p=>p.split('\n').filter(l=>l.trim()).length);assert.ok(perPage.every(n=>n>=18),'nearly empty page '+JSON.stringify(perPage));
+ const all=text.replace(/\s+/g,' ');assert.ok(all.includes('Datos del inscrito')&&all.includes('Información de protección de datos')&&all.includes('Firma manuscrita')&&all.includes(record.id)&&all.includes(record.snapshot.title),'all sections, title and document reference');
+ if(record.state==='signed'){assert.ok(raw.toString().endsWith('%KOMBAX-EVIDENCE:'+record.evidence_hash+'\n'),'signed marker exact');assert.ok(!all.includes(record.evidence_hash),'technical hash remains out of visible document');assert.ok(all.includes('No autorizo')&&all.includes('Sí, autorizo'));}
+ else {assert.ok(!raw.includes(Buffer.from('%KOMBAX-EVIDENCE:')),'no draft signed marker');assert.match(all,/BORRADOR ADMINISTRATIVO · PENDIENTE DE FIRMA/);assert.match(all,/Sin decisión/);assert.match(all,/todavía no realizada/);}
+ for(const key of ['CONDICIONES','RETENCION','DESTINATARIOS','CUOTA','CANALES','ACTIVIDADES'])if(JSON.stringify(record.snapshot).includes('FINAL '+key+' DEMO'))assert.ok(all.includes('FINAL '+key+' DEMO'),'no truncation: '+key);
+ // Searchable text must stay in the page box. Actual logo and ink remain vector/raster.
+ const bbox=cp.execFileSync('pdftotext',['-bbox',file,'-'],{encoding:'utf8'});
+ for(const word of bbox.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)"/g)){const [,x1,y1,x2,y2]=word.map(Number);assert.ok(x1>=20&&y1>=6&&x2<=579&&y2<=834,'text outside page '+word[0]);}
+ return {pages:pages.length,perPage};
+}
+(async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},locale:'es-ES'});let external=0,logo=0;const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1'){external++;return r.abort();}if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><body></body>'});const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});if(u.pathname==='/assets/kombax-symbol.png')logo++;return r.fulfill({path:f,contentType:mime(f)});});
+ await page.goto('http://127.0.0.1:4197/');
+ for(const [name,record,max] of cases){
+  const bytes=await page.evaluate(async record=>{const {enrollmentSheetPdf}=await import('/js/core/enrollment-sheet-pdf.js');return Array.from(new Uint8Array(await (await enrollmentSheetPdf(record)).arrayBuffer()));},record);
+  const f=path.join(out,name+'.pdf');fs.writeFileSync(f,Buffer.from(bytes));const result=inspectPdf(f,record,max);
+  if(name==='boundary-signed')assert.equal(result.pages,2,'formerly three with mostly blank middle page');
+  if(process.env.KX_ENROLLMENT_LAYOUT_CAPTURES){fs.mkdirSync(process.env.KX_ENROLLMENT_LAYOUT_CAPTURES,{recursive:true});fs.copyFileSync(f,path.join(process.env.KX_ENROLLMENT_LAYOUT_CAPTURES,name+'.pdf'));}
+  console.log('PASS',name,result.pages+' pages',result.perPage.join('/'),'non-empty text lines · all sections/markers in bounds');
+ }
+ assert.ok(logo>=cases.length,'real local logo requested');assert.equal(external,0);assert.deepEqual(errors,[]);
+}finally{await browser.close();fs.rmSync(out,{force:true,recursive:true});}})().catch(e=>{console.error(e);process.exitCode=1;});
