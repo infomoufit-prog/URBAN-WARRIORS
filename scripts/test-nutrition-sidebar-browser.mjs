@@ -22,6 +22,8 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
   await act(actor);return q('public.'+name+'('+params+')',values);
  });
  await page.context().route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1'){external.push({method:r.request().method(),host:u.hostname,path:u.pathname});return r.abort();}
+ // Spanish fixture needs no remote translation catalogs: prevent app bootstrap's idle warmup from ever targeting the configured production service.
+ if(u.pathname==='/config.js')return r.fulfill({body:fs.readFileSync(path.join(root,'config.js'),'utf8')+'\nwindow.UW_CONFIG.supabase.url="";window.UW_CONFIG.supabase.anonKey="";',contentType:'text/javascript'});
  if(u.pathname==='/js/app.js')return r.fulfill({body:isolatedAppSource,contentType:'text/javascript'});
  if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"><main id="main-view"></main></div></body></html>'});const file=path.resolve(root,'.'+u.pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:file,contentType:/\.m?js$/.test(u.pathname)?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
  await page.goto('http://127.0.0.1:4197/');

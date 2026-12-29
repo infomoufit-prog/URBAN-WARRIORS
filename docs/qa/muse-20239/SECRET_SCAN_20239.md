@@ -1,7 +1,7 @@
 # Escaneo de secretos del candidato acumulativo KOMBAX 20239
 Build: 20239
-Commit analizado: a95aaeea245c748de2144689c3c9c90d277e7a79
-Huella SHA256 de cobertura: ed803a932dd9cfeb54068af6acc3adebab2bf13fdaa64be3d6e8f4d14d50dc6e
+Commit analizado: 895542bc50f2a2f6e069558113f66ee1ec81cc23
+Huella SHA256 de cobertura: ef0dbd9274aff2392719d0a450812c1e9204846f17b94105bcfbc53435687a4f
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 8144 archivos rastreados, 7151 UTF-8 escaneados, 993 binarios/no UTF-8 inventariados; huella del contenido exacto salvo este informe.
