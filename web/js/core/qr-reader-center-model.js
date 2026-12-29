@@ -1,7 +1,11 @@
 import {clubCardUuid} from './club-card-model.js';
-export const qrReaderAvailable=session=>Boolean(session?.id&&!session.support_mode&&session.scope!=='platform-admin'&&session.scope!=='owner-support');
-export const clubCardLookupAllowed=s=>Boolean(s?.id&&clubCardUuid(s?.club_id)&&!s.support_mode&&['direccion','coordinacion','secretaria','monitor'].includes(s.rol)&&(!s.active_club_role||s.active_club_role===s.rol));
-export function qrReaderModes(session,clubEnabled){return qrReaderAvailable(session)?['sport_id',...(clubEnabled&&session.scope!=='kombax'&&clubCardLookupAllowed(session)?['club_card']:[]),'event_ticket']:[];}
+// Navigation never grants backend authority: a ticket reader still requires
+// the exact event's access grant and club lookups retain their own RPC checks.
+const eligibleSession=s=>Boolean(s?.id&&!s.support_mode&&!['platform-admin','owner-support'].includes(s.scope));
+export const clubCardLookupAllowed=s=>Boolean(eligibleSession(s)&&(!s.scope||s.scope==='club')&&clubCardUuid(s.club_id)&&['direccion','coordinacion','secretaria','monitor'].includes(s.rol)&&(!s.active_club_role||s.active_club_role===s.rol));
+const verifiedDirect=(s,w)=>Boolean(s.scope==='kombax'&&s.rol==='kombax'&&!s.club_id&&w?.verified===true&&clubCardUuid(w.profileId)&&['federacion','profesional'].includes(w.type));
+export const qrReaderAvailable=(s,w=null)=>Boolean(eligibleSession(s)&&(clubCardLookupAllowed(s)||verifiedDirect(s,w)));
+export function qrReaderModes(session,clubEnabled,directContext=null){return qrReaderAvailable(session,directContext)?['sport_id',...(clubEnabled&&clubCardLookupAllowed(session)?['club_card']:[]),'event_ticket']:[];}
 export function qrReaderEventSlug(input){
  if(typeof input!=='string'||input.length>512)return null;
  try{const u=new URL(input.trim());if(u.origin!=='https://kombax.es'||u.username||u.password||!['/','/index.html'].includes(u.pathname)||u.hash)return null;

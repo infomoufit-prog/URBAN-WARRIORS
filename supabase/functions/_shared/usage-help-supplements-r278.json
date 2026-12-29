@@ -1652,7 +1652,7 @@
       "keywords": "entrada ticket qr cámara lector acceso repetido duplicado billetera mis entradas",
       "meaning": "Una entrada pertenece a un evento y tiene su propio estado. El lector de acceso verifica el QR; un ticket previamente consumido no debe volver a aprobarse.",
       "steps": [
-        "En el menú lateral, abre Lector QR. Elige Sport ID, Carnet privado del club o Entradas de Events. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
+        "En el menú lateral, Lector QR está disponible para Dirección, Secretaría, Coordinación y Monitor del club, o desde la identidad verificada de Federación o Profesional. Alumnos, familias y espectadores no tienen lector general; muestran sus propios códigos. El personal de un evento con una cuenta KOMBAX, incluso sin perfil público, abre el lector de entradas desde su equipo del evento únicamente si tiene permiso específico de control de acceso. Elige entre Sport ID y Entradas de Events; el Carnet privado del club solo aparece en el espacio de club autorizado. En carnet privado, la cámara se activa voluntariamente y una lectura válida consulta la ficha existente automáticamente; también puedes introducir el código y confirmar. Dirección, Secretaría y Coordinación acceden a la ficha del propio club y saldo vencido o no vencido; Monitor solo consulta alumnos asignados y el alcance financiero expresamente concedido. No registra asistencia, no cobra ni mezcla clubes. En entradas debes seleccionar el evento autorizado y confirmar Validar y registrar acceso; el servidor impide duplicados. Un carnet no es un ticket y un QR sin conexión no confirma acceso.",
         "Selecciona el evento autorizado y cámara si está disponible.",
         "Lee el QR y espera la respuesta del servidor.",
         "Distingue válido, consumido, ajeno o inválido."
@@ -1669,7 +1669,7 @@
         {
           "path": "web/js/ui/qr-reader-center.js",
           "line": 91,
-          "sha256": "267c5deeee68ee24d769095e6a43a209cd5e639d8da6035dee6268d4ad46c030"
+          "sha256": "3170e3f478e8ba35c9828a5c8abbde5ab1a4fbbc9179d0fbd0e59734d3c938c2"
         }
       ],
       "review_status": "source_reviewed"

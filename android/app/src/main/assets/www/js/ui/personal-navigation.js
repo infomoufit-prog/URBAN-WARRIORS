@@ -8,7 +8,7 @@ import { requestPwaInstall } from '../modules/pwa-install.js';
 let workspaceNavigation=null;
 export const workspaceIdentityChanged='kx-workspace-identity-changed';
 export function clearPersonalWorkspaceNavigation(){const prior=workspaceNavigation?.profileId;workspaceNavigation=null;if(prior)window.dispatchEvent(new Event(workspaceIdentityChanged));}
-export function setPersonalWorkspaceNavigation(value){const prior=workspaceNavigation?.profileId;workspaceNavigation={...value,userId:state.session?.id,contextKey:accountContextKey(state.session)};if(prior!==value?.profileId)window.dispatchEvent(new Event(workspaceIdentityChanged));syncPersonalWorkspaceNavigation(document);}
+export function setPersonalWorkspaceNavigation(value){const prior=[workspaceNavigation?.profileId,workspaceNavigation?.profileType,workspaceNavigation?.verified];workspaceNavigation={...value,userId:state.session?.id,contextKey:accountContextKey(state.session)};if(prior.some((v,i)=>v!==[value?.profileId,value?.profileType,value?.verified][i]))window.dispatchEvent(new Event(workspaceIdentityChanged));syncPersonalWorkspaceNavigation(document);}
 export function syncPersonalWorkspaceNavigation(root){
   if(!activeWorkspace())return;
   const nav=root.querySelector('.kx-personal-sidebar nav');

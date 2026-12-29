@@ -5,7 +5,7 @@ import {backend,client} from '../core/backend.js';
 import {repos} from '../core/repositories.js';
 import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
 import {releaseReady} from '../core/release-readiness.js';
-import {qrReaderModes,qrReaderEventSlug,clubCardLookupAllowed} from '../core/qr-reader-center-model.js';
+import {qrReaderAvailable,qrReaderModes,qrReaderEventSlug,clubCardLookupAllowed} from '../core/qr-reader-center-model.js';
 import {sportQrToken,sportControlUuid} from '../core/event-sport-control-model.js';
 import {clubCardDate} from '../core/club-card-model.js';
 import {credentialQrControls,bindCredentialQrReader} from './credential-qr-reader.js';
@@ -24,7 +24,7 @@ const help={sport_id:'sportHelp',club_card:'clubHelp',event_ticket:'ticketHelp'}
 const clubEnabled=()=>releaseReady('privateClubCards')&&releaseReady('privateClubCardWithdrawals');
 
 export function openQrReaderCenter({initialMode=null}={}){
- const valid=captureCommerceContext(),modes=qrReaderModes(state.session,clubEnabled());
+ const captured=captureCommerceContext(),valid=()=>captured()&&qrReaderAvailable(state.session,usageWorkspaceContext()),modes=qrReaderModes(state.session,clubEnabled(),usageWorkspaceContext());
  if(!valid()||!modes.length)return;
  const modal=openDetail({title:C('title'),subtitle:C('intro'),width:'720px',closeMode:'back',body:`<div class="row-actions" role="group" aria-label="${text('title')}">${modes.map(mode=>`<button class="btn btn-ghost" type="button" aria-pressed="false" data-kx-qr-mode="${mode}">${icon(mode==='event_ticket'?'checkin':'idCard',{size:17})} ${text(labels[mode])}</button>`).join('')}</div><div data-kx-qr-content></div>`});
  modal.discard=()=>discardModalLayer(modal.wrap);
@@ -32,7 +32,7 @@ export function openQrReaderCenter({initialMode=null}={}){
  let epoch=0,mode=null,disposeReader=()=>{},busy=false;
  const live=()=>valid()&&host.isConnected;
  const current=ticket=>live()&&ticket===epoch;
- const available=type=>qrReaderModes(state.session,clubEnabled()).includes(type);
+ const available=type=>qrReaderModes(state.session,clubEnabled(),usageWorkspaceContext()).includes(type);
  function clear(){epoch++;disposeReader();disposeReader=()=>{};busy=false;content.replaceChildren();}
  host.addEventListener('kx:modal-before-close',clear,{once:true});
  document.addEventListener('visibilitychange',onVisibility);
