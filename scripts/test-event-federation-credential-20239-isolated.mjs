@@ -123,5 +123,43 @@ await e("reset role;update kx_event_license_private.consents set scope_version='
 await e("reset role;update public.kombax_federation_licenses_v200 set expires_at=current_date-1 where id='"+L+"'");await actor(MGR);same(await check(federal.token),no);same(await check('a'.repeat(64),'club_seal'),no);
 await actor(MGR,'authenticated','no');await deny(()=>check(federal.token));await actor(MGR,'anon');await deny(()=>check(federal.token));await actor(MGR,'service_role');await deny(()=>check(federal.token));
 await actor(MGR);await deny(()=>db.query('select * from kx_event_fed_credential_private.recognitions'));await e('reset role');same(await q('(select count(*)::int from kx_event_fed_credential_private.audit)'),5);same(await q('(select count(*)::int from kx_event_fed_credential_private.recognitions)'),1);
+
+await e(`
+reset role;
+update public.kombax_federation_licenses_v200 set expires_at=current_date+30 where id='${L}';
+create table kx_event_sport_control_private.config(enabled boolean,withdrawals_enabled boolean);
+insert into kx_event_sport_control_private.config values(false,false);
+create table kx_event_sport_control_private.controls(id uuid);
+create table kx_event_sport_control_private.ops(id uuid);
+create table kx_event_sport_control_private.audit(id uuid);
+create or replace function kx_event_sport_control_private.scope(src text,e uuid,t text,o uuid,w boolean) returns jsonb language plpgsql as $$begin raise exception 'LEGACY_DISABLED';end$$;
+create function kx_event_sport_control_private.auth_live() returns uuid language plpgsql as $$begin if not kx_club_card_private.session_valid() then raise exception 'AUTH_REQUIRED' using errcode='42501';end if;return auth.uid();end$$;
+alter table public.kombax_eventos_publicos add column creador_tipo text default 'club',add column creador_club_id uuid default '${C}',add column creador_perfil_directo_id uuid,add column tipo text default 'federativo',add column estado text default 'en_curso';
+alter table public.kombax_evento_participantes_publicos add column disciplina text default 'Boxeo',add column categoria text default 'Senior';
+create schema kx_event_lifecycle_private;create table kx_event_lifecycle_private.actions(event_id uuid,operation text);
+create schema kx_event_fed_coord_private;
+create function kx_event_fed_coord_private.organizer(e uuid,t text,o uuid) returns boolean language sql stable as $$select exists(select 1 from public.kombax_eventos_publicos v join public.miembros_club m on m.club_id=v.creador_club_id where v.id=e and v.creador_tipo=t and v.creador_club_id=o and m.perfil_id=auth.uid() and m.activo and (m.rol in('direccion','secretaria') or m.coordinacion))$$;
+create schema kx_event_publication_private;create table kx_event_publication_private.fixture(event_id uuid,issuer uuid,eligible boolean);
+insert into kx_event_publication_private.fixture values('${EV}','${F}',true),('${EV2}','${F}',true);
+create function kx_event_publication_private.lock_registration_policy(uuid) returns void language sql as $$select null::void$$;
+create function kx_event_publication_private.registration_policy(e uuid,d text,c text) returns jsonb language sql stable as $$select jsonb_build_object('eligible',eligible and d='Boxeo' and c='Senior','policy_version','demo-v1','federation_id',issuer) from kx_event_publication_private.fixture where event_id=e$$;
+create function public.app_kx_event_federated_license_valid_v1(e uuid,r uuid,t text,o uuid,f uuid) returns boolean language sql stable as $$select kx_event_fed_coord_private.organizer(e,t,o) and exists(select 1 from kx_event_license_private.consents c join lateral kx_event_license_private.candidate(c.event_id,c.registration_id,c.license_id) v on v.scope_version=c.scope_version and v.federation_id=c.federation_id and v.holder_id=c.holder_id where c.event_id=e and c.registration_id=r and c.federation_id=f and c.withdrawn_at is null)$$;
+`);
+await e(fs.readFileSync('supabase/deploy/core_2027_event_federation_credential_manual_20239_REVIEW.sql','utf8'));
+const manual=(token,kind='federation_card',reg=R1,event=EV,club=C)=>q('public.app_kx_event_federation_credential_manual_20239($1,$2,$3,$4,$5,$6)',[event,'club',club,reg,kind,token]);
+await actor(MGR);same(await manual(federal.token),no);await e('reset role;update kx_event_fed_credential_private.config set manual_enabled=true');await actor(MGR);
+const m=await manual(federal.token);same(m.valid,true);same(Object.keys(m).sort(),['valid','kind','expires_on','discipline','category','federation_name'].sort());await deny(()=>check(federal.token));
+same((await manual('a'.repeat(64),'club_seal')).valid,true);same(await manual(other.token),no);same(await manual(federal.token,'federation_card',R2),no);same(await manual(federal.token,'federation_card',R1,EV2),no);same(await manual(federal.token,'federation_card',R1,EV,C2),no);
+await actor(X);same(await manual(federal.token),no);await actor(MGR,'authenticated','no');same(await manual(federal.token),no);await actor(MGR);
+await e("reset role;update kx_event_publication_private.fixture set issuer='"+F2+"' where event_id='"+EV+"'");await actor(MGR);same(await manual(federal.token),no);
+await e("reset role;update kx_event_publication_private.fixture set issuer='"+F+"' where event_id='"+EV+"';update public.kombax_evento_participantes_publicos set estado_inscripcion='rechazada' where id='"+R1+"'");await actor(MGR);same(await manual(federal.token),no);
+await e("reset role;update public.kombax_evento_participantes_publicos set estado_inscripcion='aceptada' where id='"+R1+"';update kx_event_license_private.consents set withdrawn_at=now() where registration_id='"+R1+"'");await actor(MGR);same(await manual(federal.token),no);
+await e("reset role;update kx_event_license_private.consents set withdrawn_at=null where registration_id='"+R1+"';update public.kombax_federation_licenses_v200 set expires_at=current_date-1 where id='"+L+"'");await actor(MGR);same(await manual(federal.token),no);
+await e("reset role;update public.kombax_federation_licenses_v200 set expires_at=current_date+30 where id='"+L+"';insert into kx_event_lifecycle_private.actions values('"+EV+"','retire')");await actor(MGR);same(await manual(federal.token),no);
+await e("reset role;delete from kx_event_lifecycle_private.actions;update public.miembros_club set rol='monitor' where perfil_id='"+MGR+"'");await actor(MGR);same(await manual(federal.token),no);
+await e("reset role;update public.miembros_club set rol='direccion' where perfil_id='"+MGR+"';update kx_event_fed_credential_private.manual_rate set minute=date_trunc('minute',clock_timestamp()),attempts=60");await actor(MGR);same(await manual(federal.token),no);
+await actor(MGR,'anon');await deny(()=>manual(federal.token));await actor(MGR,'service_role');await deny(()=>manual(federal.token));
+await actor(MGR);await deny(()=>db.query('select * from kx_event_fed_credential_private.manual_rate'));await e('reset role');
+same(await q('(select not enabled and not withdrawals_enabled from kx_event_sport_control_private.config)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.controls)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.ops)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.audit)'),true);same(await q('(select count(*)=5 from kx_event_fed_credential_private.audit)'),true);
 console.log('PASS '+checks+' event federation credential checks (actual federation/club seals; isolated event boundary fixture; no arrivals)');
 }finally{await db.close()}

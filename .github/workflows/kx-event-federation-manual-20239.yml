@@ -1,0 +1,50 @@
+name: KOMBAX independent manual event accreditation review 20239
+on:
+  push:
+    branches: [review/event-federation-manual-20239]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node scripts/test-event-federation-credential-20239-isolated.mjs
+      - run: node scripts/test-event-federation-credential-20239-model.mjs
+      - run: node scripts/test-release-safety-r307.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          export KX_MANUAL_CREDENTIAL_CAPTURE="$RUNNER_TEMP/manual-plan-b-DEMO"
+          node scripts/test-event-federation-manual-20239-browser.cjs
+          node scripts/test-event-federation-credential-20239-browser.cjs
+          node scripts/test-federation-event-recognition-20239-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manual-plan-b-DEMO
+          path: ${{ runner.temp }}/manual-plan-b-DEMO
+          if-no-files-found: warn
+          retention-days: 7
