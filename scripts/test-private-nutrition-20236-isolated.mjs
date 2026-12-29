@@ -1,8 +1,38 @@
 import assert from 'node:assert/strict';
 import {makeNutritionFixture} from './fixtures/nutrition-20236-pglite.mjs';
-const {db,act,q,id,A,B,MIN,COACH,UNASSIGNED,DIRECTOR,COMP,PRO,C,D,M,OM,YM,CP,PP,G,W,EVENT,PART,PREP,EV2,PART2,PREP2,PUB,PUBPART,PUBPREP,SP,BAD}=await makeNutritionFixture();let checks=0;
+import {nutritionDay} from '../web/js/core/nutrition-model-20236.js';
+import {readFileSync} from 'node:fs';
+const {db,act,q,id,A,B,MIN,COACH,UNASSIGNED,DIRECTOR,COMP,PRO,C,D,M,OM,YM,CP,PP,G,W,EVENT,PART,PREP,EV2,PART2,PREP2,PUB,PUBPART,PUBPREP,SP,BAD}=await makeNutritionFixture({forceCivilMismatch:true});let checks=0;
 const pass=(ok,msg)=>{assert.ok(ok,msg);checks++;};async function denied(fn){let rejected=false;try{await fn()}catch{rejected=true;}pass(rejected,'must reject');}
-await db.exec('reset role');const today=await q('current_date::text'),start=await q("(current_date-interval '29 days')::date::text"),long=await q("(current_date-interval '62 days')::date::text");
+await db.exec('reset role');
+const boundaries=[
+ ['2026-12-28T22:59:59Z','2026-12-28','2026-12-29'],
+ ['2026-12-28T23:00:00Z','2026-12-29','2026-12-30'],
+ ['2026-07-14T21:59:59Z','2026-07-14','2026-07-15'],
+ ['2026-07-14T22:00:00Z','2026-07-15','2026-07-16'],
+ ['2026-03-29T00:59:59Z','2026-03-29','2026-03-30'],
+ ['2026-03-29T01:00:00Z','2026-03-29','2026-03-30'],
+ ['2026-10-25T00:59:59Z','2026-10-25','2026-10-26'],
+ ['2026-10-25T01:00:00Z','2026-10-25','2026-10-26']
+];
+for(const [instant,day,tomorrow] of boundaries){
+ pass(nutritionDay(new Date(instant))===day,'web civil day at midnight/DST '+instant);
+ pass(await q('kx_nutrition_private.valid_range_at($1,$1,$2)',[day,instant]),'SQL same civil day '+instant);
+ pass(!(await q('kx_nutrition_private.valid_range_at($1,$1,$2)',[tomorrow,instant])),'SQL rejects future civil day '+instant);
+}
+const instant='2026-12-28T23:00:00Z';
+pass(await q("kx_nutrition_private.valid_range_at('2026-10-29','2026-12-29',$1)",[instant]),'61-day difference inclusive');
+pass(!(await q("kx_nutrition_private.valid_range_at('2026-10-28','2026-12-29',$1)",[instant])),'62-day difference rejected');
+pass(await q("kx_nutrition_private.valid_range_at('2021-12-29','2021-12-29',$1)",[instant]),'five years inclusive');
+pass(!(await q("kx_nutrition_private.valid_range_at('2021-12-28','2021-12-28',$1)",[instant])),'five year lower bound exact');
+pass(!(await q("kx_nutrition_private.valid_range_at('2026-12-29','2026-12-28',$1)",[instant])),'reverse range rejected');
+pass(!(await q("kx_nutrition_private.valid_range_at(null,'2026-12-29',$1)",[instant])),'null boundary rejected');
+for(const role of ['anon','authenticated','service_role']){
+ await act(A,role);await denied(()=>q('kx_nutrition_private.valid_range_at($1,$1,$2)',['2026-12-29',instant]));await denied(()=>q('kx_nutrition_private.valid_range($1,$1)',['2026-12-29']));
+}
+await db.exec('reset role');
+await assert.rejects(()=>db.exec(readFileSync('supabase/deploy/core_2027_private_nutrition_civil_day_20237_REVIEW.sql','utf8')),/NUTRITION_CIVIL_DAY_DRIFT/);await db.exec('rollback');checks++;
+const today=await q("(statement_timestamp() at time zone 'Europe/Madrid')::date::text"),start=await q("((statement_timestamp() at time zone 'Europe/Madrid')::date-interval '29 days')::date::text"),long=await q("((statement_timestamp() at time zone 'Europe/Madrid')::date-interval '62 days')::date::text");
 const context=(k,i)=>q('public.app_kx_nutrition_context_20236($1,$2)',[k,i]);
 const consent=(k,i)=>q('public.app_kx_nutrition_consent_20236($1,$2,$3,true)',[k,i,'nutrition-20236.1']);
 const report=(k,i,a=start,b=today)=>q('public.app_kx_nutrition_report_20236($1,$2,$3,$4)',[k,i,a,b]);
@@ -56,7 +86,7 @@ await act(PRO);await denied(()=>coachReport(PG,null,'prep',PUBPREP));await act(C
 await db.exec('reset role');pass((await q("(select count(*)::int from kx_nutrition_private.entries where owner_id='"+COMP+"')"))===0,'withdraw erased logs');
 pass((await q("(select count(*)::int from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='kx_nutrition_private' and c.relname in ('entries','grants','requests','consents') and c.relrowsecurity)"))===4,'all tables RLS');
 // Personal weights are independent of official preparation measurements.
-const previousDay=await q("(current_date-1)::text");
+const previousDay=await q("((statement_timestamp() at time zone 'Europe/Madrid')::date-1)::text");
 const personal=(x={})=>({id:id(),kind:'weight',day:previousDay,measurement_time:'08:15',weight_kg:71.125,revision:0,...x});
 await act(A);const W1=personal(),WR=id();pass((await mutate('member',M,'save',W1,WR)).revision===1,'personal weight saved standalone');
 const standalone=await report('member',M);pass(standalone.entries.some(x=>x.kind==='weight'&&x.weight_kg===71.125&&x.measurement_time==='08:15')&&standalone.weights.length===0,'personal weight readback separate from official');
@@ -70,7 +100,7 @@ await act(A);await mutate('member',M,'revoke',{id:grantWeight,confirmed:true});a
 const W2=personal(),WR2=id();await mutate('member',M,'save',W2,WR2);pass(await q('public.app_kx_nutrition_erase_20236($1,$2,true)',['member',M]),'erase scope');await mutate('member',M,'save',W2,WR2);pass(!(await report('member',M)).entries.some(x=>x.id===W2.id),'late retry cannot resurrect erased data');
 await act(COMP);pass(await consent('competitor',CP),'competitor standalone consent');await mutate('competitor',CP,'save',personal());pass((await report('competitor',CP)).entries.some(x=>x.kind==='weight'),'competitor standalone weight');await act(MIN);await denied(()=>mutate('member',YM,'save',personal()));await act('','anon');await denied(()=>mutate('member',M,'save',personal()));
 // Dated personal goals are private and not included in an existing coach grant.
-const nextDay=await q("(current_date+10)::text"),goal=(x={})=>({id:id(),goal_kind:'training_log',title:'Registro de sesiones',notes:'DEMO',starts_on:previousDay,ends_on:nextDay,goal_count:4,status:'active',revision:0,...x});
+const nextDay=await q("((statement_timestamp() at time zone 'Europe/Madrid')::date+10)::text"),goal=(x={})=>({id:id(),goal_kind:'training_log',title:'Registro de sesiones',notes:'DEMO',starts_on:previousDay,ends_on:nextDay,goal_count:4,status:'active',revision:0,...x});
 await act(A);const g0=goal(),greq=id();const gs=await mutate('member',M,'goal_save',g0,greq);pass(gs.revision===1&&gs.id===g0.id,'goal saved');pass((await mutate('member',M,'goal_save',g0,greq)).revision===1,'same request idempotent');pass((await context('member',M)).goals[0].progress===0,'no invented progress');
 await mutate('member',M,'save',entry({kind:'training',activity:'Técnica',minutes:30,intensity:'light'}));await mutate('prep',PREP,'save',entry({kind:'training',activity:'Other scope',minutes:15,intensity:'light'}));pass((await context('member',M)).goals[0].progress===1,'matching scoped logs only');
 const gm=goal({goal_kind:'meal_log',title:'Registrar diario',goal_count:5}),gq=goal({goal_kind:'qualitative',title:'Practicar técnica',goal_count:null});await mutate('member',M,'goal_save',gm);await mutate('member',M,'goal_save',gq);

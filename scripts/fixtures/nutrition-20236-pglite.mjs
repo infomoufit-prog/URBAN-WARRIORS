@@ -1,6 +1,7 @@
 import {readFileSync as read} from 'node:fs';
 const {PGlite}=await import(process.env.KX_PGLITE_PATH||'@electric-sql/pglite');
-export async function makeNutritionFixture(){const db=new PGlite();
+export async function makeNutritionFixture({forceCivilMismatch=false}={}){const db=new PGlite();
+const civil="(statement_timestamp() at time zone 'Europe/Madrid')::date";
 const A='10000000-0000-4000-8000-000000000001',B='10000000-0000-4000-8000-000000000002',MIN='10000000-0000-4000-8000-000000000003',COACH='10000000-0000-4000-8000-000000000004',UNASSIGNED='10000000-0000-4000-8000-000000000005',DIRECTOR='10000000-0000-4000-8000-000000000006',COMP='10000000-0000-4000-8000-000000000007',PRO='10000000-0000-4000-8000-000000000008';
 const C='20000000-0000-4000-8000-000000000001',D='20000000-0000-4000-8000-000000000002',M='30000000-0000-4000-8000-000000000001',OM='30000000-0000-4000-8000-000000000002',YM='30000000-0000-4000-8000-000000000003',CP='40000000-0000-4000-8000-000000000001',PP='40000000-0000-4000-8000-000000000002',G='50000000-0000-4000-8000-000000000001',W='50000000-0000-4000-8000-000000000002',EVENT='60000000-0000-4000-8000-000000000001',PART='60000000-0000-4000-8000-000000000002',PREP='60000000-0000-4000-8000-000000000003',EV2='60000000-0000-4000-8000-000000000004',PART2='60000000-0000-4000-8000-000000000005',PREP2='60000000-0000-4000-8000-000000000006',PUB='60000000-0000-4000-8000-000000000007',PUBPART='60000000-0000-4000-8000-000000000008',PUBPREP='60000000-0000-4000-8000-000000000009',SP='60000000-0000-4000-8000-000000000010',BAD='60000000-0000-4000-8000-000000000011';
 let seq=0;const id=()=>`70000000-0000-4000-8000-${String(++seq).padStart(12,'0')}`;
@@ -47,10 +48,19 @@ insert into kombax_social_perfiles values('${SP}','perfil_directo','${CP}',null)
 insert into kombax_evento_participantes_publicos values('${PUBPART}','${PUB}','perfil','${SP}');
 insert into kombax_preparation_access_v216 values('${PREP}','${COACH}','active','trainer',array['read']),('${PUBPREP}','${PRO}','active','trainer',array['read']);
 insert into kombax_weight_measurements_v216 values(gen_random_uuid(),'${PREP}',now()-interval '3 days',70.25,'self','private note','private.jpg'),(gen_random_uuid(),'${PREP2}',now()-interval '2 days',65,'self','other event','other.jpg'),(gen_random_uuid(),'${PUBPREP}',now()-interval '1 day',81,'team','hidden',null);
-insert into sesiones_entrenamiento values('${PART}','${C}','activo','${G}',current_date-2,'17:00','18:00'),('${PART2}','${D}','activo','${W}',current_date-1,'17:00','18:00');
+insert into sesiones_entrenamiento values('${PART}','${C}','activo','${G}',${civil}-2,'17:00','18:00'),('${PART2}','${D}','activo','${W}',${civil}-1,'17:00','18:00');
 insert into asistencias values('${C}','${PART}','${M}','activo','presente'),('${D}','${PART2}','${OM}','activo','presente');
 `);
 await db.exec(read('supabase/deploy/core_2027_private_nutrition_diary_20236_REVIEW.sql','utf8'));
+// Force the legacy session's calendar to differ from the Madrid civil day.
+// Earlier session dates reproduce NUTRITION_RANGE; later ones admit tomorrow.
+if(forceCivilMismatch){
+ await db.exec("set time zone 'Pacific/Pago_Pago'");
+ if(!(await db.query("select current_date<>"+civil+" as mismatch")).rows[0].mismatch)await db.exec("set time zone 'Pacific/Kiritimati'");
+ const old=(await db.query("select current_date<>"+civil+" as mismatch, kx_nutrition_private.valid_range("+civil+","+civil+") as today_ok,kx_nutrition_private.valid_range("+civil+"+1,"+civil+"+1) as tomorrow_ok")).rows[0];
+ if(!old.mismatch||old.today_ok&&!old.tomorrow_ok)throw Error('Legacy civil-date mismatch did not reproduce');
+}
+await db.exec(read('supabase/deploy/core_2027_private_nutrition_civil_day_20237_REVIEW.sql','utf8'));
 const act=(a='',role='authenticated',live='yes')=>db.exec(`reset role;set app.actor='${a}';set app.live='${live}';set role ${role}`);
 const q=async(sql,params=[])=> (await db.query('select '+sql+' v',params)).rows[0].v;
 return {db,act,q,id,A,B,MIN,COACH,UNASSIGNED,DIRECTOR,COMP,PRO,C,D,M,OM,YM,CP,PP,G,W,EVENT,PART,PREP,EV2,PART2,PREP2,PUB,PUBPART,PUBPREP,SP,BAD};

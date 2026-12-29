@@ -11,7 +11,7 @@ const rpcArgs={context:['p_kind','p_id'],consent:['p_kind','p_id','p_version','p
 let checks=0;const ok=(x,m)=>{assert.ok(x,m);checks++;};
 try{
 for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],[390,844],[430,932],[844,390],[768,1024],[1280,900]])){
- const f=await makeNutritionFixture(),{db,act,q,id,A,B,MIN,COACH,C,D,M,OM,YM,COMP,CP,PREP,PREP2}=f;
+ const f=await makeNutritionFixture({forceCivilMismatch:true}),{db,act,q,id,A,B,MIN,COACH,C,D,M,OM,YM,COMP,CP,PREP,PREP2}=f;
  const page=await launch.newPage({viewport:{width,height},locale:'es-ES',acceptDownloads:true,serviceWorkers:'block'});let actor=A,external=0,downloads=0,nutritionCalls=0;page.on('download',()=>downloads++);
  await page.context().addInitScript(()=>{window.print=()=>{document.documentElement.dataset.qaPrint='yes';};});
  try{
@@ -48,8 +48,8 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
  await page.evaluate(()=>window.qa.portal());await page.locator('#portal-nutrition').waitFor();await page.locator('#portal-nutrition').click();
  await page.locator('[data-nut-consent]').check();await page.locator('[data-nut-action=consent]').click();await page.locator('[data-nut-action=add-meal]').waitFor();
  await page.locator('[data-nut-action=add-meal]').click();await page.locator('[name=food]').fill('Arroz DEMO');await page.locator('[name=quantity]').fill('120');await page.locator('[data-nut-editor] button[type=submit]').click();await page.getByText('Registro guardado y comprobado').waitFor();await page.getByText(/Arroz DEMO/).waitFor();
- await act(A);const persisted=await q("public.app_kx_nutrition_report_20236($1,$2,current_date,current_date)",['member',M]);ok(persisted.entries.some(e=>e.food==='Arroz DEMO'&&e.quantity===120),'SQL persisted actual browser entry');
- await page.locator('[data-nut-action=add-training]').click();await page.locator('[name=activity]').fill('Técnica DEMO');await page.locator('[name=minutes]').fill('42');const earlier=await q("(current_date-1)::text");await page.locator('[data-nut-editor] [name=day]').fill(earlier);await page.locator('[data-nut-editor] button[type=submit]').click();await page.getByText('Registro guardado y comprobado').waitFor();
+ await act(A);const persisted=await q("public.app_kx_nutrition_report_20236($1,$2,(statement_timestamp() at time zone 'Europe/Madrid')::date,(statement_timestamp() at time zone 'Europe/Madrid')::date)",['member',M]);ok(persisted.entries.some(e=>e.food==='Arroz DEMO'&&e.quantity===120),'SQL persisted actual browser entry');
+ await page.locator('[data-nut-action=add-training]').click();await page.locator('[name=activity]').fill('Técnica DEMO');await page.locator('[name=minutes]').fill('42');const earlier=await q("((statement_timestamp() at time zone 'Europe/Madrid')::date-1)::text");await page.locator('[data-nut-editor] [name=day]').fill(earlier);await page.locator('[data-nut-editor] button[type=submit]').click();await page.getByText('Registro guardado y comprobado').waitFor();
 
  // Goal only owner, does not appear in reports.
  await page.locator('[data-nut-action=tab][data-id=goalsTab]').click();await page.locator('[data-nut-action=goal-add]').click();await page.locator('[name=title]').fill('PRIVADO OBJETIVO DEMO');await page.locator('[data-nut-goal-form] button[type=submit]').click();await page.getByText('PRIVADO OBJETIVO DEMO',{exact:true}).waitFor();
@@ -91,7 +91,7 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
  // An already viewed coach report is also cleared on a revoked interactive selection.
  await page.locator('#modal-back').click();ok(await page.locator('[data-nut-report-explorer]').count()===0&&await page.getByText('No existe autorización vigente para consultar el informe.').count()>0,'revoked parent report cleared');
  await page.evaluate(()=>window.qa.close());
- await act(A);const g2=id(),start=await q("(current_date-interval '29 days')::date::text"),end=await q("current_date::text");await q('public.app_kx_nutrition_mutate_20236($1,$2,$3,$4::jsonb,$5)',['member',M,'share',JSON.stringify({coach_id:COACH,date_from:start,date_to:end,confirmed:true}),g2]);
+ await act(A);const g2=id(),start=await q("((statement_timestamp() at time zone 'Europe/Madrid')::date-interval '29 days')::date::text"),end=await q("(statement_timestamp() at time zone 'Europe/Madrid')::date::text");await q('public.app_kx_nutrition_mutate_20236($1,$2,$3,$4::jsonb,$5)',['member',M,'share',JSON.stringify({coach_id:COACH,date_from:start,date_to:end,confirmed:true}),g2]);
  actor=COACH;await page.evaluate(()=>window.qa.coach());await page.locator('[data-nut-action=read]').click();await page.locator('[data-nut-report-explorer]').waitFor();
  await act(A);await q('public.app_kx_nutrition_mutate_20236($1,$2,$3,$4::jsonb,$5)',['member',M,'revoke',JSON.stringify({id:g2,confirmed:true}),id()]);
  await page.locator('[data-nut-report-source=meal]').click();await page.getByText('No existe autorización vigente para consultar el informe.').waitFor();ok(await page.locator('[data-nut-report-explorer]').count()===0,'revoked interactive report cleared via SQL');
