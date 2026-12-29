@@ -9,7 +9,8 @@ export function openManualEventFederationCredential({eventId,registration,actorT
  const actor=state.session?.id,context=captureCommerceContext({anchor:null});
  const available=()=>!!actor&&!state.session?.support_mode&&state.session?.id===actor&&context()&&isCurrent()&&releaseReady('eventFederationCredentialManual20239');
  if(!available()||![eventId,registration,actorId].every(sportControlUuid)||!['club','perfil_directo'].includes(actorType))return;
- const modal=openDetail({title:'Verificar acreditación',subtitle:'Plan B · solo consulta. No registra llegada, pesaje, aptitud ni entrada.',body:'<div data-event-manual-credential><p>Se necesita conexión para verificar la acreditación.</p></div>'});
+ if(!document.getElementById('kx-sport-control-css')){const style=document.createElement('link');style.id='kx-sport-control-css';style.rel='stylesheet';style.href='/css/kombax-event-sport-control.css';document.head.append(style);}
+ const modal=openDetail({title:'Verificar acreditación',subtitle:'Plan B · solo consulta. No registra llegada, pesaje, aptitud ni entrada.',body:'<div class="kx-sc" data-event-manual-credential style="min-width:0;max-width:100%;overflow-wrap:anywhere"><p>Se necesita conexión para verificar la acreditación.</p></div>'});
  const live=()=>available()&&modal.wrap.isConnected;
  const assert=()=>{if(!live()||!navigator.onLine||document.hidden)throw Error('EVENT_CREDENTIAL_SCOPE');};
  const root=modal.wrap.querySelector('[data-event-manual-credential]');

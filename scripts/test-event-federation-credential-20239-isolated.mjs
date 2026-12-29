@@ -120,10 +120,6 @@ await e("reset role;update kx_event_license_private.consents set withdrawn_at=nu
 await e("reset role;update kx_event_license_private.candidate_fixture set active=false where registration_id='"+R1+"'");await actor(MGR);same(await check(federal.token),no);same(await check('a'.repeat(64),'club_seal'),no);
 await e("reset role;update kx_event_license_private.candidate_fixture set active=true,scope_version='changed' where registration_id='"+R1+"'");await actor(MGR);same(await check(federal.token),no);same(await check('a'.repeat(64),'club_seal'),no);
 await e("reset role;update kx_event_license_private.consents set scope_version='changed',revision=revision+1 where registration_id='"+R1+"'");await actor(MGR);same((await check(federal.token)).valid,true);same(await check('a'.repeat(64),'club_seal'),no);await actor(A);same((await op(req.id,4)).revision,5);
-await e("reset role;update public.kombax_federation_licenses_v200 set expires_at=current_date-1 where id='"+L+"'");await actor(MGR);same(await check(federal.token),no);same(await check('a'.repeat(64),'club_seal'),no);
-await actor(MGR,'authenticated','no');await deny(()=>check(federal.token));await actor(MGR,'anon');await deny(()=>check(federal.token));await actor(MGR,'service_role');await deny(()=>check(federal.token));
-await actor(MGR);await deny(()=>db.query('select * from kx_event_fed_credential_private.recognitions'));await e('reset role');same(await q('(select count(*)::int from kx_event_fed_credential_private.audit)'),5);same(await q('(select count(*)::int from kx_event_fed_credential_private.recognitions)'),1);
-
 await e(`
 reset role;
 update public.kombax_federation_licenses_v200 set expires_at=current_date+30 where id='${L}';
@@ -160,6 +156,14 @@ await e("reset role;delete from kx_event_lifecycle_private.actions;update public
 await e("reset role;update public.miembros_club set rol='direccion' where perfil_id='"+MGR+"';update kx_event_fed_credential_private.manual_rate set minute=date_trunc('minute',clock_timestamp()),attempts=60");await actor(MGR);same(await manual(federal.token),no);
 await actor(MGR,'anon');await deny(()=>manual(federal.token));await actor(MGR,'service_role');await deny(()=>manual(federal.token));
 await actor(MGR);await deny(()=>db.query('select * from kx_event_fed_credential_private.manual_rate'));await e('reset role');
-same(await q('(select not enabled and not withdrawals_enabled from kx_event_sport_control_private.config)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.controls)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.ops)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.audit)'),true);same(await q('(select count(*)=5 from kx_event_fed_credential_private.audit)'),true);
+same(await q('(select not enabled and not withdrawals_enabled from kx_event_sport_control_private.config)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.controls)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.ops)'),true);same(await q('(select count(*)=0 from kx_event_sport_control_private.audit)'),true);same(await q('(select count(*)=5 from kx_event_fed_credential_private.audit)'),true);same(await q('(select max(attempts)=61 from kx_event_fed_credential_private.manual_rate)'),true);
+await e(`reset role;
+create or replace function kx_event_sport_control_private.scope(src text,e uuid,t text,o uuid,w boolean) returns jsonb language plpgsql as $$begin
+ if not kx_club_card_private.session_valid() or src<>'kombax_event' or e<>'${EV}'::uuid or t<>'club' or o<>'${C}'::uuid or auth.uid() not in ('${MGR}'::uuid,'${X}'::uuid) or not exists(select 1 from public.kombax_eventos_publicos where id=e and open) then raise exception 'DENIED';end if;
+ return '{"federation_required":true,"can_write":true}'::jsonb;end$$;`);
+await e("reset role;update public.kombax_federation_licenses_v200 set expires_at=current_date-1 where id='"+L+"'");await actor(MGR);same(await check(federal.token),no);same(await check('a'.repeat(64),'club_seal'),no);
+await actor(MGR,'authenticated','no');await deny(()=>check(federal.token));await actor(MGR,'anon');await deny(()=>check(federal.token));await actor(MGR,'service_role');await deny(()=>check(federal.token));
+await actor(MGR);await deny(()=>db.query('select * from kx_event_fed_credential_private.recognitions'));await e('reset role');same(await q('(select count(*)::int from kx_event_fed_credential_private.audit)'),5);same(await q('(select count(*)::int from kx_event_fed_credential_private.recognitions)'),1);
+
 console.log('PASS '+checks+' event federation credential checks (actual federation/club seals; isolated event boundary fixture; no arrivals)');
 }finally{await db.close()}
