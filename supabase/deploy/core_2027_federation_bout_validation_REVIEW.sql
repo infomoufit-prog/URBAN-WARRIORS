@@ -114,4 +114,19 @@ begin
 end$$;
 revoke all on function public.kx_directory_verified_history_20239(text) from public,anon,authenticated,service_role;
 grant execute on function public.kx_directory_verified_history_20239(text) to anon,authenticated;
+-- In-app viewer: stronger intersection of the existing authenticated card
+-- and canonical publicly authorized history. Does not expose a private slug.
+create function public.kx_sport_card_verified_history_20239(p_athlete uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare card jsonb; slug_value text; marks jsonb;
+begin
+ if not kx_fed_bout_private.enabled() or not kx_event_publication_private.session_live() then return '[]'::jsonb;end if;
+ card:=public.kx_sport_card_extensions_r280(p_athlete);
+ if card->>'id' is distinct from p_athlete::text or card->>'history_visible' is distinct from 'true' or jsonb_typeof(card->'history') is distinct from 'array' or card->>'fights' is null then return '[]'::jsonb;end if;
+ select case when count(*)=1 then min(l.slug) end into slug_value from kx_directory.self_publication_v1 l join public.kx_sport_athletes_r280 a on a.account_id=l.account_id and a.competitor_id=l.competitor_id where a.id=p_athlete and kx_sport_record_private.adult_card(a.id,a.account_id);
+ if slug_value is null then return '[]'::jsonb;end if;
+ marks:=public.kx_directory_verified_history_20239(slug_value);
+ return coalesce((select jsonb_agg(m) from jsonb_array_elements(marks) m where (select count(*) from jsonb_array_elements(card->'history') h where h->>'date'=m->>'date' and h->>'event'=m->>'event' and h->>'discipline'=m->>'discipline' and h->>'outcome'=m->>'outcome')=1),'[]'::jsonb);
+end$$;
+revoke all on function public.kx_sport_card_verified_history_20239(uuid) from public,anon,authenticated,service_role;
+grant execute on function public.kx_sport_card_verified_history_20239(uuid) to authenticated;
 commit;
