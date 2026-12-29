@@ -33,6 +33,7 @@ create function kx_fed_bout_private.source(p_fed uuid,p_athlete uuid,p_declared 
  and b.outcome=case when m.ganador_participante_id=r.id then 'win' else 'loss' end
  and b.bout_date=(coalesce(m.hora_programada,e.fecha_inicio) at time zone 'Europe/Madrid')::date and b.event_name=e.nombre
  and b.discipline=m.disciplina and b.discipline=r.disciplina and b.discipline=o.disciplina
+ and (b.opponent_athlete_id is not null or (select count(*) from public.kombax_evento_combates_publicos mx where mx.evento_id=e.id and r.id in(mx.participante_a_id,mx.participante_b_id) and mx.estado='finalizado' and mx.resultado_estado='oficial' and mx.ganador_participante_id is not null and mx.disciplina=m.disciplina and (coalesce(mx.hora_programada,e.fecha_inicio) at time zone 'Europe/Madrid')::date=b.bout_date and case when mx.ganador_participante_id=r.id then 'win' else 'loss' end=b.outcome)=1)
  and (b.opponent_athlete_id is null or exists(select 1 from public.kx_sport_athletes_r280 ao join public.kombax_social_perfiles so on so.perfil_directo_id=ao.competitor_id where ao.id=b.opponent_athlete_id and so.id=o.competidor_social_profile_id))
 $$;
 create function kx_fed_bout_private.hash(p_source jsonb) returns text language sql immutable set search_path='' as $$select encode(sha256(convert_to(p_source::text,'UTF8')),'hex')$$;
@@ -50,11 +51,13 @@ create trigger federation_verify_declared_change after update or delete on publi
 create trigger federation_verify_fight_change after update or delete on public.kombax_evento_combates_publicos for each statement execute function kx_fed_bout_private.invalidate();
 create trigger federation_verify_event_change after update or delete on public.kombax_eventos_publicos for each statement execute function kx_fed_bout_private.invalidate();
 create trigger federation_verify_registration_change after update or delete on public.kombax_evento_participantes_publicos for each statement execute function kx_fed_bout_private.invalidate();
+create trigger federation_verify_athlete_change after update or delete on public.kx_sport_athletes_r280 for each statement execute function kx_fed_bout_private.invalidate();
+create trigger federation_verify_identity_change after update or delete on public.perfiles_kombax_directos for each statement execute function kx_fed_bout_private.invalidate();
 create trigger federation_verify_social_change after update or delete on public.kombax_social_perfiles for each statement execute function kx_fed_bout_private.invalidate();
 create function public.kx_federation_bout_decide_20239(p_fed uuid,p_athlete uuid,p_declared uuid,p_fight uuid,p_expected bigint,p_action text,p_confirm boolean) returns jsonb language plpgsql security definer set search_path='' as $$
 declare s jsonb; d kx_fed_bout_private.decisions; h text;
 begin
- if not kx_fed_bout_private.enabled() or not kx_event_publication_private.session_live() or not kx_fed_directory_private.authority(p_fed,auth.uid()) or p_confirm is distinct from true or p_action not in('verify','revoke') or p_expected is null or p_expected<0 then raise exception 'FED_BOUT_SCOPE_REQUIRED';end if;
+ if not kx_fed_bout_private.enabled() or not kx_event_publication_private.session_live() or not kx_fed_directory_private.authority(p_fed,auth.uid()) or p_confirm is distinct from true or p_action is null or p_action not in('verify','revoke') or p_expected is null or p_expected<0 then raise exception 'FED_BOUT_SCOPE_REQUIRED';end if;
  -- Lock canonical rows in the same transaction. A later source edit invalidates the decision.
  perform 1 from public.kx_sport_bouts_r280 where id=p_declared for share;
  perform 1 from public.kombax_evento_combates_publicos where id=p_fight for share;
