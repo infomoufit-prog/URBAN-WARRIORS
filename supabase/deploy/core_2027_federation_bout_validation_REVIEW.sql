@@ -97,7 +97,7 @@ revoke all on all functions in schema kx_fed_bout_private from public,anon,authe
 revoke all on function public.kx_federation_bout_decide_20239(uuid,uuid,uuid,uuid,bigint,text,boolean),public.kx_federation_bout_candidates_20239(uuid,uuid),public.kx_sport_verified_bouts_20239(uuid,text,uuid,uuid) from public,anon,authenticated,service_role;
 grant execute on function public.kx_federation_bout_decide_20239(uuid,uuid,uuid,uuid,bigint,text,boolean),public.kx_federation_bout_candidates_20239(uuid,uuid),public.kx_sport_verified_bouts_20239(uuid,text,uuid,uuid) to authenticated;
 -- Only augment exact rows already disclosed by the canonical anonymous projection.
-create function public.kx_directory_verified_history_20239(p_slug text) returns jsonb language plpgsql stable security definer set search_path='' as $
+create function public.kx_directory_verified_history_20239(p_slug text) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare card jsonb; aid uuid; result jsonb;
 begin
  if not kx_fed_bout_private.enabled() or p_slug !~ '^kx-[a-f0-9]{32} then return '[]'::jsonb;end if;
@@ -111,7 +111,7 @@ begin
  and (select count(*) from jsonb_array_elements(card->'history') x where x->>'date'=b.bout_date::text and x->>'event'=b.event_name and x->>'discipline'=b.discipline and x->>'outcome'=b.outcome)=1
  and (select count(*) from public.kx_sport_bouts_r280 b2 where b2.athlete_id=aid and b2.bout_date=b.bout_date and b2.event_name=b.event_name and b2.discipline=b.discipline and b2.outcome=b.outcome)=1;
  return result;
-end$;
+end$$;
 revoke all on function public.kx_directory_verified_history_20239(text) from public,anon,authenticated,service_role;
 grant execute on function public.kx_directory_verified_history_20239(text) to anon,authenticated;
 commit;
