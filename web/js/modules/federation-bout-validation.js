@@ -1,6 +1,8 @@
 import {backend} from '../core/backend.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {openDetail} from '../ui/components.js';
+import {workspaceIdentityChanged} from '../ui/personal-navigation.js';
+import {accountContextChanged} from '../core/account-context.js';
 import {esc} from '../core/utils.js';
 const isId=x=>typeof x==='string'&&/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(x);
 const labels={declared:'Declarado · sin convalidar',verified:'Convalidado por esta federación',stale:'Fuente modificada · actualizar',revoked:'Convalidación retirada'};
@@ -10,6 +12,9 @@ export async function openFederationBoutValidation({profileId,eventId,eventName=
  const modal=openDetail({title:'Validar resultados oficiales',subtitle:eventName,body:'<section data-fed-bouts aria-live="polite"></section>'});
  const host=modal.wrap.querySelector('[data-fed-bouts]');let busy=false,rows=[];
  const live=()=>modal.wrap.isConnected&&isCurrent()&&federationBoutValidationVisible();
+ const cleanup=()=>{window.removeEventListener(workspaceIdentityChanged,onContext);window.removeEventListener(accountContextChanged,onContext);};
+ const onContext=()=>{if(!live()){host.replaceChildren();if(modal.wrap.isConnected)modal.close();cleanup();}};
+ window.addEventListener(workspaceIdentityChanged,onContext);window.addEventListener(accountContextChanged,onContext);modal.wrap.addEventListener('kx:modal-before-close',cleanup,{once:true});
  const error=()=>{if(live())host.replaceChildren(document.createTextNode('No disponible. Verifica los permisos federativos y el resultado oficial del evento.'));};
  function draw(){
   if(!live())return;
