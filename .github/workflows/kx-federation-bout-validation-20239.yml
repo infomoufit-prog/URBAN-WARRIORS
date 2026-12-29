@@ -1,0 +1,19 @@
+name: Federation bout validation review
+on:
+  push:
+    branches: [review/federation-bout-validation-20239]
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: node scripts/test-federation-bout-validation-20239-isolated.mjs
+      - run: node scripts/test-sport-record-scope-20236-isolated.mjs
