@@ -189,6 +189,28 @@ export async function renderPortalRequests(){
   }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Solicitudes')} ${empty('No se pudieron cargar las solicitudes',humanError(e))}`)}
 }
 
+// The sidebar opens the same private diary, never an organizational or family scope.
+export async function renderPortalNutrition(){
+  const permitted=()=>releaseReady('nutrition20236')&&state.session?.rol==='alumno'&&state.session?.id&&state.session?.club_id&&!state.session.support_mode;
+  if(!permitted()){setMainHtml(`${pageHeader(NC('title'))}${empty(NC('adult'))}`);return;}
+  setMainHtml(`<div class="loading-card">${esc(NC('loading'))}</div>`);
+  const guard=portalLoadingGuard();
+  try{
+    const members=await repos.portal.visibleMembers();guard.assert();
+    const member=activeMember(members,guard);
+    if(!isOwnStudent(state.session,member)||String(member.club_id)!==String(state.session?.club_id)||!permitted()){
+      setMainHtml(`${pageHeader(NC('title'))}${empty(NC('adult'))}`);return;
+    }
+    const assertMember=memberActionGuard(member);
+    setMainHtml(`${pageHeader(NC('title'),NC('private'))}${card(NC('title'),quickRow(icon('activity'),NC('personalScope'),NC('adult'),'<button type="button" class="btn btn-primary btn-sm" id="portal-nutrition-reopen">'+esc(NC('title'))+'</button>'))}`);
+    const button=document.getElementById('portal-nutrition-reopen');
+    const valid=()=>{try{assertMember();return Boolean(button?.isConnected&&permitted()&&isOwnStudent(state.session,member));}catch{return false;}};
+    let opening=false;
+    const open=async()=>{if(opening||!valid())return;opening=true;button.disabled=true;try{await openNutritionDiary({kind:'member',id:member.id,isCurrent:valid});}finally{opening=false;if(button.isConnected)button.disabled=false;}};
+    button.addEventListener('click',()=>void open());await open();
+  }catch(e){if(guard.current())setError(e);}
+}
+
 export async function renderPortalProfile(){
   setMainHtml('<div class="loading-card">Cargando Mi perfil…</div>');
   const guard=portalLoadingGuard();
@@ -210,12 +232,13 @@ export async function renderPortalProfile(){
     const federationCardRow=clubCardPortal(state.session)?quickRow(icon('idCard'),federationCardCopy('title'),federationCardCopy('private'),`<button type="button" class="btn btn-ghost btn-sm" id="portal-federation-card">${esc(federationCardCopy('title'))}</button>`):'';
     const federationCardHtml=federationCardRow?card(federationCardCopy('title'),federationCardRow):'';
     const credentialsHtml=groupedCredentials&&clubCardPortal(state.session)?card(HC(0),privateClubCardRows+federationCardRow+(sportEligibility?.can_request===true?personalIdRow:'')+'<div id="portal-holder-sport"></div>'):personalIdHtml+privateClubCardHtml+federationCardHtml;
+    const cardPrivacyRow=isStudent&&releaseReady('privateClubCards')&&clubCardPortal(state.session)?quickRow(icon('lock'),clubCardCopy('holderPrivacy'),clubCardCopy('nothingPublic'),`<button type="button" class="btn btn-ghost btn-sm" id="portal-club-card-privacy">${esc(clubCardCopy('holderPrivacy'))}</button>`):'';
     const privateHtml=`${credentialsHtml}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
       <div class="metrics">${metric('Asistencia',`${pct}%`,`${present}/${total} registros`)}${metric('Grado actual',pr.grado_actual||'—')}${metric('Graduaciones',grads.length)}${metric('Documentos',docs.length)}</div>
       ${card('Mis competiciones',quickRow(icon('activity'),'Preparación y peso','El seguimiento se activa desde una inscripción concreta a un interclub, open o competición. Tu histórico sigue siendo privado.','<button type="button" class="btn btn-primary btn-sm" id="portal-preparation">Abrir mis competiciones</button>'))}
       ${isStudent&&releaseReady('nutrition20236')?card(NC('title'),quickRow(icon('activity'),NC('private'),NC('adult'),'<button type="button" class="btn btn-primary btn-sm" id="portal-nutrition">'+esc(NC('title'))+'</button>')):''}
       <div class="grid-2">${card('Evolución privada',`${progress(pct)}<div class="timeline" style="margin-top:20px">${grads.slice(0,12).map(g=>`<div class="timeline-item"><strong>${esc(d.grades.find(x=>x.id===g.grado_id)?.nombre||'Graduación')}</strong><small>${dateFmt(g.fecha)}${g.examinador?` · ${esc(g.examinador)}`:''}</small></div>`).join('')||'<div class="timeline-item"><strong>Sin graduaciones registradas</strong></div>'}</div>`)}${card('Seguimiento compartido',tracks.length?`<div class="timeline">${tracks.slice(0,20).map(x=>`<div class="timeline-item"><strong>${esc(x.tipo)}</strong><small>${dateFmt(x.fecha)} · ${esc(x.nota)}</small></div>`).join('')}</div>`:empty('Sin notas compartidas'))}</div>
-      ${card('Seguridad y acceso',quickRow(icon('lock'),'Cambiar contraseña','Confirma tu contraseña actual y crea una nueva. La sesión se cerrará por seguridad al terminar.','<button type="button" class="btn btn-primary btn-sm" id="portal-change-password">Cambiar contraseña</button>'))}
+      ${card('Seguridad y acceso',quickRow(icon('lock'),'Cambiar contraseña','Confirma tu contraseña actual y crea una nueva. La sesión se cerrará por seguridad al terminar.','<button type="button" class="btn btn-primary btn-sm" id="portal-change-password">Cambiar contraseña</button>')+cardPrivacyRow)}
       ${card('Expediente privado',`<div class="profile-photo-card"><div class="profile-photo-large">${avatarUrl?`<img ${mediaFrameAttrs(state.session?.avatar_presentation,'avatar')} src="${esc(avatarUrl)}" alt="Foto privada de acceso">`:esc(ai)}</div><div><strong>Cuenta de acceso</strong><small style="display:block;margin-top:4px" class="muted">Esta foto pertenece a tu cuenta privada del club y no crea un segundo perfil público.</small><div class="profile-photo-actions"><button class="btn btn-ghost btn-sm" id="portal-avatar">${state.session?.avatar_path?'Cambiar foto privada':'Subir foto privada'}</button>${state.session?.avatar_path?'<button class="btn btn-ghost btn-sm" id="portal-avatar-frame">Ajustar foto</button><button class="btn btn-ghost btn-sm" id="portal-avatar-remove">Quitar</button>':''}<button class="btn btn-ghost btn-sm" id="upload-portal-doc">${icon('upload',{size:14})} Adjuntar documento</button></div></div></div>${docs.length?docs.map(x=>`<div class="document-row"><div><strong>${esc(x.nombre)}</strong><small>${esc(x.tipo)} · ${dateFmt(x.creado_en)}</small></div><div class="row-actions"><button class="btn btn-ghost btn-sm open-doc" data-id="${esc(x.id)}">Abrir</button><button class="btn btn-ghost btn-sm download-portal-doc" data-id="${esc(x.id)}">${icon('download',{size:14})} Descargar</button></div></div>`).join(''):empty('Sin documentos disponibles')}`)}
     </section>`;
     const bindPrivate=async root=>{
@@ -226,6 +249,7 @@ export async function renderPortalProfile(){
       root.querySelector('#portal-federation-card')?.addEventListener('click',async()=>{const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&root.isConnected;try{if(!current())return;const m=await import('../ui/federation-card.js');if(current())m.openFederationCardsForHolder({memberId:member.id,clubId:member.club_id,isCurrent:current});}catch(e){if(current())setError(e);}});
 
       root.querySelectorAll('[data-portal-club-card]').forEach(button=>button.addEventListener('click',async()=>{if(button.disabled||cardScope!==portalScope()||!button.isConnected||!clubCardPortal(state.session))return;const child=selectApprovedMember(privateCardMembers,button.dataset.portalClubCard,{explicit:true});if(!child)return;button.disabled=true;try{if(String(child.id)!==String(state.selectedSocioId)){state.selectSocio(child.id);await renderPortalProfile();}const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(child.id)&&document.getElementById('portal-private-club-card')?.dataset.portalClubCard===String(child.id);if(!current())return;const m=await import('../ui/club-card.js');if(current())m.openClubCards('portal',child.id);}catch(error){if(cardScope===portalScope()&&button.isConnected)setError(error);}finally{if(button.isConnected)button.disabled=false;}}));
+      root.querySelector('#portal-club-card-privacy')?.addEventListener('click',async()=>{const current=()=>isStudent&&cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&root.isConnected;try{if(!current())return;const m=await import('../ui/club-card.js');if(current())m.openClubCards('portal',member.id,{holderPrivacy:true});}catch(error){if(current())setError(error);}});
       root.querySelectorAll('.open-doc').forEach(b=>b.addEventListener('click',async()=>{try{assertMember();const doc=docs.find(x=>x.id===b.dataset.id);const u=await repos.documents.url(doc.storage_path);assertMember();window.open(u,'_blank','noopener,noreferrer')}catch(e){setError(e)}}));
       root.querySelectorAll('.download-portal-doc').forEach(b=>b.addEventListener('click',async()=>{try{assertMember();const doc=docs.find(x=>x.id===b.dataset.id);await downloadPortalDocument(doc,assertMember);toast('Descarga iniciada')}catch(e){setError(e)}}));
       root.querySelector('#portal-change-password')?.addEventListener('click',()=>openAuthenticatedPasswordChange({onComplete:()=>location.reload()}));

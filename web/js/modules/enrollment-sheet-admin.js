@@ -17,19 +17,39 @@ const btn=(label,action,id='')=>'<button type="button" class="btn btn-ghost btn-
 const scope=(anchor=null)=>{const a=state.session,base=captureCommerceContext({anchor});return ()=>enrollmentSheetAllowed()&&base()&&state.session===a&&client.session?.user?.id===a.id;};
 const check=v=>{if(!v())throw Error('ENROLLMENT_SHEET_CONTEXT');};
 const rpc=async(name,args,current)=>{check(current);const response=await client.rpc(enrollmentSheetApi(name),args,()=>current()===true);check(current);return response;};
-function label(name,label,value='',{area=false,required=false,max=180,full=false}={}){
- const attrs=' name="'+e(name)+'" maxlength="'+max+'" '+(required?'required ':'');
+function label(name,label,value='',{area=false,required=false,min=0,max=180,full=false}={}){
+ const attrs=' name="'+e(name)+'" maxlength="'+max+'" data-es-min="'+min+'" data-es-max="'+max+'" '+(required?'required ':'');
  return '<label class="'+(full?'es-full':'')+'">'+e(label)+(area?'<textarea rows="3"'+attrs+'>'+e(value||'')+'</textarea>':'<input'+attrs+' value="'+e(value||'')+'">')+'</label>';
 }
 const isMinor=dob=>{if(!dob)return null;const t=new Date(dob+'T00:00:00Z'),now=new Date();if(!Number.isFinite(t.valueOf())||t>now)return null;const adult=new Date(Date.UTC(t.getUTCFullYear()+18,t.getUTCMonth(),t.getUTCDate()));return adult>now;};
 const sectionHeading=(title,body)=>'<div class="es-form-step es-full"><strong>'+e(title)+'</strong><span class="es-muted">'+e(body)+'</span></div>';
+const compactClubLabel=(controller,contact)=>[controller,contact].map(v=>String(v||'').trim()).filter(Boolean).join(' · ')||C.clubDetailsMissing;
 function settingsHtml(member,club,initial={},pendingMode=false){
  const minor=isMinor(String(member.fecha_nacimiento||'').slice(0,10));
+ const controller=club.nombre||'',contact=club.email||'';
  return '<section class="es-panel"><h3>'+e(C.settings)+'</h3><p class="es-muted">'+e(C.prepareHint)+'</p>'
   +(minor===null?'<p role="alert">'+e(C.dobError)+'</p>':'<form data-es-form class="es-grid">'
-  +sectionHeading('1 · Documento y entidad','Personaliza el título y comprueba los datos del club; la ficha y su logo se reutilizan.')+label('title',C.documentTitle,initial.title||C.defaultTitle,{required:true,max:100,full:true})+label('controller',C.controller,club.nombre,{required:true})+label('contact',C.contact,club.email||'',{required:true,max:200})+label('address',C.address,club.direccion||'',{max:240,full:true})
-  +(minor?label('guardian_expected',C.guardian,member.tutor_nombre||'',{required:true,max:160,full:true}):'')
-  +sectionHeading('2 · Condiciones y actividad','Completa solo las condiciones adicionales que necesites. La tarifa y las matrículas de la ficha no cambian.')+label('fee',C.fee,initial.fee||'',{max:350,area:true,full:true})+label('terms',C.terms,initial.terms||(minor?C.defaultMinorTerms:C.defaultTerms),{max:2200,area:true,full:true,required:true})+sectionHeading('3 · Protección de datos','Revisa los textos antes de guardar. La autorización de imagen y firma se decidirán en el documento, no aquí.')+label('retention',C.retention,C.defaultRetention,{max:500,area:true,required:true})+label('recipients',C.recipients,C.defaultRecipients,{max:500,area:true,required:true})+label('public_channels',C.channels,'',{max:350,full:true})+(pendingMode?'':'<label class="es-check es-full"><input name="identity" type="checkbox" required><span>'+e(C.identity)+'</span></label>')+'<div class="es-actions es-full"><button type="submit" class="btn btn-primary">'+e(pendingMode?C.saveDraft:C.prepare)+'</button></div></form>')+'</section>';
+  +sectionHeading(C.documentStep,C.documentStepHint)+label('title',C.documentTitle,initial.title||C.defaultTitle,{required:true,min:3,max:100,full:true})
+  +(minor?label('guardian_expected',C.guardian,member.tutor_nombre||'',{required:true,min:3,max:160,full:true}):'')
+  +sectionHeading(C.conditionsStep,C.conditionsStepHint)+label('fee',C.fee,initial.fee||'',{max:350,area:true,full:true})+label('terms',C.terms,initial.terms||(minor?C.defaultMinorTerms:C.defaultTerms),{min:2,max:2200,area:true,full:true,required:true})
+  +'<details class="es-advanced es-full" data-es-club-details><summary><span><strong>'+e(C.clubDetails)+'</strong><small class="es-muted" data-es-club-summary>'+e(compactClubLabel(controller,contact))+'</small></span><span class="es-advanced-edit">'+e(C.editDetails)+'</span></summary><div class="es-grid es-advanced-fields"><p class="es-muted es-full">'+e(C.clubDetailsHint)+'</p>'
+  +label('controller',C.controller,controller,{required:true,min:2})+label('contact',C.contact,contact,{required:true,min:3,max:200})+label('address',C.address,club.direccion||'',{max:240,full:true})+label('retention',C.retention,C.defaultRetention,{min:5,max:500,area:true,required:true})+label('recipients',C.recipients,C.defaultRecipients,{min:5,max:500,area:true,required:true})+label('public_channels',C.channels,'',{max:350,full:true})+'<p class="es-muted es-full">'+e(C.channelsHint)+'</p></div></details><p class="es-muted es-full">'+e(C.imageDecisionsHint)+'</p>'
+  +(pendingMode?'':'<label class="es-check es-full"><input name="identity" type="checkbox" required><span>'+e(C.identity)+'</span></label>')+'<div class="es-actions es-full"><button type="submit" class="btn btn-primary">'+e(pendingMode?C.saveDraft:C.prepare)+'</button></div></form>')+'</section>';
+}
+// Details are never disabled: their prefills remain part of the same evidence.
+// Opening an invalid collapsed field before native focus avoids invisible validation blockers.
+function bindSettingsValidation(form){
+ const panel=form.querySelector('[data-es-club-details]'),summary=panel.querySelector('[data-es-club-summary]');
+ const controls=[...form.querySelectorAll('[data-es-min]')];
+ const validate=control=>{
+  const length=[...control.value.trim()].length,min=Number(control.dataset.esMin),max=Number(control.dataset.esMax);
+  control.setCustomValidity(length<min||length>max?C.fieldLengthError:'');
+  return control.validity.valid;
+ };
+ const updateSummary=()=>{summary.textContent=compactClubLabel(form.elements.controller.value,form.elements.contact.value);};
+ for(const control of controls){if(!validate(control)&&panel.contains(control))panel.open=true;control.addEventListener('input',()=>{validate(control);updateSummary();});}
+ form.addEventListener('invalid',ev=>{if(panel.contains(ev.target))panel.open=true;},true);
+ return ()=>{for(const control of controls)validate(control);return form.reportValidity();};
 }
 const stateLabel=x=>({pending:C.pending,expired:C.expired,signed:C.signed,cancelled:C.cancelled})[x]||C.dash;
 const isPending=r=>['pending','expired'].includes(r?.state);
@@ -85,12 +105,12 @@ export async function openEnrollmentSheet(memberId,{onChanged=()=>{},host=null,i
   check(valid);if(members?.length!==1||clubs?.length!==1||members[0].id!==memberId||members[0].club_id!==clubId||clubs[0].id!==clubId)throw Error('ENROLLMENT_SHEET_DENIED');
   member=members[0];club=clubs[0];const memberName=[member.nombre,member.apellidos].join(' ');body.innerHTML='<p data-es-member-name class="es-member-context"><span class="es-muted">Ficha seleccionada · no se crea otra</span><strong>'+e(memberName)+'</strong><span class="es-muted">Nacimiento: '+e(member.fecha_nacimiento?dateES(member.fecha_nacimiento):C.dash)+'</span></p><div data-es-settings>'+settingsHtml(member,club,initial,pendingMode)+'</div>';settingsPane=body.querySelector('[data-es-settings]');await refresh();if(pendingMode&&rows.some(isPending))settingsPane.hidden=true;
  }catch{if(valid())status.textContent=C.error;return;}
- const form=body.querySelector('[data-es-form]');
+ const form=body.querySelector('[data-es-form]'),validateSettings=form?bindSettingsValidation(form):null;
  const showHandover=(record,raw)=>{if(pendingMode)showHistory(false);prepared={id:record.id,token:raw,record};root.querySelector('[data-es-link]')?.remove();const section=document.createElement('section');section.className='es-panel';section.dataset.esLink='true';section.innerHTML='<h3>'+e(C.validFor)+'</h3><div class="es-actions">'+btn(C.copy,'copy')+btn(C.signInPerson,'sign')+btn(C.preview,'prepared-pdf')+(pendingMode?btn(C.reload,'reload')+btn(C.returnDocuments,'back-documents'):'')+'</div><p class="es-muted">'+e(C.pending)+'</p>';body.append(section);section.scrollIntoView({block:'nearest'});};
  const resumePanel=async id=>{if(!pendingMode||!rows.some(r=>r.id===id&&isPending(r))||resumeBusy)return;cleanLink();resumeBusy=true;let rec;try{rec=verifiedRecord(await rpc('get',{...args,p_id:id},valid),id);}finally{resumeBusy=false;}if(!isPending(rec))throw Error('ENROLLMENT_SHEET_UNAVAILABLE');showHistory(false);settingsPane.hidden=true;const section=document.createElement('section');section.className='es-panel';section.dataset.esResume='';section.innerHTML='<h3>'+e(C.resumeTitle)+'</h3><p><strong>'+e(rec.title)+'</strong></p><p>'+e(rec.snapshot.member_name)+' · '+e(C.pending)+'</p><p class="es-muted">'+e(C.signer)+': '+e(rec.snapshot.minor?rec.snapshot.guardian_name:rec.snapshot.member_name)+'</p><p class="es-muted">'+e(C.resumeHint)+'</p><form><label class="es-check"><input name="checked" type="checkbox" required><span>'+e(C.identity)+'</span></label><div class="es-actions"><button type="submit" class="btn btn-primary">'+e(C.issueLink)+'</button>'+btn(C.preview,'preview',id)+btn(C.returnDocuments,'back-documents')+'</div></form>';body.append(section);section.scrollIntoView({block:'nearest'});let attempt=null;section.querySelector('form').onsubmit=async ev=>{ev.preventDefault();if(!valid()||!section.isConnected||resumeBusy||!ev.currentTarget.reportValidity())return;const b=ev.currentTarget.querySelector('button[type=submit]');resumeBusy=true;b.disabled=true;status.textContent=C.loading;try{if(!await beforePrepare()||!valid())throw Error('ENROLLMENT_SHEET_DENIED');if(!attempt){const raw=newSigningToken();attempt={raw,hash:await sha256Bytes(new TextEncoder().encode(raw))};}const issued=verifiedRecord(await rpc('resume',{...args,p_id:id,p_snapshot_hash:rec.snapshot_hash,p_token_hash:attempt.hash,p_identity_checked:true,p_confirm:true},valid),id);const readback=verifiedRecord(await rpc('get',{...args,p_id:id},valid),id);if(issued.state!=='pending'||issued.link_active!==true||readback.state!=='pending'||readback.link_active!==true||issued.snapshot_hash!==rec.snapshot_hash||readback.snapshot_hash!==rec.snapshot_hash||issued.expires_at!==readback.expires_at)throw Error('ENROLLMENT_SHEET_INTEGRITY');if(!section.isConnected||!valid())return;section.remove();showHandover(readback,attempt.raw);await refresh();await onChanged();}catch{if(valid())status.textContent=C.error;}finally{resumeBusy=false;if(valid())b.disabled=false;}};};
 
  if(form)form.onsubmit=async ev=>{
-  ev.preventDefault();if(!valid()||!form.reportValidity())return;
+  ev.preventDefault();if(!valid()||!validateSettings())return;
   const submit=form.querySelector('button[type=submit]');if(submit.disabled)return;
   const settings=Object.fromEntries(new FormData(form));delete settings.identity;
   const prior=rows.find(isPending);if(prior&&!request&&!window.confirm(pendingMode?C.replaceDraftConfirm:C.newConfirm))return;

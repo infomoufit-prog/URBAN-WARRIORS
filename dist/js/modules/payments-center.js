@@ -59,7 +59,7 @@ export function paymentCenterSummaryHtml(status={},options={}){
   const {subjectType='club',title=t('payments.title'),compact=false}=options;
   const connected=status?.stripe_account_connected===true||status?.status&&status.status!=='not_configured';
   const ready=status?.status==='active'&&status?.payouts_enabled===true;
-  const mode=status?.livemode===false?financeExpenseLabel('Stripe · Sandbox / prueba'):status?.livemode===true?financeExpenseLabel('Stripe · Producción'):financeExpenseLabel('Stripe · Entorno sin confirmar');
+  const mode=status?.livemode===false?financeExpenseLabel('Stripe · Modo de prueba'):status?.livemode===true?financeExpenseLabel('Stripe · Pagos reales'):financeExpenseLabel('Stripe · Entorno sin confirmar');
   const backendReady=status?.backend_pending!==true;
   const sepaAllowed=Array.isArray(status?.use_cases)?status.use_cases.some(value=>String(value).includes('sepa')):['club','federation'].includes(subjectType);
   const sepaNote=sepaAllowed?(subjectType==='club'?t('payments.clubSepa'):t('payments.genericSepa')):t('payments.sepaUnavailable');

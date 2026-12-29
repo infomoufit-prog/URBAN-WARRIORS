@@ -1,0 +1,49 @@
+name: KOMBAX nutrition sidebar review
+on:
+  push:
+    branches: [review/nutrition-sidebar-20261229]
+permissions:
+  contents: read
+jobs:
+  cumulative:
+    if: github.ref == 'refs/heads/review/nutrition-sidebar-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: |
+          node scripts/release-netlify-r104-3.mjs
+          node scripts/test-release-safety-r307.mjs
+          node scripts/verify-build-compatibility.mjs
+          node scripts/i18n-r79-full-product-audit.mjs --strict
+  browser:
+    if: github.ref == 'refs/heads/review/nutrition-sidebar-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-private-nutrition-20236-pdf.mjs
+          node scripts/test-nutrition-sidebar-browser.mjs
+          node scripts/test-private-nutrition-20236-browser.mjs
+          node scripts/test-identity-phase5-browser.cjs

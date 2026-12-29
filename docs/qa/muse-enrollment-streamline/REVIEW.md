@@ -1,0 +1,7 @@
+# Hoja de inscripción · revisión de simplificación
+
+Base exacta 20239 / 1d0eed5195e5fff238d95b399823bc5548629387. Revisión aislada, sin migraciones ni despliegue. La ficha y su historial, snapshots existentes, visual PDF y pantalla de firma permanecen intactos. Se reduce el formulario administrativo a título, representante (menor), cuota y condiciones. El resumen de responsable y contacto se obtiene del club; los datos de privacidad siguen disponibles y se guardan aunque el panel esté plegado. El panel se abre ante cualquier dato requerido inválido, sin permitir solicitudes incompletas ni consentimientos inferidos. Dirección y canales públicos son opcionales. Enlace presencial y guardado pendiente mantienen sus reglas.
+
+Pruebas: build/identidad web-dist-Android, catálogo de ayuda con hash actualizado y pruebas SQL de 160 comprobaciones de inscripción (PASS local). CI dedicada incluye navegador con seis tamaños, guardado pendiente, dos hermanos, PDF y Assist. Ninguna cuenta real, publicación, transferencia ni modificación de producción.
+
+Lenguaje visible: nuevas copias muestran «Referencia del documento» y la fecha de firma; se omiten versión técnica, huellas y etiquetas de servidor. El identificador completo se conserva para localizar el registro. Las huellas, versiones, marca de integridad del PDF y contratos de servidor siguen intactos; las copias históricas archivadas se descargan byte por byte y nunca se sustituyen.

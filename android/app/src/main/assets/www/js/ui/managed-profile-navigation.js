@@ -84,6 +84,7 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
   const eligible=new Set((Array.isArray(modules)?modules:[]).filter(m=>typeof m==='string'&&m.length));
   // Migration retains its own direct route even when Assist is available.
   eligible.add('privacy_support');
+  if(type!=='competidor')eligible.delete('nutrition');
   if(canManageTeam)eligible.add('profile_team');
   const items=[],used=new Set();
   const add=(m)=>{
@@ -94,6 +95,7 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
     const result={id:m,available:!!permitted&&!!ready,reason:!permitted?'Según capacidades':!ready?'Vista previa':''};
     items.push(result);return result;
   };
+  const direct=type==='competidor'?[add('nutrition')].filter(Boolean):[];
   const sections=[];
   for(const section of SECTIONS[type]||[]){
     const available=section.items.map(add).filter(Boolean);
@@ -102,7 +104,7 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
   const remaining=[...eligible].filter(m=>!used.has(m)&&!['public_profile','identity_profile','overview','explore','resources','social','events','showcase','discover'].includes(m)&&!(['seller_center','brand_orders','brand_catalog'].includes(m)&&eligible.has('showcase'))&&!(m==='organizer_events'&&eligible.has('events')));
   const other=remaining.map(add).filter(Boolean);
   if(other.length)sections.push({title:'Otras herramientas',icon:'layers',items:other});
-  return {type,sections,items};
+  return {type,sections,items,direct};
 }
 
 export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,actionable=new Set(),canManageTeam=false,canOpen=()=>true,labels={},meta={},resourceLabel='Recursos',resourceSubtitle='Guías'}={}){
@@ -122,6 +124,7 @@ export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,ac
   return `<div class="kx-profile-context-nav kx-premium-profile-nav" data-nav-type="${esc(model.type)}" role="group" aria-label="Navegación de ${esc(meta.title||'mi identidad')}">
     <button class="nav-item nav-primary kx-premium-nav-home" type="button" data-module="explore">${icon('home',{size:20})}<b>${esc(accountCenterCopy('home'))}</b></button>
     <button class="nav-item nav-primary kx-premium-nav-link kx-context-profile-link" type="button" data-module="identity_profile"><span aria-hidden="true">${navIcon('profile')}</span><b>${esc(t('navigation.routes.profile'))}</b></button>
+    ${model.direct.map(item=>button(item)).join('')}
     ${directProduct('social','network',t('social.features.community'),'kx-profile-product-social')}
     ${product('events','events-product-nav','arena',['organizer_events'])}
     ${product('showcase','showcase-product-nav','spotlight',['seller_center','brand_orders','brand_catalog'])}

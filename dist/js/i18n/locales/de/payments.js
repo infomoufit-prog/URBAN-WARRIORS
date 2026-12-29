@@ -41,7 +41,7 @@ export default {
   "chargeSepa": "Per SEPA einziehen",
   "sepaSetupOpened": "Sichere Bankautorisierung wurde geöffnet.",
   "sepaChargeStarted": "SEPA-Lastschrift wurde zur Verarbeitung gesendet.",
-  "sepaDelayed": "SEPA-Lastschriften werden verzögert bestätigt; KOMBAX aktualisiert den Status per Webhook.",
+  "sepaDelayed": "SEPA-Lastschriften können verzögert bestätigt werden. KOMBAX aktualisiert den Status nach Zahlungseingangsbestätigung.",
   "subjectClub": "Club",
   "subjectFederation": "Verband",
   "subjectBrand": "Marke / Verkäufer",
@@ -111,13 +111,13 @@ export default {
   "tapFailed": "Die Vor-Ort-Zahlung konnte nicht abgeschlossen werden.",
   "tapNativeRequired": "Tap to Pay requires the native KOMBAX app on a compatible phone.",
   "tapSucceeded": "Zahlung abgeschlossen",
-  "tapSucceededBody": "Stripe accepted the payment. KOMBAX will reconcile the final status by webhook.",
+  "tapSucceededBody": "Stripe hat die Zahlung angenommen. KOMBAX bestätigt den endgültigen Status automatisch.",
   "tapQrAlt": "Secure payment QR code",
   "tapQrReady": "Payment QR ready",
   "tapQrBody": "The customer can scan it or open the link. The payment is processed in the commercial identity Stripe account.",
   "tapOpenLink": "Open payment link",
   "tapCopyLink": "Copy link",
   "tapLinkCopied": "Payment link copied.",
-  "backendPendingTitle": 'Zahlungs-Backend-Update ausstehend',
-  "backendPendingBody": 'Diese Ansicht ist aktualisiert, aber das sichere Zahlungs-Backend muss noch vollständig aktualisiert werden. Danach stehen Karten- und SEPA-Steuerungen zur Verfügung.'
+  "backendPendingTitle": "Zahlungsmethoden noch nicht verfügbar",
+  "backendPendingBody": "Eine sichere Aktualisierung der Zahlungen steht aus. Karte und SEPA stehen danach zur Verfügung."
 };

@@ -476,24 +476,22 @@
     },
     {
       "path": "web/js/modules/club-kombax-hub.js",
-      "sha256": "c2e66c226954bf9e7180428accc882cc8ada065f381e4c8ba9b0d6ac3c6f291c",
-      "lines": 104,
+      "sha256": "1d56484d09db35685507dd8f86ab4cfbc0498a6f1e93d619e196e919910836a1",
+      "lines": 109,
       "exports": [
         {
           "name": "renderClubKombaxHub",
-          "line": 33
+          "line": 36
         },
         {
           "name": "renderClubStaffProfile",
-          "line": 94
+          "line": 99
         }
       ],
       "repositories": [
-        "clubPublic.album",
-        "clubPublic.one",
-        "kombaxIdentity.setTeamPermission",
-        "kombaxIdentity.team",
-        "kombaxSocial.myProfiles"
+        "clubPublic",
+        "kombaxIdentity",
+        "kombaxSocial"
       ],
       "imports": [
         "../ui/brand-hero.js",
@@ -510,12 +508,7 @@
         "./customer-operations.js",
         "./brand-business.js",
         "../i18n/user-content-translation.js",
-        "../i18n/index.js",
-        "../ui/sport-id.js",
-        "../core/sport-id-model.js",
-        "../ui/sport-id.js",
-        "../core/sport-id-model.js",
-        "./admin.js"
+        "../i18n/index.js"
       ],
       "guide_ids": [
         "profile"
@@ -604,7 +597,7 @@
     },
     {
       "path": "web/js/modules/comms-material.js",
-      "sha256": "39d46f927d43bf9aa63e1d4803c3c89c28ac517fa20db21b2c072fb9d3c5277c",
+      "sha256": "6bcf499c8bdccc00581d8ba93fc236327c2bc7bc100bd932a50faa618e9bf27f",
       "lines": 242,
       "exports": [
         {
@@ -805,7 +798,7 @@
     },
     {
       "path": "web/js/modules/customer-operations.js",
-      "sha256": "8b9926daed24c30413134fc10715af43c2c483606deda54edb9204d59e4544db",
+      "sha256": "618bb9e8965c0b8344b5ab628755b605682ccee381277da54fa95fda3a9c833d",
       "lines": 651,
       "exports": [
         {
@@ -858,24 +851,8 @@
         }
       ],
       "repositories": [
-        "customerOps.aiCredits",
-        "customerOps.chat",
-        "customerOps.createTicket",
-        "customerOps.dashboard",
-        "customerOps.deleteHistory",
-        "customerOps.downloadGuide",
-        "customerOps.guideAccess",
-        "customerOps.messages",
-        "customerOps.migrationCatalog",
-        "customerOps.migrationJob",
-        "customerOps.migrationPreview",
-        "customerOps.migrationRecords",
-        "customerOps.requestHuman",
-        "customerOps.stageMigrationFiles",
-        "customerOps.supportGuidedStatus",
-        "customerOps.supportTickets",
-        "customerOps.tickets",
-        "payments.connectOnboarding"
+        "customerOps",
+        "payments"
       ],
       "imports": [
         "./sports-migration.js",
@@ -978,7 +955,7 @@
     },
     {
       "path": "web/js/modules/documents.js",
-      "sha256": "7aa3d5c44b9eb9cad84fe9f73d88c5aa806f5ab6210b4c8198fb9db0494d0fbd",
+      "sha256": "2d9aa30aa14f2438aa08965edc1aa705f8afd9fe88d352509043657329e8186d",
       "lines": 85,
       "exports": [
         {
@@ -1010,8 +987,8 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-admin.js",
-      "sha256": "8f754f72202e96a0deb622af33d4e5186fd7a18f052b38ed714b03cda36c4cfa",
-      "lines": 140,
+      "sha256": "b5e858c5b5ebf2179a80b30b153877b37142bb4b32f2d6a3ccf8ac1a6b629a55",
+      "lines": 160,
       "exports": [
         {
           "name": "enrollmentSheetAllowed",
@@ -1019,11 +996,11 @@
         },
         {
           "name": "openEnrollmentSheet",
-          "line": 72
+          "line": 92
         },
         {
           "name": "mountEnrollmentSheetArchive",
-          "line": 126
+          "line": 146
         }
       ],
       "repositories": [],
@@ -2503,7 +2480,7 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "5e2ec456db9eccaedfe13f27d0f49bce8ba5d3f2fce63f23cf163df69c12828f",
+      "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451",
       "lines": 350,
       "exports": [
         {
@@ -3076,7 +3053,7 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "9b999a5d30ebe79ef372917cb20c37b439079fa47daf88d3faf169c25790ad77",
+      "sha256": "98bb79b2c3ced73966bf7ea033bcc6064adcd7b6fcd1cd4acb362cda3a5e1ee9",
       "lines": 1846,
       "exports": [
         {
@@ -3229,7 +3206,7 @@
     },
     {
       "path": "web/js/modules/kombax-social.js",
-      "sha256": "e0f9a5cd2e9764e432172316980bd57d736bca12bc39194795dc1820354cf265",
+      "sha256": "ebcf5adedf9e8e069c67f08170726e32302bcbe8fa4577a6e5e1aafadd48315c",
       "lines": 927,
       "exports": [
         {
@@ -3326,8 +3303,8 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "69a42054ff94e7a8ee5cfb9324af2dd79c0204a7cb0a8f897df16b17f6bfb2c0",
-      "lines": 246,
+      "sha256": "6d70bba5dff9269dcd3eb664b3dbadfc2ca98e3cf1a8f169c7a20bac978ea837",
+      "lines": 245,
       "exports": [
         {
           "name": "renderManagedProfileHub",
@@ -3335,7 +3312,7 @@
         },
         {
           "name": "managedHubTitle",
-          "line": 244
+          "line": 243
         }
       ],
       "repositories": [
@@ -3909,9 +3886,13 @@
     },
     {
       "path": "web/js/modules/payments-center.js",
-      "sha256": "a184ee74f38e04e8c5958ae0f2b62b023d97047fed62ed113f1aa42d1b3b00cf",
+      "sha256": "6c8ab8c88033c120ca9ed7b4365350a9f1d0c2528ca64e9e968358363449da75",
       "lines": 139,
       "exports": [
+        {
+          "name": "PAYMENTS_GUIDE_URL",
+          "line": 11
+        },
         {
           "name": "paymentCenterSummaryHtml",
           "line": 58
@@ -3934,14 +3915,7 @@
         }
       ],
       "repositories": [
-        "payments.connectOnboarding",
-        "payments.paymentMethodToggle",
-        "payments.paymentMethodsStatus",
-        "payments.terminalConnectionToken",
-        "payments.terminalCreateIntent",
-        "payments.terminalEnsureLocation",
-        "payments.terminalToggle",
-        "payments.terminalWebFallback"
+        "payments"
       ],
       "imports": [
         "../core/commerce-context-guard.js",
@@ -3952,8 +3926,7 @@
         "../i18n/r282-counter-copy.js",
         "../core/repositories.js",
         "../core/utils.js",
-        "../ui/components.js",
-        "./customer-operations.js"
+        "../ui/components.js"
       ],
       "guide_ids": [
         "finance"
@@ -4103,8 +4076,8 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "d3e19b53ceb31270f542050e032d4e5951437b5c2853c957b7b5f718fc82f90e",
-      "lines": 251,
+      "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7",
+      "lines": 275,
       "exports": [
         {
           "name": "renderPortalDashboard",
@@ -4119,8 +4092,12 @@
           "line": 168
         },
         {
+          "name": "renderPortalNutrition",
+          "line": 193
+        },
+        {
           "name": "renderPortalProfile",
-          "line": 192
+          "line": 214
         }
       ],
       "repositories": [
@@ -5671,11 +5648,11 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "998145b6f29b893781cbbd0b371e24d2cb973dfcc28eaa3719f53e307833ec29"
+      "sha256": "8187534a158821b2c0057bfe48f195e3403c9cbd95c87145884ea11762bcb623"
     },
     {
       "path": "web/js/app.js",
-      "sha256": "b93233099e33413d86d0ab96fb00b97b0e7375af30f198d9a26f303847305658"
+      "sha256": "d038cdce3bf1d78a4a8e8073c629f15c47336cf811def26cdf9b18278466224b"
     },
     {
       "path": "web/js/ui/usage-help.js",
@@ -5699,7 +5676,7 @@
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",
-      "sha256": "9a24801eaa5cafb5cb4eb337dafc0352c7b6cb947dbdbbb6f623b20ded830728"
+      "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
     },
     {
       "path": "web/js/ui/workspace-overview.js",

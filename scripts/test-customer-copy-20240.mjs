@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {localizeCustomerCopy} from '../web/js/i18n/customer-copy-20240.js';
+import {humanError} from '../web/js/core/utils.js';
+import {setLocale} from '../web/js/i18n/index.js';
+setLocale('es',{allowSupported:true,persist:false});
+const locales=['es','en','fr','pt','it','de','fil','th'];
+const forbidden=/\b(?:backend|frontend|supabase|bucket|RLS|RPC|JSON|payload|metadata|storage|netlify|sandbox|UUID|UID|webhook|SQL|SDK|WebView)\b/i;
+for(const locale of locales){
+ const pay=(await import('../web/js/i18n/locales/'+locale+'/payments.js')).default;
+ for(const key of ['backendPendingTitle','backendPendingBody','sepaDelayed','tapSucceededBody']) assert(!forbidden.test(pay[key]),locale+': '+key);
+ const commerce=(await import('../web/js/i18n/locales/'+locale+'/commerce.js')).default;
+ for(const value of Object.values(commerce)) if(typeof value==='string')assert(!/backend\/webhook/i.test(value),locale);
+ for(const source of ['Usa el mismo cartel, sin duplicar el archivo.','Pruebas de envío no disponibles','Precio, cupo y personalización. Activa la venta por separado.'])assert(!forbidden.test(localizeCustomerCopy(source,locale))&&localizeCustomerCopy(source,locale),locale);
+}
+assert.equal(humanError(Error('No se pudo completar kx_internal_write_20239')),'No se ha podido completar la operación. Inténtalo de nuevo.');
+assert.match(humanError(Error('FINANCE_PAYMENT_EXCEEDS_REMAINING')),/importe supera el saldo pendiente/);
+assert.match(humanError(Error('No tienes permiso para modificar esta ficha.')),/No tienes permiso/);
+for(const file of ['web/assets/docs/GUIA_KOMBAX_COBROS_STRIPE_SEPA_R80.pdf','web/assets/docs/GUIA_KOMBAX_COBROS_TAP_TO_PAY_IPHONE_R81.pdf','web/assets/guides/finance/KOMBAX_GUIA_FINANZAS_CLUB.pdf']){
+ const txt=execFileSync('pdftotext',[file,'-'],{encoding:'utf8'});assert(!forbidden.test(txt),file+': '+txt.match(forbidden)?.[0]);assert.match(txt,/KOMBAX/);assert(fs.statSync(file).size>(file.includes("FINANZAS_CLUB")?50000:100000));
+}
+console.log('PASS customer copy: eight locales, three public manuals, actionable errors, internal tokens suppressed');

@@ -2,7 +2,6 @@ import {client} from '../core/backend.js';
 import {sportIdCopy as C,sportIdUuid,sportIdBadgeHtml,sportIdRoleLabel} from '../core/sport-id-model.js';
 import {clubCardCopy as CC} from '../i18n/club-card-copy.js';
 import {esc} from '../core/utils.js';
-import {credentialQrControls,bindCredentialQrReader} from './credential-qr-reader.js';
 const status=document.getElementById('sport-id-status'),out=document.getElementById('sport-id-result'),form=document.getElementById('sport-id-reader');
 document.getElementById('sport-id-disclaimer').textContent=C('disclaimer');
 let epoch=0,busy=false;
@@ -13,12 +12,11 @@ async function verify(token){
  catch{if(current===epoch){status.textContent=C('notAvailable');status.dataset.valid='false';}}
  finally{if(current===epoch){busy=false;form?.dispatchEvent(new Event('kx-credential-ready'));}}
 }
-const controls=credentialQrControls();
-if(form&&controls){
- form.innerHTML=`<label><span>Sport ID · QR</span><input name="token" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="36" required></label><button type="submit">${esc(CC('verify'))}</button>${controls}`;
- const input=form.elements.token,submit=form.querySelector('button[type=submit]');
- bindCredentialQrReader(form,{method:'sport_id',input,submit,isCurrent:()=>true,canStart:()=>!busy});
- form.querySelector('[data-credential-start]').addEventListener('click',()=>{if(!busy){out.replaceChildren();status.textContent='';delete status.dataset.valid;}});
+// Public Sport ID URL and manual token verification remain available, but
+// camera scanning belongs exclusively to an authorized active workspace.
+if(form){
+ form.innerHTML=`<label><span>Sport ID · QR</span><input name="token" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="36" required></label><button type="submit">${esc(CC('verify'))}</button>`;
+ const input=form.elements.token;
  form.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const value=input.value;input.value='';void verify(value);});
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){epoch++;busy=false;out.replaceChildren();status.textContent='';delete status.dataset.valid;}});

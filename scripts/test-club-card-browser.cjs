@@ -91,13 +91,13 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
     default:throw Error('Unexpected '+name);
     }
    }
-   function open(which,roleName='direccion'){
+   function open(which,roleName='direccion',holderPrivacy=false){
     controller?.dispose();mode=which;state.selectedSocioId=which==='portal'?socio:null;
     const owner=which==='owner',global=owner||which==='withdrawal';
     state.session={id:user,scope:owner?'platform-admin':'kombax',rol:global?'kombax':roleName,active_club_role:global?null:roleName,club_id:global?null:club,club:global?null:branding,platform_admin:owner,platform_level:owner?'owner':null};
     client.session={access_token:'fixture-no-network',user:{id:user}};
     const root=document.getElementById('mount');
-    controller=owner?mountClubCardOwner(root,{rpc}):which==='withdrawal'?mountClubCardWithdrawals(root,{rpc}):mountClubCards(root,{mode:which,socio:which==='portal'?socio:null,rpc,uploadCrest,deleteCrest});
+    controller=owner?mountClubCardOwner(root,{rpc}):which==='withdrawal'?mountClubCardWithdrawals(root,{rpc}):mountClubCards(root,{mode:which,socio:which==='portal'?socio:null,rpc,uploadCrest,deleteCrest,holderPrivacy});
     return Boolean(controller);
    }
    window.qa={open,writes,rpcCalls,setEligibility:x=>{eligibility=x;},getToken:()=>token,denyPrint:()=>{deniedCheck=true;},allowPrint:()=>{deniedCheck=false;},denyPortrait:()=>{deniedPortrait=true;},allowPortrait:()=>{deniedPortrait=false;},setCross:x=>{cross=x;},clearConsent:()=>{consentState='missing';consentVersion=0;printConsent=false;portraitConsent=false;},setNoPrint:()=>{printConsent=false;},setCardForPrint:(ready=false)=>{consentState='approved';printConsent=true;issue();qrSaved=ready;},newDelay:()=>{let resolve;wait=new Promise(r=>resolve=r);return window.qa.finishDelay=()=>{wait=null;resolve();};},switchAccount:()=>{state.session={...state.session,id:other};client.session={...client.session,user:{id:other}};window.dispatchEvent(new CustomEvent(accountContextChanged));}};
@@ -126,7 +126,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
     window.qa.startManagerPhotoFixture=()=>{portraitAuthorization='missing';consentState='approved';printConsent=true;portraitConsent=true;issue();open('manager');};
     window.qa.startNewManagerPhotoFixture=()=>{clearPersistentMock();portraitAuthorization='approved';consentState='approved';printConsent=true;portraitConsent=true;card=null;revision=0;token=null;open('manager');};
     window.qa.finishPersistentFixture=()=>{controller?.dispose();client.fresh=savedFresh;window.fetch=savedFetch;window.UW_CONFIG.release.backendCapabilities.privateClubCardPersistentPortrait=false;};
-    open('portal','alumno');
+    open('portal','familia');
    };
    window.qa.testCrestTransport=async()=>{const savedFresh=client.fresh,savedFetch=window.fetch;const raw=await savedFetch('/assets/urban-warriors-logo.png').then(r=>r.blob());let request,denied=false;try{client.fresh=async()=>client.session;window.fetch=async(url,options)=>{request={url,method:options.method,upsert:options.headers['x-upsert'],auth:options.headers.Authorization,mime:options.body?.type,size:options.body?.size};return new Response('{}',{status:200});};const url=await uploadCardCrest(new File([raw],'demo.png',{type:'image/png'}),club,()=>{});try{await uploadCardCrest(new File([raw],'demo.png',{type:'image/png'}),other,()=>{});}catch{denied=true;}const uploadRequest=request;await deleteCardCrest(url,club,()=>{});const deleteRequest=request;let deniedDelete=false;try{await deleteCardCrest(url.replace('/public-club-card-crest/','/public-club-logo/'),club,()=>{});}catch{deniedDelete=true;}return {request:uploadRequest,url,denied,deleteRequest,deniedDelete};}finally{client.fresh=savedFresh;window.fetch=savedFetch;}};
    window.qa.testTransport=async()=>{const savedFresh=client.fresh,savedFetch=window.fetch;let sent=0,request=null,rejected=false;try{
@@ -254,7 +254,7 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
   await click('refresh');await ready('.kxcc-portrait-photo img');assert.equal(await page.locator('.kxcc-portrait-photo img').getAttribute('src'),persisted);
   await page.evaluate(()=>window.qa.open('manager'));await ready('[data-cc-action="member"]');await click('member');await ready('.kxcc-portrait-photo img');
   assert.equal(await page.locator('[data-cc-persistent-file]').count(),0);assert.equal(await page.locator('[data-cc-action="remove-persistent-photo"]').count(),0);
-  await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-action="remove-persistent-photo"]');
+  await page.evaluate(()=>window.qa.open('portal','familia'));await ready('[data-cc-action="remove-persistent-photo"]');
   page.once('dialog',d=>d.accept());await click('remove-persistent-photo');await page.waitForFunction(()=>!document.querySelector('.kxcc-portrait-photo img')&&!document.querySelector('[data-cc-action="remove-persistent-photo"]'));
   assert.equal(await page.evaluate(()=>window.qa.persistentWrites()),2);
   // Manager: prior signed persistent scope is recorded once. Upload and replace free of any per-photo permission dialog.
@@ -285,11 +285,20 @@ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
   page.once('dialog',d=>d.accept());const [persistPopup]=await Promise.all([page.waitForEvent('popup'),click('print')]);await persistPopup.waitForSelector('.kxcc-portrait-photo img');await persistPopup.waitForSelector('html[data-qa-printed=true]');
   if(width===390){await persistPopup.evaluate(()=>{window.close=()=>{};});await persistPopup.pdf({path:path.join(captures,'DEMO-gestor-retrato-persistente-390.pdf'),format:'A4',printBackground:true});}
   await persistPopup.close();
-  await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-action="withdraw-persistent-permission"]');page.once('dialog',d=>d.accept());await click('withdraw-persistent-permission');await page.waitForFunction(()=>!document.querySelector('.kxcc-portrait-photo img')&&!document.querySelector('[data-cc-action="withdraw-persistent-permission"]'));
+  await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-student-card]');
+  assert.equal(await page.locator('[data-cc-view] input,[data-cc-view] form,[data-cc-consent-panel],[data-cc-persistent-primary],[data-cc-portrait-permission]').count(),0);
+  assert.equal(await page.locator('.kxcc-portrait-photo img').getAttribute('src'),replacement);assert.equal(await page.locator('.kxcc-qr svg').count(),1);await noOverflow();
+  const studentWrites=await page.evaluate(()=>({writes:window.qa.writes.length,portrait:window.qa.persistentWrites()}));
+  const [studentPopup]=await Promise.all([page.waitForEvent('popup'),click('print')]);await studentPopup.waitForSelector('html[data-qa-printed=true]');assert.equal(await studentPopup.locator('.kxcc-portrait-photo img').getAttribute('src'),replacement);assert.equal(await studentPopup.locator('.kxcc-qr svg').count(),1);await studentPopup.close();
+  await click('refresh');await ready('[data-cc-student-card]');assert.equal(await page.locator('.kxcc-portrait-photo img').getAttribute('src'),replacement);
+  assert.deepEqual(await page.evaluate(()=>({writes:window.qa.writes.length,portrait:window.qa.persistentWrites()})),studentWrites);
+  await page.evaluate(()=>window.qa.open('portal','alumno',true));await ready('[data-cc-action="withdraw-persistent-permission"]');assert.equal(await page.locator('.kxcc-face,[data-cc-persistent-file],[data-cc-manager-photo]').count(),0);page.once('dialog',d=>d.accept());await click('withdraw-persistent-permission');await page.waitForFunction(()=>!document.querySelector('.kxcc-portrait-photo img')&&!document.querySelector('[data-cc-action="withdraw-persistent-permission"]'));
   await page.evaluate(()=>window.qa.open('manager'));await ready('[data-cc-action="member"]');await click('member');await page.waitForSelector('[data-cc-portrait-permission]',{state:'attached'});assert.equal(await page.locator('[data-cc-manager-photo]').count(),0);assert.equal(await page.locator('[data-cc-portrait-permission-form]').count(),0);
   console.log('PASS',width,'manager reusable authorization, upload, replacement, reload, PDF and titular withdrawal (mock Edge + RPC)');
   // Stage a photo before first issuance: no write until save and confirmation.
   await page.evaluate(()=>window.qa.startNewManagerPhotoFixture());await ready('[data-cc-action="member"]');await click('member');await ready('[data-cc-manager-photo]');
+  await page.evaluate(()=>window.qa.open('portal','alumno'));await ready('[data-cc-student-card]');assert.match(await page.locator('[data-cc-student-card]').innerText(),/Pendiente de emisión por tu club/);assert.equal(await page.locator('[data-cc-view] input,[data-cc-view] form,.kxcc-face,[data-cc-action="print"]').count(),0);await noOverflow();
+  await page.evaluate(()=>window.qa.open('manager'));await ready('[data-cc-action="member"]');await click('member');await ready('[data-cc-manager-photo]');
   const beforeFirst=await page.evaluate(()=>({writes:window.qa.writes.length,portrait:window.qa.persistentWrites()}));
   await page.locator('[data-cc-manager-photo]').setInputFiles(path.join(root,'assets/demo-sport/directory-adult-1.png'));await ready('[data-cc-action="discard-photo"]');
   assert.deepEqual(await page.evaluate(()=>({writes:window.qa.writes.length,portrait:window.qa.persistentWrites()})),beforeFirst);

@@ -119,8 +119,8 @@ const rows=[
 ['Datos registrados en KOMBAX','Recorded KOMBAX data','Données enregistrées dans KOMBAX','Dados registados no KOMBAX','Dati registrati in KOMBAX','In KOMBAX erfasste Daten','Datos na naitala sa KOMBAX','ข้อมูลที่บันทึกใน KOMBAX'],
 ['KOMBAX · Gastos','KOMBAX · Expenses','KOMBAX · Dépenses','KOMBAX · Despesas','KOMBAX · Spese','KOMBAX · Ausgaben','KOMBAX · Mga gastos','KOMBAX · ค่าใช้จ่าย'],
 ['Justificante de pago, no factura fiscal','Proof of payment, not a tax invoice','Justificatif de paiement, pas une facture fiscale','Comprovativo de pagamento, não fatura fiscal','Prova di pagamento, non fattura fiscale','Zahlungsbeleg, keine Steuerrechnung','Katibayan ng bayad, hindi tax invoice','หลักฐานการชำระ ไม่ใช่ใบกำกับภาษี'],
-['Stripe · Sandbox / prueba','Stripe · Sandbox / test','Stripe · Sandbox / test','Stripe · Sandbox / teste','Stripe · Sandbox / test','Stripe · Sandbox / Test','Stripe · Sandbox / pagsubok','Stripe · Sandbox / ทดสอบ'],
-['Stripe · Producción','Stripe · Live','Stripe · Production','Stripe · Produção','Stripe · Produzione','Stripe · Produktiv','Stripe · Live','Stripe · ใช้งานจริง'],
+['Stripe · Modo de prueba','Stripe · Test mode','Stripe · Mode test','Stripe · Modo de teste','Stripe · Modalità di prova','Stripe · Testmodus','Stripe · Pagsubok','Stripe · โหมดทดสอบ'],
+['Stripe · Pagos reales','Stripe · Live payments','Stripe · Paiements réels','Stripe · Pagamentos reais','Stripe · Pagamenti reali','Stripe · Reale Zahlungen','Stripe · Tunay na bayad','Stripe · ชำระเงินจริง'],
 ['Stripe · Entorno sin confirmar','Stripe · Mode not verified','Stripe · Mode non vérifié','Stripe · Ambiente não confirmado','Stripe · Ambiente non verificato','Stripe · Modus ungeprüft','Stripe · Hindi beripikadong mode','Stripe · โหมดยังไม่ยืนยัน']
 ];
 const locales=['es','en','fr','pt','it','de','fil','th'];

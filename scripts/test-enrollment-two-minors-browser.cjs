@@ -52,7 +52,7 @@ await page.evaluate(async({club,actor,children})=>{
 const links=[];
 for(const child of children){
  await page.evaluate(id=>qa.openEnrollmentSheet(id),child.id);const m=page.locator('#modal-layer');await m.getByText('Personaliza el documento',{exact:true}).waitFor();assert.equal(await m.locator('[name=guardian_expected]').inputValue(),'Madre Demo');
- await m.locator('[name=public_channels]').fill(snapshot.public_channels);await m.locator('[name=identity]').check();await m.getByRole('button',{name:'Preparar para firmar'}).click();await m.getByRole('button',{name:'Pasar el móvil al firmante'}).click();links.push(await page.evaluate(()=>window.handoff));await page.evaluate(()=>qa.closeModal());
+ assert.equal(await m.locator('[data-es-club-details]').getAttribute('open'),null,'prefilled advanced details closed');assert.equal(await m.locator('[name=address]').isVisible(),false);assert.equal(await m.locator('[name=controller]').inputValue(),'Club Demo');assert.equal(await m.locator('[name=contact]').inputValue(),'demo@example.invalid');assert.equal(await m.locator('[name=public_channels]').inputValue(),'');await m.locator('[data-es-club-details] summary').click();await m.locator('[name=public_channels]').fill(snapshot.public_channels);await m.locator('[data-es-club-details] summary').click();await m.locator('[name=identity]').check();await m.getByRole('button',{name:'Preparar para firmar'}).click();await m.getByRole('button',{name:'Pasar el móvil al firmante'}).click();links.push(await page.evaluate(()=>window.handoff));await page.evaluate(()=>qa.closeModal());
 }
 assert.equal(prepares.length,2);assert.notEqual(links[0],links[1]);assert.notEqual(prepares[0].snapshot_hash,prepares[1].snapshot_hash);
 for(let i=0;i<children.length;i++){

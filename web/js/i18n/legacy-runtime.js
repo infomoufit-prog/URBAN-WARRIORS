@@ -1,3 +1,4 @@
+import {localizeCustomerCopy} from './customer-copy-20240.js';
 import {localizeReview20237} from './review-20237-copy.js';
 import {localizeR340TeamText} from './r340-team-copy.js';
 import {localizeHqModerationText} from './hq-media-copy.js';
@@ -162,6 +163,7 @@ export function localizeSystemText(value,locale=getLocale()){
   const raw=String(value??'');if(!raw||locale==='es')return raw;
   const leading=raw.match(/^\s*/)?.[0]||'',trailing=raw.match(/\s*$/)?.[0]||'';
   const source=normalize(raw);if(!source)return raw;
+  const customerCopy=localizeCustomerCopy(source,locale);if(customerCopy)return leading+customerCopy+trailing;
   const ownerReportExtra=localizeOwnerReportExtra(source,locale);if(ownerReportExtra)return leading+ownerReportExtra+trailing;
   const extraEntityDocs=localizeEntityDocuments(source,locale);if(extraEntityDocs)return leading+extraEntityDocs+trailing;
   const review20237=localizeReview20237(source,locale);if(review20237)return leading+review20237+trailing;

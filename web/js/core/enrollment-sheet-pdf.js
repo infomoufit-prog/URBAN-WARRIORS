@@ -72,6 +72,6 @@ export async function enrollmentSheetPdf(record){
  await ensure(30);page.drawLine({start:{x:M,y},end:{x:W-M,y},color:jade,thickness:1});y-=8;
  await para(signed?C.evidenceNote:C.pendingExplanation,9,false,muted);y-=5;
  for(const [label,v] of detail.slice(7)){await ensure(26);await para(label,8.7,true,muted);await para(v,8.6,false,ink,0);y-=2;}
- for(const [i,p] of pdf.getPages().entries()){page=p;page.drawLine({start:{x:M,y:36},end:{x:W-M,y:36},color:rule,thickness:.8});await d('KOMBAX · '+s.version,M,22,8,false,muted);if(record.id)await d(String(record.id),M+104,22,7.5,false,muted);await d((i+1)+' / '+pdf.getPageCount(),W-M-34,22,8,true,jade);}
+ for(const [i,p] of pdf.getPages().entries()){page=p;page.drawLine({start:{x:M,y:36},end:{x:W-M,y:36},color:rule,thickness:.8});await d('KOMBAX · '+C.ref,M,22,8,false,muted);if(record.id)await d(String(record.id),M+145,22,7.5,false,muted);await d((i+1)+' / '+pdf.getPageCount(),W-M-34,22,8,true,jade);}
  const bytes=await pdf.save();return new Blob(signed?[bytes,'\n%KOMBAX-EVIDENCE:'+record.evidence_hash+'\n']:[bytes],{type:'application/pdf'});
 }

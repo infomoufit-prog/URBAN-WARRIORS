@@ -119,3 +119,45 @@
  .kx-nutrition .nut-report-table td:before{content:attr(data-label);font-size:.75rem;color:#a8c0c6}
  .kx-nutrition .nut-report-table td .nut-source-dot{display:none}
 }
+
+/* Nutrition visual treatment: original decorative plate and training illustration.
+   No image requests, personal data or nutrition recommendations are involved. */
+.kx-nutrition{--nut-panel:#171c24;--nut-border:#3b424d;--nut-accent:#92e5cb;--nut-brand:#db3449;--nut-brand-light:#ff9da7}
+.kx-nutrition .nut-hero{position:relative;overflow:hidden;padding:24px min(30%,210px) 24px 24px;background:radial-gradient(ellipse at 100% 50%,#652432 0%,transparent 55%),linear-gradient(115deg,#181c24 20%,#24212a 70%,#1b141a);border-color:#83414d;isolation:isolate;box-shadow:0 12px 30px #0003}
+.kx-nutrition .nut-hero::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#fb7984,#b91d32);z-index:-1}
+.kx-nutrition .nut-hero::after{content:"";position:absolute;right:3%;top:50%;transform:translateY(-50%);width:clamp(100px,25%,184px);aspect-ratio:1;z-index:-1;pointer-events:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='79' fill='%231c1720' stroke='%237c4855' stroke-width='1.3'/%3E%3Ccircle cx='100' cy='100' r='65' fill='none' stroke='%23d97b8c' stroke-width='2'/%3E%3Ccircle cx='100' cy='100' r='51' fill='%2328242c' stroke='%235b4b55' stroke-width='1'/%3E%3Cpath d='M60 101c16-16 32-19 48-5s34 16 28 1' fill='none' stroke='%23e99ba6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M109 73c13-23 42-19 38-1-2 17-22 26-38 25 4-9 10-17 20-23M110 98l23-21' fill='%235b9b84' stroke='%2393d5bb' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M72 126c0-11 13-21 25-16 6 3 12 3 18 0 12-5 24 6 21 18-3 13-17 20-33 20s-31-8-31-22Z' fill='%239b4559' stroke='%23e794a3' stroke-width='2'/%3E%3Cpath d='M102 108c0-8 5-15 12-18' fill='none' stroke='%23b5e3cf' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M25 67v32q0 12 9 12v41M16 65v29q0 16 18 16 17 0 17-16V65M34 65v32M166 64c12 2 14 29 0 46v42M166 64v47' stroke='%23d6bac4' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cg fill='%23f6b9c3'%3E%3Ccircle cx='48' cy='42' r='2.4'/%3E%3Ccircle cx='154' cy='43' r='3'/%3E%3Ccircle cx='55' cy='159' r='2.3'/%3E%3Ccircle cx='146' cy='165' r='2.3'/%3E%3C/g%3E%3C/svg%3E")}
+.kx-nutrition .nut-hero h2{color:#fff;font-size:clamp(22px,3vw,34px);line-height:1.13;text-wrap:pretty;letter-spacing:-.03em}
+.kx-nutrition .nut-hero p,.kx-nutrition .nut-period-tag{color:#ded3d8}
+.kx-nutrition .nut-badge{background:#272c31;border-color:#637570;color:#ccf0e2}
+.kx-nutrition .nut-card{box-shadow:0 6px 18px #0002;border-radius:17px;padding:16px;background:linear-gradient(155deg,#202630,var(--nut-panel) 65%)}
+.kx-nutrition .nut-card h3{color:#f2eff2;font-size:1.02rem;letter-spacing:-.01em}
+.kx-nutrition .nut-stat-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:12px 0}
+.kx-nutrition .nut-stat{background:linear-gradient(135deg,#252d36,#171c24);border-color:#424b55;border-radius:13px;border-top:2px solid #728e87;box-shadow:0 4px 12px #0002}
+.kx-nutrition .nut-stat small{color:#d0d5de;font-weight:650;line-height:1.25}
+.kx-nutrition .nut-stat strong{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.kx-nutrition .nut-tabs{background:#11151b;border-color:#45434b;gap:5px}
+.kx-nutrition .nut-tab{color:#d3d5dc}
+.kx-nutrition .nut-tab[aria-pressed=true]{color:#fff;background:#742937;border-color:#da6675;box-shadow:inset 0 -2px #f58491}
+.kx-nutrition .nut-create-actions .btn-primary{background:#af2439;color:#fff;border:1px solid #e46777}
+.kx-nutrition .nut-create-actions>*{min-height:44px;font-weight:700}
+.kx-nutrition .nut-create-actions>*::before{content:"+";font-size:1.05em;line-height:1;margin-right:.37em}
+.kx-nutrition .nut-day-chip.is-selected{border-color:#ff8593;background:#682b3b;color:#fff}
+.kx-nutrition .nut-day-chip.is-selected small{color:#ffe0e4}
+.kx-nutrition .nut-day-chip{min-height:58px;background:#1a222d;border-color:#485562}
+.kx-nutrition .nut-day-nav>button{min-height:44px}
+.kx-nutrition .nut-log{background:#161f28;border-color:#3e515c}
+.kx-nutrition .nut-log.is-meal{border-left-color:#7adfbc}
+.kx-nutrition .nut-log.is-training{border-left-color:#79a6f2}
+.kx-nutrition .nut-log.is-weight{border-left-color:#b1a0e9}
+.kx-nutrition .nut-tab:focus-visible,.kx-nutrition .nut-day-chip:focus-visible,.kx-nutrition .nut-source-filter:focus-visible,.kx-nutrition .nut-report-day:focus-visible{outline:2px solid #ffabb7;outline-offset:2px}
+@media (max-width:540px){
+ .kx-nutrition .nut-hero{padding:16px 31% 16px 16px}
+ .kx-nutrition .nut-hero::after{right:1.5%;width:30%;opacity:.9}
+ .kx-nutrition .nut-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kx-nutrition .nut-stat{padding:9px 10px}
+ .kx-nutrition .nut-card{padding:12px}
+ .kx-nutrition .nut-create-actions>*{flex:1 1 43%}
+}
+@media (max-width:340px){.kx-nutrition .nut-hero{padding-right:26%}.kx-nutrition .nut-hero::after{width:24%}}
+@media (max-height:460px) and (orientation:landscape){.kx-nutrition .nut-hero{padding-top:13px;padding-bottom:13px}.kx-nutrition .nut-hero::after{max-height:96px}}
+@media (forced-colors:active){.kx-nutrition .nut-hero::after,.kx-nutrition .nut-hero::before{display:none}.kx-nutrition .nut-hero{padding:16px}.kx-nutrition .nut-tab[aria-pressed=true]{outline:2px solid Highlight}}

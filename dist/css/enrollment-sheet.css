@@ -61,3 +61,14 @@
 .kx-enrollment-sheet.es-guided-brand .btn-primary:hover:not(:disabled){background:#a51b26}
 .kx-enrollment-sheet.es-guided-brand .btn-ghost{background:var(--panel-2,#15181d);border-color:#555a65;color:var(--es-ink)}
 .kx-enrollment-sheet.es-guided-brand :is(input,textarea,select,button):focus-visible{outline:2px solid var(--es-accent);outline-offset:3px}
+
+/* Compact administrative form; signed document and guest UI are unchanged. */
+.kx-enrollment-sheet .es-advanced{min-width:0;border:1px solid var(--es-rule,#405065);border-radius:12px;padding:0 12px;background:var(--es-form-bg,#0b1521)}
+.kx-enrollment-sheet .es-advanced summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:12px 0;cursor:pointer;list-style-position:inside;color:var(--es-ink)}
+.kx-enrollment-sheet .es-advanced summary>span:first-child{display:grid;min-width:0;gap:4px;overflow-wrap:anywhere}
+.kx-enrollment-sheet .es-advanced summary small{font-weight:400;line-height:1.35;overflow-wrap:anywhere}
+.kx-enrollment-sheet .es-advanced summary:focus-visible{outline:2px solid var(--es-accent);outline-offset:3px}
+.kx-enrollment-sheet .es-advanced-edit{color:var(--es-accent);font-size:.875rem;flex:none}
+.kx-enrollment-sheet .es-advanced-fields{padding:10px 0 14px;border-top:1px solid var(--es-rule,#405065)}
+.kx-enrollment-sheet .es-advanced-fields p{margin:0}
+@media(max-width:480px){.kx-enrollment-sheet .es-advanced summary{align-items:flex-start;flex-wrap:wrap;gap:6px}.kx-enrollment-sheet .es-advanced-edit{flex:1 1 100%}}

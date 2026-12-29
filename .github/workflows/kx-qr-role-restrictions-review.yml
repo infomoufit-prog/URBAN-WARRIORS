@@ -1,0 +1,34 @@
+name: KOMBAX independent QR role restrictions review
+on:
+  push:
+    branches:
+      - review/qr-role-restrictions-20261229
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-qr-reader-center-model.mjs
+      - run: node scripts/test-event-sport-qr-camera-model.mjs
+      - run: node scripts/test-event-ticket-camera-model.mjs
+      - run: npm install --prefix "$RUNNER_TEMP/kx-qr" --no-audit --no-fund playwright@1.51.1
+      - name: Browser regressions (fixture data and virtual camera only)
+        shell: bash
+        run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-qr/node_modules/playwright"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-qr/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-qr-reader-center-browser.cjs
+          node scripts/test-credential-qr-reader-browser.cjs
+          node scripts/test-event-ticket-camera-browser.cjs

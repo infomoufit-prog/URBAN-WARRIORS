@@ -29,7 +29,7 @@ export function enrollmentSections(s){
 }
 export function enrollmentSignatureDetails(record){
  const s=record.signer;
- return [[C.signer,s?.name||C.dash],[C.relationship,relationship(s?.relationship)],[C.termsAccept,s?.terms_accepted?C.accepted:C.notChosen],[C.privacyRead,s?.privacy_read?C.privacyReadProof:C.notChosen],[record.snapshot.private_image_notice,choice(s?.internal_image)],[record.snapshot.public_image_notice,choice(s?.public_image)],[C.signedAt,dateES(record.signed_at)],[C.ref,record.id||C.dash],[C.version,record.snapshot.version],[C.snapshotHash,record.snapshot_hash||C.dash],[C.hash,record.evidence_hash||C.dash]];
+ return [[C.signer,s?.name||C.dash],[C.relationship,relationship(s?.relationship)],[C.termsAccept,s?.terms_accepted?C.accepted:C.notChosen],[C.privacyRead,s?.privacy_read?C.privacyReadProof:C.notChosen],[record.snapshot.private_image_notice,choice(s?.internal_image)],[record.snapshot.public_image_notice,choice(s?.public_image)],[C.signedAt,dateES(record.signed_at)],[C.ref,record.id||C.dash]];
 }
 export function bytesToBase64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x4000)s+=String.fromCharCode(...bytes.subarray(i,i+0x4000));return btoa(s);}
 export function base64ToBytes(value){return Uint8Array.from(atob(value),v=>v.charCodeAt(0));}

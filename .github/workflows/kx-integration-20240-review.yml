@@ -1,0 +1,116 @@
+name: KOMBAX cumulative 20240 isolated review
+on:
+  push:
+    branches: [review/integration-20240-20261229]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cumulative:
+    if: github.ref == 'refs/heads/review/integration-20240-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Check modified usage-help Edge types (pinned local checker)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kx-deno" --no-audit --no-fund deno@2.5.6
+          "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --config supabase/functions/kombax-usage-help/deno.json supabase/functions/kombax-usage-help/index.ts
+          mkdir -p "$RUNNER_TEMP/kx-federation-edge-types"
+          cp supabase/functions/federation-private-document-20236/{index.ts,handler.mjs} "$RUNNER_TEMP/kx-federation-edge-types/"
+          printf '%s\n' '{"private":true,"dependencies":{"@supabase/supabase-js":"2.112.3"}}' > "$RUNNER_TEMP/kx-federation-edge-types/package.json"
+          (cd "$RUNNER_TEMP/kx-federation-edge-types" && npm install --no-audit --no-fund && "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --node-modules-dir=manual index.ts)
+          env -u ALL_PROXY -u all_proxy DENO_TLS_CA_STORE=system "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --config supabase/functions/kombax-assist-r38/deno.json supabase/functions/kombax-assist-r38/index.ts
+          cp -R supabase/functions "$RUNNER_TEMP/kx-edge-owner-check"
+          (cd "$RUNNER_TEMP/kx-edge-owner-check" && env -u ALL_PROXY -u all_proxy DENO_TLS_CA_STORE=system "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --node-modules-dir=auto kombax-owner-agents-r105/index.ts health/index.ts)
+      # Do not call any production API, deploy, install remote databases or activate paid features.
+      - run: |
+          node scripts/release-netlify-r104-3.mjs
+          node scripts/test-release-safety-r307.mjs
+          node scripts/verify-build-compatibility.mjs
+          node scripts/i18n-r79-full-product-audit.mjs --strict
+  browser:
+    if: github.ref == 'refs/heads/review/integration-20240-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: npm install --prefix "$RUNNER_TEMP/kx-browser" --no-audit --no-fund playwright@1.51.1 puppeteer-core@24.4.0
+      - run: |
+          export KOMBAX_PLAYWRIGHT_PATH="$RUNNER_TEMP/kx-browser/node_modules/playwright"
+          export KOMBAX_PUPPETEER_PATH="$RUNNER_TEMP/kx-browser/node_modules/puppeteer-core"
+          export KOMBAX_CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$KOMBAX_CHROMIUM_PATH" ]; then
+            "$RUNNER_TEMP/kx-browser/node_modules/.bin/playwright" install chromium
+            export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
+          fi
+          node scripts/test-enrollment-picker-20236-browser.cjs
+          export KX_MEMBER_DIRECTORY_FIXTURE="$RUNNER_TEMP/member-directory-fixture.json"
+          node scripts/test-member-sport-directory-projection-20237-isolated.mjs
+          node scripts/test-member-sport-directory-20237-browser.cjs
+          node scripts/test-club-member-sport-record-20237-browser.cjs
+          node scripts/test-member-sport-age-evidence-20237-browser.cjs
+          node scripts/test-member-sport-document-age-20237-browser.cjs
+          node scripts/test-member-sport-record-holder-20238-browser.cjs
+          node scripts/test-member-sport-entry-20239-browser.cjs
+          node scripts/test-assist-credential-guide-20239-browser.cjs
+          node scripts/test-enrollment-sheet-20235-browser.cjs
+          node scripts/test-enrollment-two-minors-browser.cjs
+          node scripts/test-enrollment-pending-20236-browser.cjs
+          node scripts/test-club-custom-classes-browser.cjs
+          node scripts/test-monitor-private-room-browser.cjs
+          export KX_CLUB_CARD_CAPTURES="$RUNNER_TEMP/kx-card-photo-demo"
+          node scripts/test-club-card-enrollment-reuse-20236-browser.cjs
+          node scripts/test-club-card-browser.cjs
+          node scripts/test-club-card-documentary-browser.cjs
+          node scripts/test-club-card-qr-persist-browser.cjs
+          node scripts/test-club-card-roster-portrait-browser.cjs
+          node scripts/test-federation-card-browser.cjs
+          node scripts/test-event-federation-credential-20239-browser.cjs
+          node scripts/test-event-federation-manual-20239-browser.cjs
+          node scripts/test-federation-event-recognition-20239-browser.cjs
+          node scripts/test-federation-bout-validation-20239-browser.cjs
+          node scripts/test-qr-reader-center-browser.cjs
+          node scripts/test-credential-qr-reader-browser.cjs
+          node scripts/test-private-nutrition-20236-pdf.mjs
+          node scripts/test-private-nutrition-20236-browser.mjs
+          node scripts/test-nutrition-sidebar-browser.mjs
+          node scripts/test-club-profile-content-20240-browser.cjs
+          node scripts/test-identity-phase5-browser.cjs
+          node scripts/test-customer-copy-browser-20240.cjs
+          node scripts/test-finance-focus-return-browser.cjs
+          node scripts/test-customer-copy-20240.mjs
+          node scripts/test-club-receipt-landscape-browser.cjs
+          node scripts/test-assist-custom-class-20236-browser.cjs
+          node scripts/test-assist-enrollment-sheet-20236-browser.cjs
+          node scripts/test-assist-expanded-class-20236-browser.cjs
+          node scripts/test-assist-expanded-enrollment-20236-browser.cjs
+          node scripts/test-assist-conversation-browser.cjs
+          node scripts/test-assist-conversational-attachments-browser.cjs
+          node scripts/test-assist-inline-file-analysis-browser.cjs
+          node scripts/test-assist-attachment-browser.cjs
+          node scripts/test-assist-request-routing-browser.cjs
+          node scripts/test-club-federation-document-intake-browser.cjs
+          node scripts/test-federation-private-document-sharing-browser.cjs
+          node scripts/test-sport-record-scope-20236-browser.cjs
+          node scripts/test-public-sport-card-complete-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: KOMBAX-20240-private-card-DEMO
+          path: ${{ runner.temp }}/kx-card-photo-demo
+          if-no-files-found: warn
+          retention-days: 7

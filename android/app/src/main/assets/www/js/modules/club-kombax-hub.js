@@ -27,41 +27,46 @@ async function editPermissions(){
     openForm({title:'Permisos KOMBAX del equipo',subtitle:'Estos permisos permiten actuar públicamente en nombre del Club. Toda acción conserva el usuario real en auditoría.',fields:[{name:'perfil_id',label:'Miembro del equipo',type:'select',required:true,options:targetOptions},{name:'permiso',label:'Permiso',type:'select',required:true,options:PERMISSIONS.map(([value,label])=>({value,label}))},{name:'activo',label:'Conceder permiso',type:'checkbox',value:true,full:true}],submitText:'Guardar permiso',onSubmit:async v=>{await repos.kombaxIdentity.setTeamPermission(v.perfil_id,v.permiso,v.activo===true);toast('Permiso actualizado');await renderClubKombaxHub();}});
   }catch(error){setError(error);}
 }
+function section(title,body){
+  return `<details class="kx-profile-secondary" style="border:1px solid var(--kx-line);border-radius:16px;background:#0d0f13;margin-top:12px;padding:12px 16px"><summary style="cursor:pointer;min-height:44px;font-weight:700;display:list-item;padding:12px 0">${esc(title)}</summary><div style="padding-top:8px">${body}</div></details>`;
+}
 function card(id,title,text,ico,actionLabel='Abrir'){
   return `<article class="kx-hub-card"><div class="kx-hub-icon">${icon(ico,{size:24})}</div><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div><button type="button" class="btn btn-ghost" data-kx-hub="${esc(id)}">${esc(actionLabel)}</button></article>`;
 }
 export async function renderClubKombaxHub(){
-  const club=state.session?.club,clubId=state.session?.club_id,actor=state.session?.id;const current=()=>state.session?.club_id===clubId&&state.session?.id===actor;if(!club){setMainHtml(empty('Club no disponible','Selecciona un club para gestionar su identidad KOMBAX.'));return;}
+  const club=state.session?.club,clubId=state.session?.club_id,actor=state.session?.id,role=state.session?.rol;const current=()=>state.session?.club_id===clubId&&state.session?.id===actor&&state.session?.rol===role;if(!club){setMainHtml(empty('Club no disponible','Selecciona un club para gestionar su identidad KOMBAX.'));return;}
   let publicProfile=null,social=null,album=[];
   try{[publicProfile,social,album]=await Promise.all([repos.clubPublic.one(state.session.club_id).catch(()=>null),clubSocialProfile().catch(()=>null),repos.clubPublic.album(state.session.club_id).catch(()=>[])]);}catch{}
   if(!current())return;
   const photos=(album||[]).filter(x=>x.tipo==='photo'&&x.estado!=='removed').length,videos=(album||[]).filter(x=>x.tipo==='video'&&x.estado!=='removed').length;
   const acting=social?`${social.nombre_publico||club.nombre} · Club`:`${publicProfile?.nombre_publico||club.nombre} · Club`;
   setMainHtml(`<div class="kx-club-hub">${brandHero({area:"profile",headline:"Mi perfil · Club",body:club.nombre_publico||club.nombre||""})}
-    ${pageHeader('Perfil del Club','Gestiona la presencia pública de tu club y mantén separada la información interna.','','KOMBAX')}
     <section class="kx-acting-banner"><div>${icon('shieldCheck',{size:24})}</div><div><small>ESTÁS GESTIONANDO</small><strong>${esc(acting)}</strong><span>Las acciones públicas se atribuyen al Club; KOMBAX registra internamente qué miembro del equipo las realiza.</span></div></section>
-    ${migrationAssistBanner()}
     <section class="kx-hub-summary"><div class="kx-hub-brand">${publicProfile?.logo_url?`<img src="${esc(publicProfile.logo_url)}" alt="">`:`<span>${esc((club.nombre||'C').slice(0,2).toUpperCase())}</span>`}</div><div><span class="page-kicker">PERFIL PÚBLICO KOMBAX</span><h2>${esc(publicProfile?.nombre_publico||club.nombre)}</h2><p ${contentTranslationAttrs({contentId:publicProfile?.club_id||publicProfile?.id||club.id,contentType:'club_editorial',fieldName:publicProfile?.descripcion?'description':'motto',sourceLocale:publicProfile?.source_locale||publicProfile?.idioma||'',visibility:'public'})}>${esc(publicProfile?.descripcion||club.lema||'Completa el perfil público para presentar el club en KOMBAX.')}</p><div class="kx-hub-stats"><span>${photos}/10 fotos</span><span>${videos}/3 vídeos</span><span>${social?'Social activo':'Social pendiente'}</span></div></div><button class="btn btn-primary" id="kx-hub-public-preview">Ver como público</button></section>
-    <div class="kx-hub-grid">
+    <div class="kx-hub-grid" data-kx-profile-primary>
       ${state.session?.support_mode?'':card('personal-sport-id','KOMBAX Sport ID',t('profile.sportId.personalAccess'),'idCard',t('prepilot.open'))}
       ${card('public','Perfil público','Logo, banner, descripción, disciplinas, ubicación, enlaces y datos visibles.','user','Gestionar')}
       ${card('album','Álbum','Hasta 10 fotos y 3 vídeos de 15 segundos. Avatar y portada no cuentan.','image','Gestionar')}
+      ${card('personal','Mi perfil personal','Tu cuenta personal permanece separada de la identidad pública del Club.','user','Abrir')}
+    </div>
+    ${section('Gestión y servicios del club',`<div class="kx-hub-grid">
       ${card('community','Comunidad del Club','Publicaciones internas para miembros del club. No se muestran automáticamente en la red pública.','users','Abrir comunidad')}
       ${card('social','KOMBAX Social','Publica texto, fotos y vídeos en la red pública utilizando la identidad del Club.','activity','Ir a Social')}
       ${card('showcase','Showcase','Crea y gestiona el escaparate del Club. Club incluye 15 modelos; Premium amplía a 25 y ya incluye Commerce.','shoppingBag','Gestionar productos')}
       ${card('kombax-events','KOMBAX Events','Crea y gestiona eventos públicos. Premium incluye hasta 2 publicaciones al mes; Ticketing se activa aparte.','calendar','Gestionar eventos')}
       ${card('relations','Mi red','Federaciones, competidores, marcas y profesionales conectados de forma privada y confirmada.','network','Gestionar')}
       ${card('plans-services','Plan y servicios','Consulta tu plan KOMBAX, límites, fees y servicios puntuales disponibles.','creditCard','Ver planes')}
-      ${card('guides',t('prepilot.guides'),t('prepilot.guidesLead'),'fileText',t('prepilot.open'))}
-      ${card('consulting',t('prepilot.consulting'),t('prepilot.consultingLead'),'sparkles',t('prepilot.open'))}
-      ${card('migration-guide','Guía de migración','Tutorial para trasladar alumnos, grupos, cuotas, licencias y documentos desde Excel, CSV, PDF o imágenes, con revisión antes de importar.','fileText','Abrir guía')}
       ${card('federations','Federaciones y licencias','Gestiona múltiples Federaciones, federados, licencias, vencimientos y documentación administrativa de forma privada.','shieldCheck','Gestionar')}
       ${card('brand-collaboration','Colaboraciones y patrocinios','Decide expresamente si las Marcas pueden localizar al Club y enviar propuestas comerciales.','sparkles','Configurar')}
       ${card('contacts','Contactos','Solicitudes estructuradas recibidas y enviadas como Club.','message','Gestionar')}
       ${state.session?.rol==='direccion'?card('permissions','Permisos del equipo','Decide quién puede actuar como Club y gestionar cada área pública.','shield','Configurar'):''}
-      ${card('personal','Mi perfil personal','Tu cuenta personal permanece separada de la identidad pública del Club.','user','Abrir')}
+    </div>`)}
+    ${section('Ayuda y seguridad',`${migrationAssistBanner()}<div class="kx-hub-grid">
+      ${card('guides',t('prepilot.guides'),t('prepilot.guidesLead'),'fileText',t('prepilot.open'))}
+      ${card('consulting',t('prepilot.consulting'),t('prepilot.consultingLead'),'sparkles',t('prepilot.open'))}
+      ${card('migration-guide','Guía de migración','Tutorial para trasladar alumnos, grupos, cuotas, licencias y documentos desde Excel, CSV, PDF o imágenes, con revisión antes de importar.','fileText','Abrir guía')}
       ${card('security','Seguridad y acceso','Cambia la contraseña de tu cuenta personal verificando primero la contraseña actual.','lock','Cambiar contraseña')}
-    </div>
+    </div>`)}
     <section class="kx-internal-separation"><div>${icon('lock',{size:22})}</div><div><strong>Información interna separada</strong><p>Alumnos, cuotas, asistencia, documentación, teléfonos, emails y datos familiares nunca forman parte del perfil público KOMBAX.</p></div></section>
   </div>`);
   document.querySelector('[data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);

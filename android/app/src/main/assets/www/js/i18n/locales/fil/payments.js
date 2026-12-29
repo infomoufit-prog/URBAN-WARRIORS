@@ -41,7 +41,7 @@ export default {
   "chargeSepa": "Singilin sa SEPA",
   "sepaSetupOpened": "Nabuksan ang secure bank authorization.",
   "sepaChargeStarted": "Naipadala ang SEPA debit para sa processing.",
-  "sepaDelayed": "Delayed ang SEPA confirmation; ia-update ng KOMBAX ang status sa webhook.",
+  "sepaDelayed": "Maaaring matagalan ang pagkumpirma ng SEPA. Ina-update ng KOMBAX ang katayuan kapag nakumpirma ang bayad.",
   "subjectClub": "Club",
   "subjectFederation": "Federation",
   "subjectBrand": "Brand / seller",
@@ -111,13 +111,13 @@ export default {
   "tapFailed": "Hindi nakumpleto ang in-person payment.",
   "tapNativeRequired": "Tap to Pay requires the native KOMBAX app on a compatible phone.",
   "tapSucceeded": "Kumpleto ang bayad",
-  "tapSucceededBody": "Stripe accepted the payment. KOMBAX will reconcile the final status by webhook.",
+  "tapSucceededBody": "Tinanggap ng Stripe ang bayad. Awtomatikong kukumpirmahin ng KOMBAX ang huling katayuan.",
   "tapQrAlt": "Secure payment QR code",
   "tapQrReady": "Payment QR ready",
   "tapQrBody": "The customer can scan it or open the link. The payment is processed in the commercial identity Stripe account.",
   "tapOpenLink": "Open payment link",
   "tapCopyLink": "Copy link",
   "tapLinkCopied": "Payment link copied.",
-  "backendPendingTitle": 'Nakabinbin ang update sa payments backend',
-  "backendPendingBody": 'Na-update na ang screen na ito, pero kailangang kumpletuhin ang secure na update ng payments backend. Magiging available pagkatapos nito ang mga kontrol para sa Card at SEPA.'
+  "backendPendingTitle": "Hindi pa available ang paraan ng pagbabayad",
+  "backendPendingBody": "May nakabinbing ligtas na pag-update sa pagbabayad. Magagamit ang Card at SEPA pagkatapos nito."
 };

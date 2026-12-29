@@ -99,3 +99,4 @@ for(const issuance of [false,true])for(const withdrawals of [false,true]){
 }
 for(const locale of Object.keys(clubCardLocales)){check(Boolean(clubCardCopy('activationPending',locale)));check(Boolean(clubCardCopy('activationHelp',locale)));entryChecks+=2;}
 console.log('PASS',entryChecks,'private club-card entry role, release, context and withdrawal gates in eight languages');
+assert.ok(Object.values(clubCardLocales).every(row=>row.every(label=>!label.includes('UUID'))),'technical UUID never appears in club-card UI copy');

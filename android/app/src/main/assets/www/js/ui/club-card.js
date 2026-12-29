@@ -145,10 +145,12 @@ export async function deleteCardCrest(url,club,assertCurrent){
  await client.fresh();assertCurrent();if(!authMatches()||!clubCardManager(state.session)||state.session.club_id!==club)throw Error(C('notAuthorized'));
  const r=await fetch(client.url+'/storage/v1/object/club-public-media/'+path,{method:'DELETE',headers:{apikey:client.key,Authorization:'Bearer '+client.session.access_token},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error(C('crestError'));assertCurrent();
 }
-export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,auth=authMatches,onDispose=()=>{},uploadCrest=uploadCardCrest,deleteCrest=deleteCardCrest}={}){
+export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,auth=authMatches,onDispose=()=>{},uploadCrest=uploadCardCrest,deleteCrest=deleteCardCrest,holderPrivacy=false}={}){
  if(!root?.isConnected||!role(mode)||!auth()||mode==='portal'&&(!clubCardUuid(socio)||state.selectedSocioId!==socio))return null;
+ const studentHolder=mode==='portal'&&state.session.rol==='alumno',studentReadOnly=studentHolder&&!holderPrivacy;
+ if(holderPrivacy&&!studentHolder)return null;
  const club=checkId(state.session.club_id),clubName=state.session.club?.id===club?(state.session.club.nombre||C('club')):C('club'),logo=sessionLogo(club);
- ensureStyles();const {msg,view}=mountHeader(root,mode,C('title'),C('intro'));let selected=socio,returnMember=null,tab=mode==='portal'?'member':'list',offset=0,total=0,list=[],consent=null,snapshot=null,template=null,guardian=null,token=null,qrState=null,busy=false,popup=null,generation=0,confirmAction=null,noticeText='',noticeTone='',uncertain=false,printing=false,photo='',photoVerified=false,photoSerial=0,photoTimer=null,photoLoading=false,memberFailure=false,individual=null,persistent=null,persistentSerial=0,persistentTimer=null,persistentBusy=false,photoPersistentId=null,portraitPermission=null,portraitAvailability=null,crestOrphans=null,draftPortrait='',draftExpected=null,draftRequest=null,draftConflict=false,sealStatus=null,sealSerial=0,sealTimer=null,managementOpen=false,plainPhoto=true,stopCredentialReader=()=>{};
+ ensureStyles();const {msg,view}=mountHeader(root,mode,C(holderPrivacy?'holderPrivacy':'title'),C(studentReadOnly?'holderIntro':holderPrivacy?'nothingPublic':'intro'));let selected=socio,returnMember=null,tab=mode==='portal'?'member':'list',offset=0,total=0,list=[],consent=null,snapshot=null,template=null,guardian=null,token=null,qrState=null,busy=false,popup=null,generation=0,confirmAction=null,noticeText='',noticeTone='',uncertain=false,printing=false,photo='',photoVerified=false,photoSerial=0,photoTimer=null,photoLoading=false,memberFailure=false,individual=null,persistent=null,persistentSerial=0,persistentTimer=null,persistentBusy=false,photoPersistentId=null,portraitPermission=null,portraitAvailability=null,crestOrphans=null,draftPortrait='',draftExpected=null,draftRequest=null,draftConflict=false,sealStatus=null,sealSerial=0,sealTimer=null,managementOpen=false,plainPhoto=true,stopCredentialReader=()=>{};
  const clearSeal=()=>{sealStatus=null;sealSerial++;clearInterval(sealTimer);sealTimer=null;};
  const clearDraft=()=>{draftPortrait='';draftExpected=null;draftRequest=null;draftConflict=false;};
  const warnUnload=e=>{if(photoFlow20238()&&(draftPortrait||persistentBusy)){e.preventDefault();e.returnValue='';}};
@@ -327,12 +329,12 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
     const results=await Promise.allSettled(jobs);life.assert();if(serial!==generation||selected!==exact)return;
     const value=i=>results[i]?.status==='fulfilled'?results[i].value:null;
     consent=clubCardConsent(value(0),club,exact);snapshot=clubCardSnapshot(value(1),{club,socio:exact});
-    try{await readQrCopy();}catch{qrState='unavailable';token=null;}
+    if(!holderPrivacy&&(!studentReadOnly||consent?.print_copy===true)){try{await readQrCopy();}catch{qrState='unavailable';token=null;}}
     if(mode==='manager'&&['missing','approved'].includes(consent?.state)&&releaseReady('privateClubCardEnrollmentReuse20236')){try{const e=await call(prefix+'enrollment_evidence_v1',{p_club:club,p_socio:exact});if(clubCardScoped(e,club,exact)&&typeof e.available==='boolean'&&typeof e.photo==='boolean'&&(e.available||e.legacy===true||['denied','approved'].includes(e.photo_choice)))signedEnrollment=e;}catch{signedEnrollment=null;}}
     if(mode==='manager'){template=clubCardTemplate(value(2),{club});const t=snapshot?.card?.template||template;if(t)individual={primary:t.primary_color,secondary:t.secondary_color};}
     if(mode==='portal'&&state.session.rol==='familia'){const d=value(2);guardian=clubCardScoped(d,club,exact)?clubGuardianRow(d):null;if(clubCardScoped(d,club,exact)&&d.state==='missing'&&d.request_id==null&&d.revision===0)guardian={state:'missing'};}
     if(persistentPortraitEnabled()&&(!consent?.roster_document_only||consent.roster_portrait_enabled||consent.roster_portrait_registered)){await loadPortraitPermission();if(snapshot?.card)await loadPersistent();}
-    if(snapshot?.card)await loadSeal();
+    if(snapshot?.card&&!holderPrivacy)await loadSeal();
     if(!consent&&!snapshot&&!guardian){if(mode==='manager'&&list.some(r=>r.socio_id===exact)){memberFailure=true;}else throw Error(C('notAuthorized'));}
    }else if(tab==='verify'){clearMember();}
    if(serial===generation)notice();
@@ -379,6 +381,16 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   }else if(tab==='verify'){
    html+=`<section class="kxcc-panel"><h3>${esc(C('flowCheckQr'))}</h3><p class="kxcc-flow-hint">${esc(C('flowVerifyHint'))}</p><p>${esc(C('scanCode'))}</p>${recordReaderButton()}<form class="kxcc-form" data-cc-verify><label>${esc(C('code'))}<input name="token" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required></label><button class="btn btn-primary" type="submit" ${disabled}>${esc(C('verify'))}</button>${credentialQrControls()}</form></section>`;
   }else if(tab==='member'){
+   if(studentReadOnly){
+    if(snapshot?.state==='active'&&snapshot.card&&consent?.state==='approved'){
+     const printable=clubCardPrintable(snapshot,token),plainPrintable=snapshot.card.print_copy===true&&consent.print_copy===true;
+     html+=`<section class="kxcc-panel" data-cc-student-card><h3>${esc(C('title'))} · ${esc(stateLabel(snapshot.state))}</h3>${clubCardFaces(snapshot.card,{token:plainPrintable?token:null,logo:cardLogo(snapshot.card,club),crests:cardCrests(snapshot.card,club),preview:!plainPrintable,plain:plainPrintable&&!printable,club,photo:persistent?.photo||'',persistentPhoto:Boolean(persistent?.photo),federationSeal:federationSealEnabled()?sealStatus?.seal||null:null})}${plainPrintable?`<div class="kxcc-actions">${printable?button('print','print',true,disabled):''}${!printable?`<button class="btn btn-ghost" type="button" data-cc-action="print-plain" ${disabled}>${esc(S(2))}</button>`:''}</div>`:''}${qrState==='unavailable'?status(S(18),'warn'):['missing','legacy'].includes(qrState)?status(S(19),'warn'):''}</section>`;
+    }else{
+     const pending=snapshot?.state==='missing'&&consent&&['missing','approved'].includes(consent.state);
+     html+=`<section class="kxcc-panel" data-cc-student-card><h3>${esc(C(pending?'holderPending':'title'))}</h3>${pending?`<p>${esc(C('holderPendingHint'))}</p>`:status(stateLabel(snapshot?.state==='active'||snapshot?.state==='missing'?(consent?.state==='denied'||consent?.state==='revoked'?consent.state:'unavailable'):snapshot?.state||'unavailable'),'warn')}${!pending?`<p>${esc(C('holderUnavailableHint'))}</p>`:''}</section>`;
+    }
+    html+=`<div class="kxcc-actions">${button('refresh','refresh')}</div>`;view.innerHTML=html;bind();return;
+   }
    const selectedRow=mode==='manager'?list.find(r=>r.socio_id===selected):null;
    const readyFromSheet=mode==='manager'&&signedEnrollment?.available===true&&snapshot&&template&&consent?.state==='missing';
    if(readyFromSheet){
@@ -411,6 +423,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
     html+=`<section class="kxcc-panel"><h3>${esc(C('guardianReview'))}</h3><p>${esc(C('reviewHint'))}</p>${pairs([['status',guardian.state==='missing'?C('guardianNeeded'):stateLabel(guardian.state)]])}${['missing','rejected','denied','revoked','expired'].includes(guardian.state)?button('requestReview','guardian-request',true,disabled):''}</section>`;
    }
    html+=mode==='manager'&&portraitPermission&&!declinedEnrollmentPhoto()?`<details class="kxcc-panel"><summary>${esc(PC(11))}</summary>${permissionEntry()}</details>`:permissionEntry();
+   if(holderPrivacy){if(persistent?.id&&portraitAvailability?.can_remove===true)html+=`<section class="kxcc-panel"><button type="button" class="btn btn-ghost" data-cc-action="remove-persistent-photo" ${disabled}>${esc(PC(7))}</button></section>`;if(confirmAction)html+=confirmation(confirmAction,C('revocationWarning'));html+=`<div class="kxcc-actions">${button('refresh','refresh')}</div>`;view.innerHTML=html;bind();return;}
    html+=individualEditor();
    if(snapshot?.card){
     const printable=clubCardPrintable(snapshot,token),plainPrintable=snapshot.card.print_copy===true&&consent?.state==='approved';
@@ -427,7 +440,7 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
  }
  let pendingEnrollment=null,pendingQr=false,signedEnrollment=null;
  async function mutate(fn,{keep=false,carryPhoto=false}={}){
-  if(busy||persistentBusy||uncertain||!life.live())return;
+  if(studentReadOnly||busy||persistentBusy||uncertain||!life.live())return;
   if(!keep&&!allowDiscardDesign())return;
   const retained=carryPhoto&&canUsePortrait()&&photo&&!photoLoading?{photo,verified:photoVerified,socio:selected,version:consent.version,persistentId:photoPersistentId}:null;
   busy=true;clearPhoto();token=null;try{popup?.close();}catch{}popup=null;confirmAction=null;notice(C('loading'));view.querySelectorAll('button,input,select,textarea').forEach(x=>x.disabled=true);
@@ -447,6 +460,8 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
   view.querySelectorAll('[data-cc-action]').forEach(b=>b.onclick=()=>{
    if(!life.live()||busy||persistentBusy||b.disabled)return;
    const a=b.dataset.ccAction;
+   if(studentReadOnly&&!['print','print-plain','refresh'].includes(a))return;
+   if(holderPrivacy&&!['refresh','allow','deny','withdraw','confirmed','cancel','withdraw-persistent-permission','remove-persistent-photo'].includes(a))return;
    if(a==='record-reader'&&recordReaderAllowed()){if(!allowDiscardDesign())return;void import('./qr-reader-center.js').then(({openQrReaderCenter})=>{if(life.live()&&recordReaderAllowed())openQrReaderCenter({initialMode:'club_card'});}).catch(()=>notice(C('unavailable'),'warn'));return;}
    if(['list','template','verify','member','prev','next','refresh'].includes(a)&&!allowDiscardDesign())return;
    if(['list','template','verify'].includes(a)){if(a==='template'&&tab==='member')returnMember=selected;else if(a==='list')returnMember=null;tab=a;clearMember();void refresh();return;}
@@ -495,19 +510,20 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
     if(action==='guardian-request'&&mode==='portal'&&state.session.rol==='familia'){void mutate(async()=>{const d=clubGuardianRow(await call(prefix+'guardian_request_v1',{p_club:club,p_socio:selected,p_request_id:uuid()}));if(!d||d.state!=='pending')throw Error(C('unavailable'));});}
     return;
    }
-   if((a==='print'||a==='print-plain')&&!pendingDesign()&&!photoLoading&&(a==='print'?clubCardPrintable(snapshot,token):snapshot?.state==='active'&&snapshot.card?.print_copy===true&&consent?.state==='approved')){
+   if((a==='print'||a==='print-plain')&&(!studentReadOnly||consent?.state==='approved'&&consent.print_copy===true)&&!pendingDesign()&&!photoLoading&&(a==='print'?clubCardPrintable(snapshot,token):snapshot?.state==='active'&&snapshot.card?.print_copy===true&&consent?.state==='approved')){
      const plain=a==='print-plain';
      if(!plain&&photo&&!photoVerified&&mode==='manager'&&photoPersistentId&&canPrintPortrait()&&window.confirm(C('portraitConfirm')))photoVerified=true;
-     if(!plain&&photo&&(!photoVerified||!canPrintPortrait()))return;
+     if(!plain&&photo&&(!canPrintPortrait()||!photoVerified&&!(studentReadOnly&&photoPersistentId)))return;
     if(popup&&!popup.closed)return;
     popup=window.open('','_blank','width=800,height=1000');if(!popup){notice(C('printError'),'warn');return;}popup.opener=null;
-    const current=snapshot,secret=token,includePhoto=Boolean(photo&&canUsePortrait()&&(plain?plainPhoto&&(photoVerified||photoPersistentId):photoVerified)),storedId=includePhoto?photoPersistentId:null,storedPhoto=photo;
+    const current=snapshot,secret=token,includePhoto=Boolean(photo&&canUsePortrait()&&(plain?plainPhoto&&(photoVerified||photoPersistentId):photoVerified||studentReadOnly&&photoPersistentId)),storedId=includePhoto?photoPersistentId:null,storedPhoto=photo;
     const verifyPhoto=storedId?async()=>{const assert=()=>{life.assert();if(snapshot!==current||token!==secret||photoPersistentId!==storedId||photo!==storedPhoto)throw Error(C('printError'));};const out=await readClubPersistentPortrait(current,assert);assert();if(out.id!==storedId||out.photo!==storedPhoto)throw Error(C('printError'));}:null;
     const frozenSeal=!plain&&federationSealEnabled()?clubFederationSeal(sealStatus?.seal):null;
     const verifySeal=frozenSeal?async()=>{life.assert();if(snapshot!==current||token!==secret||!federationSealEnabled())throw Error(C('printError'));const args={p_club:club,p_socio:current.socio_id,p_card:current.card.card_id,p_revision:current.revision};const fresh=clubFederationSealStatus(await call(prefix+'federation_seal_status_20238',args),args);if(snapshot!==current||JSON.stringify(fresh?.seal)!==JSON.stringify(frozenSeal))throw Error(C('printError'));}:null;
     printing=true;void printCard({snapshot:current,token:plain?null:secret,plain,logo:cardLogo(current.card,club),life,call,popup,notice,photo:includePhoto?photo:'',verifyPhoto,federationSeal:frozenSeal,verifySeal,onInvalid:()=>{if(snapshot===current&&token===secret)invalidateCopy();}}).finally(()=>{printing=false;});
    }
   });
+  if(studentReadOnly)return;
   for(const [selector,withdraw] of [['[data-cc-seal-request]',false],['[data-cc-seal-withdraw]',true]]){
    const f=view.querySelector(selector);if(!f)continue;const update=()=>{f.querySelector('[type=submit]').disabled=busy||persistentBusy||uncertain||!f.elements.confirm.checked||(!withdraw&&!f.elements.license.value);};f.addEventListener('change',update);f.addEventListener('submit',e=>{e.preventDefault();if(!f.elements.confirm.checked)return;void mutateSeal({withdraw,license:f.elements.license?.value,confirm:true});});update();
   }
@@ -564,10 +580,11 @@ export function mountClubCards(root,{mode='manager',socio=null,rpc=defaultRpc,au
  }
  void refresh();return {dispose:life.dispose,allowDiscardDesign};
 }
-export function openClubCards(mode='manager',socio=null){
+export function openClubCards(mode='manager',socio=null,{holderPrivacy=false}={}){
  if(!role(mode)||!authMatches()||mode==='portal'&&state.selectedSocioId!==socio)return;
- const d=openDetail({title:C('title'),subtitle:C('private'),width:'870px',className:'kx-club-card-modal',body:'<div data-cc-mount></div>',closeMode:'back'});
- let closing=false;const controller=mountClubCards(d.wrap.querySelector('[data-cc-mount]'),{mode,socio,onDispose:()=>{if(!closing&&d.wrap.isConnected){closing=true;d.close();}}});
+ if(holderPrivacy&&(mode!=='portal'||state.session.rol!=='alumno'))return;
+ const d=openDetail({title:C(holderPrivacy?'holderPrivacy':'title'),subtitle:C('private'),width:'870px',className:'kx-club-card-modal',body:'<div data-cc-mount></div>',closeMode:'back'});
+ let closing=false;const controller=mountClubCards(d.wrap.querySelector('[data-cc-mount]'),{mode,socio,holderPrivacy,onDispose:()=>{if(!closing&&d.wrap.isConnected){closing=true;d.close();}}});
  d.wrap.addEventListener('click',e=>{if((e.target===d.wrap||e.target.closest?.('#modal-back,#modal-close'))&&controller&&!controller.allowDiscardDesign()){e.preventDefault();e.stopImmediatePropagation();}},true);
  d.wrap.addEventListener('kx:modal-before-close',()=>{closing=true;controller?.dispose();},{once:true});
  return controller;

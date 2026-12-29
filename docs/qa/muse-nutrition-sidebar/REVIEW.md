@@ -1,0 +1,5 @@
+# Mi alimentación — navegación personal
+
+Base de producción 20239 (`1d0eed5195e5fff238d95b399823bc5548629387`). Rama aislada; no publicación ni migración. El acceso es directo bajo Mi perfil, tanto en el menú lateral del alumno como en el del competidor. Conserva el botón del perfil del alumno, los cinco accesos rápidos del competidor y el diario de preparación. Sin duplicar el enlace lateral. No aparece para familia, monitor, espectador, identidades ajenas o modo soporte, ni cuando el indicador de nutrición está desactivado. La sesión, titular y club se revalidan antes de abrir el mismo diario privado; la RPC existente mantiene edad adulta, consentimiento y alcance. No crea datos, permisos ni diario de evento. El cierre deja una acción de reapertura; no obliga a cambiar de pantalla.
+
+Assist conserva las restricciones de datos sanitarios privados y aprende las rutas nuevas (guías y fuentes exactas). Web, Android y dist sincronizados. CI: gate acumulativo y navegación/diario con Chromium aislado (PGlite), 6 tamaños; las pruebas físicas siguen pendientes.

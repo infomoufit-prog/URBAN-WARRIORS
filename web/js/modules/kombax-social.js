@@ -621,7 +621,7 @@ function bindQuickComposer(){
 }
 
 function isBackendVersionMismatch(error){const raw=String(error?.message||error||'');return /PGRST202|schema cache|could not find the function|app_kombax_.*_v147/i.test(raw)}
-function socialUnavailable(error){return isBackendVersionMismatch(error)?'<div class="alert alert-danger"><strong>KOMBAX Social pendiente de sincronización</strong><span>La interfaz y el backend no están en la misma versión. El acceso Social queda bloqueado para evitar mezclar identidades o clubes hasta completar la actualización segura.</span></div>':empty('KOMBAX Social no disponible',humanError(error)||'No se pudo completar la operación.')}
+function socialUnavailable(error){return isBackendVersionMismatch(error)?'<div class="alert alert-danger"><strong>KOMBAX Social pendiente de sincronización</strong><span>Social no está disponible durante esta actualización. Para proteger tus datos y los de tu club, vuelve a intentarlo más tarde.</span></div>':empty('KOMBAX Social no disponible',humanError(error)||'No se pudo completar la operación.')}
 
 function bindCommon(){
   document.querySelectorAll('[data-social-open-discover]').forEach(link=>link.addEventListener('click',async e=>{
