@@ -31,5 +31,21 @@ await page.locator('[data-sport-detail]').first().click();await page.locator('#k
 if(process.env.KX_FED_BOUT_CAPTURE&&[390,1280].includes(width))await page.screenshot({path:path.join(process.env.KX_FED_BOUT_CAPTURE,'discover-verified-'+width+'.png')});
 await page.evaluate(async()=>{window.qa.revoke();await window.qa.card();});assert.equal(await page.locator('[data-fed-verified-bout]').count(),0);
 await page.evaluate(async()=>{window.qa.hide();await window.qa.card();});assert.equal(await page.locator('[data-fed-verified-bout]').count(),0);assert.equal(await page.locator('.kx-card-history').count(),0);
-assert.deepEqual(errors,[]);await page.close();console.log('PASS',width,'federation competitions / explicit confirmation / readback / revocation / identity change');
+assert.deepEqual(errors,[]);await page.close();
+const web=await browser.newPage({viewport:{width,height:width===844?390:900},locale:'es-ES',serviceWorkers:'block'});let publicMark=true,publicHistory=true,requests=[];
+const slug='kx-'+'a'.repeat(32),item={slug,public_name:'DEMO Ficha pública',categories:[{discipline:'Boxeo',category_kg:70,mode:'amateur'}],matching_available:false},bout={date:'2026-01-01',event:'DEMO Velada pública',discipline:'Boxeo',outcome:'win'};
+await web.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.abort();
+ if(u.pathname==='/directorio-deportivo')return r.fulfill({contentType:'text/html',body:fs.readFileSync(path.join(root,'directorio-deportivo.html'),'utf8')});
+ if(u.pathname==='/config.js')return r.fulfill({contentType:'text/javascript',body:'window.UW_CONFIG={release:{backendCapabilities:{federationBoutValidation20239:true}}};'});
+ if(u.pathname==='/js/core/public-directory-config.js')return r.fulfill({contentType:'text/javascript',body:'export const publicDirectoryEnabled=true;export const backendUrl=location.origin;export const publishableKey="fixture";'});
+ if(u.pathname.startsWith('/rest/v1/rpc/')){assert(!r.request().headers().authorization);const name=u.pathname.split('/').pop();requests.push(name);let data;
+ if(name==='kx_directory_search_v1')data=[item];else if(name==='kx_directory_profile_v2')data={...item,full_card:{disciplines:['Boxeo'],fights:4,wins:2,losses:1,draws:1,history_visible:publicHistory,record_source:'declared',history:publicHistory?[bout]:[],licenses:[]}};
+ else if(name==='kx_directory_verified_history_20239')data=publicMark?[{...bout,issuer:'DEMO Federación A',source:'federation_verified'}]:[];else throw Error(name);
+ return r.fulfill({contentType:'application/json',body:JSON.stringify(data)});}
+ const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
+ const url='http://127.0.0.1:4189/directorio-deportivo?carnet='+slug;await web.goto(url);const dlg=web.locator('#credential[open]');await dlg.waitFor();await dlg.getByText(/DEMO Federación A/).waitFor();assert.ok(await dlg.getByText(/no equivale al récord completo/).count());
+ if(process.env.KX_FED_BOUT_CAPTURE&&[390,1280].includes(width))await web.screenshot({path:path.join(process.env.KX_FED_BOUT_CAPTURE,'public-verified-'+width+'.png')});
+ publicMark=false;await web.goto(url);await dlg.waitFor();assert.equal(await dlg.getByText(/DEMO Federación A/).count(),0);
+ publicHistory=false;requests=[];await web.goto(url);await dlg.waitFor();assert.equal(await dlg.getByText(/DEMO Velada pública/).count(),0);assert.ok(!requests.includes('kx_directory_verified_history_20239'));await web.close();
+ console.log('PASS',width,'federation competitions / confirmation / revocation / identity change / in-app and anonymous directory history');
 }}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
