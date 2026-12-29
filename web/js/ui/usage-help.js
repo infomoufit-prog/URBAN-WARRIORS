@@ -580,6 +580,13 @@ async function answer(){
   clearPendingManagement();const fileSelected=Boolean(root.querySelector('[data-help-files]')?.files?.length);
   const intent=classifyAssistRequest(question,{fileSelected});if(intent==='sensitive'){message(R('sensitive'));return;}
   if(activeConversation&&await activeConversation.consume(question))return;
+  // New credential routes are deterministic guidance, not authority to execute.
+  // Intercept before attachment analysis/provider routing, without reading files.
+  if(context.userId&&!publicOnly&&!context.initial){
+    const {assistCredentialGuideIntent,assistCredentialGuideAnswer}=await import('../core/assist-credential-guide-20239.js');if(!sameScope(captured))return;
+    const plan=assistCredentialGuideIntent(question,{session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef},{fileSelected});
+    if(plan){if(sameScope(captured))message(assistCredentialGuideAnswer(plan,helpLocale()));return;}
+  }
   if(intent!=='information'&&context.userId&&!publicOnly&&!context.initial){const {noticeIntent,noticeImageAllowed}=await import('../core/assist-notice-draft.js');if(!sameScope(captured))return;const notice=noticeIntent(question),normalized=question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();const files=Array.from(root.querySelector('[data-help-files]')?.files||[]);
    if(!/\b(?:no|nunca|borra|elimina|envia|publica)\b/.test(normalized)&&/\bsocial\b/.test(normalized)&&/\bborradores?\b/.test(normalized)&&/\b(?:edita|editar|modifica|ver|muestra|consulta|mis)\b/.test(normalized)){await beginEditorial('social',/\b(?:edita|editar|modifica)\b/.test(normalized)?'edit':'list',question);return;}
    if(context.kind==='club'&&/\b(?:edita|editar|modifica)\b.*\b(?:aviso|comunicado|cartel|noticia)\b/.test(normalized)&&!/\b(?:no|nunca)\b/.test(normalized)){await beginEditorial('notice','edit',question);return;}
