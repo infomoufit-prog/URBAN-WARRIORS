@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {PDFDocument} from '../web/assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs';
-import {nutritionReportPdf,nutritionReportDays} from '../web/js/core/nutrition-pdf-20236.js';
+import {nutritionReportPdf,nutritionReportDays,selectNutritionPdf} from '../web/js/core/nutrition-pdf-20236.js';
 import {nutritionDay,nutritionFromDays,nutritionReportRecords,normalizeNutritionReport} from '../web/js/core/nutrition-model-20236.js';
 const uid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),from=nutritionFromDays(61),today=nutritionDay();
 const raw={scope_kind:'prep',scope_id:uid(1),grant_id:uid(2),label:'DEMO Evento',subject_name:'DEMO Atleta',date_from:from,date_to:today,entries:[],weights:[],attendance:[],goals:[{title:'PRIVATE_GOAL_DO_NOT_PRINT'}],target_weight_kg:50,evidence_path:'PRIVATE_EVIDENCE_DO_NOT_PRINT'};
@@ -24,4 +24,13 @@ try{
   console.log('PASS',mode,doc.getPageCount(),'A4 pages, 62-day calendar, validated sources, no private goals/evidence');
  }
  assert.ok(lengths.detail>lengths.summary);
+ const opts={sources:['meal'],from:today,to:today,calendar:false,charts:false};
+ const selected=selectNutritionPdf(raw,opts);assert.deepEqual(selected.sources,['meal']);assert.equal(selected.r.entries.length,1);assert.equal(selected.r.weights.length,0);assert.equal(selected.r.attendance.length,0);assert.equal(selected.r.grant_id,raw.grant_id);assert.equal(selected.custom,true);
+ for(const invalid of [{sources:[]},{sources:['goals']},{from:nutritionFromDays(62)},{from:today,to:from},{from:'invalid'}])assert.throws(()=>selectNutritionPdf(raw,invalid));
+ assert.throws(()=>selectNutritionPdf({...raw,scope_kind:'member'},{sources:['official']}));
+ const custom=await nutritionReportPdf(raw,'es','detail',opts),target=join(tmp,'custom.pdf');writeFileSync(target,new Uint8Array(await custom.arrayBuffer()));const customText=execFileSync('pdftotext',['-layout',target,'-'],{encoding:'utf8'}),customDoc=await PDFDocument.load(await custom.arrayBuffer());
+ assert.match(customText,/Informe personalizado/);assert.match(customText,/DEMO INCLUSIVE END/);assert.doesNotMatch(customText,/DEMO registro|DEMO técnica|Calendario de registros|Evolución de peso personal|Serie de pesajes|70,25|PRIVATE_GOAL_DO_NOT_PRINT|PRIVATE_EVIDENCE_DO_NOT_PRINT/);assert.equal(customDoc.getPageCount(),2);assert.ok(customDoc.getPages().every(p=>Math.abs(p.getWidth()-595.28)<1&&Math.abs(p.getHeight()-841.89)<1));assert.doesNotMatch(customDoc.getTitle(),/DEMO registro|DEMO técnica|PRIVATE_GOAL/);
+ const summary=await nutritionReportPdf(raw,'es','summary',opts);assert.equal((await PDFDocument.load(await summary.arrayBuffer())).getPageCount(),1);
+ if(process.env.KX_NUT_CAPTURE_DIR)writeFileSync(join(process.env.KX_NUT_CAPTURE_DIR,'KOMBAX-nutrition-adaptable-detail-DEMO.pdf'),new Uint8Array(await custom.arrayBuffer()));
+ console.log('PASS custom PDF narrowed sources/date, rejects unauthorized sources/period, no excluded contents, compact A4 layout, immutable source/permission');
 }finally{rmSync(tmp,{recursive:true,force:true});}

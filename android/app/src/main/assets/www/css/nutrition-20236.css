@@ -161,3 +161,11 @@
 @media (max-width:340px){.kx-nutrition .nut-hero{padding-right:26%}.kx-nutrition .nut-hero::after{width:24%}}
 @media (max-height:460px) and (orientation:landscape){.kx-nutrition .nut-hero{padding-top:13px;padding-bottom:13px}.kx-nutrition .nut-hero::after{max-height:96px}}
 @media (forced-colors:active){.kx-nutrition .nut-hero::after,.kx-nutrition .nut-hero::before{display:none}.kx-nutrition .nut-hero{padding:16px}.kx-nutrition .nut-tab[aria-pressed=true]{outline:2px solid Highlight}}
+/* Optional PDF configuration is independent of the interactive diary and sharing. */
+.kx-nutrition .nut-pdf-options{margin:12px 0;padding:12px;border:1px solid #6c4852;border-radius:12px;background:#1a2028}
+.kx-nutrition .nut-pdf-options summary{min-height:44px;display:list-item;align-content:center;color:#ffabb7}
+.kx-nutrition .nut-pdf-options fieldset{margin:10px 0 0;padding:9px;border:1px solid #424e59;border-radius:9px;min-width:0}
+.kx-nutrition .nut-pdf-options legend{padding:0 6px;font-weight:650;color:#dbe5e8}
+.kx-nutrition .nut-pdf-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.kx-nutrition .nut-pdf-options .nut-check{min-height:44px;align-items:center;margin:0;padding:6px;cursor:pointer}
+@media (max-width:430px){.kx-nutrition .nut-pdf-source-grid{grid-template-columns:minmax(0,1fr)}}

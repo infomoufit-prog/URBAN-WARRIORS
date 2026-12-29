@@ -3576,16 +3576,16 @@
     },
     {
       "path": "web/js/modules/nutrition-20236.js",
-      "sha256": "c3e40993db4fcc66737f3d73ed33d56f7ff4777cf4ececa855f6bbda65918317",
-      "lines": 230,
+      "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40",
+      "lines": 240,
       "exports": [
         {
           "name": "openNutritionDiary",
-          "line": 96
+          "line": 106
         },
         {
           "name": "openNutritionCoachReports",
-          "line": 211
+          "line": 221
         }
       ],
       "repositories": [],
@@ -3614,7 +3614,7 @@
     },
     {
       "path": "web/js/modules/nutrition-report-explorer.js",
-      "sha256": "25d6e68b6e62e37b74c636828309b70fea2c489dadf0850b25330d2f43e453cf",
+      "sha256": "30dcedc00701a38126ea5eaafc4ddcd33b56018e9c5a0069ef4717e042c56ab0",
       "lines": 42,
       "exports": [
         {
