@@ -18,7 +18,7 @@ jobs:
       - run: npm ci
       - run: node scripts/test-club-card-federation-seal-20238-isolated.mjs
       - run: node scripts/test-federation-card-isolated.mjs
-      - run: node scripts/test-club-card-qr-member-isolated.mjs
+      - run: node scripts/test-club-qr-member-isolated.mjs
       - run: node scripts/test-club-card-persistent-portrait-isolated.mjs
       - run: node scripts/test-club-card-portrait-maintenance-gate-isolated.mjs
       - run: node scripts/test-club-card-roster-portrait-isolated.mjs
