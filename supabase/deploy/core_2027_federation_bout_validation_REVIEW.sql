@@ -65,6 +65,13 @@ begin
  if found and (d.federation_id<>p_fed or d.declared_id<>p_declared or d.version<>p_expected) then raise exception 'FED_BOUT_REVISION_REQUIRED';end if;
  if not found and p_expected<>0 then raise exception 'FED_BOUT_REVISION_REQUIRED';end if;
  if p_action='verify' then
+ if not exists(select 1 from public.kombax_evento_combates_publicos m where m.id=p_fight and public.app_kombax_evento_puede_gestionar_v160(m.evento_id)) then raise exception 'FED_BOUT_SCOPE_REQUIRED';end if;
+ perform 1 from public.kombax_eventos_publicos e join public.kombax_evento_combates_publicos m on m.evento_id=e.id where m.id=p_fight for share of e;
+ perform 1 from public.kombax_evento_participantes_publicos r join public.kombax_evento_combates_publicos m on r.id in(m.participante_a_id,m.participante_b_id) where m.id=p_fight order by r.id for share of r;
+ perform 1 from public.kombax_social_perfiles sp join public.kombax_evento_participantes_publicos r on r.competidor_social_profile_id=sp.id join public.kombax_evento_combates_publicos m on r.id in(m.participante_a_id,m.participante_b_id) where m.id=p_fight order by sp.id for share of sp;
+ perform 1 from public.kx_sport_athletes_r280 where id=p_athlete for share;
+ perform 1 from public.perfiles_kombax_directos where id=p_fed for share;
+ if not kx_fed_directory_private.authority(p_fed,auth.uid()) then raise exception 'FED_BOUT_SCOPE_REQUIRED';end if;
  s:=kx_fed_bout_private.source(p_fed,p_athlete,p_declared,p_fight); if s is null then raise exception 'FED_BOUT_SOURCE_MISMATCH';end if; h:=kx_fed_bout_private.hash(s);
  if d.id is null then insert into kx_fed_bout_private.decisions(federation_id,athlete_id,declared_id,fight_id,digest,actor_id,version,status) values(p_fed,p_athlete,p_declared,p_fight,h,auth.uid(),1,'verified') returning * into d;
  else update kx_fed_bout_private.decisions set digest=h,actor_id=auth.uid(),version=version+1,status='verified',decided_at=clock_timestamp() where id=d.id returning * into d; end if;
@@ -79,7 +86,7 @@ create function public.kx_federation_bout_candidates_20239(p_fed uuid,p_event uu
 begin
  if not kx_fed_bout_private.enabled() or not kx_event_publication_private.session_live() or not kx_fed_directory_private.authority(p_fed,auth.uid()) then raise exception 'FED_BOUT_SCOPE_REQUIRED';end if;
  return coalesce((select jsonb_agg(q) from (select d.id as decision,coalesce(d.version,0) as version,coalesce(d.status,'declared') as status, b.id as declared, m.id as fight,b.athlete_id as athlete,b.bout_date as date,b.discipline,b.outcome from public.kombax_evento_combates_publicos m join public.kombax_eventos_publicos e on e.id=m.evento_id and e.creador_perfil_directo_id=p_fed and e.creador_tipo='perfil_directo' join public.kombax_evento_participantes_publicos r on r.id in(m.participante_a_id,m.participante_b_id) and r.evento_id=e.id join public.kombax_social_perfiles sp on sp.id=r.competidor_social_profile_id join public.kx_sport_athletes_r280 a on a.competitor_id=sp.perfil_directo_id join public.kx_sport_bouts_r280 b on b.athlete_id=a.id left join kx_fed_bout_private.decisions d on d.declared_id=b.id and d.fight_id=m.id
- where e.id=p_event and kx_fed_bout_private.source(p_fed,a.id,b.id,m.id) is not null order by b.bout_date,m.id,b.id limit 100) q),'[]'::jsonb);
+ where e.id=p_event and public.app_kombax_evento_puede_gestionar_v160(e.id) and kx_fed_bout_private.source(p_fed,a.id,b.id,m.id) is not null order by b.bout_date,m.id,b.id limit 100) q),'[]'::jsonb);
 end$$;
 create function public.kx_sport_verified_bouts_20239(p_athlete uuid,p_kind text,p_context uuid,p_scope uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin
