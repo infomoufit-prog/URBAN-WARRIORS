@@ -33,6 +33,11 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
  await ask('Crear ficha deportiva de alumno sin perfil competidor');A.match(await thread.innerText(),/Ficha deportiva interna.*sin crear identidad Competidor/s);
  await ask('Publicar ficha deportiva del alumno');A.match(await thread.innerText(),/mayoría de edad acreditada/);
  await ask('Verificar QR de carnet federativo en evento');A.match(await thread.innerText(),/no está habilitada/);
+ await ask('Verificar acreditación manual en evento');A.match(await thread.innerText(),/no está habilitada/);
+ await page.evaluate(()=>Object.assign(window.UW_CONFIG.release.backendCapabilities,{eventFederationCredentialManual20239:true}));
+ await ask('Verificar acreditación manual en evento');A.match(await thread.innerText(),/Mis Eventos.*Participantes.*Verificar acreditación.*no registra llegada.*cámara.*no están habilitados/s);
+ await ask('Verificar QR de carnet federativo en evento');A.match(await thread.innerText(),/esta alternativa es manual/);
+
  await page.evaluate(()=>Object.assign(window.UW_CONFIG.release.backendCapabilities,{eventSportControl:true,eventFederationCredential20239:true,eventSportControlWithdrawals:true,eventSportCamera20212:true}));
  await ask('Verificar QR de carnet federativo en evento');A.match(await thread.innerText(),/Control deportivo.*No es ticketing.*Leer QR con cámara/s);
  A.equal(await page.evaluate(()=>qa.writes.length+qa.tickets.length+qa.chats.length+qa.routes.length+qa.reads.length),0);

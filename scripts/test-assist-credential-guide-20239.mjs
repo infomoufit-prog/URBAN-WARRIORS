@@ -26,6 +26,16 @@ check('Mi ficha deportiva',club('familia'),'personalSport');
 check('Mis carnets y acreditaciones',spectator,'personalCards');
 check('Verificar QR de carnet federativo en evento',fed,'eventVerify');
 check('Verificar QR de carnet federativo en evento',club('comunicacion'),'eventVerify',false);
+const manualOnly=k=>k==='eventFederationCredentialManual20239';
+const manual=intent('Verificar acreditación manual en evento',club(),{ready:manualOnly});same(manual.id,'eventManual');same(manual.available,true);same(manual.camera,false);same(manual.legacyAvailable,false);assert.match(answer(manual),/Mis Eventos.*Participantes.*Verificar acreditación.*inscripción KOMBAX aceptada.*no registra llegada.*cámara.*no están habilitados/);n++;
+same(intent('Verificar acreditación manual en evento',club('monitor'),{ready:manualOnly}).permission,false);
+same(intent('Verificar acreditación manual en evento',club('comunicacion'),{ready:manualOnly}).available,false);
+same(intent('Verificar acreditación manual en evento',spectator,{ready:manualOnly}).permission,false);
+same(intent('Verificar QR de carnet federativo en evento',club(),{ready:manualOnly}).id,'eventManual');
+same(intent('Verificar acreditación manual en evento',club(),{ready:off}).available,false);
+same(intent('Verificar QR de carnet federativo en evento',club(),{ready:all}).id,'eventVerify');
+same(intent('Verificar código de licencia en evento',club(),{ready:all}).id,'eventManual');
+
 check('Convalidar sello federativo para evento',fed,'eventSeal');
 check('Reconocer sello federativo para evento',club(),'eventSeal',false);
 check('Validar resultados de combate federativo',fed,'bout');

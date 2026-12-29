@@ -17,6 +17,7 @@ const flagSets={
  personalCards:['memberSportRecordHolder20238'],
  personalSport:['memberSportRecordHolder20238'],
  eventVerify:['eventSportControl','eventFederationCredential20239'],
+ eventManual:['eventFederationCredentialManual20239'],
  eventSeal:['privateClubCardFederationSeal20238','eventFederationCredential20239'],
  bout:['federationCompetitions','federationBoutValidation20239']
 };
@@ -31,7 +32,14 @@ export function assistCredentialGuideIntent(text,ctx,{ready=releaseReady,fileSel
  let id,allowed;
  if((federation||fed)&&/\b(?:combate\w*|resultado\w*|bout\w*|result\w*)\b/.test(q)&&/\b(?:valid\w*|convalid\w*|oficial\w*|official)\b/.test(q)){id='bout';allowed=fed;}
  else if(event&&federation&&seal&&/\breconoc\w*|convalid\w*|approve|aproba\w*|aprueb\w*|retira\w*|revoke\b/.test(q)){id='eventSeal';allowed=fed;}
- else if(event&&(federation||seal||/\blicencia\w*|license\w*\b/.test(q))&&(/\bqr\b|verific\w*|forgot|olvid\w*|checkin|check-in\b/.test(q))){id='eventVerify';allowed=club&&['direccion','coordinacion','secretaria','monitor'].includes(r)||!club&&ctx.workspace?.verified===true&&['federacion','competidor','profesional'].includes(s.type)&&hasModule(s,'events');}
+ else if(event&&(federation||seal||/\blicencia\w*|license\w*|acreditacion\w*|credential\w*\b/.test(q))&&(/\bqr\b|verific\w*|forgot|olvid\w*|checkin|check-in\b/.test(q))){
+ const direct=!club&&ctx.workspace?.verified===true&&['federacion','competidor','profesional'].includes(s.type)&&hasModule(s,'events');
+ const manualRole=club&&clubStaff.includes(r)||direct;
+ const explicitManual=/\bmanual\w*|codigo|code\b/.test(q),explicitQr=/\bqr\b|camara|camera|checkin|check-in/.test(q);
+ const legacyReady=flagSets.eventVerify.every(ready);
+ id=explicitManual||(!explicitQr&&!legacyReady)||(!legacyReady&&manualRole&&ready('eventFederationCredentialManual20239'))?'eventManual':'eventVerify';
+ allowed=id==='eventManual'?manualRole:club&&['direccion','coordinacion','secretaria','monitor'].includes(r)||direct;
+ }
  else if(seal&&(federation||card)){id=club?'clubSeal':'issuerSeal';allowed=club?manager:fed;}
  else if(card&&(/\bfoto\w*|retrato\w*|portrait\w*|photo\w*\b/.test(q))&&(/\bclub\b|privad\w*/.test(q)||fileSelected&&manager&&!federation&&!/sport\s*id/.test(q))){id='photo';allowed=manager;}
  else if(record&&/\b(?:public\w*|descubrir|discover)\b/.test(q)&&/\balumn\w*|miembr\w*|member\w*|sin perfil\b/.test(q)){id='memberPublic';allowed=memberManager;}
@@ -43,7 +51,7 @@ export function assistCredentialGuideIntent(text,ctx,{ready=releaseReady,fileSel
  else if((registration&&/\b(?:filtro\w*|buscar|busca|nombre|grupo|apellidos|existente|duplicate|filter|search)\b/.test(q))||(/\b(?:alumn\w*|student\w*)\b/.test(q)&&/\b(?:buscar|busca|filtra\w*|filter|search)\b/.test(q)&&/\b(?:grupo|nombre|apellidos|group|name)\b/.test(q))){id='enrollment';allowed=staff;}
  else return null;
  const available=allowed===true&&flagSets[id].every(ready);
- return Object.freeze({id,available,permission:allowed===true,routeVariant:portal?'portal':club?'club':'account',spectator:s.type==='espectador',fileSelected:!!fileSelected,camera:available&&id==='eventVerify'&&ready('eventSportControlWithdrawals')&&ready('eventSportCamera20212')});
+ return Object.freeze({id,available,permission:allowed===true,routeVariant:portal?'portal':club?'club':'account',spectator:s.type==='espectador',fileSelected:!!fileSelected,legacyAvailable:flagSets.eventVerify.every(ready),camera:available&&id==='eventVerify'&&ready('eventSportControlWithdrawals')&&ready('eventSportCamera20212')});
 }
 export function assistCredentialGuideAnswer(plan,locale='es'){
  if(!plan)return '';
@@ -54,6 +62,7 @@ export function assistCredentialGuideAnswer(plan,locale='es'){
  else if(plan.id==='personalSport')text=plan.routeVariant==='portal'?copy.personalSport:copy.accountSport;
  else text=copy[plan.id];
  if(plan.available&&plan.id==='eventVerify')text+=' '+(plan.camera?copy.camera:copy.manual);
+ if(plan.available&&plan.id==='eventManual'&&!plan.legacyAvailable)text+=' '+copy.manualLegacyOff;
  if(plan.fileSelected)text+=' '+copy.file;
  return text+' '+copy.noWrite;
 }
