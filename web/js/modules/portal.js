@@ -1,5 +1,7 @@
 import {canFederationShareUI,mountFederationShare} from './federation-document-share.js';
 import {federationCardCopy} from '../i18n/federation-card-copy.js';
+import {holderCredentialCopy as HC} from '../i18n/holder-credential-copy.js';
+import {backend} from '../core/backend.js';
 import {clubCardCopy} from '../i18n/club-card-copy.js';
 import {clubCardPortal} from '../core/club-card-model.js';
 import {releaseReady} from '../core/release-readiness.js';
@@ -195,15 +197,20 @@ export async function renderPortalProfile(){
     const member=d.member,pr=d.progressRows.find(x=>x.socio_id===member.id)||{},total=Number(pr.asistencias_registradas||0),present=Number(pr.asistencias_presentes||0),pct=total?Math.round(present/total*100):0;
     const docs=d.documents.filter(x=>x.socio_id===member.id&&x.estado!=='archivado'&&x.estado!=='sustituido'),tracks=d.tracking.filter(x=>x.socio_id===member.id&&x.visibilidad==='familia'),grads=d.graduations.filter(x=>x.socio_id===member.id);
     const isStudent=isOwnStudent(state.session,member);
-    const [avatarUrl,socialStatus,socialRules]=await Promise.all([state.session?.avatar_path?repos.settings.avatarUrl(state.session.avatar_path).catch(()=> ''):Promise.resolve(''),isStudent?repos.socialGeneral.status().catch(()=>null):Promise.resolve(null),isStudent?repos.socialGeneral.rules().catch(()=>null):Promise.resolve(null)]);
+    const groupedCredentials=releaseReady('memberSportRecordHolder20238');
+    const [avatarUrl,socialStatus,socialRules,sportEligibility]=await Promise.all([state.session?.avatar_path?repos.settings.avatarUrl(state.session.avatar_path).catch(()=> ''):Promise.resolve(''),isStudent?repos.socialGeneral.status().catch(()=>null):Promise.resolve(null),isStudent?repos.socialGeneral.rules().catch(()=>null):Promise.resolve(null),groupedCredentials&&state.session?.id&&!state.session.support_mode?backend.globalReadRpc('kx_sport_id_eligibility_v1',{}).catch(()=>null):Promise.resolve(null)]);
     guard.assert();
     const assertMember=memberActionGuard(member);
     const ai=String(`${state.session?.nombre||''} ${state.session?.apellidos||''}`).split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]?.toUpperCase()).join('')||'UW';
-    const personalIdHtml=state.session?.id&&!state.session?.support_mode?card('KOMBAX Sport ID',quickRow(icon('idCard'),'KOMBAX Sport ID',t('profile.sportId.personalAccess'),`<button type="button" class="btn btn-primary btn-sm" id="portal-sport-id">${esc(t('profile.sportId.manage'))}</button>`)):'';
+    const personalIdRow=state.session?.id&&!state.session?.support_mode?quickRow(icon('idCard'),'KOMBAX Sport ID',t('profile.sportId.personalAccess'),`<button type="button" class="btn btn-primary btn-sm" id="portal-sport-id">${esc(t('profile.sportId.manage'))}</button>`):'';
+    const personalIdHtml=personalIdRow?card('KOMBAX Sport ID',personalIdRow):'';
     const privateCardMembers=state.session?.rol==='familia'?d.members:[member];
-    const privateClubCardHtml=releaseReady('privateClubCards')&&clubCardPortal(state.session)?card(clubCardCopy('cards'),`<p class="muted">${esc(clubCardCopy('intro'))}</p>`+privateCardMembers.map(child=>quickRow(icon('idCard'),`${child.nombre||''} ${child.apellidos||''}`.trim(),clubCardCopy('title'),`<button type="button" class="btn ${child.id===member.id?'btn-primary':'btn-ghost'} btn-sm" ${child.id===member.id?'id="portal-private-club-card"':''} data-portal-club-card="${esc(child.id)}">${esc(clubCardCopy('title'))}</button>`)).join('')):'';
-    const federationCardHtml=clubCardPortal(state.session)?card(federationCardCopy('title'),quickRow(icon('idCard'),federationCardCopy('title'),federationCardCopy('private'),`<button type="button" class="btn btn-ghost btn-sm" id="portal-federation-card">${esc(federationCardCopy('title'))}</button>`)):'';
-    const privateHtml=`${personalIdHtml}${privateClubCardHtml}${federationCardHtml}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
+    const privateClubCardRows=releaseReady('privateClubCards')&&clubCardPortal(state.session)?`<p class="muted">${esc(clubCardCopy('intro'))}</p>`+privateCardMembers.map(child=>quickRow(icon('idCard'),`${child.nombre||''} ${child.apellidos||''}`.trim(),clubCardCopy('title'),`<button type="button" class="btn ${child.id===member.id?'btn-primary':'btn-ghost'} btn-sm" ${child.id===member.id?'id="portal-private-club-card"':''} data-portal-club-card="${esc(child.id)}">${esc(clubCardCopy('title'))}</button>`)).join(''):'';
+    const privateClubCardHtml=privateClubCardRows?card(clubCardCopy('cards'),privateClubCardRows):'';
+    const federationCardRow=clubCardPortal(state.session)?quickRow(icon('idCard'),federationCardCopy('title'),federationCardCopy('private'),`<button type="button" class="btn btn-ghost btn-sm" id="portal-federation-card">${esc(federationCardCopy('title'))}</button>`):'';
+    const federationCardHtml=federationCardRow?card(federationCardCopy('title'),federationCardRow):'';
+    const credentialsHtml=groupedCredentials&&clubCardPortal(state.session)?card(HC(0),privateClubCardRows+federationCardRow+(sportEligibility?.can_request===true?personalIdRow:'')+'<div id="portal-holder-sport"></div>'):personalIdHtml+privateClubCardHtml+federationCardHtml;
+    const privateHtml=`${credentialsHtml}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
       <div class="metrics">${metric('Asistencia',`${pct}%`,`${present}/${total} registros`)}${metric('Grado actual',pr.grado_actual||'—')}${metric('Graduaciones',grads.length)}${metric('Documentos',docs.length)}</div>
       ${card('Mis competiciones',quickRow(icon('activity'),'Preparación y peso','El seguimiento se activa desde una inscripción concreta a un interclub, open o competición. Tu histórico sigue siendo privado.','<button type="button" class="btn btn-primary btn-sm" id="portal-preparation">Abrir mis competiciones</button>'))}
       ${isStudent&&releaseReady('nutrition20236')?card(NC('title'),quickRow(icon('activity'),NC('private'),NC('adult'),'<button type="button" class="btn btn-primary btn-sm" id="portal-nutrition">'+esc(NC('title'))+'</button>')):''}
@@ -214,6 +221,7 @@ export async function renderPortalProfile(){
     const bindPrivate=async root=>{
       if(state.session?.id&&!state.session?.support_mode)root.querySelector('#portal-sport-id')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId({studentContext:isStudent})).catch(setError));
       const cardScope=portalScope();
+      const holderSportHost=root.querySelector('#portal-holder-sport');if(holderSportHost){const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&holderSportHost.isConnected;void import('./member-sport-record-holder.js').then(m=>{if(current())return m.mountMemberSportHolder(holderSportHost,{club:member.club_id,member:member.id,isCurrent:current});}).catch(()=>{});}
       if(isStudent&&canFederationShareUI()){const host=document.createElement('div');root.append(host);mountFederationShare(host,{side:'holder',subjectId:state.session.id,isCurrent:()=>cardScope===portalScope()&&root.isConnected});}
       root.querySelector('#portal-federation-card')?.addEventListener('click',async()=>{const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&root.isConnected;try{if(!current())return;const m=await import('../ui/federation-card.js');if(current())m.openFederationCardsForHolder({memberId:member.id,clubId:member.club_id,isCurrent:current});}catch(e){if(current())setError(e);}});
 
