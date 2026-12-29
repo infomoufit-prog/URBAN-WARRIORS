@@ -37,6 +37,6 @@ for(const lang of ['es','ca','en','fr','pt','it','de','th','fil']){const c=crede
 same(intent('Crear ficha deportiva del alumno con mi club',{...club(),tenantRef:'club:'+F},{ready:all}),null);
 same(intent('Crear ficha deportiva del alumno con mi club',{...club(),session:{...club().session,support_mode:true}},{ready:all}),null);
 same(intent('No apruebes sello federativo',fed,{ready:all}),null);
-same(intent('Crea alumno',club(),{ready:all}),null);same(intent('Crea cargo de 5 euros',club(),{ready:all}),null);
+same(intent('Crea alumno',club(),{ready:all}),null);same(intent('Da de alta al alumno Nombre: DEMO32B, Apellidos: PRUEBA, Fecha de nacimiento: 13/09/1991',club(),{ready:all}),null);same(intent('Crea alumno nombre: Demo, grupo: A',club(),{ready:all}),null);same(intent('Crea cargo de 5 euros',club(),{ready:all}),null);
 same(intent('Crear ficha deportiva del alumno y luego cobra',club(),{ready:all}),null);
 console.log('PASS '+n+' new credential guide intent, role, flags, locales, no execution and existing preparation regression');

@@ -40,7 +40,7 @@ export function assistCredentialGuideIntent(text,ctx,{ready=releaseReady,fileSel
  else if(/\b(?:mis carnets|mis acreditaciones|my cards|my credentials|els meus carnets)\b/.test(q)){id='personalCards';allowed=self;}
  else if(registration&&/\b(?:pendiente de firma|sin firma|pending signature)\b/.test(q)){id='pending';allowed=staff;}
  else if(registration&&/\b(?:firmar|firma manuscrita|firma digital|signing|sign)\b/.test(q)){id='sign';allowed=staff||portal;}
- else if((registration||/\balumn\w*|student\w*\b/.test(q)&&/\b(?:grupo|nombre|apellidos|group|name)\b/.test(q))&&/\b(?:filtro\w*|buscar|busca|nombre|grupo|apellidos|existente|duplicate|filter|search)\b/.test(q)){id='enrollment';allowed=staff;}
+ else if((registration&&/\b(?:filtro\w*|buscar|busca|nombre|grupo|apellidos|existente|duplicate|filter|search)\b/.test(q))||(/\b(?:alumn\w*|student\w*)\b/.test(q)&&/\b(?:buscar|busca|filtra\w*|filter|search)\b/.test(q)&&/\b(?:grupo|nombre|apellidos|group|name)\b/.test(q))){id='enrollment';allowed=staff;}
  else return null;
  const available=allowed===true&&flagSets[id].every(ready);
  return Object.freeze({id,available,permission:allowed===true,routeVariant:portal?'portal':club?'club':'account',spectator:s.type==='espectador',fileSelected:!!fileSelected,camera:available&&id==='eventVerify'&&ready('eventSportControlWithdrawals')&&ready('eventSportCamera20212')});
