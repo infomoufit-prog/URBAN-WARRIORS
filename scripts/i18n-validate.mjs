@@ -1,3 +1,4 @@
+import { localizeReview20237 } from '../web/js/i18n/review-20237-copy.js';
 import { DIRECTORY_COPY, DIRECTORY_LANGS } from '../web/js/i18n/r280-pilot-public-directory-copy.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,6 +45,16 @@ for(const locale of DIRECTORY_LANGS){
  const dict=DIRECTORY_COPY[locale]||{};
  const missing=[...standaloneDirKeys].filter(k=>!Object.hasOwn(dict,k)||!String(dict[k]||'').trim()).sort();
  if(missing.length)report.errors.push({surface:'public sports directory',locale,missing_active_keys:missing});
+}
+// Sports member publication uses a dedicated phrase catalog, not t(key). Validate every actual literal call for all enabled languages without permitting fallback.
+const pubSource=fs.readFileSync(path.join(root,'web/js/modules/member-sport-publication.js'),'utf8');
+const pubKeys=[...new Set([...pubSource.matchAll(/\bpublicationText\(\s*['"]([^'"]+)['"]/g)].map(m=>m[1]))];
+report.member_sport_publication_active_translation_references=pubKeys.length;
+if(pubKeys.length!==16)report.errors.push({surface:'member sports publication',expected_references:16,actual_references:pubKeys.length});
+for(const locale of locales){
+ if(locale==='es')continue; // Spanish is the exact source phrase, not a fallback.
+ const missing=pubKeys.filter(k=>!localizeReview20237(k,locale)?.trim());
+ if(missing.length)report.errors.push({surface:'member sports publication',locale,missing_active_keys:missing});
 }
 // Regional hardcodes are forbidden outside the single canonical localeTag map.
 const regional=[];

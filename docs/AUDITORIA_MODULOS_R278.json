@@ -3426,7 +3426,7 @@
     },
     {
       "path": "web/js/modules/member-sport-publication.js",
-      "sha256": "3ad2845b005f26328486c48baf4214d686c60e07f08adc9a51b9fa3b32d26883",
+      "sha256": "f9376fca8248189ddfcc643da010d0cf754d8018b0b0013056283098e95e83ce",
       "lines": 45,
       "exports": [
         {
