@@ -2774,8 +2774,8 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "8c9d06af60fcf84fa4460ba75aee99ecca3488848810c7de62be23c22bf91f91",
-      "lines": 281,
+      "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb",
+      "lines": 282,
       "exports": [
         {
           "name": "renderGroups",
@@ -2791,19 +2791,41 @@
         },
         {
           "name": "renderEnrollments",
-          "line": 229
+          "line": 230
         }
       ],
       "repositories": [
-        "accessCodes",
-        "catalog",
-        "documents",
-        "groups",
-        "kombaxMemberships",
-        "members",
-        "preenrollments",
-        "scopes",
-        "tariffs"
+        "accessCodes.get",
+        "accessCodes.rotate",
+        "catalog.disciplines",
+        "catalog.grades",
+        "documents.list",
+        "documents.upload",
+        "groups.delete",
+        "groups.list",
+        "groups.save",
+        "groups.schedules",
+        "kombaxMemberships.resolveClubLink",
+        "members.archive",
+        "members.claims",
+        "members.deactivateEnrollment",
+        "members.delete",
+        "members.enrollments",
+        "members.graduation",
+        "members.interests",
+        "members.list",
+        "members.resolveClaim",
+        "members.saveBatch",
+        "preenrollments.approve",
+        "preenrollments.cancel",
+        "preenrollments.create",
+        "preenrollments.delete",
+        "preenrollments.list",
+        "preenrollments.reject",
+        "preenrollments.reviewState",
+        "preenrollments.wait",
+        "scopes.students",
+        "tariffs.list"
       ],
       "imports": [
         "./nutrition-20236.js",
@@ -2836,7 +2858,10 @@
         "../ui/club-member-link-resolution.js",
         "../core/member-enrollment.js",
         "./enrollment-sheet-admin.js",
-        "../i18n/enrollment-sheet-copy.js"
+        "../i18n/enrollment-sheet-copy.js",
+        "./member-sport-record.js",
+        "./sport-card-organizations.js",
+        "../ui/club-card.js"
       ],
       "guide_ids": [
         "enrollments",
@@ -2932,8 +2957,8 @@
     },
     {
       "path": "web/js/modules/hq-media-portal.js",
-      "sha256": "46249b2291b88ce3934c88479c16421f4261327d684947534d66588d28f84fda",
-      "lines": 47,
+      "sha256": "0cef0da49140a37828fa53b854e2b9185d43be107428e53fd15420bec63023da",
+      "lines": 71,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -5717,7 +5742,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "403b37214f156d1dde8b3491a0e7b8c1d30865cd21c5baacfbecc7b51522ee4d"
+      "sha256": "aa6e793e43b7fa30cd52b3efefd62cddd3a53794bd82739f09d64c1d18749ecc"
     },
     {
       "path": "web/js/app.js",
