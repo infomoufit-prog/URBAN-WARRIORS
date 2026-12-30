@@ -62,12 +62,12 @@ const inquiryEmptyHelp={
  fil:'Buksan ang eligible na listing at piliin ang Humingi ng impormasyon.'
 };
 const providerInquiryCopy={
- es:['Consultas de productos','Responde a compradores · sin activar ventas'],
- en:['Product inquiries','Reply to buyers · no sales activation needed'],
- fr:['Demandes sur les produits','Répondre aux acheteurs · sans activer les ventes'],
- pt:['Consultas de produtos','Responder a compradores · sem ativar vendas'],
- it:['Richieste sui prodotti','Rispondi ai clienti · senza attivare vendite'],
- de:['Produktanfragen','Käufern antworten · ohne Verkaufsaktivierung'],
- th:['คำถามเกี่ยวกับสินค้า','ตอบผู้ซื้อ · ไม่ต้องเปิดใช้งานการขาย'],
- fil:['Mga tanong sa produkto','Sumagot sa mamimili · hindi kailangang i-enable ang benta']};
-export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return key==='providerInquiryTitle'||key==='providerInquiryDetail'?(providerInquiryCopy[locale]||providerInquiryCopy.en)[key==='providerInquiryTitle'?0:1]:key==='demoOrdersNotice'?(demoOrdersNotice[locale]||demoOrdersNotice.en):key==='inquiryEmptyHelp'?(inquiryEmptyHelp[locale]||inquiryEmptyHelp.en):key==='demoInboxNotice'?(demoInboxNotice[locale]||demoInboxNotice.en):chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};
+ es:['Consultas de productos','Responde a compradores · sin activar ventas','Necesaria para aceptar pagos directos','Comunicaciones de pedidos'],
+ en:['Product inquiries','Reply to buyers · no sales activation needed','Required to accept direct payments','Order communications'],
+ fr:['Demandes sur les produits','Répondre aux acheteurs · sans activer les ventes','Nécessaire pour accepter les paiements directs','Communications de commande'],
+ pt:['Consultas de produtos','Responder a compradores · sem ativar vendas','Necessária para aceitar pagamentos diretos','Comunicações de encomendas'],
+ it:['Richieste sui prodotti','Rispondi ai clienti · senza attivare vendite','Necessario per accettare pagamenti diretti','Comunicazioni sugli ordini'],
+ de:['Produktanfragen','Käufern antworten · ohne Verkaufsaktivierung','Erforderlich für direkte Zahlungen','Bestellkommunikation'],
+ th:['คำถามเกี่ยวกับสินค้า','ตอบผู้ซื้อ · ไม่ต้องเปิดใช้งานการขาย','จำเป็นเพื่อรับชำระเงินโดยตรง','การสื่อสารเกี่ยวกับคำสั่งซื้อ'],
+ fil:['Mga tanong sa produkto','Sumagot sa mamimili · hindi kailangang i-enable ang benta','Kailangan para tumanggap ng direktang bayad','Komunikasyon sa mga order']};
+export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return ['providerInquiryTitle','providerInquiryDetail','providerActivationRequired','providerOrderCommunications'].includes(key)?(providerInquiryCopy[locale]||providerInquiryCopy.en)[['providerInquiryTitle','providerInquiryDetail','providerActivationRequired','providerOrderCommunications'].indexOf(key)]:key==='demoOrdersNotice'?(demoOrdersNotice[locale]||demoOrdersNotice.en):key==='inquiryEmptyHelp'?(inquiryEmptyHelp[locale]||inquiryEmptyHelp.en):key==='demoInboxNotice'?(demoInboxNotice[locale]||demoInboxNotice.en):chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};

@@ -1,7 +1,7 @@
 # Escaneo de secretos del candidato integrado KOMBAX 20241
 Build: 20241
-Commit analizado: d313e2d39d098eb85077cac7f716ca6764bc9cc2
-Huella SHA256 de cobertura: 78aae7c75203d9c35069ba7771e455cff4c15b968b2f33a0a61bb912eec5ff08
+Commit analizado: 6efaaf71d3dd7c31a3275966b951d4a8e4aceb3e
+Huella SHA256 de cobertura: cb10d05830f6c0c0fad47cb6949d5cf5a4450a14571de585755f69c337f8d86e
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 8194 archivos rastreados, 7201 UTF-8 escaneados, 993 binarios/no UTF-8 inventariados; huella de 8193 archivos, excluido este informe para evitar autorreferencia.
