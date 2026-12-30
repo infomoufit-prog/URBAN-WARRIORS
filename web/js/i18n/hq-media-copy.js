@@ -116,6 +116,18 @@ Contenido|Content|Contenu|Conteúdo|Contenuto|Inhalt|เนื้อหา|Nilal
 90 días|90 days|90 jours|90 dias|90 giorni|90 Tage|90 วัน|90 araw
 Identificador que aparece al acceder|Identifier shown at sign-in|Identifiant affiché à la connexion|Identificador mostrado ao entrar|Identificativo mostrato all’accesso|Angezeigte Kennung bei Anmeldung|รหัสที่แสดงเมื่อเข้าสู่ระบบ|Identifier na ipinapakita sa sign-in
 Chus, Dot u otro agente|Chus, Dot or another agent|Chus, Dot ou autre agent|Chus, Dot ou outro agente|Chus, Dot o altro agente|Chus, Dot oder anderer Agent|Chus, Dot หรือเอเจนต์อื่น|Chus, Dot o ibang agent
+Alarmas de publicación|Publication alerts|Alertes de publication|Alertas de publicação|Avvisi di pubblicazione|Veröffentlichungswarnungen|การแจ้งเตือนโพสต์|Mga alerto sa publikasyon
+Avisos en revisión|Alerts awaiting review|Alertes à examiner|Alertas em revisão|Avvisi in revisione|Warnungen in Prüfung|การแจ้งเตือนที่ต้องตรวจสอบ|Mga alertong susuriin
+La publicación normal no se detiene. Los avisos requieren una revisión.|Normal publication is not delayed. Alerts require review.|La publication normale n’est pas retardée. Les alertes doivent être vérifiées.|A publicação normal não é atrasada. Os alertas requerem revisão.|La pubblicazione normale non è ritardata. Gli avvisi richiedono verifica.|Normale Veröffentlichungen werden nicht verzögert. Warnungen müssen geprüft werden.|การโพสต์ตามปกติไม่ล่าช้า ต้องตรวจสอบการแจ้งเตือน|Hindi inaantala ang normal na publikasyon. Kailangang suriin ang mga alerto.
+Pendiente|Pending|En attente|Pendente|In attesa|Ausstehend|รอดำเนินการ|Nakabinbin
+En revisión|Under review|En cours d’examen|Em revisão|In revisione|In Prüfung|กำลังตรวจสอบ|Sinusuri
+Escalado|Escalated|Remonté|Escalado|Segnalato|Weitergeleitet|ส่งต่อแล้ว|Na-escalate
+Bloqueado|Blocked|Bloqué|Bloqueado|Bloccato|Blockiert|ถูกบล็อก|Na-block
+Tomar revisión|Take review|Prendre en charge|Assumir revisão|Prendi in carico|Prüfung übernehmen|เริ่มตรวจสอบ|Kunin ang pagsusuri
+Revisión completada|Review completed|Examen terminé|Revisão concluída|Verifica completata|Prüfung abgeschlossen|ตรวจสอบเสร็จแล้ว|Tapos na ang pagsusuri
+No hay avisos pendientes.|No pending alerts.|Aucune alerte en attente.|Sem alertas pendentes.|Nessun avviso in attesa.|Keine ausstehenden Warnungen.|ไม่มีการแจ้งเตือนค้าง|Walang nakabinbing alerto.
+Nuevos avisos de publicación|New publication alerts|Nouvelles alertes de publication|Novos alertas de publicação|Nuovi avvisi di pubblicazione|Neue Veröffentlichungswarnungen|การแจ้งเตือนโพสต์ใหม่|Mga bagong alerto sa publikasyon
+Hay más contenido por comprobar.|More content needs checking.|D’autres contenus restent à vérifier.|Há mais conteúdo para verificar.|Altri contenuti da verificare.|Weitere Inhalte zu prüfen.|มีเนื้อหาเพิ่มเติมที่ต้องตรวจสอบ|May iba pang nilalamang susuriin.
 `.trim().split('\n').map(x=>x.split('|'));
 const langs=['es','en','fr','pt','it','de','th','fil'];
 const map=new Map(rows.map(r=>[r[0],r]));
