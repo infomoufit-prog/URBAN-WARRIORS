@@ -1,13 +1,13 @@
 name: KOMBAX 20241 member portrait isolated review
 on:
   push:
-    branches: [review/member-sport-portrait-20241-20261230]
+    branches: [review/member-sport-portrait-20241-20261230, review/member-sport-maintenance-20241-20261230]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   isolated:
-    if: github.ref == 'refs/heads/review/member-sport-portrait-20241-20261230'
+    if: github.ref == 'refs/heads/review/member-sport-portrait-20241-20261230' || github.ref == 'refs/heads/review/member-sport-maintenance-20241-20261230'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -37,7 +37,7 @@ jobs:
           node scripts/verify-build-compatibility.mjs
           node scripts/i18n-r79-full-product-audit.mjs --strict
   browser:
-    if: github.ref == 'refs/heads/review/member-sport-portrait-20241-20261230'
+    if: github.ref == 'refs/heads/review/member-sport-portrait-20241-20261230' || github.ref == 'refs/heads/review/member-sport-maintenance-20241-20261230'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
