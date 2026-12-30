@@ -5,9 +5,10 @@ const root=path.resolve(__dirname,'../web'),styles=(fs.readFileSync(path.join(ro
 const fixture=`
 window.UW_CONFIG={supabase:{url:location.origin+'/auth-fixture',anonKey:'qa-only'},release:{backendCapabilities:{}}};
 const {state}=await import('/js/core/state.js'),{repos}=await import('/js/core/repositories.js'),{renderMyShowcase,renderShowcase}=await import('/js/modules/showcase.js');
-const {backend}=await import('/js/core/backend.js');
+const {backend,client}=await import('/js/core/backend.js');
 const brand={id:'fixture-seller',nombre:'Vendedor de prueba',sujeto_tipo:'club',limite_visible:15};
 state.session={id:'fixture-account',club_id:'fixture-club',scope:'club',rol:'direccion'};
+client.session={user:{id:state.session.id},access_token:'fixture-no-network',expires_at:Math.floor(Date.now()/1000)+3600};client.fresh=async()=>client.session;
 window.qa={reads:[],writes:[],renderMyShowcase,renderShowcase,state};
 const read=async id=>{if(id!==brand.id)throw Error('wrong provider');qa.reads.push(id);return {provider:{name:brand.nombre,type:'club',subject_type:'club',subject_id:'fixture-club'},checks:{identity_verified:true,seller_verified:false,policies_accepted:false,stripe_ready:false},application:{},policies:[],seller_account:{active:false},commercial_access:{commerce_allowed:false,checkout_available:false,plan_code:'club'}}};
 repos.marketplace.sellerCenter=read;repos.payments.paymentMethodsStatus=async()=>({backend_pending:true,livemode:null});
