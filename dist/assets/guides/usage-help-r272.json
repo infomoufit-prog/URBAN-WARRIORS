@@ -546,6 +546,7 @@
       "keywords": "showcase escaparate producto servicio marca club imagen guardar compartir tienda web contacto",
       "steps": [
         "Explora fichas publicadas o abre el espacio de tu Club/Marca autorizado.",
+        "En Mi Showcase, abre Consultas de productos para atender conversaciones del catálogo publicado. No requiere activar ventas ni Stripe; Comunicaciones de pedidos es un espacio distinto. Los ejemplos DEMO no abren conversaciones reales.",
         "Crea una ficha con imagen, descripción y CTA cuando puedas gestionarlo.",
         "Publica, comparte o guarda los elementos de interés."
       ],
@@ -1143,6 +1144,7 @@
       "keywords": "showcase tienda vendedor productos catálogo ecommerce vender comprar",
       "steps": [
         "Abre Mi Showcase desde esta identidad. En Mi Marca, Pedidos y Catálogo abren únicamente la tienda de la identidad activa, si el nuevo acceso está habilitado.",
+        "En Mi Showcase, abre Consultas de productos para atender conversaciones del catálogo publicado. No requiere activar ventas ni Stripe; Comunicaciones de pedidos es un espacio distinto. Los ejemplos DEMO no abren conversaciones reales.",
         "Revisa la solicitud de vendedor y los requisitos comerciales; la cuenta o marca verificada no implica venta ni Stripe activo.",
         "Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda.",
         "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
@@ -1543,6 +1545,7 @@
       "keywords": "showcase producto material vender publicar eliminar catalogo",
       "steps": [
         "Entra en Mi Showcase de la identidad propietaria del catálogo.",
+        "En Mi Showcase, abre Consultas de productos para atender conversaciones del catálogo publicado. No requiere activar ventas ni Stripe; Comunicaciones de pedidos es un espacio distinto. Los ejemplos DEMO no abren conversaciones reales.",
         "Comprueba que la verificación y el servicio correspondiente están habilitados para esa operación.",
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",

@@ -1400,6 +1400,7 @@
         "Crea una ficha con imagen, descripción y CTA cuando puedas gestionarlo.",
         "Publica, comparte o guarda los elementos de interés.",
         "Escaparate y venta directa aparecen diferenciados. Una ficha de escaparate publicada puede recibir consultas auténticas sin Commerce; los pedidos requieren activación de venta y pago.",
+        "En Mi Showcase, abre Consultas de productos para atender conversaciones del catálogo publicado. No requiere activar ventas ni Stripe; Comunicaciones de pedidos es un espacio distinto. Los ejemplos DEMO no abren conversaciones reales.",
         "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
       ],
       "checks": [
@@ -1423,7 +1424,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "6dd0b4686e9485a7089aaea597026cd42144b205859fe5e9883f661d0f9f068a",
+          "sha256": "9109be176527a3c6e8666714d2e9fb57583ba59b07d51fd2752528569c4b923e",
           "line": 150
         },
         {
@@ -1435,6 +1436,11 @@
           "path": "web/js/modules/showcase-transfer-requests.js",
           "sha256": "9a2597e688e327dbd0ece717e6f4949c4c51e7ee206f58a2fc7dbda66bc886fe",
           "line": 10
+        },
+        {
+          "path": "web/js/modules/showcase.js",
+          "line": 764,
+          "sha256": "9109be176527a3c6e8666714d2e9fb57583ba59b07d51fd2752528569c4b923e"
         }
       ],
       "review_status": "source_reviewed"
@@ -1478,7 +1484,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "6dd0b4686e9485a7089aaea597026cd42144b205859fe5e9883f661d0f9f068a",
+          "sha256": "9109be176527a3c6e8666714d2e9fb57583ba59b07d51fd2752528569c4b923e",
           "line": 150
         }
       ],
@@ -2243,7 +2249,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "6dd0b4686e9485a7089aaea597026cd42144b205859fe5e9883f661d0f9f068a",
+          "sha256": "9109be176527a3c6e8666714d2e9fb57583ba59b07d51fd2752528569c4b923e",
           "line": 150
         },
         {
@@ -2943,6 +2949,7 @@
       "prerequisites": [],
       "steps": [
         "Abre Mi Showcase desde esta identidad. En Mi Marca, Pedidos y Catálogo abren únicamente la tienda de la identidad activa, si el nuevo acceso está habilitado.",
+        "En Mi Showcase, abre Consultas de productos para atender conversaciones del catálogo publicado. No requiere activar ventas ni Stripe; Comunicaciones de pedidos es un espacio distinto. Los ejemplos DEMO no abren conversaciones reales.",
         "Revisa la solicitud de vendedor y los requisitos comerciales; la cuenta o marca verificada no implica venta ni Stripe activo.",
         "Prepara la ficha y su documentación de seguridad cuando corresponda. Si no se confirman las capacidades, no asumas cupos ni cambies a otra tienda.",
         "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
@@ -2970,7 +2977,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "6dd0b4686e9485a7089aaea597026cd42144b205859fe5e9883f661d0f9f068a",
+          "sha256": "9109be176527a3c6e8666714d2e9fb57583ba59b07d51fd2752528569c4b923e",
           "line": 150
         },
         {
@@ -3885,7 +3892,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "6dd0b4686e9485a7089aaea597026cd42144b205859fe5e9883f661d0f9f068a",
+          "sha256": "9109be176527a3c6e8666714d2e9fb57583ba59b07d51fd2752528569c4b923e",
           "line": 150
         },
         {
@@ -3933,6 +3940,7 @@
       "prerequisites": [],
       "steps": [
         "Entra en Mi Showcase de la identidad propietaria del catálogo.",
+        "En Mi Showcase, abre Consultas de productos para atender conversaciones del catálogo publicado. No requiere activar ventas ni Stripe; Comunicaciones de pedidos es un espacio distinto. Los ejemplos DEMO no abren conversaciones reales.",
         "Comprueba que la verificación y el servicio correspondiente están habilitados para esa operación.",
         "Crea o edita el producto con sus imágenes, precio y disponibilidad; revisa antes de publicar.",
         "Para retirarlo utiliza la acción disponible sobre ese producto. La eliminación depende de tus permisos y de sus operaciones asociadas.",
@@ -3961,7 +3969,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "6dd0b4686e9485a7089aaea597026cd42144b205859fe5e9883f661d0f9f068a",
+          "sha256": "9109be176527a3c6e8666714d2e9fb57583ba59b07d51fd2752528569c4b923e",
           "line": 150
         },
         {

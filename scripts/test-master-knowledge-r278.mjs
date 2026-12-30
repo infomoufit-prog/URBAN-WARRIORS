@@ -92,4 +92,8 @@ for(const a of reviewCases){
 for(const [query,history,title] of [['Cómo creo una sesión',[], 'Sesiones y recurrencia'],['Y después',[{role:'user',content:'Cómo creo una sesión'}], 'Sesiones y recurrencia'],['Y después',[{role:'user',content:'Crear una clase personalizada sin grupo'},{role:'user',content:'Otra pregunta: cómo creo una sesión'}], 'Sesiones y recurrencia'],['Cómo creo una clase personalizada sin grupo y ejercicios',[], 'Clase personalizada: ejercicios, duración y rondas'],['Y después',[{role:'user',content:'Crear una clase personalizada sin grupo'}], 'Clase personalizada: ejercicios, duración y rondas']]){
  const t=usageHelpContent(query,{},'es',club,history,[],[])[0].text;const items=JSON.parse(t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);ok(items.some(x=>x.title===title),'session advice stays exact to intent: '+title);
 }
+// A buyer inquiry and an order are different: the seller's real inbox is independent of payment activation.
+const providerInquiryResponse=usageHelpContent('Cómo atender consultas de productos en Mi Showcase sin activar ventas',{},'es',{kind:'profile',type:'marca',verified:true,paid:true,premium:true,userId:'qa'},[],[])[0].text;
+const providerInquirySources=JSON.parse(providerInquiryResponse.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
+ok(providerInquirySources.some(x=>x.steps?.some(t=>t.includes('Consultas de productos')&&t.includes('No requiere activar ventas ni Stripe')&&t.includes('DEMO no abren conversaciones reales'))),'actual inquiry guide retrieves verified seller workflow without claiming sale or demo chat');
 console.log('PASS '+n+' master knowledge checks: sources, freshness, 170 topics, six audience layers, Owner isolation, retrieval and bounded context');

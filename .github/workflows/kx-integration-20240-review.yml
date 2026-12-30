@@ -1,4 +1,4 @@
-name: KOMBAX cumulative 20240 isolated review
+name: KOMBAX cumulative 20241 isolated review
 on:
   push:
     branches: [review/integration-20240-adaptable-20261229]
@@ -32,6 +32,14 @@ jobs:
       # Do not call any production API, deploy, install remote databases or activate paid features.
       - run: |
           node scripts/test-kombax-20084-cumulative-release.mjs
+          node scripts/test-club-fighter-delegation-isolated.mjs
+          node scripts/test-directory-web-portrait-v1.mjs
+          node scripts/test-club-fighter-portrait-transport-20241.mjs
+          node scripts/test-club-fighter-portrait-release-20241.mjs
+          node scripts/test-member-sport-portrait-20241-isolated.mjs
+          node scripts/test-member-sport-portrait-release-20241.mjs
+          node scripts/test-showcase-buyer-mode-isolated.mjs
+          node scripts/test-showcase-sale-readiness-v3-isolated.mjs
           node scripts/release-netlify-r104-3.mjs
           node scripts/test-release-safety-r307.mjs
           node scripts/verify-build-compatibility.mjs
@@ -39,7 +47,7 @@ jobs:
   browser:
     if: github.ref == 'refs/heads/review/integration-20240-adaptable-20261229'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,6 +94,15 @@ jobs:
           node scripts/test-member-sport-entry-20239-browser.cjs
           node scripts/test-assist-credential-guide-20239-browser.cjs
           node scripts/test-enrollment-sheet-20235-browser.cjs
+          node scripts/test-enrollment-pdf-pagination-20240-browser.cjs
+          node scripts/test-club-fighter-delegation-browser.cjs
+          node scripts/test-club-fighter-portrait-20241-browser.cjs
+          node scripts/test-club-member-sport-record-20237-browser.cjs
+          node scripts/test-member-sport-portrait-20241-browser.cjs
+          KX_MEMBER_PORTRAIT_WITHDRAWAL_TEST=1 node scripts/test-member-sport-record-holder-20238-browser.cjs
+          KX_MEMBER_EXTRAS_TEST=1 node scripts/test-member-sport-directory-20237-browser.cjs
+          node scripts/test-showcase-seller-next-step-browser.cjs
+          node scripts/test-showcase-assist-recovery-browser.cjs
           node scripts/test-enrollment-two-minors-browser.cjs
           node scripts/test-enrollment-pending-20236-browser.cjs
           node scripts/test-club-custom-classes-browser.cjs
