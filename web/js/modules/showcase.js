@@ -141,6 +141,13 @@ function openPrivateShowcaseRoute(){
   void renderMyShowcase();
 }
 
+// The private seller-list RPC returns categoria_id, not categoria_nombre.
+// Resolve the persisted category against the active catalogue; optional
+// product_type is a different internal classification, never a substitute.
+function sellerCategoryLabel(row){
+  const id=String(row?.categoria_id||'');if(!id)return t('showcase.analytics.uncategorized');
+  return categories.find(c=>String(c.id)===id)?.nombre||row?.categoria_nombre||t('showcase.analytics.categoryUnavailable');
+}
 const categoryIcon=slug=>icon(({equipamiento:'dumbbell',protecciones:'shield',textil:'package',nutricion:'activity',tecnologia:'settings',servicios:'users'})[slug]||'sparkles',{size:28});
 const safeExternal=url=>/^https:\/\/[^\s]+$/i.test(String(url||''))?String(url):'';
 const slugify=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
@@ -547,11 +554,16 @@ function itemEditor(brand,item=null,{commerceAllowed=true,sellerAccountActive=tr
   const commerceLocked=!commerceAllowed;
   const checkoutLocked=commerceLocked||!sellerAccountActive;
   const professional=isProfessionalProvider(brand),initialKind=professional?'professional_service':(item?.listing_kind||'product');
+  const catalogue=Array.isArray(categories)?categories.filter(c=>c?.id&&c?.nombre):[];
+  const serviceCategory=catalogue.find(c=>c.slug==='servicios');
+  const originalCategory=String(item?.categoria_id||'');
+  const categoryChoices=(professional?catalogue.filter(c=>c.slug==='servicios'):catalogue).map(c=>({value:c.id,label:c.nombre}));
+  if(originalCategory&&!categoryChoices.some(c=>String(c.value)===originalCategory))categoryChoices.push({value:originalCategory,label:t('showcase.analytics.categoryUnavailable')});
   const commonFields=[
     {name:'nombre',label:initialKind==='professional_service'?'Nombre del servicio':'Nombre',required:true,full:true},
     {name:'slug',label:'Identificador',value:item?.slug||'',help:'Opcional. Si lo dejas vacío, se genera automáticamente a partir del nombre.'},
     {name:'listing_kind',label:'Tipo de ficha',type:'select',value:initialKind,options:professional?[{value:'professional_service',label:'Servicio profesional · contacto'}]:[{value:'product',label:'Producto · marketplace'},{value:'professional_service',label:'Servicio profesional · contacto'}],help:professional?'Los perfiles profesionales publican servicios sin checkout de producto.':'Los productos pueden activar compra directa; los servicios se publican para contacto.'},
-    {name:'categoria_id',label:'Categoría',type:'select',options:categories.map(c=>({value:c.id,label:c.nombre})),value:item?.categoria_id||''},
+    {name:'categoria_id',label:'Categoría',type:'select',options:categoryChoices,placeholder:t('showcase.analytics.uncategorized'),value:professional?serviceCategory?.id||originalCategory:originalCategory,help:t('showcase.analytics.categoryOptionalNote')},
     {name:'product_type',label:initialKind==='professional_service'?'Tipo de servicio':'Tipo de producto',value:item?.product_type||'',maxLength:80,help:'Clasificación interna para catálogo y estadísticas.'},
     {name:'resumen',label:'Resumen',type:'textarea',rows:3,maxLength:320,full:true},
     {name:'descripcion',label:'Descripción completa',type:'textarea',rows:6,maxLength:3000,full:true},
@@ -596,11 +608,16 @@ function itemEditor(brand,item=null,{commerceAllowed=true,sellerAccountActive=tr
   const modal=openForm({
     title:item?'Editar ficha de Showcase':'Nueva ficha de Showcase',
     subtitle:`${brand.nombre} · ${PROVIDER_LABELS[brand.sujeto_tipo]||'Perfil'} · ${professional?'servicios profesionales sin checkout':brand.catalog_unlimited===true?'Catálogo ilimitado':LIMIT_LABELS[Number(brand.limite_visible??(managedProfileScope?0:30))]||`máximo ${Number(brand.limite_visible??(managedProfileScope?0:30))}`} `,
-    width:'860px',initial:{...(item||{}),listing_kind:initialKind,quitar_imagen:false},fields:[...commonFields,...productFields,...tailFields],submitText:item?t('common.actions.save'):sellerUI('saveDraft'),
+    width:'860px',formatError:error=>error?.code==='KX_SHOWCASE_CATEGORY_TYPE_CONFLICT'?t('showcase.analytics.categoryTypeConflict'):error?.code==='KX_SHOWCASE_CATEGORY_INVALID'?t('showcase.analytics.categoryInvalid'):humanError(error),initial:{...(item||{}),listing_kind:initialKind,categoria_id:professional?serviceCategory?.id||originalCategory:originalCategory,quitar_imagen:false},fields:[...commonFields,...productFields,...tailFields],submitText:item?t('common.actions.save'):sellerUI('saveDraft'),
     onSubmit:async v=>{
-      const uploaded=[],oldUrls=[item?.imagen_url,...gallery].filter(Boolean);
+      const uploaded=[],oldUrls=[item?.imagen_url,...gallery].filter(Boolean);let committed=false;
       try{
+        const selectedCategory=String(v.categoria_id||'');
+        const selected=catalogue.find(c=>String(c.id)===selectedCategory);
+        if(selectedCategory&&!selected&&selectedCategory!==originalCategory)throw Object.assign(new Error('Invalid catalogue category'),{code:'KX_SHOWCASE_CATEGORY_INVALID'});
         const service=professional||String(v.listing_kind)==='professional_service';
+        if(service?(!serviceCategory||selectedCategory!==String(serviceCategory.id)):selected?.slug==='servicios')throw Object.assign(new Error('Category and listing type conflict'),{code:'KX_SHOWCASE_CATEGORY_TYPE_CONFLICT'});
+        const expectedCategory=selectedCategory;
         let imagen=v.quitar_imagen?'':String(v.imagen_url??item?.imagen_url??'').trim();
         if(v.imagen_archivo){const out=await repos.kombaxShowcase.uploadImage(brand.id,v.imagen_archivo);uploaded.push(out.path);imagen=out.url;}
         if(imagen&&!safeExternal(imagen))throw new Error('La imagen principal debe ser una subida válida o una URL HTTPS.');
@@ -613,8 +630,8 @@ function itemEditor(brand,item=null,{commerceAllowed=true,sellerAccountActive=tr
         const ctaTipo=service?'contact':v.cta_tipo;
         const required=ctaTipo==='where'?v.donde_encontrar_url:(ctaTipo==='shop'||ctaTipo==='web'?v.visitar_url:'');
         if(required&&!safeExternal(required))throw new Error('La acción principal seleccionada necesita una URL HTTPS válida.');
-        const saved=await repos.kombaxShowcase.saveItem({...v,id:item?.id||null,marca_id:brand.id,slug:v.slug||slugify(v.nombre),imagen_url:imagen,galeria,moneda:'EUR',cta_tipo:ctaTipo});
-        const savedId=saved?.id||item?.id;
+        const saved=await repos.kombaxShowcase.saveItem({...v,categoria_id:expectedCategory||null,id:item?.id||null,marca_id:brand.id,slug:v.slug||slugify(v.nombre),imagen_url:imagen,galeria,moneda:'EUR',cta_tipo:ctaTipo});
+        committed=true;const savedId=saved?.id||item?.id;
         if(savedId){
           await repos.kombaxShowcase.saveListingMeta(savedId,{listing_kind:service?'professional_service':'product',product_type:v.product_type||null,sku:service?null:(v.sku||null),stock_alert_threshold:service?0:Number(v.stock_alert_threshold??3)});
           const directCommerce=service?false:(checkoutLocked?false:v.commerce_enabled===true);
@@ -623,10 +640,27 @@ function itemEditor(brand,item=null,{commerceAllowed=true,sellerAccountActive=tr
         if(savedId){void Promise.all([prewarmUserContentTranslations({contentId:savedId,contentType:'showcase_product_name',fieldName:'name',text:v.nombre||'',visibility:'public'}),prewarmUserContentTranslations({contentId:savedId,contentType:'showcase_product_summary',fieldName:'summary',text:v.resumen||'',visibility:'public'}),prewarmUserContentTranslations({contentId:savedId,contentType:'showcase_product_description',fieldName:'description',text:v.descripcion||'',visibility:'public'})]);}
         const retained=new Set([imagen,...galeria].filter(Boolean));
         await repos.kombaxShowcase.removeOwnedImages(oldUrls.filter(u=>!retained.has(u))).catch(()=>{});
-        toast(service?'Servicio guardado. Se publicará como ficha de contacto, sin checkout.':'Producto guardado. Pulsa Publicar para hacerlo visible en Marketplace.');await renderManagement(brand.id);
-      }catch(error){for(const path of uploaded)await repos.kombaxShowcase.removeUploadedImage(path).catch(()=>{});throw error;}
+        // A successful mutation is not enough to confirm the category shown on reentry.
+        // Read the same scoped, authoritative seller list used by My Showcase.
+        // If readback fails, do not repeat a committed creation or claim success.
+        let categoryConfirmed=false;
+        try{const rows=await repos.kombaxShowcase.myItems(brand.id,200);const exact=(Array.isArray(rows)?rows:[]).filter(row=>String(row.id)===String(savedId)&&String(row.marca_id)===String(brand.id));categoryConfirmed=exact.length===1&&String(exact[0].categoria_id||'')===expectedCategory;}catch{}
+        if(categoryConfirmed)toast(service?'Servicio guardado. Se publicará como ficha de contacto, sin checkout.':'Producto guardado. Pulsa Publicar para hacerlo visible en Marketplace.');
+        else toast(t('showcase.analytics.categoryReadbackUnconfirmed'),'warning');
+        await renderManagement(brand.id);
+      }catch(error){
+        // Once the base mutation is confirmed the uploaded files may already
+        // be referenced by the saved item. Never delete or invite re-creation
+        // because a later metadata/Commerce/readback/view step failed.
+        if(committed){toast(t('showcase.analytics.categoryPartialSaved'),'warning');try{await renderManagement(brand.id);}catch{}return;}
+        for(const path of uploaded)await repos.kombaxShowcase.removeUploadedImage(path).catch(()=>{});throw error;
+      }
     }
   });
+  const kindInput=modal.form.elements.listing_kind,categoryInput=modal.form.elements.categoria_id;
+  // Changing the type is an explicit user choice. Reflect the canonical
+  // service category visibly; selecting a category alone never changes type.
+  kindInput?.addEventListener('change',()=>{if(kindInput.value==='professional_service'&&serviceCategory)categoryInput.value=String(serviceCategory.id);else if(kindInput.value==='product'&&serviceCategory&&categoryInput.value===String(serviceCategory.id))categoryInput.value='';});
   groupSellerEditorFields(modal.form,{professional});
 }
 
@@ -803,7 +837,7 @@ async function renderManagement(selectedBrandId='',section=''){
   const box=document.getElementById('showcase-managed-items');
   try{
     const rows=await repos.kombaxShowcase.myItems(brand.id,managementLimit);if(!active()||!box?.isConnected)return;const inventoryMap=new Map((dashboard?.inventory||[]).map(x=>[String(x.id),x])),analyticsMap=new Map((analytics?.products||[]).map(x=>[String(x.id),x]));
-    box.innerHTML=rows.length?`${sellerCatalogControlsHtml()}<div class="showcase-manage-list kx-r77-product-list">${rows.map(x=>{const inv=inventoryMap.get(String(x.id))||x,perf=analyticsMap.get(String(x.id))||{},service=isProfessionalService(x),image=safeExternal(x.imagen_url);return `<article class="kx-showcase-product-row" data-kx-catalog-state="${esc(x.estado)}" data-kx-catalog-search="${esc([x.nombre,x.sku].filter(Boolean).join(' '))}"><div class="kx-showcase-product-thumb">${image?`<img ${mediaFrameAttrs(x.imagen_presentacion||{},'product')} src="${esc(image)}" alt="${esc(x.nombre)}">`:`<span>${icon(service?'users':'package',{size:26})}</span>`}</div><div class="kx-showcase-product-info"><span class="page-kicker">${service?t('showcase.products.service'):t('showcase.products.product')} · ${esc(x.estado)}${x.destacado?` · ${esc(t('showcase.products.featured'))}`:''}</span>${marketModeHtml(service||!x.commerce_enabled?'showcase':x.seller_account_active===true&&x.precio_venta!=null&&x.stock!==0?'sale':'sale_pending')}<strong>${esc(x.nombre)}</strong><small>${esc(x.product_type||x.categoria_nombre||t('showcase.analytics.uncategorized'))} · ${service?t('showcase.products.contactOnly'):`${stockStatusLabel(inv.stock_status)}${x.sku?` · SKU ${esc(x.sku)}`:''}`} · ${dtFmt(x.actualizado_en)}</small></div><div class="kx-showcase-product-performance"><span><small>${esc(t('showcase.analytics.units'))}</small><b>${Number(perf.units??inv.units_sold??0)}</b></span><span><small>${esc(t('showcase.analytics.views'))}</small><b>${Number(perf.views||0)}</b></span><span><small>${esc(t('showcase.analytics.revenue'))}</small><b>${money((Number(perf.revenue_minor??inv.gmv_minor)||0)/100)}</b></span><span><small>${esc(t('showcase.analytics.stock'))}</small><b>${service?'—':(x.stock??inv.stock??'—')}</b></span></div><div class="row-actions">${x.imagen_url?`<button class="btn btn-ghost btn-sm" data-showcase-frame="${esc(x.id)}">${esc(t('showcase.products.adjustImage'))}</button>`:''}${Array.isArray(x.galeria)&&x.galeria.filter(Boolean).length?`<button class="btn btn-ghost btn-sm" data-showcase-gallery-frame="${esc(x.id)}">${esc(t('showcase.products.adjustGallery'))}</button>`:''}<button class="btn btn-ghost btn-sm" data-showcase-edit="${esc(x.id)}">${esc(t('common.actions.edit'))}</button>${x.estado==='publicado'&&!service?`<button class="btn btn-showcase btn-sm" data-showcase-promote="${esc(x.id)}">${esc(t('showcase.products.promote'))}</button>`:''}${x.estado==='publicado'?`<button class="btn btn-ghost btn-sm" data-showcase-state="archivado" data-showcase-id="${esc(x.id)}">${esc(t('showcase.products.archive'))}</button>`:x.estado==='retirado'?`<span class="kx-retired-label">${esc(t('showcase.products.retiredHistory'))}</span>`:`<button class="btn btn-primary btn-sm" data-showcase-state="publicado" data-showcase-id="${esc(x.id)}">${esc(x.estado==='fuera_capacidad'?t('showcase.products.reactivate'):t('showcase.products.publish'))}</button>`}<button class="btn btn-danger btn-sm" data-showcase-delete="${esc(x.id)}">${icon('trash',{size:14})} ${esc(t('common.actions.delete'))}</button></div></article>`;}).join('')}</div>${rows.length>=managementLimit&&managementLimit<200?`<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-showcase-management">${esc(t('showcase.products.loadOlder'))}</button></div>`:''}`:empty(t('showcase.products.emptyTitle'),professional?t('showcase.products.emptyProfessional'):t('showcase.products.emptyProduct'));
+    box.innerHTML=rows.length?`${sellerCatalogControlsHtml()}<div class="showcase-manage-list kx-r77-product-list">${rows.map(x=>{const inv=inventoryMap.get(String(x.id))||x,perf=analyticsMap.get(String(x.id))||{},service=isProfessionalService(x),image=safeExternal(x.imagen_url);return `<article class="kx-showcase-product-row" data-kx-catalog-state="${esc(x.estado)}" data-kx-catalog-search="${esc([x.nombre,x.sku,sellerCategoryLabel(x),x.product_type].filter(Boolean).join(' '))}"><div class="kx-showcase-product-thumb">${image?`<img ${mediaFrameAttrs(x.imagen_presentacion||{},'product')} src="${esc(image)}" alt="${esc(x.nombre)}">`:`<span>${icon(service?'users':'package',{size:26})}</span>`}</div><div class="kx-showcase-product-info"><span class="page-kicker">${service?t('showcase.products.service'):t('showcase.products.product')} · ${esc(x.estado)}${x.destacado?` · ${esc(t('showcase.products.featured'))}`:''}</span>${marketModeHtml(service||!x.commerce_enabled?'showcase':x.seller_account_active===true&&x.precio_venta!=null&&x.stock!==0?'sale':'sale_pending')}<strong>${esc(x.nombre)}</strong><small>${esc(sellerCategoryLabel(x))}${x.product_type?` · ${esc(x.product_type)}`:''} · ${service?t('showcase.products.contactOnly'):`${stockStatusLabel(inv.stock_status)}${x.sku?` · SKU ${esc(x.sku)}`:''}`} · ${dtFmt(x.actualizado_en)}</small></div><div class="kx-showcase-product-performance"><span><small>${esc(t('showcase.analytics.units'))}</small><b>${Number(perf.units??inv.units_sold??0)}</b></span><span><small>${esc(t('showcase.analytics.views'))}</small><b>${Number(perf.views||0)}</b></span><span><small>${esc(t('showcase.analytics.revenue'))}</small><b>${money((Number(perf.revenue_minor??inv.gmv_minor)||0)/100)}</b></span><span><small>${esc(t('showcase.analytics.stock'))}</small><b>${service?'—':(x.stock??inv.stock??'—')}</b></span></div><div class="row-actions">${x.imagen_url?`<button class="btn btn-ghost btn-sm" data-showcase-frame="${esc(x.id)}">${esc(t('showcase.products.adjustImage'))}</button>`:''}${Array.isArray(x.galeria)&&x.galeria.filter(Boolean).length?`<button class="btn btn-ghost btn-sm" data-showcase-gallery-frame="${esc(x.id)}">${esc(t('showcase.products.adjustGallery'))}</button>`:''}<button class="btn btn-ghost btn-sm" data-showcase-edit="${esc(x.id)}">${esc(t('common.actions.edit'))}</button>${x.estado==='publicado'&&!service?`<button class="btn btn-showcase btn-sm" data-showcase-promote="${esc(x.id)}">${esc(t('showcase.products.promote'))}</button>`:''}${x.estado==='publicado'?`<button class="btn btn-ghost btn-sm" data-showcase-state="archivado" data-showcase-id="${esc(x.id)}">${esc(t('showcase.products.archive'))}</button>`:x.estado==='retirado'?`<span class="kx-retired-label">${esc(t('showcase.products.retiredHistory'))}</span>`:`<button class="btn btn-primary btn-sm" data-showcase-state="publicado" data-showcase-id="${esc(x.id)}">${esc(x.estado==='fuera_capacidad'?t('showcase.products.reactivate'):t('showcase.products.publish'))}</button>`}<button class="btn btn-danger btn-sm" data-showcase-delete="${esc(x.id)}">${icon('trash',{size:14})} ${esc(t('common.actions.delete'))}</button></div></article>`;}).join('')}</div>${rows.length>=managementLimit&&managementLimit<200?`<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-showcase-management">${esc(t('showcase.products.loadOlder'))}</button></div>`:''}`:empty(t('showcase.products.emptyTitle'),professional?t('showcase.products.emptyProfessional'):t('showcase.products.emptyProduct'));
     // A published database row can still be excluded from the public explorer.
     // Explain the current catalogue filter without changing moderation or commerce eligibility.
     for(const row of rows.filter(x=>x.estado==='publicado')){

@@ -1424,7 +1424,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
+          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
           "line": 150
         },
         {
@@ -1440,7 +1440,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 764,
-          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4"
+          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
         }
       ],
       "review_status": "source_reviewed"
@@ -1484,7 +1484,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
+          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
           "line": 150
         }
       ],
@@ -1514,7 +1514,8 @@
         "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
         "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación, destinatarios y canales públicos opcionales. Se abre automáticamente si falta un dato obligatorio. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
-        "En Archivo documental → Expedientes de alumnos, el filtro Inscripción asociación incluye las hojas de inscripción generadas y los documentos subidos de ese tipo. Busca por alumno o documento, y distingue pendiente de firma de firmado; cada PDF firmado conserva sus bytes originales."
+        "En Archivo documental → Expedientes de alumnos, el filtro Inscripción asociación incluye las hojas de inscripción generadas y los documentos subidos de ese tipo. Busca por alumno o documento, y distingue pendiente de firma de firmado; cada PDF firmado conserva sus bytes originales.",
+        "En Archivo documental elige Subir documento de entidad para facturas, gastos y fiscalidad, o Subir documento de alumno para un expediente personal. En los documentos de entidad elige la categoría y filtra por ella. Si un documento antiguo figura como Otro, Dirección puede revisar su contenido y elegir Copiar y clasificar en documentos de entidad; no se cambia el original ni se copia por el título. Comprueba los estados para no duplicar."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1538,7 +1539,7 @@
         {
           "path": "web/js/modules/documents.js",
           "line": 39,
-          "sha256": "4977aa6ee992d239ba8fb15860836b0f065fa12cbcb18b4c393383852ec5f08c"
+          "sha256": "98057d0dfa8fed73fbeaf4c0ed9421cf644d40af75334c7554b2fa4221c4474c"
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -1547,7 +1548,7 @@
         },
         {
           "path": "web/js/modules/entity-documents.js",
-          "sha256": "8762855ba2406c3782ee5a454a9d97df1532282d3e00e380bbeb6cfde99e1d58",
+          "sha256": "cce7421d5a229b9652f82480d8e35470aefd170a7d9dd97a4f6d3df42dac3552",
           "line": 20
         },
         {
@@ -2250,7 +2251,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
+          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
           "line": 150
         },
         {
@@ -2956,7 +2957,8 @@
         "Publicar, vender y cobrar dependen de la verificación y del servicio activo. Pedidos y tesorería requieren permisos económicos.",
         "Pedidos y tesorería: revisa estado real de pago, reembolso y documentación. La factura borrador PDF no es una factura fiscal SIF; no se emite por el mero intento de pago. Si cambias de contexto, reabre el pedido de la identidad correcta.",
         "El catálogo y las consultas de escaparate son independientes de activar Commerce o Stripe. La venta directa y el seguimiento financiero requieren los permisos correspondientes.",
-        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor."
+        "Si el proveedor exacto está verificado y aparece Solicitar transferencia, el comprador puede crear una solicitud formal de revisión de precio y disponibilidad y el vendedor aceptarla o rechazarla. El comprador puede consultar el estado y cancelarla. Aceptación no reserva stock ni es cobro. No se muestran instrucciones bancarias ni se emite justificante mientras el pago por transferencia no esté habilitado y conciliado por el proveedor.",
+        "En Nuevo borrador de Mi Showcase, elige una categoría activa, guarda y verifica la categoría al volver a Editar. Si el guardado se confirma pero la categoría no se puede comprobar, reabre el mismo borrador; no crees otro."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2978,7 +2980,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
+          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
           "line": 150
         },
         {
@@ -3893,7 +3895,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
+          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
           "line": 150
         },
         {
@@ -3970,7 +3972,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
+          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
           "line": 150
         },
         {
@@ -4242,7 +4244,7 @@
         },
         {
           "path": "web/js/modules/entity-documents.js",
-          "sha256": "8762855ba2406c3782ee5a454a9d97df1532282d3e00e380bbeb6cfde99e1d58",
+          "sha256": "cce7421d5a229b9652f82480d8e35470aefd170a7d9dd97a4f6d3df42dac3552",
           "line": 27
         },
         {

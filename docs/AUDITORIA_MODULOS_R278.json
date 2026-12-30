@@ -986,8 +986,8 @@
     },
     {
       "path": "web/js/modules/documents.js",
-      "sha256": "4977aa6ee992d239ba8fb15860836b0f065fa12cbcb18b4c393383852ec5f08c",
-      "lines": 110,
+      "sha256": "98057d0dfa8fed73fbeaf4c0ed9421cf644d40af75334c7554b2fa4221c4474c",
+      "lines": 113,
       "exports": [
         {
           "name": "renderDocuments",
@@ -1074,8 +1074,8 @@
     },
     {
       "path": "web/js/modules/entity-documents.js",
-      "sha256": "8762855ba2406c3782ee5a454a9d97df1532282d3e00e380bbeb6cfde99e1d58",
-      "lines": 86,
+      "sha256": "cce7421d5a229b9652f82480d8e35470aefd170a7d9dd97a4f6d3df42dac3552",
+      "lines": 106,
       "exports": [
         {
           "name": "canFiscalArchive",
@@ -4960,8 +4960,8 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
-      "lines": 908,
+      "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
+      "lines": 942,
       "exports": [
         {
           "name": "openSellerCenter",
@@ -5753,11 +5753,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "77ff1b8c4c84d6196c8e3ae90b4943c96845f7f991724c77d6a722424517c1eb"
+      "sha256": "573c513bf60337df4ccabfcbeaad7164d959968e6f08ddb1b8d1bd743bf64efa"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "90c5935bc15ae3ebe1adcb0471dc438c0e3a5b115698a9e02f6d5256ad6aaf35"
+      "sha256": "573c513bf60337df4ccabfcbeaad7164d959968e6f08ddb1b8d1bd743bf64efa"
     }
   ]
 }

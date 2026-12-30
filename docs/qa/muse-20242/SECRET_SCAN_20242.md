@@ -1,8 +1,8 @@
 # Escaneo de secretos del candidato KOMBAX 20242
 Build: 20242
-Commit analizado: f5faf0eae56bf1fa9dda0bcd6a40d97234cac469
-Árbol analizado: d58b869d907b156a6427a642081d4f288dd097c3
-Huella SHA256 de cobertura: e5cee53a8fd779ecdaf1d5821b790631ef6b4b2fedca494afb122afe2aa86609
+Commit analizado: 32296229d3539e18488e6fb256aef599a88b32ba
+Árbol analizado: 7a66ab9cbc76d2db489a9095d5c545324c46d002
+Huella SHA256 de cobertura: 7a98cb98312cc16dc5b8e6e84137026a76a3b8c860d2792885b0bc626db23099
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 8218 archivos rastreados, 7222 texto y 996 binarios/no UTF-8. Excluido este informe para evitar autorreferencia.
