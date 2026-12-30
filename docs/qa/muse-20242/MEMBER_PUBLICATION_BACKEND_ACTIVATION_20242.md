@@ -1,0 +1,15 @@
+# Member sports directory: backend activation on 20242
+
+30 Dec 2026 20:48 Madrid. Authorization: Bryan 20:42:42. Base production commit `7c7e6c4764e728d28d514d6768eae413b8e126be`, runtime build 20242. No frontend or Netlify deployment, no change to age policy. Supabase applied migration `kx_20242_member_publication_adult_activation` successfully. Source: `supabase/deploy/core_2027_member_publication_activation_20242_REVIEW.sql` (review commit `a8b0df9377b559cfd064e0ea2e740cb8d5254183`). This is already applied; do not re-run.
+
+## Root cause and scope
+The independent linked-adult member sports directory was installed, but four server configs were OFF although production frontend flags are ON. Existing `member_transition_ready` and directory publication require an active linked student, exact current authorization, approved documentary or prior verified adult proof, matching saved record revision, manager scope, no duplicate canonical athlete. No Competidor identity is required for the member path. The legacy Competidor path remains independent. 16–17 remain private; junior directory and new age policy are not activated.
+
+## Evidence
+- 29 exact function body hashes compared against deployed SQL, matching privileges and security-definer attributes; 14 RLS tables and 3 private views direct anon/auth/service access denied. Existing query functions use member projection and legacy guards. Guarded transaction enabled only `member_adult_evidence_config`, `sport_doc_age_config`, `member_sport_transition_config`, `member_directory_config`.
+- Readback: all four ON, three independent portrait switches OFF, four existing records unchanged, zero candidates, public member rows, age evidence, referrals. No publication or grant fabricated.
+- Exact base isolated SQL: 28 private member, 42 adult reuse, 43 documentary age, 38 transition, 54 projection, 60 portrait; legacy delegation 133 and federation 86, 27 model contract. Browser 16 widths total on synthetic backend, including actual anonymous directory UI, member save/publish/revoke form, both age-review UIs. Physical PWA and real eligible DEMO workflow not certified.
+- Real HTTP anonymous API search confirmed old fictional DEMO ALEX NORTE remains visible; not a new member publication. New eligible student QA requested in HQ notice `9778932f-7c7b-48c9-a2fc-a7d58cb87293`, only if prior legitimate demo evidence exists. No documents/real account or money used.
+
+## Rollback
+If any regression warrants authorized rollback, within a single transaction set `member_directory_config.enabled=false` first, then `member_sport_transition_config.enabled=false`, then `sport_doc_age_config.enabled=false` and `member_adult_evidence_config.enabled=false`, individually only singleton rows, read back state and zero visible member projection. Do not delete records, evidence, audits or historical migrations. Keep private record editing and independent portrait maintenance unchanged. No general role or visibility expansion and no automatic publication. Existing frontend can show unavailable status without deploying.
