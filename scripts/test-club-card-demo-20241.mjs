@@ -25,5 +25,5 @@ assert.equal(createHash('sha256').update(bytes).digest('hex'),clubCardDemoFixtur
 assert.equal(await demoFixtureMatches(new File([bytes],'demo.png',{type:'image/png'})),true);
 assert.equal(await demoFixtureMatches(new File([bytes,Buffer.from('x')],'other.png',{type:'image/png'})),false);
 assert.equal(await demoFixtureMatches(new File([bytes],'demo.jpg',{type:'image/jpeg'})),false);
-for(const locale of ['es','en','fr','pt','it','de','th','fil'])for(let i=0;i<15;i++)assert.ok(clubCardDemoCopy(i,locale));
+for(const locale of ['es','en','fr','pt','it','de','th','fil'])for(let i=0;i<21;i++)assert.ok(clubCardDemoCopy(i,locale));
 console.log('PASS DEMO roles, strict fixture hash, local state, 8 languages, all real QR formats rejected');

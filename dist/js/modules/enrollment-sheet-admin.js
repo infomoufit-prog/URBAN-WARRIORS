@@ -53,8 +53,15 @@ function bindSettingsValidation(form){
 }
 const stateLabel=x=>({pending:C.pending,expired:C.expired,signed:C.signed,cancelled:C.cancelled})[x]||C.dash;
 const isPending=r=>['pending','expired'].includes(r?.state);
+// These are native enrollment records, not uploaded files. Their metadata participates
+// in the student-document filter without copying them into the upload table or changing evidence.
+function archiveFilterAttrs(r,all){
+ if(!all||!(r.state==='signed'||isPending(r)))return '';
+ const search=[r.member_name,r.title,C.title,'Inscripción asociación',stateLabel(r.state)].filter(Boolean).join(' ').toLowerCase();
+ return ' data-doc-row data-doc-enrollment data-search="'+e(search)+'" data-type="inscripcion_asociacion" data-status="vigente" data-doc-member="'+e(r.member_id||'')+'" data-doc-signed="'+(r.state==='signed'?'true':'false')+'"';
+}
 function listHtml(rows,{all=false,pendingMode=false,host=false}={}){
- return rows.length?rows.map(r=>'<div class="es-record"><strong>'+e(r.title)+'</strong><span class="es-muted">'+e((all?r.member_name+' · ':'')+(pendingMode&&r.state==='expired'?C.expiredPending:stateLabel(r.state))+' · '+dateES(r.signed_at||r.prepared_at))+'</span><div class="es-actions">'+(r.state==='signed'?(host?'':btn(C.pdf,'pdf',r.id)):pendingMode&&isPending(r)?btn(C.resume,'resume',r.id)+btn(C.preview,'preview',r.id)+(all?'':btn(C.cancelDocument,'cancel',r.id)):r.state==='pending'?btn(C.preview,'preview',r.id)+(all?'':btn(C.cancelPending,'cancel',r.id)):'')+'</div></div>').join(''):'<p class="es-muted">'+e(C.none)+'</p>';
+ return rows.length?rows.map(r=>'<div class="es-record"'+archiveFilterAttrs(r,all)+'><strong>'+e(r.title)+'</strong><span class="es-muted">'+e((all?C.title+' · '+r.member_name+' · ':'')+(pendingMode&&r.state==='expired'?C.expiredPending:stateLabel(r.state))+' · '+dateES(r.signed_at||r.prepared_at))+'</span><div class="es-actions">'+(r.state==='signed'?(host?'':btn(C.pdf,'pdf',r.id)):pendingMode&&isPending(r)?btn(C.resume,'resume',r.id)+btn(C.preview,'preview',r.id)+(all?'':btn(C.cancelDocument,'cancel',r.id)):r.state==='pending'?btn(C.preview,'preview',r.id)+(all?'':btn(C.cancelPending,'cancel',r.id)):'')+'</div></div>').join(''):'<p class="es-muted">'+e(C.none)+'</p>';
 }
 function saveFailureMessage(err){const m=String(err?.message||'');return m.includes('DOB_REQUIRED')?C.dobError:m.includes('GUARDIAN_REQUIRED')?C.guardianError:m.includes('ENROLLMENT_SHEET_CONFLICT')?C.conflictError:m.includes('ENROLLMENT_SHEET_DENIED')?C.permissionError:m.includes('ENROLLMENT_SHEET_LIMIT')?C.limitError:m.includes('ENROLLMENT_SHEET_INVALID')?C.invalidError:C.unconfirmedError;}
 function verifiedRecord(value,id){if(value?.id!==id||!value.snapshot||!/^[a-f0-9]{64}$/.test(value.snapshot_hash||''))throw Error('ENROLLMENT_SHEET_INTEGRITY');return value;}
@@ -147,15 +154,26 @@ export async function openEnrollmentSheet(memberId,{onChanged=()=>{},host=null,i
 export async function mountEnrollmentSheetArchive(host){
  if(!host||!enrollmentSheetAllowed())return;
  const clubId=state.session.club_id,current=scope(host),pendingMode=releaseReady('enrollmentPending20236');
+ const notify=()=>{if(current())host.dispatchEvent(new Event('kx:enrollment-archive-updated',{bubbles:true}));};
+ host.dataset.esArchiveState='loading';notify();
  try{
   let rows=await rpc(pendingMode?'pending_list':'list',{p_club:clubId,p_member:null},current);
-  if(!Array.isArray(rows)||!current())return;
+  if(!current())return;if(!Array.isArray(rows))throw Error('ENROLLMENT_SHEET_LIST');
   host.innerHTML='<section class="card kx-enrollment-sheet"><h3>'+e(pendingMode?C.pendingArchiveTitle:C.archiveTitle)+'</h3><p class="es-muted">'+e(pendingMode?C.pendingArchiveLead:C.archiveLead)+'</p>'+listHtml(rows,{all:true,pendingMode})+(pendingMode?'<div class="es-actions">'+btn(C.reload,'reload')+'</div>':'')+'</section>';
+  host.dataset.esArchiveState='ready';notify();
   host.onclick=async ev=>{
    const b=ev.target.closest('[data-es-action]');if(!b||!current())return;const action=b.dataset.esAction;if(action==='reload'&&pendingMode){await mountEnrollmentSheetArchive(host);return;}if(!['pdf','preview','resume'].includes(action))return;const row=rows.find(x=>x.id===b.dataset.id&&(action==='pdf'?x.state==='signed':pendingMode&&isPending(x)));
    if(!row||!uuid(row.member_id))return;b.disabled=true;
    try{if(action==='resume'){await openEnrollmentSheet(row.member_id,{resumeId:row.id,isCurrent:current,onChanged:()=>mountEnrollmentSheetArchive(host)});return;}const r=verifiedRecord(await rpc('get',{p_club:clubId,p_member:row.member_id,p_id:row.id},current),row.id);if(action==='pdf'?r.state!=='signed':!isPending(r))throw Error('ENROLLMENT_SHEET_UNAVAILABLE');await showPdf({record:r,clubId,memberId:row.member_id,current,archive:action==='pdf'});}
    catch{if(current())toast(C.error,'error');}finally{if(current())b.disabled=false;}
   };
- }catch{/* Old backend: ordinary archive stays available; no fabricated enrollment records. */}
+ }catch{
+  // A read failure must not look like there are zero enrollments. The ordinary archive
+  // remains usable, and the same authorized read can be retried without creating a record.
+  if(!current())return;
+  host.dataset.esArchiveState='error';host.style.display='';
+  host.innerHTML='<section class="card kx-enrollment-sheet"><h3>'+e(pendingMode?C.pendingArchiveTitle:C.archiveTitle)+'</h3><p role="status">'+e(C.error)+'</p><div class="es-actions">'+btn(C.reload,'reload')+'</div></section>';
+  host.onclick=ev=>{if(current()&&ev.target.closest('[data-es-action=reload]'))mountEnrollmentSheetArchive(host);};
+  notify();
+ }
 }

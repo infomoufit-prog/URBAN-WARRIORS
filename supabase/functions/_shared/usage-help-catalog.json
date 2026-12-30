@@ -114,7 +114,7 @@
         "Edita únicamente los campos permitidos por tu rol.",
         "KOMBAX Sport ID es personal: cada titular elegible lo solicita desde Mi perfil o Mis espacios. En Alumnos el club gestiona únicamente su carnet privado y las propuestas deportivas autorizadas.",
         "En gestión de alumnos prepara altas o revisa archivos; compara las fichas y los posibles duplicados antes de confirmar.",
-        "En Personas → Alumnos, Dirección o Coordinación puede elegir Probar carnet DEMO: descarga la imagen ficticia y súbela, personaliza el diseño, emite una muestra, comprueba el QR de prueba y usa Imprimir / guardar PDF. La muestra indica DEMO · SIN VALIDEZ en ambas caras. Guarda solo las opciones ficticias en la sesión del navegador, no una foto personal, ficha real, autorización, QR válido ni entrada.",
+        "En Personas → Alumnos, Dirección o Coordinación puede elegir Probar carnet DEMO: descarga la imagen ficticia y súbela, personaliza el diseño, emite una muestra, comprueba el QR de prueba y usa Descargar PDF o Imprimir. La muestra indica DEMO · SIN VALIDEZ en ambas caras. Guarda solo las opciones ficticias en la sesión del navegador, no una foto personal, ficha real, autorización, QR válido ni entrada. Puedes salir y regresar al mismo club durante la sesión: se restaura la imagen ficticia y la muestra, nunca se guardan fotos personales en el modo DEMO.",
         "Assist no convierte una propuesta de alta en una ficha guardada hasta ejecutar el formulario autorizado.",
         "En Alumnos, Carnet privado del club permite escoger un socio activo del propio club, revisar consentimiento, disciplina, grupo y grado y personalizar el diseño. Solo aparece con permisos y capacidad habilitada. No es el Sport ID físico KOMBAX ni el carnet público de deportista.",
         "El adulto titular debe autorizar; para un menor, solo tutor legal verificado y vínculo vigente con consentimiento específico. El permiso de recogida o una solicitud pendiente no equivalen a tutela legal. Owner revisa evidencia externa por persona autorizada; no se verifica automáticamente un documento.",
@@ -606,7 +606,8 @@
         "En el archivo del club, el texto seleccionable de un PDF se extrae localmente, se revisa antes de guardar y se puede retirar del índice. Los escaneos sin texto requieren OCR todavía no habilitado.",
         "Elige Facturas, Gastos, Fiscalidad, Federativas, Subvenciones u Otro. El archivo interno no es público.",
         "Busca por nombre, proveedor, proyecto y, cuando se haya indexado, texto del PDF autorizado.",
-        "Archivar, restaurar y sustituir conservan el historial; verifica el alcance antes de descargar."
+        "Archivar, restaurar y sustituir conservan el historial; verifica el alcance antes de descargar.",
+        "En Archivo documental → Expedientes de alumnos, el filtro Inscripción asociación incluye las hojas de inscripción generadas y los documentos subidos de ese tipo. Busca por alumno o documento, y distingue pendiente de firma de firmado; cada PDF firmado conserva sus bytes originales."
       ],
       "rules": [
         "El acceso documental está restringido a roles administrativos autorizados."
@@ -1527,7 +1528,7 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
-        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe."
+        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe. Al cerrar y reabrir el producto o entrar en Mis consultas o Mensajería, puedes recuperar el ejemplo durante la misma sesión de la página. No se conserva el texto introducido, no se envía al vendedor y se borra al recargar o cambiar de cuenta."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

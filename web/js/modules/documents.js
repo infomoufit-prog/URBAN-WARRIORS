@@ -48,7 +48,7 @@ export async function renderDocuments(){
     const rows=docs.map(d=>{
       const m=memberMap.get(d.socio_id)||{};
       const search=`${m.nombre||''} ${m.apellidos||''} ${d.nombre||''} ${typeLabel(d.tipo)} ${d.observaciones||''}`.toLowerCase();
-      return `<tr data-doc-row data-search="${esc(search)}" data-status="${esc(d.estado||'vigente')}" data-type="${esc(d.tipo||'otro')}">
+      return `<tr data-doc-row data-search="${esc(search)}" data-status="${esc(d.estado||'vigente')}" data-type="${esc(d.tipo||'otro')}" data-doc-member="${esc(d.socio_id||'')}" data-doc-signed="${d.firmado?'true':'false'}">
         <td><strong>${esc(m.apellidos||'')}, ${esc(m.nombre||'')}</strong></td>
         <td><strong ${contentTranslationAttrs({contentId:d.id,contentType:'document_description',fieldName:'name',sourceLocale:d.source_locale||d.idioma||'',visibility:'private',auto:false})}>${esc(d.nombre)}</strong><br><small>${esc(typeLabel(d.tipo))}</small></td>
         <td>${dateFmt(d.fecha_documento||d.creado_en)}</td>
@@ -60,18 +60,43 @@ export async function renderDocuments(){
     });
     setMainHtml(`${pageHeader('Archivo documental','Expedientes privados de inscripción, contratos, autorizaciones y documentación de alumnos',can?`<a class="btn btn-ghost" href="#archive">Histórico</a><button class="btn btn-primary" id="new-document">${icon('upload',{size:16})} Subir documento</button>`:'','Secretaría · Expedientes')}
       ${migrationAssistBanner({title:'¿Tienes carpetas, fichas o documentos que migrar?',body:'Sube Excel, CSV, PDF o imágenes a KOMBAX Migrations. La IA asistida organiza el contenido por lotes y te muestra una vista previa antes de importar.'})}
-      <div class="metrics"><div class="metric"><span>Documentos</span><strong>${docs.length}</strong><small>expediente digital</small></div><div class="metric"><span>Vigentes</span><strong>${active.length}</strong><small>no archivados</small></div><div class="metric"><span>Firmados</span><strong>${signed}</strong><small>confirmados</small></div><div class="metric"><span>Alumnos</span><strong>${new Set(docs.map(d=>d.socio_id)).size}</strong><small>con documentación</small></div></div>
-      <div class="filter-bar"><input id="doc-search" type="search" placeholder="Buscar alumno, documento u observaciones…"><select id="doc-type"><option value="">Todos los tipos</option>${TYPES.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select><select id="doc-status"><option value="vigente" ${documentStatusFilter==='vigente'?'selected':''}>Vigentes</option><option value="" ${documentStatusFilter===''?'selected':''}>Todos los estados</option><option value="archivado" ${documentStatusFilter==='archivado'?'selected':''}>Archivados</option><option value="sustituido" ${documentStatusFilter==='sustituido'?'selected':''}>Sustituidos</option></select><span class="badge badge-neutral" id="doc-count">${docs.length} archivos</span></div>
-      ${entityDocumentsCard()}<div id="enrollment-sheet-archive"></div>
-      ${card('Expedientes',`${rows.length?table(['Alumno','Documento','Fecha','Firma','Estado','Visibilidad','Acciones'],rows):empty('Archivo vacío','Sube la inscripción física o documentación de un alumno para crear su expediente digital.')}${docs.length>=documentLimit&&documentLimit<500?'<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-documents">Cargar documentos anteriores</button></div>':''}`)}`);
+      <div class="metrics"><div class="metric"><span>Documentos cargados</span><strong id="doc-total">${docs.length}</strong><small>expedientes de alumnos</small></div><div class="metric"><span>Vigentes</span><strong id="doc-active">${active.length}</strong><small>no archivados</small></div><div class="metric"><span>Firmados</span><strong id="doc-signed">${signed}</strong><small>confirmados</small></div><div class="metric"><span>Alumnos</span><strong id="doc-members">${new Set(docs.map(d=>d.socio_id)).size}</strong><small>con documentación</small></div></div>
+      ${entityDocumentsCard()}<h3>Expedientes de alumnos</h3><p>Busca y filtra documentos subidos y hojas de inscripción generadas.</p>
+      <div class="filter-bar"><input id="doc-search" type="search" placeholder="Buscar alumno, documento u observaciones…"><select id="doc-type"><option value="">Todos los tipos</option>${TYPES.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select><select id="doc-status"><option value="vigente" ${documentStatusFilter==='vigente'?'selected':''}>Vigentes</option><option value="" ${documentStatusFilter===''?'selected':''}>Todos los estados</option><option value="archivado" ${documentStatusFilter==='archivado'?'selected':''}>Archivados</option><option value="sustituido" ${documentStatusFilter==='sustituido'?'selected':''}>Sustituidos</option></select><span class="badge badge-neutral" id="doc-count" aria-live="polite">${docs.length} archivos</span></div>
+      <div id="enrollment-sheet-archive"></div>
+      ${card('Documentos subidos',`${rows.length?table(['Alumno','Documento','Fecha','Firma','Estado','Visibilidad','Acciones'],rows):empty('Sin documentos subidos','Puedes subir una inscripción física u otros documentos del alumno. Las hojas generadas tienen su propio registro.')}${docs.length>=documentLimit&&documentLimit<500?'<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-documents">Cargar documentos anteriores</button></div>':''}`)}`);
 
     document.querySelector('[data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);
     const reload=()=>renderDocuments();
     attachEntityDocuments();
-    mountEnrollmentSheetArchive(document.getElementById('enrollment-sheet-archive'));
     document.getElementById('load-more-documents')?.addEventListener('click',()=>{documentLimit=Math.min(500,documentLimit+60);renderDocuments();});
-    const apply=()=>{const q=String(document.getElementById('doc-search')?.value||'').toLowerCase().trim(),t=document.getElementById('doc-type')?.value||'',st=document.getElementById('doc-status')?.value||'';let n=0;document.querySelectorAll('[data-doc-row]').forEach(r=>{const ok=(!q||r.dataset.search.includes(q))&&(!t||r.dataset.type===t)&&(!st||r.dataset.status===st);r.style.display=ok?'':'none';if(ok)n++;});document.getElementById('doc-count').textContent=`${n} archivos`;};
+    const enrollmentArchive=document.getElementById('enrollment-sheet-archive');
+    // Both native enrollment records and uploaded member files participate in member filters.
+    // The entity archive has independent filters and never participates in member totals.
+    const apply=()=>{
+      if(!enrollmentArchive?.isConnected)return;
+      const q=String(document.getElementById('doc-search')?.value||'').toLowerCase().trim(),t=document.getElementById('doc-type')?.value||'',st=document.getElementById('doc-status')?.value||'';
+      const results=[...document.querySelectorAll('[data-doc-row]')];
+      const native=results.filter(r=>r.hasAttribute('data-doc-enrollment'));
+      let n=0,visibleNative=0;
+      for(const row of results){
+        const ok=(!q||row.dataset.search.includes(q))&&(!t||row.dataset.type===t)&&(!st||row.dataset.status===st);
+        // Desktop and landscape table CSS forces display:table-row!important.
+        if(ok)row.style.removeProperty('display');else row.style.setProperty('display','none','important');
+        if(ok){n++;if(row.hasAttribute('data-doc-enrollment'))visibleNative++;}
+      }
+      enrollmentArchive.style.display=native.length&&!visibleNative&&enrollmentArchive.dataset.esArchiveState==='ready'?'none':'';
+      const current=results.filter(r=>r.dataset.status!=='archivado'&&r.dataset.status!=='sustituido');
+      document.getElementById('doc-total').textContent=String(results.length);
+      document.getElementById('doc-active').textContent=String(current.length);
+      document.getElementById('doc-signed').textContent=String(current.filter(r=>r.dataset.docSigned==='true').length);
+      document.getElementById('doc-members').textContent=String(new Set(results.map(r=>r.dataset.docMember).filter(Boolean)).size);
+      const readiness=enrollmentArchive.dataset.esArchiveState;
+      document.getElementById('doc-count').textContent=n+' archivos'+(readiness==='loading'?' · cargando inscripciones':readiness==='error'?' · inscripciones sin consultar':'');
+    };
+    enrollmentArchive.addEventListener('kx:enrollment-archive-updated',apply);
     document.getElementById('doc-search')?.addEventListener('input',apply);document.getElementById('doc-type')?.addEventListener('change',apply);document.getElementById('doc-status')?.addEventListener('change',e=>{documentStatusFilter=e.target.value;apply();});apply();
+    mountEnrollmentSheetArchive(enrollmentArchive);
     document.getElementById('new-document')?.addEventListener('click',()=>openForm({title:'Subir documento al expediente',subtitle:'El archivo se almacena de forma privada y queda vinculado al alumno.',width:'820px',fields:uploadFields(members),onSubmit:async v=>{await repos.documents.upload(v.socio_id,v.archivo,v);toast('Documento archivado en el expediente');await reload();}}));
     bind('.view-doc',async id=>{try{const d=docs.find(x=>x.id===id);const blob=await repos.documents.download(d.storage_path);if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(blob.type))throw new Error('Formato no admitido.');const url=URL.createObjectURL(blob);const modal=openDetail({title:d.nombre,body:blob.type==='application/pdf'?'<iframe title="Documento PDF" sandbox style="width:100%;height:65vh" src="'+esc(url)+'"></iframe>':'<img alt="Vista previa" style="max-width:100%;max-height:65vh" src="'+esc(url)+'">'});modal.wrap.addEventListener('kx:modal-before-close',()=>URL.revokeObjectURL(url),{once:true});}catch(e){setError(e)}});
     bind('.download-doc',async id=>{try{const d=docs.find(x=>x.id===id);await downloadDocument(d);toast('Descarga iniciada');}catch(e){setError(e)}});

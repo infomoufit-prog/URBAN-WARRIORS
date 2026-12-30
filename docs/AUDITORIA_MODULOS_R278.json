@@ -986,8 +986,8 @@
     },
     {
       "path": "web/js/modules/documents.js",
-      "sha256": "2d9aa30aa14f2438aa08965edc1aa705f8afd9fe88d352509043657329e8186d",
-      "lines": 85,
+      "sha256": "4977aa6ee992d239ba8fb15860836b0f065fa12cbcb18b4c393383852ec5f08c",
+      "lines": 110,
       "exports": [
         {
           "name": "renderDocuments",
@@ -1018,8 +1018,8 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-admin.js",
-      "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee",
-      "lines": 161,
+      "sha256": "d9a9750c0496914439642001b7733a643b581384331107ad74f77ae8b4da46c1",
+      "lines": 179,
       "exports": [
         {
           "name": "enrollmentSheetAllowed",
@@ -3593,7 +3593,7 @@
     },
     {
       "path": "web/js/modules/member-sport-record.js",
-      "sha256": "39e0595021463820d5ac5304c386ea47cb93f0edec9637340863ee80a514bc9c",
+      "sha256": "89b8b81793be274b7dff39c5dfcaeb864239af6160876437e66e94c134af2ad8",
       "lines": 34,
       "exports": [
         {
@@ -4850,8 +4850,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "479ae0fe7fbe522120a7ac022a193db202de8c8f625e4f9853640b8f54400b61",
-      "lines": 131,
+      "sha256": "e6927af6130bc538f79ec430e17692c4525d0cad06823f417f9cedd3d9aacb05",
+      "lines": 146,
       "exports": [
         {
           "name": "safeImage",
@@ -4960,8 +4960,8 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7",
-      "lines": 904,
+      "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
+      "lines": 908,
       "exports": [
         {
           "name": "openSellerCenter",
@@ -5717,7 +5717,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "10e9451115b5912efa93505b3ff70d4ea6e0a86f389cc6e18a1f1fceea76ec05"
+      "sha256": "403b37214f156d1dde8b3491a0e7b8c1d30865cd21c5baacfbecc7b51522ee4d"
     },
     {
       "path": "web/js/app.js",
@@ -5757,7 +5757,7 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "77ff1b8c4c84d6196c8e3ae90b4943c96845f7f991724c77d6a722424517c1eb"
+      "sha256": "90c5935bc15ae3ebe1adcb0471dc438c0e3a5b115698a9e02f6d5256ad6aaf35"
     }
   ]
 }

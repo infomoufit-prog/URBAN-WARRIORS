@@ -229,12 +229,12 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee"
+          "sha256": "d9a9750c0496914439642001b7733a643b581384331107ad74f77ae8b4da46c1"
         },
         {
           "path": "web/js/ui/club-card.js",
           "line": 380,
-          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
+          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
         }
       ],
       "review_status": "source_reviewed"
@@ -386,7 +386,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee"
+          "sha256": "d9a9750c0496914439642001b7733a643b581384331107ad74f77ae8b4da46c1"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -396,7 +396,7 @@
         {
           "path": "web/js/modules/member-sport-record.js",
           "line": 14,
-          "sha256": "39e0595021463820d5ac5304c386ea47cb93f0edec9637340863ee80a514bc9c"
+          "sha256": "89b8b81793be274b7dff39c5dfcaeb864239af6160876437e66e94c134af2ad8"
         },
         {
           "path": "web/js/modules/groups-members.js",
@@ -406,7 +406,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 380,
-          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
+          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -1424,7 +1424,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7",
+          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
           "line": 150
         },
         {
@@ -1440,7 +1440,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 764,
-          "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7"
+          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4"
         }
       ],
       "review_status": "source_reviewed"
@@ -1484,7 +1484,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7",
+          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
           "line": 150
         }
       ],
@@ -1513,7 +1513,8 @@
         "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
         "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
         "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación, destinatarios y canales públicos opcionales. Se abre automáticamente si falta un dato obligatorio. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
-        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto."
+        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
+        "En Archivo documental → Expedientes de alumnos, el filtro Inscripción asociación incluye las hojas de inscripción generadas y los documentos subidos de ese tipo. Busca por alumno o documento, y distingue pendiente de firma de firmado; cada PDF firmado conserva sus bytes originales."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1537,7 +1538,7 @@
         {
           "path": "web/js/modules/documents.js",
           "line": 39,
-          "sha256": "2d9aa30aa14f2438aa08965edc1aa705f8afd9fe88d352509043657329e8186d"
+          "sha256": "4977aa6ee992d239ba8fb15860836b0f065fa12cbcb18b4c393383852ec5f08c"
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -1567,7 +1568,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 147,
-          "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee"
+          "sha256": "d9a9750c0496914439642001b7733a643b581384331107ad74f77ae8b4da46c1"
         }
       ],
       "review_status": "source_reviewed"
@@ -1853,7 +1854,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 648,
-          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
+          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2249,7 +2250,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7",
+          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
           "line": 150
         },
         {
@@ -2448,7 +2449,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 148,
-          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
+          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -2977,7 +2978,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7",
+          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
           "line": 150
         },
         {
@@ -3870,7 +3871,7 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
-        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe."
+        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe. Al cerrar y reabrir el producto o entrar en Mis consultas o Mensajería, puedes recuperar el ejemplo durante la misma sesión de la página. No se conserva el texto introducido, no se envía al vendedor y se borra al recargar o cambiar de cuenta."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3892,7 +3893,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7",
+          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
           "line": 150
         },
         {
@@ -3902,7 +3903,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "479ae0fe7fbe522120a7ac022a193db202de8c8f625e4f9853640b8f54400b61",
+          "sha256": "e6927af6130bc538f79ec430e17692c4525d0cad06823f417f9cedd3d9aacb05",
           "line": 2
         },
         {
@@ -3969,7 +3970,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "5de1ef1b0d8c3b699226d596567494c24787f84d14c340992741a63989003dc7",
+          "sha256": "1913896865431b20ded677378a2c88d7465eace9d273b9faefb998cec4cfc5d4",
           "line": 150
         },
         {
@@ -4327,7 +4328,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "7ae41f6b3b096fb106ad44157d086d3482d2c6c1920b9de0ce47bbf72f3095ee"
+          "sha256": "d9a9750c0496914439642001b7733a643b581384331107ad74f77ae8b4da46c1"
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -4347,7 +4348,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 380,
-          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
+          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
         }
       ],
       "review_status": "source_reviewed"
@@ -4503,7 +4504,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "479ae0fe7fbe522120a7ac022a193db202de8c8f625e4f9853640b8f54400b61",
+          "sha256": "e6927af6130bc538f79ec430e17692c4525d0cad06823f417f9cedd3d9aacb05",
           "line": 2
         },
         {

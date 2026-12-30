@@ -52,16 +52,17 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
  const bootstrap=()=>page.evaluate(async({club,member,actor,student})=>{
  window.UW_CONFIG.release.backendCapabilities.enrollmentPending20236=true;
   const {state}=await import('/js/core/state.js'),{backend,client}=await import('/js/core/backend.js'),{repos}=await import('/js/core/repositories.js'),{renderMembers}=await import('/js/modules/groups-members.js'),{mountEnrollmentSheetArchive}=await import('/js/modules/enrollment-sheet-admin.js');
+  const {renderDocuments}=await import('/js/modules/documents.js');
   const {closeModal}=await import('/js/ui/components.js');
   state.session={id:actor,club_id:club,scope:'club',rol:'secretaria',roles:['secretaria'],club:{nombre:'Club Demo',id:club}};state.route='members';client.session={user:{id:actor},access_token:'demo-only'};
   client.rpc=async(n,x)=>window.qaRpc(n.match(/app_kx_enrollment_sheet_(\w+)_2023[56]$/)?.[1],x);
-  backend.select=async(table)=>table==='socios'?[student]:table==='clubes'?[{id:club,nombre:'Club Demo',email:'demo@example.invalid',direccion:'Calle Demo'}]:[];
+  backend.select=async(table)=>table==='documentos_socios'?[{id:'00000000-0000-4000-8000-000000000099',socio_id:member,tipo:'certificado',nombre:'Certificado DEMO',estado:'vigente',ciclo_estado:'activo',firmado:true,fecha_documento:'2026-12-28',visible_familia:false}]:table==='socios'?[student]:table==='clubes'?[{id:club,nombre:'Club Demo',email:'demo@example.invalid',direccion:'Calle Demo'}]:[];
   backend.globalReadRpc=async()=>[];
   for(const key of ['enrollments','claims','interests'])repos.members[key]=async()=>[];
   repos.members.list=async()=>[student];repos.members.saveBatch=async(v)=>{window.savedMember=v;return {socio_id:member}};
   repos.catalog.disciplines=async()=>[];repos.catalog.grades=async()=>[];repos.groups.list=async()=>[];repos.tariffs.list=async()=>[];repos.documents.list=async()=>[];
   window.open=(url)=>{window.handoff=url;return null;};window.confirm=()=>true;
-  window.qa={state,client,renderMembers,closeModal,mountEnrollmentSheetArchive};await renderMembers();
+  window.qa={state,client,renderMembers,closeModal,mountEnrollmentSheetArchive,renderDocuments};await renderMembers();
  },{club,member,actor,student});await bootstrap();
  const openMemberDoc=async()=>{const more=page.locator('.kx-member-more');if(await more.count()&&!(await more.getAttribute('open')!==null))await more.locator('summary').click();await page.locator('.enrollment-sheet-member').click();};
  const newButton=page.locator('#new-member');await newButton.waitFor();
@@ -84,8 +85,29 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
  await modal.locator('[name=checked]').check();await issue.click();await modal.getByRole('button',{name:'Pasar el móvil al firmante'}).waitFor();await modal.getByRole('button',{name:'Pasar el móvil al firmante'}).click();const oldLink=await page.evaluate(()=>window.handoff);
  assert.match(oldLink,/enrollment-sheet.html#[a-f0-9]{64}$/);assert.equal(record.id,persistentId);
  // Simulate expiry and reopen from archive. Old bearer never persists or revives.
- record={...record,state:'expired',link_active:false};await page.evaluate(()=>qa.closeModal());await page.evaluate(async()=>{document.querySelector('#main-view').innerHTML='<div id="es-archive"></div>';await qa.mountEnrollmentSheetArchive(document.querySelector('#es-archive'));});
+ record={...record,state:'expired',link_active:false};await page.evaluate(()=>qa.closeModal());await page.evaluate(async()=>{qa.state.route='documents';await qa.renderDocuments();});
  await page.getByText('Inscripciones y documentos pendientes',{exact:true}).waitFor();await page.getByText('Pendiente de firma · enlace caducado',{exact:false}).waitFor();
+ const archive=page.locator('#enrollment-sheet-archive');
+ const archiveRecord=archive.locator('.es-record');
+ assert.equal(await page.locator('#doc-count').innerText(),'2 archivos','native registration counted once with uploaded certificate');
+ assert.equal(await page.locator('#doc-total').innerText(),'2');assert.equal(await page.locator('#doc-signed').innerText(),'1','pending registration does not count as signed');assert.equal(await page.locator('#doc-members').innerText(),'1','both records refer to one student');
+ await page.locator('#doc-type').selectOption('inscripcion_asociacion');
+ assert.equal(await archiveRecord.isVisible(),true,'registration belongs to Inscripción asociación');
+ assert.equal(await page.locator('tr[data-doc-row]').isVisible(),false,'other document does not belong to registration category');
+ assert.equal(await page.locator('#doc-count').innerText(),'1 archivos');
+ await page.locator('#doc-type').selectOption('certificado');
+ assert.equal(await archiveRecord.isVisible(),false,'registration excluded by unrelated category');
+ assert.equal(await page.locator('tr[data-doc-row]').isVisible(),true);
+ await page.locator('#doc-type').selectOption('');
+ await page.locator('#doc-search').fill('certificado');
+ assert.equal(await archiveRecord.isVisible(),false,'search excludes unmatched registration');
+ await page.locator('#doc-search').fill('menor demo');
+ assert.equal(await archiveRecord.isVisible(),true,'registration searchable by member');
+ await page.locator('#doc-search').fill('');
+ await page.locator('#doc-status').selectOption('archivado');
+ assert.equal(await archiveRecord.isVisible(),false);
+ await page.locator('#doc-status').selectOption('vigente');
+ assert.equal(await archiveRecord.isVisible(),true);
  if(width===390&&process.env.KX_PENDING_CAPTURES)await page.screenshot({path:path.join(process.env.KX_PENDING_CAPTURES,'pending-archive-390.png')});
  await page.getByRole('button',{name:'Abrir para firmar'}).click();modal=page.locator('#modal-layer');await modal.getByText('Retomar la firma manuscrita',{exact:true}).waitFor();assert.equal(await modal.locator('[data-es-form]').isVisible(),false);assert.equal(await modal.locator('[data-es-history]').isVisible(),false);
  if(width===390&&process.env.KX_PENDING_CAPTURES)await page.screenshot({path:path.join(process.env.KX_PENDING_CAPTURES,'pending-resume-390.png')});
@@ -102,10 +124,10 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
  if(width===390&&process.env.KX_PENDING_CAPTURES)fs.copyFileSync(tmp,path.join(process.env.KX_PENDING_CAPTURES,'KOMBAX-inscripcion-firmada-DEMO.pdf'));
  const replay=await context.newPage();await replay.goto(link);await replay.getByText('Enlace no disponible:',{exact:false}).waitFor();await replay.close();
  await modal.getByRole('button',{name:'Actualizar estado'}).click();await modal.getByRole('button',{name:'Ver / guardar PDF'}).waitFor();await modal.getByRole('button',{name:'Ver / guardar PDF'}).click();await page.locator('#modal-layer').getByText('Copia PDF archivada y comprobada',{exact:true}).waitFor({timeout:20000});assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1);
- await page.evaluate(()=>qa.closeModal());await page.locator('#es-archive').getByRole('button',{name:'Actualizar estado'}).click();await page.locator('#es-archive').getByRole('button',{name:'Ver / guardar PDF'}).waitFor();assert.equal(await page.locator('#es-archive').getByRole('button',{name:'Abrir para firmar'}).count(),0);
- await page.locator('#es-archive').getByRole('button',{name:'Ver / guardar PDF'}).click();await page.getByText('Copia PDF archivada y comprobada',{exact:true}).waitFor({timeout:20000});assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1);
+ await page.evaluate(()=>qa.closeModal());await page.locator('#enrollment-sheet-archive').getByRole('button',{name:'Actualizar estado'}).click();await page.locator('#enrollment-sheet-archive').getByRole('button',{name:'Ver / guardar PDF'}).waitFor();assert.equal(await page.locator('#doc-count').innerText(),'2 archivos','signed registration remains same counted record');assert.equal(await page.locator('#doc-signed').innerText(),'2');assert.equal(await page.locator('#enrollment-sheet-archive').getByRole('button',{name:'Abrir para firmar'}).count(),0);
+ await page.locator('#enrollment-sheet-archive').getByRole('button',{name:'Ver / guardar PDF'}).click();await page.getByText('Copia PDF archivada y comprobada',{exact:true}).waitFor({timeout:20000});assert.equal(managerWrites.filter(x=>x==='archive_pdf').length,1);
  if(width===390){const l=page.locator('#modal-layer .kx-private-pdf-viewer a[download]');await l.waitFor();const result=page.waitForEvent('download');await l.click();assert.deepEqual(fs.readFileSync(await (await result).path()),pdfBytes);}
  await page.evaluate(()=>window.dispatchEvent(new Event('kombax-identity-changed')));assert.equal(await page.locator('#modal-layer').count(),0);
- assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);console.log('PASS',width,height,'pending draft persisted across browser reload, archive opens exact signature, fresh token expiry/replay, same ID and exact PDF archive; no external traffic');await context.close();
+ assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);console.log('PASS',width,height,'pending draft persisted across browser reload, archive opens exact signature, fresh token expiry/replay, same ID and exact PDF archive; real archive category/search/status/count and no external traffic');await context.close();
 }}finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

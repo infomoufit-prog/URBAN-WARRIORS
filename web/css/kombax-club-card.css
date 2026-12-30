@@ -139,7 +139,15 @@
 .kxcc-palette-group summary small{font-size:.75rem;color:#c1cedf;text-align:end;margin-left:auto;max-width:48%;overflow-wrap:anywhere}
 .kxcc-palette-group summary:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .kxcc-palette-group .kxcc-palette-options{padding-bottom:8px}
-.kxcc-face[data-demo=true] .kxcc-watermark{top:auto;bottom:7cqw;left:0;right:0;transform:none;padding:1.6cqw 1cqw;font-size:4.3cqw}
+/* A DEMO certificate is permanently and completely marked, never a floating band over QR/text. */
+.kxcc-face[data-demo=true] .kxcc-watermark{position:static;order:9;margin-top:auto;flex:none;transform:none;padding:1.6cqw 1cqw;font-size:3.9cqw;line-height:1.16;letter-spacing:.04em;overflow-wrap:anywhere;border-radius:1cqw}
+.kxcc-face[data-demo=true] .kxcc-bottom{order:10;margin-top:1.2cqw;flex:none}
+.kxcc-face[data-demo=true] .kxcc-top>span:last-child{white-space:nowrap}
+.kxcc-face[data-demo=true].kxcc-back p{font-size:3.2cqw;line-height:1.24}
+.kxcc-face[data-demo=true].kxcc-back .kxcc-clubmark{min-height:20cqw;max-height:24cqw}
+.kxcc-face[data-demo=true].kxcc-back .kxcc-qr{width:49%;margin:1cqw auto}
+.kxcc-face[data-demo=true] .kxcc-rules{font-size:3.1cqw;line-height:1.2}
+.kxcc-print-retry{min-height:44px;background:#111a28;color:#fff;border:0;border-radius:8px;cursor:pointer}
 /* Keep the crest plus a two-line club name fully above the holder on light print cards. */
 .kxcc-face[data-tone=light] .kxcc-clubmark{min-height:36cqw;max-height:44cqw}
 .kxcc-face[data-tone=light] .kxcc-clubmark img{max-width:40cqw;max-height:27.5cqw;box-sizing:border-box}

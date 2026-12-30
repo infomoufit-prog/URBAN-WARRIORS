@@ -1,0 +1,9 @@
+# KOMBAX 20242 — revisión urgente de incidencias reportadas por Muse
+Rama de revisión, no publicada. Base de producción 20241 f7cc806cfa9ce478e8dbf8fa7fd4b022d371fa4d.
+- Carnet DEMO: se conserva foto ficticia, diseño y emisión durante navegación dentro de sesión y club; cambios de cuenta/club limpian estado. El PDF se descarga localmente sin popups, dos caras 54 × 85,6 mm en A4; el QR DEMO mantiene formato no válido. Banda completa en tamaños estrechos. Carnet real: misma comprobación de autorización, vigencia y lectura de vuelta para descarga, no elimina requisitos ni cambia backend.
+- Archivo: incluye las hojas de inscripción generadas en búsqueda, clasificación, filtros y contadores de expedientes; corrige ocultación de filas en horizontal. PDFs históricos firmados conservan bytes.
+- Ficha deportiva interna: usa nombre deportivo confirmado y bloquea modificaciones mientras se guarda; reentrada conserva peso y récord declarado. Nombre del alumno permanece separado. Sin cambios de acceso/publicación.
+- Showcase: ejemplo de conversación DEMO recuperable en la misma página desde producto, Mis consultas y Mensajería; conserva solo contexto ficticio, jamás conserva texto personalizado ni lo envía; se limpia al recargar/cambiar sesión. Consultas reales independientes.
+- Assist actualizado y fuentes revisadas. No hay migraciones, cambios de gates, contactos reales ni transacciones.
+Verificaciones aisladas de componentes: carnets DEMO 5 resoluciones, privado 2; inscripción/archivos 6 resoluciones y 7 variantes PDF; ficha deportiva 6 resoluciones más 4 federativas; Showcase 7 resoluciones. Las pruebas usan datos sintéticos, no certifican un dispositivo físico ni una sesión real con permisos de producción.
+Pendiente nueva revisión de Muse con pasos exactos y autorización de Bryan antes de publicación.

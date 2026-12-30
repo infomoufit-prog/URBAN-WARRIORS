@@ -32,14 +32,24 @@ const chatLabels={
  fil:['Hindi na available ang listing para sa pagtatanong.','Isulat ang mensahe','Ipadala ang mensahe','I-refresh ang pag-uusap','Sagutin ang tanong','Na-refresh ang pag-uusap.','Nakumpirma ang mensahe sa pag-uusap.','Hindi nakumpirma ang pagpapadala. I-refresh bago muling magpadala.','Nakumpirma ang tanong o mensahe ngunit wala pang kasaysayan. I-refresh ang inbox.','Sinusuri ang presyo at availability sa basket…','Nagbago ang presyo, stock o availability. Suriin ang listing at idagdag muli ang produkto.']
 };
 const demoInboxNotice={
- es:'La práctica DEMO solo dura mientras está abierta: no se guarda en Mis consultas ni en Mensajería. Solo las consultas enviadas a vendedores reales aparecen allí.',
- en:'DEMO practice lasts only while it is open: it is not saved in My inquiries or Messaging. Only inquiries sent to real sellers appear there.',
- fr:'L’essai DÉMO dure uniquement tant qu’il est ouvert : il ne figure ni dans Mes demandes ni dans Messagerie. Seules les demandes envoyées à de vrais vendeurs y figurent.',
- pt:'A prática DEMO dura apenas enquanto estiver aberta: não é guardada em Minhas consultas nem em Mensagens. Apenas consultas enviadas a vendedores reais aparecem nesses espaços.',
- it:'La prova DEMO dura solo finché è aperta: non viene salvata in Le mie richieste o Messaggi. Vi compaiono solo le richieste inviate a venditori reali.',
- de:'Die DEMO-Übung bleibt nur während der geöffneten Ansicht bestehen: Sie wird weder in Meine Anfragen noch in Nachrichten gespeichert. Dort erscheinen nur Anfragen an echte Verkäufer.',
- th:'การทดลอง DEMO มีผลเฉพาะขณะที่เปิดอยู่ จะไม่บันทึกในคำถามของฉันหรือข้อความ เฉพาะคำถามที่ส่งถึงผู้ขายจริงจะแสดงที่นั่น',
- fil:'Ang DEMO na pagsasanay ay habang bukas lamang: hindi ito naka-save sa Aking mga tanong o Mensahe. Mga tanong lamang na ipinadala sa tunay na seller ang makikita roon.'
+ es:'El ejemplo DEMO queda disponible al volver a Mis consultas o Mensajería durante esta sesión de la página. Solo se recupera el ejemplo fijo, no tu texto escrito. Se borra al recargar o cambiar de identidad; nunca se envía al vendedor.',
+ en:'The DEMO example remains available from My inquiries or Messaging while this page session lasts. Only the fixed example returns, not your typed text. Reloading or switching identity clears it; nothing is sent to a seller.',
+ fr:'L’exemple DÉMO reste disponible dans Mes demandes ou Messagerie pendant cette session de page. Seul l’exemple fixe revient, pas le texte saisi. Actualiser ou changer d’identité l’efface ; rien n’est envoyé au vendeur.',
+ pt:'O exemplo DEMO fica disponível em Minhas consultas ou Mensagens durante esta sessão da página. Só o exemplo fixo é recuperado, não o texto escrito. Recarregar ou mudar de identidade apaga-o; nada é enviado ao vendedor.',
+ it:'L’esempio DEMO resta disponibile in Le mie richieste o Messaggi durante questa sessione della pagina. Viene ripristinato solo l’esempio fisso, non il testo digitato. Ricaricare o cambiare identità lo cancella; nulla viene inviato al venditore.',
+ de:'Das DEMO-Beispiel bleibt während dieser Seitensitzung in Meine Anfragen oder Nachrichten verfügbar. Nur das feste Beispiel wird wiederhergestellt, nicht dein Text. Neuladen oder Identitätswechsel löscht es; nichts wird an einen Verkäufer gesendet.',
+ th:'ตัวอย่าง DEMO เปิดดูอีกครั้งได้ในคำถามของฉันหรือข้อความระหว่างเซสชันหน้านี้ แสดงเฉพาะตัวอย่างที่กำหนด ไม่ใช่ข้อความที่พิมพ์ เมื่อโหลดใหม่หรือเปลี่ยนตัวตนจะล้างข้อมูล ไม่มีการส่งถึงผู้ขาย',
+ fil:'Available ang halimbawang DEMO sa Aking mga tanong o Mensahe habang bukas ang session ng page. Ang nakatakdang halimbawa lamang ang ibabalik, hindi ang iyong isinulat. Mawawala ito sa pag-reload o pagpapalit ng identity; walang ipapadala sa seller.'
+};
+const demoPracticeCopy={
+ es:['Prácticas DEMO de esta sesión','Ejemplo recuperado · DEMO · No enviado'],
+ en:['DEMO practices this session','Example restored · DEMO · Not sent'],
+ fr:['Essais DÉMO de cette session','Exemple restauré · DÉMO · Non envoyé'],
+ pt:['Práticas DEMO desta sessão','Exemplo recuperado · DEMO · Não enviado'],
+ it:['Prove DEMO di questa sessione','Esempio ripristinato · DEMO · Non inviato'],
+ de:['DEMO-Übungen dieser Sitzung','Beispiel wiederhergestellt · DEMO · Nicht gesendet'],
+ th:['การทดลอง DEMO ในเซสชันนี้','เปิดตัวอย่างอีกครั้ง · DEMO · ไม่ได้ส่ง'],
+ fil:['Mga DEMO practice sa session na ito','Naibalik na halimbawa · DEMO · Hindi ipinadala']
 };
 const demoOrdersNotice={
  es:'Los productos DEMO son solo escaparate de prueba: no generan pedidos ni cobros. Aquí aparecen las compras registradas de productos habilitados para venta.',
@@ -70,4 +80,4 @@ const providerInquiryCopy={
  de:['Produktanfragen','Käufern antworten · ohne Verkaufsaktivierung','Erforderlich für direkte Zahlungen','Bestellkommunikation'],
  th:['คำถามเกี่ยวกับสินค้า','ตอบผู้ซื้อ · ไม่ต้องเปิดใช้งานการขาย','จำเป็นเพื่อรับชำระเงินโดยตรง','การสื่อสารเกี่ยวกับคำสั่งซื้อ'],
  fil:['Mga tanong sa produkto','Sumagot sa mamimili · hindi kailangang i-enable ang benta','Kailangan para tumanggap ng direktang bayad','Komunikasyon sa mga order']};
-export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return ['providerInquiryTitle','providerInquiryDetail','providerActivationRequired','providerOrderCommunications'].includes(key)?(providerInquiryCopy[locale]||providerInquiryCopy.en)[['providerInquiryTitle','providerInquiryDetail','providerActivationRequired','providerOrderCommunications'].indexOf(key)]:key==='demoOrdersNotice'?(demoOrdersNotice[locale]||demoOrdersNotice.en):key==='inquiryEmptyHelp'?(inquiryEmptyHelp[locale]||inquiryEmptyHelp.en):key==='demoInboxNotice'?(demoInboxNotice[locale]||demoInboxNotice.en):chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};
+export const buyerActionCopy=key=>{const locale=getLocale().split('-')[0];return ['providerInquiryTitle','providerInquiryDetail','providerActivationRequired','providerOrderCommunications'].includes(key)?(providerInquiryCopy[locale]||providerInquiryCopy.en)[['providerInquiryTitle','providerInquiryDetail','providerActivationRequired','providerOrderCommunications'].indexOf(key)]:['demoInboxTitle','demoRestored'].includes(key)?(demoPracticeCopy[locale]||demoPracticeCopy.en)[['demoInboxTitle','demoRestored'].indexOf(key)]:key==='demoOrdersNotice'?(demoOrdersNotice[locale]||demoOrdersNotice.en):key==='inquiryEmptyHelp'?(inquiryEmptyHelp[locale]||inquiryEmptyHelp.en):key==='demoInboxNotice'?(demoInboxNotice[locale]||demoInboxNotice.en):chatKeys.includes(key)?(chatLabels[locale]||chatLabels.en)[chatKeys.indexOf(key)]||'':demoKeys.includes(key)?(demoLabels[locale]||demoLabels.en)[demoKeys.indexOf(key)]||'':(labels[locale]||labels.en)[keys.indexOf(key)]||'';};

@@ -8,7 +8,7 @@ const token='KX-DEMO-CLUB-CARD-NOT-VALID';
  for(const width of (process.env.KX_CLUB_CARD_WIDTHS||'360,390,768,844,1280').split(',').map(Number)){
   const page=await browser.newPage({viewport:{width,height:width===844?390:900},locale:'es-ES',serviceWorkers:'block'});let external=0;
   await page.context().addInitScript(()=>{window.print=()=>{window.__printed=true;};});
-  const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
+  const mime={'.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'};
   await page.context().route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1'||r.request().method()!=='GET'){external++;return r.abort();}
    if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><main id="mount" style="padding:12px"></main></body></html>'});
    const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});
@@ -41,6 +41,26 @@ const token='KX-DEMO-CLUB-CARD-NOT-VALID';
   await panel.locator('[data-demo-verify] input').fill(token);await panel.locator('[data-demo-verify] button').click();
   assert.match(await panel.locator('[data-demo-result]').innerText(),/SIN VALIDEZ/);
   await panel.locator('[data-demo-verify] input').fill('ab'.repeat(32));await panel.locator('[data-demo-verify] button').click();assert.match(await panel.locator('[data-demo-result]').innerText(),/No es el QR/);
+  const fit=()=>page.evaluate(()=>Array.from(document.querySelectorAll('[data-demo-face] .kxcc-face')).every(face=>{
+    const f=face.getBoundingClientRect(),w=face.querySelector('.kxcc-watermark'),r=w.getBoundingClientRect(),foot=face.querySelector('.kxcc-bottom').getBoundingClientRect(),q=face.querySelector('.kxcc-qr')?.getBoundingClientRect();
+    return r.left>=f.left&&r.right<=f.right&&r.top>=f.top&&r.bottom<=foot.top&&foot.bottom<=f.bottom&&w.scrollHeight<=w.clientHeight+1&&(!q||q.bottom<=r.top);
+  }));
+  assert.ok(await fit(),'DEMO band entirely inside the card without overlapping QR/footer');
+  const downloadPromise=page.waitForEvent('download');await panel.locator('[data-demo-action="pdf"]').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'KOMBAX-DEMO-SIN-VALIDEZ.pdf');
+  const downloadPath=await download.path();const bytes=fs.readFileSync(downloadPath);const {PDFDocument}=await import('../web/assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');const doc=await PDFDocument.load(bytes);
+  assert.equal(doc.getPageCount(),1);assert.equal(doc.getTitle(),'KOMBAX DEMO · SIN VALIDEZ');assert.ok(Math.abs(doc.getPage(0).getWidth()-210*72/25.4)<.02);
+  // Read the downloaded PDF itself (not a screenshot of the preview): exact
+  // image sizes, physical draw scales and an independently decoded DEMO QR.
+  const {PDFName,PDFNumber,PDFDict,PDFArray,PDFRawStream,decodePDFRawStream}=await import('../web/assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');
+  const pg=doc.getPage(0),streams=pg.node.Contents();
+  const objects=pg.node.Resources().lookup(PDFName.of('XObject'),PDFDict),images=objects.values().map(ref=>doc.context.lookup(ref,PDFRawStream));
+  assert.equal(images.length,2);
+  const contents=streams.asArray().map(ref=>Buffer.from(decodePDFRawStream(doc.context.lookup(ref,PDFRawStream)).decode()).toString()).join(' ');
+  assert.ok(contents.includes(String(54*72/25.4))&&contents.includes(String(85.6*72/25.4)),contents);
+  const jsqrModule={exports:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'assets/vendor/jsqr-1.4.0/jsQR.js'),'utf8'),{module:jsqrModule,exports:jsqrModule.exports});
+  const found=[];for(const image of images){const w=image.dict.lookup(PDFName.of('Width'),PDFNumber).asNumber(),h=image.dict.lookup(PDFName.of('Height'),PDFNumber).asNumber();assert.deepEqual([w,h],[540,856]);const rgb=decodePDFRawStream(image).decode();assert.equal(rgb.length,w*h*3);const rgba=new Uint8ClampedArray(w*h*4);for(let i=0,j=0;i<rgb.length;i+=3,j+=4){rgba[j]=rgb[i];rgba[j+1]=rgb[i+1];rgba[j+2]=rgb[i+2];rgba[j+3]=255;}found.push(jsqrModule.exports(rgba,w,h)?.data||null);}
+  assert.deepEqual(found,[null,token]);
+
   const popPromise=page.waitForEvent('popup');await panel.locator('[data-demo-action="print"]').click();const popup=await popPromise;
   await popup.locator('.kxcc-face').first().waitFor();assert.equal(await popup.locator('.kxcc-face').count(),2);assert.equal(await popup.locator('.kxcc-watermark').count(),2);
   const rect=await popup.locator('.kxcc-face').first().boundingBox();assert.ok(Math.abs(rect.width-54*96/25.4)<2&&Math.abs(rect.height-85.6*96/25.4)<2,JSON.stringify(rect));
@@ -50,10 +70,22 @@ const token='KX-DEMO-CLUB-CARD-NOT-VALID';
   await page.evaluate(()=>{const e=new Event('kx:modal-before-close');document.querySelector('[data-club-card-demo]').dispatchEvent(e);});
   await button.click();await panel.locator('.kxcc-portrait-photo img').waitFor();assert.equal(await panel.locator('.kxcc-portrait-photo img').getAttribute('src'),image);
   assert.equal(await panel.locator('.kxcc-qr svg').count(),1);
+  // Real module navigation previously called dispose(true), deleting the synthetic fixture marker.
+  await page.evaluate(()=>{location.hash='demo-other';});
+  await panel.waitFor({state:'detached'});
+  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('kombax:club-card-demo:20241')).value.fixture),true);
+  await button.click();await panel.locator('.kxcc-portrait-photo img').waitFor();
+  assert.equal(await panel.locator('.kxcc-portrait-photo img').getAttribute('src'),image);
+  assert.equal(await panel.locator('.kxcc-qr svg').count(),1);
+  await page.evaluate(()=>history.back());await panel.waitFor({state:'detached'});
+  await button.click();await panel.locator('.kxcc-portrait-photo img').waitFor();
+  assert.equal(await panel.locator('.kxcc-portrait-photo img').getAttribute('src'),image);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  // Switching account/role after closing the modal must also clear the marker.
+  await page.evaluate(()=>document.querySelector('[data-club-card-demo]').dispatchEvent(new Event('kx:modal-before-close')));await panel.waitFor({state:'detached'});
   await page.evaluate(async()=>{const {state}=await import('/js/core/state.js');const {accountContextChanged}=await import('/js/core/account-context.js');state.session={...state.session,rol:'alumno'};window.dispatchEvent(new Event(accountContextChanged));});
-  await panel.waitFor({state:'detached'});assert.equal(await page.evaluate(()=>sessionStorage.getItem('kombax:club-card-demo:20241')),null);
-  assert.equal(external,0);await page.close();console.log('PASS',width,'actual entry, fixture only, issue, QR demo-only, PDF 54x85.6, reopen, role disposal, no API traffic');
+  assert.equal(await page.evaluate(()=>sessionStorage.getItem('kombax:club-card-demo:20241')),null);
+  assert.equal(external,0);await page.close();console.log('PASS',width,'actual entry, fixture only, issue, QR demo-only, direct PDF and print 54x85.6, full warning, same-club navigation/reopen, role disposal, no API traffic');
  }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
