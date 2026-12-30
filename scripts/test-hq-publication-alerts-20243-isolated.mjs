@@ -25,7 +25,7 @@ create table public.kombax_showcase_elementos(id uuid primary key,marca_id uuid,
 create table kombax_moderation.content_state(channel text,content_id uuid,state text,reason text,previous_state text,previous_commerce boolean,primary key(channel,content_id));
 create table kombax_moderation.history(id bigint generated always as identity,channel text,content_id uuid,actor_id uuid,action text,reason text,before_data jsonb,after_data jsonb,created_at timestamptz default now());
 create function kombax_moderation.snapshot(j jsonb) returns jsonb language sql immutable as $$select j$$;
-create function public.app_kombax_social_puede_ver_publicacion_v083(id uuid) returns boolean language sql stable as $select auth.uid() is not null and auth.uid() <> '${dot}'::uuid$;
+create function public.app_kombax_social_puede_ver_publicacion_v083(id uuid) returns boolean language sql stable as $$select auth.uid() is not null and auth.uid() <> '${dot}'::uuid$$;
 insert into auth.users(id,email_confirmed_at,is_anonymous) values('${oid}',now(),false),('${chus}',now(),false),('${dot}',now(),false),('${other}',null,false);
 insert into auth.sessions(id,user_id) select id,id from auth.users;
 insert into public.kombax_platform_admins values('${oid}',true,'owner');
