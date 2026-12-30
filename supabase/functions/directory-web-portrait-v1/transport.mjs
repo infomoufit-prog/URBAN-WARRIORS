@@ -18,16 +18,18 @@ export function createWebPortraitTransport({enabled,origins,authenticate,preflig
   let actor;try{actor=await authenticate(request);}catch{actor=null;}
   if(!uuid(actor?.id)||!uuid(actor?.session))return json({ok:false},401);
   let p;try{p=await bodyOf(request);}catch{return json({ok:false},400);}
-  if(!p||Object.keys(p).sort().join(',')!=='competitor,consentVersion,expectedRevision,jpeg,publicationAt'||!uuid(p.competitor)||p.consentVersion!==CONSENT||!(p.expectedRevision===null||uuid(p.expectedRevision))||typeof p.publicationAt!=='string'||p.publicationAt.length>64||!Number.isFinite(Date.parse(p.publicationAt)))return json({ok:false},400);
+  const club=p&&Object.keys(p).sort().join(',')==='club,consentVersion,expectedRevision,grant,jpeg,member,publicationAt'&&uuid(p.club)&&uuid(p.member)&&uuid(p.grant)&&p.consentVersion==='club-directory-photo-20241';
+  const self=p&&Object.keys(p).sort().join(',')==='competitor,consentVersion,expectedRevision,jpeg,publicationAt'&&uuid(p.competitor)&&p.consentVersion===CONSENT;
+  if((!club&&!self)||!(p.expectedRevision===null||uuid(p.expectedRevision))||typeof p.publicationAt!=='string'||p.publicationAt.length>64||!Number.isFinite(Date.parse(p.publicationAt)))return json({ok:false},400);
   try{
-   const status=await preflight(request,p.competitor);
-   if(status?.eligible!==true||status.publication_at!==p.publicationAt||(status.revision??null)!==p.expectedRevision)return json({ok:false},409);
+   const status=await preflight(request,club?p:p.competitor);
+   if(status?.eligible!==true||(club&&(status.attested!==true||status.grant!==p.grant))||status.publication_at!==p.publicationAt||(status.revision??null)!==p.expectedRevision)return json({ok:false},409);
   }catch{return json({ok:false},409);}
   let clean;try{clean=sanitizePortrait(codec,p.jpeg);if(clean.length>OUTPUT_MAX)throw Error('LIMIT');}catch{return json({ok:false},422);}
   try{
    const fresh=await authenticate(request);
    if(fresh?.id!==actor.id||fresh?.session!==actor.session)return json({ok:false},401);
-   const ok=await rpc('kx_directory_web_portrait_save_v1',{p_actor:actor.id,p_session:actor.session,p_competitor:p.competitor,p_publication_at:p.publicationAt,p_expected_revision:p.expectedRevision,p_jpeg:b64(clean),p_consent_version:CONSENT});
+   const ok=club?await rpc('kx_club_fighter_portrait_save_20241',{p_actor:actor.id,p_session:actor.session,p_club:p.club,p_socio:p.member,p_grant:p.grant,p_publication_at:p.publicationAt,p_expected_revision:p.expectedRevision,p_jpeg:b64(clean)}):await rpc('kx_directory_web_portrait_save_v1',{p_actor:actor.id,p_session:actor.session,p_competitor:p.competitor,p_publication_at:p.publicationAt,p_expected_revision:p.expectedRevision,p_jpeg:b64(clean),p_consent_version:CONSENT});
    return ok===true?json({ok:true}):json({ok:false},409);
   }catch{return json({ok:false},409);}finally{clean.fill(0);}
  };

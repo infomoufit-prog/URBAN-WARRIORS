@@ -148,6 +148,7 @@ try{
 
  await e(sql('supabase/deploy/directory_web_portrait_v1_REVIEW.sql'));
  await e('update kx_directory.web_portrait_gate_v1 set enabled=true');
+ await e(sql('supabase/deploy/core_2027_club_fighter_portrait_20241_REVIEW.sql'));
  const [a,b,g,h,m]=invited;const version='club-directory-delegation-v1-20261226';
  const accept=(x,allow)=>`select public.kx_club_fighter_accept_invitation_v1('${x.code}','${notice}','${policy}',true,false,false,'${id(950)}','${privacyHash}',${allow},'${version}') v`;
  const getGrant=(club,socio)=>q(`select public.kx_club_fighter_manager_grant_v1('${club}','${socio}') v`);
@@ -186,6 +187,18 @@ try{
  await as(mgr);const attest=()=>q(`select public.kx_club_fighter_attest_v1('${C}','${recorded}','${doc}','${version}',true) v`);
  await assert.rejects(q(`select public.kx_club_fighter_attest_v1('${C}','${b.s}','${id(986)}','${version}',true) v`),/DIRECTORY_HOLDER_REAUTHORIZE/);checks++;
  eq(!!(await attest()),true);const gb=await getGrant(C,recorded);eq(gb.source,'document_attested');const pubB=await publish(recorded,gb);
+ {
+ const sPhoto=()=>q(`select public.kx_club_fighter_portrait_status_20241('${C}','${recorded}') v`), attPhoto=(ok=true)=>q(`select public.kx_club_fighter_portrait_attest_20241('${C}','${recorded}','${gb.id}',${ok}) v`);
+ eq((await sPhoto()).enabled,false);await deny(`select public.kx_club_fighter_portrait_attest_20241('${C}','${recorded}','${gb.id}',true) v`,/CLUB_PORTRAIT_FORBIDDEN/);
+ await e('reset role;update kx_club_fighter_private.portrait_config_20241 set enabled=true');await as(mgr);eq((await sPhoto()).eligible,true);eq((await sPhoto()).attested,false);await assert.rejects(attPhoto(false),/CLUB_PORTRAIT_FORBIDDEN/);checks++;
+ await as(mgrB);await assert.rejects(attPhoto(),/CLUB_PORTRAIT_FORBIDDEN/);checks++;await as(mgr);const p=await attPhoto();eq(p.attested,true);eq(p.present,false);
+ const writeClubPhoto=(actor=mgr,rev=p.revision,club=C,sess=uidSession(actor))=>q(`select public.kx_club_fighter_portrait_save_20241('${actor}','${sess}','${club}','${recorded}','${gb.id}','${p.publication_at}','${rev}','/9j/2Q==') v`);
+ await assert.rejects(writeClubPhoto(),/permission denied/);checks++;await as(mgrB,'service_role');await assert.rejects(writeClubPhoto(mgrB),/CLUB_PORTRAIT_FORBIDDEN/);checks++;await as(mgr,'service_role');await assert.rejects(writeClubPhoto(mgr,p.revision,C,id(999)),/CLUB_PORTRAIT_FORBIDDEN/);checks++;
+ eq(await writeClubPhoto(),true);await assert.rejects(writeClubPhoto(),/CLUB_PORTRAIT_STALE/);checks++;await as(mgr);const after=await sPhoto();eq(after.present,true);await as(other,'anon');eq(await publicPhoto(pubB.slug),'/9j/2Q==');await assert.rejects(q('select count(*) v from kx_club_fighter_private.portrait_20241'),/permission denied/);checks++;
+ await as(recordedUser);const visible=await q(`select public.kx_directory_web_portrait_status_v1('${id(985)}') v`);eq(visible.present,true);await q(`select public.kx_directory_web_portrait_remove_v1('${id(985)}') v`);await as(other,'anon');eq(await publicPhoto(pubB.slug),null);await as(mgr);eq((await sPhoto()).revoked,true);await assert.rejects(attPhoto(),/CLUB_PORTRAIT_FORBIDDEN/);checks++;
+ console.log('PASS club portrait: feature gate, exact written scope, cross-club/session denial, service-only save, stale retry, anonymous photo and holder withdrawal');
+ }
+
  await e(`reset role;update public.documentos_socios set estado='archivado' where id='${doc}';`);
  await as(other,'anon');eq(await card(pubB.slug),null);await as(mgr);await assert.rejects(attest(),/DIRECTORY_HOLDER_REAUTHORIZE|DIRECTORY_DOCUMENT_REQUIRED/);checks++;
  // Authority can only be renewed by holder and exact active member.

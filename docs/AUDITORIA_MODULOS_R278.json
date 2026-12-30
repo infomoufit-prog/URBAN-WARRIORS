@@ -431,6 +431,36 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/club-fighter-portrait.js",
+      "sha256": "b04dc5912e33e3372f3a7ce0ec8ae72bc636798be64beb9c3a52dc2881051ffa",
+      "lines": 34,
+      "exports": [
+        {
+          "name": "openClubFighterPortrait",
+          "line": 12
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/account-context.js",
+        "../core/directory-card-rpc.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js",
+        "../core/release-readiness.js",
+        "../core/club-card-portrait.js",
+        "./directory-web-portrait.js",
+        "../i18n/club-fighter-portrait-copy.js",
+        "../core/utils.js"
+      ],
+      "guide_ids": [
+        "students",
+        "profile-public"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/club-group-access.js",
       "sha256": "41db30321816adf156eab06aa29995a4df6afa8ed17cef83814799afb10f69a1",
       "lines": 57,
@@ -3528,16 +3558,18 @@
     },
     {
       "path": "web/js/modules/member-sport-record.js",
-      "sha256": "5734e590490c17d2e5b72d59e8eb631d3bc981c8a2d865544ad199fbd1210c5a",
-      "lines": 31,
+      "sha256": "4c79ed7ce1daeb3feba43d6c916837c5717f4786e0578257e3a19d5af6e48941",
+      "lines": 33,
       "exports": [
         {
           "name": "openMemberSportRecord",
-          "line": 11
+          "line": 13
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/club-fighter-delegation-copy.js",
+        "../i18n/club-fighter-portrait-copy.js",
         "../core/state.js",
         "../core/backend.js",
         "../core/account-context.js",
@@ -5139,46 +5171,47 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "0f8760a8aebe030bdc9301a31347658deb6c42b51afba04b847ee2e4a6b77296",
-      "lines": 238,
+      "sha256": "e2ef5134d689e9fd6b0547cd1904482437361e8c019b549a3ba1d095bb66eb61",
+      "lines": 240,
       "exports": [
         {
           "name": "canPrepareClubFighter",
-          "line": 33
-        },
-        {
-          "name": "openSportsOrganizationDrafts",
           "line": 34
         },
         {
+          "name": "openSportsOrganizationDrafts",
+          "line": 35
+        },
+        {
           "name": "openSportAthleteOrganizationInbox",
-          "line": 69
+          "line": 70
         },
         {
           "name": "insertSportAffiliations",
-          "line": 94
+          "line": 95
         },
         {
           "name": "openClubFighterDrafts",
-          "line": 103
+          "line": 104
         },
         {
           "name": "openClubFighterInbox",
-          "line": 161
+          "line": 163
         },
         {
           "name": "openClubFighterPublication",
-          "line": 182
+          "line": 184
         },
         {
           "name": "openClubFighterDelegation",
-          "line": 220
+          "line": 222
         }
       ],
       "repositories": [
         "kombaxProfiles"
       ],
       "imports": [
+        "../i18n/club-fighter-portrait-copy.js",
         "../i18n/member-sport-doc-age-copy.js",
         "../i18n/member-sport-age-copy.js",
         "../i18n/member-sport-record-copy.js",
