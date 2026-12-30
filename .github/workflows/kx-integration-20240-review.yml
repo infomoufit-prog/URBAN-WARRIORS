@@ -32,6 +32,7 @@ jobs:
       # Do not call any production API, deploy, install remote databases or activate paid features.
       - run: |
           node scripts/test-kombax-20084-cumulative-release.mjs
+          node scripts/test-club-card-demo-20241.mjs
           node scripts/test-club-fighter-delegation-isolated.mjs
           node scripts/test-directory-web-portrait-v1.mjs
           node scripts/test-club-fighter-portrait-transport-20241.mjs
@@ -110,6 +111,7 @@ jobs:
           export KX_CLUB_CARD_CAPTURES="$RUNNER_TEMP/kx-card-photo-demo"
           node scripts/test-club-card-enrollment-reuse-20236-browser.cjs
           node scripts/test-club-card-browser.cjs
+          node scripts/test-club-card-demo-20241-browser.cjs
           node scripts/test-club-card-documentary-browser.cjs
           node scripts/test-club-card-qr-persist-browser.cjs
           node scripts/test-club-card-roster-portrait-browser.cjs
