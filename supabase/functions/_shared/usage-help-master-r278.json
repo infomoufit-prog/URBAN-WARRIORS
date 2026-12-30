@@ -396,7 +396,7 @@
         {
           "path": "web/js/modules/member-sport-record.js",
           "line": 14,
-          "sha256": "c1706b3cc4fb1d2ca82834d412dc79133dab55a233d300c79a62175227e2fa03"
+          "sha256": "39e0595021463820d5ac5304c386ea47cb93f0edec9637340863ee80a514bc9c"
         },
         {
           "path": "web/js/modules/groups-members.js",
@@ -411,12 +411,12 @@
         {
           "path": "web/js/modules/club-fighter-portrait.js",
           "line": 13,
-          "sha256": "cfb14f725e00b699c1c9d0398caf760808c038f7d8d915487c2ae9382527c8b8"
+          "sha256": "b1025fc3a9bf89807d67295a5f23d11f904c837a415c2161d6480bcbf3ded1a1"
         },
         {
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 12,
-          "sha256": "41c929a96740f031050382a95566550b85b693d54c92fed87ed3d62bedcbc0d6"
+          "sha256": "1ee85b1fdf4a4f15b6d16f3967b3a62aae49b205a495d7c649b33ec22c7df9a9"
         }
       ],
       "review_status": "source_reviewed"
@@ -2932,12 +2932,12 @@
         {
           "path": "web/js/modules/club-fighter-portrait.js",
           "line": 13,
-          "sha256": "cfb14f725e00b699c1c9d0398caf760808c038f7d8d915487c2ae9382527c8b8"
+          "sha256": "b1025fc3a9bf89807d67295a5f23d11f904c837a415c2161d6480bcbf3ded1a1"
         },
         {
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 12,
-          "sha256": "41c929a96740f031050382a95566550b85b693d54c92fed87ed3d62bedcbc0d6"
+          "sha256": "1ee85b1fdf4a4f15b6d16f3967b3a62aae49b205a495d7c649b33ec22c7df9a9"
         }
       ],
       "review_status": "source_reviewed"

@@ -1797,7 +1797,7 @@
         "Revisa QR y documento antes de compartir.",
         "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. La publicación en Descubrir exige una identidad Competidor adulta verificada, vínculo activo, datos deportivos y autorización documental vigente; no se repite una autorización válida. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha.",
         "Si está habilitada la foto de ficha deportiva para clubes, en Mi Club → Personas / Fichas deportivas, publica primero la ficha adulta con Competidor verificado y vínculo vigente. Si la autorización escrita previa registrada por el club cubre explícitamente la publicación de foto, registra esa constancia una sola vez; no hace falta pedir otra aprobación al alumno. Elige Foto de la ficha deportiva, selecciona una imagen y Guarda foto; el sistema comprueba la lectura pública. La foto del carnet privado no se reutiliza. Un permiso retirado no se reactiva desde el club. Una ficha interna sin cuenta o sin identidad Competidor puede guardarse, pero su publicación ampliada requiere funcionalidades habilitadas, acreditación adulta y permiso vigente independientes; nunca puede publicar sin cuenta vinculada. Assist no publica ni concede permisos.",
-        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar."
+        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. Con activación pendiente, solo retirada autorizada. Assist no publica ni concede permisos."
       ],
       "checks": [
         "Respeta publicación, retirada y reglas de edad; no muestres una foto privada por falta de retrato público."
@@ -1816,12 +1816,12 @@
         {
           "path": "web/js/modules/club-fighter-portrait.js",
           "line": 13,
-          "sha256": "cfb14f725e00b699c1c9d0398caf760808c038f7d8d915487c2ae9382527c8b8"
+          "sha256": "b1025fc3a9bf89807d67295a5f23d11f904c837a415c2161d6480bcbf3ded1a1"
         },
         {
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 12,
-          "sha256": "41c929a96740f031050382a95566550b85b693d54c92fed87ed3d62bedcbc0d6"
+          "sha256": "1ee85b1fdf4a4f15b6d16f3967b3a62aae49b205a495d7c649b33ec22c7df9a9"
         }
       ],
       "review_status": "source_reviewed"
@@ -2493,7 +2493,7 @@
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
         "En Personas, si está habilitada la ficha deportiva interna, Dirección o Secretaría puede abrir Ficha deportiva interna directamente junto a Editar en la fila del alumno activo o desde su ficha de edición. Es el mismo editor privado por ID exacto que Fichas deportivas, no crea una segunda ficha ni requiere nueva identidad Competidor. No publica datos al guardar; si existe ficha canónica, respeta el editor autorizado.",
         "Si está habilitada la foto de ficha deportiva para clubes, en Mi Club → Personas / Fichas deportivas, publica primero la ficha adulta con Competidor verificado y vínculo vigente. Si la autorización escrita previa registrada por el club cubre explícitamente la publicación de foto, registra esa constancia una sola vez; no hace falta pedir otra aprobación al alumno. Elige Foto de la ficha deportiva, selecciona una imagen y Guarda foto; el sistema comprueba la lectura pública. La foto del carnet privado no se reutiliza. Un permiso retirado no se reactiva desde el club. Una ficha interna sin cuenta o sin identidad Competidor puede guardarse, pero su publicación ampliada requiere funcionalidades habilitadas, acreditación adulta y permiso vigente independientes; nunca puede publicar sin cuenta vinculada. Assist no publica ni concede permisos.",
-        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar."
+        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. Con activación pendiente, solo retirada autorizada. Assist no publica ni concede permisos."
       ],
       "checks": [
         "No confundir con carnet privado ni Sport ID.",
@@ -2513,7 +2513,7 @@
         {
           "path": "web/js/modules/member-sport-record.js",
           "line": 14,
-          "sha256": "c1706b3cc4fb1d2ca82834d412dc79133dab55a233d300c79a62175227e2fa03"
+          "sha256": "39e0595021463820d5ac5304c386ea47cb93f0edec9637340863ee80a514bc9c"
         },
         {
           "path": "web/js/modules/groups-members.js",
@@ -2523,12 +2523,12 @@
         {
           "path": "web/js/modules/club-fighter-portrait.js",
           "line": 13,
-          "sha256": "cfb14f725e00b699c1c9d0398caf760808c038f7d8d915487c2ae9382527c8b8"
+          "sha256": "b1025fc3a9bf89807d67295a5f23d11f904c837a415c2161d6480bcbf3ded1a1"
         },
         {
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 12,
-          "sha256": "41c929a96740f031050382a95566550b85b693d54c92fed87ed3d62bedcbc0d6"
+          "sha256": "1ee85b1fdf4a4f15b6d16f3967b3a62aae49b205a495d7c649b33ec22c7df9a9"
         }
       ],
       "review_status": "source_reviewed"
