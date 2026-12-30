@@ -66,6 +66,12 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
   window.open=(url)=>{window.handoff=url;return null;};window.confirm=()=>true;
   window.qa={state,client,renderMembers,closeModal,mountEnrollmentSheetArchive,reads,writes,foreign,inactive};await renderMembers();
  },{club,member,actor,student,other,group});await bootstrap();
+ // The canonical Competitor path is separate from the adult member publication path.
+ await page.evaluate(async()=>{window.UW_CONFIG.release.backendCapabilities.clubFighterDelegation20220=true;window.UW_CONFIG.release.backendCapabilities.memberSportPublication20237=true;await qa.renderMembers();});
+ const heading=page.locator('section.card').filter({has:page.locator('#club-fighter-drafts')}).locator('p');
+ assert.match(await heading.textContent(),/No requiere identidad Competidor/);assert.match(await heading.textContent(),/mayoría de edad acreditada/);assert.match(await heading.textContent(),/menores siguen privadas/);
+ await page.evaluate(async()=>{window.UW_CONFIG.release.backendCapabilities.memberSportPublication20237=false;await qa.renderMembers();});
+ assert.match(await heading.textContent(),/identidad Competidor verificada/,'legacy path unchanged with member publication off');
  const entry=page.locator('.member-sport-record');await entry.first().waitFor();assert.equal(await entry.count(),2);assert.deepEqual((await entry.evaluateAll(es=>es.map(e=>e.dataset.id))).sort(),[member,other].sort());
  assert.equal(await entry.first().evaluate(el=>!el.closest('.kx-member-more')),true,'direct visible button');
  await page.locator('.member-sport-record[data-id="'+member+'"]').click();await page.locator('[data-msr-form]').waitFor();assert.equal(await page.locator('[name=sporting_name]').inputValue(),'DEMO menor');assert.equal(await page.evaluate(()=>qa.writes.length),0);
