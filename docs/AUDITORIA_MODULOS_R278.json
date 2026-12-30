@@ -432,16 +432,17 @@
     },
     {
       "path": "web/js/modules/club-fighter-portrait.js",
-      "sha256": "b04dc5912e33e3372f3a7ce0ec8ae72bc636798be64beb9c3a52dc2881051ffa",
-      "lines": 34,
+      "sha256": "cfb14f725e00b699c1c9d0398caf760808c038f7d8d915487c2ae9382527c8b8",
+      "lines": 35,
       "exports": [
         {
           "name": "openClubFighterPortrait",
-          "line": 12
+          "line": 13
         }
       ],
       "repositories": [],
       "imports": [
+        "../core/safe-inline-confirm.js",
         "../core/backend.js",
         "../core/state.js",
         "../core/account-context.js",
@@ -3508,6 +3509,37 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/member-sport-portrait.js",
+      "sha256": "41c929a96740f031050382a95566550b85b693d54c92fed87ed3d62bedcbc0d6",
+      "lines": 30,
+      "exports": [
+        {
+          "name": "openMemberSportPortrait",
+          "line": 12
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/safe-inline-confirm.js",
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/account-context.js",
+        "../core/directory-card-rpc.js",
+        "../core/commerce-context-guard.js",
+        "../ui/components.js",
+        "../core/release-readiness.js",
+        "../core/club-card-portrait.js",
+        "./directory-web-portrait.js",
+        "../i18n/member-sport-portrait-copy.js",
+        "../i18n/club-fighter-portrait-copy.js"
+      ],
+      "guide_ids": [
+        "students",
+        "profile-public"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/member-sport-publication.js",
       "sha256": "f9376fca8248189ddfcc643da010d0cf754d8018b0b0013056283098e95e83ce",
       "lines": 45,
@@ -3530,22 +3562,25 @@
     },
     {
       "path": "web/js/modules/member-sport-record-holder.js",
-      "sha256": "6a564866276eb12711d5110b72500a3fc81b31d4652a19da62185fe71ec119d2",
-      "lines": 28,
+      "sha256": "2a1fda85c009650203c6581772a69f233cd766dd616d542cb5a5d6f149e93cd2",
+      "lines": 32,
       "exports": [
         {
           "name": "mountMemberSportHolder",
-          "line": 11
+          "line": 14
         }
       ],
       "repositories": [],
       "imports": [
+        "../core/safe-inline-confirm.js",
         "../core/backend.js",
         "../core/release-readiness.js",
         "../core/commerce-context-guard.js",
         "../core/member-sport-record-holder.js",
         "../i18n/holder-credential-copy.js",
         "../i18n/member-sport-record-copy.js",
+        "../i18n/member-sport-portrait-copy.js",
+        "../i18n/club-fighter-portrait-copy.js",
         "../ui/components.js",
         "../ui/icons.js",
         "../core/utils.js"
@@ -3558,16 +3593,17 @@
     },
     {
       "path": "web/js/modules/member-sport-record.js",
-      "sha256": "4c79ed7ce1daeb3feba43d6c916837c5717f4786e0578257e3a19d5af6e48941",
-      "lines": 33,
+      "sha256": "c1706b3cc4fb1d2ca82834d412dc79133dab55a233d300c79a62175227e2fa03",
+      "lines": 34,
       "exports": [
         {
           "name": "openMemberSportRecord",
-          "line": 13
+          "line": 14
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/member-sport-portrait-copy.js",
         "../i18n/club-fighter-delegation-copy.js",
         "../i18n/club-fighter-portrait-copy.js",
         "../core/state.js",
@@ -4471,8 +4507,8 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "cc2bfc5e22f6e259a4e22126ad66ae1595c7ebe7886e78511f7710116d9162f2",
-      "lines": 175,
+      "sha256": "53afbf25160f090559054dc9495da787e994ce5c6184d163f8e566d9bcec5225",
+      "lines": 176,
       "exports": [],
       "repositories": [],
       "imports": [

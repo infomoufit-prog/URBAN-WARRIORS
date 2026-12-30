@@ -1,9 +1,10 @@
+import {inlineConfirm} from '../core/safe-inline-confirm.js';
 import {backend} from '../core/backend.js';
 import {state} from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
 import {directoryCardScopedWrite} from '../core/directory-card-rpc.js';
 import {captureCommerceContext,bindCommerceViewGuard} from '../core/commerce-context-guard.js';
-import {openDetail,discardModalLayer,confirmDialog} from '../ui/components.js';
+import {openDetail,discardModalLayer} from '../ui/components.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {makeClubPortrait,clubPortraitData} from '../core/club-card-portrait.js';
 import {directoryPortraitData} from './directory-web-portrait.js';
@@ -27,7 +28,7 @@ export async function openClubFighterPortrait(club,member){
    const l=document.createElement('label'),f=document.createElement('input');l.textContent=T('choose');f.type='file';f.accept='image/jpeg,image/png,image/webp';l.append(f);host.append(l);
    const save=btn('save',async()=>{if(!live()||n!==turn||busy||!photo)return;busy=true;save.disabled=true;f.disabled=true;try{const out=await directoryCardScopedWrite('portrait',{club,member,grant:st.grant,publicationAt:st.publication_at,expectedRevision:st.revision,consentVersion:'club-directory-photo-20241',jpeg:photo.slice('data:image/jpeg;base64,'.length)},()=>{if(!live()||n!==turn)throw Error();});if(out?.ok!==true||!live()||n!==turn)throw Error();const checked=await read();if(!live()||n!==turn||checked.grant!==st.grant||!checked.present||checked.revision===st.revision)throw Error();const p=directoryPortraitData(await backend.publicRpc('kx_directory_web_portrait_v1',{p_slug:st.slug}));if(!live()||n!==turn||!p)throw Error();photo='';busy=false;await refresh(T('saved'));}catch{if(live()&&n===turn){busy=false;save.disabled=false;f.disabled=false;msg.textContent=T('unavailable');}}});save.disabled=true;
    f.onchange=async()=>{if(!live()||n!==turn||busy||!f.files[0])return;busy=true;photo='';save.disabled=true;try{const p=await makeClubPortrait(f.files[0],()=>live()&&n===turn);if(!live()||n!==turn)return;photo=clubPortraitData(p);img.src=photo;img.hidden=!photo;msg.textContent='';}catch{if(live()&&n===turn)msg.textContent=T('unavailable');}finally{busy=false;if(live()&&n===turn)save.disabled=!photo;}};
-   if(st.present)btn('withdraw',()=>confirmDialog(T('withdraw'),T('withdrawConfirm'),async()=>{if(!live()||n!==turn||busy)throw Error(T('unavailable'));if(await backend.globalWriteRpc('kx_club_fighter_portrait_remove_20241',{p_grant:st.grant},()=>live()&&n===turn)!==true)throw Error(T('unavailable'));const checked=await read();if(!live()||n!==turn||checked.present!==false||checked.revoked!==true)throw Error(T('unavailable'));await refresh(T('removed'));},{confirmText:T('withdraw'),danger:true}));
+   if(st.present)btn('withdraw',e=>inlineConfirm(e.currentTarget,T('withdrawConfirm'),async()=>{if(!live()||n!==turn||busy)throw Error(T('unavailable'));if(await backend.globalWriteRpc('kx_club_fighter_portrait_remove_20241',{p_grant:st.grant},()=>live()&&n===turn)!==true)throw Error(T('unavailable'));const checked=await read();if(!live()||n!==turn||checked.present!==false||checked.revoked!==true)throw Error(T('unavailable'));await refresh(T('removed'));}));
   }catch{if(live()&&n===turn)msg.textContent=T('unavailable');}
  }
  await refresh();
