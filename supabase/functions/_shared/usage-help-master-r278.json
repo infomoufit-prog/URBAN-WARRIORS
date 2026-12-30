@@ -208,7 +208,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "8f422f7a84913667e45cb9d9779903f355da7dcd316beaf21eadcd02638a3c29",
+          "sha256": "8c9d06af60fcf84fa4460ba75aee99ecca3488848810c7de62be23c22bf91f91",
           "line": 230
         },
         {
@@ -234,7 +234,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 380,
-          "sha256": "896ba9d2d506dbb03b8e283a058661b828e26a3da7e5a0c5457305bcbbf828ab"
+          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
         }
       ],
       "review_status": "source_reviewed"
@@ -401,12 +401,12 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 125,
-          "sha256": "8f422f7a84913667e45cb9d9779903f355da7dcd316beaf21eadcd02638a3c29"
+          "sha256": "8c9d06af60fcf84fa4460ba75aee99ecca3488848810c7de62be23c22bf91f91"
         },
         {
           "path": "web/js/ui/club-card.js",
           "line": 380,
-          "sha256": "896ba9d2d506dbb03b8e283a058661b828e26a3da7e5a0c5457305bcbbf828ab"
+          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -581,7 +581,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "8f422f7a84913667e45cb9d9779903f355da7dcd316beaf21eadcd02638a3c29",
+          "sha256": "8c9d06af60fcf84fa4460ba75aee99ecca3488848810c7de62be23c22bf91f91",
           "line": 84
         }
       ],
@@ -1853,7 +1853,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 648,
-          "sha256": "896ba9d2d506dbb03b8e283a058661b828e26a3da7e5a0c5457305bcbbf828ab"
+          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2448,7 +2448,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 148,
-          "sha256": "896ba9d2d506dbb03b8e283a058661b828e26a3da7e5a0c5457305bcbbf828ab"
+          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -4347,7 +4347,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 380,
-          "sha256": "896ba9d2d506dbb03b8e283a058661b828e26a3da7e5a0c5457305bcbbf828ab"
+          "sha256": "002ff3a105e8cd5e4084b0459cd27a390a7f3bcd081c5006d7e5c68846d89db7"
         }
       ],
       "review_status": "source_reviewed"

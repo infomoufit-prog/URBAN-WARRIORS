@@ -8,7 +8,7 @@ import {clubFighterCopy as F} from '../i18n/club-fighter-copy.js';
 import {clubFighterDelegationCopy as D} from '../i18n/club-fighter-delegation-copy.js';
 import {canPrepareClubFighter} from './sport-card-organizations.js';
 import {memberSportCopy as MS} from '../i18n/member-sport-record-copy.js';
-import {clubCardManagerEntryHtml,clubCardManagerEntryAvailable} from '../ui/club-card-entry.js';
+import {clubCardManagerEntryHtml,clubCardManagerEntryAvailable,bindClubCardDemoEntry} from '../ui/club-card-entry.js';
 import {chusAdminCopy} from '../i18n/chus-admin-copy.js';
 import {maskContactEmail} from '../core/admin-display-privacy.js';
 import {releaseReady} from '../core/release-readiness.js';
@@ -188,6 +188,7 @@ export async function renderMembers(){
     });
     document.getElementById('club-fighter-drafts')?.addEventListener('click',()=>{if(!canPrepareClubFighter(state.session))return;const openingContext=accountContextKey(state.session);void import('./sport-card-organizations.js').then(m=>{if(openingContext===accountContextKey(state.session))return m.openClubFighterDrafts(state.session.club_id);}).catch(setError);});
 
+    bindClubCardDemoEntry(document,setError);
     document.getElementById('club-private-card')?.addEventListener('click',()=>{if(!clubCardManagerEntryAvailable(state.session))return;const openingContext=accountContextKey(state.session);void import('../ui/club-card.js').then(m=>{if(openingContext===accountContextKey(state.session)&&clubCardManagerEntryAvailable(state.session))m.openClubCards('manager');}).catch(setError);});
     const headerNode=document.querySelector('#main-view .page-header');
     headerNode?.insertAdjacentHTML('afterend',migrationAssistBanner({title:'¿Ya tienes tus alumnos en Excel, CSV o fichas?',body:'Súbelos a KOMBAX Migrations y revisa la propuesta de importación antes de crear o actualizar fichas.'}));
