@@ -1770,7 +1770,8 @@
         "Interclub es un evento interno del club; no implica publicación externa ni ventas.",
         "Si la función está habilitada y el rol autorizado, abre Mi club → Eventos internos → el evento → Interclub → Invitaciones y accesos. Confirma la emisión, renovación o revocación en el panel.",
         "El personal de puerta expresamente autorizado utiliza Control QR del evento exacto; sin red no confirma entradas y un QR usado no suma una segunda entrada.",
-        "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase."
+        "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase.",
+        "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido solo forma parte del PDF; no se guarda ni publica."
       ],
       "rules": [
         "No confirmar activación por información de guía. No crear pases ni permisos desde el chat sin un contrato de acción confirmado.",

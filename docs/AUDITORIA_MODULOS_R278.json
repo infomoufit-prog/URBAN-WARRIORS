@@ -3012,7 +3012,7 @@
         "interclub-private"
       ],
       "review": "source_indexed_not_live_certification",
-      "sha256": "236cfacc7504b72ab373576a1fa28b7878976cd3cf009c26f94eea61d9377e8d",
+      "sha256": "f6184c173a148c687a95dafe24d9fb8472241c2e0d2697f0f8917c3754c75fb3",
       "lines": 77,
       "exports": [
         {
@@ -5878,11 +5878,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "a5448683f6dea58b54e3c4b74887503b7e7c7512f9d6723edd83e54cf0eadcf6"
+      "sha256": "579d0cf3be6abfe28d41a5c8a77f9bbfc364b4820b9afcab2bb1dcea41532e6b"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "a5448683f6dea58b54e3c4b74887503b7e7c7512f9d6723edd83e54cf0eadcf6"
+      "sha256": "579d0cf3be6abfe28d41a5c8a77f9bbfc364b4820b9afcab2bb1dcea41532e6b"
     }
   ]
 }

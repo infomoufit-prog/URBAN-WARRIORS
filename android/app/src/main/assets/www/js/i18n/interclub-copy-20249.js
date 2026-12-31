@@ -1,5 +1,5 @@
 import {getLocale} from './index.js';
-const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader"];
+const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader","printDesign","artNote","includeCover","includeLogos"];
 const copy={
  "es": [
   "Interclub · privado",
@@ -59,7 +59,11 @@ const copy={
   "Interclub aún no está habilitado para este espacio. No he realizado ninguna gestión.",
   "Mi club → Eventos internos → abre el evento → Interclub → Invitaciones y accesos. Confirma la emisión o revocación en el panel.",
   "Mi perfil → Mis accesos Interclub. Acepta tu propia invitación o renueva un QR vigente. No da acceso a otros perfiles.",
-  "Mi club → Eventos internos → Interclub → Control QR. Solo personal de puerta autorizado para ese evento; la lectura es única y necesita conexión."
+  "Mi club → Eventos internos → Interclub → Control QR. Solo personal de puerta autorizado para ese evento; la lectura es única y necesita conexión.",
+  "Personalizar impresión",
+  "Incluye únicamente imágenes autorizadas para entregar al invitado. No se guardan en el pase ni se publican.",
+  "Añadir cartel actual del evento",
+  "Añadir hasta tres escudos (PNG/JPG/WebP)"
  ],
  "en": [
   "Interclub · private",
@@ -119,7 +123,11 @@ const copy={
   "Interclub is not enabled for this workspace. No action was performed.",
   "My club → Internal events → open the event → Interclub → Invitations and access. Confirm issue or revocation in the panel.",
   "My profile → My Interclub passes. Accept your own invitation or renew a valid QR. No access to other profiles.",
-  "My club → Internal events → Interclub → QR access control. Only authorized door staff for that event; one admission, online only."
+  "My club → Internal events → Interclub → QR access control. Only authorized door staff for that event; one admission, online only.",
+  "Customize print",
+  "Include only images authorized for the invited guest. Not stored in the pass or published.",
+  "Add current event poster",
+  "Add up to three crests (PNG/JPG/WebP)"
  ],
  "fr": [
   "Interclub · privé",
@@ -179,7 +187,11 @@ const copy={
   "Interclub n’est pas activé dans cet espace. Aucune action effectuée.",
   "Mon club → Événements internes → événement → Interclub → Invitations et accès. Confirmez l’émission ou la révocation.",
   "Mon profil → Mes accès Interclub. Acceptez votre invitation ou renouvelez un QR valide. Aucun accès aux autres profils.",
-  "Mon club → Événements internes → Interclub → Contrôle QR. Personnel habilité seulement, une entrée, connexion nécessaire."
+  "Mon club → Événements internes → Interclub → Contrôle QR. Personnel habilité seulement, une entrée, connexion nécessaire.",
+  "Personnaliser l’impression",
+  "Incluez seulement les images autorisées pour l’invité. Elles ne sont ni stockées ni publiées.",
+  "Ajouter l’affiche actuelle",
+  "Ajouter jusqu’à trois écussons (PNG/JPG/WebP)"
  ],
  "pt": [
   "Interclub · privado",
@@ -239,7 +251,11 @@ const copy={
   "Interclub ainda não está ativo neste espaço. Nenhuma gestão realizada.",
   "Meu clube → Eventos internos → evento → Interclub → Convites e acessos. Confirme a emissão ou revogação.",
   "Meu perfil → Meus acessos Interclub. Aceite o seu convite ou renove um QR válido. Sem acesso a outros perfis.",
-  "Meu clube → Eventos internos → Interclub → Controlo QR. Apenas pessoal autorizado, uma entrada, ligação necessária."
+  "Meu clube → Eventos internos → Interclub → Controlo QR. Apenas pessoal autorizado, uma entrada, ligação necessária.",
+  "Personalizar impressão",
+  "Inclua apenas imagens autorizadas para o convidado. Não são guardadas nem publicadas.",
+  "Adicionar cartaz atual",
+  "Adicionar até três emblemas (PNG/JPG/WebP)"
  ],
  "it": [
   "Interclub · privato",
@@ -299,7 +315,11 @@ const copy={
   "Interclub non è attivo in questo spazio. Nessuna operazione eseguita.",
   "Il mio club → Eventi interni → evento → Interclub → Inviti e accessi. Conferma emissione o revoca.",
   "Il mio profilo → I miei accessi Interclub. Accetta il tuo invito o rinnova il QR valido. Nessun accesso ad altri profili.",
-  "Il mio club → Eventi interni → Interclub → Controllo QR. Solo personale autorizzato, un ingresso, connessione necessaria."
+  "Il mio club → Eventi interni → Interclub → Controllo QR. Solo personale autorizzato, un ingresso, connessione necessaria.",
+  "Personalizza stampa",
+  "Includi solo immagini autorizzate per l’invitato. Non vengono memorizzate né pubblicate.",
+  "Aggiungi locandina attuale",
+  "Aggiungi fino a tre stemmi (PNG/JPG/WebP)"
  ],
  "de": [
   "Interclub · privat",
@@ -359,7 +379,11 @@ const copy={
   "Interclub ist für diesen Bereich nicht aktiv. Keine Aktion ausgeführt.",
   "Mein Verein → Interne Veranstaltungen → Veranstaltung → Interclub → Einladungen und Zutritt. Ausstellung/Widerruf bestätigen.",
   "Mein Profil → Meine Interclub-Pässe. Eigene Einladung annehmen oder gültigen QR erneuern. Kein Zugriff auf andere Profile.",
-  "Mein Verein → Interne Veranstaltungen → Interclub → QR-Zutrittskontrolle. Nur berechtigtes Einlassteam, einmaliger Zutritt, online."
+  "Mein Verein → Interne Veranstaltungen → Interclub → QR-Zutrittskontrolle. Nur berechtigtes Einlassteam, einmaliger Zutritt, online.",
+  "Druck anpassen",
+  "Nur für den Gast freigegebene Bilder verwenden. Keine Speicherung oder Veröffentlichung.",
+  "Aktuelles Veranstaltungsplakat hinzufügen",
+  "Bis zu drei Wappen hinzufügen (PNG/JPG/WebP)"
  ],
  "th": [
   "Interclub · ส่วนตัว",
@@ -419,7 +443,11 @@ const copy={
   "ยังไม่เปิด Interclub ในพื้นที่นี้ ไม่ได้ดำเนินการใด",
   "สโมสรของฉัน → กิจกรรมภายใน → กิจกรรม → Interclub → คำเชิญและการเข้า ยืนยันการออกหรือเพิกถอน",
   "โปรไฟล์ของฉัน → บัตรเข้า Interclub ยอมรับคำเชิญของตนหรือต่ออายุ QR ไม่เข้าถึงโปรไฟล์อื่น",
-  "สโมสรของฉัน → กิจกรรมภายใน → Interclub → ตรวจ QR เฉพาะทีมประตูที่ได้รับอนุญาต เข้าได้ครั้งเดียว ต้องออนไลน์"
+  "สโมสรของฉัน → กิจกรรมภายใน → Interclub → ตรวจ QR เฉพาะทีมประตูที่ได้รับอนุญาต เข้าได้ครั้งเดียว ต้องออนไลน์",
+  "ปรับแต่งการพิมพ์",
+  "ใช้เฉพาะภาพที่ได้รับอนุญาตสำหรับผู้รับเชิญ ไม่บันทึกหรือเผยแพร่",
+  "เพิ่มโปสเตอร์งานปัจจุบัน",
+  "เพิ่มตราสัญลักษณ์ได้สูงสุดสามรายการ (PNG/JPG/WebP)"
  ],
  "fil": [
   "Interclub · pribado",
@@ -479,7 +507,11 @@ const copy={
   "Hindi pa aktibo ang Interclub sa workspace. Walang aksyong ginawa.",
   "Aking club → Internal events → event → Interclub → Imbitasyon at pagpasok. Kumpirmahin ang pag-isyu o pagbawi.",
   "Aking profile → Aking Interclub passes. Tanggapin ang sariling imbitasyon o i-renew ang balidong QR. Walang access sa ibang profile.",
-  "Aking club → Internal events → Interclub → QR control. Awtorisadong team sa pinto lang, isang pasok, kailangan ng koneksyon."
+  "Aking club → Internal events → Interclub → QR control. Awtorisadong team sa pinto lang, isang pasok, kailangan ng koneksyon.",
+  "I-customize ang print",
+  "Mga larawang awtorisadong ibigay sa bisita lamang. Hindi iniimbak o inilalathala.",
+  "Idagdag ang kasalukuyang poster",
+  "Magdagdag ng hanggang tatlong sagisag (PNG/JPG/WebP)"
  ]
 };
 export const interclubKeys=Object.freeze(keys);
