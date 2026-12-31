@@ -4535,7 +4535,8 @@
         "En Inicio y en la portada sin cuenta, abre Temporizador gratuito. Elige Cronómetro, Asaltos, Tabata o Intervalos.",
         "Ajusta asaltos, segundos de trabajo y descanso. Pulsa Iniciar, Pausar, Reanudar o Reiniciar. Pantalla grande amplía los dígitos.",
         "En Opciones de sonido activa el sonido si lo deseas, selecciona campana, silbato, tono, aplausos o silencio por fase, volumen, cuenta atrás y vibración si el dispositivo lo permite.",
-        "En KOMBAX Events → Mesa de combate · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar."
+        "En KOMBAX Events → Mesa de combate · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
+        "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados."
       ],
       "checks": [
         "No requiere cuenta, plan, créditos ni llamada de IA. El reloj no guarda tiempos oficiales, resultados, asistencia ni actas; las preferencias locales no contienen datos personales."
@@ -4563,8 +4564,13 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 19,
-          "sha256": "227211bed562e88dffbc7671bdf4cc63d5516eb539c363263654d0a291f5e7a0"
+          "line": 20,
+          "sha256": "1b70ab55d1ec62acdef6ed8db6fa063f50b31d51f1ad6725ad3f93194d8a1ca9"
+        },
+        {
+          "path": "web/js/core/round-timer-wake-lock.js",
+          "line": 3,
+          "sha256": "4c7e6c85585c5bdd49021c822e1fc89b351cf783de96efe2085fd91d4e5deef1"
         }
       ],
       "review_status": "source_reviewed"

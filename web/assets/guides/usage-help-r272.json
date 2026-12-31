@@ -1767,7 +1767,8 @@
         "En Inicio y en la portada sin cuenta, abre Temporizador gratuito. Elige Cronómetro, Asaltos, Tabata o Intervalos.",
         "Ajusta asaltos, segundos de trabajo y descanso. Pulsa Iniciar, Pausar, Reanudar o Reiniciar. Pantalla grande amplía los dígitos.",
         "En Opciones de sonido activa el sonido si lo deseas, selecciona campana, silbato, tono, aplausos o silencio por fase, volumen, cuenta atrás y vibración si el dispositivo lo permite.",
-        "En KOMBAX Events → Mesa de combate · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar."
+        "En KOMBAX Events → Mesa de combate · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
+        "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados."
       ],
       "rules": [
         "No requiere cuenta, plan, créditos ni llamada de IA. El reloj no guarda tiempos oficiales, resultados, asistencia ni actas; las preferencias locales no contienen datos personales."
