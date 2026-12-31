@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import {assistCredentialGuideIntent as intent,assistCredentialGuideAnswer as answer} from '../web/js/core/assist-credential-guide-20239.js';
+const A='11111111-1111-4111-8111-111111111111',C='22222222-2222-4222-8222-222222222222';const ctx=role=>({session:{id:A,club_id:C,rol:role,active_club_role:role,scope:'club'},tenantRef:'club:'+C});let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};
+for(const role of ['direccion','coordinacion','familia','alumno','monitor','secretaria']){const p=intent('Cómo abrir el carnet familiar',ctx(role),{ready:k=>k==='familyCard20249'});eq(p.id,'familyCard');eq(p.permission,['direccion','coordinacion','familia'].includes(role));eq(p.available,p.permission);if(p.permission){const r=answer(p);assert.match(r,role==='familia'?/Mi perfil.*Mis carnets/:/Personas.*Familias/);n++;}}
+const off=intent('Carnet familiar',ctx('familia'),{ready:()=>false});eq(off.available,false);assert.match(answer(off),/no está habilitada/);n++;eq(intent('Carnet familiar',{...ctx('familia'),session:{...ctx('familia').session,support_mode:true}},{ready:()=>true}),null);
+for(const lang of ['es','en','fr','pt','it','de','th','fil']){assert.ok(answer(intent('Carnet familiar',ctx('familia'),{ready:()=>true}),lang).length>20);n++;}console.log(n+' family card conditional Assist checks PASS');

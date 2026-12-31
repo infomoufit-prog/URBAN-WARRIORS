@@ -2775,24 +2775,24 @@
     },
     {
       "path": "web/js/modules/groups-members.js",
-      "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476",
-      "lines": 282,
+      "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee",
+      "lines": 284,
       "exports": [
         {
           "name": "renderGroups",
-          "line": 83
+          "line": 84
         },
         {
           "name": "openMemberRecordFromQr",
-          "line": 148
+          "line": 149
         },
         {
           "name": "renderMembers",
-          "line": 165
+          "line": 166
         },
         {
           "name": "renderEnrollments",
-          "line": 230
+          "line": 232
         }
       ],
       "repositories": [
@@ -2829,6 +2829,7 @@
         "tariffs.list"
       ],
       "imports": [
+        "../ui/family-card.js",
         "./nutrition-20236.js",
         "../i18n/nutrition-copy-20236.js",
         "./federation-document-intake.js",
@@ -4202,28 +4203,28 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854",
-      "lines": 280,
+      "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0",
+      "lines": 282,
       "exports": [
         {
           "name": "renderPortalDashboard",
-          "line": 108
+          "line": 109
         },
         {
           "name": "renderPortalSchedule",
-          "line": 138
+          "line": 139
         },
         {
           "name": "renderPortalRequests",
-          "line": 168
+          "line": 169
         },
         {
           "name": "renderPortalNutrition",
-          "line": 193
+          "line": 194
         },
         {
           "name": "renderPortalProfile",
-          "line": 214
+          "line": 215
         }
       ],
       "repositories": [
@@ -4239,6 +4240,7 @@
         "tariffs"
       ],
       "imports": [
+        "../ui/family-card.js",
         "./federation-document-share.js",
         "../i18n/federation-card-copy.js",
         "../i18n/holder-credential-copy.js",

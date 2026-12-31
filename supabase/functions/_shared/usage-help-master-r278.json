@@ -42,8 +42,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -208,13 +208,13 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476",
-          "line": 230
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee",
+          "line": 232
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -320,8 +320,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -400,8 +400,8 @@
         },
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 125,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 126,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         },
         {
           "path": "web/js/ui/club-card.js",
@@ -581,8 +581,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476",
-          "line": 84
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee",
+          "line": 85
         }
       ],
       "review_status": "source_reviewed"
@@ -1649,8 +1649,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1904,8 +1904,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         }
       ],
       "review_status": "source_reviewed"
@@ -1945,8 +1945,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -1993,8 +1993,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2298,8 +2298,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2348,8 +2348,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         }
       ],
       "review_status": "source_reviewed"
@@ -2504,8 +2504,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 193,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 194,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2923,8 +2923,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 193,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 194,
+          "sha256": "8b5cc4a8bda7825fef96191528fa840b31d2f1cc585153e7bd90187fffbf96f0"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -4344,8 +4344,8 @@
         },
         {
           "path": "web/js/core/assist-credential-guide-20239.js",
-          "line": 24,
-          "sha256": "8de2776b897ae997a26ba772e9daa390ef7e013a4e90c243e817fd2643c6e29f"
+          "line": 25,
+          "sha256": "fb0b93363b1a74a0713a0a3c3d7ff009f40dfd89fcfab9dfbcb6ffb502897dfc"
         },
         {
           "path": "web/js/ui/club-card.js",

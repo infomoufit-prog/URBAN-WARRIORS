@@ -1,3 +1,4 @@
+import {familyCardCopy} from '../i18n/family-card-copy.js';
 import {assistCredentialScope} from './assist-credential-workflows.js';
 import {releaseReady} from './release-readiness.js';
 import {credentialGuideCopy} from '../i18n/assist-credential-guide-20239-copy.js';
@@ -8,7 +9,7 @@ const clubManagers=['direccion','coordinacion'];
 const clubPortal=['alumno','familia'];
 const hasModule=(s,m)=>s.modules.includes(m);
 const flagSets={
- enrollment:[],sign:[],pending:['enrollmentPending20236'],
+ familyCard:['familyCard20249'],enrollment:[],sign:[],pending:['enrollmentPending20236'],
  photo:['privateClubCards','privateClubCardWithdrawals','privateClubCardPersistentPortrait','privateClubCardPhotoFlow20238'],
  clubSeal:['privateClubCards','privateClubCardWithdrawals','privateClubCardFederationSeal20238'],
  issuerSeal:['privateClubCardFederationSeal20238'],
@@ -40,6 +41,7 @@ export function assistCredentialGuideIntent(text,ctx,{ready=releaseReady,fileSel
  id=explicitManual||(!explicitQr&&!legacyReady)||(!legacyReady&&manualRole&&ready('eventFederationCredentialManual20239'))?'eventManual':'eventVerify';
  allowed=id==='eventManual'?manualRole:club&&['direccion','coordinacion','secretaria','monitor'].includes(r)||direct;
  }
+ else if(/\b(?:carnet familiar|carne familiar|family card|carnet de familiar)\b/.test(q)){id='familyCard';allowed=club&&(manager||r==='familia');}
  else if(seal&&(federation||card)){id=club?'clubSeal':'issuerSeal';allowed=club?manager:fed;}
  else if(card&&(/\bfoto\w*|retrato\w*|portrait\w*|photo\w*\b/.test(q))&&(/\bclub\b|privad\w*/.test(q)||fileSelected&&manager&&!federation&&!/sport\s*id/.test(q))){id='photo';allowed=manager;}
  else if(record&&/\b(?:public\w*|descubrir|discover)\b/.test(q)&&/\balumn\w*|miembr\w*|member\w*|sin perfil\b/.test(q)){id='memberPublic';allowed=memberManager;}
@@ -58,6 +60,7 @@ export function assistCredentialGuideAnswer(plan,locale='es'){
  const copy=credentialGuideCopy(locale);let text;
  if(!plan.permission)text=copy.permission;
  else if(!plan.available)text=plan.id==='personalCards'?copy.cardsFallback:copy.off;
+ else if(plan.id==='familyCard')text=familyCardCopy(plan.routeVariant==='portal'?'holderRoute':'managerRoute',locale);
  else if(plan.id==='personalCards')text=plan.routeVariant==='portal'?copy.personalCards:copy.accountCards;
  else if(plan.id==='personalSport')text=plan.routeVariant==='portal'?copy.personalSport:copy.accountSport;
  else text=copy[plan.id];
