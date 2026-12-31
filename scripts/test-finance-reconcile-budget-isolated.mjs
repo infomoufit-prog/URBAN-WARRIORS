@@ -47,7 +47,11 @@ await as(U);
 const projection=(club=C,limit=100,offset=0)=>`select app_kx_manual_finance_projection_v1('${club}',current_date-2,current_date+2,${limit},${offset}) v`;
 let pr=await q(projection());eq(pr.oneoff_minor,'1234');eq(pr.counter_minor,'600');eq(pr.total_minor,'1834');eq(pr.monthly[0].total_minor,'1834');eq(pr.count,2);eq((await q(projection(C,1,1))).rows.length,1);eq((await q(projection(C,1,2))).rows.length,0);await deny(projection(D),/FINANCE_ENTITY_FORBIDDEN/);
 await as(V);await deny(projection(C),/FINANCE_ENTITY_FORBIDDEN/);await as(U);
-const year=new Date().getFullYear(),budget=(scope,id,curr='EUR')=>`select app_kx_annual_cash_budget_v1('${scope}','${id}',${year},'${curr}') v`,save=(scope,id,rev,curr='EUR')=>`select app_kx_annual_cash_budget_save_v1('${scope}','${id}',${year},'${curr}',4000,500,${rev}) v`;
+// All fixture transactions follow the database's Madrid civil day, not the runner's UTC year.
+const boundary="timestamptz '2026-12-31 23:30:00+00'";
+eq(await q(`select extract(year from (${boundary} at time zone 'UTC'))::int v`),2026);
+eq(await q(`select extract(year from (${boundary} at time zone 'Europe/Madrid'))::int v`),2027);
+const year=await q('select extract(year from current_date)::int v'),budget=(scope,id,curr='EUR')=>`select app_kx_annual_cash_budget_v1('${scope}','${id}',${year},'${curr}') v`,save=(scope,id,rev,curr='EUR')=>`select app_kx_annual_cash_budget_save_v1('${scope}','${id}',${year},'${curr}',4000,500,${rev}) v`;
 let b=await q(budget('club',C));eq(b.actual_income_minor,'2834');eq(b.actual_outflow_minor,'300');eq(b.planned_income_minor,null);eq(b.balance_deviation_minor,null);eq(b.revision,0);eq(b.can_write,true);
 eq(await q(save('club',C,0)),1);b=await q(budget('club',C));eq(b.actual_balance_minor,'2534');eq(b.planned_balance_minor,'3500');eq(b.balance_deviation_minor,'-966');eq(b.outflow_deviation_minor,'-200');await deny(save('club',C,0),/FINANCE_BUDGET_STALE/);eq(await q(save('club',C,1)),2);
 await deny(budget('club',D),/FINANCE_ENTITY_FORBIDDEN/);await deny(save('club',C,2,'USD'),/FINANCE_BUDGET_INVALID/);

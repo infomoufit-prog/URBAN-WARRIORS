@@ -11,7 +11,8 @@
     "events_federation": "b20d26e06e49d9b8b9753fb810a1373613d457e3",
     "public_showcase": "abeb4df803c3148be7d6c05f3ec7cda4a3aa6f81",
     "assist": "61633fce8387925543584cc9d89e749efbf4ebbe",
-    "assist_focus_successor": "726b900fab44ce4329c41f9fb625b3624c3bd7ba"
+    "assist_focus_successor": "726b900fab44ce4329c41f9fb625b3624c3bd7ba",
+    "release_civil_year_fixture": "test-only correction of existing Netlify pretest; exact prior runtime 4211e871f9ef79fdf6813c1eb70e3cb37b885aa1"
   },
   "scope": "Review-only UX acceptance, 23 P1/P2 groups and 2 coverage debts; no new gates, no DDL or production; base 20250 policy exact, B5 nullable child request only after authoritative read-only backend preflight; .3 holder mount repaired; role-bound public/private contexts and contextual guidance updated. No physical hardware, real payment, real agent permission or public photograph certification. User approval review acceptance only. Final successor repairs verified cross-browser Assist keyboard focus; no role or flow expansion.",
   "local_review_evidence": {
@@ -119,6 +120,17 @@
         "deno.log": "a6b7bffdd2527a5be6e207e67782cee8b2fa47788ac1a085d442a9e1db51a75c"
       },
       "runtime_delta": "Assist UI, exact three mirrors and five source-anchor refs plus navigation digest only; no capability, catalog semantics or publication policy changed"
+    },
+    "release_civil_year_fixture": {
+      "failed_deploy": "6b36e60fb1cf3af10797b604",
+      "fresh_exact_node": "22.24.0",
+      "before": "Node TZ UTC Dec31 2026 versus fixture Europe/Madrid Jan1 2027, reproduced 0!=2834 on isolated SQL",
+      "after": "year extracted from isolated DB current_date; fixed boundary UTC 2026/Madrid 2027 assertions; 85 isolated SQL PASS",
+      "logs_sha256": {
+        "before": "bffc814b30e3fe7e7ca753f62c4cba4b8dbb9a8763179e825bf2418cb2725944",
+        "after": "cc657f7e7abf57c544fa452131475386d0c01782d1bc13086bcbe64087c5f068"
+      },
+      "runtime_delta": false
     }
   },
   "previous_candidate_same_runtime": "e6dcdb6b93a2c4002693336627a93bdef591dbfd",
@@ -1603,6 +1615,10 @@
     {
       "path": "scripts/test-federation-sport-portrait-20250-browser.cjs",
       "sha256": "bb47f76aac9e796f5d78bebe921b0c7ad30b75a8975c23844bfeeb7fb336ff76"
+    },
+    {
+      "path": "scripts/test-finance-reconcile-budget-isolated.mjs",
+      "sha256": "1dce673f5fab0e63bb7524e4451fb5c6255bd953913cb4cc825a88cb83bfecba"
     },
     {
       "path": "scripts/test-identity-phase5-browser.cjs",
