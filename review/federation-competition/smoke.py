@@ -27,6 +27,19 @@ with sync_playwright() as pw:
   p.get_by_label('Temporada').select_option('2026')
   assert p.locator('.metric strong').all_text_contents()==['1','6','3','2']
   p.get_by_role('button',name='Consultar / solicitar revisión').click();assert 'Solo consulta' in p.get_by_role('dialog').inner_text();p.get_by_role('dialog').get_by_role('button',name='Cerrar').click()
+  p.get_by_role('button',name='Historial',exact=True).click()
+  p.locator('#awards summary').click()
+  assert 'Título de temporada' in p.locator('#awardList').inner_text() and 'trofeo de equipo' not in p.locator('#awardList').inner_text().lower()
+  assert p.locator('[data-award]').count()==0
+  if w==390:p.screenshot(path=str(here/'fed-club-awards-390.png'),full_page=True)
+  p.get_by_role('button',name='Volver a vista federación').click()
+  p.get_by_role('button',name='Historial',exact=True).click()
+  if p.locator('#awards').get_attribute('open') is None:p.locator('#awards summary').click()
+  assert 'trofeo de equipo' in p.locator('#awardList').inner_text().lower()
+  assert p.get_by_role('button',name='Revisar evidencia').count()==2
+  if w==390:p.screenshot(path=str(here/'fed-awards-390.png'),full_page=True)
+  p.get_by_role('button',name='Revisar evidencia').first.click();assert 'La muestra no valida' in p.get_by_role('dialog').inner_text();p.get_by_role('dialog').get_by_role('button',name='Cerrar').click()
+  p.get_by_role('button',name='Ver vista de club vinculado').click()
   p.get_by_role('button',name='Vista del informe').click();assert '1 eventos · 6 inscripciones · 3 resultados oficiales' in p.get_by_role('dialog').inner_text();p.get_by_role('dialog').get_by_role('button',name='Cerrar').click()
   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth') and not errors
   if w==390:p.screenshot(path=str(here/'fed-club-390.png'),full_page=True)
