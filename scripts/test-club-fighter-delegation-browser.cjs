@@ -25,11 +25,10 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
  await page.locator('[data-fighter-publication]').click();
  let modal=page.locator('#modal-form');await modal.waitFor();
  await modal.getByRole('button',{name:'Acreditar documento externo sin subirlo'}).click();await modal.locator('[name=reference]').waitFor();
- assert.equal(await modal.locator('[name=confirm]').isChecked(),false);assert.equal(await modal.locator('[name=reference]').inputValue(),'');
- await modal.getByRole('button',{name:'Generar referencia'}).click();assert.match(await modal.locator('[name=reference]').inputValue(),/^[a-f0-9-]{36}$/i);
+ assert.equal(await modal.locator('[name=confirm]').isChecked(),false);assert.equal(await modal.locator('[name=signed]').inputValue(),'');const externalReference=await modal.locator('[name=reference]').inputValue();assert.match(externalReference,/^[a-f0-9-]{36}$/i);assert.equal(await modal.locator('[name=reference]').evaluate(el=>el.readOnly),true);assert.equal((await page.evaluate(()=>window.qa.writes)).length,0);
  await modal.locator('[name=signed]').fill('2026-12-26');await modal.locator('#modal-submit').click();assert.equal((await page.evaluate(()=>window.qa.writes)).length,0);
  await modal.locator('[name=confirm]').check();await modal.locator('#modal-submit').click();await page.waitForFunction(()=>window.qa.writes.length===1);await modal.locator('[name=disciplines]').waitFor();
- assert.equal((await page.evaluate(()=>window.qa.writes))[0].n,'kx_club_fighter_external_attest_v1');assert.equal((await page.evaluate(()=>window.qa.writes))[0].a.p_until,null);
+ assert.equal((await page.evaluate(()=>window.qa.writes))[0].n,'kx_club_fighter_external_attest_v1');assert.equal((await page.evaluate(()=>window.qa.writes))[0].a.p_until,null);assert.equal((await page.evaluate(()=>window.qa.writes))[0].a.p_reference,externalReference);assert.equal((await page.evaluate(()=>window.qa.writes))[0].a.p_signed,'2026-12-26');assert.equal((await page.evaluate(()=>window.qa.writes))[0].a.p_confirm,true);
  await page.evaluate(async()=>{window.qa.reset();await window.qa.manager();});await modal.waitFor();assert.equal(await modal.locator('[name=confirm]').isChecked(),false);await modal.locator('[name=document]').selectOption('10000000-0000-4000-8000-000000000008');
  await modal.locator('#modal-submit').click();assert.equal((await page.evaluate(()=>window.qa.writes)).length,0);
  await modal.locator('[name=confirm]').check();await modal.locator('#modal-submit').click();await page.waitForFunction(()=>window.qa.writes.length===1);await modal.locator('[name=disciplines]').waitFor();

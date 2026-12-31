@@ -1,6 +1,8 @@
 import {eventFedManualCopy,EVENT_FED_MANUAL_LANGS} from '../web/js/i18n/event-federation-credential-copy.js';
 import { federationBoutCopy, FEDERATION_BOUT_COPY_KEYS, FEDERATION_BOUT_LANGS } from '../web/js/i18n/federation-bout-validation-copy.js';
 import { localizeReview20237 } from '../web/js/i18n/review-20237-copy.js';
+import { sportPublicationStepsCopy } from '../web/js/i18n/sport-publication-steps-copy-20249.js';
+import { setLocale } from '../web/js/i18n/index.js';
 import { DIRECTORY_COPY, DIRECTORY_LANGS } from '../web/js/i18n/r280-pilot-public-directory-copy.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,12 +54,35 @@ for(const locale of DIRECTORY_LANGS){
 const pubSource=fs.readFileSync(path.join(root,'web/js/modules/member-sport-publication.js'),'utf8');
 const pubKeys=[...new Set([...pubSource.matchAll(/\bpublicationText\(\s*['"]([^'"]+)['"]/g)].map(m=>m[1]))];
 report.member_sport_publication_active_translation_references=pubKeys.length;
-if(pubKeys.length!==16)report.errors.push({surface:'member sports publication',expected_references:16,actual_references:pubKeys.length});
+// The publish button moved from the legacy phrase catalog to the new strict 20249 steps catalog.
+if(pubKeys.length!==15)report.errors.push({surface:'member sports publication legacy',expected_references:15,actual_references:pubKeys.length});
 for(const locale of locales){
  if(locale==='es')continue; // Spanish is the exact source phrase, not a fallback.
  const missing=pubKeys.filter(k=>!localizeReview20237(k,locale)?.trim());
  if(missing.length)report.errors.push({surface:'member sports publication',locale,missing_active_keys:missing});
 }
+// The 20249 inline steps, portrait permissions and federation preview use an independent catalog.
+// Validate the real source references, all rows and actual selected-locale return values (never fallback).
+const stepCatalog=fs.readFileSync(path.join(root,'web/js/i18n/sport-publication-steps-copy-20249.js'),'utf8');
+const stepKeys=JSON.parse(stepCatalog.match(/const keys=(\[[^\n]+\]);/)?.[1]||'[]');
+const stepRows=JSON.parse(stepCatalog.match(/const rows=(\{[\s\S]+?\});\nexport/)?.[1]||'{}');
+const stepRefs=new Set();
+for(const name of ['federation-directory-publication','member-sport-portrait','member-sport-publication','member-sport-record']){
+ const src=fs.readFileSync(path.join(root,'web/js/modules/'+name+'.js'),'utf8');
+ for(const call of src.matchAll(/\bP\(([^)]*)\)/g))for(const key of call[1].matchAll(/['"]([^'"]+)['"]/g))stepRefs.add(key[1]);
+}
+report.member_sport_publication_steps_20249_active_translation_references=stepRefs.size;
+if(stepKeys.length!==25||new Set(stepKeys).size!==25||stepRefs.size!==25||[...stepRefs].some(k=>!stepKeys.includes(k))||stepKeys.some(k=>!stepRefs.has(k)))report.errors.push({surface:'member sports publication 20249 steps',expected_references:25,actual_references:stepRefs.size,catalog_keys:stepKeys.length});
+const stepMissingLocales=locales.filter(l=>!Object.hasOwn(stepRows,l)),stepInactiveLocales=Object.keys(stepRows).filter(l=>!locales.includes(l));
+if(stepMissingLocales.length||stepInactiveLocales.some(l=>l!=='ca'))report.errors.push({surface:'member sports publication 20249 steps',missing_locales:stepMissingLocales,unexpected_locales:stepInactiveLocales.filter(l=>l!=='ca')});
+// The existing dormant Catalan row is not an enabled locale. Validate its shape without enabling it.
+for(const locale of stepInactiveLocales){const row=stepRows[locale];if(!Array.isArray(row)||row.length!==stepKeys.length||row.some((v,i)=>typeof v!=='string'||!v.trim()||v===stepKeys[i]))report.errors.push({surface:'member sports publication 20249 inactive steps',locale});}
+for(const locale of locales){
+ const row=stepRows[locale];setLocale(locale,{persist:false});
+ const missing=stepKeys.filter((k,i)=>!Array.isArray(row)||typeof row[i]!=='string'||!row[i].trim()||row[i]===k||sportPublicationStepsCopy(k)!==row[i]);
+ if(!Array.isArray(row)||row.length!==stepKeys.length||missing.length)report.errors.push({surface:'member sports publication 20249 steps',locale,missing_active_keys:missing});
+}
+setLocale('es',{persist:false});
 // Dedicated federation bout result phrases support both standalone directory and authenticated app.
 report.federation_bout_copy_keys=FEDERATION_BOUT_COPY_KEYS.length;
 if(JSON.stringify([...FEDERATION_BOUT_LANGS].sort())!==JSON.stringify([...locales].sort()))report.errors.push({surface:'federation bout result',missing_locales:locales.filter(l=>!FEDERATION_BOUT_LANGS.includes(l))});

@@ -21,7 +21,7 @@
     "usage_help_handler_checks": 39,
     "javascript_files": 865,
     "imports": 3170,
-    "mirrored_files": 1200,
+    "mirrored_files": 1202,
     "r79_candidates": 5389,
     "r79_unresolved": 0,
     "new_release_gates": 45,
@@ -75,7 +75,38 @@
       1280
     ],
     "federation_portrait_foundation_sql": 36,
-    "physical_pwa_apk": "pending; no new camera/public photo; never claimed PASS"
+    "physical_pwa_apk": "pending; no new camera/public photo; never claimed PASS",
+    "original_integrated_review_ci": "53002862525: new SQL/native/browser green, stopped on legacy selector and i18n reference-count contracts",
+    "legacy_private_event_browser_viewports": [
+      360,
+      390,
+      430,
+      844,
+      768,
+      1280
+    ],
+    "legacy_member_inline_proof_browser_viewports": [
+      360,
+      390,
+      430,
+      768,
+      844,
+      1280
+    ],
+    "legacy_delegation_reference_browser_viewports": [
+      360,
+      390,
+      430,
+      768,
+      1280
+    ],
+    "i18n_strict_catalog_master_keys": 2141,
+    "i18n_publication_legacy_refs": 15,
+    "i18n_publication_new_step_refs": 25,
+    "i18n_enabled_locales_ok": 8,
+    "local_cumulative_segmented_total_pass": 406,
+    "all_remaining_browser_commands_passed_in_isolated_replays": true,
+    "runtime_unchanged_from_original_combined_review": true
   },
   "changed_files": [
     {
@@ -647,6 +678,10 @@
       "sha256": "115ff14114c85d6f223d1a28944febd71af36724265a6570adb70dc9016c7278"
     },
     {
+      "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
+      "sha256": "083c1a7f1fe9c99751291aaacebac19a2aaa47d62dc7f083e90ed40894af654b"
+    },
+    {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
       "sha256": "58d4c551883651f7645ad6c0a696bc030867f06846e1ba30d0bad627b905997c"
     },
@@ -795,6 +830,10 @@
       "sha256": "d82f78ef8a3166ac9f1bad90d39d84182d9f5e01e58c6e17606b46c134668ad5"
     },
     {
+      "path": "scripts/i18n-validate.mjs",
+      "sha256": "2843426dee03f3d37400898ee83dac4b3c82e3d62af7b336967d97da3c3e09c2"
+    },
+    {
       "path": "scripts/production-artifact.mjs",
       "sha256": "ef8c4cb1618344061bddfcd319ac869fd697b7d8657b0393d7935e3f0ab5977c"
     },
@@ -821,6 +860,10 @@
     {
       "path": "scripts/test-club-card-identification-20248-isolated.mjs",
       "sha256": "0b8ee73703fd786e27928bcaca840171a166d9f124d197c582842e1a212e865a"
+    },
+    {
+      "path": "scripts/test-club-fighter-delegation-browser.cjs",
+      "sha256": "9af4980f383248f6cfe03e7eb1cce243a69d5b6b8d0587afddb2197e54b4e4d8"
     },
     {
       "path": "scripts/test-club-member-sport-record-20237-browser.cjs",
@@ -879,6 +922,10 @@
       "sha256": "2a956563fb551692e81913edcfec3370eae88fba9a8210552ec7d7a6f1bb539e"
     },
     {
+      "path": "scripts/test-member-sport-entry-20239-browser.cjs",
+      "sha256": "ad20e652ea0b05d969eb2a264eafc304169724a45b1be6a7a414e02353d05518"
+    },
+    {
       "path": "scripts/test-member-sport-publication-steps-20249-browser.cjs",
       "sha256": "313315c04eb67e1fb7ceae35201dbe1fca0d37df98b5763eab8336ca6fec6c31"
     },
@@ -900,7 +947,7 @@
     },
     {
       "path": "scripts/test-private-club-event-20235-browser.cjs",
-      "sha256": "4c9c4b75208cd09e8004b3fdbf67f463484a883dbccd5ec08be446920fa30e99"
+      "sha256": "b41774941f37afbba3a8cc3181534c3dd4dab030999d34753aaceb7eb668b75d"
     },
     {
       "path": "scripts/test-qa-enterprise-owner-browser-20248.cjs",
