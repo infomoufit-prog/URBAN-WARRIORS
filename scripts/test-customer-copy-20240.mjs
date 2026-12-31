@@ -3,9 +3,11 @@ import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {localizeCustomerCopy} from '../web/js/i18n/customer-copy-20240.js';
 import {humanError} from '../web/js/core/utils.js';
+import {localizeSystemText} from '../web/js/i18n/legacy-runtime.js';
 import {setLocale} from '../web/js/i18n/index.js';
 setLocale('es',{allowSupported:true,persist:false});
 const locales=['es','en','fr','pt','it','de','fil','th'];
+for(const locale of locales){const source='Acceso HQ · 1 año',copy=localizeSystemText(source,locale);assert.ok(copy&&copy.includes('HQ'),locale);assert.equal(copy===source,locale==='es',locale+' HQ one-year access localization');}
 const forbidden=/\b(?:backend|frontend|supabase|bucket|RLS|RPC|JSON|payload|metadata|storage|netlify|sandbox|UUID|UID|webhook|SQL|SDK|WebView)\b/i;
 for(const locale of locales){
  const pay=(await import('../web/js/i18n/locales/'+locale+'/payments.js')).default;
