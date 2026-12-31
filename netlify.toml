@@ -66,6 +66,10 @@
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
 [context.production.environment]
+# 20249: client manual/private features, independently gated by reviewed, explicitly authorized server rollout.
+KX_ENABLE_FAMILY_CARD_20249_PRODUCTION = "true"
+KX_ENABLE_INTERCLUB_PRIVATE_20249_PRODUCTION = "true"
+KX_ENABLE_EVENT_FIGHT_DESK_PRODUCTION = "true"
 KX_ENABLE_CUSTOM_CLASSES_20236_PRODUCTION = "true"
 KX_ENABLE_NUTRITION_20236_PRODUCTION = "true"
 KX_ENABLE_ENROLLMENT_PENDING_20236_PRODUCTION = "true"

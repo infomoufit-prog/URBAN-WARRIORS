@@ -1,0 +1,1381 @@
+{
+  "build": 20249,
+  "previous_build": 20248,
+  "review_base": "aff7a1516304a9d58362fe8c00b4baec029b99d2",
+  "previous_candidate": "fb941fa3d3914eb5ef88559b084d9ac289a820e4",
+  "source_review": {
+    "baseline_20248": "fb941fa3d3914eb5ef88559b084d9ac289a820e4",
+    "timer": "ca69fead8e5ee4fa0b5d1ce97d77730b3b0223c7",
+    "mesa": "ea9a9bcdc69fb5b98679d4e2130dda10d930e8ab",
+    "family": "ff56d05483c8d580b4bd0ef30a136b7f14412e83",
+    "interclub": "38ef5233bc580a09472423d547dc57b17b6c14b3",
+    "sport_publication": "a7c8aa97db394fc810d1360a2747b8db5fea942b",
+    "federation_portrait_foundation_review_only": "731a8afaac65ec750883103b565476e9de77bfea"
+  },
+  "scope": "Review-only cumulative candidate 20249: private club card and Owner personal MFA/one-club QA Enterprise, free round timer, private Family/Interclub/manual combat desk with separate server gates initially OFF, no production DDL/deploy or global camera/public photo, native sports fiche UX and authorized scope only, federation portrait and Mesa history proposal held without transport/public grants. Production manual-only client opt-ins do not authorize any server enable or data exposure.",
+  "local_review_evidence": {
+    "baseline_ci": "52992412276 both green (403 cumulative, 444 browser PASS lines)",
+    "knowledge_checks": 3171,
+    "guide_topics": 172,
+    "navigation_checks": 46,
+    "usage_help_handler_checks": 39,
+    "javascript_files": 865,
+    "imports": 3170,
+    "mirrored_files": 1200,
+    "r79_candidates": 5389,
+    "r79_unresolved": 0,
+    "new_release_gates": 45,
+    "interclub_release_gates": 22,
+    "timer_model": 28,
+    "timer_wake_lock": 29,
+    "timer_browser_viewports": [
+      360,
+      390,
+      844,
+      768,
+      1280
+    ],
+    "family_native_sql": 76,
+    "family_real_races": 3,
+    "family_browser_viewports": [
+      360,
+      390,
+      768,
+      844,
+      1280
+    ],
+    "family_assist_checks": 32,
+    "interclub_pglite_sql": 192,
+    "interclub_native_sql": 192,
+    "interclub_real_concurrency_assertions": 110,
+    "interclub_native_operator_guard": 14,
+    "interclub_native_browser_viewports": [
+      360,
+      390,
+      768,
+      844,
+      1280
+    ],
+    "interclub_assist_checks": 656,
+    "mesa_native_checks": 68,
+    "mesa_real_races": 9,
+    "mesa_connected_browser_viewports": [
+      360,
+      390,
+      844,
+      768,
+      1280
+    ],
+    "assist_browser_viewports": [
+      360,
+      390,
+      430,
+      768,
+      844,
+      1280
+    ],
+    "federation_portrait_foundation_sql": 36,
+    "physical_pwa_apk": "pending; no new camera/public photo; never claimed PASS"
+  },
+  "changed_files": [
+    {
+      "path": ".github/workflows/kx-integration-20248-review.yml",
+      "sha256": "b333e79eddf0b5b692e08e962ac20c622c0e3a8fc686bb80cb74831bf0ac2819"
+    },
+    {
+      "path": ".github/workflows/kx-integration-20249-review.yml",
+      "sha256": "742607da2556c4c0ef115eaf388c85d7a6067b616273a8aa077aba0ce9748a7a"
+    },
+    {
+      "path": ".github/workflows/kx-interclub-private-20249-review.yml",
+      "sha256": "cd2aebede7468b5e313ef54655e9c3dff81597ceee41911718e501baaafe66bc"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "e3bc5ad0b608248c926d9680d8199a748141db8d227a46676c4259af530867f9"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
+      "sha256": "ba0f2400005fbcf1bdc202e4e802c0f7ce5a7e54099dee58ddcf7038409c9b96"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-r272.json",
+      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+    },
+    {
+      "path": "android/app/src/main/assets/www/child-safety.html",
+      "sha256": "6b4ee4e160801547375bdba8247e334f99563b512a9db685ca1197f97c5a3868"
+    },
+    {
+      "path": "android/app/src/main/assets/www/config.js",
+      "sha256": "69e6b69fa6c7fbdf59e11d000146649836fe1d1b0d67bab686660fa9c4e71620"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/interclub-20249.css",
+      "sha256": "a293d13364b5a5672d29212bed49071f66dc4221e1e42149644890da16d1e91b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/kombax-club-card.css",
+      "sha256": "258eb187aba93b55f41ba2388065f894d9b7b173773507d13861129645d783c3"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/kx-round-timer.css",
+      "sha256": "8662d7a21474ea2fda3c14bdcf6fb9d497013d9442960cde40d4f9606db25428"
+    },
+    {
+      "path": "android/app/src/main/assets/www/delete-account.html",
+      "sha256": "aaa4ff3aaad2d37cf57cfa8565d23786b645b679911d9a33ca69ce82428df607"
+    },
+    {
+      "path": "android/app/src/main/assets/www/directorio-deportivo.html",
+      "sha256": "33da0d72e33ebaf8b34e16e905179fd60f91d51998f57ff5f7fc259a53a5e556"
+    },
+    {
+      "path": "android/app/src/main/assets/www/event-workspace.html",
+      "sha256": "ff83250c7ed9d290b87f4522f608b658cad842b4eede4d50f184f9feb6100550"
+    },
+    {
+      "path": "android/app/src/main/assets/www/index.html",
+      "sha256": "cafb64f3698d750f2512a39811af95067639f5284a8003ae7aec63208929c9b5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/assist-credential-guide-20239.js",
+      "sha256": "fb0b93363b1a74a0713a0a3c3d7ff009f40dfd89fcfab9dfbcb6ffb502897dfc"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/assist-interclub-guide-20249.js",
+      "sha256": "31f6ef40c9b2ae42ffdb1e3a4b224b2be93d03eb19b433b3e546f6c9fa3ede68"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/club-card-identification.js",
+      "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/club-card-pdf.js",
+      "sha256": "f506e98557161483f4a5a88928ab32efe960a0fbaab2f4a4f39b4d2729e6e527"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/event-sport-control-model.js",
+      "sha256": "409f2ed4de153531b04d4cf1c6185ef1b664285f19de9b192ce401322beced6b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/event-sport-qr-camera.js",
+      "sha256": "a050152d39f4a48a8f60baeb605dca37cbb4179d7d91d67689047c51d7149480"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/event-sport-qr-worker.js",
+      "sha256": "6e62c1bdc080cc2e1296e312ddd3ae299995ab30eaf39a3332232e4775deb0ee"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/family-card-pdf.js",
+      "sha256": "b878a273a83ecfb4550017efa592491a743c93bb854583c7e2109d08611cc896"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/interclub-availability-20249.js",
+      "sha256": "0ee3107e7f6252e8ebb5f75fbaabe7a6e02edeb075247b8665a651d765f67908"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/interclub-pass-pdf-20249.js",
+      "sha256": "03ae2dbb78c77661f0d60a30385357a581a3843b2f15d57cac8b75076476da25"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/interclub-print-artwork-20249.js",
+      "sha256": "ea9a223898ea43d8152af396737fe1e74b20e5011b41eb5d43f0c8065bf4880b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/interclub-rpc-20249.js",
+      "sha256": "138fe7d4ec790a07c099dc07945b6937a1386cc2d3342a19852f9e3df20a84bf"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/round-timer-wake-lock.js",
+      "sha256": "4c7e6c85585c5bdd49021c822e1fc89b351cf783de96efe2085fd91d4e5deef1"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/round-timer.js",
+      "sha256": "39e36153ea0068a354b1a36ac74a37849ffb4ea2b2d0f2257c42202c7aef485d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/security-go-live-20084.js",
+      "sha256": "29e357a02b6caacd833ba4bf72097bd2b734e801078c3f711228cee8cfdf1759"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/supabase.js",
+      "sha256": "0d39ff8f77129d3d4b7e8f28a3fe9f61dd35e2b7035d238a11f851714c2dbadf"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/usage-help-knowledge.js",
+      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/club-card-identification-copy.js",
+      "sha256": "fba6dedb3ad4584395cf164d078d1a0da3d2a55cc483f3a06abaad3f3c8c7120"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/family-card-copy.js",
+      "sha256": "5c7c74b777d8a1a29490d72c22a6ea18175b5ac8eb4fcedad3d64ba9c7724d0c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/fight-desk-review-copy.js",
+      "sha256": "109de14812fe86af3dd9f3cce0b4b4de491b12ea8b534d4b26c5a7199ca40c8d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/interclub-copy-20249.js",
+      "sha256": "ad6afc2bc3e6ebc876743bcd1d78306af2029cf2acb5438f210ba9b15c0d2f2e"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/owner-personal-mfa-copy.js",
+      "sha256": "6dbb9b44f643e47d8862f7c594e9d784cf41adddc82821b9ea363208bdf140fa"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/qa-enterprise-owner-copy.js",
+      "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/round-timer-copy.js",
+      "sha256": "9f4ae15027ea916725e58e14379a00084815fa1e00556d658cf3429ba2e1d20c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/sport-publication-steps-copy-20249.js",
+      "sha256": "7e99fab069d4043ee2f35987b6711bd07ad64998713cf2b6122b6761a46824c9"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/admin.js",
+      "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/dashboard-catalog.js",
+      "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/enrollment-sheet-admin.js",
+      "sha256": "c008a344bbc0fdb9d6aeff7157d53f6b64b5bc1d767950ae40ec95f21c8a836c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/events.js",
+      "sha256": "39b819493d3b7b0f9831890537eb4c42bc6ba0e056554351f5d822ca8ae9689a"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/federation-directory-publication.js",
+      "sha256": "6f0bf42b53b3c4fb27e9b2902d10ce67eadf9de58307e95f8f79f9f71fbe364f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/fight-desk-review.js",
+      "sha256": "bffa71cc39afb811c5eb4fd7d0dc2b717677db2e156b51ee74fefa952d58b45c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/gateway.js",
+      "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/groups-members.js",
+      "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/interclub-private-20249.js",
+      "sha256": "25971f2a83a115c0f2f10918eb93afeaf11dcc669a634cc2a2089b69bd9bb201"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/kombax-events.js",
+      "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/kombax-home.js",
+      "sha256": "66d603b38c3b5abfa6212f8baaead84e976a0993ad0c8fce95cc44bb8df7f1fb"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/member-sport-portrait.js",
+      "sha256": "9eb4e84020fb93a295b3182ce68ae397da2711bde5bd1a2732f6d2db68743ac8"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/member-sport-publication.js",
+      "sha256": "72c8ebf804f0916394873fecc12612f162868da7c7ea71babc7d85acf39a3c9e"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/member-sport-record.js",
+      "sha256": "f3fc8799c2ca3cb5ee2668ee85780e0783ba7cf1c4ff05ad40eda0310503c9b2"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/platform-admin.js",
+      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/portal.js",
+      "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/public-directory.js",
+      "sha256": "2943e557218bf250a2fb91188d5cf3eccb4e8c184461f09de8995e1293947ea3"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/public-explorers-r316.js",
+      "sha256": "a4f54aa4ca8473247cf8402720144433c5f145bfdb48b5c47baa3f61ae226436"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/sport-card-organizations.js",
+      "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/training.js",
+      "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/club-card.js",
+      "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/family-card.js",
+      "sha256": "c9de9806beb89ce4677eb008887a03256b5c18e3bdfbe69be058e6ba5919659b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/owner-personal-mfa.js",
+      "sha256": "7c5c532717d39e74210f6b39aa8dfaf54796926f986bc98ae715096d4079e4f0"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/qa-enterprise-owner.js",
+      "sha256": "af8616c23d94401ead4d503d6cb0f94ad35ab9914b6d20247c1395615c833d49"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/round-timer.js",
+      "sha256": "1b70ab55d1ec62acdef6ed8db6fa063f50b31d51f1ad6725ad3f93194d8a1ca9"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/usage-help.js",
+      "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+    },
+    {
+      "path": "android/app/src/main/assets/www/privacy.html",
+      "sha256": "553caf3eca6a674bec8ccbae42eb2f4b7894864971c77c254274ee1befcf7f4f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/service-worker.js",
+      "sha256": "bd33419be021d12dce582d48287807266419957c05c3ea252c3685602243ae12"
+    },
+    {
+      "path": "android/app/src/main/assets/www/terms.html",
+      "sha256": "5883863791cc47cc3965107cc09aa49fd2e4967dddab8a51327c3115dcf49a08"
+    },
+    {
+      "path": "android/app/src/main/java/com/urbanwarriors/app/MainActivity.java",
+      "sha256": "78056f266c6043fcf1d2194187a50c02a860582870a871f17d4d443303a995dc"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-master-r278.json",
+      "sha256": "ba0f2400005fbcf1bdc202e4e802c0f7ce5a7e54099dee58ddcf7038409c9b96"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-r272.json",
+      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+    },
+    {
+      "path": "dist/child-safety.html",
+      "sha256": "6b4ee4e160801547375bdba8247e334f99563b512a9db685ca1197f97c5a3868"
+    },
+    {
+      "path": "dist/config.js",
+      "sha256": "69e6b69fa6c7fbdf59e11d000146649836fe1d1b0d67bab686660fa9c4e71620"
+    },
+    {
+      "path": "dist/css/interclub-20249.css",
+      "sha256": "a293d13364b5a5672d29212bed49071f66dc4221e1e42149644890da16d1e91b"
+    },
+    {
+      "path": "dist/css/kombax-club-card.css",
+      "sha256": "258eb187aba93b55f41ba2388065f894d9b7b173773507d13861129645d783c3"
+    },
+    {
+      "path": "dist/css/kx-round-timer.css",
+      "sha256": "8662d7a21474ea2fda3c14bdcf6fb9d497013d9442960cde40d4f9606db25428"
+    },
+    {
+      "path": "dist/delete-account.html",
+      "sha256": "aaa4ff3aaad2d37cf57cfa8565d23786b645b679911d9a33ca69ce82428df607"
+    },
+    {
+      "path": "dist/directorio-deportivo.html",
+      "sha256": "33da0d72e33ebaf8b34e16e905179fd60f91d51998f57ff5f7fc259a53a5e556"
+    },
+    {
+      "path": "dist/event-workspace.html",
+      "sha256": "ff83250c7ed9d290b87f4522f608b658cad842b4eede4d50f184f9feb6100550"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "cafb64f3698d750f2512a39811af95067639f5284a8003ae7aec63208929c9b5"
+    },
+    {
+      "path": "dist/js/core/assist-credential-guide-20239.js",
+      "sha256": "fb0b93363b1a74a0713a0a3c3d7ff009f40dfd89fcfab9dfbcb6ffb502897dfc"
+    },
+    {
+      "path": "dist/js/core/assist-interclub-guide-20249.js",
+      "sha256": "31f6ef40c9b2ae42ffdb1e3a4b224b2be93d03eb19b433b3e546f6c9fa3ede68"
+    },
+    {
+      "path": "dist/js/core/club-card-identification.js",
+      "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
+    },
+    {
+      "path": "dist/js/core/club-card-pdf.js",
+      "sha256": "f506e98557161483f4a5a88928ab32efe960a0fbaab2f4a4f39b4d2729e6e527"
+    },
+    {
+      "path": "dist/js/core/event-sport-control-model.js",
+      "sha256": "409f2ed4de153531b04d4cf1c6185ef1b664285f19de9b192ce401322beced6b"
+    },
+    {
+      "path": "dist/js/core/event-sport-qr-camera.js",
+      "sha256": "a050152d39f4a48a8f60baeb605dca37cbb4179d7d91d67689047c51d7149480"
+    },
+    {
+      "path": "dist/js/core/event-sport-qr-worker.js",
+      "sha256": "6e62c1bdc080cc2e1296e312ddd3ae299995ab30eaf39a3332232e4775deb0ee"
+    },
+    {
+      "path": "dist/js/core/family-card-pdf.js",
+      "sha256": "b878a273a83ecfb4550017efa592491a743c93bb854583c7e2109d08611cc896"
+    },
+    {
+      "path": "dist/js/core/interclub-availability-20249.js",
+      "sha256": "0ee3107e7f6252e8ebb5f75fbaabe7a6e02edeb075247b8665a651d765f67908"
+    },
+    {
+      "path": "dist/js/core/interclub-pass-pdf-20249.js",
+      "sha256": "03ae2dbb78c77661f0d60a30385357a581a3843b2f15d57cac8b75076476da25"
+    },
+    {
+      "path": "dist/js/core/interclub-print-artwork-20249.js",
+      "sha256": "ea9a223898ea43d8152af396737fe1e74b20e5011b41eb5d43f0c8065bf4880b"
+    },
+    {
+      "path": "dist/js/core/interclub-rpc-20249.js",
+      "sha256": "138fe7d4ec790a07c099dc07945b6937a1386cc2d3342a19852f9e3df20a84bf"
+    },
+    {
+      "path": "dist/js/core/round-timer-wake-lock.js",
+      "sha256": "4c7e6c85585c5bdd49021c822e1fc89b351cf783de96efe2085fd91d4e5deef1"
+    },
+    {
+      "path": "dist/js/core/round-timer.js",
+      "sha256": "39e36153ea0068a354b1a36ac74a37849ffb4ea2b2d0f2257c42202c7aef485d"
+    },
+    {
+      "path": "dist/js/core/security-go-live-20084.js",
+      "sha256": "29e357a02b6caacd833ba4bf72097bd2b734e801078c3f711228cee8cfdf1759"
+    },
+    {
+      "path": "dist/js/core/supabase.js",
+      "sha256": "0d39ff8f77129d3d4b7e8f28a3fe9f61dd35e2b7035d238a11f851714c2dbadf"
+    },
+    {
+      "path": "dist/js/core/usage-help-knowledge.js",
+      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+    },
+    {
+      "path": "dist/js/i18n/club-card-identification-copy.js",
+      "sha256": "fba6dedb3ad4584395cf164d078d1a0da3d2a55cc483f3a06abaad3f3c8c7120"
+    },
+    {
+      "path": "dist/js/i18n/family-card-copy.js",
+      "sha256": "5c7c74b777d8a1a29490d72c22a6ea18175b5ac8eb4fcedad3d64ba9c7724d0c"
+    },
+    {
+      "path": "dist/js/i18n/fight-desk-review-copy.js",
+      "sha256": "109de14812fe86af3dd9f3cce0b4b4de491b12ea8b534d4b26c5a7199ca40c8d"
+    },
+    {
+      "path": "dist/js/i18n/interclub-copy-20249.js",
+      "sha256": "ad6afc2bc3e6ebc876743bcd1d78306af2029cf2acb5438f210ba9b15c0d2f2e"
+    },
+    {
+      "path": "dist/js/i18n/owner-personal-mfa-copy.js",
+      "sha256": "6dbb9b44f643e47d8862f7c594e9d784cf41adddc82821b9ea363208bdf140fa"
+    },
+    {
+      "path": "dist/js/i18n/qa-enterprise-owner-copy.js",
+      "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
+    },
+    {
+      "path": "dist/js/i18n/round-timer-copy.js",
+      "sha256": "9f4ae15027ea916725e58e14379a00084815fa1e00556d658cf3429ba2e1d20c"
+    },
+    {
+      "path": "dist/js/i18n/sport-publication-steps-copy-20249.js",
+      "sha256": "7e99fab069d4043ee2f35987b6711bd07ad64998713cf2b6122b6761a46824c9"
+    },
+    {
+      "path": "dist/js/modules/admin.js",
+      "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143"
+    },
+    {
+      "path": "dist/js/modules/dashboard-catalog.js",
+      "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a"
+    },
+    {
+      "path": "dist/js/modules/enrollment-sheet-admin.js",
+      "sha256": "c008a344bbc0fdb9d6aeff7157d53f6b64b5bc1d767950ae40ec95f21c8a836c"
+    },
+    {
+      "path": "dist/js/modules/events.js",
+      "sha256": "39b819493d3b7b0f9831890537eb4c42bc6ba0e056554351f5d822ca8ae9689a"
+    },
+    {
+      "path": "dist/js/modules/federation-directory-publication.js",
+      "sha256": "6f0bf42b53b3c4fb27e9b2902d10ce67eadf9de58307e95f8f79f9f71fbe364f"
+    },
+    {
+      "path": "dist/js/modules/fight-desk-review.js",
+      "sha256": "bffa71cc39afb811c5eb4fd7d0dc2b717677db2e156b51ee74fefa952d58b45c"
+    },
+    {
+      "path": "dist/js/modules/gateway.js",
+      "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
+    },
+    {
+      "path": "dist/js/modules/groups-members.js",
+      "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+    },
+    {
+      "path": "dist/js/modules/interclub-private-20249.js",
+      "sha256": "25971f2a83a115c0f2f10918eb93afeaf11dcc669a634cc2a2089b69bd9bb201"
+    },
+    {
+      "path": "dist/js/modules/kombax-events.js",
+      "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
+    },
+    {
+      "path": "dist/js/modules/kombax-home.js",
+      "sha256": "66d603b38c3b5abfa6212f8baaead84e976a0993ad0c8fce95cc44bb8df7f1fb"
+    },
+    {
+      "path": "dist/js/modules/member-sport-portrait.js",
+      "sha256": "9eb4e84020fb93a295b3182ce68ae397da2711bde5bd1a2732f6d2db68743ac8"
+    },
+    {
+      "path": "dist/js/modules/member-sport-publication.js",
+      "sha256": "72c8ebf804f0916394873fecc12612f162868da7c7ea71babc7d85acf39a3c9e"
+    },
+    {
+      "path": "dist/js/modules/member-sport-record.js",
+      "sha256": "f3fc8799c2ca3cb5ee2668ee85780e0783ba7cf1c4ff05ad40eda0310503c9b2"
+    },
+    {
+      "path": "dist/js/modules/platform-admin.js",
+      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e"
+    },
+    {
+      "path": "dist/js/modules/portal.js",
+      "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+    },
+    {
+      "path": "dist/js/modules/public-directory.js",
+      "sha256": "2943e557218bf250a2fb91188d5cf3eccb4e8c184461f09de8995e1293947ea3"
+    },
+    {
+      "path": "dist/js/modules/public-explorers-r316.js",
+      "sha256": "a4f54aa4ca8473247cf8402720144433c5f145bfdb48b5c47baa3f61ae226436"
+    },
+    {
+      "path": "dist/js/modules/sport-card-organizations.js",
+      "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
+    },
+    {
+      "path": "dist/js/modules/training.js",
+      "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
+    },
+    {
+      "path": "dist/js/ui/club-card.js",
+      "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
+    },
+    {
+      "path": "dist/js/ui/family-card.js",
+      "sha256": "c9de9806beb89ce4677eb008887a03256b5c18e3bdfbe69be058e6ba5919659b"
+    },
+    {
+      "path": "dist/js/ui/owner-personal-mfa.js",
+      "sha256": "7c5c532717d39e74210f6b39aa8dfaf54796926f986bc98ae715096d4079e4f0"
+    },
+    {
+      "path": "dist/js/ui/qa-enterprise-owner.js",
+      "sha256": "af8616c23d94401ead4d503d6cb0f94ad35ab9914b6d20247c1395615c833d49"
+    },
+    {
+      "path": "dist/js/ui/round-timer.js",
+      "sha256": "1b70ab55d1ec62acdef6ed8db6fa063f50b31d51f1ad6725ad3f93194d8a1ca9"
+    },
+    {
+      "path": "dist/js/ui/usage-help.js",
+      "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+    },
+    {
+      "path": "dist/privacy.html",
+      "sha256": "553caf3eca6a674bec8ccbae42eb2f4b7894864971c77c254274ee1befcf7f4f"
+    },
+    {
+      "path": "dist/service-worker.js",
+      "sha256": "bd33419be021d12dce582d48287807266419957c05c3ea252c3685602243ae12"
+    },
+    {
+      "path": "dist/terms.html",
+      "sha256": "5883863791cc47cc3965107cc09aa49fd2e4967dddab8a51327c3115dcf49a08"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-FAMILY-CARD-20249.md",
+      "sha256": "e849fcc47209c89e5437ed82879294a8fdfa54124b9559aa27758462fb857dbc"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-FAMILY-CARD-PREFLIGHT-20249.md",
+      "sha256": "33f131b2ed33a4ebe16e1f098ce08ef2aa7601fa1a2262c9d2e906524c3ad039"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-OWNER-PERSONAL-MFA-20248.md",
+      "sha256": "e87384f2b050d8d0d64f3a6f16cdc5d2d71c4412a84af4fe976044426c9587bf"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.md",
+      "sha256": "57ad51e3dea0bf755a65423b9c0ae2a5539891afd3fb89ab8c190b238a1194ca"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.sql.template",
+      "sha256": "bc29cbce64b22e22171911c6c2b2bae67c3db8647fa150de685c808ee4f3405b"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248_INITIAL_INSTALL.sql.template",
+      "sha256": "9030ad49238560cfe049dae510333b0b572b2def555800c4936e868c4f1fa06b"
+    },
+    {
+      "path": "docs/AUDITORIA_MODULOS_R278.json",
+      "sha256": "115ff14114c85d6f223d1a28944febd71af36724265a6570adb70dc9016c7278"
+    },
+    {
+      "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
+      "sha256": "58d4c551883651f7645ad6c0a696bc030867f06846e1ba30d0bad627b905997c"
+    },
+    {
+      "path": "docs/qa/muse-20248/REVIEW_MANIFEST_20248.json",
+      "sha256": "d6bbfaff66670a70d431889413f3c3250be0023d8bdfd0e22edd3688c02f7d76"
+    },
+    {
+      "path": "docs/qa/muse-20248/SECRET_SCAN_20248.md",
+      "sha256": "08ca7c0cf1effba19ebb45eba31b975e8e4026f838ac5cf1872d4674d2fb554e"
+    },
+    {
+      "path": "docs/qa/muse-20248/SECRET_SCAN_PATHS_20248.json",
+      "sha256": "e2a64a430aaeb30dbb8fcf1b2358a4dd0144893a5b29105521a0662037309fd8"
+    },
+    {
+      "path": "docs/review/federation-portrait-scope-foundation-20249.md",
+      "sha256": "18b304fe2927fa80e6c61474796c2942308e74fbd0c70fda043dcbb29ee90832"
+    },
+    {
+      "path": "docs/review/federation-public-portrait-contract-20249.md",
+      "sha256": "04d9d0f6e97bd345bc55484ad4f69ba4ccd69cfde72d242c9a31d7f37f4916c6"
+    },
+    {
+      "path": "docs/review/integration-next-20249-release-plan.md",
+      "sha256": "6e9c8d0cb5dc58ae29507609d43df90c1cfb8092c6d3bb67e8edb1364f9e6e0c"
+    },
+    {
+      "path": "docs/review/integration-private-card-owner-mfa-20248.md",
+      "sha256": "1dce74a8eee4480e05196ae179f93fded6e4529ef3b358b7cb4b890281c0126f"
+    },
+    {
+      "path": "docs/review/interclub-private-20249.md",
+      "sha256": "0fb41890fa4eec0796c9aa6618ef43a150bdbe2637c3f04aa603e0118683a900"
+    },
+    {
+      "path": "docs/review/member-sport-publication-photo-preview-qr-20249.md",
+      "sha256": "88453701baa335b144cf72874da9c207f70ba314b4e46adfd9e879d8fd58b734"
+    },
+    {
+      "path": "docs/review/member-sport-publication-steps-20249.md",
+      "sha256": "80f011229a636ba8d15467c50affdfa73d31fa5714cce1c767435f736d437915"
+    },
+    {
+      "path": "docs/review/private-club-card-identification-20248.md",
+      "sha256": "cd4aa6d5b31b385c90dc7de9b36e7c4fafb3f1dcdf1dd05399a3158aafb39945"
+    },
+    {
+      "path": "docs/review/private-club-card-identification-20248_REVIEW.sql",
+      "sha256": "53b7dcf37ba87ab6af28baf8b79d13e51c0b7ef26df42a134e673a19e9aa5250"
+    },
+    {
+      "path": "docs/review/private-club-card-identification-20248_ROLLBACK.sql",
+      "sha256": "e6e7370b8e10ebd90b770346c55670ffc0d30ff475332a98776908bfa3ad3879"
+    },
+    {
+      "path": "netlify.toml",
+      "sha256": "126614b92dd546d824338eba1e3ea5d21130c27e9966bb8819cb3b70b2017d6b"
+    },
+    {
+      "path": "package.json",
+      "sha256": "77ca3f858f841ba311630bc4c163e387e1443680aeeed67acd1eef81a51284c5"
+    },
+    {
+      "path": "review/mesa-combate/PREFLIGHT-20249.md",
+      "sha256": "03f398a606d23fa8c151851a15dc43326448ed5a5c3aff545b822978ce179c4b"
+    },
+    {
+      "path": "review/mesa-combate/README.md",
+      "sha256": "644c78910cb75d26bfe89c63cb55e250b71d04671ccd9da6530f5c0e1a218dde"
+    },
+    {
+      "path": "review/mesa-combate/connected-browser.py",
+      "sha256": "6534d3c74e76b3866a5f5200e34a68ed64652e5a0b763da4b30d3c9bd48ace9c"
+    },
+    {
+      "path": "review/mesa-combate/desk-activation-checklist.sql",
+      "sha256": "ab96ecf2f3d8fdebf3c4141c12bda3f958a080dca97394f514e7d24d97ed022b"
+    },
+    {
+      "path": "review/mesa-combate/desk-connected-review.sql",
+      "sha256": "b747d688efba47cbe56feb56169cf0b48f1718e7849dce1b1a4b19b8dc4ccf56"
+    },
+    {
+      "path": "review/mesa-combate/desk-connected.test.mjs",
+      "sha256": "c2e113883ffcd70af65484e1b0cb98e73d8494dd5ae791456bd9d25a1c90a63d"
+    },
+    {
+      "path": "review/mesa-combate/desk-history-proposal-review.sql",
+      "sha256": "049213b1e0576a9a14a614c39e49ec9d17c98201234a2f567fcb32792c55f615"
+    },
+    {
+      "path": "review/mesa-combate/desk-history-proposal.test.mjs",
+      "sha256": "9e405287b88fb7574ee620854f59dc62bd3410f3e17fcfbb56a15d5a21940f69"
+    },
+    {
+      "path": "review/mesa-combate/desk-operator-checklist.test.mjs",
+      "sha256": "0095b5196b6480c81663555bff845128224cfda469c155a62dffd35e7501e0d1"
+    },
+    {
+      "path": "review/mesa-combate/desk-pg.test.mjs",
+      "sha256": "5e6f71e90c0951b739130611f04df1de19b998222ecb2cf1fdbf1e5c646665cb"
+    },
+    {
+      "path": "review/mesa-combate/desk-real-concurrency.test.mjs",
+      "sha256": "b0999ad7bee1034b75e71a9e06a9e789885bfeeae18778d5680cac4a3725d8e7"
+    },
+    {
+      "path": "review/mesa-combate/desk-review.sql",
+      "sha256": "f11bbe768a2b51c455f59ab4ec44e1c5e4680110247621af4d99e999db219f84"
+    },
+    {
+      "path": "review/mesa-combate/desk-rollback-checklist.sql",
+      "sha256": "bd325b20f357512b4045650900330ca1294db67165a248fdc3b6902c53df9519"
+    },
+    {
+      "path": "review/mesa-combate/index.html",
+      "sha256": "253941a5e2548273a7201e0078cd052f715a8d60916ec317f9806140fa83cc0e"
+    },
+    {
+      "path": "review/mesa-combate/mesa.css",
+      "sha256": "7f3cce04f95044dfec34251d899af1f6fbafad396de3c63ca4ec4abf2d27a8f6"
+    },
+    {
+      "path": "review/mesa-combate/mesa.js",
+      "sha256": "ccc156c034c213f49442909691d4c33f464496673cd51ff2381e7cac731bca67"
+    },
+    {
+      "path": "review/mesa-combate/smoke.py",
+      "sha256": "44ccfd5e862f35faa6824fd4db92f13b268950099355da4bece732274469b651"
+    },
+    {
+      "path": "review/mesa-combate/ui.js",
+      "sha256": "6d39b48008845178b5ef5bda4392f5403d522407291121c6dec9c53bf4db0ec3"
+    },
+    {
+      "path": "review/qa-pg-20249/package-lock.json",
+      "sha256": "6ce3a0d16d24ae8953aab95c38ab890f04c1d52411905cb53381d6fec64b1283"
+    },
+    {
+      "path": "review/qa-pg-20249/package.json",
+      "sha256": "e2e996f179d8e6593e249f55f60e70225fa734cfdf6d2c3f5052032220098427"
+    },
+    {
+      "path": "scripts/fixtures/interclub-private-20249.mjs",
+      "sha256": "d82f78ef8a3166ac9f1bad90d39d84182d9f5e01e58c6e17606b46c134668ad5"
+    },
+    {
+      "path": "scripts/production-artifact.mjs",
+      "sha256": "ef8c4cb1618344061bddfcd319ac869fd697b7d8657b0393d7935e3f0ab5977c"
+    },
+    {
+      "path": "scripts/test-assist-credential-guide-20239-browser.cjs",
+      "sha256": "5edb419838d423c451f77a6eab9c1f20e6b23d362ce33d90de7093eee073050f"
+    },
+    {
+      "path": "scripts/test-assist-interclub-guide-20249.mjs",
+      "sha256": "61ef1ed7ca77a973ad06860ec4c7f51ef2524bbc63e4de7cf5f4b261942c63fb"
+    },
+    {
+      "path": "scripts/test-club-card-enrollment-reuse-20236-browser.cjs",
+      "sha256": "050c6582b2ca9f45d4e3208471334581969fa2df5cff737904643eb040905cc4"
+    },
+    {
+      "path": "scripts/test-club-card-enrollment-reuse-20236-isolated.mjs",
+      "sha256": "92572764f32f8f9471eea826a100fe2641be91f5ddc594e05af843ac2e958eee"
+    },
+    {
+      "path": "scripts/test-club-card-identification-20248-browser.cjs",
+      "sha256": "ebb2c83aa491e8c0db88b1f4bf1ebf561ebbf3b56d1b5a66809e48c77bd6976b"
+    },
+    {
+      "path": "scripts/test-club-card-identification-20248-isolated.mjs",
+      "sha256": "0b8ee73703fd786e27928bcaca840171a166d9f124d197c582842e1a212e865a"
+    },
+    {
+      "path": "scripts/test-club-member-sport-record-20237-browser.cjs",
+      "sha256": "9e6c8151e3a3fcf8f8337dfef03d200ecc8678e861993f6fae20248b8a9018d8"
+    },
+    {
+      "path": "scripts/test-combined-20249-gates.mjs",
+      "sha256": "3affe4400465a190244fe48e5340515fb4a69c56d69c16883f4cdbd711117cc3"
+    },
+    {
+      "path": "scripts/test-family-card-20249-browser.cjs",
+      "sha256": "c58cd2062c297ec7b49956c0e2daf6e104da97b1f492a0ce044a3f1c6bb9f7ad"
+    },
+    {
+      "path": "scripts/test-family-card-20249-isolated.mjs",
+      "sha256": "4b046685fa67639e10f89509464c14c9494cabbaf8bb958a7741ff75e9c3593e"
+    },
+    {
+      "path": "scripts/test-family-card-assist-20249.mjs",
+      "sha256": "12173f1a0a7d85fba878af4f22fe5d6c0e2482d430274babc47bebf1adeb3e1c"
+    },
+    {
+      "path": "scripts/test-federation-directory-publication-browser.cjs",
+      "sha256": "52e59c4d80e73288a9ffbc2fafb9ebae9d4b6d007ca3048e2cde60b269221086"
+    },
+    {
+      "path": "scripts/test-federation-portrait-scope-20249-isolated.mjs",
+      "sha256": "dd4bcb136a4256b6a8a7b8fef7d9147d28986e1d4778dd3cbe966fdcdcd800b8"
+    },
+    {
+      "path": "scripts/test-interclub-manual-activation-20249.mjs",
+      "sha256": "313341640a225b27f4659e693a30b43429420086c5f38640d2d1702d6fd07574"
+    },
+    {
+      "path": "scripts/test-interclub-private-20249-browser.mjs",
+      "sha256": "e3843634db07553ec4ebba0793d321454b160cedb9bc49f6a7e75100d7a3840f"
+    },
+    {
+      "path": "scripts/test-interclub-private-20249-concurrency.mjs",
+      "sha256": "d6e5f6b904ca9ca7d4ccf1e2719a68fd685a862942ed2908a4eeedc85b3fbf5d"
+    },
+    {
+      "path": "scripts/test-interclub-private-20249-isolated.mjs",
+      "sha256": "3ed94c08590b22e45a4f01337217aa5bb860477e54e83deb3d5f2584d6f21da1"
+    },
+    {
+      "path": "scripts/test-interclub-release-gates-20249.mjs",
+      "sha256": "2f5c357a2d7baa2cf30bbab60167ffda1aa55d1204a4b6db8930e630e2273acb"
+    },
+    {
+      "path": "scripts/test-master-knowledge-r278.mjs",
+      "sha256": "3d1d9cbc9514b38e9f9b2edfd84b554a8f593194b33c0cece6573ab534e8c6cd"
+    },
+    {
+      "path": "scripts/test-member-sport-directory-20237-browser.cjs",
+      "sha256": "2a956563fb551692e81913edcfec3370eae88fba9a8210552ec7d7a6f1bb539e"
+    },
+    {
+      "path": "scripts/test-member-sport-publication-steps-20249-browser.cjs",
+      "sha256": "313315c04eb67e1fb7ceae35201dbe1fca0d37df98b5763eab8336ca6fec6c31"
+    },
+    {
+      "path": "scripts/test-muse-event-center-sport-browser.cjs",
+      "sha256": "95f300b18e45d729daafc9f53eae243be4c01032c753efb4b47f8974aaaf0d61"
+    },
+    {
+      "path": "scripts/test-native-sport-handover-20247-browser.cjs",
+      "sha256": "2dd39a33a23bb8c69029aceb141a8e9f5df9251b6f97ebd96a9f05796cade6f0"
+    },
+    {
+      "path": "scripts/test-owner-personal-mfa-browser-20248.cjs",
+      "sha256": "41aab04c0cc3eb58b7c7eab23d851efeb8b59d6d8494e79aaf956e26d9930d33"
+    },
+    {
+      "path": "scripts/test-private-club-card-identification-20248-gates.mjs",
+      "sha256": "1c04dbeef5c3cc2dbfb23f51affc9c11db36c0145cd290dbc2cf9c7613474a89"
+    },
+    {
+      "path": "scripts/test-private-club-event-20235-browser.cjs",
+      "sha256": "4c9c4b75208cd09e8004b3fdbf67f463484a883dbccd5ec08be446920fa30e99"
+    },
+    {
+      "path": "scripts/test-qa-enterprise-owner-browser-20248.cjs",
+      "sha256": "650f5c8f784ecd98ad49dbc7470ac424b2d89ce90a299e7c2a48cfd6b171ea03"
+    },
+    {
+      "path": "scripts/test-qa-enterprise-template-20248.mjs",
+      "sha256": "e00fb5367f0e0a670d4f729bac4c21a37f3d8f2a22cb86acbfeb6b0f9240d59d"
+    },
+    {
+      "path": "scripts/test-round-timer-browser.cjs",
+      "sha256": "0bd71537a75dbcf3d309bcd581168dace9fbe0efbe2003ca5e2dcbae8979675c"
+    },
+    {
+      "path": "scripts/test-round-timer-model.mjs",
+      "sha256": "51bf3306a496dad99a3a725b3955cb15c9c7b6ba1bb468ae8d7b4a3c29bf9e4d"
+    },
+    {
+      "path": "scripts/test-round-timer-wake-lock.mjs",
+      "sha256": "abc820400f3fece27d0f473b23802b7f14c3f31affae3fc620a3c63508bc3a30"
+    },
+    {
+      "path": "supabase/deploy/core_2027_family_card_20249_MANUAL_ACTIVATION_REVIEW.sql",
+      "sha256": "44f08e7f947951d8fceeb2c301fac1881fff0514521f18b81d09e844677bc9bc"
+    },
+    {
+      "path": "supabase/deploy/core_2027_family_card_20249_REVIEW.sql",
+      "sha256": "226a20d2a6ba47545128ab22efa913f1adc8ab1a6d52ba12630c06488bf03259"
+    },
+    {
+      "path": "supabase/deploy/core_2027_federation_portrait_scope_20249_REVIEW.sql",
+      "sha256": "b73f836b5cb5729146623286c4cc7b71585dbdc555f167bc9fe272094ac9639c"
+    },
+    {
+      "path": "supabase/deploy/core_2027_interclub_manual_activation_20249_REVIEW.sql",
+      "sha256": "5144a3a560b1a04919137f3f0e4cbd263de7eae08527e9198414f0de5869f1dd"
+    },
+    {
+      "path": "supabase/deploy/core_2027_interclub_private_20249_REVIEW.sql",
+      "sha256": "c5d9cf87d8cfcb9221eb4e8ff58da11e55a4619085f10e25e613751d2fa54686"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-catalog.json",
+      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-knowledge.js",
+      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-master-r278.json",
+      "sha256": "eb3356e3508b696e0046b2fe68fc2982d5a25ae45c092f0b1190e345f623dc55"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+      "sha256": "1ef5d245979d62eaff503a9b4800b855dc8f056a98a97d3756f47b3fe9becd72"
+    },
+    {
+      "path": "supabase/functions/health/index.ts",
+      "sha256": "336ed2491769f849a479fef60a576d669af5464526fb3b1cfb15f2d78a53dd09"
+    },
+    {
+      "path": "web/assets/guides/usage-help-master-r278.json",
+      "sha256": "ba0f2400005fbcf1bdc202e4e802c0f7ce5a7e54099dee58ddcf7038409c9b96"
+    },
+    {
+      "path": "web/assets/guides/usage-help-r272.json",
+      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+    },
+    {
+      "path": "web/child-safety.html",
+      "sha256": "6b4ee4e160801547375bdba8247e334f99563b512a9db685ca1197f97c5a3868"
+    },
+    {
+      "path": "web/config.js",
+      "sha256": "69e6b69fa6c7fbdf59e11d000146649836fe1d1b0d67bab686660fa9c4e71620"
+    },
+    {
+      "path": "web/css/interclub-20249.css",
+      "sha256": "a293d13364b5a5672d29212bed49071f66dc4221e1e42149644890da16d1e91b"
+    },
+    {
+      "path": "web/css/kombax-club-card.css",
+      "sha256": "258eb187aba93b55f41ba2388065f894d9b7b173773507d13861129645d783c3"
+    },
+    {
+      "path": "web/css/kx-round-timer.css",
+      "sha256": "8662d7a21474ea2fda3c14bdcf6fb9d497013d9442960cde40d4f9606db25428"
+    },
+    {
+      "path": "web/delete-account.html",
+      "sha256": "aaa4ff3aaad2d37cf57cfa8565d23786b645b679911d9a33ca69ce82428df607"
+    },
+    {
+      "path": "web/directorio-deportivo.html",
+      "sha256": "33da0d72e33ebaf8b34e16e905179fd60f91d51998f57ff5f7fc259a53a5e556"
+    },
+    {
+      "path": "web/event-workspace.html",
+      "sha256": "ff83250c7ed9d290b87f4522f608b658cad842b4eede4d50f184f9feb6100550"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "cafb64f3698d750f2512a39811af95067639f5284a8003ae7aec63208929c9b5"
+    },
+    {
+      "path": "web/js/core/assist-credential-guide-20239.js",
+      "sha256": "fb0b93363b1a74a0713a0a3c3d7ff009f40dfd89fcfab9dfbcb6ffb502897dfc"
+    },
+    {
+      "path": "web/js/core/assist-interclub-guide-20249.js",
+      "sha256": "31f6ef40c9b2ae42ffdb1e3a4b224b2be93d03eb19b433b3e546f6c9fa3ede68"
+    },
+    {
+      "path": "web/js/core/club-card-identification.js",
+      "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
+    },
+    {
+      "path": "web/js/core/club-card-pdf.js",
+      "sha256": "f506e98557161483f4a5a88928ab32efe960a0fbaab2f4a4f39b4d2729e6e527"
+    },
+    {
+      "path": "web/js/core/event-sport-control-model.js",
+      "sha256": "409f2ed4de153531b04d4cf1c6185ef1b664285f19de9b192ce401322beced6b"
+    },
+    {
+      "path": "web/js/core/event-sport-qr-camera.js",
+      "sha256": "a050152d39f4a48a8f60baeb605dca37cbb4179d7d91d67689047c51d7149480"
+    },
+    {
+      "path": "web/js/core/event-sport-qr-worker.js",
+      "sha256": "6e62c1bdc080cc2e1296e312ddd3ae299995ab30eaf39a3332232e4775deb0ee"
+    },
+    {
+      "path": "web/js/core/family-card-pdf.js",
+      "sha256": "b878a273a83ecfb4550017efa592491a743c93bb854583c7e2109d08611cc896"
+    },
+    {
+      "path": "web/js/core/interclub-availability-20249.js",
+      "sha256": "0ee3107e7f6252e8ebb5f75fbaabe7a6e02edeb075247b8665a651d765f67908"
+    },
+    {
+      "path": "web/js/core/interclub-pass-pdf-20249.js",
+      "sha256": "03ae2dbb78c77661f0d60a30385357a581a3843b2f15d57cac8b75076476da25"
+    },
+    {
+      "path": "web/js/core/interclub-print-artwork-20249.js",
+      "sha256": "ea9a223898ea43d8152af396737fe1e74b20e5011b41eb5d43f0c8065bf4880b"
+    },
+    {
+      "path": "web/js/core/interclub-rpc-20249.js",
+      "sha256": "138fe7d4ec790a07c099dc07945b6937a1386cc2d3342a19852f9e3df20a84bf"
+    },
+    {
+      "path": "web/js/core/round-timer-wake-lock.js",
+      "sha256": "4c7e6c85585c5bdd49021c822e1fc89b351cf783de96efe2085fd91d4e5deef1"
+    },
+    {
+      "path": "web/js/core/round-timer.js",
+      "sha256": "39e36153ea0068a354b1a36ac74a37849ffb4ea2b2d0f2257c42202c7aef485d"
+    },
+    {
+      "path": "web/js/core/security-go-live-20084.js",
+      "sha256": "29e357a02b6caacd833ba4bf72097bd2b734e801078c3f711228cee8cfdf1759"
+    },
+    {
+      "path": "web/js/core/supabase.js",
+      "sha256": "0d39ff8f77129d3d4b7e8f28a3fe9f61dd35e2b7035d238a11f851714c2dbadf"
+    },
+    {
+      "path": "web/js/core/usage-help-knowledge.js",
+      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+    },
+    {
+      "path": "web/js/i18n/club-card-identification-copy.js",
+      "sha256": "fba6dedb3ad4584395cf164d078d1a0da3d2a55cc483f3a06abaad3f3c8c7120"
+    },
+    {
+      "path": "web/js/i18n/family-card-copy.js",
+      "sha256": "5c7c74b777d8a1a29490d72c22a6ea18175b5ac8eb4fcedad3d64ba9c7724d0c"
+    },
+    {
+      "path": "web/js/i18n/fight-desk-review-copy.js",
+      "sha256": "109de14812fe86af3dd9f3cce0b4b4de491b12ea8b534d4b26c5a7199ca40c8d"
+    },
+    {
+      "path": "web/js/i18n/interclub-copy-20249.js",
+      "sha256": "ad6afc2bc3e6ebc876743bcd1d78306af2029cf2acb5438f210ba9b15c0d2f2e"
+    },
+    {
+      "path": "web/js/i18n/owner-personal-mfa-copy.js",
+      "sha256": "6dbb9b44f643e47d8862f7c594e9d784cf41adddc82821b9ea363208bdf140fa"
+    },
+    {
+      "path": "web/js/i18n/qa-enterprise-owner-copy.js",
+      "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
+    },
+    {
+      "path": "web/js/i18n/round-timer-copy.js",
+      "sha256": "9f4ae15027ea916725e58e14379a00084815fa1e00556d658cf3429ba2e1d20c"
+    },
+    {
+      "path": "web/js/i18n/sport-publication-steps-copy-20249.js",
+      "sha256": "7e99fab069d4043ee2f35987b6711bd07ad64998713cf2b6122b6761a46824c9"
+    },
+    {
+      "path": "web/js/modules/admin.js",
+      "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143"
+    },
+    {
+      "path": "web/js/modules/dashboard-catalog.js",
+      "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a"
+    },
+    {
+      "path": "web/js/modules/enrollment-sheet-admin.js",
+      "sha256": "c008a344bbc0fdb9d6aeff7157d53f6b64b5bc1d767950ae40ec95f21c8a836c"
+    },
+    {
+      "path": "web/js/modules/events.js",
+      "sha256": "39b819493d3b7b0f9831890537eb4c42bc6ba0e056554351f5d822ca8ae9689a"
+    },
+    {
+      "path": "web/js/modules/federation-directory-publication.js",
+      "sha256": "6f0bf42b53b3c4fb27e9b2902d10ce67eadf9de58307e95f8f79f9f71fbe364f"
+    },
+    {
+      "path": "web/js/modules/fight-desk-review.js",
+      "sha256": "bffa71cc39afb811c5eb4fd7d0dc2b717677db2e156b51ee74fefa952d58b45c"
+    },
+    {
+      "path": "web/js/modules/gateway.js",
+      "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
+    },
+    {
+      "path": "web/js/modules/groups-members.js",
+      "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+    },
+    {
+      "path": "web/js/modules/interclub-private-20249.js",
+      "sha256": "25971f2a83a115c0f2f10918eb93afeaf11dcc669a634cc2a2089b69bd9bb201"
+    },
+    {
+      "path": "web/js/modules/kombax-events.js",
+      "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
+    },
+    {
+      "path": "web/js/modules/kombax-home.js",
+      "sha256": "66d603b38c3b5abfa6212f8baaead84e976a0993ad0c8fce95cc44bb8df7f1fb"
+    },
+    {
+      "path": "web/js/modules/member-sport-portrait.js",
+      "sha256": "9eb4e84020fb93a295b3182ce68ae397da2711bde5bd1a2732f6d2db68743ac8"
+    },
+    {
+      "path": "web/js/modules/member-sport-publication.js",
+      "sha256": "72c8ebf804f0916394873fecc12612f162868da7c7ea71babc7d85acf39a3c9e"
+    },
+    {
+      "path": "web/js/modules/member-sport-record.js",
+      "sha256": "f3fc8799c2ca3cb5ee2668ee85780e0783ba7cf1c4ff05ad40eda0310503c9b2"
+    },
+    {
+      "path": "web/js/modules/platform-admin.js",
+      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e"
+    },
+    {
+      "path": "web/js/modules/portal.js",
+      "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+    },
+    {
+      "path": "web/js/modules/public-directory.js",
+      "sha256": "2943e557218bf250a2fb91188d5cf3eccb4e8c184461f09de8995e1293947ea3"
+    },
+    {
+      "path": "web/js/modules/public-explorers-r316.js",
+      "sha256": "a4f54aa4ca8473247cf8402720144433c5f145bfdb48b5c47baa3f61ae226436"
+    },
+    {
+      "path": "web/js/modules/sport-card-organizations.js",
+      "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
+    },
+    {
+      "path": "web/js/modules/training.js",
+      "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
+    },
+    {
+      "path": "web/js/ui/club-card.js",
+      "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
+    },
+    {
+      "path": "web/js/ui/family-card.js",
+      "sha256": "c9de9806beb89ce4677eb008887a03256b5c18e3bdfbe69be058e6ba5919659b"
+    },
+    {
+      "path": "web/js/ui/owner-personal-mfa.js",
+      "sha256": "7c5c532717d39e74210f6b39aa8dfaf54796926f986bc98ae715096d4079e4f0"
+    },
+    {
+      "path": "web/js/ui/qa-enterprise-owner.js",
+      "sha256": "af8616c23d94401ead4d503d6cb0f94ad35ab9914b6d20247c1395615c833d49"
+    },
+    {
+      "path": "web/js/ui/round-timer.js",
+      "sha256": "1b70ab55d1ec62acdef6ed8db6fa063f50b31d51f1ad6725ad3f93194d8a1ca9"
+    },
+    {
+      "path": "web/js/ui/usage-help.js",
+      "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+    },
+    {
+      "path": "web/privacy.html",
+      "sha256": "553caf3eca6a674bec8ccbae42eb2f4b7894864971c77c254274ee1befcf7f4f"
+    },
+    {
+      "path": "web/service-worker.js",
+      "sha256": "bd33419be021d12dce582d48287807266419957c05c3ea252c3685602243ae12"
+    },
+    {
+      "path": "web/terms.html",
+      "sha256": "5883863791cc47cc3965107cc09aa49fd2e4967dddab8a51327c3115dcf49a08"
+    }
+  ],
+  "edge_source_closures": {
+    "health": [
+      {
+        "path": "supabase/functions/health/index.ts",
+        "sha256": "336ed2491769f849a479fef60a576d669af5464526fb3b1cfb15f2d78a53dd09",
+        "git_blob": "2e29d9b3b14060dfd1768f7cb18a7e3f9603f664"
+      }
+    ],
+    "kombax-usage-help": [
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733",
+        "git_blob": "835bc7b816dda84a40e4077ab26a97a678b66f3e"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "eb3356e3508b696e0046b2fe68fc2982d5a25ae45c092f0b1190e345f623dc55",
+        "git_blob": "d9bc61e58c064b49d6d6782e8d79950cc93e105d"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "1ef5d245979d62eaff503a9b4800b855dc8f056a98a97d3756f47b3fe9becd72",
+        "git_blob": "43f9d3db39470e09d6ec6fe96a65eaacd11ea2d3"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/index.ts",
+        "sha256": "ad8f429ad995326adfe6e48e959a6a0bde02e47b72b40d377721604883bdc8ef",
+        "git_blob": "16e37c9c92140dd4b36481f4ca0fd7c544893b6f"
+      }
+    ],
+    "kombax-assist-r38": [
+      {
+        "path": "supabase/functions/_shared/assist-authorized-context.mjs",
+        "sha256": "689fb681398bdd3e4908f3ccf0189c52c4d4ecd513b9c345478a1141bc77ed38",
+        "git_blob": "f840290cdd13307e65b9276d349a3d745f27df95"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-resume-token.mjs",
+        "sha256": "d1052838824443bfb7aaa724a63948725c8af0c97a62918756bda517ffae4c86",
+        "git_blob": "14cb48e0872077d9d3a81c7e8f5abd8177ea8b9d"
+      },
+      {
+        "path": "supabase/functions/_shared/migration-aggregate.mjs",
+        "sha256": "46b5af48576fa0cf65b187f7ebe5f150a79b56c1d0e495c99b9aff4e9f1f9706",
+        "git_blob": "e4911a5edfa5a9f5c179be6da9dbb77e2c14db7b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733",
+        "git_blob": "835bc7b816dda84a40e4077ab26a97a678b66f3e"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "eb3356e3508b696e0046b2fe68fc2982d5a25ae45c092f0b1190e345f623dc55",
+        "git_blob": "d9bc61e58c064b49d6d6782e8d79950cc93e105d"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "1ef5d245979d62eaff503a9b4800b855dc8f056a98a97d3756f47b3fe9becd72",
+        "git_blob": "43f9d3db39470e09d6ec6fe96a65eaacd11ea2d3"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/index.ts",
+        "sha256": "34c1ebdeb32d09f9665fc92a3009276093e3321206fce40170760dc8503f9595",
+        "git_blob": "ca273787b0e4a3c72c5c16f31900cc711d412297"
+      }
+    ],
+    "kombax-owner-agents-r105": [
+      {
+        "path": "supabase/functions/_shared/owner-insights-r278.js",
+        "sha256": "0e87c7594a715feec3141cad2cd5c7c44926ec038a2dc922e205df5e09b0de79",
+        "git_blob": "45290f2af2f657b782884bc0c78c32d469341258"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-knowledge-r278.ts",
+        "sha256": "30aa3bcf5112441d54f70b1c6571b9f46aea76a5db9c9e84e6fbfd26fa4fb060",
+        "git_blob": "a3bca444f6b78916af9f470258941db8ef120752"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-master-r278.json",
+        "sha256": "92764aa9a9103bf7000db882cfd8688b6c7a57d5b70cfd71c08ddbfd2eff2767",
+        "git_blob": "3fed53462234833d7ccee9ff28322f62ddc4b02f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "eb3356e3508b696e0046b2fe68fc2982d5a25ae45c092f0b1190e345f623dc55",
+        "git_blob": "d9bc61e58c064b49d6d6782e8d79950cc93e105d"
+      },
+      {
+        "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
+        "sha256": "6fdd41727e4e12d4ccf59e2774c9dc0fa22107720067c184082bd44445e98686",
+        "git_blob": "d9467b596e0c3d7c40e167a4e816a323c6db0f43"
+      }
+    ]
+  }
+}

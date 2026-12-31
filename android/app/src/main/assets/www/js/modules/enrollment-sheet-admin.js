@@ -127,7 +127,7 @@ export async function openEnrollmentSheet(memberId,{onChanged=()=>{},host=null,i
  const form=body.querySelector('[data-es-form]'),validateSettings=form?bindSettingsValidation(form):null;
  let sportChoice=null;
  if(pendingMode&&form&&releaseReady('nativeSportEnrollment20247')&&await client.rpc('app_kx_enrollment_sheet_sport_capability_20247',{...args,p_client_version:'ES-20235.3'},valid).catch(()=>false)===true&&valid()){
-  const l=document.createElement('label');l.className='es-check es-full';sportChoice=document.createElement('input');sportChoice.type='checkbox';l.append(sportChoice,document.createTextNode(' '+S('include')));form.insertBefore(l,form.lastElementChild);
+  const l=document.createElement('label');l.className='es-check es-full';sportChoice=document.createElement('input');sportChoice.type='checkbox';sportChoice.checked=true;l.append(sportChoice,document.createTextNode(' '+S('include')));form.insertBefore(l,form.lastElementChild);
  }
  const summary=body.querySelector('[data-es-member-summary]');
  const refreshMemberSummary=async({reload=false}={})=>{

@@ -74,7 +74,7 @@ function renderRows(hasMore){
 }
 function cardHref(slug){const u=new URL(location.href);u.searchParams.set('carnet',slug);return u.pathname+u.search}
 const sources=Object.freeze(['self_reported','club_confirmed','federation_confirmed']);
-function renderQr(r){if(fixture||r.teaching||!/^kx-[a-f0-9]{32}$/.test(r.slug||''))return '';const u=new URL('https://kombax.es/directorio-deportivo');u.searchParams.set('carnet',r.slug);return '<section class="c-public-qr"><h3>'+esc(directoryFullCopy(lang)[2])+'</h3><a href="'+esc(u.href)+'">'+(u.href.length<=106?qrSvg(u.href,{size:180,margin:4}):esc(u.href))+'</a></section>';}
+function renderQr(r){if(fixture||r.teaching||! /^(kx|km)-[a-f0-9]{32}$/.test(r.slug||'')||(/^km-/.test(r.slug)&&r.representation_source!=='club_confirmed'))return '';const u=new URL('https://kombax.es/directorio-deportivo');u.searchParams.set('carnet',r.slug);return '<section class="c-public-qr"><h3>'+esc(directoryFullCopy(lang)[2])+'</h3><a href="'+esc(u.href)+'">'+(u.href.length<=106?qrSvg(u.href,{size:180,margin:4}):esc(u.href))+'</a></section>';}
 function fullDetails(r){
  const f=r.full_card,c=directoryFullCopy(lang),demo=r.teaching===true,teaching=TEACHING_CARD_COPY[lang]||TEACHING_CARD_COPY.en;
  if(!f)return '<section><h3>'+esc(c[1])+'</h3><p>'+esc(c[10])+'</p></section>';

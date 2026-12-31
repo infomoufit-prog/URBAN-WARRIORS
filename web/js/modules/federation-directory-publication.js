@@ -1,3 +1,4 @@
+import {sportPublicationStepsCopy as P} from '../i18n/sport-publication-steps-copy-20249.js';
 import {backend} from '../core/backend.js';
 import {directoryCardScopedWrite} from '../core/directory-card-rpc.js';
 import {releaseReady} from '../core/release-readiness.js';
@@ -49,13 +50,14 @@ export async function openFederationDirectoryPublication(fed,{isCurrent=()=>true
      try{const check=await backend.publicRpc('kx_directory_profile_v2',{p_slug:result.slug});assert();if(publicationPreviewMatches(check,{slug:result.slug,name:st.name,discipline:st.discipline})){toast(C('published'),'ok');return;}}catch{}
      if(valid())toast(C('verifyLater'),'warning');
    }});bindCommerceViewGuard(valid,f);
+   const preview=document.createElement('details'),title=document.createElement('summary');title.textContent=P('preview');preview.dataset.fedDirectoryPreview='';preview.open=true;preview.append(title);for(const v of [st.name,st.discipline,st.level]){const p=document.createElement('p');p.textContent=String(v||'');preview.append(p);}const weightPreview=document.createElement('p'),update=()=>{const v=f.form.elements.weight.value;weightPreview.textContent=v?P('weight')+': '+v+' kg':'';};f.form.elements.weight.addEventListener('input',update);update();preview.append(weightPreview);const warning=document.createElement('p');warning.textContent=P('fedPhotoLimit');preview.append(warning);f.form.querySelector('.modal-actions')?.before(preview);
    if(canRevoke()){
     const revoke=button(C('withdraw'),false,()=>{if(!valid()||!f.wrap.isConnected)return;confirmDialog(C('withdraw'),C('withdrawConfirm'),async()=>{requireLive(valid);const result=await write('revoke',{p_grant:st.id},()=>requireLive(valid));requireLive(valid);if(result!==true)throw Error(C('error'));toast(C('withdrawn'),'ok');},{confirmText:C('withdraw'),danger:true});});revoke.dataset.fedDirectoryRevoke='';f.form.querySelector('.modal-actions')?.prepend(revoke);
    }return;
   }
   if(st.reason!=='document_required')throw Error(C('error'));
   const f=openForm({closeOnlyOwned:true,title:C('document'),subtitle:C('notice'),fields:[
-   {name:'reference',label:C('reference'),required:true,maxLength:36,value:''},
+   {name:'reference',label:C('reference').replace(/\s*\(UUID\)/gi,''),required:true,maxLength:36,value:globalThis.crypto?.randomUUID?.()||''},
    {name:'signed',label:C('signed'),type:'date',required:true,value:''},
    {name:'until',label:C('until'),type:'date',value:''},
    {name:'confirm',type:'checkbox',required:true,value:false,label:C('certify'),full:true}
@@ -64,7 +66,7 @@ export async function openFederationDirectoryPublication(fed,{isCurrent=()=>true
     const id=await write('attest',{...readArgs(row),p_reference:String(v.reference).trim(),p_signed:v.signed,p_until:v.until||null,p_version:VERSION,p_confirm:true},assert);assert();
     if(!uuid(id))throw Error(C('error'));const check=await rpc('status',readArgs(row));assert();if(check?.active!==true||check.id!==id||check.reason!=='ready')throw Error(C('error'));toast(C('recorded'),'ok');
   }});bindCommerceViewGuard(valid,f);
-  const generate=button(C('generate'),false,()=>{if(valid()&&f.wrap.isConnected&&globalThis.crypto?.randomUUID)f.form.elements.reference.value=crypto.randomUUID();});f.form.elements.reference.after(generate);
+  const generate=button(C('generate'),false,()=>{if(valid()&&f.wrap.isConnected&&globalThis.crypto?.randomUUID)f.form.elements.reference.value=crypto.randomUUID();});f.form.elements.reference.readOnly=true;f.form.elements.reference.after(generate);
  };
  form.addEventListener('submit',e=>{e.preventDefault();void load();});await load();
 }

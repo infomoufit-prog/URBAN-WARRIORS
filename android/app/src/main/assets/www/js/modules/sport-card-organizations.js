@@ -209,12 +209,12 @@ export async function openClubFighterPublication(clubId,socioId,eligibility=null
   const external=()=>{
    if(!live())return;
    const f=openForm({closeOnlyOwned:true,formatError:publicationError,title:D('external'),subtitle:D('externalExplain')+' '+D('notice'),fields:[
-    {name:'reference',label:D('reference'),required:true,maxLength:36,value:''},
+    {name:'reference',label:D('reference').replace(/\s*\(UUID\)/gi,''),required:true,maxLength:36,value:globalThis.crypto?.randomUUID?.()||''},
     {name:'signed',label:D('signed'),type:'date',required:true,value:''},
     {name:'until',label:D('until'),type:'date',value:''},
     {name:'confirm',type:'checkbox',required:true,value:false,label:D('attestConfirm'),full:true}
    ],submitText:D('grant'),onSubmit:async v=>{if(!live()||v.confirm!==true||!isId(String(v.reference||'').trim())||!/^\d{4}-\d{2}-\d{2}$/.test(String(v.signed||''))||(v.until&&!/^\d{4}-\d{2}-\d{2}$/.test(String(v.until))))throw Error(D('review'));const out=await write('kx_club_fighter_external_attest_v1',{p_club:clubId,p_socio:socioId,p_reference:String(v.reference).trim(),p_signed:v.signed,p_until:v.until||null,p_version:VERSION,p_confirm:true},live);if(!isId(out))throw Error(D('review'));if(live()){toast(D('grantSaved'),'ok');setTimeout(()=>{if(live()){if(memberOnly)memberOnly.refresh();else void openClubFighterPublication(clubId,socioId,eligibility);}},0);}}});
-   const input=f.form.elements.reference,button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=D('generate');button.onclick=()=>{if(live()&&f.wrap.isConnected&&globalThis.crypto?.randomUUID)input.value=crypto.randomUUID();};input.after(button);
+   const input=f.form.elements.reference,button=document.createElement('button');input.readOnly=true;button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=D('generate');button.onclick=()=>{if(live()&&f.wrap.isConnected&&globalThis.crypto?.randomUUID)input.value=crypto.randomUUID();};input.after(button);
   };
   if(!docs.length){external();return;}
   const existing=openForm({closeOnlyOwned:true,formatError:publicationError,title:D('attest'),subtitle:D('attestExplain')+' '+D('notice'),fields:[

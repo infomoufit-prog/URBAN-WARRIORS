@@ -17,8 +17,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 75,
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d"
+          "line": 78,
+          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
         }
       ],
       "review_status": "source_reviewed"
@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 969,
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d"
+          "line": 973,
+          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
         }
       ],
       "review_status": "source_reviewed"
@@ -105,8 +105,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 114,
+          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
         }
       ],
       "review_status": "source_reviewed"
@@ -128,8 +128,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 166,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 167,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         }
       ],
       "review_status": "source_reviewed"
@@ -150,8 +150,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 84,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 85,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         }
       ],
       "review_status": "source_reviewed"
@@ -172,8 +172,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 84,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 85,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         }
       ],
       "review_status": "source_reviewed"
@@ -194,8 +194,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "d9a1aa92ddb377a383a2be28f7256cab699d9bd586d3fa6219f36976aa83d737",
-          "line": 24
+          "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a",
+          "line": 26
         }
       ],
       "review_status": "source_reviewed"
@@ -216,8 +216,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 36,
-          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2"
+          "line": 37,
+          "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143"
         }
       ],
       "review_status": "source_reviewed"
@@ -238,8 +238,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 11,
-          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2"
+          "line": 12,
+          "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143"
         }
       ],
       "review_status": "source_reviewed"
@@ -282,8 +282,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 27,
-          "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28"
+          "line": 29,
+          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
         }
       ],
       "review_status": "source_reviewed"
@@ -304,8 +304,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 156,
-          "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28"
+          "line": 162,
+          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
         }
       ],
       "review_status": "source_reviewed"
@@ -659,8 +659,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 12,
-          "sha256": "98bb79b2c3ced73966bf7ea033bcc6064adcd7b6fcd1cd4acb362cda3a5e1ee9"
+          "line": 16,
+          "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
         }
       ],
       "review_status": "source_reviewed"
@@ -703,8 +703,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 12,
-          "sha256": "98bb79b2c3ced73966bf7ea033bcc6064adcd7b6fcd1cd4acb362cda3a5e1ee9"
+          "line": 16,
+          "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -1008,8 +1008,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 684,
-          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
+          "line": 690,
+          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
         }
       ],
       "review_status": "source_reviewed"
@@ -1216,18 +1216,18 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 166,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 167,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 104,
-          "sha256": "6f5911f4685ce7cff6a784a9512183e654f059c6228b6a1d0e9ea10430228ec0"
+          "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
+          "sha256": "c008a344bbc0fdb9d6aeff7157d53f6b64b5bc1d767950ae40ec95f21c8a836c"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1796,7 +1796,7 @@
         "Utiliza la opción imprimible con los datos que la fuente autoriza.",
         "Revisa QR y documento antes de compartir.",
         "La ficha deportiva pública es distinta del carnet privado del club y Sport ID. Dirección/Secretaría puede preparar un borrador privado de un adulto aun sin cuenta vinculada, y editar el mismo borrador al vincular correctamente la ficha existente. Ficha canónica: Competidor adulto verificado. Ficha de alumno: sin Competidor, si está habilitada, con vínculo activo, mayoría de edad acreditada y autorización pública vigente. Si falta un requisito, verá el siguiente paso; no se publican datos de menores ni se duplica la ficha.",
-        "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. Publicar requiere vínculo activo, mayoría de edad acreditada y autorización pública específica, no crear otra identidad Competidor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
+        "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. Con activación pendiente, solo retirada autorizada. Assist no publica ni concede permisos."
       ],
       "checks": [
@@ -1811,7 +1811,7 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 184,
-          "sha256": "6f5911f4685ce7cff6a784a9512183e654f059c6228b6a1d0e9ea10430228ec0"
+          "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -1820,8 +1820,8 @@
         },
         {
           "path": "web/js/modules/member-sport-portrait.js",
-          "line": 12,
-          "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
+          "line": 13,
+          "sha256": "9eb4e84020fb93a295b3182ce68ae397da2711bde5bd1a2732f6d2db68743ac8"
         }
       ],
       "review_status": "source_reviewed"
@@ -1868,8 +1868,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "line": 47,
-          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2"
+          "line": 48,
+          "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143"
         }
       ],
       "review_status": "source_reviewed"
@@ -1900,12 +1900,12 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 104,
-          "sha256": "6f5911f4685ce7cff6a784a9512183e654f059c6228b6a1d0e9ea10430228ec0"
+          "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
+          "sha256": "c008a344bbc0fdb9d6aeff7157d53f6b64b5bc1d767950ae40ec95f21c8a836c"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -2249,8 +2249,8 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 121,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 122,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         }
       ],
       "review_status": "source_reviewed"
@@ -2273,8 +2273,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 169,
-          "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28"
+          "line": 175,
+          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
         }
       ],
       "review_status": "source_reviewed"
@@ -2424,7 +2424,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 106,
-          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
+          "sha256": "c008a344bbc0fdb9d6aeff7157d53f6b64b5bc1d767950ae40ec95f21c8a836c"
         },
         {
           "path": "web/js/core/enrollment-sheet.js",
@@ -2433,8 +2433,8 @@
         },
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 45,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 46,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         },
         {
           "path": "web/js/ui/club-card.js",
@@ -2468,8 +2468,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 176,
-          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
+          "line": 179,
+          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
@@ -2502,7 +2502,7 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 104,
-          "sha256": "6f5911f4685ce7cff6a784a9512183e654f059c6228b6a1d0e9ea10430228ec0"
+          "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
         },
         {
           "path": "web/js/modules/sport-record-editor.js",
@@ -2511,13 +2511,13 @@
         },
         {
           "path": "web/js/modules/member-sport-record.js",
-          "line": 14,
-          "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0"
+          "line": 15,
+          "sha256": "f3fc8799c2ca3cb5ee2668ee85780e0783ba7cf1c4ff05ad40eda0310503c9b2"
         },
         {
           "path": "web/js/modules/groups-members.js",
-          "line": 125,
-          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+          "line": 126,
+          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -2526,8 +2526,8 @@
         },
         {
           "path": "web/js/modules/member-sport-portrait.js",
-          "line": 12,
-          "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
+          "line": 13,
+          "sha256": "9eb4e84020fb93a295b3182ce68ae397da2711bde5bd1a2732f6d2db68743ac8"
         },
         {
           "path": "web/js/modules/sport-record-validation.js",
@@ -2542,7 +2542,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 129,
-          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
+          "sha256": "c008a344bbc0fdb9d6aeff7157d53f6b64b5bc1d767950ae40ec95f21c8a836c"
         }
       ],
       "review_status": "source_reviewed"
@@ -2604,8 +2604,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 193,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 195,
+          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2643,8 +2643,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 193,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 195,
+          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",

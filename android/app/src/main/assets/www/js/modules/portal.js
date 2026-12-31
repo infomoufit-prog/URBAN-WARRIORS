@@ -1,3 +1,5 @@
+import {familyHolderHtml,openFamilyCard} from '../ui/family-card.js';
+import {interclubHolderEntryHtml,bindInterclubHolderEntry} from './interclub-private-20249.js';
 import {canFederationShareUI,mountFederationShare} from './federation-document-share.js';
 import {federationCardCopy} from '../i18n/federation-card-copy.js';
 import {holderCredentialCopy as HC} from '../i18n/holder-credential-copy.js';
@@ -231,9 +233,9 @@ export async function renderPortalProfile(){
     const privateClubCardHtml=privateClubCardRows?card(clubCardCopy('cards'),privateClubCardRows):'';
     const federationCardRow=clubCardPortal(state.session)?quickRow(icon('idCard'),federationCardCopy('title'),federationCardCopy('private'),`<button type="button" class="btn btn-ghost btn-sm" id="portal-federation-card">${esc(federationCardCopy('title'))}</button>`):'';
     const federationCardHtml=federationCardRow?card(federationCardCopy('title'),federationCardRow):'';
-    const credentialsHtml=groupedCredentials&&clubCardPortal(state.session)?card(HC(0),privateClubCardRows+federationCardRow+(sportEligibility?.can_request===true?personalIdRow:'')+'<div id="portal-holder-sport"></div>'):personalIdHtml+privateClubCardHtml+federationCardHtml;
+    const credentialsHtml=groupedCredentials&&clubCardPortal(state.session)?card(HC(0),familyHolderHtml(state.session)+privateClubCardRows+federationCardRow+(sportEligibility?.can_request===true?personalIdRow:'')+'<div id="portal-holder-sport"></div>'):familyHolderHtml(state.session)+personalIdHtml+privateClubCardHtml+federationCardHtml;
     const cardPrivacyRow=isStudent&&releaseReady('privateClubCards')&&clubCardPortal(state.session)?quickRow(icon('lock'),clubCardCopy('holderPrivacy'),clubCardCopy('nothingPublic'),`<button type="button" class="btn btn-ghost btn-sm" id="portal-club-card-privacy">${esc(clubCardCopy('holderPrivacy'))}</button>`):'';
-    const privateHtml=`${credentialsHtml}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
+    const privateHtml=`${credentialsHtml}${interclubHolderEntryHtml()}<section class="kx-private-club-context"><div class="kx-private-club-head"><div>${icon('lock',{size:18})}</div><div><strong>Ficha privada · ${esc(member.nombre)} ${esc(member.apellidos||'')}</strong><span>${isStudent?'No forma parte de tu perfil público KOMBAX.':'Estás consultando la ficha del familiar seleccionado. Tu perfil público y tu cuenta de acceso son independientes; cambiar de hijo no modifica ningún perfil Social.'}</span></div></div>
       <div class="metrics">${metric('Asistencia',`${pct}%`,`${present}/${total} registros`)}${metric('Grado actual',pr.grado_actual||'—')}${metric('Graduaciones',grads.length)}${metric('Documentos',docs.length)}</div>
       ${card('Mis competiciones',quickRow(icon('activity'),'Preparación y peso','El seguimiento se activa desde una inscripción concreta a un interclub, open o competición. Tu histórico sigue siendo privado.','<button type="button" class="btn btn-primary btn-sm" id="portal-preparation">Abrir mis competiciones</button>'))}
       ${isStudent&&releaseReady('nutrition20236')?card(NC('title'),quickRow(icon('activity'),NC('private'),NC('adult'),'<button type="button" class="btn btn-primary btn-sm" id="portal-nutrition">'+esc(NC('title'))+'</button>')):''}
@@ -243,7 +245,8 @@ export async function renderPortalProfile(){
     </section>`;
     const bindPrivate=async root=>{
       if(state.session?.id&&!state.session?.support_mode)root.querySelector('#portal-sport-id')?.addEventListener('click',()=>import('../ui/sport-id.js').then(m=>m.openSportId({studentContext:isStudent})).catch(setError));
-      const cardScope=portalScope();
+      root.querySelector('[data-family-holder]')?.addEventListener('click',()=>openFamilyCard({manager:false,anchor:root}));
+      bindInterclubHolderEntry(root);const cardScope=portalScope();
       const holderSportHost=root.querySelector('#portal-holder-sport');if(holderSportHost){const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&holderSportHost.isConnected;void import('./member-sport-record-holder.js').then(m=>{if(current())return m.mountMemberSportHolder(holderSportHost,{club:member.club_id,member:member.id,isCurrent:current});}).catch(()=>{});}
       if(isStudent&&canFederationShareUI()){const host=document.createElement('div');root.append(host);mountFederationShare(host,{side:'holder',subjectId:state.session.id,isCurrent:()=>cardScope===portalScope()&&root.isConnected});}
       root.querySelector('#portal-federation-card')?.addEventListener('click',async()=>{const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&root.isConnected;try{if(!current())return;const m=await import('../ui/federation-card.js');if(current())m.openFederationCardsForHolder({memberId:member.id,clubId:member.club_id,isCurrent:current});}catch(e){if(current())setError(e);}});

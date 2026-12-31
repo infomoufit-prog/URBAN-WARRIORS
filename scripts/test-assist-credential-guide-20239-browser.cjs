@@ -40,6 +40,19 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
 
  await page.evaluate(()=>Object.assign(window.UW_CONFIG.release.backendCapabilities,{eventSportControl:true,eventFederationCredential20239:true,eventSportControlWithdrawals:true,eventSportCamera20212:true}));
  await ask('Verificar QR de carnet federativo en evento');A.match(await thread.innerText(),/Control deportivo.*No es ticketing.*Leer QR con cámara/s);
+ // Combined 20249: a permanent family credential is not an event pass; private Interclub help is not a free timer, and bare Mesa never starts a clock.
+ const last=()=>thread.locator('.kx-help-message.assistant').last();
+ await page.evaluate(()=>Object.assign(window.UW_CONFIG.release.backendCapabilities,{familyCard20249:true,interclubPrivate20249:false}));
+ await ask('Cómo abrir el carnet familiar');A.match(await last().innerText(),/Personas.*Familias/s);A.equal(await last().locator('[data-help-timer]').count(),0);
+ const unavailable=await page.evaluate(async()=>{const {interclubCopy}=await import('/js/i18n/interclub-copy-20249.js');return interclubCopy('guideUnavailable','es');});
+ await ask('Cómo emitir un pase Interclub con carnet familiar');A.ok((await last().innerText()).includes(unavailable));A.equal(await last().locator('[data-help-timer]').count(),0);
+ await page.evaluate(()=>window.UW_CONFIG.release.backendCapabilities.interclubPrivate20249=true);
+ const managerGuide=await page.evaluate(async()=>{const {interclubCopy}=await import('/js/i18n/interclub-copy-20249.js');return interclubCopy('guideManager','es');});
+ await ask('Cómo emitir un pase Interclub con carnet familiar');A.ok((await last().innerText()).includes(managerGuide));
+ await ask('Cómo abrir el carnet familiar');A.match(await last().innerText(),/Personas.*Familias/s);
+ await ask('Abre temporizador 3 asaltos de 2 minutos');A.equal(await last().locator('[data-help-timer]').count(),1);
+ await ask('Dónde abro Mesa de combate');A.equal(await last().locator('[data-help-timer]').count(),0);
+
  A.equal(await page.evaluate(()=>qa.writes.length+qa.tickets.length+qa.chats.length+qa.routes.length+qa.reads.length),0);
  A.equal(await page.locator('[data-help-management-consent]').count(),0);
  if(width===390){const file=page.locator('[data-help-files]');if(await file.count()){await file.setInputFiles({name:'demo-private-photo.jpg',mimeType:'image/jpeg',buffer:Buffer.from([255,216,255,217])});await ask('Subir foto del carnet privado del club');A.match(await thread.innerText(),/No he enviado ni guardado el archivo adjunto/);A.equal(await page.evaluate(()=>qa.writes.length+qa.tickets.length+qa.chats.length),0);await file.setInputFiles([]);}}

@@ -1,0 +1,15 @@
+import A from 'node:assert/strict';
+import {createTimerWakeLock} from '../web/js/core/round-timer-wake-lock.js';
+let checks=0;const eq=(a,b)=>{A.equal(a,b);checks++};const tick=async()=>{await Promise.resolve();await Promise.resolve()};
+const fake=()=>{const lock=new EventTarget();lock.released=false;lock.releaseCount=0;lock.release=()=>{lock.releaseCount++;lock.released=true;lock.dispatchEvent(new Event('release'));return Promise.resolve()};return lock};
+let requests=0,locks=[],states=[];const controller=createTimerWakeLock({request:()=>{requests++;const lock=fake();locks.push(lock);return Promise.resolve(lock)},onStatus:s=>states.push(s)});
+eq(controller.status(),'off');controller.setRunning(true);eq(requests,0);controller.setEnabled(true);eq(controller.status(),'requesting');await tick();eq(controller.status(),'active');eq(requests,1);
+controller.setRunning(true);eq(requests,1);controller.setVisible(false);eq(locks[0].releaseCount,1);eq(controller.status(),'hidden');controller.setVisible(true);await tick();eq(requests,2);eq(controller.status(),'active');
+controller.setRunning(false);eq(locks[1].releaseCount,1);eq(controller.status(),'ready');controller.setVisible(false);controller.setVisible(true);eq(requests,2);controller.setRunning(true);await tick();eq(requests,3);
+await locks[2].release();eq(controller.status(),'unavailable');controller.setRunning(true);eq(requests,3);controller.setVisible(false);controller.setVisible(true);await tick();eq(requests,4);
+controller.setEnabled(false);eq(locks[3].releaseCount,1);eq(controller.status(),'off');controller.dispose();controller.setEnabled(true);eq(requests,4);
+const unsupported=createTimerWakeLock({request:null});unsupported.setEnabled(true);unsupported.setRunning(true);eq(unsupported.status(),'unsupported');
+let fails=0;const denied=createTimerWakeLock({request:()=>{fails++;return Promise.reject(Error('NotAllowedError'))}});denied.setEnabled(true);denied.setRunning(true);await tick();eq(denied.status(),'unavailable');denied.setRunning(true);eq(fails,1);denied.setVisible(false);denied.setVisible(true);await tick();eq(fails,2);
+let resolve1,resolve2,asyncReq=0;const stale=createTimerWakeLock({request:()=>{asyncReq++;return new Promise(r=>{if(asyncReq===1)resolve1=r;else resolve2=r})}});stale.setEnabled(true);stale.setRunning(true);stale.setVisible(false);stale.setVisible(true);const old=fake(),current=fake();resolve1(old);await tick();eq(old.releaseCount,1);resolve2(current);await tick();eq(stale.status(),'active');eq(current.releaseCount,0);stale.dispose();eq(current.releaseCount,1);
+let resolve3;const closed=createTimerWakeLock({request:()=>new Promise(r=>resolve3=r)});closed.setEnabled(true);closed.setRunning(true);closed.dispose();const late=fake();resolve3(late);await tick();eq(late.releaseCount,1);
+console.log('PASS '+checks+' screen wake lock checks: supported, opt-in, hidden/reentry, pause/finish/close, denial, unsupported, stale grants and no polling');
