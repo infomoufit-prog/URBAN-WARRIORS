@@ -1,4 +1,4 @@
--- OPERATOR REVIEW ONLY — do not execute in production without explicit CEO GO and verified race/physical PWA evidence.
+-- OPERATOR REVIEW ONLY — manual/private only, no public API for phase3, no remote token or hardware claim. Do not execute in production without explicit CEO GO and verified manual/private contract and native race evidence (physical PWA remains separately unverified).
 -- This is intentionally read-only/rolled back by default. Change the final ROLLBACK to COMMIT only in an authorized reviewed copy.
 BEGIN;
 SET LOCAL lock_timeout='3s';
@@ -6,7 +6,7 @@ SET LOCAL statement_timeout='15s';
 DO $guard$
 DECLARE x record;
 BEGIN
- IF current_setting('kx.mesa.review_approval',true) IS DISTINCT FROM 'approved-with-physical-and-concurrent-proof' THEN RAISE EXCEPTION 'MESA_ACTIVATION_NOT_APPROVED'; END IF;
+ IF current_setting('kx.mesa.review_approval',true) IS DISTINCT FROM 'approved-manual-with-concurrent-proof' THEN RAISE EXCEPTION 'MESA_ACTIVATION_NOT_APPROVED'; END IF;
  FOR x IN SELECT * FROM (VALUES
  ('kx_event_publication_private.session_live()','20e7abb175b469b4b7fd999435b86cc4'),
  ('kx_event_staff_20235.account_ok(uuid)','397016cf3eb910f203a4ac7bbce97d72'),

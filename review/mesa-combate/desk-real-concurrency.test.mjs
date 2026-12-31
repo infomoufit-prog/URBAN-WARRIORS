@@ -155,11 +155,38 @@ try{
   const c0=(await db.query('select count(*)::int as n from kx_mesa_review.receipts where actor=$1 and request=$2',[a,sameRequest])).rows[0];assert.equal(c0.n,1);
   n++;console.log('PASS two simultaneous identical requests return one committed receipt');
  }catch(e){await db.exec('ROLLBACK').catch(()=>{});if(replayAttempt)await replayAttempt.catch(()=>{});throw e}
+
+ // Gate disable must wait for an in-flight authorized operation. Both gate rows
+ // are always acquired core -> phase3 -> event -> fight.
+ async function raceGate(desc,first,sql,deny){
+  await db.exec('BEGIN');let attempt;
+  try {
+   await first();attempt=secondConnection.query(sql).then(x=>({x}),error=>({error}));assert(await waitForLock(db,secondConnection),'Shutdown must wait for the in-flight call');
+   await db.exec('COMMIT');assert(!(await attempt).error);await deny();n++;console.log('PASS',desc);
+  }catch(error){await db.exec('ROLLBACK').catch(()=>{});if(attempt)await attempt.catch(()=>{});throw error}
+ }
+ await raceGate('emergency core disable waits for in-flight authorized read',()=>rpc(), "update kx_mesa_review.gate set enabled=false where id",()=>assert.rejects(rpc(),/MESA_DENIED/));
+ await db.exec("update kx_mesa_review.gate set enabled=true where id");
+ await raceGate('emergency phase3 disable waits for in-flight private confirmation',()=>decide('confirm',0,null,'events',h), "update kx_mesa_proposal_review.config set enabled=false where singleton",()=>assert.rejects(decide('propose',1,null,'events',h),/PROPOSAL_DENIED/));
+ await db.exec("update kx_mesa_proposal_review.config set enabled=true where singleton");
+ const j=id(312);await db.query("insert into kombax_evento_combates_publicos(id,evento_id,participante_a_id,participante_b_id,tatami_ring,estado,resultado_estado,disciplina,orden) values($1,$2,$3,$4,'Ring B','confirmado','pendiente','Prueba',5)",[j,event,r,b]);
+ await raceGate('emergency core disable waits for in-flight start mutation',()=>rpc('events','start',{fight:j,revision:0,request:id(++seq),decision:null}),"update kx_mesa_review.gate set enabled=false where id",()=>assert.rejects(rpc('events','finish',{fight:j,revision:1,request:id(++seq),decision:'red'}),/MESA_DENIED/));
+ await db.exec("update kx_mesa_review.gate set enabled=true where id");
+ // In reverse order, a committed shutdown must make a previously waiting caller fail.
+ const primaryPid=Number((await db.query('select pg_backend_pid() as pid')).rows[0].pid);
+ await secondConnection.query('BEGIN');let waiting;
+ try {
+  await secondConnection.query("update kx_mesa_review.gate set enabled=false where id");
+  waiting=rpc().then(x=>({x}),error=>({error}));
+  assert(await waitForLock({query:(q,p)=>secondConnection.query(q,p)},{processID:primaryPid}),'RPC must wait for shutdown');
+  await secondConnection.query('COMMIT');const out=await waiting;assert.match(out.error?.message||'',/MESA_DENIED/);n++;console.log('PASS committed gate shutdown wins over waiting caller');
+ }catch(e){await secondConnection.query('ROLLBACK').catch(()=>{});if(waiting)await waiting.catch(()=>{});throw e}
+ await db.exec("update kx_mesa_review.gate set enabled=true where id");
  const activate=await readFile(new URL('./desk-activation-checklist.sql',import.meta.url),'utf8'),rollback=await readFile(new URL('./desk-rollback-checklist.sql',import.meta.url),'utf8');
  await check('real PostgreSQL activation without approval fails closed',async()=>{await assert.rejects(db.exec(activate),/MESA_ACTIVATION_NOT_APPROVED/);await db.exec('ROLLBACK')});
  await check('real PostgreSQL exact rollback review leaves both gates unchanged',async()=>{await db.exec(rollback);assert.equal((await db.query('select enabled from kx_mesa_review.gate')).rows[0].enabled,true);assert.equal((await db.query('select enabled from kx_mesa_proposal_review.config')).rows[0].enabled,true)});
  // Simulate the authorized recovery COMMIT in this disposable database only.
  await check('real PostgreSQL synthetic committed rollback closes access without removing data',async()=>{await db.exec(rollback.replace(/ROLLBACK;\s*$/,'COMMIT;'));assert.equal((await db.query('select enabled from kx_mesa_review.gate')).rows[0].enabled,false);assert.equal((await db.query('select enabled from kx_mesa_proposal_review.config')).rows[0].enabled,false);await assert.rejects(rpc(),/MESA_DENIED/);await assert.rejects(decide('revoke',1,null,'events',g),/PROPOSAL_DENIED/);assert.equal((await db.query("select count(*)::int as n from kx_mesa_proposal_review.pairs where source='events' and fight=$1",[g])).rows[0].n,1)});
- console.log(n+' checks, including 5 genuine loopback races and guarded rollback. No remote database.');
+ console.log(n+' checks, including 9 genuine loopback races and guarded rollback. No remote database.');
 }finally{await db.close();}
 

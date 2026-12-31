@@ -106,9 +106,14 @@ $$;
 -- Coordinator-only, explicit revision, immutable audit, pair atomic. Separate
 -- confirm (event) from propose (history); no public API or consumption.
 CREATE FUNCTION kx_mesa_proposal_review.decide(src text,c uuid,e uuid,f uuid,op text,expected int,decision text,request uuid,confirm boolean) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE a uuid:=auth.uid(); r kx_mesa_proposal_review.results; p kx_mesa_proposal_review.pairs; s jsonb; rt jsonb; bt jsonb; key text; prior kx_mesa_proposal_review.requests; answer jsonb; v int;
+DECLARE a uuid:=auth.uid(); r kx_mesa_proposal_review.results; p kx_mesa_proposal_review.pairs; s jsonb; rt jsonb; bt jsonb; key text; prior kx_mesa_proposal_review.requests; answer jsonb; v int; core_enabled boolean; phase_enabled boolean;
 BEGIN
- IF confirm IS DISTINCT FROM true OR NOT kx_mesa_proposal_review.authorized(src,c,e,a) THEN RAISE EXCEPTION 'PROPOSAL_DENIED' USING ERRCODE='42501'; END IF;
+ IF confirm IS DISTINCT FROM true OR NOT coalesce(kx_event_publication_private.session_live() AND kx_event_staff_20235.account_ok(a),false) THEN RAISE EXCEPTION 'PROPOSAL_DENIED' USING ERRCODE='42501'; END IF;
+ -- Same lock order as emergency rollback: core gate, proposal gate, then event/record.
+ SELECT enabled INTO core_enabled FROM kx_mesa_review.gate WHERE id FOR SHARE;
+ IF core_enabled IS DISTINCT FROM true THEN RAISE EXCEPTION 'PROPOSAL_DENIED' USING ERRCODE='42501'; END IF;
+ SELECT enabled INTO phase_enabled FROM kx_mesa_proposal_review.config WHERE singleton FOR SHARE;
+ IF phase_enabled IS DISTINCT FROM true OR NOT kx_mesa_proposal_review.authorized(src,c,e,a) THEN RAISE EXCEPTION 'PROPOSAL_DENIED' USING ERRCODE='42501'; END IF;
  IF op IS NULL OR op NOT IN('confirm','propose','revoke','correct') OR request IS NULL OR expected IS NULL OR expected<0
  OR (op='correct' AND (decision IS NULL OR decision NOT IN('red','blue','draw','no_decision'))) OR (op<>'correct' AND decision IS NOT NULL) THEN RAISE EXCEPTION 'PROPOSAL_INVALID'; END IF;
  -- Same event row lock as Desk; lock the match while checking canonical identities.

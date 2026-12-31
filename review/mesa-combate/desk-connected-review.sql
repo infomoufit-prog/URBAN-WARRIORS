@@ -115,9 +115,12 @@ BEGIN
 END $$;
 
 CREATE FUNCTION public.app_kx_fight_desk_review(p_source text,p_event uuid,p_club uuid,p_action text,p jsonb DEFAULT '{}'::jsonb) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
-DECLARE a uuid:=auth.uid(); result jsonb;
+DECLARE a uuid:=auth.uid(); result jsonb; gate_enabled boolean;
 BEGIN
- IF NOT coalesce(kx_event_publication_private.session_live() AND kx_event_staff_20235.account_ok(a) AND (SELECT enabled FROM kx_mesa_review.gate WHERE id),false) OR jsonb_typeof(p) IS DISTINCT FROM 'object' THEN RAISE EXCEPTION 'MESA_DENIED' USING ERRCODE='42501'; END IF;
+ IF NOT coalesce(kx_event_publication_private.session_live() AND kx_event_staff_20235.account_ok(a),false) OR jsonb_typeof(p) IS DISTINCT FROM 'object' THEN RAISE EXCEPTION 'MESA_DENIED' USING ERRCODE='42501'; END IF;
+ -- A shutdown UPDATE must serialize with every accepted call (including reads).
+ SELECT enabled INTO gate_enabled FROM kx_mesa_review.gate WHERE id FOR SHARE;
+ IF gate_enabled IS DISTINCT FROM true THEN RAISE EXCEPTION 'MESA_DENIED' USING ERRCODE='42501'; END IF;
  IF p_action='index' AND p_source='events' AND p_event IS NULL AND p_club IS NULL AND p='{}'::jsonb THEN
  RETURN jsonb_build_object('events',(SELECT coalesce(jsonb_agg(to_jsonb(x)),'[]') FROM (SELECT e.id,e.creador_club_id AS club,e.nombre AS title FROM public.kombax_eventos_publicos e
  WHERE e.creador_tipo='club' AND (EXISTS(SELECT 1 FROM public.miembros_club m WHERE m.club_id=e.creador_club_id AND m.perfil_id=a AND m.activo) OR EXISTS(SELECT 1 FROM kx_event_staff_20235.grants g WHERE g.event_id=e.id AND g.actor=a AND g.revoked_at IS NULL AND g.role_code='event_fight_registry'))

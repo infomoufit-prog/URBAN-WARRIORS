@@ -127,7 +127,7 @@ await check('canonical totals and event rows untouched',async()=>{const q=await 
 await state("update kx_mesa_review.gate set enabled=false;update kx_mesa_proposal_review.config set enabled=false");
 const activate=await readFile(new URL('./desk-activation-checklist.sql',import.meta.url),'utf8'),rollback=await readFile(new URL('./desk-rollback-checklist.sql',import.meta.url),'utf8');
 await check('activation without approval denied',async()=>{await assert.rejects(db.exec(activate),/MESA_ACTIVATION_NOT_APPROVED/);await db.exec('ROLLBACK')});
-await check('activation rejects dependency drift after explicit operator approval',async()=>{await state("set kx.mesa.review_approval='approved-with-physical-and-concurrent-proof'");await assert.rejects(db.exec(activate),/MESA_SOURCE_DRIFT/);await db.exec('ROLLBACK')});
+await check('activation rejects dependency drift after explicit operator approval',async()=>{await state("set kx.mesa.review_approval='approved-manual-with-concurrent-proof'");await assert.rejects(db.exec(activate),/MESA_SOURCE_DRIFT/);await db.exec('ROLLBACK')});
 await check('review rollback does not enable any gate',async()=>{await state(rollback);const q=(await db.query('select enabled from kx_mesa_review.gate')).rows[0];assert.equal(q.enabled,false)});
 console.log(n+' check count, including guarded operator script denial.');await db.close();
 
