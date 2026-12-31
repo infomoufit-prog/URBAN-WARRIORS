@@ -49,7 +49,9 @@
       1280
     ],
     "private_card_localized_values": 176,
-    "single_production_client_opt_in": true
+    "single_production_client_opt_in": true,
+    "public_help_mirror_checks": 46,
+    "usage_help_handler_checks": 39
   },
   "changed_files": [
     {
@@ -59,6 +61,10 @@
     {
       "path": "android/app/build.gradle",
       "sha256": "5d560fc201a668eb9f55b13f5813af1e17ed4a463f6f5fd1f0e2ef964d109c2c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-r272.json",
+      "sha256": "96b4dff86474f19ab5beaa83118718892c76fb8c37bb541c3fc127107dfb6e1e"
     },
     {
       "path": "android/app/src/main/assets/www/child-safety.html",
@@ -147,6 +153,10 @@
     {
       "path": "android/app/src/main/java/com/urbanwarriors/app/MainActivity.java",
       "sha256": "98848976d2c969f857e0d5c5e8441f745c70d167e863eba212a103a31558af69"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-r272.json",
+      "sha256": "96b4dff86474f19ab5beaa83118718892c76fb8c37bb541c3fc127107dfb6e1e"
     },
     {
       "path": "dist/child-safety.html",
@@ -250,7 +260,7 @@
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "582f8fb676c1c9d82348c14d5d1c6929012af5c5a61f93960477aa38c077088b"
+      "sha256": "a0c1fa7cec26e6bcbfaa3d7fe3543a90dc3d86429019bed1f08115ac9dd88d16"
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
@@ -327,6 +337,10 @@
     {
       "path": "supabase/functions/health/index.ts",
       "sha256": "bb009fb851ddc25e7576eb38ebb54d086e48f081fbcaf29e360d700d0d9e1741"
+    },
+    {
+      "path": "web/assets/guides/usage-help-r272.json",
+      "sha256": "96b4dff86474f19ab5beaa83118718892c76fb8c37bb541c3fc127107dfb6e1e"
     },
     {
       "path": "web/child-safety.html",
