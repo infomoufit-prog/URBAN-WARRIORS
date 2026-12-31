@@ -47,6 +47,14 @@ create table kx_interclub_private_20249.audit(
  id uuid primary key default gen_random_uuid(),club_id uuid not null,event_id uuid not null,actor uuid not null,operation text not null,
  reference_id uuid,created_at timestamptz not null default now()
 );
+-- Private, bounded rate state: no token, name, request contents, or public visibility.
+create table kx_interclub_private_20249.rate_windows(
+ actor_id uuid not null,scope_id uuid not null,action text not null check(action in('claim','checkin')),
+ window_start timestamptz not null,attempts smallint not null check(attempts between 1 and 60),
+ primary key(actor_id,scope_id,action)
+);
+create index interclub_rate_expiry on kx_interclub_private_20249.rate_windows(window_start);
+alter table kx_interclub_private_20249.rate_windows enable row level security;
 alter table kx_interclub_private_20249.gate enable row level security;
 alter table kx_interclub_private_20249.events enable row level security;
 alter table kx_interclub_private_20249.staff enable row level security;
@@ -60,6 +68,26 @@ $$;
 create function kx_interclub_private_20249.enabled() returns boolean language sql stable set search_path='' as $$
  select coalesce((select enabled from kx_interclub_private_20249.gate where singleton),false);
 $$;
+-- Every RPC mutation takes a shared row lock before touching events, passes or counters.
+-- An operator UPDATE of the singleton waits for earlier mutations, then subsequent ones fail closed.
+create function kx_interclub_private_20249.mutation_gate() returns boolean language plpgsql volatile set search_path='' as $$
+declare enabled_now boolean;begin
+ select enabled into enabled_now from kx_interclub_private_20249.gate where singleton for share;
+ return coalesce(enabled_now,false);
+end $$;
+create function kx_interclub_private_20249.rate_attempt(a uuid,e uuid,k text) returns boolean language plpgsql volatile set search_path='' as $$
+declare moment timestamptz:=clock_timestamp();lim int;allowed boolean;rate_scope uuid;begin
+ if a is null or k not in('claim','checkin') or (k='checkin' and e is null) then return false;end if;
+ -- Claim code cannot reveal a scoped event to an unsuccessful claimant. Bucket all claims for the actor.
+ rate_scope:=case when k='claim' then '00000000-0000-0000-0000-000000000000'::uuid else e end;
+ lim:=case when k='claim' then 10 else 60 end;
+ -- Bounded, indexed, opportunistic cleanup; never block unrelated actors on stale rows.
+ delete from kx_interclub_private_20249.rate_windows r where r.ctid in(select w.ctid from kx_interclub_private_20249.rate_windows w where w.window_start<moment-interval '1 day' order by w.window_start limit 32 for update skip locked);
+ insert into kx_interclub_private_20249.rate_windows as r(actor_id,scope_id,action,window_start,attempts) values(a,rate_scope,k,moment,1)
+ on conflict(actor_id,scope_id,action) do update set window_start=case when r.window_start<=moment-interval '60 seconds' then moment else r.window_start end,attempts=case when r.window_start<=moment-interval '60 seconds' then 1 else r.attempts+1 end
+ where r.window_start<=moment-interval '60 seconds' or r.attempts<lim;
+ allowed:=found;return allowed;
+end $$;
 create function kx_interclub_private_20249.manager(c uuid,e uuid) returns boolean language sql stable set search_path='' as $$
  select coalesce(kx_interclub_private_20249.live() and exists(select 1 from public.eventos_competicion i
  join public.clubes cl on cl.id=i.club_id and cl.activo
@@ -148,6 +176,7 @@ begin
 end $$;
 create function public.app_kx_interclub_configure_20249(p_club uuid,p_event uuid,p_enable boolean) returns jsonb language plpgsql security definer set search_path='' as $$
 declare w record;begin
+ if not kx_interclub_private_20249.live() or not kx_interclub_private_20249.mutation_gate() then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  perform 1 from public.eventos_competicion i where i.club_id=p_club and i.id=p_event for update;
  if not found or p_enable is null or not kx_interclub_private_20249.enabled() or not kx_interclub_private_20249.manager(p_club,p_event) then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  if not p_enable then update kx_interclub_private_20249.events set enabled=false,invalidated_at=null,updated_at=now(),configured_by=auth.uid() where club_id=p_club and event_id=p_event;
@@ -166,6 +195,7 @@ declare w record;begin
 end $$;
 create function public.app_kx_interclub_staff_20249(p_club uuid,p_event uuid,p_account uuid,p_grant boolean) returns jsonb language plpgsql security definer set search_path='' as $$
 declare x kx_interclub_private_20249.events;begin
+ if not kx_interclub_private_20249.live() or not kx_interclub_private_20249.mutation_gate() then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  perform 1 from public.eventos_competicion i where i.club_id=p_club and i.id=p_event for update;
  if not found or p_grant is null or not kx_interclub_private_20249.manager(p_club,p_event) or not kx_interclub_private_20249.exact(p_club,p_event) then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  select * into x from kx_interclub_private_20249.events where club_id=p_club and event_id=p_event;
@@ -179,6 +209,7 @@ declare x kx_interclub_private_20249.events;begin
 end $$;
 create function public.app_kx_interclub_issue_20249(p_club uuid,p_event uuid,p_kind text,p_delivery text,p_holder uuid,p_request uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare x kx_interclub_private_20249.events;v kx_interclub_private_20249.passes;t text;l text;link_id uuid;begin
+ if not kx_interclub_private_20249.live() or not kx_interclub_private_20249.mutation_gate() then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  perform 1 from public.eventos_competicion i where i.club_id=p_club and i.id=p_event for update;
  if not found or p_request is null or not kx_interclub_private_20249.manager(p_club,p_event) or not kx_interclub_private_20249.exact(p_club,p_event) then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  select * into x from kx_interclub_private_20249.events where club_id=p_club and event_id=p_event;
@@ -202,13 +233,14 @@ declare x kx_interclub_private_20249.events;v kx_interclub_private_20249.passes;
 end $$;
 create function public.app_kx_interclub_claim_20249(p_claim text) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v kx_interclub_private_20249.passes;t text;begin
- if not kx_interclub_private_20249.enabled() or not kx_interclub_private_20249.live() or p_claim is null or p_claim !~ '^KXICLAIM1:[a-f0-9]{64}$' then raise exception 'INTERCLUB_INVALID';end if;
+ if not kx_interclub_private_20249.live() or not kx_interclub_private_20249.mutation_gate() then return jsonb_build_object('ok',false);end if;
+ if not kx_interclub_private_20249.rate_attempt(auth.uid(),null,'claim') or p_claim is null or length(p_claim)<>74 or p_claim !~ '^KXICLAIM1:[a-f0-9]{64}$' then return jsonb_build_object('ok',false);end if;
  select * into v from kx_interclub_private_20249.passes where claim_digest=kx_interclub_private_20249.digest_token(p_claim) and status='pending';
- if not found then raise exception 'INTERCLUB_INVALID';end if;
+ if not found then return jsonb_build_object('ok',false);end if;
  perform 1 from public.eventos_competicion where club_id=v.club_id and id=v.event_id for update;
- if not found then raise exception 'INTERCLUB_INVALID';end if;
+ if not found then return jsonb_build_object('ok',false);end if;
  select * into v from kx_interclub_private_20249.passes where id=v.id and claim_digest=kx_interclub_private_20249.digest_token(p_claim) and status='pending' for update;
- if not found or kx_interclub_private_20249.status_row(v)<>'pending' or not kx_interclub_private_20249.live() or v.issuer=auth.uid() then raise exception 'INTERCLUB_INVALID';end if;
+ if not found or kx_interclub_private_20249.status_row(v)<>'pending' or not kx_interclub_private_20249.live() or v.issuer=auth.uid() or exists(select 1 from kx_interclub_private_20249.passes p where p.club_id=v.club_id and p.event_id=v.event_id and p.holder_account=auth.uid() and p.status='issued') then return jsonb_build_object('ok',false);end if;
  t:=kx_interclub_private_20249.new_token('KXIC1:');
  update kx_interclub_private_20249.passes set holder_account=auth.uid(),status='issued',claim_digest=null,claim_until=null,qr_digest=kx_interclub_private_20249.digest_token(t),revision=revision+1 where id=v.id returning * into v;
  perform kx_interclub_private_20249.log(v.club_id,v.event_id,'claim',v.id);
@@ -221,6 +253,7 @@ begin
 end $$;
 create function public.app_kx_interclub_rotate_20249(p_club uuid,p_event uuid,p_pass uuid,p_expected_revision integer) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v kx_interclub_private_20249.passes;t text;begin
+ if not kx_interclub_private_20249.live() or not kx_interclub_private_20249.mutation_gate() then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  perform 1 from public.eventos_competicion where club_id=p_club and id=p_event for update;
  if not found or not kx_interclub_private_20249.enabled() or not kx_interclub_private_20249.live() then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  select * into v from kx_interclub_private_20249.passes where club_id=p_club and event_id=p_event and id=p_pass for update;
@@ -234,6 +267,7 @@ declare v kx_interclub_private_20249.passes;t text;begin
 end $$;
 create function public.app_kx_interclub_revoke_20249(p_club uuid,p_event uuid,p_pass uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v kx_interclub_private_20249.passes;begin
+ if not kx_interclub_private_20249.live() or not kx_interclub_private_20249.mutation_gate() then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  perform 1 from public.eventos_competicion where club_id=p_club and id=p_event for update;
  if not found or not kx_interclub_private_20249.enabled() or not kx_interclub_private_20249.manager(p_club,p_event) then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
  select * into v from kx_interclub_private_20249.passes where club_id=p_club and event_id=p_event and id=p_pass for update;
@@ -244,9 +278,11 @@ declare v kx_interclub_private_20249.passes;begin
 end $$;
 create function public.app_kx_interclub_checkin_20249(p_club uuid,p_event uuid,p_qr text,p_request uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare v kx_interclub_private_20249.passes;x kx_interclub_private_20249.events;prev kx_interclub_private_20249.checkins;outcome text;begin
+ if not kx_interclub_private_20249.reader(p_club,p_event) or not kx_interclub_private_20249.mutation_gate() then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
+ if not kx_interclub_private_20249.rate_attempt(auth.uid(),p_event,'checkin') then return jsonb_build_object('outcome','unconfirmed','event_id',p_event);end if;
  perform 1 from public.eventos_competicion i where i.club_id=p_club and i.id=p_event for update;
- if not found or not kx_interclub_private_20249.reader(p_club,p_event) then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
- if p_request is null or p_qr is null or p_qr !~ '^KXIC1:[a-f0-9]{64}$' then return jsonb_build_object('outcome','invalid','event_id',p_event);end if;
+ if not found or not kx_interclub_private_20249.reader(p_club,p_event) then return jsonb_build_object('outcome','unconfirmed','event_id',p_event);end if;
+ if p_request is null or p_qr is null or length(p_qr)<>70 or p_qr !~ '^KXIC1:[a-f0-9]{64}$' then return jsonb_build_object('outcome','invalid','event_id',p_event);end if;
  select * into x from kx_interclub_private_20249.events where club_id=p_club and event_id=p_event;
  if now()<x.starts_at or now()>=x.ends_at or not exists(select 1 from public.eventos_competicion i where i.club_id=p_club and i.id=p_event and i.estado in('abierto','cerrado')) then return jsonb_build_object('outcome','invalid','event_id',p_event);end if;
  select * into v from kx_interclub_private_20249.passes p where p.club_id=p_club and p.event_id=p_event and p.qr_digest=kx_interclub_private_20249.digest_token(p_qr) for update;

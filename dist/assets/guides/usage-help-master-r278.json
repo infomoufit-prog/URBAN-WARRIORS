@@ -3620,7 +3620,9 @@
         "Si la función está habilitada y el rol autorizado, abre Mi club → Eventos internos → el evento → Interclub → Invitaciones y accesos. Confirma la emisión, renovación o revocación en el panel.",
         "El personal de puerta expresamente autorizado utiliza Control QR del evento exacto; sin red no confirma entradas y un QR usado no suma una segunda entrada.",
         "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase.",
-        "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido solo forma parte del PDF; no se guarda ni publica."
+        "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido solo forma parte del PDF; no se guarda ni publica.",
+        "Si Interclub todavía no está habilitado, el gestor verá un aviso y el acceso a Participantes del evento, sin crear pases. El entorno de prueba aislado aparece marcado DEMO y sus PDF no son válidos fuera de esa prueba.",
+        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces."
       ],
       "rules": [
         "No confirmar activación por información de guía. No crear pases ni permisos desde el chat sin un contrato de acción confirmado.",

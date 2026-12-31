@@ -1652,12 +1652,12 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "46550866697133074eb7fe7c42e6887ca29183ce48f5ed4347cc7f49499c0b99",
-      "lines": 202,
+      "sha256": "8d2f0797e075d4c2507f22c94d2a04aa55e5abb5179f534abbabee338686a2f6",
+      "lines": 203,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 181
+          "line": 182
         }
       ],
       "repositories": [
@@ -1678,6 +1678,7 @@
         "../i18n/event-creation-copy.js",
         "../core/event-creation-model.js",
         "../core/commerce-context-guard.js",
+        "../core/interclub-availability-20249.js",
         "../core/release-readiness.js",
         "../i18n/internal-event-copy-20235.js",
         "../i18n/index.js",
@@ -3012,32 +3013,33 @@
         "interclub-private"
       ],
       "review": "source_indexed_not_live_certification",
-      "sha256": "d0b9cc36dadc087d0c4ef82e3bf50c5d57bac6600e17f20e07f551e02ceff27b",
-      "lines": 81,
+      "sha256": "620ed027710b3dae90c6d5966b1c865a2071761963575814de497c4668e02eca",
+      "lines": 82,
       "exports": [
         {
           "name": "mountInterclub20249",
-          "line": 20
+          "line": 21
         },
         {
           "name": "openInterclubHolder20249",
-          "line": 65
+          "line": 66
         },
         {
           "name": "interclubHolderEntryHtml",
-          "line": 78
-        },
-        {
-          "name": "bindInterclubHolderEntry",
           "line": 79
         },
         {
+          "name": "bindInterclubHolderEntry",
+          "line": 80
+        },
+        {
           "name": "interclubProtectedHistory",
-          "line": 81
+          "line": 82
         }
       ],
       "imports": [
         "../core/state.js",
+        "../core/interclub-availability-20249.js",
         "../core/release-readiness.js",
         "../core/commerce-context-guard.js",
         "../core/interclub-rpc-20249.js",
@@ -5883,11 +5885,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "579d0cf3be6abfe28d41a5c8a77f9bbfc364b4820b9afcab2bb1dcea41532e6b"
+      "sha256": "9858b10c728556b2fd630d11939a7acb4f54a369259ac0a2a82c247cf268ac04"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "579d0cf3be6abfe28d41a5c8a77f9bbfc364b4820b9afcab2bb1dcea41532e6b"
+      "sha256": "9858b10c728556b2fd630d11939a7acb4f54a369259ac0a2a82c247cf268ac04"
     }
   ]
 }

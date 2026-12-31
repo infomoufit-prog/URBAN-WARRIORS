@@ -1,5 +1,5 @@
 import {getLocale} from './index.js';
-const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader","printDesign","artNote","includeCover","includeLogos","reset","resetNotice","historyProtected"];
+const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader","printDesign","artNote","includeCover","includeLogos","reset","resetNotice","historyProtected","unavailableTitle","unavailableMessage","unavailableError","participants","previewOnly","previewStamp","manualOnly","retryLater"];
 const copy={
  "es": [
   "Interclub · privado",
@@ -66,7 +66,15 @@ const copy={
   "Añadir hasta tres escudos (PNG/JPG/WebP)",
   "Anular pases anteriores",
   "El evento cambió. Confirma la anulación de pases y permisos anteriores para volver a activarlo.",
-  "Conserva este evento archivado: tiene historial privado de Interclub."
+  "Conserva este evento archivado: tiene historial privado de Interclub.",
+  "Aún no disponible",
+  "Interclub no está habilitado. Puedes seguir gestionando los participantes del evento.",
+  "No se pudo comprobar el acceso a Interclub. Puedes seguir gestionando los participantes.",
+  "Ver participantes",
+  "DEMO · entorno de prueba aislado",
+  "DEMO · NO VÁLIDO FUERA DE ESTA PRUEBA",
+  "Control manual por código. La cámara no está habilitada.",
+  "No se confirmó la entrada. Espera un momento y vuelve a intentarlo."
  ],
  "en": [
   "Interclub · private",
@@ -133,7 +141,15 @@ const copy={
   "Add up to three crests (PNG/JPG/WebP)",
   "Cancel previous passes",
   "The event changed. Confirm cancellation of previous passes and door access before reactivating.",
-  "Keep this event archived: it has private Interclub history."
+  "Keep this event archived: it has private Interclub history.",
+  "Not available yet",
+  "Interclub is not enabled. You can continue managing event participants.",
+  "Interclub access could not be verified. You can continue managing participants.",
+  "View participants",
+  "DEMO · isolated test environment",
+  "DEMO · NOT VALID OUTSIDE THIS TEST",
+  "Manual code check. The camera is not enabled.",
+  "Entry not confirmed. Wait a moment and try again."
  ],
  "fr": [
   "Interclub · privé",
@@ -200,7 +216,15 @@ const copy={
   "Ajouter jusqu’à trois écussons (PNG/JPG/WebP)",
   "Annuler les passes précédents",
   "L’événement a changé. Confirmez l’annulation des passes et accès précédents avant réactivation.",
-  "Conservez cet événement archivé : il possède un historique Interclub privé."
+  "Conservez cet événement archivé : il possède un historique Interclub privé.",
+  "Pas encore disponible",
+  "Interclub n’est pas activé. Vous pouvez continuer à gérer les participants.",
+  "Impossible de vérifier l’accès Interclub. Vous pouvez continuer à gérer les participants.",
+  "Voir les participants",
+  "DEMO · environnement de test isolé",
+  "DEMO · NON VALABLE HORS DE CE TEST",
+  "Contrôle manuel par code. Caméra non activée.",
+  "Entrée non confirmée. Patientez et réessayez."
  ],
  "pt": [
   "Interclub · privado",
@@ -267,7 +291,15 @@ const copy={
   "Adicionar até três emblemas (PNG/JPG/WebP)",
   "Anular passes anteriores",
   "O evento mudou. Confirme a anulação dos passes e acessos anteriores antes de reativar.",
-  "Mantenha o evento arquivado: existe histórico privado do Interclub."
+  "Mantenha o evento arquivado: existe histórico privado do Interclub.",
+  "Ainda indisponível",
+  "Interclub não está ativado. Pode continuar a gerir os participantes.",
+  "Não foi possível verificar o acesso Interclub. Pode continuar a gerir os participantes.",
+  "Ver participantes",
+  "DEMO · ambiente de teste isolado",
+  "DEMO · NÃO VÁLIDO FORA DESTE TESTE",
+  "Controlo manual por código. Câmara não ativada.",
+  "Entrada não confirmada. Aguarde e tente novamente."
  ],
  "it": [
   "Interclub · privato",
@@ -334,7 +366,15 @@ const copy={
   "Aggiungi fino a tre stemmi (PNG/JPG/WebP)",
   "Annulla pass precedenti",
   "L’evento è cambiato. Conferma l’annullamento dei pass e accessi precedenti prima di riattivare.",
-  "Mantieni l’evento archiviato: contiene uno storico Interclub privato."
+  "Mantieni l’evento archiviato: contiene uno storico Interclub privato.",
+  "Non ancora disponibile",
+  "Interclub non è attivo. Puoi continuare a gestire i partecipanti.",
+  "Impossibile verificare l’accesso Interclub. Puoi continuare a gestire i partecipanti.",
+  "Vedi partecipanti",
+  "DEMO · ambiente di test isolato",
+  "DEMO · NON VALIDO FUORI DA QUESTO TEST",
+  "Controllo manuale tramite codice. Fotocamera non attiva.",
+  "Ingresso non confermato. Attendi e riprova."
  ],
  "de": [
   "Interclub · privat",
@@ -401,7 +441,15 @@ const copy={
   "Bis zu drei Wappen hinzufügen (PNG/JPG/WebP)",
   "Frühere Pässe stornieren",
   "Die Veranstaltung wurde geändert. Vor der Reaktivierung frühere Pässe und Zutritte stornieren.",
-  "Diese Veranstaltung archiviert lassen: privater Interclub-Verlauf vorhanden."
+  "Diese Veranstaltung archiviert lassen: privater Interclub-Verlauf vorhanden.",
+  "Noch nicht verfügbar",
+  "Interclub ist nicht aktiviert. Die Teilnehmer können weiterhin verwaltet werden.",
+  "Interclub-Zugriff konnte nicht geprüft werden. Teilnehmer können weiterhin verwaltet werden.",
+  "Teilnehmer anzeigen",
+  "DEMO · isolierte Testumgebung",
+  "DEMO · AUSSERHALB DIESES TESTS UNGÜLTIG",
+  "Manuelle Codeprüfung. Die Kamera ist nicht aktiviert.",
+  "Eintritt nicht bestätigt. Bitte kurz warten und erneut versuchen."
  ],
  "th": [
   "Interclub · ส่วนตัว",
@@ -468,7 +516,15 @@ const copy={
   "เพิ่มตราสัญลักษณ์ได้สูงสุดสามรายการ (PNG/JPG/WebP)",
   "ยกเลิกบัตรเดิม",
   "ข้อมูลกิจกรรมเปลี่ยน โปรดยืนยันการยกเลิกบัตรและสิทธิ์เดิมก่อนเปิดอีกครั้ง",
-  "เก็บกิจกรรมไว้ในคลังเนื่องจากมีประวัติ Interclub ส่วนตัว"
+  "เก็บกิจกรรมไว้ในคลังเนื่องจากมีประวัติ Interclub ส่วนตัว",
+  "ยังไม่พร้อมใช้งาน",
+  "Interclub ยังไม่เปิด คุณยังจัดการผู้เข้าร่วมกิจกรรมได้",
+  "ไม่สามารถตรวจสอบสิทธิ์ Interclub ได้ คุณยังจัดการผู้เข้าร่วมได้",
+  "ดูผู้เข้าร่วม",
+  "DEMO · สภาพแวดล้อมทดสอบแยก",
+  "DEMO · ใช้ได้นอกการทดสอบนี้ไม่ได้",
+  "ตรวจสอบรหัสด้วยตนเอง ยังไม่เปิดกล้อง",
+  "ยังไม่ได้ยืนยันการเข้า โปรดรอสักครู่แล้วลองใหม่"
  ],
  "fil": [
   "Interclub · pribado",
@@ -535,7 +591,15 @@ const copy={
   "Magdagdag ng hanggang tatlong sagisag (PNG/JPG/WebP)",
   "Kanselahin ang dating passes",
   "Nagbago ang event. Kumpirmahin ang pagkansela ng dating passes at access bago i-reactivate.",
-  "Panatilihing naka-archive ang event: mayroon itong pribadong kasaysayan ng Interclub."
+  "Panatilihing naka-archive ang event: mayroon itong pribadong kasaysayan ng Interclub.",
+  "Hindi pa available",
+  "Hindi pa naka-enable ang Interclub. Maaari pa ring pamahalaan ang mga kalahok.",
+  "Hindi nakumpirma ang Interclub access. Maaari pa ring pamahalaan ang mga kalahok.",
+  "Tingnan ang mga kalahok",
+  "DEMO · hiwalay na pagsubok",
+  "DEMO · HINDI BALIDO SA LABAS NG TEST",
+  "Manwal na code check. Hindi naka-enable ang camera.",
+  "Hindi nakumpirma ang pagpasok. Maghintay at subukan muli."
  ]
 };
 export const interclubKeys=Object.freeze(keys);

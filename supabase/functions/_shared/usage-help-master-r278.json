@@ -1277,8 +1277,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 181,
-          "sha256": "46550866697133074eb7fe7c42e6887ca29183ce48f5ed4347cc7f49499c0b99"
+          "line": 183,
+          "sha256": "8d2f0797e075d4c2507f22c94d2a04aa55e5abb5179f534abbabee338686a2f6"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -2088,8 +2088,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "46550866697133074eb7fe7c42e6887ca29183ce48f5ed4347cc7f49499c0b99",
-          "line": 199
+          "sha256": "8d2f0797e075d4c2507f22c94d2a04aa55e5abb5179f534abbabee338686a2f6",
+          "line": 201
         }
       ],
       "review_status": "source_reviewed"
@@ -4146,8 +4146,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 181,
-          "sha256": "46550866697133074eb7fe7c42e6887ca29183ce48f5ed4347cc7f49499c0b99"
+          "line": 183,
+          "sha256": "8d2f0797e075d4c2507f22c94d2a04aa55e5abb5179f534abbabee338686a2f6"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -4534,7 +4534,9 @@
         "Si la función está habilitada y el rol autorizado, abre Mi club → Eventos internos → el evento → Interclub → Invitaciones y accesos. Confirma la emisión, renovación o revocación en el panel.",
         "El personal de puerta expresamente autorizado utiliza Control QR del evento exacto; sin red no confirma entradas y un QR usado no suma una segunda entrada.",
         "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase.",
-        "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido seleccionado solo forma parte del PDF generado; no se guarda en el pase ni se publica."
+        "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido seleccionado solo forma parte del PDF generado; no se guarda en el pase ni se publica.",
+        "Si Interclub todavía no está habilitado, el gestor verá un aviso y el acceso a Participantes del evento, sin crear pases. El entorno de prueba aislado aparece marcado DEMO y sus PDF no son válidos fuera de esa prueba.",
+        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces."
       ],
       "checks": [
         "Un solo check-in por pase; revocación y caducidad impiden nuevos accesos.",
@@ -4548,8 +4550,8 @@
       "sources": [
         {
           "path": "web/js/modules/interclub-private-20249.js",
-          "line": 20,
-          "sha256": "d0b9cc36dadc087d0c4ef82e3bf50c5d57bac6600e17f20e07f551e02ceff27b"
+          "line": 22,
+          "sha256": "620ed027710b3dae90c6d5966b1c865a2071761963575814de497c4668e02eca"
         },
         {
           "path": "web/js/core/assist-interclub-guide-20249.js",
@@ -4560,6 +4562,11 @@
           "path": "web/js/core/interclub-print-artwork-20249.js",
           "line": 6,
           "sha256": "ea9a223898ea43d8152af396737fe1e74b20e5011b41eb5d43f0c8065bf4880b"
+        },
+        {
+          "path": "web/js/core/interclub-availability-20249.js",
+          "line": 6,
+          "sha256": "0ee3107e7f6252e8ebb5f75fbaabe7a6e02edeb075247b8665a651d765f67908"
         }
       ]
     }
