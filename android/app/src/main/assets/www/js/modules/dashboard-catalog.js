@@ -1,3 +1,5 @@
+import {openRoundTimer} from '../ui/round-timer.js';
+import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
 import {releaseReady} from '../core/release-readiness.js';
@@ -56,10 +58,12 @@ export async function renderDashboard({onNavigate=null,allowedRoutes=[]}={}){
     const clubBanner=state.session?.club?.banner_url||WORKSPACE_DEFAULT_BANNER;
     document.querySelector('#main-view .hero')?.insertAdjacentHTML('beforebegin',`<section class="kx-workspace-cover ${clubBanner===WORKSPACE_DEFAULT_BANNER?'is-kombax-default':''}"><img class="kx-workspace-banner" src="${esc(clubBanner)}" alt="" decoding="async"></section>`);
     const shortcuts=clubQuickActions(state.session,allowedRoutes);
-    if(shortcuts.length&&onNavigate){
+    const timerAllowed=()=>state.session===dashboardSession&&!!state.session?.club_id&&!state.session.support_mode&&role==='monitor'&&(state.session.active_club_role||state.session.rol)==='monitor';
+    if((shortcuts.length||timerAllowed())&&onNavigate){
       const label=roleLabel(role),club=state.session?.club?.nombre||'';
       const cover=document.querySelector('#main-view .kx-workspace-cover');
-      cover?.insertAdjacentHTML('afterend',`<section class="kx-club-quick kx-club-daily-actions" aria-labelledby="kx-club-quick-title"><header><div><h2 id="kx-club-quick-title">${esc(accessCopy('quick'))}</h2><p>${esc([label,club].filter(Boolean).join(' · '))}</p></div></header><div class="kx-club-quick-grid">${shortcuts.map(a=>`<button class="kx-club-quick-link" type="button" data-kx-club-shortcut="${esc(a.id)}"><span aria-hidden="true">${icon(a.glyph,{size:19})}</span><strong>${esc(accessCopy(a.copy))}${a.id==='validate-payments'&&pendingPayments.length?` <span class="badge badge-warn">${pendingPayments.length}</span>`:''}</strong>${icon('chevronRight',{size:16})}</button>`).join('')}</div></section>`);
+      cover?.insertAdjacentHTML('afterend',`<section class="kx-club-quick kx-club-daily-actions" aria-labelledby="kx-club-quick-title"><header><div><h2 id="kx-club-quick-title">${esc(accessCopy('quick'))}</h2><p>${esc([label,club].filter(Boolean).join(' · '))}</p></div></header><div class="kx-club-quick-grid">${shortcuts.map(a=>`<button class="kx-club-quick-link" type="button" data-kx-club-shortcut="${esc(a.id)}"><span aria-hidden="true">${icon(a.glyph,{size:19})}</span><strong>${esc(accessCopy(a.copy))}${a.id==='validate-payments'&&pendingPayments.length?` <span class="badge badge-warn">${pendingPayments.length}</span>`:''}</strong>${icon('chevronRight',{size:16})}</button>`).join('')}${timerAllowed()?'<button type="button" class="kx-club-quick-link" data-kx-monitor-timer><span aria-hidden="true">'+icon('clock',{size:19})+'</span><strong>'+esc(TimerCopy('training'))+'</strong>'+icon('chevronRight',{size:16})+'</button>':''}</div></section>`);
+      const timerButton=document.querySelector('[data-kx-monitor-timer]');timerButton?.addEventListener('click',()=>{if(timerAllowed()&&timerButton.isConnected)openRoundTimer({kind:'training',scopeId:'classes',isCurrent:()=>timerAllowed()&&timerButton.isConnected});});
       document.querySelectorAll('[data-kx-club-shortcut]').forEach(button=>button.addEventListener('click',()=>{if(state.session===dashboardSession&&button.isConnected&&clubQuickActions(state.session,allowedRoutes).some(a=>a.id===button.dataset.kxClubShortcut))void Promise.resolve(onNavigate(button.dataset.kxClubShortcut)).catch(setError);}));
     }
     if(!['familia','alumno'].includes(role)){

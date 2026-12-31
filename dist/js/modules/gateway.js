@@ -1,3 +1,5 @@
+import {openRoundTimer} from '../ui/round-timer.js';
+import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import {mountWebPushSettings} from '../core/web-push.js';
 import {mountPlatformLegalNotice,platformLegalNoticeLabels} from '../ui/platform-legal-notice.js';
 import {readWorkspaceLocation,writeWorkspaceLocation,sessionWorkspaceKey} from '../core/workspace-location.js';
@@ -396,7 +398,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
         ${gatewayExploreTile("gateway-fight-directory",exploreSignIn[0],directoryHref?(previewEntry?accessCopy("demo"):publicCopy.discover):exploreSignIn[1],"discover",directoryHref)}
         ${gatewayExploreTile("gateway-marketplace",explore[1],publicCopy.showcase,"showcase")}
         ${gatewayExploreTile("gateway-social-entry",explore[3],releaseReady("publicSocialExplorer")?publicCopy.social:explore[4],"social")}${gatewayExploreTile("gateway-events-entry",explorerCopy().eventTile,releaseReady("publicEventsExplorer")?publicCopy.events:exploreSignIn[2],"events")}
-      </div>${publicEntryMarkup({area:'home',signedIn:Boolean(state.session?.id)})}</section>
+      </div><button type="button" class="btn btn-ghost" id="kx-free-training-timer">${icon('clock',{size:18})} ${esc(TimerCopy('freeTraining'))}</button>${publicEntryMarkup({area:'home',signedIn:Boolean(state.session?.id)})}</section>
       ${gatewayIntroVideoMarkup()}
       <div id="gateway-pilot-entry" class="gateway-pilot-entry" hidden></div>
       <div class="gateway-commercial-entry"><button class="btn btn-ghost" id="gateway-pricing" type="button">${t('marketing.gateway.home.pricing')}</button><small>${t('marketing.gateway.home.pricingHint')}</small></div>
@@ -407,6 +409,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   bindLanguageSelectors(document,{onChange:back});
   bindPublicEntry(document.querySelector('[data-kombax-view="gateway"]'),{onAccount:mode=>openGlobalAuth({mode,onBack:back,onAuthenticated:()=>finishAccountEntry({onBack:back,destination:'account'}),onEmailConfirmation:back}),onProfile:()=>typeof onDirectProfiles==='function'?onDirectProfiles():renderDirectProfiles({onBack:back})});
   mountPublicProductOverview(document.querySelector('[data-kombax-view="gateway"]'));
+  const freeTimer=document.getElementById('kx-free-training-timer');freeTimer?.addEventListener('click',()=>openRoundTimer({kind:'freeTraining',scopeId:'free-training',isCurrent:()=>freeTimer.isConnected}));
   installGatewayIntroVideo();
   document.querySelector('[data-kx-public-install]')?.addEventListener('click',event=>void requestPwaInstall({trigger:event.currentTarget}));
   document.getElementById('gateway-club')?.addEventListener('click',onClubDirectory);

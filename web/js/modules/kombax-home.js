@@ -1,3 +1,5 @@
+import {openRoundTimer} from '../ui/round-timer.js';
+import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import { state } from '../core/state.js';
 import { esc } from '../core/utils.js';
 import { setAppHtml, setMainHtml } from '../ui/components.js';
@@ -61,7 +63,7 @@ export async function renderKombaxHome({onNavigate=()=>{},standalone=false,conte
       </div>
       <div class="kx-prepilot-home-stage-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
-    <div class="kx-prepilot-home-grid">${cards.map(primaryCard).join('')}</div>
+    <div class="kx-prepilot-home-grid">${cards.map(primaryCard).join('')}</div><button type="button" class="btn btn-ghost" id="kx-free-training-timer">${icon('clock',{size:18})} ${esc(TimerCopy('freeTraining'))}</button>
     <section class="kx-prepilot-resource-zone"><header><span>${icon('sparkles',{size:18})}</span><div><strong>${esc(t('prepilot.resources'))}</strong><small>${esc(t('prepilot.resourcesLead'))}</small></div></header><div class="kx-prepilot-resource-grid">
       ${resourceCard({id:'guides',title:t('prepilot.guides'),body:t('prepilot.guidesLead'),image:HOME_ASSETS.guides,iconName:'fileText',tone:'guides'})}
       ${resourceCard({id:'consulting',title:t('prepilot.consulting'),body:t('prepilot.consultingLead'),image:HOME_ASSETS.consulting,iconName:'sparkles',tone:'consulting'})}
@@ -71,5 +73,6 @@ export async function renderKombaxHome({onNavigate=()=>{},standalone=false,conte
   if(standalone)setAppHtml(`<main class="kx-standalone-home"><header class="kx-standalone-home-nav"><button type="button" class="btn btn-ghost" id="kx-standalone-home-back" aria-label="Volver">${icon('chevronLeft',{size:16})} Volver</button><button type="button" class="icon-btn" id="kx-standalone-home-close" aria-label="Cerrar" title="Cerrar">${icon('close',{size:18})}</button></header>${html}</main>`);
   else setMainHtml(html);
   if(standalone){document.getElementById('kx-standalone-home-back')?.addEventListener('click',onBack);document.getElementById('kx-standalone-home-close')?.addEventListener('click',onBack);}
+  const freeTimer=document.getElementById('kx-free-training-timer');freeTimer?.addEventListener('click',()=>openRoundTimer({kind:'freeTraining',scopeId:'free-training',isCurrent:()=>freeTimer.isConnected}));
   document.querySelectorAll('[data-kx-home-target]').forEach(b=>b.addEventListener('click',()=>onNavigate(b.dataset.kxHomeTarget)));
 }

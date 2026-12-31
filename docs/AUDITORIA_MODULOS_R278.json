@@ -916,16 +916,16 @@
     },
     {
       "path": "web/js/modules/dashboard-catalog.js",
-      "sha256": "d9a1aa92ddb377a383a2be28f7256cab699d9bd586d3fa6219f36976aa83d737",
-      "lines": 99,
+      "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a",
+      "lines": 103,
       "exports": [
         {
           "name": "renderDashboard",
-          "line": 19
+          "line": 21
         },
         {
           "name": "renderCatalog",
-          "line": 85
+          "line": 89
         }
       ],
       "repositories": [
@@ -938,19 +938,21 @@
         "dashboard.load"
       ],
       "imports": [
-        "../core/repositories.js",
-        "../core/state.js",
-        "../core/release-readiness.js",
-        "./manual-finance-projection.js",
-        "../i18n/r281-access-copy.js",
         "../core/kombax-quick-access.js",
         "../core/permissions.js",
+        "../core/release-readiness.js",
+        "../core/repositories.js",
+        "../core/state.js",
         "../core/utils.js",
+        "../core/workspace-visuals.js",
+        "../i18n/index.js",
+        "../i18n/r281-access-copy.js",
+        "../i18n/round-timer-copy.js",
         "../ui/components.js",
         "../ui/icons.js",
+        "../ui/round-timer.js",
         "./customer-operations.js",
-        "../i18n/index.js",
-        "../core/workspace-visuals.js"
+        "./manual-finance-projection.js"
       ],
       "guide_ids": [
         "start",
@@ -1651,12 +1653,12 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016",
-      "lines": 200,
+      "sha256": "dabb6eef2b022314ff11a86ef7f69dd75b84d4e7d8d37077b85374a4e15ec712",
+      "lines": 204,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 179
+          "line": 183
         }
       ],
       "repositories": [
@@ -1670,25 +1672,27 @@
         "portal"
       ],
       "imports": [
-        "./event-sport-control.js",
-        "../i18n/event-sport-control-copy.js",
-        "../i18n/federation-event-transfer-copy.js",
-        "./federation-event-transfer.js",
-        "../i18n/event-creation-copy.js",
-        "../core/event-creation-model.js",
         "../core/commerce-context-guard.js",
+        "../core/event-creation-model.js",
+        "../core/permissions.js",
         "../core/release-readiness.js",
-        "../i18n/internal-event-copy-20235.js",
-        "../i18n/index.js",
-        "../i18n/formatters.js",
         "../core/repositories.js",
         "../core/state.js",
-        "../core/permissions.js",
         "../core/utils.js",
+        "../i18n/event-creation-copy.js",
+        "../i18n/event-sport-control-copy.js",
+        "../i18n/federation-event-transfer-copy.js",
+        "../i18n/formatters.js",
+        "../i18n/index.js",
+        "../i18n/internal-event-copy-20235.js",
+        "../i18n/round-timer-copy.js",
         "../ui/components.js",
         "../ui/icons.js",
+        "../ui/round-timer.js",
         "./competition-preparation.js",
-        "./event-connections.js"
+        "./event-connections.js",
+        "./event-sport-control.js",
+        "./federation-event-transfer.js"
       ],
       "guide_ids": [
         "events",
@@ -2583,92 +2587,92 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-      "lines": 1424,
+      "sha256": "2ead2f4f5421488d4a0f845431c43f0eb17258dc8deb99130c5f3bf42310bc70",
+      "lines": 1427,
       "exports": [
         {
           "name": "renderIdentityPresentation",
-          "line": 142
+          "line": 144
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 184
+          "line": 186
         },
         {
           "name": "openProfileAssistArea",
-          "line": 243
+          "line": 245
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 282
+          "line": 284
         },
         {
           "name": "openGatewayShowcaseReturn",
-          "line": 290
+          "line": 292
         },
         {
           "name": "renderKombaxGateway",
-          "line": 337
+          "line": 339
         },
         {
           "name": "renderClubDirectory",
-          "line": 488
+          "line": 491
         },
         {
           "name": "openMyAccount",
-          "line": 521
+          "line": 524
         },
         {
           "name": "openGlobalAuth",
-          "line": 600
+          "line": 603
         },
         {
           "name": "renderGlobalHome",
-          "line": 876
+          "line": 879
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 896
+          "line": 899
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 906
+          "line": 909
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1127
+          "line": 1130
         },
         {
           "name": "finishAccountEntry",
-          "line": 1148
+          "line": 1151
         },
         {
           "name": "enterPersonalExploration",
-          "line": 1166
+          "line": 1169
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1175
+          "line": 1178
         },
         {
           "name": "openManagedIdentity",
-          "line": 1189
+          "line": 1192
         },
         {
           "name": "restoreWorkspaceLocation",
-          "line": 1209
+          "line": 1212
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1246
+          "line": 1249
         },
         {
           "name": "editManagedIdentity",
-          "line": 1252
+          "line": 1255
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1258
+          "line": 1261
         }
       ],
       "repositories": [
@@ -2683,67 +2687,68 @@
         "portal"
       ],
       "imports": [
-        "../core/web-push.js",
-        "../ui/platform-legal-notice.js",
-        "../core/workspace-location.js",
-        "../i18n/r283-workspace-copy.js",
+        "../core/account-birth-date.js",
+        "../core/account-context.js",
+        "../core/account-profile-policy.js",
+        "../core/backend.js",
+        "../core/club-invite-entry.js",
         "../core/club-workspaces.js",
-        "../ui/brand-hero.js",
-        "../i18n/public-entry-r334-copy.js",
-        "../ui/public-entry-r334.js",
-        "../core/showcase-continuation-r330.js",
+        "../core/commercial-pricing.js",
+        "../core/demo-directory.js",
+        "../core/identity-context.js",
+        "../core/identity-services.js",
+        "../core/permissions.js",
+        "../core/personal-space.js",
+        "../core/platform.js",
+        "../core/private-membership-context.js",
+        "../core/profile-registry.js",
+        "../core/public-directory-config.js",
         "../core/public-explorer-continuation.js",
+        "../core/release-readiness.js",
+        "../core/repositories.js",
+        "../core/showcase-continuation-r330.js",
+        "../core/state.js",
+        "../core/utils.js",
+        "../core/web-push.js",
+        "../core/workspace-access.js",
+        "../core/workspace-location.js",
         "../i18n/explorers-r316-copy.js",
         "../i18n/gateway-explore-r326-copy.js",
-        "../core/release-readiness.js",
-        "../public-product-overview.js",
-        "./pwa-install.js",
-        "../i18n/r280-gateway-home-copy.js",
-        "../core/club-invite-entry.js",
-        "../i18n/r281-access-copy.js",
-        "../core/public-directory-config.js",
         "../i18n/index.js",
+        "../i18n/public-entry-r334-copy.js",
+        "../i18n/r280-gateway-home-copy.js",
+        "../i18n/r281-access-copy.js",
+        "../i18n/r283-workspace-copy.js",
+        "../i18n/round-timer-copy.js",
         "../i18n/ui.js",
-        "../core/backend.js",
-        "../core/account-context.js",
-        "../core/identity-services.js",
-        "../core/private-membership-context.js",
-        "../core/demo-directory.js",
-        "../core/platform.js",
-        "../core/utils.js",
-        "../core/account-birth-date.js",
+        "../public-product-overview.js",
+        "../ui/brand-hero.js",
         "../ui/components.js",
-        "../ui/icons.js",
-        "../core/repositories.js",
-        "../core/state.js",
-        "../core/permissions.js",
-        "../ui/media-framing.js",
-        "../ui/video-cover.js",
         "../ui/gateway-intro-video-r329.js",
-        "./managed-profile-hub.js",
-        "../ui/workspace-overview.js",
+        "../ui/icons.js",
+        "../ui/media-framing.js",
         "../ui/personal-navigation.js",
-        "../core/club-workspaces.js",
+        "../ui/platform-legal-notice.js",
         "../ui/profile-request-options.js",
-        "../core/workspace-access.js",
-        "../core/identity-context.js",
-        "./profile-administration.js",
-        "./professional-operations.js",
-        "./federation-licenses.js",
-        "./auth-recovery.js",
-        "./account-security.js",
-        "./public-profile.js",
-        "./platform-legal.js",
+        "../ui/public-entry-r334.js",
+        "../ui/round-timer.js",
+        "../ui/video-cover.js",
+        "../ui/workspace-overview.js",
         "./account-birth-date.js",
-        "./support-privacy.js",
-        "../core/profile-registry.js",
-        "../core/account-profile-policy.js",
-        "../core/commercial-pricing.js",
-        "./plan-services.js",
-        "./resource-center.js",
+        "./account-security.js",
+        "./auth-recovery.js",
+        "./federation-licenses.js",
         "./kombax-home.js",
-        "../core/personal-space.js",
-        "./sport-directory.js"
+        "./managed-profile-hub.js",
+        "./plan-services.js",
+        "./platform-legal.js",
+        "./professional-operations.js",
+        "./profile-administration.js",
+        "./public-profile.js",
+        "./pwa-install.js",
+        "./resource-center.js",
+        "./sport-directory.js",
+        "./support-privacy.js"
       ],
       "guide_ids": [
         "explore-landing",
@@ -3110,40 +3115,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "98bb79b2c3ced73966bf7ea033bcc6064adcd7b6fcd1cd4acb362cda3a5e1ee9",
-      "lines": 1846,
+      "sha256": "6ef9a5ebcb1b978d7db672401ed4c3a4c1f508115e169b227da7e797a4c5c968",
+      "lines": 1850,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 944
+          "line": 947
         },
         {
           "name": "buyEventTickets",
-          "line": 982
+          "line": 985
         },
         {
           "name": "openMyEventTickets",
-          "line": 1041
+          "line": 1044
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1117
+          "line": 1120
         },
         {
           "name": "openEvent",
-          "line": 1484
+          "line": 1488
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1709
+          "line": 1713
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1823
+          "line": 1827
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1838
+          "line": 1842
         }
       ],
       "repositories": [
@@ -3156,75 +3161,75 @@
         "payments"
       ],
       "imports": [
-        "../i18n/event-federation-credential-copy.js",
-        "../core/event-participation-scope.js",
-        "./event-staff-20235.js",
-        "../i18n/event-staff-copy.js",
-        "../i18n/event-promotions-copy.js",
-        "./event-workspace-entry-20233.js",
-        "./event-information-groups.js",
-        "../i18n/event-information-copy.js",
-        "../ui/events-inbox-r318.js",
-        "../i18n/event-ticket-purchase-copy.js",
-        "../i18n/event-my-activity-copy.js",
-        "./event-ticket-access-reader.js",
-        "../i18n/event-publication-copy.js",
-        "./event-publication.js",
-        "../i18n/event-creation-copy.js",
+        ")} ${esc(eur(event.inscripcion_precio_desde))}`:",
+        ")} ${esc(eur(event.ticket_precio_desde))}`:",
+        "../core/account-context.js",
+        "../core/assist-actions.js",
+        "../core/backend.js",
+        "../core/commerce-context-guard.js",
+        "../core/event-admission-pdf.js",
+        "../core/event-checkout-request.js",
         "../core/event-creation-model.js",
         "../core/event-model-rpc.js",
-        "../core/release-readiness.js",
-        "../ui/components.js",
-        "./event-sport-control.js",
-        "../i18n/event-sport-control-copy.js",
-        "../i18n/federation-event-transfer-copy.js",
-        "./federation-event-transfer.js",
-        "../core/commerce-context-guard.js",
-        "../core/event-checkout-request.js",
-        "../i18n/event-operations-subtitle-copy.js",
-        "../core/event-admission-pdf.js",
-        "../i18n/event-admission-copy.js",
-        "../core/private-pdf-viewer.js",
-        "./event-payment-documents.js",
+        "../core/event-participation-scope.js",
         "../core/event-payment-documents.js",
-        "../i18n/event-payment-doc-copy.js",
-        "../i18n/event-lifecycle-copy.js",
-        "../ui/personal-navigation.js",
-        "../core/assist-actions.js",
-        "../core/account-context.js",
-        "../i18n/assist-actions-copy.js",
-        "../i18n/index.js",
-        "../i18n/core-buyer-age-copy.js",
-        "../core/release-readiness.js",
-        "./event-participant-chat-r315.js",
-        "../i18n/formatters.js",
-        "../core/repositories.js",
-        "../core/backend.js",
+        "../core/platform.js",
+        "../core/private-pdf-viewer.js",
         "../core/public-event-art-r337.js",
         "../core/public-visibility-r337.js",
-        "../core/utils.js",
-        "../ui/components.js",
-        "../ui/icons.js",
-        "../ui/brand-hero.js",
-        "../core/platform.js",
-        "./public-profile.js",
+        "../core/release-readiness.js",
+        "../core/repositories.js",
         "../core/state.js",
-        "./kombax-event-visuals.js",
-        "../ui/media-framing.js",
-        "../ui/video-cover.js",
-        "./competition-preparation.js",
-        "./kombax-discovery.js",
-        "./event-matchmaking.js",
+        "../core/utils.js",
+        "../i18n/assist-actions-copy.js",
+        "../i18n/core-buyer-age-copy.js",
+        "../i18n/event-admission-copy.js",
+        "../i18n/event-creation-copy.js",
+        "../i18n/event-federation-credential-copy.js",
+        "../i18n/event-information-copy.js",
+        "../i18n/event-lifecycle-copy.js",
         "../i18n/event-matchmaking-copy.js",
-        "./brand-business.js",
-        "./plan-services.js",
-        "./event-connections.js",
+        "../i18n/event-my-activity-copy.js",
+        "../i18n/event-operations-subtitle-copy.js",
+        "../i18n/event-payment-doc-copy.js",
+        "../i18n/event-promotions-copy.js",
+        "../i18n/event-publication-copy.js",
+        "../i18n/event-sport-control-copy.js",
+        "../i18n/event-staff-copy.js",
+        "../i18n/event-ticket-purchase-copy.js",
+        "../i18n/federation-event-transfer-copy.js",
+        "../i18n/formatters.js",
+        "../i18n/index.js",
+        "../i18n/round-timer-copy.js",
         "../i18n/user-content-translation.js",
         "../ui/analytics-reports-r77.js",
-        "./payments-center.js",
+        "../ui/brand-hero.js",
+        "../ui/components.js",
+        "../ui/events-inbox-r318.js",
+        "../ui/icons.js",
+        "../ui/media-framing.js",
+        "../ui/personal-navigation.js",
+        "../ui/round-timer.js",
+        "../ui/video-cover.js",
+        "./brand-business.js",
+        "./competition-preparation.js",
+        "./event-connections.js",
+        "./event-information-groups.js",
+        "./event-matchmaking.js",
+        "./event-participant-chat-r315.js",
+        "./event-payment-documents.js",
+        "./event-publication.js",
+        "./event-sport-control.js",
+        "./event-staff-20235.js",
+        "./event-ticket-access-reader.js",
+        "./event-workspace-entry-20233.js",
+        "./federation-event-transfer.js",
         "./finance-context.js",
-        ")} ${esc(eur(event.ticket_precio_desde))}`:",
-        ")} ${esc(eur(event.inscripcion_precio_desde))}`:"
+        "./kombax-discovery.js",
+        "./kombax-event-visuals.js",
+        "./payments-center.js",
+        "./plan-services.js",
+        "./public-profile.js"
       ],
       "guide_ids": [
         "events",
@@ -3236,24 +3241,26 @@
     },
     {
       "path": "web/js/modules/kombax-home.js",
-      "sha256": "752a32326785842b1920b0dfe5dbafd800e9a33bc2a7886592f861ecb4a3e4f5",
-      "lines": 75,
+      "sha256": "66d603b38c3b5abfa6212f8baaead84e976a0993ad0c8fce95cc44bb8df7f1fb",
+      "lines": 78,
       "exports": [
         {
           "name": "renderKombaxHome",
-          "line": 44
+          "line": 46
         }
       ],
       "repositories": [],
       "imports": [
+        "../core/platform.js",
         "../core/state.js",
         "../core/utils.js",
+        "../i18n/index.js",
+        "../i18n/r281-access-copy.js",
+        "../i18n/r283-workspace-copy.js",
+        "../i18n/round-timer-copy.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "../core/platform.js",
-        "../i18n/r283-workspace-copy.js",
-        "../i18n/r281-access-copy.js",
-        "../i18n/index.js",
+        "../ui/round-timer.js",
         "./sport-directory.js"
       ],
       "guide_ids": [
@@ -4590,27 +4597,29 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "5306ad04ccaf7ec4df9ea45f1b76a475aa47ce4a2a38b81f6cb7a5e280c6b64d",
-      "lines": 36,
+      "sha256": "a4f54aa4ca8473247cf8402720144433c5f145bfdb48b5c47baa3f61ae226436",
+      "lines": 39,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 20
+          "line": 22
         }
       ],
       "repositories": [],
       "imports": [
-        "../i18n/public-entry-r334-copy.js",
-        "../ui/public-entry-r334.js",
         "../core/backend.js",
+        "../core/public-event-art-r337.js",
         "../core/state.js",
         "../core/utils.js",
-        "../ui/components.js",
-        "../ui/brand-hero.js",
-        "../i18n/index.js",
         "../i18n/explorers-r316-copy.js",
-        "../core/public-event-art-r337.js",
-        "../ui/free-event-admissions.js"
+        "../i18n/index.js",
+        "../i18n/public-entry-r334-copy.js",
+        "../i18n/round-timer-copy.js",
+        "../ui/brand-hero.js",
+        "../ui/components.js",
+        "../ui/free-event-admissions.js",
+        "../ui/public-entry-r334.js",
+        "../ui/round-timer.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -5718,24 +5727,24 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "d92efcc067dfa34245b735f1e6abed7b3747f9fc5e16cad1b9c50c82a2160a28",
-      "lines": 257,
+      "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0",
+      "lines": 263,
       "exports": [
         {
           "name": "renderSessions",
-          "line": 25
+          "line": 27
         },
         {
           "name": "renderAttendance",
-          "line": 160
+          "line": 166
         },
         {
           "name": "renderTracking",
-          "line": 232
+          "line": 238
         },
         {
           "name": "renderProgress",
-          "line": 245
+          "line": 251
         }
       ],
       "repositories": [
@@ -5746,18 +5755,20 @@
         "tracking"
       ],
       "imports": [
-        "../i18n/index.js",
+        "../core/account-context.js",
+        "../core/custom-class-model.js",
+        "../core/permissions.js",
+        "../core/release-readiness.js",
         "../core/repositories.js",
         "../core/state.js",
         "../core/tester-fixes-r337.js",
-        "../core/account-context.js",
-        "../core/permissions.js",
         "../core/utils.js",
-        "../ui/components.js",
-        "../core/release-readiness.js",
         "../i18n/custom-class-copy.js",
-        "../core/custom-class-model.js",
-        "../ui/custom-class.js"
+        "../i18n/index.js",
+        "../i18n/round-timer-copy.js",
+        "../ui/components.js",
+        "../ui/custom-class.js",
+        "../ui/round-timer.js"
       ],
       "guide_ids": [
         "sessions",
@@ -5808,15 +5819,16 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
+      "sha256": "d3ccd4ae6f5cd26c78d523e34b6ac164693bfeeb933ff9e2d0f642a4d860d79d",
+      "lines": 701
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
-      "sha256": "5804de38d0f2f0745cb5759f9086d4896ccef2370496aa74d14dfb46ca3ae7eb"
+      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
     },
     {
       "path": "supabase/functions/_shared/usage-help-knowledge.js",
-      "sha256": "5804de38d0f2f0745cb5759f9086d4896ccef2370496aa74d14dfb46ca3ae7eb"
+      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
     },
     {
       "path": "supabase/functions/_shared/usage-help-guide.ts",
@@ -5836,11 +5848,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "573c513bf60337df4ccabfcbeaad7164d959968e6f08ddb1b8d1bd743bf64efa"
+      "sha256": "bb8de1d267a93c20fbb1d516c43476849798e0501865edbf2f00cf11d5710066"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "573c513bf60337df4ccabfcbeaad7164d959968e6f08ddb1b8d1bd743bf64efa"
+      "sha256": "bb8de1d267a93c20fbb1d516c43476849798e0501865edbf2f00cf11d5710066"
     }
   ]
 }

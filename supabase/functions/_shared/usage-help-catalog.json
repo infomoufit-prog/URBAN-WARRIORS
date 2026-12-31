@@ -14,7 +14,8 @@
         "Comprueba el club activo y tu identidad en la cabecera.",
         "Revisa avisos, próximos eventos, sesiones y acciones pendientes.",
         "Usa las tarjetas y navegación para entrar directamente en cada área.",
-        "En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas."
+        "En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas.",
+        "En el panel Monitor, abre Temporizador de entrenamiento debajo de la portada, en Accesos directos. El reloj no registra asistencia automáticamente."
       ],
       "rules": [
         "El contenido del panel cambia según el rol y sus permisos.",
@@ -246,7 +247,8 @@
         "Ve a Clases → Crear clase. Para clase normal selecciona grupo y Una sola vez o Cada semana. Si Personalizada está habilitada, puedes elegirla y programarla sin grupo obligatorio.",
         "Indica fecha y hora. Si se repite, marca los días, la fecha de inicio y, si quieres, la fecha de fin.",
         "Registra excepciones, cambios o finalización de series desde la propia sesión.",
-        "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos."
+        "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
+        "En Mi Club → Clases → Temporizador de entrenamiento, usa el reloj general o el de una sesión programada o en curso, si tu rol y sesión están autorizados. No cambia la asistencia."
       ],
       "rules": [
         "Los cambios de una sesión no deben alterar indebidamente toda la serie.",
@@ -1576,7 +1578,8 @@
         "Si hay ticketing activo, selecciona la entrada y sigue el proceso de compra mostrado.",
         "Conserva la confirmación y consulta tus entradas desde el acceso disponible en tu cuenta.",
         "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor.",
-        "En el área personal de Events abre Mis entradas y usa Ver o descargar PDF para guardar el ticket en tu dispositivo; el acceso se confirma en el servidor con su QR único. El grupo Consultas del evento aparece si el organizador lo ha abierto y puedes unirte voluntariamente con cuenta adulta elegible; también se accede desde Mensajería."
+        "En el área personal de Events abre Mis entradas y usa Ver o descargar PDF para guardar el ticket en tu dispositivo; el acceso se confirma en el servidor con su QR único. El grupo Consultas del evento aparece si el organizador lo ha abierto y puedes unirte voluntariamente con cuenta adulta elegible; también se accede desde Mensajería.",
+        "En KOMBAX Events, junto a Explorar eventos, abre Mesa de combate · uso libre sin cuenta ni datos de evento. No registra resultados."
       ],
       "source": {
         "file": "web/js/modules/kombax-events.js",
@@ -1605,7 +1608,8 @@
         "La preparación DEMO 20211 distingue interno (club, privado, sin Ticketing), abierto y federado. Un borrador federado requiere aval y revisión institucional; sigue bloqueada la publicación oficial hasta comprobar oficiales, seguro cuando proceda y reglas de publicación. No activa ventas ni traslada inscripciones automáticamente.",
         "En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.",
         "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes.",
-        "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo."
+        "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo.",
+        "Si gestionas el evento, abre Mis Eventos → Centro del evento → Mesa de combate. Solo es un reloj local de apoyo: no registra tiempos ni resultados oficiales."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1748,6 +1752,33 @@
       ],
       "concept": "Explorar Kombax muestra cuatro accesos: Descubrir, Showcase, Kombax Social y Kombax Events. Ver productos de Showcase no exige cuenta; comprar y entrar a las áreas protegidas sí.",
       "purpose": "Permite encontrar lo que buscas sin abrir una cuenta antes de tiempo."
+    },
+    {
+      "id": "training-timer-free",
+      "title": "Temporizador gratuito de entrenamiento",
+      "summary": "Cronómetro, asaltos, Tabata e intervalos sin cuenta ni créditos.",
+      "route": null,
+      "scope": "public",
+      "roles": [
+        "todos"
+      ],
+      "keywords": "temporizador cronómetro cronometro tabata tabatas asaltos timer intervalos descanso campana silbato cuenta atrás aplausos",
+      "steps": [
+        "En Inicio y en la portada sin cuenta, abre Temporizador gratuito. Elige Cronómetro, Asaltos, Tabata o Intervalos.",
+        "Ajusta asaltos, segundos de trabajo y descanso. Pulsa Iniciar, Pausar, Reanudar o Reiniciar. Pantalla grande amplía los dígitos.",
+        "En Opciones de sonido activa el sonido si lo deseas, selecciona campana, silbato, tono, aplausos o silencio por fase, volumen, cuenta atrás y vibración si el dispositivo lo permite.",
+        "En KOMBAX Events → Mesa de combate · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar."
+      ],
+      "rules": [
+        "No requiere cuenta, plan, créditos ni llamada de IA. El reloj no guarda tiempos oficiales, resultados, asistencia ni actas; las preferencias locales no contienen datos personales."
+      ],
+      "source": {
+        "file": "web/js/modules/gateway.js",
+        "screen": "Inicio"
+      },
+      "module": "training",
+      "concept": "Herramienta local de entrenamiento y cronómetro, gratuita para cualquiera.",
+      "purpose": "Practicar intervalos y controlar el tiempo de una sesión sin registro oficial."
     }
   ]
 }

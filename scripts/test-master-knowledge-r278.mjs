@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===68&&supplements.articles.length===102,'68 core topics plus 102 specialized cases (including 4 review 20236)');
+ok(master.articles.length===69&&supplements.articles.length===102,'69 core topics plus 102 specialized cases (including 4 review 20236)');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -97,3 +97,5 @@ const providerInquiryResponse=usageHelpContent('Cómo atender consultas de produ
 const providerInquirySources=JSON.parse(providerInquiryResponse.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
 ok(providerInquirySources.some(x=>x.steps?.some(t=>t.includes('Consultas de productos')&&t.includes('No requiere activar ventas ni Stripe')&&t.includes('DEMO no abren conversaciones reales'))),'actual inquiry guide retrieves verified seller workflow without claiming sale or demo chat');
 console.log('PASS '+n+' master knowledge checks: sources, freshness, 170 topics, six audience layers, Owner isolation, retrieval and bounded context');
+
+const timerMeta={};const timerGuide=usageHelpContent('Dónde abro cronómetro Tabata gratuito',{},'es',{kind:'public'},[],[],[],timerMeta)[0].text;ok(timerMeta.guide_ids.includes('training-timer-free')&&timerGuide.includes('Temporizador gratuito'),'public timer guide without login');
