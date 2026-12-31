@@ -32,3 +32,7 @@ export function customClassError(error){
  if(message.includes('CUSTOM_CLASS_CONTEXT')||message.includes('KX_ASSIST_CONTEXT_CHANGED'))return C('context');
  return C('unconfirmed');
 }
+
+// An explicit, single planned exercise is only a local timing suggestion.
+// Never infer a per-round duration from several exercises or write back to the class.
+export function customClassTimerSuggestion(session){const plan=readCustomPlan(session);if(!plan||plan.exercises.length!==1)return null;const item=plan.exercises[0];return Number.isInteger(item.rounds)&&item.rounds>=1&&item.rounds<=99&&Number.isInteger(item.duration_min)&&item.duration_min>=1&&item.duration_min<=60?Object.freeze({rounds:item.rounds,work:item.duration_min*60}):null;}

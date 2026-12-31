@@ -1,5 +1,4 @@
-import {openRoundTimer} from '../ui/round-timer.js';
-import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
+import {openRoundTimer,roundTimerEntryMarkup} from '../ui/round-timer.js';
 import { state } from '../core/state.js';
 import { esc } from '../core/utils.js';
 import { setAppHtml, setMainHtml } from '../ui/components.js';
@@ -63,7 +62,7 @@ export async function renderKombaxHome({onNavigate=()=>{},standalone=false,conte
       </div>
       <div class="kx-prepilot-home-stage-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
-    <div class="kx-prepilot-home-grid">${cards.map(primaryCard).join('')}</div><button type="button" class="btn btn-ghost" id="kx-free-training-timer">${icon('clock',{size:18})} ${esc(TimerCopy('freeTraining'))}</button>
+    <div class="kx-prepilot-home-grid">${cards.map(primaryCard).join('')}</div>${roundTimerEntryMarkup()}
     <section class="kx-prepilot-resource-zone"><header><span>${icon('sparkles',{size:18})}</span><div><strong>${esc(t('prepilot.resources'))}</strong><small>${esc(t('prepilot.resourcesLead'))}</small></div></header><div class="kx-prepilot-resource-grid">
       ${resourceCard({id:'guides',title:t('prepilot.guides'),body:t('prepilot.guidesLead'),image:HOME_ASSETS.guides,iconName:'fileText',tone:'guides'})}
       ${resourceCard({id:'consulting',title:t('prepilot.consulting'),body:t('prepilot.consultingLead'),image:HOME_ASSETS.consulting,iconName:'sparkles',tone:'consulting'})}

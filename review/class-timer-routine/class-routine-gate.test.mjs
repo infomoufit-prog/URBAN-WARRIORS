@@ -1,0 +1,6 @@
+import A from 'node:assert/strict';import fs from 'node:fs/promises';import vm from 'node:vm';
+import {releaseConfig,androidArtifactConfig} from '../../scripts/production-artifact.mjs';
+const ctx={window:{}};vm.runInNewContext(await fs.readFile(new URL('../../web/config.js',import.meta.url),'utf8'),ctx);const c=ctx.window.UW_CONFIG;A.equal(c.release.backendCapabilities.classTimerRoutineNext,false);const forged=structuredClone(c);forged.release.backendCapabilities.classTimerRoutineNext=true;
+for(const env of [{},{CONTEXT:'production',KX_ENABLE_CLASS_TIMER_ROUTINE_NEXT_PRODUCTION:'true'},{CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://synthetic-project.supabase.co',KX_TEST_WEB_URL:'https://synthetic.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_synthetic',KX_ENABLE_CLASS_TIMER_ROUTINE_NEXT_PREVIEW:'true'}]){A.equal(releaseConfig(forged,env).release.backendCapabilities.classTimerRoutineNext,false);A.equal(androidArtifactConfig(forged,env).release.backendCapabilities.classTimerRoutineNext,false);}
+for(const f of ['dist/config.js','android/app/src/main/assets/www/config.js']){const c2={window:{}};vm.runInNewContext(await fs.readFile(f,'utf8'),c2);A.equal(c2.window.UW_CONFIG.release.backendCapabilities.classTimerRoutineNext,false);}
+console.log('PASS routine gate hard OFF web/APK and forged production/preview flags');

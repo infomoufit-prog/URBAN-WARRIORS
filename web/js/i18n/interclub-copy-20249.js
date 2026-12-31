@@ -1,5 +1,5 @@
 import {getLocale} from './index.js';
-const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader","printDesign","artNote","includeCover","includeLogos","reset","resetNotice","historyProtected","unavailableTitle","unavailableMessage","unavailableError","participants","previewOnly","previewStamp","manualOnly","retryLater"];
+const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader","printDesign","artNote","includeCover","includeLogos","reset","resetNotice","historyProtected","unavailableTitle","unavailableMessage","unavailableError","participants","previewOnly","previewStamp","manualOnly","retryLater","cameraLocalOnly","cameraVerifying","guideCamera"];
 const copy={
  "es": [
   "Interclub · privado",
@@ -73,8 +73,11 @@ const copy={
   "Ver participantes",
   "DEMO · entorno de prueba aislado",
   "DEMO · NO VÁLIDO FUERA DE ESTA PRUEBA",
-  "Control manual por código. La cámara no está habilitada.",
-  "No se confirmó la entrada. Espera un momento y vuelve a intentarlo."
+  "Control por código manual. Cámara desactivada: pega el contenido exacto de un lector externo; el identificador abreviado no valida.",
+  "No se confirmó la entrada. Espera un momento y vuelve a intentarlo.",
+  "La cámara solo lee el QR localmente. No se guarda imagen ni se registra entrada hasta que confirmes Validar.",
+  "Comprobando permiso de lectura…",
+  "Si la cámara está habilitada, abre Control QR del evento y pulsa Cámara. Después de leer el código, pulsa Validar. Si no está disponible, utiliza un lector externo y pega el contenido exacto; el identificador abreviado no valida."
  ],
  "en": [
   "Interclub · private",
@@ -148,8 +151,11 @@ const copy={
   "View participants",
   "DEMO · isolated test environment",
   "DEMO · NOT VALID OUTSIDE THIS TEST",
-  "Manual code check. The camera is not enabled.",
-  "Entry not confirmed. Wait a moment and try again."
+  "Manual code check. Camera disabled: paste the exact content from an external reader; the shortened ID does not validate.",
+  "Entry not confirmed. Wait a moment and try again.",
+  "The camera reads the QR locally. No image is saved and no entry is recorded until you confirm Validate.",
+  "Checking reader permission…",
+  "If the camera is enabled, open the event QR control and tap Camera. After reading, tap Validate. If unavailable, use an external reader and paste the exact content; the short ID cannot validate."
  ],
  "fr": [
   "Interclub · privé",
@@ -223,8 +229,11 @@ const copy={
   "Voir les participants",
   "DEMO · environnement de test isolé",
   "DEMO · NON VALABLE HORS DE CE TEST",
-  "Contrôle manuel par code. Caméra non activée.",
-  "Entrée non confirmée. Patientez et réessayez."
+  "Contrôle manuel par code. Caméra désactivée : collez le contenu exact d’un lecteur externe ; l’identifiant court ne valide pas.",
+  "Entrée non confirmée. Patientez et réessayez.",
+  "La caméra lit le QR localement. Aucune image ni entrée n’est enregistrée avant Valider.",
+  "Vérification du droit de lecture…",
+  "Si la caméra est activée, ouvrez le contrôle QR et appuyez sur Caméra, puis Valider. Sinon, utilisez un lecteur externe et collez le contenu exact ; l’identifiant court ne valide pas."
  ],
  "pt": [
   "Interclub · privado",
@@ -298,8 +307,11 @@ const copy={
   "Ver participantes",
   "DEMO · ambiente de teste isolado",
   "DEMO · NÃO VÁLIDO FORA DESTE TESTE",
-  "Controlo manual por código. Câmara não ativada.",
-  "Entrada não confirmada. Aguarde e tente novamente."
+  "Controlo por código manual. Câmara desativada: cole o conteúdo exato de um leitor externo; o ID curto não valida.",
+  "Entrada não confirmada. Aguarde e tente novamente.",
+  "A câmara lê o QR localmente. Não guarda imagens nem regista entrada antes de Validar.",
+  "A verificar o acesso de leitura…",
+  "Se a câmara estiver ativa, abra Controlo QR do evento e toque em Câmara, depois Validar. Se indisponível, use um leitor externo e cole o conteúdo exato; o ID curto não valida."
  ],
  "it": [
   "Interclub · privato",
@@ -373,8 +385,11 @@ const copy={
   "Vedi partecipanti",
   "DEMO · ambiente di test isolato",
   "DEMO · NON VALIDO FUORI DA QUESTO TEST",
-  "Controllo manuale tramite codice. Fotocamera non attiva.",
-  "Ingresso non confermato. Attendi e riprova."
+  "Controllo manuale tramite codice. Fotocamera disattivata: incolla il contenuto esatto da un lettore esterno; l’ID breve non convalida.",
+  "Ingresso non confermato. Attendi e riprova.",
+  "La fotocamera legge il QR localmente. Non salva immagini né registra ingressi prima di Convalida.",
+  "Verifica del permesso di lettura…",
+  "Se attiva, apri Controllo QR, tocca Fotocamera e poi Convalida. Altrimenti usa un lettore esterno e incolla il contenuto esatto; l’ID breve non convalida."
  ],
  "de": [
   "Interclub · privat",
@@ -448,8 +463,11 @@ const copy={
   "Teilnehmer anzeigen",
   "DEMO · isolierte Testumgebung",
   "DEMO · AUSSERHALB DIESES TESTS UNGÜLTIG",
-  "Manuelle Codeprüfung. Die Kamera ist nicht aktiviert.",
-  "Eintritt nicht bestätigt. Bitte kurz warten und erneut versuchen."
+  "Manuelle Codeprüfung. Kamera deaktiviert: Inhalt eines externen Lesegeräts exakt einfügen; die Kurz-ID reicht nicht.",
+  "Eintritt nicht bestätigt. Bitte kurz warten und erneut versuchen.",
+  "Die Kamera liest den QR lokal. Kein Bild und kein Eintritt wird vor Bestätigen gespeichert.",
+  "Leseberechtigung wird geprüft…",
+  "Wenn die Kamera aktiviert ist, öffne die QR-Kontrolle und tippe auf Kamera und danach Bestätigen. Sonst externes Lesegerät und den genauen Inhalt einfügen; die Kurz-ID reicht nicht."
  ],
  "th": [
   "Interclub · ส่วนตัว",
@@ -523,8 +541,11 @@ const copy={
   "ดูผู้เข้าร่วม",
   "DEMO · สภาพแวดล้อมทดสอบแยก",
   "DEMO · ใช้ได้นอกการทดสอบนี้ไม่ได้",
-  "ตรวจสอบรหัสด้วยตนเอง ยังไม่เปิดกล้อง",
-  "ยังไม่ได้ยืนยันการเข้า โปรดรอสักครู่แล้วลองใหม่"
+  "ตรวจสอบรหัสด้วยตนเอง กล้องปิดอยู่ ให้วางข้อมูลจากเครื่องอ่านภายนอก รหัสย่อใช้ตรวจสอบไม่ได้",
+  "ยังไม่ได้ยืนยันการเข้า โปรดรอสักครู่แล้วลองใหม่",
+  "กล้องอ่าน QR ในเครื่อง ไม่บันทึกภาพหรือการเข้าจนกดตรวจสอบ",
+  "กำลังตรวจสอบสิทธิ์อ่าน…",
+  "หากเปิดกล้อง ให้เปิดการควบคุม QR ของกิจกรรม กดกล้อง แล้วกดตรวจสอบ หากไม่พร้อม ให้ใช้เครื่องอ่านภายนอกและวางข้อมูลที่อ่านได้จริง รหัสย่อใช้ตรวจสอบไม่ได้"
  ],
  "fil": [
   "Interclub · pribado",
@@ -598,8 +619,11 @@ const copy={
   "Tingnan ang mga kalahok",
   "DEMO · hiwalay na pagsubok",
   "DEMO · HINDI BALIDO SA LABAS NG TEST",
-  "Manwal na code check. Hindi naka-enable ang camera.",
-  "Hindi nakumpirma ang pagpasok. Maghintay at subukan muli."
+  "Manwal na code check. Hindi naka-enable ang camera: i-paste ang eksaktong nilalaman mula sa external reader; hindi sapat ang pinaikling ID.",
+  "Hindi nakumpirma ang pagpasok. Maghintay at subukan muli.",
+  "Lokal na binabasa ng camera ang QR. Walang larawan o pasok na iniimbak bago pindutin ang Validate.",
+  "Sinusuri ang reader permission…",
+  "Kung enabled ang camera, buksan ang QR control ng event, pindutin ang Camera at pagkatapos Validate. Kung hindi available, gumamit ng external reader at i-paste ang eksaktong nilalaman; hindi sapat ang pinaikling ID."
  ]
 };
 export const interclubKeys=Object.freeze(keys);

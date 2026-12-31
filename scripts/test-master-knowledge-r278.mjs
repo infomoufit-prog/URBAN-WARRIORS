@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===70&&supplements.articles.length===102,'70 core topics plus 102 specialized cases (including 4 review 20236)');
+ok(master.articles.length===70&&supplements.articles.length===106,'70 core topics plus 106 specialized cases (preserving prior 102 and 4 scoped 20250)');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -96,6 +96,12 @@ for(const [query,history,title] of [['Cómo creo una sesión',[], 'Sesiones y re
 const providerInquiryResponse=usageHelpContent('Cómo atender consultas de productos en Mi Showcase sin activar ventas',{},'es',{kind:'profile',type:'marca',verified:true,paid:true,premium:true,userId:'qa'},[],[])[0].text;
 const providerInquirySources=JSON.parse(providerInquiryResponse.split('Guías publicadas: ')[1].split('\nHilo reciente')[0]);
 ok(providerInquirySources.some(x=>x.steps?.some(t=>t.includes('Consultas de productos')&&t.includes('No requiere activar ventas ni Stripe')&&t.includes('DEMO no abren conversaciones reales'))),'actual inquiry guide retrieves verified seller workflow without claiming sale or demo chat');
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 172 topics, six audience layers, Owner isolation, retrieval and bounded context');
+// Combined 20250 regressions: preserve actual legacy transfer and retrieve scoped new review-only facts within the unchanged provider budget. No metadata-only success.
+const fedReview={kind:'profile',type:'federacion',verified:true,paid:true,premium:true,userId:'qa'},organizerReview={kind:'profile',type:'profesional',verified:true,paid:true,premium:true,userId:'qa'};
+const review50Cases=[['review-20250-federation-portrait',fedReview,'autorización escrita específica'],['review-20250-federation-annual-awards',fedReview,'pendiente'],['review-20250-mesa-rings-club',{...club,verified:true},'nunca se incorpora automáticamente'],['review-20250-mesa-rings-organizer',organizerReview,'nunca se incorpora automáticamente']];
+const review50Source=(query,ctx)=>{const t=usageHelpContent(query,{},'es',ctx,[])[0].text,raw=t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0];ok(raw.length<=7000,'unchanged provider source budget');return JSON.parse(raw);};
+for(const [id,ctx,fact] of review50Cases){const topic=supplements.articles.find(x=>x.id===id);ok(Boolean(topic),'exact new source '+id);const response=review50Source(topic.title,ctx);ok(response.some(x=>x.title===topic.title&&x.steps.some(step=>step.toLowerCase().includes(fact))),'actual specialized source with scope fact '+id);for(const denied of [{kind:'public'},{kind:'profile',type:'espectador',verified:false,paid:false,userId:'qa'},{kind:'club',role:'alumno',paid:false,userId:'qa'}])ok(!review50Source(topic.title,denied).some(x=>x.title===topic.title),'no unauthorized source '+id);}
+const oldTransfer=review50Source('Cómo consultar inscripciones recibidas de los clubes afiliados en mi federación',fedReview);ok(oldTransfer.some(x=>x.steps?.some(t=>t.includes('Inscripciones recibidas'))),'legacy transfer route actually present after specialized additions');
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 176 topics, six audience layers, Owner isolation, retrieval and bounded context');
 
 const timerMeta={};const timerGuide=usageHelpContent('Dónde abro cronómetro Tabata gratuito',{},'es',{kind:'public'},[],[],[],timerMeta)[0].text;ok(timerMeta.guide_ids.includes('training-timer-free')&&timerGuide.includes('Temporizador gratuito'),'public timer guide without login');

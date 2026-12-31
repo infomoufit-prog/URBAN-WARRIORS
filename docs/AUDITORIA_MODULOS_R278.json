@@ -242,18 +242,6 @@
       "lines": 91,
       "exports": [
         {
-          "name": "canManageBillingDocs",
-          "line": 15
-        },
-        {
-          "name": "billingDocButton",
-          "line": 16
-        },
-        {
-          "name": "billingReviewButton",
-          "line": 17
-        },
-        {
           "name": "openBillingPolicy",
           "line": 39
         },
@@ -321,8 +309,16 @@
         }
       ],
       "repositories": [
-        "brandBusiness",
-        "kombaxProfiles"
+        "brandBusiness.discovery",
+        "brandBusiness.inbox",
+        "brandBusiness.mutate",
+        "brandBusiness.openCampaigns",
+        "brandBusiness.preferences",
+        "brandBusiness.saveTargetPreferences",
+        "brandBusiness.targetPreferences",
+        "brandBusiness.workspace",
+        "kombaxProfiles.managers",
+        "kombaxProfiles.operationsAccess"
       ],
       "imports": [
         "../core/event-sponsor-preview.js",
@@ -342,7 +338,8 @@
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "../i18n/user-content-translation.js"
+        "../i18n/user-content-translation.js",
+        "../ui/event-sponsor-workspace.js"
       ],
       "guide_ids": [
         "profile-brand"
@@ -425,7 +422,7 @@
         }
       ],
       "repositories": [
-        "members"
+        "members.list"
       ],
       "imports": [
         "../core/release-readiness.js",
@@ -476,7 +473,7 @@
     {
       "path": "web/js/modules/club-fighter-portrait.js",
       "sha256": "b1025fc3a9bf89807d67295a5f23d11f904c837a415c2161d6480bcbf3ded1a1",
-      "lines": 35,
+      "lines": 39,
       "exports": [
         {
           "name": "openClubFighterPortrait",
@@ -563,9 +560,11 @@
         }
       ],
       "repositories": [
-        "clubPublic",
-        "kombaxIdentity",
-        "kombaxSocial"
+        "clubPublic.album",
+        "clubPublic.one",
+        "kombaxIdentity.setTeamPermission",
+        "kombaxIdentity.team",
+        "kombaxSocial.myProfiles"
       ],
       "imports": [
         "../ui/brand-hero.js",
@@ -582,7 +581,12 @@
         "./customer-operations.js",
         "./brand-business.js",
         "../i18n/user-content-translation.js",
-        "../i18n/index.js"
+        "../i18n/index.js",
+        "../ui/sport-id.js",
+        "../core/sport-id-model.js",
+        "../ui/sport-id.js",
+        "../core/sport-id-model.js",
+        "./admin.js"
       ],
       "guide_ids": [
         "profile"
@@ -692,13 +696,33 @@
         }
       ],
       "repositories": [
-        "catalog",
-        "communications",
-        "lifecycle",
-        "material",
-        "mediaFraming",
-        "members",
-        "notifications"
+        "catalog.disciplines",
+        "communications.delete",
+        "communications.list",
+        "communications.removeImage",
+        "communications.save",
+        "communications.uploadImage",
+        "lifecycle.action",
+        "material.delete",
+        "material.inventory",
+        "material.inventoryMutate",
+        "material.list",
+        "material.movements",
+        "material.orderStatus",
+        "material.orders",
+        "material.removeImage",
+        "material.request",
+        "material.save",
+        "material.saveVariant",
+        "material.uploadImage",
+        "material.variants",
+        "mediaFraming.set",
+        "members.list",
+        "notifications.invalidate",
+        "notifications.list",
+        "notifications.markGroup",
+        "notifications.markInformative",
+        "notifications.markRead"
       ],
       "imports": [
         "../core/web-push.js",
@@ -787,7 +811,7 @@
     },
     {
       "path": "web/js/modules/competition-preparation.js",
-      "sha256": "86956714a0f354200824d06ee55051fb7c53896c643c825d9c76a31be3a08c15",
+      "sha256": "fa5838f0d94f77459285aaca6d830813f4485e0f78701375b4421ed2a1f03e62",
       "lines": 127,
       "exports": [
         {
@@ -804,7 +828,14 @@
         }
       ],
       "repositories": [
-        "competitionPreparation"
+        "competitionPreparation.candidates",
+        "competitionPreparation.eventRoster",
+        "competitionPreparation.evidenceUrl",
+        "competitionPreparation.list",
+        "competitionPreparation.measurements",
+        "competitionPreparation.mutate",
+        "competitionPreparation.registrationMutate",
+        "competitionPreparation.uploadEvidence"
       ],
       "imports": [
         "../core/release-readiness.js",
@@ -925,8 +956,24 @@
         }
       ],
       "repositories": [
-        "customerOps",
-        "payments"
+        "customerOps.aiCredits",
+        "customerOps.chat",
+        "customerOps.createTicket",
+        "customerOps.dashboard",
+        "customerOps.deleteHistory",
+        "customerOps.downloadGuide",
+        "customerOps.guideAccess",
+        "customerOps.messages",
+        "customerOps.migrationCatalog",
+        "customerOps.migrationJob",
+        "customerOps.migrationPreview",
+        "customerOps.migrationRecords",
+        "customerOps.requestHuman",
+        "customerOps.stageMigrationFiles",
+        "customerOps.supportGuidedStatus",
+        "customerOps.supportTickets",
+        "customerOps.tickets",
+        "payments.connectOnboarding"
       ],
       "imports": [
         "./sports-migration.js",
@@ -959,8 +1006,8 @@
     },
     {
       "path": "web/js/modules/dashboard-catalog.js",
-      "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a",
-      "lines": 103,
+      "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea",
+      "lines": 110,
       "exports": [
         {
           "name": "renderDashboard",
@@ -968,7 +1015,7 @@
         },
         {
           "name": "renderCatalog",
-          "line": 89
+          "line": 96
         }
       ],
       "repositories": [
@@ -981,21 +1028,21 @@
         "dashboard.load"
       ],
       "imports": [
-        "../core/kombax-quick-access.js",
-        "../core/permissions.js",
-        "../core/release-readiness.js",
+        "../ui/round-timer.js",
+        "../i18n/round-timer-copy.js",
         "../core/repositories.js",
         "../core/state.js",
-        "../core/utils.js",
-        "../core/workspace-visuals.js",
-        "../i18n/index.js",
+        "../core/release-readiness.js",
+        "./manual-finance-projection.js",
         "../i18n/r281-access-copy.js",
-        "../i18n/round-timer-copy.js",
+        "../core/kombax-quick-access.js",
+        "../core/permissions.js",
+        "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "../ui/round-timer.js",
         "./customer-operations.js",
-        "./manual-finance-projection.js"
+        "../i18n/index.js",
+        "../core/workspace-visuals.js"
       ],
       "guide_ids": [
         "start",
@@ -1040,8 +1087,12 @@
         }
       ],
       "repositories": [
-        "documents",
-        "members"
+        "documents.archive",
+        "documents.delete",
+        "documents.download",
+        "documents.update",
+        "documents.upload",
+        "members.list"
       ],
       "imports": [
         "./enrollment-sheet-admin.js",
@@ -1121,20 +1172,16 @@
       "lines": 106,
       "exports": [
         {
-          "name": "canFiscalArchive",
-          "line": 15
-        },
-        {
           "name": "entityDocumentsCard",
-          "line": 20
+          "line": 24
         },
         {
           "name": "attachEntityDocuments",
-          "line": 27
+          "line": 31
         },
         {
           "name": "migrateLegacyDocument",
-          "line": 76
+          "line": 85
         }
       ],
       "repositories": [],
@@ -1336,10 +1383,6 @@
       "sha256": "f56e38fdd91c1bce85d728ba7711ef0486a2333ed66aa5dc482c374a3626d7c0",
       "lines": 59,
       "exports": [
-        {
-          "name": "eventInformationReady",
-          "line": 10
-        },
         {
           "name": "mountEventInformation",
           "line": 11
@@ -1560,18 +1603,6 @@
       "lines": 128,
       "exports": [
         {
-          "name": "sportControlEnabled",
-          "line": 12
-        },
-        {
-          "name": "sportControlConsentEnabled",
-          "line": 13
-        },
-        {
-          "name": "sportControlCameraEnabled",
-          "line": 14
-        },
-        {
           "name": "withdrawAllSportControlConsents",
           "line": 15
         },
@@ -1627,7 +1658,9 @@
         "../i18n/event-staff-copy.js",
         "./event-ticket-access-reader.js",
         "../core/release-readiness.js",
-        "../core/utils.js"
+        "../core/utils.js",
+        "./event-ops-20235.js",
+        "./event-ops-20235.js"
       ],
       "guide_ids": [
         "events"
@@ -1684,7 +1717,8 @@
         "../core/commerce-context-guard.js",
         "../core/release-readiness.js",
         "../i18n/index.js",
-        "../i18n/event-workspace-activation-copy.js"
+        "../i18n/event-workspace-activation-copy.js",
+        "../core/backend.js"
       ],
       "guide_ids": [
         "events"
@@ -1859,13 +1893,41 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/federation-competition-scope.js",
+      "sha256": "b73de895016f4569fce2248ef6f947022b02c913fb50b806c1a01c5400a33513",
+      "lines": 80,
+      "exports": [
+        {
+          "name": "openFederationCompetitionScope",
+          "line": 18
+        },
+        {
+          "name": "openFederationAwardsEditor",
+          "line": 55
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/release-readiness.js",
+        "../ui/components.js",
+        "../ui/personal-navigation.js",
+        "../core/account-context.js",
+        "../i18n/federation-competition-scope-copy.js"
+      ],
+      "guide_ids": [
+        "profile-federation"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
       "path": "web/js/modules/federation-competitions.js",
-      "sha256": "8cfc08440d28713e6679019baf8cfcd027b0191ac6e46f3471ebafd372adee1e",
-      "lines": 85,
+      "sha256": "760894383f27453f93ee9118b8425e9775c19a1a8eba2e88c371392834259bef",
+      "lines": 86,
       "exports": [
         {
           "name": "openFederationCompetitions",
-          "line": 22
+          "line": 23
         }
       ],
       "repositories": [],
@@ -1882,8 +1944,12 @@
         "../core/utils.js",
         "../ui/components.js",
         "../i18n/legacy-runtime.js",
+        "../i18n/federation-competition-scope-copy.js",
         "../i18n/federation-competitions-copy.js",
-        "../core/federation-competition-model.js"
+        "../core/federation-competition-model.js",
+        "./kombax-events.js",
+        "./federation-event-transfer.js",
+        "./federation-competition-scope.js"
       ],
       "guide_ids": [
         "profile-federation"
@@ -1923,32 +1989,33 @@
     },
     {
       "path": "web/js/modules/federation-directory-publication.js",
-      "sha256": "6f0bf42b53b3c4fb27e9b2902d10ce67eadf9de58307e95f8f79f9f71fbe364f",
-      "lines": 83,
+      "sha256": "7c6bef3f7f1e56038c66f326c1873f5e365b90b028b95d462fef630a963399a4",
+      "lines": 85,
       "exports": [
         {
           "name": "federationDirectoryEntryReady",
-          "line": 18
-        },
-        {
-          "name": "federationDirectoryWithdrawalReady",
           "line": 19
         },
         {
-          "name": "publicationPreviewMatches",
+          "name": "federationDirectoryWithdrawalReady",
           "line": 20
         },
         {
-          "name": "openFederationDirectoryPublication",
+          "name": "publicationPreviewMatches",
           "line": 21
         },
         {
+          "name": "openFederationDirectoryPublication",
+          "line": 22
+        },
+        {
           "name": "openFederationDirectoryGrants",
-          "line": 73
+          "line": 74
         }
       ],
       "repositories": [],
       "imports": [
+        "./federation-sport-portrait-20250.js",
         "../i18n/sport-publication-steps-copy-20249.js",
         "../core/backend.js",
         "../core/directory-card-rpc.js",
@@ -1969,10 +2036,6 @@
       "lines": 45,
       "exports": [
         {
-          "name": "canFederationDocumentIntake",
-          "line": 14
-        },
-        {
           "name": "federationDocumentPanel",
           "line": 15
         },
@@ -1985,9 +2048,7 @@
           "line": 45
         }
       ],
-      "repositories": [
-        "customerOps"
-      ],
+      "repositories": [],
       "imports": [
         "../core/private-pdf-viewer.js",
         "../core/backend.js",
@@ -2000,7 +2061,8 @@
         "../i18n/index.js",
         "../core/utils.js",
         "./federation-document-share.js",
-        "../ui/components.js"
+        "../ui/components.js",
+        "../core/assist-attachments.js"
       ],
       "guide_ids": [
         "profile-federation",
@@ -2015,14 +2077,6 @@
       "sha256": "499090d6681f5ac04e0c2d3c534bdebf4bd20d2df805c3b76195d0700e0cd596",
       "lines": 31,
       "exports": [
-        {
-          "name": "canFederationShareUI",
-          "line": 5
-        },
-        {
-          "name": "federationShareLabel",
-          "line": 6
-        },
         {
           "name": "mountFederationShare",
           "line": 7
@@ -2146,43 +2200,55 @@
     },
     {
       "path": "web/js/modules/federation-licenses.js",
-      "sha256": "fb0b4a06a558faac2f54c499ebffcdec951d895c6b2b948abc749d0d316eb072",
-      "lines": 318,
+      "sha256": "c5f47336f9f8de310dd65e14860a687d4629874c95b3efacf5d6953a508fe92b",
+      "lines": 320,
       "exports": [
         {
           "name": "federationCsvCell",
-          "line": 59
+          "line": 60
         },
         {
           "name": "federationLicenseCsv",
-          "line": 64
+          "line": 65
         },
         {
           "name": "renderFederationAdmin",
-          "line": 87
+          "line": 88
         },
         {
           "name": "renderClubFederationAdmin",
-          "line": 198
+          "line": 199
         },
         {
           "name": "renderSelfLicenses",
-          "line": 284
+          "line": 286
         },
         {
           "name": "renderProfessionalLicenses",
-          "line": 310
+          "line": 312
         },
         {
           "name": "renderPendingFederationInvitations",
-          "line": 315
+          "line": 317
         }
       ],
       "repositories": [
-        "federationLicenses",
-        "kombaxProfiles"
+        "federationLicenses.clubContext",
+        "federationLicenses.directory",
+        "federationLicenses.documentUrl",
+        "federationLicenses.documents",
+        "federationLicenses.federationContext",
+        "federationLicenses.mutate",
+        "federationLicenses.pendingInvitations",
+        "federationLicenses.professional",
+        "federationLicenses.saveRelationship",
+        "federationLicenses.self",
+        "federationLicenses.sendInvitation",
+        "federationLicenses.uploadDocument",
+        "kombaxProfiles.workspace"
       ],
       "imports": [
+        "../i18n/federation-competition-scope-copy.js",
         "../core/invitation-recipient.js",
         "../i18n/student-invite-copy.js",
         "../i18n/sport-organization-copy.js",
@@ -2217,7 +2283,34 @@
         "../i18n/federation-document-intake-copy.js",
         "../i18n/index.js",
         "../core/internal-club-license.js",
-        "./sport-directory.js"
+        "./sport-directory.js",
+        "./gateway.js",
+        "./sport-card-organizations.js",
+        "./federation-affiliations.js",
+        "./federation-renewals.js",
+        "./federation-competitions.js",
+        "./federation-event-transfer.js",
+        "./federation-finance.js",
+        "./federation-coordination.js",
+        "./event-federation-coordination.js",
+        "./event-communications.js",
+        "./federation-statistics.js",
+        "../ui/federation-card.js",
+        "./federation-renewals.js",
+        "./federation-affiliations.js",
+        "./federation-finance.js",
+        "./federation-event-transfer.js",
+        "./federation-competition-scope.js",
+        "./sport-card-organizations.js",
+        "./event-club-registration.js",
+        "./event-federation-coordination.js",
+        "./event-communications.js",
+        ",label:",
+        "./member-sport-record-holder.js",
+        "../ui/sport-id.js",
+        "../ui/federation-card.js",
+        "./event-club-registration.js",
+        "./event-license-consent.js"
       ],
       "guide_ids": [
         "profile-federation"
@@ -2248,6 +2341,38 @@
         "))}<input type=",
         " required min=",
         "))}</span><strong>${esc(safeDate(preview.valid_from))}</strong></div><div><span>${esc(copy("
+      ],
+      "guide_ids": [
+        "profile-federation"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/federation-sport-portrait-20250.js",
+      "sha256": "b44f97c773d3cf6a3815f598d4bf7e8c81acead0158b247c9a87d80627100bc3",
+      "lines": 31,
+      "exports": [
+        {
+          "name": "mountFederationPortrait",
+          "line": 17
+        },
+        {
+          "name": "appendFederationPortraitWithdrawals",
+          "line": 31
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/release-readiness.js",
+        "../core/directory-card-rpc.js",
+        "../core/club-card-portrait.js",
+        "./directory-web-portrait.js",
+        "../core/safe-inline-confirm.js",
+        "../i18n/federation-sport-portrait-copy-20250.js",
+        "../i18n/federation-directory-publication-copy.js",
+        "../i18n/member-sport-portrait-copy.js",
+        "../i18n/club-fighter-portrait-copy.js"
       ],
       "guide_ids": [
         "profile-federation"
@@ -2290,8 +2415,8 @@
     },
     {
       "path": "web/js/modules/fight-desk-review.js",
-      "sha256": "bffa71cc39afb811c5eb4fd7d0dc2b717677db2e156b51ee74fefa952d58b45c",
-      "lines": 63,
+      "sha256": "073aba1e2ace130f8624b603649050a342cfe6651c0cc9c34a5c2e486fa2c4a4",
+      "lines": 140,
       "exports": [
         {
           "name": "openFightDeskReview",
@@ -2530,7 +2655,8 @@
       "exports": [],
       "repositories": [],
       "imports": [
-        "../core/state.js"
+        "../core/state.js",
+        "./finance.js"
       ],
       "guide_ids": [
         "finance"
@@ -2556,8 +2682,11 @@
         }
       ],
       "repositories": [
-        "finance",
-        "payments"
+        "finance.adminPayment",
+        "finance.validate",
+        "finance.voidFee",
+        "payments.connectOnboarding",
+        "payments.paymentMethodsStatus"
       ],
       "imports": [
         "../ui/club-finance-analysis.js",
@@ -2590,7 +2719,8 @@
         "../core/tester-fixes-r337.js",
         "./payments-center.js",
         "./finance-guide.js",
-        "./finance-navigation-layout.js"
+        "./finance-navigation-layout.js",
+        "./oneoff-collections.js"
       ],
       "guide_ids": [
         "finance",
@@ -2610,10 +2740,6 @@
       "lines": 350,
       "exports": [
         {
-          "name": "openReceipt",
-          "line": 78
-        },
-        {
           "name": "renderFinance",
           "line": 144
         },
@@ -2623,13 +2749,41 @@
         }
       ],
       "repositories": [
-        "finance",
-        "members",
-        "payments",
-        "portal",
-        "reminders",
-        "scopes",
-        "tariffs"
+        "finance.account",
+        "finance.adminPayment",
+        "finance.annulReceipt",
+        "finance.communicatePayment",
+        "finance.detail",
+        "finance.fees",
+        "finance.generate",
+        "finance.metricsAnnual",
+        "finance.pause",
+        "finance.payments",
+        "finance.proofUrl",
+        "finance.receipts",
+        "finance.resume",
+        "finance.uploadProof",
+        "finance.validate",
+        "finance.voidFee",
+        "finance.years",
+        "members.list",
+        "payments.checkout",
+        "payments.payerOptions",
+        "payments.paymentMethodsStatus",
+        "payments.sepaChargeFee",
+        "payments.sepaSetup",
+        "portal.visibleMembers",
+        "reminders.history",
+        "reminders.load",
+        "reminders.save",
+        "reminders.test",
+        "reminders.testHistory",
+        "scopes.collect",
+        "scopes.context",
+        "scopes.finance",
+        "tariffs.delete",
+        "tariffs.list",
+        "tariffs.save"
       ],
       "imports": [
         "./federation-finance.js",
@@ -2661,7 +2815,9 @@
         "./payments-center.js",
         "./finance-context.js",
         "./finance-guide.js",
-        "../i18n/r282-counter-copy.js"
+        "../i18n/r282-counter-copy.js",
+        "./finance-premium.js",
+        "./oneoff-collections.js"
       ],
       "guide_ids": [
         "finance",
@@ -2677,92 +2833,92 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-      "lines": 1429,
+      "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+      "lines": 1428,
       "exports": [
         {
           "name": "renderIdentityPresentation",
-          "line": 145
+          "line": 144
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 187
+          "line": 186
         },
         {
           "name": "openProfileAssistArea",
-          "line": 246
+          "line": 245
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 285
+          "line": 284
         },
         {
           "name": "openGatewayShowcaseReturn",
-          "line": 293
+          "line": 292
         },
         {
           "name": "renderKombaxGateway",
-          "line": 340
+          "line": 339
         },
         {
           "name": "renderClubDirectory",
-          "line": 492
+          "line": 491
         },
         {
           "name": "openMyAccount",
-          "line": 525
+          "line": 524
         },
         {
           "name": "openGlobalAuth",
-          "line": 604
+          "line": 603
         },
         {
           "name": "renderGlobalHome",
-          "line": 880
+          "line": 879
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 900
+          "line": 899
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 910
+          "line": 909
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1132
+          "line": 1131
         },
         {
           "name": "finishAccountEntry",
-          "line": 1153
+          "line": 1152
         },
         {
           "name": "enterPersonalExploration",
-          "line": 1171
+          "line": 1170
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1180
+          "line": 1179
         },
         {
           "name": "openManagedIdentity",
-          "line": 1194
+          "line": 1193
         },
         {
           "name": "restoreWorkspaceLocation",
-          "line": 1214
+          "line": 1213
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1251
+          "line": 1250
         },
         {
           "name": "editManagedIdentity",
-          "line": 1257
+          "line": 1256
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1263
+          "line": 1262
         }
       ],
       "repositories": [
@@ -2801,7 +2957,6 @@
       ],
       "imports": [
         "../ui/round-timer.js",
-        "../i18n/round-timer-copy.js",
         "./interclub-private-20249.js",
         "../core/web-push.js",
         "../ui/platform-legal-notice.js",
@@ -3130,8 +3285,8 @@
     },
     {
       "path": "web/js/modules/interclub-private-20249.js",
-      "sha256": "25971f2a83a115c0f2f10918eb93afeaf11dcc669a634cc2a2089b69bd9bb201",
-      "lines": 82,
+      "sha256": "97fb02a5c4665fbd7d457a7010bdf988586c63d399c2d0228bfe1924c059c405",
+      "lines": 97,
       "exports": [
         {
           "name": "mountInterclub20249",
@@ -3139,19 +3294,19 @@
         },
         {
           "name": "openInterclubHolder20249",
-          "line": 66
+          "line": 81
         },
         {
           "name": "interclubHolderEntryHtml",
-          "line": 79
+          "line": 94
         },
         {
           "name": "bindInterclubHolderEntry",
-          "line": 80
+          "line": 95
         },
         {
           "name": "interclubProtectedHistory",
-          "line": 82
+          "line": 97
         }
       ],
       "repositories": [],
@@ -3510,26 +3665,25 @@
     },
     {
       "path": "web/js/modules/kombax-home.js",
-      "sha256": "66d603b38c3b5abfa6212f8baaead84e976a0993ad0c8fce95cc44bb8df7f1fb",
-      "lines": 78,
+      "sha256": "d018ac9ffb24b18d95a4f3394260c48ef0d1f97f57b6acbcd1b4e2f6fd819020",
+      "lines": 77,
       "exports": [
         {
           "name": "renderKombaxHome",
-          "line": 46
+          "line": 45
         }
       ],
       "repositories": [],
       "imports": [
-        "../core/platform.js",
+        "../ui/round-timer.js",
         "../core/state.js",
         "../core/utils.js",
-        "../i18n/index.js",
-        "../i18n/r281-access-copy.js",
-        "../i18n/r283-workspace-copy.js",
-        "../i18n/round-timer-copy.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "../ui/round-timer.js",
+        "../core/platform.js",
+        "../i18n/r283-workspace-copy.js",
+        "../i18n/r281-access-copy.js",
+        "../i18n/index.js",
         "./sport-directory.js"
       ],
       "guide_ids": [
@@ -3556,12 +3710,68 @@
         }
       ],
       "repositories": [
-        "clubPublic",
-        "kombaxIdentity",
-        "kombaxProfiles",
-        "kombaxSocial",
-        "mediaFraming",
-        "socialGeneral"
+        "clubPublic.album",
+        "clubPublic.removeAlbumMedia",
+        "clubPublic.uploadAlbumMedia",
+        "kombaxIdentity.activateMember",
+        "kombaxProfiles.album",
+        "kombaxProfiles.removeMedia",
+        "kombaxProfiles.uploadMedia",
+        "kombaxSocial.activateDirect",
+        "kombaxSocial.attachAlbumMedia",
+        "kombaxSocial.audiences",
+        "kombaxSocial.block",
+        "kombaxSocial.comment",
+        "kombaxSocial.comments",
+        "kombaxSocial.contact",
+        "kombaxSocial.contactMessages",
+        "kombaxSocial.contactStatus",
+        "kombaxSocial.decideMinorConsent",
+        "kombaxSocial.deleteContact",
+        "kombaxSocial.deletePost",
+        "kombaxSocial.directory",
+        "kombaxSocial.feed",
+        "kombaxSocial.like",
+        "kombaxSocial.markContactRead",
+        "kombaxSocial.media",
+        "kombaxSocial.mediaAccessUrl",
+        "kombaxSocial.minorConsentStatus",
+        "kombaxSocial.moderationDecide",
+        "kombaxSocial.moderationQueue",
+        "kombaxSocial.myProfiles",
+        "kombaxSocial.networkProfiles",
+        "kombaxSocial.neutralComment",
+        "kombaxSocial.neutralCommentBlock",
+        "kombaxSocial.neutralCommentBlocks",
+        "kombaxSocial.neutralCommentEligible",
+        "kombaxSocial.neutralCommentRemove",
+        "kombaxSocial.neutralCommentReview",
+        "kombaxSocial.neutralCommentReviewStatus",
+        "kombaxSocial.neutralCommentUnblock",
+        "kombaxSocial.preference",
+        "kombaxSocial.profileContacts",
+        "kombaxSocial.promotionImpression",
+        "kombaxSocial.promotions",
+        "kombaxSocial.publish",
+        "kombaxSocial.quota",
+        "kombaxSocial.relationState",
+        "kombaxSocial.relations",
+        "kombaxSocial.removeComment",
+        "kombaxSocial.removeMedia",
+        "kombaxSocial.report",
+        "kombaxSocial.reportMessage",
+        "kombaxSocial.reportOffTopic",
+        "kombaxSocial.requestMinorConsent",
+        "kombaxSocial.save",
+        "kombaxSocial.saved",
+        "kombaxSocial.sendContactMessage",
+        "kombaxSocial.setVideoCover",
+        "kombaxSocial.setVisibility",
+        "kombaxSocial.status",
+        "kombaxSocial.uploadMedia",
+        "kombaxSocial.visibilityConfig",
+        "mediaFraming.set",
+        "socialGeneral.rules"
       ],
       "imports": [
         "./kombax-discovery.js",
@@ -3594,7 +3804,11 @@
         "../i18n/index.js",
         "../i18n/user-content-translation.js",
         "../core/verification-visual.js",
-        "./instagram-integration.js"
+        "./instagram-integration.js",
+        "./gateway.js",
+        "./gateway.js",
+        "./showcase.js",
+        "./owner-content-moderation.js"
       ],
       "guide_ids": [
         "explore-landing",
@@ -3636,22 +3850,24 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "6d70bba5dff9269dcd3eb664b3dbadfc2ca98e3cf1a8f169c7a20bac978ea837",
-      "lines": 245,
+      "sha256": "cb0708a154df91f344b5982540d9c300d83a7ceba0c41dea43f1128fe39ae6e1",
+      "lines": 250,
       "exports": [
         {
           "name": "renderManagedProfileHub",
-          "line": 103
+          "line": 107
         },
         {
           "name": "managedHubTitle",
-          "line": 243
+          "line": 248
         }
       ],
       "repositories": [
-        "kombaxProfiles"
+        "kombaxProfiles.workspace"
       ],
       "imports": [
+        "../ui/round-timer.js",
+        "../i18n/round-timer-copy.js",
         "../core/release-readiness.js",
         "../i18n/federation-20211-copy.js",
         "../core/commerce-context-guard.js",
@@ -3698,7 +3914,13 @@
         "./profile-team.js",
         "./profile-operations.js",
         "./profile-administration.js",
-        "./sport-directory.js"
+        "./sport-directory.js",
+        "../ui/sport-id.js",
+        "../core/sport-id-model.js",
+        "./gateway.js",
+        "./kombax-events.js",
+        "./showcase.js",
+        "./gateway.js"
       ],
       "guide_ids": [
         "identity-choose"
@@ -3750,14 +3972,6 @@
       "sha256": "58cf03f2c72ccc511cd889ca3b57d2e4e97e054b57e60e3b5079bdc8ad4ab995",
       "lines": 82,
       "exports": [
-        {
-          "name": "reconciliationAllowed",
-          "line": 13
-        },
-        {
-          "name": "manualReconciliationHost",
-          "line": 14
-        },
         {
           "name": "mountManualReconciliation",
           "line": 19
@@ -3812,11 +4026,6 @@
     },
     {
       "path": "web/js/modules/member-sport-enrollment-holder.js",
-      "repositories": [],
-      "guide_ids": [
-        "member-profile"
-      ],
-      "review": "source_indexed_not_live_certification",
       "sha256": "97e825890cdfd77bfcef01ca9e077a01edbb12211920c1856233c71179550cca",
       "lines": 41,
       "exports": [
@@ -3829,6 +4038,7 @@
           "line": 26
         }
       ],
+      "repositories": [],
       "imports": [
         "../core/release-readiness.js",
         "../i18n/sport-enrollment-copy-20247.js",
@@ -3837,7 +4047,11 @@
         "../core/enrollment-sheet-pdf.js",
         "../i18n/enrollment-sheet-copy.js",
         "../ui/components.js"
-      ]
+      ],
+      "guide_ids": [
+        "member-profile"
+      ],
+      "review": "source_indexed_not_live_certification"
     },
     {
       "path": "web/js/modules/member-sport-portrait.js",
@@ -3987,8 +4201,8 @@
     },
     {
       "path": "web/js/modules/nutrition-20236.js",
-      "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40",
-      "lines": 240,
+      "sha256": "34901f6fc78b8dc0afb1b58f3438f5abfaedbfb6ae3295988afb2077991c6d30",
+      "lines": 246,
       "exports": [
         {
           "name": "openNutritionDiary",
@@ -3996,7 +4210,7 @@
         },
         {
           "name": "openNutritionCoachReports",
-          "line": 221
+          "line": 227
         }
       ],
       "repositories": [],
@@ -4012,6 +4226,8 @@
         "../core/commerce-context-guard.js",
         "../core/utils.js",
         "../ui/components.js",
+        ",",
+        ",r.date_from,{type:",
         ",",
         ",from,{type:",
         "),b=fd.get("
@@ -4053,10 +4269,6 @@
       "lines": 58,
       "exports": [
         {
-          "name": "checkoutURL",
-          "line": 6
-        },
-        {
           "name": "checkoutQR",
           "line": 12
         },
@@ -4097,10 +4309,6 @@
       "lines": 255,
       "exports": [
         {
-          "name": "canManager",
-          "line": 16
-        },
-        {
           "name": "openCollectionCenter",
           "line": 202
         },
@@ -4122,8 +4330,8 @@
         }
       ],
       "repositories": [
-        "members",
-        "payments"
+        "members.list",
+        "payments.paymentMethodsStatus"
       ],
       "imports": [
         "../core/backend.js",
@@ -4301,10 +4509,6 @@
       "lines": 139,
       "exports": [
         {
-          "name": "PAYMENTS_GUIDE_URL",
-          "line": 11
-        },
-        {
           "name": "paymentCenterSummaryHtml",
           "line": 58
         },
@@ -4326,7 +4530,14 @@
         }
       ],
       "repositories": [
-        "payments"
+        "payments.connectOnboarding",
+        "payments.paymentMethodToggle",
+        "payments.paymentMethodsStatus",
+        "payments.terminalConnectionToken",
+        "payments.terminalCreateIntent",
+        "payments.terminalEnsureLocation",
+        "payments.terminalToggle",
+        "payments.terminalWebFallback"
       ],
       "imports": [
         "../core/commerce-context-guard.js",
@@ -4337,7 +4548,8 @@
         "../i18n/r282-counter-copy.js",
         "../core/repositories.js",
         "../core/utils.js",
-        "../ui/components.js"
+        "../ui/components.js",
+        "./customer-operations.js"
       ],
       "guide_ids": [
         "finance"
@@ -4429,9 +4641,59 @@
         }
       ],
       "repositories": [
-        "commercial",
-        "kombaxSocial",
-        "platformAdmin"
+        "commercial.requestPlan",
+        "kombaxSocial.moderate",
+        "platformAdmin.activateCommercialPlan",
+        "platformAdmin.aiCreditGrant",
+        "platformAdmin.aiMetrics",
+        "platformAdmin.application",
+        "platformAdmin.clientIncidents",
+        "platformAdmin.club",
+        "platformAdmin.commercialRequests",
+        "platformAdmin.commercialServiceReview",
+        "platformAdmin.commercialServices",
+        "platformAdmin.createClub",
+        "platformAdmin.dashboard",
+        "platformAdmin.decideCommercialEntitlement",
+        "platformAdmin.deletionQueue",
+        "platformAdmin.entities",
+        "platformAdmin.entityDetail",
+        "platformAdmin.entitySessionEnd",
+        "platformAdmin.entitySessionStart",
+        "platformAdmin.entityStatus",
+        "platformAdmin.executeDeletion",
+        "platformAdmin.founderBenefit",
+        "platformAdmin.marketplace",
+        "platformAdmin.marketplaceBuyerDetail",
+        "platformAdmin.marketplaceBuyerReview",
+        "platformAdmin.marketplaceSellerReview",
+        "platformAdmin.metrics",
+        "platformAdmin.ownerAgentChat",
+        "platformAdmin.ownerAgentConversation",
+        "platformAdmin.ownerAgentConversations",
+        "platformAdmin.ownerAgentDocumentUpload",
+        "platformAdmin.ownerAgents",
+        "platformAdmin.ownerAlerts",
+        "platformAdmin.ownerInsights",
+        "platformAdmin.ownerReport",
+        "platformAdmin.pilotAssign",
+        "platformAdmin.pilotMetrics",
+        "platformAdmin.pilotReadiness",
+        "platformAdmin.pilotRequests",
+        "platformAdmin.professionalCredentialQueue",
+        "platformAdmin.professionalCredentialReview",
+        "platformAdmin.profiles",
+        "platformAdmin.rejectCommercialPlan",
+        "platformAdmin.releaseContract",
+        "platformAdmin.reviewApplication",
+        "platformAdmin.reviewDeletion",
+        "platformAdmin.setModerator",
+        "platformAdmin.setPilotReadiness",
+        "platformAdmin.setProfileService",
+        "platformAdmin.setTeamPermission",
+        "platformAdmin.setVerifier",
+        "platformAdmin.supportAudit",
+        "platformAdmin.verificationDocumentUrl"
       ],
       "imports": [
         "../i18n/event-promotions-owner-copy.js",
@@ -4457,7 +4719,13 @@
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
-        "./public-profile.js"
+        "./public-profile.js",
+        "../core/owner-dashboard-report.js",
+        "../ui/qa-enterprise-owner.js",
+        "../ui/sport-id-owner.js",
+        "../ui/event-promotions-owner.js",
+        "../ui/club-card.js",
+        "./owner-agent-approvals.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -4712,7 +4980,11 @@
         }
       ],
       "repositories": [
-        "kombaxProfiles"
+        "kombaxProfiles.professionalCredentialMutate",
+        "kombaxProfiles.professionalMutate",
+        "kombaxProfiles.professionalWorkspace",
+        "kombaxProfiles.uploadProfessionalCredentialEvidence",
+        "kombaxProfiles.workspace"
       ],
       "imports": [
         "../core/release-readiness.js",
@@ -4725,7 +4997,9 @@
         "../core/repositories.js",
         "../core/utils.js",
         "../ui/components.js",
-        "../ui/icons.js"
+        "../ui/icons.js",
+        "./sport-record-editor.js",
+        "./professional-documents.js"
       ],
       "guide_ids": [
         "profile-events"
@@ -4879,8 +5153,8 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "2943e557218bf250a2fb91188d5cf3eccb4e8c184461f09de8995e1293947ea3",
-      "lines": 179,
+      "sha256": "0a82f4ff9128761a6e027c64de96c04f27dd37b8024e2a327ed42e7ff8225eb4",
+      "lines": 180,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -4915,19 +5189,19 @@
       ],
       "repositories": [],
       "imports": [
+        "../ui/round-timer.js",
+        "../i18n/round-timer-copy.js",
+        "../i18n/public-entry-r334-copy.js",
+        "../ui/public-entry-r334.js",
         "../core/backend.js",
-        "../core/public-event-art-r337.js",
         "../core/state.js",
         "../core/utils.js",
-        "../i18n/explorers-r316-copy.js",
-        "../i18n/index.js",
-        "../i18n/public-entry-r334-copy.js",
-        "../i18n/round-timer-copy.js",
-        "../ui/brand-hero.js",
         "../ui/components.js",
-        "../ui/free-event-admissions.js",
-        "../ui/public-entry-r334.js",
-        "../ui/round-timer.js"
+        "../ui/brand-hero.js",
+        "../i18n/index.js",
+        "../i18n/explorers-r316-copy.js",
+        "../core/public-event-art-r337.js",
+        "../ui/free-event-admissions.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -5227,14 +5501,9 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "e6927af6130bc538f79ec430e17692c4525d0cad06823f417f9cedd3d9aacb05",
-      "lines": 146,
-      "exports": [
-        {
-          "name": "safeImage",
-          "line": 22
-        }
-      ],
+      "sha256": "8f25a4ba78df57380b31cb69801958d7f8acf1718738ba46f70f700708abdf8f",
+      "lines": 151,
+      "exports": [],
       "repositories": [],
       "imports": [
         "../i18n/showcase-buyer-actions-copy.js",
@@ -5243,9 +5512,12 @@
         "../ui/public-entry-r334.js",
         "../core/backend.js",
         "../core/state.js",
+        "../core/account-context.js",
+        "../core/showcase-demo-practice-20250.js",
         "../core/utils.js",
         "../i18n/index.js",
         "../ui/components.js",
+        "../core/commerce-context-guard.js",
         "../ui/brand-hero.js",
         "../ui/icons.js"
       ],
@@ -5263,10 +5535,6 @@
         {
           "name": "sellerVerificationSteps",
           "line": 9
-        },
-        {
-          "name": "sellerStepLabel",
-          "line": 18
         },
         {
           "name": "sellerJourneyHtml",
@@ -5333,48 +5601,101 @@
         "showcase",
         "profile-showcase"
       ],
-      "review": "source_reviewed"
+      "review": "source_indexed_not_live_certification"
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
-      "lines": 942,
+      "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
+      "lines": 944,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 176
+          "line": 183
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 229
+          "line": 236
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 342
+          "line": 349
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 827
+          "line": 867
         },
         {
           "name": "renderMyShowcase",
-          "line": 832
+          "line": 872
         },
         {
           "name": "renderShowcase",
-          "line": 877
+          "line": 917
         }
       ],
       "repositories": [
-        "commercial",
-        "commercialCompliance",
-        "financeContext",
-        "kombaxEvents",
-        "kombaxProfiles",
-        "kombaxShowcase",
-        "marketplace",
-        "mediaFraming",
-        "payments"
+        "commercial.context",
+        "commercial.requestActivation",
+        "commercial.requestPromotion",
+        "commercialCompliance.purchaseEligibility",
+        "commercialCompliance.report",
+        "financeContext.inventory",
+        "kombaxEvents.reputationReport",
+        "kombaxProfiles.sellerEntry",
+        "kombaxShowcase.analytics",
+        "kombaxShowcase.analyticsRange",
+        "kombaxShowcase.businessIntelligence",
+        "kombaxShowcase.capacity",
+        "kombaxShowcase.categories",
+        "kombaxShowcase.communications",
+        "kombaxShowcase.deleteItem",
+        "kombaxShowcase.exactDetail",
+        "kombaxShowcase.finance",
+        "kombaxShowcase.inquiryMessages",
+        "kombaxShowcase.inquiryRequest",
+        "kombaxShowcase.inquirySend",
+        "kombaxShowcase.inventoryCost",
+        "kombaxShowcase.inventoryMutate",
+        "kombaxShowcase.itemState",
+        "kombaxShowcase.list",
+        "kombaxShowcase.myBrands",
+        "kombaxShowcase.myInquiries",
+        "kombaxShowcase.myItems",
+        "kombaxShowcase.productComplianceEditor",
+        "kombaxShowcase.providerInquiries",
+        "kombaxShowcase.removeOwnedImages",
+        "kombaxShowcase.removeUploadedImage",
+        "kombaxShowcase.report",
+        "kombaxShowcase.reviewRespond",
+        "kombaxShowcase.reviewUpsert",
+        "kombaxShowcase.reviewWithdraw",
+        "kombaxShowcase.reviews",
+        "kombaxShowcase.saveCommerce",
+        "kombaxShowcase.saveItem",
+        "kombaxShowcase.saveListingMeta",
+        "kombaxShowcase.saved",
+        "kombaxShowcase.sellerDashboard",
+        "kombaxShowcase.sellerReviews",
+        "kombaxShowcase.stockAdjust",
+        "kombaxShowcase.toggleSaved",
+        "kombaxShowcase.track",
+        "kombaxShowcase.uploadImage",
+        "kombaxShowcase.uploadReviewMedia",
+        "marketplace.acceptBuyerPolicy",
+        "marketplace.acceptSellerPolicy",
+        "marketplace.buyerIdentitySubmit",
+        "marketplace.buyerTrust",
+        "marketplace.sellerApplication",
+        "marketplace.sellerCenter",
+        "marketplace.uploadBuyerIdentityDocument",
+        "mediaFraming.set",
+        "payments.accountFinance",
+        "payments.checkoutCart",
+        "payments.myOrders",
+        "payments.orderMutate",
+        "payments.paymentMethodsStatus",
+        "payments.refund",
+        "payments.sellerOrders"
       ],
       "imports": [
         "../core/web-push.js",
@@ -5516,16 +5837,12 @@
       "lines": 39,
       "exports": [
         {
-          "name": "sportCreationChoices",
-          "line": 12
-        },
-        {
           "name": "openSportCreation",
           "line": 17
         }
       ],
       "repositories": [
-        "kombaxProfiles"
+        "kombaxProfiles.mine"
       ],
       "imports": [
         "../core/release-readiness.js",
@@ -5537,7 +5854,11 @@
         "../core/repositories.js",
         "../core/utils.js",
         "../ui/components.js",
-        "../i18n/sport-creation-copy.js"
+        "../i18n/sport-creation-copy.js",
+        "./sport-card-organizations.js",
+        "./sport-card-organizations.js",
+        "./sport-card-organizations.js",
+        "./sport-directory.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -5680,14 +6001,6 @@
       "lines": 260,
       "exports": [
         {
-          "name": "sportDirectoryTitle",
-          "line": 30
-        },
-        {
-          "name": "sportLevelTone",
-          "line": 52
-        },
-        {
           "name": "openSportDetail",
           "line": 74
         },
@@ -5713,7 +6026,7 @@
         }
       ],
       "repositories": [
-        "discovery"
+        "discovery.profile"
       ],
       "imports": [
         "../core/sport-record-validation-view.js",
@@ -5742,7 +6055,21 @@
         "./sport-digital-print.js",
         "../core/utils.js",
         "../ui/components.js",
-        "../core/platform.js"
+        "../core/platform.js",
+        "../ui/sport-id.js",
+        "./sport-card-organizations.js",
+        "./public-profile.js",
+        "./kombax-discovery.js",
+        "./sport-card-creation.js",
+        "./sport-record-editor.js",
+        "../i18n/federation-directory-publication-copy.js",
+        "./federation-directory-publication.js",
+        "./sport-record-editor.js",
+        "./sport-record-editor.js",
+        "./sport-card-organizations.js",
+        "./sport-card-organizations.js",
+        "./sport-card-links.js",
+        "./sport-card-guide-model.js"
       ],
       "guide_ids": [
         "profile-public",
@@ -5797,7 +6124,8 @@
         "../core/account-context.js",
         "../core/commerce-context-guard.js",
         "../core/utils.js",
-        "../ui/components.js"
+        "../ui/components.js",
+        "./sport-record-validation.js"
       ],
       "guide_ids": [
         "students",
@@ -5807,11 +6135,6 @@
     },
     {
       "path": "web/js/modules/sport-record-validation.js",
-      "repositories": [],
-      "guide_ids": [
-        "students"
-      ],
-      "review": "source_indexed_not_live_certification",
       "sha256": "b17a0a61d92f49c813371346ac65d63b2d5cf6a15519b017775878c86a47abcb",
       "lines": 11,
       "exports": [
@@ -5820,11 +6143,16 @@
           "line": 4
         }
       ],
+      "repositories": [],
       "imports": [
         "../i18n/sport-record-validation-copy.js",
         "../core/release-readiness.js",
         "../core/backend.js"
-      ]
+      ],
+      "guide_ids": [
+        "students"
+      ],
+      "review": "source_indexed_not_live_certification"
     },
     {
       "path": "web/js/modules/sports-migration.js",
@@ -5971,7 +6299,7 @@
         }
       ],
       "repositories": [
-        "users"
+        "users.sendStudentInvitation"
       ],
       "imports": [
         "../core/invitation-recipient.js",
@@ -6040,48 +6368,65 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0",
-      "lines": 263,
+      "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+      "lines": 265,
       "exports": [
         {
           "name": "renderSessions",
-          "line": 27
+          "line": 28
         },
         {
           "name": "renderAttendance",
-          "line": 166
+          "line": 168
         },
         {
           "name": "renderTracking",
-          "line": 238
+          "line": 240
         },
         {
           "name": "renderProgress",
-          "line": 251
+          "line": 253
         }
       ],
       "repositories": [
-        "groups",
-        "members",
-        "progress",
-        "sessions",
-        "tracking"
+        "groups.list",
+        "members.enrollments",
+        "members.list",
+        "progress.list",
+        "sessions.attendance",
+        "sessions.attendanceList",
+        "sessions.checkin",
+        "sessions.delete",
+        "sessions.endSeries",
+        "sessions.exception",
+        "sessions.list",
+        "sessions.listStandaloneCustom",
+        "sessions.reservations",
+        "sessions.save",
+        "sessions.saveAttendance",
+        "sessions.saveSeries",
+        "sessions.saveStandaloneCustom",
+        "sessions.series",
+        "sessions.standaloneMonitors",
+        "tracking.list",
+        "tracking.save"
       ],
       "imports": [
-        "../core/account-context.js",
-        "../core/custom-class-model.js",
-        "../core/permissions.js",
-        "../core/release-readiness.js",
+        "../core/class-timer-routine.js",
+        "../ui/round-timer.js",
+        "../i18n/round-timer-copy.js",
+        "../i18n/index.js",
         "../core/repositories.js",
         "../core/state.js",
         "../core/tester-fixes-r337.js",
+        "../core/account-context.js",
+        "../core/permissions.js",
         "../core/utils.js",
-        "../i18n/custom-class-copy.js",
-        "../i18n/index.js",
-        "../i18n/round-timer-copy.js",
         "../ui/components.js",
-        "../ui/custom-class.js",
-        "../ui/round-timer.js"
+        "../core/release-readiness.js",
+        "../i18n/custom-class-copy.js",
+        "../core/custom-class-model.js",
+        "../ui/custom-class.js"
       ],
       "guide_ids": [
         "sessions",
@@ -6102,10 +6447,12 @@
         }
       ],
       "repositories": [
-        "groups",
-        "members",
-        "scopes",
-        "users"
+        "groups.list",
+        "members.list",
+        "scopes.context",
+        "scopes.list",
+        "scopes.mutate",
+        "users.members"
       ],
       "imports": [
         "../core/account-context.js",
@@ -6124,7 +6471,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "cafb64f3698d750f2512a39811af95067639f5284a8003ae7aec63208929c9b5"
+      "sha256": "2a3df911125b36ca8a1e85e6d73f99925a4e68e7848a58bc02bfad346647d91c"
     },
     {
       "path": "web/js/app.js",
@@ -6132,7 +6479,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79",
+      "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1",
       "lines": 701
     },
     {
@@ -6153,7 +6500,7 @@
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",
-      "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+      "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
     },
     {
       "path": "web/js/ui/workspace-overview.js",
@@ -6161,11 +6508,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+      "sha256": "79d14a1302840cb6f1db09fe88f9d04ff3e8e5f1cccc58ed79a8adf2a82f4a94"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+      "sha256": "79d14a1302840cb6f1db09fe88f9d04ff3e8e5f1cccc58ed79a8adf2a82f4a94"
     }
   ]
 }

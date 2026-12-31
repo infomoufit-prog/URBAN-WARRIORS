@@ -17,8 +17,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 78,
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
+          "line": 77,
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f"
         }
       ],
       "review_status": "source_reviewed"
@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 973,
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
+          "line": 972,
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f"
         }
       ],
       "review_status": "source_reviewed"
@@ -61,8 +61,8 @@
       "sources": [
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 13,
-          "sha256": "6d70bba5dff9269dcd3eb664b3dbadfc2ca98e3cf1a8f169c7a20bac978ea837"
+          "line": 17,
+          "sha256": "cb0708a154df91f344b5982540d9c300d83a7ceba0c41dea43f1128fe39ae6e1"
         }
       ],
       "review_status": "source_reviewed"
@@ -194,7 +194,7 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a",
+          "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea",
           "line": 26
         }
       ],
@@ -282,8 +282,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 29,
-          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
+          "line": 30,
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
         }
       ],
       "review_status": "source_reviewed"
@@ -304,8 +304,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 162,
-          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
+          "line": 164,
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
         }
       ],
       "review_status": "source_reviewed"
@@ -569,7 +569,12 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 11,
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -613,7 +618,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 46,
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4"
         }
       ],
       "review_status": "source_reviewed"
@@ -638,6 +643,11 @@
           "path": "web/js/modules/showcase-cart.js",
           "line": 9,
           "sha256": "2bcc841cfeaffd83c3c3f0077a44fe7eada3f6ed8036fc6fb43a9646cecf74c7"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -810,8 +820,8 @@
       "sources": [
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "fb0b4a06a558faac2f54c499ebffcdec951d895c6b2b948abc749d0d316eb072",
-          "line": 59
+          "sha256": "c5f47336f9f8de310dd65e14860a687d4629874c95b3efacf5d6953a508fe92b",
+          "line": 60
         },
         {
           "path": "web/js/ui/federation-card.js",
@@ -1008,8 +1018,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 690,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+          "line": 705,
+          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
         }
       ],
       "review_status": "source_reviewed"
@@ -1695,6 +1705,11 @@
           "path": "web/js/modules/showcase-buyer-center.js",
           "line": 4,
           "sha256": "1bce9e9eb95d0bfc4bf773ad9a4c9b89c31efbbfb1f88e8af1f479c06f8f5cab"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -1717,7 +1732,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 5,
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4"
         }
       ],
       "review_status": "source_reviewed"
@@ -2156,6 +2171,11 @@
           "path": "web/js/core/showcase-cart-readiness.js",
           "line": 3,
           "sha256": "c0a4d373436b163f0d12d7d335065baa6eedc2fcd5276b60a87c91f297a6944a"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -2273,8 +2293,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 175,
-          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0"
+          "line": 177,
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
         }
       ],
       "review_status": "source_reviewed"
@@ -2468,8 +2488,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 179,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+          "line": 188,
+          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
@@ -2580,12 +2600,13 @@
       "id": "review-20236-nutrition-member",
       "guide_id": "member-profile",
       "title": "Mi alimentación y nutrición privada de alumno adulto",
-      "keywords": "nutrición alimentación dieta diario peso personal alimentos cantidad actividad objetivo informe calendario",
+      "keywords": "nutrición alimentación dieta diario peso personal alimentos cantidad actividad objetivo informe calendario control de peso general historial kg",
       "meaning": "Diario voluntario personal privado, no consejo médico; solo con capacidad habilitada.",
       "steps": [
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
-        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
       ],
       "checks": [
         "No se publican registros personales ni de menores.",
@@ -2595,7 +2616,7 @@
         {
           "path": "web/js/modules/nutrition-20236.js",
           "line": 106,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "sha256": "34901f6fc78b8dc0afb1b58f3438f5abfaedbfb6ae3295988afb2077991c6d30"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
@@ -2609,8 +2630,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 131,
+          "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
         }
       ],
       "review_status": "source_reviewed"
@@ -2619,12 +2640,13 @@
       "id": "review-20236-nutrition-competitor",
       "guide_id": "profile-public",
       "title": "Mi alimentación y nutrición del Competidor adulto",
-      "keywords": "competidor nutrición alimentación peso personal diario calendario ejercicio informe privado preparación",
+      "keywords": "competidor nutrición alimentación peso personal diario calendario ejercicio informe privado preparación control de peso general historial kg",
       "meaning": "Diario privado distinto de la ficha deportiva pública, solo para el titular adulto elegible y con capacidad habilitada.",
       "steps": [
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
-        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
       ],
       "checks": [
         "Verifica identidad Competidor propia; otros perfiles no adquieren acceso.",
@@ -2634,7 +2656,7 @@
         {
           "path": "web/js/modules/nutrition-20236.js",
           "line": 106,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "sha256": "34901f6fc78b8dc0afb1b58f3438f5abfaedbfb6ae3295988afb2077991c6d30"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
@@ -2648,8 +2670,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 131,
+          "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
         }
       ],
       "review_status": "source_reviewed"
@@ -2671,13 +2693,123 @@
       "sources": [
         {
           "path": "web/js/modules/nutrition-20236.js",
-          "line": 221,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "line": 227,
+          "sha256": "34901f6fc78b8dc0afb1b58f3438f5abfaedbfb6ae3295988afb2077991c6d30"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
           "line": 9,
           "sha256": "30dcedc00701a38126ea5eaafc4ddcd33b56018e9c5a0069ef4717e042c56ab0"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20250-federation-portrait",
+      "guide_id": "profile-federation",
+      "title": "Foto deportiva federativa: guardar, publicar y retirar",
+      "keywords": "foto retrato federativo publicación descubrir licencia autorización retiro revocar",
+      "meaning": "Retrato federativo con permiso específico y puertas independientes aún desactivadas; nunca reutiliza foto privada del club.",
+      "steps": [
+        "En Mi Federación → fichas deportivas → seleccionar licencia vigente → Actualizar publicación, el retrato federativo es una ampliación independiente, preparada en revisión. Solo aparece al habilitar los servicios y con la delegación exacta, adulto acreditado, licencia vigente y autorización escrita específica para retrato federativo y su publicación. Si ya hay constancia vigente, no se repite. Elige la foto, comprueba vista previa privada, guarda, publica la ficha básica y confirma mostrar el retrato; cambiar la foto no la publica automáticamente. El titular puede retirar el permiso sin retirar su licencia ni la ficha básica. No reutilizar imágenes privadas del club ni declarar autorización inexistente. Si la foto está desactivada, Assist no puede activarla ni publicar por ti."
+      ],
+      "checks": [
+        "No afirmar publicación ni permiso vigente si no se ha comprobado.",
+        "Retirada independiente del titular, sin retirar licencia o ficha básica."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/federation-sport-portrait-20250.js",
+          "line": 17,
+          "sha256": "b44f97c773d3cf6a3815f598d4bf7e8c81acead0158b247c9a87d80627100bc3"
+        },
+        {
+          "path": "web/js/modules/public-directory.js",
+          "line": 155,
+          "sha256": "0a82f4ff9128761a6e027c64de96c04f27dd37b8024e2a327ed42e7ff8225eb4"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20250-federation-annual-awards",
+      "guide_id": "profile-federation",
+      "title": "Competiciones y resultados: calendario anual y títulos privados",
+      "keywords": "competiciones resultados resumen anual calendario historial premios títulos trofeos federación afiliación",
+      "meaning": "Historial anual de ámbito institucional privado; no palmarés público ni título oficial inferido.",
+      "steps": [
+        "En revisión, Mi Federación → Competiciones → Competiciones y resultados permite consultar el año, calendario, resultados y expediente privado si la federación está verificada y tiene autoridad. El club afiliado sólo consulta sus propios inscritos y premios desde Mi Club → Mis federaciones; no accede al expediente del rival. Registrar título en juego exige cruce exacto, dos participantes y declaración previa; el resultado oficial sólo prepara un adjudicatario pendiente, no convalidación ni publicación. Asignar o revocar una licencia no valida un historial. Estas puertas aún no están habilitadas; Assist no concede permisos ni publica."
+      ],
+      "checks": [
+        "Sólo federación organizadora verificada o espejo propio del club afiliado según autorización vigente.",
+        "El título declarado o pendiente nunca equivale a validación oficial o grado técnico."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/federation-competition-scope.js",
+          "line": 18,
+          "sha256": "b73de895016f4569fce2248ef6f947022b02c913fb50b806c1a01c5400a33513"
+        },
+        {
+          "path": "web/js/modules/federation-competition-scope.js",
+          "line": 55,
+          "sha256": "b73de895016f4569fce2248ef6f947022b02c913fb50b806c1a01c5400a33513"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20250-mesa-rings-club",
+      "guide_id": "events",
+      "title": "Mesa de combate por rings: asignación de equipo y resultado privado",
+      "keywords": "mesa combate rings ring árbitro juez encargado asignar resultado privado organizador historial",
+      "meaning": "Mesa Premium privada del evento; Training Timer gratuito no otorga funciones de puerta ni combate.",
+      "steps": [
+        "En revisión, Mesa de combate → Mesa central permite al organizador autorizado asignar personal existente a un ring y sus funciones. Árbitro/juez sin función adicional sólo consulta; cada mesa autorizada ve su ring, el cronómetro es local e independiente. Confirmar resultado privado y preparar historial de ambos exige vínculo y confirmación; si falta evidencia queda pendiente, nunca se incorpora automáticamente al récord oficial. La vista central consolida el evento, no concede acceso a otros clubes. Estas nuevas puertas aún no están habilitadas; no confundir con Training Timer gratis.",
+        "La confirmación privada del organizador y la preparación conjunta de dos propuestas de historial requieren una capacidad independiente, vínculos vigentes de ambos deportistas y confirmación explícita. Si no está habilitada, no se puede ejecutar; la propuesta no modifica la ficha ni la convalidación oficial. La validación federativa se revisa por combate y fuente oficial en Mi Federación → Competiciones, no por una victoria declarada. Resumen anual y registro privado de títulos y premios: solo si está habilitado en Competiciones y resultados; el club afiliado tiene una vista propia exclusivamente de consulta en Mi Club → Mis federaciones. No publicar ni presentar un título pendiente como validado. La Mesa por rings requiere otra capacidad habilitada: el organizador asigna personas que ya forman parte del equipo deportivo del evento. El encargado de mesa puede anotar resultados provisionales; juez y árbitro por sí solos consultan su ring, sin escribir resultados. La organización controla todos los rings; cada cronómetro es independiente y no sustituye al registro manual. No hay un permiso de arbitraje o título oficial inferido."
+      ],
+      "checks": [
+        "Solo organizador actual y equipo deportivo existente, exacto al ring.",
+        "No registra resultado oficial ni modifica historial; las nuevas puertas review permanecen OFF."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/fight-desk-review.js",
+          "line": 69,
+          "sha256": "073aba1e2ace130f8624b603649050a342cfe6651c0cc9c34a5c2e486fa2c4a4"
+        },
+        {
+          "path": "review/mesa-combate/desk-ring-assignment-review.sql",
+          "line": 107,
+          "sha256": "9027a1ff65811afd1d0a2ab48f613b8a3a0e9d3d6aa2b217d0f6b3d378c3da80"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20250-mesa-rings-organizer",
+      "guide_id": "events-create",
+      "title": "Mesa organizador: asignación de rings y propuestas de historial",
+      "keywords": "mesa combate rings organizador árbitro juez resultado provisional confirmación propuestas",
+      "meaning": "La revisión privada del evento no es convalidación federativa automática.",
+      "steps": [
+        "En revisión, Mesa de combate → Mesa central permite al organizador autorizado asignar personal existente a un ring y sus funciones. Árbitro/juez sin función adicional sólo consulta; cada mesa autorizada ve su ring, el cronómetro es local e independiente. Confirmar resultado privado y preparar historial de ambos exige vínculo y confirmación; si falta evidencia queda pendiente, nunca se incorpora automáticamente al récord oficial. La vista central consolida el evento, no concede acceso a otros clubes. Estas nuevas puertas aún no están habilitadas; no confundir con Training Timer gratis.",
+        "La confirmación privada del organizador y la preparación conjunta de dos propuestas de historial requieren una capacidad independiente, vínculos vigentes de ambos deportistas y confirmación explícita. Si no está habilitada, no se puede ejecutar; la propuesta no modifica la ficha ni la convalidación oficial. La validación federativa se revisa por combate y fuente oficial en Mi Federación → Competiciones, no por una victoria declarada. Resumen anual y registro privado de títulos y premios: solo si está habilitado en Competiciones y resultados; el club afiliado tiene una vista propia exclusivamente de consulta en Mi Club → Mis federaciones. No publicar ni presentar un título pendiente como validado. La Mesa por rings requiere otra capacidad habilitada: el organizador asigna personas que ya forman parte del equipo deportivo del evento. El encargado de mesa puede anotar resultados provisionales; juez y árbitro por sí solos consultan su ring, sin escribir resultados. La organización controla todos los rings; cada cronómetro es independiente y no sustituye al registro manual. No hay un permiso de arbitraje o título oficial inferido."
+      ],
+      "checks": [
+        "No inferir rol de organizador por ser federación o invitado.",
+        "Si falta permiso, vínculo o función activa, no ejecutar ni mostrar resultado como confirmado."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/fight-desk-review.js",
+          "line": 69,
+          "sha256": "073aba1e2ace130f8624b603649050a342cfe6651c0cc9c34a5c2e486fa2c4a4"
+        },
+        {
+          "path": "review/mesa-combate/desk-ring-assignment-review.sql",
+          "line": 107,
+          "sha256": "9027a1ff65811afd1d0a2ab48f613b8a3a0e9d3d6aa2b217d0f6b3d378c3da80"
         }
       ],
       "review_status": "source_reviewed"

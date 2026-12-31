@@ -18,10 +18,10 @@ const auth=async(request:Request)=>{
  try{const part=authorization.split(' ')[1].split('.')[1];const decoded=atob(part.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(part.length/4)*4,'='));const claims=JSON.parse(new TextDecoder().decode(Uint8Array.from(decoded,c=>c.charCodeAt(0))));return claims.sub===user.id?{id:user.id,session:claims.session_id}:null;}catch{return null;}
 };
 const rpc=async(name:string,args:Record<string,unknown>)=>{const r=await call('/rest/v1/rpc/'+name,{method:'POST',headers:{...h,'content-type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw Error('RPC_FAILED');return r.json();};
-const preflight=async(request:Request,competitor:string|{club:string,member:string,consentVersion:string})=>{
+const preflight=async(request:Request,competitor:string|{club:string,member:string,consentVersion:string}|{federation:string,directory:string,consentVersion:string})=>{
  const authorization=request.headers.get('authorization')||'';
- const club=typeof competitor!=='string';const member=club&&competitor.consentVersion==='member-private-photo-20241';
- const r=await call('/rest/v1/rpc/'+(member?'kx_member_sport_portrait_status_20241':club?'kx_club_fighter_portrait_status_20241':'kx_directory_web_portrait_status_v1'),{method:'POST',headers:{apikey:anon,Authorization:authorization,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(club?{p_club:competitor.club,p_socio:competitor.member}:{p_competitor:competitor})});
+ const fed=typeof competitor!=='string'&&'federation' in competitor;const club=typeof competitor!=='string'&&'club' in competitor;const member=club&&competitor.consentVersion==='member-private-photo-20241';
+ const r=await call('/rest/v1/rpc/'+(fed?'kx_federation_portrait_status_20250':member?'kx_member_sport_portrait_status_20241':club?'kx_club_fighter_portrait_status_20241':'kx_directory_web_portrait_status_v1'),{method:'POST',headers:{apikey:anon,Authorization:authorization,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(fed?{p_fed:competitor.federation,p_directory:competitor.directory}:club?{p_club:competitor.club,p_socio:competitor.member}:{p_competitor:competitor})});
  if(!r.ok)throw Error('UNAVAILABLE');return r.json();
 };
 Deno.serve(createWebPortraitTransport({enabled:ready,origins,authenticate:auth,preflight,rpc,codec:jpeg}));
