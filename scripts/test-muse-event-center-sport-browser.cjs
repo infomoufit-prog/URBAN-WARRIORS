@@ -2,6 +2,7 @@ const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+(async()=>{const {timerCopy:C}=await import('../web/js/i18n/round-timer-copy.js');assert.equal(C('combat','pt'),'Cronómetro de rondas');assert.equal(C('freeAction','pt'),'Training Timer · uso livre');assert.match(C('publicGuide','pt'),/Training Timer · uso livre/);assert.match(C('deskOff','pt'),/Training Timer · uso livre/);})().catch(e=>{console.error(e);process.exit(1)});
 (async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
 for(const [width,height] of [[360,800],[390,844],[844,390],[1280,800]]){
  const page=await browser.newPage({viewport:{width,height},locale:'es-ES',serviceWorkers:'block'});let arrived=false,weight=null,revision=0,requests=[];
