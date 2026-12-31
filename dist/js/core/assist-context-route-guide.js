@@ -23,6 +23,8 @@ const issuer=/\b(?:emit\w*|exped\w*|aproba\w*|revis\w*|issue\w*|approv\w*|delivr
 const fees=/\b(?:tasa\w*|cuota\w*|pago\w*|fee\w*|payment\w*|cotisation\w*|gebuhr\w*)\b/u;
 const buyer=/\b(?:comprador\w*|cliente\w*|buyer\w*|customer\w*|acheteur\w*|kunde\w*|acquirent\w*|mamimili)\b|ผู้ซื้อ/u;
 const orders=/\b(?:pedido\w*|comanda\w*|order\w*|commande\w*|bestellung\w*|ordine|ordini|consulta\w*|inquir\w*|demande\w*|anfragen|order|tanong)\b|คำสั่งซื้อ|สอบถาม/u;
+const buyerSelf=/\b(?:como comprador\w*|as (?:a )?buyer|en tant qu acheteur|als kaufer|come acquirente|como cliente|aking mga binili)\b/u;
+const sellerRelation=/\b(?:de (?:los |las )?(?:comprador\w*|cliente\w*)|from (?:buyers?|customers?)|des? (?:acheteurs?|clients?)|von (?:kaufern?|kunden)|dei (?:clienti|acquirenti)|dos (?:compradores|clientes)|ng mamimili|como vendedor|as (?:a )?seller|pedido\w* recibido\w*|incoming orders)\b|คำสั่งซื้อที่ได้รับ|จากผู้ซื้อ/u;
 const video=/\b(?:video\w*|clip\w*|multimedia|content|contenido|contingut|contenu|inhalt|nilalaman)\b|วิดีโอ/u;
 const profile=/\b(?:perfil public\w*|public profile|profil public|offentlich\w* profil|profilo pubblico|perfil publico|pampublikong profile)\b|โปรไฟล์สาธารณะ/u;
 const charge=/\b(?:cargo puntual|cobr\w* puntual|one off charge|one time charge|factur\w* ponctuel\w*|einmalig\w* gebuhr|addebito singolo|cobranca pontual)\b/u;
@@ -35,10 +37,10 @@ export function contextualRouteGuide(text,ctx,{ready=releaseReady,fileSelected=f
  const club=s.type==='club',r=s.role,modules=new Set(s.modules||[]),verified=ctx.workspace?.verified===true,route=id=>Array.isArray(clubRoutes)&&clubRoutes.includes(id),allow=(ok,key)=>ok?key:'permission';
  if(!club&&s.type==='federacion'&&has(q,license)&&has(q,issuer)&&!has(q,fees))return allow(verified&&modules.has('licenses'),'federationLicense');
  if(!club&&s.type==='marca'&&has(q,product)&&has(q,publish)&&!has(q,profile))return allow(verified&&(modules.has('brand_catalog')||modules.has('seller_center'))&&modules.has('showcase'),'sellerPublish');
- if(!club&&s.type==='marca'&&has(q,orders)&&has(q,buyer))return allow(verified&&(modules.has('brand_orders')||modules.has('seller_center'))&&modules.has('showcase'),'sellerOrders');
+ if(!club&&s.type==='marca'&&has(q,orders)&&(has(q,buyer)||has(q,sellerRelation))&&has(q,sellerRelation)&&!has(q,buyerSelf))return allow(verified&&(modules.has('brand_orders')||modules.has('seller_center'))&&modules.has('showcase'),'sellerOrders');
  if(!club&&s.type==='media'&&has(q,video)&&has(q,publish))return allow(verified&&modules.has('content_center')&&modules.has('social'),'mediaVideo');
  if(!club&&s.type==='media'&&has(q,profile))return allow(modules.has('content_center')||modules.has('social'),'mediaProfile');
- if(has(q,accreditation)&&has(q,event)&&!has(q,/\b(?:qr|camara|camera|ticket\w*|entrada\w*|seal|sello)\b/)){
+ if(has(q,accreditation)&&has(q,event)&&!has(q,/\b(?:acreditacion profesional|professional credential)\b/)&&!has(q,/\b(?:qr|camara|camera|ticket\w*|entrada\w*|seal|sello)\b/)){
   const organizer=club?['direccion','coordinacion','secretaria'].includes(r)&&route('my-events'):verified&&modules.has('organizer_events');
   return !organizer?'permission':ready('eventFederationCredentialManual20239')?'eventAccreditation':'eventAccreditationOff';
  }
