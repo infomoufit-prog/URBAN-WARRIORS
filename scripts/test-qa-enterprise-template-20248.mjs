@@ -9,7 +9,9 @@ create schema auth;create schema kombax_commercial;create schema kombax_payments
 create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('app.actor',true),'')::uuid$$;
 create function auth.jwt() returns jsonb language sql stable as $$select jsonb_build_object('aal',current_setting('app.aal',true))$$;
 grant usage on schema auth to authenticated;
-create function public.app_kombax_es_platform_admin_v055() returns boolean language sql stable as $$select auth.uid()='${A}'$$;
+create function public.app_kombax_es_platform_admin_v055() returns boolean language sql stable as $$select auth.uid() in ('${A}'::uuid,'${D}'::uuid)$$;
+create table public.kombax_platform_admins(perfil_id uuid primary key,nivel text,activo boolean);
+insert into public.kombax_platform_admins values('${A}','owner',true),('${D}','admin',true);
 create table public.clubes(id uuid primary key,nombre text,activo boolean);
 create table public.kombax_solicitudes_alta(club_id uuid,tipo text,estado text);
 create table kombax_commercial.plan_benefits_r97(id uuid primary key,subject_type text,subject_id uuid,benefit_code text,plan_code text,starts_at timestamptz,ends_at timestamptz,source text);
@@ -36,6 +38,7 @@ const set=async(actor,aal,role='authenticated')=>exec(`reset role;set app.actor=
 const activate=(club=C,on=true,confirm=true)=>`select public.app_kx_chus_qa_enterprise_20248('${club}',${on},${confirm},'QA test') v`;
 await set(A,'aal1');await deny(activate(),/OWNER_AAL2_REQUIRED/);
 await set(X,'aal2');await deny(activate(),/OWNER_AAL2_REQUIRED/);
+await set(D,'aal2');await deny(activate(),/OWNER_AAL2_REQUIRED/);
 await set(A,'aal2','anon');await deny(activate(),/permission denied/);
 await set(A,'aal2','service_role');await deny(activate(),/permission denied/);
 await set(A,'aal2');await deny(activate(D),/QA_GRANT_INVALID/);await deny(activate(C,true,false),/QA_GRANT_INVALID/);
@@ -72,6 +75,7 @@ await exec('reset role');await exec('delete from kombax_payments.showcase_orders
 const status=(club=C)=>`select public.app_kx_chus_qa_enterprise_status_20248('${club}') v`;
 await set(A,'aal1');await deny(status(),/OWNER_AAL2_REQUIRED/);
 await set(X,'aal2');await deny(status(),/OWNER_AAL2_REQUIRED/);
+await set(D,'aal2');await deny(status(),/OWNER_AAL2_REQUIRED/);
 await set(A,'aal2','anon');await deny(status(),/permission denied/);
 await set(A,'aal2','service_role');await deny(status(),/permission denied/);
 await set(A,'aal2');eq((await q(status(D))).eligible,false);eq((await q(status())).plan_code,'premium');
@@ -79,4 +83,7 @@ await q(activate());eq((await q(status())).plan_code,'enterprise');
 await q(activate(C,false));eq((await q(status())).plan_code,'premium');
 await exec('reset role'); await exec(`update kombax_commercial.plan_benefits_r97 set source='changed' where id='${B}'`);
 await set(A,'aal2');eq((await q(status())).eligible,false);
+await exec('reset role');await exec(`update kombax_commercial.plan_benefits_r97 set source=null where id='${B}'`);await set(A,'aal2');await deny(activate(),/QA_BENEFIT_CHANGED/);eq((await q(status())).eligible,false);
+await exec('reset role');await exec(`update kombax_commercial.plan_benefits_r97 set source='synthetic-test-source',plan_code=null where id='${B}'`);await set(A,'aal2');await deny(activate(),/QA_BENEFIT_CHANGED/);eq((await q(status())).eligible,false);
+await exec('reset role');await exec(`update kombax_commercial.plan_benefits_r97 set plan_code='premium' where id='${B}';update public.kombax_platform_admins set activo=false where perfil_id='${A}'`);await set(A,'aal2');await deny(activate(),/OWNER_AAL2_REQUIRED/);await deny(status(),/OWNER_AAL2_REQUIRED/);
 console.log(checks+' QA synthetic assertions PASS');await db.close();

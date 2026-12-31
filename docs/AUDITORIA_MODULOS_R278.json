@@ -4135,12 +4135,12 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "b9eed5fb951cdeecd0362dbdab5d6acfa0335efdf23a4924231efc6023e8fd2c",
-      "lines": 525,
+      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66",
+      "lines": 534,
       "exports": [
         {
           "name": "renderPlatformAdmin",
-          "line": 442
+          "line": 451
         }
       ],
       "repositories": [
@@ -5800,7 +5800,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "b7febdf15cd2aaf56d504dbba6c0c6405a4614f22cf95094d10f515cfd4e11ca"
+      "sha256": "eefa74425d760b513e87cf7d2fee6c70254230447f3666c32e569328f24815ae"
     },
     {
       "path": "web/js/app.js",

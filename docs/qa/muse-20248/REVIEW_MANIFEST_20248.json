@@ -1,0 +1,209 @@
+{
+  "build": 20248,
+  "previous_build": 20247,
+  "review_base": "aff7a1516304a9d58362fe8c00b4baec029b99d2",
+  "source_review": "2a753042880e101024a3333121ea09d9a07d8c46",
+  "scope": "Owner-only complimentary QA Enterprise entitlement; exact club binding remains private; no automatic granting, billing, live ticketing/public promotion, real commerce, production DDL or deploy. 20247 flags preserved. Version sync and QA only.",
+  "local_review_evidence": {
+    "sql_synthetic_checks": 53,
+    "responsive_owner_route_viewports": [
+      360,
+      390,
+      768,
+      1280
+    ],
+    "knowledge_checks": 3141,
+    "javascript_files": 844,
+    "imports": 3067,
+    "native_scope_gates": 21,
+    "record_validation_gates": 21,
+    "r79_candidates": 5390,
+    "r79_unresolved": 0
+  },
+  "changed_files": [
+    {
+      "path": ".github/workflows/kx-integration-20248-review.yml",
+      "sha256": "c3444bdec81eb3e3ecedcc1f61033e980c0a4b04f50c7aec82fe1e62ff03d92c"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "5d560fc201a668eb9f55b13f5813af1e17ed4a463f6f5fd1f0e2ef964d109c2c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/child-safety.html",
+      "sha256": "eb91e073c9b6245db24e39f44791e1f25216cfed48e0d15134e6453eeea84d67"
+    },
+    {
+      "path": "android/app/src/main/assets/www/config.js",
+      "sha256": "439180affc6c87fb6cfdfb726f49ed89ed396e953ea9e09c485a4f3b2e98b07d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/delete-account.html",
+      "sha256": "06aa247b1ca7169ffa792d7bd94b57dfb70837dbbedf01775a7371813ceb4a6d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/directorio-deportivo.html",
+      "sha256": "81a2e7ba15b67a41aa67307d05b217b46e87041fb13390dffcec9eb97a5fe7a3"
+    },
+    {
+      "path": "android/app/src/main/assets/www/event-workspace.html",
+      "sha256": "d83732d1a6a4830a64f5090303d0a8240094aaa619cb467cb75352475f7cee97"
+    },
+    {
+      "path": "android/app/src/main/assets/www/index.html",
+      "sha256": "eefa74425d760b513e87cf7d2fee6c70254230447f3666c32e569328f24815ae"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/qa-enterprise-owner-copy.js",
+      "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/platform-admin.js",
+      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/qa-enterprise-owner.js",
+      "sha256": "a51fa67620ffe831ae41e4b1cdb37a623c7d9113eec9a4202e3e5cfa489966de"
+    },
+    {
+      "path": "android/app/src/main/assets/www/privacy.html",
+      "sha256": "69384c7572c3650ed76621ea9b3501584a7c2a95ad12100b3c0a2eaf87f28858"
+    },
+    {
+      "path": "android/app/src/main/assets/www/service-worker.js",
+      "sha256": "59467108ada118bc93875862d900c75b01e37de3dff637b6042ef0660250d11f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/terms.html",
+      "sha256": "6e3176d9cfa5a085adf0e431abbd355a59af9acb1030486d5d7ab03da967dac4"
+    },
+    {
+      "path": "android/app/src/main/java/com/urbanwarriors/app/MainActivity.java",
+      "sha256": "98848976d2c969f857e0d5c5e8441f745c70d167e863eba212a103a31558af69"
+    },
+    {
+      "path": "dist/child-safety.html",
+      "sha256": "eb91e073c9b6245db24e39f44791e1f25216cfed48e0d15134e6453eeea84d67"
+    },
+    {
+      "path": "dist/config.js",
+      "sha256": "439180affc6c87fb6cfdfb726f49ed89ed396e953ea9e09c485a4f3b2e98b07d"
+    },
+    {
+      "path": "dist/delete-account.html",
+      "sha256": "06aa247b1ca7169ffa792d7bd94b57dfb70837dbbedf01775a7371813ceb4a6d"
+    },
+    {
+      "path": "dist/directorio-deportivo.html",
+      "sha256": "81a2e7ba15b67a41aa67307d05b217b46e87041fb13390dffcec9eb97a5fe7a3"
+    },
+    {
+      "path": "dist/event-workspace.html",
+      "sha256": "d83732d1a6a4830a64f5090303d0a8240094aaa619cb467cb75352475f7cee97"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "eefa74425d760b513e87cf7d2fee6c70254230447f3666c32e569328f24815ae"
+    },
+    {
+      "path": "dist/js/i18n/qa-enterprise-owner-copy.js",
+      "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
+    },
+    {
+      "path": "dist/js/modules/platform-admin.js",
+      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66"
+    },
+    {
+      "path": "dist/js/ui/qa-enterprise-owner.js",
+      "sha256": "a51fa67620ffe831ae41e4b1cdb37a623c7d9113eec9a4202e3e5cfa489966de"
+    },
+    {
+      "path": "dist/privacy.html",
+      "sha256": "69384c7572c3650ed76621ea9b3501584a7c2a95ad12100b3c0a2eaf87f28858"
+    },
+    {
+      "path": "dist/service-worker.js",
+      "sha256": "59467108ada118bc93875862d900c75b01e37de3dff637b6042ef0660250d11f"
+    },
+    {
+      "path": "dist/terms.html",
+      "sha256": "6e3176d9cfa5a085adf0e431abbd355a59af9acb1030486d5d7ab03da967dac4"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.md",
+      "sha256": "16f70364496c2336a7a1fc0684463bece2432f24b4377cb0e81d0595fe2979f1"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.sql.template",
+      "sha256": "08befc3efe48db51ce7bf1571956bb2403d070696558345e186f0c57913a8834"
+    },
+    {
+      "path": "docs/AUDITORIA_MODULOS_R278.json",
+      "sha256": "3ae7e57cab7c4c936112f0896a8dcc6ac1322f83bbde24d43496d37aa9255823"
+    },
+    {
+      "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
+      "sha256": "6f92db1057a95b980b8668fa29e657683398078fa27b2905cec2bdeeb65f193b"
+    },
+    {
+      "path": "scripts/test-qa-enterprise-owner-browser-20248.cjs",
+      "sha256": "bcf77bc4ed0332fb6c03e3debb432ec86bfc7974ac3df32e0d42768ea42615c6"
+    },
+    {
+      "path": "scripts/test-qa-enterprise-template-20248.mjs",
+      "sha256": "32a981cbfa2a128b1229bdadaf69ae210c70fd650703b07aec712515eb48e806"
+    },
+    {
+      "path": "supabase/functions/health/index.ts",
+      "sha256": "bb009fb851ddc25e7576eb38ebb54d086e48f081fbcaf29e360d700d0d9e1741"
+    },
+    {
+      "path": "web/child-safety.html",
+      "sha256": "eb91e073c9b6245db24e39f44791e1f25216cfed48e0d15134e6453eeea84d67"
+    },
+    {
+      "path": "web/config.js",
+      "sha256": "439180affc6c87fb6cfdfb726f49ed89ed396e953ea9e09c485a4f3b2e98b07d"
+    },
+    {
+      "path": "web/delete-account.html",
+      "sha256": "06aa247b1ca7169ffa792d7bd94b57dfb70837dbbedf01775a7371813ceb4a6d"
+    },
+    {
+      "path": "web/directorio-deportivo.html",
+      "sha256": "81a2e7ba15b67a41aa67307d05b217b46e87041fb13390dffcec9eb97a5fe7a3"
+    },
+    {
+      "path": "web/event-workspace.html",
+      "sha256": "d83732d1a6a4830a64f5090303d0a8240094aaa619cb467cb75352475f7cee97"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "eefa74425d760b513e87cf7d2fee6c70254230447f3666c32e569328f24815ae"
+    },
+    {
+      "path": "web/js/i18n/qa-enterprise-owner-copy.js",
+      "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
+    },
+    {
+      "path": "web/js/modules/platform-admin.js",
+      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66"
+    },
+    {
+      "path": "web/js/ui/qa-enterprise-owner.js",
+      "sha256": "a51fa67620ffe831ae41e4b1cdb37a623c7d9113eec9a4202e3e5cfa489966de"
+    },
+    {
+      "path": "web/privacy.html",
+      "sha256": "69384c7572c3650ed76621ea9b3501584a7c2a95ad12100b3c0a2eaf87f28858"
+    },
+    {
+      "path": "web/service-worker.js",
+      "sha256": "59467108ada118bc93875862d900c75b01e37de3dff637b6042ef0660250d11f"
+    },
+    {
+      "path": "web/terms.html",
+      "sha256": "6e3176d9cfa5a085adf0e431abbd355a59af9acb1030486d5d7ab03da967dac4"
+    }
+  ]
+}

@@ -19,6 +19,9 @@ for(const width of [360,390,768,1280]){
   state.session={id:'qa-member',scope:'kombax',rol:'kombax',platform_admin:false};await renderPlatformAdmin();
  });
  assert.equal(await page.locator('#owner-clubs').count(),0);
+ await page.evaluate(async()=>{qa.state.session={id:'qa-global-admin',scope:'platform-admin',rol:'platform-admin',platform_admin:true,platform_level:'admin'};qa.aal2=true;await qa.renderPlatformAdmin();});
+ await page.locator('[data-owner-group="identities"]').click();await page.locator('[data-platform-club]').nth(0).click();await page.waitForSelector('.kx-platform-club-modal');assert.equal(await page.locator('[data-qa-enterprise-owner]').count(),0);assert.equal(await page.evaluate(()=>qa.reads),0);await page.locator('#modal-close').click();
+ await page.evaluate(()=>qa.aal2=false);
  await page.evaluate(async()=>{qa.state.session={id:'qa-owner',scope:'platform-admin',rol:'platform-admin',platform_admin:true,platform_level:'owner'};await qa.renderPlatformAdmin();});
  await page.locator('[data-owner-group="identities"]').click();
  const open=async other=>{await page.locator('[data-platform-club]').nth(other?1:0).click();await page.waitForSelector('.kx-platform-club-modal');};

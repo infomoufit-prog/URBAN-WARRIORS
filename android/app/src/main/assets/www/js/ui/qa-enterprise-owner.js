@@ -26,7 +26,7 @@ export async function mountQaEnterpriseOwner(el,{clubId,valid,read,write}){
   const checkLabel=node('label',null,'field full');const check=node('input');check.type='checkbox';check.required=true;checkLabel.append(check,document.createTextNode(' '+copy('confirm')));
   const actions=node('div',null,'row-actions');const cancel=node('button',copy('cancel'),'btn btn-ghost btn-sm');cancel.type='button';
   const submit=node('button',copy('submit'),'btn btn-primary btn-sm');submit.type='submit';submit.disabled=true;
-  const status=node('p',null,'muted');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  const status=node('p',null,'muted');status.dataset.qaPlanResult='true';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   actions.append(cancel,submit);form.append(reasonLabel,checkLabel,actions);section.append(launch,form,status);el.replaceChildren(section);
   launch.addEventListener('click',()=>{if(!still()||busy)return;form.hidden=false;form.style.display='grid';launch.hidden=true;launch.style.display='none';check.checked=false;submit.disabled=true;reason.focus();});
   cancel.addEventListener('click',()=>{if(busy)return;form.hidden=true;form.style.display='none';launch.hidden=false;launch.style.display='';check.checked=false;submit.disabled=true;});
@@ -41,7 +41,7 @@ export async function mountQaEnterpriseOwner(el,{clubId,valid,read,write}){
     if(reply?.ok!==true||String(reply.club_id)!==String(clubId)||reply.plan_code!==(enable?'enterprise':'premium')||reply.billing_activation_performed!==false||reply.sandbox_only!==true)throw Error('unconfirmed');
     if(!await refresh()){if(still())el.textContent=copy('unconfirmed');return;}
     if(still()){
-      const message=el.querySelector('[role=status]');
+      const message=el.querySelector('[data-qa-plan-result]');
       if(message)message.textContent=active.plan_code===(enable?'enterprise':'premium')?copy('saved'):copy('unconfirmed');
     }
    }catch{
