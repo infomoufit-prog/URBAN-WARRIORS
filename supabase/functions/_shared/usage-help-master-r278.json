@@ -734,8 +734,8 @@
         },
         {
           "path": "web/js/modules/nutrition-20236.js",
-          "line": 221,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "line": 227,
+          "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
@@ -2409,7 +2409,8 @@
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
         "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
-        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado."
+        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado.",
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2504,7 +2505,7 @@
         {
           "path": "web/js/modules/nutrition-20236.js",
           "line": 106,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
@@ -2523,8 +2524,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 129,
+          "sha256": "594d52d8ab2ff8a6af302732f462d5e3aba4cc4a4b50d8d475247e1dd66769b0"
         }
       ],
       "review_status": "source_reviewed"
@@ -2723,8 +2724,8 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 103,
-          "sha256": "6d70bba5dff9269dcd3eb664b3dbadfc2ca98e3cf1a8f169c7a20bac978ea837"
+          "line": 104,
+          "sha256": "6ee7ab899b0d48bb542087f8338d1fb30cd128c54a3b11d3e51fddf332f78e91"
         },
         {
           "path": "web/js/modules/kombax-home.js",
@@ -2815,7 +2816,8 @@
         "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
-        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar."
+        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2923,7 +2925,7 @@
         {
           "path": "web/js/modules/nutrition-20236.js",
           "line": 106,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
@@ -2942,8 +2944,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 129,
+          "sha256": "594d52d8ab2ff8a6af302732f462d5e3aba4cc4a4b50d8d475247e1dd66769b0"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -3065,7 +3067,7 @@
         },
         {
           "path": "web/js/modules/competition-preparation.js",
-          "sha256": "86956714a0f354200824d06ee55051fb7c53896c643c825d9c76a31be3a08c15",
+          "sha256": "fa5838f0d94f77459285aaca6d830813f4485e0f78701375b4421ed2a1f03e62",
           "line": 82
         },
         {
@@ -4372,7 +4374,7 @@
         {
           "path": "web/js/modules/nutrition-20236.js",
           "line": 106,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c"
         },
         {
           "path": "web/js/core/assist-credential-guide-20239.js",

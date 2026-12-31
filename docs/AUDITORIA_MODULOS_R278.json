@@ -787,7 +787,7 @@
     },
     {
       "path": "web/js/modules/competition-preparation.js",
-      "sha256": "86956714a0f354200824d06ee55051fb7c53896c643c825d9c76a31be3a08c15",
+      "sha256": "fa5838f0d94f77459285aaca6d830813f4485e0f78701375b4421ed2a1f03e62",
       "lines": 127,
       "exports": [
         {
@@ -3636,8 +3636,8 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "6d70bba5dff9269dcd3eb664b3dbadfc2ca98e3cf1a8f169c7a20bac978ea837",
-      "lines": 245,
+      "sha256": "6ee7ab899b0d48bb542087f8338d1fb30cd128c54a3b11d3e51fddf332f78e91",
+      "lines": 246,
       "exports": [
         {
           "name": "renderManagedProfileHub",
@@ -3987,8 +3987,8 @@
     },
     {
       "path": "web/js/modules/nutrition-20236.js",
-      "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40",
-      "lines": 240,
+      "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c",
+      "lines": 246,
       "exports": [
         {
           "name": "openNutritionDiary",
@@ -4012,6 +4012,8 @@
         "../core/commerce-context-guard.js",
         "../core/utils.js",
         "../ui/components.js",
+        ",",
+        ",r.date_from,{type:",
         ",",
         ",from,{type:",
         "),b=fd.get("
@@ -6153,7 +6155,7 @@
     },
     {
       "path": "web/js/ui/managed-profile-navigation.js",
-      "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+      "sha256": "594d52d8ab2ff8a6af302732f462d5e3aba4cc4a4b50d8d475247e1dd66769b0"
     },
     {
       "path": "web/js/ui/workspace-overview.js",

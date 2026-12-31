@@ -62,7 +62,7 @@
         {
           "path": "web/js/modules/managed-profile-hub.js",
           "line": 13,
-          "sha256": "6d70bba5dff9269dcd3eb664b3dbadfc2ca98e3cf1a8f169c7a20bac978ea837"
+          "sha256": "6ee7ab899b0d48bb542087f8338d1fb30cd128c54a3b11d3e51fddf332f78e91"
         }
       ],
       "review_status": "source_reviewed"
@@ -2580,12 +2580,13 @@
       "id": "review-20236-nutrition-member",
       "guide_id": "member-profile",
       "title": "Mi alimentación y nutrición privada de alumno adulto",
-      "keywords": "nutrición alimentación dieta diario peso personal alimentos cantidad actividad objetivo informe calendario",
+      "keywords": "nutrición alimentación dieta diario peso personal alimentos cantidad actividad objetivo informe calendario control de peso general historial kg",
       "meaning": "Diario voluntario personal privado, no consejo médico; solo con capacidad habilitada.",
       "steps": [
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
-        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
       ],
       "checks": [
         "No se publican registros personales ni de menores.",
@@ -2595,7 +2596,7 @@
         {
           "path": "web/js/modules/nutrition-20236.js",
           "line": 106,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
@@ -2609,8 +2610,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 129,
+          "sha256": "594d52d8ab2ff8a6af302732f462d5e3aba4cc4a4b50d8d475247e1dd66769b0"
         }
       ],
       "review_status": "source_reviewed"
@@ -2619,12 +2620,13 @@
       "id": "review-20236-nutrition-competitor",
       "guide_id": "profile-public",
       "title": "Mi alimentación y nutrición del Competidor adulto",
-      "keywords": "competidor nutrición alimentación peso personal diario calendario ejercicio informe privado preparación",
+      "keywords": "competidor nutrición alimentación peso personal diario calendario ejercicio informe privado preparación control de peso general historial kg",
       "meaning": "Diario privado distinto de la ficha deportiva pública, solo para el titular adulto elegible y con capacidad habilitada.",
       "steps": [
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
-        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento."
+        "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
       ],
       "checks": [
         "Verifica identidad Competidor propia; otros perfiles no adquieren acceso.",
@@ -2634,7 +2636,7 @@
         {
           "path": "web/js/modules/nutrition-20236.js",
           "line": 106,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",
@@ -2648,8 +2650,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 129,
+          "sha256": "594d52d8ab2ff8a6af302732f462d5e3aba4cc4a4b50d8d475247e1dd66769b0"
         }
       ],
       "review_status": "source_reviewed"
@@ -2671,8 +2673,8 @@
       "sources": [
         {
           "path": "web/js/modules/nutrition-20236.js",
-          "line": 221,
-          "sha256": "8b0f80ab2b5734e7a9ebfc6fabe6b85680dc54922c28f8d41fb316c24da9ae40"
+          "line": 227,
+          "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c"
         },
         {
           "path": "web/js/modules/nutrition-report-explorer.js",

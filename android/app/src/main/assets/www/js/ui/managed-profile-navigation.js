@@ -1,3 +1,4 @@
+import {nutritionCopy as nutritionNavCopy} from '../i18n/nutrition-copy-20236.js';
 import {t} from '../i18n/index.js';
 import {accountCenterCopy} from '../i18n/r283-workspace-copy.js';
 import {accessCopy} from '../i18n/r281-access-copy.js';
@@ -114,6 +115,7 @@ export function managedNavigationHtml({profile={},modules=[],allowed=()=>true,ac
   const button=(item)=>{
     const m=item.id;
     const isAvailable=item.available;
+    if(m==='nutrition'&&isAvailable)return `<button class="nav-item nav-club-item kx-profile-module-link kx-premium-nav-link kx-nutrition-nav-highlight" type="button" data-module="nutrition"><span class="kx-nutrition-nav-symbol" aria-hidden="true">🥗</span><span class="kx-premium-nav-link-copy"><b>${esc(label(m))}</b><small>${esc(nutritionNavCopy('nutritionBenefit'))}</small></span><i class="kx-nutrition-led" aria-hidden="true"></i></button>`;
     return `<button class="nav-item nav-club-item kx-profile-module-link kx-premium-nav-link ${isAvailable?'':'kx-premium-nav-preview'}" type="button" data-module="${esc(m)}"${isAvailable?'':` aria-description="${esc(item.reason)}"`}><span aria-hidden="true">${icon(DEFAULT_ICONS[m]||'layers',{size:18})}</span><span class="kx-premium-nav-link-copy"><b>${esc(item.explore?'Explorar Showcase':label(m))}</b>${isAvailable?'':`<small>${esc(item.reason)}</small>`}</span></button>`;
   };
   const privateModules=(ids)=>ids.filter(m=>source.has(m)&&allowed(m)&&actionable.has(m)&&canOpen(m)).map(m=>({id:m,available:true,reason:''}));

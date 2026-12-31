@@ -1,3 +1,4 @@
+import {nutritionCopy as nutritionNavCopy} from '../i18n/nutrition-copy-20236.js';
 import {qrReaderAvailable} from '../core/qr-reader-center-model.js';
 import {qrReaderCenterCopy} from '../i18n/qr-reader-center-copy.js';
 import {accountContextChanged} from '../core/account-context.js';
@@ -190,8 +191,9 @@ export function shell(navItems,active,mobileItems=[]){
     if(n.id==='conversations')return messagingNavHtml({active:active===n.id});
     const product=['social','group-messaging','discover'].includes(n.id);
     const caption=n.id==='group-messaging'?String(n.caption||''):n.id==='social'?t('social.features.community'):t('social.discoveryNavSubtitle');
-    const body=product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id==='profile'?t('navigation.routes.profile'):n.id==='dashboard'?accountCenterCopy('home'):n.label)}</b>`;
-    return `<button type="button" class="nav-item nav-primary ${product?'kx-product-direct':''} ${n.id==='profile'?'kx-context-profile-link':''} ${active===n.id?'active':''}" data-nav="${esc(n.id)}"${active===n.id?' aria-current="page"':''}>${body}</button>`;
+    const nutrition=n.id==='nutrition';
+    const body=nutrition?`<span class="kx-nutrition-nav-symbol" aria-hidden="true">🥗</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(nutritionNavCopy('nutritionBenefit'))}</small></span><i class="kx-nutrition-led" aria-hidden="true"></i>`:product?`<span aria-hidden="true">${n.icon}</span><span class="club-nav-copy"><b>${esc(n.label)}</b><small>${esc(caption)}</small></span><i class="club-nav-chevron" aria-hidden="true">${icon('chevronRight',{size:17})}</i>`:`<span>${n.icon}</span><b>${esc(n.id==='profile'?t('navigation.routes.profile'):n.id==='dashboard'?accountCenterCopy('home'):n.label)}</b>`;
+    return `<button type="button" class="nav-item nav-primary ${product?'kx-product-direct':''} ${nutrition?'kx-nutrition-nav-highlight':''} ${n.id==='profile'?'kx-context-profile-link':''} ${active===n.id?'active':''}" data-nav="${esc(n.id)}"${active===n.id?' aria-current="page"':''}>${body}</button>`;
   }).join('');
   const productAccordion=({key,parentId,privateId,exploreLabel,privateLabel,accent})=>{
     const parent=byId.get(parentId);if(!parent)return '';

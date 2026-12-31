@@ -169,3 +169,15 @@
 .kx-nutrition .nut-pdf-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
 .kx-nutrition .nut-pdf-options .nut-check{min-height:44px;align-items:center;margin:0;padding:6px;cursor:pointer}
 @media (max-width:430px){.kx-nutrition .nut-pdf-source-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Personal nutrition is an account benefit, not a commerce upsell. Steady LED, no animation. */
+.nav-item.kx-nutrition-nav-highlight{display:flex;align-items:center;gap:10px;background:linear-gradient(125deg,#142c24,#172021)!important;border:1px solid #477f64!important;border-left:3px solid #72e6a1!important;border-radius:12px;color:#f4fff8!important;box-shadow:0 0 12px #61d99c29;min-height:58px;padding:8px 10px;text-align:left;overflow:hidden}
+.nav-item.kx-nutrition-nav-highlight:hover,.nav-item.kx-nutrition-nav-highlight:focus-visible,.nav-item.kx-nutrition-nav-highlight.active{background:#234235!important;box-shadow:0 0 0 2px #72e6a177;outline-offset:2px}
+.kx-nutrition-nav-highlight .kx-nutrition-nav-symbol{display:grid;place-items:center;flex:0 0 34px;height:34px;background:#1d4434;border:1px solid #4d8f6d;border-radius:10px;font-size:19px}
+.kx-nutrition-nav-highlight .club-nav-copy,.kx-nutrition-nav-highlight .kx-premium-nav-link-copy{flex:1;min-width:0;display:grid;gap:3px;white-space:normal;overflow-wrap:anywhere}
+.kx-nutrition-nav-highlight b{color:#f4fff8!important;line-height:1.15}.kx-nutrition-nav-highlight small{display:block;color:#b8d9c4!important;font-size:10px;line-height:1.2}.kx-nutrition-led{width:7px;height:7px;border-radius:50%;background:#83efa9;box-shadow:0 0 9px #83efa9;flex:none}
+.nut-weight-panel .nut-card{margin-bottom:14px}.nut-weight-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.nut-weight-overview>div{border:1px solid #43745c;background:linear-gradient(135deg,#14251d,#172321);border-radius:14px;padding:14px;display:grid;gap:5px;min-width:0}.nut-weight-overview strong{font-size:clamp(23px,5vw,36px);font-weight:750;color:#c0f6ce;overflow-wrap:anywhere;letter-spacing:-.03em}.nut-weight-overview small,.nut-weight-overview span{color:#d7e6dc;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.nut-weight-panel .nut-chart{max-width:760px;margin:auto}.nut-weight-panel .nut-log{border-left:3px solid #5ecb8a}
+@media(max-width:390px){.nut-weight-overview{gap:7px}.nut-weight-overview>div{padding:10px}.nut-weight-overview strong{font-size:23px}}
+.kx-nutrition .nut-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.kx-nutrition .nut-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.kx-nutrition .nut-tab{min-height:44px;line-height:1.2;font-size:.83rem}}
+@media(forced-colors:active){.nav-item.kx-nutrition-nav-highlight{border:2px solid ButtonText!important;color:ButtonText!important;box-shadow:none}.kx-nutrition-led{outline:2px solid ButtonText}.kx-nutrition-nav-highlight b,.kx-nutrition-nav-highlight small{color:ButtonText!important}}

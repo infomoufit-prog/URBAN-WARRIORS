@@ -59,6 +59,7 @@ const ACTIONABLE=new Set(['nutrition','migration_preparation','activation_checkl
 
 function capabilitySet(rows=[]){return new Set(rows.map(x=>x.clave||x.capacidad_clave).filter(Boolean));}
 function moduleAllowed(module,caps,profile){
+  if(module==='nutrition')return profile?.tipo==='competidor'&&profile.estado==='activo'&&String(profile.perfil_id||'')===String(state.session?.id||'')&&Boolean(state.session?.id&&!state.session.support_mode)&&releaseReady('nutrition20236');
   if(module==='profile_archive')return caps.has('profile.archive.owner_manage')&&!state.session?.support_mode;
   if(module==='seller_center')return ['marca','federacion','media','competidor','profesional'].includes(profile?.tipo);
   if(module==='social')return !['suspendido','cerrado'].includes(profile.estado); // Reading Social is free; publishing remains server-authorized.
@@ -111,7 +112,7 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
     if(['marca','federacion'].includes(profile.tipo)&&profile.id===profileId&&!state.session?.support_mode&&await backend.globalReadRpc('app_kx_profile_docs_allowed',{p_profile_id:profile.id}).catch(()=>false)===true)caps.add('profile.archive.owner_manage');
     const connectType=profile.tipo==='federacion'?'federation':profile.tipo==='profesional'&&caps.has('events.public.organize')?'event_organizer':null;
 
-    const modules=mergeModules(mergeModules(workspace?.modules,requiredIdentityModules(profile.tipo,caps)),['social','events','showcase','discover']).filter(m=>m!=='nutrition'||(profile.tipo==='competidor'&&releaseReady('nutrition20236')));const boundaries=workspace?.boundaries||{};
+    const modules=mergeModules(mergeModules(workspace?.modules,requiredIdentityModules(profile.tipo,caps)),['social','events','showcase','discover']).filter(m=>m!=='nutrition'||moduleAllowed(m,caps,profile));const boundaries=workspace?.boundaries||{};
     const [presentation,summary]=await Promise.all([workspacePresentation(profile).catch(()=>({unavailable:true})),loadWorkspaceSummary(profile,workspace)]);
     if(!currentRender())return;
     if(!profile.id||String(profile.id)!==String(profileId))throw new Error(t('profile.contextual.unavailable'));
