@@ -21,7 +21,7 @@ try{
  create table tutores_socios(club_id uuid,tutor_perfil_id uuid,socio_id uuid,parentesco text,contacto_principal boolean,unique(club_id,tutor_perfil_id,socio_id));
  create table notificaciones(club_id uuid,perfil_id uuid,clave text,tipo text,titulo text,cuerpo text,ruta text,datos jsonb,creada_por uuid);
  create unique index notification_key on notificaciones(club_id,perfil_id,clave) where clave is not null and perfil_id is not null;
- create function tiene_rol_club(uuid,variadic text[]) returns boolean language sql as $$select auth.uid()='${u}'::uuid$$;
+ create function tiene_rol_club(uuid,variadic text[]) returns boolean language sql as $$select auth.uid()='${u}'::uuid and $1='${club}'::uuid$$;
  create function puede_ver_socio(uuid) returns boolean language sql as $$select exists(select 1 from public.socios s where s.id=$1 and (s.perfil_id=auth.uid() or auth.uid()='${u}' or exists(select 1 from public.tutores_socios t where t.socio_id=s.id and t.tutor_perfil_id=auth.uid())))$$;
  insert into socios(id,club_id,perfil_id,nombre,apellidos,fecha_nacimiento,email,estado) values('${member}','${club}','${u}','QA','Member','1990-01-01','qa@example.invalid','activo');
  insert into disciplinas values('${d1}','${club}',true),('${d2}','${club}',true);
@@ -56,7 +56,7 @@ try{
  await no(()=>call('member.save.batch',{...payload,enrollments:[{disciplina_id:d2,grupo_id:g3,grado_id:id(40)}]}),/GRADE_DISCIPLINE_MISMATCH/);
  await db.exec(`insert into grupos values('${id(41)}','${club}','${d1}',true,0)`);
  await no(()=>call('member.save.batch',{...payload,enrollments:[{disciplina_id:d1,grupo_id:id(41)}]}),/GROUP_FULL/);
- await no(()=>call('member.save.batch',{...payload,club_id:id(99)}),/CONTEXT_MISMATCH/);
+ await no(()=>call('member.save.batch',{...payload,club_id:id(99)}),/MEMBER_ADMIN_REQUIRED/);
  await as(parent);await no(()=>call('member.save.batch',payload),/ADMIN_REQUIRED/);
  for(const child of [child1,child2]){
   const requested=await call('enrollment.request.batch',{club_id:club,socio_id:child,enrollments:selection});
@@ -73,9 +73,22 @@ try{
  await no(()=>call('enrollment.request.batch',{club_id:club,socio_id:child1,enrollments:selection}),/AUTHORIZED_TUTOR_REQUIRED/);
  const newChild=async(name)=>(await db.query(`select app_crear_preinscripcion($1,'menor',$2,'QA',(current_date-interval '7 years')::date,'Mother','parent@example.invalid','',null,null,null,'Mother',null) id`,[club,name])).rows[0].id;
  const new1=await newChild('New A'),new2=await newChild('New B');ok('same parent email can register different children',new1!==new2);
+ await no(()=>newChild('New A'),/KOMBAX_DUPLICATE_PENDING_PRE_ENROLLMENT/);
+ const pending=(await db.query('select estado,disciplina_id,grupo_id,tarifa_id from preinscripciones where id=$1',[new1])).rows[0];ok('basic child remains pending and unassigned',pending.estado==='enviada'&&pending.disciplina_id===null&&pending.grupo_id===null&&pending.tarifa_id===null);
+ await no(()=>db.query('select app_aprobar_preinscripcion($1)',[new1]),/No tienes permiso/);
+ await db.query('insert into clubes values($1,true)',[id(99)]);await db.query('insert into grupos values($1,$2,$3,true,20)',[id(98),id(99),d1]);
+ await no(()=>db.query(`select app_crear_preinscripcion($1,'menor','Foreign','QA',(current_date-interval '7 years')::date,'Mother','parent@example.invalid','',$2,$3,null,'Mother',null)`,[club,d1,id(98)]),/Grupo no disponible/);
+ await no(()=>db.query(`select app_crear_preinscripcion($1,'menor','Older','QA',(current_date-interval '17 years')::date,'Mother','parent@example.invalid','',null,null,null,'Mother',null)`,[club]),/KOMBAX_ADULT_MUST_USE_ADULT_FLOW/);
+ const foreignRequest=(await db.query(`select app_crear_preinscripcion($1,'menor','Foreign club','QA',(current_date-interval '7 years')::date,'Mother','parent@example.invalid','',null,null,null,'Mother',null) id`,[id(99)])).rows[0].id;
+ await as(u);await no(()=>db.query('select app_aprobar_preinscripcion($1)',[foreignRequest]),/No tienes permiso/);await as(parent);
+
+
  await as(u);const newIds=[];for(const req of [new1,new2])newIds.push((await db.query('select app_aprobar_preinscripcion($1) id',[req])).rows[0].id);
  ok('new children each gain authorized parent',(await db.query('select count(*)::int n from tutores_socios where tutor_perfil_id=$1',[parent])).rows[0].n===3);
  ok('new children not same ficha',newIds[0]!==newIds[1]);
+ ok('basic approval leaves no sport assignments',(await links(newIds[0])).length===0&&(await links(newIds[1])).length===0);
+ ok('idempotent approval keeps same basic ficha',(await db.query('select app_aprobar_preinscripcion($1) id',[new1])).rows[0].id===newIds[0]);
+
  await as(parent);const requests=await call('enrollment.request.batch',{club_id:club,socio_id:newIds[0],enrollments:selection});
  await as(u);for(const r of requests.data.request_ids)await db.query('select app_aprobar_preinscripcion($1)',[r]);
  ok('new child can join three groups',(await links(newIds[0])).length===3);

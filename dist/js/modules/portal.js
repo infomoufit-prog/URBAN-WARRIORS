@@ -16,6 +16,7 @@ import { brandHero } from '../ui/brand-hero.js';
 import {mountMemberEnrollmentPicker} from '../ui/member-enrollment-picker.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
+import {validateBirthDate} from '../core/account-birth-date.js';
 import {accountContextKey} from '../core/account-context.js';
 import {selectApprovedMember,isOwnStudent} from '../core/private-membership-context.js';
 import { esc, dateFmt, money, isoDate, weekRange, sortSessionsForWeek, humanError } from '../core/utils.js';
@@ -179,7 +180,10 @@ export async function renderPortalRequests(){
     const requestNotifs=notifs.filter(n=>n.tipo==='inscripcion').slice(0,12).map(n=>quickRow(icon('userPlus'),n.titulo,n.cuerpo||'',badge(n.leida?'Revisada':'Nueva',n.leida?'neutral':'warn'))).join('');
     setMainHtml(`${members.length?profileSwitcher(members,member?.id):''}${pageHeader('Solicitudes','Amplía tu actividad o añade un menor',`${member?'<button class="btn btn-primary" id="request-sport">'+esc(PC(9))+'</button>':''}${family?'<button class="btn btn-ghost" id="request-minor">'+esc(PC(7))+'</button>':''}`,'Mi cuenta')}${card('Matrículas activas',active||empty('Sin matrículas activas'))}${card('Estado y avisos de solicitudes',requestNotifs||empty('Sin novedades','Las resoluciones y cambios de estado de las solicitudes se muestran mediante notificaciones del club.'))}`);
     memberBind(members,renderPortalRequests);
-    const relationFields=[{name:'disciplina_id',label:'Disciplina',type:'select',required:true,options:options(disciplines.filter(d=>d.activa))},{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo),g=>`${disciplines.find(d=>d.id===g.disciplina_id)?.nombre||''} · ${g.nombre}`)},{name:'tarifa_id',label:'Tarifa',type:'select',options:options(tariffs.filter(t=>t.activa),t=>`${t.nombre} · ${money(t.importe)}`)}];
+    // The existing pre-enrollment contract permits unassigned sport/group/tariff.
+    const requestClub=String(state.session?.club_id||''),requestScope=portalScope();
+    const availableDiscipline=disciplines.filter(d=>d.activa&&String(d.club_id)===requestClub),availableGroup=groups.filter(g=>g.activo&&String(g.club_id)===requestClub),availableTariff=tariffs.filter(t=>t.activa&&String(t.club_id)===requestClub);
+    const relationFields=[{name:'disciplina_id',label:'Disciplina',type:'select',placeholder:PC(13),options:options(availableDiscipline)},{name:'grupo_id',label:'Grupo',type:'select',placeholder:PC(13),options:[]},{name:'tarifa_id',label:'Tarifa',type:'select',placeholder:PC(13),options:options(availableTariff,t=>`${t.nombre} · ${money(t.importe)}`)}];
     document.getElementById('request-sport')?.addEventListener('click',()=>{
       if(!member)return;let selection=()=>[];
       const modal=openForm({title:'Solicitar disciplinas y grupos',subtitle:`${member.nombre} ${member.apellidos||''} · solo para este alumno. Cada solicitud requiere aprobación del club.`,fields:[{name:'tarifa_id',label:'Tarifa',type:'select',options:options(tariffs.filter(t=>t.activa))}],submitText:'Enviar solicitudes',onSubmit:async v=>{
@@ -188,7 +192,20 @@ export async function renderPortalRequests(){
       }});
       selection=mountMemberEnrollmentPicker(modal.form,{disciplines,groups,enrollments,memberId:member.id});
     });
-    document.getElementById('request-minor')?.addEventListener('click',()=>openForm({title:PC(7),subtitle:PC(8),fields:[{name:'nombre',label:'Nombre del menor',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date'},{name:'parentesco',label:'Parentesco',required:true},{name:'telefono',label:'Teléfono de contacto',required:true,value:state.session?.telefono||''},...relationFields,{name:'observaciones',label:'Observaciones',type:'textarea',full:true}],submitText:'Enviar solicitud',onSubmit:async v=>{assertMember();await repos.portal.requestMinor({...v,tutor_nombre:`${state.session?.nombre||''} ${state.session?.apellidos||''}`.trim(),tutor_email:state.session?.email||''});toast('Solicitud del menor enviada');await renderPortalRequests();}}));
+    document.getElementById('request-minor')?.addEventListener('click',()=>{
+      if(requestScope!==portalScope()||state.session?.rol!=='familia')return;
+      const modal=openForm({title:PC(7),subtitle:PC(8),fields:[{name:'nombre',label:'Nombre del menor',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date',required:true,max:isoDate()},{name:'parentesco',label:'Parentesco',required:true},{name:'telefono',label:'Teléfono de contacto',required:true,value:state.session?.telefono||''},...relationFields,{name:'observaciones',label:'Observaciones',type:'textarea',full:true}],submitText:'Enviar solicitud',closeOnlyOwned:true,onSubmit:async v=>{
+        assertMember();if(requestScope!==portalScope()||state.session?.rol!=='familia')throw new Error('KOMBAX_CONTEXT_CHANGED');
+        const birth=validateBirthDate(v.fecha_nacimiento);if(birth.age>=16)throw new Error(PC(14));
+        const discipline=v.disciplina_id||null,group=v.grupo_id||null,tariff=v.tarifa_id||null;
+        if((discipline&&!availableDiscipline.some(d=>d.id===discipline))||(group&&!availableGroup.some(g=>g.id===group&&g.disciplina_id===discipline))||(tariff&&!availableTariff.some(t=>t.id===tariff)))throw new Error(PC(16));
+        await repos.portal.requestMinor({...v,fecha_nacimiento:birth.value,disciplina_id:discipline,grupo_id:group,tarifa_id:tariff,tutor_nombre:`${state.session?.nombre||''} ${state.session?.apellidos||''}`.trim(),tutor_email:state.session?.email||''});
+        if(requestScope!==portalScope()||state.session?.rol!=='familia')return;toast(PC(15));await renderPortalRequests();
+      }});
+      const discipline=modal.form.elements.disciplina_id,group=modal.form.elements.grupo_id;
+      const refreshGroups=()=>{const previous=group.value,rows=availableGroup.filter(g=>g.disciplina_id===discipline.value);group.replaceChildren(new Option(PC(13),''));rows.forEach(g=>group.add(new Option(g.nombre,g.id)));group.disabled=!discipline.value||!rows.length;if(rows.some(g=>g.id===previous))group.value=previous;};
+      discipline.addEventListener('change',refreshGroups);refreshGroups();
+    });
   }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Solicitudes')} ${empty('No se pudieron cargar las solicitudes',humanError(e))}`)}
 }
 
