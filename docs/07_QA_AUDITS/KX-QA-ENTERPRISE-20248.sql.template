@@ -100,4 +100,19 @@ drop trigger if exists kx_chus_qa_event_delegate_20248 on public.kombax_evento_e
 create trigger kx_chus_qa_event_delegate_20248 before insert or update on public.kombax_evento_entidades for each row execute function kx_qa_enterprise_private.event_delegate_guard_20248();
 drop trigger if exists kx_chus_qa_provider_delegate_20248 on public.kombax_showcase_gestores;
 create trigger kx_chus_qa_provider_delegate_20248 before insert or update on public.kombax_showcase_gestores for each row execute function kx_qa_enterprise_private.provider_delegate_guard_20248();
+-- Revoke explicit QA provider delegation when the actor ceases to be an active
+-- member of this exact tester tenant; this avoids stale external club access.
+create or replace function kx_qa_enterprise_private.member_leave_guard_20248()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare c constant uuid:='__QA_CLUB_UUID__';
+begin
+ if old.club_id=c and not exists(select 1 from public.miembros_club mc where mc.club_id=c and mc.perfil_id=old.perfil_id and mc.activo) then
+  update public.kombax_showcase_gestores g set activo=false
+  where g.perfil_id=old.perfil_id and g.activo and exists(select 1 from public.kombax_showcase_marcas m where m.id=g.marca_id and m.club_id=c);
+ end if;
+ return null;
+end $$;
+revoke all on function kx_qa_enterprise_private.member_leave_guard_20248() from public,anon,authenticated,service_role;
+drop trigger if exists kx_chus_qa_membership_guard_20248 on public.miembros_club;
+create trigger kx_chus_qa_membership_guard_20248 after update or delete on public.miembros_club for each row execute function kx_qa_enterprise_private.member_leave_guard_20248();
 commit;

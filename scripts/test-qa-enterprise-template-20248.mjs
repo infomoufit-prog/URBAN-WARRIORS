@@ -54,6 +54,9 @@ await deny(`insert into public.kombax_evento_entidades values('${E}',true,'acept
 await exec(`insert into public.kombax_evento_entidades values('${E}',true,'aceptada','${C}')`);checks++;
 await deny(`insert into public.kombax_showcase_gestores values('${P}','${X}',true)`,/QA_EXTERNAL_MANAGER_DISABLED/);
 await exec(`insert into public.kombax_showcase_gestores values('${P}','${A}',true)`);checks++;
+await exec(`update public.miembros_club set activo=false where club_id='${C}' and perfil_id='${A}'`);eq(await q(`select activo v from public.kombax_showcase_gestores where marca_id='${P}' and perfil_id='${A}'`),false);
+await deny(`update public.kombax_showcase_gestores set activo=true where marca_id='${P}' and perfil_id='${A}'`,/QA_EXTERNAL_MANAGER_DISABLED/);
+await exec(`update public.miembros_club set activo=true where club_id='${C}' and perfil_id='${A}'`);
 await set(A,'aal2');eq((await q(activate(C,false))).plan_code,'premium');
 await exec('reset role');eq(await q('select count(*)::int v from kx_qa_enterprise_private.audit_20248'),2);
 await exec(`insert into kombax_payments.connected_accounts values('${C}','club','${C}',true,true)`);
