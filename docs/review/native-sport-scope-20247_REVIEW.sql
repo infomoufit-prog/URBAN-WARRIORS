@@ -144,6 +144,8 @@ DECLARE r kx_enrollment_sheet_private.records; v jsonb; ts timestamptz:=now(); p
 BEGIN
  IF auth.uid() IS NULL OR kx_event_publication_private.session_live() IS NOT TRUE OR p_sport_public IS NULL OR p_sport_private_portrait IS NULL OR p_sport_portrait IS NULL OR (p_sport_portrait AND (NOT p_sport_public OR NOT p_sport_private_portrait)) THEN RAISE EXCEPTION 'ENROLLMENT_SPORT_CHOICE_REQUIRED';END IF;
  r:=kx_enrollment_sheet_private.guest_record(p_token);
+ -- Serialize new decisions with existing member portrait upload/attest and public-extra writes.
+ PERFORM pg_advisory_xact_lock(hashtextextended(r.socio_id::text,742));
  SELECT * INTO s FROM public.socios WHERE id=r.socio_id AND club_id=r.club_id AND estado='activo' FOR UPDATE;
  IF NOT FOUND THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
  SELECT * INTO r FROM kx_enrollment_sheet_private.records WHERE id=r.id AND state='pending' AND expires_at>now() AND token_hash=encode(sha256(convert_to(p_token,'UTF8')),'hex') FOR UPDATE;

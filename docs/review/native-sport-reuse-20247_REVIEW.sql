@@ -196,6 +196,9 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE b kx_enrollment_sheet_private.sport_bindings_20247; gid uuid;
 BEGIN
  IF auth.uid() IS NULL OR kx_event_publication_private.session_live() IS NOT TRUE OR p_scope IS NULL OR p_scope NOT IN ('basic_public','private_portrait','public_portrait') THEN RAISE EXCEPTION 'NOT_AUTHORIZED';END IF;
+ SELECT * INTO b FROM kx_enrollment_sheet_private.sport_bindings_20247 WHERE record_id=p_record AND account_id=auth.uid();
+ IF NOT FOUND THEN RAISE EXCEPTION 'NOT_AUTHORIZED';END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended(b.socio_id::text,742));
  SELECT * INTO b FROM kx_enrollment_sheet_private.sport_bindings_20247 WHERE record_id=p_record AND account_id=auth.uid() FOR UPDATE;
  IF NOT FOUND OR NOT EXISTS(SELECT 1 FROM kx_enrollment_sheet_private.records r WHERE r.id=b.record_id AND r.state='signed' AND r.snapshot->>'version'='ES-20235.3') THEN RAISE EXCEPTION 'NOT_AUTHORIZED';END IF;
  UPDATE kx_enrollment_sheet_private.sport_bindings_20247 SET
