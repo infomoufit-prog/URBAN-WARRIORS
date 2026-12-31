@@ -1279,8 +1279,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 183,
-          "sha256": "dabb6eef2b022314ff11a86ef7f69dd75b84d4e7d8d37077b85374a4e15ec712"
+          "line": 182,
+          "sha256": "51b96f60bce1d2832e1f6ef508782d76fc7a990f04d3a8e532de13f21f38d8ec"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -2090,8 +2090,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "dabb6eef2b022314ff11a86ef7f69dd75b84d4e7d8d37077b85374a4e15ec712",
-          "line": 201
+          "sha256": "51b96f60bce1d2832e1f6ef508782d76fc7a990f04d3a8e532de13f21f38d8ec",
+          "line": 200
         }
       ],
       "review_status": "source_reviewed"
@@ -4150,8 +4150,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 183,
-          "sha256": "dabb6eef2b022314ff11a86ef7f69dd75b84d4e7d8d37077b85374a4e15ec712"
+          "line": 182,
+          "sha256": "51b96f60bce1d2832e1f6ef508782d76fc7a990f04d3a8e532de13f21f38d8ec"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
