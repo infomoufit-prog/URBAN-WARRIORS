@@ -288,9 +288,24 @@ function relatedGuide(article,topics){
 function localReply(text,topics){
  const intent=helpQuestionIntent(text);let topic=topics[0];
  if(!topic){message(L('Cuéntame un poco más sobre tu duda para poder orientarte.'));return;}
+ const normalized=String(text).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ const routeRequested=intent==='location'||/\b(?:rutas?|paths?)\b/.test(normalized);
+ // Explicit navigation questions must actually return navigation. When the
+ // question names prealta and image authorization, use both reviewed enrollment
+ // steps, not the short conceptual summary from the top-ranked explanation.
+ // Never infer access or execute a form/action from this static guide.
+ if(routeRequested&&/\b(?:prealta|preinscripcion|inscripcion|nuevo alumno)\b/.test(normalized)&&/\b(?:imagen|foto|autorizacion)\b/.test(normalized)&&audienceContext().kind==='club'){
+  const source=(catalog||[]).find(g=>g.id==='enrollments'&&helpAudienceAllowed(g,audienceContext()));
+  const steps=source?.steps||[];
+  const createStep=steps.find(s=>s.includes('Personas → Nuevo alumno'));
+  const eligibilityStep=steps.find(s=>s.includes('Crear inscripción')&&s.includes('prealta'));
+  const imageStep=steps.find(s=>s.includes('canales concretos')&&s.includes('Sí público'));
+  if(createStep&&eligibilityStep&&imageStep){const reply=message([createStep,eligibilityStep,imageStep].map(L).join('\n\n'));relatedGuide(reply,[source]);return;}
+  if(!source){message(R('permission'));return;}
+ }
  const detail=selectHelpTopics((topic.explanations||[]).map(x=>({...topic,title:x.title,keywords:x.keywords,concept:x.meaning,steps:x.steps,rules:[...(topic.rules||[]),...x.checks]})),text,audienceContext(),1)[0];
  if(detail)topic=detail;
- if(intent==='procedure'){showTopic(topic);return;}
+ if(intent==='procedure'||routeRequested){showTopic(topic);return;}
  const explanation=intent==='purpose'?(topic.purpose||topic.concept):topic.concept;
  const reply=message(explanation?L(explanation):L('La guía recoge la información disponible sobre esta función. Puedes abrirla aquí para revisarla.'));
  relatedGuide(reply,[topic,...topics.slice(1)]);

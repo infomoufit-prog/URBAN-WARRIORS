@@ -183,7 +183,7 @@
         "Si hay un correo coincidente, otra cuenta vinculada o un posible homónimo sin datos suficientes, revisa la ficha existente manualmente antes de crear una nueva. El sistema rechaza fichas ajenas o inactivas y evita dos fichas vinculadas a la misma cuenta en el club.",
         "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
         "Cuando Hoja de inscripción esté habilitada, abre Mi Club → Personas / Alumnos → Crear inscripción. Busca por nombre o apellidos, filtra por grupo o Sin grupo asignado y comprueba la referencia de la ficha si hay homónimos. Usa esta ficha para conservar el historial y rellenar el documento con sus datos; solo elige Crear alumno e inscripción si has comprobado que no existe, también sin filtros. La firma pendiente, el documento firmado y su PDF se mantienen ligados a la misma ficha. Solo puedes preparar una inscripción de una ficha activa o en prealta; si está de baja, revisa su estado en Personas → Alumnos → Editar, sin duplicarla.",
-        "En la Hoja de inscripción, revisa título, tutor, cuota y condiciones; el panel de privacidad contiene los datos legales ya rellenados. Los canales públicos son opcionales y visibles: sin canales concretos el firmante no puede elegir Sí público. Prepara una nueva versión antes de firmar si faltan. La foto interna se decide aparte.",
+        "En la Hoja de inscripción, revisa título, tutor, cuota y condiciones; el panel de privacidad contiene los datos legales ya rellenados. Los canales públicos son opcionales y visibles: sin canales concretos el firmante no puede elegir Sí público. El gestor puede seleccionar KOMBAX Social · perfil público del club con un toque, solo si corresponde, o escribir los canales reales. Si falta en una inscripción pendiente: Personas → Alumnos → Hoja de inscripción → Abrir para firmar → Editar canales antes de firmar y confirma la nueva versión. El enlace anterior se invalida y se firma de nuevo, sin conservar la firma no guardada. La foto interna se decide aparte.",
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
         "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR."
       ],
@@ -229,7 +229,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "16454789b64b8585e6e898ae77ce7098fc8a0fe5b1c8743f7ade8964b3bd64f3"
+          "sha256": "7d056045f53a21d3c64438b1cb4b697d09e478b012a52d1cbbdbdefbb6420d64"
         },
         {
           "path": "web/js/ui/club-card.js",
@@ -284,7 +284,7 @@
         "Cuando la nueva edición de foto del carnet privado esté habilitada, Dirección/Secretaría abre el carnet del socio, selecciona una imagen y pulsa Guardar foto junto a la vista previa; no necesita cambiar el diseño. Solo se conserva una foto digital en almacenamiento privado si la autorización de imagen y el servicio de almacenamiento están vigentes. Sin foto o sin QR sigue siendo posible imprimir un carnet privado cuando el alcance de impresión lo permite; el QR para ficha vinculada elegible es opcional, nunca se emite para una ficha sin cuenta. La foto temporal de impresión no es una foto guardada y no se conserva al salir. No se repiten permisos ya válidos ni se amplían al publicar.",
         "Cuando la convalidación federativa del carnet privado esté habilitada, el gestor de club puede solicitarla únicamente para un carnet y una licencia federativa activa, vigente, verificada y correspondiente exactamente a dicho alumno, con afiliación activa. La federación emisora, desde Licencias, puede aprobar, rechazar o revocar si dispone de los permisos adecuados. Una licencia no convalida por sí sola el carnet. El sello de texto solo aparece en la copia con QR tras comprobar una aprobación vigente; no es una licencia, no expone documentos, no modifica los colores y no crea acceso público. Los menores requieren la credencial federativa vigente autorizada según el flujo existente. No está habilitada por defecto.",
         "En Personas, si está habilitada la ficha deportiva interna, Dirección o Secretaría puede abrir Ficha deportiva interna directamente junto a Editar en la fila del alumno activo o desde su ficha de edición. Es el mismo editor privado por ID exacto que Fichas deportivas, no crea una segunda ficha ni requiere nueva identidad Competidor. No publica datos al guardar; si existe ficha canónica, respeta el editor autorizado.",
-        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación, destinatarios y canales públicos opcionales. Se abre automáticamente si falta un dato obligatorio. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
+        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación y destinatarios. Se abre automáticamente si falta un dato obligatorio. Los canales públicos opcionales están visibles fuera de esa sección; el gestor puede elegir el canal KOMBAX Social · perfil público del club o escribir canales reales. Si faltan en una hoja pendiente, abre para firmar y elige Editar canales antes de firmar. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
         "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR.",
         "Si está habilitada la foto de ficha deportiva para clubes, en Mi Club → Personas / Fichas deportivas, publica primero la ficha adulta con Competidor verificado y vínculo vigente. Si la autorización escrita previa registrada por el club cubre explícitamente la publicación de foto, registra esa constancia una sola vez; no hace falta pedir otra aprobación al alumno. Elige Foto de la ficha deportiva, selecciona una imagen y Guarda foto; el sistema comprueba la lectura pública. La foto del carnet privado no se reutiliza. Un permiso retirado no se reactiva desde el club. Una ficha interna sin cuenta o sin identidad Competidor puede guardarse, pero su publicación ampliada requiere funcionalidades habilitadas, acreditación adulta y permiso vigente independientes; nunca puede publicar sin cuenta vinculada. Assist no publica ni concede permisos.",
@@ -381,12 +381,12 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 104,
-          "sha256": "e2ef5134d689e9fd6b0547cd1904482437361e8c019b549a3ba1d095bb66eb61"
+          "sha256": "6f5911f4685ce7cff6a784a9512183e654f059c6228b6a1d0e9ea10430228ec0"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "16454789b64b8585e6e898ae77ce7098fc8a0fe5b1c8743f7ade8964b3bd64f3"
+          "sha256": "7d056045f53a21d3c64438b1cb4b697d09e478b012a52d1cbbdbdefbb6420d64"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1512,7 +1512,7 @@
         "Adjunta un PDF, JPG/JPEG, PNG, WEBP, CSV o XLSX compatible en Assist y pide archivarlo. Revisa categoría, identidad y permisos; confirma el guardado privado y comprueba la referencia devuelta. Archivar no convierte un PDF en factura fiscal ni equivale a analizar OCR. Otros formatos o extracción de datos pueden necesitar flujo separado.",
         "En Mi Club → Mis federaciones, Dirección o Secretaría dispone de Subir archivos para carnets, licencias y certificados: PDF con texto o JPG/PNG/WEBP, hasta cinco archivos, 10 MB por archivo. Assist propone tipo y ficha sin duplicar alumnos; ante homónimos o dudas selecciona la ficha exacta y confirma Guardar en expediente. Los escaneos o imágenes requieren el análisis autorizado si hay créditos disponibles; si no, vincula manualmente. El documento se archiva de forma privada y se puede consultar desde Personas → Documentos federativos. No valida licencias ni comparte datos con la federación.",
         "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
-        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación, destinatarios y canales públicos opcionales. Se abre automáticamente si falta un dato obligatorio. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
+        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación y destinatarios. Se abre automáticamente si falta un dato obligatorio. Los canales públicos opcionales están visibles fuera de esa sección; el gestor puede elegir el canal KOMBAX Social · perfil público del club o escribir canales reales. Si faltan en una hoja pendiente, abre para firmar y elige Editar canales antes de firmar. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
         "En Archivo documental → Expedientes de alumnos, el filtro Inscripción asociación incluye las hojas de inscripción generadas y los documentos subidos de ese tipo. Busca por alumno o documento, y distingue pendiente de firma de firmado; cada PDF firmado conserva sus bytes originales.",
         "En Archivo documental elige Subir documento de entidad para facturas, gastos y fiscalidad, o Subir documento de alumno para un expediente personal. En los documentos de entidad elige la categoría y filtra por ella. Si un documento antiguo figura como Otro, Dirección puede revisar su contenido y elegir Copiar y clasificar en documentos de entidad; no se cambia el original ni se copia por el título. Comprueba los estados para no duplicar."
@@ -1559,7 +1559,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 3,
-          "sha256": "5bfa108d5b00ba394ff38c41df02ae11535afe1ecc13441bb1f271ef5cdb53a1"
+          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1568,8 +1568,8 @@
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
-          "line": 149,
-          "sha256": "16454789b64b8585e6e898ae77ce7098fc8a0fe5b1c8743f7ade8964b3bd64f3"
+          "line": 164,
+          "sha256": "7d056045f53a21d3c64438b1cb4b697d09e478b012a52d1cbbdbdefbb6420d64"
         }
       ],
       "review_status": "source_reviewed"
@@ -2480,7 +2480,7 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 184,
-          "sha256": "e2ef5134d689e9fd6b0547cd1904482437361e8c019b549a3ba1d095bb66eb61"
+          "sha256": "6f5911f4685ce7cff6a784a9512183e654f059c6228b6a1d0e9ea10430228ec0"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -2904,7 +2904,7 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 184,
-          "sha256": "e2ef5134d689e9fd6b0547cd1904482437361e8c019b549a3ba1d095bb66eb61"
+          "sha256": "6f5911f4685ce7cff6a784a9512183e654f059c6228b6a1d0e9ea10430228ec0"
         },
         {
           "path": "web/js/modules/nutrition-20236.js",
@@ -4208,7 +4208,7 @@
         "Cuando Clases personalizadas esté habilitado y tengas permiso, Assist puede preparar por chat el nombre, fecha, inicio, fin y ejercicios, elegir grupo o monitor opcionales del club y guardar tras tu confirmación y lectura de vuelta. No puede consultar ni modificar un diario de nutrición privado; no adjuntes información sanitaria o peso personal a la consulta de ayuda.",
         "En Assist, pregunta en lenguaje natural por inscripción, foto y carnet privado, convalidación federativa, ficha deportiva existente, credenciales personales y verificación individual de resultados. La guía contextual comprueba rol e indicadores de disponibilidad antes de señalar la ruta o explicar el bloqueo; no crea, publica, firma, adjunta documentos, convalida ni ejecuta un cobro por sí sola. Las acciones de gestión existentes siguen en sus flujos protegidos con contexto, datos, autorización y comprobación; si falta un permiso o modo activo, el agente debe explicarlo, no inventar una ficha, una licencia, un resultado ni una acción realizada.",
         "Assist distingue la nueva consulta manual de acreditación de Events del Control deportivo original y de la cámara no disponible: sólo la ruta Mis Eventos → Participantes → Verificar acreditación para inscripción KOMBAX aceptada y organizador autorizado si el servicio manual está habilitado. Puede orientar, nunca verificar un código ni registrar llegada, pesaje, aptitud o entrada desde el chat. No solicita datos de credencial o fotos en una consulta de guía. Si la función está cerrada o el permiso no corresponde, informa del bloqueo sin inventar una verificación.",
-        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación, destinatarios y canales públicos opcionales. Se abre automáticamente si falta un dato obligatorio. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
+        "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación y destinatarios. Se abre automáticamente si falta un dato obligatorio. Los canales públicos opcionales están visibles fuera de esa sección; el gestor puede elegir el canal KOMBAX Social · perfil público del club o escribir canales reales. Si faltan en una hoja pendiente, abre para firmar y elige Editar canales antes de firmar. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
         "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR."
       ],
@@ -4254,8 +4254,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "5bfa108d5b00ba394ff38c41df02ae11535afe1ecc13441bb1f271ef5cdb53a1",
-          "line": 579
+          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8",
+          "line": 594
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4330,7 +4330,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "16454789b64b8585e6e898ae77ce7098fc8a0fe5b1c8743f7ade8964b3bd64f3"
+          "sha256": "7d056045f53a21d3c64438b1cb4b697d09e478b012a52d1cbbdbdefbb6420d64"
         },
         {
           "path": "web/js/ui/custom-class.js",

@@ -118,7 +118,7 @@ export async function openClubFighterDrafts(clubId){
    msg.textContent=rows.length?'':F('empty');
    for(const row of rows){
     const article=document.createElement('article'),label=document.createElement('strong'),meta=document.createElement('small'),actions=document.createElement('div');
-    label.textContent=String(row.display_name||'');meta.textContent=[F(row.status),F(row.eligibility)].filter(Boolean).join(' · ');
+    label.textContent=String(row.display_name||'');meta.textContent=[F(row.status),releaseReady('memberSportRecord20237')&&releaseReady('memberSportPublication20237')&&row.eligibility==='competitor_required'?MS('entry'):F(row.eligibility)].filter(Boolean).join(' · ');
     const hint=key=>{const el=document.createElement('small');el.textContent=F(key);actions.append(el);};
     const button=(label,fn,verify=null)=>{const b=document.createElement('button');b.type='button';b.className='btn '+(releaseReady('clubFighterDelegation20220')?'btn-ghost':'btn-primary')+' btn-sm';b.textContent=label;b.onclick=async()=>{if(!live()||b.disabled)return;b.disabled=true;const turn=n;try{
       const result=await fn();
@@ -142,7 +142,7 @@ export async function openClubFighterDrafts(clubId){
     }
     if(hasDraft)button(F('cancel'),async()=>await write('kx_club_fighter_cancel_v1',{p_club:clubId,p_draft:row.draft_id},live)===true);
     if(hasDraft&&row.can_edit===false&&row.eligibility!=='minor')hint('draftLinkChanged');
-    if(releaseReady('clubFighterDelegation20220')&&['eligible','competitor_required','age_required'].includes(row.eligibility)){
+    if(releaseReady('clubFighterDelegation20220')&&['eligible','competitor_required','age_required'].includes(row.eligibility)&&!(releaseReady('memberSportRecord20237')&&releaseReady('memberSportPublication20237')&&row.eligibility==='competitor_required')){
       const readyToPublish=row.eligibility==='eligible'&&row.publication_ready!==false;
       const b=document.createElement('button');b.type='button';b.className='btn '+(readyToPublish?'btn-primary':'btn-ghost')+' btn-sm';b.dataset.fighterPublication='';b.textContent=D(readyToPublish?'publishInDiscover':'reviewPublication');b.onclick=()=>{if(live())void openClubFighterPublication(clubId,row.id,row.eligibility);};actions.append(b);
       if(releaseReady('clubFighterPortrait20241')&&releaseReady('directoryWebPortrait')&&readyToPublish){const photo=document.createElement('button');photo.type='button';photo.className='btn btn-ghost btn-sm';photo.dataset.fighterPortrait='';photo.textContent=CFP('entry');photo.onclick=()=>{if(live())void import('./club-fighter-portrait.js').then(m=>live()&&m.openClubFighterPortrait(clubId,row.id));};actions.append(photo);}
@@ -181,11 +181,16 @@ export async function openClubFighterInbox(){
  }catch{if(live())msg.textContent=c(6);}};await refresh();
 }
 
-export async function openClubFighterPublication(clubId,socioId,eligibility=null){
- const session=state.session,context=accountContextKey(session),live=()=>state.session===session&&accountContextKey(state.session)===context&&releaseReady('clubFighterDelegation20220');
+export async function openClubFighterPublication(clubId,socioId,eligibility=null,memberOnly=null){
+ const session=state.session,context=accountContextKey(session),live=()=>state.session===session&&accountContextKey(state.session)===context&&releaseReady('clubFighterDelegation20220')&&(!memberOnly||(releaseReady('memberSportRecord20237')&&releaseReady('memberSportPublication20237')&&memberOnly.live()));
  if(!live()||!canPrepareClubFighter(session)||clubId!==session.club_id||!isId(socioId))return;
  try{
   const grant=await read('kx_club_fighter_manager_grant_v1',{p_club:clubId,p_socio:socioId});if(!live())return;
+  if(memberOnly){
+   const transition=await read('kx_member_sport_transition_read_20237',{p_club:clubId,p_socio:socioId});if(!live())return;
+   if(transition?.member!==socioId||transition.linked!==true||transition.canonical_exists!==false||transition.enabled!==true||!Number.isSafeInteger(transition.source_revision)||transition.source_revision<1)throw Error(D('review'));
+   if(grant?.active===true){memberOnly.refresh();return;}
+  }
   if(grant?.active===true){
    if(grant.ready!==true){openDetail({title:D('title'),subtitle:F('verifyIdentity'),body:'<p>'+esc(D('statusGranted'))+'</p>'});return;}
    if(!isId(grant.id)||!Number.isSafeInteger(grant.revision))throw Error(D('review'));
@@ -199,7 +204,7 @@ export async function openClubFighterPublication(clubId,socioId,eligibility=null
   if(grant?.eligible!==true){openDetail({title:D('title'),subtitle:D('private'),body:'<p>'+esc(eligibility==='age_required'?F('age_required'):F('publicationIneligible'))+'</p>'});return;}
   // Explicit false is provided by the verified backend preflight; old compatible
   // responses may omit ready when no grant exists. No extra authorization if ready.
-  if(grant.ready===false){openDetail({title:D('title'),subtitle:D('private'),body:'<p>'+esc(F('verifyIdentity'))+'</p>'});return;}
+  if(!memberOnly&&grant.ready===false){openDetail({title:D('title'),subtitle:D('private'),body:'<p>'+esc(F('verifyIdentity'))+'</p>'});return;}
   const docs=list(await read('kx_club_fighter_documents_v1',{p_club:clubId,p_socio:socioId})).filter(x=>isId(x.id));if(!live())return;
   const external=()=>{
    if(!live())return;
@@ -208,14 +213,14 @@ export async function openClubFighterPublication(clubId,socioId,eligibility=null
     {name:'signed',label:D('signed'),type:'date',required:true,value:''},
     {name:'until',label:D('until'),type:'date',value:''},
     {name:'confirm',type:'checkbox',required:true,value:false,label:D('attestConfirm'),full:true}
-   ],submitText:D('grant'),onSubmit:async v=>{if(!live()||v.confirm!==true||!isId(String(v.reference||'').trim())||!/^\d{4}-\d{2}-\d{2}$/.test(String(v.signed||''))||(v.until&&!/^\d{4}-\d{2}-\d{2}$/.test(String(v.until))))throw Error(D('review'));const out=await write('kx_club_fighter_external_attest_v1',{p_club:clubId,p_socio:socioId,p_reference:String(v.reference).trim(),p_signed:v.signed,p_until:v.until||null,p_version:VERSION,p_confirm:true},live);if(!isId(out))throw Error(D('review'));if(live()){toast(D('grantSaved'),'ok');setTimeout(()=>{if(live())void openClubFighterPublication(clubId,socioId,eligibility);},0);}}});
+   ],submitText:D('grant'),onSubmit:async v=>{if(!live()||v.confirm!==true||!isId(String(v.reference||'').trim())||!/^\d{4}-\d{2}-\d{2}$/.test(String(v.signed||''))||(v.until&&!/^\d{4}-\d{2}-\d{2}$/.test(String(v.until))))throw Error(D('review'));const out=await write('kx_club_fighter_external_attest_v1',{p_club:clubId,p_socio:socioId,p_reference:String(v.reference).trim(),p_signed:v.signed,p_until:v.until||null,p_version:VERSION,p_confirm:true},live);if(!isId(out))throw Error(D('review'));if(live()){toast(D('grantSaved'),'ok');setTimeout(()=>{if(live()){if(memberOnly)memberOnly.refresh();else void openClubFighterPublication(clubId,socioId,eligibility);}},0);}}});
    const input=f.form.elements.reference,button=document.createElement('button');button.type='button';button.className='btn btn-ghost btn-sm';button.textContent=D('generate');button.onclick=()=>{if(live()&&f.wrap.isConnected&&globalThis.crypto?.randomUUID)input.value=crypto.randomUUID();};input.after(button);
   };
   if(!docs.length){external();return;}
   const existing=openForm({closeOnlyOwned:true,formatError:publicationError,title:D('attest'),subtitle:D('attestExplain')+' '+D('notice'),fields:[
    {name:'document',label:D('document'),type:'select',required:true,value:'',options:[{value:'',label:'—'},...docs.map(d=>({value:d.id,label:String(d.kind)+' · '+String(d.date)}))]},
    {name:'confirm',type:'checkbox',required:true,value:false,label:D('attestConfirm'),full:true}
-  ],submitText:D('grant'),onSubmit:async v=>{if(!live()||v.confirm!==true||!docs.some(d=>d.id===v.document))throw Error(D('review'));const out=await write('kx_club_fighter_attest_v1',{p_club:clubId,p_socio:socioId,p_document:v.document,p_version:VERSION,p_confirm:true},live);if(!isId(out))throw Error(D('review'));if(live()){toast(D('grantSaved'),'ok');setTimeout(()=>{if(live())void openClubFighterPublication(clubId,socioId,eligibility);},0);}}});
+  ],submitText:D('grant'),onSubmit:async v=>{if(!live()||v.confirm!==true||!docs.some(d=>d.id===v.document))throw Error(D('review'));const out=await write('kx_club_fighter_attest_v1',{p_club:clubId,p_socio:socioId,p_document:v.document,p_version:VERSION,p_confirm:true},live);if(!isId(out))throw Error(D('review'));if(live()){toast(D('grantSaved'),'ok');setTimeout(()=>{if(live()){if(memberOnly)memberOnly.refresh();else void openClubFighterPublication(clubId,socioId,eligibility);}},0);}}});
   const alternative=document.createElement('button');alternative.type='button';alternative.className='btn btn-ghost';alternative.textContent=D('external');alternative.onclick=()=>{if(live()&&existing.wrap.isConnected)external();};existing.form.querySelector('.modal-actions')?.prepend(alternative);
  }catch(error){if(live())toast(publicationError(error),'error');}
 }
