@@ -1,12 +1,13 @@
 import {pdfLayoutText,artworkImage,containImage} from './private-finance-pdf.js';
 import {enrollmentSheetCopy as C} from '../i18n/enrollment-sheet-copy.js';
-import {enrollmentSections,enrollmentSignatureDetails,signatureValid,dateES} from './enrollment-sheet.js';
+import {enrollmentSections,enrollmentSignatureDetails,enrollmentSportScopeDetails,signatureValid,dateES} from './enrollment-sheet.js';
 
 // Institutional layout A. Preserve record, exact legal copy, signature and evidence contract.
 export async function enrollmentSheetPdf(record){
- const s=record?.snapshot;if(!s||!['ES-20235.1','ES-20235.2'].includes(s.version))throw Error('ENROLLMENT_SHEET_VERSION');
+ const s=record?.snapshot;if(!s||!['ES-20235.1','ES-20235.2','ES-20235.3'].includes(s.version))throw Error('ENROLLMENT_SHEET_VERSION');
  const signed=record.state==='signed'&&record.signer&&record.evidence_hash&&signatureValid(record.strokes);
  if(record.state==='signed'&&!signed)throw Error('ENROLLMENT_SHEET_INTEGRITY');
+ const sportDetails=enrollmentSportScopeDetails(record);
  const draftLabel=Object.hasOwn(record,'link_active')?C.draftWatermark:C.draft;
  const {PDFDocument,StandardFonts}=await import('../../assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');
  const pdf=await PDFDocument.create();pdf.setTitle(s.title);pdf.setProducer('KOMBAX');const when=new Date(record.signed_at||record.prepared_at||0);if(Number.isFinite(when.valueOf())){pdf.setCreationDate(when);pdf.setModificationDate(when);}
@@ -70,7 +71,7 @@ export async function enrollmentSheetPdf(record){
  section(3,sections[2][0]);grid([sections[2][1][1],sections[2][1][2],sections[2][1][0],sections[2][1][3]],{fees:true});
  section(4,sections[3][0]);body(sections[3][1]);
  const detail=enrollmentSignatureDetails(record);
- section(5,sections[5][0]);grid(detail.slice(4,6));body(sections[5][1].slice(2));
+ section(5,sections[5][0]);grid(detail.slice(4,6));body(sections[5][1].slice(2));if(sportDetails.length)body(sportDetails);
  section(6,sections[4][0]);body(sections[4][1]);
  const signatureStart=blocks.length;
  section(7,C.signature);paragraph(signed?s.signature_notice:C.pendingSignatureNotice,9.3,false,ink,0,{gap:5});

@@ -31,6 +31,14 @@ export function enrollmentSignatureDetails(record){
  const s=record.signer;
  return [[C.signer,s?.name||C.dash],[C.relationship,relationship(s?.relationship)],[C.termsAccept,s?.terms_accepted?C.accepted:C.notChosen],[C.privacyRead,s?.privacy_read?C.privacyReadProof:C.notChosen],[record.snapshot.private_image_notice,choice(s?.internal_image)],[record.snapshot.public_image_notice,choice(s?.public_image)],[C.signedAt,dateES(record.signed_at)],[C.ref,record.id||C.dash]];
 }
+// Only .3 has sporting scopes; previous versions retain their existing render exactly.
+export function enrollmentSportScopeDetails(record){
+ const s=record?.snapshot,t=record?.signer;
+ if(s?.version!=='ES-20235.3')return [];
+ if(s.sport_destination!=='Descubrir (acceso sin registro)'||typeof s.sport_fiche_notice!=='string'||!s.sport_fiche_notice.trim()||typeof s.sport_portrait_notice!=='string'||!s.sport_portrait_notice.trim()||s.minor!==false)throw Error('ENROLLMENT_SPORT_SCOPE_INVALID');
+ if(record.state==='signed'&&(!t||typeof t.sport_fiche_public!=='boolean'||typeof t.sport_fiche_portrait_public!=='boolean'||(t.sport_fiche_portrait_public&&!t.sport_fiche_public)))throw Error('ENROLLMENT_SPORT_SCOPE_INVALID');
+ return [[s.sport_fiche_notice,choice(t?.sport_fiche_public)],[s.sport_portrait_notice,choice(t?.sport_fiche_portrait_public)]];
+}
 export function bytesToBase64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x4000)s+=String.fromCharCode(...bytes.subarray(i,i+0x4000));return btoa(s);}
 export function base64ToBytes(value){return Uint8Array.from(atob(value),v=>v.charCodeAt(0));}
 export function downloadEnrollmentBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
