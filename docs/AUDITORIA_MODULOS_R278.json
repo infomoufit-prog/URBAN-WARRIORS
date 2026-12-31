@@ -2957,8 +2957,8 @@
     },
     {
       "path": "web/js/modules/hq-media-portal.js",
-      "sha256": "0cef0da49140a37828fa53b854e2b9185d43be107428e53fd15420bec63023da",
-      "lines": 71,
+      "sha256": "3a0bfc9db08b2ba73f066ebe14b3ce4180d810fe93ff74483fd1064ec7eaef4a",
+      "lines": 73,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -4102,7 +4102,7 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "7c0f5ccdd32c5309fecff6348e5981a87872620100636ef4c14b1affacb72d8b",
+      "sha256": "b9eed5fb951cdeecd0362dbdab5d6acfa0335efdf23a4924231efc6023e8fd2c",
       "lines": 525,
       "exports": [
         {
