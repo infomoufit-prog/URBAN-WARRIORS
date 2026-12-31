@@ -3987,7 +3987,7 @@
     },
     {
       "path": "web/js/modules/nutrition-20236.js",
-      "sha256": "be7c17c5ad0879ff8c728f04196ec2ba7b74e219d39e0edcd7dfb55ef7fda97c",
+      "sha256": "34901f6fc78b8dc0afb1b58f3438f5abfaedbfb6ae3295988afb2077991c6d30",
       "lines": 246,
       "exports": [
         {
