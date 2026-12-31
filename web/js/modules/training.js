@@ -10,7 +10,7 @@ import { esc, dateFmt, isoDate, uuid, weekRange, sortSessionsForWeek, humanError
 import { pageHeader, card, table, empty, badge, openForm, confirmDialog, toast, setError, setMainHtml } from '../ui/components.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {customClassCopy as C} from '../i18n/custom-class-copy.js';
-import {customClassRole,customClassName,customClassSummary,readCustomPlan} from '../core/custom-class-model.js';
+import {customClassRole,customClassName,customClassSummary,readCustomPlan,customClassTimerSuggestion} from '../core/custom-class-model.js';
 import {openCustomClass,openCustomClassDetail,customClassViewButton} from '../ui/custom-class.js';
 
 
@@ -66,7 +66,7 @@ export async function renderSessions(confirmedMessage=null){
     const reload=(message=null)=>current()?renderSessions(message):undefined;
     const customEditor=(existing=null)=>{if(current()&&canCustom)openCustomClass({groups,monitors:standaloneMonitors,allowStandalone:standaloneReady,existing,isCurrent:current,onSaved:reload});};
     document.getElementById('kx-class-timer')?.addEventListener('click',()=>{if(timerAllowed())openRoundTimer({kind:'training',scopeId:'classes',isCurrent:timerAllowed});});
-    document.querySelectorAll('[data-kx-class-timer]').forEach(button=>button.addEventListener('click',()=>{const row=weekSessions.find(se=>se.id===button.dataset.kxClassTimer)||standalone.find(se=>se.id===button.dataset.kxClassTimer&&se.can_edit===true);if(row&&timerAllowed()&&['programada','en_curso'].includes(row.estado))openRoundTimer({kind:'training',scopeId:row.id,isCurrent:()=>timerAllowed()&&button.isConnected});}));
+    document.querySelectorAll('[data-kx-class-timer]').forEach(button=>button.addEventListener('click',()=>{const row=weekSessions.find(se=>se.id===button.dataset.kxClassTimer)||standalone.find(se=>se.id===button.dataset.kxClassTimer&&se.can_edit===true);if(row&&timerAllowed()&&['programada','en_curso'].includes(row.estado))openRoundTimer({kind:'training',scopeId:row.id,isCurrent:()=>timerAllowed()&&button.isConnected,sessionPlan:customClassTimerSuggestion(row)});}));
     document.getElementById('new-custom-class')?.addEventListener('click',()=>customEditor());
     document.querySelectorAll('[data-kx-custom-edit]').forEach(button=>button.addEventListener('click',()=>{const row=sessions.find(x=>x.id===button.dataset.kxCustomEdit);if(row&&current())customEditor(row);}));
     document.querySelectorAll('[data-kx-standalone-view]').forEach(button=>button.addEventListener('click',()=>{const row=standalone.find(x=>x.id===button.dataset.kxStandaloneView);if(row&&current())openCustomClassDetail(row);}));

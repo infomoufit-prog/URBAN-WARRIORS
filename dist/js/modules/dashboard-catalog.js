@@ -1,4 +1,4 @@
-import {openRoundTimer} from '../ui/round-timer.js';
+import {openRoundTimer,roundTimerDashboardMarkup} from '../ui/round-timer.js';
 import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
@@ -54,6 +54,13 @@ export async function renderDashboard({onNavigate=null,allowedRoutes=[]}={}){
     if(releaseReady('manualFinanceProjection')&&!dashboardSession?.support_mode&&['direccion','economia'].includes(role)&&dashboardSession?.club_id){
       const main=document.getElementById('main-view'),host=document.createElement('section');host.id='kx-dashboard-manual-projection';main?.append(host);
       disposeDashboardManualProjection=mountManualFinanceProjection(host,{club:dashboardSession.club_id,brand:{name:dashboardSession.club?.nombre||'KOMBAX',logo:dashboardSession.club?.logo_url},compact:true,onOpen:()=>onNavigate?onNavigate('finance'):document.querySelector('.nav-item[data-nav="finance"]')?.click()});
+    }
+    const managerTimerAllowed=()=>state.session===dashboardSession&&!!state.session?.club_id&&!state.session.support_mode&&['direccion','coordinacion','secretaria'].includes(role)&&(state.session.active_club_role||role)===role&&has(state.session,'session')&&allowedRoutes.includes('sessions');
+    if(managerTimerAllowed()){
+      document.getElementById('main-view')?.insertAdjacentHTML('beforeend',roundTimerDashboardMarkup());
+      const timerCard=document.querySelector('[data-kx-manager-timer-card]'),current=()=>managerTimerAllowed()&&timerCard?.isConnected;
+      timerCard?.querySelector('[data-kx-manager-timer-start]')?.addEventListener('click',()=>{if(current())openRoundTimer({kind:'training',scopeId:'classes',isCurrent:current});});
+      timerCard?.querySelector('[data-kx-manager-timer-prepare]')?.addEventListener('click',()=>{if(current())void Promise.resolve(onNavigate?.('sessions')).catch(setError);});
     }
     const clubBanner=state.session?.club?.banner_url||WORKSPACE_DEFAULT_BANNER;
     document.querySelector('#main-view .hero')?.insertAdjacentHTML('beforebegin',`<section class="kx-workspace-cover ${clubBanner===WORKSPACE_DEFAULT_BANNER?'is-kombax-default':''}"><img class="kx-workspace-banner" src="${esc(clubBanner)}" alt="" decoding="async"></section>`);

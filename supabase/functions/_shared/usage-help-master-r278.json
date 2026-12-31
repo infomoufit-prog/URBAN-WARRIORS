@@ -15,7 +15,8 @@
         "Revisa avisos, próximos eventos, sesiones y acciones pendientes.",
         "Usa las tarjetas y navegación para entrar directamente en cada área.",
         "En Mi Club, debajo del vídeo o portada, los accesos rápidos son acciones: Dar de alta un alumno, Pasar lista, Crear cobro, Validar pagos pendientes y Crear comunicación, según el rol activo. Los botones abren herramientas existentes; no guardan, cobran ni envían automáticamente. El menú lateral conserva las áreas completas.",
-        "En el panel Monitor, abre Temporizador de entrenamiento debajo de la portada, en Accesos directos. El reloj no registra asistencia automáticamente."
+        "En el panel Monitor, abre Temporizador de entrenamiento debajo de la portada, en Accesos directos. El reloj no registra asistencia automáticamente.",
+        "Dirección, Coordinación o Secretaría con permiso Clases tiene una tarjeta contextual inferior de entrenamiento: Preparar entrenamiento abre Clases y abre el reloj local con Iniciar temporizador. No hay acceso rápido duplicado del gestor."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -37,11 +38,6 @@
       "audience_from": "start",
       "sources": [
         {
-          "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a",
-          "line": 26
-        },
-        {
           "path": "web/js/modules/portal.js",
           "line": 110,
           "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
@@ -60,6 +56,11 @@
           "path": "web/js/modules/consulting.js",
           "sha256": "9a45aa42ee4d83c50c91a59d97bb7d85c2570c440611b6b809249abdaaa88a9c",
           "line": 12
+        },
+        {
+          "path": "web/js/modules/dashboard-catalog.js",
+          "line": 58,
+          "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea"
         }
       ],
       "review_status": "source_reviewed"
@@ -156,8 +157,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -289,7 +290,8 @@
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
         "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR.",
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
-        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar."
+        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
+        "Si se habilita Carnet familiar, únicamente Dirección o Coordinación autorizadas lo gestionan desde Personas → Familias. La cuenta Familiar vinculada consulta sus propios carnets en Mi perfil → Mis carnets. Interclub no concede acceso a carnets familiares por sí mismo."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -423,6 +425,11 @@
           "path": "web/js/core/club-card-identification.js",
           "line": 6,
           "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
+        },
+        {
+          "path": "web/js/core/assist-credential-guide-20239.js",
+          "line": 12,
+          "sha256": "fb0b93363b1a74a0713a0a3c3d7ff009f40dfd89fcfab9dfbcb6ffb502897dfc"
         }
       ],
       "review_status": "source_reviewed"
@@ -547,7 +554,7 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "5be4f6b5a52a3b1500f63c632637602a549318aa1d0e9207d13583721ff6f94a",
+          "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea",
           "line": 26
         }
       ],
@@ -607,7 +614,8 @@
         "Registra excepciones, cambios o finalización de series desde la propia sesión.",
         "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
         "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada. No requiere grupo: programa fecha/hora y de uno a doce ejercicios (comba, burpees, correr o uno propio) con duración, rondas, repeticiones e intensidad opcionales. Gestor, secretaría o coordinación pueden guardar sin monitor y asignarlo más tarde. Un monitor activo puede crear sus clases independientes propias, con su identidad fija; las asignadas por otro gestor se consultan según permiso. Puedes asociar un grupo real voluntariamente, preservando la sesión canónica. Sin grupo, es una agenda independiente, no crea matrículas, alumnos, reservas ni asistencias. Las clases normales y semanales siguen intactas. Si no aparece Personalizada, no está habilitada.",
-        "En Mi Club → Clases → Temporizador de entrenamiento, usa el reloj general o el de una sesión programada o en curso, si tu rol y sesión están autorizados. No cambia la asistencia."
+        "En Mi Club → Clases → Temporizador de entrenamiento, usa el reloj general o el de una sesión programada o en curso, si tu rol y sesión están autorizados. No cambia la asistencia.",
+        "En una clase personalizada con un solo ejercicio y asaltos/duración explícitos, el reloj ofrece aplicar esos valores como referencia de trabajo por asalto. Comprueba descanso y alarmas voluntariamente; no modifica el plan guardado ni guarda por clase."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -629,11 +637,6 @@
       "audience_from": "sessions",
       "sources": [
         {
-          "path": "web/js/modules/training.js",
-          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0",
-          "line": 27
-        },
-        {
           "path": "web/js/modules/private-training.js",
           "sha256": "9bbcab53864e0145e79253ebb780e3a1c5181503b395976d005e3eeb4fc77e2e",
           "line": 8
@@ -642,6 +645,16 @@
           "path": "web/js/ui/custom-class.js",
           "line": 24,
           "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
+        },
+        {
+          "path": "web/js/modules/training.js",
+          "line": 69,
+          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e"
+        },
+        {
+          "path": "web/js/core/custom-class-model.js",
+          "line": 38,
+          "sha256": "4a32dc3257dc17556259feca55acf697ef436dcf6ee0ac6d7f9fe9f3a8911d7e"
         }
       ],
       "review_status": "source_reviewed"
@@ -682,7 +695,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0",
+          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e",
           "line": 27
         },
         {
@@ -729,7 +742,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0",
+          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e",
           "line": 27
         },
         {
@@ -779,7 +792,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "d143f58f6fb475825f334afe7bdeb11efc2e73340bb717a422ea33a860cdb8f0",
+          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e",
           "line": 27
         }
       ],
@@ -1572,8 +1585,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 6,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+          "line": 8,
+          "sha256": "a7893c3f942216e7da28d5f1c7bf02d04d42e7474d953d2aac981c0e7bfb75c9"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -2523,8 +2536,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 129,
+          "sha256": "76bd6917ab2063e3b5983611129aaf73fdec31317841fb15f25590454e0fb9dc"
         }
       ],
       "review_status": "source_reviewed"
@@ -2613,8 +2626,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/account-birth-date.js",
@@ -2670,8 +2683,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -2718,18 +2731,18 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 103,
-          "sha256": "6d70bba5dff9269dcd3eb664b3dbadfc2ca98e3cf1a8f169c7a20bac978ea837"
+          "line": 106,
+          "sha256": "c75a0bb5e261081958d0b6376711074363aa79c6d8428989e8438f876a166d14"
         },
         {
           "path": "web/js/modules/kombax-home.js",
-          "sha256": "66d603b38c3b5abfa6212f8baaead84e976a0993ad0c8fce95cc44bb8df7f1fb",
-          "line": 46
+          "sha256": "d018ac9ffb24b18d95a4f3394260c48ef0d1f97f57b6acbcd1b4e2f6fd819020",
+          "line": 45
         },
         {
           "path": "web/js/core/workspace-location.js",
@@ -2815,7 +2828,8 @@
         "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
-        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar."
+        "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
+        "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2942,8 +2956,8 @@
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
-          "line": 127,
-          "sha256": "150192b720bfa9b363b0eea115cd6b2145f80318fcd16f8c57a54936bf4e5b4b"
+          "line": 129,
+          "sha256": "76bd6917ab2063e3b5983611129aaf73fdec31317841fb15f25590454e0fb9dc"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -2954,6 +2968,11 @@
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 13,
           "sha256": "9eb4e84020fb93a295b3182ce68ae397da2711bde5bd1a2732f6d2db68743ac8"
+        },
+        {
+          "path": "web/js/modules/managed-profile-hub.js",
+          "line": 202,
+          "sha256": "c75a0bb5e261081958d0b6376711074363aa79c6d8428989e8438f876a166d14"
         }
       ],
       "review_status": "source_reviewed"
@@ -3924,8 +3943,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/showcase-payment-documents.js",
@@ -4013,7 +4032,8 @@
         "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor.",
         "Dentro de Events, Mi actividad reúne Mis entradas, favoritos, inscripciones y pendientes de revisión de la cuenta cuando la función esté disponible. La gestión del organizador se abre por separado con la identidad autorizada. Un evento privado o retirado puede aparecer como no disponible sin revelar datos restringidos.",
         "En el área personal de Events abre Mis entradas y usa Ver o descargar PDF para guardar el ticket en tu dispositivo; el acceso se confirma en el servidor con su QR único. El grupo Consultas del evento aparece si el organizador lo ha abierto y puedes unirte voluntariamente con cuenta adulta elegible; también se accede desde Mensajería.",
-        "En KOMBAX Events, junto a Explorar eventos, abre Mesa de combate · uso libre sin cuenta ni datos de evento. No registra resultados."
+        "En KOMBAX Events, junto a Explorar eventos, abre Training Timer · uso libre sin cuenta ni datos de evento. No registra resultados.",
+        "Mesa de combate profesional y reloj de uso libre son herramientas distintas. Si la Mesa no está habilitada para eventos reales, se muestra un aviso y el reloj gratuito permanece disponible. Si se habilita, una cuenta consulta únicamente eventos autorizados; los resultados son provisionales y no se validan automáticamente."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -4057,6 +4077,11 @@
           "path": "web/js/modules/fight-desk-review.js",
           "line": 14,
           "sha256": "bffa71cc39afb811c5eb4fd7d0dc2b717677db2e156b51ee74fefa952d58b45c"
+        },
+        {
+          "path": "web/js/core/assist-fight-desk-guide.js",
+          "line": 7,
+          "sha256": "ee4f5bb0952448467a492d07be6767c344945e340a1f4c4c9526f273b00a7f98"
         }
       ],
       "review_status": "source_reviewed"
@@ -4091,7 +4116,8 @@
         "En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.",
         "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.",
         "En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa.",
-        "Si gestionas el evento, abre Mis Eventos → Centro del evento → Mesa de combate. Solo es un reloj local de apoyo: no registra tiempos ni resultados oficiales."
+        "Si gestionas el evento, abre Mis Eventos → Centro del evento → Mesa de combate. Solo es un reloj local de apoyo: no registra tiempos ni resultados oficiales.",
+        "Si está habilitada la Mesa de combate profesional, KOMBAX Events → Mesa de combate muestra únicamente eventos autorizados. En Mi Club → Eventos internos → evento → Mesa de combate, el acceso depende del rol y evento exactos; nunca valida automáticamente resultados."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -4190,6 +4216,11 @@
           "path": "web/js/modules/fight-desk-review.js",
           "line": 14,
           "sha256": "bffa71cc39afb811c5eb4fd7d0dc2b717677db2e156b51ee74fefa952d58b45c"
+        },
+        {
+          "path": "web/js/core/assist-fight-desk-guide.js",
+          "line": 7,
+          "sha256": "ee4f5bb0952448467a492d07be6767c344945e340a1f4c4c9526f273b00a7f98"
         }
       ],
       "review_status": "source_reviewed"
@@ -4271,8 +4302,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/entity-documents.js",
@@ -4286,8 +4317,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79",
-          "line": 597
+          "sha256": "a7893c3f942216e7da28d5f1c7bf02d04d42e7474d953d2aac981c0e7bfb75c9",
+          "line": 599
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4433,8 +4464,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -4481,8 +4512,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -4533,8 +4564,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2",
-          "line": 144
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
+          "line": 143
         },
         {
           "path": "web/js/modules/showcase-public.js",
@@ -4563,8 +4594,10 @@
         "En Inicio y en la portada sin cuenta, abre Temporizador gratuito. Elige Cronómetro, Asaltos, Tabata o Intervalos.",
         "Ajusta asaltos, segundos de trabajo y descanso. Pulsa Iniciar, Pausar, Reanudar o Reiniciar. Pantalla grande amplía los dígitos.",
         "En Opciones de sonido activa el sonido si lo deseas, selecciona campana, silbato, tono, aplausos o silencio por fase, volumen, cuenta atrás y vibración si el dispositivo lo permite.",
-        "En KOMBAX Events → Mesa de combate · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
-        "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados."
+        "En KOMBAX Events → Training Timer · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
+        "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados.",
+        "En Inicio, la tarjeta KOMBAX Training Timer invita a «Empieza tu entrenamiento gratis». También en el perfil Competidor → Accesos directos, junto a Mi alimentación cuando está habilitada. El reloj sigue gratuito y no modifica datos de nutrición.",
+        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase."
       ],
       "checks": [
         "No requiere cuenta, plan, créditos ni llamada de IA. El reloj no guarda tiempos oficiales, resultados, asistencia ni actas; las preferencias locales no contienen datos personales."
@@ -4576,29 +4609,54 @@
       "audience_from": "catalog",
       "sources": [
         {
-          "path": "web/js/modules/gateway.js",
-          "line": 404,
-          "sha256": "2f4242ff72ac497de91d46c5a5b80365ad598514f67ea19dfc5eb9b820d92bd2"
-        },
-        {
-          "path": "web/js/modules/kombax-home.js",
-          "line": 68,
-          "sha256": "66d603b38c3b5abfa6212f8baaead84e976a0993ad0c8fce95cc44bb8df7f1fb"
-        },
-        {
-          "path": "web/js/ui/usage-help.js",
-          "line": 607,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
-        },
-        {
-          "path": "web/js/ui/round-timer.js",
-          "line": 20,
-          "sha256": "1b70ab55d1ec62acdef6ed8db6fa063f50b31d51f1ad6725ad3f93194d8a1ca9"
-        },
-        {
           "path": "web/js/core/round-timer-wake-lock.js",
           "line": 3,
           "sha256": "4c7e6c85585c5bdd49021c822e1fc89b351cf783de96efe2085fd91d4e5deef1"
+        },
+        {
+          "path": "web/js/modules/gateway.js",
+          "line": 401,
+          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f"
+        },
+        {
+          "path": "web/js/modules/kombax-home.js",
+          "line": 65,
+          "sha256": "d018ac9ffb24b18d95a4f3394260c48ef0d1f97f57b6acbcd1b4e2f6fd819020"
+        },
+        {
+          "path": "web/js/ui/round-timer.js",
+          "line": 23,
+          "sha256": "4876b2925cd1039cc668fbab079df2e06db23e9fabf5f2076dd0615857bb618a"
+        },
+        {
+          "path": "web/js/modules/managed-profile-hub.js",
+          "line": 202,
+          "sha256": "c75a0bb5e261081958d0b6376711074363aa79c6d8428989e8438f876a166d14"
+        },
+        {
+          "path": "web/js/modules/dashboard-catalog.js",
+          "line": 58,
+          "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea"
+        },
+        {
+          "path": "web/js/modules/training.js",
+          "line": 69,
+          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e"
+        },
+        {
+          "path": "web/js/core/custom-class-model.js",
+          "line": 38,
+          "sha256": "4a32dc3257dc17556259feca55acf697ef436dcf6ee0ac6d7f9fe9f3a8911d7e"
+        },
+        {
+          "path": "web/js/core/round-timer.js",
+          "line": 29,
+          "sha256": "c75a7de9f264a3a37fd87eae9946d6936cd24fd567db4c8e2b609df3c126b627"
+        },
+        {
+          "path": "web/js/ui/usage-help.js",
+          "line": 604,
+          "sha256": "a7893c3f942216e7da28d5f1c7bf02d04d42e7474d953d2aac981c0e7bfb75c9"
         }
       ],
       "review_status": "source_reviewed"
@@ -4617,7 +4675,8 @@
         "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase.",
         "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido seleccionado solo forma parte del PDF generado; no se guarda en el pase ni se publica.",
         "Si Interclub todavía no está habilitado, el gestor verá un aviso y el acceso a Participantes del evento, sin crear pases. El entorno de prueba aislado aparece marcado DEMO y sus PDF no son válidos fuera de esa prueba.",
-        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces."
+        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces.",
+        "Carnet familiar es una función independiente: solo cuando su propia capacidad esté habilitada, las familias vinculadas pueden consultar sus propios carnets. No se convierte un pase temporal en carnet permanente."
       ],
       "checks": [
         "Un solo check-in por pase; revocación y caducidad impiden nuevos accesos.",
@@ -4648,6 +4707,11 @@
           "path": "web/js/core/interclub-availability-20249.js",
           "line": 6,
           "sha256": "0ee3107e7f6252e8ebb5f75fbaabe7a6e02edeb075247b8665a651d765f67908"
+        },
+        {
+          "path": "web/js/ui/family-card.js",
+          "line": 10,
+          "sha256": "c9de9806beb89ce4677eb008887a03256b5c18e3bdfbe69be058e6ba5919659b"
         }
       ]
     }

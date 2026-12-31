@@ -55,7 +55,7 @@ const DEFAULT_ICONS={
 const HOME_ROUTES={
   federacion:['federation_admin','federates','licenses','affiliated_clubs','organization_finance'],
   marca:['brand_business','brand_orders','brand_catalog','brand_campaigns','organization_finance'],
-  competidor:['sport_card','preparation','nutrition','my_licenses','fight_opportunities'],
+  competidor:['sport_card','preparation','nutrition','training_timer','my_licenses','fight_opportunities'],
   profesional:['professional_operations','professional_finance','my_licenses','discovery_availability','operational_planning'],
   media:['content_center','seller_center'],
   espectador:['social','events','showcase','discover']
@@ -64,14 +64,14 @@ const HOME_COMMON=['public_profile','social','events','showcase','discover'];
 export function managedHomeModel({profile={},modules=[],allowed=()=>true,actionable=new Set(),canOpen=()=>true}={}){
   const available=new Set(modules);
   const type=String(profile.tipo||'').toLowerCase();
-  const routes=(type==='competidor'&&!available.has('nutrition')?['sport_card','preparation','my_licenses','fight_opportunities','discovery_availability']:HOME_ROUTES[type]||HOME_COMMON).slice(0,5);
-  return [...new Set(routes)].filter(id=>available.has(id)).map(id=>({id,ready:allowed(id)&&(actionable.has(id)||id==='discover')&&canOpen(id)}));
+  const routes=type==='competidor'&&!available.has('nutrition')?['sport_card','preparation','training_timer','my_licenses','fight_opportunities','discovery_availability']:HOME_ROUTES[type]||HOME_COMMON;
+  return [...new Set(routes)].filter(id=>available.has(id)).slice(0,5).map(id=>({id,ready:allowed(id)&&(actionable.has(id)||id==='discover')&&canOpen(id)}));
 }
 export function managedHomeHtml({profile={},meta={},labels={},...options}={}){
   const entries=managedHomeModel({profile,...options});
   if(!entries.length)return '';
   const title=id=>id==='seller_center'?t('navigation.products.myShowcase'):id==='discover'?t('social.tabs.discover'):id==='showcase'?t('navigation.products.exploreShowcase'):id==='events'?t('navigation.products.exploreEvents'):labels[id]||id;
-  const glyph=id=>DEFAULT_ICONS[id]||({social:'network',events:'calendar',showcase:'shoppingBag',discover:'mapPin'})[id]||'layers';
+  const glyph=id=>DEFAULT_ICONS[id]||({social:'network',events:'calendar',showcase:'shoppingBag',discover:'mapPin',training_timer:'clock'})[id]||'layers';
   const tile=({id,ready})=>`<button class="kx-club-quick-link kx-managed-module ${ready?'actionable':'planned'}" data-module="${esc(id)}" type="button"><span aria-hidden="true">${icon(glyph(id),{size:19})}</span><strong>${esc(title(id))}${ready?'':`<small>${esc('Vista previa')}</small>`}</strong>${icon('chevronRight',{size:16})}</button>`;
   return `<section class="kx-club-quick kx-managed-quick" aria-label="${esc(accessCopy('quick'))}"><header><div><h2>${esc(accessCopy('quick'))}</h2><p>${esc([meta.title,profile.nombre_publico].filter(Boolean).join(' · '))}</p></div></header><div class="kx-club-quick-grid kx-managed-grid">${entries.map(tile).join('')}</div></section>`;
 }
@@ -85,6 +85,8 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
   // Migration retains its own direct route even when Assist is available.
   eligible.add('privacy_support');
   if(type!=='competidor')eligible.delete('nutrition');
+  // Free local timer is a home shortcut, never an identity/sidebar entitlement.
+  eligible.delete('training_timer');
   if(canManageTeam)eligible.add('profile_team');
   const items=[],used=new Set();
   const add=(m)=>{
