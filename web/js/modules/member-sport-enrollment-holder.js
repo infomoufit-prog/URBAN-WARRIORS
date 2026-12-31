@@ -1,4 +1,5 @@
 import {releaseReady} from '../core/release-readiness.js';
+import {personalProfileCopy as PC} from '../i18n/personal-profile-copy-20251.js';
 import {sportEnrollmentCopy as S} from '../i18n/sport-enrollment-copy-20247.js';
 import {backend,client} from '../core/backend.js';
 import {enrollmentSections,captureSignature,signatureValid,downloadEnrollmentBlob} from '../core/enrollment-sheet.js';
@@ -15,9 +16,11 @@ export async function mountSportEnrollmentHolder(host,{club,member,isCurrent}){
  let st;try{st=await backend.globalReadRpc('kx_member_sport_enrollment_holder_status_20247',args);}catch{return;}
  if(!current()||!st||(!st.can_sign&&!st.record))return;
  const section=make('section');section.className='es-panel';section.append(make('h3',S('title')));host.append(section);
- if(st.can_sign&&releaseReady('nativeSportEnrollment20247'))section.append(btn(S('signCode'),()=>openSportSign({isCurrent:current,onChanged:refresh})));
+ const sign=st.can_sign&&releaseReady('nativeSportEnrollment20247')?btn(S('signCode'),()=>openSportSign({isCurrent:current,onChanged:refresh})):null;
+ if(sign&&!st.record)section.append(sign);
  const msg=make('p');msg.setAttribute('role','status');section.append(msg);
- for(const [key,label] of scopes)if(st[key]===true&&st.record){const row=make('div');row.append(make('p',label+' · '+S('yesStatus')),btn(S('withdraw')+' '+label.toLowerCase(),async e=>{if(!current()||!window.confirm(S('withdrawConfirm')))return;const b=e.currentTarget;b.disabled=true;try{if(await backend.globalWriteRpc('kx_member_sport_enrollment_withdraw_20247',{p_record:st.record,p_scope:key},current)!==true)throw Error();if(current())await refresh();}catch{if(current()){msg.textContent=C.error;b.disabled=false;}}}));section.append(row);}
+ for(const [key,label] of scopes)if(st[key]===false&&st.record){const row=make('p',label+' · '+PC(12));section.append(row);}else if(st[key]===true&&st.record){const row=make('div');row.append(make('p',label+' · '+S('yesStatus')),btn(S('withdraw')+' '+label.toLowerCase(),async e=>{if(!current()||!window.confirm(S('withdrawConfirm')))return;const b=e.currentTarget;b.disabled=true;try{if(await backend.globalWriteRpc('kx_member_sport_enrollment_withdraw_20247',{p_record:st.record,p_scope:key},current)!==true)throw Error();if(current())await refresh();}catch{if(current()){msg.textContent=C.error;b.disabled=false;}}}));section.append(row);}
+ if(sign&&st.record){sign.className='btn btn-ghost btn-sm';section.append(sign);}
  }
  await refresh();
 }

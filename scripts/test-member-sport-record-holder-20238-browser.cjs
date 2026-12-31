@@ -1,8 +1,9 @@
+const uxDemo=process.env.KX_PERSONAL_UX_CAPTURES;
 const {chromium}=require(process.env.KOMBAX_PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{for(const width of [360,390,430,768,844,1280]){
- const page=await browser.newPage({viewport:{width,height:width===844?390:900},locale:'es-ES',serviceWorkers:'block'});let external=0,errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ const page=await browser.newPage({viewport:{width,height:width===844?390:width===360?800:width===390?844:900},locale:'es-ES',serviceWorkers:'block'});let external=0,errors=[];page.on('pageerror',e=>errors.push(String(e)));
  const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
  await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1'){external++;return r.abort();}
  if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"><main id="main-view" class="main-view"></main></div></body></html>'});
@@ -14,8 +15,9 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
  const member={id:M,club_id:C,nombre:'DEMO Alumno',apellidos:'Cuenta',perfil_id:A,estado:'activo',kombax_acceso_estado:'activo'},child={id:N,club_id:C,nombre:'DEMO Menor',apellidos:'Tutor',perfil_id:null,estado:'activo',kombax_acceso_estado:'activo'},other={id:OTHER,club_id:C,nombre:'DEMO Sin ficha',apellidos:'Tutor',perfil_id:null,estado:'activo',kombax_acceso_estado:'activo'};
  repos.portal.visibleMembers=async()=>mode==='adult'?[member]:[child,other];
  for(const key of ['tracking','documents','graduations'])repos.portal[key]=async()=>[];repos.progress.list=async()=>[];repos.catalog.grades=async()=>[];repos.socialGeneral.status=async()=>null;repos.socialGeneral.rules=async()=>null;repos.federationLicenses.self=async()=>({licenses:[]});
- const caps=window.UW_CONFIG.release.backendCapabilities;caps.memberSportRecordHolder20238=true;caps.privateClubCards=true;caps.memberSportPortraitWithdrawals20241=extraTest;let stored=true,extras=true;
+ const caps=window.UW_CONFIG.release.backendCapabilities;caps.memberSportRecordHolder20238=true;caps.privateClubCards=true;caps.memberSportPortraitWithdrawals20241=extraTest;let stored=true,extras=true,nativeRecord=true,nativeBasic=false,nativePrivate=true;caps.nativeSportEnrollment20247=extraTest;
  backend.globalReadRpc=async(n,a)=>{calls.push({n,a});if(n==='kx_sport_id_eligibility_v1')return {can_request:mode!=='spectator'};
+ if(n==='kx_member_sport_enrollment_holder_status_20247')return mode==='adult'&&nativeRecord?{record:id(98),can_sign:true,basic_public:nativeBasic,private_portrait:nativePrivate,public_portrait:false}:null;
  if(n==='kx_member_sport_portrait_holder_status_20241')return {stored:mode==='adult'&&stored,public_extras:mode==='adult'&&extras};
  if(n==='kx_member_sport_record_holder_20238'){
   if(!allowed)return null;const p=a.p_club,s=a.p_socio;
@@ -24,7 +26,7 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
   if(mode==='guardian'&&p===C&&s===N)return {club_id:C,member_id:N,source:'member',record:{sporting_name:'DEMO Menor privado',discipline:'Judo',fights:1},slug:null};
   return null;
  }return null;};
- backend.globalWriteRpc=async(n,a)=>{if(extraTest&&mode==='adult'&&a.p_club===C&&a.p_socio===M){if(n==='kx_member_sport_public_extras_revoke_20241'){extras=false;return true;}if(n==='kx_member_sport_portrait_remove_20241'){stored=false;extras=false;return true;}}throw Error('READ ONLY');};
+ backend.globalWriteRpc=async(n,a)=>{if(extraTest&&mode==='adult'&&n==='kx_member_sport_enrollment_withdraw_20247'&&a.p_record===id(98)&&a.p_scope==='private_portrait'){nativePrivate=false;calls.push({n,a});return true;}if(extraTest&&mode==='adult'&&a.p_club===C&&a.p_socio===M){if(n==='kx_member_sport_public_extras_revoke_20241'){extras=false;return true;}if(n==='kx_member_sport_portrait_remove_20241'){stored=false;extras=false;return true;}}throw Error('READ ONLY');};
  let issued=false,cardRequests=[];const normalFetch=window.fetch;client.fresh=async()=>client.session;
  window.fetch=async(url,options)=>{const u=String(url);if(!u.includes('/rest/v1/rpc/kx_club_card_'))return normalFetch(url,options);const n=u.split('/').pop(),a=JSON.parse(options.body);cardRequests.push({n,a});if(a.p_club!==C||a.p_socio!==M||mode!=='adult')throw Error('wrong account scope');let answer;
  if(n==='kx_club_card_consent_v1')answer={club_id:C,socio_id:M,state:'approved',version:1,can_consent:true,can_manage:false,print_copy:false,portrait_persistent:false,policy_version:'fixture-v1',policy_text:'Private and revocable.',enrollments:[]};
@@ -38,6 +40,20 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
  window.qa={set,calls,cardRequests,issue:()=>issued=true,gate:x=>caps.memberSportRecordHolder20238=x,allow:x=>allowed=x,publication:x=>publicLive=x,close:closeModal,OTHER,N};await set('adult');
  },process.env.KX_MEMBER_PORTRAIT_WITHDRAWAL_TEST==='1');
  const open=page.locator('[data-holder-sport-open]');await open.waitFor();
+ assert.equal(await page.locator('.kx-portal-social-note').count(),1);
+ assert.match(await page.locator('.kx-portal-social-note').innerText(),/independiente/);
+ const geometry=await page.locator('#portal-private-club-card').evaluate(e=>({top:e.getBoundingClientRect().top,height:innerHeight}));assert.ok(geometry.top<geometry.height,'frequent primary card visible initially '+JSON.stringify(geometry));
+ assert.ok(await page.locator('#portal-club-card-privacy').evaluate(e=>!!(document.querySelector('.kx-portal-social-note').compareDocumentPosition(e)&Node.DOCUMENT_POSITION_PRECEDING)));
+ if(process.env.KX_MEMBER_PORTRAIT_WITHDRAWAL_TEST==='1'){await page.locator('#portal-sport-enrollment .es-panel').waitFor();assert.match(await page.locator('#portal-sport-enrollment').innerText(),/No autorizado o retirado/);assert.equal(await page.locator('#portal-sport-enrollment button').count(),2);}
+ if(uxDemo){await page.screenshot({path:path.join(uxDemo,'after-member-'+width+'.png'),fullPage:true});console.log('UX',width,geometry);}
+ if(process.env.KX_MEMBER_PORTRAIT_WITHDRAWAL_TEST==='1'){
+   await page.evaluate(()=>window.confirm=()=>true);await page.locator('#portal-sport-enrollment').getByRole('button',{name:'Retirar foto deportiva privada',exact:true}).click();
+   await page.locator('#portal-sport-enrollment').getByRole('button',{name:'Retirar foto deportiva privada',exact:true}).waitFor({state:'detached'});
+   assert.match(await page.locator('#portal-sport-enrollment').innerText(),/Foto deportiva privada · No autorizado o retirado/);
+   assert.equal((await page.evaluate(()=>window.qa.calls)).filter(x=>x.n==='kx_member_sport_enrollment_withdraw_20247').length,1);
+ }
+
+
  const group=page.locator('.card').filter({has:page.getByRole('heading',{name:'Mis carnets y acreditaciones',exact:true})});assert.equal(await group.count(),1);
  for(const selector of ['#portal-private-club-card','#portal-federation-card','#portal-sport-id','[data-holder-sport-open]'])assert.equal(await group.locator(selector).count(),1);
  assert.equal(await group.locator('#portal-club-card-privacy').count(),0);assert.equal(await page.locator('#portal-club-card-privacy').count(),1);
@@ -49,7 +65,7 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
  if(process.env.KX_MEMBER_PORTRAIT_WITHDRAWAL_TEST==='1'){const removeExtras=page.getByRole('button',{name:'Retirar foto y totales públicos',exact:true});await removeExtras.waitFor();await removeExtras.click();await page.locator('[data-inline-confirm-submit]').click();await removeExtras.waitFor({state:'detached'});const removePhoto=page.getByRole('button',{name:'Retirar foto privada y datos públicos ampliados',exact:true});await removePhoto.click();await page.locator('[data-inline-confirm-submit]').click();await removePhoto.waitFor({state:'detached'});}
  await page.evaluate(()=>window.qa.publication(false));await page.locator('[data-holder-sport-public]').click();await page.locator('[data-holder-sport-public]').waitFor({state:'detached'});
  assert.equal(await page.locator('[data-holder-sport-view] input').count(),0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
- await page.evaluate(()=>window.qa.set('guardian'));await open.waitFor();await open.click();await page.locator('[data-holder-sport-view]').waitFor();assert.match(await page.locator('[data-holder-sport-view]').innerText(),/DEMO Menor privado/);assert.equal(await page.locator('[data-holder-sport-public]').count(),0);
+ await page.evaluate(()=>window.qa.set('guardian'));await open.waitFor();assert.equal(await page.locator('#portal-sport-enrollment').count(),0);assert.match(await page.locator('.kx-portal-family-picker').innerText(),/Familiar seleccionado/);assert.match(await page.locator('.kx-portal-credential-section').first().innerText(),/Carnets y ficha de DEMO Menor/);assert.equal(await page.locator('[data-portal-club-card]').count(),1);assert.match(await page.locator('.kx-portal-credential-section').last().innerText(),/titular de la cuenta/);if(uxDemo)await page.screenshot({path:path.join(uxDemo,'after-family-'+width+'.png'),fullPage:true});await open.click();await page.locator('[data-holder-sport-view]').waitFor();assert.match(await page.locator('[data-holder-sport-view]').innerText(),/DEMO Menor privado/);assert.equal(await page.locator('[data-holder-sport-public]').count(),0);
  await page.evaluate(()=>window.qa.close());const other=await page.evaluate(()=>window.qa.OTHER);await page.locator('[data-profile-id="'+other+'"]').click();await page.waitForFunction(()=>document.querySelector('.kx-private-club-context')?.textContent.includes('DEMO Sin ficha'));assert.equal(await open.count(),0);
  await page.evaluate(()=>window.qa.set('adult'));await open.waitFor();await page.evaluate(()=>window.qa.allow(false));await open.click();await open.waitFor({state:'detached'});assert.equal(await page.locator('[data-holder-sport-view]').count(),0);
  await page.evaluate(()=>window.qa.set('direct'));await open.waitFor();assert.equal(await page.locator('#kx-holder-fed-cards').count(),1);assert.equal(await page.locator('#kx-holder-sport-id').count(),1);await open.click();await page.locator('[data-holder-sport-view]').waitFor();assert.match(await page.locator('[data-holder-sport-view]').innerText(),/DEMO Federal/);assert.equal(await page.locator('[data-holder-sport-public]').count(),0);

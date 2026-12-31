@@ -1,3 +1,4 @@
+import {personalProfileCopy as PC} from '../i18n/personal-profile-copy-20251.js';
 import { repos } from '../core/repositories.js';
 import { brandWorkspaceProjection } from '../core/brand-workspace.js';
 import { backend } from '../core/backend.js';
@@ -42,7 +43,7 @@ export async function openProfileAdministration(profile,{onRefresh}={}){
 }
 
 export async function loadWorkspaceSummary(profile,workspace){
-  const base=[['Personas del equipo',Array.isArray(workspace.managers)?new Set(workspace.managers.map(x=>x.perfil_id)).size:null],['Capacidades activas',Array.isArray(workspace.capabilities)?workspace.capabilities.length:null]];
+  const base=[['Personas del equipo',Array.isArray(workspace.managers)?new Set(workspace.managers.map(x=>x.perfil_id)).size:null],[profile.tipo==='competidor'?PC(11):'Capacidades activas',Array.isArray(workspace.capabilities)?workspace.capabilities.length:null]];
   try{
     if(profile.tipo==='marca'){
       const data=brandWorkspaceProjection(profile.id,await repos.brandBusiness.workspace(profile.id)),s=data.analytics;

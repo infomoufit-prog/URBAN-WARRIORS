@@ -1655,3 +1655,25 @@ body:has(.kx-attendance-premium) #kx-usage-help-root:not(:has(.kx-usage-help-lau
 
 .kx-desk-assignment{margin-top:12px;padding:12px;border:1px solid #474b54;background:#15171aeF;border-radius:10px}.kx-desk-assignment>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:.88rem}.kx-desk-assignment-controls{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px!important;align-items:end!important}.kx-desk-assignment-controls label{display:grid;gap:4px;color:#c7c9d0;font-size:.76rem;font-weight:650;min-width:0}.kx-desk-assignment-controls select{width:100%;margin:0}.kx-desk-assignment-controls>button{width:100%}.kx-desk-rings .btn{white-space:normal;text-align:center}.kx-desk-hero h3{margin:10px 0 5px}
 @media(max-width:700px){.kx-desk-rings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}.kx-desk-rings button:first-child{grid-column:1/-1}.kx-desk-rings .btn{font-size:.72rem}.kx-desk-assignment-controls{grid-template-columns:1fr}}
+
+/* Personal credentials: deliberately scoped to the profile, never global nav. */
+.kx-portal-family-picker{margin:0 0 16px;padding:12px 14px;border:1px solid rgba(255,255,255,.13);border-radius:14px;min-width:0}
+.kx-portal-family-picker p{margin:0 0 10px;overflow-wrap:anywhere}
+.kx-portal-family-picker .profile-switcher{flex-wrap:wrap;overflow:visible;margin:0;gap:8px}
+.kx-portal-family-picker .profile-chip{min-width:0;max-width:100%;white-space:normal;text-align:left}
+.kx-portal-family-picker .profile-chip-name{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.kx-portal-credential-section{min-width:0;padding:4px 0}
+.kx-portal-credential-section+.kx-portal-credential-section{border-top:1px solid rgba(255,255,255,.13);padding-top:16px;margin-top:12px}
+.kx-portal-credential-section h3{margin:8px 0 10px;font-size:1rem;overflow-wrap:anywhere}
+.kx-portal-credential-privacy,.kx-portal-social-note{margin:12px 0;padding:12px 16px;border:1px solid rgba(255,255,255,.13);border-radius:14px;min-width:0}
+.kx-portal-social-note{display:block}
+.kx-portal-social-note p{margin:6px 0 0;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}
+.kx-competitor-summary{min-width:0;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:12px 14px}
+.kx-competitor-summary>summary{cursor:pointer;font-weight:650;min-height:44px;align-content:center}
+.kx-competitor-summary .kx-workspace-summary{margin-top:12px}
+.kx-portal-credentials .quick-row .btn,.kx-portal-credential-privacy .btn{min-height:44px}
+#portal-sport-enrollment>.es-panel{padding:14px 16px;margin:12px 0;border:1px solid rgba(255,255,255,.13);border-radius:14px;min-width:0}
+#portal-sport-enrollment>.es-panel h3{margin:0 0 10px}
+#portal-sport-enrollment>.es-panel p{margin:8px 0;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+#portal-sport-enrollment>.es-panel>.btn{margin-top:8px;white-space:normal;text-align:left}
+#portal-sport-enrollment>.es-panel>div .btn{white-space:normal;text-align:left}

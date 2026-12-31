@@ -12,7 +12,7 @@ assert(/else ids=\['dashboard','groups',[^\]]*'community'[^\]]*'profile'\]/.test
 assert(!app.match(/else ids=\[[^\]]*diagnostics[^\]]*\]/),'navegación final de usuario no expone diagnóstico');
 assert(/else if\(role==='monitor'\) ids=\['dashboard','members','groups','sessions','attendance'/.test(app),'monitor conserva acceso gobernado a alumnos, grupos, sesiones y asistencia');
 assert(/else if\(role==='economia'\) ids=\['dashboard','finance','reminders'/.test(app),'economía conserva acceso gobernado a finanzas y avisos de cobro');
-assert(portal.includes('Registrar acceso')&&portal.includes('Añadir menor')&&portal.includes('Nueva solicitud deportiva'),'portal familiar recupera check-in, menor y multideporte');
+assert(portal.includes('Registrar acceso')&&portal.includes('request-minor')&&portal.includes('Nueva solicitud deportiva'),'portal familiar recupera check-in, menor y multideporte');
 assert(portal.includes('profileSwitcher')&&portal.includes('Asistencia')&&portal.includes('Grado actual'),'portal familiar incluye selector y KPIs deportivos');
 assert(portal.includes("repos.portal.requestEnrollment")&&portal.includes("repos.portal.requestMinor")&&portal.includes("repos.portal.checkin"),'acciones familiares usan repositories y gateway gobernado');
 assert(comms.includes("value:'todos'")&&comms.includes("value:'familias'")&&comms.includes("value:'monitores'"),'audiencias de comunicaciones coinciden con backend SQL');
