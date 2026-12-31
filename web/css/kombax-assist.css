@@ -354,3 +354,19 @@ body:has(#modal-layer) #kx-usage-help-root:not([data-assist-inline="true"]):not(
  #kx-usage-help-root .kx-usage-help-panel>header:has(>[data-help-credit]:not([hidden]))>[data-help-expand]{grid-column:3;grid-row:1/3}
  #kx-usage-help-root .kx-usage-help-panel>header:has(>[data-help-credit]:not([hidden]))>[data-help-close]{grid-column:4;grid-row:1/3}
 }
+
+/* Public app navigation reserves space for the idle help invitation rather than
+   covering actionable cards. Only an explicitly opened chat may be an overlay. */
+#kx-usage-help-root[data-assist-public-dock]{position:relative!important;inset:auto!important;display:flex;flex-direction:column;align-items:flex-end;z-index:auto;min-width:0;max-width:100%;margin:0;box-sizing:border-box}
+#kx-usage-help-root[data-assist-public-dock][hidden]{display:none!important}
+#kx-usage-help-root[data-assist-public-dock][data-assist-side="left"]{align-items:flex-start}
+#kx-usage-help-root[data-assist-public-dock="area"]{margin:8px 14px}
+#kx-usage-help-root[data-assist-public-dock]>.kx-assist-launcher-shell{max-width:100%;min-width:0;box-sizing:border-box}
+#kx-usage-help-root[data-assist-public-dock]>.kx-usage-help-panel:not([hidden]){position:relative;inset:auto;width:min(410px,100%);height:min(600px,calc(100dvh - 80px));box-sizing:border-box}
+.gateway-top-actions:has(>#kx-usage-help-root[data-assist-public-dock]:not([hidden]))>.gateway-assist-quick[data-kx-open-assist]{display:none}
+.gateway-top-actions>#kx-usage-help-root[data-assist-public-dock="header"]{flex:0 1 auto;grid-column:1/-1;order:1}
+@media(max-width:540px){.gateway-top-actions>#kx-usage-help-root[data-assist-public-dock="header"]{width:100%;align-items:flex-start}}
+@media(orientation:landscape) and (max-height:700px){
+ .gateway-top-actions:has(>#kx-usage-help-root[data-assist-public-dock]:not([hidden]))>.gateway-assist-quick[data-kx-open-assist]{display:inline-flex}
+ .gateway-top-actions>#kx-usage-help-root[data-assist-public-dock="header"]:not(:has(.kx-usage-help-panel:not([hidden]))){display:none!important}
+}

@@ -175,3 +175,13 @@
 .kx-prepilot-home-stage .kx-corporate-cover-toggle{
   min-height:44px;
 }
+
+/* A free timer entry in the public header is the same local tool as the large
+   home card. Keep the approved full-width video and its text order untouched. */
+.kombax-gateway[data-kombax-view="gateway"] .gateway-top-actions>.kx-gateway-timer-quick{min-height:44px;color:#ffe1ad;border-color:#946a3b;white-space:normal;overflow-wrap:anywhere;order:0}
+@media(max-width:540px){
+ .kombax-gateway[data-kombax-view="gateway"] .gateway-brand-stage .gateway-top-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+ .kombax-gateway[data-kombax-view="gateway"] .gateway-top-actions>.gateway-account-login{grid-column:1/-1;grid-row:auto}
+ .kombax-gateway[data-kombax-view="gateway"] .gateway-top-actions>:is(.kx-gateway-timer-quick,.gateway-install-quick){width:100%;max-width:none;min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .kombax-gateway[data-kombax-view="gateway"] .gateway-top-actions>#kx-usage-help-root[data-assist-public-dock]{grid-column:1/-1;order:2}
+}

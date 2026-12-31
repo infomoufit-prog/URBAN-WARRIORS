@@ -164,3 +164,14 @@
 /* Keep the practice form independently scrollable above its actions, including short viewports. */
 .modal.detail-modal:has(.kx-showcase-demo-inquiry){display:flex;flex-direction:column;max-height:calc(100dvh - 40px)!important;overflow:hidden!important;min-width:0}.modal.detail-modal:has(.kx-showcase-demo-inquiry)>.modal-head{flex:0 0 auto;min-width:0;padding:10px 12px!important}.modal.detail-modal:has(.kx-showcase-demo-inquiry)>.detail-modal-body{flex:1 1 auto;min-height:0!important;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;padding:8px 12px!important}.modal.detail-modal:has(.kx-showcase-demo-inquiry)>.detail-actions{position:static!important;flex:0 0 auto;flex-wrap:wrap;gap:6px;min-width:0;padding:8px 12px!important}.modal.detail-modal:has(.kx-showcase-demo-inquiry)>.detail-actions>.btn{min-width:0;white-space:normal;min-height:44px}.modal.detail-modal:has(.kx-showcase-demo-inquiry) :is(select,textarea){scroll-margin-block:6px}
 @media(max-width:620px){.modal.detail-modal:has(.kx-showcase-demo-inquiry){max-height:94dvh!important}}
+
+/* Public browsing: one short jump to filters, readable product actions on narrow phones. */
+.kx-public-showcase[data-explore-area="showcase"] .kx-public-catalog-jump{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:fit-content;max-width:100%;white-space:normal;text-align:center}
+.kx-public-showcase[data-explore-area="showcase"] .kx-public-catalog-jump svg{flex:0 0 auto}
+.kx-showcase-demo-inquiry .kx-showcase-demo-safety{min-width:0;max-width:100%;border:1px solid #6b6251;border-radius:10px;padding:8px 10px;color:#ece3d2}
+.kx-showcase-demo-inquiry .kx-showcase-demo-safety>summary{cursor:pointer;min-height:28px;line-height:1.35;overflow-wrap:anywhere}
+.kx-showcase-demo-inquiry .kx-showcase-demo-safety>p{margin:8px 0 0;font-size:.875rem;line-height:1.45;overflow-wrap:anywhere}
+.kx-public-showcase[data-explore-area="showcase"] #kx-public-shop-query{scroll-margin-block:12px}
+@media(max-width:480px){.kx-public-showcase[data-explore-area="showcase"] [data-shop-results]{grid-template-columns:minmax(0,1fr)!important}.kx-public-showcase[data-explore-area="showcase"] .showcase-item-visual{aspect-ratio:16/9!important}.kx-public-showcase[data-explore-area="showcase"] .showcase-item-body .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere}.kx-public-showcase[data-explore-area="showcase"] .kx-public-catalog-jump{width:100%}}
+.kx-messaging-home [data-kx-personal-inbox]{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.kx-showcase-demo-inquiry [data-kx-demo-chat]:empty{display:none;margin:0}

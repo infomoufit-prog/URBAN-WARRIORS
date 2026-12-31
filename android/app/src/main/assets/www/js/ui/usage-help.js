@@ -140,13 +140,19 @@ function syncPlacement(){
  if(modalHost!==activeModal&&opened)resetInteraction();
  modalHost=activeModal||null;
  const financeModal=activeModal&&main?.querySelector('.fv2-workspace-nav');
- const host=activeModal||(authenticated?(main?.parentElement||personal||app):document.body);
+ // Public application entry points reserve real space for the idle dock.
+ // Do not relocate into a modal: its dedicated help entry and sensitive guard remain authoritative.
+ const publicHeader=!authenticated&&!document.getElementById('modal-layer')&&app?.querySelector('.kombax-gateway[data-kombax-view="gateway"] .gateway-top-actions');
+ const publicArea=!authenticated&&!document.getElementById('modal-layer')&&main?.closest('.kx-global-module-shell');
+ const publicHost=publicHeader||publicArea;
+ const host=activeModal||(authenticated?(main?.parentElement||personal||app):publicHost||document.body);
  root.dataset.assistAuthenticated=String(authenticated);
+ if(publicHost)root.dataset.assistPublicDock=publicHeader?'header':'area';else delete root.dataset.assistPublicDock;
  if(financeModal)root.dataset.financeModal='true';else delete root.dataset.financeModal;
  if(activeModal)root.dataset.assistModal='true';else delete root.dataset.assistModal;
  if(host&&root.parentElement!==host){
    if(activeModal){const header=activeModal.querySelector('.modal-head');if(header)header.insertAdjacentElement('afterend',root);else activeModal.prepend(root);}
-   else if(authenticated&&main&&main.parentElement===host)host.insertBefore(root,main);
+   else if((authenticated||publicArea)&&main&&main.parentElement===host)host.insertBefore(root,main);
    else if(authenticated&&personal===host&&personal.firstElementChild)host.insertBefore(root,personal.firstElementChild.nextSibling);
    else host.appendChild(root);
  }

@@ -12,6 +12,7 @@ import { pageHeader, empty, badge, openForm, openDetail, openImmersiveMedia, clo
 import { icon } from '../ui/icons.js';
 import { chooseDefaultIdentity, setActiveIdentity, identityLabel, personalExplorationSelected, PERSONAL_EXPLORATION_ID } from '../core/identity-context.js';
 import {clubFeedCopy as fc} from '../i18n/social-club-feed-copy.js';
+import {accountCenterCopy} from '../i18n/r283-workspace-copy.js';
 import {neutralCommentCopy as nc} from '../i18n/core-neutral-copy.js';
 import {identityIsActive,identityChoices,publicationIdentity,identityGroupId,combineIdentityRecords} from '../core/social-identity-resolution.js';
 import {socialProfileInvitation} from '../ui/social-profile-invitation.js';
@@ -783,9 +784,10 @@ function renderMessagingOverview(context={}){
   const back=()=>renderMessagingOverview(context);
   const links=messagingCards({showEvents:Boolean(eventInboxScope(context)),showGroups:Boolean(state.session?.club_id&&!state.session.support_mode),eventCopy:{title:'Events',body:eventCopy[2]}});
   const assist='<button type="button" class="kx-messaging-help" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false"><img src="./assets/assist/assistant-avatar.webp" alt="" decoding="async" width="40" height="40"><span><strong>Kombax Assist</strong><small>'+esc(t('navigation.routes.help'))+'</small></span></button>';
-  setMainHtml('<div class="kx-conversations-page kx-messaging-home">'+messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')}))+links+(!accountInboxScope(context)?'<div class="alert" role="note">'+esc(fc('accountOnly'))+'</div>':'')+assist+'</div>');
+  setMainHtml('<div class="kx-conversations-page kx-messaging-home">'+messagingHeader(subviewActions({backId:'kx-conversations-back',closeId:'kx-conversations-close',backLabel:t('marketing.gateway.actions.back')}))+links+(!accountInboxScope(context)?'<div class="alert" role="note">'+esc(fc('accountOnly'))+(context.profileId&&typeof context.onPersonalActivity==='function'?'<button type="button" class="btn btn-ghost" data-kx-personal-inbox>'+esc(accountCenterCopy('personalActivity'))+' '+icon('chevronRight',{size:15})+'</button>':'')+'</div>':'')+assist+'</div>');
   const page=document.querySelector('.kx-messaging-home');
   if(!page)return;
+  page.querySelector('[data-kx-personal-inbox]')?.addEventListener('click',()=>{if(page.isConnected&&usageWorkspaceContext()?.profileId===context.profileId)void context.onPersonalActivity?.();});
   // No account-wide unread count in an identity-specific or neutral channel.
   bindConversationChannelTabs(page,{context,onSocial:context.onSocial||(()=>renderKombaxConversations({context,channel:'social'})),onShowcase:context.onShowcase||(()=>renderKombaxConversations({context,channel:'showcase'})),onEvents:()=>renderKombaxConversations({context,channel:'events'}),onGroupsBack:back});
   bindSubviewActions(page,{backId:'kx-conversations-back',closeId:'kx-conversations-close',onBack:context.onBack||(()=>goBackOrFallback('#dashboard')),onClose:context.onBack||(()=>{location.hash='#dashboard';})});
