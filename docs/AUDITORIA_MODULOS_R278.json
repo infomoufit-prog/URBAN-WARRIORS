@@ -3619,7 +3619,7 @@
     },
     {
       "path": "web/js/modules/member-sport-record.js",
-      "sha256": "89b8b81793be274b7dff39c5dfcaeb864239af6160876437e66e94c134af2ad8",
+      "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0",
       "lines": 34,
       "exports": [
         {
@@ -4533,11 +4533,13 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "53afbf25160f090559054dc9495da787e994ce5c6184d163f8e566d9bcec5225",
-      "lines": 176,
+      "sha256": "f181981b761d9c17e9a3518ef2948c11682228ee0a5ec4182834c0ade380786d",
+      "lines": 179,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../core/sport-record-validation-view.js",
+        "../core/sport-record-validation.js",
         "../i18n/federation-bout-validation-copy.js",
         "../i18n/sport-record-copy.js",
         "./kombax-event-visuals.js",
@@ -5320,46 +5322,48 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "a69a5cba27a7ed84526cbaaa066e6907a1af1d5a0cbf3459a41ce68d2ebbd0b0",
-      "lines": 258,
+      "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b",
+      "lines": 260,
       "exports": [
         {
           "name": "sportDirectoryTitle",
-          "line": 28
+          "line": 30
         },
         {
           "name": "sportLevelTone",
-          "line": 50
+          "line": 52
         },
         {
           "name": "openSportDetail",
-          "line": 72
+          "line": 74
         },
         {
           "name": "renderSportDirectory",
-          "line": 77
-        },
-        {
-          "name": "mountSportsCatalog",
           "line": 79
         },
         {
+          "name": "mountSportsCatalog",
+          "line": 81
+        },
+        {
           "name": "openSportEditor",
-          "line": 133
+          "line": 135
         },
         {
           "name": "openSportIssuer",
-          "line": 237
+          "line": 239
         },
         {
           "name": "renderSportExamples",
-          "line": 246
+          "line": 248
         }
       ],
       "repositories": [
         "discovery"
       ],
       "imports": [
+        "../core/sport-record-validation-view.js",
+        "../core/sport-record-validation.js",
         "../i18n/federation-bout-validation-copy.js",
         "../i18n/sport-record-copy.js",
         "../core/release-readiness.js",
@@ -5407,8 +5411,8 @@
     },
     {
       "path": "web/js/modules/sport-record-editor.js",
-      "sha256": "e0046f7ba1b66685ca27dcc5a0aaeed6b90ac9696c32239cc506c630da6e3f8f",
-      "lines": 112,
+      "sha256": "952753629b6fe4a68c5df5fe7cb1bc3bad8072ff55f173999aa3da4c6c7348cc",
+      "lines": 113,
       "exports": [
         {
           "name": "openSportRecordEditor",
@@ -5416,15 +5420,15 @@
         },
         {
           "name": "openSportRecordPermissions",
-          "line": 81
+          "line": 82
         },
         {
           "name": "openClubSportRecord",
-          "line": 99
+          "line": 100
         },
         {
           "name": "openRepresentedSportRecords",
-          "line": 108
+          "line": 109
         }
       ],
       "repositories": [],
@@ -5446,6 +5450,27 @@
         "profile-public"
       ],
       "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/sport-record-validation.js",
+      "repositories": [],
+      "guide_ids": [
+        "students"
+      ],
+      "review": "source_indexed_not_live_certification",
+      "sha256": "b17a0a61d92f49c813371346ac65d63b2d5cf6a15519b017775878c86a47abcb",
+      "lines": 11,
+      "exports": [
+        {
+          "name": "mountClubRecordValidation",
+          "line": 4
+        }
+      ],
+      "imports": [
+        "../i18n/sport-record-validation-copy.js",
+        "../core/release-readiness.js",
+        "../core/backend.js"
+      ]
     },
     {
       "path": "web/js/modules/sports-migration.js",

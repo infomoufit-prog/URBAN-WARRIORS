@@ -396,7 +396,7 @@
         {
           "path": "web/js/modules/member-sport-record.js",
           "line": 14,
-          "sha256": "89b8b81793be274b7dff39c5dfcaeb864239af6160876437e66e94c134af2ad8"
+          "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0"
         },
         {
           "path": "web/js/modules/groups-members.js",
@@ -2858,7 +2858,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "a69a5cba27a7ed84526cbaaa066e6907a1af1d5a0cbf3459a41ce68d2ebbd0b0",
+          "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b",
           "line": 66
         },
         {
@@ -3247,7 +3247,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "a69a5cba27a7ed84526cbaaa066e6907a1af1d5a0cbf3459a41ce68d2ebbd0b0",
+          "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b",
           "line": 66
         },
         {
@@ -4511,7 +4511,7 @@
         },
         {
           "path": "web/js/modules/public-directory.js",
-          "sha256": "53afbf25160f090559054dc9495da787e994ce5c6184d163f8e566d9bcec5225",
+          "sha256": "f181981b761d9c17e9a3518ef2948c11682228ee0a5ec4182834c0ade380786d",
           "line": 3
         },
         {
