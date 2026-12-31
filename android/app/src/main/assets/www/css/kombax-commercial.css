@@ -175,3 +175,9 @@
 @media(max-width:480px){.kx-public-showcase[data-explore-area="showcase"] [data-shop-results]{grid-template-columns:minmax(0,1fr)!important}.kx-public-showcase[data-explore-area="showcase"] .showcase-item-visual{aspect-ratio:16/9!important}.kx-public-showcase[data-explore-area="showcase"] .showcase-item-body .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere}.kx-public-showcase[data-explore-area="showcase"] .kx-public-catalog-jump{width:100%}}
 .kx-messaging-home [data-kx-personal-inbox]{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .kx-showcase-demo-inquiry [data-kx-demo-chat]:empty{display:none;margin:0}
+/* The legacy alert is a horizontal flex row. This contextual note must keep
+   explanatory text and the explicit personal-account action on separate rows. */
+.kx-messaging-home .alert:has(>[data-kx-personal-inbox]){display:grid!important;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;min-width:0;overflow-wrap:anywhere}
+.kx-messaging-home .alert>[data-kx-personal-inbox]{justify-self:start;justify-content:center;min-width:0;width:fit-content;max-width:100%;margin:0;padding:9px 13px;border:1px solid #8277a2;background:#242032;border-radius:10px;font-size:14px;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center}
+.kx-messaging-home .alert>[data-kx-personal-inbox] svg{flex:0 0 auto}
+@media(max-width:480px){.kx-messaging-home .alert>[data-kx-personal-inbox]{width:100%;justify-self:stretch}}
