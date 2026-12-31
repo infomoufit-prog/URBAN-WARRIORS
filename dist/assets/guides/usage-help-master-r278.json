@@ -3030,7 +3030,7 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
-        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe. Al cerrar y reabrir el producto o entrar en Mis consultas o Mensajería, puedes recuperar el ejemplo durante la misma sesión de la página. No se conserva el texto introducido, no se envía al vendedor y se borra al recargar o cambiar de cuenta."
+        "Las tarjetas DEMO incluyen una práctica local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. Los ejemplos escogidos (información general, disponibilidad, tallas o entrega) se recuperan en la misma pestaña y cuenta durante un máximo de dos horas, incluso al recargar. En Mis consultas o Mensajería se distinguen del chat real y se pueden borrar uno a uno o todos. El texto libre no se conserva ni se envía al vendedor; sin cuenta la práctica es volátil y cambiar identidad o cuenta elimina el historial. Una ficha publicada y consultable admite conversaciones auténticas sin depender de activar cobros por Stripe."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -3661,7 +3661,8 @@
         "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase.",
         "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido solo forma parte del PDF; no se guarda ni publica.",
         "Si Interclub todavía no está habilitado, el gestor verá un aviso y el acceso a Participantes del evento, sin crear pases. El entorno de prueba aislado aparece marcado DEMO y sus PDF no son válidos fuera de esa prueba.",
-        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces."
+        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces.",
+        "Si el lector por cámara está explícitamente habilitado en una prueba aislada, el equipo autorizado abre Control QR y pulsa Cámara. Se revalida el permiso antes y después de leer y durante la sesión; la lectura es local y no registra entrada hasta pulsar Validar. Cerrar, cambiar vista/cuenta, denegación o perder acceso detiene la cámara. En producción la cámara sigue desactivada hasta validación física; pega el contenido exacto de un lector externo en Control QR. El ID abreviado no valida."
       ],
       "rules": [
         "No confirmar activación por información de guía. No crear pases ni permisos desde el chat sin un contrato de acción confirmado.",

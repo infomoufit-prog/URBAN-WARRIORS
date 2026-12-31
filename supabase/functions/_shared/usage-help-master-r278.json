@@ -1438,7 +1438,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
           "line": 150
         },
         {
@@ -1453,8 +1453,8 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "line": 764,
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
+          "line": 766,
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4"
         }
       ],
       "review_status": "source_reviewed"
@@ -1498,7 +1498,7 @@
         },
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
           "line": 150
         }
       ],
@@ -1573,7 +1573,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 6,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+          "sha256": "e827073e9fbdb9c882bd6237c8384bd506df34fea0452f86683217b3acde134a"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -2265,7 +2265,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
           "line": 150
         },
         {
@@ -2994,7 +2994,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
           "line": 150
         },
         {
@@ -3887,7 +3887,7 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
-        "Las tarjetas DEMO incluyen una vista de ejemplo local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. La consulta de un producto publicado no depende de activar cobros por Stripe. Al cerrar y reabrir el producto o entrar en Mis consultas o Mensajería, puedes recuperar el ejemplo durante la misma sesión de la página. No se conserva el texto introducido, no se envía al vendedor y se borra al recargar o cambiar de cuenta."
+        "Las tarjetas DEMO incluyen una práctica local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. Los ejemplos escogidos (información general, disponibilidad, tallas o entrega) se recuperan en la misma pestaña y cuenta durante un máximo de dos horas, incluso al recargar. En Mis consultas o Mensajería se distinguen del chat real y se pueden borrar uno a uno o todos. El texto libre no se conserva ni se envía al vendedor; sin cuenta la práctica es volátil y cambiar identidad o cuenta elimina el historial. Una ficha publicada y consultable admite conversaciones auténticas sin depender de activar cobros por Stripe."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3909,7 +3909,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
           "line": 150
         },
         {
@@ -3919,7 +3919,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "e6927af6130bc538f79ec430e17692c4525d0cad06823f417f9cedd3d9aacb05",
+          "sha256": "8f25a4ba78df57380b31cb69801958d7f8acf1718738ba46f70f700708abdf8f",
           "line": 2
         },
         {
@@ -3946,6 +3946,11 @@
           "path": "web/js/modules/showcase-transfer-requests.js",
           "sha256": "9a2597e688e327dbd0ece717e6f4949c4c51e7ee206f58a2fc7dbda66bc886fe",
           "line": 10
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -3986,7 +3991,7 @@
       "sources": [
         {
           "path": "web/js/modules/showcase.js",
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
           "line": 150
         },
         {
@@ -4286,7 +4291,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79",
+          "sha256": "e827073e9fbdb9c882bd6237c8384bd506df34fea0452f86683217b3acde134a",
           "line": 597
         },
         {
@@ -4538,7 +4543,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "e6927af6130bc538f79ec430e17692c4525d0cad06823f417f9cedd3d9aacb05",
+          "sha256": "8f25a4ba78df57380b31cb69801958d7f8acf1718738ba46f70f700708abdf8f",
           "line": 2
         },
         {
@@ -4588,7 +4593,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 607,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+          "sha256": "e827073e9fbdb9c882bd6237c8384bd506df34fea0452f86683217b3acde134a"
         },
         {
           "path": "web/js/ui/round-timer.js",
@@ -4617,7 +4622,8 @@
         "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase.",
         "Al imprimir desde el equipo autorizado, puedes incluir el cartel vigente y hasta tres escudos locales que tengas autorización para entregar. El contenido seleccionado solo forma parte del PDF generado; no se guarda en el pase ni se publica.",
         "Si Interclub todavía no está habilitado, el gestor verá un aviso y el acceso a Participantes del evento, sin crear pases. El entorno de prueba aislado aparece marcado DEMO y sus PDF no son válidos fuera de esa prueba.",
-        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces."
+        "Control QR por código manual cuando esté habilitado. La cámara requiere habilitación de prueba separada y permanece desactivada en producción. Si no se confirma la entrada, espera un momento y vuelve a intentarlo; nunca se suma dos veces.",
+        "Si el lector por cámara está explícitamente habilitado en una prueba aislada, el equipo autorizado abre Control QR y pulsa Cámara. Se revalida el permiso antes y después de leer y durante la sesión; la lectura es local y no registra entrada hasta pulsar Validar. Cerrar, cambiar vista/cuenta, denegación o perder acceso detiene la cámara. En producción la cámara sigue desactivada hasta validación física; pega el contenido exacto de un lector externo en Control QR. El ID abreviado no valida."
       ],
       "checks": [
         "Un solo check-in por pase; revocación y caducidad impiden nuevos accesos.",
@@ -4632,12 +4638,12 @@
         {
           "path": "web/js/modules/interclub-private-20249.js",
           "line": 22,
-          "sha256": "25971f2a83a115c0f2f10918eb93afeaf11dcc669a634cc2a2089b69bd9bb201"
+          "sha256": "97fb02a5c4665fbd7d457a7010bdf988586c63d399c2d0228bfe1924c059c405"
         },
         {
           "path": "web/js/core/assist-interclub-guide-20249.js",
           "line": 3,
-          "sha256": "31f6ef40c9b2ae42ffdb1e3a4b224b2be93d03eb19b433b3e546f6c9fa3ede68"
+          "sha256": "d631147b877c00aea4c3b0c5dd17e509cdc31a53f8bc6252a78f4b279e1716cd"
         },
         {
           "path": "web/js/core/interclub-print-artwork-20249.js",

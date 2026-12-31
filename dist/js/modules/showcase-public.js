@@ -5,6 +5,7 @@ import {publicEntryMarkup,bindPublicEntry} from '../ui/public-entry-r334.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
 import {accountContextKey,accountContextChanged} from '../core/account-context.js';
+import {createShowcaseDemoPracticeStore,DEMO_PRESETS} from '../core/showcase-demo-practice-20250.js';
 import { esc } from '../core/utils.js';
 import { getLocale } from '../i18n/index.js';
 import { openDetail,discardModalLayer } from '../ui/components.js';
@@ -38,26 +39,30 @@ function selectProduct(r,{demo=false,publicDemoCatalog=false}={}){
   if(!uuid(r?.id)||!String(r?.nombre||'').trim()||(!publicDemo&&!String(r?.resumen||r?.descripcion||'').trim())||String(r?.sujeto_tipo)==='profesional'||['servicios','servicios-profesionales'].includes(r?.categoria_slug)||(!demo&&!publicDemo&&isInternal(r)))return null;
   return {id:r.id,name:r.nombre,summary:r.resumen||'',description:r.descripcion||r.resumen||'',brand:r.marca_nombre||'',category:r.categoria_nombre||'',image:demo&&/^\/assets\/[a-z0-9/_.-]+$/i.test(r.imagen_url||'')?r.imagen_url:safeImage(r.imagen_url),price:r.precio_orientativo!=null&&Number.isFinite(Number(r.precio_orientativo))&&Number(r.precio_orientativo)>=0?Number(r.precio_orientativo):null,currency:currency(r.moneda),commercialMode:publicDemo?'demo':marketMode(r.commercial_mode),commercialPendingReason:pendingReason(r.commercial_pending_reason),demo:publicDemo,canContinue:!publicDemo&&(publicDemoCatalog?r.can_continue===true:r.can_continue!==false)};
 }
-// Demo practice is a volatile, isolated marker for a public demo listing. No
-// personal/free-text message, server inquiry, unread count or purchase is saved.
-// Closing/reopening a view can restore the FIXED sample; refresh and context
-// change erase it. No storage or network write is involved.
-const demoPractice=new Map();let demoScope=accountContextKey(state.session),demoEpoch=0;
-function syncDemoPractice(){const next=accountContextKey(state.session);if(next!==demoScope){demoScope=next;demoPractice.clear();demoEpoch++;}return demoEpoch;}
-if(typeof window!=='undefined')for(const event of [accountContextChanged,'kombax-identity-changed','kx-workspace-identity-changed','uw-kombax-private-context-changed'])window.addEventListener(event,()=>{demoScope=accountContextKey(state.session);demoPractice.clear();demoEpoch++;});
-export function showcaseDemoPractices(){syncDemoPractice();return [...demoPractice.values()].map(item=>({...item}));}
-export function removeShowcaseDemoPractice(id){syncDemoPractice();demoPractice.delete(id);}
+// A known synthetic prompt can be restored after reload in this authenticated tab.
+// Free text remains in the current dialog only. Guest practice remains volatile.
+const demoPractice=createShowcaseDemoPracticeStore({readScope:()=>({key:accountContextKey(state.session),persist:Boolean(state.session?.id&&!state.session.support_mode)})});
+if(typeof window!=='undefined')for(const event of [accountContextChanged,'kombax-identity-changed','kx-workspace-identity-changed','uw-kombax-private-context-changed'])window.addEventListener(event,()=>demoPractice.contextChanged({bootstrap:event===accountContextChanged}));
+export const showcaseDemoPractices=()=>demoPractice.list();
+export const removeShowcaseDemoPractice=id=>demoPractice.remove(id);
+export const clearShowcaseDemoPractices=()=>demoPractice.clear();
+export const showcaseDemoPresetText=key=>buyerActionCopy(({general:'demoExample',availability:'demoPresetAvailability',sizes:'demoPresetSizes',shipping:'demoPresetShipping'})[key]||'demoExample');
 function openShowcaseDemoInquiry(item){
- if(item?.demo!==true||item.canContinue!==false||!uuid(item.id))return;
- const epoch=syncDemoPractice();
- const current=()=>epoch===syncDemoPractice();
- const modal=openDetail({title:buyerActionCopy('demoTitle'),subtitle:item.name||item.nombre||'Showcase',width:'520px',body:`<section class="kx-showcase-demo-inquiry"><p class="kx-showcase-demo-disclaimer">${esc(buyerActionCopy('demoExplain'))}</p><p class="kx-showcase-demo-disclaimer">${esc(buyerActionCopy('demoInboxNotice'))}</p><div data-kx-demo-chat role="log" aria-live="polite"></div><label for="kx-showcase-demo-message"><span>${esc(buyerActionCopy('demoComposer'))}</span><textarea id="kx-showcase-demo-message" rows="3" maxlength="1000">${esc(buyerActionCopy('demoExample'))}</textarea></label><p data-kx-demo-inquiry-result role="status" hidden></p></section>`,actions:`<button type="button" class="btn btn-showcase" id="kx-showcase-demo-rehearse">${icon('message',{size:16})} ${esc(buyerActionCopy('demoSubmit'))}</button>`});
+ if(item?.demo!==true||item.canContinue!==false||!uuid(item.id)||state.session?.support_mode)return;
+ const ticket=demoPractice.snapshot(),current=()=>demoPractice.current(ticket);
+ const modal=openDetail({title:buyerActionCopy('demoTitle'),subtitle:item.name||item.nombre||'Showcase',width:'520px',body:`<section class="kx-showcase-demo-inquiry"><p class="kx-showcase-demo-disclaimer">${esc(buyerActionCopy('demoExplain'))}</p><p class="kx-showcase-demo-disclaimer">${esc(buyerActionCopy('demoInboxNotice'))}</p><div data-kx-demo-chat role="log" aria-live="polite"></div><label>${esc(buyerActionCopy('demoPresetChoose'))}<select data-kx-demo-preset>${DEMO_PRESETS.map(k=>`<option value="${k}">${esc(showcaseDemoPresetText(k))}</option>`).join('')}<option value="custom">${esc(buyerActionCopy('demoCustom'))}</option></select></label><label for="kx-showcase-demo-message"><span>${esc(buyerActionCopy('demoComposer'))}</span><textarea id="kx-showcase-demo-message" rows="3" maxlength="1000" autocomplete="off" spellcheck="false">${esc(showcaseDemoPresetText('general'))}</textarea></label><p data-kx-demo-inquiry-result role="status" hidden></p></section>`,actions:`<button type="button" class="btn btn-ghost" data-kx-demo-clear>${esc(buyerActionCopy('demoClear'))}</button><button type="button" class="btn btn-showcase" id="kx-showcase-demo-rehearse">${icon('message',{size:16})} ${esc(buyerActionCopy('demoSubmit'))}</button>`});
  bindCommerceViewGuard(current,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
- const input=modal.wrap.querySelector('#kx-showcase-demo-message'),chat=modal.wrap.querySelector('[data-kx-demo-chat]'),result=modal.wrap.querySelector('[data-kx-demo-inquiry-result]');
+ const input=modal.wrap.querySelector('#kx-showcase-demo-message'),select=modal.wrap.querySelector('[data-kx-demo-preset]'),chat=modal.wrap.querySelector('[data-kx-demo-chat]'),result=modal.wrap.querySelector('[data-kx-demo-inquiry-result]');let touched=false,serial=0;
+ const live=()=>current()&&modal.wrap.isConnected&&input?.isConnected;
  const add=(role,message,style)=>{const bubble=document.createElement('article'),label=document.createElement('strong'),body=document.createElement('p');bubble.className='kx-showcase-demo-bubble '+style;label.textContent=role;body.textContent=message;bubble.append(label,body);chat.append(bubble);};
  const draw=(value,status)=>{chat.replaceChildren();add(buyerActionCopy('demoYou'),value,'is-local');add(buyerActionCopy('demoReplyLabel'),buyerActionCopy('demoReply'),'is-example');result.hidden=false;result.textContent=buyerActionCopy(status);};
- if(demoPractice.has(item.id)&&current())draw(buyerActionCopy('demoExample'),'demoRestored');
- modal.wrap.querySelector('#kx-showcase-demo-rehearse')?.addEventListener('click',()=>{if(!current()||!modal.wrap.isConnected||!input||!chat||!result)return;const value=input.value.trim().slice(0,1000);result.hidden=false;if(!value){result.textContent=buyerActionCopy('demoEmpty');return;}demoPractice.delete(item.id);demoPractice.set(item.id,{id:item.id,name:String(item.name||item.nombre||'Showcase').slice(0,200)});if(demoPractice.size>24)demoPractice.delete(demoPractice.keys().next().value);draw(value,'demoDone');input.value='';});
+ const clearText=()=>{if(input)input.value='';if(chat)chat.replaceChildren();};modal.wrap.addEventListener('kx:modal-before-close',clearText,{once:true});
+ select?.addEventListener('change',()=>{touched=true;serial++;input.value=DEMO_PRESETS.includes(select.value)?showcaseDemoPresetText(select.value):'';});
+ input?.addEventListener('input',()=>{touched=true;serial++;const key=DEMO_PRESETS.find(k=>showcaseDemoPresetText(k)===input.value.trim());select.value=key||'custom';});
+ void demoPractice.list().then(rows=>{if(!live()||touched)return;const found=rows.find(i=>i.id===item.id);if(found){select.value=found.preset;input.value=showcaseDemoPresetText(found.preset);draw(input.value,'demoRestored');}});
+ modal.wrap.querySelector('[data-kx-demo-clear]')?.addEventListener('click',async()=>{if(!live())return;touched=true;const attempt=++serial;clearText();select.value='general';input.value=showcaseDemoPresetText('general');result.hidden=true;const removed=await demoPractice.remove(item.id);if(!live()||attempt!==serial)return;result.hidden=false;result.textContent=buyerActionCopy(removed?'demoCleared':'demoClearFailed');});
+ modal.wrap.querySelector('#kx-showcase-demo-rehearse')?.addEventListener('click',async()=>{if(!live()||!chat||!result)return;touched=true;const attempt=++serial,value=input.value.trim().slice(0,1000);result.hidden=false;if(!value){result.textContent=buyerActionCopy('demoEmpty');return;}const preset=DEMO_PRESETS.find(k=>showcaseDemoPresetText(k)===value);draw(value,preset?'demoDone':'demoTransient');input.value='';select.value='custom';// A free-text exercise stays in this open dialog only. Save only an explicitly chosen exact sample.
+ const saved=preset?await demoPractice.save(item.id,preset):false;if(live()&&attempt===serial&&preset&&saved)result.textContent=buyerActionCopy('demoSavedPreset');});
 }
 function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.publicRpc.bind(backend),demo=false,entryProduct=null,exactDetail=false,onSelected=()=>{},onUnavailable=()=>{}}={}){
   const copy=listCopy(),entry=publicEntryCopy(getLocale());

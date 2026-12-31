@@ -569,7 +569,12 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 11,
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -613,7 +618,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 46,
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4"
         }
       ],
       "review_status": "source_reviewed"
@@ -638,6 +643,11 @@
           "path": "web/js/modules/showcase-cart.js",
           "line": 9,
           "sha256": "2bcc841cfeaffd83c3c3f0077a44fe7eada3f6ed8036fc6fb43a9646cecf74c7"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -1009,7 +1019,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 690,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+          "sha256": "e827073e9fbdb9c882bd6237c8384bd506df34fea0452f86683217b3acde134a"
         }
       ],
       "review_status": "source_reviewed"
@@ -1695,6 +1705,11 @@
           "path": "web/js/modules/showcase-buyer-center.js",
           "line": 4,
           "sha256": "1bce9e9eb95d0bfc4bf773ad9a4c9b89c31efbbfb1f88e8af1f479c06f8f5cab"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -1717,7 +1732,7 @@
         {
           "path": "web/js/modules/showcase.js",
           "line": 5,
-          "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6"
+          "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4"
         }
       ],
       "review_status": "source_reviewed"
@@ -2156,6 +2171,11 @@
           "path": "web/js/core/showcase-cart-readiness.js",
           "line": 3,
           "sha256": "c0a4d373436b163f0d12d7d335065baa6eedc2fcd5276b60a87c91f297a6944a"
+        },
+        {
+          "path": "web/js/core/showcase-demo-practice-20250.js",
+          "line": 6,
+          "sha256": "45379ae34525d2c5ff60aeb92a877bce52db63a8529d5c356633b9dd823ea2aa"
         }
       ],
       "review_status": "source_reviewed"
@@ -2469,7 +2489,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 179,
-          "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79"
+          "sha256": "e827073e9fbdb9c882bd6237c8384bd506df34fea0452f86683217b3acde134a"
         },
         {
           "path": "web/js/modules/federation-document-share.js",

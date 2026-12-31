@@ -3130,8 +3130,8 @@
     },
     {
       "path": "web/js/modules/interclub-private-20249.js",
-      "sha256": "25971f2a83a115c0f2f10918eb93afeaf11dcc669a634cc2a2089b69bd9bb201",
-      "lines": 82,
+      "sha256": "97fb02a5c4665fbd7d457a7010bdf988586c63d399c2d0228bfe1924c059c405",
+      "lines": 97,
       "exports": [
         {
           "name": "mountInterclub20249",
@@ -3139,19 +3139,19 @@
         },
         {
           "name": "openInterclubHolder20249",
-          "line": 66
+          "line": 81
         },
         {
           "name": "interclubHolderEntryHtml",
-          "line": 79
+          "line": 94
         },
         {
           "name": "bindInterclubHolderEntry",
-          "line": 80
+          "line": 95
         },
         {
           "name": "interclubProtectedHistory",
-          "line": 82
+          "line": 97
         }
       ],
       "repositories": [],
@@ -3166,10 +3166,7 @@
         "../ui/components.js",
         "./kombax-event-visuals.js",
         "../i18n/event-sport-control-copy.js",
-        "../core/event-sport-qr-camera.js",
-        "../core/interclub-pass-pdf-20249.js",
-        "../core/interclub-print-artwork-20249.js",
-        "../core/interclub-pass-pdf-20249.js"
+        "../core/event-sport-qr-camera.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -5227,14 +5224,9 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "e6927af6130bc538f79ec430e17692c4525d0cad06823f417f9cedd3d9aacb05",
-      "lines": 146,
-      "exports": [
-        {
-          "name": "safeImage",
-          "line": 22
-        }
-      ],
+      "sha256": "8f25a4ba78df57380b31cb69801958d7f8acf1718738ba46f70f700708abdf8f",
+      "lines": 151,
+      "exports": [],
       "repositories": [],
       "imports": [
         "../i18n/showcase-buyer-actions-copy.js",
@@ -5243,9 +5235,12 @@
         "../ui/public-entry-r334.js",
         "../core/backend.js",
         "../core/state.js",
+        "../core/account-context.js",
+        "../core/showcase-demo-practice-20250.js",
         "../core/utils.js",
         "../i18n/index.js",
         "../ui/components.js",
+        "../core/commerce-context-guard.js",
         "../ui/brand-hero.js",
         "../ui/icons.js"
       ],
@@ -5337,32 +5332,32 @@
     },
     {
       "path": "web/js/modules/showcase.js",
-      "sha256": "c0549f159ee8d7e1465302eb7d113e1cf5128e7828458cb6535dd7ad65cf39e6",
-      "lines": 942,
+      "sha256": "0caed74245617bb5f101f2f579b3917aff58a9b1e518f7468a8dd8a7081656e4",
+      "lines": 944,
       "exports": [
         {
           "name": "openSellerCenter",
-          "line": 176
+          "line": 183
         },
         {
           "name": "showPrivateBuyerAgeReview",
-          "line": 229
+          "line": 236
         },
         {
           "name": "renderShowcaseMyInquiries",
-          "line": 342
+          "line": 349
         },
         {
           "name": "openProfileSellerCenter",
-          "line": 827
+          "line": 867
         },
         {
           "name": "renderMyShowcase",
-          "line": 832
+          "line": 872
         },
         {
           "name": "renderShowcase",
-          "line": 877
+          "line": 917
         }
       ],
       "repositories": [
@@ -6132,7 +6127,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "1fdca043492b038c3a9639711b7fc75289ca9f762d1fec46e09daee018c0ea79",
+      "sha256": "e827073e9fbdb9c882bd6237c8384bd506df34fea0452f86683217b3acde134a",
       "lines": 701
     },
     {
@@ -6161,11 +6156,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+      "sha256": "6e17703dd88d28b63e6972a25c4099b636e84d696df524a53800b338bfca01d4"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "1133055faeb715c5aac32f595fe89b78cf2ed9632fe2dc5867726e3508913733"
+      "sha256": "6e17703dd88d28b63e6972a25c4099b636e84d696df524a53800b338bfca01d4"
     }
   ]
 }
