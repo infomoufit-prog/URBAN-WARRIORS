@@ -1018,24 +1018,25 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-admin.js",
-      "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866",
-      "lines": 224,
+      "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5",
+      "lines": 230,
       "exports": [
         {
           "name": "enrollmentSheetAllowed",
-          "line": 14
+          "line": 15
         },
         {
           "name": "openEnrollmentSheet",
-          "line": 106
+          "line": 107
         },
         {
           "name": "mountEnrollmentSheetArchive",
-          "line": 199
+          "line": 205
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/sport-enrollment-copy-20247.js",
         "../i18n/enrollment-sheet-copy.js",
         "../core/enrollment-sheet.js",
         "../core/enrollment-sheet-pdf.js",
@@ -1046,8 +1047,7 @@
         "../core/backend.js",
         "../core/commerce-context-guard.js",
         "../core/utils.js",
-        "../ui/components.js",
-        "./groups-members.js"
+        "../ui/components.js"
       ],
       "guide_ids": [
         "students",
@@ -3535,29 +3535,57 @@
       "review": "source_indexed_not_live_certification"
     },
     {
+      "path": "web/js/modules/member-sport-enrollment-holder.js",
+      "repositories": [],
+      "guide_ids": [
+        "member-profile"
+      ],
+      "review": "source_indexed_not_live_certification",
+      "sha256": "97e825890cdfd77bfcef01ca9e077a01edbb12211920c1856233c71179550cca",
+      "lines": 41,
+      "exports": [
+        {
+          "name": "mountSportEnrollmentHolder",
+          "line": 12
+        },
+        {
+          "name": "openSportSign",
+          "line": 26
+        }
+      ],
+      "imports": [
+        "../core/release-readiness.js",
+        "../i18n/sport-enrollment-copy-20247.js",
+        "../core/backend.js",
+        "../core/enrollment-sheet.js",
+        "../core/enrollment-sheet-pdf.js",
+        "../i18n/enrollment-sheet-copy.js",
+        "../ui/components.js"
+      ]
+    },
+    {
       "path": "web/js/modules/member-sport-portrait.js",
-      "sha256": "1ee85b1fdf4a4f15b6d16f3967b3a62aae49b205a495d7c649b33ec22c7df9a9",
-      "lines": 30,
+      "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab",
+      "lines": 44,
       "exports": [
         {
           "name": "openMemberSportPortrait",
-          "line": 12
+          "line": 13
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/sport-enrollment-copy-20247.js",
         "../core/safe-inline-confirm.js",
         "../core/backend.js",
         "../core/state.js",
-        "../core/account-context.js",
         "../core/directory-card-rpc.js",
         "../core/commerce-context-guard.js",
         "../ui/components.js",
         "../core/release-readiness.js",
         "../core/club-card-portrait.js",
         "./directory-web-portrait.js",
-        "../i18n/member-sport-portrait-copy.js",
-        "../i18n/club-fighter-portrait-copy.js"
+        "../i18n/member-sport-portrait-copy.js"
       ],
       "guide_ids": [
         "students",
@@ -3567,17 +3595,21 @@
     },
     {
       "path": "web/js/modules/member-sport-publication.js",
-      "sha256": "df700b8b7101f05feaed1e17b5a3ce3d9684c4049d91b8a18c3180bebd3f8127",
-      "lines": 45,
+      "sha256": "127b244af841e1642dd52846ddeb856f70f079bfc45f9bf13d78827bf454eab3",
+      "lines": 61,
       "exports": [
         {
           "name": "mountMemberSportPublication",
-          "line": 8
+          "line": 12
         }
       ],
       "repositories": [],
       "imports": [
+        "../i18n/sport-enrollment-copy-20247.js",
+        "../i18n/club-fighter-delegation-copy.js",
         "../core/backend.js",
+        "../core/state.js",
+        "../core/account-context.js",
         "../core/release-readiness.js",
         "../i18n/review-20237-copy.js"
       ],
@@ -3619,7 +3651,7 @@
     },
     {
       "path": "web/js/modules/member-sport-record.js",
-      "sha256": "89b8b81793be274b7dff39c5dfcaeb864239af6160876437e66e94c134af2ad8",
+      "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0",
       "lines": 34,
       "exports": [
         {
@@ -4170,8 +4202,8 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7",
-      "lines": 275,
+      "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854",
+      "lines": 280,
       "exports": [
         {
           "name": "renderPortalDashboard",
@@ -4533,11 +4565,13 @@
     },
     {
       "path": "web/js/modules/public-directory.js",
-      "sha256": "53afbf25160f090559054dc9495da787e994ce5c6184d163f8e566d9bcec5225",
-      "lines": 176,
+      "sha256": "f181981b761d9c17e9a3518ef2948c11682228ee0a5ec4182834c0ade380786d",
+      "lines": 179,
       "exports": [],
       "repositories": [],
       "imports": [
+        "../core/sport-record-validation-view.js",
+        "../core/sport-record-validation.js",
         "../i18n/federation-bout-validation-copy.js",
         "../i18n/sport-record-copy.js",
         "./kombax-event-visuals.js",
@@ -5320,46 +5354,48 @@
     },
     {
       "path": "web/js/modules/sport-directory.js",
-      "sha256": "a69a5cba27a7ed84526cbaaa066e6907a1af1d5a0cbf3459a41ce68d2ebbd0b0",
-      "lines": 258,
+      "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b",
+      "lines": 260,
       "exports": [
         {
           "name": "sportDirectoryTitle",
-          "line": 28
+          "line": 30
         },
         {
           "name": "sportLevelTone",
-          "line": 50
+          "line": 52
         },
         {
           "name": "openSportDetail",
-          "line": 72
+          "line": 74
         },
         {
           "name": "renderSportDirectory",
-          "line": 77
-        },
-        {
-          "name": "mountSportsCatalog",
           "line": 79
         },
         {
+          "name": "mountSportsCatalog",
+          "line": 81
+        },
+        {
           "name": "openSportEditor",
-          "line": 133
+          "line": 135
         },
         {
           "name": "openSportIssuer",
-          "line": 237
+          "line": 239
         },
         {
           "name": "renderSportExamples",
-          "line": 246
+          "line": 248
         }
       ],
       "repositories": [
         "discovery"
       ],
       "imports": [
+        "../core/sport-record-validation-view.js",
+        "../core/sport-record-validation.js",
         "../i18n/federation-bout-validation-copy.js",
         "../i18n/sport-record-copy.js",
         "../core/release-readiness.js",
@@ -5407,8 +5443,8 @@
     },
     {
       "path": "web/js/modules/sport-record-editor.js",
-      "sha256": "e0046f7ba1b66685ca27dcc5a0aaeed6b90ac9696c32239cc506c630da6e3f8f",
-      "lines": 112,
+      "sha256": "952753629b6fe4a68c5df5fe7cb1bc3bad8072ff55f173999aa3da4c6c7348cc",
+      "lines": 113,
       "exports": [
         {
           "name": "openSportRecordEditor",
@@ -5416,15 +5452,15 @@
         },
         {
           "name": "openSportRecordPermissions",
-          "line": 81
+          "line": 82
         },
         {
           "name": "openClubSportRecord",
-          "line": 99
+          "line": 100
         },
         {
           "name": "openRepresentedSportRecords",
-          "line": 108
+          "line": 109
         }
       ],
       "repositories": [],
@@ -5446,6 +5482,27 @@
         "profile-public"
       ],
       "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/sport-record-validation.js",
+      "repositories": [],
+      "guide_ids": [
+        "students"
+      ],
+      "review": "source_indexed_not_live_certification",
+      "sha256": "b17a0a61d92f49c813371346ac65d63b2d5cf6a15519b017775878c86a47abcb",
+      "lines": 11,
+      "exports": [
+        {
+          "name": "mountClubRecordValidation",
+          "line": 4
+        }
+      ],
+      "imports": [
+        "../i18n/sport-record-validation-copy.js",
+        "../core/release-readiness.js",
+        "../core/backend.js"
+      ]
     },
     {
       "path": "web/js/modules/sports-migration.js",
@@ -5743,7 +5800,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "121059ba7b919e37ffa835ca57f12e0ab25b5b4ed3780c604c4bc4ef6fd036ba"
+      "sha256": "b7febdf15cd2aaf56d504dbba6c0c6405a4614f22cf95094d10f515cfd4e11ca"
     },
     {
       "path": "web/js/app.js",

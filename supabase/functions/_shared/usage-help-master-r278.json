@@ -43,7 +43,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -214,7 +214,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -229,7 +229,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
+          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
         },
         {
           "path": "web/js/ui/club-card.js",
@@ -287,7 +287,7 @@
         "En la Hoja de inscripción, revisa primero título, representante cuando corresponda, cuota y condiciones. Datos del club y privacidad muestra el resumen del responsable y contacto ya rellenados; abre esa sección si necesitas corregirlos, incluir dirección opcional o revisar conservación y destinatarios. Se abre automáticamente si falta un dato obligatorio. Los canales públicos opcionales están visibles fuera de esa sección; el gestor puede elegir el canal KOMBAX Social · perfil público del club o escribir canales reales. Si faltan en una hoja pendiente, abre para firmar y elige Editar canales antes de firmar. Guardar pendiente no implica firma ni autorización de imagen: el firmante decide por separado.",
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
         "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR.",
-        "Si está habilitada la foto de ficha deportiva para clubes, en Mi Club → Personas / Fichas deportivas, publica primero la ficha adulta con Competidor verificado y vínculo vigente. Si la autorización escrita previa registrada por el club cubre explícitamente la publicación de foto, registra esa constancia una sola vez; no hace falta pedir otra aprobación al alumno. Elige Foto de la ficha deportiva, selecciona una imagen y Guarda foto; el sistema comprueba la lectura pública. La foto del carnet privado no se reutiliza. Un permiso retirado no se reactiva desde el club. Una ficha interna sin cuenta o sin identidad Competidor puede guardarse, pero su publicación ampliada requiere funcionalidades habilitadas, acreditación adulta y permiso vigente independientes; nunca puede publicar sin cuenta vinculada. Assist no publica ni concede permisos.",
+        "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. Publicar requiere vínculo activo, mayoría de edad acreditada y autorización pública específica, no crear otra identidad Competidor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar."
       ],
       "checks": [
@@ -321,7 +321,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -386,7 +386,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
+          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -396,7 +396,7 @@
         {
           "path": "web/js/modules/member-sport-record.js",
           "line": 14,
-          "sha256": "89b8b81793be274b7dff39c5dfcaeb864239af6160876437e66e94c134af2ad8"
+          "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0"
         },
         {
           "path": "web/js/modules/groups-members.js",
@@ -416,7 +416,7 @@
         {
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 12,
-          "sha256": "1ee85b1fdf4a4f15b6d16f3967b3a62aae49b205a495d7c649b33ec22c7df9a9"
+          "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
         }
       ],
       "review_status": "source_reviewed"
@@ -1569,7 +1569,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 192,
-          "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
+          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
         }
       ],
       "review_status": "source_reviewed"
@@ -1650,7 +1650,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1905,7 +1905,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         }
       ],
       "review_status": "source_reviewed"
@@ -1946,7 +1946,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -1994,7 +1994,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2299,7 +2299,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2349,7 +2349,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 108,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         }
       ],
       "review_status": "source_reviewed"
@@ -2505,7 +2505,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 193,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2800,7 +2800,7 @@
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
         "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
-        "Si está habilitada la foto de ficha deportiva para clubes, en Mi Club → Personas / Fichas deportivas, publica primero la ficha adulta con Competidor verificado y vínculo vigente. Si la autorización escrita previa registrada por el club cubre explícitamente la publicación de foto, registra esa constancia una sola vez; no hace falta pedir otra aprobación al alumno. Elige Foto de la ficha deportiva, selecciona una imagen y Guarda foto; el sistema comprueba la lectura pública. La foto del carnet privado no se reutiliza. Un permiso retirado no se reactiva desde el club. Una ficha interna sin cuenta o sin identidad Competidor puede guardarse, pero su publicación ampliada requiere funcionalidades habilitadas, acreditación adulta y permiso vigente independientes; nunca puede publicar sin cuenta vinculada. Assist no publica ni concede permisos.",
+        "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. Publicar requiere vínculo activo, mayoría de edad acreditada y autorización pública específica, no crear otra identidad Competidor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar."
       ],
       "checks": [
@@ -2858,7 +2858,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "a69a5cba27a7ed84526cbaaa066e6907a1af1d5a0cbf3459a41ce68d2ebbd0b0",
+          "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b",
           "line": 66
         },
         {
@@ -2924,7 +2924,7 @@
         {
           "path": "web/js/modules/portal.js",
           "line": 193,
-          "sha256": "df6ce0fb7a9d61b2bb9e4bac4736fc99f854f9c495a2c53e96f0ab7c9c3131d7"
+          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2939,7 +2939,7 @@
         {
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 12,
-          "sha256": "1ee85b1fdf4a4f15b6d16f3967b3a62aae49b205a495d7c649b33ec22c7df9a9"
+          "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
         }
       ],
       "review_status": "source_reviewed"
@@ -3247,7 +3247,7 @@
         },
         {
           "path": "web/js/modules/sport-directory.js",
-          "sha256": "a69a5cba27a7ed84526cbaaa066e6907a1af1d5a0cbf3459a41ce68d2ebbd0b0",
+          "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b",
           "line": 66
         },
         {
@@ -4330,7 +4330,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
+          "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -4511,7 +4511,7 @@
         },
         {
           "path": "web/js/modules/public-directory.js",
-          "sha256": "53afbf25160f090559054dc9495da787e994ce5c6184d163f8e566d9bcec5225",
+          "sha256": "f181981b761d9c17e9a3518ef2948c11682228ee0a5ec4182834c0ade380786d",
           "line": 3
         },
         {

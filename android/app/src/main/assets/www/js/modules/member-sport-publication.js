@@ -1,3 +1,4 @@
+import {sportEnrollmentCopy as S} from '../i18n/sport-enrollment-copy-20247.js';
 import {clubFighterDelegationCopy as D} from '../i18n/club-fighter-delegation-copy.js';
 import {backend} from '../core/backend.js';
 import {state} from '../core/state.js';
@@ -27,7 +28,12 @@ export async function mountMemberSportPublication(host,{args,record,live,form}){
  else note.textContent=publicationText('Disponible para publicar. No se muestra la edad, historial privado, foto ni datos de contacto.','Ready for publication. Age, private history, photo and contact details are not shown.');
  if(!b.published&&a.linked&&!uuid(a.grant)&&a.source_revision===record.revision){
   const grant=await backend.globalReadRpc('kx_club_fighter_manager_grant_v1',args);if(!current()||dirty)return;
-  if(grant?.active!==true&&grant?.eligible===true&&releaseReady('clubFighterDelegation20220')){
+  const native=await backend.globalReadRpc('kx_member_sport_native_scope_status_20247',args).catch(()=>null);if(!current()||dirty)return;
+  if(native?.basic_denied===true){note.textContent=S('deniedBasic');}else if(native?.basic_public===true&&uuid(native.record)&&grant?.active!==true){
+    if(!releaseReady('nativeSportEnrollment20247')){note.textContent=S('notReused');return;}
+    const reuse=document.createElement('button');reuse.type='button';reuse.className='btn btn-primary';reuse.textContent=S('reuse');controls.append(reuse);
+    reuse.onclick=async()=>{if(!current()||dirty||busy||!releaseReady('nativeSportEnrollment20247'))return;busy=true;reuse.disabled=true;try{const id=await backend.globalWriteRpc('kx_member_sport_enrollment_reuse_20247',{...args,p_record:native.record},()=>current()&&!dirty&&busy&&releaseReady('nativeSportEnrollment20247'));if(!current()||dirty||!uuid(id))throw Error();const checked=await transition();if(!current()||dirty||checked.grant!==id)throw Error();await refresh();}catch{if(current())note.textContent=S('notReused');}finally{busy=false;if(reuse.isConnected)reuse.disabled=false;}};
+  }else if(grant?.active!==true&&grant?.eligible===true&&releaseReady('clubFighterDelegation20220')){
    const attest=document.createElement('button');attest.type='button';attest.className='btn btn-ghost';attest.dataset.memberPublicationAttest='';attest.textContent=D('attest');controls.append(attest);
    attest.onclick=async()=>{if(!current()||dirty||busy||attest.disabled)return;attest.disabled=true;const session=state.session,context=accountContextKey(session),route=state.route,sameContext=()=>state.session===session&&accountContextKey(state.session)===context&&state.route===route&&releaseReady('memberSportRecord20237')&&releaseReady('memberSportPublication20237');const ownedLayer=section.closest('#modal-layer');let disposed=false;ownedLayer?.addEventListener('kx:modal-before-close',()=>{disposed=true;},{once:true});const delegatedLive=()=>sameContext()&&!disposed&&!dirty&&!!ownedLayer&&ownedLayer.contains(section)&&ownedLayer.contains(form)&&(current()||ownedLayer.dataset.kxModalSuspended==='true');try{const m=await import('./sport-card-organizations.js');if(current()&&!dirty)await m.openClubFighterPublication(args.p_club,args.p_socio,null,{live:delegatedLive,refresh:()=>{setTimeout(async()=>{if(current()&&!dirty){void refresh();return;}if(!sameContext()||document.getElementById('modal-layer'))return;const editor=await import('./member-sport-record.js');if(sameContext()&&!document.getElementById('modal-layer'))void editor.openMemberSportRecord(args.p_club,args.p_socio);},350);}});}catch{if(current())note.textContent=publicationText('No se pudo comprobar la publicación.','Publication status unavailable.');}finally{attest.disabled=false;}};
   }

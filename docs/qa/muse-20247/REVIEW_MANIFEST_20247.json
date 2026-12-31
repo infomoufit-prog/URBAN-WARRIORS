@@ -1,0 +1,556 @@
+{
+  "build": 20247,
+  "review_base": "6209b2805c7b64c5a2e772df5290f3d863c11f25",
+  "previous_build": 20246,
+  "scope": "Ficha deportiva: récord/validación separada, firma nativa consentimientos, Showcase mensajería privacidad, build/QA review-only. Sin DDL/deploy/producción.",
+  "source_reviews": {
+    "club_record_validation": "22e2d7263e5ab9d239e07bb45eb467e9ec700bc3",
+    "native_sport_enrollment": "74c5039a2c83fc380a3ccd2cf0c2c4eb62f36cb9",
+    "showcase_private_inquiry": "290eea11e02693dc19ad8acd7b414bce0443c8d8"
+  },
+  "changed_files": [
+    {
+      "path": ".github/workflows/kx-integration-20247-review.yml",
+      "sha256": "b3c2ef862f2c70c810ea72417d4a2753852d3c9ddc9a6ec99b01c4e877f4ed0e"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "97ec8239f484eb15ded21ccfc65f6cd77087a8905fd9fd7ed70b6eb1a61a350d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
+      "sha256": "648085370d055d65a374dda739e866380b4e570c8c889b7ed83d8e78b09ddb5b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/child-safety.html",
+      "sha256": "c40cf70c2466ca8e1bf1cd3b64f664f2383634e073ebecdc71186bd7ad08d59f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/config.js",
+      "sha256": "4e48251212f8afa7c8c200806dccf60b601ce3711890b4d18c4c09cbbf3a65be"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/kombax-premium.css",
+      "sha256": "fcadb39c022220f67b31ae3ab79b465bd8290f3cc065ba288569c22ac739aaad"
+    },
+    {
+      "path": "android/app/src/main/assets/www/delete-account.html",
+      "sha256": "2fe10bf25eb09f1ed044c057b109afa36c689c775c78c62c4dd467331c2812f6"
+    },
+    {
+      "path": "android/app/src/main/assets/www/directorio-deportivo.html",
+      "sha256": "39adf77bad105cecacef121d380eb616fbd533943edf9aec0d44dada3c48cafc"
+    },
+    {
+      "path": "android/app/src/main/assets/www/event-workspace.html",
+      "sha256": "d42845219e8e4c73732e72ced4595464de5e88c8aa2ebd746d3a4940fe81421d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/index.html",
+      "sha256": "b7febdf15cd2aaf56d504dbba6c0c6405a4614f22cf95094d10f515cfd4e11ca"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/enrollment-sheet-pdf.js",
+      "sha256": "b41829b53d1b62138680b4ec338e0b2a52bb59ea4e08c0651b6aacfe382d559c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/sport-record-validation-view.js",
+      "sha256": "e5defd20b5ae9e68cdf3c78c7614ae50ea02335774e03b8eba8ca6de1b97b366"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/sport-record-validation.js",
+      "sha256": "f59a1ca3d75385c936e916b113c4beb589db8325192dc633fa3fb7258409245d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/showcase-buyer-actions-copy.js",
+      "sha256": "9e8fb079ada35aded9d941047bbc06f61c60c3034d86d7a593e73390bd1dab26"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/sport-enrollment-copy-20247.js",
+      "sha256": "a294f8df669335d475650d8c9d4b6c3142c021860a1388c95963dd1ebe6de303"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/sport-record-validation-copy.js",
+      "sha256": "08c9733ffb1286ac1f1779f67c655f47e38de13f806ac32f2f1e4086247ac201"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/enrollment-sheet-admin.js",
+      "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/member-sport-enrollment-holder.js",
+      "sha256": "97e825890cdfd77bfcef01ca9e077a01edbb12211920c1856233c71179550cca"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/member-sport-portrait.js",
+      "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/member-sport-publication.js",
+      "sha256": "127b244af841e1642dd52846ddeb856f70f079bfc45f9bf13d78827bf454eab3"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/member-sport-record.js",
+      "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/portal.js",
+      "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/public-directory.js",
+      "sha256": "f181981b761d9c17e9a3518ef2948c11682228ee0a5ec4182834c0ade380786d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/sport-directory.js",
+      "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/sport-record-editor.js",
+      "sha256": "952753629b6fe4a68c5df5fe7cb1bc3bad8072ff55f173999aa3da4c6c7348cc"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/sport-record-validation.js",
+      "sha256": "b17a0a61d92f49c813371346ac65d63b2d5cf6a15519b017775878c86a47abcb"
+    },
+    {
+      "path": "android/app/src/main/assets/www/privacy.html",
+      "sha256": "d5185b859049cd62289191a29d6d436aaa7ffcee7edc7aa832ca41a9959cffe0"
+    },
+    {
+      "path": "android/app/src/main/assets/www/service-worker.js",
+      "sha256": "e4468b940c3e1500e76aec8f3588ccbdfd4ec47c32922f1f6562201516edfe4f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/terms.html",
+      "sha256": "aa08dac5be7804ee99798f8ab717675c1f4c1bda89dd8dcab589d990f18ffa0c"
+    },
+    {
+      "path": "android/app/src/main/java/com/urbanwarriors/app/MainActivity.java",
+      "sha256": "2d85a7bf3a9933ec3d76e154da5bd0d0633948fca4578a1dec4372aadbad163b"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-master-r278.json",
+      "sha256": "648085370d055d65a374dda739e866380b4e570c8c889b7ed83d8e78b09ddb5b"
+    },
+    {
+      "path": "dist/child-safety.html",
+      "sha256": "c40cf70c2466ca8e1bf1cd3b64f664f2383634e073ebecdc71186bd7ad08d59f"
+    },
+    {
+      "path": "dist/config.js",
+      "sha256": "4e48251212f8afa7c8c200806dccf60b601ce3711890b4d18c4c09cbbf3a65be"
+    },
+    {
+      "path": "dist/css/kombax-premium.css",
+      "sha256": "fcadb39c022220f67b31ae3ab79b465bd8290f3cc065ba288569c22ac739aaad"
+    },
+    {
+      "path": "dist/delete-account.html",
+      "sha256": "2fe10bf25eb09f1ed044c057b109afa36c689c775c78c62c4dd467331c2812f6"
+    },
+    {
+      "path": "dist/directorio-deportivo.html",
+      "sha256": "39adf77bad105cecacef121d380eb616fbd533943edf9aec0d44dada3c48cafc"
+    },
+    {
+      "path": "dist/event-workspace.html",
+      "sha256": "d42845219e8e4c73732e72ced4595464de5e88c8aa2ebd746d3a4940fe81421d"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "b7febdf15cd2aaf56d504dbba6c0c6405a4614f22cf95094d10f515cfd4e11ca"
+    },
+    {
+      "path": "dist/js/core/enrollment-sheet-pdf.js",
+      "sha256": "b41829b53d1b62138680b4ec338e0b2a52bb59ea4e08c0651b6aacfe382d559c"
+    },
+    {
+      "path": "dist/js/core/sport-record-validation-view.js",
+      "sha256": "e5defd20b5ae9e68cdf3c78c7614ae50ea02335774e03b8eba8ca6de1b97b366"
+    },
+    {
+      "path": "dist/js/core/sport-record-validation.js",
+      "sha256": "f59a1ca3d75385c936e916b113c4beb589db8325192dc633fa3fb7258409245d"
+    },
+    {
+      "path": "dist/js/i18n/showcase-buyer-actions-copy.js",
+      "sha256": "9e8fb079ada35aded9d941047bbc06f61c60c3034d86d7a593e73390bd1dab26"
+    },
+    {
+      "path": "dist/js/i18n/sport-enrollment-copy-20247.js",
+      "sha256": "a294f8df669335d475650d8c9d4b6c3142c021860a1388c95963dd1ebe6de303"
+    },
+    {
+      "path": "dist/js/i18n/sport-record-validation-copy.js",
+      "sha256": "08c9733ffb1286ac1f1779f67c655f47e38de13f806ac32f2f1e4086247ac201"
+    },
+    {
+      "path": "dist/js/modules/enrollment-sheet-admin.js",
+      "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
+    },
+    {
+      "path": "dist/js/modules/member-sport-enrollment-holder.js",
+      "sha256": "97e825890cdfd77bfcef01ca9e077a01edbb12211920c1856233c71179550cca"
+    },
+    {
+      "path": "dist/js/modules/member-sport-portrait.js",
+      "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
+    },
+    {
+      "path": "dist/js/modules/member-sport-publication.js",
+      "sha256": "127b244af841e1642dd52846ddeb856f70f079bfc45f9bf13d78827bf454eab3"
+    },
+    {
+      "path": "dist/js/modules/member-sport-record.js",
+      "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0"
+    },
+    {
+      "path": "dist/js/modules/portal.js",
+      "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+    },
+    {
+      "path": "dist/js/modules/public-directory.js",
+      "sha256": "f181981b761d9c17e9a3518ef2948c11682228ee0a5ec4182834c0ade380786d"
+    },
+    {
+      "path": "dist/js/modules/sport-directory.js",
+      "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b"
+    },
+    {
+      "path": "dist/js/modules/sport-record-editor.js",
+      "sha256": "952753629b6fe4a68c5df5fe7cb1bc3bad8072ff55f173999aa3da4c6c7348cc"
+    },
+    {
+      "path": "dist/js/modules/sport-record-validation.js",
+      "sha256": "b17a0a61d92f49c813371346ac65d63b2d5cf6a15519b017775878c86a47abcb"
+    },
+    {
+      "path": "dist/privacy.html",
+      "sha256": "d5185b859049cd62289191a29d6d436aaa7ffcee7edc7aa832ca41a9959cffe0"
+    },
+    {
+      "path": "dist/service-worker.js",
+      "sha256": "e4468b940c3e1500e76aec8f3588ccbdfd4ec47c32922f1f6562201516edfe4f"
+    },
+    {
+      "path": "dist/terms.html",
+      "sha256": "aa08dac5be7804ee99798f8ab717675c1f4c1bda89dd8dcab589d990f18ffa0c"
+    },
+    {
+      "path": "docs/AUDITORIA_MODULOS_R278.json",
+      "sha256": "7d4aa4c8d0fd8d807d52b51233841d1e519742c37006b5b4d1aa56d7e91349f9"
+    },
+    {
+      "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
+      "sha256": "e98478c1162ea9107f3854f84e64231cd38cc3e8d013375ac9572f0b556756f9"
+    },
+    {
+      "path": "docs/qa/muse-20247/INTEGRATION_ACTIVATION_20247.md",
+      "sha256": "23558efadbf25dafc405f05f82499594ab29b1b0cf0a7b9b090873ceae299d81"
+    },
+    {
+      "path": "docs/qa/muse-20247/SPORT_RECORD_VALIDATION_REVIEW.md",
+      "sha256": "f3e19ab7ce0deff6f7dcff17cebb836e86ec91b30c4c7ba04a4689daf5125691"
+    },
+    {
+      "path": "docs/review/activate-club-sport-record-validation-20247_REVIEW.sql",
+      "sha256": "8a3bd830794072663a59f0f8c8f045c608d3b9f7fe25751e9f48464e12ea7004"
+    },
+    {
+      "path": "docs/review/activate-federation-bout-validation-20239_REVIEW.sql",
+      "sha256": "d4b84234fc6fcadad8af924a9afa545475cb39699c4351b95b3d935850c70b1b"
+    },
+    {
+      "path": "docs/review/activate-native-sport-enrollment-20247_REVIEW.sql",
+      "sha256": "411f5ea97f5fcadba1a2a435d4178525e3257a2501110fec02b39489f15b1d27"
+    },
+    {
+      "path": "docs/review/disable-federation-bout-validation-20239_REVIEW.sql",
+      "sha256": "356ed561e9229d800c71dd29ac11477f28ccfa81aad9f58b79df1270656b2cd6"
+    },
+    {
+      "path": "docs/review/disable-native-sport-enrollment-20247_REVIEW.sql",
+      "sha256": "88e0c74e4958ce38c6e888c35259ba185e677eb6f08d76c2a5f412619534debd"
+    },
+    {
+      "path": "docs/review/native-sport-integration-final-20247.md",
+      "sha256": "ab16a1089147c0c24ffa8dc8d30264a5606fae89f9fcc5e04a36d5bb14dcee5e"
+    },
+    {
+      "path": "docs/review/native-sport-pdf-20247.md",
+      "sha256": "1e998927ea6f810f927d6496260f9c9a54c3684b12890a834c61d956bd3434ff"
+    },
+    {
+      "path": "docs/review/native-sport-reuse-20247_REVIEW.sql",
+      "sha256": "5cfef148e5ae8a892fc508d451a382a7a5818663165d5e789986ba5c3e692739"
+    },
+    {
+      "path": "docs/review/native-sport-scope-20247.md",
+      "sha256": "11f87035791b2e529e64db39641bbc0d624172d3d183294a0624bbb0cc49c445"
+    },
+    {
+      "path": "docs/review/native-sport-scope-20247_REVIEW.sql",
+      "sha256": "934908a04eb875aede67e0bd103042df8d7d46a101666eb10d9490af24988cfd"
+    },
+    {
+      "path": "docs/review/native-sport-transport-20247_REVIEW.sql",
+      "sha256": "0a9496a0950a244af1fde8f6ac376b1928a07e66d208ee26476255db751530d2"
+    },
+    {
+      "path": "docs/review/native-sport-ui-20247.md",
+      "sha256": "aa7ff05ef7c47d7f5d0427ca7d25cffe61d2925f453a11c39bd27cd78bec6665"
+    },
+    {
+      "path": "docs/review/showcase-private-inquiry-20247.md",
+      "sha256": "ba041a803af3e189f135aa6e5425f726575b6d083cc1f128983a338f5bc55b78"
+    },
+    {
+      "path": "docs/review/showcase-private-inquiry-20247_REVIEW.sql",
+      "sha256": "067813c0dd1579b23fe3f037fb82b56af084f07553184b54d47abef9fba2c520"
+    },
+    {
+      "path": "scripts/fixtures/native-club-coexist-20247.mjs",
+      "sha256": "11d1695700c46a18576b9d95c4fea2fd2738c8adb0faaf262fb8017d9f312279"
+    },
+    {
+      "path": "scripts/fixtures/showcase-private-inquiry-20247.mjs",
+      "sha256": "a0235fdc0b27864255c153d0712cbe8d689fd8edf3f246d73ab350ceadb3d03e"
+    },
+    {
+      "path": "scripts/production-artifact.mjs",
+      "sha256": "3e9386a14ae8356e2b5f064a612869b9934c8460cd76fd5b16cdc8528bdb197c"
+    },
+    {
+      "path": "scripts/test-club-sport-record-validation-20247-isolated.mjs",
+      "sha256": "6d51cc51d10a1529d9a3eba7cabd60cf658b62801ea9375ce12f6a5223d325ec"
+    },
+    {
+      "path": "scripts/test-federation-bout-validation-20239-browser.cjs",
+      "sha256": "e65600e2491ea4166c46c4ca828767e4454a13d80d0a60e3fe1086cadb99f119"
+    },
+    {
+      "path": "scripts/test-federation-bout-validation-20239-isolated.mjs",
+      "sha256": "4e54315f9804f0b33b56906b5ba4dfcd62149eb954e5b691ca04481dc899cd96"
+    },
+    {
+      "path": "scripts/test-member-sport-entry-20239-browser.cjs",
+      "sha256": "d4bf24c3f6b89e27c58bd0c6863a21d9379ffbd96be03d8139ce7c388cd0c976"
+    },
+    {
+      "path": "scripts/test-native-sport-enrollment-20247-release-gates.mjs",
+      "sha256": "e24f6dbecbf5c435d250b858443b5e03624fc47c4a0b07e39da8513abed59d7e"
+    },
+    {
+      "path": "scripts/test-native-sport-handover-20247-browser.cjs",
+      "sha256": "d8755fc8d5b738415f19d6bfcdb4bd4947681e9e04b8485c6b31d671cbb10e0a"
+    },
+    {
+      "path": "scripts/test-native-sport-holder-20247-browser.cjs",
+      "sha256": "d8fe18ad79633c7d2a79c08fd8b73e8e52ac467f4c3ccbc1bdf3ccb633c8595f"
+    },
+    {
+      "path": "scripts/test-native-sport-manager-20247-browser.cjs",
+      "sha256": "1de637ad00a5f34e801913292989b76c39b23767f455eb52040447a4d70dcd5f"
+    },
+    {
+      "path": "scripts/test-native-sport-pdf-20247-browser.cjs",
+      "sha256": "4c3b5e1c2688fcacf0c79d3c7927d9b93b1fb7ffe72f50cfeff122d28c47bf53"
+    },
+    {
+      "path": "scripts/test-native-sport-pdf-20247-review.mjs",
+      "sha256": "f934290077defd1ea4a7550cf9176ab1af8a34180894711f79c608d5ff207c9e"
+    },
+    {
+      "path": "scripts/test-native-sport-reuse-20247-review.mjs",
+      "sha256": "84041849557d924cfa197ba796e41d871eca3b374548c4caf1fc5734bc77cb06"
+    },
+    {
+      "path": "scripts/test-native-sport-reuse-exact-schema-20247-review.mjs",
+      "sha256": "f7c5c87b36ab4c3cd2d0f2940e15747a19545ac79a712cf67a9203b264dbca95"
+    },
+    {
+      "path": "scripts/test-native-sport-scope-20247-review.mjs",
+      "sha256": "e3b82cee6d6d368fe1510bede83c7a4ac077425848e39896139ac51ae61e0776"
+    },
+    {
+      "path": "scripts/test-showcase-private-inquiry-20247-browser.mjs",
+      "sha256": "e28af5b3f1a701cbbc507498af29f57c3f6b73d8a1a1e359492a79f0c1e5680b"
+    },
+    {
+      "path": "scripts/test-showcase-private-inquiry-20247-isolated.mjs",
+      "sha256": "9cf1c701696aac7ea04141ce75a62e2de88659dd9324aa24345b02988d2361c5"
+    },
+    {
+      "path": "scripts/test-sport-record-validation-20247-release-gates.mjs",
+      "sha256": "bca1db1975d8579f6fc9d37482af65c43c4d26d28316a67ea5b43a1b072976e0"
+    },
+    {
+      "path": "supabase/deploy/core_2027_club_sport_record_validation_20247_REVIEW.sql",
+      "sha256": "44932eff0bdef0c6c8229bd5f295a1a34be678b499e90cf070720ad70505221d"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-master-r278.json",
+      "sha256": "5707ee09cffd0cae8654a58c3402233c99eeaf9a1e1fde6cadb1291a2f32c92f"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+      "sha256": "cfabeba315956755acd953c04480ebaafe652146b4e9f043b4006e10cf501424"
+    },
+    {
+      "path": "supabase/functions/health/index.ts",
+      "sha256": "31ef4f59b7520a84a713103bc30ec04dfc5240a4c8a39baf7d900fc2b03af1da"
+    },
+    {
+      "path": "supabase/rollback/core_2027_club_sport_record_validation_20247.rollback.sql",
+      "sha256": "eb498a03746a55310b49c275a8d60379cfc38d4c597d8e20e3a52c92d9fb5a27"
+    },
+    {
+      "path": "web/assets/guides/usage-help-master-r278.json",
+      "sha256": "648085370d055d65a374dda739e866380b4e570c8c889b7ed83d8e78b09ddb5b"
+    },
+    {
+      "path": "web/child-safety.html",
+      "sha256": "c40cf70c2466ca8e1bf1cd3b64f664f2383634e073ebecdc71186bd7ad08d59f"
+    },
+    {
+      "path": "web/config.js",
+      "sha256": "4e48251212f8afa7c8c200806dccf60b601ce3711890b4d18c4c09cbbf3a65be"
+    },
+    {
+      "path": "web/css/kombax-premium.css",
+      "sha256": "fcadb39c022220f67b31ae3ab79b465bd8290f3cc065ba288569c22ac739aaad"
+    },
+    {
+      "path": "web/delete-account.html",
+      "sha256": "2fe10bf25eb09f1ed044c057b109afa36c689c775c78c62c4dd467331c2812f6"
+    },
+    {
+      "path": "web/directorio-deportivo.html",
+      "sha256": "39adf77bad105cecacef121d380eb616fbd533943edf9aec0d44dada3c48cafc"
+    },
+    {
+      "path": "web/event-workspace.html",
+      "sha256": "d42845219e8e4c73732e72ced4595464de5e88c8aa2ebd746d3a4940fe81421d"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "b7febdf15cd2aaf56d504dbba6c0c6405a4614f22cf95094d10f515cfd4e11ca"
+    },
+    {
+      "path": "web/js/core/enrollment-sheet-pdf.js",
+      "sha256": "b41829b53d1b62138680b4ec338e0b2a52bb59ea4e08c0651b6aacfe382d559c"
+    },
+    {
+      "path": "web/js/core/sport-record-validation-view.js",
+      "sha256": "e5defd20b5ae9e68cdf3c78c7614ae50ea02335774e03b8eba8ca6de1b97b366"
+    },
+    {
+      "path": "web/js/core/sport-record-validation.js",
+      "sha256": "f59a1ca3d75385c936e916b113c4beb589db8325192dc633fa3fb7258409245d"
+    },
+    {
+      "path": "web/js/i18n/showcase-buyer-actions-copy.js",
+      "sha256": "9e8fb079ada35aded9d941047bbc06f61c60c3034d86d7a593e73390bd1dab26"
+    },
+    {
+      "path": "web/js/i18n/sport-enrollment-copy-20247.js",
+      "sha256": "a294f8df669335d475650d8c9d4b6c3142c021860a1388c95963dd1ebe6de303"
+    },
+    {
+      "path": "web/js/i18n/sport-record-validation-copy.js",
+      "sha256": "08c9733ffb1286ac1f1779f67c655f47e38de13f806ac32f2f1e4086247ac201"
+    },
+    {
+      "path": "web/js/modules/enrollment-sheet-admin.js",
+      "sha256": "97823193e3d7f039209ea1cc60bcdb367db40c08b65116b681aacbeddbab29c5"
+    },
+    {
+      "path": "web/js/modules/member-sport-enrollment-holder.js",
+      "sha256": "97e825890cdfd77bfcef01ca9e077a01edbb12211920c1856233c71179550cca"
+    },
+    {
+      "path": "web/js/modules/member-sport-portrait.js",
+      "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
+    },
+    {
+      "path": "web/js/modules/member-sport-publication.js",
+      "sha256": "127b244af841e1642dd52846ddeb856f70f079bfc45f9bf13d78827bf454eab3"
+    },
+    {
+      "path": "web/js/modules/member-sport-record.js",
+      "sha256": "7a7f7bf9e8d92976748bd9382787e24f1fdcc3ccd0c6d7a8c23a2df48f92d1a0"
+    },
+    {
+      "path": "web/js/modules/portal.js",
+      "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+    },
+    {
+      "path": "web/js/modules/public-directory.js",
+      "sha256": "f181981b761d9c17e9a3518ef2948c11682228ee0a5ec4182834c0ade380786d"
+    },
+    {
+      "path": "web/js/modules/sport-directory.js",
+      "sha256": "c41d122c8a9da690b2c74b47848914d4bb26a4df1253743b6b97663acd34253b"
+    },
+    {
+      "path": "web/js/modules/sport-record-editor.js",
+      "sha256": "952753629b6fe4a68c5df5fe7cb1bc3bad8072ff55f173999aa3da4c6c7348cc"
+    },
+    {
+      "path": "web/js/modules/sport-record-validation.js",
+      "sha256": "b17a0a61d92f49c813371346ac65d63b2d5cf6a15519b017775878c86a47abcb"
+    },
+    {
+      "path": "web/privacy.html",
+      "sha256": "d5185b859049cd62289191a29d6d436aaa7ffcee7edc7aa832ca41a9959cffe0"
+    },
+    {
+      "path": "web/service-worker.js",
+      "sha256": "e4468b940c3e1500e76aec8f3588ccbdfd4ec47c32922f1f6562201516edfe4f"
+    },
+    {
+      "path": "web/terms.html",
+      "sha256": "aa08dac5be7804ee99798f8ab717675c1f4c1bda89dd8dcab589d990f18ffa0c"
+    }
+  ],
+  "coverage_exclusions": [
+    "docs/qa/muse-20247/REVIEW_MANIFEST_20247.json",
+    "docs/qa/muse-20247/SECRET_SCAN_PATHS_20247.json",
+    "docs/qa/muse-20247/SECRET_SCAN_20247.md"
+  ],
+  "edge_deploy_review": [
+    "kombax-usage-help (shared guide data)",
+    "kombax-assist-r38 (shared guide closure)",
+    "kombax-owner-agents-r105 (shared master via owner knowledge)",
+    "health (build only)"
+  ],
+  "migration_review_order": [
+    "supabase/deploy/core_2027_enrollment_document_fields_20246_REVIEW.sql (only if not installed and exact source matches)",
+    "explicit canary revoke+verified rollback docs/review/private-photo-canary-20245_ROLLBACK.sql; no physical pass claim",
+    "docs/review/native-sport-scope-20247_REVIEW.sql",
+    "docs/review/native-sport-transport-20247_REVIEW.sql",
+    "docs/review/native-sport-reuse-20247_REVIEW.sql",
+    "supabase/deploy/core_2027_club_sport_record_validation_20247_REVIEW.sql",
+    "docs/review/showcase-private-inquiry-20247_REVIEW.sql"
+  ],
+  "operator_activation_review": [
+    "docs/review/activate-federation-bout-validation-20239_REVIEW.sql",
+    "docs/review/activate-club-sport-record-validation-20247_REVIEW.sql",
+    "docs/review/activate-native-sport-enrollment-20247_REVIEW.sql"
+  ],
+  "rollback_review": [
+    "docs/review/disable-federation-bout-validation-20239_REVIEW.sql",
+    "supabase/rollback/core_2027_club_sport_record_validation_20247.rollback.sql",
+    "docs/review/disable-native-sport-enrollment-20247_REVIEW.sql",
+    "docs/review/showcase-private-inquiry-20247.md (secure pause, never restore known insecure bodies)",
+    "supabase/rollback/core_2027_enrollment_document_fields_20246.rollback.sql (prior document fields rollout only)"
+  ],
+  "gates": {
+    "sportRecordClubValidation20247": false,
+    "nativeSportEnrollment20247": false,
+    "new_photo_global_activation": false,
+    "age_policy_changed": false,
+    "showcase_commerce_activated": false
+  }
+}

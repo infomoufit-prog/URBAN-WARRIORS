@@ -271,5 +271,10 @@ export async function renderPortalProfile(){
     document.getElementById('view-general-community-rules')?.addEventListener('click',()=>showGeneralCommunityRules(socialRules));
     document.getElementById('activate-general-community')?.addEventListener('click',()=>openForm({title:'Activar KOMBAX Social',subtitle:'Tu perfil KOMBAX será tu única ficha pública. El expediente administrativo del club permanece privado.',width:'650px',fields:[{name:'acepta_normas',label:'He leído y acepto las Normas de KOMBAX Social.',type:'checkbox',value:false,required:true,full:true},{name:'acepta_privacidad',label:'Entiendo qué información será pública y qué datos del club seguirán siendo privados.',type:'checkbox',value:false,required:true,full:true}],submitText:'Activar mi perfil KOMBAX',onSubmit:async v=>{assertMember();if(!v.acepta_normas||!v.acepta_privacidad)throw new Error('Debes aceptar las normas y la privacidad antes de activar el servicio.');await repos.socialGeneral.activate(v);toast('Perfil KOMBAX activado');await renderPortalProfile();}}));
     await bindPrivate(document.getElementById('main-view'));
+ if(isStudent&&isOwnStudent(state.session,member)){
+  const main=document.getElementById('main-view'),panel=document.createElement('div');main?.append(panel);
+  const scope=()=>{try{assertMember();return guard.current()&&isOwnStudent(state.session,member)&&!state.session?.support_mode;}catch{return false;}};
+  if(scope()){const m=await import('./member-sport-enrollment-holder.js');if(scope())await m.mountSportEnrollmentHolder(panel,{club:member.club_id,member:member.id,isCurrent:scope});}
+ }
   }catch(e){if(!guard.current())return;setError(e);setMainHtml(`${pageHeader('Mi perfil')} ${empty('No se pudo cargar Mi perfil',humanError(e))}`)}
 }
