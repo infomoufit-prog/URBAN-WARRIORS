@@ -1,0 +1,4 @@
+# SUPERSEDED — do not merge or deploy
+Bryan (CEO) withdrew the public Palmarés idea on 31 Dec 2026. **No awards, trophies or federation record shall be shown in Descubrir, public profiles, anonymous APIs or SEO.** The previous public concept/mock and SQL foundation are historical review artifacts only, never activated; do not merge/apply them. No production changes were made.
+
+Replacement: a private federation competition/results register inside the existing Competiciones y resultados workspace (Astra review `172a345f6808a44b614db238570efabf7d2278d4`), with each authorized affiliated club receiving only its own scoped records. No new public projection, no menu overload, no duplicate Events results. A separate proposal will be based on that existing private architecture and requires its own ACL review.
