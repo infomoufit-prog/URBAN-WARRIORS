@@ -178,14 +178,15 @@
 
 .kxcc-crest-editor{min-width:0;max-width:100%;overflow:hidden}.kxcc-crest-editor input[type=file]{display:block;width:100%;min-width:0}.kxcc-crest-controls>div{flex:0 1 124px;min-width:0;max-width:100%}.kxcc-crest-row{min-width:0}.kxcc-crest-row img{min-width:0;flex:0 1 auto;box-sizing:border-box}
 /* Optional private identification, within the CR80 portrait and existing palette. */
-.kxcc-front[data-identification=true] .kxcc-clubmark{min-height:29cqw;max-height:34cqw;margin:2cqw 0 1.5cqw}
-.kxcc-front[data-identification=true] .kxcc-clubmark img{max-height:24cqw;max-width:37cqw}
-.kxcc-front[data-identification=true] .kxcc-holder{min-height:27cqw;padding-top:2cqw;grid-template-columns:27% 1fr}
-.kxcc-front[data-identification=true] .kxcc-fields{gap:1.4cqw;margin-top:1.8cqw}
-.kxcc-front[data-identification=true] .kxcc-fields>div{padding:1.5cqw;min-height:11cqw}
-.kxcc-front[data-identification=true] .kxcc-fields strong{font-size:3.7cqw;line-height:1.13;margin-top:.5cqw}
-.kxcc-front[data-identification=true] .kxcc-fields .kxcc-label{font-size:2.9cqw;line-height:1.05}
-.kxcc-front[data-identification=true][data-demo=true] .kxcc-clubmark{min-height:24cqw;max-height:28cqw}
+.kxcc-front[data-identification=true] .kxcc-clubmark{min-height:36cqw;max-height:43cqw;margin:2cqw 0 1.5cqw;flex-shrink:0}
+.kxcc-front[data-identification=true] .kxcc-clubmark strong{font-size:4.7cqw;max-height:12cqw;line-height:1.15;display:block;overflow-wrap:anywhere;overflow:hidden}
+.kxcc-front[data-identification=true] .kxcc-clubmark img{max-height:24cqw;max-width:37cqw;flex:none}
+.kxcc-front[data-identification=true] .kxcc-holder{min-height:31cqw;padding-top:2cqw;grid-template-columns:28% 1fr;flex-shrink:0}
+.kxcc-front[data-identification=true] .kxcc-fields{gap:1.7cqw;margin-top:2cqw;flex:1;align-content:center;grid-auto-rows:minmax(12cqw,auto)}
+.kxcc-front[data-identification=true] .kxcc-fields>div{padding:2cqw;min-height:12cqw;display:flex;flex-direction:column;justify-content:center}
+.kxcc-front[data-identification=true] .kxcc-fields strong{font-size:4.1cqw;line-height:1.13;margin-top:.6cqw}
+.kxcc-front[data-identification=true] .kxcc-fields .kxcc-label{font-size:3.1cqw;line-height:1.1}
+.kxcc-front[data-identification=true][data-demo=true] .kxcc-clubmark{min-height:28cqw;max-height:34cqw}
 .kxcc-front[data-identification=true][data-demo=true] .kxcc-clubmark img{max-height:19cqw}
 .kxcc-front[data-identification=true][data-demo=true] .kxcc-fields>div{min-height:9.5cqw;padding:1.2cqw}
 [data-cc-identification] [hidden]{display:none!important}

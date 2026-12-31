@@ -1,5 +1,27 @@
 -- REVIEW ONLY. Private card supplemental identification; no public/QR DTO changes.
 BEGIN;
+-- Fail closed if deployed helper bodies/owner changed since verified 20247 review.
+DO $$ DECLARE r record;p record;BEGIN
+ FOR r IN SELECT * FROM (VALUES
+ ('kx_club_card_private.card_current(kx_club_card_private.cards)','d33cb1d0fbbde124967c6ef0dd137bcd',true),
+ ('kx_club_card_private.consent_current(kx_club_card_private.consents)','8e516f19ab7c181fca1329d1e801fe35',true),
+ ('kx_club_card_private.current_consent(uuid,uuid)','cf01ab2308058d1c59894989049494d9',true),
+ ('kx_club_card_private.latest_card(uuid,uuid)','8ade60c2b3bf9b700cdf97fa53aac00c',true),
+ ('kx_club_card_private.lock_active_club(uuid)','927a3c15b3bca602427cf79731189a67',true),
+ ('kx_club_card_private.lock_manager(uuid,uuid)','5e8de7f5b3f128cc636ca279d8eb7a49',true),
+ ('kx_club_card_private.lock_subject(uuid,uuid)','83fbed3b024872fcc3a48b9cf84798f3',true),
+ ('kx_club_card_private.manager(uuid,uuid)','f1f7a7cc4d16fd2d3dd67ac38be53db2',true),
+ ('kx_club_card_private.record_event(uuid,uuid,uuid,text,integer)','d29289f4865cdc605a8881b81b34509f',true),
+ ('kx_club_card_private.require_live(boolean)','702081301c1187002a29f40e528e96d6',true),
+ ('kx_club_card_private.require_live_write(boolean)','698af4bbe7b51058544224c1f7f9ec14',true),
+ ('kx_club_card_private.today()','eda07c67d8d35a5fb5f82f5a8302897e',false),
+ ('kx_club_card_private.viewer(uuid,uuid,uuid)','a40ecee694398412f7ad5dae8b0b8ad8',true),
+ ('public.kx_club_card_save_from_enrollment_v1(uuid,uuid,uuid,integer,integer,uuid,boolean,text,text)','044e746bb92fa7cceec6d595380d5bf3',true)
+ ) AS x(sig,body_md5,definer) LOOP
+ SELECT md5(prosrc) AS body_md5,prosecdef,pg_get_userbyid(proowner) AS owner,proconfig INTO p FROM pg_proc WHERE oid=to_regprocedure(r.sig);
+ IF NOT FOUND OR p.body_md5 IS DISTINCT FROM r.body_md5 OR p.owner IS DISTINCT FROM 'postgres' OR p.prosecdef IS DISTINCT FROM r.definer OR p.proconfig IS DISTINCT FROM ARRAY['search_path=""']::text[] THEN RAISE EXCEPTION 'CLUB_CARD_IDENTIFICATION_SOURCE_DRIFT %',r.sig;END IF;
+ END LOOP;
+END $$;
 CREATE TABLE kx_club_card_private.identification_config_20248(singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton),enabled boolean NOT NULL DEFAULT false);
 INSERT INTO kx_club_card_private.identification_config_20248(singleton) VALUES(true);
 CREATE TABLE kx_club_card_private.identification_20248(

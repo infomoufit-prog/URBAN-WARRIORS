@@ -233,8 +233,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 380,
-          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
+          "line": 395,
+          "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
         }
       ],
       "review_status": "source_reviewed"
@@ -265,7 +265,7 @@
         "La carga digital persistente queda bloqueada si el mantenimiento seguro no está activo o su última comprobación ha caducado. Puedes registrar la autorización y consultar el estado sin subir datos; solicita la revisión administrativa si sigue bloqueada. Retirar una autorización no depende de la disponibilidad de nuevas cargas.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
         "En Assist, Dar de alta alumno abre un formulario revisable. Elige alta directa de matrícula autorizada o preinscripción pendiente. Una preinscripción pendiente no cuenta todavía como alumno en Personas. Los casos con tutor siguen el procedimiento autorizado del club; no crear cuentas ni enviar invitaciones automáticamente.",
-        "En Personas → Alumnos → Gestionar carnets del club, elige la ficha activa del propio club y comprueba su autorización vigente. La disciplina, grupo, grado y fotografía son opcionales: despliega Datos deportivos solo si quieres incluirlos. Guardar carnet registra la ficha privada y el diseño sin exigir QR ni foto.",
+        "Personas → Alumnos → Gestionar carnets del club: selecciona una ficha activa y autorización vigente. Cuando esté habilitado Datos del carnet, escribe o elige disciplina sin exigir grupo ni matrícula; edad/rango requiere autorización escrita específica para copia privada imprimible y referencia. Teléfono institucional opcional confirmado, nunca datos de alumno o tutor. Guarda datos y después carnet; no exige foto ni QR.",
         "Cuando exista permiso de impresión, pulsa Imprimir / Crear PDF al lado de Guardar carnet. La copia de 54 × 85,6 mm puede imprimirse de nuevo incluso tras reabrir el carnet, sin foto ni QR; puedes incluir la foto guardada si existe permiso específico. La copia sin QR es interna y no permite validación QR.",
         "Gestionar vigencia y QR es una sección separada. Si está habilitada la copia persistente, el gestor pulsa Añadir y guardar QR; vuelve a abrir e imprimir el mismo código sin renovar el carnet ni la foto. Solo una sustitución legacy expresamente confirmada invalida el QR anterior. Si falla la lectura, actualiza; no prepares otro. Un carnet de ficha sin cuenta vinculada con autorización documental de solo impresión sigue sin QR hasta revalidar el alcance. Revocar nunca forma parte de Guardar carnet.",
         "Si falta autorización documental, el club debe comprobar un documento firmado y su fecha. KOMBAX genera automáticamente el identificador interno; no se escribe un UUID manualmente. El respaldo firmado se conserva en el archivo del club. No implica autorizar por otra persona ni publicación pública.",
@@ -405,8 +405,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 380,
-          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
+          "line": 395,
+          "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -417,6 +417,11 @@
           "path": "web/js/modules/member-sport-portrait.js",
           "line": 12,
           "sha256": "8e7340d2c881a798e6589722bf4558ef3b98d9c5133cd7fe7460e0d16de43dab"
+        },
+        {
+          "path": "web/js/core/club-card-identification.js",
+          "line": 6,
+          "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
         }
       ],
       "review_status": "source_reviewed"
@@ -1854,8 +1859,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 648,
-          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
+          "line": 666,
+          "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2449,8 +2454,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 148,
-          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
+          "line": 151,
+          "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
         },
         {
           "path": "supabase/deploy/core_2027_club_card_simple_print_REVIEW.sql",
@@ -4349,8 +4354,8 @@
         },
         {
           "path": "web/js/ui/club-card.js",
-          "line": 380,
-          "sha256": "23d8595a14c8f8137ff2a21a20e9a9aa9c786e7aa95ebfac5636cf64208f0191"
+          "line": 395,
+          "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
         }
       ],
       "review_status": "source_reviewed"
