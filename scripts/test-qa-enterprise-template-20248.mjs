@@ -33,7 +33,12 @@ insert into public.kombax_showcase_marcas values('${P}','${C}','club',null),('${
 insert into public.kombax_showcase_elementos values('${I}','${P}',false);
 insert into public.miembros_club values('${C}','${A}',true);
 `);
-const mig=readFileSync(new URL('../docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.sql.template',import.meta.url),'utf8').replaceAll('__QA_CLUB_UUID__',C).replaceAll('__QA_BENEFIT_UUID__',B).replaceAll('__QA_CLUB_NAME__','DEMO TESTER QA').replaceAll('__QA_BENEFIT_SOURCE__','synthetic-test-source').replaceAll('__QA_START_UTC__','2020-01-01T00:00:00Z').replaceAll('__QA_END_UTC__','2030-01-01T00:00:00Z');await exec(mig);
+const initial=process.env.KX_QA_ENTERPRISE_INITIAL_INSTALL==='true';
+const originalTemplate=readFileSync(new URL('../docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.sql.template',import.meta.url),'utf8');
+const initialTemplate=readFileSync(new URL('../docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248_INITIAL_INSTALL.sql.template',import.meta.url),'utf8');
+const exactWithoutDrops=originalTemplate.replace(/^drop trigger if exists \w+ on public\.\w+;\n/gm,'');
+assert.equal(initialTemplate.replace(/-- Fresh installation only\.[\s\S]*?\$qa_initial_guard\$;\n/,''),exactWithoutDrops);assert.equal((originalTemplate.match(/^drop trigger if exists /gm)||[]).length,6);assert.doesNotMatch(initialTemplate,/drop trigger/i);
+const mig=(initial?initialTemplate:originalTemplate).replaceAll('__QA_CLUB_UUID__',C).replaceAll('__QA_BENEFIT_UUID__',B).replaceAll('__QA_CLUB_NAME__','DEMO TESTER QA').replaceAll('__QA_BENEFIT_SOURCE__','synthetic-test-source').replaceAll('__QA_START_UTC__','2020-01-01T00:00:00Z').replaceAll('__QA_END_UTC__','2030-01-01T00:00:00Z');await exec(mig);
 const set=async(actor,aal,role='authenticated')=>exec(`reset role;set app.actor='${actor}';set app.aal='${aal}';set role ${role};`);
 const activate=(club=C,on=true,confirm=true)=>`select public.app_kx_chus_qa_enterprise_20248('${club}',${on},${confirm},'QA test') v`;
 await set(A,'aal1');await deny(activate(),/OWNER_AAL2_REQUIRED/);
@@ -73,7 +78,7 @@ await exec('reset role');await exec(`delete from kombax_commercial.plan_benefits
 await exec('reset role');await exec('delete from kombax_payments.event_ticket_orders');await exec(`insert into kombax_payments.showcase_orders values('${P}')`);await set(A,'aal2');await deny(activate(),/QA_LIVE_COMMERCE_PRESENT/);
 await exec('reset role');await exec('delete from kombax_payments.showcase_orders');
 const status=(club=C)=>`select public.app_kx_chus_qa_enterprise_status_20248('${club}') v`;
-await set(A,'aal1');await deny(status(),/OWNER_AAL2_REQUIRED/);
+await set(A,'aal1');eq(await q(status()),{eligible:false,needs_owner_mfa:true,club_id:C});eq(await q(status(D)),{eligible:false});await deny(activate(),/OWNER_AAL2_REQUIRED/);
 await set(X,'aal2');await deny(status(),/OWNER_AAL2_REQUIRED/);
 await set(D,'aal2');await deny(status(),/OWNER_AAL2_REQUIRED/);
 await set(A,'aal2','anon');await deny(status(),/permission denied/);
@@ -86,4 +91,5 @@ await set(A,'aal2');eq((await q(status())).eligible,false);
 await exec('reset role');await exec(`update kombax_commercial.plan_benefits_r97 set source=null where id='${B}'`);await set(A,'aal2');await deny(activate(),/QA_BENEFIT_CHANGED/);eq((await q(status())).eligible,false);
 await exec('reset role');await exec(`update kombax_commercial.plan_benefits_r97 set source='synthetic-test-source',plan_code=null where id='${B}'`);await set(A,'aal2');await deny(activate(),/QA_BENEFIT_CHANGED/);eq((await q(status())).eligible,false);
 await exec('reset role');await exec(`update kombax_commercial.plan_benefits_r97 set plan_code='premium' where id='${B}';update public.kombax_platform_admins set activo=false where perfil_id='${A}'`);await set(A,'aal2');await deny(activate(),/OWNER_AAL2_REQUIRED/);await deny(status(),/OWNER_AAL2_REQUIRED/);
-console.log(checks+' QA synthetic assertions PASS');await db.close();
+if(initial){await exec('reset role');const before=await q('select count(*)::int v from kx_qa_enterprise_private.audit_20248');await deny(mig,/QA_INITIAL_INSTALL_ALREADY_PRESENT/);await exec('rollback');eq(await q('select count(*)::int v from kx_qa_enterprise_private.audit_20248'),before);eq(await q("select count(*)::int v from pg_trigger where tgname like 'kx_chus_qa_%20248'"),6);}
+console.log(checks+' QA synthetic assertions PASS'+(initial?' (guarded initial install, repeat denied)':''));await db.close();

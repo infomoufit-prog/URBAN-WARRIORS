@@ -42,17 +42,18 @@ end $$;
 revoke all on function public.app_kx_chus_qa_enterprise_20248(uuid,boolean,boolean,text) from public,anon,authenticated,service_role;
 grant execute on function public.app_kx_chus_qa_enterprise_20248(uuid,boolean,boolean,text) to authenticated;
 
--- Read-only server binding; never expose eligibility to non-Owner or AAL1.
+-- Read-only server binding. AAL1 receives only a personal authentication prompt for the exact Owner/club.
 create or replace function public.app_kx_chus_qa_enterprise_status_20248(p_club uuid)
 returns jsonb language plpgsql stable security definer set search_path='' as $status$
 declare c constant uuid:='__QA_CLUB_UUID__'; b_id constant uuid:='__QA_BENEFIT_UUID__'; b kombax_commercial.plan_benefits_r97;
 begin
- if auth.uid() is null or coalesce(auth.jwt()->>'aal','')<>'aal2' or not coalesce(public.app_kombax_es_platform_admin_v055(),false) or not exists(select 1 from public.kombax_platform_admins pa where pa.perfil_id=auth.uid() and pa.activo and pa.nivel='owner') then raise exception 'OWNER_AAL2_REQUIRED' using errcode='42501';end if;
+ if auth.uid() is null or coalesce(auth.jwt()->>'aal','') not in ('aal1','aal2') or not coalesce(public.app_kombax_es_platform_admin_v055(),false) or not exists(select 1 from public.kombax_platform_admins pa where pa.perfil_id=auth.uid() and pa.activo and pa.nivel='owner') then raise exception 'OWNER_AAL2_REQUIRED' using errcode='42501';end if;
  if p_club is distinct from c then return jsonb_build_object('eligible',false);end if;
  if not exists(select 1 from public.clubes where id=c and activo and nombre='__QA_CLUB_NAME__') or not exists(select 1 from public.kombax_solicitudes_alta where club_id=c and tipo='club' and estado='verified') then return jsonb_build_object('eligible',false);end if;
  select * into b from kombax_commercial.plan_benefits_r97 where id=b_id and subject_type='club' and subject_id=c;
  if not found or b.benefit_code is distinct from 'PILOT_ACCESS' or b.source is distinct from '__QA_BENEFIT_SOURCE__' or b.starts_at is distinct from '__QA_START_UTC__'::timestamptz or b.ends_at is distinct from '__QA_END_UTC__'::timestamptz or b.starts_at>now() or b.ends_at<=now() or coalesce(b.plan_code,'') not in ('premium','enterprise') then return jsonb_build_object('eligible',false);end if;
  if (select count(*) from kombax_commercial.plan_benefits_r97 where subject_type='club' and subject_id=c and starts_at<=now() and ends_at>now())<>1 then return jsonb_build_object('eligible',false);end if;
+ if auth.jwt()->>'aal'='aal1' then return jsonb_build_object('eligible',false,'needs_owner_mfa',true,'club_id',c);end if;
  return jsonb_build_object('eligible',true,'club_id',c,'plan_code',b.plan_code,'ends_at',b.ends_at,'billing_activation_performed',false,'sandbox_only',true);
 end $status$;
 revoke all on function public.app_kx_chus_qa_enterprise_status_20248(uuid) from public,anon,authenticated,service_role;

@@ -1,13 +1,13 @@
 name: KOMBAX cumulative 20248 isolated combined review
 on:
   push:
-    branches: [review/integration-20248-20261231]
+    branches: [review/integration-private-card-owner-mfa-20248-20261231]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   cumulative:
-    if: github.ref == 'refs/heads/review/integration-20248-20261231'
+    if: github.ref == 'refs/heads/review/integration-private-card-owner-mfa-20248-20261231'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -36,6 +36,8 @@ jobs:
           node scripts/test-enrollment-sheet-20235-isolated.mjs
           node scripts/test-master-knowledge-r278.mjs
           node scripts/test-club-card-demo-20241.mjs
+          node scripts/test-club-card-identification-20248-isolated.mjs
+          node scripts/test-private-club-card-identification-20248-gates.mjs
           node scripts/test-club-fighter-delegation-isolated.mjs
           node scripts/test-directory-web-portrait-v1.mjs
           node scripts/test-club-fighter-portrait-transport-20241.mjs
@@ -47,6 +49,7 @@ jobs:
           node scripts/test-hq-media-moderation-isolated.mjs
           node scripts/test-hq-publication-alerts-20243-isolated.mjs
           node scripts/test-qa-enterprise-template-20248.mjs
+          KX_QA_ENTERPRISE_INITIAL_INSTALL=true node scripts/test-qa-enterprise-template-20248.mjs
           node scripts/test-finance-reconcile-budget-isolated.mjs
           node scripts/test-manual-finance-projection-model.mjs
           node scripts/test-showcase-buyer-mode-isolated.mjs
@@ -65,7 +68,7 @@ jobs:
           node scripts/verify-build-compatibility.mjs
           node scripts/i18n-r79-full-product-audit.mjs --strict
   browser:
-    if: github.ref == 'refs/heads/review/integration-20248-20261231'
+    if: github.ref == 'refs/heads/review/integration-private-card-owner-mfa-20248-20261231'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -104,6 +107,7 @@ jobs:
             export KOMBAX_CHROMIUM_PATH="$(node -e 'console.log(require(process.env.KOMBAX_PLAYWRIGHT_PATH).chromium.executablePath())')"
           fi
           node scripts/test-qa-enterprise-owner-browser-20248.cjs
+          node scripts/test-owner-personal-mfa-browser-20248.cjs
           node scripts/test-owner-command-center-browser.cjs
           node scripts/test-enrollment-picker-20236-browser.cjs
           export KX_MEMBER_DIRECTORY_FIXTURE="$RUNNER_TEMP/member-directory-fixture.json"
@@ -141,6 +145,7 @@ jobs:
           node scripts/test-monitor-private-room-browser.cjs
           export KX_CLUB_CARD_CAPTURES="$RUNNER_TEMP/kx-card-photo-demo"
           node scripts/test-club-card-enrollment-reuse-20236-browser.cjs
+          node scripts/test-club-card-identification-20248-browser.cjs
           node scripts/test-club-card-browser.cjs
           node scripts/test-club-card-demo-20241-browser.cjs
           node scripts/test-club-card-documentary-browser.cjs

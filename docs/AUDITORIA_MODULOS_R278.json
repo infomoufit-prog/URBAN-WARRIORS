@@ -4135,7 +4135,7 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66",
+      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e",
       "lines": 534,
       "exports": [
         {
@@ -5840,7 +5840,7 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "573c513bf60337df4ccabfcbeaad7164d959968e6f08ddb1b8d1bd743bf64efa"
+      "sha256": "96b4dff86474f19ab5beaa83118718892c76fb8c37bb541c3fc127107dfb6e1e"
     }
   ]
 }

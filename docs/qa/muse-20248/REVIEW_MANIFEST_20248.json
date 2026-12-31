@@ -2,28 +2,59 @@
   "build": 20248,
   "previous_build": 20247,
   "review_base": "aff7a1516304a9d58362fe8c00b4baec029b99d2",
-  "source_review": "2a753042880e101024a3333121ea09d9a07d8c46",
-  "scope": "Owner-only complimentary QA Enterprise entitlement; exact club binding remains private; no automatic granting, billing, live ticketing/public promotion, real commerce, production DDL or deploy. 20247 flags preserved. Version sync and QA only.",
+  "source_review": {
+    "enterprise": "e79d8b1315ffde8ca6f41d5d41d18e2d0abf0032",
+    "card": "1665707d5f4f85cccc5599258237638b6be5f388",
+    "owner_personal_mfa": "8cd5fa3b73a9e03c2b65deb8f5b981630aa3f1e8"
+  },
+  "scope": "Owner-only complimentary QA Enterprise entitlement; exact club binding remains private; personal Owner MFA only; optional private club card identification and print lifecycle; no automatic granting, billing, live ticketing/public promotion, real commerce, production DDL or deploy; only new production UI capability opt-in, independent DB gate initially OFF with reviewed activation; 20247 flags preserved. Version sync and QA only.",
   "local_review_evidence": {
-    "sql_synthetic_checks": 53,
+    "sql_synthetic_checks": 55,
     "responsive_owner_route_viewports": [
       360,
       390,
       768,
       1280
     ],
-    "knowledge_checks": 3141,
-    "javascript_files": 844,
-    "imports": 3067,
+    "knowledge_checks": 3143,
+    "javascript_files": 848,
+    "imports": 3079,
     "native_scope_gates": 21,
     "record_validation_gates": 21,
     "r79_candidates": 5390,
-    "r79_unresolved": 0
+    "r79_unresolved": 0,
+    "sql_guarded_initial_install_checks": 58,
+    "private_card_sql_checks": 120,
+    "legacy_card_sql_checks": 45,
+    "owner_personal_mfa_viewports": [
+      360,
+      390,
+      768,
+      1280
+    ],
+    "private_card_viewports": [
+      360,
+      390,
+      430,
+      768,
+      844,
+      1280
+    ],
+    "legacy_card_viewports": [
+      360,
+      390,
+      430,
+      768,
+      844,
+      1280
+    ],
+    "private_card_localized_values": 176,
+    "single_production_client_opt_in": true
   },
   "changed_files": [
     {
       "path": ".github/workflows/kx-integration-20248-review.yml",
-      "sha256": "c3444bdec81eb3e3ecedcc1f61033e980c0a4b04f50c7aec82fe1e62ff03d92c"
+      "sha256": "b333e79eddf0b5b692e08e962ac20c622c0e3a8fc686bb80cb74831bf0ac2819"
     },
     {
       "path": "android/app/build.gradle",
@@ -35,7 +66,11 @@
     },
     {
       "path": "android/app/src/main/assets/www/config.js",
-      "sha256": "439180affc6c87fb6cfdfb726f49ed89ed396e953ea9e09c485a4f3b2e98b07d"
+      "sha256": "0cc5be58083e6edc33b19c5565aa99bc6ae20db69684441aa691c6bc4acd0c2e"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/kombax-club-card.css",
+      "sha256": "258eb187aba93b55f41ba2388065f894d9b7b173773507d13861129645d783c3"
     },
     {
       "path": "android/app/src/main/assets/www/delete-account.html",
@@ -54,16 +89,48 @@
       "sha256": "eefa74425d760b513e87cf7d2fee6c70254230447f3666c32e569328f24815ae"
     },
     {
+      "path": "android/app/src/main/assets/www/js/core/club-card-identification.js",
+      "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/club-card-pdf.js",
+      "sha256": "f506e98557161483f4a5a88928ab32efe960a0fbaab2f4a4f39b4d2729e6e527"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/security-go-live-20084.js",
+      "sha256": "29e357a02b6caacd833ba4bf72097bd2b734e801078c3f711228cee8cfdf1759"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/supabase.js",
+      "sha256": "0d39ff8f77129d3d4b7e8f28a3fe9f61dd35e2b7035d238a11f851714c2dbadf"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/club-card-identification-copy.js",
+      "sha256": "fba6dedb3ad4584395cf164d078d1a0da3d2a55cc483f3a06abaad3f3c8c7120"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/owner-personal-mfa-copy.js",
+      "sha256": "6dbb9b44f643e47d8862f7c594e9d784cf41adddc82821b9ea363208bdf140fa"
+    },
+    {
       "path": "android/app/src/main/assets/www/js/i18n/qa-enterprise-owner-copy.js",
       "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
     },
     {
       "path": "android/app/src/main/assets/www/js/modules/platform-admin.js",
-      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66"
+      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/club-card.js",
+      "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/owner-personal-mfa.js",
+      "sha256": "7c5c532717d39e74210f6b39aa8dfaf54796926f986bc98ae715096d4079e4f0"
     },
     {
       "path": "android/app/src/main/assets/www/js/ui/qa-enterprise-owner.js",
-      "sha256": "a51fa67620ffe831ae41e4b1cdb37a623c7d9113eec9a4202e3e5cfa489966de"
+      "sha256": "af8616c23d94401ead4d503d6cb0f94ad35ab9914b6d20247c1395615c833d49"
     },
     {
       "path": "android/app/src/main/assets/www/privacy.html",
@@ -87,7 +154,11 @@
     },
     {
       "path": "dist/config.js",
-      "sha256": "439180affc6c87fb6cfdfb726f49ed89ed396e953ea9e09c485a4f3b2e98b07d"
+      "sha256": "0cc5be58083e6edc33b19c5565aa99bc6ae20db69684441aa691c6bc4acd0c2e"
+    },
+    {
+      "path": "dist/css/kombax-club-card.css",
+      "sha256": "258eb187aba93b55f41ba2388065f894d9b7b173773507d13861129645d783c3"
     },
     {
       "path": "dist/delete-account.html",
@@ -106,16 +177,48 @@
       "sha256": "eefa74425d760b513e87cf7d2fee6c70254230447f3666c32e569328f24815ae"
     },
     {
+      "path": "dist/js/core/club-card-identification.js",
+      "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
+    },
+    {
+      "path": "dist/js/core/club-card-pdf.js",
+      "sha256": "f506e98557161483f4a5a88928ab32efe960a0fbaab2f4a4f39b4d2729e6e527"
+    },
+    {
+      "path": "dist/js/core/security-go-live-20084.js",
+      "sha256": "29e357a02b6caacd833ba4bf72097bd2b734e801078c3f711228cee8cfdf1759"
+    },
+    {
+      "path": "dist/js/core/supabase.js",
+      "sha256": "0d39ff8f77129d3d4b7e8f28a3fe9f61dd35e2b7035d238a11f851714c2dbadf"
+    },
+    {
+      "path": "dist/js/i18n/club-card-identification-copy.js",
+      "sha256": "fba6dedb3ad4584395cf164d078d1a0da3d2a55cc483f3a06abaad3f3c8c7120"
+    },
+    {
+      "path": "dist/js/i18n/owner-personal-mfa-copy.js",
+      "sha256": "6dbb9b44f643e47d8862f7c594e9d784cf41adddc82821b9ea363208bdf140fa"
+    },
+    {
       "path": "dist/js/i18n/qa-enterprise-owner-copy.js",
       "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
     },
     {
       "path": "dist/js/modules/platform-admin.js",
-      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66"
+      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e"
+    },
+    {
+      "path": "dist/js/ui/club-card.js",
+      "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+    },
+    {
+      "path": "dist/js/ui/owner-personal-mfa.js",
+      "sha256": "7c5c532717d39e74210f6b39aa8dfaf54796926f986bc98ae715096d4079e4f0"
     },
     {
       "path": "dist/js/ui/qa-enterprise-owner.js",
-      "sha256": "a51fa67620ffe831ae41e4b1cdb37a623c7d9113eec9a4202e3e5cfa489966de"
+      "sha256": "af8616c23d94401ead4d503d6cb0f94ad35ab9914b6d20247c1395615c833d49"
     },
     {
       "path": "dist/privacy.html",
@@ -130,28 +233,96 @@
       "sha256": "6e3176d9cfa5a085adf0e431abbd355a59af9acb1030486d5d7ab03da967dac4"
     },
     {
+      "path": "docs/07_QA_AUDITS/KX-OWNER-PERSONAL-MFA-20248.md",
+      "sha256": "e87384f2b050d8d0d64f3a6f16cdc5d2d71c4412a84af4fe976044426c9587bf"
+    },
+    {
       "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.md",
-      "sha256": "16f70364496c2336a7a1fc0684463bece2432f24b4377cb0e81d0595fe2979f1"
+      "sha256": "57ad51e3dea0bf755a65423b9c0ae2a5539891afd3fb89ab8c190b238a1194ca"
     },
     {
       "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248.sql.template",
-      "sha256": "08befc3efe48db51ce7bf1571956bb2403d070696558345e186f0c57913a8834"
+      "sha256": "bc29cbce64b22e22171911c6c2b2bae67c3db8647fa150de685c808ee4f3405b"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-QA-ENTERPRISE-20248_INITIAL_INSTALL.sql.template",
+      "sha256": "9030ad49238560cfe049dae510333b0b572b2def555800c4936e868c4f1fa06b"
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "3ae7e57cab7c4c936112f0896a8dcc6ac1322f83bbde24d43496d37aa9255823"
+      "sha256": "582f8fb676c1c9d82348c14d5d1c6929012af5c5a61f93960477aa38c077088b"
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "6f92db1057a95b980b8668fa29e657683398078fa27b2905cec2bdeeb65f193b"
+      "sha256": "fe136e87a1c9ce8f8cdc2f970bad03cd72da41ac46fead5e5c5d029553b8a2be"
+    },
+    {
+      "path": "docs/review/integration-private-card-owner-mfa-20248.md",
+      "sha256": "1dce74a8eee4480e05196ae179f93fded6e4529ef3b358b7cb4b890281c0126f"
+    },
+    {
+      "path": "docs/review/private-club-card-identification-20248.md",
+      "sha256": "cd4aa6d5b31b385c90dc7de9b36e7c4fafb3f1dcdf1dd05399a3158aafb39945"
+    },
+    {
+      "path": "docs/review/private-club-card-identification-20248_REVIEW.sql",
+      "sha256": "53b7dcf37ba87ab6af28baf8b79d13e51c0b7ef26df42a134e673a19e9aa5250"
+    },
+    {
+      "path": "docs/review/private-club-card-identification-20248_ROLLBACK.sql",
+      "sha256": "e6e7370b8e10ebd90b770346c55670ffc0d30ff475332a98776908bfa3ad3879"
+    },
+    {
+      "path": "netlify.toml",
+      "sha256": "d550caf4705f8a575593e364ba416405f25683ac5c3bbc41f8b9d4eba4ecbdd3"
+    },
+    {
+      "path": "scripts/production-artifact.mjs",
+      "sha256": "163c07b437e77d058501b98ff2e54b86fbc90335b15782e8c0104efb6212e758"
+    },
+    {
+      "path": "scripts/test-club-card-enrollment-reuse-20236-browser.cjs",
+      "sha256": "050c6582b2ca9f45d4e3208471334581969fa2df5cff737904643eb040905cc4"
+    },
+    {
+      "path": "scripts/test-club-card-enrollment-reuse-20236-isolated.mjs",
+      "sha256": "92572764f32f8f9471eea826a100fe2641be91f5ddc594e05af843ac2e958eee"
+    },
+    {
+      "path": "scripts/test-club-card-identification-20248-browser.cjs",
+      "sha256": "ebb2c83aa491e8c0db88b1f4bf1ebf561ebbf3b56d1b5a66809e48c77bd6976b"
+    },
+    {
+      "path": "scripts/test-club-card-identification-20248-isolated.mjs",
+      "sha256": "0b8ee73703fd786e27928bcaca840171a166d9f124d197c582842e1a212e865a"
+    },
+    {
+      "path": "scripts/test-owner-personal-mfa-browser-20248.cjs",
+      "sha256": "41aab04c0cc3eb58b7c7eab23d851efeb8b59d6d8494e79aaf956e26d9930d33"
+    },
+    {
+      "path": "scripts/test-private-club-card-identification-20248-gates.mjs",
+      "sha256": "1c04dbeef5c3cc2dbfb23f51affc9c11db36c0145cd290dbc2cf9c7613474a89"
     },
     {
       "path": "scripts/test-qa-enterprise-owner-browser-20248.cjs",
-      "sha256": "bcf77bc4ed0332fb6c03e3debb432ec86bfc7974ac3df32e0d42768ea42615c6"
+      "sha256": "650f5c8f784ecd98ad49dbc7470ac424b2d89ce90a299e7c2a48cfd6b171ea03"
     },
     {
       "path": "scripts/test-qa-enterprise-template-20248.mjs",
-      "sha256": "32a981cbfa2a128b1229bdadaf69ae210c70fd650703b07aec712515eb48e806"
+      "sha256": "e00fb5367f0e0a670d4f729bac4c21a37f3d8f2a22cb86acbfeb6b0f9240d59d"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-catalog.json",
+      "sha256": "96b4dff86474f19ab5beaa83118718892c76fb8c37bb541c3fc127107dfb6e1e"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-master-r278.json",
+      "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+      "sha256": "56c6f83bc7aff9c2a5c1bd4896f91491964145e4005f8c4db190a648213b33ba"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -163,7 +334,11 @@
     },
     {
       "path": "web/config.js",
-      "sha256": "439180affc6c87fb6cfdfb726f49ed89ed396e953ea9e09c485a4f3b2e98b07d"
+      "sha256": "0cc5be58083e6edc33b19c5565aa99bc6ae20db69684441aa691c6bc4acd0c2e"
+    },
+    {
+      "path": "web/css/kombax-club-card.css",
+      "sha256": "258eb187aba93b55f41ba2388065f894d9b7b173773507d13861129645d783c3"
     },
     {
       "path": "web/delete-account.html",
@@ -182,16 +357,48 @@
       "sha256": "eefa74425d760b513e87cf7d2fee6c70254230447f3666c32e569328f24815ae"
     },
     {
+      "path": "web/js/core/club-card-identification.js",
+      "sha256": "3aeb78e639e5e7e29a69e6e17cd3e2e2f113a3f8adf21c9ce06ff7adbc8efd8a"
+    },
+    {
+      "path": "web/js/core/club-card-pdf.js",
+      "sha256": "f506e98557161483f4a5a88928ab32efe960a0fbaab2f4a4f39b4d2729e6e527"
+    },
+    {
+      "path": "web/js/core/security-go-live-20084.js",
+      "sha256": "29e357a02b6caacd833ba4bf72097bd2b734e801078c3f711228cee8cfdf1759"
+    },
+    {
+      "path": "web/js/core/supabase.js",
+      "sha256": "0d39ff8f77129d3d4b7e8f28a3fe9f61dd35e2b7035d238a11f851714c2dbadf"
+    },
+    {
+      "path": "web/js/i18n/club-card-identification-copy.js",
+      "sha256": "fba6dedb3ad4584395cf164d078d1a0da3d2a55cc483f3a06abaad3f3c8c7120"
+    },
+    {
+      "path": "web/js/i18n/owner-personal-mfa-copy.js",
+      "sha256": "6dbb9b44f643e47d8862f7c594e9d784cf41adddc82821b9ea363208bdf140fa"
+    },
+    {
       "path": "web/js/i18n/qa-enterprise-owner-copy.js",
       "sha256": "26cd1bc344d4db7659bf9ae31c1c1d6b23c6062da7312ea55c6184da42bde15d"
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "be4b4cf63b6e72edad9db631e7362687b1d816182edc1b66f8b92abdf9456b66"
+      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e"
+    },
+    {
+      "path": "web/js/ui/club-card.js",
+      "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+    },
+    {
+      "path": "web/js/ui/owner-personal-mfa.js",
+      "sha256": "7c5c532717d39e74210f6b39aa8dfaf54796926f986bc98ae715096d4079e4f0"
     },
     {
       "path": "web/js/ui/qa-enterprise-owner.js",
-      "sha256": "a51fa67620ffe831ae41e4b1cdb37a623c7d9113eec9a4202e3e5cfa489966de"
+      "sha256": "af8616c23d94401ead4d503d6cb0f94ad35ab9914b6d20247c1395615c833d49"
     },
     {
       "path": "web/privacy.html",
@@ -205,5 +412,160 @@
       "path": "web/terms.html",
       "sha256": "6e3176d9cfa5a085adf0e431abbd355a59af9acb1030486d5d7ab03da967dac4"
     }
-  ]
+  ],
+  "edge_source_closures": {
+    "health": [
+      {
+        "path": "supabase/functions/health/index.ts",
+        "sha256": "bb009fb851ddc25e7576eb38ebb54d086e48f081fbcaf29e360d700d0d9e1741",
+        "git_blob": "2dd6b9466f311eadc434b19b167810d0b55dccd9"
+      }
+    ],
+    "kombax-usage-help": [
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "96b4dff86474f19ab5beaa83118718892c76fb8c37bb541c3fc127107dfb6e1e",
+        "git_blob": "5ee1c14a7f7d10daa85a8834288d91da3e5e879a"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "5804de38d0f2f0745cb5759f9086d4896ccef2370496aa74d14dfb46ca3ae7eb",
+        "git_blob": "1e705af9f04d5dcfc4034189762f01443dc956f7"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f",
+        "git_blob": "7c30ecb51426f4efda260a37969a52a65c38a721"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "56c6f83bc7aff9c2a5c1bd4896f91491964145e4005f8c4db190a648213b33ba",
+        "git_blob": "168ab0e5d784f71e5bda254626a8c12d748ade2f"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/index.ts",
+        "sha256": "ad8f429ad995326adfe6e48e959a6a0bde02e47b72b40d377721604883bdc8ef",
+        "git_blob": "16e37c9c92140dd4b36481f4ca0fd7c544893b6f"
+      }
+    ],
+    "kombax-assist-r38": [
+      {
+        "path": "supabase/functions/_shared/assist-authorized-context.mjs",
+        "sha256": "689fb681398bdd3e4908f3ccf0189c52c4d4ecd513b9c345478a1141bc77ed38",
+        "git_blob": "f840290cdd13307e65b9276d349a3d745f27df95"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-resume-token.mjs",
+        "sha256": "d1052838824443bfb7aaa724a63948725c8af0c97a62918756bda517ffae4c86",
+        "git_blob": "14cb48e0872077d9d3a81c7e8f5abd8177ea8b9d"
+      },
+      {
+        "path": "supabase/functions/_shared/migration-aggregate.mjs",
+        "sha256": "46b5af48576fa0cf65b187f7ebe5f150a79b56c1d0e495c99b9aff4e9f1f9706",
+        "git_blob": "e4911a5edfa5a9f5c179be6da9dbb77e2c14db7b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "96b4dff86474f19ab5beaa83118718892c76fb8c37bb541c3fc127107dfb6e1e",
+        "git_blob": "5ee1c14a7f7d10daa85a8834288d91da3e5e879a"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "5804de38d0f2f0745cb5759f9086d4896ccef2370496aa74d14dfb46ca3ae7eb",
+        "git_blob": "1e705af9f04d5dcfc4034189762f01443dc956f7"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f",
+        "git_blob": "7c30ecb51426f4efda260a37969a52a65c38a721"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "56c6f83bc7aff9c2a5c1bd4896f91491964145e4005f8c4db190a648213b33ba",
+        "git_blob": "168ab0e5d784f71e5bda254626a8c12d748ade2f"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/index.ts",
+        "sha256": "34c1ebdeb32d09f9665fc92a3009276093e3321206fce40170760dc8503f9595",
+        "git_blob": "ca273787b0e4a3c72c5c16f31900cc711d412297"
+      }
+    ],
+    "kombax-owner-agents-r105": [
+      {
+        "path": "supabase/functions/_shared/owner-insights-r278.js",
+        "sha256": "0e87c7594a715feec3141cad2cd5c7c44926ec038a2dc922e205df5e09b0de79",
+        "git_blob": "45290f2af2f657b782884bc0c78c32d469341258"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-knowledge-r278.ts",
+        "sha256": "30aa3bcf5112441d54f70b1c6571b9f46aea76a5db9c9e84e6fbfd26fa4fb060",
+        "git_blob": "a3bca444f6b78916af9f470258941db8ef120752"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-master-r278.json",
+        "sha256": "92764aa9a9103bf7000db882cfd8688b6c7a57d5b70cfd71c08ddbfd2eff2767",
+        "git_blob": "3fed53462234833d7ccee9ff28322f62ddc4b02f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f",
+        "git_blob": "7c30ecb51426f4efda260a37969a52a65c38a721"
+      },
+      {
+        "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
+        "sha256": "6fdd41727e4e12d4ccf59e2774c9dc0fa22107720067c184082bd44445e98686",
+        "git_blob": "d9467b596e0c3d7c40e167a4e816a323c6db0f43"
+      }
+    ]
+  }
 }
