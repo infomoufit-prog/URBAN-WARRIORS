@@ -1,5 +1,5 @@
 import {getLocale} from './index.js';
-const keys=["ready","pending","linked","linkedReady","linkedMissing","permission","permissionReady","permissionMissing","age","ageReady","ageAfterPermission","ageMissing","ageAction","ageInstructions","photoIndependent","existing","publishBasic"];
+const keys=["ready","pending","linked","linkedReady","linkedMissing","permission","permissionReady","permissionMissing","age","ageReady","ageAfterPermission","ageMissing","ageAction","ageInstructions","photoIndependent","existing","publishBasic","authority","authorityExplain","signedScopes","preview","previewNotice","fedPhotoLimit","weight","reviewPermission"];
 const rows={
   "es": [
     "Comprobado",
@@ -18,7 +18,15 @@ const rows={
     "El titular, desde sus autorizaciones deportivas, selecciona la comprobación previa o solicita revisión de su documento de edad. Owner verifica la evidencia. No se repite una firma de publicación vigente. Vuelve aquí para comprobar el estado.",
     "La ficha básica puede publicarse sin foto. El retrato público es una ampliación independiente, con permiso propio y activación específica.",
     "Registrar autorización ya existente",
-    "Publicar ficha básica en Descubrir"
+    "Publicar ficha básica en Descubrir",
+    "Ya dispongo de autorización escrita para publicar ficha e imagen en Descubrir",
+    "La publicación de la ficha y las fotos tiene alcances distintos. Revisa primero el permiso de ficha en Descubrir y registra solo la foto que ya esté autorizada. No se publica automáticamente.",
+    "La inscripción firmada incluye estos permisos vigentes.",
+    "Vista previa de ficha básica",
+    "Esta vista muestra solo los campos previstos para publicación básica. No incluye foto, edad, contacto ni historial privado. No es una ficha publicada.",
+    "La autorización de federación actual no incluye retrato ni historial. No se puede reutilizar la foto privada del club.",
+    "Peso de categoría (opcional)",
+    "Revisar permiso de ficha"
   ],
   "en": [
     "Verified",
@@ -37,7 +45,15 @@ const rows={
     "The holder opens their sports permissions to select previous age verification or request review of an age document. Owner verifies the evidence. A valid publication signature is not repeated. Return here to check status.",
     "The basic record can be published without a photo. Public portrait is a separate extension with its own permission and activation.",
     "Record existing permission",
-    "Publish basic record in Discover"
+    "Publish basic record in Discover",
+    "I already have written permission to publish the record and image in Discover",
+    "Record publication and photos have separate scopes. Review record permission in Discover first, then register only an authorized photo. Nothing is published automatically.",
+    "The signed enrollment includes these current permissions.",
+    "Basic record preview",
+    "This preview shows only fields intended for basic publication. No photo, age, contact or private history. It is not published.",
+    "Current federation permission excludes portraits and history. The club's private photo cannot be reused.",
+    "Weight category (optional)",
+    "Review record permission"
   ],
   "ca": [
     "Comprovat",
@@ -56,7 +72,15 @@ const rows={
     "El titular obre les autoritzacions esportives, selecciona la comprovació prèvia o sol·licita la revisió del document d’edat. Owner verifica la prova. No es repeteix una signatura de publicació vigent. Torna aquí per comprovar l’estat.",
     "La fitxa bàsica es pot publicar sense foto. El retrat públic és una ampliació independent amb permís i activació propis.",
     "Registrar autorització existent",
-    "Publicar fitxa bàsica a Descobrir"
+    "Publicar fitxa bàsica a Descobrir",
+    "Ja tinc autorització escrita per publicar la fitxa i la imatge a Descobrir",
+    "La publicació de fitxa i fotos té abasts diferents. Revisa primer el permís de fitxa i registra només la foto autoritzada. No es publica automàticament.",
+    "La inscripció signada inclou aquests permisos vigents.",
+    "Vista prèvia de fitxa bàsica",
+    "Aquesta vista mostra només els camps de la publicació bàsica. Sense foto, edat, contacte ni historial privat. No està publicada.",
+    "L’autorització de federació no inclou retrat ni historial. No es pot reutilitzar la foto privada del club.",
+    "Pes de categoria (opcional)",
+    "Revisar permís de fitxa"
   ],
   "fr": [
     "Vérifié",
@@ -75,7 +99,15 @@ const rows={
     "Le titulaire ouvre ses autorisations sportives, sélectionne la vérification antérieure ou demande l’examen de son document d’âge. Owner vérifie la preuve. Une signature de publication valide ne se répète pas. Revenez ici pour vérifier l’état.",
     "La fiche de base peut être publiée sans photo. Le portrait public est une extension indépendante avec autorisation et activation propres.",
     "Enregistrer l’autorisation existante",
-    "Publier la fiche de base dans Découvrir"
+    "Publier la fiche de base dans Découvrir",
+    "Je dispose déjà d’une autorisation écrite de publier la fiche et l’image dans Découvrir",
+    "La publication de la fiche et des photos obéit à des autorisations distinctes. Vérifiez d’abord celle de la fiche, puis enregistrez uniquement la photo autorisée. Rien n’est publié automatiquement.",
+    "L’inscription signée comprend ces autorisations valides.",
+    "Aperçu de la fiche de base",
+    "Cet aperçu montre uniquement les champs destinés à la publication de base. Sans photo, âge, contact ni historique privé. Non publié.",
+    "L’autorisation fédérale actuelle exclut portrait et historique. La photo privée du club ne peut être réutilisée.",
+    "Catégorie de poids (facultative)",
+    "Vérifier l’autorisation de la fiche"
   ],
   "it": [
     "Verificato",
@@ -94,7 +126,15 @@ const rows={
     "Il titolare apre i permessi sportivi, seleziona la verifica precedente o richiede la revisione del documento di età. Owner verifica la prova. Una firma valida non si ripete. Torna qui per controllare lo stato.",
     "La scheda base può essere pubblicata senza foto. Il ritratto pubblico è un’estensione separata con permesso e attivazione propri.",
     "Registra autorizzazione esistente",
-    "Pubblica scheda base in Scopri"
+    "Pubblica scheda base in Scopri",
+    "Dispongo già di autorizzazione scritta per pubblicare scheda e immagine in Scopri",
+    "La pubblicazione della scheda e delle foto ha ambiti distinti. Verifica prima il permesso della scheda, poi registra solo la foto autorizzata. Nessuna pubblicazione automatica.",
+    "L’iscrizione firmata include questi permessi validi.",
+    "Anteprima scheda base",
+    "Mostra solo i campi previsti per la pubblicazione base. Senza foto, età, contatti o cronologia privata. Non pubblicata.",
+    "L’autorizzazione federale attuale esclude ritratto e cronologia. La foto privata del club non può essere riutilizzata.",
+    "Categoria peso (facoltativa)",
+    "Verifica permesso scheda"
   ],
   "pt": [
     "Verificado",
@@ -113,7 +153,15 @@ const rows={
     "O titular abre as autorizações desportivas, seleciona a verificação anterior ou pede revisão do documento de idade. Owner verifica a prova. Não se repete uma assinatura de publicação válida. Volte aqui para verificar o estado.",
     "A ficha básica pode ser publicada sem foto. O retrato público é extensão separada com autorização e ativação próprias.",
     "Registar autorização existente",
-    "Publicar ficha básica em Descobrir"
+    "Publicar ficha básica em Descobrir",
+    "Já tenho autorização escrita para publicar ficha e imagem em Descobrir",
+    "A publicação da ficha e das fotos tem âmbitos distintos. Reveja primeiro a autorização da ficha, depois registe apenas a foto autorizada. Nada é publicado automaticamente.",
+    "A inscrição assinada inclui estas autorizações vigentes.",
+    "Pré-visualização da ficha básica",
+    "Mostra apenas os campos previstos para publicação básica. Sem foto, idade, contacto ou histórico privado. Não publicada.",
+    "A autorização federativa atual exclui retrato e histórico. A foto privada do clube não pode ser reutilizada.",
+    "Categoria de peso (opcional)",
+    "Rever autorização da ficha"
   ],
   "de": [
     "Bestätigt",
@@ -132,7 +180,15 @@ const rows={
     "Der Inhaber öffnet seine Sportberechtigungen, wählt eine frühere Prüfung oder beantragt die Prüfung eines Altersdokuments. Owner prüft den Nachweis. Eine gültige Veröffentlichungsunterschrift wird nicht wiederholt. Kehre hierher zurück.",
     "Das Grundprofil kann ohne Foto veröffentlicht werden. Das öffentliche Porträt ist eine separate Erweiterung mit eigener Erlaubnis und Freigabe.",
     "Bestehende Erlaubnis erfassen",
-    "Grundprofil in Entdecken veröffentlichen"
+    "Grundprofil in Entdecken veröffentlichen",
+    "Ich habe bereits eine schriftliche Erlaubnis zur Veröffentlichung von Profil und Bild in Entdecken",
+    "Profil und Fotos haben getrennte Berechtigungen. Prüfe zuerst die Profilberechtigung und erfasse nur das erlaubte Foto. Nichts wird automatisch veröffentlicht.",
+    "Die unterschriebene Anmeldung enthält diese gültigen Berechtigungen.",
+    "Vorschau des Grundprofils",
+    "Diese Vorschau zeigt nur Felder für die Basisveröffentlichung. Kein Foto, Alter, Kontakt oder privater Verlauf. Nicht veröffentlicht.",
+    "Die aktuelle Verbandsberechtigung umfasst weder Porträt noch Verlauf. Das private Vereinsfoto darf nicht wiederverwendet werden.",
+    "Gewichtsklasse (optional)",
+    "Profilberechtigung prüfen"
   ],
   "fil": [
     "Na-verify",
@@ -151,7 +207,15 @@ const rows={
     "Buksan ng may-ari ang sports permissions, piliin ang dating verification o humiling ng pagsusuri ng dokumento ng edad. Owner ang sumusuri. Hindi inuulit ang balidong pirma sa publication. Bumalik dito para suriin ang status.",
     "Maaaring i-publish ang pangunahing record nang walang larawan. Hiwalay ang pampublikong larawan na may sariling pahintulot at activation.",
     "Itala ang umiiral na pahintulot",
-    "I-publish ang pangunahing record sa Discover"
+    "I-publish ang pangunahing record sa Discover",
+    "May nakasulat na pahintulot na akong i-publish ang record at larawan sa Discover",
+    "Magkahiwalay ang pahintulot sa record at mga larawan. Suriin muna ang record permission, pagkatapos itala lamang ang awtorisadong larawan. Walang awtomatikong publication.",
+    "Saklaw ng pirmadong enrollment ang kasalukuyang mga pahintulot na ito.",
+    "Preview ng pangunahing record",
+    "Mga field lang para sa pangunahing publication. Walang larawan, edad, contact o pribadong history. Hindi pa published.",
+    "Hindi saklaw ng kasalukuyang federation permission ang larawan at history. Hindi magagamit ang pribadong club photo.",
+    "Kategorya ng timbang (opsyonal)",
+    "Suriin ang pahintulot sa record"
   ],
   "th": [
     "ยืนยันแล้ว",
@@ -170,7 +234,15 @@ const rows={
     "เจ้าของเปิดสิทธิ์กีฬา เลือกการยืนยันเดิมหรือขอให้ตรวจเอกสารอายุ Owner ตรวจหลักฐาน ไม่ต้องลงนามเผยแพร่ซ้ำหากยังมีผล กลับมาที่นี่เพื่อตรวจสถานะ",
     "บันทึกพื้นฐานเผยแพร่ได้โดยไม่มีรูป รูปสาธารณะเป็นส่วนเพิ่มเติมที่มีสิทธิ์และการเปิดใช้แยกต่างหาก",
     "บันทึกหนังสืออนุญาตที่มีอยู่",
-    "เผยแพร่บันทึกพื้นฐานใน Discover"
+    "เผยแพร่บันทึกพื้นฐานใน Discover",
+    "ฉันมีหนังสืออนุญาตให้เผยแพร่บันทึกและรูปใน Discover แล้ว",
+    "การเผยแพร่บันทึกและรูปมีขอบเขตแยกกัน ตรวจสอบสิทธิ์บันทึกก่อน แล้วบันทึกเฉพาะรูปที่ได้รับอนุญาต ไม่มีการเผยแพร่อัตโนมัติ",
+    "ใบสมัครที่ลงนามมีสิทธิ์เหล่านี้ที่ยังใช้ได้",
+    "ตัวอย่างบันทึกพื้นฐาน",
+    "แสดงเฉพาะช่องที่จะเผยแพร่พื้นฐาน ไม่มีรูป อายุ ข้อมูลติดต่อ หรือประวัติส่วนตัว ยังไม่ได้เผยแพร่",
+    "สิทธิ์สหพันธ์ปัจจุบันไม่รวมรูปและประวัติ ไม่สามารถนำรูปส่วนตัวของสโมสรมาใช้ซ้ำ",
+    "รุ่นน้ำหนัก (ไม่บังคับ)",
+    "ตรวจสอบสิทธิ์บันทึก"
   ]
 };
 export const sportPublicationStepsCopy=k=>(rows[getLocale()]||rows.es)[keys.indexOf(k)]||k;

@@ -35,10 +35,10 @@ const root=path.resolve('web'),styles=fs.readFileSync(path.join(root,'index.html
   await openSportsOrganizationDrafts(fed,'federacion');
  });
  await page.locator('[data-fed-directory-open]').click();const action=page.locator('[data-fed-directory-publish]');await action.waitFor();assert.equal(await action.count(),1);
- await action.click();const modal=page.locator('#modal-form');await modal.waitFor();assert.equal(await modal.locator('[name=confirm]').isChecked(),false);
+ await action.click();const modal=page.locator('#modal-form');await modal.waitFor();assert.equal(await modal.locator('[name=confirm]').isChecked(),false);assert.match(await modal.locator('[name=reference]').inputValue(),/^[0-9a-f-]{36}$/);assert.equal(await modal.locator('[name=signed]').inputValue(),'');
  await modal.getByRole('button',{name:'Generar referencia'}).click();await modal.locator('[name=signed]').fill('2026-12-28');await modal.locator('#modal-submit').click();assert.equal((await page.evaluate(()=>window.qa.writes)).length,0);
  await modal.locator('[name=confirm]').check();await modal.locator('#modal-submit').click();await modal.waitFor({state:'detached'});assert.equal((await page.evaluate(()=>window.qa.writes)).length,1);
- await page.evaluate(()=>window.qa.manager());await action.click();await modal.waitFor();assert.equal(await modal.locator('[name=confirm]').count(),0,'no repeat permission on a valid grant');
+ await page.evaluate(()=>window.qa.manager());await action.click();await modal.waitFor();assert.equal(await modal.locator('[name=confirm]').count(),0,'no repeat permission on a valid grant');assert.equal(await modal.locator('[data-fed-directory-preview]').count(),1);assert.match(await modal.locator('[data-fed-directory-preview]').textContent(),/no incluye retrato ni historial/);assert.equal(await modal.locator('input[type=file]').count(),0);
  await modal.locator('[name=weight]').fill('70');await modal.locator('#modal-submit').click();await modal.waitFor({state:'detached'});assert.equal((await page.evaluate(()=>window.qa.writes)).length,2);
  await page.evaluate(()=>window.qa.holder());await page.locator('[data-fed-grants-revoke]').click();await modal.locator('#modal-submit').click();await modal.waitFor({state:'detached'});assert.equal((await page.evaluate(()=>window.qa.writes)).length,3);assert.equal(external,0);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.close();console.log('PASS',width,'federation document once, exact licensed publication, actor-bound revoke when write disabled');
