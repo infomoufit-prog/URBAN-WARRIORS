@@ -1,14 +1,26 @@
 import {openIsolatedPg,waitForLock} from './test-embedded-pg-helper.mjs';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 const {db,secondConnection:db2}=await openIsolatedPg({label:'kx-family-card'});let n=0;const U=i=>'10000000-0000-4000-8000-'+String(i).padStart(12,'0'),C=U(1),D=U(2),M=U(3),F=U(4),X=U(5),S=U(6),S2=U(7),T=U(8),T2=U(9);
 const exec=x=>db.exec(x), q=async(x)=>(await db.query(x)).rows[0].v,e=(a,b)=>{assert.deepEqual(a,b);n++},deny=async(x,re)=>{await assert.rejects(()=>db.exec(x),re);n++};
-await exec(`create role anon;create role authenticated;create role service_role;create schema auth;create schema kx_club_card_private;
-create function auth.uid() returns uuid language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claim.sub', true), ''),(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'))::uuid$$;
-create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claim', true), ''),nullif(current_setting('request.jwt.claims', true), ''))::jsonb$$;
+await exec(`create role anon;create role authenticated;create role service_role;create role supabase_auth_admin;create schema auth;create schema kx_club_card_private;
+create function auth.uid() returns uuid language sql stable as $$
+  select 
+  coalesce(
+    nullif(current_setting('request.jwt.claim.sub', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
+  )::uuid
+$$;
+create function auth.jwt() returns jsonb language sql stable as $$
+  select 
+    coalesce(
+        nullif(current_setting('request.jwt.claim', true), ''),
+        nullif(current_setting('request.jwt.claims', true), '')
+    )::jsonb
+$$;
 create table auth.users(id uuid primary key,deleted_at timestamptz,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz);
 create table public.kombax_account_private_r117(perfil_id uuid primary key,fecha_nacimiento date);
 create table public.clubes(id uuid primary key,nombre text,activo boolean);
 create table public.perfiles(id uuid primary key,nombre text,apellidos text);
-create table public.miembros_club(id uuid primary key,club_id uuid,perfil_id uuid,rol text,activo boolean,coordinacion boolean);
+create type public.rol_club as enum ('direccion','familia','secretaria','economia','comunicacion','monitor','alumno');create table public.miembros_club(id uuid primary key,club_id uuid,perfil_id uuid,rol public.rol_club,activo boolean,coordinacion boolean);
 create table public.socios(id uuid primary key,club_id uuid,estado text,kombax_acceso_estado text,fecha_alta date,fecha_baja date,fecha_nacimiento date,nombre text);
 create table public.tutores_socios(id uuid primary key,club_id uuid,socio_id uuid,tutor_perfil_id uuid);
 create table auth.sessions(id uuid primary key,user_id uuid,not_after timestamptz);
@@ -30,7 +42,16 @@ for(const name of ['today','enabled','account_valid','session_valid','require_li
 // Definition hashes from reviewed production catalog; no private data or credentials.
 const hashes={adult_account:'bb91911f260ff8cc0e0c2f862b0031ad6567d7d1e3da39d96e837e1a0e5de4a4',account_valid:'8864632b5abdd085c0806c5120bde049a95191e4c55bc4aee113f54eb01ca485',today:'910ca15574ad9084a2e10b89fdd92ea5c99731747e513131fa28caefaadffa0c',lock_active_club:'7050cbe937a4045429691be158441773d7c25bf08a8b4961da3a0e7ff526516b',lock_manager:'7992e458162bfbee2d01e9aa2369304cbd91e935559616d37bd304f100d6339f',manager:'1eac2e7b8bd7caea13cbcc335a4308af6c01cebcc7cb4112340a0ce5546e66d2',member_valid:'9e21912bcee9029d39fed58b7b2099469de239e6e81d74d793b19744ae60efa8',new_token:'2da0f86ea9c87bc6b294fc98a6b3ddcad4d4960ceab92892c6f5d5d845456dab',rate_allow:'36c84ba77a5a0d8c97984b6472422388812d43afdfb030bc5c61585852f4802c',require_live:'f88bdc1dec467d668e672a19f61d7c595de46ad39f8ff3be74a1c33bafb40e3e',require_live_write:'6f9f12ffcfb76f04029c217545ed6c7fc31ac7e0ea7c45c32af5526433b5d0f3',session_valid:'5421c5aaa2372f85a60cd4f86810f391419730ecfa5d628af41bb38210e8b621'};
 for(const [name,sha] of Object.entries(hashes)){const actual=await q(`select encode(sha256(convert_to(pg_get_functiondef(p.oid),'UTF8')),'hex') v from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='kx_club_card_private' and p.proname='${name}'`);assert.equal(actual,sha,name);n++;}console.log('12/12 deployed helper definition hashes match the review fixture exactly');
+await exec(`alter function auth.uid() owner to supabase_auth_admin;alter function auth.jwt() owner to supabase_auth_admin;alter table auth.users owner to supabase_auth_admin;alter table auth.sessions owner to supabase_auth_admin;
+alter table auth.users enable row level security;alter table auth.sessions enable row level security;
+alter table public.tutores_socios enable row level security;alter table public.socios enable row level security;alter table public.miembros_club enable row level security;alter table public.clubes enable row level security;alter table public.kombax_account_private_r117 enable row level security;alter table public.perfiles enable row level security;alter table kx_club_card_private.rate_limits enable row level security;revoke all on schema kx_club_card_private from public,anon,authenticated,service_role;revoke all on all functions in schema kx_club_card_private from public,anon,authenticated,service_role;`);
 await exec(readFileSync(new URL('../supabase/deploy/core_2027_family_card_20249_REVIEW.sql',import.meta.url),'utf8'));
+const activation=readFileSync(new URL('../supabase/deploy/core_2027_family_card_20249_MANUAL_ACTIVATION_REVIEW.sql',import.meta.url),'utf8');
+await exec(activation);e(await q('select enabled v from kx_family_card_private.config'),false);await exec('grant select on kx_family_card_private.cards to authenticated');await deny(activation,/PRIVATE_TABLE_MISMATCH/);await exec('rollback;revoke select on kx_family_card_private.cards from authenticated');await exec('alter table public.tutores_socios disable trigger kx_family_card_tutor_20249');await deny(activation,/TRIGGER_MISMATCH/);await exec('rollback;alter table public.tutores_socios enable trigger kx_family_card_tutor_20249');
+const approved=activation.replace("SET LOCAL kx.family_card_manual_approval='dry-run';","SET LOCAL kx.family_card_manual_approval='approved-manual-private-20249-concurrency-pg17.12';");await exec(approved);e(await q('select enabled v from kx_family_card_private.config'),false);
+await exec(approved.replace('ROLLBACK;','COMMIT;'));e(await q('select enabled v from kx_family_card_private.config'),true);await deny(activation,/FAMILY_GATE_NOT_INITIAL_OFF/);await exec('rollback;update kx_family_card_private.config set enabled=false');
+console.log('manual activation: default rollback, marker rollback, explicit commit, already-on rejection PASS');
+
 const claims=(id,role='authenticated',live=true)=>`reset role;set request.jwt.claims='${JSON.stringify({sub:id,session_id:live?id:U(99)})}';set role ${role}`;const act=(...args)=>exec(claims(...args));
 const issue=(rev=0,confirm=true)=>`select public.kx_family_card_issue_20249('${C}','${F}',${rev},${confirm},true) v`,list=(c=C)=>`select public.kx_family_card_list_20249('${c}') v`,own=`select public.kx_family_card_own_20249('${C}') v`,present=`select public.kx_family_card_present_20249('${C}') v`,verify=(token,c=C)=>`select public.kx_family_card_verify_20249('${c}','${token}') v`;
 await act(M);await deny(issue(),/FAMILY_CARD_UNAVAILABLE/);await exec('reset role;update kx_family_card_private.config set enabled=true');await act(F);
