@@ -42,8 +42,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -155,8 +155,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -213,8 +213,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -320,8 +320,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -461,8 +461,8 @@
         },
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2",
-          "line": 32
+          "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143",
+          "line": 33
         }
       ],
       "review_status": "source_reviewed"
@@ -1277,8 +1277,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 179,
-          "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016"
+          "line": 181,
+          "sha256": "28698c7c6c42d391081a3fc55fe052dc3e732acd158e93b73d47a641609f5383"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -1559,7 +1559,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 3,
-          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
+          "sha256": "c0393870ea3b7c897837fed9705ad639962653d681033b0b9b2f0d1cdc993579"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1649,8 +1649,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1700,8 +1700,8 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2",
-          "line": 32
+          "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143",
+          "line": 33
         }
       ],
       "review_status": "source_reviewed"
@@ -1904,8 +1904,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         }
       ],
       "review_status": "source_reviewed"
@@ -1945,8 +1945,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -1993,8 +1993,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2088,8 +2088,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016",
-          "line": 197
+          "sha256": "28698c7c6c42d391081a3fc55fe052dc3e732acd158e93b73d47a641609f5383",
+          "line": 199
         }
       ],
       "review_status": "source_reviewed"
@@ -2298,8 +2298,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2348,8 +2348,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 108,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 109,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         }
       ],
       "review_status": "source_reviewed"
@@ -2504,8 +2504,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 193,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 194,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2599,8 +2599,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/account-birth-date.js",
@@ -2656,8 +2656,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -2704,8 +2704,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
@@ -2923,8 +2923,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 193,
-          "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854"
+          "line": 194,
+          "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -3910,8 +3910,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/showcase-payment-documents.js",
@@ -4146,8 +4146,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 179,
-          "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016"
+          "line": 181,
+          "sha256": "28698c7c6c42d391081a3fc55fe052dc3e732acd158e93b73d47a641609f5383"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -4239,8 +4239,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/entity-documents.js",
@@ -4254,7 +4254,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8",
+          "sha256": "c0393870ea3b7c897837fed9705ad639962653d681033b0b9b2f0d1cdc993579",
           "line": 594
         },
         {
@@ -4401,8 +4401,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -4449,8 +4449,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -4501,8 +4501,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-          "line": 141
+          "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+          "line": 142
         },
         {
           "path": "web/js/modules/showcase-public.js",
@@ -4521,6 +4521,41 @@
         }
       ],
       "review_status": "source_reviewed"
+    },
+    {
+      "guide_id": "interclub-private",
+      "title": "Interclub e invitaciones privadas",
+      "meaning": "Orientación sobre pases privados y control de accesos, solo si está habilitado.",
+      "prerequisites": [
+        "Evento interno existente y función habilitada; rol exacto. No inferir autorizaciones."
+      ],
+      "steps": [
+        "Interclub es un evento interno del club; no implica publicación externa ni ventas.",
+        "Si la función está habilitada y el rol autorizado, abre Mi club → Eventos internos → el evento → Interclub → Invitaciones y accesos. Confirma la emisión, renovación o revocación en el panel.",
+        "El personal de puerta expresamente autorizado utiliza Control QR del evento exacto; sin red no confirma entradas y un QR usado no suma una segunda entrada.",
+        "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase."
+      ],
+      "checks": [
+        "Un solo check-in por pase; revocación y caducidad impiden nuevos accesos.",
+        "El carnet familiar permanente no es el pase temporal."
+      ],
+      "limitations": [
+        "No confirmar activación por información de guía. No crear pases ni permisos desde el chat sin un contrato de acción confirmado.",
+        "No es venta de entradas ni permite acceder a otro club. El QR no contiene datos personales."
+      ],
+      "review_status": "source_reviewed",
+      "sources": [
+        {
+          "path": "web/js/modules/interclub-private-20249.js",
+          "line": 19,
+          "sha256": "236cfacc7504b72ab373576a1fa28b7878976cd3cf009c26f94eea61d9377e8d"
+        },
+        {
+          "path": "web/js/core/assist-interclub-guide-20249.js",
+          "line": 3,
+          "sha256": "31f6ef40c9b2ae42ffdb1e3a4b224b2be93d03eb19b433b3e546f6c9fa3ede68"
+        }
+      ]
     }
   ]
 }

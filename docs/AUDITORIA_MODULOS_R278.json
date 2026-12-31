@@ -45,32 +45,32 @@
     },
     {
       "path": "web/js/modules/admin.js",
-      "sha256": "12d45de5444ba00b5faa3f0e64ffe4fe8519b8d3333c985853e40b1c33a402a2",
-      "lines": 221,
+      "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143",
+      "lines": 223,
       "exports": [
         {
           "name": "renderUsers",
-          "line": 32
+          "line": 33
         },
         {
           "name": "renderSettings",
-          "line": 85
+          "line": 86
         },
         {
           "name": "renderProfile",
-          "line": 114
+          "line": 115
         },
         {
           "name": "renderInstall",
-          "line": 144
+          "line": 146
         },
         {
           "name": "renderDiagnostics",
-          "line": 156
+          "line": 158
         },
         {
           "name": "renderCertification",
-          "line": 174
+          "line": 176
         }
       ],
       "repositories": [
@@ -93,6 +93,7 @@
         "users"
       ],
       "imports": [
+        "./interclub-private-20249.js",
         "../core/invitation-recipient.js",
         "../i18n/student-invite-copy.js",
         "../core/team-admin-verified.js",
@@ -1651,12 +1652,12 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "9d5236006ecee8a63e3c7d05fe283fb1255d885ad5c96cfd0406bfcf51a0c016",
-      "lines": 200,
+      "sha256": "28698c7c6c42d391081a3fc55fe052dc3e732acd158e93b73d47a641609f5383",
+      "lines": 202,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 179
+          "line": 181
         }
       ],
       "repositories": [
@@ -2583,92 +2584,92 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "7d1911ea81d978ba531c6d7e5ad921ca073ebb175cd235a050fcf449c546fe0d",
-      "lines": 1424,
+      "sha256": "1e62f7946574ccff82c0097179ddb36ceeff71d92f92b55a81c3b2e30efcd5a7",
+      "lines": 1426,
       "exports": [
         {
           "name": "renderIdentityPresentation",
-          "line": 142
+          "line": 143
         },
         {
           "name": "renderMemberFamilyPresentation",
-          "line": 184
+          "line": 185
         },
         {
           "name": "openProfileAssistArea",
-          "line": 243
+          "line": 244
         },
         {
           "name": "openGatewayPublicExplorer",
-          "line": 282
+          "line": 283
         },
         {
           "name": "openGatewayShowcaseReturn",
-          "line": 290
+          "line": 291
         },
         {
           "name": "renderKombaxGateway",
-          "line": 337
+          "line": 338
         },
         {
           "name": "renderClubDirectory",
-          "line": 488
+          "line": 489
         },
         {
           "name": "openMyAccount",
-          "line": 521
+          "line": 522
         },
         {
           "name": "openGlobalAuth",
-          "line": 600
+          "line": 601
         },
         {
           "name": "renderGlobalHome",
-          "line": 876
+          "line": 877
         },
         {
           "name": "openGlobalDiscoverFromSocial",
-          "line": 896
+          "line": 897
         },
         {
           "name": "renderDirectProfileHub",
-          "line": 906
+          "line": 907
         },
         {
           "name": "renderDirectProfiles",
-          "line": 1127
+          "line": 1129
         },
         {
           "name": "finishAccountEntry",
-          "line": 1148
+          "line": 1150
         },
         {
           "name": "enterPersonalExploration",
-          "line": 1166
+          "line": 1168
         },
         {
           "name": "enterWorkspaceTarget",
-          "line": 1175
+          "line": 1177
         },
         {
           "name": "openManagedIdentity",
-          "line": 1189
+          "line": 1191
         },
         {
           "name": "restoreWorkspaceLocation",
-          "line": 1209
+          "line": 1211
         },
         {
           "name": "openManagedIdentityMedia",
-          "line": 1246
+          "line": 1248
         },
         {
           "name": "editManagedIdentity",
-          "line": 1252
+          "line": 1254
         },
         {
           "name": "openWorkspaceIdentitySelector",
-          "line": 1258
+          "line": 1260
         }
       ],
       "repositories": [
@@ -2683,6 +2684,7 @@
         "portal"
       ],
       "imports": [
+        "./interclub-private-20249.js",
         "../core/web-push.js",
         "../ui/platform-legal-notice.js",
         "../core/workspace-location.js",
@@ -3003,6 +3005,45 @@
         "social-publish"
       ],
       "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/interclub-private-20249.js",
+      "guide_ids": [
+        "interclub-private"
+      ],
+      "review": "source_indexed_not_live_certification",
+      "sha256": "236cfacc7504b72ab373576a1fa28b7878976cd3cf009c26f94eea61d9377e8d",
+      "lines": 77,
+      "exports": [
+        {
+          "name": "mountInterclub20249",
+          "line": 19
+        },
+        {
+          "name": "openInterclubHolder20249",
+          "line": 63
+        },
+        {
+          "name": "interclubHolderEntryHtml",
+          "line": 76
+        },
+        {
+          "name": "bindInterclubHolderEntry",
+          "line": 77
+        }
+      ],
+      "imports": [
+        "../core/state.js",
+        "../core/release-readiness.js",
+        "../core/commerce-context-guard.js",
+        "../core/interclub-rpc-20249.js",
+        "../i18n/interclub-copy-20249.js",
+        "../core/utils.js",
+        "../ui/components.js",
+        "./kombax-event-visuals.js",
+        "../core/event-sport-qr-camera.js"
+      ],
+      "repositories": []
     },
     {
       "path": "web/js/modules/kombax-discovery.js",
@@ -4202,28 +4243,28 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "da3aacd33566daf342ba82149a436c8da499362c209954042d0012c69ebc4854",
-      "lines": 280,
+      "sha256": "c84e3281f274fd28c91392e2b2c6ca5bc3a800bb7dd0aee2d76de8b992730a3c",
+      "lines": 281,
       "exports": [
         {
           "name": "renderPortalDashboard",
-          "line": 108
+          "line": 109
         },
         {
           "name": "renderPortalSchedule",
-          "line": 138
+          "line": 139
         },
         {
           "name": "renderPortalRequests",
-          "line": 168
+          "line": 169
         },
         {
           "name": "renderPortalNutrition",
-          "line": 193
+          "line": 194
         },
         {
           "name": "renderPortalProfile",
-          "line": 214
+          "line": 215
         }
       ],
       "repositories": [
@@ -4239,6 +4280,7 @@
         "tariffs"
       ],
       "imports": [
+        "./interclub-private-20249.js",
         "./federation-document-share.js",
         "../i18n/federation-card-copy.js",
         "../i18n/holder-credential-copy.js",
@@ -5800,7 +5842,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "b7febdf15cd2aaf56d504dbba6c0c6405a4614f22cf95094d10f515cfd4e11ca"
+      "sha256": "cd3929ee31127e44cb88ce7117776bc6059fab5d8cdbaa58ff11cd7e5077de31"
     },
     {
       "path": "web/js/app.js",
@@ -5808,7 +5850,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
+      "sha256": "c0393870ea3b7c897837fed9705ad639962653d681033b0b9b2f0d1cdc993579"
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
@@ -5836,11 +5878,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "573c513bf60337df4ccabfcbeaad7164d959968e6f08ddb1b8d1bd743bf64efa"
+      "sha256": "a5448683f6dea58b54e3c4b74887503b7e7c7512f9d6723edd83e54cf0eadcf6"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "573c513bf60337df4ccabfcbeaad7164d959968e6f08ddb1b8d1bd743bf64efa"
+      "sha256": "a5448683f6dea58b54e3c4b74887503b7e7c7512f9d6723edd83e54cf0eadcf6"
     }
   ]
 }

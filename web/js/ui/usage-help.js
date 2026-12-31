@@ -595,6 +595,7 @@ async function answer(){
   clearPendingManagement();const fileSelected=Boolean(root.querySelector('[data-help-files]')?.files?.length);
   const intent=classifyAssistRequest(question,{fileSelected});if(intent==='sensitive'){message(R('sensitive'));return;}
   if(activeConversation&&await activeConversation.consume(question))return;
+  if(context.userId&&!publicOnly&&!context.initial&&!fileSelected){const {interclubGuideIntent,interclubGuideAnswer}=await import('../core/assist-interclub-guide-20249.js');if(!sameScope(captured))return;if(interclubGuideIntent(question)){const {releaseReady}=await import('../core/release-readiness.js');if(!sameScope(captured))return;message(interclubGuideAnswer(question,{session:state.session,enabled:releaseReady('interclubPrivate20249'),locale:helpLocale()}));return;}}
   // New credential routes are deterministic guidance, not authority to execute.
   // Intercept before attachment analysis/provider routing, without reading files.
   if(context.userId&&!publicOnly&&!context.initial){

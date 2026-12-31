@@ -3597,6 +3597,39 @@
       "concept": "Explorar Kombax muestra cuatro accesos: Descubrir, Showcase, Kombax Social y Kombax Events. Ver productos de Showcase no exige cuenta; comprar y entrar a las áreas protegidas sí.",
       "purpose": "Permite encontrar lo que buscas sin abrir una cuenta antes de tiempo.",
       "explanations": []
+    },
+    {
+      "id": "interclub-private",
+      "title": "Interclub e invitaciones privadas",
+      "summary": "Orientación sobre pases privados y control de accesos, solo si está habilitado.",
+      "route": "events",
+      "scope": "club",
+      "roles": [
+        "direccion",
+        "coordinacion",
+        "secretaria",
+        "monitor"
+      ],
+      "keywords": "interclub invitación pase temporal acceso familiar control qr puerta revocar renovar",
+      "requiredTerms": [
+        "interclub",
+        "pase temporal"
+      ],
+      "steps": [
+        "Interclub es un evento interno del club; no implica publicación externa ni ventas.",
+        "Si la función está habilitada y el rol autorizado, abre Mi club → Eventos internos → el evento → Interclub → Invitaciones y accesos. Confirma la emisión, renovación o revocación en el panel.",
+        "El personal de puerta expresamente autorizado utiliza Control QR del evento exacto; sin red no confirma entradas y un QR usado no suma una segunda entrada.",
+        "El titular consulta exclusivamente sus propios pases en Mi perfil → Mis accesos Interclub. El carnet familiar permanente y las delegaciones entre clubes aún requieren su propia fase."
+      ],
+      "rules": [
+        "No confirmar activación por información de guía. No crear pases ni permisos desde el chat sin un contrato de acción confirmado.",
+        "No es venta de entradas ni permite acceder a otro club. El QR no contiene datos personales."
+      ],
+      "concept": "Orientación sobre pases privados y control de accesos, solo si está habilitado.",
+      "explanations": [
+        "Un solo check-in por pase; revocación y caducidad impiden nuevos accesos.",
+        "El carnet familiar permanente no es el pase temporal."
+      ]
     }
   ]
 }
