@@ -334,6 +334,10 @@
       "sha256": "4e54315f9804f0b33b56906b5ba4dfcd62149eb954e5b691ca04481dc899cd96"
     },
     {
+      "path": "scripts/test-member-sport-directory-20237-browser.cjs",
+      "sha256": "7879c71ff9f1b433442cf2a9302ab05a4aa5d3386cd08ba19386263fde1efc6b"
+    },
+    {
       "path": "scripts/test-member-sport-entry-20239-browser.cjs",
       "sha256": "d4bf24c3f6b89e27c58bd0c6863a21d9379ffbd96be03d8139ce7c388cd0c976"
     },
@@ -372,6 +376,10 @@
     {
       "path": "scripts/test-native-sport-scope-20247-review.mjs",
       "sha256": "e3b82cee6d6d368fe1510bede83c7a4ac077425848e39896139ac51ae61e0776"
+    },
+    {
+      "path": "scripts/test-public-sport-card-complete-browser.cjs",
+      "sha256": "a6ab68c471594256a521306e9f50a69625b472f9299307732f25eaa6454f3899"
     },
     {
       "path": "scripts/test-showcase-private-inquiry-20247-browser.mjs",
