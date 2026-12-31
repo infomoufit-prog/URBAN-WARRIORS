@@ -28,6 +28,7 @@ export class AuthExpiredError extends Error {
 }
 
 export class SupabaseClient {
+  #ownerMfaInMemory=false;
   constructor(config,{persistAuth=true}={}) {
     this.persistAuth=persistAuth;
     this.url=(config.url||'').replace(/\/$/,''); this.key=config.anonKey||'';
@@ -35,9 +36,17 @@ export class SupabaseClient {
   }
   #read(){ try{return JSON.parse(localStorage.getItem(AUTH_STORAGE)||'null')}catch{return null} }
   #save(s){
-    if(!s){this.session=null;if(this.persistAuth)localStorage.removeItem(AUTH_STORAGE);return null;}
+    if(!s){this.session=null;this.#ownerMfaInMemory=false;if(this.persistAuth)localStorage.removeItem(AUTH_STORAGE);return null;}
     const c={...s}; if(!c.expires_at&&c.expires_in)c.expires_at=Math.floor(Date.now()/1000)+Number(c.expires_in);
-    this.session=c; if(this.persistAuth)localStorage.setItem(AUTH_STORAGE,JSON.stringify(c)); return c;
+    this.session=c; if(this.persistAuth&&!this.#ownerMfaInMemory)localStorage.setItem(AUTH_STORAGE,JSON.stringify(c)); return c;
+  }
+  // A verified, personal Owner step-up is intentionally volatile. A normal
+  // new login restores the existing application persistence policy; refresh of
+  // the elevated session never writes its tokens to storage.
+  adoptOwnerMfaSession(s,assertCurrent){
+    if(typeof assertCurrent!=='function'||assertCurrent()!==true||!s?.access_token||!s?.refresh_token||!this.session?.user?.id||s.user?.id!==this.session.user.id||this.refreshPromise)throw new AuthExpiredError();
+    if(this.persistAuth){const stored=this.#read();if(stored&&stored.user?.id!==this.session.user.id)throw new AuthExpiredError();localStorage.removeItem(AUTH_STORAGE);}
+    this.#ownerMfaInMemory=true;return this.#save(s);
   }
   clear(){this.#save(null)}
   expiring(){return !!(this.session?.expires_at && Number(this.session.expires_at)<=Math.floor(Date.now()/1000)+75)}
@@ -76,12 +85,12 @@ export class SupabaseClient {
     }
     return body;
   }
-  async signIn(email,password){const b=await this.request('/auth/v1/token?grant_type=password',{method:'POST',useAuth:false,body:JSON.stringify({email:String(email??'').trim().toLowerCase(),password})},false);return this.#save(b)}
-  async signUp(email,password,data={}){const b=await this.request('/auth/v1/signup',{method:'POST',useAuth:false,body:JSON.stringify({email,password,data})},false);if(b?.access_token)this.#save(b);return b}
+  async signIn(email,password){const b=await this.request('/auth/v1/token?grant_type=password',{method:'POST',useAuth:false,body:JSON.stringify({email:String(email??'').trim().toLowerCase(),password})},false);this.#ownerMfaInMemory=false;return this.#save(b)}
+  async signUp(email,password,data={}){const b=await this.request('/auth/v1/signup',{method:'POST',useAuth:false,body:JSON.stringify({email,password,data})},false);if(b?.access_token){this.#ownerMfaInMemory=false;this.#save(b);}return b}
   async requestPasswordRecovery(email){return this.request('/auth/v1/recover',{method:'POST',useAuth:false,body:JSON.stringify({email})},false)}
   async requestEmailOtp(email){return this.request('/auth/v1/otp',{method:'POST',useAuth:false,body:JSON.stringify({email,create_user:false})},false)}
-  async verifyEmailOtp(email,token){const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'email',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de acceso.');return this.#save(b)}
-  async verifyPasswordRecovery(email,token){const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'recovery',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de recuperación.');return this.#save(b)}
+  async verifyEmailOtp(email,token){const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'email',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de acceso.');this.#ownerMfaInMemory=false;return this.#save(b)}
+  async verifyPasswordRecovery(email,token){const b=await this.request('/auth/v1/verify',{method:'POST',useAuth:false,body:JSON.stringify({type:'recovery',email,token})},false);if(!b?.access_token)throw new Error('No se pudo validar el código de recuperación.');this.#ownerMfaInMemory=false;return this.#save(b)}
   async updatePassword(password){if(!this.session?.access_token)throw new AuthExpiredError('El código de recuperación debe validarse antes de cambiar la contraseña.');return this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({password})},false)}
   async updateUserMetadata(data={}){if(!this.session?.access_token)throw new AuthExpiredError();const user=await this.request('/auth/v1/user',{method:'PUT',body:JSON.stringify({data})},false);if(this.session){this.#save({...this.session,user:{...(this.session.user||{}),...(user||{}),user_metadata:{...(this.session.user?.user_metadata||{}),...(user?.user_metadata||data)}}});}return user;}
   async signOut({localOnly=false}={}){try{if(this.session)await this.request(localOnly?'/auth/v1/logout?scope=local':'/auth/v1/logout',{method:'POST'},false)}catch(e){console.warn('Logout remoto:',humanError(e))}finally{this.clear()}}

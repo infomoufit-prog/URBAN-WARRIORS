@@ -73,7 +73,7 @@ await exec('reset role');await exec(`delete from kombax_commercial.plan_benefits
 await exec('reset role');await exec('delete from kombax_payments.event_ticket_orders');await exec(`insert into kombax_payments.showcase_orders values('${P}')`);await set(A,'aal2');await deny(activate(),/QA_LIVE_COMMERCE_PRESENT/);
 await exec('reset role');await exec('delete from kombax_payments.showcase_orders');
 const status=(club=C)=>`select public.app_kx_chus_qa_enterprise_status_20248('${club}') v`;
-await set(A,'aal1');await deny(status(),/OWNER_AAL2_REQUIRED/);
+await set(A,'aal1');eq(await q(status()),{eligible:false,needs_owner_mfa:true,club_id:C});eq(await q(status(D)),{eligible:false});await deny(activate(),/OWNER_AAL2_REQUIRED/);
 await set(X,'aal2');await deny(status(),/OWNER_AAL2_REQUIRED/);
 await set(D,'aal2');await deny(status(),/OWNER_AAL2_REQUIRED/);
 await set(A,'aal2','anon');await deny(status(),/permission denied/);

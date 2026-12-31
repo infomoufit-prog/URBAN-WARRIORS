@@ -1,3 +1,4 @@
+import {mountOwnerPersonalMfa} from './owner-personal-mfa.js';
 import {qaEnterpriseCopy as copy} from '../i18n/qa-enterprise-owner-copy.js';
 // Owner-only reviewed complimentary QA entitlement. Server decides exact club.
 const planLabel=value=>value==='enterprise'?'Enterprise':'Premium';
@@ -10,6 +11,10 @@ export async function mountQaEnterpriseOwner(el,{clubId,valid,read,write}){
  const refresh=async()=>{
   let result;try{result=await read(clubId);}catch{if(still())el.replaceChildren();return false;}
   if(!still())return false;
+  if(result?.needs_owner_mfa===true&&result?.eligible===false&&String(result.club_id)===String(clubId)){
+   active=null;const host=node('div');const title=node('h4',copy('title'));el.replaceChildren(title,host);
+   mountOwnerPersonalMfa(host,{valid:still,onDone:async()=>{if(still())await refresh();}});return false;
+  }
   if(!eligible(result,clubId)){el.replaceChildren();active=null;return false;}
   active=result;render();return true;
  };
