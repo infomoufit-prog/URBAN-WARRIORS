@@ -123,7 +123,7 @@ async function openEvent(event,disciplines,allMembers){
     const enrollmentOpen=portal()&&eventEditable(event)&&event.estado==='abierto'&&(!event.fecha_limite_inscripcion||event.fecha_limite_inscripcion>=todayMadrid);
     const requirements=requirementLines(event);
     const actions=[];
-    if(canMutate&&releaseReady('eventFightDesk')&&(['direccion','secretaria'].includes(state.session?.rol)||state.session?.coordinacion===true))actions.push(`<button type="button" class="btn btn-primary" id="event-combat-desk">${esc(dc('title'))}</button>`);
+    if(canMutate&&(['direccion','secretaria'].includes(state.session?.rol)||state.session?.coordinacion===true))actions.push(`<button type="button" class="btn btn-primary" id="event-combat-desk">${esc(dc('title'))}</button>`);
     const sportScope={source:'club_event',event:event.id,actorType:'club',actorId:state.session?.club_id};
     const sportAvailable=canMutate&&sportControlScope(sportScope);
     if(sportAvailable)actions.push('<button type="button" class="btn btn-primary" id="event-sport-control">'+esc(SC('title'))+'</button>');
@@ -147,7 +147,7 @@ async function openEvent(event,disciplines,allMembers){
     const refresh=async(next=event,jump='event-roster')=>{if(!transferContext())return;closeModal();const members=await accessibleMembers();if(!transferContext())return;await openEvent(next?.id===event.id?next:event,disciplines,members);document.getElementById(jump)?.scrollIntoView({block:'start'});};
     modal.wrap.querySelectorAll('[data-event-jump]').forEach(b=>b.addEventListener('click',()=>modal.wrap.querySelector('#'+b.dataset.eventJump)?.scrollIntoView({behavior:'smooth',block:'start'})));
     modal.wrap.querySelector('#event-prep-retry')?.addEventListener('click',()=>refresh());
-    modal.wrap.querySelector('#event-combat-desk')?.addEventListener('click',()=>{if(canMutate&&transferContext())void openFightDeskReview({source:'interclub',club:transferClubId,event:event.id},{isCurrent:transferContext});});
+    modal.wrap.querySelector('#event-combat-desk')?.addEventListener('click',()=>{if(!canMutate||!transferContext())return;if(releaseReady('eventFightDesk'))void openFightDeskReview({source:'interclub',club:transferClubId,event:event.id},{isCurrent:transferContext});else guardModal(openDetail({title:dc('title'),subtitle:'Premium',body:'<p>'+esc(dc('notLive'))+'</p>'}),transferContext);});
     modal.wrap.querySelector('#event-sport-control')?.addEventListener('click',()=>{if(sportControlScope(sportScope))void openEventSportControl(sportScope,{onBack:refresh});});
     modal.wrap.querySelector('#event-edit')?.addEventListener('click',()=>eventForm(event,disciplines,saved=>refresh({...event,...saved},'event-roster')));
     modal.wrap.querySelector('#event-kombax-connect')?.addEventListener('click',()=>openEventConnectionManager(event,{onDone:refresh}));
