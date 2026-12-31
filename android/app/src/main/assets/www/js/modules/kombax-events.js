@@ -1,5 +1,7 @@
 import {eventFedManualCopy as MC} from '../i18n/event-federation-credential-copy.js';
 import {eventParticipationScope} from '../core/event-participation-scope.js';
+import {openFightDeskReview} from './fight-desk-review.js';
+import {deskCopy as dc} from '../i18n/fight-desk-review-copy.js';
 import {openEventStaff20235} from './event-staff-20235.js';
 import {eventStaffCopy as staffCopy20235} from '../i18n/event-staff-copy.js';
 import {promotionCopy as promoCopy} from '../i18n/event-promotions-copy.js';
@@ -337,7 +339,7 @@ async function openEventActivity(filter){
  bindCommerceViewGuard(valid,modal);modal.wrap.querySelectorAll('[data-kx-my-activity-open]').forEach(b=>b.addEventListener('click',()=>{if(!valid())return;const row=included[Number(b.dataset.kxMyActivityOpen)];if(row?.available===true&&row.event_id){modal.close();void openEvent(row.event_id);}}));
 }
 
-function heroHtml(){return brandHero({area:'events',headline:'El espectáculo no empieza en el ring.',accent:'Empieza aquí.',body:'Cartelera, entradas, inscripciones, Fight Cards, teasers, álbum oficial, resultados y highlights: toda la historia del evento antes, durante y después.',actions:`<button type="button" class="btn btn-primary" id="kx-events-explore">${icon('broadcast',{size:15})} Explorar eventos</button>${state.session&&!state.session.support_mode?'':`<button type="button" class="btn btn-ghost" id="kx-events-my-tickets">${icon('shoppingBag',{size:15})} Mis entradas</button>`}<span class="kx-events-my-events-slot" id="kx-events-my-events-slot">${myEventsAction()}</span><span class="kx-events-organizer-action-slot" id="kx-events-organizer-action">${organizerAction()}</span>`,features:[{icon:'creditCard',label:'Entradas'},{icon:'arena',label:'Fight Card'},{icon:'spotlight',label:'Teasers'},{icon:'image',label:'Álbum'},{icon:'trophy',label:'Resultados'}]});}
+function heroHtml(){return brandHero({area:'events',headline:'El espectáculo no empieza en el ring.',accent:'Empieza aquí.',body:'Cartelera, entradas, inscripciones, Fight Cards, teasers, álbum oficial, resultados y highlights: toda la historia del evento antes, durante y después.',actions:`<button type="button" class="btn btn-primary" id="kx-events-explore">${icon('broadcast',{size:15})} Explorar eventos</button>${releaseReady('eventFightDesk')&&!state.session?.support_mode?`<button type="button" class="btn btn-ghost" id="kx-events-fight-desk">${esc(dc('title'))}</button>`:''}${state.session&&!state.session.support_mode?'':`<button type="button" class="btn btn-ghost" id="kx-events-my-tickets">${icon('shoppingBag',{size:15})} Mis entradas</button>`}<span class="kx-events-my-events-slot" id="kx-events-my-events-slot">${myEventsAction()}</span><span class="kx-events-organizer-action-slot" id="kx-events-organizer-action">${organizerAction()}</span>`,features:[{icon:'creditCard',label:'Entradas'},{icon:'arena',label:'Fight Card'},{icon:'spotlight',label:'Teasers'},{icon:'image',label:'Álbum'},{icon:'trophy',label:'Resultados'}]});}
 
 function demoQaPanel(){
   // Historical regression marker only; never rendered in pilot UI: QA · EVENTO REAL DE EJEMPLO.
@@ -468,6 +470,7 @@ async function refreshEventContextData(){
   const valid=captureCommerceContext({anchor:null});const [contexts,nextInvitations]=await Promise.all([repos.kombaxEvents.organizerContexts().catch(()=>[]),repos.kombaxEvents.invitations().catch(()=>[])]);if(!valid())return;organizerContexts=Array.isArray(contexts)?contexts:[];const exact=currentOrganizerCandidate();invitations=exact&&Array.isArray(nextInvitations)?nextInvitations.filter(x=>sameId(x.social_profile_id,exact.social_profile_id)):[];if(document.querySelector('.kombax-events-page'))refreshEventContextChrome();
 }
 function bind(){
+  document.getElementById('kx-events-fight-desk')?.addEventListener('click',()=>{if(state.session)void openFightDeskReview();else openDetail({title:dc('title'),subtitle:'Premium',body:'<p>'+esc(dc('signIn'))+'</p>'});});
   document.getElementById('kx-events-explore')?.addEventListener('click',()=>document.getElementById('kx-events-discover')?.scrollIntoView({behavior:'smooth',block:'start'}));
   document.getElementById('kx-events-my-tickets')?.addEventListener('click',()=>openMyEventTickets());
   document.getElementById('kx-events-account-messaging')?.addEventListener('click',()=>{if(eventActivityInboxAllowed())void renderEventsInbox({context:{onBack:()=>renderKombaxEvents()}});});

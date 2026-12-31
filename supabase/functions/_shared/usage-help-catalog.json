@@ -471,7 +471,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR",
+      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR mesa cronometro asaltos ring interclub resultado provisional",
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
@@ -485,7 +485,8 @@
       ],
       "rules": [
         "Los eventos son contenido del club; no sustituyen a las sesiones de entrenamiento.",
-        "Los permisos de gestión varían según rol."
+        "Los permisos de gestión varían según rol.",
+        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente."
       ],
       "scope": "club",
       "memberOnly": false
@@ -1569,7 +1570,7 @@
       "summary": "Descubrir eventos y consultar entradas",
       "route": "kombax-events",
       "scope": "public",
-      "keywords": "events evento seminario ticket entrada comprar explorar",
+      "keywords": "events evento seminario ticket entrada comprar explorar mesa cronometro asaltos ring interclub resultado provisional",
       "steps": [
         "Abre KOMBAX Events y busca el evento o seminario.",
         "Revisa organizador, lugar, fecha, condiciones y entradas disponibles.",
@@ -1584,7 +1585,10 @@
       },
       "module": "events",
       "concept": "KOMBAX Events es el espacio para descubrir eventos, consultar su información y acceder a las opciones disponibles de participación o entradas. Organizar y vender entradas requieren sus propias activaciones.",
-      "purpose": "Sirve para encontrar actividades y eventos de la comunidad."
+      "purpose": "Sirve para encontrar actividades y eventos de la comunidad.",
+      "rules": [
+        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente."
+      ]
     },
     {
       "id": "events-create",
@@ -1592,7 +1596,7 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
@@ -1611,7 +1615,10 @@
         "file": "web/js/modules/managed-profile-hub.js",
         "screen": "Mis eventos"
       },
-      "module": "organizer_events"
+      "module": "organizer_events",
+      "rules": [
+        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente."
+      ]
     },
     {
       "id": "assist-data",
