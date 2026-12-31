@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T18:41:35.462Z",
-  "candidates": 5389,
+  "generated_at": "2026-12-31T21:23:29.246Z",
+  "candidates": 5382,
   "covered_r79": 513,
   "covered_r78": 855,
-  "covered_legacy_all7": 4021,
+  "covered_legacy_all7": 4014,
   "unresolved": 0,
   "by_file": {},
   "unresolved_rows": []

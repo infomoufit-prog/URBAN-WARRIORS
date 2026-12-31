@@ -1,4 +1,5 @@
 import {openRoundTimer,roundTimerEntryMarkup} from '../ui/round-timer.js';
+import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import {interclubHolderEntryHtml,bindInterclubHolderEntry} from './interclub-private-20249.js';
 import {mountWebPushSettings} from '../core/web-push.js';
 import {mountPlatformLegalNotice,platformLegalNoticeLabels} from '../ui/platform-legal-notice.js';
@@ -374,6 +375,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
       <div class="gateway-top-actions">
         <button class="btn btn-primary gateway-account-login" id="gateway-account-login" type="button">${esc(state.session?.id?homeSignedLabel:homeActions[1])}</button>
         <button class="gateway-assist-quick" type="button" data-kx-open-assist aria-controls="kx-usage-help-panel" aria-expanded="false">${kombaxProductIcon("assist",{size:21})}<span>${esc(quickHelp)}</span></button>
+        <button class="gateway-assist-quick kx-gateway-timer-quick" type="button" data-kx-free-timer-quick>${icon('clock',{size:20})}<span>${esc(TimerCopy('freeTraining'))}</span></button>
         ${showInstall?`<button class="gateway-assist-quick gateway-install-quick" type="button" data-kx-public-install>${kombaxProductIcon('install',{size:21})}<span>${esc(installLabel)}</span></button>`:""}
       </div><div class="gateway-onboarding-language" data-kx-onboarding-language>${languageSelectorHtml({id:'kombax-language-onboarding',compact:true})}<small>${t('common.language.onboardingHint')}</small></div></header>
       <div class="gateway-intro">
@@ -409,7 +411,7 @@ export function renderKombaxGateway({onClubDirectory,onDirectProfiles,onAccountA
   bindLanguageSelectors(document,{onChange:back});
   bindPublicEntry(document.querySelector('[data-kombax-view="gateway"]'),{onAccount:mode=>openGlobalAuth({mode,onBack:back,onAuthenticated:()=>finishAccountEntry({onBack:back,destination:'account'}),onEmailConfirmation:back}),onProfile:()=>typeof onDirectProfiles==='function'?onDirectProfiles():renderDirectProfiles({onBack:back})});
   mountPublicProductOverview(document.querySelector('[data-kombax-view="gateway"]'));
-  const freeTimer=document.getElementById('kx-free-training-timer');freeTimer?.addEventListener('click',()=>openRoundTimer({kind:'freeTraining',scopeId:'free-training',isCurrent:()=>freeTimer.isConnected}));
+  document.querySelectorAll('#kx-free-training-timer,[data-kx-free-timer-quick]').forEach(freeTimer=>freeTimer.addEventListener('click',()=>openRoundTimer({kind:'freeTraining',scopeId:'free-training',isCurrent:()=>freeTimer.isConnected})));
   installGatewayIntroVideo();
   document.querySelector('[data-kx-public-install]')?.addEventListener('click',event=>void requestPwaInstall({trigger:event.currentTarget}));
   document.getElementById('gateway-club')?.addEventListener('click',onClubDirectory);
@@ -1402,7 +1404,14 @@ window.addEventListener('kx-personal-navigate',async event=>{
       const profileId=workspace?.profileId;
       const assistProfile=profileId&&workspace.modules.some(m=>m==='assist_management')?{profileId,profileType:workspace.type}:null;
       const onBack=profileId?()=>openManagedIdentity(profileId):()=>renderGlobalHome();
-      return openGlobalArea(()=>renderKombaxConversations({context:{onBack,assistProfile}}),{title:t('navigation.products.messaging'),onBack,messaging:true});
+      const accountId=state.session.id;
+      const onPersonalActivity=profileId?()=>{
+        // Explicit navigation to the account inbox, never an identity data merge.
+        if(state.session?.id!==accountId||state.session?.scope!=='kombax'||state.session?.club_id||state.session?.support_mode||state.session?.platform_legal_required||state.session?.birth_date_required||usageWorkspaceContext()?.profileId!==profileId)return;
+        clearPersonalWorkspaceNavigation();selectPersonalExploration();writeWorkspaceLocation('personal',{hash:''});
+        const personalBack=()=>renderGlobalHome();return openGlobalArea(()=>renderKombaxConversations({context:{onBack:personalBack}}),{title:t('navigation.products.messaging'),onBack:personalBack,messaging:true});
+      }:null;
+      return openGlobalArea(()=>renderKombaxConversations({context:{onBack,assistProfile,onPersonalActivity}}),{title:t('navigation.products.messaging'),onBack,messaging:true});
     }
     clearPersonalWorkspaceNavigation();
     if(target==='home')return renderGlobalHome();

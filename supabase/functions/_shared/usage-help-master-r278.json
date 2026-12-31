@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -60,7 +60,7 @@
         {
           "path": "web/js/modules/dashboard-catalog.js",
           "line": 58,
-          "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea"
+          "sha256": "e9a42b93d131d6178b5b92c2e4d0e4ab04f97dfe842fb1ed2c58aea08f85d20e"
         }
       ],
       "review_status": "source_reviewed"
@@ -157,8 +157,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -215,8 +215,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -323,8 +323,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -474,7 +474,7 @@
         },
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143",
+          "sha256": "38c34ac4519d2995cb3a10372419aabed1ebd84b701d33b09057ca1250231d18",
           "line": 33
         }
       ],
@@ -554,7 +554,7 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea",
+          "sha256": "e9a42b93d131d6178b5b92c2e4d0e4ab04f97dfe842fb1ed2c58aea08f85d20e",
           "line": 26
         }
       ],
@@ -837,7 +837,8 @@
         "En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.",
         "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan.",
         "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.",
-        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
+        "Dirección, Coordinación, Secretaría o Economía con acceso financiero: Cobro puntual y Conciliar pagos son dos gestiones distintas; revisa destinatario, importe, concepto y método antes del cobro y confirma sólo el ingreso real asociado al cargo. La conciliación manual depende de su habilitación. Monitor sólo consulta sus propios pagos; no emite facturas del club."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -861,8 +862,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         },
         {
           "path": "web/js/modules/finance-premium.js",
@@ -943,6 +944,11 @@
           "path": "web/js/core/finance-corrections.js",
           "line": 2,
           "sha256": "bdafb3b922633ed018c7ecd23bd63046b7fc89dede72d634ba6185adf187d72b"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"
@@ -989,8 +995,8 @@
       "sources": [
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         },
         {
           "path": "web/js/modules/finance-premium.js",
@@ -1074,8 +1080,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         }
       ],
       "review_status": "source_reviewed"
@@ -1136,8 +1142,8 @@
         },
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 899,
-          "sha256": "ebcf5adedf9e8e069c67f08170726e32302bcbe8fa4577a6e5e1aafadd48315c"
+          "line": 901,
+          "sha256": "6fecfd761acd4c0ede0fa87aa1bd44f16aa83478096c5c7c17e1a264c55252e0"
         },
         {
           "path": "web/js/core/repositories.js",
@@ -1235,8 +1241,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 948,
-          "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
+          "line": 949,
+          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1315,8 +1321,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 189,
-          "sha256": "39b819493d3b7b0f9831890537eb4c42bc6ba0e056554351f5d822ca8ae9689a"
+          "line": 190,
+          "sha256": "5a9687197d2e7dda19d5c21bd0eedd875db93bccffa6a333639cd8ab1e1d1f4c"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -1335,8 +1341,8 @@
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 14,
-          "sha256": "073aba1e2ace130f8624b603649050a342cfe6651c0cc9c34a5c2e486fa2c4a4"
+          "line": 24,
+          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
         }
       ],
       "review_status": "source_reviewed"
@@ -1419,8 +1425,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 899,
-          "sha256": "ebcf5adedf9e8e069c67f08170726e32302bcbe8fa4577a6e5e1aafadd48315c"
+          "line": 901,
+          "sha256": "6fecfd761acd4c0ede0fa87aa1bd44f16aa83478096c5c7c17e1a264c55252e0"
         },
         {
           "path": "web/js/modules/social-network.js",
@@ -1602,7 +1608,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 15,
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
+          "sha256": "8a2fa73fc5f2a17f87540a9f311eb34fc110b8f5c964b43ff84dc98a5b76bb55"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1692,8 +1698,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1743,7 +1749,7 @@
       "sources": [
         {
           "path": "web/js/modules/admin.js",
-          "sha256": "965eff4cd166f6a447addd2281ca1ee8a36a0dde116460fd062187a03b901143",
+          "sha256": "38c34ac4519d2995cb3a10372419aabed1ebd84b701d33b09057ca1250231d18",
           "line": 33
         }
       ],
@@ -1947,8 +1953,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         }
       ],
       "review_status": "source_reviewed"
@@ -1988,8 +1994,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -2036,13 +2042,13 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/modules/finance.js",
-          "line": 306,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 322,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         },
         {
           "path": "web/js/modules/billing-documents.js",
@@ -2131,8 +2137,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "39b819493d3b7b0f9831890537eb4c42bc6ba0e056554351f5d822ca8ae9689a",
-          "line": 207
+          "sha256": "5a9687197d2e7dda19d5c21bd0eedd875db93bccffa6a333639cd8ab1e1d1f4c",
+          "line": 208
         }
       ],
       "review_status": "source_reviewed"
@@ -2252,8 +2258,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 899,
-          "sha256": "ebcf5adedf9e8e069c67f08170726e32302bcbe8fa4577a6e5e1aafadd48315c"
+          "line": 901,
+          "sha256": "6fecfd761acd4c0ede0fa87aa1bd44f16aa83478096c5c7c17e1a264c55252e0"
         }
       ],
       "review_status": "source_reviewed"
@@ -2341,8 +2347,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2368,7 +2374,8 @@
       "steps": [
         "Abre Solicitudes.",
         "Revisa tus relaciones deportivas activas y solicitudes anteriores.",
-        "Envía una nueva solicitud de disciplina/grupo cuando necesites un cambio o alta."
+        "Envía una nueva solicitud de disciplina/grupo cuando necesites un cambio o alta.",
+        "En Familia, abre Solicitudes → Añadir menor. Introduce los datos requeridos del menor y tutor; puedes dejar disciplina, grupo y tarifa pendientes de asignación. El club revisa y aprueba la solicitud: no crea una ficha pública ni una inscripción activa automáticamente."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2391,8 +2398,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 110,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 112,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         }
       ],
       "review_status": "source_reviewed"
@@ -2420,7 +2427,7 @@
         "Hay un tercer carnet: Carnet privado del club. Se abre desde el portal de alumno o familia autorizada, nunca en Descubrir ni como Sport ID. No aplica la edad mínima del Sport ID: para menores requiere tutela legal verificada y consentimiento vigente del tutor; los adultos deciden por sí mismos.",
         "El QR interno es opaco y no abre una página pública. Reimprimir una copia sin QR no genera un código nuevo ni revoca su carnet. Preparar o reemplazar un QR verificable es una acción opcional e independiente. Las copias impresas antiguas no pueden recuperarse físicamente.",
         "Al aceptar una invitación personal de club, puedes autorizar el carnet privado y su copia imprimible en la misma pantalla de vinculación. No es requisito para entrar al club. Si no autorizaste en esa ocasión, puedes hacerlo desde Mi perfil posteriormente.",
-        "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Seguridad y acceso → Privacidad del carnet del club (alumno) o Carnet privado del club (tutor), revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto temporal se procesa en el dispositivo y no queda guardada. La foto digital que el club guarda con permiso vigente sí permanece en el carnet privado.",
+        "Para autorizar una foto del carnet PRIVADO de club, entra en Mi perfil → Privacidad del carnet del club, junto a los carnets (alumno) o Carnet privado del club (tutor), revisa el consentimiento de impresión y la autorización separada de retrato local si está habilitada. Si ya se emitió el carnet sin permiso de foto, cambiar autorización invalida la copia anterior y requiere nueva revisión. La foto temporal se procesa en el dispositivo y no queda guardada. La foto digital que el club guarda con permiso vigente sí permanece en el carnet privado.",
         "Para los tres carnets, distinguir foto opcional y vista previa del titular, copia imprimible y QR real. El carnet privado de club y el retrato privado de Sport ID no se publican en Descubrir. Una foto local solo permanece durante la preparación de la copia, no se sube a un bucket.",
         "En KOMBAX Sport ID físico, Elegir foto se muestra junto a la vista previa. El diseño oficial verde es fijo para los tres niveles: no se personalizan sus colores. El nivel, QR y verificación se mantienen independientes. La foto local no cambia el avatar ni se publica.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con identificador interno generado automáticamente y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
@@ -2437,8 +2444,9 @@
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
-        "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
-        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado."
+        "Cuando el acceso agrupado esté habilitado, en Mi perfil abre Mis carnets y acreditaciones. El tutor elige primero el hijo y consulta sus carnets, separados de los propios: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
+        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Privacidad del carnet del club, junto a los carnets; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado.",
+        "Familia: en Mi perfil selecciona al hijo vinculado y consulta su carnet privado emitido o pendiente cuando esté habilitado; no lo emite ni lo edita. Para firmar una inscripción, usa el enlace privado que facilita el club por cada hijo, no Mis solicitudes."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2547,13 +2555,18 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 195,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 213,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
           "line": 131,
-          "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
+          "sha256": "b5f33dc65113850e28ba4481a1e693b8e120fb18e8947df6568810421ef7119e"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"
@@ -2642,8 +2655,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/account-birth-date.js",
@@ -2699,8 +2712,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/auth-recovery.js",
@@ -2747,13 +2760,13 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 107,
-          "sha256": "cb0708a154df91f344b5982540d9c300d83a7ceba0c41dea43f1128fe39ae6e1"
+          "line": 108,
+          "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287"
         },
         {
           "path": "web/js/modules/kombax-home.js",
@@ -2841,11 +2854,12 @@
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
-        "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
+        "Cuando el acceso agrupado esté habilitado, en Mi perfil abre Mis carnets y acreditaciones. El tutor elige primero el hijo y consulta sus carnets, separados de los propios: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
-        "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium."
+        "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium.",
+        "Desde Perfil Media → Mi perfil → Perfil público, edita presentación, foto y banner según los permisos de la identidad; Centro de contenido → Publicar en Social permite preparar vídeo si está autorizado. El Competidor tiene Mi preparación y, cuando se habilite para su cuenta elegible, Mi alimentación y nutrición."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2872,8 +2886,8 @@
         },
         {
           "path": "web/js/modules/profile-administration.js",
-          "sha256": "9763585a05dca55d8dcaa630d656ae06ba2368c43aabcee00acdcca72af98d4b",
-          "line": 11
+          "sha256": "ee2461a0f06061fbfce9f7941685a8c6544ecddc79cdea43d7899a6bdc3d7673",
+          "line": 12
         },
         {
           "path": "web/js/modules/competitor-hub.js",
@@ -2967,13 +2981,13 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 195,
-          "sha256": "ab2da3e3159a528517607a146f4a62397cfa34f0d33b2a30dc0360bcf0454692"
+          "line": 213,
+          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
           "line": 131,
-          "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
+          "sha256": "b5f33dc65113850e28ba4481a1e693b8e120fb18e8947df6568810421ef7119e"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -2987,8 +3001,13 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 203,
-          "sha256": "cb0708a154df91f344b5982540d9c300d83a7ceba0c41dea43f1128fe39ae6e1"
+          "line": 205,
+          "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"
@@ -3090,8 +3109,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 948,
-          "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
+          "line": 949,
+          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -3194,7 +3213,8 @@
         "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
         "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido.",
-        "El espacio de patrocinio de un evento requiere que el organizador vincule y autorice la marca exacta. La colaboración privada y su revisión están en fase de vista previa; no permiten acceder a datos de otros patrocinadores o participantes."
+        "El espacio de patrocinio de un evento requiere que el organizador vincule y autorice la marca exacta. La colaboración privada y su revisión están en fase de vista previa; no permiten acceder a datos de otros patrocinadores o participantes.",
+        "Mi Marca → Mi Showcase → Productos para publicar una ficha, y Mi Showcase → Pedidos y Consultas para compras recibidas y conversaciones; sólo con los permisos de esta identidad y la venta habilitada cuando corresponda. No confundir comprador, vendedor y verificación."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3229,6 +3249,11 @@
           "path": "web/js/ui/brand-home.js",
           "sha256": "b2a13981d0242647012a06a7488c32bdedbf06e3ae57c463836162ff68865621",
           "line": 21
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"
@@ -3260,7 +3285,8 @@
         "Cuando la convalidación federativa del carnet privado esté habilitada, el gestor de club puede solicitarla únicamente para un carnet y una licencia federativa activa, vigente, verificada y correspondiente exactamente a dicho alumno, con afiliación activa. La federación emisora, desde Licencias, puede aprobar, rechazar o revocar si dispone de los permisos adecuados. Una licencia no convalida por sí sola el carnet. El sello de texto solo aparece en la copia con QR tras comprobar una aprobación vigente; no es una licencia, no expone documentos, no modifica los colores y no crea acceso público. Los menores requieren la credencial federativa vigente autorizada según el flujo existente. No está habilitada por defecto.",
         "El nuevo Plan B de verificación de credenciales para Control deportivo federado está preparado solo en entorno de revisión: no está disponible en producción hasta validar el contrato deportivo independiente. Verificar licencia original o reconocimiento expreso del carnet de club requiere inscripción aceptada exacta al evento, consentimiento vigente y federación emisora autorizada. El carnet club o sello anterior no equivale por sí solo a licencia ni reconocimiento para ese evento. No confundir con entrada o marcar llegada, pesaje o aptitud por escanear. En revisión se puede verificar por QR manual o cámara local; no usar datos reales ni afirmar cámara física validada.",
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
-        "Cuando el verificador manual independiente esté habilitado, Mis Eventos → Centro → Participantes → Verificar acreditación en la fila de un competidor KOMBAX con inscripción aceptada. El organizador autorizado consulta el código manual del carnet federativo original o carnet de club expresamente reconocido para esa inscripción exacta; la federación emisora, política y consentimiento deben estar vigentes. No usa cámara ni registra llegada, pesaje, aptitud o entrada; no abre una ficha privada ni muestra deuda o identificadores. Si no se confirma, revisa habilitación del servicio, inscripción aceptada, permiso y consentimiento; no significa necesariamente credencial inválida. El control deportivo original y cámara siguen cerrados en producción, no se activan al consultar."
+        "Cuando el verificador manual independiente esté habilitado, Mis Eventos → Centro → Participantes → Verificar acreditación en la fila de un competidor KOMBAX con inscripción aceptada. El organizador autorizado consulta el código manual del carnet federativo original o carnet de club expresamente reconocido para esa inscripción exacta; la federación emisora, política y consentimiento deben estar vigentes. No usa cámara ni registra llegada, pesaje, aptitud o entrada; no abre una ficha privada ni muestra deuda o identificadores. Si no se confirma, revisa habilitación del servicio, inscripción aceptada, permiso y consentimiento; no significa necesariamente credencial inválida. El control deportivo original y cámara siguen cerrados en producción, no se activan al consultar.",
+        "Mi Federación → Licencias: localiza la solicitud y abre Revisar licencia sólo si aparece con tu permiso. Revisar, aprobar o activar una licencia no equivale a proponer una tasa."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -3291,7 +3317,7 @@
         },
         {
           "path": "web/js/modules/federation-licenses.js",
-          "sha256": "c5f47336f9f8de310dd65e14860a687d4629874c95b3efacf5d6953a508fe92b",
+          "sha256": "a9c4c735c62de5ce478e1338ba1712f604d1060045400ab436064ac397761c2d",
           "line": 60
         },
         {
@@ -3316,8 +3342,8 @@
         },
         {
           "path": "web/js/modules/federation-competitions.js",
-          "sha256": "760894383f27453f93ee9118b8425e9775c19a1a8eba2e88c371392834259bef",
-          "line": 23
+          "sha256": "5ad81b5307d5116e0ce363b6e5885d003aa132499bdef61b3c1cd20ee652c36e",
+          "line": 22
         },
         {
           "path": "web/js/modules/federation-finance.js",
@@ -3412,12 +3438,17 @@
         {
           "path": "web/js/modules/federation-competition-scope.js",
           "line": 18,
-          "sha256": "b73de895016f4569fce2248ef6f947022b02c913fb50b806c1a01c5400a33513"
+          "sha256": "8363b9c156c4b192aa103f7a62671395081b37b5444645c6087c0d30f998a1e0"
         },
         {
           "path": "web/js/modules/federation-sport-portrait-20250.js",
           "line": 17,
           "sha256": "b44f97c773d3cf6a3815f598d4bf7e8c81acead0158b247c9a87d80627100bc3"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"
@@ -3499,8 +3530,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
@@ -3558,8 +3589,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
@@ -3607,8 +3638,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         }
       ],
       "review_status": "source_reviewed"
@@ -3653,8 +3684,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         },
         {
           "path": "web/js/modules/manual-reconciliation.js",
@@ -3710,8 +3741,8 @@
         },
         {
           "path": "web/js/modules/finance.js",
-          "line": 144,
-          "sha256": "41c687531479c36e24ef1fe8096c5c1f84b8056e9e06d58cdcd919b626f66451"
+          "line": 160,
+          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
         },
         {
           "path": "web/js/modules/finance-expenses.js",
@@ -3808,8 +3839,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 899,
-          "sha256": "ebcf5adedf9e8e069c67f08170726e32302bcbe8fa4577a6e5e1aafadd48315c"
+          "line": 901,
+          "sha256": "6fecfd761acd4c0ede0fa87aa1bd44f16aa83478096c5c7c17e1a264c55252e0"
         },
         {
           "path": "web/js/core/social-club-feed-scope.js",
@@ -3834,7 +3865,8 @@
         "Utiliza Crear publicación si esa identidad tiene publicación habilitada.",
         "Completa el contenido y adjunta el material admitido; revisa la vista previa.",
         "Publica y comprueba que aparece con el autor correcto.",
-        "Si está bloqueado, revisa la verificación o la vinculación al club. No cambies de identidad para eludir el bloqueo."
+        "Si está bloqueado, revisa la verificación o la vinculación al club. No cambies de identidad para eludir el bloqueo.",
+        "Si tu identidad Media tiene Centro de contenido y permiso de publicación, abre Centro de contenido → Publicar en Social, elige el vídeo y verifica la audiencia. No es una ficha deportiva."
       ],
       "checks": [
         "Comprueba qué perfil aparece como autor.",
@@ -3856,8 +3888,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 899,
-          "sha256": "ebcf5adedf9e8e069c67f08170726e32302bcbe8fa4577a6e5e1aafadd48315c"
+          "line": 901,
+          "sha256": "6fecfd761acd4c0ede0fa87aa1bd44f16aa83478096c5c7c17e1a264c55252e0"
         },
         {
           "path": "web/js/modules/social-post-management.js",
@@ -3868,6 +3900,11 @@
           "path": "web/js/modules/instagram-integration.js",
           "sha256": "7cd7c17e192489c709d8e0959bab6979ebd76ff89df2a45267ee2522eb5f76d5",
           "line": 12
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"
@@ -3964,13 +4001,13 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "8f25a4ba78df57380b31cb69801958d7f8acf1718738ba46f70f700708abdf8f",
+          "sha256": "47ab5bc4f52c6058c55055af117e5a97a574c989ce772d8cf19c4c76b726ae66",
           "line": 2
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/showcase-payment-documents.js",
@@ -4086,8 +4123,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 948,
-          "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
+          "line": 949,
+          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -4106,13 +4143,13 @@
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 14,
-          "sha256": "073aba1e2ace130f8624b603649050a342cfe6651c0cc9c34a5c2e486fa2c4a4"
+          "line": 24,
+          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
         },
         {
           "path": "web/js/core/assist-fight-desk-guide.js",
           "line": 7,
-          "sha256": "ee4f5bb0952448467a492d07be6767c344945e340a1f4c4c9526f273b00a7f98"
+          "sha256": "1102d1cd46fdb11bde2f30fd5cea7f53030b01cb4e75cbfa8a69aef0509f85f5"
         }
       ],
       "review_status": "source_reviewed"
@@ -4147,8 +4184,9 @@
         "En Mi Club → Eventos, abre un evento interno: Inscritos, Peso y preparación y Combates aparecen como accesos del mismo evento. Los gestores registran participantes y editan sin perder el contexto; el alumno solicita plaza desde su propia ficha visible y consulta el estado sin duplicar la inscripción.",
         "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.",
         "En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa.",
-        "Si gestionas el evento, abre Mis Eventos → Centro del evento → Mesa de combate. Solo es un reloj local de apoyo: no registra tiempos ni resultados oficiales.",
-        "Si está habilitada la Mesa de combate profesional, KOMBAX Events → Mesa de combate muestra únicamente eventos autorizados. En Mi Club → Eventos internos → evento → Mesa de combate, el acceso depende del rol y evento exactos; nunca valida automáticamente resultados."
+        "Si gestionas el evento, abre Mis Eventos → Centro del evento → Cronómetro de asaltos. Es un reloj local de apoyo: no registra tiempos ni resultados oficiales.",
+        "Si está habilitada la Mesa de combate profesional, Events → Mesa de combate muestra solo eventos autorizados. En el centro o detalle interno, Abrir mesa del evento aparece únicamente con permiso del evento; nunca valida automáticamente resultados.",
+        "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -4170,8 +4208,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 948,
-          "sha256": "8170e21c543007adfe771d2b1c5a9896cdd30f62a1c5af569cb022296732bdc0"
+          "line": 949,
+          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -4230,8 +4268,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 189,
-          "sha256": "39b819493d3b7b0f9831890537eb4c42bc6ba0e056554351f5d822ca8ae9689a"
+          "line": 190,
+          "sha256": "5a9687197d2e7dda19d5c21bd0eedd875db93bccffa6a333639cd8ab1e1d1f4c"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -4245,13 +4283,18 @@
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 14,
-          "sha256": "073aba1e2ace130f8624b603649050a342cfe6651c0cc9c34a5c2e486fa2c4a4"
+          "line": 24,
+          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
         },
         {
           "path": "web/js/core/assist-fight-desk-guide.js",
           "line": 7,
-          "sha256": "ee4f5bb0952448467a492d07be6767c344945e340a1f4c4c9526f273b00a7f98"
+          "sha256": "1102d1cd46fdb11bde2f30fd5cea7f53030b01cb4e75cbfa8a69aef0509f85f5"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"
@@ -4333,8 +4376,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/entity-documents.js",
@@ -4348,8 +4391,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1",
-          "line": 608
+          "sha256": "8a2fa73fc5f2a17f87540a9f311eb34fc110b8f5c964b43ff84dc98a5b76bb55",
+          "line": 615
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4495,8 +4538,8 @@
         },
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -4543,8 +4586,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/professional-documents.js",
@@ -4595,12 +4638,12 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f",
-          "line": 143
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+          "line": 144
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "8f25a4ba78df57380b31cb69801958d7f8acf1718738ba46f70f700708abdf8f",
+          "sha256": "47ab5bc4f52c6058c55055af117e5a97a574c989ce772d8cf19c4c76b726ae66",
           "line": 2
         },
         {
@@ -4610,8 +4653,8 @@
         },
         {
           "path": "web/js/modules/kombax-social.js",
-          "line": 899,
-          "sha256": "ebcf5adedf9e8e069c67f08170726e32302bcbe8fa4577a6e5e1aafadd48315c"
+          "line": 901,
+          "sha256": "6fecfd761acd4c0ede0fa87aa1bd44f16aa83478096c5c7c17e1a264c55252e0"
         }
       ],
       "review_status": "source_reviewed"
@@ -4628,7 +4671,8 @@
         "En KOMBAX Events → Training Timer · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
         "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados.",
         "En Inicio, la tarjeta KOMBAX Training Timer invita a «Empieza tu entrenamiento gratis». También en el perfil Competidor → Accesos directos, junto a Mi alimentación cuando está habilitada. El reloj sigue gratuito y no modifica datos de nutrición.",
-        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase."
+        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase.",
+        "Puedes escribir «5 asaltos de 3 minutos y descanso 1:30» o «5×3/1:30» para preparar el temporizador gratuito: cinco rondas de trabajo de tres minutos y descanso de noventa segundos. Si los valores son contradictorios o incompletos, revisa manualmente. Nunca inicia automáticamente ni registra resultados."
       ],
       "checks": [
         "No requiere cuenta, plan, créditos ni llamada de IA. El reloj no guarda tiempos oficiales, resultados, asistencia ni actas; las preferencias locales no contienen datos personales."
@@ -4641,8 +4685,8 @@
       "sources": [
         {
           "path": "web/js/modules/gateway.js",
-          "line": 401,
-          "sha256": "f5555f2372ed36c014a5b575a5412f45596052256273c6d016f714fb0952493f"
+          "line": 403,
+          "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19"
         },
         {
           "path": "web/js/modules/kombax-home.js",
@@ -4651,8 +4695,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 612,
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
+          "line": 623,
+          "sha256": "8a2fa73fc5f2a17f87540a9f311eb34fc110b8f5c964b43ff84dc98a5b76bb55"
         },
         {
           "path": "web/js/ui/round-timer.js",
@@ -4666,13 +4710,13 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 203,
-          "sha256": "cb0708a154df91f344b5982540d9c300d83a7ceba0c41dea43f1128fe39ae6e1"
+          "line": 205,
+          "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287"
         },
         {
           "path": "web/js/modules/dashboard-catalog.js",
           "line": 58,
-          "sha256": "a8deedc7c08fb8a9b2eefb7f88b7d54e290a3f66aabc372dd2bb380768c229ea"
+          "sha256": "e9a42b93d131d6178b5b92c2e4d0e4ab04f97dfe842fb1ed2c58aea08f85d20e"
         },
         {
           "path": "web/js/modules/training.js",
@@ -4686,8 +4730,13 @@
         },
         {
           "path": "web/js/core/round-timer.js",
-          "line": 29,
-          "sha256": "c75a7de9f264a3a37fd87eae9946d6936cd24fd567db4c8e2b609df3c126b627"
+          "line": 47,
+          "sha256": "6f5b9b73e3b667b84fe4b4603fb0c7ae974428fbec303a39882b0eda5226ce7d"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 34,
+          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
         }
       ],
       "review_status": "source_reviewed"

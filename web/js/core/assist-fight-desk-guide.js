@@ -2,7 +2,7 @@ import {timerCopy as C} from '../i18n/round-timer-copy.js';
 import {releaseReady} from './release-readiness.js';
 export function fightDeskGuideIntent(text,{fileSelected=false}={}){
  const q=String(text||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
- return !fileSelected&&/\b(?:mesa de combate|fight desk)\b/.test(q)&&!/\b(?:temporizador|cronometro|tabata|timer|stopwatch|interclub|y luego|despues|tambien|deuda|cargo|no quiero|no hagas)\b/.test(q);
+ return !fileSelected&&/\b(?:mesa de combate|mesa del evento|fight desk)\b/.test(q)&&!/\b(?:temporizador|cronometro|tabata|timer|stopwatch|interclub|y luego|despues|tambien|deuda|cargo|no quiero|no hagas)\b/.test(q);
 }
 export function fightDeskGuideAnswer({session,ready=releaseReady,locale}={}){
  const copy=key=>C(key,locale);

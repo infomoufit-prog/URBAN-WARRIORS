@@ -35,6 +35,7 @@ import {accountContextChanged,accountContextKey} from '../core/account-context.j
 import {esc} from '../core/utils.js';
 import {getLocale} from '../i18n/index.js';
 import {localizeSystemText} from '../i18n/legacy-runtime.js';
+import {contextRouteSourceCopy} from '../i18n/assist-context-route-copy.js';
 import {resolveUsageHelpContext,helpSmallTalk,helpQuestionIntent,helpSafeHistory,helpConversationTopics,helpAudienceAllowed,selectHelpTopics,helpTopicAllowed,usageHelpVisible,usageHelpAiEligible,usageHelpContextKey} from '../core/usage-help-knowledge.js';
 import {usageWorkspaceContext,workspaceIdentityChanged} from './personal-navigation.js';
 let helpLocale=getLocale,publicOnly=false,publicRoute='public-directory';
@@ -42,7 +43,7 @@ const Q=k=>assistConversationCopy(k,helpLocale());
 const neutral=text=>neutralProviderCopy(text,helpLocale());
 const R=k=>neutral(assistRoutingCopy(k,helpLocale()));
 const A=i=>neutral(attachmentPreparationCopy(i,helpLocale()));
-const L=value=>localizeSystemText(value,helpLocale());
+const L=value=>contextRouteSourceCopy(value,helpLocale())??localizeSystemText(value,helpLocale());
 const customerOps=async()=>(await import('../core/repositories.js')).repos.customerOps;
 const avatar=new URL('../../assets/assist/assistant-avatar.webp',import.meta.url).href;
 const copy=()=>accessCopy[helpLocale().split('-')[0]]||accessCopy.en;
@@ -140,13 +141,19 @@ function syncPlacement(){
  if(modalHost!==activeModal&&opened)resetInteraction();
  modalHost=activeModal||null;
  const financeModal=activeModal&&main?.querySelector('.fv2-workspace-nav');
- const host=activeModal||(authenticated?(main?.parentElement||personal||app):document.body);
+ // Public application entry points reserve real space for the idle dock.
+ // Do not relocate into a modal: its dedicated help entry and sensitive guard remain authoritative.
+ const publicHeader=!authenticated&&!document.getElementById('modal-layer')&&app?.querySelector('.kombax-gateway[data-kombax-view="gateway"] .gateway-top-actions');
+ const publicArea=!authenticated&&!document.getElementById('modal-layer')&&main?.closest('.kx-global-module-shell');
+ const publicHost=publicHeader||publicArea;
+ const host=activeModal||(authenticated?(main?.parentElement||personal||app):publicHost||document.body);
  root.dataset.assistAuthenticated=String(authenticated);
+ if(publicHost)root.dataset.assistPublicDock=publicHeader?'header':'area';else delete root.dataset.assistPublicDock;
  if(financeModal)root.dataset.financeModal='true';else delete root.dataset.financeModal;
  if(activeModal)root.dataset.assistModal='true';else delete root.dataset.assistModal;
  if(host&&root.parentElement!==host){
    if(activeModal){const header=activeModal.querySelector('.modal-head');if(header)header.insertAdjacentElement('afterend',root);else activeModal.prepend(root);}
-   else if(authenticated&&main&&main.parentElement===host)host.insertBefore(root,main);
+   else if((authenticated||publicArea)&&main&&main.parentElement===host)host.insertBefore(root,main);
    else if(authenticated&&personal===host&&personal.firstElementChild)host.insertBefore(root,personal.firstElementChild.nextSibling);
    else host.appendChild(root);
  }
@@ -595,7 +602,7 @@ async function readNativeConversation(request,captured){
 }
 async function answer(){
  sync();if(busy||!opened||root.hidden)return;const input=root.querySelector('#kx-help-question'),text=String(input?.value||'').trim().slice(0,1500);if(!text)return;
- const captured=epoch;questionHistory=helpSafeHistory(conversation);question=text;const creditDetails=root.querySelector('#kx-help-credit-details');if(creditDetails){creditDetails.hidden=true;root.querySelector('[data-help-credit]')?.setAttribute('aria-expanded','false');}message(question,'user');input.value='';root.querySelector('.kx-help-suggestions').hidden=true;busy=true;quotaLine();
+ const captured=epoch,focusFromComposer=Boolean(root.querySelector('[data-help-composer]')?.contains(document.activeElement));questionHistory=helpSafeHistory(conversation);question=text;const creditDetails=root.querySelector('#kx-help-credit-details');if(creditDetails){creditDetails.hidden=true;root.querySelector('[data-help-credit]')?.setAttribute('aria-expanded','false');}message(question,'user');input.value='';root.querySelector('.kx-help-suggestions').hidden=true;busy=true;quotaLine();
  try{
   await new Promise(resolve=>requestAnimationFrame(resolve));if(!sameScope(captured))return;
   clearPendingManagement();const fileSelected=Boolean(root.querySelector('[data-help-files]')?.files?.length);
@@ -608,6 +615,10 @@ async function answer(){
 
   // New credential routes are deterministic guidance, not authority to execute.
   // Intercept before attachment analysis/provider routing, without reading files.
+  if(context.userId&&!publicOnly&&!context.initial&&!fileSelected){
+    const {contextualRouteGuide,contextualRouteAnswer}=await import('../core/assist-context-route-guide.js');if(!sameScope(captured))return;
+    const plan=contextualRouteGuide(question,{session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef},{fileSelected,clubRoutes:getClubRoutes()});if(plan){message(contextualRouteAnswer(plan,helpLocale()));return;}
+  }
   if(context.userId&&!publicOnly&&!context.initial){
     const {assistCredentialGuideIntent,assistCredentialGuideAnswer}=await import('../core/assist-credential-guide-20239.js');if(!sameScope(captured))return;
     const plan=assistCredentialGuideIntent(question,{session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef},{fileSelected});
@@ -672,7 +683,7 @@ async function answer(){
   if(topics[0])guideMemory.remember(context,topics[0],catalog||[],audience);
   if(topics.length){if(intent==='information'&&/\b(?:con ia|usar ia|with ai|use ai)\b/i.test(question)&&await optionalFreeGuide(topics[0],captured))return;localReply(question,topics);}else message(R('noGuide'));
  }catch{if(sameScope(captured))message(L('No he podido consultar la información ahora. Tu pregunta sigue aquí; puedes intentarlo de nuevo.'));}
- finally{if(sameScope(captured)){busy=false;quotaLine();}}
+ finally{if(sameScope(captured)){busy=false;quotaLine();if(focusFromComposer&&document.activeElement===document.body){const composer=root.querySelector('#kx-help-question');if(composer?.isConnected&&!composer.disabled)composer.focus({preventScroll:true});}}}
 }
 async function loadQuota(){
  if(publicOnly||!opened||!context.userId||state.session?.support_mode||state.session?.platform_legal_required||state.session?.birth_date_required)return;

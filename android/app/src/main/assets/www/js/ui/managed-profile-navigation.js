@@ -101,7 +101,7 @@ export function managedNavigationModel({profile={},modules=[],allowed=()=>true,a
   const direct=type==='competidor'?[add('nutrition')].filter(Boolean):[];
   const sections=[];
   for(const section of SECTIONS[type]||[]){
-    const available=section.items.map(add).filter(Boolean);
+    const available=section.items.filter(m=>!(type==='media'&&m==='seller_center'&&eligible.has('showcase')&&allowed(m)&&actionable.has(m)&&canOpen(m))).map(add).filter(Boolean);
     if(available.length)sections.push({...section,items:available});
   }
   const remaining=[...eligible].filter(m=>!used.has(m)&&!['public_profile','identity_profile','overview','explore','resources','social','events','showcase','discover'].includes(m)&&!(['seller_center','brand_orders','brand_catalog'].includes(m)&&eligible.has('showcase'))&&!(m==='organizer_events'&&eligible.has('events')));

@@ -1,6 +1,7 @@
 import A from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
 import {timerGuideRequest,timerGuideRoute} from '../web/js/core/round-timer.js';
 import {fightDeskGuideIntent,fightDeskGuideAnswer} from '../web/js/core/assist-fight-desk-guide.js';
+import {eventCenterUxCopy} from '../web/js/i18n/event-center-ux-copy.js';
 import {interclubGuideAnswer} from '../web/js/core/assist-interclub-guide-20249.js';
 import {assistCredentialGuideIntent} from '../web/js/core/assist-credential-guide-20239.js';
 import {helpAudienceAllowed,selectHelpTopics} from '../web/js/core/usage-help-knowledge.js';
@@ -15,9 +16,13 @@ eq(timerGuideRoute({kind:'club',role:'direccion'}),'clubGuide');eq(timerGuideRou
 eq(timerGuideRequest('abre temporizador 5 asaltos 3:00 trabajo 1:30 descanso 30 segundos calentamiento').config,{rounds:5,work:180,rest:90,warmup:30});eq(timerGuideRequest('prepara tabata 10 rondas').config,{rounds:10,work:20,rest:10});eq(timerGuideRequest('temporizador 5 asaltos 3 minutos trabajo').needsValues,true);eq(timerGuideRequest('temporizador 5 asaltos 1:75 trabajo 1 minuto descanso').needsValues,true);for(const q of ['créame una clase con temporizador','programa sesión con tabata','registra asistencia con cronómetro','temporizador y luego publica resultado'])eq(timerGuideRequest(q),null);
 const synthetic={id:'fixture',club_id:'club',rol:'direccion'};eq(fightDeskGuideIntent('Dónde está la mesa de combate'),true);eq(fightDeskGuideIntent('Mesa de combate con temporizador'),false);eq(fightDeskGuideIntent('Mesa de combate',{fileSelected:true}),false);ok(fightDeskGuideAnswer({session:synthetic,ready:()=>false,locale:'es'}).includes('aún no está habilitada'));ok(fightDeskGuideAnswer({ready:()=>true,locale:'es'}).includes('Inicia sesión'));ok(fightDeskGuideAnswer({session:synthetic,ready:()=>true,locale:'es'}).includes('Eventos internos'));ok(!fightDeskGuideAnswer({session:{...synthetic,rol:'alumno'},ready:()=>true,locale:'es'}).includes('Mi Club'));ok(fightDeskGuideAnswer({session:{...synthetic,support_mode:true},ready:()=>true,locale:'es'}).includes('Inicia sesión'));
 for(const locale of ['es','en','fr','pt','it','de','th','fil'])ok(fightDeskGuideAnswer({session:synthetic,ready:()=>false,locale}).length>24);
+eq(fightDeskGuideIntent('Cómo abrir mesa del evento'),true);eq(fightDeskGuideIntent('Mesa del evento con cronómetro'),false);
+for(const locale of ['es','en','fr','pt','it','de','th','fil'])ok(fightDeskGuideAnswer({session:synthetic,ready:()=>true,locale}).includes(eventCenterUxCopy('desk',locale)),'guide uses exact localized contextual desk label');
 const plan={custom_plan_revision:1,custom_plan:{version:1,exercises:[{kind:'jump_rope',rounds:5,duration_min:3}]}};eq(customClassTimerSuggestion(plan),{rounds:5,work:180});eq(customClassTimerSuggestion({...plan,custom_plan:{version:1,exercises:[...plan.custom_plan.exercises,{kind:'running',rounds:2,duration_min:4}]}}),null);eq(customClassTimerSuggestion({...plan,custom_plan:{version:1,exercises:[{kind:'jump_rope',rounds:5}]}}),null);
 const routine={version:1,mode:'intervals',rounds:5,work:180,rest:90,warmup:30,sound:true,audio:{work:'bell',rest:'tone',finish:'applause',volume:35,countdown:true,vibration:false}};eq(normalizeClassTimerPreset(routine),routine);eq(normalizeClassTimerPreset({...routine,student:'unknown'}),null);eq(routineGuideIntent('Guardar rutina temporizador de la clase'),true);eq(routineGuideIntent('programa clase con rutina temporizador'),false);eq(routineGuideIntent('rutina clase temporizador',{fileSelected:true}),false);
 for(const name of ['web','dist','android/app/src/main/assets/www']){
  for(const file of ['assets/training-timer/cover.svg','js/ui/round-timer.js','js/core/round-timer.js','js/core/assist-fight-desk-guide.js','js/core/class-timer-routine.js','js/core/class-timer-routine-model.js','css/kx-round-timer.css','js/i18n/round-timer-copy.js'])eq(read(name+'/'+file),read('web/'+file),'timer parity '+file);
 }
 console.log('PASS '+checks+' Assist capability contract, current gates, route anchors, free/conditional role guidance, exact local timer and mirrors');
+
+await import('./test-assist-context-route-20251.mjs');

@@ -36,6 +36,11 @@ for(const id of ['federation_admin','federates','licenses','affiliated_clubs','f
 ok(fed.includes('Gestión federativa')&&fed.includes('Administración y planificación'),'Federación secciones administrativas');
 const pro=html('profesional',['professional_operations','professional_finance','my_licenses','authorized_licenses','discovery_availability','conversations']);
 for(const id of ['professional_operations','professional_finance','my_licenses','authorized_licenses','discovery_availability'])ok(tabs(pro,id)===1,`Profesional: ${id}`);
+const mediaWith=html('media',['showcase','seller_center','content_center']);
+ok(tabs(mediaWith,'seller_center')===1&&mediaWith.indexOf('data-module="seller_center"')<mediaWith.indexOf('kx-profile-entity-root'),'Media vendedor único en Showcase');
+ok(tabs(html('media',['seller_center','content_center']),'seller_center')===1,'Media mantiene vendedor si no hay catálogo');
+const mediaBlocked=html('media',['showcase','seller_center'],{allowed:m=>m!=='seller_center'});
+ok(tabs(mediaBlocked,'seller_center')===1&&mediaBlocked.includes('Según capacidades'),'Media conserva vista previa de vendedor restringido');
 const spectator=html('espectador',['public_profile','social','events','showcase','saved'],{allowed:m=>m!=='showcase'});
 ok(spectator.includes('Según capacidades'),'Restricciones visibles sin desbloqueo');
 ok(tabs(spectator,'organization_finance')===0,'Espectador sin finanzas administrativas');

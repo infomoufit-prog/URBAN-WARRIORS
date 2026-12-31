@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===70&&supplements.articles.length===106,'70 core topics plus 106 specialized cases (preserving prior 102 and 4 scoped 20250)');
+ok(master.articles.length===70&&supplements.articles.length===109,'70 core topics plus 109 specialized cases (106 existing and 3 scoped UX 20251)');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -102,6 +102,25 @@ const review50Cases=[['review-20250-federation-portrait',fedReview,'autorizació
 const review50Source=(query,ctx)=>{const t=usageHelpContent(query,{},'es',ctx,[])[0].text,raw=t.split('Guías publicadas: ')[1].split('\nHilo reciente')[0];ok(raw.length<=7000,'unchanged provider source budget');return JSON.parse(raw);};
 for(const [id,ctx,fact] of review50Cases){const topic=supplements.articles.find(x=>x.id===id);ok(Boolean(topic),'exact new source '+id);const response=review50Source(topic.title,ctx);ok(response.some(x=>x.title===topic.title&&x.steps.some(step=>step.toLowerCase().includes(fact))),'actual specialized source with scope fact '+id);for(const denied of [{kind:'public'},{kind:'profile',type:'espectador',verified:false,paid:false,userId:'qa'},{kind:'club',role:'alumno',paid:false,userId:'qa'}])ok(!review50Source(topic.title,denied).some(x=>x.title===topic.title),'no unauthorized source '+id);}
 const oldTransfer=review50Source('Cómo consultar inscripciones recibidas de los clubes afiliados en mi federación',fedReview);ok(oldTransfer.some(x=>x.steps?.some(t=>t.includes('Inscripciones recibidas'))),'legacy transfer route actually present after specialized additions');
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 176 topics, six audience layers, Owner isolation, retrieval and bounded context');
+// Real bounded text, not metadata-only: contextual 20251 UI routes under exact audience.
+const privacyQ='Dónde consultar privacidad del carnet privado del club';
+const holderText=usageHelpContent(privacyQ,{},'es',{kind:'club',type:'club',role:'alumno',userId:'qa'},[],[],[],{})[0].text;
+ok(holderText.includes('junto a los carnets')&&holderText.includes('mediante confirmación explícita'),'holder privacy actual guide matches new placement');
+const deskQ='Cómo abrir mesa del evento o cronómetro de asaltos';
+for(const audience of [{kind:'club',type:'club',role:'direccion',paid:true,premium:true,userId:'qa'},{kind:'profile',type:'profesional',verified:true,paid:true,premium:true,userId:'qa'}]){
+ const text=usageHelpContent(deskQ,{},'es',audience,[],[],[],{})[0].text;
+ ok(text.includes('Cronómetro de asaltos para preparar un tiempo local')&&text.includes('solo si la Mesa profesional está habilitada y tienes permiso para ese evento')&&text.includes('no valida un historial deportivo'),'actual bounded guidance distinguishes local timer from contextual event desk');
+}
+for(const audience of [{kind:'profile',type:'espectador',userId:'qa'},{kind:'club',role:'monitor',userId:'qa'}]){
+ const text=usageHelpContent(deskQ,{},'es',audience,[],[],[],{})[0].text;
+ ok(!text.includes('solo si la Mesa profesional está habilitada y tienes permiso para ese evento'),'private desk context not offered to read-only/unauthorized audience');
+}
+const stranger=usageHelpContent(privacyQ,{},'es',{kind:'profile',type:'espectador',userId:'qa'},[],[],[],{})[0].text;ok(!stranger.includes('el alumno titular abre Privacidad del carnet del club junto a los carnets')&&!stranger.includes('Mis carnets: privacidad del carnet privado del club y familiar seleccionado'),'member-private scoped route not retrieved for spectator; general conditional education may remain');
+const familyRequestQ='Cómo añadir menor sin grupo ni disciplina';
+const familyRequest=usageHelpContent(familyRequestQ,{},'es',{kind:'club',type:'club',role:'familia',userId:'qa'},[],[],[],{})[0].text;
+ok(familyRequest.includes('Solicitudes → Añadir menor')&&familyRequest.includes('puedes dejar disciplina, grupo y tarifa pendientes de asignación')&&familyRequest.includes('no crea una ficha pública ni una inscripción activa automáticamente'),'actual family request guidance matches nullable contract, no implicit membership');
+const familyOutsider=usageHelpContent(familyRequestQ,{},'es',{kind:'profile',type:'espectador',userId:'qa'},[],[],[],{})[0].text;
+ok(!familyOutsider.includes('puedes dejar disciplina, grupo y tarifa pendientes de asignación'),'spectator does not receive private family request path');
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 179 topics, six audience layers, Owner isolation, retrieval and bounded context');
 
 const timerMeta={};const timerGuide=usageHelpContent('Dónde abro cronómetro Tabata gratuito',{},'es',{kind:'public'},[],[],[],timerMeta)[0].text;ok(timerMeta.guide_ids.includes('training-timer-free')&&timerGuide.includes('Temporizador gratuito'),'public timer guide without login');

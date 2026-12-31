@@ -430,7 +430,11 @@
         ],
         [
           "web/js/modules/federation-competitions.js",
-          "if(action==='scope'"
+          "if(releaseReady('federationCompetitionScope20250')&&!planning)"
+        ],
+        [
+          "web/js/modules/federation-competitions.js",
+          "isCurrent:inScope,planning:true"
         ]
       ],
       "tests": [

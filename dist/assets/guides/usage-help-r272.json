@@ -349,7 +349,7 @@
         "familia",
         "alumno"
       ],
-      "keywords": "finanzas cuotas pagos cobros cartera tesorería mensualidad saldo pendiente vencimiento vencido gastos presupuesto informe registrar cobro puntual cargo a socio archivo fiscal presupuesto",
+      "keywords": "finanzas cuotas pagos cobros cartera tesorería mensualidad saldo pendiente vencimiento vencido gastos presupuesto informe registrar cobro puntual cargo a socio archivo fiscal presupuesto cargo puntual conciliar pago juntas monitor factura",
       "steps": [
         "En la navegación club revisada, + Registrar ofrece Cobro puntual, Cargo a socio o Gasto según permisos y capacidades activas. Los cuatro accesos directos son Cobros puntuales, Conciliar pagos, Recibos y facturas y Gastos y presupuesto. Más herramientas conserva Resumen, Cargos, Métodos de cobro, Cuotas recurrentes e Informes. Usa los filtros disponibles de periodo, alumno y estado.",
         "Registra o revisa el cobro según tu permiso.",
@@ -362,7 +362,8 @@
         "Si no ves un acceso, comprueba el rol y las capacidades activas; no presupongas que Cobros puntuales, informes, checkout ni nueva conciliación están habilitados. El portal alumno/familia no incluye herramientas de gestor. Assist no acredita un cobro.",
         "En Presupuesto, si está habilitado el nuevo panel anual, selecciona ejercicio y consulta previsión frente a cobros confirmados y gastos pagados. Sin previsión registrada se muestra «Sin previsión», no cero. Sigue disponible el presupuesto por proyecto.",
         "En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.",
-        "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan."
+        "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan.",
+        "Dirección, Coordinación, Secretaría o Economía con acceso financiero: Cobro puntual y Conciliar pagos son dos gestiones distintas; revisa destinatario, importe, concepto y método antes del cobro y confirma sólo el ingreso real asociado al cargo. La conciliación manual depende de su habilitación. Monitor sólo consulta sus propios pagos; no emite facturas del club."
       ],
       "rules": [
         "Los roles ven distinta profundidad financiera.",
@@ -962,11 +963,12 @@
       "roles": [
         "alumno"
       ],
-      "keywords": "solicitud deportiva inscripción disciplina grupo tarifa alta",
+      "keywords": "solicitud deportiva inscripción disciplina grupo tarifa alta añadir menor hijo familiar pendiente sin grupo sin disciplina asignación",
       "steps": [
         "Abre Solicitudes.",
         "Revisa tus relaciones deportivas activas y solicitudes anteriores.",
-        "Envía una nueva solicitud de disciplina/grupo cuando necesites un cambio o alta."
+        "Envía una nueva solicitud de disciplina/grupo cuando necesites un cambio o alta.",
+        "En Familia, abre Solicitudes → Añadir menor. Introduce los datos requeridos del menor y tutor; puedes dejar disciplina, grupo y tarifa pendientes de asignación. El club revisa y aprueba la solicitud: no crea una ficha pública ni una inscripción activa automáticamente."
       ],
       "rules": [
         "La solicitud queda pendiente hasta que el club la revise.",
@@ -983,7 +985,7 @@
       "roles": [
         "alumno"
       ],
-      "keywords": "perfil kombax banner avatar bio evolución deportiva álbum social identidad alumno sport id carnet físico imprimir qr carnet privado del club consentimiento tutor menor QR retrato local",
+      "keywords": "perfil kombax banner avatar bio evolución deportiva álbum social identidad alumno sport id carnet físico imprimir qr carnet privado del club consentimiento tutor menor QR retrato local firma inscripcion hijo carnet de cada hijo",
       "steps": [
         "Abre Mi perfil.",
         "Si KOMBAX Social aún no está activo, completa la activación voluntaria cuando seas elegible.",
@@ -998,7 +1000,8 @@
         "El QR interno es opaco y no abre una página pública. El club autorizado verifica el token en la herramienta privada; reimprimir implica confirmar y generar un QR nuevo que reemplaza el anterior. El retrato local opcional no se almacena y debe revisarse antes de imprimir. Las copias impresas antiguas no pueden recuperarse físicamente.",
         "La foto digital persistente del carnet privado del club requiere la capacidad habilitada y un permiso específico independiente de impresión o publicación. Cuando esté activada, desde Personas → Alumnos → Gestionar carnets del club, el gestor autorizado puede registrar una vez el respaldo documental vigente del titular o tutor verificado con referencia y fecha, y después seleccionar o sustituir la foto sin volver a solicitar ese mismo permiso. El titular o tutor puede autorizar online y retirarlo; la foto se mantiene privada y no se utiliza como avatar ni se publica. Imprimir con retrato conserva su autorización separada. No requiere escanear un QR para guardar la foto.",
         "En Mi perfil de la cuenta familiar autorizada, selecciona el carnet privado de cada hijo de forma independiente. La identidad pública de la cuenta no cambia al cambiar de hijo.",
-        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto."
+        "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
+        "Familia: en Mi perfil selecciona al hijo vinculado y consulta su carnet privado emitido o pendiente cuando esté habilitado; no lo emite ni lo edita. Para firmar una inscripción, usa el enlace privado que facilita el club por cada hijo, no Mis solicitudes."
       ],
       "rules": [
         "Mi perfil y tu perfil KOMBAX Social son la misma identidad pública; no existe un segundo perfil deportivo visible.",
@@ -1128,7 +1131,7 @@
       "id": "profile-public",
       "title": "Editar foto, banner y perfil público",
       "summary": "Editar foto, banner y perfil público",
-      "keywords": "foto logo banner portada editar perfil público imagen",
+      "keywords": "foto logo banner portada editar perfil público imagen perfil media publicar video perfil publico mi preparacion mi alimentacion",
       "steps": [
         "Entra en la identidad correcta y abre Perfil público.",
         "Pulsa Editar y selecciona la foto de perfil o el banner, según corresponda.",
@@ -1138,7 +1141,8 @@
         "La foto de Sport ID físico no se sincroniza con el avatar, el perfil público ni el carnet de directorio. La versión persistente privada sólo es opcional, con consentimiento del titular adulto y capacidad habilitada.",
         "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado.",
         "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles.",
-        "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium."
+        "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium.",
+        "Desde Perfil Media → Mi perfil → Perfil público, edita presentación, foto y banner según los permisos de la identidad; Centro de contenido → Publicar en Social permite preparar vídeo si está autorizado. El Competidor tiene Mi preparación y, cuando se habilite para su cuenta elegible, Mi alimentación y nutrición."
       ],
       "rules": [],
       "roles": [
@@ -1200,7 +1204,7 @@
       "id": "profile-brand",
       "title": "Campañas y colaboraciones de marca",
       "summary": "Campañas y colaboraciones de marca",
-      "keywords": "marca campañas colaboración patrocinio marketing mi marca business hub perfil marca inicio",
+      "keywords": "marca campañas colaboración patrocinio marketing mi marca business hub perfil marca inicio publicar producto vendedor pedidos consultas compradores",
       "steps": [
         "En Mi Marca tienes cinco accesos principales: Business Hub, Pedidos, Catálogo, Campañas y patrocinios y Finanzas de la marca. Más agrupa herramientas secundarias.",
         "Abre Campañas y patrocinios o Business Hub y selecciona Campañas, Colaboraciones o Patrocinios, según permisos.",
@@ -1208,7 +1212,8 @@
         "Si no se confirma el guardado, revisa antes de reintentar: no dupliques campañas ni supongas que se han publicado. La ayuda no publica ni confirma acuerdos.",
         "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
-        "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido."
+        "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido.",
+        "Mi Marca → Mi Showcase → Productos para publicar una ficha, y Mi Showcase → Pedidos y Consultas para compras recibidas y conversaciones; sólo con los permisos de esta identidad y la venta habilitada cuando corresponda. No confundir comprador, vendedor y verificación."
       ],
       "rules": [],
       "roles": [
@@ -1225,7 +1230,7 @@
       "id": "profile-federation",
       "title": "Gestión de federación y licencias",
       "summary": "Gestión de federación y licencias",
-      "keywords": "federación federados licencias clubes vencimientos federación activación permisos licencias inscripciones recibidas inscritos evento club interconexión transmisión coordinar aval licencia consentimiento participación clubes evento federado inscripción delegada club licencias titular consentimiento publicación oficial",
+      "keywords": "federación federados licencias clubes vencimientos federación activación permisos licencias inscripciones recibidas inscritos evento club interconexión transmisión coordinar aval licencia consentimiento participación clubes evento federado inscripción delegada club licencias titular consentimiento publicación oficial emitir licencia federativa revisar licencia aprobar licencia",
       "steps": [
         "Entra en Mi Federación.",
         "En Mi Federación usa los cinco accesos directos: Administración federativa, Mis federados, Licencias, Clubes afiliados y Finanzas de mi organización. Las demás herramientas (incluidos documentos, Social, Descubrir, Events y Showcase) están agrupadas en Más; algunos accesos requieren permisos adicionales.",
@@ -1241,7 +1246,8 @@
         "Para una inscripción por club, el socio adulto debe tener cuenta y vinculación exactas, licencia vigente y participar en el evento; el titular revisa y confirma la propuesta, puede rechazarla o retirarla según el estado. No crear duplicados ni elevar permisos de club.",
         "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
-        "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario."
+        "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario.",
+        "Mi Federación → Licencias: localiza la solicitud y abre Revisar licencia sólo si aparece con tu permiso. Revisar, aprobar o activar una licencia no equivale a proponer una tasa."
       ],
       "rules": [],
       "roles": [
@@ -1491,13 +1497,14 @@
       "summary": "Publicar en KOMBAX Social",
       "route": "social",
       "scope": "public",
-      "keywords": "social publicar foto video post publicacion",
+      "keywords": "social publicar foto video post publicacion media video centro de contenido",
       "steps": [
         "Abre KOMBAX Social y comprueba la identidad desde la que vas a publicar.",
         "Utiliza Crear publicación si esa identidad tiene publicación habilitada.",
         "Completa el contenido y adjunta el material admitido; revisa la vista previa.",
         "Publica y comprueba que aparece con el autor correcto.",
-        "Si está bloqueado, revisa la verificación o la vinculación al club. No cambies de identidad para eludir el bloqueo."
+        "Si está bloqueado, revisa la verificación o la vinculación al club. No cambies de identidad para eludir el bloqueo.",
+        "Si tu identidad Media tiene Centro de contenido y permiso de publicación, abre Centro de contenido → Publicar en Social, elige el vídeo y verifica la audiencia. No es una ficha deportiva."
       ],
       "source": {
         "file": "web/js/modules/kombax-social.js",
@@ -1607,7 +1614,7 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
@@ -1621,8 +1628,9 @@
         "En el candidato aislado 20212, el organizador federado prepara la documentación y política deportiva, solicita su revisión autorizada y verifica el aval y aceptación de los oficiales. Las evidencias deben corresponder al evento exacto y no se autoverifican; si faltan, se mantiene como pendiente y no se publica.",
         "Control de acceso: únicamente el organizador o personal autorizado abre el evento exacto y el lector de entradas. En el candidato 20212, si la cámara está habilitada, se activa voluntariamente; lee el QR de pago o gratuito y requiere pulsar Validar y registrar acceso. La confirmación del servidor consume una sola vez; una segunda validación devuelve Entrada ya utilizada. No verifica sin conexión, ni acepta carnets como entradas; si el resultado no se confirma comprueba el historial antes de repetir. La cámara no almacena ni envía imágenes.",
         "Si se habilita el control de entradas por cámara, el personal autorizado inicia el lector del evento y el servidor confirma una única entrada. El organizador puede abrir, cerrar y moderar Consultas del evento cuando la capacidad esté activa; no se confunde con el chat deportivo.",
-        "Si gestionas el evento, abre Mis Eventos → Centro del evento → Mesa de combate. Solo es un reloj local de apoyo: no registra tiempos ni resultados oficiales.",
-        "Si está habilitada la Mesa de combate profesional, KOMBAX Events → Mesa de combate muestra únicamente eventos autorizados. En Mi Club → Eventos internos → evento → Mesa de combate, el acceso depende del rol y evento exactos; nunca valida automáticamente resultados."
+        "Si gestionas el evento, abre Mis Eventos → Centro del evento → Cronómetro de asaltos. Es un reloj local de apoyo: no registra tiempos ni resultados oficiales.",
+        "Si está habilitada la Mesa de combate profesional, Events → Mesa de combate muestra solo eventos autorizados. En el centro o detalle interno, Abrir mesa del evento aparece únicamente con permiso del evento; nunca valida automáticamente resultados.",
+        "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1779,7 +1787,7 @@
       "roles": [
         "todos"
       ],
-      "keywords": "temporizador cronómetro cronometro tabata tabatas asaltos timer intervalos descanso campana silbato cuenta atrás aplausos",
+      "keywords": "temporizador cronómetro cronometro tabata tabatas asaltos timer intervalos descanso campana silbato cuenta atrás aplausos asaltos descanso trabajo temporizador intervalos",
       "steps": [
         "En Inicio y en la portada sin cuenta, abre Temporizador gratuito. Elige Cronómetro, Asaltos, Tabata o Intervalos.",
         "Ajusta asaltos, segundos de trabajo y descanso. Pulsa Iniciar, Pausar, Reanudar o Reiniciar. Pantalla grande amplía los dígitos.",
@@ -1787,7 +1795,8 @@
         "En KOMBAX Events → Training Timer · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
         "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados.",
         "En Inicio, la tarjeta KOMBAX Training Timer invita a «Empieza tu entrenamiento gratis». También en el perfil Competidor → Accesos directos, junto a Mi alimentación cuando está habilitada. El reloj sigue gratuito y no modifica datos de nutrición.",
-        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase."
+        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase.",
+        "Puedes escribir «5 asaltos de 3 minutos y descanso 1:30» o «5×3/1:30» para preparar el temporizador gratuito: cinco rondas de trabajo de tres minutos y descanso de noventa segundos. Si los valores son contradictorios o incompletos, revisa manualmente. Nunca inicia automáticamente ni registra resultados."
       ],
       "rules": [
         "No requiere cuenta, plan, créditos ni llamada de IA. El reloj no guarda tiempos oficiales, resultados, asistencia ni actas; las preferencias locales no contienen datos personales."
