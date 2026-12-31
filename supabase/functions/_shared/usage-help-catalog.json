@@ -486,7 +486,8 @@
       "rules": [
         "Los eventos son contenido del club; no sustituyen a las sesiones de entrenamiento.",
         "Los permisos de gestión varían según rol.",
-        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente."
+        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente.",
+        "En revisión: el organizador podrá confirmar un resultado privado del evento y preparar una propuesta de historial para ambos peleadores solo si sus fichas y permisos existentes son válidos. No es una publicación ni una convalidación oficial. Esta fase aún no está habilitada; Assist orienta, no confirma resultados ni modifica historiales."
       ],
       "scope": "club",
       "memberOnly": false
@@ -1587,7 +1588,8 @@
       "concept": "KOMBAX Events es el espacio para descubrir eventos, consultar su información y acceder a las opciones disponibles de participación o entradas. Organizar y vender entradas requieren sus propias activaciones.",
       "purpose": "Sirve para encontrar actividades y eventos de la comunidad.",
       "rules": [
-        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente."
+        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente.",
+        "En revisión: el organizador podrá confirmar un resultado privado del evento y preparar una propuesta de historial para ambos peleadores solo si sus fichas y permisos existentes son válidos. No es una publicación ni una convalidación oficial. Esta fase aún no está habilitada; Assist orienta, no confirma resultados ni modifica historiales."
       ]
     },
     {
@@ -1617,7 +1619,8 @@
       },
       "module": "organizer_events",
       "rules": [
-        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente."
+        "Mesa de combate Premium prevista en Events y en Mi Club → Eventos internos. Solo cuando esté habilitada y el rol tenga permiso para ese evento puede usarse. El resultado manual no depende del cronómetro y es provisional hasta validación separada. Si no aparece, no prometer que se creó o guardó; usar la cartelera ya disponible. No se convierte un resultado en récord federativo automáticamente. El temporizador de entrenamiento es una herramienta independiente.",
+        "En revisión: el organizador podrá confirmar un resultado privado del evento y preparar una propuesta de historial para ambos peleadores solo si sus fichas y permisos existentes son válidos. No es una publicación ni una convalidación oficial. Esta fase aún no está habilitada; Assist orienta, no confirma resultados ni modifica historiales."
       ]
     },
     {
