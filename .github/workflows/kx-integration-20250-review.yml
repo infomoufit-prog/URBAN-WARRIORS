@@ -220,6 +220,10 @@ jobs:
           node scripts/test-private-nutrition-20236-pdf.mjs
           node scripts/test-private-nutrition-20236-browser.mjs
           node scripts/test-nutrition-sidebar-browser.mjs
+          node scripts/test-kombax-core-club-owner-browser.cjs
+          node scripts/test-club-quick-actions-browser.cjs
+          node scripts/test-staff-club-ux-20251-browser.cjs
+          node scripts/test-assist-team-edit-20232-browser.cjs
           node scripts/test-club-profile-content-20240-browser.cjs
           node scripts/test-identity-phase5-browser.cjs
           node scripts/test-customer-copy-browser-20240.cjs

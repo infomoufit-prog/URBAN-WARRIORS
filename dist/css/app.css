@@ -1069,3 +1069,11 @@ body:has(.fv2-workspace-nav):has(#modal-layer) #kx-usage-help-root:not([data-ass
 .kx-sr-stats input,.kx-sr-bout-form input,.kx-sr-bout-form select{min-height:40px;padding:8px 10px;border:1px solid #416273;background:#0d1926;color:#edf8f7;border-radius:9px;outline-offset:2px}.kx-sr-stats input{color:#92e9c2;font-size:1.35rem}
 .kx-sr-stats input:focus,.kx-sr-bout-form input:focus,.kx-sr-bout-form select:focus{border-color:#6ce4b5;outline:2px solid rgba(108,228,181,.25)}
 .kx-sr-check input{min-width:16px;min-height:16px;accent-color:#63d5a6}
+
+/* Club daily-action jump remains contextual, without changing media size or crop. */
+.kx-club-skip-actions{display:none}
+@media (orientation:landscape) and (max-height:520px){.kx-club-skip-actions{display:inline-flex;align-items:center;margin:0 0 8px;min-height:44px}.kx-club-daily-actions{scroll-margin-block-start:12px}}
+.kx-club-area-primary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}.kx-club-area-navigation.is-priority{flex-direction:column;align-items:stretch;overflow-x:visible}.kx-club-area-primary>button{flex:0 1 auto;white-space:normal;min-height:44px}
+
+[data-kx-monitor-finance-scope]{display:none}
+.nav-club-item.active [data-kx-monitor-finance-scope]{display:block;flex-basis:100%;font-size:.72rem;overflow-wrap:anywhere}

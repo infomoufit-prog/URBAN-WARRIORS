@@ -4,8 +4,8 @@ const {isolateAppBootstrap}=require('./isolated-app-bootstrap.cjs');
 const isolatedAppSource=isolateAppBootstrap(fs.readFileSync(path.resolve('web/js/app.js'),'utf8'));
 const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html'),'utf8').match(/<link rel="stylesheet"[^>]+>/g).join('');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.KOMBAX_CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
- for(const width of [390,768,1280]){
-  const page=await browser.newPage({viewport:{width,height:900},locale:'es-ES',serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ for(const width of [360,390,844,1280]){
+  const page=await browser.newPage({viewport:{width,height:width===844?390:width===360?800:width===390?844:900},locale:'es-ES',serviceWorkers:'block'});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='127.0.0.1')return r.fulfill({status:200,contentType:'application/json',body:'[]'});if(u.pathname==='/')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/config.js"></script>'+styles+'<body><div id="app"></div></body></html>'});const f=path.resolve(root,'web','.'+u.pathname);if(!f.startsWith(path.resolve(root,'web')+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.fulfill({status:404,body:''});if(u.pathname==='/js/app.js'){const src=isolatedAppSource;return r.fulfill({body:src,contentType:'text/javascript'});}return r.fulfill({path:f,contentType:u.pathname.endsWith('.js')?'text/javascript':u.pathname.endsWith('.css')?'text/css':undefined});});
   await page.goto('http://127.0.0.1:4189/');
   await page.evaluate(async()=>{
@@ -23,6 +23,9 @@ const root=process.cwd(),styles=fs.readFileSync(path.join(root,'web/index.html')
   for(const role of ['direccion','coordinacion','secretaria','economia','comunicacion','monitor','alumno','familia']){
    const navIds=await page.evaluate(role=>window.qa.draw(role),role);const side=page.locator('#sidebar');assert.ok(navIds.includes('profile'));assert.ok(navIds.includes('discover'));assert.ok(navIds.includes('conversations'));
    const drawer=await side.evaluate(n=>n.getBoundingClientRect().left < -1);if(drawer){await page.locator('#menu-btn').click();await page.waitForFunction(()=>document.getElementById('sidebar')?.getBoundingClientRect().left>=-1);}
+   const early=await side.evaluate(n=>{const c=n.querySelector('#club-nav-accordion'),p=n.querySelector('[data-nav="social"]');return !!(c&&p&&(c.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING));});
+   assert.equal(early,!['alumno','familia'].includes(role),'staff club context before products only');
+   assert.equal(await side.locator('#club-nav-accordion').count(),1);
    assert.equal(await side.locator('[data-nav="conversations"]').count(),1);
    assert.equal(await side.locator('[data-nav="profile"]').count(),1);
    assert.equal(await side.locator('[data-kx-account-center]').count(),1);

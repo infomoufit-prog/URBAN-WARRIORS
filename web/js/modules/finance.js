@@ -112,16 +112,32 @@ export const openReceipt=async(r)=>{
   }catch(e){if(valid()){host.removeAttribute('aria-busy');host.textContent=billingCopy('error');setError(e);}}
 };
 
+let monitorFinanceRead=0;
 async function renderMonitorFinance(){
+  const source=state.session,key=accountContextKey(source),route=state.route,sequence=++monitorFinanceRead;
+  const current=()=>sequence===monitorFinanceRead&&source===state.session&&key===accountContextKey(state.session)&&route===state.route&&state.session?.rol==='monitor';
+  const scopeBadge=level=>{
+    const button=document.querySelector('#sidebar [data-club-area="finance"]');
+    if(!button)return;
+    button.querySelector('[data-kx-monitor-finance-scope]')?.remove();
+    if(level&&current()){const badge=document.createElement('small');badge.dataset.kxMonitorFinanceScope='';badge.textContent=level;button.append(badge);}
+  };
+  scopeBadge(null);
   setMainHtml(`<div class="loading-card">${t('common.states.loadingWallet')}</div>`);
   try{
-    const [ctx,rows]=await Promise.all([repos.scopes.context(),repos.scopes.finance()]);
-    const level=ctx?.finance_level||'none';
+    const ctx=await repos.scopes.context();if(!current())return;
+    const levels=['none','status','portfolio','collect','receipts'];
+    const level=ctx?.club_id===source.club_id&&levels.includes(ctx?.finance_level)?ctx.finance_level:'none';
     const levelLabel={none:t('finance.wallet.noAccess'),status:t('finance.wallet.statusOnly'),portfolio:t('finance.wallet.portfolio'),collect:t('finance.wallet.collect'),receipts:t('finance.wallet.receipts')}[level]||level;
+    scopeBadge(levelLabel);
     if(level==='none'){
       setMainHtml(`${pageHeader(t('finance.wallet.title'),t('finance.wallet.privacy'),'',t('finance.title'))}<div class="alert alert-info"><strong>${t('finance.wallet.noAccess')}</strong><span>${t('finance.wallet.noAccessBody')}</span></div>`);return;
     }
-    const list=Array.isArray(rows)?rows:[];
+    const rows=await repos.scopes.finance();if(!current())return;
+    const list=(Array.isArray(rows)?rows:[]).flatMap(row=>{
+      const rank=Math.min(levels.indexOf(level),levels.indexOf(row?.finance_level));if(rank<1)return [];
+      return [{...row,importe:rank>=2?row.importe:null,saldo:rank>=2?row.saldo:null,pagado_validado:rank>=2?row.pagado_validado:null,recibo_numero:rank===4?row.recibo_numero:null,recibo_id:rank===4?row.recibo_id:null,can_collect:rank>=3&&row.can_collect===true}];
+    });
     const uniqueStudents=new Set(list.map(x=>x.socio_id));
     const pending=list.filter(x=>x.cuota_id&&['pendiente','vencida','parcialmente_pagada'].includes(x.estado));
     const visibleAmount=list.some(x=>x.importe!=null);
@@ -131,8 +147,8 @@ async function renderMonitorFinance(){
       <div class="metrics">${metric(t('finance.labels.level'),levelLabel)}${metric(t('finance.labels.students'),uniqueStudents.size)}${metric(t('finance.labels.pending'),pending.length)}${visibleAmount?metric(t('finance.labels.visibleBalance'),money(totalPending||0)):metric(t('finance.labels.amount'),t('finance.labels.hidden'))}</div>
       <div class="alert alert-info"><strong>${t('finance.wallet.privacyActive')}</strong><span>${t('finance.wallet.privacyBody')}</span></div>
       ${card(t('finance.wallet.assigned'),tr.length?table(['Alumno','Concepto','Periodo','Estado','Importe','Pendiente','Recibo','Acción'],tr):empty(t('finance.wallet.noVisibleCharges'),t('finance.wallet.noVisibleChargesBody')))}`);
-    document.querySelectorAll('.monitor-collect').forEach(b=>b.addEventListener('click',()=>{const row=list.find(x=>x.cuota_id===b.dataset.id);openForm({title:t('finance.actions.recordPayment'),subtitle:`${row?.socio_nombre||''} · operación auditada`,fields:[{name:'importe',label:'Importe',type:'number',step:'0.01',min:.01,required:true,value:row?.saldo??''},{name:'fecha',label:'Fecha',type:'date',required:true,value:isoDate()},{name:'metodo',label:'Método',type:'select',required:true,value:'efectivo',options:['transferencia','bizum','efectivo','tarjeta','otro'].map(x=>({value:x,label:x}))},{name:'referencia',label:'Referencia'},{name:'observaciones',label:'Observaciones',type:'textarea',full:true}],submitText:'Registrar cobro',onSubmit:async v=>{await repos.scopes.collect({...v,cuota_id:b.dataset.id});toast('Cobro registrado y auditado');await renderMonitorFinance();}})}));
-  }catch(error){setError(error);setMainHtml(`${pageHeader('Mi cartera')} ${empty('No se pudo cargar tu cartera',humanError(error))}`);}
+    document.querySelectorAll('.monitor-collect').forEach(b=>b.addEventListener('click',()=>{if(!current())return;const row=list.find(x=>x.cuota_id===b.dataset.id);openForm({title:t('finance.actions.recordPayment'),subtitle:`${row?.socio_nombre||''} · operación auditada`,fields:[{name:'importe',label:'Importe',type:'number',step:'0.01',min:.01,required:true,value:row?.saldo??''},{name:'fecha',label:'Fecha',type:'date',required:true,value:isoDate()},{name:'metodo',label:'Método',type:'select',required:true,value:'efectivo',options:['transferencia','bizum','efectivo','tarjeta','otro'].map(x=>({value:x,label:x}))},{name:'referencia',label:'Referencia'},{name:'observaciones',label:'Observaciones',type:'textarea',full:true}],submitText:'Registrar cobro',onSubmit:async v=>{if(!current()||!row?.can_collect)throw Error(t('finance.wallet.noAccess'));await repos.scopes.collect({...v,cuota_id:b.dataset.id});if(current()){toast('Cobro registrado y auditado');await renderMonitorFinance();}}})}));
+  }catch(error){if(!current())return;scopeBadge(null);setError(error);setMainHtml(`${pageHeader('Mi cartera')} ${empty('No se pudo cargar tu cartera',humanError(error))}`);}
 }
 
 import { counterCopy } from '../i18n/r282-counter-copy.js';
