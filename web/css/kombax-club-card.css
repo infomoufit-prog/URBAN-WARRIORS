@@ -177,3 +177,17 @@
 .kxcc-crest-row{display:flex;align-items:center;justify-content:center;gap:2cqw;max-width:100%;width:100%}.kxcc-crest-row[data-count="2"] img{max-width:38cqw;max-height:28cqw}.kxcc-crest-row[data-count="3"] img{max-width:25cqw;max-height:24cqw}.kxcc-back .kxcc-crest-row[data-count="2"] img,.kxcc-back .kxcc-crest-row[data-count="3"] img{max-width:25cqw;max-height:18cqw}.kxcc-crest-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.kxcc-crest-controls>div{display:grid;justify-items:center;gap:8px;min-width:100px;padding:8px;border:1px solid #8794a366;border-radius:10px}.kxcc-crest-controls img{width:80px;height:60px;object-fit:contain}.kxcc-crest-editor input[type=file]{max-width:100%;margin:12px 0}.kxcc-crest-editor label{display:block}
 
 .kxcc-crest-editor{min-width:0;max-width:100%;overflow:hidden}.kxcc-crest-editor input[type=file]{display:block;width:100%;min-width:0}.kxcc-crest-controls>div{flex:0 1 124px;min-width:0;max-width:100%}.kxcc-crest-row{min-width:0}.kxcc-crest-row img{min-width:0;flex:0 1 auto;box-sizing:border-box}
+/* Optional private identification, within the CR80 portrait and existing palette. */
+.kxcc-front[data-identification=true] .kxcc-clubmark{min-height:29cqw;max-height:34cqw;margin:2cqw 0 1.5cqw}
+.kxcc-front[data-identification=true] .kxcc-clubmark img{max-height:24cqw;max-width:37cqw}
+.kxcc-front[data-identification=true] .kxcc-holder{min-height:27cqw;padding-top:2cqw;grid-template-columns:27% 1fr}
+.kxcc-front[data-identification=true] .kxcc-fields{gap:1.4cqw;margin-top:1.8cqw}
+.kxcc-front[data-identification=true] .kxcc-fields>div{padding:1.5cqw;min-height:11cqw}
+.kxcc-front[data-identification=true] .kxcc-fields strong{font-size:3.7cqw;line-height:1.13;margin-top:.5cqw}
+.kxcc-front[data-identification=true] .kxcc-fields .kxcc-label{font-size:2.9cqw;line-height:1.05}
+.kxcc-front[data-identification=true][data-demo=true] .kxcc-clubmark{min-height:24cqw;max-height:28cqw}
+.kxcc-front[data-identification=true][data-demo=true] .kxcc-clubmark img{max-height:19cqw}
+.kxcc-front[data-identification=true][data-demo=true] .kxcc-fields>div{min-height:9.5cqw;padding:1.2cqw}
+[data-cc-identification] [hidden]{display:none!important}
+[data-cc-identity-preview]:empty{display:none}
+[data-cc-identity-form] label{min-width:0}

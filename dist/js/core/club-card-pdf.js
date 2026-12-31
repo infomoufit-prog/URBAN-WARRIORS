@@ -1,5 +1,6 @@
 // Local PDF, independent of popup or native print availability. Only the exact
 // already-authorized card snapshot and locally sanitized artwork cross this boundary.
+import {clubCardIdentificationFields} from './club-card-identification.js';
 import {clubCardTemplate,clubCardPalette,clubCardToken} from './club-card-model.js';
 import {clubPortraitData} from './club-card-portrait.js';
 import {clubCardDemoToken} from './club-card-demo-model.js';
@@ -50,8 +51,9 @@ function face(card,{t,p,images,portrait,token,demo,plain,seal,back}){
   if(portrait)fitImage(ctx,portrait,pad+8,324,130,174,true);
   else text(ctx,C('photoUnavailable').split(' · ')[0],pad+12,381,122,16,muted,{max:3,center:true});
   text(ctx,C('holder'),pad+153,337,safe-163,18,muted,{bold:true,max:2});text(ctx,card.name||'—',pad+153,380,safe-163,33,ink,{bold:true,max:4,min:15});
-  const fields=[['group',card.group],['discipline',card.discipline],['grade',card.grade],['validUntil',card.expires_on]].filter(([,v])=>v);
-  for(const [i,[k,v]] of fields.entries()){const x=pad+(i%2)*(safe/2+4),y=530+Math.floor(i/2)*83,w=safe/2-4;fill(ctx,p.panel,x,y,w,76);text(ctx,C(k),x+8,y+7,w-16,16,muted,{bold:true,max:2});text(ctx,v,x+8,y+35,w-16,19,ink,{bold:true,max:2,min:13});}
+  const fields=card.identification?clubCardIdentificationFields(card,C):[['group',card.group],['discipline',card.discipline],['grade',card.grade],['validUntil',card.expires_on]].filter(([,v])=>v).map(([k,v])=>[C(k),v]);
+  const compact=Boolean(card.identification),step=compact&&demo?70:83,cell=compact&&demo?63:76;
+  for(const [i,[k,v]] of fields.entries()){const x=pad+(i%2)*(safe/2+4),y=530+Math.floor(i/2)*step,w=safe/2-4;fill(ctx,p.panel,x,y,w,cell);text(ctx,k,x+8,y+7,w-16,16,muted,{bold:true,max:2});text(ctx,v,x+8,y+(compact&&demo?29:35),w-16,19,ink,{bold:true,max:2,min:13});}
  }else{
   text(ctx,demo?D(8):plain?S(4):C('verification'),pad,258,safe,21,ink,{bold:true,max:2,center:true});
   if(!plain)qr(ctx,token,W/2-135,304,270);
