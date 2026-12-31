@@ -1,0 +1,46 @@
+import fs from 'node:fs'; import assert from 'node:assert/strict'; import {PGlite} from '@electric-sql/pglite';
+const db=new PGlite(),exec=s=>db.exec(s),q=async(s)=>(await db.query(s)).rows[0];let n=0;const id=x=>"'00000000-0000-0000-0000-"+String(x).padStart(12,'0')+"'";const role=x=>exec("select set_config('request.jwt.claim.sub',"+id(x)+",false)");
+const check=async(s,v)=>{assert.deepEqual((await q(s)).v,v);n++};const deny=async(s,e)=>{await assert.rejects(db.query(s),x=>String(x.message).includes(e));n++};
+await exec(`create role anon;create role authenticated;create role service_role;create schema auth;create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+create table auth.users(id uuid primary key,deleted_at timestamptz,email_confirmed_at timestamptz,is_anonymous boolean,banned_until timestamptz);
+create table public.clubes(id uuid primary key,activo boolean);
+create table public.perfiles_club_publicos(club_id uuid primary key,visible boolean,moderacion_oculta boolean);
+create table public.miembros_club(club_id uuid,perfil_id uuid,activo boolean,rol text,coordinacion boolean);
+create table public.perfiles_kombax_directos(id uuid primary key,perfil_id uuid,tipo text,estado text,publico boolean,moderacion_estado text,verificacion_estado text);
+create table public.kombax_social_perfiles(id uuid primary key,sujeto_tipo text,club_id uuid,perfil_directo_id uuid,visible boolean,estado text);
+create table public.kombax_eventos_publicos(id uuid primary key,slug text,estado text,visibilidad text,publicado_en timestamptz,creador_tipo text,creador_club_id uuid,creador_perfil_directo_id uuid);
+create function public.app_kombax_evento_publico_detalle_v159(p_evento_id uuid) returns table(id uuid) language sql stable as $$ select e.id from public.kombax_eventos_publicos e where e.id=p_evento_id and e.visibilidad='publico' and e.estado='finalizado' $$;
+create function public.app_kombax_support_club_v140(uuid) returns boolean language sql stable as $$ select current_setting('fixture.support',true)='yes' $$;
+create function public.app_kombax_support_direct_profile_v140(uuid) returns boolean language sql stable as $$ select current_setting('fixture.support',true)='yes' $$;
+create schema kx_fed_directory_private;`);
+const src=fs.readFileSync(new URL('../supabase/deploy/core_2027_federation_fighter_delegation_REVIEW.sql',import.meta.url),'utf8');await exec(src.match(/create function kx_fed_directory_private\.active_account\([\s\S]*?\$\$;/)[0]);await exec(fs.readFileSync(new URL('../supabase/deploy/core_2027_palmares_declared_20250_REVIEW.sql',import.meta.url),'utf8'));
+await exec(`insert into auth.users select i,null,now(),false,null from unnest(array[${[1,2,3,4,5].map(id).join(',')}]::uuid[]) i;
+insert into public.clubes values(${id(11)},true),(${id(12)},true);
+insert into public.perfiles_club_publicos values(${id(11)},true,false),(${id(12)},true,false);
+insert into public.miembros_club values(${id(11)},${id(1)},true,'direccion',false),(${id(12)},${id(2)},true,'direccion',false),(${id(11)},${id(3)},true,'alumno',false);
+insert into public.perfiles_kombax_directos values(${id(13)},${id(4)},'federacion','activo',true,'normal','verificado');
+insert into public.kombax_social_perfiles values(${id(21)},'club',${id(11)},null,true,'activo'),(${id(22)},'club',${id(12)},null,true,'activo'),(${id(23)},'perfil_directo',null,${id(13)},true,'activo');
+insert into public.kombax_eventos_publicos values(${id(31)},'demo-event','finalizado','publico',now(),'club',${id(11)},null),(${id(32)},'wrong-event','finalizado','publico',now(),'club',${id(12)},null);`);
+const mutate=({social=21,action='save',award=null,revision=0,request=41,kind='trophy',title='Trofeo DEMO',discipline='Boxeo',category='Amateur',event=31,confirm=true}={})=>"select kx_palmares_private.mutate("+[id(social),"'"+action+"'",award?"'"+award+"'":"null",revision,id(request),action==='save'?"'"+kind+"'":"null",action==='save'?"'"+title+"'":"null",action==='save'?'current_date':'null',action==='save'?"'"+discipline+"'":"null",action==='save'?"'"+category+"'":"null",action==='save'&&event?id(event):'null',confirm].join(',')+") as v";
+await role(1);await deny(mutate(),'PALMARES_DISABLED');for(const r of ['anon','authenticated','service_role']) {await check("select has_schema_privilege('"+r+"','kx_palmares_private','USAGE') as v",false);await check("select has_table_privilege('"+r+"','kx_palmares_private.awards','SELECT') as v",false);await check("select has_function_privilege('"+r+"','kx_palmares_private.public_rows(uuid,integer,integer)','EXECUTE') as v",false);}
+await exec('update kx_palmares_private.config set write_enabled=true');
+await role(2);await deny(mutate(),'NOT_AUTHORIZED');await role(3);await deny(mutate(),'NOT_AUTHORIZED');await role(1);await exec("select set_config('fixture.support','yes',false)");await deny(mutate(),'NOT_AUTHORIZED');await exec("select set_config('fixture.support','no',false)");
+await deny(mutate({event:32}),'PALMARES_EVENT_INVALID');await deny(mutate({confirm:false}),'PALMARES_DECLARATION_REQUIRED');await deny(mutate({title:'mail@example.com'}),'PALMARES_LABEL_INVALID');await deny(mutate({title:'123456789'}),'PALMARES_LABEL_INVALID');await deny(mutate({kind:'verified'}),'PALMARES_DECLARATION_REQUIRED');
+const award=(await q(mutate())).v;assert(award.id);n++;await check(mutate(),award);await deny(mutate({request:42}),'duplicate key');await check("select kx_palmares_private.public_rows("+id(21)+") as v",[]);
+await deny(mutate({action:'publish',award:award.id,revision:1,request:43,confirm:false}),'PALMARES_CONFIRM_REQUIRED');
+const published=(await q(mutate({action:'publish',award:award.id,revision:1,request:44}))).v;assert.equal(published.revision,2);n++;
+await deny(mutate(),'PALMARES_REVISION_CONFLICT');
+await exec('update kx_palmares_private.config set public_enabled=true');await check("select kx_palmares_private.public_rows("+id(21)+") as v",[]);
+await deny("update kx_palmares_private.awards set moderation='approved',moderation_revision=revision,moderation_actor=actor_id,moderated_at=now()",'check constraint');
+// Synthetic local moderation fixture only, NOT a production workflow.
+await exec("update kx_palmares_private.awards set moderation='approved',moderation_revision=revision,moderation_actor="+id(5)+",moderated_at=now()");
+const pub="select kx_palmares_private.public_rows("+id(21)+") as v";const rows=(await q(pub)).v;assert.equal(rows.length,1);assert.equal(rows[0].source,'declared');assert.equal(rows[0].event_slug,'demo-event');assert(!('actor_id' in rows[0]));assert(!('verified' in rows[0]));n+=5;
+await check("select kx_palmares_private.public_rows("+id(22)+") as v",[]);
+await exec("update public.kombax_eventos_publicos set estado='cancelado' where id="+id(31));await check(pub,[]);await exec("update public.kombax_eventos_publicos set estado='finalizado' where id="+id(31));
+await exec("update public.perfiles_club_publicos set moderacion_oculta=true where club_id="+id(11));await check(pub,[]);await exec("update public.perfiles_club_publicos set moderacion_oculta=false where club_id="+id(11));
+await exec("update public.miembros_club set activo=false where perfil_id="+id(1));await check(pub,[]);await deny(mutate({action:'withdraw',award:award.id,revision:2,request:46}),'NOT_AUTHORIZED');await exec("update public.miembros_club set activo=true where perfil_id="+id(1));
+await exec('update kx_palmares_private.config set public_enabled=false,write_enabled=false');await check(pub,[]);const out=(await q(mutate({action:'withdraw',award:award.id,revision:2,request:46}))).v;assert.equal(out.revision,3);n++;
+await exec('update kx_palmares_private.config set write_enabled=true,public_enabled=true');await check(pub,[]);await deny(mutate({action:'publish',award:award.id,revision:3,request:47}),'PALMARES_REVISION_CONFLICT');
+await role(4);const f=(await q(mutate({social:23,event:null,request:48}))).v;assert(f.id);n++;await role(2);await deny(mutate({social:23,event:null,request:49}),'NOT_AUTHORIZED');
+await db.close(); console.log('PASS '+n+' palmares isolated SQL assertions (synthetic)');
+
