@@ -1,0 +1,56 @@
+-- REVIEW ONLY: holder-authenticated consent transport; no publication grant or rollout.
+BEGIN;
+CREATE OR REPLACE FUNCTION kx_enrollment_sheet_private.sport_sign_20245(p_token text,p_snapshot_hash text,p_signer_name text,p_relationship text,p_terms_accepted boolean,p_privacy_read boolean,p_internal_image boolean,p_public_image boolean,p_signature jsonb,p_personal_signature boolean,p_sport_public boolean,p_sport_portrait boolean) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
+DECLARE r kx_enrollment_sheet_private.records; v jsonb; ts timestamptz:=now(); proof text; nm text:=btrim(coalesce(p_signer_name,''));rel text:=btrim(coalesce(p_relationship,'')); s public.socios;
+BEGIN
+ IF auth.uid() IS NULL OR kx_event_publication_private.session_live() IS NOT TRUE OR p_sport_public IS NULL OR p_sport_portrait IS NULL OR (p_sport_portrait AND NOT p_sport_public) THEN RAISE EXCEPTION 'ENROLLMENT_SPORT_CHOICE_REQUIRED';END IF;
+ r:=kx_enrollment_sheet_private.guest_record(p_token);
+ SELECT * INTO s FROM public.socios WHERE id=r.socio_id AND club_id=r.club_id AND estado='activo' FOR UPDATE;
+ IF NOT FOUND THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ SELECT * INTO r FROM kx_enrollment_sheet_private.records WHERE id=r.id AND state='pending' AND expires_at>now() AND token_hash=encode(sha256(convert_to(p_token,'UTF8')),'hex') FOR UPDATE;
+ IF NOT FOUND OR NOT EXISTS(SELECT 1 FROM kx_enrollment_sheet_private.sport_bindings_20245 b WHERE b.record_id=r.id AND b.account_id=auth.uid()) OR NOT kx_enrollment_sheet_private.manager(r.club_id,coalesce(r.handover_by,r.prepared_by)) OR NOT kx_fed_event_transfer_private.active_account(coalesce(r.handover_by,r.prepared_by)) OR kx_enrollment_sheet_private.sport_binding_current_20245(r) IS NOT TRUE THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ IF r.snapshot_hash IS DISTINCT FROM p_snapshot_hash OR p_terms_accepted IS NOT TRUE OR p_privacy_read IS NOT TRUE OR p_personal_signature IS NOT TRUE OR p_internal_image IS NULL OR p_public_image IS NULL OR length(nm) NOT BETWEEN 3 AND 160 OR NOT kx_enrollment_sheet_private.valid_strokes(p_signature) THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_INVALID';END IF;
+ IF p_public_image AND length(coalesce(r.snapshot->>'public_channels',''))<3 THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_IMAGE_CHANNELS_REQUIRED';END IF;
+ IF rel<>'titular' OR lower(regexp_replace(nm,'[[:space:]]+',' ','g')) IS DISTINCT FROM lower(regexp_replace(r.snapshot->>'member_name','[[:space:]]+',' ','g')) THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_SIGNER_MISMATCH';END IF;
+ v:=jsonb_build_object('name',nm,'relationship',rel,'terms_accepted',true,'privacy_read',true,'internal_image',p_internal_image,'public_image',p_public_image,'personal_signature',true,'method','authenticated_holder_handover_simple','identity_check','authenticated_bound_holder','sport_fiche_public',p_sport_public,'sport_fiche_portrait_public',p_sport_portrait);
+ proof:=kx_enrollment_sheet_private.hash(jsonb_build_object('id',r.id,'club_id',r.club_id,'socio_id',r.socio_id,'snapshot_hash',r.snapshot_hash,'signer',v,'strokes',p_signature,'signed_at',ts));
+ UPDATE kx_enrollment_sheet_private.records SET state='signed',token_hash=null,signer=v,strokes=p_signature,signed_at=ts,evidence_hash=proof WHERE id=r.id RETURNING * INTO r;
+ RETURN kx_enrollment_sheet_private.projection(r,true);
+END$$;
+CREATE OR REPLACE FUNCTION public.app_kx_enrollment_sheet_guest_20235(p_token text) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $$
+DECLARE r kx_enrollment_sheet_private.records;
+BEGIN
+ IF auth.uid() IS NOT NULL THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ r:=kx_enrollment_sheet_private.guest_record(p_token);
+ IF r.snapshot->>'version'='ES-20235.3' THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ RETURN kx_enrollment_sheet_private.projection(r,true);
+END$$;
+CREATE FUNCTION public.app_kx_enrollment_sheet_sport_capability_20245(p_club uuid,p_member uuid,p_client_version text) RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $$
+DECLARE a uuid;
+BEGIN
+ IF p_client_version IS DISTINCT FROM 'ES-20235.3' OR auth.uid() IS NULL OR kx_event_publication_private.session_live() IS NOT TRUE OR kx_enrollment_sheet_private.manager(p_club,auth.uid()) IS NOT TRUE OR NOT EXISTS(SELECT 1 FROM kx_enrollment_sheet_private.sport_scope_gate_20245 WHERE singleton AND enabled) THEN RETURN false;END IF;
+ SELECT perfil_id INTO a FROM public.socios WHERE club_id=p_club AND id=p_member;
+ RETURN a IS NOT NULL AND a<>auth.uid() AND kx_enrollment_sheet_private.sport_holder_20245(p_club,p_member,a);
+END$$;
+CREATE FUNCTION public.app_kx_enrollment_sheet_sport_draft_20245(p_club uuid,p_member uuid,p_id uuid,p_settings jsonb,p_replace uuid,p_confirm boolean,p_client_version text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
+BEGIN
+ IF public.app_kx_enrollment_sheet_sport_capability_20245(p_club,p_member,p_client_version) IS NOT TRUE THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ RETURN kx_enrollment_sheet_private.sport_draft_20245(p_club,p_member,p_id,p_settings,p_replace,p_confirm);
+END$$;
+CREATE FUNCTION public.app_kx_enrollment_sheet_sport_guest_20245(p_token text,p_client_version text) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $$
+DECLARE r kx_enrollment_sheet_private.records;
+BEGIN
+ IF p_client_version IS DISTINCT FROM 'ES-20235.3' OR auth.uid() IS NULL OR kx_event_publication_private.session_live() IS NOT TRUE THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ r:=kx_enrollment_sheet_private.guest_record(p_token);
+ IF kx_enrollment_sheet_private.sport_binding_current_20245(r) IS NOT TRUE OR NOT EXISTS(SELECT 1 FROM kx_enrollment_sheet_private.sport_bindings_20245 b WHERE b.record_id=r.id AND b.account_id=auth.uid()) THEN RAISE EXCEPTION 'ENROLLMENT_SHEET_UNAVAILABLE' USING ERRCODE='42501';END IF;
+ RETURN kx_enrollment_sheet_private.projection(r,true);
+END$$;
+CREATE FUNCTION public.app_kx_enrollment_sheet_sport_sign_20245(p_token text,p_snapshot_hash text,p_signer_name text,p_relationship text,p_terms_accepted boolean,p_privacy_read boolean,p_internal_image boolean,p_public_image boolean,p_signature jsonb,p_personal_signature boolean,p_sport_public boolean,p_sport_portrait boolean,p_client_version text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
+BEGIN
+ PERFORM public.app_kx_enrollment_sheet_sport_guest_20245(p_token,p_client_version);
+ RETURN kx_enrollment_sheet_private.sport_sign_20245(p_token,p_snapshot_hash,p_signer_name,p_relationship,p_terms_accepted,p_privacy_read,p_internal_image,p_public_image,p_signature,p_personal_signature,p_sport_public,p_sport_portrait);
+END$$;
+REVOKE ALL ON FUNCTION public.app_kx_enrollment_sheet_sport_capability_20245(uuid,uuid,text),public.app_kx_enrollment_sheet_sport_draft_20245(uuid,uuid,uuid,jsonb,uuid,boolean,text),public.app_kx_enrollment_sheet_sport_guest_20245(text,text),public.app_kx_enrollment_sheet_sport_sign_20245(text,text,text,text,boolean,boolean,boolean,boolean,jsonb,boolean,boolean,boolean,text) FROM PUBLIC,anon,authenticated,service_role;
+GRANT EXECUTE ON FUNCTION public.app_kx_enrollment_sheet_sport_capability_20245(uuid,uuid,text),public.app_kx_enrollment_sheet_sport_draft_20245(uuid,uuid,uuid,jsonb,uuid,boolean,text),public.app_kx_enrollment_sheet_sport_guest_20245(text,text),public.app_kx_enrollment_sheet_sport_sign_20245(text,text,text,text,boolean,boolean,boolean,boolean,jsonb,boolean,boolean,boolean,text) TO authenticated;
+COMMIT;
