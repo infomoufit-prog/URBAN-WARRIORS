@@ -1,5 +1,5 @@
 import {getLocale} from './index.js';
-const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader","printDesign","artNote","includeCover","includeLogos"];
+const keys=["title","private","access","configure","disable","windowRequired","manage","reader","team","holder","issue","family","guest","clubGuest","physical","claim","familyHolder","pending","valid","used","expired","revoked","rotate","revoke","print","accept","claimCode","qr","explain","qrOnce","inviteOnce","confirm","disableWarn","staffGrant","staffRevoke","noStaff","noPass","denied","failed","resultValid","duplicate","invalid","offline","camera","validate","enter","code","refresh","count","choose","saved","noRealPayment","linkPending","supportOnly","guideUnavailable","guideManager","guideHolder","guideReader","printDesign","artNote","includeCover","includeLogos","reset","resetNotice","historyProtected"];
 const copy={
  "es": [
   "Interclub · privado",
@@ -63,7 +63,10 @@ const copy={
   "Personalizar impresión",
   "Incluye únicamente imágenes autorizadas para entregar al invitado. No se guardan en el pase ni se publican.",
   "Añadir cartel actual del evento",
-  "Añadir hasta tres escudos (PNG/JPG/WebP)"
+  "Añadir hasta tres escudos (PNG/JPG/WebP)",
+  "Anular pases anteriores",
+  "El evento cambió. Confirma la anulación de pases y permisos anteriores para volver a activarlo.",
+  "Conserva este evento archivado: tiene historial privado de Interclub."
  ],
  "en": [
   "Interclub · private",
@@ -127,7 +130,10 @@ const copy={
   "Customize print",
   "Include only images authorized for the invited guest. Not stored in the pass or published.",
   "Add current event poster",
-  "Add up to three crests (PNG/JPG/WebP)"
+  "Add up to three crests (PNG/JPG/WebP)",
+  "Cancel previous passes",
+  "The event changed. Confirm cancellation of previous passes and door access before reactivating.",
+  "Keep this event archived: it has private Interclub history."
  ],
  "fr": [
   "Interclub · privé",
@@ -191,7 +197,10 @@ const copy={
   "Personnaliser l’impression",
   "Incluez seulement les images autorisées pour l’invité. Elles ne sont ni stockées ni publiées.",
   "Ajouter l’affiche actuelle",
-  "Ajouter jusqu’à trois écussons (PNG/JPG/WebP)"
+  "Ajouter jusqu’à trois écussons (PNG/JPG/WebP)",
+  "Annuler les passes précédents",
+  "L’événement a changé. Confirmez l’annulation des passes et accès précédents avant réactivation.",
+  "Conservez cet événement archivé : il possède un historique Interclub privé."
  ],
  "pt": [
   "Interclub · privado",
@@ -255,7 +264,10 @@ const copy={
   "Personalizar impressão",
   "Inclua apenas imagens autorizadas para o convidado. Não são guardadas nem publicadas.",
   "Adicionar cartaz atual",
-  "Adicionar até três emblemas (PNG/JPG/WebP)"
+  "Adicionar até três emblemas (PNG/JPG/WebP)",
+  "Anular passes anteriores",
+  "O evento mudou. Confirme a anulação dos passes e acessos anteriores antes de reativar.",
+  "Mantenha o evento arquivado: existe histórico privado do Interclub."
  ],
  "it": [
   "Interclub · privato",
@@ -319,7 +331,10 @@ const copy={
   "Personalizza stampa",
   "Includi solo immagini autorizzate per l’invitato. Non vengono memorizzate né pubblicate.",
   "Aggiungi locandina attuale",
-  "Aggiungi fino a tre stemmi (PNG/JPG/WebP)"
+  "Aggiungi fino a tre stemmi (PNG/JPG/WebP)",
+  "Annulla pass precedenti",
+  "L’evento è cambiato. Conferma l’annullamento dei pass e accessi precedenti prima di riattivare.",
+  "Mantieni l’evento archiviato: contiene uno storico Interclub privato."
  ],
  "de": [
   "Interclub · privat",
@@ -383,7 +398,10 @@ const copy={
   "Druck anpassen",
   "Nur für den Gast freigegebene Bilder verwenden. Keine Speicherung oder Veröffentlichung.",
   "Aktuelles Veranstaltungsplakat hinzufügen",
-  "Bis zu drei Wappen hinzufügen (PNG/JPG/WebP)"
+  "Bis zu drei Wappen hinzufügen (PNG/JPG/WebP)",
+  "Frühere Pässe stornieren",
+  "Die Veranstaltung wurde geändert. Vor der Reaktivierung frühere Pässe und Zutritte stornieren.",
+  "Diese Veranstaltung archiviert lassen: privater Interclub-Verlauf vorhanden."
  ],
  "th": [
   "Interclub · ส่วนตัว",
@@ -447,7 +465,10 @@ const copy={
   "ปรับแต่งการพิมพ์",
   "ใช้เฉพาะภาพที่ได้รับอนุญาตสำหรับผู้รับเชิญ ไม่บันทึกหรือเผยแพร่",
   "เพิ่มโปสเตอร์งานปัจจุบัน",
-  "เพิ่มตราสัญลักษณ์ได้สูงสุดสามรายการ (PNG/JPG/WebP)"
+  "เพิ่มตราสัญลักษณ์ได้สูงสุดสามรายการ (PNG/JPG/WebP)",
+  "ยกเลิกบัตรเดิม",
+  "ข้อมูลกิจกรรมเปลี่ยน โปรดยืนยันการยกเลิกบัตรและสิทธิ์เดิมก่อนเปิดอีกครั้ง",
+  "เก็บกิจกรรมไว้ในคลังเนื่องจากมีประวัติ Interclub ส่วนตัว"
  ],
  "fil": [
   "Interclub · pribado",
@@ -511,7 +532,10 @@ const copy={
   "I-customize ang print",
   "Mga larawang awtorisadong ibigay sa bisita lamang. Hindi iniimbak o inilalathala.",
   "Idagdag ang kasalukuyang poster",
-  "Magdagdag ng hanggang tatlong sagisag (PNG/JPG/WebP)"
+  "Magdagdag ng hanggang tatlong sagisag (PNG/JPG/WebP)",
+  "Kanselahin ang dating passes",
+  "Nagbago ang event. Kumpirmahin ang pagkansela ng dating passes at access bago i-reactivate.",
+  "Panatilihing naka-archive ang event: mayroon itong pribadong kasaysayan ng Interclub."
  ]
 };
 export const interclubKeys=Object.freeze(keys);

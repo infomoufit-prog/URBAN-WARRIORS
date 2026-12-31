@@ -15,7 +15,7 @@ create table kx_interclub_private_20249.gate(singleton boolean primary key check
 insert into kx_interclub_private_20249.gate values(true,false);
 create table kx_interclub_private_20249.events(
  club_id uuid not null,event_id uuid not null,enabled boolean not null default false,
- starts_at timestamptz not null,ends_at timestamptz not null,configured_by uuid not null,updated_at timestamptz not null default now(),
+ starts_at timestamptz not null,ends_at timestamptz not null,configured_by uuid not null,updated_at timestamptz not null default now(),invalidated_at timestamptz,
  primary key(club_id,event_id),foreign key(club_id,event_id) references public.eventos_competicion(club_id,id) on delete restrict,check(ends_at>starts_at)
 );
 create table kx_interclub_private_20249.staff(
@@ -66,6 +66,24 @@ create function kx_interclub_private_20249.manager(c uuid,e uuid) returns boolea
  join public.miembros_club m on m.club_id=c and m.perfil_id=auth.uid() and m.activo
  where i.club_id=c and i.id=e and i.ciclo_estado='activo' and (m.rol::text in ('direccion','secretaria') or coalesce(m.coordinacion,false))),false);
 $$;
+-- Record automatic invalidation separately from actor-driven revocation. A restored event must not resurrect old credentials.
+create function kx_interclub_private_20249.invalidate_event() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if new.fecha is distinct from old.fecha or new.hora_inicio is distinct from old.hora_inicio or new.hora_fin is distinct from old.hora_fin or new.ciclo_estado is distinct from old.ciclo_estado or (new.estado is distinct from old.estado and new.estado in('finalizado','cancelado')) then
+  update kx_interclub_private_20249.events set enabled=false,invalidated_at=now(),updated_at=now() where club_id=old.club_id and event_id=old.id and enabled;
+ end if;return new;
+end $$;
+create trigger kx_interclub_event_change_20249 after update of fecha,hora_inicio,hora_fin,ciclo_estado,estado on public.eventos_competicion for each row execute function kx_interclub_private_20249.invalidate_event();
+create function kx_interclub_private_20249.invalidate_club() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if new.activo is distinct from old.activo or new.zona_horaria is distinct from old.zona_horaria then
+  update kx_interclub_private_20249.events set enabled=false,invalidated_at=now(),updated_at=now() where club_id=old.id and enabled;
+ end if;return new;
+end $$;
+create trigger kx_interclub_club_change_20249 after update of activo,zona_horaria on public.clubes for each row execute function kx_interclub_private_20249.invalidate_club();
+create function kx_interclub_private_20249.history_manager(c uuid,e uuid) returns boolean language sql stable set search_path='' as $$
+ select coalesce(kx_interclub_private_20249.live() and exists(select 1 from public.eventos_competicion i join public.clubes cl on cl.id=i.club_id and cl.activo join public.miembros_club m on m.club_id=c and m.perfil_id=auth.uid() and m.activo where i.club_id=c and i.id=e and (m.rol::text in ('direccion','secretaria') or coalesce(m.coordinacion,false))),false);
+$$;
 create function kx_interclub_private_20249.family(c uuid,a uuid) returns boolean language sql stable set search_path='' as $$
  select coalesce(kx_event_information_private.adult(a) and exists(select 1 from public.tutores_socios t
  join public.socios s on s.id=t.socio_id and s.club_id=t.club_id and s.estado='activo' and s.kombax_acceso_estado='activo'
@@ -110,10 +128,10 @@ create function kx_interclub_private_20249.log(c uuid,e uuid,op text,r uuid) ret
 $$;
 create function public.app_kx_interclub_status_20249(p_club uuid,p_event uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare m boolean:=kx_interclub_private_20249.manager(p_club,p_event);r boolean:=kx_interclub_private_20249.reader(p_club,p_event);x kx_interclub_private_20249.events;begin
- if not kx_interclub_private_20249.enabled() or (not m and not r) then return jsonb_build_object('available',false);end if;
+ if not kx_interclub_private_20249.enabled() or (not m and not r) then return jsonb_build_object('available',false,'protected_history',case when kx_interclub_private_20249.history_manager(p_club,p_event) then exists(select 1 from kx_interclub_private_20249.events y where y.club_id=p_club and y.event_id=p_event) else false end);end if;
  select * into x from kx_interclub_private_20249.events where club_id=p_club and event_id=p_event;
  return jsonb_build_object('available',true,'club_id',p_club,'event_id',p_event,'can_manage',m,'can_read',r,'enabled',kx_interclub_private_20249.exact(p_club,p_event),'starts_at',x.starts_at,'ends_at',x.ends_at,
- 'window_ready',exists(select 1 from kx_interclub_private_20249.window(p_club,p_event)),
+ 'window_ready',exists(select 1 from kx_interclub_private_20249.window(p_club,p_event)), 'needs_reset',x.invalidated_at is not null, 'protected_history',x.event_id is not null,
  'checked_in',(select count(*) from kx_interclub_private_20249.checkins t where t.club_id=p_club and t.event_id=p_event));
 end $$;
 create function public.app_kx_interclub_list_20249(p_club uuid,p_event uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
@@ -132,12 +150,13 @@ create function public.app_kx_interclub_configure_20249(p_club uuid,p_event uuid
 declare w record;begin
  perform 1 from public.eventos_competicion i where i.club_id=p_club and i.id=p_event for update;
  if not found or p_enable is null or not kx_interclub_private_20249.enabled() or not kx_interclub_private_20249.manager(p_club,p_event) then raise exception 'INTERCLUB_DENIED' using errcode='42501';end if;
- if not p_enable then update kx_interclub_private_20249.events set enabled=false,updated_at=now(),configured_by=auth.uid() where club_id=p_club and event_id=p_event;
+ if not p_enable then update kx_interclub_private_20249.events set enabled=false,invalidated_at=null,updated_at=now(),configured_by=auth.uid() where club_id=p_club and event_id=p_event;
  update kx_interclub_private_20249.passes set status='revoked',revoke_at=now(),revoked_by=auth.uid(),qr_digest=null,claim_digest=null,claim_until=null,revision=revision+1 where club_id=p_club and event_id=p_event and status<>'revoked';
  update kx_interclub_private_20249.staff set revoked_at=coalesce(revoked_at,now()) where club_id=p_club and event_id=p_event;
  else
  select * into w from kx_interclub_private_20249.window(p_club,p_event);
  if not found or w.ends_at<=now() then raise exception 'INTERCLUB_WINDOW_REQUIRED';end if;
+ if exists(select 1 from kx_interclub_private_20249.events x where x.club_id=p_club and x.event_id=p_event and x.invalidated_at is not null) then raise exception 'INTERCLUB_RESET_REQUIRED';end if;
  if exists(select 1 from kx_interclub_private_20249.events x where x.club_id=p_club and x.event_id=p_event and (x.starts_at<>w.starts_at or x.ends_at<>w.ends_at)) and exists(select 1 from kx_interclub_private_20249.passes p where p.club_id=p_club and p.event_id=p_event and p.status in('pending','issued')) then raise exception 'INTERCLUB_WINDOW_CHANGED';end if;
  insert into kx_interclub_private_20249.events(club_id,event_id,enabled,starts_at,ends_at,configured_by) values(p_club,p_event,true,w.starts_at,w.ends_at,auth.uid())
  on conflict(club_id,event_id) do update set enabled=true,starts_at=excluded.starts_at,ends_at=excluded.ends_at,configured_by=auth.uid(),updated_at=now();

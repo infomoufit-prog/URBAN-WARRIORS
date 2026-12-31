@@ -1278,7 +1278,7 @@
         {
           "path": "web/js/modules/events.js",
           "line": 181,
-          "sha256": "28698c7c6c42d391081a3fc55fe052dc3e732acd158e93b73d47a641609f5383"
+          "sha256": "46550866697133074eb7fe7c42e6887ca29183ce48f5ed4347cc7f49499c0b99"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -2088,7 +2088,7 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "28698c7c6c42d391081a3fc55fe052dc3e732acd158e93b73d47a641609f5383",
+          "sha256": "46550866697133074eb7fe7c42e6887ca29183ce48f5ed4347cc7f49499c0b99",
           "line": 199
         }
       ],
@@ -4147,7 +4147,7 @@
         {
           "path": "web/js/modules/events.js",
           "line": 181,
-          "sha256": "28698c7c6c42d391081a3fc55fe052dc3e732acd158e93b73d47a641609f5383"
+          "sha256": "46550866697133074eb7fe7c42e6887ca29183ce48f5ed4347cc7f49499c0b99"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -4548,8 +4548,8 @@
       "sources": [
         {
           "path": "web/js/modules/interclub-private-20249.js",
-          "line": 19,
-          "sha256": "f6184c173a148c687a95dafe24d9fb8472241c2e0d2697f0f8917c3754c75fb3"
+          "line": 20,
+          "sha256": "d0b9cc36dadc087d0c4ef82e3bf50c5d57bac6600e17f20e07f551e02ceff27b"
         },
         {
           "path": "web/js/core/assist-interclub-guide-20249.js",
