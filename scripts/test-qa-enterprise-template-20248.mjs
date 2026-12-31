@@ -68,4 +68,15 @@ await exec('reset role');await exec(`update kombax_commercial.plan_benefits_r97 
 await exec('reset role');await exec(`update public.clubes set activo=true where id='${C}';insert into kombax_commercial.plan_benefits_r97 values(gen_random_uuid(),'club','${C}','OTHER','premium','2020-01-01','2030-01-01','fixture')`);await set(A,'aal2');await deny(activate(),/QA_BENEFIT_CONFLICT/);
 await exec('reset role');await exec(`delete from kombax_commercial.plan_benefits_r97 where benefit_code='OTHER';insert into kombax_payments.event_ticket_orders values('club','${C}')`);await set(A,'aal2');await deny(activate(),/QA_LIVE_COMMERCE_PRESENT/);
 await exec('reset role');await exec('delete from kombax_payments.event_ticket_orders');await exec(`insert into kombax_payments.showcase_orders values('${P}')`);await set(A,'aal2');await deny(activate(),/QA_LIVE_COMMERCE_PRESENT/);
+await exec('reset role');await exec('delete from kombax_payments.showcase_orders');
+const status=(club=C)=>`select public.app_kx_chus_qa_enterprise_status_20248('${club}') v`;
+await set(A,'aal1');await deny(status(),/OWNER_AAL2_REQUIRED/);
+await set(X,'aal2');await deny(status(),/OWNER_AAL2_REQUIRED/);
+await set(A,'aal2','anon');await deny(status(),/permission denied/);
+await set(A,'aal2','service_role');await deny(status(),/permission denied/);
+await set(A,'aal2');eq((await q(status(D))).eligible,false);eq((await q(status())).plan_code,'premium');
+await q(activate());eq((await q(status())).plan_code,'enterprise');
+await q(activate(C,false));eq((await q(status())).plan_code,'premium');
+await exec('reset role'); await exec(`update kombax_commercial.plan_benefits_r97 set source='changed' where id='${B}'`);
+await set(A,'aal2');eq((await q(status())).eligible,false);
 console.log(checks+' QA synthetic assertions PASS');await db.close();

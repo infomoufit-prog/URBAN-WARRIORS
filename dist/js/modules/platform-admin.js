@@ -294,14 +294,23 @@ function clubVerificationStatus(app,docs=[]){
 function detailValue(label,value){return `<div class="kx-admin-club-stats"><span>${esc(label)} <strong>${esc(clean(value)||'—')}</strong></span></div>`;}
 
 async function openClubAdmin(clubId){
+  const contextValid=captureCommerceContext({anchor:document.getElementById('owner-clubs')});
+  if(!adminOnly()||!contextValid())return;
   try{
-    const data=await repos.platformAdmin.club(clubId);const c=data?.club||{};const team=Array.isArray(data?.team)?data.team:[];
+    const data=await repos.platformAdmin.club(clubId);if(!contextValid()||!adminOnly())return;const c=data?.club||{};const team=Array.isArray(data?.team)?data.team:[];
     const body=`<div class="kx-platform-club"><div class="kx-admin-mode">${icon('shieldCheck',{size:20})}<div><small>ADMINISTRACIÓN KOMBAX</small><strong>Gestionando: ${esc(c.nombre||'Club')}</strong><span>Este modo administra la plataforma. No suplanta públicamente la identidad del Club.</span></div></div>
       <div class="kx-admin-club-stats"><span>Identificador <strong>${esc(c.slug||'—')}</strong></span><span>Estado <strong>${c.activo?'Activo':'Inactivo'}</strong></span><span>Equipo <strong>${team.length}</strong></span></div>
       <section><h4>Equipo activo</h4>${team.length?`<div class="kx-admin-team">${team.map(m=>`<article><div><strong>${esc(m.nombre||m.perfil_id)}</strong><small>${esc(m.coordinacion?'Coordinación':m.rol)}</small><div class="kx-admin-permission-tags">${(m.permisos||[]).filter(x=>x.activo).map(x=>`<span>${esc(permissionLabel(x.permiso))}</span>`).join('')||'<span>Sin permisos públicos adicionales</span>'}</div></div><button class="btn btn-ghost btn-sm" data-admin-team-permission="${esc(m.perfil_id)}">Permisos públicos</button></article>`).join('')}</div>`:empty('Sin equipo','No hay miembros activos.')}</section>
       <section><h4>Identidades conectadas</h4><div class="kx-admin-club-stats"><span>Social <strong>${data.social_profile_id?'Disponible':'Pendiente'}</strong></span><span>Showcase <strong>${data.showcase_provider_id?'Disponible':'Pendiente'}</strong></span></div><div class="row-actions">${data.social_profile_id?`<button class="btn btn-primary btn-sm" id="admin-open-club-public">Ver perfil público</button>`:''}</div></section>
+    ${state.session?.platform_level==='owner'?'<div data-qa-enterprise-owner></div>':''}
     </div>`;
     const modal=openDetail({title:c.nombre||'Club',subtitle:'Administración global KOMBAX',body,width:'920px',className:'kx-platform-club-modal'});
+    const qaSlot=modal.wrap.querySelector('[data-qa-enterprise-owner]');
+    const qaValid=()=>contextValid()&&adminOnly()&&state.session?.platform_level==='owner';
+    if(qaSlot&&qaValid()){
+      bindCommerceViewGuard(qaValid,modal);
+      void import('../ui/qa-enterprise-owner.js').then(m=>m.mountQaEnterpriseOwner(qaSlot,{clubId,valid:qaValid,read:id=>backend.globalReadRpc('app_kx_chus_qa_enterprise_status_20248',{p_club:id}),write:(args,valid)=>backend.globalWriteRpc('app_kx_chus_qa_enterprise_20248',args,()=>{if(!valid())throw Error('KX_CONTEXT_CHANGED');})})).catch(()=>{});
+    }
     modal.wrap.querySelector('#admin-open-club-public')?.addEventListener('click',()=>openKombaxPublicProfile(data.social_profile_id));
     modal.wrap.querySelectorAll('[data-admin-team-permission]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Permiso público de equipo',subtitle:'La persona seguirá actuando con su propia cuenta, pero podrá representar públicamente al Club en el área elegida.',fields:[{name:'permiso',label:'Permiso',type:'select',required:true,options:[{value:'social.act_as_club',label:'Actuar como Club en Social'},{value:'profile.public.manage',label:'Gestionar perfil público'},{value:'showcase.manage',label:'Gestionar Showcase'},{value:'relations.manage',label:'Gestionar Mi red'},{value:'contacts.manage',label:'Gestionar contactos'}]},{name:'activo',label:'Conceder permiso',type:'checkbox',value:true,full:true}],submitText:'Guardar',onSubmit:async v=>{await repos.platformAdmin.setTeamPermission(clubId,b.dataset.adminTeamPermission,v.permiso,v.activo===true);toast('Permiso actualizado');}})));
   }catch(error){setError(error);}
