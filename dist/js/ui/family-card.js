@@ -8,10 +8,12 @@ import {esc} from '../core/utils.js';
 import {familyCardCopy as C} from '../i18n/family-card-copy.js';
 import {familyCardCanvas,familyCardPdf,familyToken,FAMILY_DEMO_TOKEN} from '../core/family-card-pdf.js';
 const flag='familyCard20249';
-export const familyManager=s=>releaseReady(flag)&&clubCardManager(s)&&!['platform-admin','owner-support','kombax'].includes(s.scope);
-export const familyHolder=s=>releaseReady(flag)&&clubCardPortal(s)&&s.rol==='familia';
-export const familyManagerHtml=s=>familyManager(s)?'<section class="card"><h3>'+esc(C('families'))+'</h3><p class="muted">'+esc(C('intro'))+'</p><button class="btn btn-primary" type="button" data-family-manager>'+esc(C('manage'))+'</button></section>':'';
-export const familyHolderHtml=s=>familyHolder(s)?'<div class="row-actions"><button class="btn btn-ghost" type="button" data-family-holder>'+esc(C('title'))+'</button></div>':'';
+const familyManagerRole=s=>clubCardManager(s)&&!['platform-admin','owner-support','kombax'].includes(s.scope);
+const familyHolderRole=s=>clubCardPortal(s)&&s.rol==='familia';
+export const familyManager=s=>releaseReady(flag)&&familyManagerRole(s);
+export const familyHolder=s=>releaseReady(flag)&&familyHolderRole(s);
+export const familyManagerHtml=s=>familyManagerRole(s)?'<section class="card"><h3>'+esc(C('families'))+'</h3><p class="muted">'+esc(C(releaseReady(flag)?'intro':'unavailable'))+'</p><button class="btn btn-primary" type="button" data-family-manager>'+esc(C(releaseReady(flag)?'manage':'demo'))+'</button></section>':'';
+export const familyHolderHtml=s=>familyHolderRole(s)?'<div class="row-actions"><button class="btn btn-ghost" type="button" data-family-holder>'+esc(C('title'))+(releaseReady(flag)?'':' · '+esc(C('demo')) )+'</button></div>':'';
 const node=(tag,text,className)=>{const a=document.createElement(tag);if(text)a.textContent=text;if(className)a.className=className;return a;};
 const btn=(text,action,cl='btn btn-primary btn-sm')=>{const b=node('button',text,cl);b.type='button';b.addEventListener('click',action);return b;};
 const currentState=c=>c?.state==='active';
@@ -19,7 +21,14 @@ const label=c=>C(!c||c.state==='pending'?'pending':currentState(c)?'active':'rev
 function download(blob,demo=false){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=demo?'KOMBAX-DEMO-FAMILY-NOT-VALID.pdf':'KOMBAX-family.pdf';document.body.appendChild(a);try{a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}}
 export function familyCardPreview(card,{token=null,demo=false}={}){const c=familyCardCanvas(card,{token,demo});c.style.cssText='max-width:100%;height:auto;width:428px;display:block;margin:auto;border-radius:12px';c.setAttribute('role','img');c.setAttribute('aria-label',C('title')+' · '+String(card.club_name||'')+' · '+String(card.holder_name||''));return c;}
 export async function openFamilyCard({manager=false,anchor=document.getElementById('main-view')}={}){
- const s=state.session,allowed=()=>manager?familyManager(state.session):familyHolder(state.session),scope=captureCommerceContext({anchor});if(!scope()||!allowed())return;
+ const s=state.session,allowed=()=>manager?familyManager(state.session):familyHolder(state.session),scope=captureCommerceContext({anchor});if(!scope())return;
+ if(!releaseReady(flag)){
+  const demoAllowed=()=>!releaseReady(flag)&&(manager?familyManagerRole(state.session):familyHolderRole(state.session));if(!demoAllowed())return;
+  const modal=openDetail({title:C('demo'),subtitle:C('unavailable'),body:'<div data-family-card-demo></div>',width:'720px'});
+  const root=modal.wrap.querySelector('[data-family-card-demo]'),valid=()=>scope()&&demoAllowed()&&root.isConnected&&state.session===s;bindCommerceViewGuard(valid,modal);
+  root.append(familyCardPreview(familyDemoCard(),{token:FAMILY_DEMO_TOKEN,demo:true}),btn(C('print'),async()=>{if(!valid())return;try{const pdf=await familyDemoPdf();if(valid())download(pdf,true);}catch{if(valid())root.replaceChildren(node('p',C('failed'),'muted'));}}));return;
+ }
+ if(!allowed())return;
  const modal=openDetail({title:manager?C('families'):C('title'),subtitle:C('intro'),body:'<div data-family-card-content></div>',width:'720px'});
  const root=modal.wrap.querySelector('[data-family-card-content]'),valid=()=>scope()&&allowed()&&root.isConnected&&state.session===s;
  bindCommerceViewGuard(valid,modal);

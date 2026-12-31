@@ -10,6 +10,8 @@ create table if not exists kx_family_card_private.cards(
  revoked_at timestamptz,print_digest bytea unique,primary key(club_id,tutor_id));
 create table if not exists kx_family_card_private.presentations(card_id uuid primary key,revision integer not null,digest bytea not null unique,expires_at timestamptz not null);
 create table if not exists kx_family_card_private.audit(id uuid primary key default gen_random_uuid(),club_id uuid not null,tutor_id uuid not null,revision integer not null,operation text not null check(operation in ('issued','revoked')),actor uuid,at timestamptz not null default now());
+create index if not exists family_card_active_anchor_idx on kx_family_card_private.cards(anchor_id) where revoked_at is null;
+create index if not exists family_card_active_tutor_idx on kx_family_card_private.cards(tutor_id) where revoked_at is null;
 alter table kx_family_card_private.audit enable row level security;
 alter table kx_family_card_private.config enable row level security;
 alter table kx_family_card_private.cards enable row level security;
@@ -19,6 +21,17 @@ create or replace function kx_family_card_private.enabled() returns boolean lang
 create or replace function kx_family_card_private.require_live() returns void language plpgsql stable security definer set search_path='' as $$
 begin
  if not kx_family_card_private.enabled() or not kx_club_card_private.session_valid() then raise exception 'FAMILY_CARD_UNAVAILABLE' using errcode='42501';end if;
+end $$;
+-- Serializes privileged operations against emergency disable. Keep config changes isolated.
+create or replace function kx_family_card_private.lock_enabled() returns boolean language plpgsql security definer set search_path='' as $$
+begin
+ perform 1 from kx_family_card_private.config where singleton and enabled for share;
+ return found;
+end $$;
+create or replace function kx_family_card_private.require_live_write() returns void language plpgsql security definer set search_path='' as $$
+begin
+ if not kx_family_card_private.lock_enabled() then raise exception 'FAMILY_CARD_UNAVAILABLE' using errcode='42501';end if;
+ perform kx_club_card_private.require_live_write(false);
 end $$;
 -- Portal requires an approved active roster link AND active familia role AND adult verified account.
 create or replace function kx_family_card_private.anchor_current(p_club uuid,p_tutor uuid,p_anchor uuid) returns boolean language sql stable security definer set search_path='' as $$
@@ -72,7 +85,7 @@ end $$;
 create or replace function public.kx_family_card_issue_20249(p_club uuid,p_tutor uuid,p_revision integer,p_confirm boolean,p_print boolean) returns jsonb language plpgsql security definer set search_path='' as $$
 declare a uuid;c kx_family_card_private.cards;v text;
 begin
- perform kx_family_card_private.require_live();perform kx_club_card_private.require_live_write(false);perform kx_club_card_private.lock_manager(p_club,auth.uid());
+ perform kx_family_card_private.require_live();perform kx_family_card_private.require_live_write();perform kx_club_card_private.lock_manager(p_club,auth.uid());
  if p_confirm is distinct from true or p_revision is null or p_print is null then raise exception 'FAMILY_CARD_CONFIRM';end if;
  a:=kx_family_card_private.lock_anchor(p_club,p_tutor);
  perform pg_advisory_xact_lock(hashtextextended('family-card:'||p_club::text||':'||p_tutor::text,0));
@@ -88,7 +101,7 @@ end $$;
 create or replace function public.kx_family_card_revoke_20249(p_club uuid,p_tutor uuid,p_revision integer,p_confirm boolean) returns jsonb language plpgsql security definer set search_path='' as $$
 declare c kx_family_card_private.cards;
 begin
- perform kx_family_card_private.require_live();perform kx_club_card_private.require_live_write(false);perform kx_club_card_private.lock_manager(p_club,auth.uid());
+ perform kx_family_card_private.require_live();perform kx_family_card_private.require_live_write();perform kx_club_card_private.lock_manager(p_club,auth.uid());
  if p_confirm is distinct from true or p_revision is null then raise exception 'FAMILY_CARD_CONFIRM';end if;
  perform pg_advisory_xact_lock(hashtextextended('family-card:'||p_club::text||':'||p_tutor::text,0));
  update kx_family_card_private.cards set revoked_at=coalesce(revoked_at,now()),print_digest=null where club_id=p_club and tutor_id=p_tutor and revision=p_revision returning * into c;
@@ -100,7 +113,7 @@ end $$;
 create or replace function public.kx_family_card_present_20249(p_club uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare c kx_family_card_private.cards;v text;e timestamptz:=now()+interval '5 minutes';
 begin
- perform kx_family_card_private.require_live();perform kx_club_card_private.require_live_write(false);
+ perform kx_family_card_private.require_live();perform kx_family_card_private.require_live_write();
  perform kx_family_card_private.lock_anchor(p_club,auth.uid());
  perform pg_advisory_xact_lock(hashtextextended('family-card:'||p_club::text||':'||auth.uid()::text,0));
  select * into c from kx_family_card_private.cards where club_id=p_club and tutor_id=auth.uid() for update;
@@ -115,6 +128,7 @@ create or replace function public.kx_family_card_verify_20249(p_club uuid,p_toke
 declare c kx_family_card_private.cards;d bytea;fail jsonb:='{"valid":false}'::jsonb;
 begin
  if not kx_family_card_private.enabled() or not kx_club_card_private.session_valid() or not kx_club_card_private.manager(p_club,auth.uid()) then return fail;end if;
+ if not kx_family_card_private.lock_enabled() then return fail;end if;
  if p_token is null or p_token!~'^KX-FAMILY-[0-9a-f]{64}$' or not kx_club_card_private.rate_allow(p_club,auth.uid()) then return fail;end if;
  d:=sha256(convert_to(substr(p_token,11),'UTF8'));
  select c1.* into c from kx_family_card_private.cards c1 left join kx_family_card_private.presentations p on p.card_id=c1.card_id and p.revision=c1.revision and p.expires_at>now() where c1.club_id=p_club and (c1.print_digest=d or p.digest=d);
@@ -164,7 +178,7 @@ create or replace function kx_family_card_private.audit_card() returns trigger l
 begin
  if tg_op='INSERT' then insert into kx_family_card_private.audit(club_id,tutor_id,revision,operation,actor) values(new.club_id,new.tutor_id,new.revision,'issued',auth.uid());
  elsif old.revision<>new.revision then insert into kx_family_card_private.audit(club_id,tutor_id,revision,operation,actor) values(new.club_id,new.tutor_id,new.revision,'issued',auth.uid());
- elsif old.revoked_at is null and new.revoked_at is not null then insert into kx_family_card_private.audit(club_id,tutor_id,revision,operation,actor) values(new.club_id,new.tutor_id,new.revision,'revoked',auth.uid());end if;
+ elsif old.revoked_at is null and new.revoked_at is not null then delete from kx_family_card_private.presentations where card_id=new.card_id;insert into kx_family_card_private.audit(club_id,tutor_id,revision,operation,actor) values(new.club_id,new.tutor_id,new.revision,'revoked',auth.uid());end if;
  return null;
 end $audit$;
 create trigger kx_family_card_audit_20249 after insert or update on kx_family_card_private.cards for each row execute function kx_family_card_private.audit_card();
