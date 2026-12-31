@@ -1,5 +1,7 @@
 import {clubFighterDelegationCopy as D} from '../i18n/club-fighter-delegation-copy.js';
 import {backend} from '../core/backend.js';
+import {state} from '../core/state.js';
+import {accountContextKey} from '../core/account-context.js';
 import {releaseReady} from '../core/release-readiness.js';
 const spanish=()=>document.documentElement.lang.toLowerCase().startsWith('es');
 import {localizeReview20237} from '../i18n/review-20237-copy.js';
@@ -27,7 +29,7 @@ export async function mountMemberSportPublication(host,{args,record,live,form}){
   const grant=await backend.globalReadRpc('kx_club_fighter_manager_grant_v1',args);if(!current()||dirty)return;
   if(grant?.active!==true&&grant?.eligible===true&&releaseReady('clubFighterDelegation20220')){
    const attest=document.createElement('button');attest.type='button';attest.className='btn btn-ghost';attest.dataset.memberPublicationAttest='';attest.textContent=D('attest');controls.append(attest);
-   attest.onclick=async()=>{if(!current()||dirty||busy||attest.disabled)return;attest.disabled=true;const ownedLayer=section.closest('#modal-layer');let disposed=false;ownedLayer?.addEventListener('kx:modal-before-close',()=>{disposed=true;},{once:true});const delegatedLive=()=>!disposed&&!dirty&&!!ownedLayer&&ownedLayer.contains(section)&&ownedLayer.contains(form)&&(current()||ownedLayer.dataset.kxModalSuspended==='true');try{const m=await import('./sport-card-organizations.js');if(current()&&!dirty)await m.openClubFighterPublication(args.p_club,args.p_socio,null,{live:delegatedLive,refresh:()=>{setTimeout(()=>{if(current()&&!dirty)void refresh();},350);}});}catch{if(current())note.textContent=publicationText('No se pudo comprobar la publicación.','Publication status unavailable.');}finally{attest.disabled=false;}};
+   attest.onclick=async()=>{if(!current()||dirty||busy||attest.disabled)return;attest.disabled=true;const session=state.session,context=accountContextKey(session),route=state.route,sameContext=()=>state.session===session&&accountContextKey(state.session)===context&&state.route===route&&releaseReady('memberSportRecord20237')&&releaseReady('memberSportPublication20237');const ownedLayer=section.closest('#modal-layer');let disposed=false;ownedLayer?.addEventListener('kx:modal-before-close',()=>{disposed=true;},{once:true});const delegatedLive=()=>sameContext()&&!disposed&&!dirty&&!!ownedLayer&&ownedLayer.contains(section)&&ownedLayer.contains(form)&&(current()||ownedLayer.dataset.kxModalSuspended==='true');try{const m=await import('./sport-card-organizations.js');if(current()&&!dirty)await m.openClubFighterPublication(args.p_club,args.p_socio,null,{live:delegatedLive,refresh:()=>{setTimeout(async()=>{if(current()&&!dirty){void refresh();return;}if(!sameContext()||document.getElementById('modal-layer'))return;const editor=await import('./member-sport-record.js');if(sameContext()&&!document.getElementById('modal-layer'))void editor.openMemberSportRecord(args.p_club,args.p_socio);},350);}});}catch{if(current())note.textContent=publicationText('No se pudo comprobar la publicación.','Publication status unavailable.');}finally{attest.disabled=false;}};
   }
  }
  const kind=a.source_current&&['sport_document','prior_verified_age'].includes(a.source_kind)?a.source_kind:(a.sport_document_ready?'sport_document':a.prior_verified_age_ready?'prior_verified_age':null);
