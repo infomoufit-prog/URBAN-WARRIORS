@@ -1,0 +1,289 @@
+{
+  "build": 20246,
+  "review_base": "87fa6968eeb41edfc8f5d3dc1eea2ede33a84b6b",
+  "scope": "Inscripción: datos de entidad y alumno, PDF, Assist; build/QA review-only. Sin DDL/deploy/producción.",
+  "previous_build": 20245,
+  "changed_files": [
+    {
+      "path": ".github/workflows/kx-integration-20246-review.yml",
+      "sha256": "d8b38962b797d6b6c0adc6860fc5d4c4f76ae0b5dd5c8f819a4c78a80e64970d"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "c540f2fa2cfa30a8aaf81ad4d16c7a1cc9d7e60818977f32d08dd9f86436d974"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
+      "sha256": "4bccec24047c8b184c373b1c7678c37490bf67ae726c53dd9ef78b6c707641a5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/child-safety.html",
+      "sha256": "45072da064b03207161499ec0d4c1773ee15ed45031ecddda91c6a88625749f4"
+    },
+    {
+      "path": "android/app/src/main/assets/www/config.js",
+      "sha256": "310f5d1f7e8582d9008e0341a176ef9662e232577683dbf022a88c07eaaa42f5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/enrollment-sheet.css",
+      "sha256": "afa368ed8f655a24b3b41294b85ed61977b25199a042c3062b56d36c1af6646d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/delete-account.html",
+      "sha256": "0080631044174dc050994ebd547a361710c4b15fe28a928c980e7b1195c1945b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/directorio-deportivo.html",
+      "sha256": "ed6f4989d058f8594fdafdd61e3ec37d5f5e00dca75f00c7b562f0f4afecfc82"
+    },
+    {
+      "path": "android/app/src/main/assets/www/event-workspace.html",
+      "sha256": "79e68a472d82386307e33c314425d929010c029dfcdb548372a051bc557db816"
+    },
+    {
+      "path": "android/app/src/main/assets/www/index.html",
+      "sha256": "121059ba7b919e37ffa835ca57f12e0ab25b5b4ed3780c604c4bc4ef6fd036ba"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/enrollment-sheet.js",
+      "sha256": "09e4c924904bec57289279de71ba33c3826122da6a3db99fb040e1dd276b8343"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/assist-credential-guide-20239-copy.js",
+      "sha256": "01a590f3334b0986672d4dfe6e83cbc9f8bfdd84dcc061957b1c4dd2b4f295db"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/enrollment-sheet-copy.js",
+      "sha256": "526cc0a7ee73b7803353a0a14a05a1acddc91d8e7cc3c26ac9c5f4f5e317c053"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/enrollment-sheet-admin.js",
+      "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/groups-members.js",
+      "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/components.js",
+      "sha256": "47d7248ed1ee93e2c0f438010b22d1b71f4bdf891844a5826ae84ffccb7a47a4"
+    },
+    {
+      "path": "android/app/src/main/assets/www/privacy.html",
+      "sha256": "a114102a235e7ffee3672023317ae42534d9c7143ae65e68151d1b0e8b0a52d5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/service-worker.js",
+      "sha256": "cc360c9d2d0a785a5ce6f7552c729d62c71417f4010e8222283ed9c3a341cf77"
+    },
+    {
+      "path": "android/app/src/main/assets/www/terms.html",
+      "sha256": "be6f57ce48c3b158791a49bda493a2a2b5a2db74252c0301cb338a95bdf3477d"
+    },
+    {
+      "path": "android/app/src/main/java/com/urbanwarriors/app/MainActivity.java",
+      "sha256": "524276793f5954c0342abfcb26a6daf05473c4a6b89812b003b31cb703b9aa1e"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-master-r278.json",
+      "sha256": "4bccec24047c8b184c373b1c7678c37490bf67ae726c53dd9ef78b6c707641a5"
+    },
+    {
+      "path": "dist/child-safety.html",
+      "sha256": "45072da064b03207161499ec0d4c1773ee15ed45031ecddda91c6a88625749f4"
+    },
+    {
+      "path": "dist/config.js",
+      "sha256": "310f5d1f7e8582d9008e0341a176ef9662e232577683dbf022a88c07eaaa42f5"
+    },
+    {
+      "path": "dist/css/enrollment-sheet.css",
+      "sha256": "afa368ed8f655a24b3b41294b85ed61977b25199a042c3062b56d36c1af6646d"
+    },
+    {
+      "path": "dist/delete-account.html",
+      "sha256": "0080631044174dc050994ebd547a361710c4b15fe28a928c980e7b1195c1945b"
+    },
+    {
+      "path": "dist/directorio-deportivo.html",
+      "sha256": "ed6f4989d058f8594fdafdd61e3ec37d5f5e00dca75f00c7b562f0f4afecfc82"
+    },
+    {
+      "path": "dist/event-workspace.html",
+      "sha256": "79e68a472d82386307e33c314425d929010c029dfcdb548372a051bc557db816"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "121059ba7b919e37ffa835ca57f12e0ab25b5b4ed3780c604c4bc4ef6fd036ba"
+    },
+    {
+      "path": "dist/js/core/enrollment-sheet.js",
+      "sha256": "09e4c924904bec57289279de71ba33c3826122da6a3db99fb040e1dd276b8343"
+    },
+    {
+      "path": "dist/js/i18n/assist-credential-guide-20239-copy.js",
+      "sha256": "01a590f3334b0986672d4dfe6e83cbc9f8bfdd84dcc061957b1c4dd2b4f295db"
+    },
+    {
+      "path": "dist/js/i18n/enrollment-sheet-copy.js",
+      "sha256": "526cc0a7ee73b7803353a0a14a05a1acddc91d8e7cc3c26ac9c5f4f5e317c053"
+    },
+    {
+      "path": "dist/js/modules/enrollment-sheet-admin.js",
+      "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
+    },
+    {
+      "path": "dist/js/modules/groups-members.js",
+      "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+    },
+    {
+      "path": "dist/js/ui/components.js",
+      "sha256": "47d7248ed1ee93e2c0f438010b22d1b71f4bdf891844a5826ae84ffccb7a47a4"
+    },
+    {
+      "path": "dist/privacy.html",
+      "sha256": "a114102a235e7ffee3672023317ae42534d9c7143ae65e68151d1b0e8b0a52d5"
+    },
+    {
+      "path": "dist/service-worker.js",
+      "sha256": "cc360c9d2d0a785a5ce6f7552c729d62c71417f4010e8222283ed9c3a341cf77"
+    },
+    {
+      "path": "dist/terms.html",
+      "sha256": "be6f57ce48c3b158791a49bda493a2a2b5a2db74252c0301cb338a95bdf3477d"
+    },
+    {
+      "path": "docs/AUDITORIA_MODULOS_R278.json",
+      "sha256": "c172c4d4d11bd315a85cc3658a08f357ae8b47a4dd0fd4204f51971b537d6cf3"
+    },
+    {
+      "path": "docs/GUIA_MAESTRA_KOMBAX_R278.md",
+      "sha256": "7f0a9a00fb72dc245aee33d9240249743a866a04ff07e1bd412317a1564843b0"
+    },
+    {
+      "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
+      "sha256": "ed9400439bb201bc0757418b67f83d75aa3d8572198cbecca7994c718f6abc7f"
+    },
+    {
+      "path": "scripts/test-assist-enrollment-sheet-20236-browser.cjs",
+      "sha256": "b5c8c01cc8b259705f25962d8b535e1f8f6aa0c6a85bb79d7f20f9ac303cc268"
+    },
+    {
+      "path": "scripts/test-assist-expanded-enrollment-20236-browser.cjs",
+      "sha256": "e9b3aa49ad242c4b64afa9194e6c4223c470488932a22110341e7aaa96425bff"
+    },
+    {
+      "path": "scripts/test-enrollment-channel-choice-20245-browser.cjs",
+      "sha256": "07c8418393df83eb5daca5932682d307e55c7207141f07c7b08f9640da6856c2"
+    },
+    {
+      "path": "scripts/test-enrollment-document-fields-20246-browser.cjs",
+      "sha256": "da61c9ce5f043cfbf775c60217f987a11b646441228bbf9554b0fe1a492e2b89"
+    },
+    {
+      "path": "scripts/test-enrollment-sheet-20235-isolated.mjs",
+      "sha256": "5dc6687d8094d7cb6ee398df297d50792cf324449612858856bcb56d4c4aa0d1"
+    },
+    {
+      "path": "supabase/deploy/core_2027_enrollment_document_fields_20246_REVIEW.sql",
+      "sha256": "c3c1e3571ba5b421b76ff88f0d0281f5ad4385ec149f4cff4c6948119d679e4a"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-master-r278.json",
+      "sha256": "5b03189dc6b7599527bf7ebd128f7235306b594f89119e7800bfcc91598a6b00"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+      "sha256": "45e07b54e62d0cf9e5743abf624f6ee1d43c3ff2afcfbd30c1b7398c5d6b724e"
+    },
+    {
+      "path": "supabase/functions/health/index.ts",
+      "sha256": "58d5748d044610e0447a70f4224982e4c00aada503aa35c0c15b85b0e3dfe886"
+    },
+    {
+      "path": "supabase/rollback/core_2027_enrollment_document_fields_20246.rollback.sql",
+      "sha256": "f75353dd0f7e99aec9d21ef8504689e68a347206b5211e34f281248698eaf4ea"
+    },
+    {
+      "path": "web/assets/guides/usage-help-master-r278.json",
+      "sha256": "4bccec24047c8b184c373b1c7678c37490bf67ae726c53dd9ef78b6c707641a5"
+    },
+    {
+      "path": "web/child-safety.html",
+      "sha256": "45072da064b03207161499ec0d4c1773ee15ed45031ecddda91c6a88625749f4"
+    },
+    {
+      "path": "web/config.js",
+      "sha256": "310f5d1f7e8582d9008e0341a176ef9662e232577683dbf022a88c07eaaa42f5"
+    },
+    {
+      "path": "web/css/enrollment-sheet.css",
+      "sha256": "afa368ed8f655a24b3b41294b85ed61977b25199a042c3062b56d36c1af6646d"
+    },
+    {
+      "path": "web/delete-account.html",
+      "sha256": "0080631044174dc050994ebd547a361710c4b15fe28a928c980e7b1195c1945b"
+    },
+    {
+      "path": "web/directorio-deportivo.html",
+      "sha256": "ed6f4989d058f8594fdafdd61e3ec37d5f5e00dca75f00c7b562f0f4afecfc82"
+    },
+    {
+      "path": "web/event-workspace.html",
+      "sha256": "79e68a472d82386307e33c314425d929010c029dfcdb548372a051bc557db816"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "121059ba7b919e37ffa835ca57f12e0ab25b5b4ed3780c604c4bc4ef6fd036ba"
+    },
+    {
+      "path": "web/js/core/enrollment-sheet.js",
+      "sha256": "09e4c924904bec57289279de71ba33c3826122da6a3db99fb040e1dd276b8343"
+    },
+    {
+      "path": "web/js/i18n/assist-credential-guide-20239-copy.js",
+      "sha256": "01a590f3334b0986672d4dfe6e83cbc9f8bfdd84dcc061957b1c4dd2b4f295db"
+    },
+    {
+      "path": "web/js/i18n/enrollment-sheet-copy.js",
+      "sha256": "526cc0a7ee73b7803353a0a14a05a1acddc91d8e7cc3c26ac9c5f4f5e317c053"
+    },
+    {
+      "path": "web/js/modules/enrollment-sheet-admin.js",
+      "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
+    },
+    {
+      "path": "web/js/modules/groups-members.js",
+      "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
+    },
+    {
+      "path": "web/js/ui/components.js",
+      "sha256": "47d7248ed1ee93e2c0f438010b22d1b71f4bdf891844a5826ae84ffccb7a47a4"
+    },
+    {
+      "path": "web/privacy.html",
+      "sha256": "a114102a235e7ffee3672023317ae42534d9c7143ae65e68151d1b0e8b0a52d5"
+    },
+    {
+      "path": "web/service-worker.js",
+      "sha256": "cc360c9d2d0a785a5ce6f7552c729d62c71417f4010e8222283ed9c3a341cf77"
+    },
+    {
+      "path": "web/terms.html",
+      "sha256": "be6f57ce48c3b158791a49bda493a2a2b5a2db74252c0301cb338a95bdf3477d"
+    }
+  ],
+  "coverage_exclusions": [
+    "docs/qa/muse-20246/REVIEW_MANIFEST_20246.json",
+    "docs/qa/muse-20246/SECRET_SCAN_PATHS_20246.json",
+    "docs/qa/muse-20246/SECRET_SCAN_20246.md"
+  ],
+  "edge_deploy_review": [
+    "kombax-usage-help (shared guide data)",
+    "kombax-assist-r38 (shared guide closure)",
+    "kombax-owner-agents-r105 (shared master via owner knowledge)",
+    "health (build only)"
+  ],
+  "migration_review": "supabase/deploy/core_2027_enrollment_document_fields_20246_REVIEW.sql",
+  "rollback_review": "supabase/rollback/core_2027_enrollment_document_fields_20246.rollback.sql"
+}

@@ -1,7 +1,7 @@
 import {enrollmentSheetCopy as C} from '../i18n/enrollment-sheet-copy.js';
 import {localeTag} from '../i18n/formatters.js';
 
-export const enrollmentSheetApi=name=>'app_kx_enrollment_sheet_'+name+(['draft','resume','pending_list'].includes(name)?'_20236':'_20235');
+export const enrollmentSheetApi=name=>'app_kx_enrollment_sheet_'+name+(['draft_fields','prepare_fields'].includes(name)?'_20246':['draft','resume','pending_list'].includes(name)?'_20236':'_20235');
 const clean=v=>String(v??'').trim();
 export const dateES=v=>!v?C.dash:/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('/'):new Date(v).toLocaleString(localeTag('es'),{timeZone:'Europe/Madrid'})+' (Madrid)';
 export const money=v=>v==null?C.dash:Number(v).toLocaleString(localeTag('es'),{style:'currency',currency:'EUR'});
@@ -17,9 +17,10 @@ export function signatureValid(strokes){
 }
 export function normalizeSignerName(name){return clean(name).replace(/\s+/gu,' ').toLocaleLowerCase('es');}
 export function enrollmentSections(s){
- const row=(k,v)=>[k,clean(v)||C.dash];
+ const newFields=s.document_fields_revision==='20246';
+ const row=(k,v)=>[k,newFields&&(!clean(v)||clean(v)===C.dash)?C.notProvided:clean(v)||C.dash];
  return [
- [C.club,[row(C.controller,s.controller),row('CIF',s.club_cif),row(C.contact,s.contact),row(C.address,s.address)]],
+ [C.club,[row(C.controller,s.controller),row(newFields?C.clubTaxIdDocument:'CIF',s.club_cif),row(C.contact,s.contact),row(C.address,s.address)]],
  [C.member,[row(C.student,s.member_name),row(C.dob,dateES(s.dob)),row(C.dateJoined,dateES(s.enrolled_on)),row(C.phone,s.phone),row(C.email,s.email),...(s.minor?[row(C.expectedGuardian,s.guardian_name)]:[]),row(C.emergency,s.emergency_name),row(C.emergencyPhone,s.emergency_phone)]],
  [C.activity,[row(C.disciplines,s.activities),row(C.tariff,s.tariff_name?[s.tariff_name,money(s.tariff_amount),s.tariff_period].filter(Boolean).join(' · '):C.dash),row(C.entryFee,money(s.entry_fee)),row(C.feeNote,s.fee_note)]],
  [C.conditions,[[null,s.terms]]],

@@ -52,7 +52,7 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
   const {closeModal}=await import('/js/ui/components.js');
   state.session={id:actor,club_id:club,scope:'club',rol:'secretaria',roles:['secretaria'],club:{nombre:'Club Demo',id:club}};state.route='members';client.session={user:{id:actor},access_token:'demo-only'};
   client.rpc=async(n,x)=>window.qaRpc(n.match(/app_kx_enrollment_sheet_(\w+)_2023[56]$/)?.[1],x);
-  backend.select=async(table)=>table==='documentos_socios'?[{id:'00000000-0000-4000-8000-000000000099',socio_id:member,tipo:'certificado',nombre:'Certificado DEMO',estado:'vigente',ciclo_estado:'activo',firmado:true,fecha_documento:'2026-12-28',visible_familia:false}]:table==='socios'?[{...student,estado:window.qaStudentStatus??student.estado}]:table==='clubes'?[{id:club,nombre:'Club Demo',email:'demo@example.invalid',direccion:'Calle Demo'}]:[];
+  backend.select=async(table)=>table==='documentos_socios'?[{id:'00000000-0000-4000-8000-000000000099',socio_id:member,tipo:'certificado',nombre:'Certificado DEMO',estado:'vigente',ciclo_estado:'activo',firmado:true,fecha_documento:'2026-12-28',visible_familia:false}]:table==='socios'?[{...student,estado:window.qaStudentStatus??student.estado}]:table==='clubes'?[{id:club,nombre:'Club Demo',email:'demo@example.invalid',direccion:'Calle Demo',cif:'G00000000'}]:[];
   backend.globalReadRpc=async()=>[];
   for(const key of ['enrollments','claims','interests'])repos.members[key]=async()=>[];
   repos.members.list=async()=>[student];repos.members.saveBatch=async(v)=>{window.savedMember=v;return {socio_id:member}};

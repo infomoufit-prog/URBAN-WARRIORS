@@ -96,13 +96,13 @@ export async function renderGroups(){
 }
 
 async function loadMemberRelations(){const [disciplines,grades,groups,tariffs]=await Promise.all([repos.catalog.disciplines(),repos.catalog.grades(),repos.groups.list(),repos.tariffs.list()]);return {disciplines,grades,groups,tariffs};}
-function memberFields(r){return [
+function memberFields(r,m={}){return [
   {name:'fecha_alta',label:'Fecha de incorporación al club',type:'date',help:'Puede ser anterior al registro en KOMBAX. No cambia la fecha de creación de la cuenta.'},
   {name:'nombre',label:'Nombre',required:true},{name:'apellidos',label:'Apellidos',required:true},{name:'fecha_nacimiento',label:'Fecha de nacimiento',type:'date'},
   {name:'telefono',label:'Teléfono'},{name:'email',label:'Email',type:'email',help:optionalStudentEmailCopy()},{name:'tutor_nombre',label:'Tutor/a'},
   {name:'disciplina_id',label:'Disciplina · opcional',type:'select',options:options(r.disciplines.filter(d=>d.activa)),help:'La ficha puede guardarse sin disciplina y completarse después.'},{name:'grupo_id',label:'Grupo · opcional',type:'select',options:options(r.groups.filter(g=>g.activo)),help:'No es necesario asignar grupo para registrar al alumno.'},
   {name:'grado_id',label:'Grado',type:'select',options:options(r.grades.filter(g=>g.activo),g=>`${r.disciplines.find(d=>d.id===g.disciplina_id)?.nombre||''} · ${g.nombre}`)},
-  {name:'tarifa_id',label:'Tarifa',type:'select',options:options(r.tariffs.filter(t=>t.activa),t=>`${t.nombre} · ${Number(t.importe||0).toFixed(2)} €`)},
+  {name:'tarifa_id',label:ES.tariff,type:'select',options:options(r.tariffs.filter(t=>t.activa||t.id===m.tarifa_id),t=>[t.nombre,t.importe==null?null:Number(t.importe).toFixed(2)+' €',t.periodicidad,t.matricula==null?null:ES.entryFee+': '+Number(t.matricula).toFixed(2)+' €'].filter(Boolean).join(' · ')),help:ES.tariffSelectionHelp},
   {name:'estado',label:'Estado',type:'select',required:true,options:['prealta','activo','baja','suspendido'].map(x=>({value:x,label:x}))},
   {name:'contacto_emergencia',label:'Contacto de emergencia'},{name:'telefono_emergencia',label:'Teléfono emergencia'},{name:'notas_internas',label:'Notas internas',type:'textarea',full:true}
 ]}
@@ -128,13 +128,13 @@ async function openMemberSportEntry(m,isCurrent,anchor){
  const current=()=>isCurrent()&&scope()&&state.session===session&&accountContextKey(state.session)===context&&memberSportEntryAllowed(m,session);
  if(!current())return;try{const mod=await import('./member-sport-record.js');if(current())return mod.openMemberSportRecord(m.club_id,m.id);}catch(e){if(current())setError(e);}
 }
-function openMemberEditor(m,relations,enrollments,reload,{prepareSheet=false}={}){
+function openMemberEditor(m,relations,enrollments,reload,{prepareSheet=false,returnToEnrollment=false,isCurrent=()=>true}={}){
       const openedIn=accountContextKey(state.session);let stale=false;const invalidate=()=>{stale=true;};
       let selection=()=>[],sheetAfter=null;
-      const modal=openForm({title:m.id?'Editar alumno y matrículas':prepareSheet?'Nuevo alumno e inscripción':'Nuevo alumno',subtitle:'Una sola ficha. Puedes añadir varias disciplinas y varios grupos sin sustituir las matrículas anteriores.',fields:[...memberFields(relations).filter(f=>!['disciplina_id','grupo_id','grado_id'].includes(f.name)),...(enrollmentSheetAllowed()?[{name:'enrollment_sheet_after',label:ES.openAfter,type:'checkbox',value:prepareSheet,full:true}]:[])],initial:m,onSubmit:async v=>{
-        if(stale||openedIn!==accountContextKey(state.session)||!has(state.session,'member'))throw Error('KOMBAX_CONTEXT_CHANGED');
+      const modal=openForm({title:m.id?'Editar alumno y matrículas':prepareSheet?'Nuevo alumno e inscripción':'Nuevo alumno',subtitle:'Una sola ficha. Puedes añadir varias disciplinas y varios grupos sin sustituir las matrículas anteriores.',fields:[...memberFields(relations,m).filter(f=>!['disciplina_id','grupo_id','grado_id'].includes(f.name)),...(enrollmentSheetAllowed()&&!returnToEnrollment?[{name:'enrollment_sheet_after',label:ES.openAfter,type:'checkbox',value:prepareSheet,full:true}]:[])],initial:m,onSubmit:async v=>{
+        if(stale||!isCurrent()||openedIn!==accountContextKey(state.session)||!has(state.session,'member'))throw Error('KOMBAX_CONTEXT_CHANGED');
         const {enrollment_sheet_after,...memberValues}=v;const result=await repos.members.saveBatch({...m,...memberValues,id:m.id||null},selection());if(!/^[-0-9a-f]{36}$/i.test(result?.socio_id||'')||(m.id&&result.socio_id!==m.id))throw Error('No se pudo confirmar la ficha guardada. Actualiza el listado antes de volver a intentarlo.');if(enrollment_sheet_after&&enrollmentSheetAllowed()&&openedIn===accountContextKey(state.session))sheetAfter=result.socio_id;toast('Ficha y matrículas guardadas');await reload();
-      },width:'900px'});
+      },width:'900px',popOnSave:returnToEnrollment});
       window.addEventListener(accountContextChanged,invalidate);modal.wrap.addEventListener('kx:modal-before-close',()=>{window.removeEventListener(accountContextChanged,invalidate);const id=sheetAfter;sheetAfter=null;if(id&&!stale&&openedIn===accountContextKey(state.session)&&enrollmentSheetAllowed())queueMicrotask(()=>openEnrollmentSheet(id));},{once:true});
       selection=mountMemberEnrollmentPicker(modal.form,{...relations,enrollments,memberId:m.id,allowWithoutGroup:true});
       if(memberSportEntryAllowed(m)){
@@ -145,7 +145,7 @@ function openMemberEditor(m,relations,enrollments,reload,{prepareSheet=false}={}
       return modal;
     }
 // The QR reader opens the same member editor, not a second member database.
-export async function openMemberRecordFromQr(memberId,clubId,isCurrent=()=>true){
+export async function openMemberRecordFromQr(memberId,clubId,isCurrent=()=>true,{returnToEnrollment=false,onSaved=()=>{}}={}){
   const session=state.session,context=accountContextKey(session),scopeValid=captureCommerceContext();
   const current=()=>client.session?.user?.id===session?.id&&scopeValid()&&isCurrent()&&state.session===session&&accountContextKey(state.session)===context&&state.session?.club_id===clubId&&has(state.session,'member');
   if(!current()||!/^[-0-9a-f]{36}$/i.test(memberId)||!/^[-0-9a-f]{36}$/i.test(clubId))return false;
@@ -155,7 +155,7 @@ export async function openMemberRecordFromQr(memberId,clubId,isCurrent=()=>true)
     backend.select('socio_disciplinas','select=*&club_id=eq.'+encodeURIComponent(clubId)+'&socio_id=eq.'+encodeURIComponent(memberId))
   ]);
   if(!current()||!Array.isArray(rows)||rows.length!==1||rows[0].id!==memberId||rows[0].club_id!==clubId)return false;
-  const editor=openMemberEditor(rows[0],relations,enrollments,()=>{});
+  const editor=openMemberEditor(rows[0],relations,enrollments,onSaved,{returnToEnrollment,isCurrent:current});
   editor.discard=()=>discardModalLayer(editor.wrap);
   bindCommerceViewGuard(()=>scopeValid()&&client.session?.user?.id===session.id&&has(state.session,'member'),editor);
   return true;

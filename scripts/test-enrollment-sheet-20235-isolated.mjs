@@ -206,4 +206,45 @@ await act('','anon');await denied(()=>db.query('select * from kx_enrollment_shee
 await db.exec('reset role');pass((await q('(select count(*)::int from socios)'))===5,'no duplicate student rows');
 pass((await q(`(select count(*)::int from kx_enrollment_sheet_private.records where id in ('${da}','${dd}') and state='signed' and token_hash is null)`))===2,'two consumed tokens and same exact signed document IDs');
 console.log('PASS',checks-legacyChecks,'persistent pending signature SQL checks; total',checks);
+
+// 20246: extension applies only to newly prepared snapshots and is reversible.
+const oldSigned=await q(`(select to_jsonb(r) from kx_enrollment_sheet_private.records r where id='${da}')`);
+const oldSource=await q("md5((select prosrc from pg_proc where oid='kx_enrollment_sheet_private.snapshot(uuid,uuid,jsonb)'::regprocedure))");
+const fieldsMigration=read('supabase/deploy/core_2027_enrollment_document_fields_20246_REVIEW.sql','utf8'),fieldsRollback=read('supabase/rollback/core_2027_enrollment_document_fields_20246.rollback.sql','utf8');
+await db.exec(fieldsMigration);
+await db.exec(`update socios set fecha_nacimiento='1994-01-01',telefono='600000000',email='demo@example.invalid',contacto_emergencia='Emergencia DEMO',telefono_emergencia='699999999' where id='${NO}'`);
+await act(B);
+const fieldsDraft=(member,record,opts=settings,replace=null,club=C,confirmed=true)=>q('public.app_kx_enrollment_sheet_draft_fields_20246($1,$2,$3,$4::jsonb,$5,$6)',[club,member,record,JSON.stringify(opts),replace,confirmed]);
+await denied(()=>fieldsDraft(NO,id(),settings));
+const n1=await fieldsDraft(NO,id(),{...settings,club_cif:'G11111111'});
+pass(n1.snapshot.club_cif==='G11111111'&&n1.snapshot.document_fields_revision==='20246'&&n1.snapshot.phone==='600000000'&&n1.snapshot.emergency_phone==='699999999','new explicit document NIF and canonical member contact/emergency in snapshot');
+const n2=await fieldsDraft(NO,id(),{...settings,club_cif:''},n1.id);
+pass(n2.snapshot.club_cif===null&&(await get(NO,n1.id)).state==='cancelled','explicit omission replaces only pending');
+const n3=await draft(NO,id(),settings,n2.id);
+pass(n3.snapshot.club_cif==='G00000000','omitted override reads canonical NIF');
+await denied(()=>draft(NO,id(),{...settings,club_cif:'a'.repeat(41)},n3.id));
+await denied(()=>draft(NO,id(),{...settings,club_cif:123},n3.id));
+await denied(()=>draft(NO,id(),{...settings,club_cif:'G123\nABC'},n3.id));
+await denied(()=>draft(OTHER,id(),{...settings,club_cif:'G11111111'}));
+await act(MON);await denied(()=>draft(NO,id(),{...settings,club_cif:'G22222222'},n3.id));
+await act(B);pass((await get(NO,n3.id)).snapshot_hash===n3.snapshot_hash,'denied requests cannot replace pending');
+await db.exec('reset role');
+pass((await q(`(select cif from clubes where id='${C}')`))==='G00000000','no global NIF update');
+assert.deepEqual(await q(`(select to_jsonb(r) from kx_enrollment_sheet_private.records r where id='${da}')`),oldSigned);checks++;
+await db.exec(fieldsRollback);
+pass(await q("md5((select prosrc from pg_proc where oid='kx_enrollment_sheet_private.snapshot(uuid,uuid,jsonb)'::regprocedure))")===oldSource,'rollback restores exact original function');
+assert.deepEqual(await q(`(select to_jsonb(r) from kx_enrollment_sheet_private.records r where id='${da}')`),oldSigned);checks++;
+// Apply the exact existing .2 snapshot patch to prove compatibility with the preserved consent wording.
+const cardMigration=read('supabase/deploy/core_2027_club_card_enrollment_reuse_20236_REVIEW.sql','utf8');
+const cardPatch=cardMigration.slice(cardMigration.indexOf('DO $$ DECLARE d text;BEGIN'),cardMigration.indexOf('-- Latest signed record only.'));
+await db.exec('CREATE TABLE kx_enrollment_sheet_private.card_scope_gate_20236(singleton boolean primary key,enabled boolean not null); INSERT INTO kx_enrollment_sheet_private.card_scope_gate_20236 VALUES(true,true);');
+await db.exec(cardPatch);
+const oldCardSource=await q("md5((select prosrc from pg_proc where oid='kx_enrollment_sheet_private.snapshot(uuid,uuid,jsonb)'::regprocedure))");
+await db.exec(fieldsMigration);
+await act(B);
+const n4=await fieldsDraft(NO,id(),{...settings,club_cif:'G22222222'},n3.id);
+pass(n4.snapshot.version==='ES-20235.2'&&n4.snapshot.club_cif==='G22222222'&&n4.snapshot.terms.includes('Autorizo la emisión y renovación del carnet privado del club')&&n4.snapshot.private_image_notice.includes('No permite publicación'),'existing .2 consent wording unchanged');
+await db.exec('reset role');await db.exec(fieldsRollback);
+pass(await q("md5((select prosrc from pg_proc where oid='kx_enrollment_sheet_private.snapshot(uuid,uuid,jsonb)'::regprocedure))")===oldCardSource,'rollback restores exact .2 snapshot source');
+console.log('PASS 20246 NIF snapshot, isolation, omitted fields, no historical/global mutation, and base/.2 rollback',checks);
 await db.close();

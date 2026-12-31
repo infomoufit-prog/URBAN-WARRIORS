@@ -129,7 +129,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 166,
-          "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb"
+          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
         }
       ],
       "review_status": "source_reviewed"
@@ -151,7 +151,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 84,
-          "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb"
+          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
         }
       ],
       "review_status": "source_reviewed"
@@ -173,7 +173,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 84,
-          "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb"
+          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
         }
       ],
       "review_status": "source_reviewed"
@@ -1217,7 +1217,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 166,
-          "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb"
+          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
@@ -1227,7 +1227,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "7d056045f53a21d3c64438b1cb4b697d09e478b012a52d1cbbdbdefbb6420d64"
+          "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1905,7 +1905,7 @@
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
           "line": 14,
-          "sha256": "7d056045f53a21d3c64438b1cb4b697d09e478b012a52d1cbbdbdefbb6420d64"
+          "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -2250,7 +2250,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 121,
-          "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb"
+          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
         }
       ],
       "review_status": "source_reviewed"
@@ -2405,17 +2405,16 @@
       "id": "final-20235-enrollment",
       "guide_id": "enrollments",
       "title": "Hoja de inscripción y firma manuscrita en el móvil",
-      "keywords": "hoja inscripción documento pdf matrícula firma digital manuscrita móvil tutor padres protección imagen título logo cuota",
+      "keywords": "hoja inscripción documento pdf matrícula firma digital manuscrita móvil tutor padres protección imagen título logo cuota NIF CIF entidad datos alumno completar",
       "meaning": "Prepara y firma una hoja de inscripción de la misma ficha; no es una firma cualificada.",
       "steps": [
-        "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental. Las nuevas hojas usan el diseño institucional A4 con el logo del club; los PDF firmados ya archivados conservan su copia histórica exacta, si supera la verificación de integridad.",
-        "Cuando la nueva emisión desde inscripción firmada esté habilitada, abre Mi Club → Personas → ficha privada del alumno → Carnet privado del club. Si la matrícula contiene el alcance vigente de carnet, impresión y QR, verás «Crear carnet desde inscripción firmada». No hace falta pedir otra autorización para ese mismo alcance. Se guardará con un identificador automático; el QR privado se genera para un miembro vinculado elegible. No es obligatorio elegir grupo ni foto. Solo usa o sustituye una foto si existe autorización de imagen separada vigente; si falta, guarda sin foto y consulta únicamente el alcance faltante. Una matrícula anterior no amplía automáticamente los permisos y conserva su validez anterior. La revocación sigue disponible y nunca se publica este carnet.",
-        "En Assist, pide preparar una hoja de inscripción de un alumno existente. El chat precarga la ficha, título, cuota y condiciones y muestra el editor privado. Si está habilitado Guardar pendiente de firma, puedes guardar y previsualizar el PDF borrador sin firmar. Para abrir después la firma se confirma presencialmente la identidad/representación; el propio alumno adulto o tutor debe firmar y elegir las autorizaciones. Assist no firma ni selecciona consentimientos.",
-        "Cuando esté habilitado Guardar pendiente de firma, el documento queda en la ficha original sin firma, consentimiento ni enlace emitido. Retómalo desde Personas → Más acciones → Hoja de inscripción, Archivo → Inscripciones y documentos pendientes, o el mismo formulario de Assist, sin reintroducir datos. Puedes previsualizar/imprimir el PDF claramente marcado como borrador; para Abrir para firmar, el gestor verifica presencialmente identidad/representación y crea un nuevo enlace de uso único de 20 minutos. Se conserva ID, snapshot y preparación original; el enlace anterior queda inválido. El adulto/tutor revisa el documento y elige autorizaciones y firma por sí mismo. Un pendiente no habilita foto/carnet ni publicación. Un nuevo documento es una acción explícita que reemplaza el pendiente previo.",
-        "Cuando Hoja de inscripción esté habilitada, abre Mi Club → Personas / Alumnos → Crear inscripción. Busca por nombre o apellidos, filtra por grupo o Sin grupo asignado y comprueba la referencia de la ficha si hay homónimos. Usa esta ficha para conservar el historial y rellenar el documento con sus datos; solo elige Crear alumno e inscripción si has comprobado que no existe, también sin filtros. La firma pendiente, el documento firmado y su PDF se mantienen ligados a la misma ficha. Solo puedes preparar una inscripción de una ficha activa o en prealta; si está de baja, revisa su estado en Personas → Alumnos → Editar, sin duplicarla.",
-        "En la Hoja de inscripción, revisa título, tutor, cuota y condiciones; el panel de privacidad contiene los datos legales ya rellenados. Los canales públicos son opcionales y visibles: sin canales concretos el firmante no puede elegir Sí público. El gestor puede seleccionar KOMBAX Social · perfil público del club con un toque, solo si corresponde, o escribir los canales reales. Si falta en una inscripción pendiente: Personas → Alumnos → Hoja de inscripción → Abrir para firmar → Editar canales antes de firmar y confirma la nueva versión. El enlace anterior se invalida y se firma de nuevo, sin conservar la firma no guardada. La foto interna se decide aparte.",
-        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
-        "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR. Solo alumno activo elegible y tutor legal si corresponde; no se habilita automáticamente la inscripción firmada."
+        "Mi Club → Personas / Alumnos → Crear inscripción. Busca por nombre, apellidos o grupo (incluido sin grupo); comprueba la referencia si hay homónimos. Usa esta ficha si existe; crea alumno e inscripción solo si no existe. En Nuevo alumno puedes marcar Preparar hoja de inscripción al guardar. Solo fichas activas o en prealta; si está de baja, revisa Editar sin duplicarla.",
+        "En la hoja, revisa título editable, logo, tutor si corresponde, cuota, condiciones, datos legales y privacidad. Si el editor ampliado está disponible, el NIF de la entidad (CIF) es opcional, precargado si existe y editable solo para este documento. Completar datos del alumno abre esa misma ficha y, al guardar, vuelve sin perder el borrador. Teléfono, correo, fecha de incorporación, emergencia, actividad, grupo y tarifa proceden de su ficha; los no indicados se muestran como tales. Las condiciones económicas adicionales son texto: no crean cargos ni deducen moneda o periodicidad. Tarifa e importe de matrícula se toman de una tarifa existente en la ficha. No inventes datos ni cambies la entidad global.",
+        "Si está habilitado Guardar pendiente de firma, conserva el documento en la ficha original sin firma, consentimiento ni enlace. Previsualiza o descarga el PDF borrador. Reabre desde Personas → Más acciones → Hoja de inscripción, Archivo → Inscripciones y documentos pendientes, o el editor de Assist. Para Abrir para firmar, el gestor comprueba identidad y representación presencialmente y entrega un enlace privado de un solo uso, 20 minutos. Se conserva el documento y se invalida el enlace anterior; si cambian datos del alumno o documento, confirma preparar una nueva versión antes de entregar otro enlace. Nunca se reutiliza una firma no guardada.",
+        "Los canales públicos concretos son opcionales y visibles: sin ellos no se ofrece Sí público. Solo si corresponde, el gestor puede seleccionar KOMBAX Social · perfil público del club con un toque, o escribir canales reales. Si falta en un pendiente: Abrir para firmar → Editar canales antes de firmar → confirmar nueva versión. El adulto o tutor firma personalmente en móvil y elige independientemente foto interna y difusión pública. Negar imagen no impide inscripción; estas opciones no publican fichas. Firma electrónica simple, no cualificada, cada hijo tiene su propia hoja.",
+        "En Assist, pide preparar la hoja de un alumno existente. El editor privado precarga ficha, título, cuota y condiciones; no firma ni elige consentimientos. Si se guardó pero la lista no actualiza, pulsa Actualizar estado; comprueba el historial antes de reintentar. El PDF institucional A4 con logo contiene datos confirmados; descarga el registro firmado desde Personas o Archivo. Los PDF firmados archivados conservan su copia histórica exacta, si supera verificación de integridad.",
+        "Un pendiente no habilita foto, carnet ni publicación. Cuando la emisión desde inscripción firmada esté habilitada, Mi Club → Personas → ficha privada del alumno → Carnet privado del club → Crear carnet desde inscripción firmada, solo con alcance vigente de carnet/impresión/QR. No repitas autorización para ese alcance. El identificador se genera; QR solo miembro vinculado elegible. Grupo y foto opcionales. Foto/substitución solo con autorización expresa vigente; si falta, guarda sin foto. Una matrícula anterior no amplía permisos; revocación disponible y carnet nunca público.",
+        "Tras guardar diseño: Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance de documento vigente firmado que conserva el club; sin nueva firma, cuenta ni PDF. Marca impresión y foto solo si cubiertas, sin cuenta no hay QR, y solo alumno activo elegible / tutor legal si corresponde."
       ],
       "checks": [
         "El firmante acepta condiciones y decide uso de imagen separado.",
@@ -2424,18 +2423,18 @@
       "sources": [
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
-          "line": 97,
-          "sha256": "7d056045f53a21d3c64438b1cb4b697d09e478b012a52d1cbbdbdefbb6420d64"
+          "line": 106,
+          "sha256": "4492cc30875c2b138920a00273e5b39ccee8e342b7c06a6d3821e386b83b1866"
         },
         {
           "path": "web/js/core/enrollment-sheet.js",
           "line": 11,
-          "sha256": "904dc1332b9d35d78edb590298ae4df5ea4b335892d78bd77719d9e1d3025281"
+          "sha256": "09e4c924904bec57289279de71ba33c3826122da6a3db99fb040e1dd276b8343"
         },
         {
           "path": "web/js/modules/groups-members.js",
           "line": 45,
-          "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb"
+          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
         },
         {
           "path": "web/js/ui/club-card.js",
@@ -2518,7 +2517,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 125,
-          "sha256": "24a2706f614a4a202c38a770a437703a0c3b84288056fcef1afdaeacafd8fecb"
+          "sha256": "08d22d21cd3ce95d03e50ce4f30cf9825eae09a733fd2717bb4365d4f4512476"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",

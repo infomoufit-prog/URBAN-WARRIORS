@@ -72,3 +72,5 @@
 .kx-enrollment-sheet .es-advanced-fields{padding:10px 0 14px;border-top:1px solid var(--es-rule,#405065)}
 .kx-enrollment-sheet .es-advanced-fields p{margin:0}
 @media(max-width:480px){.kx-enrollment-sheet .es-advanced summary{align-items:flex-start;flex-wrap:wrap;gap:6px}.kx-enrollment-sheet .es-advanced-edit{flex:1 1 100%}}
+
+.kx-enrollment-sheet .es-field-pair{min-width:0;overflow-wrap:anywhere;border-bottom:1px solid var(--es-rule,#405065);padding:4px 0 8px}.kx-enrollment-sheet .es-field-pair dd{margin:4px 0 0}.kx-enrollment-sheet [data-es-action=edit-member-fields]{min-height:44px}
