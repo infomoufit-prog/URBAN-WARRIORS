@@ -10,9 +10,10 @@
     "family_basic_successor": "7415641ba6bef55135d6a096942e86ec5ff367a0",
     "events_federation": "b20d26e06e49d9b8b9753fb810a1373613d457e3",
     "public_showcase": "abeb4df803c3148be7d6c05f3ec7cda4a3aa6f81",
-    "assist": "61633fce8387925543584cc9d89e749efbf4ebbe"
+    "assist": "61633fce8387925543584cc9d89e749efbf4ebbe",
+    "assist_focus_successor": "726b900fab44ce4329c41f9fb625b3624c3bd7ba"
   },
-  "scope": "Review-only UX acceptance, 23 P1/P2 groups and 2 coverage debts; no new gates, no DDL or production; base 20250 policy exact, B5 nullable child request only after authoritative read-only backend preflight; .3 holder mount repaired; role-bound public/private contexts and contextual guidance updated. No physical hardware, real payment, real agent permission or public photograph certification. User approval review acceptance only.",
+  "scope": "Review-only UX acceptance, 23 P1/P2 groups and 2 coverage debts; no new gates, no DDL or production; base 20250 policy exact, B5 nullable child request only after authoritative read-only backend preflight; .3 holder mount repaired; role-bound public/private contexts and contextual guidance updated. No physical hardware, real payment, real agent permission or public photograph certification. User approval review acceptance only. Final successor repairs verified cross-browser Assist keyboard focus; no role or flow expansion.",
   "local_review_evidence": {
     "baseline_ci": "53024648544 both SUCCESS exact fba5d48; 412 cumulative, 532 PASS browser",
     "invariant_checks": 436,
@@ -64,7 +65,7 @@
     "quick_views": 6,
     "staff_scope_views": 4,
     "team_views": 2,
-    "assist_browser_turns": 180,
+    "assist_browser_turns": 184,
     "event_center_views": 4,
     "internal_event_views": 6,
     "inbox_roles_layouts": 16,
@@ -103,9 +104,25 @@
       },
       "local_cumulative": 413,
       "deferred": 0
+    },
+    "focus_successor": {
+      "prior_ci": "53044464397 browser failed guest focus, deterministic retained-submit reproduction matching actual empty id",
+      "runtime_fix": "capture exact composer origin and interrupted pointer/key/focus; restore only same open connected scope, no outside focus theft, listeners removed in finally; remove delayed duplicate autofocus",
+      "actual_browser_turns": 184,
+      "guest_guard_cases": 16,
+      "impacted_browser_commands": 20,
+      "runtime_source_sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2",
+      "local_logs_sha256": {
+        "first.log": "62193e7885ca86f09edbc8e8c6ec2b0a25e039e5a4d9d51f04abb84d86bdd72f",
+        "second.log": "c3394bbdd8a93b0b16615a4a7697ba41baa216710e866028194c110a4b7d1501",
+        "static.log": "44eb2884bba907f4d2585dfa1d129fd6ef23fe6a2b7134d1d2bc0743151624ba",
+        "deno.log": "a6b7bffdd2527a5be6e207e67782cee8b2fa47788ac1a085d442a9e1db51a75c"
+      },
+      "runtime_delta": "Assist UI, exact three mirrors and five source-anchor refs plus navigation digest only; no capability, catalog semantics or publication policy changed"
     }
   },
   "previous_candidate_same_runtime": "e6dcdb6b93a2c4002693336627a93bdef591dbfd",
+  "previous_candidate_before_focus_fix": "50475f1b5367d76550119dc6c748468c4f1ac2ea",
   "edge_source_closures": {
     "health": [
       {
@@ -147,13 +164,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "f8da6cd97789f7087ebe1548b21f83010ba80ef606fb9a43dd29499e81860cc9",
-        "git_blob": "df74b873388093a39d528db1a424a4ad5b3a9f2a"
+        "sha256": "32832b772b8580f6c7cc0593d773a35cbb6cc9db65306d01b938e796f3050eaa",
+        "git_blob": "a4eb02b29dcdbaaddf4ab6a8875a8b962e2d578d"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "7a99268e1373e7371e62ff854ca05dd6846575f39cdc8226f8da1e6a83c87bfd",
-        "git_blob": "79cfedac89479c0f1193b8dddd2098d386e55053"
+        "sha256": "0528ecb898cdf7f4c868b4cfa93f102d1d96641d1ad08b1ebf9bb8ba115b5b0c",
+        "git_blob": "1dbe3c23c219638e008766adfbaeff94ee09284c"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -214,13 +231,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "f8da6cd97789f7087ebe1548b21f83010ba80ef606fb9a43dd29499e81860cc9",
-        "git_blob": "df74b873388093a39d528db1a424a4ad5b3a9f2a"
+        "sha256": "32832b772b8580f6c7cc0593d773a35cbb6cc9db65306d01b938e796f3050eaa",
+        "git_blob": "a4eb02b29dcdbaaddf4ab6a8875a8b962e2d578d"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "7a99268e1373e7371e62ff854ca05dd6846575f39cdc8226f8da1e6a83c87bfd",
-        "git_blob": "79cfedac89479c0f1193b8dddd2098d386e55053"
+        "sha256": "0528ecb898cdf7f4c868b4cfa93f102d1d96641d1ad08b1ebf9bb8ba115b5b0c",
+        "git_blob": "1dbe3c23c219638e008766adfbaeff94ee09284c"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -251,8 +268,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "f8da6cd97789f7087ebe1548b21f83010ba80ef606fb9a43dd29499e81860cc9",
-        "git_blob": "df74b873388093a39d528db1a424a4ad5b3a9f2a"
+        "sha256": "32832b772b8580f6c7cc0593d773a35cbb6cc9db65306d01b938e796f3050eaa",
+        "git_blob": "a4eb02b29dcdbaaddf4ab6a8875a8b962e2d578d"
       },
       {
         "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
@@ -697,7 +714,7 @@
     },
     {
       "path": "android/app/src/main/assets/www/js/ui/usage-help.js",
-      "sha256": "8a2fa73fc5f2a17f87540a9f311eb34fc110b8f5c964b43ff84dc98a5b76bb55"
+      "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2"
     },
     {
       "path": "android/app/src/main/assets/www/privacy.html",
@@ -1109,7 +1126,7 @@
     },
     {
       "path": "dist/js/ui/usage-help.js",
-      "sha256": "8a2fa73fc5f2a17f87540a9f311eb34fc110b8f5c964b43ff84dc98a5b76bb55"
+      "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2"
     },
     {
       "path": "dist/privacy.html",
@@ -1157,7 +1174,7 @@
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "6e308b8bacfef3f440348e179a50268c7e1a821affed19a71cce65236436540d"
+      "sha256": "9db4365edb1d742d9a41de2b7a0c6a7559f88f65159bbd9dd59600bc590c45d2"
     },
     {
       "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
@@ -1165,7 +1182,7 @@
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "abb87e4c38ab6a5ad7f47f270c571669d390a3bc9a67d4bc8f5d95242f1bd903"
+      "sha256": "5a5c07500308c54fa71a7ce7365d20fcb025011ce27b72b2f5a008263727e176"
     },
     {
       "path": "docs/i18n/remediation/KOMBAX_I18N_RUNTIME_COPY_AUDIT_RB02.json",
@@ -1489,7 +1506,7 @@
     },
     {
       "path": "scripts/test-assist-context-route-20251-browser.cjs",
-      "sha256": "9beb7c0058b99f794c771cae5ccce59ddc61eff96ec7cc1f1e993d0174014344"
+      "sha256": "d62e9f187efdc06bd263cfb5cec4b4f59b1496084212b9a205a04885eeadb0d6"
     },
     {
       "path": "scripts/test-assist-context-route-20251.mjs",
@@ -1773,11 +1790,11 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-master-r278.json",
-      "sha256": "f8da6cd97789f7087ebe1548b21f83010ba80ef606fb9a43dd29499e81860cc9"
+      "sha256": "32832b772b8580f6c7cc0593d773a35cbb6cc9db65306d01b938e796f3050eaa"
     },
     {
       "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-      "sha256": "7a99268e1373e7371e62ff854ca05dd6846575f39cdc8226f8da1e6a83c87bfd"
+      "sha256": "0528ecb898cdf7f4c868b4cfa93f102d1d96641d1ad08b1ebf9bb8ba115b5b0c"
     },
     {
       "path": "supabase/functions/directory-web-portrait-v1/index.ts",
@@ -2185,7 +2202,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "8a2fa73fc5f2a17f87540a9f311eb34fc110b8f5c964b43ff84dc98a5b76bb55"
+      "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2"
     },
     {
       "path": "web/privacy.html",
