@@ -11,10 +11,20 @@ const action=(label,fn)=>{const b=text('button',label);b.type='button';b.classNa
 const flex=(node)=>{node.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between';return node};
 const packet=(s,scope)=>s?.official===false&&s.source===scope.source&&s.event===scope.event&&s.club===scope.club&&(!s.ring_mode||['assigned','locked'].includes(s.ring_mode))&&(!s.ring_counts||Array.isArray(s.ring_counts)&&s.ring_counts.length<=1000&&s.ring_counts.every(r=>typeof r.ring==='string'&&['wait','live','done','unavailable'].every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)))&&Array.isArray(s.rows)&&s.rows.length<=250&&s.rows.every(x=>asId(x.id)&&Number.isSafeInteger(x.revision)&&x.revision>=0&&['wait','live','done','unavailable'].includes(x.state)&&(!s.ring_mode||typeof x.can_operate==='boolean'));
 const scopeOk=s=>['events','interclub'].includes(s.source)&&asId(s.club)&&asId(s.event);
+// The exact authorized event index is the existing server permission source.
+// A contextual shortcut is never inferred from names, client roles, or organizer type.
+export async function authorizedFightDeskScope(eventId,{isCurrent=()=>true}={}){
+ if(!asId(eventId)||!releaseReady('eventFightDesk')||!state.session?.id||state.session.support_mode||!isCurrent())return null;
+ const valid=captureCommerceContext({anchor:null});const current=()=>valid()&&isCurrent()&&releaseReady('eventFightDesk')&&!state.session?.support_mode;
+ try{const x=await backend.globalWriteRpc('app_kx_fight_desk_review',{p_source:'events',p_event:null,p_club:null,p_action:'index',p:{}},current);
+  if(!current()||!Array.isArray(x?.events)||x.events.length>100||x.events.some(r=>!asId(r?.id)||!asId(r?.club)))return null;
+  const matches=x.events.filter(r=>r.id===eventId);return matches.length===1?{source:'events',event:eventId,club:matches[0].club}:null;
+ }catch{return null}
+}
 export async function openFightDeskReview(scope=null,{isCurrent=()=>true}={}){
  if(!releaseReady('eventFightDesk')||!state.session?.id||state.session.support_mode||!isCurrent())return;
  if(scope&&(!scopeOk(scope)||scope.source==='interclub'&&state.session.club_id!==scope.club))return;
- const valid=captureCommerceContext();const modal=openDetail({title:C('title'),subtitle:C('private'),width:'1050px',body:'<section data-kx-fight-desk></section>'});
+ const valid=captureCommerceContext();const modal=openDetail({title:C('title'),subtitle:C('private'),width:'1050px',closeMode:'back',body:'<section data-kx-fight-desk></section>'});
  modal.discard=()=>discardModalLayer(modal.wrap);bindCommerceViewGuard(valid,modal);
  const host=modal.wrap.querySelector('[data-kx-fight-desk]');const current=()=>valid()&&host.isConnected&&isCurrent()&&releaseReady('eventFightDesk');
  let sheet=null,busy=false,pending=null,history=null,historyPending=null,historyNotice='',ringFilter=null,assignmentPending=null;

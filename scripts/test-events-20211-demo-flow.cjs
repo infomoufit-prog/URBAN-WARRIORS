@@ -80,7 +80,7 @@ const writeReport=()=>{
     const m=await page.evaluate(a=>qa.messages.find(m=>m.audience===a),audience);if(audience==='event_participants')assert.equal(m.id,I.message_draft);assert.equal(m.status,'simulated');assert.equal(m.simulated_delivery_count,3);return 'Borrador, aprobación, 3 entregas y 1 lectura exclusivamente simulados; cero envíos.';
    },'UI real / mock transporte / sin dispatch');
    await trial('Federación','Centro de informes existente','Mismo evento en Mis Eventos → Operación → Informes, sin emitir ni subir',async()=>{
-    await page.evaluate(()=>qa.report());await page.locator('[data-kx-event-center="'+I.event_public+'"]').click();await page.locator('[data-kx-event-ops-tool="reports"]').click();await page.locator('.kx-r77-reports-modal').waitFor();
+    await page.evaluate(()=>qa.report());await page.locator('[data-kx-event-center="'+I.event_public+'"]').click();await page.locator('[data-kx-event-ops-group="communications"]').click();await page.locator('[data-kx-event-ops-tool="reports"]').click();await page.locator('.kx-r77-reports-modal').waitFor();
     assert.match(await page.locator('.kx-r77-reports-modal').innerText(),/DEMO/);assert.ok(await page.locator('[data-r77-report]').count()>0);await capture('reports-center-demo');return 'Centro de informes existente abierto con mismo ID y tipos PDF disponibles; sin pulsar emisión.';
    },'UI real / fixture local');
    record(width,'Federación','Informe consolidado oficial','Informe cruzado de inscritos/aptitud/combates/comunicaciones de la misma BD','BLOQUEADO','No se exporta informe oficial de un roster sembrado o transporte mock. Este informe es solo QA.','Alta','no ejecutado');
