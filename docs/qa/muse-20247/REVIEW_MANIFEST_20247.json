@@ -2,7 +2,7 @@
   "build": 20247,
   "review_base": "6209b2805c7b64c5a2e772df5290f3d863c11f25",
   "previous_build": 20246,
-  "scope": "Ficha deportiva: récord/validación separada, firma nativa consentimientos, Showcase mensajería privacidad, build/QA review-only. Sin DDL/deploy/producción.",
+  "scope": "Ficha deportiva: récord/validación separada, firma nativa consentimientos, Showcase mensajería privacidad, build/QA review-only. Sin DDL/deploy/producción. Sucesor de configuración: cuatro capacidades de interfaz habilitadas exclusivamente en context.production.environment, sin alterar los controles de servidor ni habilitar preview; cotejo independiente de activaciones por operador.",
   "source_reviews": {
     "club_record_validation": "22e2d7263e5ab9d239e07bb45eb467e9ec700bc3",
     "native_sport_enrollment": "74c5039a2c83fc380a3ccd2cf0c2c4eb62f36cb9",
@@ -310,6 +310,10 @@
       "sha256": "067813c0dd1579b23fe3f037fb82b56af084f07553184b54d47abef9fba2c520"
     },
     {
+      "path": "netlify.toml",
+      "sha256": "af6686cbaa1a7d1658613a093edffd58c821234deaaf25ae6ee50f27fdbf18d0"
+    },
+    {
       "path": "scripts/fixtures/native-club-coexist-20247.mjs",
       "sha256": "11d1695700c46a18576b9d95c4fea2fd2738c8adb0faaf262fb8017d9f312279"
     },
@@ -343,7 +347,7 @@
     },
     {
       "path": "scripts/test-native-sport-enrollment-20247-release-gates.mjs",
-      "sha256": "e24f6dbecbf5c435d250b858443b5e03624fc47c4a0b07e39da8513abed59d7e"
+      "sha256": "f07ac046924da0def6755d8f7e14a1e25f2f824bc7a9fa8d129894458a9a33ea"
     },
     {
       "path": "scripts/test-native-sport-handover-20247-browser.cjs",
@@ -391,7 +395,7 @@
     },
     {
       "path": "scripts/test-sport-record-validation-20247-release-gates.mjs",
-      "sha256": "bca1db1975d8579f6fc9d37482af65c43c4d26d28316a67ea5b43a1b072976e0"
+      "sha256": "df4c20d8871903297bab23be0edd8b7e3a37edc0eb0eb21b44aaa553be2ea4c0"
     },
     {
       "path": "supabase/deploy/core_2027_club_sport_record_validation_20247_REVIEW.sql",
@@ -555,10 +559,12 @@
     "supabase/rollback/core_2027_enrollment_document_fields_20246.rollback.sql (prior document fields rollout only)"
   ],
   "gates": {
-    "sportRecordClubValidation20247": false,
-    "nativeSportEnrollment20247": false,
+    "sportRecordClubValidation20247": true,
+    "nativeSportEnrollment20247": true,
     "new_photo_global_activation": false,
     "age_policy_changed": false,
-    "showcase_commerce_activated": false
+    "showcase_commerce_activated": false,
+    "manualReconciliation": true,
+    "manualFinanceProjection": true
   }
 }
