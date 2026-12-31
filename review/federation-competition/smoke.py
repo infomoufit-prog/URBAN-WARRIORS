@@ -8,14 +8,20 @@ with sync_playwright() as pw:
   p=b.new_page(viewport={'width':w,'height':h});errors=[];p.on('pageerror',lambda e: errors.append(str(e)))
   p.goto((here/'KOMBAX-Competiciones-Federacion-MUESTRA.html').as_uri())
   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  data=p.evaluate('''() => [...document.querySelectorAll('button,select')].filter(e=>e.getBoundingClientRect().width && e.getBoundingClientRect().height).map(e=>[e.textContent,e.getBoundingClientRect().height])''')
+  assert all(height >= 24 for _,height in data),data
+  p.keyboard.press('Tab');assert p.evaluate("document.activeElement.matches('button:focus-visible,select:focus-visible')")
   assert p.locator('.metric strong').all_text_contents()==['3','95','39','25']
   p.get_by_role('button',name='Avalados').click()
   assert p.get_by_role('button',name='Mesa de combate').count()==0
   assert p.locator('.metric strong').all_text_contents()==['1','25','8','5']
   p.get_by_role('button',name='Organizados').click();assert p.get_by_role('button',name='Mesa de combate').count()==2
-  p.get_by_role('button',name='Mesa de combate').first.click();p.get_by_role('dialog').get_by_role('button',name='Cerrar').click()
+  p.get_by_role('button',name='Mesa de combate').first.click()
+  assert 'Título en juego' in p.locator('#deskPreview').inner_text() and p.locator('#deskPreview').is_visible()
+  if w==390:p.screenshot(path=str(here/'fed-desk-390.png'),full_page=False)
+  p.get_by_role('dialog').get_by_role('button',name='Cerrar').click()
   p.get_by_role('button',name='Todos').click()
-  p.get_by_role('button',name='Calendario',exact=True).click();assert '3 eventos · 2 campeonatos' in p.locator('#calendar').inner_text();assert p.locator('.months article').count()==12
+  p.get_by_role('button',name='Calendario',exact=True).click();assert '3 eventos · 2 campeonatos' in p.locator('#calendar').inner_text();assert p.locator('.months article').count()==12;assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
   p.get_by_role('button',name='Historial',exact=True).click();assert p.get_by_text('No hay eventos con estos filtros.').is_visible()
   p.get_by_role('button',name='Resultados',exact=True).click();assert not p.locator('#eventPanel').is_visible()
   p.get_by_role('button',name='Resumen',exact=True).click();assert p.locator('#eventPanel').is_visible()
@@ -45,3 +51,4 @@ with sync_playwright() as pw:
   if w==390:p.screenshot(path=str(here/'fed-club-390.png'),full_page=True)
   p.close();print(f'PASS {w}×{h}: organización, aval sin Mesa, vista club separada, filtros y resumen.')
  b.close()
+
