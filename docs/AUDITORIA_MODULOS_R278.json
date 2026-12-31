@@ -1018,8 +1018,8 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-admin.js",
-      "sha256": "d9a9750c0496914439642001b7733a643b581384331107ad74f77ae8b4da46c1",
-      "lines": 179,
+      "sha256": "1c59c688efeda0e230ec9699c121dd3177eda31dcef03c1320bb7872da1aed86",
+      "lines": 181,
       "exports": [
         {
           "name": "enrollmentSheetAllowed",
@@ -1027,11 +1027,11 @@
         },
         {
           "name": "openEnrollmentSheet",
-          "line": 93
+          "line": 101
         },
         {
           "name": "mountEnrollmentSheetArchive",
-          "line": 147
+          "line": 156
         }
       ],
       "repositories": [],
@@ -1057,7 +1057,7 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-guest.js",
-      "sha256": "79106281224f46f19c4090f63bbcebdf8abac8d4a17d853a1b1c0efb9de8399e",
+      "sha256": "21c96159587eeff66d49fc76797a21dd63162efc3cc840771d7a08a32fc2d47d",
       "lines": 57,
       "exports": [],
       "repositories": [],
@@ -5742,7 +5742,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "aa6e793e43b7fa30cd52b3efefd62cddd3a53794bd82739f09d64c1d18749ecc"
+      "sha256": "2d9ef10ab9b06dc846b489bdd3e5105bcde07b097e34818ca644cac9aca9d95c"
     },
     {
       "path": "web/js/app.js",

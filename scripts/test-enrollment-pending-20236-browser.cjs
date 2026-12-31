@@ -56,7 +56,7 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
   const {closeModal}=await import('/js/ui/components.js');
   state.session={id:actor,club_id:club,scope:'club',rol:'secretaria',roles:['secretaria'],club:{nombre:'Club Demo',id:club}};state.route='members';client.session={user:{id:actor},access_token:'demo-only'};
   client.rpc=async(n,x)=>window.qaRpc(n.match(/app_kx_enrollment_sheet_(\w+)_2023[56]$/)?.[1],x);
-  backend.select=async(table)=>table==='documentos_socios'?[{id:'00000000-0000-4000-8000-000000000099',socio_id:member,tipo:'certificado',nombre:'Certificado DEMO',estado:'vigente',ciclo_estado:'activo',firmado:true,fecha_documento:'2026-12-28',visible_familia:false}]:table==='socios'?[student]:table==='clubes'?[{id:club,nombre:'Club Demo',email:'demo@example.invalid',direccion:'Calle Demo'}]:[];
+  backend.select=async(table)=>table==='documentos_socios'?[{id:'00000000-0000-4000-8000-000000000099',socio_id:member,tipo:'certificado',nombre:'Certificado DEMO',estado:'vigente',ciclo_estado:'activo',firmado:true,fecha_documento:'2026-12-28',visible_familia:false}]:table==='socios'?[{...student,estado:window.qaStudentStatus??student.estado}]:table==='clubes'?[{id:club,nombre:'Club Demo',email:'demo@example.invalid',direccion:'Calle Demo'}]:[];
   backend.globalReadRpc=async()=>[];
   for(const key of ['enrollments','claims','interests'])repos.members[key]=async()=>[];
   repos.members.list=async()=>[student];repos.members.saveBatch=async(v)=>{window.savedMember=v;return {socio_id:member}};
@@ -65,6 +65,17 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
   window.qa={state,client,renderMembers,closeModal,mountEnrollmentSheetArchive,renderDocuments};await renderMembers();
  },{club,member,actor,student});await bootstrap();
  const openMemberDoc=async()=>{const more=page.locator('.kx-member-more');if(await more.count()&&!(await more.getAttribute('open')!==null))await more.locator('summary').click();await page.locator('.enrollment-sheet-member').click();};
+ // Reproduction: a real roster row can have estado=baja even while the manager may read it.
+ await page.evaluate(()=>window.qaStudentStatus='baja');await openMemberDoc();
+ await page.getByText('Esta ficha no está activa ni en prealta.',{exact:false}).waitFor();
+ assert.equal(await page.locator('[data-es-form]').count(),0,'inactive pupil cannot offer a new draft');
+ assert.equal(managerWrites.length,0);await page.evaluate(()=>{qa.closeModal();window.qaStudentStatus='activo';});
+ await openMemberDoc();await page.getByText('Personaliza el documento',{exact:true}).waitFor();
+ await page.evaluate(()=>window.qaStudentStatus='suspendido');
+ await page.getByRole('button',{name:'Guardar pendiente de firma'}).click();
+ await page.getByText('Esta ficha no está activa ni en prealta.',{exact:false}).waitFor();
+ assert.equal(managerWrites.length,0,'fresh same-club status recheck blocks stale form');
+ await page.evaluate(()=>{qa.closeModal();window.qaStudentStatus='activo';});
  const newButton=page.locator('#new-member');await newButton.waitFor();
  await newButton.click();await page.locator('#f-nombre').fill('Menor');await page.locator('#f-apellidos').fill('Demo');await page.locator('#f-fecha_nacimiento').fill('2015-01-01');
  await page.locator('[name=enrollment_sheet_after]').check();await page.locator('#modal-submit').click();await page.getByText('Personaliza el documento',{exact:true}).waitFor();
@@ -74,6 +85,14 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
  assert.equal(record.state,'pending');assert.equal(record.link_active,false);assert.equal(record.signer,null);assert.equal(token,null);assert.equal(guestWrites.length,0);
  assert.equal(await modal.locator('[data-es-form]').isVisible(),false);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);
  if(width===390&&process.env.KX_PENDING_CAPTURES){await page.locator('.toast').first().waitFor({state:'detached',timeout:12000});await page.screenshot({path:path.join(process.env.KX_PENDING_CAPTURES,'pending-ficha-390.png')});}
+ // Historical draft remains viewable, but may not be resumed on an inactive pupil.
+ await page.evaluate(()=>{qa.closeModal();window.qaStudentStatus='baja';});await openMemberDoc();
+ await page.getByText('Esta ficha no está activa ni en prealta.',{exact:false}).waitFor();
+ assert.equal(await page.getByRole('button',{name:'Abrir para firmar'}).count(),0);
+ assert.equal(await page.getByRole('button',{name:'Vista previa PDF'}).count(),1);
+ assert.equal(await page.locator('[data-es-action=new-version]').isHidden(),true);
+ assert.equal(managerWrites.filter(x=>x==='draft').length,1);
+ await page.evaluate(()=>{qa.closeModal();window.qaStudentStatus='activo';});await openMemberDoc();
  // Actual browser reload: persisted document, no local link recovery or repeated settings.
  await page.reload();await bootstrap();await openMemberDoc();modal=page.locator('#modal-layer');await modal.getByRole('button',{name:'Abrir para firmar'}).waitFor();assert.equal(await modal.locator('[data-es-form]').isVisible(),false);
  await modal.getByRole('button',{name:'Vista previa PDF'}).click();const draftView=page.locator('#modal-layer .kx-private-pdf-viewer a[download]');await draftView.waitFor({state:'visible'});

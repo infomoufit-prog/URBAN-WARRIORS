@@ -21,8 +21,8 @@ function fail(){token='';host.replaceChildren();status.textContent=C.unavailable
 function panel(caption){const p=node('section','','es-panel');p.append(node('h2',caption));return p;}
 function field(label,name,type='text'){const l=node('label',label),v=node(type==='select'?'select':'input');v.name=name;v.required=true;if(type!=='select'){v.type=type;v.maxLength=160;v.autocomplete='off';}l.append(v);return [l,v];}
 function check(label){const l=node('label','','es-check'),input=node('input');input.type='checkbox';input.required=true;l.append(input,node('span',label));return [l,input];}
-function radios(label,name,{publicBlocked=false}={}){
- const f=node('fieldset','','es-choice');f.append(node('legend',label));for(const [v,copy] of [['yes',C.yes],['no',C.no]]){const l=node('label'),input=node('input');input.type='radio';input.name=name;input.value=v;input.required=true;if(publicBlocked&&v==='yes')input.disabled=true;l.append(input,node('span',copy));f.append(l);}return f;
+function radios(label,name,{publicBlocked=false,publicChannels=''}={}){
+ const f=node('fieldset','','es-choice');f.append(node('legend',label));if(name==='public'){const note=node('p',publicBlocked?C.publicImageBlocked:C.channels+': '+publicChannels,'es-muted');note.setAttribute('role','note');f.append(note);}for(const [v,copy] of [['yes',C.yes],['no',C.no]]){const l=node('label'),input=node('input');input.type='radio';input.name=name;input.value=v;input.required=true;if(publicBlocked&&v==='yes')input.disabled=true;l.append(input,node('span',copy));f.append(l);}return f;
 }
 async function pdf(record,b){b.disabled=true;try{const blob=await enrollmentSheetPdf(record);downloadEnrollmentBlob(blob,'KOMBAX-inscripcion-'+record.id.slice(0,8)+'.pdf');}catch{status.textContent=C.pdfUnavailable;}finally{b.disabled=false;}}
 function render(record){
@@ -36,7 +36,7 @@ function render(record){
  const [relLabel,rel]=field(C.relationship,'relationship','select');const option=(v,l)=>{const o=node('option',l);o.value=v;return o;};
  if(s.minor)rel.append(option('',C.dash),option('madre',C.mother),option('padre',C.father),option('tutor_legal',C.guardianRole));else rel.append(option('titular',C.self));p.append(relLabel);
  const [termsLabel,terms]=check(C.termsAccept),[privacyLabel,privacy]=check(C.privacyRead),[selfLabel,self]=check(C.selfSign);
- p.append(termsLabel,privacyLabel,radios(s.private_image_notice,'internal'),radios(s.public_image_notice,'public',{publicBlocked:!String(s.public_channels||'').trim()}),selfLabel);
+ p.append(termsLabel,privacyLabel,radios(s.private_image_notice,'internal'),radios(s.public_image_notice,'public',{publicBlocked:[...String(s.public_channels||'').trim()].length<3,publicChannels:String(s.public_channels||'').trim()}),selfLabel);
  const canvas=node('canvas','','es-signature');canvas.width=900;canvas.height=300;canvas.setAttribute('aria-label',C.draw);p.append(node('p',C.draw),canvas);
  const pad=captureSignature(canvas),clear=button(C.clear,true);clear.onclick=()=>pad.clear();
  const submit=button(C.sign);submit.type='submit';const error=node('p','');error.setAttribute('role','alert');const actions=node('div','','es-actions');actions.append(clear,submit);p.append(actions,error);form.append(p);host.append(form);if(record.resumed===true){p.focus({preventScroll:true});p.scrollIntoView({block:'start'});}

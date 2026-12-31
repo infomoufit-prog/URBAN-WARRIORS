@@ -67,6 +67,16 @@ function humanErrorSpanish(error) {
   if(Object.hasOwn(CLASS_FORM_ERRORS,error?.code))return CLASS_FORM_ERRORS[error.code];
   if(error?.code==='AUTH_EXPIRED')return 'Tu sesión ha caducado. Vuelve a iniciar sesión.';
   const raw=technicalError(error).trim();
+  // Preserve explicit, safe student deletion outcomes across the RPC and modal formatter.
+  const studentDeleteMessages=[
+    [/El alumno tiene histórico asociado|ENROLLMENT_SHEET_HISTORY/i,'Solo se elimina si no tiene actividad histórica. Si ya entrenó, tuvo cuotas, documentos o movimientos, utiliza Dar de baja y conserva su expediente histórico.'],
+    [/Sin permiso para eliminar alumnos/i,'No tienes permiso para realizar esta acción.'],
+    [/Alumno no encontrado/i,'El contenido solicitado ya no está disponible.']
+  ];
+  for(const [pattern,message] of studentDeleteMessages){
+    const translated=localizeSystemText(message,getLocale());
+    if(pattern.test(raw)||raw===message||raw===translated)return message;
+  }
   if(error?.code==='KX_MEDIA_UPLOAD'&&/^(Portada del evento|Cartel del evento|Retrato de participante|Multimedia Social):/.test(raw)&&raw.length<=240)return raw;
   if(/EVENT_PUBLICATION_PLAN_OR_ACTIVATION_REQUIRED/i.test(raw))return 'Para publicar este evento, activa un plan de organización o una publicación puntual. Puedes guardarlo como borrador.';
   if(/EVENT_MONTHLY_PUBLICATION_LIMIT_REACHED/i.test(raw))return 'Has alcanzado el límite mensual de publicaciones de eventos de tu plan. Selecciona Borrador y guarda los cambios. Revisa Plan y servicios o consulta a Owner antes de publicar.';

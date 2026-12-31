@@ -17,6 +17,20 @@ for(const locale of locales){
 assert.equal(humanError(Error('No se pudo completar kx_internal_write_20239')),'No se ha podido completar la operación. Inténtalo de nuevo.');
 assert.match(humanError(Error('FINANCE_PAYMENT_EXCEEDS_REMAINING')),/importe supera el saldo pendiente/);
 assert.match(humanError(Error('No tienes permiso para modificar esta ficha.')),/No tienes permiso/);
+// Student hard-delete refusals survive both backend and modal error formatting.
+for(const locale of locales){
+ setLocale(locale,{allowSupported:true,persist:false});
+ for(const source of ['El alumno tiene histórico asociado. Puedes darle de baja o, desde Dirección, usar “Eliminar todo” para borrar también sus datos relacionados.','ENROLLMENT_SHEET_HISTORY: Dar de baja y conservar la inscripción firmada.','Sin permiso para eliminar alumnos','Alumno no encontrado']){
+  const once=humanError(Error(source));assert.equal(humanError(Error(once)),once,locale+': '+source);
+  assert(!once.includes('Eliminar todo')&&!once.includes('ENROLLMENT_SHEET_HISTORY'));
+  assert.notEqual(once,humanError(Error('unmapped failure xyz')));
+ }
+}
+setLocale('es',{allowSupported:true,persist:false});
+assert.match(humanError(Error('El alumno tiene histórico asociado.')), /Dar de baja/);
+assert.match(humanError(Error('Sin permiso para eliminar alumnos')), /No tienes permiso/);
+assert.match(humanError(Error('Alumno no encontrado')), /no está disponible/);
+assert.match(humanError(Error('jwt expired')), /sesión ha caducado/);
 for(const file of ['web/assets/docs/GUIA_KOMBAX_COBROS_STRIPE_SEPA_R80.pdf','web/assets/docs/GUIA_KOMBAX_COBROS_TAP_TO_PAY_IPHONE_R81.pdf','web/assets/guides/finance/KOMBAX_GUIA_FINANZAS_CLUB.pdf']){
  const txt=execFileSync('pdftotext',[file,'-'],{encoding:'utf8'});assert(!forbidden.test(txt),file+': '+txt.match(forbidden)?.[0]);assert.match(txt,/KOMBAX/);assert(fs.statSync(file).size>(file.includes("FINANZAS_CLUB")?50000:100000));
 }
