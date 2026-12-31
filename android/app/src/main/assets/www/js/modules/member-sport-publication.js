@@ -1,3 +1,4 @@
+import {clubFighterDelegationCopy as D} from '../i18n/club-fighter-delegation-copy.js';
 import {backend} from '../core/backend.js';
 import {releaseReady} from '../core/release-readiness.js';
 const spanish=()=>document.documentElement.lang.toLowerCase().startsWith('es');
@@ -22,6 +23,13 @@ export async function mountMemberSportPublication(host,{args,record,live,form}){
  if(b.published){note.textContent=publicationText('Visible en Descubrir. Puedes retirarla.','Visible in Discover. You can withdraw it.');if(/^km-[a-f0-9]{32}$/.test(b.slug||'')){const link=document.createElement('a');link.className='btn btn-ghost';link.href='/directorio-deportivo?carnet='+encodeURIComponent(b.slug);link.target='_blank';link.rel='noopener noreferrer';link.textContent=publicationText('Ver ficha pública','View public record');controls.append(link);}}
  else if(!a.linked||!uuid(a.grant)||(!a.sport_document_ready&&!a.prior_verified_age_ready))note.textContent=publicationText('Ficha privada. Falta vinculación, autorización pública específica o acreditación de mayoría de edad vigente.','Private record. A linked account, specific public authorization or current adult-age evidence is missing.');
  else note.textContent=publicationText('Disponible para publicar. No se muestra la edad, historial privado, foto ni datos de contacto.','Ready for publication. Age, private history, photo and contact details are not shown.');
+ if(!b.published&&a.linked&&!uuid(a.grant)&&a.source_revision===record.revision){
+  const grant=await backend.globalReadRpc('kx_club_fighter_manager_grant_v1',args);if(!current()||dirty)return;
+  if(grant?.active!==true&&grant?.eligible===true&&releaseReady('clubFighterDelegation20220')){
+   const attest=document.createElement('button');attest.type='button';attest.className='btn btn-ghost';attest.dataset.memberPublicationAttest='';attest.textContent=D('attest');controls.append(attest);
+   attest.onclick=async()=>{if(!current()||dirty||busy||attest.disabled)return;attest.disabled=true;const ownedLayer=section.closest('#modal-layer');let disposed=false;ownedLayer?.addEventListener('kx:modal-before-close',()=>{disposed=true;},{once:true});const delegatedLive=()=>!disposed&&!dirty&&!!ownedLayer&&ownedLayer.contains(section)&&ownedLayer.contains(form)&&(current()||ownedLayer.dataset.kxModalSuspended==='true');try{const m=await import('./sport-card-organizations.js');if(current()&&!dirty)await m.openClubFighterPublication(args.p_club,args.p_socio,null,{live:delegatedLive,refresh:()=>{setTimeout(()=>{if(current()&&!dirty)void refresh();},350);}});}catch{if(current())note.textContent=publicationText('No se pudo comprobar la publicación.','Publication status unavailable.');}finally{attest.disabled=false;}};
+  }
+ }
  const kind=a.source_current&&['sport_document','prior_verified_age'].includes(a.source_kind)?a.source_kind:(a.sport_document_ready?'sport_document':a.prior_verified_age_ready?'prior_verified_age':null);
  if(!b.published&&a.linked&&uuid(a.grant)&&kind&&a.source_revision===record.revision){
   const confirm=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.dataset.memberPublishConfirm='';confirm.append(check,document.createTextNode(publicationText(' Confirmo publicar el nombre deportivo, club, disciplina y categoría autorizados.',' I confirm publication of the authorized sporting name, club, discipline and category.')));controls.append(confirm);

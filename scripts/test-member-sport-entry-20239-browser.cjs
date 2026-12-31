@@ -82,6 +82,33 @@ try{for(const [width,height] of (process.env.KX_PENDING_ONE?[[390,844]]:[[360,80
  await page.evaluate(()=>{qa.state.session={...qa.state.session,rol:'coordinacion',roles:['coordinacion']};window.dispatchEvent(new Event('kombax-account-context-changed'));});await page.locator('[data-msr-form]').waitFor({state:'detached'});
  assert.equal(await page.evaluate(()=>qa.writes.length),2);await page.evaluate(async()=>{qa.closeModal();qa.closeModal();await qa.renderMembers();});assert.equal(await entry.count(),0);
  await page.evaluate(async()=>{qa.state.session={...qa.state.session,rol:'secretaria',roles:['secretaria']};window.UW_CONFIG.release.backendCapabilities.memberSportRecord20237=false;await qa.renderMembers();});assert.equal(await entry.count(),0);
+ // Adult member without Competidor: the private editor may record an existing public authorisation, without invoking canonical publication.
+ await page.evaluate(async({club,other})=>{
+  const {backend}=await import('/js/core/backend.js');const originalRead=backend.globalReadRpc,originalWrite=backend.globalWriteRpc;
+  window.UW_CONFIG.release.backendCapabilities.memberSportRecord20237=true;window.UW_CONFIG.release.backendCapabilities.memberSportPublication20237=true;window.UW_CONFIG.release.backendCapabilities.clubFighterDelegation20220=true;
+  const grant='30000000-0000-4000-8000-000000000033',documentId='30000000-0000-4000-8000-000000000034';
+  window.qaMemberGrant={active:false,eligible:false,writes:[]};
+  const dto={member:other,name:'DEMO adulto',private:true,canonical:false,editable:true,revision:1,record:{sporting_name:'DEMO adulto',discipline:'Boxeo',category_kg:null,fights:null,wins:null,losses:null,draws:null,no_contests:null}};
+  backend.globalReadRpc=async(n,a)=>{
+   if(a?.p_club!==club||a?.p_socio!==other)return originalRead(n,a);
+   if(n==='kx_club_member_sport_record_read_20237')return dto;
+   if(n==='kx_member_sport_transition_read_20237')return {member:other,revision:0,source_revision:1,candidate:null,enabled:true,linked:true,canonical_exists:false,grant:qaMemberGrant.active?grant:null,sport_document_ready:false,prior_verified_age_ready:false};
+   if(n==='kx_member_sport_public_status_20237')return {member:other,candidate:null,publication_revision:0,enabled:true,published:false};
+   if(n==='kx_club_fighter_manager_grant_v1')return {eligible:qaMemberGrant.eligible,active:qaMemberGrant.active,ready:false,id:qaMemberGrant.active?grant:null};
+   if(n==='kx_club_fighter_documents_v1')return [{id:documentId,kind:'DEMO',date:'2026-12-01'}];
+   throw Error('unexpected member read '+n);
+  };
+  backend.globalWriteRpc=async(n,a,guard)=>{if(a?.p_club!==club||a?.p_socio!==other)return originalWrite(n,a,guard);if(n!=='kx_club_fighter_attest_v1'||a.p_document!==documentId||a.p_confirm!==true||!guard()||!qaMemberGrant.eligible)throw Error('wrong member write');qaMemberGrant.writes.push(n);qaMemberGrant.active=true;return grant;};
+  await qa.renderMembers();
+ },{club,other});
+ await page.locator('.member-sport-record[data-id="'+other+'"]').click();await page.locator('[data-member-publication] p[role=status]').waitFor();await page.waitForFunction(()=>document.querySelector('[data-member-publication] p[role=status]')?.textContent.includes('mayoría de edad'));
+ assert.equal(await page.locator('[data-member-publication-attest]').count(),0,'ineligible subject cannot attest');assert.equal(await page.locator('[data-member-publish]').count(),0);
+ await page.evaluate(()=>{qa.closeModal();qaMemberGrant.eligible=true;});
+ await page.locator('.member-sport-record[data-id="'+other+'"]').click();await page.locator('[data-member-publication-attest]').waitFor();assert.equal(await page.locator('[data-member-publish]').count(),0);await page.locator('[data-member-publication-attest]').click();
+ const attestForm=page.locator('form').filter({has:page.locator('select[name=document]')});await attestForm.waitFor();await attestForm.locator('select[name=document]').selectOption({index:1});await attestForm.locator('input[name=confirm]').check();await attestForm.locator('button[type=submit]').click();
+ await page.waitForFunction(()=>qaMemberGrant.active===true&&document.querySelector('[data-member-publication]')&&!document.querySelector('[data-member-publication-attest]')&&document.querySelector('[data-member-publication] p[role=status]')?.textContent.includes('mayoría de edad'));
+ assert.deepEqual(await page.evaluate(()=>qaMemberGrant.writes),['kx_club_fighter_attest_v1']);assert.equal(await page.locator('[data-member-publish]').count(),0,'age evidence remains required');await page.evaluate(()=>qa.closeModal());
+ console.log('PASS member authorization route without Competitor',width+'x'+height,'eligible adult-only attestation, missing age blocks public, no canonical write');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);await context.close();console.log('PASS direct same-member sport editor',width+'x'+height,'active exact row, minor private, canonical no duplicate, form shortcut, scope change, OFF, no extra member');
  }}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
