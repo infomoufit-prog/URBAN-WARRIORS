@@ -615,7 +615,8 @@
         "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
         "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada. No requiere grupo: programa fecha/hora y de uno a doce ejercicios (comba, burpees, correr o uno propio) con duración, rondas, repeticiones e intensidad opcionales. Gestor, secretaría o coordinación pueden guardar sin monitor y asignarlo más tarde. Un monitor activo puede crear sus clases independientes propias, con su identidad fija; las asignadas por otro gestor se consultan según permiso. Puedes asociar un grupo real voluntariamente, preservando la sesión canónica. Sin grupo, es una agenda independiente, no crea matrículas, alumnos, reservas ni asistencias. Las clases normales y semanales siguen intactas. Si no aparece Personalizada, no está habilitada.",
         "En Mi Club → Clases → Temporizador de entrenamiento, usa el reloj general o el de una sesión programada o en curso, si tu rol y sesión están autorizados. No cambia la asistencia.",
-        "En una clase personalizada con un solo ejercicio y asaltos/duración explícitos, el reloj ofrece aplicar esos valores como referencia de trabajo por asalto. Comprueba descanso y alarmas voluntariamente; no modifica el plan guardado ni guarda por clase."
+        "En una clase personalizada con un solo ejercicio y asaltos/duración explícitos, el reloj ofrece aplicar esos valores como referencia de trabajo por asalto. Comprueba descanso y alarmas voluntariamente; no modifica el plan guardado ni guarda por clase.",
+        "Si se habilita expresamente Rutina de esta clase, en Mi Club → Clases → sesión exacta → Temporizador de entrenamiento puedes consultar y cargar ajustes guardados. Solo Dirección, Coordinación, Secretaría o Monitor con el alcance y permiso de edición de esa sesión pueden guardar o retirar la rutina. Un monitor asignado a una clase independiente creada por el gestor puede consultarla, no editarla. Ajustes de tiempo y alarmas separados del horario y plan: no registra asistencia, no inicia automáticamente y no se comparte entre clubes."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -647,14 +648,29 @@
           "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
         },
         {
-          "path": "web/js/modules/training.js",
-          "line": 69,
-          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e"
-        },
-        {
           "path": "web/js/core/custom-class-model.js",
           "line": 38,
           "sha256": "4a32dc3257dc17556259feca55acf697ef436dcf6ee0ac6d7f9fe9f3a8911d7e"
+        },
+        {
+          "path": "web/js/modules/training.js",
+          "line": 71,
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
+        },
+        {
+          "path": "web/js/core/class-timer-routine.js",
+          "line": 8,
+          "sha256": "28cda1575b2a5c4191a93eaf3581d8129c5b3c4174a20ad68d131434f245fb0f"
+        },
+        {
+          "path": "web/js/ui/round-timer.js",
+          "line": 51,
+          "sha256": "5c05b07b74bc0dcb1a5adeafe4cfd049ef628a6ffa9fac78892bfff25e2aa3ad"
+        },
+        {
+          "path": "review/class-timer-routine/class-routine-review.sql",
+          "line": 52,
+          "sha256": "a85bc1cac86ef71325070e7a55e907d581f2179a33942e79f17b80cbf2c802fa"
         }
       ],
       "review_status": "source_reviewed"
@@ -695,8 +711,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e",
-          "line": 27
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+          "line": 28
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -742,8 +758,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e",
-          "line": 27
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+          "line": 28
         },
         {
           "path": "web/js/modules/nutrition-20236.js",
@@ -792,8 +808,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e",
-          "line": 27
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+          "line": 28
         }
       ],
       "review_status": "source_reviewed"
@@ -1585,8 +1601,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 8,
-          "sha256": "a7893c3f942216e7da28d5f1c7bf02d04d42e7474d953d2aac981c0e7bfb75c9"
+          "line": 12,
+          "sha256": "90ddfaaa6f42057258b7b6ffced7f75329645560c95bd082c0ac88b3ea1bb602"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -4317,8 +4333,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "a7893c3f942216e7da28d5f1c7bf02d04d42e7474d953d2aac981c0e7bfb75c9",
-          "line": 599
+          "sha256": "90ddfaaa6f42057258b7b6ffced7f75329645560c95bd082c0ac88b3ea1bb602",
+          "line": 603
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4626,7 +4642,7 @@
         {
           "path": "web/js/ui/round-timer.js",
           "line": 23,
-          "sha256": "4876b2925cd1039cc668fbab079df2e06db23e9fabf5f2076dd0615857bb618a"
+          "sha256": "5c05b07b74bc0dcb1a5adeafe4cfd049ef628a6ffa9fac78892bfff25e2aa3ad"
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
@@ -4640,8 +4656,8 @@
         },
         {
           "path": "web/js/modules/training.js",
-          "line": 69,
-          "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e"
+          "line": 71,
+          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
         },
         {
           "path": "web/js/core/custom-class-model.js",
@@ -4655,8 +4671,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 604,
-          "sha256": "a7893c3f942216e7da28d5f1c7bf02d04d42e7474d953d2aac981c0e7bfb75c9"
+          "line": 607,
+          "sha256": "90ddfaaa6f42057258b7b6ffced7f75329645560c95bd082c0ac88b3ea1bb602"
         }
       ],
       "review_status": "source_reviewed"

@@ -362,6 +362,46 @@
       "defaults": {
         "federationBoutValidation20239": false
       }
+    },
+    {
+      "id": "class-timer-routine-review",
+      "gates": [
+        "classTimerRoutineNext"
+      ],
+      "defaults": {
+        "classTimerRoutineNext": false
+      },
+      "guides": [
+        "sessions"
+      ],
+      "mode": "conditional-guide",
+      "routes": [
+        "exact-group-session",
+        "exact-independent-class"
+      ],
+      "anchors": [
+        [
+          "web/js/core/class-timer-routine.js",
+          "releaseReady('classTimerRoutineNext')"
+        ],
+        [
+          "web/js/modules/training.js",
+          "createClassTimerRoutine(row"
+        ],
+        [
+          "web/js/ui/usage-help.js",
+          "routineGuideIntent(question"
+        ],
+        [
+          "review/class-timer-routine/class-routine-review.sql",
+          "insert into kx_training_timer_private.gate values(true,false)"
+        ]
+      ],
+      "tests": [
+        "review/class-timer-routine/class-routine-pg.test.mjs",
+        "review/class-timer-routine/class-routine-browser.cjs",
+        "review/class-timer-routine/class-routine-gate.test.mjs"
+      ]
     }
   ]
 }

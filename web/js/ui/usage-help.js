@@ -1,3 +1,5 @@
+import {routineGuideIntent} from '../core/class-timer-routine-model.js';
+import {customClassRole} from '../core/custom-class-model.js';
 import {fightDeskGuideIntent,fightDeskGuideAnswer} from '../core/assist-fight-desk-guide.js';
 import {openRoundTimer} from './round-timer.js';
 import {timerGuideRequest,timerGuideRoute} from '../core/round-timer.js';
@@ -600,6 +602,7 @@ async function answer(){
   const intent=classifyAssistRequest(question,{fileSelected});if(intent==='sensitive'){message(R('sensitive'));return;}
   if(activeConversation&&await activeConversation.consume(question))return;
   if(context.userId&&!publicOnly&&!context.initial&&!fileSelected){const {interclubGuideIntent,interclubGuideAnswer}=await import('../core/assist-interclub-guide-20249.js');if(!sameScope(captured))return;if(/\binterclub\b/i.test(question)&&interclubGuideIntent(question)){const {releaseReady}=await import('../core/release-readiness.js');if(!sameScope(captured))return;message(interclubGuideAnswer(question,{session:state.session,enabled:releaseReady('interclubPrivate20249'),locale:helpLocale()}));return;}}
+  if(routineGuideIntent(question,{fileSelected})){const {releaseReady}=await import('../core/release-readiness.js');if(sameScope(captured))message(TimerCopy(!customClassRole(state.session)?'routineGuideDenied':releaseReady('classTimerRoutineNext')?'routineGuideOn':'routineGuideOff'));return;}
   if(fightDeskGuideIntent(question,{fileSelected})){message(fightDeskGuideAnswer({session:state.session,locale:helpLocale()}));return;}
   if(!fileSelected&&!/\binterclub\b/i.test(question)&&(!/\bmesa de combate\b/i.test(question)||/\b(?:temporizador|cron[oó]metro|tabata|timer)\b/i.test(question))){const timer=timerGuideRequest(question);if(timer){const reply=TimerCopy(timerGuideRoute(context));const article=message(reply+' '+TimerCopy('freeTrainingNote')+(timer.needsValues?' '+TimerCopy('guideReview'):''), 'assistant','<button type="button" class="btn btn-ghost btn-sm" data-help-timer>'+esc(TimerCopy(timer.kind==='free'?'freeAction':'freeTraining'))+'</button>');const b=article.querySelector('[data-help-timer]');b.onclick=()=>{if(sameScope(captured)&&b.isConnected)openRoundTimer({kind:timer.kind,scopeId:timer.kind==='free'?'events-free':'free-training',isCurrent:()=>sameScope(captured)&&b.isConnected,initialConfig:timer.config,initialMode:timer.mode});};return;}}
 

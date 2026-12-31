@@ -251,7 +251,8 @@
         "Registra excepciones, cambios o finalización de series desde la propia sesión.",
         "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
         "En Mi Club → Clases → Temporizador de entrenamiento, usa el reloj general o el de una sesión programada o en curso, si tu rol y sesión están autorizados. No cambia la asistencia.",
-        "En una clase personalizada con un solo ejercicio y asaltos/duración explícitos, el reloj ofrece aplicar esos valores como referencia de trabajo por asalto. Comprueba descanso y alarmas voluntariamente; no modifica el plan guardado ni guarda por clase."
+        "En una clase personalizada con un solo ejercicio y asaltos/duración explícitos, el reloj ofrece aplicar esos valores como referencia de trabajo por asalto. Comprueba descanso y alarmas voluntariamente; no modifica el plan guardado ni guarda por clase.",
+        "Si se habilita expresamente Rutina de esta clase, en Mi Club → Clases → sesión exacta → Temporizador de entrenamiento puedes consultar y cargar ajustes guardados. Solo Dirección, Coordinación, Secretaría o Monitor con el alcance y permiso de edición de esa sesión pueden guardar o retirar la rutina. Un monitor asignado a una clase independiente creada por el gestor puede consultarla, no editarla. Ajustes de tiempo y alarmas separados del horario y plan: no registra asistencia, no inicia automáticamente y no se comparte entre clubes."
       ],
       "rules": [
         "Los cambios de una sesión no deben alterar indebidamente toda la serie.",

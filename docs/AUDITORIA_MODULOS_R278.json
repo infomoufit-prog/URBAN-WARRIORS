@@ -6035,24 +6035,24 @@
     },
     {
       "path": "web/js/modules/training.js",
-      "sha256": "c6e857fcab3a10912d522dfbcbe05874be4d4cc8f1ba1bf2e6ec289645b9de9e",
-      "lines": 263,
+      "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+      "lines": 265,
       "exports": [
         {
           "name": "renderSessions",
-          "line": 27
+          "line": 28
         },
         {
           "name": "renderAttendance",
-          "line": 166
+          "line": 168
         },
         {
           "name": "renderTracking",
-          "line": 238
+          "line": 240
         },
         {
           "name": "renderProgress",
-          "line": 251
+          "line": 253
         }
       ],
       "repositories": [
@@ -6064,6 +6064,7 @@
       ],
       "imports": [
         "../core/account-context.js",
+        "../core/class-timer-routine.js",
         "../core/custom-class-model.js",
         "../core/permissions.js",
         "../core/release-readiness.js",
@@ -6127,7 +6128,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "a7893c3f942216e7da28d5f1c7bf02d04d42e7474d953d2aac981c0e7bfb75c9",
+      "sha256": "90ddfaaa6f42057258b7b6ffced7f75329645560c95bd082c0ac88b3ea1bb602",
       "lines": 701
     },
     {
@@ -6156,11 +6157,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "b3af1e645f0841a15775bdd53744bf8f33308fda8b3cd1c91977adc3e9445190"
+      "sha256": "715bdac8ecfc5c44ef3a431ee9fa96afd96ac79f1589f04023baf5d247ddb562"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "b3af1e645f0841a15775bdd53744bf8f33308fda8b3cd1c91977adc3e9445190"
+      "sha256": "715bdac8ecfc5c44ef3a431ee9fa96afd96ac79f1589f04023baf5d247ddb562"
     }
   ]
 }
