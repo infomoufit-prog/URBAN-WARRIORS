@@ -141,6 +141,25 @@ try{
  await raceCase('two organizers race to confirm same bout',()=>decide('confirm',0,null,'events',g),()=>decision2('confirm',0),/PROPOSAL_STALE/);
  await raceCase('two organizers race to produce dual history proposal',()=>decide('propose',1,null,'events',g),()=>decision2('propose',1),/PROPOSAL_ALREADY_PENDING/);
  const counts=(await db.query("select (select count(*)::int from kx_mesa_proposal_review.results where source='events' and fight=$1) as r,(select count(*)::int from kx_mesa_proposal_review.pairs where source='events' and fight=$1) as p",( [g]))).rows[0];assert.deepEqual(counts,{r:1,p:1});
- console.log(n+' checks, including 3 genuine loopback races. No remote database.');
+ const h=id(310),i=id(311);
+ await db.query("insert into kombax_evento_combates_publicos(id,evento_id,participante_a_id,participante_b_id,tatami_ring,estado,resultado_estado,disciplina,orden) values($1,$3,$4,$5,'Ring A','confirmado','pendiente','Prueba',3),($2,$3,$4,$5,' ring a ','programado','pendiente','Prueba',4)",[h,i,event,r,b]);
+ await raceCase('two physical sessions race to start different bouts on same normalized ring',()=>rpc('events','start',{fight:h,revision:0,request:id(++seq),decision:null}),()=>rpc2('start',{fight:i,revision:0,request:id(++seq),decision:null}),/one_live/);
+ await secondConnection.query("set demo.actor='"+a+"'");
+ const sameRequest=id(++seq),samePayload={fight:h,revision:1,request:sameRequest,decision:'draw'};
+ await db.exec('BEGIN');let replayAttempt;
+ try {
+  const first=await rpc('events','finish',samePayload);
+  replayAttempt=rpc2('finish',samePayload).then(x=>x.rows[0].v,e=>{throw e});
+  assert(await waitForLock(db,secondConnection),'Expected same-actor replay to wait for first commit');await db.exec('COMMIT');
+  const second=await replayAttempt;assert.deepEqual(second.confirmed,first.confirmed);
+  const c0=(await db.query('select count(*)::int as n from kx_mesa_review.receipts where actor=$1 and request=$2',[a,sameRequest])).rows[0];assert.equal(c0.n,1);
+  n++;console.log('PASS two simultaneous identical requests return one committed receipt');
+ }catch(e){await db.exec('ROLLBACK').catch(()=>{});if(replayAttempt)await replayAttempt.catch(()=>{});throw e}
+ const activate=await readFile(new URL('./desk-activation-checklist.sql',import.meta.url),'utf8'),rollback=await readFile(new URL('./desk-rollback-checklist.sql',import.meta.url),'utf8');
+ await check('real PostgreSQL activation without approval fails closed',async()=>{await assert.rejects(db.exec(activate),/MESA_ACTIVATION_NOT_APPROVED/);await db.exec('ROLLBACK')});
+ await check('real PostgreSQL exact rollback review leaves both gates unchanged',async()=>{await db.exec(rollback);assert.equal((await db.query('select enabled from kx_mesa_review.gate')).rows[0].enabled,true);assert.equal((await db.query('select enabled from kx_mesa_proposal_review.config')).rows[0].enabled,true)});
+ // Simulate the authorized recovery COMMIT in this disposable database only.
+ await check('real PostgreSQL synthetic committed rollback closes access without removing data',async()=>{await db.exec(rollback.replace(/ROLLBACK;\s*$/,'COMMIT;'));assert.equal((await db.query('select enabled from kx_mesa_review.gate')).rows[0].enabled,false);assert.equal((await db.query('select enabled from kx_mesa_proposal_review.config')).rows[0].enabled,false);await assert.rejects(rpc(),/MESA_DENIED/);await assert.rejects(decide('revoke',1,null,'events',g),/PROPOSAL_DENIED/);assert.equal((await db.query("select count(*)::int as n from kx_mesa_proposal_review.pairs where source='events' and fight=$1",[g])).rows[0].n,1)});
+ console.log(n+' checks, including 5 genuine loopback races and guarded rollback. No remote database.');
 }finally{await db.close();}
 
