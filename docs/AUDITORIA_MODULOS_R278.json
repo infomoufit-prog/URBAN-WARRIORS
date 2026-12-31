@@ -1018,8 +1018,8 @@
     },
     {
       "path": "web/js/modules/enrollment-sheet-admin.js",
-      "sha256": "d9a9750c0496914439642001b7733a643b581384331107ad74f77ae8b4da46c1",
-      "lines": 179,
+      "sha256": "6aa568584a0d07c78e97d85a474f4e2307f5b07e52a667bc5a6dd984cf115185",
+      "lines": 181,
       "exports": [
         {
           "name": "enrollmentSheetAllowed",
@@ -1027,11 +1027,11 @@
         },
         {
           "name": "openEnrollmentSheet",
-          "line": 93
+          "line": 101
         },
         {
           "name": "mountEnrollmentSheetArchive",
-          "line": 147
+          "line": 156
         }
       ],
       "repositories": [],
