@@ -1,0 +1,134 @@
+-- REVIEW ONLY. Exact Chus QA tenant. No automatic activation/data writes.
+-- The Owner must call the RPC with a fresh AAL2 authenticated session.
+begin;
+create schema if not exists kx_qa_enterprise_private;
+revoke all on schema kx_qa_enterprise_private from public,anon,authenticated,service_role;
+create table if not exists kx_qa_enterprise_private.audit_20248 (
+ id uuid primary key default gen_random_uuid(), club_id uuid not null,
+ benefit_id uuid not null, actor uuid not null, old_plan text not null,
+ new_plan text not null, changed_at timestamptz not null default now(), note text not null
+);
+alter table kx_qa_enterprise_private.audit_20248 enable row level security;
+revoke all on kx_qa_enterprise_private.audit_20248 from public,anon,authenticated,service_role;
+
+create or replace function public.app_kx_chus_qa_enterprise_20248(p_club uuid,p_enable boolean,p_confirm boolean,p_note text)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+ c constant uuid:='__QA_CLUB_UUID__';
+ b_id constant uuid:='__QA_BENEFIT_UUID__';
+ b kombax_commercial.plan_benefits_r97; a uuid:=auth.uid(); target text;
+begin
+ if a is null or coalesce(auth.jwt()->>'aal','')<>'aal2' or not coalesce(public.app_kombax_es_platform_admin_v055(),false) then raise exception 'OWNER_AAL2_REQUIRED' using errcode='42501';end if;
+ if p_club is distinct from c or p_enable is null or p_confirm is distinct from true or char_length(trim(coalesce(p_note,''))) not between 5 and 500 then raise exception 'QA_GRANT_INVALID';end if;
+ if not exists(select 1 from public.clubes where id=c and activo and nombre='__QA_CLUB_NAME__') or not exists(select 1 from public.kombax_solicitudes_alta where club_id=c and tipo='club' and estado='verified') then raise exception 'QA_TENANT_NOT_VERIFIED';end if;
+ perform pg_advisory_xact_lock(hashtextextended(c::text,20248));
+ select * into b from kombax_commercial.plan_benefits_r97 where id=b_id and subject_type='club' and subject_id=c for update;
+ if not found or b.benefit_code<>'PILOT_ACCESS' or b.source<>'__QA_BENEFIT_SOURCE__' or b.starts_at<>'__QA_START_UTC__'::timestamptz or b.ends_at<>'__QA_END_UTC__'::timestamptz or b.starts_at>now() or b.ends_at<=now() or b.plan_code not in ('premium','enterprise') then raise exception 'QA_BENEFIT_CHANGED';end if;
+ if (select count(*) from kombax_commercial.plan_benefits_r97 where subject_type='club' and subject_id=c and starts_at<=now() and ends_at>now())<>1 then raise exception 'QA_BENEFIT_CONFLICT';end if;
+ target:=case when p_enable then 'enterprise' else 'premium' end;
+ if p_enable and (exists(select 1 from public.kombax_showcase_elementos i join public.kombax_showcase_marcas m on m.id=i.marca_id where m.club_id=c and i.commerce_enabled)
+   or exists(select 1 from public.kombax_eventos_publicos where creador_club_id=c and (ticketing_enabled or ticketing_mode<>'none'))
+   or exists(select 1 from kombax_payments.connected_accounts where (club_id=c or (subject_type='club' and subject_id=c)) and (charges_enabled or payouts_enabled))
+   or exists(select 1 from public.kombax_evento_entidades ea join public.kombax_eventos_publicos e on e.id=ea.evento_id where e.creador_club_id=c and ea.puede_gestionar and ea.estado='aceptada' and not exists(select 1 from public.app_kombax_eventos_social_subject_v160(ea.social_profile_id) s where s.sujeto_tipo='club' and s.sujeto_id=c))
+   or exists(select 1 from public.kombax_showcase_gestores g join public.kombax_showcase_marcas m on m.id=g.marca_id where m.club_id=c and g.activo and not exists(select 1 from public.miembros_club mc where mc.club_id=c and mc.perfil_id=g.perfil_id and mc.activo))
+   or exists(select 1 from kombax_payments.event_ticket_orders where seller_subject_type='club' and seller_subject_id=c)
+   or exists(select 1 from kombax_payments.showcase_orders o join public.kombax_showcase_marcas m on m.id=o.seller_provider_id where m.club_id=c)) then raise exception 'QA_LIVE_COMMERCE_PRESENT';end if;
+ if b.plan_code<>target then
+  update kombax_commercial.plan_benefits_r97 set plan_code=target where id=b_id;
+  insert into kx_qa_enterprise_private.audit_20248(club_id,benefit_id,actor,old_plan,new_plan,note) values(c,b_id,a,b.plan_code,target,trim(p_note));
+ end if;
+ return jsonb_build_object('ok',true,'club_id',c,'plan_code',target,'ends_at',b.ends_at,'billing_activation_performed',false,'sandbox_only',true);
+end $$;
+revoke all on function public.app_kx_chus_qa_enterprise_20248(uuid,boolean,boolean,text) from public,anon,authenticated,service_role;
+grant execute on function public.app_kx_chus_qa_enterprise_20248(uuid,boolean,boolean,text) to authenticated;
+
+-- Read-only server binding; never expose eligibility to non-Owner or AAL1.
+create or replace function public.app_kx_chus_qa_enterprise_status_20248(p_club uuid)
+returns jsonb language plpgsql stable security definer set search_path='' as $status$
+declare c constant uuid:='__QA_CLUB_UUID__'; b_id constant uuid:='__QA_BENEFIT_UUID__'; b kombax_commercial.plan_benefits_r97;
+begin
+ if auth.uid() is null or coalesce(auth.jwt()->>'aal','')<>'aal2' or not coalesce(public.app_kombax_es_platform_admin_v055(),false) then raise exception 'OWNER_AAL2_REQUIRED' using errcode='42501';end if;
+ if p_club is distinct from c then return jsonb_build_object('eligible',false);end if;
+ if not exists(select 1 from public.clubes where id=c and activo and nombre='__QA_CLUB_NAME__') or not exists(select 1 from public.kombax_solicitudes_alta where club_id=c and tipo='club' and estado='verified') then return jsonb_build_object('eligible',false);end if;
+ select * into b from kombax_commercial.plan_benefits_r97 where id=b_id and subject_type='club' and subject_id=c;
+ if not found or b.benefit_code<>'PILOT_ACCESS' or b.source<>'__QA_BENEFIT_SOURCE__' or b.starts_at<>'__QA_START_UTC__'::timestamptz or b.ends_at<>'__QA_END_UTC__'::timestamptz or b.starts_at>now() or b.ends_at<=now() or b.plan_code not in ('premium','enterprise') then return jsonb_build_object('eligible',false);end if;
+ if (select count(*) from kombax_commercial.plan_benefits_r97 where subject_type='club' and subject_id=c and starts_at<=now() and ends_at>now())<>1 then return jsonb_build_object('eligible',false);end if;
+ return jsonb_build_object('eligible',true,'club_id',c,'plan_code',b.plan_code,'ends_at',b.ends_at,'billing_activation_performed',false,'sandbox_only',true);
+end $status$;
+revoke all on function public.app_kx_chus_qa_enterprise_status_20248(uuid) from public,anon,authenticated,service_role;
+grant execute on function public.app_kx_chus_qa_enterprise_status_20248(uuid) to authenticated;
+
+-- Permanent safety fences for this exact DEMO tenant, independent of plan and availability.
+create or replace function kx_qa_enterprise_private.event_guard_20248()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare c constant uuid:='__QA_CLUB_UUID__';
+begin
+ if tg_op='UPDATE' and (old.creador_club_id=c or new.creador_club_id=c) and old.creador_club_id is distinct from new.creador_club_id then raise exception 'QA_TENANT_IMMUTABLE';end if;
+ if new.creador_club_id is distinct from c then return new;end if;
+ if new.creador_tipo is distinct from 'club' or coalesce(new.ticketing_enabled,false) or coalesce(new.ticketing_mode,'none')<>'none' then raise exception 'QA_LIVE_TICKETING_DISABLED';end if;
+ if new.estado='publicado' and new.visibilidad is distinct from 'invitacion' then
+  if tg_op='INSERT' then raise exception 'QA_PUBLIC_PROMOTION_DISABLED';end if;
+  if old.creador_club_id is distinct from c or old.estado is distinct from new.estado or old.visibilidad is distinct from new.visibilidad then raise exception 'QA_PUBLIC_PROMOTION_DISABLED';end if;
+ end if;
+ return new;
+end $$;
+create or replace function kx_qa_enterprise_private.item_guard_20248()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare c constant uuid:='__QA_CLUB_UUID__'; prior boolean:=false; current_test boolean;
+begin
+ if tg_op='UPDATE' then prior:=exists(select 1 from public.kombax_showcase_marcas where id=old.marca_id and club_id=c);end if;
+ current_test:=exists(select 1 from public.kombax_showcase_marcas where id=new.marca_id and club_id=c);
+ if tg_op='UPDATE' and (prior or current_test) and old.marca_id is distinct from new.marca_id then raise exception 'QA_TENANT_IMMUTABLE';end if;
+ if current_test and coalesce(new.commerce_enabled,false) then raise exception 'QA_LIVE_COMMERCE_DISABLED';end if;
+ return new;
+end $$;
+create or replace function kx_qa_enterprise_private.provider_guard_20248()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare c constant uuid:='__QA_CLUB_UUID__';
+begin
+ if (old.club_id=c or new.club_id=c) and (old.club_id is distinct from new.club_id or old.sujeto_tipo is distinct from new.sujeto_tipo or old.perfil_directo_id is distinct from new.perfil_directo_id) then raise exception 'QA_TENANT_IMMUTABLE';end if;
+ return new;
+end $$;
+create or replace function kx_qa_enterprise_private.event_delegate_guard_20248()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare c constant uuid:='__QA_CLUB_UUID__';
+begin
+ if coalesce(new.puede_gestionar,false) and new.estado='aceptada' and exists(select 1 from public.kombax_eventos_publicos e where e.id=new.evento_id and e.creador_club_id=c)
+ and not exists(select 1 from public.app_kombax_eventos_social_subject_v160(new.social_profile_id) s where s.sujeto_tipo='club' and s.sujeto_id=c) then raise exception 'QA_EXTERNAL_MANAGER_DISABLED';end if;
+ return new;
+end $$;
+create or replace function kx_qa_enterprise_private.provider_delegate_guard_20248()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare c constant uuid:='__QA_CLUB_UUID__';
+begin
+ if new.activo and exists(select 1 from public.kombax_showcase_marcas m where m.id=new.marca_id and m.club_id=c)
+ and not exists(select 1 from public.miembros_club mc where mc.club_id=c and mc.perfil_id=new.perfil_id and mc.activo) then raise exception 'QA_EXTERNAL_MANAGER_DISABLED';end if;
+ return new;
+end $$;
+revoke all on function kx_qa_enterprise_private.event_guard_20248(),kx_qa_enterprise_private.item_guard_20248(),kx_qa_enterprise_private.provider_guard_20248(),kx_qa_enterprise_private.event_delegate_guard_20248(),kx_qa_enterprise_private.provider_delegate_guard_20248() from public,anon,authenticated,service_role;
+drop trigger if exists kx_chus_qa_event_20248 on public.kombax_eventos_publicos;
+create trigger kx_chus_qa_event_20248 before insert or update on public.kombax_eventos_publicos for each row execute function kx_qa_enterprise_private.event_guard_20248();
+drop trigger if exists kx_chus_qa_item_20248 on public.kombax_showcase_elementos;
+create trigger kx_chus_qa_item_20248 before insert or update on public.kombax_showcase_elementos for each row execute function kx_qa_enterprise_private.item_guard_20248();
+drop trigger if exists kx_chus_qa_provider_20248 on public.kombax_showcase_marcas;
+create trigger kx_chus_qa_provider_20248 before update on public.kombax_showcase_marcas for each row execute function kx_qa_enterprise_private.provider_guard_20248();
+drop trigger if exists kx_chus_qa_event_delegate_20248 on public.kombax_evento_entidades;
+create trigger kx_chus_qa_event_delegate_20248 before insert or update on public.kombax_evento_entidades for each row execute function kx_qa_enterprise_private.event_delegate_guard_20248();
+drop trigger if exists kx_chus_qa_provider_delegate_20248 on public.kombax_showcase_gestores;
+create trigger kx_chus_qa_provider_delegate_20248 before insert or update on public.kombax_showcase_gestores for each row execute function kx_qa_enterprise_private.provider_delegate_guard_20248();
+-- Revoke explicit QA provider delegation when the actor ceases to be an active
+-- member of this exact tester tenant; this avoids stale external club access.
+create or replace function kx_qa_enterprise_private.member_leave_guard_20248()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare c constant uuid:='__QA_CLUB_UUID__';
+begin
+ if old.club_id=c and not exists(select 1 from public.miembros_club mc where mc.club_id=c and mc.perfil_id=old.perfil_id and mc.activo) then
+  update public.kombax_showcase_gestores g set activo=false
+  where g.perfil_id=old.perfil_id and g.activo and exists(select 1 from public.kombax_showcase_marcas m where m.id=g.marca_id and m.club_id=c);
+ end if;
+ return null;
+end $$;
+revoke all on function kx_qa_enterprise_private.member_leave_guard_20248() from public,anon,authenticated,service_role;
+drop trigger if exists kx_chus_qa_membership_guard_20248 on public.miembros_club;
+create trigger kx_chus_qa_membership_guard_20248 after update or delete on public.miembros_club for each row execute function kx_qa_enterprise_private.member_leave_guard_20248();
+commit;
