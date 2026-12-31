@@ -13,11 +13,20 @@ let checks=0;const ok=(x,m)=>{assert.ok(x,m);checks++;};
 try{
 for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],[390,844],[430,932],[844,390],[768,1024],[1280,900]])){
  const f=await makeNutritionFixture({forceCivilMismatch:true}),{db,act,q,id,A,B,MIN,COACH,C,D,M,OM,YM,COMP,CP,PREP,PREP2}=f;
- const page=await launch.newPage({viewport:{width,height},locale:'es-ES',acceptDownloads:true,serviceWorkers:'block'});let actor=A,external=0,downloads=0,nutritionCalls=0;page.on('download',()=>downloads++);
+ const page=await launch.newPage({viewport:{width,height},locale:'es-ES',acceptDownloads:true,serviceWorkers:'block'});let actor=A,external=0,downloads=0,nutritionCalls=0,holderReads=0,sportEligibilityReads=0;const unexpectedRpc=[];page.on('download',()=>downloads++);
  await page.context().addInitScript(()=>{window.print=()=>{document.documentElement.dataset.qaPrint='yes';};});
  try{
- await page.exposeFunction('nutritionSql',async(name,args)=>{
-  nutritionCalls++;const match=/^app_kx_nutrition_([a-z_]+)_20236$/.exec(name);assert.ok(match&&rpcArgs[match[1]]);
+ await page.exposeFunction('nutritionSql',async(name,args,sessionActor)=>{
+  if(name==='kx_sport_id_eligibility_v1'){
+   if(actor!==A||sessionActor!==A||Object.keys(args).length!==0){unexpectedRpc.push(name+':scope');throw Error('wrong Sport ID eligibility scope');}
+   sportEligibilityReads++;return {can_request:false,profiles:[]};
+  }
+  if(name==='kx_member_sport_enrollment_holder_status_20247'){
+   if(actor!==A||sessionActor!==A||args.p_club!==C||args.p_socio!==M||Object.keys(args).sort().join(',')!=='p_club,p_socio'){unexpectedRpc.push(name+':scope:'+JSON.stringify({actor:actor===A,session:sessionActor===A,club:args.p_club===C,member:args.p_socio===M,keys:Object.keys(args)}));throw Error('wrong enrollment holder scope');}
+   holderReads++;return {can_sign:false,record:null};
+  }
+  const match=/^app_kx_nutrition_([a-z_]+)_20236$/.exec(name);if(!match||!rpcArgs[match[1]]){unexpectedRpc.push(name);throw Error('unexpected RPC');}
+  nutritionCalls++;
   const keys=rpcArgs[match[1]],values=keys.map(k=>k==='p_data'?JSON.stringify(args[k]):args[k]??null),params=keys.map((k,i)=>'$'+(i+1)+(k==='p_data'?'::jsonb':'')).join(',');
   await act(actor);return q('public.'+name+'('+params+')',values);
  });
@@ -33,12 +42,12 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
   function session(a,role='alumno',club=C){
    state.session={id:a,club_id:club,scope:club?'club':'kombax',rol:role,roles:[role],nombre:'DEMO',club:club?{id:club,nombre:'Club DEMO'}:null};client.session={user:{id:a},access_token:'DEMO-only'};state.selectedSocioId=M;document.getElementById('app').innerHTML='<main id="main-view"></main>';window.dispatchEvent(new Event('kombax-identity-changed'));
   }
-  client.rpc=async(name,args)=>window.nutritionSql(name,args);
+  client.rpc=async(name,args)=>window.nutritionSql(name,args,state.session?.id);
   window.qa={session,gate:value=>{window.UW_CONFIG.release.backendCapabilities.nutrition20236=value;},managed:()=>renderManagedProfileHub(CP),portal:renderPortalProfile,prep:()=>renderCompetitionPreparation({socioId:M,clubId:C}),monitor:renderMembers,diary:(kind,i)=>openNutritionDiary({kind,id:i}),coach:()=>openNutritionCoachReports({clubId:C,kind:'member',id:M}),close:closeModal};
   session(A);
  },{A,B,C,D,M,OM,MIN,YM,COACH,COMP,CP,PREP,PREP2});
  // Default OFF: no dead UI or hidden direct nutrition calls; previous shortcuts intact.
- await page.evaluate(()=>window.qa.portal());ok(await page.locator('#portal-nutrition').count()===0,'nutrition default off in member profile');
+ await page.evaluate(()=>window.qa.portal());ok(await page.locator('#portal-nutrition').count()===0,'nutrition default off in member profile');ok(holderReads===1&&sportEligibilityReads===1&&unexpectedRpc.length===0&&nutritionCalls===0,'only own scoped enrollment status and Sport ID eligibility reads, no nutrition RPC when OFF '+JSON.stringify({holderReads,sportEligibilityReads,nutritionCalls,unexpectedRpc}));
  await page.evaluate(({M})=>window.qa.diary('member',M),{M});ok(nutritionCalls===0,'direct diary gate blocks RPC');
  await page.evaluate(()=>window.qa.prep());await page.locator('[data-kx-prep-open]').first().click();ok(await page.locator('#kx-prep-nutrition').count()===0,'nutrition off in preparation');
  await page.evaluate(COACH=>window.qa.session(COACH,'monitor'),COACH);await page.evaluate(()=>window.qa.monitor());ok(await page.locator('[data-nut-coach-member]').count()===0,'nutrition off in monitor members');
@@ -110,7 +119,7 @@ for(const [width,height] of (process.env.KX_NUT_TEST_ONE?[[390,844]]:[[360,800],
  await page.evaluate(()=>window.qa.close());await page.evaluate(()=>window.qa.close());actor=MIN;await page.evaluate(({MIN,C})=>window.qa.session(MIN,'alumno',C),{MIN,C});await page.evaluate(YM=>window.qa.diary('member',YM),YM);await page.getByText('Disponible inicialmente para mayores de 18 años con cuenta vinculada.').waitFor();ok(await page.locator('[data-nut-consent]').count()===0,'minor denied');
  await page.evaluate(()=>window.qa.close());actor=COMP;await page.evaluate(COMP=>window.qa.session(COMP,'kombax',null),COMP);await page.evaluate(()=>window.qa.managed());ok(JSON.stringify(await page.locator('.kx-managed-quick [data-module]').evaluateAll(xs=>xs.map(n=>n.dataset.module)))===JSON.stringify(['sport_card','preparation','nutrition','training_timer','my_licenses'])&&await page.locator('.kx-personal-sidebar [data-module=discovery_availability]').count()===1&&await page.locator('.kx-personal-sidebar [data-module=nutrition]').count()===1,'nutrition ON retains exactly five approved shortcuts, with Nutrition and Discovery in the sidebar');await page.locator('.kx-managed-hub [data-module=nutrition]').first().click();await page.locator('[data-nut-consent]').check();await page.locator('[data-nut-action=consent]').click();await page.locator('[data-nut-action=add-meal]').waitFor();ok(await page.getByText(/Arroz DEMO/).count()===0,'competitor own standalone scope');
  ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2&&Array.from(document.querySelectorAll('.nut-card')).every(c=>c.scrollWidth<=c.clientWidth+2)),'responsive no overflow');
- ok(external===0,'no external network');
+ ok(external===0,'no external network');ok(unexpectedRpc.length===0&&holderReads===2&&sportEligibilityReads===2,'two exact holder and personal eligibility reads; no unrelated RPCs '+JSON.stringify({holderReads,sportEligibilityReads,unexpectedRpc}));
  console.log('PASS',width,'portal member, SQL persistence, goals hidden, canonical prep, monitor grant/revoke, PDF preview/download, age/competitor scope, no outside network');
  }finally{await page.close();await db.close();}
 }

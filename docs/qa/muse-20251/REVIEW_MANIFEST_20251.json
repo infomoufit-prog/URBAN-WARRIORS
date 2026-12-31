@@ -72,8 +72,40 @@
     "native_holder_views": 6,
     "deno_exact_closures": 5,
     "legacy_test_debt": "RC4 old onboarding and prefreeze 20048 old public-profile literals remain inherited outside current gate, no false PASS; two requested core coverage debts registered and pass.",
-    "physical_pwa": "not certified; camera/OTP/push/correo/Stripe external remain pending, no gate enabled"
+    "physical_pwa": "not certified; camera/OTP/push/correo/Stripe external remain pending, no gate enabled",
+    "test_only_successor": {
+      "failed_ci_prior": "53041136092 browser failed on stale hidden duplicate launch selector; cumulative exact PASS 413/0 and R79 5382/0",
+      "local_full_browser_pipeline_commands": 106,
+      "contiguous_ranges": {
+        "timer": 1,
+        "mesa": 25,
+        "photo": 24,
+        "integrator": 32,
+        "finance": 24
+      },
+      "all_exit_zero_after_three_corrections": true,
+      "changed_tests": [
+        "scripts/test-round-timer-browser.cjs exactly one currently visible entry, center hit, five widths; retains Timer and Assist checks",
+        "scripts/test-showcase-assist-recovery-browser.cjs four distinct no-contact/no-send/no-buy/no-free-text-storage checks, seven widths, all original isolation checks",
+        "scripts/test-private-nutrition-20236-browser.mjs scoped read-only holder status plus personal eligibility exact actor/args, separate counters, zero nutrition when OFF, unknown RPC denied, six widths/221 browser-to-SQL checks"
+      ],
+      "no_runtime_changes": true,
+      "local_logs_sha256": {
+        "timer": "a17fd054d860e697eafd303f2eae53f663d713791c7c98ffd52fbc4559cb9fb0",
+        "showcase": "d5bf16d334403dfa1b6a622537bece92d6e1b44bf6168cc1148d2711072649ae",
+        "nutrition": "e17f759d171a6140fc621416f25fa49e6ed2b31f1adad72ba8340cfcc4d2cc69",
+        "mesa": "d92d6c45771a18e19ddc8a923c8c47dd912a0e721da659e5867ac35f1c14f19a",
+        "photo": "10005496a2b5ea1491ca40e5e00dcd471129b46f43679ddef187d038dbb8c1aa",
+        "finance": "d76b6d80907cebca98d38155bcbf567d56b7bb0b1d77faef5a19418f8ac096ba",
+        "integrator_initial": "a1129384a5771ac48c71edd06a5672fcf6be3678b2df8663b65faaf17a8f9c7a",
+        "integrator_suffix": "5ddcec52fd16b3b0437fd50fba1c35316c68bc0b5f27ce2bceb8168ba2a17341",
+        "cumulative": "af4dddd7c97a766f5b511e1d2099ff5f4085ec3b36a9feca117beb4aced7c772"
+      },
+      "local_cumulative": 413,
+      "deferred": 0
+    }
   },
+  "previous_candidate_same_runtime": "e6dcdb6b93a2c4002693336627a93bdef591dbfd",
   "edge_source_closures": {
     "health": [
       {
@@ -1657,7 +1689,7 @@
     },
     {
       "path": "scripts/test-private-nutrition-20236-browser.mjs",
-      "sha256": "030168a58fc047006d2530f25db10a2a11004100e38a15151b4e29950cefad7a"
+      "sha256": "f3f98ca5f469c6fc62c0aaae04c700498e25dbb49ebca43c019c61a9070db25f"
     },
     {
       "path": "scripts/test-public-entry-ux-20251-browser.cjs",
@@ -1677,7 +1709,7 @@
     },
     {
       "path": "scripts/test-round-timer-browser.cjs",
-      "sha256": "35662b9128fd4b0d811a379974306d74c7983188baaae652507e9f7f054cf7f6"
+      "sha256": "6dad58e2ae06f7372c2a0b16a80009c2bb24f120fed19845d2e0a811039fc8de"
     },
     {
       "path": "scripts/test-round-timer-model.mjs",
@@ -1689,7 +1721,7 @@
     },
     {
       "path": "scripts/test-showcase-assist-recovery-browser.cjs",
-      "sha256": "6c27ef434a89d9d79adc8ad8ab20ecdd3f1d62ddc9b98167ff5c8b925703a276"
+      "sha256": "11bbbc5e39ce1a8d320b5a06e203ad4cac86a3f9e283725b25db36ee3624575b"
     },
     {
       "path": "scripts/test-showcase-demo-practice-20250-browser.mjs",
