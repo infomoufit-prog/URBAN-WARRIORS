@@ -4,9 +4,15 @@ import {enrollmentSections,enrollmentSignatureDetails,signatureValid,dateES} fro
 
 // Institutional layout A. Preserve record, exact legal copy, signature and evidence contract.
 export async function enrollmentSheetPdf(record){
- const s=record?.snapshot;if(!s||!['ES-20235.1','ES-20235.2'].includes(s.version))throw Error('ENROLLMENT_SHEET_VERSION');
+ const s=record?.snapshot;if(!s||!['ES-20235.1','ES-20235.2','ES-20235.3'].includes(s.version))throw Error('ENROLLMENT_SHEET_VERSION');
  const signed=record.state==='signed'&&record.signer&&record.evidence_hash&&signatureValid(record.strokes);
  if(record.state==='signed'&&!signed)throw Error('ENROLLMENT_SHEET_INTEGRITY');
+ const sportScope=s.version==='ES-20235.3';
+ if(sportScope){
+  const flags=['sport_fiche_public','sport_fiche_portrait_private','sport_fiche_portrait_public'];
+  if(s.minor!==false||!['sport_fiche_notice','sport_private_portrait_notice','sport_portrait_notice'].every(k=>typeof s[k]==='string'&&s[k].length>40)||s.sport_destination!=='Descubrir (acceso sin registro)'||!['ES-20235.1','ES-20235.2'].includes(s.private_card_version))throw Error('ENROLLMENT_SHEET_INTEGRITY');
+  if(signed&&(!flags.every(k=>typeof record.signer[k]==='boolean')||(record.signer.sport_fiche_portrait_public&&(!record.signer.sport_fiche_public||!record.signer.sport_fiche_portrait_private))))throw Error('ENROLLMENT_SHEET_INTEGRITY');
+ }
  const draftLabel=Object.hasOwn(record,'link_active')?C.draftWatermark:C.draft;
  const {PDFDocument,StandardFonts}=await import('../../assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs');
  const pdf=await PDFDocument.create();pdf.setTitle(s.title);pdf.setProducer('KOMBAX');const when=new Date(record.signed_at||record.prepared_at||0);if(Number.isFinite(when.valueOf())){pdf.setCreationDate(when);pdf.setModificationDate(when);}
@@ -71,6 +77,15 @@ export async function enrollmentSheetPdf(record){
  section(4,sections[3][0]);body(sections[3][1]);
  const detail=enrollmentSignatureDetails(record);
  section(5,sections[5][0]);grid(detail.slice(4,6));body(sections[5][1].slice(2));
+ if(sportScope){
+  // The legal notices and choices are printed from the sealed snapshot and signer.
+  // Pending documents never display consent (even if stale client fields exist).
+  for(const [notice,key] of [[s.sport_private_portrait_notice,'sport_fiche_portrait_private'],[s.sport_fiche_notice,'sport_fiche_public'],[s.sport_portrait_notice,'sport_fiche_portrait_public']]){
+   const value=signed?(record.signer[key]?C.yes:C.no):C.notChosen;
+   paragraph(notice,10,false,ink,0,{gap:2,keepNext:true});
+   paragraph(value,10,true,jade,9,{gap:6});
+  }
+ }
  section(6,sections[4][0]);body(sections[4][1]);
  const signatureStart=blocks.length;
  section(7,C.signature);paragraph(signed?s.signature_notice:C.pendingSignatureNotice,9.3,false,ink,0,{gap:5});
