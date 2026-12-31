@@ -1008,8 +1008,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 669,
-          "sha256": "5bfa108d5b00ba394ff38c41df02ae11535afe1ecc13441bb1f271ef5cdb53a1"
+          "line": 684,
+          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
         }
       ],
       "review_status": "source_reviewed"
@@ -2470,7 +2470,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 176,
-          "sha256": "5bfa108d5b00ba394ff38c41df02ae11535afe1ecc13441bb1f271ef5cdb53a1"
+          "sha256": "16d1a0d912e7d7dd2b64fbbbaae532c5ecdf9617f34d351d71c42f111e09cab8"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
