@@ -1018,8 +1018,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 705,
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
+          "line": 710,
+          "sha256": "1a225285b4cffef3e971e28221a3000d88e4164a4273cd215258f263310d295c"
         }
       ],
       "review_status": "source_reviewed"
@@ -1515,12 +1515,13 @@
       "id": "supplement-20232-016",
       "guide_id": "profile-federation",
       "title": "Renovar licencias federativas y revisar documentos",
-      "keywords": "renovar licencia federados temporada caducada licencia club próximo vencimiento",
+      "keywords": "renovar licencia federados temporada caducada licencia club próximo vencimiento emitir licencia federativa expedicion aprobar licencia revisar solicitud",
       "meaning": "La renovación de una licencia parte de su expediente y temporada. Un borrador o solicitud no constituye una licencia vigente ni un cobro.",
       "steps": [
         "Selecciona temporada y expediente autorizado.",
         "Revisa datos, requisitos y duplicados.",
-        "Comprueba si el resultado queda pendiente de revisión o validado."
+        "Comprueba si el resultado queda pendiente de revisión o validado.",
+        "Mi Federación → Licencias: localiza la solicitud y abre Revisar licencia sólo si aparece con tu permiso. Revisar, aprobar o activar una licencia no equivale a proponer una tasa."
       ],
       "checks": [
         "No afirmes licencia aprobada sin estado confirmado por la Federación."
@@ -1530,6 +1531,11 @@
           "path": "web/js/modules/federation-renewals.js",
           "line": 11,
           "sha256": "b0fd16089ebb8b910bb0ab619d5a13626791e2003db4cd6345a5f6cd5a7facf7"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -1543,7 +1549,8 @@
       "steps": [
         "Comprueba relación de afiliación, importe y periodo.",
         "Revisa quién debe aceptar o rechazar.",
-        "Consulta el estado final antes de generar otro trámite."
+        "Consulta el estado final antes de generar otro trámite.",
+        "Si la pregunta es emitir o revisar una licencia, abre Mi Federación → Licencias y el expediente autorizado; la propuesta de tasa es una operación distinta."
       ],
       "checks": [
         "No crees deuda ni factura fiscal por una mera propuesta."
@@ -1553,6 +1560,11 @@
           "path": "web/js/modules/federation-finance.js",
           "line": 13,
           "sha256": "0f1257084d364819cd1261a1bc3159d2dfb277f02e7ed3ff84678aac8ddcd65f"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -2488,8 +2500,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 188,
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
+          "line": 189,
+          "sha256": "1a225285b4cffef3e971e28221a3000d88e4164a4273cd215258f263310d295c"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
@@ -2606,7 +2618,8 @@
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
-        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados.",
+        "Si no aparece Mi alimentación y nutrición en el menú lateral del alumno adulto elegible, no está habilitada en ese entorno o identidad. No se ofrece diario ni peso operativo. El registro de peso es privado, autodeclarado y no equivale a pesaje oficial."
       ],
       "checks": [
         "No se publican registros personales ni de menores.",
@@ -2632,6 +2645,11 @@
           "path": "web/js/ui/managed-profile-navigation.js",
           "line": 131,
           "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -2646,7 +2664,8 @@
         "Cuando esté habilitado Mi alimentación y nutrición, un alumno adulto con cuenta vinculada puede abrirlo directamente desde el menú lateral, o desde Mi perfil; un Competidor adulto desde el menú lateral de su identidad o sus accesos rápidos. Es un diario privado y voluntario con consentimiento específico: alimentos y cantidades, actividad, duración, intensidad, peso personal autodeclarado y objetivos personales de registro. No prescribe dietas, métodos de pérdida de peso ni indicaciones médicas. La preparación deportiva exacta tiene su propio acceso si está vinculada; distingue peso personal de pesajes de competición y asistencia. Si no aparece la opción, no está habilitada.",
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
-        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados."
+        "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados.",
+        "Mi preparación del Competidor es independiente del diario. Si falta Mi alimentación y nutrición, no está habilitada en ese entorno o identidad. No se ofrece el diario ni el peso operativo; el registro de peso autodeclarado nunca equivale a pesaje oficial."
       ],
       "checks": [
         "Verifica identidad Competidor propia; otros perfiles no adquieren acceso.",
@@ -2672,6 +2691,11 @@
           "path": "web/js/ui/managed-profile-navigation.js",
           "line": 131,
           "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"

@@ -21,3 +21,5 @@ for(const name of ['web','dist','android/app/src/main/assets/www']){
  for(const file of ['assets/training-timer/cover.svg','js/ui/round-timer.js','js/core/round-timer.js','js/core/assist-fight-desk-guide.js','js/core/class-timer-routine.js','js/core/class-timer-routine-model.js','css/kx-round-timer.css','js/i18n/round-timer-copy.js'])eq(read(name+'/'+file),read('web/'+file),'timer parity '+file);
 }
 console.log('PASS '+checks+' Assist capability contract, current gates, route anchors, free/conditional role guidance, exact local timer and mirrors');
+
+await import('./test-assist-context-route-20251.mjs');

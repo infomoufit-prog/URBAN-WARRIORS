@@ -837,7 +837,8 @@
         "En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.",
         "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan.",
         "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.",
-        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
+        "Dirección, Coordinación, Secretaría o Economía con acceso financiero: Cobro puntual y Conciliar pagos son dos gestiones distintas; revisa destinatario, importe, concepto y método antes del cobro y confirma sólo el ingreso real asociado al cargo. La conciliación manual depende de su habilitación. Monitor sólo consulta sus propios pagos; no emite facturas del club."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -943,6 +944,11 @@
           "path": "web/js/core/finance-corrections.js",
           "line": 2,
           "sha256": "bdafb3b922633ed018c7ecd23bd63046b7fc89dede72d634ba6185adf187d72b"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -1602,7 +1608,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 15,
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
+          "sha256": "1a225285b4cffef3e971e28221a3000d88e4164a4273cd215258f263310d295c"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -2438,7 +2444,8 @@
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
         "Cuando el acceso agrupado esté habilitado, en Mi perfil del alumno o tutor abre Mis carnets y acreditaciones: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
-        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado."
+        "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Seguridad y acceso → Privacidad del carnet del club; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado.",
+        "Familia: en Mi perfil selecciona al hijo vinculado y consulta su carnet privado emitido o pendiente cuando esté habilitado; no lo emite ni lo edita. Para firmar una inscripción, usa el enlace privado que facilita el club por cada hijo, no Mis solicitudes."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2554,6 +2561,11 @@
           "path": "web/js/ui/managed-profile-navigation.js",
           "line": 131,
           "sha256": "997f63543fe2d7c9525b712e9a69c8b5fa0f607ac6374fb5f8c35f5ad3aab3ca"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -2845,7 +2857,8 @@
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
-        "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium."
+        "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium.",
+        "Desde Perfil Media → Mi perfil → Perfil público, edita presentación, foto y banner según los permisos de la identidad; Centro de contenido → Publicar en Social permite preparar vídeo si está autorizado. El Competidor tiene Mi preparación y, cuando se habilite para su cuenta elegible, Mi alimentación y nutrición."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2989,6 +3002,11 @@
           "path": "web/js/modules/managed-profile-hub.js",
           "line": 203,
           "sha256": "cb0708a154df91f344b5982540d9c300d83a7ceba0c41dea43f1128fe39ae6e1"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -3194,7 +3212,8 @@
         "Pedidos y Catálogo requieren proveedor exacto, identidad verificada y permisos. Si la nueva capacidad todavía está desactivada, usa el centro vendedor explícito que corresponda; no se crea ni activa un proveedor automáticamente.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
         "Abre el chatbot Assist y selecciona una tarea para preparar campañas privadas, consultar pedidos y catálogo, informes e imágenes. Confirma los borradores; publicación y compra quedan en el formulario protegido.",
-        "El espacio de patrocinio de un evento requiere que el organizador vincule y autorice la marca exacta. La colaboración privada y su revisión están en fase de vista previa; no permiten acceder a datos de otros patrocinadores o participantes."
+        "El espacio de patrocinio de un evento requiere que el organizador vincule y autorice la marca exacta. La colaboración privada y su revisión están en fase de vista previa; no permiten acceder a datos de otros patrocinadores o participantes.",
+        "Mi Marca → Mi Showcase → Productos para publicar una ficha, y Mi Showcase → Pedidos y Consultas para compras recibidas y conversaciones; sólo con los permisos de esta identidad y la venta habilitada cuando corresponda. No confundir comprador, vendedor y verificación."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3229,6 +3248,11 @@
           "path": "web/js/ui/brand-home.js",
           "sha256": "b2a13981d0242647012a06a7488c32bdedbf06e3ae57c463836162ff68865621",
           "line": 21
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -3260,7 +3284,8 @@
         "Cuando la convalidación federativa del carnet privado esté habilitada, el gestor de club puede solicitarla únicamente para un carnet y una licencia federativa activa, vigente, verificada y correspondiente exactamente a dicho alumno, con afiliación activa. La federación emisora, desde Licencias, puede aprobar, rechazar o revocar si dispone de los permisos adecuados. Una licencia no convalida por sí sola el carnet. El sello de texto solo aparece en la copia con QR tras comprobar una aprobación vigente; no es una licencia, no expone documentos, no modifica los colores y no crea acceso público. Los menores requieren la credencial federativa vigente autorizada según el flujo existente. No está habilitada por defecto.",
         "El nuevo Plan B de verificación de credenciales para Control deportivo federado está preparado solo en entorno de revisión: no está disponible en producción hasta validar el contrato deportivo independiente. Verificar licencia original o reconocimiento expreso del carnet de club requiere inscripción aceptada exacta al evento, consentimiento vigente y federación emisora autorizada. El carnet club o sello anterior no equivale por sí solo a licencia ni reconocimiento para ese evento. No confundir con entrada o marcar llegada, pesaje o aptitud por escanear. En revisión se puede verificar por QR manual o cámara local; no usar datos reales ni afirmar cámara física validada.",
         "Cuando la convalidación individual de resultados esté habilitada, en Mi Federación → Competiciones → evento organizado por tu federación → Validar resultados, la presidencia o secretaría autorizada revisa cada combate oficial publicado y su vínculo canónico exacto con inscripción aceptada. Confirma o retira una decisión por combate, nunca el récord completo. Sin resultado oficial, ganador explícito, vínculo canónico o autoridad organizadora, no se puede convalidar; una licencia no confirma resultados. El historial declarado se conserva y solo se identifica la federación emisora en el combate convalidado vigente. En Descubrir se muestra ese sello únicamente dentro del historial previamente autorizado y visible; no crea publicación ni da acceso a datos privados ni a menores.",
-        "Cuando el verificador manual independiente esté habilitado, Mis Eventos → Centro → Participantes → Verificar acreditación en la fila de un competidor KOMBAX con inscripción aceptada. El organizador autorizado consulta el código manual del carnet federativo original o carnet de club expresamente reconocido para esa inscripción exacta; la federación emisora, política y consentimiento deben estar vigentes. No usa cámara ni registra llegada, pesaje, aptitud o entrada; no abre una ficha privada ni muestra deuda o identificadores. Si no se confirma, revisa habilitación del servicio, inscripción aceptada, permiso y consentimiento; no significa necesariamente credencial inválida. El control deportivo original y cámara siguen cerrados en producción, no se activan al consultar."
+        "Cuando el verificador manual independiente esté habilitado, Mis Eventos → Centro → Participantes → Verificar acreditación en la fila de un competidor KOMBAX con inscripción aceptada. El organizador autorizado consulta el código manual del carnet federativo original o carnet de club expresamente reconocido para esa inscripción exacta; la federación emisora, política y consentimiento deben estar vigentes. No usa cámara ni registra llegada, pesaje, aptitud o entrada; no abre una ficha privada ni muestra deuda o identificadores. Si no se confirma, revisa habilitación del servicio, inscripción aceptada, permiso y consentimiento; no significa necesariamente credencial inválida. El control deportivo original y cámara siguen cerrados en producción, no se activan al consultar.",
+        "Mi Federación → Licencias: localiza la solicitud y abre Revisar licencia sólo si aparece con tu permiso. Revisar, aprobar o activar una licencia no equivale a proponer una tasa."
       ],
       "checks": [
         "Afiliación formal: ambas entidades autorizadas deben aceptar; los vínculos administrativos existentes no prueban una afiliación bilateral.",
@@ -3418,6 +3443,11 @@
           "path": "web/js/modules/federation-sport-portrait-20250.js",
           "line": 17,
           "sha256": "b44f97c773d3cf6a3815f598d4bf7e8c81acead0158b247c9a87d80627100bc3"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -3834,7 +3864,8 @@
         "Utiliza Crear publicación si esa identidad tiene publicación habilitada.",
         "Completa el contenido y adjunta el material admitido; revisa la vista previa.",
         "Publica y comprueba que aparece con el autor correcto.",
-        "Si está bloqueado, revisa la verificación o la vinculación al club. No cambies de identidad para eludir el bloqueo."
+        "Si está bloqueado, revisa la verificación o la vinculación al club. No cambies de identidad para eludir el bloqueo.",
+        "Si tu identidad Media tiene Centro de contenido y permiso de publicación, abre Centro de contenido → Publicar en Social, elige el vídeo y verifica la audiencia. No es una ficha deportiva."
       ],
       "checks": [
         "Comprueba qué perfil aparece como autor.",
@@ -3868,6 +3899,11 @@
           "path": "web/js/modules/instagram-integration.js",
           "sha256": "7cd7c17e192489c709d8e0959bab6979ebd76ff89df2a45267ee2522eb5f76d5",
           "line": 12
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -4148,7 +4184,8 @@
         "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.",
         "En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa.",
         "Si gestionas el evento, abre Mis Eventos → Centro del evento → Mesa de combate. Solo es un reloj local de apoyo: no registra tiempos ni resultados oficiales.",
-        "Si está habilitada la Mesa de combate profesional, KOMBAX Events → Mesa de combate muestra únicamente eventos autorizados. En Mi Club → Eventos internos → evento → Mesa de combate, el acceso depende del rol y evento exactos; nunca valida automáticamente resultados."
+        "Si está habilitada la Mesa de combate profesional, KOMBAX Events → Mesa de combate muestra únicamente eventos autorizados. En Mi Club → Eventos internos → evento → Mesa de combate, el acceso depende del rol y evento exactos; nunca valida automáticamente resultados.",
+        "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -4252,6 +4289,11 @@
           "path": "web/js/core/assist-fight-desk-guide.js",
           "line": 7,
           "sha256": "ee4f5bb0952448467a492d07be6767c344945e340a1f4c4c9526f273b00a7f98"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
@@ -4348,8 +4390,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1",
-          "line": 608
+          "sha256": "1a225285b4cffef3e971e28221a3000d88e4164a4273cd215258f263310d295c",
+          "line": 609
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4628,7 +4670,8 @@
         "En KOMBAX Events → Training Timer · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
         "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados.",
         "En Inicio, la tarjeta KOMBAX Training Timer invita a «Empieza tu entrenamiento gratis». También en el perfil Competidor → Accesos directos, junto a Mi alimentación cuando está habilitada. El reloj sigue gratuito y no modifica datos de nutrición.",
-        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase."
+        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase.",
+        "Puedes escribir «5 asaltos de 3 minutos y descanso 1:30» o «5×3/1:30» para preparar el temporizador gratuito: cinco rondas de trabajo de tres minutos y descanso de noventa segundos. Si los valores son contradictorios o incompletos, revisa manualmente. Nunca inicia automáticamente ni registra resultados."
       ],
       "checks": [
         "No requiere cuenta, plan, créditos ni llamada de IA. El reloj no guarda tiempos oficiales, resultados, asistencia ni actas; las preferencias locales no contienen datos personales."
@@ -4651,8 +4694,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 612,
-          "sha256": "1b6b065e3fdde3da2e722defe0a3413daebff5b17d130d6485bd77784db908f1"
+          "line": 617,
+          "sha256": "1a225285b4cffef3e971e28221a3000d88e4164a4273cd215258f263310d295c"
         },
         {
           "path": "web/js/ui/round-timer.js",
@@ -4686,8 +4729,13 @@
         },
         {
           "path": "web/js/core/round-timer.js",
-          "line": 29,
-          "sha256": "c75a7de9f264a3a37fd87eae9946d6936cd24fd567db4c8e2b609df3c126b627"
+          "line": 47,
+          "sha256": "6f5b9b73e3b667b84fe4b4603fb0c7ae974428fbec303a39882b0eda5226ce7d"
+        },
+        {
+          "path": "web/js/core/assist-context-route-guide.js",
+          "line": 32,
+          "sha256": "c062a4249c38ed77852ff84545fed69645900e00f0009da4e028dee42a11de07"
         }
       ],
       "review_status": "source_reviewed"
