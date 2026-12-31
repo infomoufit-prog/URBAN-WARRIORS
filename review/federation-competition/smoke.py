@@ -15,6 +15,11 @@ with sync_playwright() as pw:
   p.get_by_role('button',name='Organizados').click();assert p.get_by_role('button',name='Mesa de combate').count()==2
   p.get_by_role('button',name='Mesa de combate').first.click();p.get_by_role('dialog').get_by_role('button',name='Cerrar').click()
   p.get_by_role('button',name='Todos').click()
+  p.get_by_role('button',name='Calendario',exact=True).click();assert '3 eventos · 2 campeonatos' in p.locator('#calendar').inner_text();assert p.locator('.months article').count()==12
+  p.get_by_role('button',name='Historial',exact=True).click();assert p.get_by_text('No hay eventos con estos filtros.').is_visible()
+  p.get_by_role('button',name='Resultados',exact=True).click();assert not p.locator('#eventPanel').is_visible()
+  p.get_by_role('button',name='Resumen',exact=True).click();assert p.locator('#eventPanel').is_visible()
+  p.get_by_role('button',name='Abrir agenda y coordinación').click();p.get_by_role('dialog').get_by_role('button',name='Cerrar').click()
   if w in [390,1280]:p.screenshot(path=str(here/f'fed-comp-{w}.png'),full_page=True)
   p.get_by_role('button',name='Ver vista de club vinculado').click()
   assert p.get_by_role('button',name='Mesa de combate').count()==0
