@@ -1780,7 +1780,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 434,
-          "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+          "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
         }
       ],
       "review_status": "source_reviewed"
@@ -2439,7 +2439,7 @@
         {
           "path": "web/js/ui/club-card.js",
           "line": 434,
-          "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+          "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
         }
       ],
       "review_status": "source_reviewed"

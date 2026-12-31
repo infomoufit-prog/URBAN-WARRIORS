@@ -51,7 +51,15 @@
     "private_card_localized_values": 176,
     "single_production_client_opt_in": true,
     "public_help_mirror_checks": 46,
-    "usage_help_handler_checks": 39
+    "usage_help_handler_checks": 39,
+    "legacy_full_card_gate_off_viewports": [
+      360,
+      390,
+      430,
+      768,
+      1280
+    ],
+    "all_seven_card_browser_pass_lines": 60
   },
   "changed_files": [
     {
@@ -128,7 +136,7 @@
     },
     {
       "path": "android/app/src/main/assets/www/js/ui/club-card.js",
-      "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+      "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
     },
     {
       "path": "android/app/src/main/assets/www/js/ui/owner-personal-mfa.js",
@@ -220,7 +228,7 @@
     },
     {
       "path": "dist/js/ui/club-card.js",
-      "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+      "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
     },
     {
       "path": "dist/js/ui/owner-personal-mfa.js",
@@ -264,7 +272,7 @@
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "fe136e87a1c9ce8f8cdc2f970bad03cd72da41ac46fead5e5c5d029553b8a2be"
+      "sha256": "2678f0f6507e0c4e829af03c2514ff84fddcc05fff95f6aac703d0847f2625ed"
     },
     {
       "path": "docs/review/integration-private-card-owner-mfa-20248.md",
@@ -328,11 +336,11 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-master-r278.json",
-      "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f"
+      "sha256": "c0f745a770227e978ae3bc0e80b181ec746bd2e93d8a502811068d1eb5a3e475"
     },
     {
       "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-      "sha256": "56c6f83bc7aff9c2a5c1bd4896f91491964145e4005f8c4db190a648213b33ba"
+      "sha256": "e4e824448db773adbea0da9dac105b69c9040fc39f9a5be9c9711b3ed11b3433"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -404,7 +412,7 @@
     },
     {
       "path": "web/js/ui/club-card.js",
-      "sha256": "0f709207ab9d10ff71f649358df7bf0d1032dd9329dc480a7839ccb810859958"
+      "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
     },
     {
       "path": "web/js/ui/owner-personal-mfa.js",
@@ -468,13 +476,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f",
-        "git_blob": "7c30ecb51426f4efda260a37969a52a65c38a721"
+        "sha256": "c0f745a770227e978ae3bc0e80b181ec746bd2e93d8a502811068d1eb5a3e475",
+        "git_blob": "c0fc23f8a0c94f78e3c880e463a21562f2cda33b"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "56c6f83bc7aff9c2a5c1bd4896f91491964145e4005f8c4db190a648213b33ba",
-        "git_blob": "168ab0e5d784f71e5bda254626a8c12d748ade2f"
+        "sha256": "e4e824448db773adbea0da9dac105b69c9040fc39f9a5be9c9711b3ed11b3433",
+        "git_blob": "4ee6a6ea72d143bd8dbe333a148e22b6241a6fe7"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -535,13 +543,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f",
-        "git_blob": "7c30ecb51426f4efda260a37969a52a65c38a721"
+        "sha256": "c0f745a770227e978ae3bc0e80b181ec746bd2e93d8a502811068d1eb5a3e475",
+        "git_blob": "c0fc23f8a0c94f78e3c880e463a21562f2cda33b"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "56c6f83bc7aff9c2a5c1bd4896f91491964145e4005f8c4db190a648213b33ba",
-        "git_blob": "168ab0e5d784f71e5bda254626a8c12d748ade2f"
+        "sha256": "e4e824448db773adbea0da9dac105b69c9040fc39f9a5be9c9711b3ed11b3433",
+        "git_blob": "4ee6a6ea72d143bd8dbe333a148e22b6241a6fe7"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -572,8 +580,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "c2e9ee9341a3b34e45ce56589909fa471767dd862666f8f41e97c3911743df1f",
-        "git_blob": "7c30ecb51426f4efda260a37969a52a65c38a721"
+        "sha256": "c0f745a770227e978ae3bc0e80b181ec746bd2e93d8a502811068d1eb5a3e475",
+        "git_blob": "c0fc23f8a0c94f78e3c880e463a21562f2cda33b"
       },
       {
         "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
