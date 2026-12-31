@@ -8,7 +8,11 @@ def run(page, width, height):
     errors=[]
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.goto((here/'index.html').as_uri())
-    page.get_by_role('button',name='Probar mesa de Events').click()
+    page.get_by_role('button',name='Explorar eventos',exact=True).click()
+    page.get_by_role('button',name='Ver evento').click()
+    page.get_by_role('button',name='Abrir mesa',exact=True).wait_for()
+    if screens:page.screenshot(path=str(Path(screens)/f'portada-{width}.png'),full_page=True)
+    page.get_by_role('button',name='Abrir mesa',exact=True).click()
     page.get_by_role('heading',name='Mesa de combate').wait_for()
     def metrics():return page.locator('.metrics strong').all_text_contents()
     def fit():assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -36,6 +40,7 @@ def run(page, width, height):
     page.reload();assert metrics()==['2','1','2']; assert 'Coral / Sol' in page.locator('.row').nth(3).inner_text()
     page.get_by_role('button',name='‹ Volver').click()
     page.get_by_role('button',name='Abrir mesa del interclub').click()
+    page.get_by_role('button',name='Abrir mesa',exact=True).click()
     assert metrics()==['2','1','1']; assert not errors,errors;fit()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('KX_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
