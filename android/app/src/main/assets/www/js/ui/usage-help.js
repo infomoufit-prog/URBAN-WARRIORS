@@ -181,7 +181,7 @@ function mount(){
 }
 function close(){cancelDialogue();clearAttachmentConversation();setExpanded(false);freeGuideMode=false;clearPendingManagement();clearReports();setLauncherLabel(!launcherDismissed);if(busy){const origin=launcherOrigin;resetInteraction();launcherOrigin=origin;}opened=false;clearReply();setAvatarState();root.querySelector('#kx-usage-help-panel').hidden=true;const button=root.querySelector('.kx-usage-help-launcher');button.setAttribute('aria-expanded','false');launcherOrigin?.setAttribute('aria-expanded','false');(launcherOrigin?.isConnected&&launcherOrigin.getClientRects().length?launcherOrigin:button).focus();launcherOrigin=null;}
 async function open(origin){sync();if(!usageHelpVisible(context)||root.hidden)return;if(origin){launcherOrigin?.setAttribute('aria-expanded','false');launcherOrigin=origin;origin.setAttribute('aria-expanded','true');}opened=true;setAvatarState();const panel=root.querySelector('#kx-usage-help-panel');if(panel.dataset.helpEpoch!==String(epoch))renderPanel();else panel.hidden=false;root.querySelector('.kx-usage-help-launcher').setAttribute('aria-expanded','true');const captured=epoch;quotaLine();panel.scrollIntoView({block:'nearest'});root.querySelector("#kx-help-question")?.focus({preventScroll:true});
- try{if(!catalog)catalog=await loadGuideCatalog();if(sameScope(captured)){suggest();root.querySelector('#kx-help-question')?.focus({preventScroll:true});}}catch{if(sameScope(captured))message(L('No se pudo cargar la guía. Puedes contactar con Soporte.'),'assistant');}
+ try{if(!catalog)catalog=await loadGuideCatalog();if(sameScope(captured))suggest();}catch{if(sameScope(captured))message(L('No se pudo cargar la guía. Puedes contactar con Soporte.'),'assistant');}
  loadQuota();loadOrgModes();void refreshApprovedWallet(captured,true);void offerResume(captured);
 }
 // Federation files use the exact same Assist chat and canonical private archive; no migration modal.
@@ -600,10 +600,26 @@ async function readNativeConversation(request,captured){
  for(const src of (Array.isArray(result.sources)?result.sources:[]).slice(0,8)){if(typeof src?.label!=='string'||typeof src?.as_of!=='string')continue;const line=document.createElement('p');line.className='kx-assist-source';line.textContent=Q('source')+': '+src.label.slice(0,120)+' · '+src.as_of.slice(0,40);article.append(line);}return true;
  }catch{if(sameScope(captured))message(R('permission'));return true;}
 }
+// Preserve keyboard continuity after disabling a focused submit button. Browsers differ:
+// some blur to BODY/HTML, others retain the original submit until it is re-enabled.
+// A later pointer/key/focus transition is user intent: do not reclaim that focus.
+function trackComposerFocus(input){
+ const form=input?.closest('[data-help-composer]'),panel=input?.closest('#kx-usage-help-panel'),origin=document.activeElement;
+ if(!form?.contains(origin))return ()=>{};
+ let interrupted=false;const interaction=()=>{interrupted=true;};
+ const focus=e=>{if(e.target!==origin&&e.target!==document.body&&e.target!==document.documentElement)interaction();};
+ document.addEventListener('pointerdown',interaction,true);document.addEventListener('keydown',interaction,true);document.addEventListener('focusin',focus,true);
+ return restore=>{
+  document.removeEventListener('pointerdown',interaction,true);document.removeEventListener('keydown',interaction,true);document.removeEventListener('focusin',focus,true);
+  if(!restore||interrupted||!input?.isConnected||input.disabled||!panel?.isConnected||panel.hidden||root?.hidden||root?.querySelector('#kx-help-question')!==input||!input.getClientRects().length)return;
+  const active=document.activeElement,originSubmit=origin===form.querySelector('button[type="submit"]');
+  if(active===document.body||active===document.documentElement||(originSubmit&&active===origin))input.focus({preventScroll:true});
+ };
+}
 async function answer(){
  sync();if(busy||!opened||root.hidden)return;const input=root.querySelector('#kx-help-question'),text=String(input?.value||'').trim().slice(0,1500);if(!text)return;
- const captured=epoch,focusFromComposer=Boolean(root.querySelector('[data-help-composer]')?.contains(document.activeElement));questionHistory=helpSafeHistory(conversation);question=text;const creditDetails=root.querySelector('#kx-help-credit-details');if(creditDetails){creditDetails.hidden=true;root.querySelector('[data-help-credit]')?.setAttribute('aria-expanded','false');}message(question,'user');input.value='';root.querySelector('.kx-help-suggestions').hidden=true;busy=true;quotaLine();
- try{
+ const captured=epoch,returnFocus=trackComposerFocus(input);
+ try{questionHistory=helpSafeHistory(conversation);question=text;const creditDetails=root.querySelector('#kx-help-credit-details');if(creditDetails){creditDetails.hidden=true;root.querySelector('[data-help-credit]')?.setAttribute('aria-expanded','false');}message(question,'user');input.value='';root.querySelector('.kx-help-suggestions').hidden=true;busy=true;quotaLine();
   await new Promise(resolve=>requestAnimationFrame(resolve));if(!sameScope(captured))return;
   clearPendingManagement();const fileSelected=Boolean(root.querySelector('[data-help-files]')?.files?.length);
   const intent=classifyAssistRequest(question,{fileSelected});if(intent==='sensitive'){message(R('sensitive'));return;}
@@ -683,7 +699,7 @@ async function answer(){
   if(topics[0])guideMemory.remember(context,topics[0],catalog||[],audience);
   if(topics.length){if(intent==='information'&&/\b(?:con ia|usar ia|with ai|use ai)\b/i.test(question)&&await optionalFreeGuide(topics[0],captured))return;localReply(question,topics);}else message(R('noGuide'));
  }catch{if(sameScope(captured))message(L('No he podido consultar la información ahora. Tu pregunta sigue aquí; puedes intentarlo de nuevo.'));}
- finally{if(sameScope(captured)){busy=false;quotaLine();if(focusFromComposer&&document.activeElement===document.body){const composer=root.querySelector('#kx-help-question');if(composer?.isConnected&&!composer.disabled)composer.focus({preventScroll:true});}}}
+ finally{let currentAnswer=false;try{currentAnswer=sameScope(captured);if(currentAnswer){busy=false;quotaLine();}}finally{returnFocus(currentAnswer);}}
 }
 async function loadQuota(){
  if(publicOnly||!opened||!context.userId||state.session?.support_mode||state.session?.platform_legal_required||state.session?.birth_date_required)return;

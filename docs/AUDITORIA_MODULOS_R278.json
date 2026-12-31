@@ -6491,8 +6491,8 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "8a2fa73fc5f2a17f87540a9f311eb34fc110b8f5c964b43ff84dc98a5b76bb55",
-      "lines": 712
+      "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2",
+      "lines": 734
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
