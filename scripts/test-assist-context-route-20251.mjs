@@ -30,6 +30,11 @@ const cases=[
  ['Dónde firmo una inscripción de mis hijos',c('familia'),'familySign','familySign'],
  ['Dónde veo el carnet de cada hijo',c('familia'),'familyChildCardOff','familyChildCard'],
  ['Dónde veo el carnet de cada hijo',c('alumno'),null,null],
+ ...['alumno','direccion','secretaria'].map(role=>['Cómo acreditar mayoría de edad para mi ficha deportiva',c(role),'sportAgeOff','sportAgeHolder']),
+ ...['familia','monitor','coordinacion'].map(role=>['Cómo acreditar mayoría de edad para mi ficha deportiva',c(role),'permission','permission']),
+ ['Cómo acreditar mayoría de edad para mi ficha deportiva',p('espectador',['events']),null,null],
+ ['Cómo acreditar mayoría de edad para mi ficha deportiva',{...c('alumno'),tenantRef:'club:'+u(8)},null,null],
+ ['Cómo acreditar mayoría de edad para mi ficha deportiva y luego publica',c('alumno'),null,null],
  ['Dónde creo un cargo puntual y concilio un pago',c('direccion'),'financeBoth','financeBoth'],
  ['Dónde creo un cargo puntual y concilio un pago',c('monitor'),'permission','permission'],
  ['Dónde creo un cargo puntual',c('direccion'),null,null],
@@ -54,6 +59,10 @@ const cases=[
 for(const [q,ctx,a,b] of cases){eq(guide(q,ctx,off),a);eq(guide(q,ctx,on),b);eq(guide(q,ctx,{...on,fileSelected:true}),null)}
 eq(guide('Dónde creo un cargo puntual y concilio un pago',c('direccion'),{...on,clubRoutes:[]}), 'permission');
 eq(guide('Dónde anoto mi peso',c('alumno'),{...on,clubRoutes:[]}), 'nutritionOff');
+eq(guide('Cómo acreditar mayoría de edad para mi ficha deportiva',c('alumno'),{...on,ready:k=>k==='memberSportDocumentAge20237'}),'sportAgeOff');
+eq(guide('Cómo acreditar mayoría de edad para mi ficha deportiva',c('alumno'),{...on,ready:k=>['memberSportDocumentAge20237','clubFighterDelegationWithdrawals20220'].includes(k)}),'sportAgeHolder');
+ok(answer('sportAgeHolder','es').includes('Si está disponible y tu identidad tiene permiso:')&&answer('sportAgeHolder','es').includes('La fecha anotada o la inscripción por sí solas no acreditan la edad.'));
+ok(!answer('sportAgeOff','es').includes('Acreditación deportiva independiente'));
 for(const [locale,q] of [['es','Dónde publico un producto Showcase'],['en','Where do I publish a product Showcase'],['fr','Où publier un produit Showcase'],['de','Wo veröffentliche ich ein Produkt Showcase'],['it','Dove pubblico un prodotto Showcase'],['pt','Onde publico um produto Showcase'],['fil','Saan ilathala ang produkto Showcase'],['th','อย่างไรเผยแพร่สินค้า Showcase'],['ca','On publico un producte Showcase']]){eq(guide(q,p('marca',['showcase','seller_center']),on),'sellerPublish');ok(answer('sellerPublish',locale).length>40)}
 for(const locale of ['es','en','fr','de','it','pt','fil','th']){ok(contextRouteLocales.includes(locale));for(const key of contextRouteKeys)ok(answer(key,locale).length>30);for(const source of contextRouteSourceKeys){const text=contextRouteSourceCopy(source,locale);ok(text.length>30);if(locale!=='es')ok(text!==source)}}
 for(const q of ['Abre temporizador 5 asaltos de 3 minutos y descanso 1:30','Abre temporizador 5 asaltos de 3 minutos con descanso de 90 segundos','Temporizador 5 asaltos de 3 minutos y 1:30 de descanso','Abre temporizador 5×3/1:30','Abre temporizador 5 asaltos trabajo 3 min descanso 90 s','Abre temporizador 5 asaltos 3 minutos trabajo 90 segundos descanso','Abre timer 5 rounds work 3 minutes rest 90 seconds'])eq(timer(q).config,{rounds:5,work:180,rest:90});

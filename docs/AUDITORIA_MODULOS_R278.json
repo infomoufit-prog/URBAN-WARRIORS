@@ -4097,8 +4097,8 @@
     },
     {
       "path": "web/js/modules/member-sport-publication.js",
-      "sha256": "72c8ebf804f0916394873fecc12612f162868da7c7ea71babc7d85acf39a3c9e",
-      "lines": 90,
+      "sha256": "bc8fa3d7b32c9c12451ff9f7f68c751afa8bcec969e8275cb0c0d5304cadb65e",
+      "lines": 92,
       "exports": [
         {
           "name": "mountMemberSportPublication",
@@ -4764,28 +4764,28 @@
     },
     {
       "path": "web/js/modules/portal.js",
-      "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163",
-      "lines": 305,
+      "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1",
+      "lines": 317,
       "exports": [
         {
           "name": "renderPortalDashboard",
-          "line": 112
+          "line": 113
         },
         {
           "name": "renderPortalSchedule",
-          "line": 142
+          "line": 143
         },
         {
           "name": "renderPortalRequests",
-          "line": 172
+          "line": 173
         },
         {
           "name": "renderPortalNutrition",
-          "line": 213
+          "line": 214
         },
         {
           "name": "renderPortalProfile",
-          "line": 234
+          "line": 235
         }
       ],
       "repositories": [
@@ -4826,6 +4826,7 @@
         "./interclub-private-20249.js",
         "./federation-document-share.js",
         "../i18n/federation-card-copy.js",
+        "../i18n/sport-publication-steps-copy-20249.js",
         "../i18n/personal-profile-copy-20251.js",
         "../i18n/holder-credential-copy.js",
         "../core/backend.js",
@@ -4855,6 +4856,7 @@
         "../core/member-enrollment.js",
         "../ui/sport-id.js",
         "./member-sport-record-holder.js",
+        "./sport-card-organizations.js",
         "../ui/federation-card.js",
         "../ui/club-card.js",
         "../ui/club-card.js",
@@ -5917,8 +5919,8 @@
     },
     {
       "path": "web/js/modules/sport-card-organizations.js",
-      "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb",
-      "lines": 245,
+      "sha256": "7cdd64508f90624bc686796d62d3a84268deffb8e919ce189dba0a630df8c258",
+      "lines": 246,
       "exports": [
         {
           "name": "openSportsOrganizationDrafts",
@@ -6520,11 +6522,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2"
+      "sha256": "91cdd347ebfb808ad307f2a40fce539716733e42e460a451771f37c3534a0b96"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2"
+      "sha256": "91cdd347ebfb808ad307f2a40fce539716733e42e460a451771f37c3534a0b96"
     }
   ]
 }

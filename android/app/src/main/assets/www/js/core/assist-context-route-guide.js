@@ -44,6 +44,15 @@ export function contextualRouteGuide(text,ctx,{ready=releaseReady,fileSelected=f
   const organizer=club?['direccion','coordinacion','secretaria'].includes(r)&&route('my-events'):verified&&modules.has('organizer_events');
   return !organizer?'permission':ready('eventFederationCredentialManual20239')?'eventAccreditation':'eventAccreditationOff';
  }
+ // Independent adult-age evidence is guidance only; the actual account grant and document are verified by the existing holder flow.
+ const sportAge=/\b(?:mayoria de edad|acreditar (?:la )?edad|acreditacion de edad|adult age|proof of age|age evidence|majorite|preuve d age|volljahrigkeit|altersnachweis|maggiore eta|prova dell eta|maioridade|comprovacao de idade|patunay ng edad)\b|อายุบรรลุนิติภาวะ|หลักฐานอายุ/u;
+ const sportsRecord=/\b(?:ficha deportiva|registro deportivo|sports record|sport record|sports profile|fiche sportive|sportprofil|sportakte|scheda sportiva|ficha desportiva|talaang pampalakasan)\b|ประวัติกีฬา/u;
+ if(club&&has(q,sportAge)&&has(q,sportsRecord)){
+  const ageReady=ready('clubFighterDelegationWithdrawals20220')&&(ready('memberSportAgeEvidence20237')||ready('memberSportDocumentAge20237'));
+  if(r==='alumno')return ageReady?'sportAgeHolder':'sportAgeOff';
+  if(['direccion','secretaria'].includes(r))return ageReady&&ready('memberSportRecord20237')&&ready('memberSportPublication20237')?'sportAgeHolder':'sportAgeOff';
+  return 'permission';
+ }
  if(club&&r==='familia'&&has(q,registration)&&has(q,sign))return 'familySign';
  if(club&&r==='familia'&&has(q,card)&&has(q,child))return ready('privateClubCards')?'familyChildCard':'familyChildCardOff';
  if(club&&has(q,charge)&&has(q,reconcile))return allow(financeRoles.has(r)&&route('finance'),'financeBoth');

@@ -2,6 +2,7 @@ import {familyHolderHtml,openFamilyCard} from '../ui/family-card.js';
 import {interclubHolderEntryHtml,bindInterclubHolderEntry} from './interclub-private-20249.js';
 import {canFederationShareUI,mountFederationShare} from './federation-document-share.js';
 import {federationCardCopy} from '../i18n/federation-card-copy.js';
+import {sportPublicationStepsCopy as SPS} from '../i18n/sport-publication-steps-copy-20249.js';
 import {personalProfileCopy as PC} from '../i18n/personal-profile-copy-20251.js';
 import {holderCredentialCopy as HC} from '../i18n/holder-credential-copy.js';
 import {backend} from '../core/backend.js';
@@ -269,6 +270,16 @@ export async function renderPortalProfile(){
       root.querySelector('[data-family-holder]')?.addEventListener('click',()=>openFamilyCard({manager:false,anchor:root}));
       bindInterclubHolderEntry(root);const cardScope=portalScope();
       const holderSportHost=root.querySelector('#portal-holder-sport');if(holderSportHost){const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&holderSportHost.isConnected;void import('./member-sport-record-holder.js').then(m=>{if(current())return m.mountMemberSportHolder(holderSportHost,{club:member.club_id,member:member.id,isCurrent:current});}).catch(()=>{});}
+      const ageAccess=root.querySelector('#portal-sport-age-access');
+      if(ageAccess&&isStudent&&!state.session?.support_mode&&releaseReady('clubFighterDelegationWithdrawals20220')&&(releaseReady('memberSportAgeEvidence20237')||releaseReady('memberSportDocumentAge20237'))){
+        const current=()=>cardScope===portalScope()&&ageAccess.isConnected&&isOwnStudent(state.session,member)&&String(state.selectedSocioId)===String(member.id)&&!state.session?.support_mode;
+        void backend.globalReadRpc('kx_club_fighter_grants_mine_v1',{}).then(data=>{
+          if(!current()||data?.version!=='club-directory-delegation-v1-20261226'||!Array.isArray(data.clubs)||!Array.isArray(data.grants)||!data.clubs.some(c=>String(c.club_id)===String(member.club_id)&&String(c.socio_id)===String(member.id))||!data.grants.some(g=>g.active===true&&String(g.club_id)===String(member.club_id)))return;
+          ageAccess.innerHTML=card(SPS('holderAgeAccess'),`<button type="button" class="btn btn-ghost btn-sm" data-portal-sport-age-access>${esc(SPS('ageAction'))}</button>`);
+          const button=ageAccess.querySelector('[data-portal-sport-age-access]');
+          button?.addEventListener('click',async()=>{if(!current()||!button.isConnected||button.disabled)return;button.disabled=true;try{const m=await import('./sport-card-organizations.js');if(current()&&button.isConnected)await m.openClubFighterDelegation({isCurrent:()=>current()&&button.isConnected});}catch(e){if(current())setError(e);}finally{if(button.isConnected)button.disabled=false;}});
+        }).catch(()=>{});
+      }
       if(isStudent&&canFederationShareUI()){const host=document.createElement('div');root.append(host);mountFederationShare(host,{side:'holder',subjectId:state.session.id,isCurrent:()=>cardScope===portalScope()&&root.isConnected});}
       root.querySelector('#portal-federation-card')?.addEventListener('click',async()=>{const current=()=>cardScope===portalScope()&&clubCardPortal(state.session)&&String(state.selectedSocioId)===String(member.id)&&root.isConnected;try{if(!current())return;const m=await import('../ui/federation-card.js');if(current())m.openFederationCardsForHolder({memberId:member.id,clubId:member.club_id,isCurrent:current});}catch(e){if(current())setError(e);}});
 
@@ -289,7 +300,7 @@ export async function renderPortalProfile(){
     const publicProfileAction=isStudent&&socialStatus?.status==='activa'&&socialStatus?.social_profile_id?'<button type="button" class="btn btn-ghost" id="portal-public-profile">'+esc(t('profile.contextual.publicProfile'))+'</button>':'';
 
     const activation=isStudent?`<div class="kx-portal-social-note"><strong>${esc(PC(5))}</strong><p>${esc(PC(6))}</p></div>${socialGeneralCardHtml(socialStatus)}`:'';
-    setMainHtml(`${pageHeader(isStudent?'Mi perfil':'Mi cuenta y familiares',`${selectedName} · ${state.session?.club?.nombre||'Club KOMBAX'}`,publicProfileAction,'Cuenta')}${isStudent?'':`<section class="kx-portal-family-picker" aria-label="${esc(PC(3))}"><p><strong>${esc(PC(2))}:</strong> ${esc(selectedName)}</p>${profileSwitcher(d.members,member.id)}</section>`}<div class="kx-portal-credentials">${credentialsHtml}</div>${cardPrivacyRow?`<section class="kx-portal-credential-privacy">${cardPrivacyRow}</section>`:''}${isStudent?'<div id="portal-sport-enrollment"></div>':''}${activation}${brandHero({area:"profile",headline:isStudent?t("navigation.routes.profile"):t("marketing.space.title"),body:t("marketing.space.profile")})}${privateHtml}`);
+    setMainHtml(`${pageHeader(isStudent?'Mi perfil':'Mi cuenta y familiares',`${selectedName} · ${state.session?.club?.nombre||'Club KOMBAX'}`,publicProfileAction,'Cuenta')}${isStudent?'':`<section class="kx-portal-family-picker" aria-label="${esc(PC(3))}"><p><strong>${esc(PC(2))}:</strong> ${esc(selectedName)}</p>${profileSwitcher(d.members,member.id)}</section>`}<div class="kx-portal-credentials">${credentialsHtml}</div>${cardPrivacyRow?`<section class="kx-portal-credential-privacy">${cardPrivacyRow}</section>`:''}${isStudent?'<div id="portal-sport-enrollment"></div><div id="portal-sport-age-access"></div>':''}${activation}${brandHero({area:"profile",headline:isStudent?t("navigation.routes.profile"):t("marketing.space.title"),body:t("marketing.space.profile")})}${privateHtml}`);
     document.getElementById('portal-public-profile')?.addEventListener('click',()=>{assertMember();openKombaxPublicProfile(socialStatus.social_profile_id);});
     if(!isStudent)memberBind(d.members,renderPortalProfile);
     document.getElementById('view-general-community-rules')?.addEventListener('click',()=>showGeneralCommunityRules(socialRules));

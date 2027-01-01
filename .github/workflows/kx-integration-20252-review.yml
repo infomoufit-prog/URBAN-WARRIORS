@@ -167,6 +167,7 @@ jobs:
           node scripts/test-kombax-core-family-browser.cjs
           node scripts/test-interclub-private-20249-browser.mjs
           node scripts/test-member-sport-publication-steps-20249-browser.cjs
+          node scripts/test-member-sport-age-ux-20252-browser.cjs
           node scripts/test-federation-directory-publication-browser.cjs
           node scripts/test-muse-event-center-sport-browser.cjs
           node scripts/test-private-club-event-20235-browser.cjs

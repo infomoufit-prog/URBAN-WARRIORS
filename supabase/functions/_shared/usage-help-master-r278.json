@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -215,8 +215,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -291,7 +291,8 @@
         "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR.",
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
-        "Si se habilita Carnet familiar, únicamente Dirección o Coordinación autorizadas lo gestionan desde Personas → Familias. La cuenta Familiar vinculada consulta sus propios carnets en Mi perfil → Mis carnets. Interclub no concede acceso a carnets familiares por sí mismo."
+        "Si se habilita Carnet familiar, únicamente Dirección o Coordinación autorizadas lo gestionan desde Personas → Familias. La cuenta Familiar vinculada consulta sus propios carnets en Mi perfil → Mis carnets. Interclub no concede acceso a carnets familiares por sí mismo.",
+        "Si está disponible y tu identidad tiene permiso: Solo el alumno adulto titular vinculado puede usar su propio acceso; no se realiza desde Familia. Si ya existe un documento identificativo válido en el expediente privado, reutilízalo. El titular entra en Mi perfil → Autorizaciones deportivas y acreditación de edad → Acreditación deportiva independiente; solicita revisar ese documento o reutiliza una verificación anterior vigente. Owner verifica la evidencia. La fecha anotada o la inscripción por sí solas no acreditan la edad. No se repite la autorización de publicación."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -323,8 +324,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -384,7 +385,7 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 104,
-          "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
+          "sha256": "7cdd64508f90624bc686796d62d3a84268deffb8e919ce189dba0a630df8c258"
         },
         {
           "path": "web/js/modules/enrollment-sheet-admin.js",
@@ -948,7 +949,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
@@ -1700,8 +1701,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1955,8 +1956,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         }
       ],
       "review_status": "source_reviewed"
@@ -1996,8 +1997,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/ui/custom-class.js",
@@ -2044,8 +2045,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2349,8 +2350,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2400,8 +2401,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 112,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 113,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         }
       ],
       "review_status": "source_reviewed"
@@ -2448,7 +2449,8 @@
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
         "Cuando el acceso agrupado esté habilitado, en Mi perfil abre Mis carnets y acreditaciones. El tutor elige primero el hijo y consulta sus carnets, separados de los propios: carnet privado de club y carnet federativo conservan sus propios accesos; Sport ID aparece solo si es elegible. Ficha deportiva aparece únicamente cuando ya existe una ficha que puedes consultar, sin crear perfil Competidor ni modificarla. El titular adulto ve solo su ficha autorizada y el tutor solo la del hijo seleccionado. La consulta es privada y de solo lectura; Ver en Descubrir aparece solo si existe una publicación vigente comprobada para el titular adulto, nunca para el menor por esta vía. En Mis licencias, el acceso personal autorizado también agrupa acreditaciones disponibles. No se convierte un carnet de club en una licencia federativa ni se crea una publicación por consultarlo.",
         "En Mi perfil → Mis carnets y acreditaciones, el alumno consulta únicamente su carnet privado emitido o el estado pendiente de emisión por su club. El club gestiona el diseño, la foto y el QR; el alumno imprime o guarda PDF si el permiso vigente lo permite. Las autorizaciones voluntarias y retiradas están separadas en Mi perfil → Privacidad del carnet del club, junto a los carnets; también existe Gestionar cuenta → Privacidad y soporte para retirar el consentimiento. El tutor conserva su acceso autorizado.",
-        "Familia: en Mi perfil selecciona al hijo vinculado y consulta su carnet privado emitido o pendiente cuando esté habilitado; no lo emite ni lo edita. Para firmar una inscripción, usa el enlace privado que facilita el club por cada hijo, no Mis solicitudes."
+        "Familia: en Mi perfil selecciona al hijo vinculado y consulta su carnet privado emitido o pendiente cuando esté habilitado; no lo emite ni lo edita. Para firmar una inscripción, usa el enlace privado que facilita el club por cada hijo, no Mis solicitudes.",
+        "Si está disponible y tu identidad tiene permiso: Solo el alumno adulto titular vinculado puede usar su propio acceso; no se realiza desde Familia. Si ya existe un documento identificativo válido en el expediente privado, reutilízalo. El titular entra en Mi perfil → Autorizaciones deportivas y acreditación de edad → Acreditación deportiva independiente; solicita revisar ese documento o reutiliza una verificación anterior vigente. Owner verifica la evidencia. La fecha anotada o la inscripción por sí solas no acreditan la edad. No se repite la autorización de publicación."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2533,7 +2535,7 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 184,
-          "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
+          "sha256": "7cdd64508f90624bc686796d62d3a84268deffb8e919ce189dba0a630df8c258"
         },
         {
           "path": "web/js/modules/sport-card-creation.js",
@@ -2557,8 +2559,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 213,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 214,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2568,7 +2570,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
@@ -2964,7 +2966,7 @@
         {
           "path": "web/js/modules/sport-card-organizations.js",
           "line": 184,
-          "sha256": "3599c1a770969758ad56af3bbfa98580b398c736e4d290941941d97c0ae2aafb"
+          "sha256": "7cdd64508f90624bc686796d62d3a84268deffb8e919ce189dba0a630df8c258"
         },
         {
           "path": "web/js/modules/nutrition-20236.js",
@@ -2983,8 +2985,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 213,
-          "sha256": "424b4e4002fd36be371dc467825e3fa6f4cd4f12b43baac5d7dda060ffa5a163"
+          "line": 214,
+          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -3009,7 +3011,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
@@ -3255,7 +3257,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
@@ -3450,7 +3452,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
@@ -3906,7 +3908,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
@@ -4298,7 +4300,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
@@ -4740,7 +4742,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "8b8ff488da035c28663a64a465786c6a12b24a7069ab414beb02f2942063051a"
+          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
         }
       ],
       "review_status": "source_reviewed"
