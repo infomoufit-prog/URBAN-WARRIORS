@@ -88,6 +88,10 @@ const rows={
  manualGrant:'Cortesía o beneficio manual|Courtesy or manual benefit|Avantage manuel ou offert|Cortesia ou benefício manual|Cortesia o beneficio manuale|Kulanz oder manueller Vorteil|สิทธิพิเศษหรือผลประโยชน์ที่กำหนดเอง|Courtesy o manual benefit',
  subscriptionSource:'Registro de suscripción|Subscription record|Registre d’abonnement|Registo de subscrição|Registro abbonamento|Abonnementdatensatz|บันทึกการสมัครสมาชิก|Subscription record',
 
+ deletionAccounts:'Solicitudes de eliminación de cuenta|Account deletion requests|Demandes de suppression de compte|Pedidos de eliminação de conta|Richieste di cancellazione account|Anträge auf Kontolöschung|คำขอลบบัญชี|Mga kahilingan sa pagtanggal ng account',
+ clubsCount:'Clubes|Clubs|Clubs|Clubes|Club|Vereine|สโมสร|Mga club',
+ serviceUpdated:'Servicio actualizado|Service updated|Service mis à jour|Serviço atualizado|Servizio aggiornato|Dienst aktualisiert|อัปเดตบริการแล้ว|Na-update ang serbisyo',
+
 };
 export const ownerAuthorityKeys=Object.freeze(Object.keys(rows));
 export function ownerAuthorityCopy(key,locale=getLocale()){const i=locales.indexOf(locale);return rows[key]?.split('|')[i<0?0:i]||'';}
