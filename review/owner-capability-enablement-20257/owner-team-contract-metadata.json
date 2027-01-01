@@ -1,0 +1,424 @@
+{
+  "scope": "read-only metadata",
+  "publicRpcs": [
+    {
+      "proname": "app_kombax_commercial_moderation_queue_r63",
+      "args": "p_limit integer",
+      "hash": "103aa92b16f82235d9dfb725969dd401",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_es_moderador_v041",
+      "args": "",
+      "hash": "d89b81a02dffd8f04c1f72c1765bfb61",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_moderation_appeal_r118",
+      "args": "p_notice_id uuid, p_reason text",
+      "hash": "1bd86a3f62c0404ae78d25fe91504954",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_moderation_decide_v114",
+      "args": "p_reporte_id uuid, p_decision_state text, p_reason_code text, p_reason_text text, p_confidence numeric, p_evidence jsonb",
+      "hash": "98a3153286728d5019b9a7a7eaf7dcb7",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_moderation_media_allowed_r118",
+      "args": "p_path text",
+      "hash": "ac5465812d5c5c4f88906c8b1511bb21",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_moderation_queue_v050",
+      "args": "p_limit integer",
+      "hash": "c46bde42bead80dce96f95e592a22cb4",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_moderation_queue_v114",
+      "args": "p_limit integer",
+      "hash": "4429e738ef011681afd435a77c9e6b0d",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_my_moderation_notices_r118",
+      "args": "",
+      "hash": "519b5e009d11cc474ca60837bac2d4fa",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_reputation_moderation_decide_r72",
+      "args": "p_report_id uuid, p_decision text, p_resolution text",
+      "hash": "0f0a75dcc3afec4d5181f3bbbba9181b",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_reputation_moderation_queue_r72",
+      "args": "p_limit integer",
+      "hash": "7da163cef0b5d366711315ee2f6411b9",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_check_transport_r306",
+      "args": "p_issuer text, p_subject text, p_audience text, p_credential_exp timestamp with time zone, p_channel text, p_scope text",
+      "hash": "a6975c6a9b2fb4db7a61d616abf6e476",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_media_access_status_v1",
+      "args": "",
+      "hash": "a60dfa1f4522a4d40d5358299d531de2",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_media_dashboard_v1",
+      "args": "p_channel text, p_days integer, p_offset integer, p_search text",
+      "hash": "c0c0820bf962358b5b11086b3f80283a",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_media_grant_v1",
+      "args": "p_account uuid, p_label text, p_can_hide boolean, p_revoke boolean",
+      "hash": "71a8f57c8d941e3f4b337a4610aa7ae5",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_media_grant_v2",
+      "args": "p_account uuid, p_label text, p_can_hide boolean, p_revoke boolean",
+      "hash": "d68a4e585ce01cf81f2e9243c5f30039",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_media_owner_escalations_v1",
+      "args": "",
+      "hash": "a35979b09b6f278cb079bbce2e5f577a",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_media_owner_grants_v1",
+      "args": "",
+      "hash": "3e6e40cf245f4e65a87b8cab3ff11256",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_media_review_v1",
+      "args": "p_channel text, p_id uuid, p_action text, p_reason text, p_expected timestamp with time zone, p_request uuid",
+      "hash": "6fd1f7797df1b51ef4f95f018ef55bdb",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_owner_grants_r306",
+      "args": "p_revoke uuid",
+      "hash": "e82f215fe6e20ebaec496b0354aa3728",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_provision_grant_r306",
+      "args": "p_owner uuid, p_agent text, p_issuer text, p_subject text, p_audience text, p_channels text[], p_scopes text[], p_expires timestamp with time zone",
+      "hash": "e7b4be7b1e6df76a4e42138440b1f71a",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_publication_alert_action_20243",
+      "args": "p_alert uuid, p_revision bigint, p_action text, p_reason text, p_request uuid",
+      "hash": "7131f6bad4ecea148cc41f21885f4786",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_hq_publication_alerts_20243",
+      "args": "p_channel text, p_limit integer, p_after uuid",
+      "hash": "6c1ec5e794736bb6e2713b4b0c10dc20",
+      "auth": true,
+      "anon": false
+    }
+  ],
+  "privateRpcs": [
+    {
+      "schema": "kombax_moderation",
+      "proname": "action_before_purge_r119",
+      "args": "p_channel text, p_id uuid, p_action text, p_reason text, p_patch jsonb, p_confirmation text",
+      "hash": "5ba6dac6c00a8e226327e80a358e4093",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kombax_moderation",
+      "proname": "guard_content",
+      "args": "",
+      "hash": "6bffcdc8ba173dcf89fdfaf51eaa7f3d",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kombax_moderation",
+      "proname": "guard_purchase",
+      "args": "",
+      "hash": "e3443677f0cd665b55593c30a3939a22",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kombax_moderation",
+      "proname": "notify",
+      "args": "p_channel text, p_id uuid, p_action text, p_reason text, p_author uuid",
+      "hash": "f62887a0b77bd4df608686dd524b6de7",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kombax_moderation",
+      "proname": "path_referenced_r119",
+      "args": "p_path text",
+      "hash": "0c30dc7a1de2a211cd18c1cb10b5b05e",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kombax_moderation",
+      "proname": "prohibited_offer",
+      "args": "p_channel text, p_text text",
+      "hash": "926b7d48121f1eac3dca86bad3692014",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kombax_moderation",
+      "proname": "queue_media_r119",
+      "args": "p_bucket text, p_path text, p_owner uuid, p_area text",
+      "hash": "10d498083152e48bb54f6a062123437e",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kombax_moderation",
+      "proname": "snapshot",
+      "args": "p_data jsonb",
+      "hash": "11e3ad8da35c2017a2e3fbeeb044cd50",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "proname": "access",
+      "args": "p_hide boolean",
+      "hash": "2d2ed7f024e036938d0d1d99b58a040d",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "proname": "alert_actor_20243",
+      "args": "",
+      "hash": "31d4a48552540b280b54854796df3566",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "proname": "alert_fingerprint_20243",
+      "args": "p_channel text, p_content uuid",
+      "hash": "9f7fa9a5ad50d37d81bba0a09a792329",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "proname": "capture_publication_alert_20243",
+      "args": "p_channel text, p_content uuid",
+      "hash": "6bfa752c676fc49e2e1623c365810f92",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "proname": "live_session",
+      "args": "",
+      "hash": "dee147bfb12843acc6bb1d6b6b9073e9",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "proname": "publication_alert_trigger_20243",
+      "args": "",
+      "hash": "b54c85ede6a5cf22d1b7cbbdf70bf2af",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "proname": "reconcile_alerts_20243",
+      "args": "p_channel text, p_after uuid, p_limit integer",
+      "hash": "0b8c43cd4ad5d68411c3df14b18192cb",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "app_kombax_owner_agents_dashboard_r105",
+      "args": "",
+      "hash": "d7eeb847392053c5a3a5a350eb8f0628",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "app_kombax_platform_admin_password_session_pre_security_149",
+      "args": "",
+      "hash": "3506654e5ae53f0f4bf6eccd386a69a1",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "app_kombax_platform_admin_password_session_v139",
+      "args": "",
+      "hash": "4152f1d78fe95f02a1b9217bc6d87ee3",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "app_kombax_platform_admin_session_end_v108",
+      "args": "",
+      "hash": "b07341be8eb17fbfafc415d1efbdfd27",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "kx_hq_media_access_status_v1",
+      "args": "",
+      "hash": "a60dfa1f4522a4d40d5358299d531de2",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "kx_hq_media_grant_v1",
+      "args": "p_account uuid, p_label text, p_can_hide boolean, p_revoke boolean",
+      "hash": "71a8f57c8d941e3f4b337a4610aa7ae5",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "kx_hq_media_grant_v2",
+      "args": "p_account uuid, p_label text, p_can_hide boolean, p_revoke boolean",
+      "hash": "d68a4e585ce01cf81f2e9243c5f30039",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "kx_hq_media_owner_grants_v1",
+      "args": "",
+      "hash": "3e6e40cf245f4e65a87b8cab3ff11256",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "kx_hq_media_review_v1",
+      "args": "p_channel text, p_id uuid, p_action text, p_reason text, p_expected timestamp with time zone, p_request uuid",
+      "hash": "6fd1f7797df1b51ef4f95f018ef55bdb",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "kx_hq_owner_grants_r306",
+      "args": "p_revoke uuid",
+      "hash": "e82f215fe6e20ebaec496b0354aa3728",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "schema": "public",
+      "proname": "kx_hq_provision_grant_r306",
+      "args": "p_owner uuid, p_agent text, p_issuer text, p_subject text, p_audience text, p_channels text[], p_scopes text[], p_expires timestamp with time zone",
+      "hash": "e7b4be7b1e6df76a4e42138440b1f71a",
+      "auth": false,
+      "anon": false
+    }
+  ],
+  "relations": [
+    {
+      "schema": "kx_hq_media_private",
+      "relname": "alert_config_20243",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "relname": "alert_decisions_20243",
+      "columns": "id,alert_id,actor_id,actor_label,action,reason,request_id,created_at"
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "relname": "config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "relname": "grant_audit",
+      "columns": "id,actor_id,target_id,action,agent_label,created_at"
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "relname": "grants",
+      "columns": "account_id,agent_label,can_hide,granted_by,granted_at,expires_at,revoked_at"
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "relname": "publication_alerts_20243",
+      "columns": "id,channel,content_id,revision,fingerprint,state,created_at,updated_at,claimed_by,lease_until"
+    },
+    {
+      "schema": "kx_hq_media_private",
+      "relname": "reviews",
+      "columns": "id,channel,content_id,actor_id,agent_label,action,reason,created_at,request_id"
+    },
+    {
+      "schema": "public",
+      "relname": "kombax_moderadores_globales",
+      "columns": "perfil_id,rol,activo,asignado_por,creado_en"
+    },
+    {
+      "schema": "public",
+      "relname": "kx_hq_agent_grants_r306",
+      "columns": "id,owner_id,agent,issuer,subject,audience,channels,scopes,created_at,expires_at,revoked_at"
+    }
+  ],
+  "aggregateStatus": {
+    "mediaGate": true,
+    "publicationAlertGate": true,
+    "activeMediaGrants": 0,
+    "activeHideGrants": 0,
+    "activeHqTransportGrants": 0,
+    "activeLegacyGlobalModerators": 3
+  }
+}

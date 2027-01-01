@@ -1,0 +1,169 @@
+-- UNAPPLIED, synthetic collaboration laboratory; no production Owner or HQ permissions.
+begin;
+create schema kx_owner_assistant_lab_review;
+revoke all on schema kx_owner_assistant_lab_review from public,anon,authenticated;
+create table kx_owner_assistant_lab_review.gate(singleton boolean primary key check(singleton),enabled boolean not null default false);
+insert into kx_owner_assistant_lab_review.gate values(true,false);
+-- Explicit synthetic identity allowlist populated only in disposable QA. No copied production accounts.
+create table kx_owner_assistant_lab_review.test_accounts(account_id uuid primary key, fixture_only boolean not null check(fixture_only),enabled boolean not null default false);
+create table kx_owner_assistant_lab_review.invites(
+ id uuid primary key default gen_random_uuid(),target uuid not null references kx_owner_assistant_lab_review.test_accounts(account_id),
+ granted_by uuid not null, scopes text[] not null check(cardinality(scopes) between 1 and 3 and scopes <@ array['qa','marketing','moderation_review']::text[]),
+ duration_days int not null check(duration_days between 1 and 365),code_hash bytea not null,created_at timestamptz not null default now(),expires_at timestamptz not null,
+ accepted_at timestamptz,revoked_at timestamptz,request_id uuid not null unique,check(expires_at>created_at),
+ check(octet_length(code_hash)=32));
+create unique index kx_owner_assistant_lab_pending on kx_owner_assistant_lab_review.invites(target) where accepted_at is null and revoked_at is null;
+create table kx_owner_assistant_lab_review.grants(
+ id uuid primary key references kx_owner_assistant_lab_review.invites(id),account_id uuid not null,granted_by uuid not null,scopes text[] not null,starts_at timestamptz not null,expires_at timestamptz not null,revoked_at timestamptz,revoke_reason text,
+ check(expires_at>starts_at),check((revoked_at is null)=(revoke_reason is null)));
+create table kx_owner_assistant_lab_review.tasks(
+ id uuid primary key default gen_random_uuid(),grant_id uuid not null references kx_owner_assistant_lab_review.grants(id),scope text not null check(scope in ('qa','marketing','moderation_review')),
+ instructions text not null check(char_length(instructions) between 10 and 1500),schedule_kind text not null check(schedule_kind in ('once','recurring')),interval_minutes int,
+ next_due timestamptz not null,state text not null default 'pending' check(state in ('pending','completed','cancelled')),created_by uuid not null,created_at timestamptz not null default now(),
+ check((schedule_kind='once' and interval_minutes is null) or (schedule_kind='recurring' and interval_minutes is not null and interval_minutes between 5 and 1440)));
+create table kx_owner_assistant_lab_review.runs(
+ id uuid primary key default gen_random_uuid(),task_id uuid not null references kx_owner_assistant_lab_review.tasks(id),actor uuid not null,due_at timestamptz not null,
+ result text not null check(char_length(result) between 10 and 1500),completed_at timestamptz not null default now(),unique(task_id,due_at));
+create table kx_owner_assistant_lab_review.audit(
+ request_id uuid primary key,actor uuid not null,action text not null,subject uuid not null,fingerprint jsonb not null,response jsonb not null,created_at timestamptz not null default now());
+alter table kx_owner_assistant_lab_review.gate enable row level security;
+alter table kx_owner_assistant_lab_review.test_accounts enable row level security;
+alter table kx_owner_assistant_lab_review.invites enable row level security;
+alter table kx_owner_assistant_lab_review.grants enable row level security;
+alter table kx_owner_assistant_lab_review.tasks enable row level security;
+alter table kx_owner_assistant_lab_review.runs enable row level security;
+alter table kx_owner_assistant_lab_review.audit enable row level security;
+revoke all on all tables in schema kx_owner_assistant_lab_review from public,anon,authenticated;
+create function kx_owner_assistant_lab_review.assert_gate(p_owner boolean)
+returns void language plpgsql security definer set search_path='' as $f$
+declare e boolean;begin
+ if auth.uid() is null or not coalesce(kx_event_publication_private.session_live(),false) or (p_owner and not coalesce(kx_event_publication_private.owner_live(),false)) then raise exception 'ASSISTANT_LAB_ACTOR_DENIED' using errcode='42501';end if;
+ select enabled into e from kx_owner_assistant_lab_review.gate where singleton for share;
+ if e is distinct from true then raise exception 'ASSISTANT_LAB_OFF' using errcode='42501';end if;
+end $f$;
+create function kx_owner_assistant_lab_review.replay(p_request uuid,p_action text,p_fingerprint jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare r kx_owner_assistant_lab_review.audit;begin
+ if p_request is null then raise exception 'ASSISTANT_LAB_REQUEST_REQUIRED';end if;
+ perform pg_advisory_xact_lock(hashtextextended('kx-owner-assistant:'||p_request::text,0));
+ select * into r from kx_owner_assistant_lab_review.audit where request_id=p_request;
+ if not found then return null;end if;
+ if r.actor<>auth.uid() or r.action<>p_action or r.fingerprint<>p_fingerprint then raise exception 'ASSISTANT_LAB_REQUEST_CONFLICT';end if;
+ return r.response;
+end $f$;
+create function kx_owner_assistant_lab_review.independent_target(p_target uuid)
+returns boolean language sql stable security definer set search_path='' as $f$
+ select exists(select 1 from kx_owner_assistant_lab_review.test_accounts a join auth.users u on u.id=a.account_id
+ where a.account_id=p_target and a.fixture_only and a.enabled and u.email_confirmed_at is not null and not coalesce(u.is_anonymous,false)
+ and u.deleted_at is null and (u.banned_until is null or u.banned_until<now()))
+ and not exists(select 1 from public.kombax_platform_admins a where a.perfil_id=p_target and a.activo)
+$f$;
+create function kx_owner_assistant_lab_review.invite(p_request uuid,p_target uuid,p_scopes text[],p_days integer)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare code text;id uuid;req jsonb;prior jsonb;out jsonb;begin
+ perform kx_owner_assistant_lab_review.assert_gate(true);
+ if p_target is null or p_target=auth.uid() or not kx_owner_assistant_lab_review.independent_target(p_target) or p_scopes is null or cardinality(p_scopes) not between 1 and 3 or cardinality(p_scopes)<>(select count(distinct x) from unnest(p_scopes) x)
+ or not p_scopes <@ array['qa','marketing','moderation_review']::text[] or p_days is null or p_days not between 1 and 365 then raise exception 'ASSISTANT_LAB_INVITATION_INVALID';end if;
+ req:=jsonb_build_object('target',p_target,'scopes',p_scopes,'days',p_days);prior:=kx_owner_assistant_lab_review.replay(p_request,'invite',req);
+ if prior is not null then return prior||jsonb_build_object('code_returned',false);end if;
+ -- Lock target before checking active invitation/grant. Expired pending rows retired internally.
+ perform 1 from kx_owner_assistant_lab_review.test_accounts where account_id=p_target and fixture_only and enabled for update;
+ if not found or not kx_owner_assistant_lab_review.independent_target(p_target) then raise exception 'ASSISTANT_LAB_INVITATION_INVALID';end if;
+ update kx_owner_assistant_lab_review.invites set revoked_at=now() where target=p_target and accepted_at is null and revoked_at is null and expires_at<=now();
+ if exists(select 1 from kx_owner_assistant_lab_review.invites where target=p_target and accepted_at is null and revoked_at is null)
+ or exists(select 1 from kx_owner_assistant_lab_review.grants where account_id=p_target and revoked_at is null and expires_at>now()) then raise exception 'ASSISTANT_LAB_ACCESS_ALREADY_EXISTS';end if;
+ -- Two native cryptographically generated UUIDv4; 244 random bits. Only hashed at rest, never in audit. 
+ code:=replace(gen_random_uuid()::text||gen_random_uuid()::text,'-','');
+ insert into kx_owner_assistant_lab_review.invites(target,granted_by,scopes,duration_days,code_hash,expires_at,request_id)
+ values(p_target,auth.uid(),p_scopes,p_days,sha256(convert_to(code,'UTF8')),now()+interval '24 hours',p_request) returning invites.id into id;
+ out:=jsonb_build_object('review_only',true,'invite',id,'code_returned',false,'runtime_enabled',false);
+ insert into kx_owner_assistant_lab_review.audit values(p_request,auth.uid(),'invite',id,req,out,now());
+ return out||jsonb_build_object('code_returned',true,'invitation_code',code);
+end $f$;
+create function kx_owner_assistant_lab_review.accept(p_invite uuid,p_code text)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare i kx_owner_assistant_lab_review.invites;begin
+ perform kx_owner_assistant_lab_review.assert_gate(false);
+ if p_invite is null or p_code is null or p_code !~ '^[a-f0-9]{64}$' or not kx_owner_assistant_lab_review.independent_target(auth.uid()) then raise exception 'ASSISTANT_LAB_INVITE_DENIED' using errcode='42501';end if;
+ perform 1 from kx_owner_assistant_lab_review.test_accounts where account_id=auth.uid() and fixture_only and enabled for share;
+ if not found then raise exception 'ASSISTANT_LAB_INVITE_DENIED' using errcode='42501';end if;
+ select * into i from kx_owner_assistant_lab_review.invites where id=p_invite and target=auth.uid() for update;
+ if not found or i.revoked_at is not null or i.accepted_at is not null or i.expires_at<=clock_timestamp()
+ or i.code_hash<>sha256(convert_to(p_code,'UTF8')) then raise exception 'ASSISTANT_LAB_INVITE_DENIED' using errcode='42501';end if;
+ perform 1 from public.kombax_platform_admins where perfil_id=i.granted_by and activo and nivel='owner' for share;
+ if not found or not kx_owner_assistant_lab_review.independent_target(auth.uid()) then raise exception 'ASSISTANT_LAB_INVITE_DENIED' using errcode='42501';end if;
+ update kx_owner_assistant_lab_review.invites set accepted_at=now() where id=i.id;
+ insert into kx_owner_assistant_lab_review.grants(id,account_id,granted_by,scopes,starts_at,expires_at)
+ values(i.id,i.target,i.granted_by,i.scopes,now(),now()+make_interval(days=>i.duration_days));
+ insert into kx_owner_assistant_lab_review.audit values(gen_random_uuid(),auth.uid(),'accept',i.id,jsonb_build_object('invite',i.id),jsonb_build_object('accepted',true,'runtime_enabled',false),now());
+ return jsonb_build_object('review_only',true,'grant',i.id,'runtime_enabled',false);
+end $f$;
+create function kx_owner_assistant_lab_review.revoke(p_request uuid,p_grant uuid,p_reason text)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare i kx_owner_assistant_lab_review.invites;req jsonb;prior jsonb;out jsonb;begin
+ perform kx_owner_assistant_lab_review.assert_gate(true);
+ if p_grant is null or char_length(coalesce(btrim(p_reason),'')) not between 5 and 500 then raise exception 'ASSISTANT_LAB_REVOKE_INVALID';end if;
+ req:=jsonb_build_object('invite',p_grant,'reason',p_reason);prior:=kx_owner_assistant_lab_review.replay(p_request,'revoke',req);if prior is not null then return prior;end if;
+ select * into i from kx_owner_assistant_lab_review.invites where id=p_grant and granted_by=auth.uid() for update;
+ if not found or i.revoked_at is not null then raise exception 'ASSISTANT_LAB_INVITE_DENIED' using errcode='42501';end if;
+ update kx_owner_assistant_lab_review.invites set revoked_at=now() where id=i.id;
+ update kx_owner_assistant_lab_review.grants set revoked_at=now(),revoke_reason=btrim(p_reason) where id=i.id and revoked_at is null;
+ update kx_owner_assistant_lab_review.tasks set state='cancelled' where grant_id=i.id and state='pending';
+ out:=jsonb_build_object('review_only',true,'revoked',true,'runtime_enabled',false);
+ insert into kx_owner_assistant_lab_review.audit values(p_request,auth.uid(),'revoke',i.id,req,out,now());return out;
+end $f$;
+create function kx_owner_assistant_lab_review.grant_live(p_grant uuid,p_scope text,p_owner boolean)
+returns kx_owner_assistant_lab_review.grants language plpgsql security definer set search_path='' as $f$
+declare g kx_owner_assistant_lab_review.grants;begin
+ select * into g from kx_owner_assistant_lab_review.grants where id=p_grant and revoked_at is null and starts_at<=clock_timestamp() and expires_at>clock_timestamp() and p_scope=any(scopes)
+ and ((p_owner and granted_by=auth.uid()) or (not p_owner and account_id=auth.uid())) for share;
+ if not found or not kx_owner_assistant_lab_review.independent_target(g.account_id) then raise exception 'ASSISTANT_LAB_GRANT_DENIED' using errcode='42501';end if;
+ perform 1 from public.kombax_platform_admins where perfil_id=g.granted_by and activo and nivel='owner' for share;
+ if not found then raise exception 'ASSISTANT_LAB_GRANT_DENIED' using errcode='42501';end if;
+ return g;
+end $f$;
+create function kx_owner_assistant_lab_review.assign_task(p_request uuid,p_grant uuid,p_scope text,p_instructions text,p_kind text,p_interval int,p_due timestamptz)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare g kx_owner_assistant_lab_review.grants;req jsonb;prior jsonb;out jsonb;id uuid;begin
+ perform kx_owner_assistant_lab_review.assert_gate(true);
+ g:=kx_owner_assistant_lab_review.grant_live(p_grant,p_scope,true);
+ req:=jsonb_build_object('grant',p_grant,'scope',p_scope,'instructions',p_instructions,'kind',p_kind,'interval',p_interval,'due',p_due);
+ prior:=kx_owner_assistant_lab_review.replay(p_request,'task',req);if prior is not null then return prior;end if;
+ if p_due is null or p_due<now()-interval '1 minute' or p_due>=g.expires_at then raise exception 'ASSISTANT_LAB_DUE_INVALID';end if;
+ insert into kx_owner_assistant_lab_review.tasks(grant_id,scope,instructions,schedule_kind,interval_minutes,next_due,created_by)
+ values(p_grant,p_scope,btrim(p_instructions),p_kind,p_interval,p_due,auth.uid()) returning tasks.id into id;
+ out:=jsonb_build_object('review_only',true,'task',id,'due',p_due,'automatic_execution',false,'runtime_enabled',false);
+ insert into kx_owner_assistant_lab_review.audit values(p_request,auth.uid(),'task',id,req,out,now());return out;
+end $f$;
+create function kx_owner_assistant_lab_review.submit_run(p_request uuid,p_task uuid,p_due timestamptz,p_result text)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare g kx_owner_assistant_lab_review.grants;t kx_owner_assistant_lab_review.tasks;req jsonb;prior jsonb;out jsonb;n timestamptz;begin
+ perform kx_owner_assistant_lab_review.assert_gate(false);
+ select * into t from kx_owner_assistant_lab_review.tasks where id=p_task;
+ if not found then raise exception 'ASSISTANT_LAB_TASK_DENIED' using errcode='42501';end if;
+ -- Lock grant before task, same ordering as revocation. Only assignee & scoped grant.
+ g:=kx_owner_assistant_lab_review.grant_live(t.grant_id,t.scope,false);
+ req:=jsonb_build_object('task',p_task,'due',p_due,'result',p_result);prior:=kx_owner_assistant_lab_review.replay(p_request,'run',req);if prior is not null then return prior;end if;
+ select * into t from kx_owner_assistant_lab_review.tasks where id=p_task for update;
+ if t.state is distinct from 'pending' or p_due is distinct from t.next_due or p_due>clock_timestamp() then raise exception 'ASSISTANT_LAB_TASK_NOT_DUE';end if;
+ insert into kx_owner_assistant_lab_review.runs(task_id,actor,due_at,result) values(t.id,auth.uid(),p_due,btrim(p_result));
+ if t.schedule_kind='recurring' then n:=greatest(now(),p_due)+make_interval(mins=>t.interval_minutes);end if;
+ if n is not null and n<g.expires_at then update kx_owner_assistant_lab_review.tasks set next_due=n where id=t.id;
+ else update kx_owner_assistant_lab_review.tasks set state='completed' where id=t.id;n:=null;end if;
+ out:=jsonb_build_object('review_only',true,'submitted',true,'next_due',n,'automatic_execution',false,'runtime_enabled',false);
+ insert into kx_owner_assistant_lab_review.audit values(p_request,auth.uid(),'run',t.id,req,out,now());return out;
+end $f$;
+create function kx_owner_assistant_lab_review.task_list(p_grant uuid,p_scope text,p_owner_view boolean default false)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare g kx_owner_assistant_lab_review.grants;begin
+ perform kx_owner_assistant_lab_review.assert_gate(coalesce(p_owner_view,false));
+ g:=kx_owner_assistant_lab_review.grant_live(p_grant,p_scope,coalesce(p_owner_view,false));
+ return jsonb_build_object('review_only',true,'automatic_execution',false,'runtime_enabled',false,
+ 'tasks',coalesce((select jsonb_agg(to_jsonb(t) order by t.next_due,t.id) from
+ (select x.id,x.scope,x.instructions,x.schedule_kind,x.interval_minutes,x.next_due,x.state
+ from kx_owner_assistant_lab_review.tasks x where x.grant_id=g.id and x.scope=p_scope order by x.next_due,x.id limit 100)t),'[]'::jsonb));
+end $f$;
+revoke all on all functions in schema kx_owner_assistant_lab_review from public,anon,authenticated;
+-- Neither independent invitation nor task schedule can modify existing HQ transport/media grants,
+-- platform_admins, legal/financial/seller records, publications, verification or actual agent wakes.
+commit;
