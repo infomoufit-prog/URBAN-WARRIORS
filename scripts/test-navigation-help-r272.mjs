@@ -5,7 +5,8 @@ import {selectHelpTopics,helpTopicAllowed,usageHelpVisible,usageHelpAiEligible,u
 let n=0;const test=(name,fn)=>{fn();n++;};
 const guides=JSON.parse(readFileSync(new URL('../web/assets/guides/usage-help-r272.json',import.meta.url),'utf8')).guides;
 const routes=[...new Set(CLUB_AREAS.flatMap(a=>a.routes))],nav=routes.map(id=>({id,label:id}));
-test('admin sees seven areas, not all routes',()=>assert.equal(clubAreas(nav).length,7));
+test('admin sees eight areas, including independent Events',()=>assert.equal(clubAreas(nav).length,8));
+test('private Events has its own area and preserves route',()=>{assert.equal(clubAreaForRoute(nav,'events').id,'events');assert.deepEqual(clubAreaForRoute(nav,'events').items.map(x=>x.id),['events']);assert.ok(!CLUB_AREAS.find(a=>a.id==='training').routes.includes('events'));assert.equal(clubAreaForRoute(nav.filter(x=>x.id!=='events'),'events'),null);});
 test('each route appears in one area',()=>assert.equal(CLUB_AREAS.flatMap(a=>a.routes).length,routes.length));
 test('no area adds a route outside authorization',()=>assert.ok(clubAreas(nav.slice(0,5)).every(a=>a.items.every(x=>nav.slice(0,5).some(n=>n.id===x.id)))));
 test('old deep link attendance resolves training',()=>assert.equal(clubAreaForRoute(nav,'attendance').id,'training'));
