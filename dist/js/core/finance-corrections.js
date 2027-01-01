@@ -8,8 +8,9 @@ export const isFeeVoidable=(fee,linkedPayments=[],linkedReceipts=[],role='')=>Bo
  !linkedReceipts.some(r=>r.cuota_id===fee.id)
 );
 export const isHistoricalFinanceFee=fee=>fee?.snapshot_regla?.tipo==='historico_manual';
-export const activeFinanceRows=rows=>(rows||[]).filter(row=>!['anulada','cancelada'].includes(row.estado));
+export const isClosedFinanceFee=fee=>['anulada','cancelada','exenta'].includes(fee?.estado);
+export const activeFinanceRows=rows=>(rows||[]).filter(row=>!isClosedFinanceFee(row));
 
 // Dashboard's audit rows still carry the original charged amount. Never present
 // the raw saldo as collectible for a voided/exempt historical record.
-export const financePremiumRows=rows=>(rows||[]).map(row=>['anulada','cancelada','exenta'].includes(row.estado)?{...row,saldo:0,dias_vencido:0}:row);
+export const financePremiumRows=rows=>(rows||[]).map(row=>isClosedFinanceFee(row)?{...row,saldo:0,dias_vencido:0}:row);

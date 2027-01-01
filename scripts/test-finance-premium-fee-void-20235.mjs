@@ -12,6 +12,13 @@ assert.equal(financePremiumRows(rows)[0].dias_vencido,0);
 assert.equal(rows[0].saldo,45);
 assert.equal(summarizeFinance(financePremiumRows(rows)).total_pendiente,35);
 assert.equal(summarizeFinance(financePremiumRows(rows)).total_generado,35);
+const closedStates=['anulada','cancelada','exenta'];
+const staleClosed=closedStates.map(estado=>({estado,importe:80,pagado_validado:0,saldo:80,socio_id:estado}));
+assert.equal(summarizeFinance([...rows,...staleClosed]).total_pendiente,35);
+assert.equal(summarizeFinance([...rows,...staleClosed]).total_generado,35);
+assert.ok(financePremiumRows(staleClosed).every(r=>r.saldo===0&&r.importe===80));
+assert.equal(summarizeFinance([{estado:'pendiente',importe:20,pagado_validado:0,saldo:20,socio_id:'rejected'}]).total_pendiente,20);
+
 assert.equal(isFeeVoidable(f,[],[],'direccion'),true);
 assert.equal(isFeeVoidable(f,[],[],'economia'),true);
 for(const role of ['secretaria','monitor','coordinacion','alumno'])assert.equal(isFeeVoidable(f,[],[],role),false);
