@@ -12,7 +12,7 @@ const VERSION='kombax-2.0.0-rc13-20253-r307-federated-review-20261225';
 // historical cache marker: media-r37
 // historical cache marker: media-r38
 // historical cache marker: media-r39
-const STATIC_CACHE=`${VERSION}-profiles-r120-fix15-media-r45-pwa-r270-r307-pwa-r338`; // historical cache marker: media-r40; media-r41; media-r42; media-r43; media-r44
+const STATIC_CACHE=`${VERSION}-profiles-r120-fix15-media-r45-pwa-r270-r307-pwa-r338-arena-timer-20270101`; // historical cache marker: media-r40; media-r41; media-r42; media-r43; media-r44
 const cssBuild=BUILD_MARKER.replace('kombax-build-','');
 const essentialCss=[`css/app.css?v=${cssBuild}-assist-r297-reglas-pwa-r338`,`css/kombax-pwa-shell-r336.css?v=${cssBuild}-pwa-r338`,`css/kombax-assist.css?v=${cssBuild}-assist-r338`];
 const isCssResponse=res=>res.ok&&/^text\/css\b/i.test(res.headers.get('content-type')||'');

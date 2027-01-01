@@ -1,13 +1,13 @@
 name: KOMBAX exact Arena Timer security review
 on:
   push:
-    branches: [review/arena-timer-cumulative-20270101]
+    branches: [review/arena-timer-deploy-repair-20270101]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   scan:
-    if: github.ref == 'refs/heads/review/arena-timer-cumulative-20270101'
+    if: github.ref == 'refs/heads/review/arena-timer-deploy-repair-20270101'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

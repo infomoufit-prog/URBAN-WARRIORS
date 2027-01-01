@@ -12,7 +12,7 @@ const VERSION='kombax-2.0.0-rc13-20253-r307-federated-review-20261225';
 // historical cache marker: media-r37
 // historical cache marker: media-r38
 // historical cache marker: media-r39
-const STATIC_CACHE=`${VERSION}-profiles-r120-fix15-media-r45-pwa-r270-r307-pwa-r338`; // historical cache marker: media-r40; media-r41; media-r42; media-r43; media-r44
+const STATIC_CACHE=`${VERSION}-profiles-r120-fix15-media-r45-pwa-r270-r307-pwa-r338-arena-timer-20270101`; // historical cache marker: media-r40; media-r41; media-r42; media-r43; media-r44
 const cssBuild=BUILD_MARKER.replace('kombax-build-','');
 const essentialCss=[`css/app.css?v=${cssBuild}-assist-r297-reglas-pwa-r338`,`css/kombax-pwa-shell-r336.css?v=${cssBuild}-pwa-r338`,`css/kombax-assist.css?v=${cssBuild}-assist-r338`];
 const isCssResponse=res=>res.ok&&/^text\/css\b/i.test(res.headers.get('content-type')||'');
@@ -26,6 +26,15 @@ async function loadVersionedCss(request){
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   await Promise.allSettled(essentialCss.map(path=>loadVersionedCss(new Request(new URL(path,self.registration.scope)))));
+  // Fixed public training cues only; cache complete WAVs, never private media or ranges.
+  const trainingSounds=['campana-ring.wav','bocina.wav','gong.wav','silbato.wav','cuenta-atras.wav','final.wav'];
+  const audioCache=await caches.open(STATIC_CACHE);
+  await Promise.allSettled(trainingSounds.map(async name=>{
+    const request=new Request(new URL('assets/training-timer/sounds/'+name,self.registration.scope));
+    const response=await fetch(request);
+    const control=response.headers.get('cache-control')||'',vary=response.headers.get('vary')||'',type=response.headers.get('content-type')||'';
+    if(response.status===200&&!response.redirected&&!/^text\/html\b/i.test(type)&&!/(?:^|,)\s*(?:private|no-store)\b/i.test(control)&&!/(?:^|,)\s*(?:authorization|cookie|\*)\s*(?:,|$)/i.test(vary))await audioCache.put(request,response);
+  }));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('kombax-')&&key!==STATIC_CACHE)await caches.delete(key);await self.clients.claim();})()));

@@ -288,3 +288,6 @@ KX_ENABLE_EVENT_FEDERATION_CREDENTIAL_MANUAL_20239_PRODUCTION = "true"
 
 [context."review/arena-timer-cumulative-20270101"]
   ignore = "exit 0"
+
+[context."review/arena-timer-deploy-repair-20270101"]
+  ignore = "exit 0"
