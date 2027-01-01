@@ -1,8 +1,8 @@
 # Escaneo de secretos del candidato Arena y Training Timer
 Build: 20253
-Commit analizado: e05ef42a87a80e88104638873c7cac97589ed087
-Árbol analizado: cbf9af8d4f51b416c90d64f5553b59550dfba9e0
-Huella SHA256 de cobertura: a43d7ca1915e171723633aa6210a8e55a50f1bbedcc714d4d14ecae2ef7b3c2e
+Commit analizado: 083579281b4ee54317b44c48ee4212a501afd2ef
+Árbol analizado: 8c4240b46be9614f84b571b73819414889f99b1c
+Huella SHA256 de cobertura: 60bbb05b876c04b7156913b29d0117d3db909b5bd6ab47e061f09aa6354394f0
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
 Ámbito: 8619 archivos rastreados, 7605 texto y 1014 binarios/no UTF-8. Excluido únicamente el informe de la huella.
