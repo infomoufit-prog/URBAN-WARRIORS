@@ -1699,3 +1699,20 @@ body:has(.kx-attendance-premium) #kx-usage-help-root:not(:has(.kx-usage-help-lau
 .kx-desk-room{padding:clamp(10px,2vw,20px);background:#101317;border-radius:12px;color:#f8f8fa}
 .kx-desk-room .kx-desk-brand img{width:clamp(28px,4vw,48px);height:clamp(28px,4vw,48px)}
 .kx-desk-room:fullscreen{background:#101317;padding:clamp(18px,4vw,48px);overflow:auto;border-radius:0;align-content:start}
+
+/* Owner club administrative review: prevent datetime and select overflow on compact phones. */
+[data-owner-club-administration] [data-benefit-form]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:end;gap:.8rem;margin:1rem 0}
+[data-owner-club-administration] [data-benefit-form] label,#owner-clubs .kx-owner-list-tools label{display:grid;gap:.35rem;min-width:0;font-size:.82rem;color:#cbd5e1}
+[data-owner-club-administration] [data-benefit-form] input,[data-owner-club-administration] [data-benefit-form] select,[data-owner-club-administration] [data-revoke-reason],#owner-clubs .kx-owner-list-tools :is(input,select){width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:.65rem;background:#111720;border:1px solid #374151;border-radius:.65rem;color:#f1f5f9;color-scheme:dark;font:inherit}
+[data-owner-club-administration] [data-benefit-form] button{min-height:44px;background:#1a4550;color:#e3fcff}
+[data-owner-club-administration] .row-actions{flex-wrap:wrap}
+[data-owner-club-administration] details{border:1px solid #273444;padding:.8rem;border-radius:.8rem;margin:.75rem 0}
+[data-owner-club-administration] details summary{cursor:pointer;color:#a6e7ef;font-weight:700}
+#owner-clubs .kx-owner-list-tools{flex-wrap:wrap;justify-content:flex-start}
+#owner-clubs .kx-owner-list-tools label:first-child{flex:1 1 11rem}
+.kx-owner-section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kx-owner-control-nav button[aria-pressed=true]{border-color:#bde8fc;background:#1a3348;color:#eff8ff}
+@media(max-width:600px){.kx-owner-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#owner-organizations .kx-owner-list-tools{flex-wrap:wrap}
+#owner-organizations .kx-owner-list-tools label{min-width:0;display:grid;gap:.35rem}
+#owner-organizations .kx-owner-list-tools :is(input,select){max-width:100%;width:100%;min-width:0;background:#111720;color:#e3e9f2;border:1px solid #374151;padding:.55rem;border-radius:.65rem}

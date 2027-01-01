@@ -6,7 +6,7 @@ import {ownerDashboardPdf,ownerDashboardSnapshot,ownerReportNumber,ownerReportSe
 import {PDFDocument} from '../web/assets/vendor/pdf-lib-1.17.1/pdf-lib.min.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 const s=readFileSync(new URL('../web/js/modules/platform-admin.js',import.meta.url),'utf8');
-for(const [id,group] of [['owner-summary','overview'],['owner-verifications','identities'],['owner-sport-id','identities'],['owner-event-publication','business'],['owner-showcase','business'],['owner-agents','intelligence'],['owner-analytics','intelligence'],['owner-privacy','operations'],['owner-readiness','operations'],['owner-support-entity','operations']]){assert.equal(ownerGroupForId(id),group);assert.ok(s.includes(id),id);}
+for(const [id,group] of [['owner-summary','overview'],['owner-verifications','verification'],['owner-sport-id','verification'],['owner-clubs','identities'],['owner-identities','people'],['owner-finance','finance'],['owner-capabilities','business'],['owner-event-publication','business'],['owner-showcase','business'],['owner-agents','intelligence'],['owner-analytics','intelligence'],['owner-privacy','operations'],['owner-readiness','operations'],['owner-support-entity','operations']]){assert.equal(ownerGroupForId(id),group);assert.ok(s.includes(id),id);}
 assert.match(s,/state\.session!==openedSession/);assert.match(s,/bindOwnerSectionAccordions\(box\);mountOwnerCommandCenter/);
 assert.deepEqual(ownerAnalyticsFreshness({latest:{metric_date:'2026-12-25'}},Date.parse('2026-12-25T21:00:00Z')),{date:'2026-12-25',stale:false});
 assert.deepEqual(ownerAnalyticsFreshness({latest:{metric_date:'2026-12-24'}},Date.parse('2026-12-25T21:00:00Z')),{date:'2026-12-24',stale:false});
@@ -27,4 +27,8 @@ const a=await PDFDocument.load(summary),b=await PDFDocument.load(detail);assert.
 const en=await PDFDocument.load(await ownerDashboardPdf({metrics,locale:'en',demo:true}));assert.equal(en.getTitle(),'KOMBAX · Owner · Executive summary');assert.equal(en.getPageCount(),1);
 await assert.rejects(ownerDashboardPdf({metrics:{ok:false}}),/OWNER_METRICS_UNAVAILABLE/);
 if(process.env.KX_OWNER_EVIDENCE){writeFileSync(process.env.KX_OWNER_EVIDENCE+'/owner-resumen-DEMO.pdf',summary);writeFileSync(process.env.KX_OWNER_EVIDENCE+'/owner-detalle-DEMO.pdf',detail);}
-console.log('PASS five group registry, private HQ link, eight languages, numeric null vs zero, real A4 executive and detailed PDF');
+console.log('PASS eight group registry, private HQ link, eight languages, numeric null vs zero, real A4 executive and detailed PDF');
+const {ownerModularKeys,ownerModularCopy}=await import('../web/js/i18n/owner-modular-copy.js');
+const {ownerAdministrationKeys,ownerAdministrationCopy}=await import('../web/js/i18n/owner-administration-copy.js');
+for(const lang of ['es','en','fr','pt','it','de','th','fil']){for(const key of ownerModularKeys)assert.ok(ownerModularCopy(key,lang),lang+' '+key);for(const key of ownerAdministrationKeys)assert.ok(ownerAdministrationCopy(key,lang),lang+' '+key);}
+console.log('PASS new eight-locale Owner administration and module labels');

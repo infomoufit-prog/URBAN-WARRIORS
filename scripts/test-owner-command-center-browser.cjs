@@ -20,7 +20,7 @@ for(const width of [360,390,430,768,1280]){
  });
  assert.equal(await page.locator('.kx-owner-section-nav').count(),0);
  await page.evaluate(async()=>{qa.state.session={id:'qa-owner',scope:'platform-admin',rol:'platform-admin',platform_admin:true,platform_level:'owner'};await qa.renderPlatformAdmin();});
- await page.waitForSelector('.kx-owner-section-nav');assert.equal(await page.locator('[data-owner-group]').count(),5);
+ await page.waitForSelector('.kx-owner-section-nav');assert.equal(await page.locator('[data-owner-group]').count(),8);
  assert.equal(await page.locator('.kx-owner-hq-access a').getAttribute('href'),'https://kombax-hq-workspace.infomoufit.chatgpt.site');
  await page.locator('[data-owner-analytics-shortcut]').click();assert.equal(await page.locator('[data-owner-group="intelligence"]').getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('#owner-analytics').isVisible(),true);assert.equal(await page.locator('.kx-owner-analytics-freshness').getAttribute('data-stale'),'true');
@@ -36,14 +36,14 @@ for(const width of [360,390,430,768,1280]){
  assert.match(await page.locator('#kx-owner-trend-chart').innerText(),/—/);
 
 
- for(const [group,targets] of [['overview',['owner-summary','owner-alerts','owner-pilot']],['identities',['owner-clubs','owner-identities','owner-verifications','owner-professional-credentials','owner-sport-id','owner-market-verifications']],['business',['owner-showcase','owner-commercial','owner-plan-requests']],['intelligence',['owner-ai-economy','owner-help-learning','owner-analytics','owner-agents']],['operations',['owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit']]]){
+ for(const [group,targets] of [['overview',['owner-summary','owner-alerts','owner-pilot']],['identities',['owner-clubs','owner-organizations']],['people',['owner-identities','owner-accounts']],['verification',['owner-verifications','owner-professional-credentials','owner-sport-id','owner-market-verifications']],['business',['owner-showcase','owner-commercial','owner-capabilities']],['finance',['owner-finance','owner-plan-requests']],['intelligence',['owner-ai-economy','owner-help-learning','owner-analytics','owner-agents']],['operations',['owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit']]]){
   await page.locator('[data-owner-group="'+group+'"]').click();assert.equal(await page.locator('[data-owner-group="'+group+'"]').getAttribute('aria-pressed'),'true');
-  for(const id of targets)assert.equal(await page.locator('#'+id).isVisible(),true,id);
+  for(const id of targets){await page.locator('.kx-owner-control-nav [data-owner-jump="'+id+'"]').click();assert.equal(await page.locator('#'+id).isVisible(),true,id);for(const other of targets.filter(x=>x!==id))assert.equal(await page.locator('#'+other).isVisible(),false,other);}
   const links=await page.locator('.kx-owner-control-nav button:visible').evaluateAll(bs=>bs.map(b=>b.dataset.ownerJump));for(const target of links){await page.locator('.kx-owner-control-nav [data-owner-jump="'+target+'"]').click();assert.equal(await page.locator('#'+target).isVisible(),true,target);}
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'overflow '+width+' '+group);
   if(out&&[390,1280].includes(width)&&['overview','intelligence'].includes(group)){await page.locator('.kx-owner-command-hero').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'owner-'+group+'-'+width+'.png')});}
  }
- await page.locator('[data-owner-group="intelligence"]').click();await page.locator('[data-owner-jump="owner-analytics"]').click();await page.locator('#kx-owner-brief-pdf').click();await page.waitForSelector('.kx-private-pdf-viewer a[download]:visible',{timeout:15000});
+ await page.locator('[data-owner-group="intelligence"]').click();await page.locator('.kx-owner-control-nav [data-owner-jump="owner-analytics"]').click();await page.locator('#kx-owner-brief-pdf').click();await page.waitForSelector('.kx-private-pdf-viewer a[download]:visible',{timeout:15000});
  assert.ok(await page.locator('.kx-private-pdf-viewer a[download]').getAttribute('href').then(v=>v.startsWith('blob:')));
  await page.locator('#modal-close').click();assert.equal(await page.locator('.kx-private-pdf-viewer').count(),0);
  await page.evaluate(async()=>{qa.metricsUnavailable=true;await qa.renderPlatformAdmin();});await page.locator('[data-owner-analytics-shortcut]').click();
@@ -55,6 +55,6 @@ for(const width of [360,390,430,768,1280]){
  await page.evaluate(()=>qa.renderPlatformAdminAccess());
  assert.equal(await page.locator('#kx-admin-password').getAttribute('type'),'password');await page.locator('#kx-owner-show-password').click();assert.equal(await page.locator('#kx-admin-password').getAttribute('type'),'text');await page.locator('#kx-owner-show-password').click();assert.equal(await page.locator('#kx-admin-password').getAttribute('type'),'password');assert.equal(await page.locator('.kx-admin-hq-entry a').getAttribute('href'),'https://kombax-hq-workspace.infomoufit.chatgpt.site');assert.equal(await page.evaluate(()=>qa.calls),0);
  if(out&&[390,1280].includes(width))await page.screenshot({path:path.join(out,'owner-login-'+width+'.png')});
- assert.equal(external.length,0);assert.deepEqual(errors,[]);await page.close();console.log('PASS',width,'five areas, all targets, protected login, HQ separate, real PDF private preview, no external traffic');
+ assert.equal(external.length,0);assert.deepEqual(errors,[]);await page.close();console.log('PASS',width,'eight areas, all targets, protected login, HQ separate, real PDF private preview, no external traffic');
 }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1;});

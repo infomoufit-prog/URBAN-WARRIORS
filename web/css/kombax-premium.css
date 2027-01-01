@@ -1710,3 +1710,9 @@ body:has(.kx-attendance-premium) #kx-usage-help-root:not(:has(.kx-usage-help-lau
 [data-owner-club-administration] details summary{cursor:pointer;color:#a6e7ef;font-weight:700}
 #owner-clubs .kx-owner-list-tools{flex-wrap:wrap;justify-content:flex-start}
 #owner-clubs .kx-owner-list-tools label:first-child{flex:1 1 11rem}
+.kx-owner-section-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kx-owner-control-nav button[aria-pressed=true]{border-color:#bde8fc;background:#1a3348;color:#eff8ff}
+@media(max-width:600px){.kx-owner-section-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#owner-organizations .kx-owner-list-tools{flex-wrap:wrap}
+#owner-organizations .kx-owner-list-tools label{min-width:0;display:grid;gap:.35rem}
+#owner-organizations .kx-owner-list-tools :is(input,select){max-width:100%;width:100%;min-width:0;background:#111720;color:#e3e9f2;border:1px solid #374151;padding:.55rem;border-radius:.65rem}
