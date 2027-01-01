@@ -8,7 +8,8 @@ import {managedHomeCopy} from '../i18n/managed-home-copy.js';
 import {brandWorkspaceCopy} from '../i18n/brand-workspace-copy.js';
 import {activationChecklistCopy} from '../i18n/activation-checklist-copy.js';
 import { brandHero } from '../ui/brand-hero.js';
-import { backend } from '../core/backend.js';
+import { backend, client } from '../core/backend.js';
+import {validNutritionId} from '../core/nutrition-model-20236.js';
 import { entityDocumentsCard, attachEntityDocuments } from './entity-documents.js';
 import { state } from '../core/state.js';
 import {accountContextKey} from '../core/account-context.js';
@@ -61,8 +62,15 @@ const MODULE_LABELS={training_timer:TimerCopy('freeTraining'),nutrition:NC('titl
 const ACTIONABLE=new Set(['training_timer','nutrition','migration_preparation','activation_checklist','identity_admin','brand_orders','brand_catalog','profile_archive','sport_card','conversations','organization_finance','operational_planning','organizer_events','public_profile','content_center','seller_center','brand_business','brand_discovery','brand_campaigns','brand_collaborations','brand_sponsorships','brand_analytics','brand_team','brand_opportunities','fight_opportunities','preparation','social','showcase','events','privacy_support','professional_operations','professional_finance','representation_requests','federation_admin','federates','licenses','federation_team','affiliated_clubs','my_licenses','account_licenses','authorized_licenses','migration_guide','assist_management','plans_services','discovery_availability','payments','profile_team']);
 
 function capabilitySet(rows=[]){return new Set(rows.map(x=>x.clave||x.capacidad_clave).filter(Boolean));}
+const NUTRITION_OWN_CAP='nutrition.competitor.own.eligible';
+function nutritionSessionReady(profile){return profile?.tipo==='competidor'&&validNutritionId(profile.id)&&Boolean(state.session?.id&&!state.session.support_mode&&client.session?.user?.id===state.session.id)&&releaseReady('nutrition20236');}
+async function confirmOwnNutrition(profile,current){
+  const valid=()=>Boolean(current()&&nutritionSessionReady(profile));
+  if(!valid())return false;
+  try{return await client.rpc('app_kx_nutrition_competitor_eligible_20253',{p_profile_id:profile.id},valid)===true&&valid();}catch{return false;}
+}
 function moduleAllowed(module,caps,profile){
-  if(module==='nutrition')return profile?.tipo==='competidor'&&profile.estado==='activo'&&String(profile.perfil_id||'')===String(state.session?.id||'')&&Boolean(state.session?.id&&!state.session.support_mode)&&releaseReady('nutrition20236');
+  if(module==='nutrition')return nutritionSessionReady(profile)&&caps.has(NUTRITION_OWN_CAP);
   if(module==='training_timer')return profile?.tipo==='competidor'&&!state.session?.support_mode;
   if(module==='profile_archive')return caps.has('profile.archive.owner_manage')&&!state.session?.support_mode;
   if(module==='seller_center')return ['marca','federacion','media','competidor','profesional'].includes(profile?.tipo);
@@ -112,13 +120,14 @@ export async function renderManagedProfileHub(profileId,{onBack,onSocial,onShowc
   setAppHtml(`<main class="kx-managed-hub" data-kx-managed-loading="${renderGeneration}"><div class="loading-card">Abriendo entorno del perfil…</div></main>`);
   try{
     const workspace=await repos.kombaxProfiles.workspace(profileId);if(!currentRender())return;const profile=workspace?.profile||{};if(!profile.id||String(profile.id)!==String(profileId)||['suspendido','cerrado','archivado','suspended','closed','archived'].includes(String(profile.estado||'').toLowerCase())||['suspendido','cerrado','archivado','suspended','closed','archived'].includes(String(profile.workflow_estado||'').toLowerCase()))throw new Error(t('profile.contextual.unavailable'));const meta=HUB_META[profile.tipo]||HUB_META.competidor;
-    const caps=capabilitySet(workspace?.capabilities);caps.delete('profile.archive.owner_manage');
+    const caps=capabilitySet(workspace?.capabilities);caps.delete('profile.archive.owner_manage');caps.delete(NUTRITION_OWN_CAP);
     if(['marca','federacion'].includes(profile.tipo)&&profile.id===profileId&&!state.session?.support_mode&&await backend.globalReadRpc('app_kx_profile_docs_allowed',{p_profile_id:profile.id}).catch(()=>false)===true)caps.add('profile.archive.owner_manage');
     const connectType=profile.tipo==='federacion'?'federation':profile.tipo==='profesional'&&caps.has('events.public.organize')?'event_organizer':null;
 
-    const modules=mergeModules(mergeModules(workspace?.modules,requiredIdentityModules(profile.tipo,caps)),['social','events','showcase','discover']).filter(m=>m!=='nutrition'||moduleAllowed(m,caps,profile));const boundaries=workspace?.boundaries||{};
-    const [presentation,summary]=await Promise.all([workspacePresentation(profile).catch(()=>({unavailable:true})),loadWorkspaceSummary(profile,workspace)]);
+    const [presentation,summary,ownNutrition]=await Promise.all([workspacePresentation(profile).catch(()=>({unavailable:true})),loadWorkspaceSummary(profile,workspace),confirmOwnNutrition(profile,currentRender)]);
     if(!currentRender())return;
+    if(ownNutrition)caps.add(NUTRITION_OWN_CAP);
+    const modules=mergeModules(mergeModules(workspace?.modules,requiredIdentityModules(profile.tipo,caps)),['social','events','showcase','discover']).filter(m=>m!=='nutrition'||moduleAllowed(m,caps,profile));const boundaries=workspace?.boundaries||{};
     if(!profile.id||String(profile.id)!==String(profileId))throw new Error(t('profile.contextual.unavailable'));
     // Never leave an earlier identity selected when this workspace has no social profile.
     setActiveIdentity(profile.social_profile_id||null);
