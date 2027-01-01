@@ -58,7 +58,11 @@ export function contextualRouteGuide(text,ctx,{ready=releaseReady,fileSelected=f
  if(club&&has(q,charge)&&has(q,reconcile))return allow(financeRoles.has(r)&&route('finance'),'financeBoth');
  if(club&&r==='monitor'&&has(q,/\b(?:factura\w*|invoice\w*|rechnung\w*|facture\w*|fattura\w*)\b/)&&has(q,issuer))return 'monitorFinance';
  const personalNutrition=club&&r==='alumno'||!club&&s.type==='competidor';
- if(personalNutrition&&(has(q,food)||has(q,weight))){const active=ready('nutrition20236')&&(club?route('nutrition'):modules.has('nutrition'));return has(q,preparation)&&!club&&modules.has('preparation')?(active?'nutritionBoth':'nutritionBothOff'):active?'nutrition':'nutritionOff';}
+ if(personalNutrition&&(has(q,food)||has(q,weight))){const age=ctx.session?.birth_date_age;const eligibleAge=!Number.isInteger(age)||age>=18;const active=eligibleAge&&ready('nutrition20236')&&(club?route('nutrition'):modules.has('nutrition'));return has(q,preparation)&&!club&&modules.has('preparation')?(active?'nutritionBoth':'nutritionBothOff'):active?'nutrition':'nutritionOff';}
+ // A personal diary is not a family/staff/brand/spectator capability. Do not
+ // obstruct separately scoped coach-report questions or claim account eligibility.
+ const ownNutrition=/\b(?:mi|mis|meu|minha|my|mon|ma|mein\w*|mio|mia|aking)\b|ของฉัน/u;
+ if(!personalNutrition&&(has(q,food)||has(q,weight))&&has(q,ownNutrition))return 'permission';
  if(!club&&s.type==='competidor'&&has(q,preparation))return allow(modules.has('preparation'),'preparation');
  return null;
 }

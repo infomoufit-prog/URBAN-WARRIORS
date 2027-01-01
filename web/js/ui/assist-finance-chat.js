@@ -50,7 +50,7 @@ export function mountAssistFinanceForm(host,{workflowId,fields={},getContext=()=
   if(step==='buyer')return field('buyer','text',draft.buyerHint||'');
   if(step==='member'){
    memberRows=await adapter.readMembers();assertCurrent();const filter=make('input');filter.type='search';filter.value=draft.buyerHint||'';filter.setAttribute('aria-label',L('search'));const list=make('div');list.style.cssText='display:grid;gap:6px;max-height:250px;overflow:auto';controls.append(filter,list);
-   const render=()=>{list.replaceChildren();const q=norm(filter.value);const rows=memberRows.filter(x=>!q||norm(x.name).includes(q));for(const row of rows.slice(0,100))list.append(button(row.name+' · '+row.id.slice(-6),()=>run(async()=>{draft.memberId=row.id;draft.buyer=row.name;await next();})));if(!rows.length)list.append(make('p',L('noMember')));if(memberRows.length===500||rows.length>100)list.append(make('small',L('moreMembers')));};
+   const counts=new Map();for(const row of memberRows){const key=norm(row.name);counts.set(key,(counts.get(key)||0)+1);}const render=()=>{list.replaceChildren();const q=norm(filter.value);const rows=memberRows.filter(x=>!q||norm(x.name).includes(q));for(const row of rows.slice(0,100)){if(counts.get(norm(row.name))>1){list.append(make('p',row.name+' · '+L('ambiguousMember')));continue;}list.append(button(row.name,()=>run(async()=>{draft.memberId=row.id;draft.buyer=row.name;await next();})));}if(!rows.length)list.append(make('p',L('noMember')));if(memberRows.length===500||rows.length>100)list.append(make('small',L('moreMembers')));};
    filter.oninput=render;render();return;
   }
   if(step==='method'){methodRows=await adapter.methods();assertCurrent();return choices(methodRows.methods.map(v=>[v,L(v)]),v=>{draft.method=v;});}

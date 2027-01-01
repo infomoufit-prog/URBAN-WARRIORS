@@ -31,6 +31,9 @@ assert.deepEqual(extractFinanceFields('Crea un cobro puntual de 35 € por mater
 assert.equal(extractFinanceFields('Crea un cargo de 35 € por material para Ana y luego envía aviso').buyerHint,undefined);
 assert.equal(extractFinanceFields('Crea cargo concepto: A; concepto: B').concept,undefined);
 assert.equal(extractFinanceFields('Crea cargo alumno: 00000000-0000-4000-8000-000000000001').buyerHint,undefined);
+assert.equal(extractFinanceFields('Crea cargo importe: 30 €; importe: 40').amount,undefined);
+assert.equal(extractFinanceFields('Crea cargo importe: 30 €; concepto: Material 40 €').amount,undefined);
+assert.equal(extractFinanceFields('Crea cargo importe: 30 €; concepto: Material 30 €').amount,'30');
 assert.equal(nativeGuideOnlyIntent('Crear un grupo'),'group');assert.equal(nativeGuideOnlyIntent('Crear un evento'),'event');assert.equal(nativeGuideOnlyIntent('Invitar alumno'),'invite');assert.equal(nativeGuideOnlyIntent('No crear grupo'),'');
 assert.equal(conversationReadIntent('Dame un resumen financiero',{kind:'club',type:'club'}).kind,'club_finance');
 const {clubTeamReadIntent,readClubTeamOverview}=await import('../web/js/core/assist-team-edits.js');
@@ -40,3 +43,11 @@ assert.deepEqual(await readClubTeamOverview({backend,scope:{id:club,role:'direcc
 await assert.rejects(readClubTeamOverview({backend,scope:{id:club,role:'alumno'},kind:'student',isCurrent:()=>true}));
 await assert.rejects(readClubTeamOverview({backend:{globalReadRpc:async()=>({club_id:id,kind:'student',rows:[]})},scope:{id:club,role:'direccion'},kind:'student',isCurrent:()=>true}));
 console.log('PASS explicit charge fields, safe native fallbacks, scoped roster privacy');
+
+const {extractFeeVoidFields}=await import('../web/js/core/assist-conversation-flow.js');
+assert.deepEqual(extractFeeVoidFields('Condona una deuda alumno: Ana Fixture, motivo: Cuota excepcional duplicada'),{buyerHint:'Ana Fixture',reason:'Cuota excepcional duplicada'});
+assert.deepEqual(extractFeeVoidFields('Condona la deuda de Ana Fixture por Cuota excepcional duplicada'),{buyerHint:'Ana Fixture',reason:'Cuota excepcional duplicada'});
+assert.deepEqual(extractFeeVoidFields('Condona una deuda alumno: Ana; alumno: Otra; motivo: Cuota excepcional duplicada'),{reason:'Cuota excepcional duplicada'});
+assert.deepEqual(extractFeeVoidFields('Condona una deuda alumno: 00000000-0000-4000-8000-000000000001'),{});
+assert.deepEqual(extractFeeVoidFields('Condona la deuda de Ana por Cuota excepcional duplicada y luego registra una cuota'),{});
+console.log('PASS 5 explicit debt-correction prefill cases');

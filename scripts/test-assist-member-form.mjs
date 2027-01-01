@@ -28,3 +28,5 @@ assert.throws(()=>normalizeAssistMember({...base,mode:'existing',values:{...base
 assert.throws(()=>normalizeAssistMember({...base,mode:'existing',values:{...base.values,fecha_nacimiento:'2009-01-01',estado:'activo'},matriculaConfirmed:true}),/handoff/);
 assert.equal(assistMemberCopy('existing','es'),'Alta directa / ficha privada (alumno matriculado)');
 console.log('PASS explicit high-level direct enrollment mode and separate adult matrícula attestation; under-18 handoff');
+
+const optional=normalizeAssistMember({...base,values:{...base.values,email:''}});assert.equal(optional.payload.tutor_email,'');assert.equal(optional.payload.tipo_solicitud,'adulto');assert.throws(()=>normalizeAssistMember({...base,values:{...base.values,email:'',fecha_nacimiento:'2015-01-01',tutor_nombre:'Guardian'}}),/tutor/);assert.throws(()=>normalizeAssistMember({...base,values:{...base.values,email:'invalid'}}),/invalid/);assert.throws(()=>normalizeAssistMember({...base,values:{...base.values,fecha_nacimiento:''}}),/invalid/);console.log('PASS administrative progressive preenrollment email optional; minor tutor and birth date remain required');

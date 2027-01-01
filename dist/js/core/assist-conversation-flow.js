@@ -54,9 +54,11 @@ export function extractFinanceFields(request){
  if(/^\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|EUR|euros?)?$/i.test(raw.amount||''))out.amount=raw.amount.replace(/\s*(?:€|EUR|euros?)$/i,'').trim();
  if(/^\d{4}-\d{2}-\d{2}$/.test(raw.due||''))out.due=raw.due;
  const figures=[...value.matchAll(/\b(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:€|euros?\b|EUR\b)/gi)];
- if(!raw.amount&&!out.amount&&figures.length===1)out.amount=figures[0][1].replace(',','.');
+ const explicitAmount=/\b(?:importe|cantidad)\s*:/i.test(value),explicitBuyer=/\b(?:destinatario|alumno|socio|cliente|buyerHint)\s*:/i.test(value),explicitConcept=/\b(?:concepto|concept)\s*:/i.test(value);
+ const distinct=new Set(figures.map(m=>Number(m[1].replace(',','.'))));if(distinct.size>1)delete out.amount;
+ if(!explicitAmount&&!raw.amount&&!out.amount&&figures.length===1)out.amount=figures[0][1].replace(',','.');
  const natural=value.match(/^(?:crea|crear|prepara|registra|genera)\s+(?:un\s+)?(?:cargo|cobro)\s+(?:puntual\s+)?de\s+\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|euros?|EUR)\s+(?:a|para)\s+(?:(?:el\s+)?(?:alumno|socio|cliente)\s+)?([^;\n,]{1,100}?)\s+(?:por|en concepto de)\s+([^;\n]{1,160})$/i);
- if(natural&&!/\b(?:y luego|despu[eé]s|tamb[ié]n|y (?:crea|registra|prepara|env[ií]a))\b/i.test(value)){if(!out.buyerHint&&validText(natural[1],100))out.buyerHint=natural[1].trim();if(!out.concept&&validText(natural[2],160))out.concept=natural[2].trim();}
+ if(natural&&!/\b(?:y luego|despu[eé]s|tamb[ié]n|y (?:crea|registra|prepara|env[ií]a))\b/i.test(value)){if(!explicitBuyer&&!out.buyerHint&&validText(natural[1],100))out.buyerHint=natural[1].trim();if(!explicitConcept&&!out.concept&&validText(natural[2],160))out.concept=natural[2].trim();}
  // Safe recipient-first and concept-first phrasing, with a single amount and
  // no chained instructions. The hint is NOT an identity; selection and review
  // still require an exact member from the authorized club.
@@ -64,9 +66,22 @@ export function extractFinanceFields(request){
   const recipientFirst=value.match(/^(?:crea|crear|prepara|registra|genera|programa)\s+(?:un[ao]?\s+)?(?:cargo|cobro|cuota)\s+(?:(?:puntual|mensual|recurrente)\s+)?(?:a|para)\s+(?:(?:el|la)\s+)?(?:(?:alumno|alumna|socio|socia|cliente)\s+)?([^;,\n]{1,100}?)\s+de\s+\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|euros?|EUR)\s+(?:por|en concepto de)\s+([^;,\n]{1,160})$/i);
   const conceptFirst=value.match(/^(?:crea|crear|prepara|registra|genera|programa)\s+(?:un[ao]?\s+)?(?:cargo|cobro|cuota)\s+(?:(?:puntual|mensual|recurrente)\s+)?de\s+\d{1,6}(?:[.,]\d{1,2})?\s*(?:€|euros?|EUR)\s+(?:por|en concepto de)\s+([^;,\n]{1,160}?)\s+(?:a|para)\s+(?:(?:el|la)\s+)?(?:(?:alumno|alumna|socio|socia|cliente)\s+)?([^;,\n]{1,100})$/i);
   const buyer=recipientFirst?.[1]||conceptFirst?.[2],concept=recipientFirst?.[2]||conceptFirst?.[1];
-  if(!out.buyerHint&&validText(buyer,100))out.buyerHint=buyer.trim();
-  if(!out.concept&&validText(concept,160))out.concept=concept.trim();
+  if(!explicitBuyer&&!out.buyerHint&&validText(buyer,100))out.buyerHint=buyer.trim();
+  if(!explicitConcept&&!out.concept&&validText(concept,160))out.concept=concept.trim();
  }
+ return out;
+}
+
+// A debt correction may suggest a search label and a reason only. Never infer
+// a member/fee ID, choose a fee, or prepare/confirm from the text alone.
+export function extractFeeVoidFields(request){
+ const text=String(request||'').trim();if(!text||text.length>500||/\b(?:no|nunca|y luego|despu[eé]s|tambi[eé]n|y (?:anula|condona|crea|registra|env[ií]a))\b/i.test(text))return {};
+ const raw=extractConversationLabels([{key:'buyerHint',label:'destinatario',aliases:['alumno','alumna','socio','socia']},{key:'reason',label:'motivo',aliases:['razón','razon']}],text);
+ const labelled=Object.keys(raw).length>0||/\b(?:alumno|alumna|socio|socia|destinatario|motivo|raz[oó]n)\s*:/i.test(text);
+ const natural=labelled?null:text.match(/^(?:(?:quiero|necesito)\s+|por favor\s+)?(?:anula\w*|condona\w*)\s+(?:(?:una|la|un|el)\s+)?(?:deuda|cuota|cargo)\s+(?:de|a|para)\s+(?:(?:el|la)\s+)?(?:(?:alumno|alumna|socio|socia)\s+)?([^;,\n]{1,100}?)\s+por\s+([^;\n]{8,500})$/i);
+ const out={},hint=raw.buyerHint??natural?.[1],reason=raw.reason??natural?.[2];
+ if(typeof hint==='string'&&hint.length<=100&&!/[\u0000-\u001f\u007f]/.test(hint)&&!/[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}/i.test(hint))out.buyerHint=hint.trim();
+ if(typeof reason==='string'&&reason.length>=8&&reason.length<=500&&!/[\u0000-\u001f\u007f]/.test(reason)&&!secret.test(normalize(reason))&&!/[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}/i.test(reason))out.reason=reason.trim();
  return out;
 }
 
