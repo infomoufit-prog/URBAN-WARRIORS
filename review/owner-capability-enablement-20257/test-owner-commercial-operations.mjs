@@ -32,7 +32,7 @@ try{
  }
  await db.exec(source);
  eq((await db.query("select has_function_privilege('authenticated','public.app_kx_owner_commercial_operations_read_review(text,uuid)','execute') a,has_function_privilege('anon','public.app_kx_owner_commercial_operations_read_review(text,uuid)','execute') b,has_schema_privilege('authenticated','kx_owner_commercial_operations_review','usage') c,has_table_privilege('authenticated','kx_owner_commercial_operations_review.audit','select') d")).rows[0],{a:true,b:false,c:false,d:false});
- await db.exec('set role authenticated');await other.exec('set role authenticated');
+ await db.exec('set role authenticated');await other.query('set role authenticated');
  await auth(db,U(2),'aal2',true,false,true);await deny(read(db),/OWNER_AAL2_REQUIRED/);
  await auth(db,U(1),'aal1');await deny(read(db),/OWNER_AAL2_REQUIRED/);
  await auth(db,U(1),'aal2',false);await deny(read(db),/OWNER_AAL2_REQUIRED/);
@@ -67,7 +67,7 @@ try{
  await deny(decide(db,args('direct_profile',U(20),'seller',fed.sellers[0],'under_review',115)),/OWNER_COMMERCIAL_SELLER_TRANSITION/);
  let brandseller=brand.sellers[0];await deny(decide(db,args('direct_profile',U(21),'seller',brandseller,'verified',116)),/OWNER_COMMERCIAL_SELLER_TRANSITION/);
  let verified=pick(second,'sellers',61);let limited=await decide(db,args('club',U(11),'seller',verified,'suspended',117));eq(limited.data.status,'suspended');eq(limited.data.selling_ready,false);eq(limited.verification_performed,false);
- await db.exec('reset role');await other.exec('reset role');
+ await db.exec('reset role');await other.query('reset role');
  eq((await db.query('select count(*)::int n from kx_owner_commercial_operations_review.audit')).rows[0].n,6);
  eq((await db.query('select count(*)::int n from kombax_commercial.service_events')).rows[0].n,4);
  eq((await db.query('select count(*)::int n from kombax_marketplace.seller_events')).rows[0].n,2);
@@ -75,7 +75,7 @@ try{
  eq((await db.query("select count(*)::int n from public.kombax_eventos_publicos where ticketing_enabled")).rows[0].n,0);
  // Emergency rollback serializes with already-running gate SHARE lock, retains all auditing.
  await db.exec('begin');await db.exec('select enabled from kx_owner_commercial_operations_review.gate where singleton for share');
- let waiting=false;const disabling=other.exec(undo).then(()=>{waiting=true;});await new Promise(r=>setTimeout(r,150));eq(waiting,false);await db.exec('commit');await disabling;eq(waiting,true);
+ let waiting=false;const disabling=other.query(undo).then(()=>{waiting=true;});await new Promise(r=>setTimeout(r,150));eq(waiting,false);await db.exec('commit');await disabling;eq(waiting,true);
  eq((await db.query('select enabled from kx_owner_commercial_operations_review.gate')).rows[0].enabled,false);
  eq((await db.query("select has_function_privilege('authenticated','public.app_kx_owner_commercial_operations_read_review(text,uuid)','execute') a")).rows[0].a,false);
  eq((await db.query('select count(*)::int n from kx_owner_commercial_operations_review.audit')).rows[0].n,6);
