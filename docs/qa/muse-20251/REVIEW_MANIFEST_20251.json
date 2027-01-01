@@ -12,7 +12,8 @@
     "public_showcase": "abeb4df803c3148be7d6c05f3ec7cda4a3aa6f81",
     "assist": "61633fce8387925543584cc9d89e749efbf4ebbe",
     "assist_focus_successor": "726b900fab44ce4329c41f9fb625b3624c3bd7ba",
-    "release_civil_year_fixture": "test-only correction of existing Netlify pretest; exact prior runtime 4211e871f9ef79fdf6813c1eb70e3cb37b885aa1"
+    "release_civil_year_fixture": "test-only correction of existing Netlify pretest; exact prior runtime 4211e871f9ef79fdf6813c1eb70e3cb37b885aa1",
+    "release_age_fixture": "test-only correction of existing registration validation on exact prior test successor 2d573f6818ad1f4cd4f60e5703771d09dd51771b"
   },
   "scope": "Review-only UX acceptance, 23 P1/P2 groups and 2 coverage debts; no new gates, no DDL or production; base 20250 policy exact, B5 nullable child request only after authoritative read-only backend preflight; .3 holder mount repaired; role-bound public/private contexts and contextual guidance updated. No physical hardware, real payment, real agent permission or public photograph certification. User approval review acceptance only. Final successor repairs verified cross-browser Assist keyboard focus; no role or flow expansion.",
   "local_review_evidence": {
@@ -129,6 +130,23 @@
       "logs_sha256": {
         "before": "bffc814b30e3fe7e7ca753f62c4cba4b8dbb9a8763179e825bf2418cb2725944",
         "after": "cc657f7e7abf57c544fa452131475386d0c01782d1bc13086bcbe64087c5f068"
+      },
+      "runtime_delta": false
+    },
+    "release_age_fixture": {
+      "failed_ci_prior": "53058147242 cumulative expected TUTOR_MIN_AGE_18 rejection, fixed DOB turned 18 at actual Jan1 UTC",
+      "exact_node": "22.24.0",
+      "before": "reproduced actual old tutor rejection missing after clock rollover",
+      "after": "DB current_date derives 15-year minor, 17-year non-tutor, 18-year tutor and tomorrow future invalid; 15/15 isolated checks PASS under actual Jan1 UTC",
+      "date_age_focused_commands": 21,
+      "all_focused_exit_zero": true,
+      "previous_test_only_full_production_build": "2d573f6818ad1f4cd4f60e5703771d09dd51771b began before UTC rollover and EXIT0 413 cumulative/0 + production artifact/R307; not substitute for fresh exact successor",
+      "logs_sha256": {
+        "before": "2c8841370e028619c0311c10abd4ad832b3d85b570bebd93bfd469952edb5327",
+        "after": "081d9342d4f75de2f4efa4904db4d2e4dcad46a269657330a96604ec7c71007f",
+        "age_date_focus": "955b6dea6a7cac69922a6f18f66513822c01ca10e37bfc63efe514aa31cc67df",
+        "time_focus": "f79b2a45997d6fe809c8076e9f82fd229a3a422a5debf3d20547b94b9b727bce",
+        "prior_full_build": "123955f25f6b60c5e9d2f4d4bdcccfc9a057c27fa4328e80ac54307516c2f83a"
       },
       "runtime_delta": false
     }
@@ -1739,6 +1757,10 @@
     {
       "path": "scripts/test-rc4.mjs",
       "sha256": "4ae94c17da2a500a1ce3ac75b46515dc6d13b4a1a243686e706fd31b5a3dad8a"
+    },
+    {
+      "path": "scripts/test-registration-validation-r119.mjs",
+      "sha256": "fccc09d74a04d21110741758ca92f1fbc0fa52dc9d07b02760749a37317b1fae"
     },
     {
       "path": "scripts/test-round-timer-browser.cjs",
