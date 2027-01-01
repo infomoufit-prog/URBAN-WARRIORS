@@ -56,13 +56,13 @@ const css=`
 @media(min-width:950px){.kx-arena .arena-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
 const node=(tag,value='',cls='')=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n};
-export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFight,onProfile,photoUrl=()=>'',privateEvent=false,interval=10000,sponsors=[],allowPresentation=false,eventId=''}={}){
+export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFight,onProfile,photoUrl=()=>'',privateEvent=false,interval=10000,sponsors=[],allowPresentation=false,eventId='',subscribe=null}={}){
  if(!host||!isCurrent())return {dispose(){}};
  const A=source=>arenaLabel(source,getLocale());
  if(!document.getElementById('kx-arena-style')){const style=node('style',css);style.id='kx-arena-style';document.head.append(style)}
- let rows=initial,disposed=false,busy=false,timer=null,lastSignature='',showRanking=false,queued=false,partnerNames=sponsors;
+ let rows=initial,disposed=false,busy=false,timer=null,lastSignature='',showRanking=false,queued=false,partnerNames=sponsors,live=null,authorizedView=!privateEvent&&initial.length>0;
  host.classList.add('kx-arena');
- const header=node('header');header.append(node('strong','KOMBAX ARENA'),node('h2',title||A('Cartelera y resultados')),node('small',privateEvent?A('Evento privado · acceso autorizado'):A('Cartelera y resultados oficiales')));
+ const header=node('header');header.append(node('strong','KOMBAX ARENA'),node('h2',!privateEvent&&title?title:A('Cartelera y resultados')),node('small',privateEvent?A('Evento privado · acceso autorizado'):A('Cartelera y resultados oficiales')));
  const metrics=node('div','','arena-metrics'),tools=node('div','','arena-tools'),status=node('small',A('Actualización automática cada 10 s')),list=node('div','','arena-list');
  status.setAttribute('role','status');
  const search=node('input');search.type='search';search.placeholder=A('Buscar peleador o club');search.setAttribute('aria-label',A('Buscar peleador o club'));
@@ -76,9 +76,9 @@ export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFigh
  function drawSponsors(){partnerStrip.replaceChildren();const names=[...new Set(partnerNames.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))].slice(0,30);if(names.length){partnerStrip.append(node('small',A('Patrocinadores')));for(const name of names)partnerStrip.append(node('span',name))}}
  host.replaceChildren(header,metrics,tools,status,list,ranking,partnerStrip);
  const valid=()=>!disposed&&host.isConnected&&isCurrent();
- function clear(){rows=[];partnerNames=[];metrics.replaceChildren();list.replaceChildren();ranking.replaceChildren();partnerStrip.replaceChildren();status.textContent=A('Información no disponible');}
+ function clear(){authorizedView=false;rows=[];partnerNames=[];search.value='';ring.replaceChildren();header.querySelector('h2').textContent=A('Cartelera y resultados');metrics.replaceChildren();list.replaceChildren();ranking.replaceChildren();partnerStrip.replaceChildren();status.textContent=A('Información no disponible');}
  function draw(){
-  if(!valid())return;
+  if(!valid()||!authorizedView)return;header.querySelector('h2').textContent=title||A('Cartelera y resultados');
   drawSponsors();metrics.replaceChildren();for(const [v,l] of [[rows.length,A('Combates')],[rows.filter(r=>r.state==='live').length,A('En curso')],[rows.filter(r=>r.state==='done').length,A('Resultados')]]){const d=node('div');d.append(node('b',String(v)),node('small',l));metrics.append(d)}
   const old=ring.value;ring.replaceChildren();for(const k of ['',...new Set(rows.map(r=>r.ring).filter(Boolean))]){const o=node('option',k||A('Todos los rings'));o.value=k;ring.append(o)}if([...ring.options].some(o=>o.value===old))ring.value=old;
   const q=search.value.trim().toLocaleLowerCase();list.replaceChildren();
@@ -91,10 +91,11 @@ export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFigh
   if(!list.children.length)list.append(node('p',A('No hay combates para estos filtros.')));
   ranking.hidden=!showRanking;ranking.replaceChildren();if(showRanking){ranking.append(node('h3',A('Victorias por club')),node('small',A('Balance de combates confirmados; no equivale a medallas ni clasificación federativa.')));const table=node('table'),head=node('tr');for(const h of [A('Club'),A('Victorias'),A('Derrotas')]){const th=node('th',h);th.scope='col';head.append(th)}const thead=node('thead');thead.append(head);table.append(thead);const tbody=node('tbody');for(const x of arenaClubResults(rows)){const tr=node('tr');tr.append(node('td',x.club),node('td',String(x.wins)),node('td',String(x.losses)));tbody.append(tr)}table.append(tbody);ranking.append(table)}
  }
- function dispose(){if(disposed)return;disposed=true;clearTimeout(timer);document.removeEventListener('visibilitychange',wake);contextEvents.forEach(e=>window.removeEventListener(e,changed));clear()}
- async function tick(){if(disposed)return;if(!valid()){dispose();return}if(busy){queued=true;return}clearTimeout(timer);busy=true;try{if(!document.hidden){const next=await load();if(!valid()){dispose();return}const data=Array.isArray(next)?{rows:next,sponsors:[]}:next;if(!Array.isArray(data?.rows)||!Array.isArray(data?.sponsors))throw Error('Arena unavailable');const signature=JSON.stringify(data);if(signature!==lastSignature){rows=data.rows;partnerNames=data.sponsors;lastSignature=signature;draw()}status.textContent=A('Actualizado ·')+' '+new Date().toLocaleTimeString(getLocale());}}catch{if(valid()){lastSignature='';clear();status.textContent=A('No se pudo verificar el acceso o actualizar los resultados.')}}finally{busy=false;if(valid()){const delay=queued?200:interval;queued=false;timer=setTimeout(tick,delay)}}}
- function wake(){if(!valid()){dispose();return}if(!document.hidden)void tick()}
- function changed(e){if(!valid()){dispose();return}if(e.type==='kx:arena-results-changed'&&(String(e.detail?.eventId)!==String(eventId)||e.detail?.privateEvent!==privateEvent))return;void tick()}
- const contextEvents=['kombax-identity-changed','kx-workspace-identity-changed','uw-kombax-private-context-changed','hashchange','popstate','kx:arena-results-changed'];
- search.oninput=select.onchange=ring.onchange=draw;refresh.onclick=()=>void tick();document.addEventListener('visibilitychange',wake);contextEvents.forEach(e=>window.addEventListener(e,changed));draw();void tick();return {dispose};
+ function dispose(){if(disposed)return;disposed=true;clearTimeout(timer);live?.dispose();observer.disconnect();document.removeEventListener('visibilitychange',wake);contextEvents.forEach(e=>window.removeEventListener(e,changed));clear()}
+ async function tick(){if(disposed)return;if(!valid()){dispose();return}if(busy){queued=true;return}clearTimeout(timer);busy=true;try{if(!document.hidden){const next=await load();if(!valid()){dispose();return}const data=Array.isArray(next)?{rows:next,sponsors:[]}:next;if(!Array.isArray(data?.rows)||!Array.isArray(data?.sponsors))throw Error('Arena unavailable');const signature=JSON.stringify(data);if(!authorizedView||signature!==lastSignature){authorizedView=true;rows=data.rows;partnerNames=data.sponsors;lastSignature=signature;draw()}status.textContent=A('Actualizado ·')+' '+new Date().toLocaleTimeString(getLocale());}}catch{if(valid()){lastSignature='';clear();status.textContent=A('No se pudo verificar el acceso o actualizar los resultados.')}}finally{busy=false;if(valid()){const delay=queued?200:interval;queued=false;timer=setTimeout(tick,delay)}}}
+ function wake(){if(!valid()){dispose();return}live?.wake();if(!document.hidden)void tick()}
+ function changed(e){if(e.type!=='kx:arena-results-changed'||!valid()){dispose();return}if(e.type==='kx:arena-results-changed'&&(String(e.detail?.eventId)!==String(eventId)||e.detail?.privateEvent!==privateEvent))return;void tick()}
+ const contextEvents=['kombax-identity-changed','kx-workspace-identity-changed','uw-kombax-private-context-changed','kombax-account-context-changed','hashchange','popstate','kx:arena-results-changed'];
+ const observer=new MutationObserver(()=>{if(!valid())dispose()});observer.observe(document.body,{childList:true,subtree:true});
+ search.oninput=select.onchange=ring.onchange=draw;refresh.onclick=()=>void tick();document.addEventListener('visibilitychange',wake);contextEvents.forEach(e=>window.addEventListener(e,changed));draw();void tick();try{live=subscribe?.({current:valid,onRefresh:()=>void tick()})||null;}catch{}return {dispose};
 }

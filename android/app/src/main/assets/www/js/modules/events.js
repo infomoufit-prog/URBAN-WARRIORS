@@ -2,6 +2,8 @@ import {openRoundTimer} from '../ui/round-timer.js';
 import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import {eventCenterUxCopy as UX} from '../i18n/event-center-ux-copy.js';
 import {mountArena,arenaRows} from '../ui/arena-board.js';
+import {arenaRealtimeSubscribe} from '../core/arena-realtime.js';
+import {client} from '../core/backend.js';
 import {openFightDeskReview} from './fight-desk-review.js';
 import {openEventSportControl,sportControlScope} from './event-sport-control.js';
 import {eventSportControlCopy as SC} from '../i18n/event-sport-control-copy.js';
@@ -149,8 +151,8 @@ async function openEvent(event,disciplines,allMembers){
     if(releaseReady('clubEventCover20235'))void import('./club-event-cover-20235.js').then(m=>{if(transferContext())return m.mountClubEventCover20235(modal.wrap.querySelector('[data-club-event-cover]'),event.id,{manage:canMutate});}).catch(()=>{});
     if(releaseReady('interclubPrivate20249')&&!portal())void import('./interclub-private-20249.js').then(m=>{if(transferContext())return m.mountInterclub20249(modal.wrap.querySelector('[data-interclub-private]'),event,{club:state.session?.club_id,isCurrent:transferContext});}).catch(()=>{});
     const arenaHost=modal.wrap.querySelector('[data-kx-arena-private]');
-    const arenaCurrent=()=>transferContext()&&arenaHost?.isConnected&&state.session?.club_id===transferClubId;
-    if(arenaHost&&arenaCurrent()){const arena=mountArena(arenaHost,{title:event.nombre,privateEvent:true,eventId:event.id,initial:[],allowPresentation:false,isCurrent:arenaCurrent,load:async()=>{if(!arenaCurrent())throw Error('ARENA_DENIED');const [p,f]=await Promise.all([repos.events.participants(event.id),repos.events.fights(event.id)]);if(!arenaCurrent()||!Array.isArray(p)||!Array.isArray(f))throw Error('ARENA_DENIED');return arenaRows(f,p,true)}});modal.wrap.addEventListener('kx:modal-before-close',()=>arena.dispose(),{once:true});}
+    const arenaActor=state.session?.id,arenaAuth=client.session?.user?.id||null,arenaCurrent=()=>transferContext()&&arenaHost?.isConnected&&state.session?.club_id===transferClubId&&(client.session?.user?.id||null)===arenaAuth&&(!arenaAuth||arenaAuth===arenaActor);
+    if(arenaHost&&arenaCurrent()){const arena=mountArena(arenaHost,{title:event.nombre,privateEvent:true,eventId:event.id,initial:[],allowPresentation:false,isCurrent:arenaCurrent,subscribe:releaseReady('arenaRealtime')?hooks=>arenaRealtimeSubscribe({...hooks,eventId:event.id,privateEvent:true,url:client.url,key:client.key,getToken:()=>client.session?.user?.id===arenaActor?client.session.access_token:null}):null,load:async()=>{if(!arenaCurrent())throw Error('ARENA_DENIED');const [p,f]=await Promise.all([repos.events.participants(event.id),repos.events.fights(event.id)]);if(!arenaCurrent()||!Array.isArray(p)||!Array.isArray(f))throw Error('ARENA_DENIED');return arenaRows(f,p,true)}});modal.wrap.addEventListener('kx:modal-before-close',()=>arena.dispose(),{once:true});}
     const scope=privateScope(transferContext),backContext=captureCommerceContext({anchor:null});
     const confirmOwned=(title,subtitle,onConfirm,{confirmText,danger=false})=>{const f=guardModal(openForm({title,subtitle,fields:[],submitText:confirmText,onSubmit:onConfirm,width:'480px',closeOnlyOwned:true}),transferContext);if(danger)f.wrap.querySelector('#modal-submit')?.classList.add('btn-danger');};
     const refresh=async(next=event,jump='event-roster')=>{if(!transferContext())return;closeModal();const members=await accessibleMembers();if(!transferContext())return;await openEvent(next?.id===event.id?next:event,disciplines,members);document.getElementById(jump)?.scrollIntoView({block:'start'});};
