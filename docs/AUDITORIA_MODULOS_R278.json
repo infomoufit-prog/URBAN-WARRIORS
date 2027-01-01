@@ -3509,7 +3509,7 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c",
+      "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17",
       "lines": 1900,
       "exports": [
         {
@@ -5272,18 +5272,19 @@
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
-      "sha256": "a4f54aa4ca8473247cf8402720144433c5f145bfdb48b5c47baa3f61ae226436",
-      "lines": 39,
+      "sha256": "bf07c5bb695dcf291b4aab2bdf2aa748703c114c7df50614600083e118647770",
+      "lines": 56,
       "exports": [
         {
           "name": "mountPublicExplorer",
-          "line": 22
+          "line": 37
         }
       ],
       "repositories": [],
       "imports": [
         "../ui/round-timer.js",
         "../i18n/round-timer-copy.js",
+        "../i18n/training-arena-copy.js",
         "../i18n/public-entry-r334-copy.js",
         "../ui/public-entry-r334.js",
         "../core/backend.js",
@@ -6568,7 +6569,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "185a0ab94c778b77317ec0bcd5757b0e11042d7be9cdc12b8849b41dadd6fd89"
+      "sha256": "1270d19f25c812555181cc453afdcb18e8222b10b40c5ef368515d3dce6a847c"
     },
     {
       "path": "web/js/app.js",

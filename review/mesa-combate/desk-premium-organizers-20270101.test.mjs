@@ -1,0 +1,87 @@
+// Run with PGLITE_MODULE pointing to an installed @electric-sql/pglite module.
+import {readFile} from 'node:fs/promises';import assert from 'node:assert/strict';
+const {PGlite}=await import(process.env.PGLITE_MODULE||'@electric-sql/pglite');const db=new PGlite();
+const id=n=>'10000000-0000-4000-8000-'+String(n).padStart(12,'0'), [a,c,event,f,g,r,b,x]=Array.from({length:8},(_,i)=>id(i+1));
+const sql=await readFile(new URL('./desk-connected-review.sql',import.meta.url),'utf8');
+await db.exec(`create role anon;create role authenticated;create role service_role;
+create schema auth;create schema kx_event_publication_private;create schema kx_event_staff_20235;create schema kx_event_ops_20235;create schema kombax_commercial;
+create function auth.uid() returns uuid language sql as $$select nullif(current_setting('demo.actor',true),'')::uuid$$;
+create function kx_event_publication_private.session_live() returns boolean language sql as $$select current_setting('demo.live',true)='yes'$$;
+create function kx_event_staff_20235.account_ok(uuid) returns boolean language sql as $$select $1=auth.uid()$$;
+create function kombax_commercial.active_plan_r64(text,uuid) returns text language sql as $$select case when $1='club' and $2='${c}' then current_setting('demo.plan',true) end$$;
+create function kx_event_ops_20235.organizer(uuid,uuid) returns boolean language sql as $$select $1='${event}' and $2=auth.uid() and current_setting('demo.role',true)='org'$$;
+create function kx_event_staff_20235.roles(uuid,uuid) returns text[] language sql as $$select case when $1='${event}' and $2=auth.uid() then array[current_setting('demo.role',true)] else '{}'::text[] end$$;
+create function public.app_puede_gestionar_eventos_v033(uuid) returns boolean language sql as $$select $1='${c}'$$;
+create table kx_event_staff_20235.grants(event_id uuid,actor uuid,revoked_at timestamptz,role_code text);
+create table miembros_club(club_id uuid,perfil_id uuid,activo bool,rol text,coordinacion bool);
+create table eventos_competicion(id uuid,club_id uuid,ciclo_estado text,estado text);
+create table kombax_eventos_publicos(id uuid,creador_tipo text,creador_club_id uuid,estado text);
+create table evento_combates(id uuid,evento_id uuid,club_id uuid,participante_a_id uuid,participante_b_id uuid,tatami_ring text,estado text);
+create table kombax_evento_combates_publicos(id uuid,evento_id uuid,participante_a_id uuid,participante_b_id uuid,tatami_ring text,estado text);
+create table evento_participantes(id uuid,club_id uuid,evento_id uuid,estado text);
+create table demo_reg(id uuid,event uuid,eligible bool);
+create function kx_event_ops_20235.registrations(uuid) returns table(id uuid,name text) language sql as $$select r.id,'Persona de muestra'::text from public.demo_reg r where r.event=$1 and eligible$$;
+set demo.actor='${a}';set demo.live='yes';set demo.plan='premium';set demo.role='event_fight_registry';
+insert into miembros_club values('${c}','${a}',true,'direccion',false);
+insert into eventos_competicion values('${event}','${c}','activo','abierto');
+insert into kombax_eventos_publicos values('${event}','club','${c}','en_curso');
+insert into evento_participantes values('${r}','${c}','${event}','confirmado'),('${b}','${c}','${event}','confirmado');
+insert into demo_reg values('${r}','${event}',true),('${b}','${event}',true);
+insert into evento_combates values('${f}','${event}','${c}','${r}','${b}','Ring A','pendiente'),('${g}','${event}','${c}','${r}','${b}',' ring a ','pendiente');
+insert into kombax_evento_combates_publicos values('${f}','${event}','${r}','${b}','Ring A','confirmado'),('${g}','${event}','${r}','${b}',' ring a ','programado');`);
+await db.exec("alter table evento_combates add column ganador_participante_id uuid, add column resultado text;alter table kombax_evento_combates_publicos add column ganador_participante_id uuid,add column resultado text,add column resultado_estado text not null default 'pendiente'");await db.exec(`alter table eventos_competicion add column nombre text;alter table kombax_eventos_publicos add column nombre text;alter table evento_participantes add column nombre text,add column apellidos text;alter table evento_combates add column orden int,add column categoria_texto text;alter table kombax_evento_combates_publicos add column orden int,add column categoria text;update eventos_competicion set nombre='Interclub';update kombax_eventos_publicos set nombre='Events';update evento_participantes set nombre='Privado';update evento_combates set orden=1;update kombax_evento_combates_publicos set orden=1;`);await db.exec(sql);
+
+const federation=id(90), fe=id(91), ff=id(92);
+await db.exec(`
+alter table public.kombax_eventos_publicos add column creador_perfil_directo_id uuid;
+create table public.perfiles_kombax_directos(id uuid primary key,tipo text,estado text,verificacion_estado text,moderacion_estado text,workflow_estado text);
+insert into public.perfiles_kombax_directos values('${federation}','federacion','activo','verificado','normal','verified');
+insert into public.kombax_eventos_publicos(id,creador_tipo,creador_perfil_directo_id,estado,nombre) values('${fe}','perfil_directo','${federation}','en_curso','Federation');
+insert into public.demo_reg values('${r}','${fe}',true),('${b}','${fe}',true);
+insert into public.kombax_evento_combates_publicos(id,evento_id,participante_a_id,participante_b_id,tatami_ring,estado,orden) values('${ff}','${fe}','${r}','${b}','A','confirmado',1);
+create or replace function kombax_commercial.active_plan_r64(text,uuid) returns text language sql as $$select case when $1='club' and $2='${c}' then current_setting('demo.plan',true) when $1='direct_profile' and $2='${federation}' then current_setting('demo.fed_plan',true) end$$;
+create or replace function kx_event_ops_20235.organizer(uuid,uuid) returns boolean language sql as $$select $2=auth.uid() and (($1='${event}' and current_setting('demo.role',true)='org') or ($1='${fe}' and current_setting('demo.fed_role',true)='org'))$$;
+create or replace function kx_event_staff_20235.roles(uuid,uuid) returns text[] language sql as $$select case when $2=auth.uid() and $1='${event}' then array[current_setting('demo.role',true)] when $2=auth.uid() and $1='${fe}' then array[current_setting('demo.fed_role',true)] else '{}'::text[] end$$;
+set demo.role='org';set demo.fed_role='org';set demo.fed_plan='federacion_institucional';
+`);
+// Only synthetic fixture: bypass exact live catalog fingerprints, which cannot
+// be compared against mock dependencies. The review SQL itself retains them.
+const patch=await readFile(new URL('./desk-premium-organizers-20270101_REVIEW.sql',import.meta.url),'utf8');
+const preflight=/DO \$preflight\$[\s\S]*?END \$preflight\$;/;
+assert.match(patch,preflight);
+await db.exec(patch.replace(preflight,''));
+const rpc=(source,ev,scope,op='list',payload={})=>db.query('select public.app_kx_fight_desk_review($1,$2,$3,$4,$5::jsonb) v',[source,ev,scope,op,JSON.stringify(payload)]).then(q=>q.rows[0].v);
+const index=()=>rpc('events',null,null,'index');
+const deny=(...args)=>assert.rejects(rpc(...args),/MESA_DENIED/);
+try {
+  await deny('events',fe,federation);
+  await db.exec('update kx_mesa_review.gate set enabled=true');
+  assert.equal((await rpc('events',event,c)).event,event);
+  assert.equal((await rpc('interclub',event,c)).club,c);
+  assert.deepEqual((await index()).events.map(x=>x.id).sort(),[event,fe].sort());
+  assert.equal((await rpc('events',fe,federation)).club,federation);
+  await deny('events',fe,c);await deny('events',event,federation);
+  await db.exec("set demo.fed_plan='brand_growth'");
+  await deny('events',fe,federation);
+  await db.exec("set demo.fed_plan='federacion_institucional';update perfiles_kombax_directos set tipo='marca'");
+  await deny('events',fe,federation);
+  await db.exec("update perfiles_kombax_directos set tipo='federacion';set demo.fed_role='box_office'");
+  await deny('events',fe,federation);
+  assert.deepEqual((await index()).events.map(x=>x.id),[event]);
+  await db.exec("set demo.fed_role='event_fight_registry'");
+  const started=await rpc('events',fe,federation,'start',{fight:ff,revision:0,request:id(93)});
+  assert.equal(started.confirmed.official,false);
+  await db.exec("set demo.fed_role='box_office'");
+  await deny('events',fe,federation,'finish',{fight:ff,revision:1,decision:'red',request:id(94)});
+  await db.exec("set demo.fed_role='org'");
+  const done=await rpc('events',fe,federation,'finish',{fight:ff,revision:1,decision:'red',request:id(94)});
+  assert.equal(done.confirmed.official,false);
+  assert.equal(done.sheet.rows[0].state,'done');
+  const canonical=await db.query('select resultado_estado,ganador_participante_id from public.kombax_evento_combates_publicos where id=$1',[ff]);
+  assert.deepEqual(canonical.rows[0],{resultado_estado:'pendiente',ganador_participante_id:null});
+  await db.exec("set demo.plan='club'");
+  await deny('events',event,c);await deny('interclub',event,c);
+  await db.exec('update kx_mesa_review.gate set enabled=false');
+  await deny('events',fe,federation);
+  console.log('PASS synthetic Premium club/federation authorization; not live QA');
+} finally {await db.close();}

@@ -30,6 +30,11 @@ for(const [file,digest] of Object.entries(base.guardFiles)){
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
 // of every one of the original 1066 files; only these exact paths/hashes may be added.
 const reviewedAdditions={
+ 'review/mesa-combate/desk-history-premium-organizers-20270101_INSTALL.sql':'2d88889e8934701fad3aff24fce8cabee6dafb652145d83e2a3eb7c2bc11c94b',
+ 'review/mesa-combate/desk-premium-organizers-20270101_REVIEW.sql':'7ba0d12d3ae2008c481e4af747bb20d4a3f3e477dc147ccfde138af3d2235179',
+ 'review/mesa-combate/desk-premium-organizers-20270101_ROLLBACK.sql':'a4a493b45476ed4d7fde7b0d611f8e5076b27fcc67e21cd913bf27c37218ba0c',
+ 'review/mesa-combate/desk-ring-premium-organizers-20270101_INSTALL.sql':'f75b861039d87264708328c4354b2a6cb60ccd683c31598c3f4e2675f7715f7e',
+ 'review/mesa-combate/desk-ring-premium-organizers-20270101_REVIEW.sql':'5c8fc3c83c3cfbda036a8c5b113989afd1d72b8e13c531d5241426029bed5c72',
  'supabase/deploy/core_2027_owner_direct_profile_benefit_REVIEW.sql':'bd634b850ec295d03f4f36aa9dcce219ab0d463869ba3067959117ee23205df7',
  'supabase/rollbacks/core_2027_owner_direct_profile_benefit_DISABLE_REVIEW.sql':'961fccdd96ac00e231930b53c4841095579721eabf3ce80741df68d63abd5cf7',
  'supabase/deploy/core_2027_owner_club_administration_REVIEW.sql':'df8e3cd6b6dc4bfeb9bb8808a0e43e1a44e43efa4a3bed74feaef71ad06403aa',
@@ -55,7 +60,10 @@ const reviewedAdditions={
  'docs/review/event-public-linked-media-visibility-20256_ROLLBACK.sql':'0b7a9a71e6e0b2548e5337c4ed40273b526b87affc5de156018198cef2803998',
  'docs/review/club-event-media-next_DISABLE.sql':'5966fa47a0cef54ef1cf8bd8e4aa549554b2bab9754da950fc1b061c797e6ea0',
  'docs/review/club-event-media-next_REVIEW.sql':'573572c5f3101a9af6eb88d51866e0977cb25f5f6d3b49c81a9bf0cab329db62',
- 'docs/review/club-event-media-next_SCHEDULE_REVIEW.sql':'50375b5588b04f3a4a3fb06f27e94036ea498f0cd6261163870ec31341921acd'
+ 'docs/review/club-event-media-next_SCHEDULE_REVIEW.sql':'50375b5588b04f3a4a3fb06f27e94036ea498f0cd6261163870ec31341921acd',
+ 'supabase/deploy/core_2027_public_arena_routes_20257_PREFLIGHT.sql':'2baa42f79e333d90f005c5bd9a0e0482d0b30cf2c4f47426082bce999c1e5ca3',
+ 'supabase/deploy/core_2027_public_arena_routes_20257_REVIEW.sql':'d1856fb2c15693253a17fb0537801a729069ba69bbd008da653408243349bbdb',
+ 'supabase/rollbacks/core_2027_public_arena_routes_20257_ROLLBACK.sql':'eea1e2930e78136d9eaf1deb2d3643907d26e59c5f148277a5974db50b124f45'
 };
 for(const [n,digest] of Object.entries(reviewedAdditions))eq(sha(await fs.readFile(path.join(root,n))),digest,'exact operator-reviewed addition '+n);
 const allNames=(await Promise.all(['supabase','review'].map(walk))).flat().sort();
@@ -78,4 +86,4 @@ for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','f
  if(mode==='normal')for(const n of base.independent){eq(cfg.release.backendCapabilities[n],false,n+' independent default OFF');eq(apk.release.backendCapabilities[n],false,n+' independent default OFF APK');}
  if(env.CONTEXT==='production')assert.match(releasePermissionsPolicy(cfg,e),/camera=\(\)/);
 }
-console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253, Arena and 20256 private/public media review SQL additions; all 110 original default capabilities and four new Arena and one private club media default-OFF, spoof denied and explicit production-only opt-ins preserved; no production camera');
+console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253, Arena and 20256 private/public media and 20257 public Arena route review SQL additions; all 110 original default capabilities and four new Arena and one private club media default-OFF, spoof denied and explicit production-only opt-ins preserved; no production camera');

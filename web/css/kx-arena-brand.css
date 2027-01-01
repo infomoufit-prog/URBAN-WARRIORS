@@ -223,3 +223,18 @@
 @media(prefers-reduced-motion:reduce){[data-kx-fight-desk] *{animation:none!important;transition:none!important}}
 /* One-thumb operations: keep ring selection and the live bout reachable without an oversized cover. */
 @media(max-width:620px){[data-kx-fight-desk].kx-desk-panel{padding:9px;gap:10px}[data-kx-fight-desk].kx-desk-panel .kx-desk-hero{padding:11px;gap:8px}[data-kx-fight-desk].kx-desk-panel .kx-desk-brand img{width:37px;height:37px;padding:4px}[data-kx-fight-desk].kx-desk-panel .kx-desk-hero h2{font-size:clamp(1.13rem,5vw,1.42rem)}[data-kx-fight-desk].kx-desk-panel .kx-desk-hero h3{margin-top:0;font-size:1rem}[data-kx-fight-desk].kx-desk-panel .kx-desk-hero>p{font-size:.77rem;line-height:1.4}[data-kx-fight-desk].kx-desk-panel .kx-desk-counters>div{padding:7px}[data-kx-fight-desk].kx-desk-panel .kx-desk-assignment{padding:5px 9px}[data-kx-fight-desk].kx-desk-panel .kx-desk-assignment summary{padding:9px 0;min-height:44px;font-size:.81rem}[data-kx-fight-desk].kx-desk-panel .kx-desk-header-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Guest Events reaches the same authorized public Arena, not a second result feed. */
+.kx-guest-arena-cover[hidden]{display:none!important}
+.kx-guest-arena-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:14px;padding:clamp(12px,2.4vw,24px);margin:14px 0;border:1px solid #355664;border-radius:16px;background:#10171e;color:#f5f8fc;box-shadow:0 10px 24px #0005,0 0 16px #23d3ff0d;min-width:0}
+.kx-guest-arena-copy{display:grid;gap:8px;min-width:0;align-content:center}
+.kx-guest-arena-copy strong{font-family:var(--kx-title,inherit);font-size:clamp(1.15rem,2.2vw,1.65rem);line-height:1.15;color:#9aeaff;font-weight:850}
+.kx-guest-arena-copy p{margin:0;color:#d4dde7;font-size:.88rem}
+.kx-guest-arena-visual{position:relative;min-width:0;display:grid;place-items:center}
+.kx-guest-arena-art{display:block;width:100%;height:auto;object-fit:contain;max-height:210px}
+.kx-guest-arena-symbol{position:absolute;left:8%;top:50%;transform:translateY(-50%);width:clamp(44px,7vw,80px);height:auto;object-fit:contain;max-height:64%}
+.kx-guest-arena-cover .btn,.kx-guest-arena-link.btn{height:auto;min-height:44px;background:#112932;color:#b9f1ff;border:1px solid #487a8e;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.kx-guest-arena-cover .btn:focus-visible,.kx-guest-arena-link.btn:focus-visible{outline:2px solid #9af0ff;outline-offset:3px}
+.kx-guest-arena-link.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#kx-arena-results{scroll-margin:20px}
+@media(max-width:620px){.kx-guest-arena-cover{grid-template-columns:1fr;gap:8px}.kx-guest-arena-visual{grid-row:1}.kx-guest-arena-art{max-height:150px}.kx-guest-arena-cover .btn{width:100%}}

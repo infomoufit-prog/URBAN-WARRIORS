@@ -676,7 +676,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 21,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         }
       ],
       "review_status": "source_reviewed"
@@ -720,7 +720,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 21,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -3018,7 +3018,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1214,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3059,7 +3059,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1214,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3086,7 +3086,7 @@
       "keywords": "arena cartelera resultados oficiales actualización pantalla marcador público tablero de resultados arena de resultados pantalla completa",
       "meaning": "Arena pública consulta únicamente la cartelera y resultados oficiales autorizados del evento. No es una mesa de edición ni un medallero oficial.",
       "steps": [
-        "Events → Explorar → evento público → Arena · Resultados. Consulta la cartelera y resultados autorizados y utiliza Pantalla completa cuando esté disponible. La señal Realtime requiere activación del servicio; si no está disponible, utiliza Actualizar."
+        "Events → Explorar → tarjeta o ficha del evento público → Arena · Resultados, si aparece. Consulta la cartelera y resultados autorizados y utiliza Pantalla completa cuando esté disponible. La señal Realtime requiere activación del servicio; si no está disponible, utiliza Actualizar."
       ],
       "checks": [
         "No confundir con Mesa de combate, Training Timer ni medallero. La proyección pública no permite editar resultados."
@@ -3100,7 +3100,12 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 652,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
+        },
+        {
+          "path": "web/js/modules/public-explorers-r316.js",
+          "line": 21,
+          "sha256": "bf07c5bb695dcf291b4aab2bdf2aa748703c114c7df50614600083e118647770"
         }
       ],
       "review_status": "source_reviewed"
@@ -3127,7 +3132,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1220,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         }
       ],
       "review_status": "source_reviewed"
@@ -3154,7 +3159,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1220,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         }
       ],
       "review_status": "source_reviewed"
@@ -3285,7 +3290,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1593,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/core/event-participant-public-visibility.js",
@@ -3311,7 +3316,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 872,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/core/repositories.js",
