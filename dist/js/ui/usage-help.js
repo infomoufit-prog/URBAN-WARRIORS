@@ -57,6 +57,7 @@ function syncLauncher(){
  const help=dockText().help,closeLabel=dockText().dismiss;
  launcher?.setAttribute('aria-label',help+' · '+label);launcher?.setAttribute('title',help);
  dismiss?.setAttribute('aria-label',closeLabel);dismiss?.setAttribute('title',closeLabel);
+ root.querySelector('#kx-usage-help-panel')?.setAttribute('aria-label',dockText().dialog);
 }
 import {ASSIST_DOCK_COPY as dockCopy} from '../i18n/r339-release-copy.js';
 const dockText=()=>dockCopy[helpLocale().split('-')[0]]||dockCopy.en;
@@ -173,7 +174,7 @@ function sync(force=false){
 function setAvatarState(){if(root)root.dataset.assistState=opened?(busy?'thinking':'open'):'idle';}
 function mount(){
  root=document.createElement('div');root.id='kx-usage-help-root';root.className='kx-usage-help';setAvatarState();
- root.innerHTML=`<div class="kx-assist-launcher-shell"><button type="button" class="kx-usage-help-launcher" data-kx-managed-i18n-attrs aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span></button><button type="button" class="kx-assist-dismiss-label" data-assist-dismiss-label data-kx-managed-i18n-attrs aria-label="${esc(dockText().dismiss)}">×</button></div><section id="kx-usage-help-panel" class="kx-usage-help-panel" role="dialog" aria-modal="false" aria-label="${esc(L('Ayuda KOMBAX'))}" hidden></section>`;
+ root.innerHTML=`<div class="kx-assist-launcher-shell"><button type="button" class="kx-usage-help-launcher" data-kx-managed-i18n-attrs aria-controls="kx-usage-help-panel" aria-expanded="false"><span class="kx-assist-orbit" aria-hidden="true"><img src="${avatar}" alt="" decoding="async" width="44" height="44"></span><span class="kx-assist-launcher-copy"><strong data-assist-launcher-title></strong><small data-assist-launcher-hint></small></span></button><button type="button" class="kx-assist-dismiss-label" data-assist-dismiss-label data-kx-managed-i18n-attrs aria-label="${esc(dockText().dismiss)}">×</button></div><section id="kx-usage-help-panel" class="kx-usage-help-panel" data-kx-managed-i18n-attrs role="dialog" aria-modal="false" aria-label="${esc(dockText().dialog)}" hidden></section>`;
  document.body.appendChild(root);setLauncherLabel(!launcherDismissed);
  root.querySelector('[data-assist-dismiss-label]').addEventListener('click',dismissLauncher);
  root.querySelector('.kx-usage-help-launcher').addEventListener('click',()=>{if(opened){close();return;}if(launcherDismissed)restoreLauncher();open(root.querySelector('.kx-usage-help-launcher'));});

@@ -174,54 +174,63 @@ export const TEACHING_CARD_COPY={
 };
 export const ASSIST_DOCK_COPY={
   "es": {
+    "dialog": "Ayuda KOMBAX",
     "help": "¿Necesitas ayuda?",
     "dismiss": "Recoger el mensaje de ayuda",
     "left": "Mover a la izquierda",
     "right": "Mover a la derecha"
   },
   "ca": {
+    "dialog": "Ajuda KOMBAX",
     "help": "Necessites ajuda?",
     "dismiss": "Recull el missatge d’ajuda",
     "left": "Mou a l’esquerra",
     "right": "Mou a la dreta"
   },
   "en": {
+    "dialog": "KOMBAX Help",
     "help": "Need help?",
     "dismiss": "Collapse the help message",
     "left": "Move to the left",
     "right": "Move to the right"
   },
   "fr": {
+    "dialog": "Aide KOMBAX",
     "help": "Besoin d’aide ?",
     "dismiss": "Réduire le message d’aide",
     "left": "Déplacer à gauche",
     "right": "Déplacer à droite"
   },
   "pt": {
+    "dialog": "Ajuda KOMBAX",
     "help": "Precisa de ajuda?",
     "dismiss": "Recolher a mensagem de ajuda",
     "left": "Mover para a esquerda",
     "right": "Mover para a direita"
   },
   "it": {
+    "dialog": "Guida KOMBAX",
     "help": "Hai bisogno di aiuto?",
     "dismiss": "Riduci il messaggio di aiuto",
     "left": "Sposta a sinistra",
     "right": "Sposta a destra"
   },
   "de": {
+    "dialog": "KOMBAX-Hilfe",
     "help": "Brauchst du Hilfe?",
     "dismiss": "Hilfetext einklappen",
     "left": "Nach links verschieben",
     "right": "Nach rechts verschieben"
   },
   "th": {
+    "dialog": "ความช่วยเหลือ KOMBAX",
     "help": "ต้องการความช่วยเหลือไหม?",
     "dismiss": "ย่อข้อความช่วยเหลือ",
     "left": "ย้ายไปทางซ้าย",
     "right": "ย้ายไปทางขวา"
   },
   "fil": {
+    "dialog": "Tulong sa KOMBAX",
     "help": "Kailangan mo ba ng tulong?",
     "dismiss": "I-collapse ang mensahe ng tulong",
     "left": "Ilipat sa kaliwa",
