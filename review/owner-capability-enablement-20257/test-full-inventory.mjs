@@ -31,7 +31,7 @@ const catalog=JSON.parse(read('supabase/functions/_shared/usage-help-catalog.jso
 const master=JSON.parse(read('supabase/functions/_shared/usage-help-master-r278.json')).articles;
 const web=JSON.parse(read('web/assets/guides/usage-help-master-r278.json')).guides;
 eq(A.guides.length,70);eq(ids(A.guides,'id').size,70);
-for(const g of A.guides){ok(g.group&&g.guideOnly&&g.webPresent&&g.masterPresent);const live=catalog.find(x=>x.id===g.id);ok(live);eq(g.route,live.route);ok(web.some(x=>x.id===g.id));ok(master.some(x=>x.guide_id===g.id))}
+for(const g of A.guides){ok(g.group&&g.guideOnly&&g.webPresent&&g.masterPresent);const live=catalog.find(x=>x.id===g.id);ok(live);eq(g.route,live.route??null); /* identity-create omits route; normalized as no route, not a navigation path. */ok(web.some(x=>x.id===g.id));ok(master.some(x=>x.guide_id===g.id))}
 const ro=read('web/js/app.js').split('const routes={',2)[1].split('};',1)[0].trim();
 let start=0,depth=0,quote=null,esc=false,parts=[];
 for(let i=0;i<ro.length;i++){const c=ro[i];if(quote){if(esc)esc=false;else if(c==='\\')esc=true;else if(c===quote)quote=null;}else if(c==="'"||c==='"'||c===String.fromCharCode(96))quote=c;else if('([{'.includes(c))depth++;else if(')]}'.includes(c))depth--;else if(c===','&&depth===0){parts.push(ro.slice(start,i).trim());start=i+1}}
