@@ -173,6 +173,7 @@ jobs:
           node scripts/test-query-cache-role-20253-browser.cjs
           node scripts/test-qa-20253-portal-calendar-browser.cjs
           node scripts/test-pwa-assist-guide-build-browser.cjs
+          node scripts/test-assist-dock-locale-20253-browser.cjs
           node scripts/test-personal-inbox-ux-20251-browser.cjs
           node scripts/test-assist-context-route-20251-browser.cjs
           node scripts/test-federation-sport-portrait-20250-browser.cjs

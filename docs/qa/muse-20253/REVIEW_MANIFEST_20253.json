@@ -12,9 +12,10 @@
     "invitation_badge": "d002a47604ed1e0823bf90c7c43f052fa742d9d8",
     "class_calendar": "c06a74939675206160e5f88fc2fd57206ac5eef4",
     "portal_elapsed_label": "6d27ee03914afc49508150d2cf9352a5772d104b",
-    "role_scoped_cache": "8c118d8003b25ab0411ccbcfd1976519c81e6cff"
+    "role_scoped_cache": "8c118d8003b25ab0411ccbcfd1976519c81e6cff",
+    "assist_accessibility": "4696920d360c4f1e635db614da4672a2102af46e"
   },
-  "scope": "Review-only corrective QA cycle: role-bound navigation, minimal read-only nutrition eligibility, closure of legacy waived debt projections with history preserved, invitation expiry, Showcase fresh exact detail and context, one event ticketing action, conservative Assist suggestions, optional administrative adult email, build-qualified PWA guide cache, complete-history invitation labels, Madrid civil weekly calendar, authorized selected pupil sessions, explicit elapsed vs recorded completion, and role-scoped cache isolation. No new capability activation, no real payments/messages, no broad age or photo changes. Two independently reviewed operator-only backend corrections are not automatic migrations; all original SQL and gates unchanged. Physical PWA/audio/actual camera or real commerce remain separate acceptance.",
+  "scope": "Review-only corrective QA cycle: role-bound navigation, minimal read-only nutrition eligibility, closure of legacy waived debt projections with history preserved, invitation expiry, Showcase fresh exact detail and context, one event ticketing action, conservative Assist suggestions, optional administrative adult email, build-qualified PWA guide cache, complete-history invitation labels, Madrid civil weekly calendar, authorized selected pupil sessions, explicit elapsed vs recorded completion, and role-scoped cache isolation, and immediate locale-aware Assist launcher accessibility labels. No new capability activation, no real payments/messages, no broad age or photo changes. Two independently reviewed operator-only backend corrections are not automatic migrations; all original SQL and gates unchanged. Physical PWA/audio/actual camera or real commerce remain separate acceptance.",
   "local_review_evidence": {
     "invariant_checks": 443,
     "original_sql_exact": 1066,
@@ -43,7 +44,24 @@
     "invite_deno_typecheck": "Deno 2.5.6 isolated exact source, --node-modules-dir=auto, EXIT0",
     "prior_v1_production_build": "db424f117de0650907823526c33d76c50872af1e Node22.24/75 production env: 418 PASS, no P2/failures; new V2 must be retested",
     "independent_review": "multiple exact actual browser and synthetic SQL, separate external security review no new concrete exploit; see source commits and review docs",
-    "full_exact_ci_production_build": "pending on final exact candidate"
+    "full_exact_ci_production_build": "pending on final exact candidate",
+    "test_only_successor": {
+      "prior_exact_candidate": "5c71e8fef49693b0c82cb6e06ecc88fa180afaff",
+      "scope": "Historical browser assertions only. Active club order for all 8 authorized roles, standalone visitor/professional no-club, exact nutrition eligibility synthetic UUID+auth/own active context; foreign, absent and malformed responses denied and gate OFF no requests. Existing assertions retained.",
+      "shell_pass_lines": 36,
+      "identity_full_pass_lines": 20,
+      "remaining_suffix_commands": 33,
+      "remaining_suffix_failures_after_corrections": 0,
+      "shell_log_sha256": "5093b0910cbdff03ac4ac3a84cfa8cad13e09be3802b823655446e5e91f083c5",
+      "identity_log_sha256": "367d81c28da27d2209417fc2231d86373c88d4d8e5a016e9b3049994d06e2fdb",
+      "finance_assist_suffix_log_sha256": "d1125e9a6f8cff3945d2c9846083fc21fccfeb480f50b70d385c9289f85b7b26",
+      "prior_v2_production_build": "Exact Node22.24/75 production env: 420 PASS/0 P2/0 failures, log d155622a97b9b7432885bee9939697d806458cef75ccfbd8478f5e8569582f46; V3 exact rerun still required."
+    },
+    "assist_dock_locale": {
+      "widths": 2,
+      "enabled_locales": 8,
+      "scope": "Only two managed button title/aria-label attributes follow current locale, normal legacy text, placeholder and unmarked attributes retain localization; visible compact landscape shortcut and one launcher root."
+    }
   },
   "operator_preflight": {
     "nutrition_eligibility": {
@@ -110,13 +128,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
-        "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
+        "sha256": "d0bf1cd70a909cab1cc79a8525487056cede800edd1c70552aa23765f2594c07",
+        "git_blob": "51fdc559a798601194bdc48a646a9c945c3913e9"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "34ec0d86305f28612349781e90d0794f3f8e945fb0fb29af39140ba0e4fd18e6",
-        "git_blob": "b034adaefec048ba266c101e60ca134db9605cae"
+        "sha256": "9f2d0c2c5a37e85109264c61b0cdb0ea73fe7882889ba97173208e979bc37d33",
+        "git_blob": "883ca7f4ba4f47405013d03436aac39a1249dc05"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -177,13 +195,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
-        "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
+        "sha256": "d0bf1cd70a909cab1cc79a8525487056cede800edd1c70552aa23765f2594c07",
+        "git_blob": "51fdc559a798601194bdc48a646a9c945c3913e9"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "34ec0d86305f28612349781e90d0794f3f8e945fb0fb29af39140ba0e4fd18e6",
-        "git_blob": "b034adaefec048ba266c101e60ca134db9605cae"
+        "sha256": "9f2d0c2c5a37e85109264c61b0cdb0ea73fe7882889ba97173208e979bc37d33",
+        "git_blob": "883ca7f4ba4f47405013d03436aac39a1249dc05"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -214,8 +232,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
-        "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
+        "sha256": "d0bf1cd70a909cab1cc79a8525487056cede800edd1c70552aa23765f2594c07",
+        "git_blob": "51fdc559a798601194bdc48a646a9c945c3913e9"
       },
       {
         "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
@@ -251,8 +269,8 @@
   "changed_files": [
     {
       "path": ".github/workflows/kx-integration-20253-review.yml",
-      "sha256": "d641265e40b196339053fa0dbcdd68980c8de98e5ea2941636c37767723f7a72",
-      "git_blob": "136862da21784ec0057c72b21138282cb14a453b"
+      "sha256": "57e989d5a14915f87b0c66dc7733f08f432143eb78a2f5fa22ef8058144710ac",
+      "git_blob": "09eb12332dc1cdcbd2aed0b0e7c4875c6096dcb9"
     },
     {
       "path": "android/app/build.gradle",
@@ -375,6 +393,11 @@
       "git_blob": "2b5dc27d69a789e7a78b672d8fd6ac662ae14f38"
     },
     {
+      "path": "android/app/src/main/assets/www/js/i18n/legacy-runtime.js",
+      "sha256": "8644465ddf0e1220db264d3b152b051534011f5f44979f995b0f170b543c0439",
+      "git_blob": "c45ee2563a8d700a59f4679ffd13971d6fe22522"
+    },
+    {
       "path": "android/app/src/main/assets/www/js/modules/comms-material.js",
       "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d",
       "git_blob": "5a0217c069bf242f1719e34627f3a58597a6dc17"
@@ -446,8 +469,8 @@
     },
     {
       "path": "android/app/src/main/assets/www/js/ui/usage-help.js",
-      "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
-      "git_blob": "f41b2301d391a8441bdd247021338e872d3ecae4"
+      "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6",
+      "git_blob": "19cde45c351396d4f162fcbc1946e5d37ec35235"
     },
     {
       "path": "android/app/src/main/assets/www/privacy.html",
@@ -585,6 +608,11 @@
       "git_blob": "2b5dc27d69a789e7a78b672d8fd6ac662ae14f38"
     },
     {
+      "path": "dist/js/i18n/legacy-runtime.js",
+      "sha256": "8644465ddf0e1220db264d3b152b051534011f5f44979f995b0f170b543c0439",
+      "git_blob": "c45ee2563a8d700a59f4679ffd13971d6fe22522"
+    },
+    {
       "path": "dist/js/modules/comms-material.js",
       "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d",
       "git_blob": "5a0217c069bf242f1719e34627f3a58597a6dc17"
@@ -656,8 +684,8 @@
     },
     {
       "path": "dist/js/ui/usage-help.js",
-      "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
-      "git_blob": "f41b2301d391a8441bdd247021338e872d3ecae4"
+      "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6",
+      "git_blob": "19cde45c351396d4f162fcbc1946e5d37ec35235"
     },
     {
       "path": "dist/privacy.html",
@@ -691,18 +719,18 @@
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "7b05e4baed24b557a49298b6e6837f6e8203f996d858f79b3cdd81e5b95905fd",
-      "git_blob": "2754172950e9c867d68fc8b50e4f19f76bb6226d"
+      "sha256": "9e7f9369efcbabf4b1cf8f81eee03b739605da067e1725d0b1608401a9c01371",
+      "git_blob": "1770d28b7017daad6405dc48b7d62838d56c54d3"
     },
     {
       "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
-      "sha256": "85af493bce1004defdc69f63f6936dcccf001c96e05d40a51490574e6ea46b3e",
-      "git_blob": "613fdb7c387ed658fffe1354c02bf71b5af20739"
+      "sha256": "f3b9d6536b7f4dd28a70f8a74b25f822d06d95cfe97e3ac488bf8ddb66d25e40",
+      "git_blob": "1f2553c550eb476f228d1481c6435c61139cafe4"
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "e18e4a6dc6f03c5ff213af2d5cfb1de305381c827423dcef7f013cba5d547e07",
-      "git_blob": "987faacbf5189fbd26ff24cff4cb3c7c60df3dd1"
+      "sha256": "cc1bdde2cfe9a4584bb8de6e9982be42545516029bd25e9d626039e3a5514b45",
+      "git_blob": "8c1ac1a9ccc4e9872ffcdc4617dafff8628d08da"
     },
     {
       "path": "docs/review/nutrition-competitor-eligibility-20253_PLAN.md",
@@ -760,6 +788,11 @@
       "git_blob": "558520320ee644e3c3bc66bd60986c275499d403"
     },
     {
+      "path": "scripts/test-assist-dock-locale-20253-browser.cjs",
+      "sha256": "6a6a53e4d522ba9bf5de5434fd0cda8c1a64e356f87860bd9ff9e3eb470ad3f8",
+      "git_blob": "c719dd840db90fd52dbfa95dd03d926eeac8a124"
+    },
+    {
       "path": "scripts/test-assist-fee-void-browser.cjs",
       "sha256": "24658a1824662ee242c654b1227e8edb4744e0693155a703f957f7eaabdfc7e2",
       "git_blob": "b1ecf310050a7c2d0297de22f355cc5cb4576496"
@@ -795,6 +828,11 @@
       "git_blob": "3adc6d2a52eaaeddb59fb7981a6a1c16bad9b947"
     },
     {
+      "path": "scripts/test-identity-phase5-browser.cjs",
+      "sha256": "c3580d249652d179978b20f4bddce8543f92aa481e06dd6b1d06344051965ff0",
+      "git_blob": "b55bd9af2161496edeb08919a1e58f9f54bd3a32"
+    },
+    {
       "path": "scripts/test-invitation-expiry-20253.mjs",
       "sha256": "a4b6c78d92e66b403549c414d64400eb7562286ed3638c1c8a861a83bcf55960",
       "git_blob": "7bd7b3ff0f0a35a2a45a43d70b4b72c1264c205e"
@@ -803,6 +841,11 @@
       "path": "scripts/test-invite-email-handler-fix16.mjs",
       "sha256": "69556524179fa727cebafd90c5035d272bf4971818bafa61a1aac78b1fbfda0a",
       "git_blob": "681f8bb20420de120f39f104c1820a0f0722f8f0"
+    },
+    {
+      "path": "scripts/test-kombax-core-club-owner-browser.cjs",
+      "sha256": "df941d9d47b23fef6fa3d7dd69f1c2142e9160717a4f880556f138c262de2d83",
+      "git_blob": "9441d8f954f6d92ca695c5d680bc67cf57e774eb"
     },
     {
       "path": "scripts/test-master-knowledge-r278.mjs",
@@ -896,13 +939,13 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-master-r278.json",
-      "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
-      "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
+      "sha256": "d0bf1cd70a909cab1cc79a8525487056cede800edd1c70552aa23765f2594c07",
+      "git_blob": "51fdc559a798601194bdc48a646a9c945c3913e9"
     },
     {
       "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-      "sha256": "34ec0d86305f28612349781e90d0794f3f8e945fb0fb29af39140ba0e4fd18e6",
-      "git_blob": "b034adaefec048ba266c101e60ca134db9605cae"
+      "sha256": "9f2d0c2c5a37e85109264c61b0cdb0ea73fe7882889ba97173208e979bc37d33",
+      "git_blob": "883ca7f4ba4f47405013d03436aac39a1249dc05"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -1035,6 +1078,11 @@
       "git_blob": "2b5dc27d69a789e7a78b672d8fd6ac662ae14f38"
     },
     {
+      "path": "web/js/i18n/legacy-runtime.js",
+      "sha256": "8644465ddf0e1220db264d3b152b051534011f5f44979f995b0f170b543c0439",
+      "git_blob": "c45ee2563a8d700a59f4679ffd13971d6fe22522"
+    },
+    {
       "path": "web/js/modules/comms-material.js",
       "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d",
       "git_blob": "5a0217c069bf242f1719e34627f3a58597a6dc17"
@@ -1106,8 +1154,8 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
-      "git_blob": "f41b2301d391a8441bdd247021338e872d3ecae4"
+      "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6",
+      "git_blob": "19cde45c351396d4f162fcbc1946e5d37ec35235"
     },
     {
       "path": "web/privacy.html",

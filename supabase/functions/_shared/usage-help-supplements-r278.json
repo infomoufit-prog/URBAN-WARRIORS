@@ -1025,7 +1025,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 736,
-          "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d"
+          "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6"
         }
       ],
       "review_status": "source_reviewed"
@@ -2613,7 +2613,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 195,
-          "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d"
+          "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
