@@ -12,6 +12,7 @@ import {profileEditorCopy} from '../i18n/profile-editor-copy.js';
 // Compatibilidad estática 20.044: app_kombax_mis_perfiles_v072 · app_kombax_perfil_mutate_v072. R28 enruta perfil/mutación por v196.
 import { state } from './state.js';
 import { financeMemberFilter } from './finance-member-scope.js';
+import {localAttendanceClock} from './tester-fixes-r337.js';
 import { isoDate, monthStart } from './utils.js';
 import { optimizeImage, prepareBrandLogo, prepareVideo } from './media.js';
 import { cached, cacheValue, peekCache, invalidateCache } from './query-cache.js';
@@ -35,6 +36,20 @@ async function eventMediaAccessUrl(mediaId,variant='asset'){
 function invalidateEventMediaUrl(mediaId){const prefix=`${String(mediaId||'')}:`;for(const key of [...eventMediaUrlCache.keys()])if(key.startsWith(prefix))eventMediaUrlCache.delete(key);}
 
 async function read(table,query){return backend.select(table,query)}
+// Date-range query before limit. Page within the authorized club rather than
+// silently returning an arbitrary far-future slice.
+async function calendarRange(start,end,columns='*',groupFilter=''){
+ const actor=session(),scope=accountContextKey(actor);
+ if(!actor?.club_id||!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||end<start)return [];
+ const rows=[],base=`select=${columns}&club_id=eq.${enc(actor.club_id)}&ciclo_estado=eq.activo&fecha=gte.${enc(start)}&fecha=lte.${enc(end)}${groupFilter}&order=fecha.asc,hora_inicio.asc,id.asc`;
+ for(let offset=0;offset<5000;offset+=500){
+  const page=await read('sesiones_entrenamiento',base+'&limit=500&offset='+offset);
+  if(session()!==actor||accountContextKey(session())!==scope)return [];
+  if(!Array.isArray(page))throw Error('CALENDAR_READ_FAILED');
+  rows.push(...page);if(page.length<500)return rows;
+ }
+ throw Error('CALENDAR_RANGE_LIMIT');
+}
 async function mutation(op,payload,options){const out=await backend.mutate(op,payload,options);invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);return out}
 const privateEventMutation=(op,payload,scope)=>scope?mutateInternalEventScoped(op,payload,scope).then(out=>{invalidateCache(scope.clubId+':'+scope.actorId+':');return out;}):mutation(op,payload);
 const cachedRead=(suffix,loader,ttl=45000,force=false)=>cached(tenantKey(session(),suffix),loader,{ttl,force});
@@ -463,11 +478,11 @@ export const repos={
   dashboard:{
     async load(){
       return cachedRead('dashboard:load',async()=>{
-        const c=session()?.club_id; const q=`club_id=eq.${enc(c)}`;
+        const c=session()?.club_id; const q=`club_id=eq.${enc(c)}`;const clock=localAttendanceClock(),day=clock.slice(0,10),time=clock.slice(11);const sessionColumns='id,grupo_id,fecha,hora_inicio,hora_fin,estado,monitor_nombre';
         const safe=async(table,query)=>{try{return await read(table,query)}catch{return[]}};
         const [groups,members,fees,sessions,notificationSummary,pre,payments,enrollments]=await Promise.all([
           safe('grupos',`select=id,nombre,disciplina_id,activo,plazas,monitor_nombre,monitor_principal_id&${q}`),(session()?.rol==='monitor'?backend.readRpc('app_kombax_mis_alumnos_v057',{p_club_id:c}).catch(()=>[]):safe('socios',`select=id,nombre,apellidos,estado&${q}`)),
-          safe('cuotas',`select=id,socio_id,estado,importe,vencimiento&${q}&order=vencimiento.desc&limit=300`),safe('sesiones_entrenamiento',`select=id,grupo_id,fecha,hora_inicio,hora_fin,estado,monitor_nombre&${q}&ciclo_estado=eq.activo&order=fecha.desc&limit=120`),backend.readRpc('app_kombax_header_summary_v105',{p_club_id:c}).then(rows=>Array.isArray(rows)?(rows[0]||{}):(rows||{})).catch(()=>({})),
+          safe('cuotas',`select=id,socio_id,estado,importe,vencimiento&${q}&order=vencimiento.desc&limit=300`),Promise.all([calendarRange(day,day,sessionColumns),safe('sesiones_entrenamiento',`select=${sessionColumns}&${q}&ciclo_estado=eq.activo&estado=eq.programada&or=(fecha.gt.${enc(day)},and(fecha.eq.${enc(day)},hora_inicio.gte.${enc(time)}))&order=fecha.asc,hora_inicio.asc,id.asc&limit=120`)]).then(([today,next])=>[...new Map([...today,...next].map(r=>[r.id,r])).values()]),backend.readRpc('app_kombax_header_summary_v105',{p_club_id:c}).then(rows=>Array.isArray(rows)?(rows[0]||{}):(rows||{})).catch(()=>({})),
           safe('preinscripciones',`select=id,nombre,apellidos,estado,creado_en&${q}&order=creado_en.desc&limit=200`),safe('pagos',`select=id,socio_id,importe,fecha,estado_validacion&${q}&order=fecha.desc&limit=400`),safe('socio_disciplinas',`select=id,socio_id,grupo_id,activa&${q}`)
         ]);
         return {groups,members,fees,sessions,notificationSummary,pre,payments,enrollments};
@@ -626,7 +641,7 @@ export const repos={
     testHistory:()=>read('kx_reminder_test_runs_r335',`select=id,created_at,kx_reminder_test_delivery_r335(channel,status,provider_reference,error_code,attempted_at,completed_at)&${filterClub()}&order=created_at.desc&limit=20`)
   },
   sessions:{
-    list:(limit=180)=>read('sesiones_entrenamiento',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=fecha.desc,hora_inicio.desc&limit=${Math.min(500,Math.max(60,Number(limit)||180))}`),
+    list:(limit=180)=>typeof limit==='object'&&limit!==null?calendarRange(limit.start,limit.end):read('sesiones_entrenamiento',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=fecha.desc,hora_inicio.desc&limit=${Math.min(500,Math.max(60,Number(limit)||180))}`),
     // Attendance needs the sessions nearest the local day of the club, not the last
     // 180 dates in descending order (a large recurring series hides today).
     attendanceList:async(day,preferred='')=>{
@@ -806,7 +821,23 @@ export const repos={
     enrollments:({socioIds=null}={})=>read('socio_disciplinas',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&order=fecha_inicio.desc&limit=400`),
     graduations:({socioIds=null}={})=>read('graduaciones',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&order=fecha.desc&limit=200`),
     schedules:()=>read('horarios_grupo',`select=*&${filterClub()}&order=dia_semana,hora_inicio`),
-    sessions:()=>read('sesiones_entrenamiento',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=fecha.desc,hora_inicio.desc&limit=180`),
+    sessions:async({range,groupIds}={})=>{
+      const actor=session(),scope=accountContextKey(actor);
+      if(!actor?.club_id||!['alumno','familia'].includes(actor.rol)||!Array.isArray(groupIds)||groupIds.some(id=>!(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id))))return [];
+      const ids=[...new Set(groupIds)];if(!ids.length)return [];if(ids.length>100)throw Error('CALENDAR_RANGE_LIMIT');
+      const groupFilter='&grupo_id=in.('+ids.map(enc).join(',')+')',clock=localAttendanceClock(),day=clock.slice(0,10),time=clock.slice(11);
+      const base=`select=*&club_id=eq.${enc(actor.club_id)}&ciclo_estado=eq.activo${groupFilter}`;
+      const periods=[calendarRange(day,day,'*',groupFilter)];
+      if(range&&(range.start!==day||range.end!==day))periods.push(calendarRange(range.start,range.end,'*',groupFilter));
+      // Check-in uses UTC date on the server. Keep that day available without
+      // changing eligibility or the existing write contract at midnight.
+      const utcDay=isoDate();if(utcDay!==day&&(!range||utcDay<range.start||utcDay>range.end))periods.push(calendarRange(utcDay,utcDay,'*',groupFilter));
+      periods.push(read('sesiones_entrenamiento',`${base}&estado=eq.programada&or=(fecha.gt.${enc(day)},and(fecha.eq.${enc(day)},hora_inicio.gte.${enc(time)}))&order=fecha.asc,hora_inicio.asc,id.asc&limit=120`));
+      const rows=await Promise.all(periods);
+      if(session()!==actor||accountContextKey(session())!==scope)return [];
+      if(rows.some(batch=>!Array.isArray(batch)||batch.some(r=>r.club_id!==actor.club_id||!ids.includes(r.grupo_id))))throw Error('CALENDAR_READ_FAILED');
+      return [...new Map(rows.flat().map(r=>[r.id,r])).values()];
+    },
     reservations:({socioIds=null}={})=>read('reservas_sesion',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&order=creado_en.desc&limit=400`),
     attendance:({socioIds=null}={})=>read('asistencias',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&ciclo_estado=eq.activo&order=registrado_en.desc&limit=400`),
     tracking:({socioIds=null}={})=>read('seguimiento',`select=*&${filterClub()}${financeMemberFilter(socioIds)}&ciclo_estado=eq.activo&order=fecha.desc,creado_en.desc&limit=200`),

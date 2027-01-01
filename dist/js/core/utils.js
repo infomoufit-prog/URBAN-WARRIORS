@@ -1,4 +1,5 @@
 import { formatCurrency, formatDate, formatDateTime, getLocale, t } from '../i18n/index.js';
+import {localAttendanceClock} from './tester-fixes-r337.js';
 import { localizeSystemText } from '../i18n/legacy-runtime.js';
 export const esc = (value) => String(value ?? '')
   .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -21,14 +22,15 @@ export const localIsoDate = (date=new Date()) => {
   return `${y}-${m}-${day}`;
 };
 export function weekRange(offset=0, base=new Date()) {
-  const d=new Date(base);d.setHours(12,0,0,0);
-  const mondayIndex=(d.getDay()+6)%7;
-  d.setDate(d.getDate()-mondayIndex+(Number(offset)||0)*7);
-  const start=localIsoDate(d);const endDate=new Date(d);endDate.setDate(d.getDate()+6);
-  return {start,end:localIsoDate(endDate)};
+  // Club schedules are Madrid civil dates, not the browser's timezone.
+  const day=localAttendanceClock(base).slice(0,10),d=new Date(day+'T12:00:00Z');
+  const mondayIndex=(d.getUTCDay()+6)%7;
+  d.setUTCDate(d.getUTCDate()-mondayIndex+(Number(offset)||0)*7);
+  const start=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);
+  return {start,end:d.toISOString().slice(0,10)};
 }
 export function sortSessionsForWeek(rows, offset=0, now=new Date()) {
-  const nowKey=`${localIsoDate(now)} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const nowKey=localAttendanceClock(now).slice(0,16);
   return [...(rows||[])].sort((a,b)=>{
     const ak=`${String(a?.fecha||'')} ${String(a?.hora_inicio||'').slice(0,5)}`;
     const bk=`${String(b?.fecha||'')} ${String(b?.hora_inicio||'').slice(0,5)}`;

@@ -4,7 +4,7 @@ import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import { t } from '../i18n/index.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
-import { selectAttendanceSessions, canRecordAttendance, canRecordClassCheckin, attendanceStateLabel, attendanceStartKey, localAttendanceClock } from '../core/tester-fixes-r337.js';
+import { selectAttendanceSessions, canRecordAttendance, canRecordClassCheckin, attendanceStateLabel, attendanceStartKey, localAttendanceClock,calendarSessionStatus } from '../core/tester-fixes-r337.js';
 import { accountContextKey } from '../core/account-context.js';
 import { has } from '../core/permissions.js';
 import { esc, dateFmt, isoDate, uuid, weekRange, sortSessionsForWeek, humanError } from '../core/utils.js';
@@ -18,7 +18,7 @@ import {openCustomClass,openCustomClassDetail,customClassViewButton} from '../ui
 const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(el=>el.addEventListener('click',()=>fn(el.dataset.id,el)));
 let trackingLimit=100;
 const options=(rows,label=(r)=>r.nombre)=>rows.map(r=>({value:r.id,label:label(r)}));
-let sessionWeekOffset=0,trainingRenderGeneration=0;
+let sessionWeekOffset=0,sessionWeekScope='',trainingRenderGeneration=0;
 function trainingRenderScope(route){
  const generation=++trainingRenderGeneration,context=accountContextKey(state.session),session=state.session;
  return ()=>generation===trainingRenderGeneration&&state.route===route&&state.session===session&&accountContextKey(state.session)===context;
@@ -27,16 +27,17 @@ const weekTitle=(offset,start,end)=>offset===0?'Esta semana':offset===1?'Semana 
 
 export async function renderSessions(confirmedMessage=null){
   const current=trainingRenderScope('sessions');if(!current())return;
+  const scope=accountContextKey(state.session);if(scope!==sessionWeekScope){sessionWeekScope=scope;sessionWeekOffset=0;}
   setMainHtml('<div class="loading-card">Cargando sesiones…</div>');
   try{
+    const range=weekRange(sessionWeekOffset),clock=localAttendanceClock();
     const [sessions,groups,reservations,series]=await Promise.all([
-      repos.sessions.list(),repos.groups.list(),repos.sessions.reservations(),repos.sessions.series().catch(()=>[])
+      repos.sessions.list(range),repos.groups.list(),repos.sessions.reservations(),repos.sessions.series().catch(()=>[])
     ]);
     if(!current())return;
     const can=has(state.session,'session');
     const timerAllowed=()=>current()&&!!customClassRole(state.session)&&has(state.session,'session');
     const canCustom=Boolean(customClassRole(state.session)&&releaseReady('customClasses20236'));
-    const range=weekRange(sessionWeekOffset);
     let standalone=[],standaloneMonitors=[],standaloneReady=false;
     if(canCustom){try{[standalone,standaloneMonitors]=await Promise.all([repos.sessions.listStandaloneCustom(range.start,range.end,{assertCurrent:current}),repos.sessions.standaloneMonitors({assertCurrent:current})]);standaloneReady=true;}catch{standalone=[];standaloneMonitors=[];}if(!current())return;}
     const dayName=n=>({1:'Lun',2:'Mar',3:'Mié',4:'Jue',5:'Vie',6:'Sáb',7:'Dom'})[Number(n)]||String(n);
@@ -46,6 +47,8 @@ export async function renderSessions(confirmedMessage=null){
       return `<tr><td><strong>${esc(g?.nombre||'—')}</strong></td><td>${(sr.dias_semana||[]).map(dayName).join(' · ')}</td><td>${esc(String(sr.hora_inicio||'').slice(0,5))}${sr.hora_fin?'–'+esc(String(sr.hora_fin).slice(0,5)):''}</td><td>${esc(sr.monitor_nombre||'—')}</td><td>${badge(sr.activa?'Activa':'Finalizada',sr.activa?'ok':'neutral')}</td><td>${actions}</td></tr>`;
     });
     const weekSessions=sortSessionsForWeek(sessions.filter(se=>String(se.fecha)>=range.start&&String(se.fecha)<=range.end),sessionWeekOffset);
+    const statusLabel=st=>C(({programada:'standaloneScheduled',en_curso:'standaloneRunning',completada:'standaloneDone',cancelada:'standaloneCancelled',elapsed:'calendarElapsed'})[st]||'standaloneStatus');
+    const statusBadge=se=>{const shown=calendarSessionStatus(se,clock);return badge(statusLabel(shown),shown==='completada'?'ok':shown==='cancelada'?'danger':['en_curso','elapsed'].includes(shown)?'warn':'neutral');};
     const rows=weekSessions.map(se=>{
       const g=groups.find(x=>x.id===se.grupo_id);const confirmed=reservations.filter(r=>r.sesion_id===se.id&&r.estado==='confirmada').length;
       const plan=readCustomPlan(se),title=customClassName(se,g?.nombre||'—');
@@ -53,18 +56,17 @@ export async function renderSessions(confirmedMessage=null){
       if(timerAllowed()&&['programada','en_curso'].includes(se.estado))actions+='<button type="button" class="btn btn-ghost btn-sm" data-kx-class-timer="'+esc(se.id)+'">'+esc(TimerCopy('training'))+'</button>';
       if(can){if(plan){if(canCustom&&g?.activo&&['programada','en_curso'].includes(se.estado))actions+='<button type="button" class="btn btn-ghost btn-sm" data-kx-custom-edit="'+esc(se.id)+'">'+esc(C('edit'))+'</button>';}else if(!se.serie_id)actions+=`<button class="btn btn-ghost btn-sm edit-session" data-id="${esc(se.id)}">Editar</button>`;actions+=`<button class="btn btn-ghost btn-sm exception-session" data-id="${esc(se.id)}">Cambios / cancelar</button><button class="btn btn-danger btn-sm delete-session" data-id="${esc(se.id)}">Eliminar</button>`;}
       if(actions)actions='<div class="row-actions">'+actions+'</div>';
-      return `<tr><td>${dateFmt(se.fecha)}<br><small>${esc(String(se.hora_inicio||'').slice(0,5))}${se.hora_fin?'–'+esc(String(se.hora_fin).slice(0,5)):''}</small></td><td><strong>${esc(title)}</strong>${plan?'<br><small>'+esc([g?.nombre,customClassSummary(se)].filter(Boolean).join(' · '))+'</small>':''}${se.serie_id?'<br><small>Recurrente</small>':''}</td><td>${esc(se.monitor_nombre||'—')}${se.sala?'<br><small>'+esc(se.sala)+'</small>':''}</td><td>${badge(se.estado,se.estado==='completada'?'ok':se.estado==='cancelada'?'danger':se.estado==='en_curso'?'warn':'neutral')}</td><td><strong>${confirmed}</strong>${g?.plazas?' / '+esc(g.plazas):''}<br><small>confirmados</small></td><td>${actions}</td></tr>`;
+      return `<tr><td>${dateFmt(se.fecha)}<br><small>${esc(String(se.hora_inicio||'').slice(0,5))}${se.hora_fin?'–'+esc(String(se.hora_fin).slice(0,5)):''}</small></td><td><strong>${esc(title)}</strong>${plan?'<br><small>'+esc([g?.nombre,customClassSummary(se)].filter(Boolean).join(' · '))+'</small>':''}${se.serie_id?'<br><small>Recurrente</small>':''}</td><td>${esc(se.monitor_nombre||'—')}${se.sala?'<br><small>'+esc(se.sala)+'</small>':''}</td><td>${statusBadge(se)}</td><td><strong>${confirmed}</strong>${g?.plazas?' / '+esc(g.plazas):''}<br><small>confirmados</small></td><td>${actions}</td></tr>`;
     });
-    const standaloneStatus=st=>C(({programada:'standaloneScheduled',en_curso:'standaloneRunning',completada:'standaloneDone',cancelada:'standaloneCancelled'})[st]||'standaloneStatus');
     const canTimeStandalone=se=>se?.can_edit===true||customClassRole(state.session)==='monitor'&&se?.monitor_id===state.session?.id;
-    const standaloneRows=standalone.map(se=>`<tr data-kx-standalone-row="${esc(se.id)}"><td>${dateFmt(se.fecha)}<br><small>`+esc(String(se.hora_inicio||'').slice(0,5))+(se.hora_fin?'–'+esc(String(se.hora_fin).slice(0,5)):'')+'</small></td><td><strong>'+esc(customClassName(se,C('title')))+'</strong><br><small>'+esc(C('standalone'))+' · '+esc(customClassSummary(se))+'</small></td><td>'+esc(se.monitor_nombre||C('noMonitor'))+'</td><td>'+badge(standaloneStatus(se.estado),se.estado==='cancelada'?'danger':se.estado==='completada'?'ok':'neutral')+'</td><td><div class="row-actions"><button type="button" class="btn btn-ghost btn-sm" data-kx-standalone-view="'+esc(se.id)+'">'+esc(C('view'))+'</button>'+(timerAllowed()&&canTimeStandalone(se)&&['programada','en_curso'].includes(se.estado)?'<button type="button" class="btn btn-ghost btn-sm" data-kx-class-timer="'+esc(se.id)+'">'+esc(TimerCopy('training'))+'</button>':'')+(se.can_edit===true?'<button type="button" class="btn btn-ghost btn-sm" data-kx-standalone-edit="'+esc(se.id)+'">'+esc(C('edit'))+'</button><button type="button" class="btn btn-ghost btn-sm" data-kx-standalone-cancel="'+esc(se.id)+'">'+esc(C('cancelStandalone'))+'</button>':'')+'</div></td></tr>');
+    const standaloneRows=standalone.map(se=>`<tr data-kx-standalone-row="${esc(se.id)}"><td>${dateFmt(se.fecha)}<br><small>`+esc(String(se.hora_inicio||'').slice(0,5))+(se.hora_fin?'–'+esc(String(se.hora_fin).slice(0,5)):'')+'</small></td><td><strong>'+esc(customClassName(se,C('title')))+'</strong><br><small>'+esc(C('standalone'))+' · '+esc(customClassSummary(se))+'</small></td><td>'+esc(se.monitor_nombre||C('noMonitor'))+'</td><td>'+statusBadge(se)+'</td><td><div class="row-actions"><button type="button" class="btn btn-ghost btn-sm" data-kx-standalone-view="'+esc(se.id)+'">'+esc(C('view'))+'</button>'+(timerAllowed()&&canTimeStandalone(se)&&['programada','en_curso'].includes(se.estado)?'<button type="button" class="btn btn-ghost btn-sm" data-kx-class-timer="'+esc(se.id)+'">'+esc(TimerCopy('training'))+'</button>':'')+(se.can_edit===true?'<button type="button" class="btn btn-ghost btn-sm" data-kx-standalone-edit="'+esc(se.id)+'">'+esc(C('edit'))+'</button><button type="button" class="btn btn-ghost btn-sm" data-kx-standalone-cancel="'+esc(se.id)+'">'+esc(C('cancelStandalone'))+'</button>':'')+'</div></td></tr>');
     const standaloneCard=canCustom?card(C('standaloneCalendar'),'<p class="muted">'+esc(C('standaloneNoAttendance'))+'</p>'+(standaloneReady?(standaloneRows.length?table([C('date'),C('title'),C('monitor'),C('standaloneStatus'),C('view')],standaloneRows):empty(C('standaloneEmpty'))):empty(C('standaloneUnavailable'))),''):'';
     const headerActions=`${can?'<button class="btn btn-primary" id="new-class">Crear clase</button>':''}${canCustom?'<button type="button" class="btn btn-ghost" id="new-custom-class">'+esc(C('title'))+'</button>':''}${timerAllowed()?'<button type="button" class="btn btn-ghost" id="kx-class-timer">'+esc(TimerCopy('training'))+'</button>':''}<a class="btn btn-ghost" href="#archive">Histórico</a>`;
     const weekActions=`<div class="week-nav"><button class="btn btn-ghost btn-sm" id="session-week-prev">← Semana anterior</button><button class="btn btn-ghost btn-sm" id="session-week-current" ${sessionWeekOffset===0?'disabled':''}>Esta semana</button><button class="btn btn-ghost btn-sm" id="session-week-next">Semana siguiente →</button></div>`;
     const weekSummary=`<div class="week-summary"><strong>${esc(weekTitle(sessionWeekOffset,range.start,range.end))}</strong><span>${dateFmt(range.start)} – ${dateFmt(range.end)} · ${weekSessions.length} ${weekSessions.length===1?'sesión':'sesiones'}</span></div>`;
     setMainHtml(`${pageHeader('Clases','Programa una clase puntual o un horario semanal',headerActions)}${typeof confirmedMessage==='string'&&confirmedMessage?'<div role="status" class="card compact" data-kx-class-confirmed><strong>'+esc(confirmedMessage)+'</strong></div>':''}${card('Clases semanales',seriesRows.length?table(['Grupo','Días','Hora','Monitor','Estado','Acciones'],seriesRows):empty('Sin series recurrentes','Crea una clase semanal y KOMBAX mantendrá 12 semanas futuras generadas automáticamente.'))}${weekSummary}${card('Clases de la semana',rows.length?table(['Fecha','Grupo','Monitor / sala','Estado','Reservas','Acciones'],rows):empty('Sin sesiones esta semana','Usa Semana anterior / siguiente para revisar otras semanas.'),weekActions)}${standaloneCard}`);
 
-    const fields=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha',label:'Fecha',type:'date',required:true,value:isoDate()},{name:'hora_inicio',label:'Inicio',type:'time',required:true},{name:'hora_fin',label:'Fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'estado',label:'Estado',type:'select',required:true,options:['programada','en_curso','completada','cancelada'].map(x=>({value:x,label:x}))},{name:'codigo_acceso',label:'Código de acceso'},{name:'observacion_general',label:'Observación',type:'textarea',full:true}];
+    const fields=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha',label:'Fecha',type:'date',required:true,value:localAttendanceClock().slice(0,10)},{name:'hora_inicio',label:'Inicio',type:'time',required:true},{name:'hora_fin',label:'Fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'estado',label:'Estado',type:'select',required:true,options:['programada','en_curso','completada','cancelada'].map(x=>({value:x,label:x}))},{name:'codigo_acceso',label:'Código de acceso'},{name:'observacion_general',label:'Observación',type:'textarea',full:true}];
     const reload=(message=null)=>current()?renderSessions(message):undefined;
     const customEditor=(existing=null)=>{if(current()&&canCustom)openCustomClass({groups,monitors:standaloneMonitors,allowStandalone:standaloneReady,existing,isCurrent:current,onSaved:reload});};
     document.getElementById('kx-class-timer')?.addEventListener('click',()=>{if(timerAllowed())openRoundTimer({kind:'training',scopeId:'classes',isCurrent:timerAllowed});});
@@ -76,9 +78,9 @@ export async function renderSessions(confirmedMessage=null){
     document.querySelectorAll('[data-kx-standalone-cancel]').forEach(button=>button.addEventListener('click',()=>{const row=standalone.find(x=>x.id===button.dataset.kxStandaloneCancel&&x.can_edit===true);if(!row||!current())return;const requestId=uuid();confirmDialog(C('cancelStandalone'),C('cancelStandaloneConfirm'),async()=>{if(!current())return;await repos.sessions.saveStandaloneCustom({...row,estado:'cancelada'},{requestId,assertCurrent:current});if(current())await reload(C('cancelledStandalone'));},{confirmText:C('cancelStandalone')});}));
     document.querySelectorAll('[data-kx-custom-plan]').forEach(button=>button.addEventListener('click',()=>{const row=sessions.find(x=>x.id===button.dataset.kxCustomPlan);if(row&&current())openCustomClassDetail(row,groups.find(g=>g.id===row.grupo_id)?.nombre);}));
 
-    const openSession=(se={fecha:isoDate(),estado:'programada'})=>openForm({title:se.id?'Editar sesión':'Nueva sesión puntual',fields,initial:se,onSubmit:async v=>{await repos.sessions.save({...se,...v,id:se.id||null});toast('Sesión guardada');await reload();}});
+    const openSession=(se={fecha:localAttendanceClock().slice(0,10),estado:'programada'})=>openForm({title:se.id?'Editar sesión':'Nueva sesión puntual',fields,initial:se,onSubmit:async v=>{await repos.sessions.save({...se,...v,id:se.id||null});toast('Sesión guardada');await reload();}});
     const openSeries=(sr={})=>{
-      const f=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha_inicio',label:'Inicio de la serie',type:'date',required:true,value:sr.fecha_inicio||isoDate()},{name:'fecha_fin',label:'Fin opcional',type:'date'},{name:'hora_inicio',label:'Hora de inicio',type:'time',required:true},{name:'hora_fin',label:'Hora de fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'sala',label:'Sala'}];
+      const f=[{name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(groups.filter(g=>g.activo))},{name:'fecha_inicio',label:'Inicio de la serie',type:'date',required:true,value:sr.fecha_inicio||localAttendanceClock().slice(0,10)},{name:'fecha_fin',label:'Fin opcional',type:'date'},{name:'hora_inicio',label:'Hora de inicio',type:'time',required:true},{name:'hora_fin',label:'Hora de fin',type:'time'},{name:'monitor_nombre',label:'Monitor/a'},{name:'sala',label:'Sala'}];
       ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].forEach((label,i)=>f.push({name:`d${i+1}`,label,type:'checkbox',value:(sr.dias_semana||[]).includes(i+1)}));
       openForm({title:sr.id?'Editar serie semanal':'Nueva serie semanal',subtitle:'Los cambios de una fecha concreta no alteran el resto de la serie.',width:'780px',fields:f,initial:{...sr,...Object.fromEntries([1,2,3,4,5,6,7].map(d=>[`d${d}`,(sr.dias_semana||[]).includes(d)]))},submitText:'Guardar serie',onSubmit:async v=>{const dias=[1,2,3,4,5,6,7].filter(d=>v[`d${d}`]);if(!dias.length)throw new Error('Selecciona al menos un día de la semana.');await repos.sessions.saveSeries({...sr,...v,dias_semana:dias,id:sr.id||null});toast('Serie semanal guardada y próximas sesiones generadas');await reload();}});
     };
@@ -93,7 +95,7 @@ export async function renderSessions(confirmedMessage=null){
         fields:[
           {name:'frecuencia',label:'Frecuencia',type:'select',required:true,value:'puntual',options:[{value:'puntual',label:'Una sola vez'},{value:'semanal',label:'Cada semana'},...(canCustom?[{value:'personalizada',label:C('title')}]:[])]},
           {name:'grupo_id',label:'Grupo',type:'select',required:true,options:options(active)},
-          {name:'inicio',label:'Fecha',type:'date',required:true,value:isoDate()},
+          {name:'inicio',label:'Fecha',type:'date',required:true,value:localAttendanceClock().slice(0,10)},
           {name:'hora_inicio',label:'Hora de inicio',type:'time',required:true},{name:'hora_fin',label:'Hora de fin (opcional)',type:'time'},
           ...dayFields,
           {name:'fecha_fin',label:'Repetir hasta (opcional)',type:'date'},

@@ -22,5 +22,8 @@ fil:['Lokal na oras ng club','Pasadya · walang grupo','Magtakda ng independiyen
 th:['เวลาท้องถิ่นของสโมสร','คลาสกำหนดเอง · ไม่มีกลุ่ม','กำหนดเวลาอิสระโดยไม่มีกลุ่ม เลือกกลุ่มเดิมเฉพาะเมื่อจำเป็น','กลุ่ม (ไม่บังคับ)','คลาสกำหนดเองไม่มีกลุ่ม','สัปดาห์นี้ไม่มีคลาสอิสระ','ไม่สามารถโหลดตารางอิสระได้ คลาสปกติและรายสัปดาห์ยังใช้ได้','ยกเลิกคลาส','ยกเลิกคลาสนี้หรือไม่ จะยังอยู่ในปฏิทินโดยไม่กระทบนักเรียนหรือการจอง','ยกเลิกคลาสแล้ว','ผู้ฝึกสอน (ไม่บังคับ)','เวลาอิสระ · ไม่มีการจองหรือการลงชื่อเข้าเรียน','สถานะ','กำหนดเวลา','กำลังดำเนินการ','เสร็จแล้ว','ยกเลิก','ยังไม่ได้มอบหมาย']
 };
 for(const [locale,values] of Object.entries(independent))rows[locale].push(...values);
+keys.push('calendarElapsed');
+const elapsed={es:'Horario transcurrido · pendiente de cierre',en:'Scheduled time elapsed · closure pending',fr:'Horaire écoulé · clôture en attente',pt:'Horário decorrido · encerramento pendente',it:'Orario trascorso · chiusura in attesa',de:'Termin verstrichen · Abschluss ausstehend',fil:'Lumipas ang iskedyul · hindi pa isinara',th:'เลยเวลาตามกำหนด · รอปิดคลาส'};
+for(const [locale,label] of Object.entries(elapsed))rows[locale].push(label);
 export const customClassCopy=(key,locale=getLocale())=>(rows[String(locale||'es').split('-')[0]]||rows.es)[keys.indexOf(key)]||'';
 export const customClassCopyKeys=Object.freeze(keys);

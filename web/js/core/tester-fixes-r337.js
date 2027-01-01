@@ -35,3 +35,14 @@ export function selectAttendanceSessions(rows=[],preferred='',now=new Date(),zon
   if(chosen&&!options.some(s=>s.id===chosen.id))options.unshift(chosen);
   return {options,selected:chosen?.id||''};
 }
+
+// Presentation only. Elapsed scheduled time never certifies that a class took place.
+export function calendarSessionStatus(row,clock=localAttendanceClock()){
+ const start=attendanceStartKey(row),day=start.slice(0,10),end=attendanceStartKey({...row,hora_inicio:row?.hora_fin});
+ if(!['programada','en_curso'].includes(row?.estado)||!start||!clock)return row?.estado||'';
+ if(day<clock.slice(0,10)||end&&end<=clock)return 'elapsed';
+ return row.estado;
+}
+export function upcomingCalendarSessions(rows=[],clock=localAttendanceClock()){
+ return rows.filter(r=>r.estado==='programada'&&attendanceStartKey(r)&&attendanceStartKey(r)>=clock).sort((a,b)=>attendanceStartKey(a).localeCompare(attendanceStartKey(b))||String(a.id).localeCompare(String(b.id)));
+}
