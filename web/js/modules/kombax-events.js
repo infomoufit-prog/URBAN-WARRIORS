@@ -1591,7 +1591,7 @@ export async function openEvent(id,{forceRefresh=false}={}){
 function participantOptions(participants=[]){return participants.filter(x=>x.estado_inscripcion==='aceptada').map(x=>({value:x.id,label:[x.nombre_publico,x.club_nombre,x.categoria].filter(Boolean).join(' · ')}));}
 
 function openParticipantSubmission(event,{returnToBuilder=false}={}){
-  const valid=captureCommerceContext(),publicScope=eventParticipantPublicScope(event);const actors=legacyParticipationContexts(event);const training=isTrainingEvent(event);
+  let formOpen=true;const context=captureCommerceContext(),valid=()=>formOpen&&context(),publicScope=eventParticipantPublicScope(event);const actors=legacyParticipationContexts(event);const training=isTrainingEvent(event);
   if(!actors.length){toast('No hay una identidad habilitada para presentar una inscripción.','error');return;}
   const personLabel=training?'ponente / instructor':'competidor';
   const title=training?'Añadir ponente / instructor':'Inscribir participante';
@@ -1617,11 +1617,11 @@ function openParticipantSubmission(event,{returnToBuilder=false}={}){
     if(!valid())return;
     invalidateEventDetail(event.id);toast(event.can_manage?`${training?'Ponente':'Participante'} añadido.`:`${training?'Propuesta':'Inscripción'} enviada al organizador.`);
     setTimeout(()=>{if(valid())returnToBuilder?openEventBuilder(event):openEvent(event.id,{forceRefresh:true});},180);
-  }});bindCommerceViewGuard(valid,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
+  }});modal.wrap.addEventListener('kx:modal-before-close',()=>{formOpen=false},{once:true});bindCommerceViewGuard(valid,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
 }
 
 function openParticipantEditor(event,participant,{returnToBuilder=false}={}){
-  const valid=captureCommerceContext(),publicScope=eventParticipantPublicScope(event),external=participant?.origen==='externa',training=isTrainingEvent(event);
+  let formOpen=true;const context=captureCommerceContext(),valid=()=>formOpen&&context(),publicScope=eventParticipantPublicScope(event),external=participant?.origen==='externa',training=isTrainingEvent(event);
   const fields=[
     {name:'nombre_publico',label:training?'Nombre del ponente / instructor':'Nombre del competidor',required:external,maxLength:180,full:true,disabled:!external},
     {name:'club_nombre',label:training?'Club / academia / equipo':'Club',maxLength:180},
@@ -1641,7 +1641,7 @@ function openParticipantEditor(event,participant,{returnToBuilder=false}={}){
     if(!valid())return;
     invalidateEventDetail(event.id);toast(`${training?'Ponente':'Participante'} actualizado.`);
     setTimeout(()=>{if(valid())returnToBuilder?openEventBuilder(event):openParticipantManager(event,{returnToBuilder});},180);
-  }});bindCommerceViewGuard(valid,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
+  }});modal.wrap.addEventListener('kx:modal-before-close',()=>{formOpen=false},{once:true});bindCommerceViewGuard(valid,{wrap:modal.wrap,discard:()=>discardModalLayer(modal.wrap)});
 }
 
 async function openParticipantManager(event,{returnToBuilder=false}={}){
