@@ -137,7 +137,7 @@ const elapsedGuide=usageHelpContent('Horarios, sesiones y check-in',{},'es',{kin
 // contexts; merely listing guide IDs is not enough. Review-only instructions never
 // confer access or label a win as a medal. The provider budget remains unchanged.
 const arenaCases=[
- ['KOMBAX Arena: cartelera y resultados públicos',{kind:'public'},/Realtime requiere habilitación real del servicio/],
+ ['KOMBAX Arena · Resultados: cartelera y resultados públicos',{kind:'public'},/Realtime requiere activación del servicio/],
  ['Medallero privado del organizador',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/disponible solo con activación real/],
  ['Medallero privado del club',{kind:'club',type:'club',role:'direccion',verified:true,paid:true,userId:'qa'},/una victoria no es una medalla/],
  ['Medallero privado federativo y consulta afiliada',{kind:'profile',type:'federacion',verified:true,paid:true,userId:'qa'},/solo si el servidor lo activa/],
@@ -149,6 +149,8 @@ for(const [query] of arenaCases.slice(1))for(const audience of [{kind:'public'},
 ok(!review50Source(arenaCases[4][0],{kind:'club',type:'club',role:'alumno',paid:true,userId:'qa'}).some(x=>x.title===arenaCases[4][0]),'member receives own choice guide, not staff portrait guide');
 const holderArena=review50Source(arenaCases[5][0],arenaCases[5][1]).find(x=>x.title===arenaCases[5][0]);ok(holderArena.steps.join(' ').includes('Pulsa Subir')&&holderArena.checks.join(' ').includes('no se copia de la ficha deportiva'),'Arena holder guide describes new independent upload, not prior photo reuse');
 const staffArena=review50Source(arenaCases[4][0],arenaCases[4][1]).find(x=>x.title===arenaCases[4][0]);ok(staffArena.steps.join(' ').includes('foto temporal')&&staffArena.checks.join(' ').includes('No se reutiliza el origen deportivo'),'Arena staff guide explains independent source and private scope');
+for(const [query,audience,condition] of [['Arena privada: proyección sin datos personales',{kind:'club',type:'club',role:'direccion',paid:true,userId:'qa'},/vista separada y anónima|proyección anónima/is],['Inscripción y publicación expresa de un participante en Events',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/no publica automáticamente|autorización expresa/is],['Portada y álbum oficial del evento',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/30 fotos|30 fotografías/is],['Portada y galería privadas del evento interno del club',{kind:'club',type:'club',role:'direccion',paid:true,userId:'qa'},/solo material|personas identificables/is]]){const exact=review50Source(query,audience).find(x=>x.title===query);ok(exact&&condition.test(JSON.stringify(exact)),'actual 20256 scoped guide '+query);}
+for(const query of ['Arena privada: proyección sin datos personales','Portada y galería privadas del evento interno del club'])ok(!review50Source(query,{kind:'public'}).some(x=>x.title===query),'private guide not offered to visitor '+query);
 console.log('PASS '+n+' master knowledge checks: sources, freshness, 189 topics, six audience layers, Owner isolation, retrieval and bounded context');
 
 const timerMeta={};const timerGuide=usageHelpContent('Dónde abro cronómetro Tabata gratuito',{},'es',{kind:'public'},[],[],[],timerMeta)[0].text;ok(timerMeta.guide_ids.includes('training-timer-free')&&timerGuide.includes('Temporizador gratuito'),'public timer guide without login');

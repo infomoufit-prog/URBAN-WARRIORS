@@ -289,7 +289,7 @@
         {
           "path": "web/js/core/repositories.js",
           "line": 41,
-          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904"
+          "sha256": "3b6038d7d1d780518b49e5ac18194fc71d3750466779e0a986950a1ac3779cb9"
         }
       ],
       "review_status": "source_reviewed"
@@ -676,7 +676,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 21,
-          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         }
       ],
       "review_status": "source_reviewed"
@@ -720,7 +720,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 21,
-          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -1024,8 +1024,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 743,
-          "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b"
+          "line": 745,
+          "sha256": "bc1e429536ffb79610a147ecc0ec71adb3c1a8c2779a85dc2076744a4382dedd"
         }
       ],
       "review_status": "source_reviewed"
@@ -2097,7 +2097,7 @@
         {
           "path": "web/js/core/repositories.js",
           "line": 41,
-          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904"
+          "sha256": "3b6038d7d1d780518b49e5ac18194fc71d3750466779e0a986950a1ac3779cb9"
         }
       ],
       "review_status": "source_reviewed"
@@ -2613,7 +2613,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 196,
-          "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b"
+          "sha256": "bc1e429536ffb79610a147ecc0ec71adb3c1a8c2779a85dc2076744a4382dedd"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
@@ -3017,8 +3017,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1212,
-          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+          "line": 1214,
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3027,8 +3027,8 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 43,
-          "sha256": "5e4e5ec602d7f3c0dd3a0aacbc16ca90e5f956032f7ce990edf33fc297dd21ba"
+          "line": 45,
+          "sha256": "e8dacedd812c924513507da1e0060e7ae1d09d105bed911ca74dbd0d0c83fb77"
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
@@ -3058,8 +3058,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1212,
-          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+          "line": 1214,
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3068,8 +3068,8 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 43,
-          "sha256": "5e4e5ec602d7f3c0dd3a0aacbc16ca90e5f956032f7ce990edf33fc297dd21ba"
+          "line": 45,
+          "sha256": "e8dacedd812c924513507da1e0060e7ae1d09d105bed911ca74dbd0d0c83fb77"
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
@@ -3094,13 +3094,13 @@
       "sources": [
         {
           "path": "web/js/ui/arena-board.js",
-          "line": 59,
-          "sha256": "d927cced7ea960be407460d612174fcee930cca6dc1edb62c658d5af9d0e84d4"
+          "line": 21,
+          "sha256": "82be8bd42b4d81316e28b5404464a698d21780df4c786f32117102f95040fc3d"
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 650,
-          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+          "line": 652,
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         }
       ],
       "review_status": "source_reviewed"
@@ -3121,13 +3121,13 @@
       "sources": [
         {
           "path": "web/js/modules/arena-awards.js",
-          "line": 17,
-          "sha256": "c9b44f6a79e7bbd4a2153d8fc5a6763c7d66f585b3d6335ad7cdb7e4385bbe8f"
+          "line": 18,
+          "sha256": "f2c6649c8a15a9dec32bc4aaab98702d189624aba27a88435865cedd43b7cf6c"
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1218,
-          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+          "line": 1220,
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         }
       ],
       "review_status": "source_reviewed"
@@ -3148,13 +3148,13 @@
       "sources": [
         {
           "path": "web/js/modules/arena-awards.js",
-          "line": 17,
-          "sha256": "c9b44f6a79e7bbd4a2153d8fc5a6763c7d66f585b3d6335ad7cdb7e4385bbe8f"
+          "line": 18,
+          "sha256": "f2c6649c8a15a9dec32bc4aaab98702d189624aba27a88435865cedd43b7cf6c"
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1218,
-          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+          "line": 1220,
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         }
       ],
       "review_status": "source_reviewed"
@@ -3174,8 +3174,8 @@
       "sources": [
         {
           "path": "web/js/modules/arena-awards.js",
-          "line": 17,
-          "sha256": "c9b44f6a79e7bbd4a2153d8fc5a6763c7d66f585b3d6335ad7cdb7e4385bbe8f"
+          "line": 18,
+          "sha256": "f2c6649c8a15a9dec32bc4aaab98702d189624aba27a88435865cedd43b7cf6c"
         },
         {
           "path": "web/js/modules/federation-competition-scope.js",
@@ -3205,8 +3205,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 156,
-          "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
+          "line": 160,
+          "sha256": "8718209e6abdfa79483bc65af0ca9525694e1f810c22590e051de17a4ff21a48"
         },
         {
           "path": "web/js/core/assist-arena-portrait-guide.js",
@@ -3236,8 +3236,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 157,
-          "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
+          "line": 161,
+          "sha256": "8718209e6abdfa79483bc65af0ca9525694e1f810c22590e051de17a4ff21a48"
         },
         {
           "path": "web/js/core/assist-arena-portrait-guide.js",
@@ -3278,18 +3278,19 @@
         "Events → Mis eventos → evento exacto → Participantes. Inscribe o selecciona al competidor, y marca la autorización expresa de cartelera pública solo si corresponde. Una inscripción privada se guarda sin foto. Para foto externa utiliza archivo o URL pública verificable, confirma la autorización de imagen y conserva el evento público ya habilitado."
       ],
       "checks": [
-        "No usar carnets, fotos privadas ni enlaces firmados. Si falta autorización, no marques. Los controles del formulario no sustituyen prueba legal de consentimiento ni revocan URLs públicas ya distribuidas. El álbum usa referencias sin duplicar archivo."
+        "No usar carnets, fotos privadas ni enlaces firmados. Si falta autorización, no marques. Los controles del formulario no sustituyen prueba legal de consentimiento ni revocan URLs públicas ya distribuidas. El álbum usa referencias sin duplicar archivo.",
+        "Editar un combate conserva su visibilidad; para un combate nuevo público marca expresamente su presencia, solo si ambos participantes aceptados la autorizaron."
       ],
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1593,
-          "sha256": "4fc2011d68a908bad836989d79397cf119a61868851f897be2445e436ea3ba10"
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         },
         {
           "path": "web/js/core/event-participant-public-visibility.js",
           "line": 4,
-          "sha256": "6ce0a96087022723107122eab4543bfc6593a29e89155bb816b7db94d576f5c4"
+          "sha256": "cdb15fd254d1ab75758ad3fa0a762beba13ae6923c936101dacf30b4080a8385"
         }
       ],
       "review_status": "source_reviewed"
@@ -3310,12 +3311,12 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 872,
-          "sha256": "4fc2011d68a908bad836989d79397cf119a61868851f897be2445e436ea3ba10"
+          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
         },
         {
           "path": "web/js/core/repositories.js",
           "line": 1057,
-          "sha256": "0840eca783630b2c23456c5236a5b5ffebf7749ea1794ee577a6257e9a7f27fb"
+          "sha256": "3b6038d7d1d780518b49e5ac18194fc71d3750466779e0a986950a1ac3779cb9"
         },
         {
           "path": "docs/review/event-public-linked-media-visibility-20256_REVIEW.sql",
@@ -3341,7 +3342,7 @@
         {
           "path": "web/js/modules/club-event-media-next.js",
           "line": 16,
-          "sha256": "60be39ed63c5a3562005760cbd8da6b7a2a4175ae34716e06e7d0249a10fdd17"
+          "sha256": "90ee78c4cd25c15bdddb66433de886898dac65c2e96bbd4075fb60482635b32d"
         },
         {
           "path": "web/js/core/assist-club-event-media-guide.js",
@@ -3351,7 +3352,7 @@
         {
           "path": "docs/review/club-event-media-next_REVIEW.sql",
           "line": 4,
-          "sha256": "fe668705d4eaa4ce1941bb2e60fbf79980f9212584ee515860c431177f3ec571"
+          "sha256": "573572c5f3101a9af6eb88d51866e0977cb25f5f6d3b49c81a9bf0cab329db62"
         }
       ],
       "review_status": "source_reviewed"

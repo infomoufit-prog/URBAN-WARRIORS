@@ -1089,7 +1089,7 @@ export const repos={
     setParticipantStatus:(participant_id,estado)=>kombaxEventsMutation('event.participant.status',{participant_id,estado}),
     updateParticipant:(payload,valid=null)=>kombaxEventsMutation('event.participant.update',payload,valid),
     withdrawParticipant:(participant_id)=>kombaxEventsMutation('event.participant.withdraw',{participant_id}),
-    saveFight:(payload)=>kombaxEventsMutation('event.fight.save',payload),
+    saveFight:(payload,valid=null)=>kombaxEventsMutation('event.fight.save',payload,valid),
     removeFight:(fight_id)=>kombaxEventsMutation('event.fight.remove',{fight_id}),
     setFightResult:(payload)=>kombaxEventsMutation('event.fight.result.set',payload),
     setInterest:(evento_id,estado='interesado',notificaciones=true)=>kombaxEventsMutation('event.interest.set',{evento_id,estado,notificaciones:notificaciones===true}),

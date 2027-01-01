@@ -5,6 +5,11 @@ export const participantVisibilityChange=(event,values,{editing=false}={})=>{
  const authorized=eventParticipantPublicScope(event)&&values.publish_participant===true;
  return editing?(authorized?{visible_publico:true}:{}):{visible_publico:authorized};
 };
+export function fightVisibilityChange(event,values,participants,{editing=false}={}){
+ if(editing)return {};
+ const eligible=id=>participants.some(p=>String(p.id)===String(id)&&p.estado_inscripcion==='aceptada'&&p.visible_publico===true);
+ return {visible_publico:eventParticipantPublicScope(event)&&values.publish_fight===true&&String(values.participante_a_id)!==String(values.participante_b_id)&&eligible(values.participante_a_id)&&eligible(values.participante_b_id)};
+}
 export const participantPhotoAllowed=({event,participant,values,editing=false,publicVerified=false,isSelf=false})=>{
  const visible=editing?(participant?.visible_publico===true||values.publish_participant===true):values.publish_participant===true;
  return eventParticipantPublicScope(event)&&publicVerified===true&&visible&&values.authorized_photo===true&&(!values.foto_file||(!isSelf&&event.can_manage===true));

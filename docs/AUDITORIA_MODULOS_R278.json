@@ -216,20 +216,17 @@
     },
     {
       "path": "web/js/modules/arena-awards.js",
-      "sha256": "c9b44f6a79e7bbd4a2153d8fc5a6763c7d66f585b3d6335ad7cdb7e4385bbe8f",
-      "lines": 49,
+      "sha256": "f2c6649c8a15a9dec32bc4aaab98702d189624aba27a88435865cedd43b7cf6c",
+      "lines": 51,
       "exports": [
         {
-          "name": "arenaAwardsLabel",
-          "line": 9
-        },
-        {
           "name": "openArenaAwards",
-          "line": 17
+          "line": 18
         }
       ],
       "repositories": [],
       "imports": [
+        "../ui/arena-presentation.js",
         "../i18n/arena-awards-copy.js",
         "../core/backend.js",
         "../core/release-readiness.js",
@@ -495,6 +492,34 @@
         "../core/release-readiness.js",
         "../core/commerce-context-guard.js",
         "../i18n/club-event-cover-copy.js"
+      ],
+      "guide_ids": [
+        "events"
+      ],
+      "review": "source_indexed_not_live_certification"
+    },
+    {
+      "path": "web/js/modules/club-event-media-next.js",
+      "sha256": "90ee78c4cd25c15bdddb66433de886898dac65c2e96bbd4075fb60482635b32d",
+      "lines": 62,
+      "exports": [
+        {
+          "name": "mountClubEventMediaNext",
+          "line": 16
+        },
+        {
+          "name": "mountClubEventMediaCardsNext",
+          "line": 43
+        }
+      ],
+      "repositories": [],
+      "imports": [
+        "../core/backend.js",
+        "../core/state.js",
+        "../core/release-readiness.js",
+        "../core/commerce-context-guard.js",
+        "../core/club-card-portrait.js",
+        "../i18n/club-event-media-next-copy.js"
       ],
       "guide_ids": [
         "events"
@@ -1761,25 +1786,40 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b",
-      "lines": 219,
+      "sha256": "8718209e6abdfa79483bc65af0ca9525694e1f810c22590e051de17a4ff21a48",
+      "lines": 225,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 198
+          "line": 202
         }
       ],
       "repositories": [
-        "catalog",
-        "communications",
-        "competitionPreparation",
-        "eventConnections",
-        "events",
-        "lifecycle",
-        "members",
-        "portal"
+        "catalog.disciplines",
+        "communications.save",
+        "competitionPreparation.eventRoster",
+        "eventConnections.get",
+        "events.communications",
+        "events.deleteFight",
+        "events.fights",
+        "events.linkCommunication",
+        "events.listState",
+        "events.participants",
+        "events.requestRegistration",
+        "events.save",
+        "events.saveExternal",
+        "events.saveFight",
+        "events.setRegistrationStatus",
+        "events.withdraw",
+        "lifecycle.action",
+        "lifecycle.deleteForever",
+        "lifecycle.previewDelete",
+        "members.list",
+        "portal.visibleMembers"
       ],
       "imports": [
+        "../i18n/training-arena-copy.js",
+        "../i18n/index.js",
         "../ui/round-timer.js",
         "../i18n/round-timer-copy.js",
         "../i18n/event-center-ux-copy.js",
@@ -1797,6 +1837,7 @@
         "../core/commerce-context-guard.js",
         "../core/interclub-availability-20249.js",
         "../core/release-readiness.js",
+        "./club-event-media-next.js",
         "../i18n/internal-event-copy-20235.js",
         "../i18n/index.js",
         "../i18n/formatters.js",
@@ -1807,7 +1848,15 @@
         "../ui/components.js",
         "../ui/icons.js",
         "./competition-preparation.js",
-        "./event-connections.js"
+        "./event-connections.js",
+        "./club-event-media-next.js",
+        "./club-event-cover-20235.js",
+        "./interclub-private-20249.js",
+        "./federation-event-transfer.js",
+        "./interclub-private-20249.js",
+        "../i18n/interclub-copy-20249.js",
+        "./club-event-media-next.js",
+        "./club-event-cover-20235.js"
       ],
       "guide_ids": [
         "events",
@@ -2436,7 +2485,7 @@
     {
       "path": "web/js/modules/fight-desk-review.js",
       "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814",
-      "lines": 155,
+      "lines": 154,
       "exports": [
         {
           "name": "authorizedFightDeskScope",
@@ -3460,50 +3509,130 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc",
-      "lines": 1891,
+      "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c",
+      "lines": 1900,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 962
+          "line": 964
         },
         {
           "name": "buyEventTickets",
-          "line": 1000
+          "line": 1002
         },
         {
           "name": "openMyEventTickets",
-          "line": 1059
+          "line": 1061
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1143
+          "line": 1145
         },
         {
           "name": "openEvent",
-          "line": 1528
+          "line": 1530
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1754
+          "line": 1763
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1868
+          "line": 1877
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1883
+          "line": 1892
         }
       ],
       "repositories": [
-        "commercial",
-        "commercialCompliance",
-        "competitionPreparation",
-        "kombaxEvents",
-        "kombaxSocial",
-        "mediaFraming",
-        "payments"
+        "commercial.requestActivation",
+        "commercial.requestPromotion",
+        "commercialCompliance.purchaseEligibility",
+        "commercialCompliance.report",
+        "competitionPreparation.eventRoster",
+        "kombaxEvents.addEntity",
+        "kombaxEvents.addMediaReference",
+        "kombaxEvents.analytics",
+        "kombaxEvents.analyticsRange",
+        "kombaxEvents.attendeeMessage",
+        "kombaxEvents.businessIntelligence",
+        "kombaxEvents.checkinHistory",
+        "kombaxEvents.comment",
+        "kombaxEvents.commentWithdraw",
+        "kombaxEvents.communications",
+        "kombaxEvents.community",
+        "kombaxEvents.communityManage",
+        "kombaxEvents.demoAssetFile",
+        "kombaxEvents.detail",
+        "kombaxEvents.detailBySlug",
+        "kombaxEvents.engagement",
+        "kombaxEvents.finance",
+        "kombaxEvents.invitations",
+        "kombaxEvents.lifecycle",
+        "kombaxEvents.linkSocial",
+        "kombaxEvents.listPage",
+        "kombaxEvents.media",
+        "kombaxEvents.mediaQuota",
+        "kombaxEvents.mediaUrl",
+        "kombaxEvents.myActivity",
+        "kombaxEvents.myManagedEvents",
+        "kombaxEvents.myManagedEventsLifecycle",
+        "kombaxEvents.myTickets",
+        "kombaxEvents.organizerContexts",
+        "kombaxEvents.participantsPage",
+        "kombaxEvents.promoted",
+        "kombaxEvents.reactionSet",
+        "kombaxEvents.registerExternalVideo",
+        "kombaxEvents.removeEntity",
+        "kombaxEvents.removeFight",
+        "kombaxEvents.removeMedia",
+        "kombaxEvents.report",
+        "kombaxEvents.reportPayload",
+        "kombaxEvents.reputationReport",
+        "kombaxEvents.respondInvitation",
+        "kombaxEvents.reviewRespond",
+        "kombaxEvents.reviewUpsert",
+        "kombaxEvents.reviewWithdraw",
+        "kombaxEvents.saveFight",
+        "kombaxEvents.seedDemoEvent",
+        "kombaxEvents.seedUrbanWarriorsJiuJitsuDemoEvent",
+        "kombaxEvents.setFightResult",
+        "kombaxEvents.setInterest",
+        "kombaxEvents.setParticipantStatus",
+        "kombaxEvents.setVideoCover",
+        "kombaxEvents.submitParticipant",
+        "kombaxEvents.ticketAccessStatus",
+        "kombaxEvents.ticketCategoriesManage",
+        "kombaxEvents.ticketCategoriesPublic",
+        "kombaxEvents.ticketCategoryPreflight",
+        "kombaxEvents.ticketCategorySave",
+        "kombaxEvents.ticketDashboard",
+        "kombaxEvents.ticketSales",
+        "kombaxEvents.ticketStaff",
+        "kombaxEvents.ticketStaffMutate",
+        "kombaxEvents.ticketingContractAccept",
+        "kombaxEvents.ticketingManageStatus",
+        "kombaxEvents.ticketingSave",
+        "kombaxEvents.ticketingServiceRequest",
+        "kombaxEvents.track",
+        "kombaxEvents.updateParticipant",
+        "kombaxEvents.uploadCommunityMedia",
+        "kombaxEvents.uploadDemoMedia",
+        "kombaxEvents.uploadMedia",
+        "kombaxEvents.uploadParticipantPhoto",
+        "kombaxEvents.uploadVisual",
+        "kombaxEvents.visibility",
+        "kombaxSocial.directory",
+        "kombaxSocial.myProfiles",
+        "kombaxSocial.publish",
+        "kombaxSocial.uploadMedia",
+        "mediaFraming.coverPath",
+        "mediaFraming.set",
+        "payments.accountFinance",
+        "payments.checkout",
+        "payments.refund",
+        "payments.refundEventBatch"
       ],
       "imports": [
         "./arena-awards.js",
@@ -3561,6 +3690,8 @@
         "../core/backend.js",
         "../core/public-event-art-r337.js",
         "../core/public-visibility-r337.js",
+        "../core/event-participant-public-visibility.js",
+        "../i18n/event-participant-public-copy.js",
         "../core/utils.js",
         "../ui/components.js",
         "../ui/icons.js",
@@ -3582,8 +3713,28 @@
         "../ui/analytics-reports-r77.js",
         "./payments-center.js",
         "./finance-context.js",
+        "./event-federation-coordination.js",
+        "./events.js",
+        "./gateway.js",
         ")} ${esc(eur(event.ticket_precio_desde))}`:",
-        ")} ${esc(eur(event.inscripcion_precio_desde))}`:"
+        ")} ${esc(eur(event.inscripcion_precio_desde))}`:",
+        "../ui/free-event-admissions.js",
+        "./showcase.js",
+        "../ui/free-event-admissions.js",
+        "../i18n/federated-competition-report-copy.js",
+        "./federated-competition-report.js",
+        "./federation-event-transfer.js",
+        "./event-communications.js",
+        "../ui/free-event-admissions.js",
+        "../ui/event-promotions-owner.js",
+        "../ui/event-promotions-studio.js",
+        "../ui/event-promotions-owner.js",
+        "../ui/free-event-admissions.js",
+        "./event-professional-participation.js",
+        "../ui/event-giveaway-lifecycle.js",
+        "../ui/free-event-admissions.js",
+        "./event-federation-credential-manual.js",
+        "../ui/free-event-admissions.js"
       ],
       "guide_ids": [
         "events",
@@ -4023,7 +4174,7 @@
     {
       "path": "web/js/modules/member-sport-publication.js",
       "sha256": "bc8fa3d7b32c9c12451ff9f7f68c751afa8bcec969e8275cb0c0d5304cadb65e",
-      "lines": 92,
+      "lines": 91,
       "exports": [
         {
           "name": "mountMemberSportPublication",
@@ -4566,12 +4717,12 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "83f78fe67e347cd28bae4753663a3118bbdbbc41ecfcff9fff859dad7d1c603e",
-      "lines": 534,
+      "sha256": "ff188370c663ba5cc00ae4a8a1b874ab877ace76646562719894aac0337a0996",
+      "lines": 537,
       "exports": [
         {
           "name": "renderPlatformAdmin",
-          "line": 451
+          "line": 454
         }
       ],
       "repositories": [
@@ -4642,6 +4793,7 @@
         "../i18n/club-card-copy.js",
         "../core/club-card-model.js",
         "../core/release-readiness.js",
+        "./club-event-media-next.js",
         "../ui/assist-owner-learning.js",
         "../core/owner-insights-r278.js",
         "../i18n/index.js",
@@ -4656,6 +4808,7 @@
         "./public-profile.js",
         "../core/owner-dashboard-report.js",
         "../ui/qa-enterprise-owner.js",
+        "../ui/club-event-media-owner-next.js",
         "../ui/sport-id-owner.js",
         "../ui/event-promotions-owner.js",
         "../ui/club-card.js",
@@ -5846,7 +5999,7 @@
     {
       "path": "web/js/modules/sport-card-organizations.js",
       "sha256": "7cdd64508f90624bc686796d62d3a84268deffb8e919ce189dba0a630df8c258",
-      "lines": 246,
+      "lines": 245,
       "exports": [
         {
           "name": "openSportsOrganizationDrafts",
@@ -6415,7 +6568,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "b7cec48cad222de6a73ffab59465bd1f43acbe6d61af5efbab43c78ad5fe44ca"
+      "sha256": "185a0ab94c778b77317ec0bcd5757b0e11042d7be9cdc12b8849b41dadd6fd89"
     },
     {
       "path": "web/js/app.js",
@@ -6423,7 +6576,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b",
+      "sha256": "bc1e429536ffb79610a147ecc0ec71adb3c1a8c2779a85dc2076744a4382dedd",
       "lines": 739
     },
     {
@@ -6452,11 +6605,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6"
+      "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6"
+      "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579"
     }
   ]
 }

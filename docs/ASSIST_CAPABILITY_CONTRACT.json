@@ -724,6 +724,67 @@
         "scripts/test-arena-event-portrait-transport-next.mjs",
         "scripts/test-assist-arena-portrait-guide-20255.mjs"
       ]
+    },
+    {
+      "id": "club-event-media-20256-review",
+      "gates": [
+        "clubEventMediaNext"
+      ],
+      "defaults": {
+        "clubEventMediaNext": false
+      },
+      "guides": [
+        "events",
+        "member-events"
+      ],
+      "mode": "conditional-guide",
+      "routes": [
+        "private-club-event-cover",
+        "private-club-event-gallery",
+        "owner-club-media-rollout"
+      ],
+      "anchors": [
+        [
+          "web/js/modules/club-event-media-next.js",
+          "releaseReady('clubEventMediaNext')"
+        ],
+        [
+          "web/js/modules/club-event-media-next.js",
+          "!releaseReady('clubEventCover20235')"
+        ],
+        [
+          "web/js/modules/events.js",
+          "mountClubEventMediaNext"
+        ],
+        [
+          "web/js/modules/platform-admin.js",
+          "data-club-event-media-owner"
+        ],
+        [
+          "web/js/ui/club-event-media-owner-next.js",
+          "mountClubEventMediaOwnerNext"
+        ],
+        [
+          "supabase/functions/club-event-media-next/index.ts",
+          "createClubEventMediaTransport"
+        ],
+        [
+          "web/js/core/assist-club-event-media-guide.js",
+          "clubEventMediaGuide(text"
+        ],
+        [
+          "web/js/ui/usage-help.js",
+          "assist-club-event-media-guide.js"
+        ]
+      ],
+      "tests": [
+        "scripts/test-club-event-media-next-isolated.mjs",
+        "scripts/test-club-event-media-next-browser.cjs",
+        "scripts/test-club-event-media-owner-next-browser.cjs",
+        "scripts/test-club-event-media-transport-next.mjs",
+        "scripts/test-club-event-media-activation-20256.mjs",
+        "scripts/test-assist-club-event-media-guide-20256.mjs"
+      ]
     }
   ]
 }

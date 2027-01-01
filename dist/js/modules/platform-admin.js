@@ -304,7 +304,7 @@ async function openClubAdmin(clubId){
       <section><h4>Equipo activo</h4>${team.length?`<div class="kx-admin-team">${team.map(m=>`<article><div><strong>${esc(m.nombre||m.perfil_id)}</strong><small>${esc(m.coordinacion?'Coordinación':m.rol)}</small><div class="kx-admin-permission-tags">${(m.permisos||[]).filter(x=>x.activo).map(x=>`<span>${esc(permissionLabel(x.permiso))}</span>`).join('')||'<span>Sin permisos públicos adicionales</span>'}</div></div><button class="btn btn-ghost btn-sm" data-admin-team-permission="${esc(m.perfil_id)}">Permisos públicos</button></article>`).join('')}</div>`:empty('Sin equipo','No hay miembros activos.')}</section>
       <section><h4>Identidades conectadas</h4><div class="kx-admin-club-stats"><span>Social <strong>${data.social_profile_id?'Disponible':'Pendiente'}</strong></span><span>Showcase <strong>${data.showcase_provider_id?'Disponible':'Pendiente'}</strong></span></div><div class="row-actions">${data.social_profile_id?`<button class="btn btn-primary btn-sm" id="admin-open-club-public">Ver perfil público</button>`:''}</div></section>
     ${state.session?.platform_level==='owner'?'<div data-qa-enterprise-owner></div>':''}
-    ${state.session?.platform_level==='owner'&&clubEventMediaGate()?'<div data-club-event-media-owner></div>':''}
+    ${state.session?.platform_level==='owner'&&String(c.id)===String(clubId)&&clubEventMediaGate()?'<div data-club-event-media-owner></div>':''}
     </div>`;
     const modal=openDetail({title:c.nombre||'Club',subtitle:'Administración global KOMBAX',body,width:'920px',className:'kx-platform-club-modal'});
     const qaSlot=modal.wrap.querySelector('[data-qa-enterprise-owner]');

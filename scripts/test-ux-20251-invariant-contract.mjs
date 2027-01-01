@@ -42,7 +42,16 @@ const reviewedAdditions={
  'review/arena-awards/preflight-read-only.sql':'6ee6420b561afe98d92b1ee7927188a95c75c5c9e3c4f45bbdf946ed0b03b5a1',
  'docs/review/arena-private-portrait-next_REVIEW.sql':'a2c06c2bc6c80fd833d0af964a780124a81530631afa40754d18da09692c0c5d',
  'docs/review/arena-private-portrait-next_DISABLE.sql':'77fd576f70c389b92cdd7e06aa3c7263020c03dc70606289e31be39ea78c4384',
- 'docs/review/arena-private-portrait-next_SCHEDULE_REVIEW.sql':'c23bc62110c24d355134c7629aa0d17e456fe18fda8374563f058309acb49524'
+ 'docs/review/arena-private-portrait-next_SCHEDULE_REVIEW.sql':'c23bc62110c24d355134c7629aa0d17e456fe18fda8374563f058309acb49524',
+ 'docs/review/event-public-fight-visibility-20256_PREFLIGHT.sql':'692cab5717e4e5aabd399447264c12230c4b09cb55c7a37625d437e1977ef711',
+ 'docs/review/event-public-fight-visibility-20256_REVIEW.sql':'c17c526d8d052eff78180569a68b6854a95fce3bbedaed624f0cca541edc0fc2',
+ 'docs/review/event-public-fight-visibility-20256_ROLLBACK.sql':'6216d2e4d8a617b5ab7df57066833cc139661a130f771da36a4cc697eb7ec0f2',
+ 'docs/review/event-public-linked-media-visibility-20256_PREFLIGHT.sql':'0a011140caf9e5a08411f521a76bd0efea14491b149cf178119168dcc5c35462',
+ 'docs/review/event-public-linked-media-visibility-20256_REVIEW.sql':'2fa43cb674c6222bd22a23150013fb7a58b758e2c93539afa8ba1b2ebe967711',
+ 'docs/review/event-public-linked-media-visibility-20256_ROLLBACK.sql':'0b7a9a71e6e0b2548e5337c4ed40273b526b87affc5de156018198cef2803998',
+ 'docs/review/club-event-media-next_DISABLE.sql':'5966fa47a0cef54ef1cf8bd8e4aa549554b2bab9754da950fc1b061c797e6ea0',
+ 'docs/review/club-event-media-next_REVIEW.sql':'573572c5f3101a9af6eb88d51866e0977cb25f5f6d3b49c81a9bf0cab329db62',
+ 'docs/review/club-event-media-next_SCHEDULE_REVIEW.sql':'50375b5588b04f3a4a3fb06f27e94036ea498f0cd6261163870ec31341921acd'
 };
 for(const [n,digest] of Object.entries(reviewedAdditions))eq(sha(await fs.readFile(path.join(root,n))),digest,'exact operator-reviewed addition '+n);
 const allNames=(await Promise.all(['supabase','review'].map(walk))).flat().sort();
@@ -65,4 +74,4 @@ for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','f
  if(mode==='normal')for(const n of base.independent){eq(cfg.release.backendCapabilities[n],false,n+' independent default OFF');eq(apk.release.backendCapabilities[n],false,n+' independent default OFF APK');}
  if(env.CONTEXT==='production')assert.match(releasePermissionsPolicy(cfg,e),/camera=\(\)/);
 }
-console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253 and Arena review SQL additions; all 110 original default capabilities and four new Arena default-OFF, spoof denied and explicit production-only opt-ins preserved; no production camera');
+console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253, Arena and 20256 private/public media review SQL additions; all 110 original default capabilities and four new Arena and one private club media default-OFF, spoof denied and explicit production-only opt-ins preserved; no production camera');

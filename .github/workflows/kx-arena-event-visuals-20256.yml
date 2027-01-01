@@ -334,28 +334,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: KOMBAX-20255-private-card-DEMO
+          name: KOMBAX-20256-private-card-DEMO
           path: ${{ runner.temp }}/kx-card-photo-demo
           if-no-files-found: warn
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: KOMBAX-20255-enrollment-DEMO
+          name: KOMBAX-20256-enrollment-DEMO
           path: ${{ runner.temp }}/kx-enrollment-fields-20246
           if-no-files-found: warn
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: KOMBAX-20255-training-timer-DEMO
+          name: KOMBAX-20256-training-timer-DEMO
           path: ${{ runner.temp }}/kx-training-timer-demo
           if-no-files-found: warn
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: KOMBAX-20255-competition-timer-DEMO
+          name: KOMBAX-20256-competition-timer-DEMO
           path: ${{ runner.temp }}/kx-competition-timer-demo
           if-no-files-found: warn
           retention-days: 7
