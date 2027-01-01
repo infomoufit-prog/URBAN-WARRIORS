@@ -10,10 +10,10 @@ const groups=Object.freeze({
  identities:['owner-clubs','owner-organizations'],
  people:['owner-identities','owner-accounts'],
  verification:['owner-verifications','owner-professional-credentials','owner-sport-id','owner-club-card-guardians','owner-market-verifications'],
- business:['owner-capabilities','owner-commercial','owner-event-publication','owner-showcase'],
+ business:['owner-capabilities','owner-plan-bonuses','owner-commercial','owner-event-publication','owner-showcase'],
  finance:['owner-finance','owner-plan-requests'],
  intelligence:['owner-analytics','owner-ai-economy','owner-help-learning','owner-agents'],
- operations:['owner-operations','owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit','owner-technical']
+ operations:['owner-operations','owner-team','owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit','owner-technical']
 });
 const groupIcons={overview:'activity',identities:'users',people:'user',verification:'shieldCheck',business:'wallet',finance:'wallet',intelligence:'sparkles',operations:'shieldCheck'};
 const descriptions={identities:'organizationsDesc',people:'peopleDesc',verification:'verificationDesc',business:'businessDesc',finance:'financeDesc'};

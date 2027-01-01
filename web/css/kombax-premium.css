@@ -1716,3 +1716,6 @@ body:has(.kx-attendance-premium) #kx-usage-help-root:not(:has(.kx-usage-help-lau
 #owner-organizations .kx-owner-list-tools{flex-wrap:wrap}
 #owner-organizations .kx-owner-list-tools label{min-width:0;display:grid;gap:.35rem}
 #owner-organizations .kx-owner-list-tools :is(input,select){max-width:100%;width:100%;min-width:0;background:#111720;color:#e3e9f2;border:1px solid #374151;padding:.55rem;border-radius:.65rem}
+.kx-owner-bonus-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end;gap:.8rem;margin:1rem 0}
+.kx-owner-bonus-form label{display:grid;gap:.35rem;min-width:0}
+.kx-owner-bonus-form :is(input,select){min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:.65rem;background:#111720;border:1px solid #374151;border-radius:.65rem;color:#f1f5f9;color-scheme:dark;font:inherit}

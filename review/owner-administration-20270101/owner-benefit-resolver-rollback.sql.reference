@@ -1,0 +1,17 @@
+-- REVIEW ONLY: restore pre-intervention resolver ONLY when no new Owner manual benefit is active/future.
+-- Preserve all grant and template history; never delete audit tables.
+begin;
+lock table kombax_commercial.plan_benefits_r97 in share row exclusive mode;
+do $$begin
+ if exists(select 1 from kombax_commercial.plan_benefits_r97 where source in('owner_manual_founder','owner_manual_courtesy') and ends_at>now()) then raise exception 'REVOKE_OR_EXPIRE_MANUAL_BENEFITS_BEFORE_ROLLBACK';end if;
+end $$;
+create or replace function kombax_commercial.effective_benefit_r97(p_subject_type text,p_subject_id uuid,p_at timestamptz default now())
+returns text language sql stable security definer set search_path='' as $$
+ select b.plan_code from kombax_commercial.plan_benefits_r97 b
+ where b.subject_type=p_subject_type and b.subject_id=p_subject_id and b.starts_at<=p_at and b.ends_at>p_at
+ order by b.created_at desc limit 1;
+$$;
+-- Existing ACL preserved. Prevent new grants, template applications, while retaining tables.
+revoke execute on function public.app_kx_owner_club_benefit_v1(uuid,text,text,text,text,timestamptz,timestamptz,text,boolean,uuid) from authenticated;
+revoke execute on function public.app_kx_owner_plan_bonus_apply_v1(uuid,integer,uuid,text,timestamptz,text,boolean,uuid) from authenticated;
+commit;

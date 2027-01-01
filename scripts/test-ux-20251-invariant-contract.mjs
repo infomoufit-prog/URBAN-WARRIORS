@@ -30,6 +30,8 @@ for(const [file,digest] of Object.entries(base.guardFiles)){
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
 // of every one of the original 1066 files; only these exact paths/hashes may be added.
 const reviewedAdditions={
+ 'supabase/deploy/core_2027_owner_club_administration_REVIEW.sql':'df8e3cd6b6dc4bfeb9bb8808a0e43e1a44e43efa4a3bed74feaef71ad06403aa',
+ 'supabase/deploy/core_2027_owner_plan_bonus_templates_REVIEW.sql':'befddf0d902835565729045145fed2ad22d619842e26842c3fb9ab9f10eef0db',
  'supabase/deploy/core_2027_finance_exempt_projection_20253_PREFLIGHT_READONLY.sql':'2e51123ce223c011741fef32d9c63d5cf811a01cb8094e1819a971bea0015f61',
  'supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql':'c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d',
  'supabase/rollbacks/core_2027_finance_exempt_projection_20253_rollback_REVIEW.sql':'934b61705030170a6f9372152fd89f469c00bf8b5fd23d91076374b64cb5aae7',

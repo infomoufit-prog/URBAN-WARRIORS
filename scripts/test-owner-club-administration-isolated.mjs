@@ -24,6 +24,7 @@ insert into kombax_suscripciones values(gen_random_uuid(),'club','${C}','activa'
 const historical=fs.readFileSync('supabase/migration_archive/R306_no_ejecutar/20260925090000_kombax_r97_pilot_program.sql','utf8');
 await run(historical.slice(historical.indexOf('create or replace function kombax_commercial.effective_benefit_r97'),historical.indexOf('create or replace function public.app_kombax_pilot_enroll_r97')));
 await run(fs.readFileSync('supabase/deploy/core_2027_owner_club_administration_REVIEW.sql','utf8'));
+await run(fs.readFileSync('supabase/deploy/core_2027_owner_plan_bonus_templates_REVIEW.sql','utf8'));
 await run('grant usage on schema public to authenticated,anon,service_role;set role authenticated');
 const read=async club=>(await q('select public.app_kx_owner_club_admin_read_v1($1) v',[club])).rows[0].v;
 const start=new Date().toISOString(),end=new Date(Date.now()+3600*86400000/10).toISOString();
@@ -51,6 +52,13 @@ const scheduled=await mutate(D,other.revision,{start:fstart,end:fend});assert.eq
 await run('reset role');await run("insert into public.kombax_suscripciones values(gen_random_uuid(),'club','"+D+"','activa','premium','manual',null,now()-interval '1 day',now()+interval '1 year',now(),now())");
 await run('set role authenticated');const d2=await read(D);const dp=await mutate(D,d2.revision,{plan:'premium'});assert.equal(dp.effective_plan,'premium');await run('reset role');await run("insert into public.kombax_suscripciones values(gen_random_uuid(),'club','"+D+"','activa','enterprise','manual',null,now()-interval '1 day',now()+interval '1 year',now(),now()+interval '1 second')");await run('set role authenticated');assert.equal((await read(D)).effective_plan,'enterprise');passes++;
 await run('reset role');await run("insert into kombax_commercial.plan_benefits_r97(subject_type,subject_id,benefit_code,plan_code,starts_at,ends_at,source,created_by) values('club','"+D+"','PILOT_ACCESS','club',now()-interval '1 hour',now()+interval '1 hour','legacy',auth.uid())");await run('set role authenticated');assert.equal((await read(D)).effective_plan,'club');passes++;
+const v1=(await q("select public.app_kx_owner_plan_bonus_version_v1(null,0,'DEMO 30 días','enterprise','courtesy',30,'Plantilla DEMO revisión','active') v")).rows[0].v;assert.equal(v1.template.version,1);const tid=v1.template.template_id;
+const v2=(await q("select public.app_kx_owner_plan_bonus_version_v1($1,1,'DEMO 60 días','enterprise','courtesy',60,'Nueva versión DEMO','active') v",[tid])).rows[0].v;assert.equal(v2.template.version,2);await fail(()=>q("select public.app_kx_owner_plan_bonus_version_v1($1,1,'stale','enterprise','courtesy',30,'Motivo stale demo','active')",[tid]),/STALE_TEMPLATE/);passes++;
+await fail(()=>q("select public.app_kx_owner_plan_bonus_apply_v1($1,1,$2,'x',now(),'Aplicación de prueba',false,null)",[tid,C]),/STALE_OR_RETIRED_TEMPLATE/);
+await run("reset role; delete from kombax_commercial.plan_benefits_r97 where subject_id='"+D+"';set role authenticated");const beforeBonus=await read(D);const applied=(await q("select public.app_kx_owner_plan_bonus_apply_v1($1,2,$2,$3,now(),'Aplicación de prueba',false,null) v",[tid,D,beforeBonus.revision])).rows[0].v;assert.equal(applied.template_version,2);assert.equal(applied.effective_plan,'enterprise');assert.equal(applied.billing_activation_performed,false);passes++;
+await q("select public.app_kx_owner_plan_bonus_version_v1($1,2,'DEMO retiro','enterprise','courtesy',30,'Retirar plantilla demo','retired')",[tid]);assert.equal((await read(D)).revision,applied.revision);const listed=(await q('select public.app_kx_owner_plan_bonus_list_v1(1) v')).rows[0].v;assert.equal(listed.items[0].state,'retired');assert.equal(listed.items[0].version,3);passes++;
+await fail(()=>q("select public.app_kx_owner_plan_bonus_apply_v1($1,3,$2,$3,now(),'Aplicación de prueba',false,null)",[tid,D,applied.revision]),/STALE_OR_RETIRED_TEMPLATE/);
+await fail(()=>q('select * from kx_owner_club_admin_private.bonus_application'),/permission denied/);
 await fail(()=>q('select * from kx_owner_club_admin_private.benefit_audit'),/permission denied/);
 await run('reset role;set role anon');await fail(()=>read(C),/permission denied/);
 await run('reset role;set role service_role');await fail(()=>read(C),/permission denied/);await run('reset role');

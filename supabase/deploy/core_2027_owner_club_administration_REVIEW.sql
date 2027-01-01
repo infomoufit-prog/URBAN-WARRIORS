@@ -119,7 +119,7 @@ begin
   values('club',p_club,'MANUAL_COMPENSATION',p_plan,start_at,p_end,'owner_manual_'||p_program,auth.uid()) returning * into new_b;
  end if;
  insert into kx_owner_club_admin_private.benefit_audit(club_id,actor,action,reason,before_value,after_value) values(p_club,auth.uid(),action,btrim(p_reason),old_value,to_jsonb(new_b));
- return public.app_kx_owner_club_admin_read_v1(p_club)||jsonb_build_object('operation',action,'billing_activation_performed',false);
+ return public.app_kx_owner_club_admin_read_v1(p_club)||jsonb_build_object('operation',action,'benefit_id',coalesce(new_b.id,b.id),'billing_activation_performed',false);
 end $$;
 revoke all on function public.app_kx_owner_club_admin_read_v1(uuid), public.app_kx_owner_club_benefit_v1(uuid,text,text,text,text,timestamptz,timestamptz,text,boolean,uuid) from public,anon,service_role;
 grant execute on function public.app_kx_owner_club_admin_read_v1(uuid), public.app_kx_owner_club_benefit_v1(uuid,text,text,text,text,timestamptz,timestamptz,text,boolean,uuid) to authenticated;

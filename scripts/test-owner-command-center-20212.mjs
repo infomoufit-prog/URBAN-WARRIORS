@@ -32,3 +32,6 @@ const {ownerModularKeys,ownerModularCopy}=await import('../web/js/i18n/owner-mod
 const {ownerAdministrationKeys,ownerAdministrationCopy}=await import('../web/js/i18n/owner-administration-copy.js');
 for(const lang of ['es','en','fr','pt','it','de','th','fil']){for(const key of ownerModularKeys)assert.ok(ownerModularCopy(key,lang),lang+' '+key);for(const key of ownerAdministrationKeys)assert.ok(ownerAdministrationCopy(key,lang),lang+' '+key);}
 console.log('PASS new eight-locale Owner administration and module labels');
+const {ownerBonusKeys,ownerBonusCopy}=await import('../web/js/i18n/owner-bonus-copy.js');
+for(const lang of ['es','en','fr','pt','it','de','th','fil'])for(const key of ownerBonusKeys)assert.ok(ownerBonusCopy(key,lang),lang+' '+key);
+console.log('PASS new eight-locale bonus template labels');
