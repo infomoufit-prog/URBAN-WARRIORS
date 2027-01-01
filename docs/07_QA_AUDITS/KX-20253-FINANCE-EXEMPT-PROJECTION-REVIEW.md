@@ -1,0 +1,19 @@
+# 20253 finance: closed-fee correction, review only
+
+**Why:** native legacy payment portal renders an account row with positive balance as payable even when the charge is void, cancelled or exempt. Exact 20252 synthetic recreation showed four payment CTAs rather than one open charge. The existing premium API, payment validator and monitor mutation already classify exempt fees as non-collectable. The two live legacy read views only mask annulled and cancelled. Rejected payment is not forgiveness; a charge with only rejected payment remains due.
+**Scope:** presentation and projection only. No updates to dues, payment states, receipts, Stripe, recurrence, reconciliation, permissions or feature switches. No new public RPC. The original amount and status in the canonical fee row remain intact; history remains visible. Existing validated payments and receipt rows remain untouched. Contradictory exempt/validated history or active receipt blocks the migration rather than hiding amounts. The source change is fully reversible. No production application by implementing agent.
+
+## Review and execution (release operator only)
+1. Use the exact reviewed candidate and current verified production schema. Run supabase/deploy/core_2027_finance_exempt_projection_20253_PREFLIGHT_READONLY.sql. Require both target views state before (or both after idempotent), annual/monthly unchanged, owner=postgres, security_invoker=true, authenticated SELECT, no anon SELECT; conflicting_history=0. Capture OIDs and ACL/options for post comparison. Observed live read-only 01 Jan 2027: exempt rows=0, conflicting history=0; raw exact MD5:
+   - Account: 8e2e5a17b2a7d7554ea5e42c825d9185 → ea9a4c5c3771e208dff0537b0f832864
+   - Detail: 57b6036d50b59e216e93e3ed1c42a339 → 35436d72596986ad626dba326e60c68f
+   - Annual unchanged: 296af9fb211ad7a95f09ee864f09d90b
+   - Monthly unchanged: 9418e189af3f3945cf2c108c09364f46
+2. Only when specifically authorized by release owner and prior preflight is exact, use transaction supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql. This is not an automatic migration. It has a 3s lock and 30s statement timeout, exact body hashes, dependency hashes, row-type/column/OID metadata, ownership, ACL and invoker readback. Guard aborts on source drift, mixed partial state, missing ACL, conflicting history, target mismatch or dependency drift. Both replacements commit together, no row mutation. Repeat is no-op on both target hashes.
+3. Re-run read-only preflight. Require target state after both and unchanged annual/monthly; same OID, owner, ACL and opts as before; exempt_nonzero=0 and void_nonzero=0. Record result and time, no artificial finance data. For UI verify private synthetic browser only, not real payment.
+4. Only if rollback expressly required: supabase/rollbacks/core_2027_finance_exempt_projection_20253_rollback_REVIEW.sql; guarded exact target-to-origin with unchanged metadata and dependents. It restores the prior legacy read semantics (known defect), not data. Re-run preflight expecting both before. Never apply after drift.
+
+## Evidence
+- Real disposable PostgreSQL 17.12 loopback two sessions, 53 assertions PASS including exact original and target hashes, RLS fixture tenant/member denies, anon deny, paid receipt and validated payment unchanged, rejected debt retained, exempt rejected-only history, duplicate install/rollback, partial/source/ACL checks, validated-history/active-receipt block.
+- Browser actual legacy renderer at 360×800, 390×844, 844×390 and 1280×900, synthetic repos, all outbound blocked: only open charge remains payable; exempt/annulled/cancelled preserved in history with zero balance, proper staff and monitor action scope. No payment, mail, or physical PWA action performed.
+- Legacy annual projection derives detail; no rewrite of aggregate view, preserving exact dependent definitions.

@@ -9,7 +9,7 @@ import {clubTeamEditIntent,clubTeamReadIntent,readClubTeamOverview} from '../cor
 import {archiveIntent,archiveCategory,createPrivateArchive} from '../core/assist-private-archive.js';
 import {assistArchiveCopy} from '../i18n/assist-private-archive-copy.js';
 import {conversationReadIntent,projectConversationRead} from '../core/assist-conversation-read.js';
-import {createConversationFlow,isConversationCancel,extractConversationLabels,extractFinanceFields,nativeGuideOnlyIntent} from '../core/assist-conversation-flow.js';
+import {createConversationFlow,isConversationCancel,extractConversationLabels,extractFinanceFields,extractFeeVoidFields,nativeGuideOnlyIntent} from '../core/assist-conversation-flow.js';
 import {assistConversationCopy,neutralProviderCopy,nativeGuideRouteCopy} from '../i18n/assist-conversation-copy.js';
 import {inlineAnalysisBatch,createInlineFileAnalysis} from '../core/assist-inline-file-analysis.js';
 import {inlineFileCopy} from '../i18n/assist-inline-file-copy.js';
@@ -324,8 +324,12 @@ function localReply(text,topics){
  relatedGuide(reply,[topic,...topics.slice(1)]);
 }
 async function loadGuideCatalog(){
- let response=await fetch(new URL('../../assets/guides/usage-help-master-r278.json?v=r278',import.meta.url));
- if(!response.ok)response=await fetch(new URL('../../assets/guides/usage-help-r272.json?v=r275-natural',import.meta.url));
+ // The previous PWA worker may still control this page during release activation.
+ // Give each public guide an exact build URL so it cannot return the old catalog.
+ const build=String(window.UW_CONFIG?.release?.build||'');
+ const guideUrl=path=>{const url=new URL(path,import.meta.url);if(/^\d{1,10}$/.test(build))url.searchParams.set('build',build);return url;};
+ let response=await fetch(guideUrl('../../assets/guides/usage-help-master-r278.json?v=r278'));
+ if(!response.ok)response=await fetch(guideUrl('../../assets/guides/usage-help-r272.json?v=r275-natural'));
  if(!response.ok)throw Error('guide_unavailable');return (await response.json()).guides;
 }
 function clearPendingManagement(){managementRevision++;if(managementOffer){managementOffer.querySelectorAll('button').forEach(button=>button.disabled=true);managementOffer=null;}}
@@ -423,10 +427,10 @@ async function beginMember(request){
  const parsed=module.parseAssistMemberInput?.(request)?.records||[];
  if(parsed.length>1){await showNativeInlineForm('student',request,{records:parsed,mode});return true;}
  const initial=parsed[0]?.values||{},actualMode=parsed[0]?.mode||mode;
- const fields=[{key:'nombre',label:Q('memberName'),type:'text',required:true,max:120},{key:'apellidos',label:Q('memberSurname'),type:'text',required:true,max:160},{key:'fecha_nacimiento',label:Q('memberDob'),type:'date',required:true},{key:'email',label:Q('memberEmail'),type:'email',required:actualMode==='new',max:254},{key:'telefono',label:Q('memberPhone'),type:'text',required:false,max:50}];
+ const fields=[{key:'nombre',label:Q('memberName'),type:'text',required:true,max:120},{key:'apellidos',label:Q('memberSurname'),type:'text',required:true,max:160},{key:'fecha_nacimiento',label:Q('memberDob'),type:'date',required:true},{key:'email',label:Q('memberEmail'),type:'email',required:false,max:254},{key:'telefono',label:Q('memberPhone'),type:'text',required:false,max:50}];
  return collectDialogue({fields,initial:{...extractConversationLabels(fields,request),...initial},finish:async values=>{await showNativeInlineForm('student',request,{records:[{mode:actualMode,values}],mode:actualMode});}});
 }
-async function beginFeeVoid(){cancelDialogue();const captured=epoch;if(!await nativeManagementAllowed(captured)||!['direccion','economia'].includes(context.role)){if(sameScope(captured))message(R('permission'));return true;}const {mountAssistFeeVoid}=await import('./assist-fee-void.js');if(!sameScope(captured))return true;const version=conversationVersion,article=message(Q('review')),current=()=>sameScope(captured)&&version===conversationVersion&&article.isConnected;const mounted=mountAssistFeeVoid(article,{getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:current,locale:helpLocale(),beforeConfirm:()=>nativeManagementAllowed(captured),onSaved:r=>{if(current()&&r.verified){activeConversation=null;message(Q('completed'));}},onCancel:()=>{if(current())activeConversation=null;}});activeConversation={dispose:()=>mounted.dispose(),consume:async value=>{if(!current())return false;if(isConversationCancel(value)){if(!mounted.hasAttempt?.()){cancelDialogue();message(Q('cancelled'));}return true;}return mounted.consume(value);}};return true;}
+async function beginFeeVoid(request){cancelDialogue();const captured=epoch;if(!await nativeManagementAllowed(captured)||!['direccion','economia'].includes(context.role)){if(sameScope(captured))message(R('permission'));return true;}const {mountAssistFeeVoid}=await import('./assist-fee-void.js');if(!sameScope(captured))return true;const version=conversationVersion,article=message(Q('review')),current=()=>sameScope(captured)&&version===conversationVersion&&article.isConnected;const mounted=mountAssistFeeVoid(article,{fields:extractFeeVoidFields(request),getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:current,locale:helpLocale(),beforeConfirm:()=>nativeManagementAllowed(captured),onSaved:r=>{if(current()&&r.verified){activeConversation=null;message(Q('completed'));}},onCancel:()=>{if(current())activeConversation=null;}});activeConversation={dispose:()=>mounted.dispose(),consume:async value=>{if(!current())return false;if(isConversationCancel(value)){if(!mounted.hasAttempt?.()){cancelDialogue();message(Q('cancelled'));}return true;}return mounted.consume(value);}};return true;}
 async function beginFinance(id,request,fields={}){fields={...extractFinanceFields(request),...fields};
  cancelDialogue();const captured=epoch;if(!await nativeManagementAllowed(captured)){if(sameScope(captured))message(R('permission'));return true;}const version=conversationVersion,article=message(Q('review'));const current=()=>sameScope(captured)&&version===conversationVersion&&article.isConnected;
  try{const module=await import('./assist-finance-chat.js');if(!current())return true;let ended=false;const end=()=>{ended=true;if(current())activeConversation=null;};const mounted=await module.mountAssistFinanceForm(article,{workflowId:id,fields,getContext:()=>({session:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef}),isCurrent:current,locale:helpLocale(),onSaved:result=>{if(current()){end();if(result?.verified===true||result?.ok===true)message(Q('completed'));}},onCancel:explicit=>{end();if(explicit&&current())message(Q('cancelled'));}});
@@ -651,7 +655,7 @@ async function answer(){
   if(!fileSelected&&isPlatformBillingQuestion(question)){showPlatformBilling();return;}
   if(intent==='file'){offerFileRoute();return;}
   if(!fileSelected&&context.userId&&!publicOnly&&!context.initial&&context.kind==='club'){
-    const {assistFeeVoidIntent}=await import('../core/assist-fee-void.js');if(!sameScope(captured))return;if(assistFeeVoidIntent(question)){await beginFeeVoid();return;}
+    const {assistFeeVoidIntent}=await import('../core/assist-fee-void.js');if(!sameScope(captured))return;if(assistFeeVoidIntent(question)){await beginFeeVoid(question);return;}
     const kind=clubTeamReadIntent(question);if(kind){const {releaseReady}=await import('../core/release-readiness.js'),{backend}=await import('../core/backend.js');if(!sameScope(captured))return;if(!releaseReady('assistTeamEdit20232')){message(Q('unsupported'));return;}try{const rows=await readClubTeamOverview({backend,scope:{id:state.session.club_id,role:context.role},kind,isCurrent:()=>sameScope(captured)});if(sameScope(captured)){if(rows.length){const card=message('');const list=document.createElement('ul');for(const row of rows){const item=document.createElement('li');item.textContent=row.name+(row.roles?.length?' · '+row.roles.map(roleLabel).join(', '):'');list.append(item);}card.append(list);}else message(Q('partial'));}}catch{if(sameScope(captured))message(R('permission'));}return;}
     const edit=clubTeamEditIntent(question);if(edit&&intent!=='information'){await beginTask(edit,question);return;}
   }

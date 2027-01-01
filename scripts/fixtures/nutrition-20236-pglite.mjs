@@ -61,6 +61,7 @@ if(forceCivilMismatch){
  if(!old.mismatch||old.today_ok&&!old.tomorrow_ok)throw Error('Legacy civil-date mismatch did not reproduce');
 }
 await db.exec(read('supabase/deploy/core_2027_private_nutrition_civil_day_20237_REVIEW.sql','utf8'));
+await db.exec(read('docs/review/nutrition-competitor-eligibility-20253_REVIEW.sql','utf8'));
 const act=(a='',role='authenticated',live='yes')=>db.exec(`reset role;set app.actor='${a}';set app.live='${live}';set role ${role}`);
 const q=async(sql,params=[])=> (await db.query('select '+sql+' v',params)).rows[0].v;
 return {db,act,q,id,A,B,MIN,COACH,UNASSIGNED,DIRECTOR,COMP,PRO,C,D,M,OM,YM,CP,PP,G,W,EVENT,PART,PREP,EV2,PART2,PREP2,PUB,PUBPART,PUBPREP,SP,BAD};

@@ -16,7 +16,22 @@ for(const file of ['web/config.js','dist/config.js','android/app/src/main/assets
  for(const [key,value] of Object.entries(base.capabilities))eq(v.release.backendCapabilities[key],value,file+' '+key+' default unchanged');
 }
 for(const [file,digest] of Object.entries(base.guardFiles))eq(sha(await fs.readFile(path.join(root,file))),digest,file+' no policy change');
-const names=(await Promise.all(['supabase','review'].map(walk))).flat().sort();eq(names.length,base.sqlCount,'no new or removed SQL');const sql=createHash('sha256');for(const n of names)sql.update(n+'\0'+sha(await fs.readFile(path.join(root,n)))+'\0');eq(sql.digest('hex'),base.sqlDigest,'all SQL files exact frozen baseline');
+// The 20253 correction authorizes exactly three new isolated finance review SQL files,
+// plus two documentation-only nutrition eligibility SQL files. Preserve the hash
+// of every one of the original 1066 files; only these exact paths/hashes may be added.
+const reviewedAdditions={
+ 'supabase/deploy/core_2027_finance_exempt_projection_20253_PREFLIGHT_READONLY.sql':'2e51123ce223c011741fef32d9c63d5cf811a01cb8094e1819a971bea0015f61',
+ 'supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql':'c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d',
+ 'supabase/rollbacks/core_2027_finance_exempt_projection_20253_rollback_REVIEW.sql':'934b61705030170a6f9372152fd89f469c00bf8b5fd23d91076374b64cb5aae7',
+ 'docs/review/nutrition-competitor-eligibility-20253_REVIEW.sql':'c4e8325463ffa430970fcc2562199d252cd7719486255ced1d5f7e1a7509bcf9',
+ 'docs/review/nutrition-competitor-eligibility-20253_ROLLBACK.sql':'c2e40e4b53dbc4b5e0d41c56b25b2f03105b9268b03dda3631a819942344b958'
+};
+for(const [n,digest] of Object.entries(reviewedAdditions))eq(sha(await fs.readFile(path.join(root,n))),digest,'exact operator-reviewed addition '+n);
+const allNames=(await Promise.all(['supabase','review'].map(walk))).flat().sort();
+const scopedAdditions=Object.keys(reviewedAdditions).filter(n=>n.startsWith('supabase/')||n.startsWith('review/')).sort();
+eq(allNames.filter(n=>Object.hasOwn(reviewedAdditions,n)),scopedAdditions,'only exact reviewed additions outside original frozen inventory');
+eq(allNames.length,base.sqlCount+scopedAdditions.length,'no other new or removed SQL');
+const names=allNames.filter(n=>!Object.hasOwn(reviewedAdditions,n));eq(names.length,base.sqlCount,'original frozen SQL count unchanged');const sql=createHash('sha256');for(const n of names)sql.update(n+'\0'+sha(await fs.readFile(path.join(root,n)))+'\0');eq(sql.digest('hex'),base.sqlDigest,'all original SQL files exact frozen baseline');
 const c={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'web/config.js'),'utf8'),c);const v=c.window.UW_CONFIG;
 const forged=structuredClone(v);for(const n of [...base.neverOpen,...base.independent])forged.release.backendCapabilities[n]=true;
 const prod={CONTEXT:'production'},preview={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
@@ -31,4 +46,4 @@ for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','f
  if(mode==='normal')for(const n of base.independent){eq(cfg.release.backendCapabilities[n],false,n+' independent default OFF');eq(apk.release.backendCapabilities[n],false,n+' independent default OFF APK');}
  if(env.CONTEXT==='production')assert.match(releasePermissionsPolicy(cfg,e),/camera=\(\)/);
 }
-console.log('PASS '+count+' UX-only invariants: 20250 policy/config/SQL unchanged, all 110 default capabilities and protected gates preserved; no production camera');
+console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only five exact 20253 review additions; all 110 default capabilities and protected gates preserved; no production camera');

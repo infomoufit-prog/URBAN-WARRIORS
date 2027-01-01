@@ -187,7 +187,8 @@
         "Cuando Hoja de inscripción esté habilitada, abre Mi Club → Personas / Alumnos → Crear inscripción. Busca por nombre o apellidos, filtra por grupo o Sin grupo asignado y comprueba la referencia de la ficha si hay homónimos. Usa esta ficha para conservar el historial y rellenar el documento con sus datos; solo elige Crear alumno e inscripción si has comprobado que no existe, también sin filtros. La firma pendiente, el documento firmado y su PDF se mantienen ligados a la misma ficha. Solo puedes preparar una inscripción de una ficha activa o en prealta; si está de baja, revisa su estado en Personas → Alumnos → Editar, sin duplicarla.",
         "En la Hoja de inscripción, revisa título, tutor, cuota y condiciones; el panel de privacidad contiene los datos legales ya rellenados. Los canales públicos son opcionales y visibles: sin canales concretos el firmante no puede elegir Sí público. El gestor puede seleccionar KOMBAX Social · perfil público del club con un toque, solo si corresponde, o escribir los canales reales. Si falta en una inscripción pendiente: Personas → Alumnos → Hoja de inscripción → Abrir para firmar → Editar canales antes de firmar y confirma la nueva versión. El enlace anterior se invalida y se firma de nuevo, sin conservar la firma no guardada. La foto interna se decide aparte.",
         "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
-        "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR."
+        "Tras guardar el diseño, Elegir alumno y emitir carnet → Revisar autorización. Registra una vez fecha y alcance del documento vigente firmado que ya conserva el club; no pide otra firma, cuenta ni PDF. Marca impresión y foto solo si están cubiertas. Si la foto no se confirma, revisa solo ese permiso; sin cuenta no hay QR.",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada."
       ],
       "checks": [
         "Comprueba si la persona ya tiene cuenta antes de crear otra.",
@@ -237,6 +238,16 @@
           "path": "web/js/ui/club-card.js",
           "line": 395,
           "sha256": "f852daa29a77fdd840a365fcd4bb0642ce3663c9b800fb1d393387675d9567f3"
+        },
+        {
+          "path": "supabase/functions/invite-email/index.ts",
+          "line": 95,
+          "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d"
+        },
+        {
+          "path": "web/js/core/team-admin-verified.js",
+          "line": 1,
+          "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f"
         }
       ],
       "review_status": "source_reviewed"
@@ -292,7 +303,8 @@
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
         "Si se habilita Carnet familiar, únicamente Dirección o Coordinación autorizadas lo gestionan desde Personas → Familias. La cuenta Familiar vinculada consulta sus propios carnets en Mi perfil → Mis carnets. Interclub no concede acceso a carnets familiares por sí mismo.",
-        "Si está disponible y tu identidad tiene permiso: Solo el alumno adulto titular vinculado puede usar su propio acceso; no se realiza desde Familia. Si ya existe un documento identificativo válido en el expediente privado, reutilízalo. El titular entra en Mi perfil → Autorizaciones deportivas y acreditación de edad → Acreditación deportiva independiente; solicita revisar ese documento o reutiliza una verificación anterior vigente. Owner verifica la evidencia. La fecha anotada o la inscripción por sí solas no acreditan la edad. No se repite la autorización de publicación."
+        "Si está disponible y tu identidad tiene permiso: Solo el alumno adulto titular vinculado puede usar su propio acceso; no se realiza desde Familia. Si ya existe un documento identificativo válido en el expediente privado, reutilízalo. El titular entra en Mi perfil → Autorizaciones deportivas y acreditación de edad → Acreditación deportiva independiente; solicita revisar ese documento o reutiliza una verificación anterior vigente. Owner verifica la evidencia. La fecha anotada o la inscripción por sí solas no acreditan la edad. No se repite la autorización de publicación.",
+        "En una preinscripción administrativa de un adulto, el personal autorizado puede dejar el correo sin rellenar; se conservan los datos obligatorios y la comprobación de duplicados. Para menores de 16 años se mantiene tutor y su correo válido. No se crea una cuenta, envía una invitación ni aprueba la solicitud automáticamente."
       ],
       "checks": [
         "Busca primero la ficha del alumno para evitar duplicados.",
@@ -431,6 +443,11 @@
           "path": "web/js/core/assist-credential-guide-20239.js",
           "line": 12,
           "sha256": "fb0b93363b1a74a0713a0a3c3d7ff009f40dfd89fcfab9dfbcb6ffb502897dfc"
+        },
+        {
+          "path": "web/js/ui/assist-member-form.js",
+          "line": 38,
+          "sha256": "af3dbd91eee7eda9c703c17c01d692c70672e19fa55fdb2fc14824bdf2036b03"
         }
       ],
       "review_status": "source_reviewed"
@@ -447,7 +464,8 @@
       "steps": [
         "Revisa las solicitudes pendientes de acceso del equipo.",
         "Aprueba la persona y asigna el rol operativo correspondiente.",
-        "Comprueba después sus ámbitos de trabajo si es Monitor."
+        "Comprueba después sus ámbitos de trabajo si es Monitor.",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada."
       ],
       "checks": [
         "Distingue una solicitud al equipo de una matrícula de alumno.",
@@ -477,6 +495,16 @@
           "path": "web/js/modules/admin.js",
           "sha256": "38c34ac4519d2995cb3a10372419aabed1ebd84b701d33b09057ca1250231d18",
           "line": 33
+        },
+        {
+          "path": "supabase/functions/invite-email/index.ts",
+          "line": 95,
+          "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d"
+        },
+        {
+          "path": "web/js/core/team-admin-verified.js",
+          "line": 1,
+          "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f"
         }
       ],
       "review_status": "source_reviewed"
@@ -839,7 +867,8 @@
         "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan.",
         "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.",
         "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
-        "Dirección, Coordinación, Secretaría o Economía con acceso financiero: Cobro puntual y Conciliar pagos son dos gestiones distintas; revisa destinatario, importe, concepto y método antes del cobro y confirma sólo el ingreso real asociado al cargo. La conciliación manual depende de su habilitación. Monitor sólo consulta sus propios pagos; no emite facturas del club."
+        "Dirección, Coordinación, Secretaría o Economía con acceso financiero: Cobro puntual y Conciliar pagos son dos gestiones distintas; revisa destinatario, importe, concepto y método antes del cobro y confirma sólo el ingreso real asociado al cargo. La conciliación manual depende de su habilitación. Monitor sólo consulta sus propios pagos; no emite facturas del club.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -864,7 +893,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         },
         {
           "path": "web/js/modules/finance-premium.js",
@@ -944,12 +973,22 @@
         {
           "path": "web/js/core/finance-corrections.js",
           "line": 2,
-          "sha256": "bdafb3b922633ed018c7ecd23bd63046b7fc89dede72d634ba6185adf187d72b"
+          "sha256": "82f6162abf3a7e985186b8dc0c3aff00d080da010b8c97478b7825101ed32f1a"
         },
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
+        },
+        {
+          "path": "web/js/core/finance-math.js",
+          "line": 1,
+          "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021"
+        },
+        {
+          "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+          "line": 1,
+          "sha256": "c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d"
         }
       ],
       "review_status": "source_reviewed"
@@ -997,7 +1036,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         },
         {
           "path": "web/js/modules/finance-premium.js",
@@ -1082,7 +1121,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         }
       ],
       "review_status": "source_reviewed"
@@ -1245,7 +1284,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1611,7 +1650,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 15,
-          "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2"
+          "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -1933,7 +1972,8 @@
       "steps": [
         "Entra en Inicio al abrir KOMBAX.",
         "Revisa tus próximas clases, avisos y situación general.",
-        "Usa los accesos directos para ir a la función que necesites."
+        "Usa los accesos directos para ir a la función que necesites.",
+        "En el acceso de Alumno o Familiar, Mi Club aparece primero en el menú lateral. Usa la misma sección desplegable; las opciones y permisos siguen dependiendo del espacio activo."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1958,6 +1998,11 @@
           "path": "web/js/modules/portal.js",
           "line": 113,
           "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+        },
+        {
+          "path": "web/js/ui/components.js",
+          "line": 242,
+          "sha256": "b2e506692f3ff7fc252ab04038bec1b4135d02406719ebdd03a0970345d42bcb"
         }
       ],
       "review_status": "source_reviewed"
@@ -2022,7 +2067,8 @@
         "Abre el recibo o justificante cuando exista un cobro registrado.",
         "Si eres titular o tutor vinculado, desde Mis pagos selecciona una cuota propia y pulsa Comunicar pago. Indica el método, fecha e importe que realmente pagaste; puedes adjuntar un justificante de hasta 5 MB si el formulario lo admite.",
         "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club.",
-        "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal."
+        "En Finanzas → Recibos y facturas o Mis pagos, abre el recibo de una cuota o un cobro puntual confirmado. La vista previa muestra el PDF premium A5 horizontal (210 × 148 mm) con logo autorizado, número, titular, concepto, fecha, medio de pago e importe. Desde la misma vista puedes descargar o imprimir las mismas páginas. El documento conserva su carácter de justificante informativo; no transforma un recibo en factura fiscal.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2051,7 +2097,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 322,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         },
         {
           "path": "web/js/modules/billing-documents.js",
@@ -2062,6 +2108,16 @@
           "path": "web/js/core/private-pdf-viewer.js",
           "line": 53,
           "sha256": "2cb0232797ac0b36383ba758433c1c28d9bfe19b1255b4be7fbfcec00854c479"
+        },
+        {
+          "path": "web/js/core/finance-math.js",
+          "line": 1,
+          "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021"
+        },
+        {
+          "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+          "line": 1,
+          "sha256": "c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d"
         }
       ],
       "review_status": "source_reviewed"
@@ -2570,7 +2626,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -2769,8 +2825,8 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 108,
-          "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287"
+          "line": 116,
+          "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e"
         },
         {
           "path": "web/js/modules/kombax-home.js",
@@ -2863,7 +2919,8 @@
         "En Mi Club → Personas / Fichas deportivas, un gestor autorizado puede crear o editar la ficha interna de un adulto sin Competidor ni cuenta. La foto deportiva privada exige función habilitada y permiso específico vigente. En el mismo editor, Descubrir muestra tres estados: Cuenta vinculada, Autorización específica y Mayoría de edad acreditada. En el mismo editor, «Registrar autorización ya existente» despliega la constancia específica sin abrir otra pantalla, con referencia privada generada automáticamente y fecha real de firma; el control junto a Foto deportiva explica los permisos independientes de ficha e imagen. si la inscripción específica ya está firmada y archivada, usa «Usar autorización firmada en la inscripción» sin repetir firma. Si falta edad, «Cómo acreditar mayoría de edad» explica la revisión de evidencia previa o documento por el titular y Owner, no un permiso nuevo del club. La vista previa de la ficha básica muestra solo los campos deportivos autorizables; no foto, edad, contacto ni historial privado. Solo cuando estén comprobados los tres, «Publicar ficha básica en Descubrir» permite publicación deliberada sin foto. En la ficha ya publicada, el QR abre únicamente el enlace público opaco de Descubrir; al retirarla queda no disponible. No se requiere identidad Competidor del alumno para el club gestor. Si la hoja de inscripción ofrece las decisiones voluntarias de ficha deportiva y sus fotos, el titular vinculado firma desde Mi perfil → Permisos de mi ficha deportiva con el código privado de 20 minutos. Tras archivar el PDF, reutiliza cada permiso desde la ficha o foto. También se conserva la vía de autorización documental previa válida, sin repetir firma. La foto pública requiere elección independiente y publicación activa. No se reutiliza el retrato del carnet privado, ni se restaura un permiso retirado. Assist guía; no firma, concede permisos ni publica.",
         "Si está habilitada la foto de la ficha interna, en Mi Club → Personas / Fichas deportivas → Ficha deportiva interna, guarda primero los datos del alumno adulto. En Foto deportiva del alumno registra la constancia de autorización escrita vigente específica de imagen privada (documento archivado o documento externo firmado, con fecha y referencia); no es necesario subir otro PDF ni pedir otra aprobación al alumno. Elige la imagen y guarda; la foto queda privada y solo el club autorizado la consulta. Una cuenta sin vínculo puede guardar la foto privada, no publicar. Para ampliar una ficha pública de miembro sin identidad Competidor, deben estar habilitadas las funciones de publicación y ampliación, existir vínculo activo, mayoría de edad acreditada por el procedimiento independiente, autorización vigente y publicación mínima comprobada. Selecciona solo foto y/o totales que estén cubiertos por el permiso escrito de publicación de Descubrir, y confirma esa constancia; no se publica el historial detallado ni se presentan los totales del club como resultados oficiales. Si revocas, cambias el retrato, la ficha, la prueba o hay caducidad, la versión anterior deja de ser visible. El titular dispone de retirada. Assist no puede conceder permisos ni publicar.",
         "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium.",
-        "Desde Perfil Media → Mi perfil → Perfil público, edita presentación, foto y banner según los permisos de la identidad; Centro de contenido → Publicar en Social permite preparar vídeo si está autorizado. El Competidor tiene Mi preparación y, cuando se habilite para su cuenta elegible, Mi alimentación y nutrición."
+        "Desde Perfil Media → Mi perfil → Perfil público, edita presentación, foto y banner según los permisos de la identidad; Centro de contenido → Publicar en Social permite preparar vídeo si está autorizado. El Competidor tiene Mi preparación y, cuando se habilite para su cuenta elegible, Mi alimentación y nutrición.",
+        "En la identidad Competidor propia, Mi alimentación y nutrición aparece en el menú y accesos rápidos solo si la función está habilitada y se confirma la elegibilidad de adulto activo titular. La comprobación no concede acceso a datos ni sustituye el consentimiento del diario. Si no aparece, no se ofrece como operativo ni se confunde con Mi preparación."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -3005,13 +3062,13 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 205,
-          "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287"
+          "line": 214,
+          "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e"
         },
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -3114,7 +3171,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -3257,7 +3314,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -3452,7 +3509,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -3505,7 +3562,8 @@
         "Escoge categoría y concepto; selecciona los alumnos, un grupo, una disciplina o todos los activos.",
         "Indica importe, periodo y vencimiento; añade observaciones si hacen falta.",
         "Revisa los destinatarios y el total antes de pulsar Crear cargos.",
-        "Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario."
+        "Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.",
+        "Assist puede sugerir destinatario por nombre, concepto e importe si son inequívocos; importes contradictorios quedan por confirmar. El gestor selecciona la persona exacta del propio club y revisa antes de confirmar. Si hay nombres indistinguibles, no se elige automáticamente ni se muestran identificadores internos."
       ],
       "checks": [
         "Comprueba destinatario, importe, concepto, fecha y método habilitado. La tarjeta requiere además la activación independiente del checkout y un vendedor preparado.",
@@ -3535,7 +3593,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
@@ -3551,6 +3609,16 @@
           "path": "web/js/modules/finance-navigation-layout.js",
           "sha256": "47af5450ba98fae3e65fc3f7675bc55e558fc58cfaced950a93ac67c88211b77",
           "line": 53
+        },
+        {
+          "path": "web/js/core/assist-conversation-flow.js",
+          "line": 48,
+          "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f"
+        },
+        {
+          "path": "web/js/ui/assist-finance-chat.js",
+          "line": 25,
+          "sha256": "d4acb70e6aedc3f868894714cfc3da507f7d0e461c4c750f367b23eb0db55523"
         }
       ],
       "review_status": "source_reviewed"
@@ -3565,7 +3633,9 @@
         "Utiliza la acción de cobro o registro de pago que tengas autorizada.",
         "Indica importe, fecha y método. Para un pago parcial, registra solo lo recibido.",
         "Confirma una sola vez y comprueba el saldo restante y el estado del pago.",
-        "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación."
+        "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación.",
+        "Para anular o condonar deuda, Assist solo propone búsqueda y motivo si se indican inequívocamente. Selecciona la cuota impagada exacta y confirma por separado; rechazar un pago no es condonar la deuda. No se elimina histórico, recibo ni pago validado, ni se genera un ingreso por condonar.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "checks": [
         "Revisa destinatario y registro exactos.",
@@ -3594,12 +3664,32 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         },
         {
           "path": "web/js/modules/oneoff-collections.js",
           "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff",
           "line": 200
+        },
+        {
+          "path": "web/js/core/assist-conversation-flow.js",
+          "line": 77,
+          "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f"
+        },
+        {
+          "path": "web/js/ui/assist-fee-void.js",
+          "line": 23,
+          "sha256": "1099a6960dd887099f90883068507abb1f256decbd057da3d3f5a32cfccc3a00"
+        },
+        {
+          "path": "web/js/core/finance-math.js",
+          "line": 1,
+          "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021"
+        },
+        {
+          "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+          "line": 1,
+          "sha256": "c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d"
         }
       ],
       "review_status": "source_reviewed"
@@ -3643,7 +3733,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         }
       ],
       "review_status": "source_reviewed"
@@ -3660,7 +3750,8 @@
         "Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.",
         "En la cola manual habilitada, una referencia comunicada por el cliente no acredita el abono. Comprueba en tu banco el importe exacto, escribe la referencia comprobada y confirma explícitamente; el panel no se conecta al banco. Los programados y pagados no admiten confirmación.",
         "Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción.",
-        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "checks": [
         "Comprueba club activo, rol y método de pago.",
@@ -3689,7 +3780,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         },
         {
           "path": "web/js/modules/manual-reconciliation.js",
@@ -3700,6 +3791,16 @@
           "path": "web/js/modules/finance-navigation-layout.js",
           "sha256": "47af5450ba98fae3e65fc3f7675bc55e558fc58cfaced950a93ac67c88211b77",
           "line": 53
+        },
+        {
+          "path": "web/js/core/finance-math.js",
+          "line": 1,
+          "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021"
+        },
+        {
+          "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+          "line": 1,
+          "sha256": "c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d"
         }
       ],
       "review_status": "source_reviewed"
@@ -3746,7 +3847,7 @@
         {
           "path": "web/js/modules/finance.js",
           "line": 160,
-          "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a"
+          "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5"
         },
         {
           "path": "web/js/modules/finance-expenses.js",
@@ -3908,7 +4009,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -3973,7 +4074,8 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
-        "Las tarjetas DEMO incluyen una práctica local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. Los ejemplos escogidos (información general, disponibilidad, tallas o entrega) se recuperan en la misma pestaña y cuenta durante un máximo de dos horas, incluso al recargar. En Mis consultas o Mensajería se distinguen del chat real y se pueden borrar uno a uno o todos. El texto libre no se conserva ni se envía al vendedor; sin cuenta la práctica es volátil y cambiar identidad o cuenta elimina el historial. Una ficha publicada y consultable admite conversaciones auténticas sin depender de activar cobros por Stripe."
+        "Las tarjetas DEMO incluyen una práctica local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. Los ejemplos escogidos (información general, disponibilidad, tallas o entrega) se recuperan en la misma pestaña y cuenta durante un máximo de dos horas, incluso al recargar. En Mis consultas o Mensajería se distinguen del chat real y se pueden borrar uno a uno o todos. El texto libre no se conserva ni se envía al vendedor; sin cuenta la práctica es volátil y cambiar identidad o cuenta elimina el historial. Una ficha publicada y consultable admite conversaciones auténticas sin depender de activar cobros por Stripe.",
+        "Al abrir un producto, se comprueba su ficha pública actual y la identidad activa. Si ya no está disponible, no se ofrecen compra ni mensajes; la práctica DEMO sigue separada de una consulta real."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -4005,7 +4107,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "47ab5bc4f52c6058c55055af117e5a97a574c989ce772d8cf19c4c76b726ae66",
+          "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
           "line": 2
         },
         {
@@ -4128,7 +4230,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -4192,7 +4294,8 @@
         "Si está habilitada la Mesa de combate profesional, Events → Mesa de combate muestra solo eventos autorizados. En el centro o detalle interno, Abrir mesa del evento aparece únicamente con permiso del evento; nunca valida automáticamente resultados.",
         "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa.",
         "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. También puedes abrir el reloj local desde Mis Eventos → Centro del evento → Cronómetro de asaltos.",
-        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo."
+        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
+        "En Mis Eventos → Centro del evento, la entrada a Entradas y Ticketing es única; la lista de activación conserva su estado sin duplicar la acción. El control deportivo y la acreditación siguen independientes de la venta de entradas."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -4215,7 +4318,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -4300,7 +4403,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -4397,8 +4500,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2",
-          "line": 631
+          "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
+          "line": 635
         },
         {
           "path": "web/js/core/assist-grounded.js",
@@ -4458,7 +4561,7 @@
         {
           "path": "web/js/ui/assist-fee-void.js",
           "line": 7,
-          "sha256": "33cd7fc8f25a1ece162bb3350137c6ee5cd2bdb841162f90e2fe3e1c960d9cbd"
+          "sha256": "1099a6960dd887099f90883068507abb1f256decbd057da3d3f5a32cfccc3a00"
         },
         {
           "path": "web/js/core/assist-event-draft.js",
@@ -4649,7 +4752,7 @@
         },
         {
           "path": "web/js/modules/showcase-public.js",
-          "sha256": "47ab5bc4f52c6058c55055af117e5a97a574c989ce772d8cf19c4c76b726ae66",
+          "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
           "line": 2
         },
         {
@@ -4701,8 +4804,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 639,
-          "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2"
+          "line": 643,
+          "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d"
         },
         {
           "path": "web/js/ui/round-timer.js",
@@ -4716,8 +4819,8 @@
         },
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 205,
-          "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287"
+          "line": 214,
+          "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e"
         },
         {
           "path": "web/js/modules/dashboard-catalog.js",
@@ -4742,7 +4845,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"

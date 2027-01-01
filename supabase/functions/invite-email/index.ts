@@ -91,7 +91,9 @@ Deno.serve(async(req:Request)=>{
   const updateEmailState=async(status:string,error:string|null)=>isFederation
     ?callerRpc(base,key,bearer,'app_kombax_federation_invitation_email_state_v200',{p_invitation_id:invitationId,p_status:status,p_error:error})
     :callerRpc(base,key,bearer,'app_kombax_invitacion_email_estado_v059',{p_invitacion_id:invitationId,p_estado:status==='sent'?'enviado':status==='error'?'error':'pendiente',p_error:error});
-  if(student&&(!Number.isFinite(Date.parse(String(invite.expira_en||'')))||Date.parse(String(invite.expira_en))<=Date.now()))return json(409,{ok:false,error:'invite_expired'});
+  // Every authorized payload RPC returns a timestamptz expiry; fail closed before any provider or tracking call.
+  const expiresAt=Date.parse(String(invite.expira_en||''));
+  if(!Number.isFinite(expiresAt)||expiresAt<=Date.now())return json(409,{ok:false,error:'invite_expired'});
   const recipientStatus=invitationRecipientStatus(invite.email);
   if(recipientStatus!=='ok'&&!(recipientStatus==='test'&&controlledTestRecipient(invite.email,base,web)))return json(422,{ok:false,error:'invite_recipient_reserved'});
   let attemptId='',serviceKey='',serviceBearer='';

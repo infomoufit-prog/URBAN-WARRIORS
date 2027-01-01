@@ -229,6 +229,7 @@ export function shell(navItems,active,mobileItems=[]){
   let resourcesOpen=['resources','guides','consulting'].includes(active);try{const saved=localStorage.getItem('uw2_resources_nav_open');if(!resourcesOpen&&(saved==='1'||saved==='0'))resourcesOpen=saved==='1';}catch{}
   let resourceSection='usage';try{resourceSection=sessionStorage.getItem('kx_resource_section')||'usage';}catch{}
   const staffClubAhead=Boolean(s?.club_id&&['direccion','coordinacion','secretaria','economia','comunicacion','monitor'].includes(s?.rol));
+  const clubAhead=staffClubAhead||Boolean(s?.club_id&&['alumno','familia'].includes(s?.rol));
   const clubAccordion=s?.club_id?`<details class="club-nav-accordion ${clubOpen?'is-open':''}" id="club-nav-accordion" ${clubOpen?'open':''}>
           <summary><span class="club-nav-icon">${icon('dojo',{size:20})}</span><span class="club-nav-copy"><b>${esc(t('navigation.products.myClub'))}</b><small>${esc(staffClubAhead?[s?.club?.nombre||t('common.app.activeClub'),rolesLabel([s?.rol])].join(' · '):s?.club?.nombre||t('common.app.activeClub'))}</small></span><span class="club-nav-chevron">${icon('chevronRight',{size:17})}</span></summary>
           <div class="club-nav-panel">${clubHtml}</div>
@@ -241,8 +242,8 @@ export function shell(navItems,active,mobileItems=[]){
       ${multiClubSpace&&s?.support_mode?`<button type="button" class="btn btn-ghost kx-club-space-sidebar" data-kx-club-space-select aria-label="Cambiar rol en este club">${icon('layers',{size:17})}<span>Espacio: ${esc(clubSpaceTitle)}</span>${icon('chevronDown',{size:16})}</button>`:''}
       <nav class="nav-list" aria-label="${esc(t('common.accessibility.mainNavigation'))}">
         <div class="nav-section nav-section-global">KOMBAX</div>
-        <div class="nav-global">${staffClubAhead?renderDirectGlobal(directGlobalIds.filter(id=>id!=='social'))+clubAccordion+renderDirectGlobal(['social'])+eventsAccordion+showcaseAccordion+renderDirectGlobal(['discover','conversations']):globalHtml}</div>
-        ${staffClubAhead?'':clubAccordion}
+        <div class="nav-global">${clubAhead?renderDirectGlobal(directGlobalIds.filter(id=>id!=='social'))+clubAccordion+renderDirectGlobal(['social'])+eventsAccordion+showcaseAccordion+renderDirectGlobal(['discover','conversations']):globalHtml}</div>
+        ${clubAhead?'':clubAccordion}
         <details class="kx-sidebar-resources kx-sidebar-help-footer" id="kx-resources-nav" data-product-nav="resources" ${resourcesOpen?'open':''}>
           <summary><span class="kx-resources-icon">${icon('sparkles',{size:18})}</span><span class="kx-resources-label"><b>${esc(t('navigation.routes.help'))}</b><small>${esc(t('prepilot.resources'))}</small></span><span class="kx-resources-chevron">${icon('chevronRight',{size:17})}</span></summary>
           <div class="kx-sidebar-resources-panel">

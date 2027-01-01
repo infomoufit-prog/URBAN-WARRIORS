@@ -1,0 +1,915 @@
+{
+  "build": 20253,
+  "previous_build": 20252,
+  "review_base": "2889d3e818a469d0569fde961e2b4996268f197b",
+  "source_review": {
+    "nutrition_b4": "c6e51f0eb8f17261b4ad52c0de9933c4e53dce07",
+    "events_d2": "22631f943d84dc1bc4eb3b2528c922911ff20331",
+    "showcase": "bcbe53df04b459e97a814b0ec0af3c870727111d",
+    "assist_navigation": "5ba899942060ca481a4f97deb34402d91e67da9a",
+    "finance_invite": "7e34eb672f33747b702c0d7408c95ea98be5f2b3",
+    "pwa_guide_cache": "e39a06f86ef7fd58e153d8d9a1487e35d1c95117"
+  },
+  "scope": "Review-only corrective QA cycle: role-bound navigation, minimal read-only nutrition eligibility, closure of legacy waived debt projections with history preserved, invitation expiry, Showcase fresh exact detail and context, one event ticketing action, conservative Assist suggestions, optional administrative adult email, and build-qualified PWA guide cache. No new capability activation, no real payments/messages, no broad age or photo changes. Two independently reviewed operator-only backend corrections are not automatic migrations; all original SQL and gates unchanged. Physical PWA/audio/actual camera or real commerce remain separate acceptance.",
+  "local_review_evidence": {
+    "invariant_checks": 443,
+    "original_sql_exact": 1066,
+    "new_review_sql_exact": 5,
+    "immutable_default_capabilities": 110,
+    "i18n_master_keys": 2141,
+    "i18n_active_refs": 1349,
+    "i18n_enabled_locales": 8,
+    "i18n_warnings": 0,
+    "r79_candidates": 5382,
+    "r79_unresolved": 0,
+    "knowledge_checks": 3552,
+    "assist_context": 562,
+    "assist_contract": 225,
+    "mirror_files": 1216,
+    "javascript_files": 878,
+    "imports": 3232,
+    "finance_native_pg_assertions": 53,
+    "finance_pglite_assertions": 53,
+    "nutrition_eligibility_sql": 26,
+    "invitation_expiry_assertions": 84,
+    "independent_review": "multiple exact actual browser and synthetic SQL, separate external security review no new concrete exploit; see source commits and review docs",
+    "full_exact_ci_production_build": "pending on final exact candidate",
+    "focused_combined_browser": {
+      "pwa_update_offline": 2,
+      "navigation_eight_roles": 4,
+      "assist_turns": 244,
+      "showcase_exact_detail": 4,
+      "closed_fee_legacy_projection": 4,
+      "nutrition_sidebar_views": 6,
+      "nutrition_browser_sql_assertions": 276,
+      "event_center_views": 4,
+      "event_ticketing_states_per_view": 3
+    },
+    "focused_combined_status": "all seven actual suites exit0; no provider/network or production actions"
+  },
+  "operator_preflight": {
+    "nutrition_eligibility": {
+      "review_sql": "docs/review/nutrition-competitor-eligibility-20253_REVIEW.sql",
+      "rollback": "docs/review/nutrition-competitor-eligibility-20253_ROLLBACK.sql",
+      "plan": "docs/review/nutrition-competitor-eligibility-20253_PLAN.md",
+      "required": "Exact live helper function hashes and ACL, absent new RPC, authenticated-only EXECUTE, no new data or gate; verify before front-end."
+    },
+    "finance_projection": {
+      "preflight_sql": "supabase/deploy/core_2027_finance_exempt_projection_20253_PREFLIGHT_READONLY.sql",
+      "review_sql": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+      "rollback": "supabase/rollbacks/core_2027_finance_exempt_projection_20253_rollback_REVIEW.sql",
+      "plan": "docs/07_QA_AUDITS/KX-20253-FINANCE-EXEMPT-PROJECTION-REVIEW.md",
+      "required": "Both original exact view hashes, no conflicting history, unchanged ACL/OIDs/columns/security_invoker/dependents; transaction and readback; no underlying record mutation."
+    },
+    "invite_email": {
+      "prior_sha256": "b499b768215f3792dcbcc362d1d74a9c8ec405854085ed940c967f965934cd67",
+      "intended_sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d",
+      "prior_version": 17,
+      "verify_jwt": true,
+      "import_map": false,
+      "plan": "docs/07_QA_AUDITS/KX-20253-INVITATION-EXPIRY-REVIEW.md",
+      "required": "Preserve active exact live JWT/import map, no real send; verify exact source, deploy approved operator only, read back exact bytes."
+    }
+  },
+  "edge_source_closures": {
+    "health": [
+      {
+        "path": "supabase/functions/health/index.ts",
+        "sha256": "438c950f10c5c1f83099d133e1152e0dba87ba04cd1ed2d07becf01625e6fe0d",
+        "git_blob": "bede2c57ee2c691c98f5672eff1300e0a22e48cd"
+      }
+    ],
+    "kombax-usage-help": [
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
+        "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
+        "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "f9fe22b72e002b8ba734d7ccf045650c2576ca15616655233bd09b2d7ce03828",
+        "git_blob": "db6166c7558127bd96d374b5dd619c8357b8d935"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/index.ts",
+        "sha256": "ad8f429ad995326adfe6e48e959a6a0bde02e47b72b40d377721604883bdc8ef",
+        "git_blob": "16e37c9c92140dd4b36481f4ca0fd7c544893b6f"
+      }
+    ],
+    "kombax-assist-r38": [
+      {
+        "path": "supabase/functions/_shared/assist-authorized-context.mjs",
+        "sha256": "689fb681398bdd3e4908f3ccf0189c52c4d4ecd513b9c345478a1141bc77ed38",
+        "git_blob": "f840290cdd13307e65b9276d349a3d745f27df95"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-resume-token.mjs",
+        "sha256": "d1052838824443bfb7aaa724a63948725c8af0c97a62918756bda517ffae4c86",
+        "git_blob": "14cb48e0872077d9d3a81c7e8f5abd8177ea8b9d"
+      },
+      {
+        "path": "supabase/functions/_shared/migration-aggregate.mjs",
+        "sha256": "46b5af48576fa0cf65b187f7ebe5f150a79b56c1d0e495c99b9aff4e9f1f9706",
+        "git_blob": "e4911a5edfa5a9f5c179be6da9dbb77e2c14db7b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
+        "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
+        "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "f9fe22b72e002b8ba734d7ccf045650c2576ca15616655233bd09b2d7ce03828",
+        "git_blob": "db6166c7558127bd96d374b5dd619c8357b8d935"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/index.ts",
+        "sha256": "34c1ebdeb32d09f9665fc92a3009276093e3321206fce40170760dc8503f9595",
+        "git_blob": "ca273787b0e4a3c72c5c16f31900cc711d412297"
+      }
+    ],
+    "kombax-owner-agents-r105": [
+      {
+        "path": "supabase/functions/_shared/owner-insights-r278.js",
+        "sha256": "0e87c7594a715feec3141cad2cd5c7c44926ec038a2dc922e205df5e09b0de79",
+        "git_blob": "45290f2af2f657b782884bc0c78c32d469341258"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-knowledge-r278.ts",
+        "sha256": "30aa3bcf5112441d54f70b1c6571b9f46aea76a5db9c9e84e6fbfd26fa4fb060",
+        "git_blob": "a3bca444f6b78916af9f470258941db8ef120752"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-master-r278.json",
+        "sha256": "92764aa9a9103bf7000db882cfd8688b6c7a57d5b70cfd71c08ddbfd2eff2767",
+        "git_blob": "3fed53462234833d7ccee9ff28322f62ddc4b02f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
+        "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+      },
+      {
+        "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
+        "sha256": "6fdd41727e4e12d4ccf59e2774c9dc0fa22107720067c184082bd44445e98686",
+        "git_blob": "d9467b596e0c3d7c40e167a4e816a323c6db0f43"
+      }
+    ],
+    "directory-web-portrait-v1": [
+      {
+        "path": "supabase/functions/directory-web-portrait-v1/index.ts",
+        "sha256": "228163b06fd852833a86d8ccb1337abc2f37e0f40062fc709204a7086b151ba3",
+        "git_blob": "d180cd6e32c23c849cdc26b226ce222e75b4c1c2"
+      },
+      {
+        "path": "supabase/functions/directory-web-portrait-v1/sanitize.mjs",
+        "sha256": "4818e1b26e3d549dd03e163c6f661e4dd4bf2a6c95d790f55416e1b3d0156aeb",
+        "git_blob": "d0b0c92e5adeb4432dfd692eed37b29dba372092"
+      },
+      {
+        "path": "supabase/functions/directory-web-portrait-v1/transport.mjs",
+        "sha256": "dd810374a28ffcec0c48d27453dbe0e7fb5dfbe4bf14ef2ba79f04ffbc2f16fc",
+        "git_blob": "53880bd3e873132349f6ae3838786b9f94a756ea"
+      }
+    ],
+    "invite-email": [
+      {
+        "path": "supabase/functions/invite-email/index.ts",
+        "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d",
+        "git_blob": "78851c4ef36bdb08966fbefbf4eadd3c4e5de02b"
+      }
+    ]
+  },
+  "changed_files": [
+    {
+      "path": ".github/workflows/kx-integration-20253-review.yml",
+      "sha256": "7b3b6cdf3ff0dd22a7a3fd4d6398a6267b8a61e75b3c8636d3376e7048ecf59b",
+      "git_blob": "b513fb0d0d95d5983ae11b4a274add881600a0ca"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "b28c85cbd666ec6b8a0776c827e059579a324e98c7cab605ccf2a5b1e8b2da77",
+      "git_blob": "e7fe8576757c2ae591e13a5fba212617d825ed9b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
+      "sha256": "4cd2a8141b1d5660f32d9a306764daae78e15a2a40170455b0e7937494a9048a",
+      "git_blob": "379ae94ce4520a26869c872d7b086c54831ad58f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-r272.json",
+      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
+      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+    },
+    {
+      "path": "android/app/src/main/assets/www/child-safety.html",
+      "sha256": "7a3af26e74e7da9f1694b7e3c438c25c6fc8fd78f41fa42dd47ee2a3b4a61b3b",
+      "git_blob": "cb597df3e853d7272af685e6d2dd19dc3de23f94"
+    },
+    {
+      "path": "android/app/src/main/assets/www/config.js",
+      "sha256": "9cf6905447adfd1d425c46f464f43858ce3ff9e0166311ba8efd5726786a7528",
+      "git_blob": "54a1f77608e121b1cc5b58b5ce8cfda7d25c0f7f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/kombax-premium.css",
+      "sha256": "9cf4f5f5a4540316e11d802a15111e10cbbe43321702372f39edd3b3190c9d43",
+      "git_blob": "85c6c000ea5c7cf39592bb84e0f281c676ba59c0"
+    },
+    {
+      "path": "android/app/src/main/assets/www/delete-account.html",
+      "sha256": "f35602ec560576cba09440f0874b434e9194c0b1879e8c2965b05935079eadbd",
+      "git_blob": "bf5fd5bad703d82b2ae9efd9a710e1028055687e"
+    },
+    {
+      "path": "android/app/src/main/assets/www/directorio-deportivo.html",
+      "sha256": "a5f8a8137265dfed82c8d0cf7cffca4c561dad46975db3d31a64a41a1b80b541",
+      "git_blob": "069e0b46facd392b3774a78742efacd2c61ebd38"
+    },
+    {
+      "path": "android/app/src/main/assets/www/event-workspace.html",
+      "sha256": "d1bef62b11f986aed1915543d53590afef9149db37745986b183349f570a3f87",
+      "git_blob": "e63f22985846994c26242476437e5584e76f148f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/index.html",
+      "sha256": "c9824f86e96397748ff8c658d957d1f0501525d872c12de45c234f6da29c1c55",
+      "git_blob": "d43ef43659227393641dcad633cf24276d77347b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/assist-context-route-guide.js",
+      "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244",
+      "git_blob": "af53f99da1cd50323ff0afdf0a5a3a4a6d079fbb"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/assist-conversation-flow.js",
+      "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f",
+      "git_blob": "ab60620f19c827cdee16ba121504f043ac2a8c69"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/finance-corrections.js",
+      "sha256": "82f6162abf3a7e985186b8dc0c3aff00d080da010b8c97478b7825101ed32f1a",
+      "git_blob": "d46d0dd5dd3037105abe049281b3fcfc47036892"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/finance-math.js",
+      "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021",
+      "git_blob": "a6c1f62bfb675b3f996e2876c550175dce9f6ec8"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/team-admin-verified.js",
+      "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f",
+      "git_blob": "d80834b42a2e6ecddb72f6dcbc56736795ed22aa"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/assist-context-route-copy.js",
+      "sha256": "d41663621c9642c530fdd56b95e4b49b2c6fafc497ff23210fc0d3d49c1fe043",
+      "git_blob": "175900b95846cadcd618cb099c52fefcf603958a"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/assist-fee-void-copy.js",
+      "sha256": "3e4226812586af16bb3654a91c981d90c590aa279a9f52081823b5e4b95b1fc5",
+      "git_blob": "b2665a7ad87c1283c6a753de084b1c9ffa5d3c60"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/assist-finance-chat-copy.js",
+      "sha256": "8c632c7a8c29b7f5392d649d8ea63c3dc9d5fca16572ac6a38131a2921f463f6",
+      "git_blob": "d2eb5d5fa02b6cb1b3736b604cc531a5e3f2aefb"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/finance.js",
+      "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5",
+      "git_blob": "17ec54129a5910f03fbd9a0bf7d0419307b4ac38"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/kombax-events.js",
+      "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369",
+      "git_blob": "67efcbda9b58dda15761f1c1e89af4fecd9ddf90"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/managed-profile-hub.js",
+      "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e",
+      "git_blob": "b0c2e1919fa579e14d951467bcc274d78db67b4f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/showcase-public.js",
+      "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
+      "git_blob": "245ec600d35933ea915cab2a7f299c9fe4df4313"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/assist-fee-void.js",
+      "sha256": "1099a6960dd887099f90883068507abb1f256decbd057da3d3f5a32cfccc3a00",
+      "git_blob": "131e2d8fabcdcf50d6096513c872c805a8a11d34"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/assist-finance-chat.js",
+      "sha256": "d4acb70e6aedc3f868894714cfc3da507f7d0e461c4c750f367b23eb0db55523",
+      "git_blob": "996ce81912e3204f51e3fc397712487130f2f5c4"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/assist-member-form.js",
+      "sha256": "af3dbd91eee7eda9c703c17c01d692c70672e19fa55fdb2fc14824bdf2036b03",
+      "git_blob": "ed50a09fad5cc5046d597b5a24c82732eacca57b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/components.js",
+      "sha256": "b2e506692f3ff7fc252ab04038bec1b4135d02406719ebdd03a0970345d42bcb",
+      "git_blob": "dd67150f83804384c838398d7f55e1a5361dc5d6"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/usage-help.js",
+      "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
+      "git_blob": "f41b2301d391a8441bdd247021338e872d3ecae4"
+    },
+    {
+      "path": "android/app/src/main/assets/www/privacy.html",
+      "sha256": "0f6e7d3a15eff521edadea95cd7591b2086c63da5e20a0bfa0b285bd629ea69c",
+      "git_blob": "098b8dd6a4e66c4cb657c0b4cc5c0044040661e5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/service-worker.js",
+      "sha256": "718ab545748bdd3c0578075cc30d7c1817de460794ba7590310c4bed660dc53c",
+      "git_blob": "8c1f20a3c5248dfa2df650ce50450d76676bfe49"
+    },
+    {
+      "path": "android/app/src/main/assets/www/terms.html",
+      "sha256": "3969249ff3e08a2812d9f466cea447bd6e695fcc0f6b979a1e3ec0348d542be0",
+      "git_blob": "ce0d293aaee68ace3d7adec874fac9fcc26fff79"
+    },
+    {
+      "path": "android/app/src/main/java/com/urbanwarriors/app/MainActivity.java",
+      "sha256": "f5e2a1321e97a17fdc66fe432f4b93fb0f66072fb19e7df90e12b5d925866aff",
+      "git_blob": "081b19fcf56f1584998245bd0cfb0456736a18a9"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-master-r278.json",
+      "sha256": "4cd2a8141b1d5660f32d9a306764daae78e15a2a40170455b0e7937494a9048a",
+      "git_blob": "379ae94ce4520a26869c872d7b086c54831ad58f"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-r272.json",
+      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
+      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+    },
+    {
+      "path": "dist/child-safety.html",
+      "sha256": "7a3af26e74e7da9f1694b7e3c438c25c6fc8fd78f41fa42dd47ee2a3b4a61b3b",
+      "git_blob": "cb597df3e853d7272af685e6d2dd19dc3de23f94"
+    },
+    {
+      "path": "dist/config.js",
+      "sha256": "9cf6905447adfd1d425c46f464f43858ce3ff9e0166311ba8efd5726786a7528",
+      "git_blob": "54a1f77608e121b1cc5b58b5ce8cfda7d25c0f7f"
+    },
+    {
+      "path": "dist/css/kombax-premium.css",
+      "sha256": "9cf4f5f5a4540316e11d802a15111e10cbbe43321702372f39edd3b3190c9d43",
+      "git_blob": "85c6c000ea5c7cf39592bb84e0f281c676ba59c0"
+    },
+    {
+      "path": "dist/delete-account.html",
+      "sha256": "f35602ec560576cba09440f0874b434e9194c0b1879e8c2965b05935079eadbd",
+      "git_blob": "bf5fd5bad703d82b2ae9efd9a710e1028055687e"
+    },
+    {
+      "path": "dist/directorio-deportivo.html",
+      "sha256": "a5f8a8137265dfed82c8d0cf7cffca4c561dad46975db3d31a64a41a1b80b541",
+      "git_blob": "069e0b46facd392b3774a78742efacd2c61ebd38"
+    },
+    {
+      "path": "dist/event-workspace.html",
+      "sha256": "d1bef62b11f986aed1915543d53590afef9149db37745986b183349f570a3f87",
+      "git_blob": "e63f22985846994c26242476437e5584e76f148f"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "c9824f86e96397748ff8c658d957d1f0501525d872c12de45c234f6da29c1c55",
+      "git_blob": "d43ef43659227393641dcad633cf24276d77347b"
+    },
+    {
+      "path": "dist/js/core/assist-context-route-guide.js",
+      "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244",
+      "git_blob": "af53f99da1cd50323ff0afdf0a5a3a4a6d079fbb"
+    },
+    {
+      "path": "dist/js/core/assist-conversation-flow.js",
+      "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f",
+      "git_blob": "ab60620f19c827cdee16ba121504f043ac2a8c69"
+    },
+    {
+      "path": "dist/js/core/finance-corrections.js",
+      "sha256": "82f6162abf3a7e985186b8dc0c3aff00d080da010b8c97478b7825101ed32f1a",
+      "git_blob": "d46d0dd5dd3037105abe049281b3fcfc47036892"
+    },
+    {
+      "path": "dist/js/core/finance-math.js",
+      "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021",
+      "git_blob": "a6c1f62bfb675b3f996e2876c550175dce9f6ec8"
+    },
+    {
+      "path": "dist/js/core/team-admin-verified.js",
+      "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f",
+      "git_blob": "d80834b42a2e6ecddb72f6dcbc56736795ed22aa"
+    },
+    {
+      "path": "dist/js/i18n/assist-context-route-copy.js",
+      "sha256": "d41663621c9642c530fdd56b95e4b49b2c6fafc497ff23210fc0d3d49c1fe043",
+      "git_blob": "175900b95846cadcd618cb099c52fefcf603958a"
+    },
+    {
+      "path": "dist/js/i18n/assist-fee-void-copy.js",
+      "sha256": "3e4226812586af16bb3654a91c981d90c590aa279a9f52081823b5e4b95b1fc5",
+      "git_blob": "b2665a7ad87c1283c6a753de084b1c9ffa5d3c60"
+    },
+    {
+      "path": "dist/js/i18n/assist-finance-chat-copy.js",
+      "sha256": "8c632c7a8c29b7f5392d649d8ea63c3dc9d5fca16572ac6a38131a2921f463f6",
+      "git_blob": "d2eb5d5fa02b6cb1b3736b604cc531a5e3f2aefb"
+    },
+    {
+      "path": "dist/js/modules/finance.js",
+      "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5",
+      "git_blob": "17ec54129a5910f03fbd9a0bf7d0419307b4ac38"
+    },
+    {
+      "path": "dist/js/modules/kombax-events.js",
+      "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369",
+      "git_blob": "67efcbda9b58dda15761f1c1e89af4fecd9ddf90"
+    },
+    {
+      "path": "dist/js/modules/managed-profile-hub.js",
+      "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e",
+      "git_blob": "b0c2e1919fa579e14d951467bcc274d78db67b4f"
+    },
+    {
+      "path": "dist/js/modules/showcase-public.js",
+      "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
+      "git_blob": "245ec600d35933ea915cab2a7f299c9fe4df4313"
+    },
+    {
+      "path": "dist/js/ui/assist-fee-void.js",
+      "sha256": "1099a6960dd887099f90883068507abb1f256decbd057da3d3f5a32cfccc3a00",
+      "git_blob": "131e2d8fabcdcf50d6096513c872c805a8a11d34"
+    },
+    {
+      "path": "dist/js/ui/assist-finance-chat.js",
+      "sha256": "d4acb70e6aedc3f868894714cfc3da507f7d0e461c4c750f367b23eb0db55523",
+      "git_blob": "996ce81912e3204f51e3fc397712487130f2f5c4"
+    },
+    {
+      "path": "dist/js/ui/assist-member-form.js",
+      "sha256": "af3dbd91eee7eda9c703c17c01d692c70672e19fa55fdb2fc14824bdf2036b03",
+      "git_blob": "ed50a09fad5cc5046d597b5a24c82732eacca57b"
+    },
+    {
+      "path": "dist/js/ui/components.js",
+      "sha256": "b2e506692f3ff7fc252ab04038bec1b4135d02406719ebdd03a0970345d42bcb",
+      "git_blob": "dd67150f83804384c838398d7f55e1a5361dc5d6"
+    },
+    {
+      "path": "dist/js/ui/usage-help.js",
+      "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
+      "git_blob": "f41b2301d391a8441bdd247021338e872d3ecae4"
+    },
+    {
+      "path": "dist/privacy.html",
+      "sha256": "0f6e7d3a15eff521edadea95cd7591b2086c63da5e20a0bfa0b285bd629ea69c",
+      "git_blob": "098b8dd6a4e66c4cb657c0b4cc5c0044040661e5"
+    },
+    {
+      "path": "dist/service-worker.js",
+      "sha256": "718ab545748bdd3c0578075cc30d7c1817de460794ba7590310c4bed660dc53c",
+      "git_blob": "8c1f20a3c5248dfa2df650ce50450d76676bfe49"
+    },
+    {
+      "path": "dist/terms.html",
+      "sha256": "3969249ff3e08a2812d9f466cea447bd6e695fcc0f6b979a1e3ec0348d542be0",
+      "git_blob": "ce0d293aaee68ace3d7adec874fac9fcc26fff79"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-20253-FINANCE-EXEMPT-PROJECTION-REVIEW.md",
+      "sha256": "4292fa0749ed99492595148814bc8e75233bc707c08fe28ef9e8a3a34622c7ea",
+      "git_blob": "6722844b0ed5ed7d30fd7528b85b18fa4d011c83"
+    },
+    {
+      "path": "docs/07_QA_AUDITS/KX-20253-INVITATION-EXPIRY-REVIEW.md",
+      "sha256": "1721d0afe2febb13c2755136d8c4b9274dbfccf27f17958f8d6fc4b34bfe9ee7",
+      "git_blob": "e34115a9a066f8c35ed28207a15167f0d174ddf4"
+    },
+    {
+      "path": "docs/AUDITORIA_MODULOS_R278.json",
+      "sha256": "a7e61dbd18999076291289f05ba6fa875f3b3a50c57640062fedf09a9126c939",
+      "git_blob": "c199fa05cb1660cd849f1836d2303a59612812d8"
+    },
+    {
+      "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
+      "sha256": "46d7f4bb2f67a5f0a12fe1b0d3a39962a8b191ac223662e2a301e1b0af1d5473",
+      "git_blob": "db4163dc0a6541bd36738d837c0e52e27b17737b"
+    },
+    {
+      "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
+      "sha256": "89d177bc8f6ed6790b69ec52da3ea73af8ae00218a0b4533d62718553d91f624",
+      "git_blob": "7daa2eaba6908d81e054ed5281f862c0b833e3b9"
+    },
+    {
+      "path": "docs/review/nutrition-competitor-eligibility-20253_PLAN.md",
+      "sha256": "a89b08ae4320951c14cf201064ce3519a9271eb0135671236a6147d1c8f7ea2a",
+      "git_blob": "13f9903017264bc6c63121a39f9b5abe46e29310"
+    },
+    {
+      "path": "docs/review/nutrition-competitor-eligibility-20253_REVIEW.sql",
+      "sha256": "c4e8325463ffa430970fcc2562199d252cd7719486255ced1d5f7e1a7509bcf9",
+      "git_blob": "1f20358924674c8bd2ee3edc6050ad9472099ffc"
+    },
+    {
+      "path": "docs/review/nutrition-competitor-eligibility-20253_ROLLBACK.sql",
+      "sha256": "c2e40e4b53dbc4b5e0d41c56b25b2f03105b9268b03dda3631a819942344b958",
+      "git_blob": "f99b6d1bca374950b86aa97e889760049ae25522"
+    },
+    {
+      "path": "docs/review/pwa-assist-guide-build-20253.md",
+      "sha256": "35f9d85a5f59f59efff22e34ea8e41f29cfcc4b77385245aed42d7dacbc6b13c",
+      "git_blob": "2e2cd4ad89342173a165f070b36539a6d9714bc1"
+    },
+    {
+      "path": "docs/review/showcase-public-detail-context-20253.md",
+      "sha256": "9e5181cb4073c19d987c700009f032107d8c853ec4a5d6821d528b278dc9e48a",
+      "git_blob": "5120186b1ff1f4f79a77a9dbaf2970bd11d1ec4c"
+    },
+    {
+      "path": "package.json",
+      "sha256": "66c91be5c1a96344854212b8414369b1262dc9666aed7dd232a01f19c23ef105",
+      "git_blob": "0f099756a806fc3587343f8ce39abdfe60f0baee"
+    },
+    {
+      "path": "scripts/fixtures/finance-exempt-projection-20253-viewdefs.json",
+      "sha256": "d61a62db1b379323837583deb9c2f0ac8368053c477517f0818ba3c7c3158f05",
+      "git_blob": "711c249159462d6166d14a0068e197a0d63cd185"
+    },
+    {
+      "path": "scripts/fixtures/nutrition-20236-pglite.mjs",
+      "sha256": "1b05d5763d60bf910ef9fa7b8705a5cac4210d5a3b3fece0f6accd7fa4d9f80b",
+      "git_blob": "3397596c0e1493d663acd59e5ab34a47def14ba1"
+    },
+    {
+      "path": "scripts/test-assist-context-route-20251-browser.cjs",
+      "sha256": "b27dca25106b3eedc341d9bc35160ea82ed7f4cce3f33b4e06bceacb6ef41d48",
+      "git_blob": "2982e1172fe5693a4b323311f2a2f9df9e1dd5a5"
+    },
+    {
+      "path": "scripts/test-assist-context-route-20251.mjs",
+      "sha256": "c41ae99b0801912a0a64873d2ea2ee1bbe7e3ffdd3495fa0b011c517810d7194",
+      "git_blob": "c01fba60fdfe0d745af6b1188abf586ee0dd1e64"
+    },
+    {
+      "path": "scripts/test-assist-conversation-flow.mjs",
+      "sha256": "7301d1f7bc8ce7480b5bf8f5f2b9fa0cc798f3a2e361e4619ff5a3ef2998b055",
+      "git_blob": "558520320ee644e3c3bc66bd60986c275499d403"
+    },
+    {
+      "path": "scripts/test-assist-fee-void-browser.cjs",
+      "sha256": "24658a1824662ee242c654b1227e8edb4744e0693155a703f957f7eaabdfc7e2",
+      "git_blob": "b1ecf310050a7c2d0297de22f355cc5cb4576496"
+    },
+    {
+      "path": "scripts/test-assist-finance-chat-browser.cjs",
+      "sha256": "b6b9815aff7112a8c2b33e65f53741a01aa61ce8a4fdc66c7282d43455612405",
+      "git_blob": "07a6cc773b4c4926d3ae6ae70554104002ac0c14"
+    },
+    {
+      "path": "scripts/test-assist-member-form-browser.mjs",
+      "sha256": "83e1f07e067ed42e7d8a2076324f20e9c8b4162ad5610fb533b1e58ae6869f60",
+      "git_blob": "d3089b208b6d7dd8ddfa37c6740e0770b06ccade"
+    },
+    {
+      "path": "scripts/test-assist-member-form.mjs",
+      "sha256": "b5f30b556b300c17d109da1355033a4e47f8d00d797305d7c78be0720c67753a",
+      "git_blob": "9b0644ca4b6cdab8109dfac465e1069d63cfe317"
+    },
+    {
+      "path": "scripts/test-finance-closed-legacy-20253-browser.cjs",
+      "sha256": "cffcc077580009b5c516263ea1fa9ba2131f2c189ee01ae579b6fe32af79465f",
+      "git_blob": "800c147c691310345ec0c2f33a0f6cd7c1fd0502"
+    },
+    {
+      "path": "scripts/test-finance-exempt-projection-20253-sql.mjs",
+      "sha256": "497f26651efc5f8df8db979360868aa284ee0035608de938fdc93dbffe252875",
+      "git_blob": "dfc95b7dcc02502178a212365d0fb98e1b656cfd"
+    },
+    {
+      "path": "scripts/test-finance-premium-fee-void-20235.mjs",
+      "sha256": "08f991e2043a50e37903086b0b744dc07a5caa849a2704c27749b04b8428cf52",
+      "git_blob": "3adc6d2a52eaaeddb59fb7981a6a1c16bad9b947"
+    },
+    {
+      "path": "scripts/test-invitation-expiry-20253.mjs",
+      "sha256": "a4b6c78d92e66b403549c414d64400eb7562286ed3638c1c8a861a83bcf55960",
+      "git_blob": "7bd7b3ff0f0a35a2a45a43d70b4b72c1264c205e"
+    },
+    {
+      "path": "scripts/test-invite-email-handler-fix16.mjs",
+      "sha256": "69556524179fa727cebafd90c5035d272bf4971818bafa61a1aac78b1fbfda0a",
+      "git_blob": "681f8bb20420de120f39f104c1820a0f0722f8f0"
+    },
+    {
+      "path": "scripts/test-master-knowledge-r278.mjs",
+      "sha256": "14465dd0fbe9fa9c36f18fb126f0f0c545693bf5c61e925d771000cc6f8ac0ba",
+      "git_blob": "014b08c5751389e27066b96159d2e0ac534337b5"
+    },
+    {
+      "path": "scripts/test-muse-event-center-sport-browser.cjs",
+      "sha256": "a31eb6b1403fe0bd0bf0df78af85389ef8965fcdd6351af2dd64a0e661167c58",
+      "git_blob": "13eb27316bd87d92510f75a6b057896947eb0228"
+    },
+    {
+      "path": "scripts/test-nutrition-competitor-eligibility-20253.mjs",
+      "sha256": "4de3029bca2bcc77f702daefa3fd5663ed24745ce4c621fb02a35b3b5eb6649a",
+      "git_blob": "b2c12257a9b4d4ade62155c92f93500908475f60"
+    },
+    {
+      "path": "scripts/test-nutrition-sidebar-browser.mjs",
+      "sha256": "7add636e4889fa6d0c56f845b49a7db2b644677ebadc1b2cc43d89288b70bb5a",
+      "git_blob": "5ce2cc0b8c5c32ae687be8af7420fcb35cb15dd5"
+    },
+    {
+      "path": "scripts/test-private-nutrition-20236-browser.mjs",
+      "sha256": "5d19cce6f14367693df2622a5681729bea3d25667f57f40f8105d0faf82e2c27",
+      "git_blob": "2ff09772ad0268cc5197459343b0ce58fd928ac6"
+    },
+    {
+      "path": "scripts/test-pwa-assist-guide-build-browser.cjs",
+      "sha256": "8e75391ebdc07c2e955ab7954732306ee9ba2f3b4c9f17508ae8cef88d564884",
+      "git_blob": "82db7ccd06fb68c6378ddb5fa84013dc0792428a"
+    },
+    {
+      "path": "scripts/test-qa-20253-navigation-browser.cjs",
+      "sha256": "15304bf9183d4fc77ebae4695264500d430f1c32140d29ae3dcc1962e6b2aeb6",
+      "git_blob": "45ce9b8aee6186b86c0d8f8c0deb1e32138ba3cc"
+    },
+    {
+      "path": "scripts/test-showcase-public-detail-context-20253-browser.mjs",
+      "sha256": "352f168034229feaf3bb9c34408bd5b81c4b78e348e98ff4e9288f33d49d3612",
+      "git_blob": "220fd91c2916c66c0474ae4aa4a5998983a6405b"
+    },
+    {
+      "path": "scripts/test-ux-20251-invariant-contract.mjs",
+      "sha256": "8935a58aaf358e3f973f6135a8021e4b247bc24ad5ee407c1468d8ff7a66734b",
+      "git_blob": "cb54eac7ff954ddf80ba402c8bd220e2903c471a"
+    },
+    {
+      "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_PREFLIGHT_READONLY.sql",
+      "sha256": "2e51123ce223c011741fef32d9c63d5cf811a01cb8094e1819a971bea0015f61",
+      "git_blob": "c7d039f4fdc948bf559c76f2073124d1da4d7c16"
+    },
+    {
+      "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+      "sha256": "c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d",
+      "git_blob": "a60b8ce0d44d5fa95ec603d8ae3583851c1e6ee2"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-catalog.json",
+      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
+      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-master-r278.json",
+      "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
+      "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+      "sha256": "f9fe22b72e002b8ba734d7ccf045650c2576ca15616655233bd09b2d7ce03828",
+      "git_blob": "db6166c7558127bd96d374b5dd619c8357b8d935"
+    },
+    {
+      "path": "supabase/functions/health/index.ts",
+      "sha256": "438c950f10c5c1f83099d133e1152e0dba87ba04cd1ed2d07becf01625e6fe0d",
+      "git_blob": "bede2c57ee2c691c98f5672eff1300e0a22e48cd"
+    },
+    {
+      "path": "supabase/functions/invite-email/index.ts",
+      "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d",
+      "git_blob": "78851c4ef36bdb08966fbefbf4eadd3c4e5de02b"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_finance_exempt_projection_20253_rollback_REVIEW.sql",
+      "sha256": "934b61705030170a6f9372152fd89f469c00bf8b5fd23d91076374b64cb5aae7",
+      "git_blob": "f62a59de89eba2c00857390997e13c40e52e78d2"
+    },
+    {
+      "path": "web/assets/guides/usage-help-master-r278.json",
+      "sha256": "4cd2a8141b1d5660f32d9a306764daae78e15a2a40170455b0e7937494a9048a",
+      "git_blob": "379ae94ce4520a26869c872d7b086c54831ad58f"
+    },
+    {
+      "path": "web/assets/guides/usage-help-r272.json",
+      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
+      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+    },
+    {
+      "path": "web/child-safety.html",
+      "sha256": "7a3af26e74e7da9f1694b7e3c438c25c6fc8fd78f41fa42dd47ee2a3b4a61b3b",
+      "git_blob": "cb597df3e853d7272af685e6d2dd19dc3de23f94"
+    },
+    {
+      "path": "web/config.js",
+      "sha256": "9cf6905447adfd1d425c46f464f43858ce3ff9e0166311ba8efd5726786a7528",
+      "git_blob": "54a1f77608e121b1cc5b58b5ce8cfda7d25c0f7f"
+    },
+    {
+      "path": "web/css/kombax-premium.css",
+      "sha256": "9cf4f5f5a4540316e11d802a15111e10cbbe43321702372f39edd3b3190c9d43",
+      "git_blob": "85c6c000ea5c7cf39592bb84e0f281c676ba59c0"
+    },
+    {
+      "path": "web/delete-account.html",
+      "sha256": "f35602ec560576cba09440f0874b434e9194c0b1879e8c2965b05935079eadbd",
+      "git_blob": "bf5fd5bad703d82b2ae9efd9a710e1028055687e"
+    },
+    {
+      "path": "web/directorio-deportivo.html",
+      "sha256": "a5f8a8137265dfed82c8d0cf7cffca4c561dad46975db3d31a64a41a1b80b541",
+      "git_blob": "069e0b46facd392b3774a78742efacd2c61ebd38"
+    },
+    {
+      "path": "web/event-workspace.html",
+      "sha256": "d1bef62b11f986aed1915543d53590afef9149db37745986b183349f570a3f87",
+      "git_blob": "e63f22985846994c26242476437e5584e76f148f"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "c9824f86e96397748ff8c658d957d1f0501525d872c12de45c234f6da29c1c55",
+      "git_blob": "d43ef43659227393641dcad633cf24276d77347b"
+    },
+    {
+      "path": "web/js/core/assist-context-route-guide.js",
+      "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244",
+      "git_blob": "af53f99da1cd50323ff0afdf0a5a3a4a6d079fbb"
+    },
+    {
+      "path": "web/js/core/assist-conversation-flow.js",
+      "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f",
+      "git_blob": "ab60620f19c827cdee16ba121504f043ac2a8c69"
+    },
+    {
+      "path": "web/js/core/finance-corrections.js",
+      "sha256": "82f6162abf3a7e985186b8dc0c3aff00d080da010b8c97478b7825101ed32f1a",
+      "git_blob": "d46d0dd5dd3037105abe049281b3fcfc47036892"
+    },
+    {
+      "path": "web/js/core/finance-math.js",
+      "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021",
+      "git_blob": "a6c1f62bfb675b3f996e2876c550175dce9f6ec8"
+    },
+    {
+      "path": "web/js/core/team-admin-verified.js",
+      "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f",
+      "git_blob": "d80834b42a2e6ecddb72f6dcbc56736795ed22aa"
+    },
+    {
+      "path": "web/js/i18n/assist-context-route-copy.js",
+      "sha256": "d41663621c9642c530fdd56b95e4b49b2c6fafc497ff23210fc0d3d49c1fe043",
+      "git_blob": "175900b95846cadcd618cb099c52fefcf603958a"
+    },
+    {
+      "path": "web/js/i18n/assist-fee-void-copy.js",
+      "sha256": "3e4226812586af16bb3654a91c981d90c590aa279a9f52081823b5e4b95b1fc5",
+      "git_blob": "b2665a7ad87c1283c6a753de084b1c9ffa5d3c60"
+    },
+    {
+      "path": "web/js/i18n/assist-finance-chat-copy.js",
+      "sha256": "8c632c7a8c29b7f5392d649d8ea63c3dc9d5fca16572ac6a38131a2921f463f6",
+      "git_blob": "d2eb5d5fa02b6cb1b3736b604cc531a5e3f2aefb"
+    },
+    {
+      "path": "web/js/modules/finance.js",
+      "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5",
+      "git_blob": "17ec54129a5910f03fbd9a0bf7d0419307b4ac38"
+    },
+    {
+      "path": "web/js/modules/kombax-events.js",
+      "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369",
+      "git_blob": "67efcbda9b58dda15761f1c1e89af4fecd9ddf90"
+    },
+    {
+      "path": "web/js/modules/managed-profile-hub.js",
+      "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e",
+      "git_blob": "b0c2e1919fa579e14d951467bcc274d78db67b4f"
+    },
+    {
+      "path": "web/js/modules/showcase-public.js",
+      "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
+      "git_blob": "245ec600d35933ea915cab2a7f299c9fe4df4313"
+    },
+    {
+      "path": "web/js/ui/assist-fee-void.js",
+      "sha256": "1099a6960dd887099f90883068507abb1f256decbd057da3d3f5a32cfccc3a00",
+      "git_blob": "131e2d8fabcdcf50d6096513c872c805a8a11d34"
+    },
+    {
+      "path": "web/js/ui/assist-finance-chat.js",
+      "sha256": "d4acb70e6aedc3f868894714cfc3da507f7d0e461c4c750f367b23eb0db55523",
+      "git_blob": "996ce81912e3204f51e3fc397712487130f2f5c4"
+    },
+    {
+      "path": "web/js/ui/assist-member-form.js",
+      "sha256": "af3dbd91eee7eda9c703c17c01d692c70672e19fa55fdb2fc14824bdf2036b03",
+      "git_blob": "ed50a09fad5cc5046d597b5a24c82732eacca57b"
+    },
+    {
+      "path": "web/js/ui/components.js",
+      "sha256": "b2e506692f3ff7fc252ab04038bec1b4135d02406719ebdd03a0970345d42bcb",
+      "git_blob": "dd67150f83804384c838398d7f55e1a5361dc5d6"
+    },
+    {
+      "path": "web/js/ui/usage-help.js",
+      "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
+      "git_blob": "f41b2301d391a8441bdd247021338e872d3ecae4"
+    },
+    {
+      "path": "web/privacy.html",
+      "sha256": "0f6e7d3a15eff521edadea95cd7591b2086c63da5e20a0bfa0b285bd629ea69c",
+      "git_blob": "098b8dd6a4e66c4cb657c0b4cc5c0044040661e5"
+    },
+    {
+      "path": "web/service-worker.js",
+      "sha256": "718ab545748bdd3c0578075cc30d7c1817de460794ba7590310c4bed660dc53c",
+      "git_blob": "8c1f20a3c5248dfa2df650ce50450d76676bfe49"
+    },
+    {
+      "path": "web/terms.html",
+      "sha256": "3969249ff3e08a2812d9f466cea447bd6e695fcc0f6b979a1e3ec0348d542be0",
+      "git_blob": "ce0d293aaee68ace3d7adec874fac9fcc26fff79"
+    }
+  ]
+}

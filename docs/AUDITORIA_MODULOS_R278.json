@@ -2740,8 +2740,8 @@
     },
     {
       "path": "web/js/modules/finance.js",
-      "sha256": "b1cca4bc41849f3d06da6692b9af91cf5344fff1cff09308f976ffb2a3a4178a",
-      "lines": 366,
+      "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5",
+      "lines": 368,
       "exports": [
         {
           "name": "renderFinance",
@@ -2749,7 +2749,7 @@
         },
         {
           "name": "renderReminders",
-          "line": 334
+          "line": 336
         }
       ],
       "repositories": [
@@ -3440,8 +3440,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b",
-      "lines": 1875,
+      "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369",
+      "lines": 1874,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -3461,19 +3461,19 @@
         },
         {
           "name": "openEvent",
-          "line": 1513
+          "line": 1512
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1738
+          "line": 1737
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1852
+          "line": 1851
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1867
+          "line": 1866
         }
       ],
       "repositories": [
@@ -3857,16 +3857,16 @@
     },
     {
       "path": "web/js/modules/managed-profile-hub.js",
-      "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287",
-      "lines": 252,
+      "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e",
+      "lines": 261,
       "exports": [
         {
           "name": "renderManagedProfileHub",
-          "line": 108
+          "line": 116
         },
         {
           "name": "managedHubTitle",
-          "line": 250
+          "line": 259
         }
       ],
       "repositories": [
@@ -3884,6 +3884,7 @@
         "../i18n/activation-checklist-copy.js",
         "../ui/brand-hero.js",
         "../core/backend.js",
+        "../core/nutrition-model-20236.js",
         "./entity-documents.js",
         "../core/state.js",
         "../core/account-context.js",
@@ -5515,8 +5516,8 @@
     },
     {
       "path": "web/js/modules/showcase-public.js",
-      "sha256": "47ab5bc4f52c6058c55055af117e5a97a574c989ce772d8cf19c4c76b726ae66",
-      "lines": 152,
+      "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
+      "lines": 161,
       "exports": [],
       "repositories": [],
       "imports": [
@@ -6485,7 +6486,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "b90c3d3c9ff07e22feb977de4d99177f69d29c89f7fefa32804ff7d6aae8da1a"
+      "sha256": "c9824f86e96397748ff8c658d957d1f0501525d872c12de45c234f6da29c1c55"
     },
     {
       "path": "web/js/app.js",
@@ -6493,7 +6494,7 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2",
+      "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d",
       "lines": 734
     },
     {
@@ -6522,11 +6523,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "91cdd347ebfb808ad307f2a40fce539716733e42e460a451771f37c3534a0b96"
+      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "91cdd347ebfb808ad307f2a40fce539716733e42e460a451771f37c3534a0b96"
+      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7"
     }
   ]
 }

@@ -87,7 +87,8 @@
       "steps": [
         "Abre Solicitudes y revisa los datos enviados.",
         "Comprueba identidad, contacto y datos deportivos requeridos.",
-        "Aprueba o rechaza según el procedimiento del club."
+        "Aprueba o rechaza según el procedimiento del club.",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada."
       ],
       "rules": [
         "La solicitud no equivale automáticamente a una membresía activa.",
@@ -129,7 +130,8 @@
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
         "En Assist, Dar de alta alumno abre un formulario revisable. Elige alta directa de matrícula autorizada o preinscripción pendiente. Una preinscripción pendiente no cuenta todavía como alumno en Personas. Los casos con tutor siguen el procedimiento autorizado del club; no crear cuentas ni enviar invitaciones automáticamente.",
         "Si se habilita Carnet familiar, únicamente Dirección o Coordinación autorizadas lo gestionan desde Personas → Familias. La cuenta Familiar vinculada consulta sus propios carnets en Mi perfil → Mis carnets. Interclub no concede acceso a carnets familiares por sí mismo.",
-        "Si está disponible y tu identidad tiene permiso: Solo el alumno adulto titular vinculado puede usar su propio acceso; no se realiza desde Familia. Si ya existe un documento identificativo válido en el expediente privado, reutilízalo. El titular entra en Mi perfil → Autorizaciones deportivas y acreditación de edad → Acreditación deportiva independiente; solicita revisar ese documento o reutiliza una verificación anterior vigente. Owner verifica la evidencia. La fecha anotada o la inscripción por sí solas no acreditan la edad. No se repite la autorización de publicación."
+        "Si está disponible y tu identidad tiene permiso: Solo el alumno adulto titular vinculado puede usar su propio acceso; no se realiza desde Familia. Si ya existe un documento identificativo válido en el expediente privado, reutilízalo. El titular entra en Mi perfil → Autorizaciones deportivas y acreditación de edad → Acreditación deportiva independiente; solicita revisar ese documento o reutiliza una verificación anterior vigente. Owner verifica la evidencia. La fecha anotada o la inscripción por sí solas no acreditan la edad. No se repite la autorización de publicación.",
+        "En una preinscripción administrativa de un adulto, el personal autorizado puede dejar el correo sin rellenar; se conservan los datos obligatorios y la comprobación de duplicados. Para menores de 16 años se mantiene tutor y su correo válido. No se crea una cuenta, envía una invitación ni aprueba la solicitud automáticamente."
       ],
       "rules": [
         "Los monitores restringidos solo pueden ver alumnos de sus grupos/cartera asignados.",
@@ -153,7 +155,8 @@
       "steps": [
         "Revisa las solicitudes pendientes de acceso del equipo.",
         "Aprueba la persona y asigna el rol operativo correspondiente.",
-        "Comprueba después sus ámbitos de trabajo si es Monitor."
+        "Comprueba después sus ámbitos de trabajo si es Monitor.",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada."
       ],
       "rules": [
         "El código de equipo no asigna un rol por sí solo.",
@@ -364,7 +367,8 @@
         "En Presupuesto, si está habilitado el nuevo panel anual, selecciona ejercicio y consulta previsión frente a cobros confirmados y gastos pagados. Sin previsión registrada se muestra «Sin previsión», no cero. Sigue disponible el presupuesto por proyecto.",
         "En Finanzas, los ingresos adicionales confirmados muestran cobros puntuales y ventas separados de las cuotas y de la deuda. Los filtros de socios no se aplican a ese bloque; no sumes otra vez los ingresos que ya incluye el informe de gastos.",
         "Si tienes una identidad federativa o una identidad profesional autorizada para organizar eventos, abre Cobros y Stripe en el menú lateral. Cambiar de espacio invalida el centro anterior; vuelve a abrirlo con la identidad correcta. Los gráficos de Finanzas Premium se conservan.",
-        "Dirección, Coordinación, Secretaría o Economía con acceso financiero: Cobro puntual y Conciliar pagos son dos gestiones distintas; revisa destinatario, importe, concepto y método antes del cobro y confirma sólo el ingreso real asociado al cargo. La conciliación manual depende de su habilitación. Monitor sólo consulta sus propios pagos; no emite facturas del club."
+        "Dirección, Coordinación, Secretaría o Economía con acceso financiero: Cobro puntual y Conciliar pagos son dos gestiones distintas; revisa destinatario, importe, concepto y método antes del cobro y confirma sólo el ingreso real asociado al cargo. La conciliación manual depende de su habilitación. Monitor sólo consulta sus propios pagos; no emite facturas del club.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "rules": [
         "Los roles ven distinta profundidad financiera.",
@@ -755,7 +759,8 @@
       "steps": [
         "Entra en Inicio al abrir KOMBAX.",
         "Revisa tus próximas clases, avisos y situación general.",
-        "Usa los accesos directos para ir a la función que necesites."
+        "Usa los accesos directos para ir a la función que necesites.",
+        "En el acceso de Alumno o Familiar, Mi Club aparece primero en el menú lateral. Usa la misma sección desplegable; las opciones y permisos siguen dependiendo del espacio activo."
       ],
       "rules": [
         "Solo ves información relacionada con tu cuenta y tu club.",
@@ -799,7 +804,8 @@
         "Comprueba el periodo y el estado de cada mensualidad.",
         "Abre el recibo o justificante cuando exista un cobro registrado.",
         "Si eres titular o tutor vinculado, desde Mis pagos selecciona una cuota propia y pulsa Comunicar pago. Indica el método, fecha e importe que realmente pagaste; puedes adjuntar un justificante de hasta 5 MB si el formulario lo admite.",
-        "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club."
+        "La comunicación queda pendiente: Dirección, Secretaría o Economía valida o rechaza el pago tras comprobarlo. No puedes aprobar tu propio pago. Tras la validación consulta el recibo según la configuración automática o manual del club.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "rules": [
         "Solo puedes consultar información económica asociada a tu propia ficha.",
@@ -1146,7 +1152,8 @@
         "En Mi carnet de la identidad Competidor, comprueba el estado «Visible en Descubrir sin cuenta» o «No publicada en Descubrir sin cuenta». Si eres titular adulto elegible, usa Crear y publicar ficha deportiva o Publicar ficha existente y revisa el alcance. Una vez confirmada la publicación, el acceso a la ficha pública se abre directamente. Guardar borrador no publica. Si no está autorizada, el carnet interno permanece privado.",
         "En el chatbot Assist, Tareas muestra accesos de perfil, carnets, historial y solicitudes según la identidad personal activa; no mezcla perfiles.",
         "El Competidor puede usar el Temporizador gratuito en Accesos directos de su panel. Es independiente del diario privado de alimentación y no necesita plan premium.",
-        "Desde Perfil Media → Mi perfil → Perfil público, edita presentación, foto y banner según los permisos de la identidad; Centro de contenido → Publicar en Social permite preparar vídeo si está autorizado. El Competidor tiene Mi preparación y, cuando se habilite para su cuenta elegible, Mi alimentación y nutrición."
+        "Desde Perfil Media → Mi perfil → Perfil público, edita presentación, foto y banner según los permisos de la identidad; Centro de contenido → Publicar en Social permite preparar vídeo si está autorizado. El Competidor tiene Mi preparación y, cuando se habilite para su cuenta elegible, Mi alimentación y nutrición.",
+        "En la identidad Competidor propia, Mi alimentación y nutrición aparece en el menú y accesos rápidos solo si la función está habilitada y se confirma la elegibilidad de adulto activo titular. La comprobación no concede acceso a datos ni sustituye el consentimiento del diario. Si no aparece, no se ofrece como operativo ni se confunde con Mi preparación."
       ],
       "rules": [],
       "roles": [
@@ -1300,7 +1307,8 @@
         "Escoge categoría y concepto; selecciona los alumnos, un grupo, una disciplina o todos los activos.",
         "Indica importe, periodo y vencimiento; añade observaciones si hacen falta.",
         "Revisa los destinatarios y el total antes de pulsar Crear cargos.",
-        "Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario."
+        "Comprueba el cargo en Más herramientas → Cargos. Crear un cargo registra deuda; no ejecuta un cobro bancario.",
+        "Assist puede sugerir destinatario por nombre, concepto e importe si son inequívocos; importes contradictorios quedan por confirmar. El gestor selecciona la persona exacta del propio club y revisa antes de confirmar. Si hay nombres indistinguibles, no se elige automáticamente ni se muestran identificadores internos."
       ],
       "source": {
         "file": "web/js/modules/finance-premium.js",
@@ -1329,7 +1337,9 @@
         "Utiliza la acción de cobro o registro de pago que tengas autorizada.",
         "Indica importe, fecha y método. Para un pago parcial, registra solo lo recibido.",
         "Confirma una sola vez y comprueba el saldo restante y el estado del pago.",
-        "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación."
+        "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación.",
+        "Para anular o condonar deuda, Assist solo propone búsqueda y motivo si se indican inequívocamente. Selecciona la cuota impagada exacta y confirma por separado; rechazar un pago no es condonar la deuda. No se elimina histórico, recibo ni pago validado, ni se genera un ingreso por condonar.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "source": {
         "file": "web/js/modules/finance-premium.js",
@@ -1390,7 +1400,8 @@
         "Valida solo si el cobro está comprobado; si no corresponde, recházalo indicando el motivo.",
         "Comprueba el nuevo estado y el saldo. No registres otra vez el mismo pago.",
         "En la cola manual habilitada, una referencia comunicada por el cliente no acredita el abono. Comprueba en tu banco el importe exacto, escribe la referencia comprobada y confirma explícitamente; el panel no se conecta al banco. Los programados y pagados no admiten confirmación.",
-        "Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción."
+        "Si la referencia ya pertenece a otro abono del club, no repitas ni cambies el movimiento para forzar el cobro: revisa el registro original. Si cambia el club, estado o importe, actualiza y vuelve a comprobar. La disponibilidad del panel depende de implantación autorizada del backend; no está certificada en producción.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "source": {
         "file": "web/js/modules/finance-premium.js",
@@ -1550,7 +1561,8 @@
         "Con sesión y si la ficha admite venta, revisa las condiciones y el importe antes de confirmar.",
         "La compra exige elegibilidad confirmada y aceptación de las condiciones comerciales. Si cambias de identidad, se descarta la confirmación anterior; vuelve a revisar el producto. Una redirección al Checkout válido de Stripe no confirma el pago. No continúes ante un destino desconocido.",
         "En la tarjeta de un producto consultable pulsa Preguntar información para abrir su consulta; si es una venta disponible también verás Añadir a la cesta y Comprar. Los productos DEMO son informativos y no remiten consultas a vendedores reales.",
-        "Las tarjetas DEMO incluyen una práctica local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. Los ejemplos escogidos (información general, disponibilidad, tallas o entrega) se recuperan en la misma pestaña y cuenta durante un máximo de dos horas, incluso al recargar. En Mis consultas o Mensajería se distinguen del chat real y se pueden borrar uno a uno o todos. El texto libre no se conserva ni se envía al vendedor; sin cuenta la práctica es volátil y cambiar identidad o cuenta elimina el historial. Una ficha publicada y consultable admite conversaciones auténticas sin depender de activar cobros por Stripe."
+        "Las tarjetas DEMO incluyen una práctica local para Preguntar información, claramente etiquetada y sin crear conversaciones reales. Los ejemplos escogidos (información general, disponibilidad, tallas o entrega) se recuperan en la misma pestaña y cuenta durante un máximo de dos horas, incluso al recargar. En Mis consultas o Mensajería se distinguen del chat real y se pueden borrar uno a uno o todos. El texto libre no se conserva ni se envía al vendedor; sin cuenta la práctica es volátil y cambiar identidad o cuenta elimina el historial. Una ficha publicada y consultable admite conversaciones auténticas sin depender de activar cobros por Stripe.",
+        "Al abrir un producto, se comprueba su ficha pública actual y la identidad activa. Si ya no está disponible, no se ofrecen compra ni mensajes; la práctica DEMO sigue separada de una consulta real."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",
@@ -1636,7 +1648,8 @@
         "Si está habilitada la Mesa de combate profesional, Events → Mesa de combate muestra solo eventos autorizados. En el centro o detalle interno, Abrir mesa del evento aparece únicamente con permiso del evento; nunca valida automáticamente resultados.",
         "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa.",
         "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. También puedes abrir el reloj local desde Mis Eventos → Centro del evento → Cronómetro de asaltos.",
-        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo."
+        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
+        "En Mis Eventos → Centro del evento, la entrada a Entradas y Ticketing es única; la lista de activación conserva su estado sin duplicar la acción. El control deportivo y la acreditación siguen independientes de la venta de entradas."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

@@ -61,8 +61,8 @@
       "sources": [
         {
           "path": "web/js/modules/managed-profile-hub.js",
-          "line": 17,
-          "sha256": "67cf7019c28697fbd21c37cef7e1399ac2a5f82a40401cc003d18cd898c5b287"
+          "line": 18,
+          "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e"
         }
       ],
       "review_status": "source_reviewed"
@@ -670,7 +670,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 17,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         }
       ],
       "review_status": "source_reviewed"
@@ -714,7 +714,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 17,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -1018,8 +1018,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 732,
-          "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2"
+          "line": 736,
+          "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d"
         }
       ],
       "review_status": "source_reviewed"
@@ -1218,7 +1218,9 @@
         "Recoge datos de matrícula y autorización conforme al flujo del club.",
         "Revisa el registro guardado y su estado.",
         "En Personas → Nuevo alumno, crea la ficha habitual y, si lo deseas, prepara la Hoja de inscripción. También puedes abrirla desde una ficha existente (incluida una alta por Assist). Personal autorizado del club revisa el título editable, datos, logo, cuota, condiciones y protección de datos; facilita el enlace privado de firma al alumno adulto o al representante de un menor. La autorización de imagen interna o pública es opcional, diferenciada y no activa una publicación; se puede firmar en el móvil con el dedo sin cuenta adicional. Es firma electrónica simple, no cualificada, con comprobación presencial de identidad por el club. El registro queda ligado a la misma ficha; abre el PDF firmado para guardarlo/descargarlo desde Personas o Archivo documental.",
-        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto."
+        "Si el documento está guardado y comprobado pero no se actualiza la lista, pulsa Actualizar estado; no lo crees otra vez. Si el guardado no pudo confirmarse, comprueba el historial de la ficha antes de preparar otra versión. Si los datos cambian o falta permiso, revisa la ficha y vuelve a abrir el espacio autorizado. La firma pendiente no autoriza el carnet ni la foto.",
+        "En una preinscripción administrativa de un adulto, el personal autorizado puede dejar el correo sin rellenar; se conservan los datos obligatorios y la comprobación de duplicados. Para menores de 16 años se mantiene tutor y su correo válido. No se crea una cuenta, envía una invitación ni aprueba la solicitud automáticamente.",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada."
       ],
       "checks": [
         "Un menor requiere el flujo autorizado de tutor; no supongas consentimiento ni datos ausentes."
@@ -1243,6 +1245,21 @@
           "path": "web/js/modules/federation-document-intake.js",
           "line": 45,
           "sha256": "d5608ee04c04ac6851eefc4e1ee398461b754b0695b6f1de57297eab7687195f"
+        },
+        {
+          "path": "web/js/ui/assist-member-form.js",
+          "line": 38,
+          "sha256": "af3dbd91eee7eda9c703c17c01d692c70672e19fa55fdb2fc14824bdf2036b03"
+        },
+        {
+          "path": "supabase/functions/invite-email/index.ts",
+          "line": 95,
+          "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d"
+        },
+        {
+          "path": "web/js/core/team-admin-verified.js",
+          "line": 1,
+          "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f"
         }
       ],
       "review_status": "source_reviewed"
@@ -1251,10 +1268,11 @@
       "id": "supplement-20232-005",
       "guide_id": "enrollments",
       "title": "Comprobar invitación y cuenta vinculada",
-      "keywords": "enlace correo alumno recibió invitación no puede entrar vinculación cuenta",
+      "keywords": "enlace correo alumno recibió invitación no puede entrar vinculación cuenta invitación caducada expiración plazo vigente reenvío",
       "meaning": "La invitación está pendiente hasta que su destinatario autorizado complete el vínculo. El correo correcto, su vigencia y la cuenta de aceptación importan.",
       "steps": [
         "Consulta el estado de la invitación y la fecha de caducidad.",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada.",
         "Si la dirección es errónea, utiliza revocación y nueva invitación cuando esté disponible.",
         "Confirma el vínculo antes de atribuir permisos.",
         "Correo rechazado no significa pendiente de envío. Revisa la dirección, conserva el historial y no reenvíes automáticamente.",
@@ -1268,6 +1286,16 @@
           "path": "web/js/modules/student-invites-admin.js",
           "line": 29,
           "sha256": "970ba032f10ac89e2b1e70e278cc5ff31b128d0856e78c20f8b183fe251b4d11"
+        },
+        {
+          "path": "supabase/functions/invite-email/index.ts",
+          "line": 95,
+          "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d"
+        },
+        {
+          "path": "web/js/core/team-admin-verified.js",
+          "line": 1,
+          "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f"
         }
       ],
       "review_status": "source_reviewed"
@@ -1276,10 +1304,11 @@
       "id": "supplement-20232-006",
       "guide_id": "team",
       "title": "Incorporar personal al equipo de una identidad",
-      "keywords": "añadir equipo secretaria tesoreria coordinador monitor entrenador invitar colaborador",
+      "keywords": "añadir equipo secretaria tesoreria coordinador monitor entrenador invitar colaborador invitación caducada expiración plazo vigente reenvío",
       "meaning": "Invitar, aceptar una invitación y asignar un rol autorizado son estados distintos. Un club o perfil no concede acceso a otra identidad mediante su equipo.",
       "steps": [
         "Identifica destinatario, rol y entidad activa.",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada.",
         "Comprueba permisos del emisor y ámbitos que se conceden.",
         "Revisa el destino antes del envío y verifica el estado pendiente o aceptado."
       ],
@@ -1291,6 +1320,16 @@
           "path": "web/js/modules/profile-team.js",
           "line": 9,
           "sha256": "10e33bed8b1275170ec59bd9b75086faa31236f868b208d3f2ee278f78fba5fc"
+        },
+        {
+          "path": "supabase/functions/invite-email/index.ts",
+          "line": 95,
+          "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d"
+        },
+        {
+          "path": "web/js/core/team-admin-verified.js",
+          "line": 1,
+          "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f"
         }
       ],
       "review_status": "source_reviewed"
@@ -1305,7 +1344,9 @@
         "Identifica el destinatario, concepto, importe, moneda y vencimiento.",
         "Comprueba los métodos realmente disponibles.",
         "Confirma una única creación y comprueba su referencia y estado.",
-        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
+        "Assist puede sugerir destinatario por nombre, concepto e importe si son inequívocos; importes contradictorios quedan por confirmar. El gestor selecciona la persona exacta del propio club y revisa antes de confirmar. Si hay nombres indistinguibles, no se elige automáticamente ni se muestran identificadores internos.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "checks": [
         "No hagas un segundo cargo si el primero tiene resultado incierto."
@@ -1315,6 +1356,26 @@
           "path": "web/js/modules/oneoff-collections.js",
           "line": 202,
           "sha256": "4e6a611f17c5d2b660d7a6b16b538ddf6e5233cd18433ca04599886cb859f3ff"
+        },
+        {
+          "path": "web/js/core/assist-conversation-flow.js",
+          "line": 48,
+          "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f"
+        },
+        {
+          "path": "web/js/ui/assist-finance-chat.js",
+          "line": 25,
+          "sha256": "d4acb70e6aedc3f868894714cfc3da507f7d0e461c4c750f367b23eb0db55523"
+        },
+        {
+          "path": "web/js/core/finance-math.js",
+          "line": 1,
+          "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021"
+        },
+        {
+          "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+          "line": 1,
+          "sha256": "c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d"
         }
       ],
       "review_status": "source_reviewed"
@@ -1329,7 +1390,9 @@
         "Revisa el cargo, importe, método y justificante permitido.",
         "El responsable autorizado contrasta la recepción.",
         "Comprueba el estado y la política documental antes de emitir.",
-        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor."
+        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
+        "Para anular o condonar deuda, Assist solo propone búsqueda y motivo si se indican inequívocamente. Selecciona la cuota impagada exacta y confirma por separado; rechazar un pago no es condonar la deuda. No se elimina histórico, recibo ni pago validado, ni se genera un ingreso por condonar.",
+        "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "checks": [
         "No autorices al alumno a validar su propio pago."
@@ -1339,6 +1402,26 @@
           "path": "web/js/modules/finance-premium.js",
           "line": 126,
           "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
+        },
+        {
+          "path": "web/js/core/assist-conversation-flow.js",
+          "line": 77,
+          "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f"
+        },
+        {
+          "path": "web/js/ui/assist-fee-void.js",
+          "line": 23,
+          "sha256": "1099a6960dd887099f90883068507abb1f256decbd057da3d3f5a32cfccc3a00"
+        },
+        {
+          "path": "web/js/core/finance-math.js",
+          "line": 1,
+          "sha256": "1db96fa40acb9239691a1ad1127c20a0bef26eee3c76c8483e33af5fe8c21021"
+        },
+        {
+          "path": "supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql",
+          "line": 1,
+          "sha256": "c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d"
         }
       ],
       "review_status": "source_reviewed"
@@ -1535,7 +1618,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -1564,7 +1647,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -1880,10 +1963,11 @@
       "id": "operational-20232-001",
       "guide_id": "team",
       "title": "Invitación de equipo y seguimiento de entrega",
-      "keywords": "equipo invitar rol correo envío seguimiento pendiente revocar",
+      "keywords": "equipo invitar rol correo envío seguimiento pendiente revocar invitación caducada expiración plazo vigente reenvío",
       "meaning": "Una invitación creada sigue pendiente hasta aceptación. El proveedor de correo puede aceptar sin acreditar lectura o entrega al destinatario.",
       "steps": [
         "Pide el correo y rol exactos",
+        "Una invitación de alumno, equipo de club o federación exige plazo vigente. Si ha caducado o no se puede comprobar la fecha, no se envía. El responsable autorizado revisa el estado y, si procede, prepara una nueva invitación; no reenvíes automáticamente ni dupliques una ya enviada.",
         "Revisa invitación pendiente e historial en Equipo",
         "Envía correo solo si se elige expresamente",
         "Un error de envío registrado no certifica entrega. Revisa el historial y el destinatario antes de solicitar otro envío.",
@@ -1897,6 +1981,16 @@
           "path": "web/js/modules/admin.js",
           "line": 48,
           "sha256": "38c34ac4519d2995cb3a10372419aabed1ebd84b701d33b09057ca1250231d18"
+        },
+        {
+          "path": "supabase/functions/invite-email/index.ts",
+          "line": 95,
+          "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d"
+        },
+        {
+          "path": "web/js/core/team-admin-verified.js",
+          "line": 1,
+          "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f"
         }
       ],
       "review_status": "source_reviewed"
@@ -2380,7 +2474,7 @@
         {
           "path": "web/js/core/assist-conversation-flow.js",
           "line": 48,
-          "sha256": "e7824e33bd709ad54beb21e8fe1f2491ffcdb51d939fd68f6d214aa21a0891bb"
+          "sha256": "dc825fa507271971160175c14b22cb92e5d58786f6359adc16f7cff53a8b944f"
         }
       ],
       "review_status": "source_reviewed"
@@ -2501,7 +2595,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 195,
-          "sha256": "8b15b2a6b295fbd47b89ff58aa3ea90f0db228067971207b652887c38b0010b2"
+          "sha256": "bb65f1348a616c317ec7e6475a10e88ba85f867afefdd51e37871a694d7e9b0d"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
@@ -2655,7 +2749,7 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
         }
       ],
       "review_status": "source_reviewed"
@@ -2671,7 +2765,8 @@
         "Con el diario privado habilitado, selecciona un periodo de hasta 62 días y genera el informe A4 resumido o detallado, con calendario, gráficos descriptivos y tabla de datos registrados. Las cifras dependen únicamente de registros autorizados, no son recomendaciones médicas. El entrenador no recibe acceso automáticamente: el deportista adulto decide el permiso específico, periodo y revocación; la concesión tiene caducidad de 14 días. Los objetivos privados y las evidencias originales no se incluyen en el informe compartido. El monitor solo consulta el informe de un alumno autorizado desde Mis alumnos; una copia ya descargada no se puede retirar a distancia.",
         "En Informe de nutrición, el calendario permite seleccionar un día para filtrar los registros de la tabla y resaltar ese mismo día en el gráfico. Puedes volver a mostrar el periodo completo, seleccionar una fuente de datos autorizada y revisar los registros paginados. El PDF incluye por defecto el periodo y las fuentes autorizadas. En Personalizar PDF selecciona las fuentes, calendario y gráficos que quieres, y elige resumen o detalle A4; el entrenador puede acortar el intervalo dentro de su permiso. La selección solo modifica la copia: no comparte datos, no cambia el diario ni sus permisos. Vista previa, descarga e impresión usan la misma selección y comprueban de nuevo el permiso. Si el permiso se revoca al consultar el informe de un deportista, se invalida la vista. No confundir los datos indicados por el usuario con recomendaciones de tratamiento.",
         "En Mi alimentación y nutrición → Control de peso, revisa el último registro del periodo, la evolución y el historial general con fecha/hora y kg, registra o modifica tus propios datos sin necesidad de una competición. Es una ventaja de la cuenta adulta elegible (alumno activo vinculado o Competidor propio activo), no requiere contratar otro plan. Las preparaciones vinculadas abren su diario específico; vuelve a tu control general sin copiar registros. No compartas automáticamente el peso general con entrenadores: el permiso de cada diario debe ser explícito y vigente. Assist solo explica la ruta y no recibe tus datos privados.",
-        "Mi preparación del Competidor es independiente del diario. Si falta Mi alimentación y nutrición, no está habilitada en ese entorno o identidad. No se ofrece el diario ni el peso operativo; el registro de peso autodeclarado nunca equivale a pesaje oficial."
+        "Mi preparación del Competidor es independiente del diario. Si falta Mi alimentación y nutrición, no está habilitada en ese entorno o identidad. No se ofrece el diario ni el peso operativo; el registro de peso autodeclarado nunca equivale a pesaje oficial.",
+        "En la identidad Competidor propia, Mi alimentación y nutrición aparece en el menú y accesos rápidos solo si la función está habilitada y se confirma la elegibilidad de adulto activo titular. La comprobación no concede acceso a datos ni sustituye el consentimiento del diario. Si no aparece, no se ofrece como operativo ni se confunde con Mi preparación."
       ],
       "checks": [
         "Verifica identidad Competidor propia; otros perfiles no adquieren acceso.",
@@ -2701,7 +2796,12 @@
         {
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
-          "sha256": "2ec560700c90910ce11275c463e21ffdf4ada4b7e232da648827ccff2a43b943"
+          "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
+        },
+        {
+          "path": "web/js/modules/managed-profile-hub.js",
+          "line": 67,
+          "sha256": "9cde3106ee934e517a0f79d072fe05e7bfe0eacf0ca4193577c3670762e21e0e"
         }
       ],
       "review_status": "source_reviewed"
@@ -2900,7 +3000,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1201,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -2941,7 +3041,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 1201,
-          "sha256": "45b102db3979202985a8e689c316197b986260e3a1c2ae5defd7689eaa8e125b"
+          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",

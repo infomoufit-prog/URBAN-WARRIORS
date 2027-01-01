@@ -4,7 +4,7 @@ import {showcasePublicExtra} from '../i18n/r339-release-copy.js';
 import {publicEntryMarkup,bindPublicEntry} from '../ui/public-entry-r334.js';
 import { backend } from '../core/backend.js';
 import { state } from '../core/state.js';
-import {accountContextKey,accountContextChanged} from '../core/account-context.js';
+import {accountContextKey,accountContextChanged,createContextClock} from '../core/account-context.js';
 import {createShowcaseDemoPracticeStore,DEMO_PRESETS} from '../core/showcase-demo-practice-20250.js';
 import { esc } from '../core/utils.js';
 import { getLocale } from '../i18n/index.js';
@@ -42,7 +42,13 @@ function selectProduct(r,{demo=false,publicDemoCatalog=false}={}){
 // A known synthetic prompt can be restored after reload in this authenticated tab.
 // Free text remains in the current dialog only. Guest practice remains volatile.
 const demoPractice=createShowcaseDemoPracticeStore({readScope:()=>({key:accountContextKey(state.session),persist:Boolean(state.session?.id&&!state.session.support_mode)})});
-if(typeof window!=='undefined')for(const event of [accountContextChanged,'kombax-identity-changed','kx-workspace-identity-changed','uw-kombax-private-context-changed'])window.addEventListener(event,()=>demoPractice.contextChanged({bootstrap:event===accountContextChanged}));
+// A public detail can lead to an authenticated purchase/contact continuation.
+// A delayed read or a suspended modal must not cross an actor/identity change.
+const publicDetailClock=createContextClock(()=>accountContextKey(state.session));
+if(typeof window!=='undefined'){
+  for(const event of [accountContextChanged,'kombax-identity-changed','kx-workspace-identity-changed','uw-kombax-private-context-changed'])window.addEventListener(event,()=>{publicDetailClock.invalidate();demoPractice.contextChanged({bootstrap:event===accountContextChanged});});
+  for(const event of ['hashchange','popstate'])window.addEventListener(event,()=>publicDetailClock.invalidate());
+}
 export const showcaseDemoPractices=()=>demoPractice.list();
 export const removeShowcaseDemoPractice=id=>demoPractice.remove(id);
 export const clearShowcaseDemoPractices=()=>demoPractice.clear();
@@ -79,7 +85,7 @@ function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.public
   // fallback keeps the previous strict exclusion; no client override of a server denial.
   const browse=async(args,detail=false)=>{
     if(!demo){
-      try{return {data:await browseShowcaseMode(read,{p_id:args.p_id||null,p_query:args.p_query||'',p_categoria:args.p_categoria||null,p_cursor:args.p_cursor||null,p_cursor_id:args.p_cursor_id||null,p_limit:args.p_limit||PAGE_SIZE}),publicDemoCatalog:true};}
+      try{return {data:await browseShowcaseMode(read,{p_id:args.p_id||null,p_query:detail&&args.p_id?'':args.p_query||'',p_categoria:args.p_categoria||null,p_cursor:args.p_cursor||null,p_cursor_id:args.p_cursor_id||null,p_limit:args.p_limit||PAGE_SIZE}),publicDemoCatalog:true};}
       catch(error){if(!/PGRST202|42883|could not find the function|does not exist/i.test([error?.code,error?.message].join(' ')))throw error;}
     }
     const {p_id,...legacyArgs}=args;
@@ -87,26 +93,29 @@ function mountPublicShowcase({onPurchase,onAccount,onProfile,read=backend.public
   };
   const displayPrice=(item)=>new Intl.NumberFormat(getLocale(),{style:'currency',currency:item.currency}).format(item.price);
   const image=(item)=>item.image?`<img src="${esc(item.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<div>${icon('shoppingBag',{size:32})}<span>${esc(item.category||'Showcase')}</span></div>`;
+  const detailContext=()=>{const generation=++detailSerial,session=state.session,ticket=publicDetailClock.snapshot();return ()=>generation===detailSerial&&host.isConnected&&grid.isConnected&&state.session===session&&publicDetailClock.current(ticket);};
   async function cardInquiry(item,purchaseIntent=null){
-    const generation=++detailSerial,session=state.session;let fresh;
-    try{const {data,publicDemoCatalog}=await browse({p_id:item.id,p_query:'',p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE},true);fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo,publicDemoCatalog})).find(r=>r?.id===item.id);}catch{if(generation===detailSerial&&grid.isConnected)status.textContent=copy[12];return;}
-    if(generation!==detailSerial||!host.isConnected||!grid.isConnected||state.session!==session)return;
+    const current=detailContext();let fresh;
+    try{const {data,publicDemoCatalog}=await browse({p_id:item.id,p_query:'',p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE},true);fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo,publicDemoCatalog})).find(r=>r?.id===item.id);}catch{if(current())status.textContent=copy[12];return;}
+    if(!current())return;
     if(!fresh){status.textContent=copy[10];onUnavailable(item.id);return;}
+    if(fresh.demo!==item.demo){status.textContent=buyerActionCopy('demoChanged');return;}
     if(fresh.demo){if(!purchaseIntent)openShowcaseDemoInquiry(fresh);return;}
-    if(item.demo){status.textContent=buyerActionCopy('demoChanged');return;}
     if(!fresh.canContinue||(purchaseIntent&&fresh.commercialMode!=='sale')){status.textContent=purchaseIntent?buyerActionCopy('salePendingNote'):extra.info;return;}
-    if(onSelected(fresh.id,{restored:false})===false)return;
+    if(onSelected(fresh.id,{restored:false})===false||!current())return;
     onPurchase?.({id:fresh.id,name:fresh.name,inquiry:!purchaseIntent,purchaseIntent:purchaseIntent||null});
   }
   async function productDetail(item,{restored=false}={}){
-    const generation=++detailSerial;let fresh,failed=false;
+    const current=detailContext();let fresh,failed=false;
     try{const {data,publicDemoCatalog}=await browse({p_id:item.id,p_query:item.name||'',p_categoria:null,p_cursor:null,p_cursor_id:null,p_limit:PAGE_SIZE},true);fresh=(Array.isArray(data)?data:[]).map(r=>selectProduct(r,{demo,publicDemoCatalog})).find(r=>r?.id===item.id);}catch{failed=true}
-    if(!host.isConnected||!grid.isConnected||generation!==detailSerial)return;
-    if(!fresh){status.textContent=failed?copy[12]:copy[10];if(!failed)onUnavailable(item.id);return;}item=fresh;if(item.canContinue&&onSelected(item.id,{restored})===false)return;
+    if(!current())return;
+    if(!fresh){status.textContent=failed?copy[12]:copy[10];if(!failed)onUnavailable(item.id);return;}item=fresh;if((item.canContinue&&onSelected(item.id,{restored})===false)||!current())return;
     const detail=openDetail({title:item.name,subtitle:item.brand||'Showcase',width:'820px',className:'showcase-detail',body:`<div class="showcase-detail-grid"><div class="showcase-detail-media">${image(item)}</div><div><span class="page-kicker">${esc(item.category||'Showcase')}</span>${marketModeHtml(item.commercialMode)}<p>${esc(item.description)}</p>${item.price===null?'':`<div class="showcase-reference-price"><span>${esc(copy[15])}</span><strong>${esc(displayPrice(item))}</strong></div>`}<p>${esc(item.canContinue?copy[17]:item.demo?extra.demo:extra.info)}</p></div></div>`,actions:item.demo?`<button type="button" class="btn btn-showcase kx-showcase-card-inquiry" id="kx-public-shop-demo-inquiry">${icon('message',{size:16})} ${esc(buyerActionCopy('demoAsk'))}</button>`:item.canContinue?`${item.commercialMode==='sale'?`<button type="button" class="btn btn-showcase" id="kx-public-shop-buy">${esc(state.session?.id?entry.purchase:entry.purchaseGate)}</button>`:''}<button type="button" class="btn btn-ghost" id="kx-public-shop-contact">${esc(state.session?.id?entry.contact:entry.contactGate)}</button>`:''});
-    if(item.demo){detail.wrap.querySelector('#kx-public-shop-demo-inquiry')?.addEventListener('click',()=>{detail.close();void cardInquiry(item);});return;}
+    bindCommerceViewGuard(current,{wrap:detail.wrap,discard:()=>discardModalLayer(detail.wrap)});
+    const act=(purchaseIntent=null)=>{if(!current())return;detail.close();if(current())void cardInquiry(item,purchaseIntent);};
+    if(item.demo){detail.wrap.querySelector('#kx-public-shop-demo-inquiry')?.addEventListener('click',()=>act());return;}
     if(!item.canContinue)return;
-    for(const action of ['buy','contact'])detail.wrap.querySelector('#kx-public-shop-'+action)?.addEventListener('click',()=>{detail.close();onPurchase?.({id:item.id,name:item.name,inquiry:action==='contact'});});
+    for(const action of ['buy','contact'])detail.wrap.querySelector('#kx-public-shop-'+action)?.addEventListener('click',()=>act(action==='buy'?'buy':null));
   }
   function draw(){
     grid.innerHTML=rows.map(item=>`<article class="showcase-item"><div class="showcase-item-visual">${image(item)}</div><div class="showcase-item-body"><span class="page-kicker">${esc(item.brand)}${item.demo?` · ${esc(copy[16])}`:''}</span>${marketModeHtml(item.commercialMode)}<h3>${esc(item.name)}</h3><p>${esc(item.summary)}</p>${item.price===null?'':`<p><strong>${esc(displayPrice(item))}</strong> <small>${esc(copy[15])}</small></p>`}${item.canContinue?'':`<small class="kx-public-item-state">${esc(item.demo?extra.demo:extra.info)}</small>`}<button type="button" class="btn ${item.canContinue?'btn-showcase':'btn-ghost'}" data-public-product="${esc(item.id)}" aria-label="${esc(copy[7]+': '+item.name)}">${esc(copy[7])} ${icon('arrowUpRight',{size:14})}</button>${item.canContinue&&item.commercialMode==='sale'?`<button type="button" class="btn btn-showcase" data-public-purchase="cart" data-product-id="${esc(item.id)}">${esc(buyerActionCopy(state.session?.id?'chooseForCart':'signInCart'))}</button><button type="button" class="btn btn-primary" data-public-purchase="buy" data-product-id="${esc(item.id)}">${esc(buyerActionCopy(state.session?.id?'chooseForPurchase':'signInBuy'))}</button>`:''}${item.commercialMode==='sale_pending'?`<p class="kx-showcase-card-pending">${esc(buyerActionCopy(item.commercialPendingReason||'salePendingNote'))}</p>`:''}${item.demo||item.canContinue?`<button type="button" class="btn btn-showcase kx-showcase-card-inquiry" data-public-inquiry="${esc(item.id)}">${icon('message',{size:16})} ${esc(buyerActionCopy(item.demo?'demoAsk':state.session?.id?'askInfo':'signInAsk'))}</button>`:''}</div></article>`).join('');
