@@ -99,3 +99,6 @@
  .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-start-options{margin:0}
  .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-awake{display:none}
 }
+
+/* Session-local workout music; wrap controls at narrow mobile widths. */
+.kx-training-music .kx-timer-audio{display:grid;gap:.65rem;min-width:0}.kx-training-music input[type=file],.kx-training-music select{width:100%;min-width:0;max-width:100%}.kx-training-music-controls{display:flex;flex-wrap:wrap;gap:.5rem}.kx-training-music [data-music-status]{overflow-wrap:anywhere;margin:0}.kx-training-music audio{display:none}
