@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {openIsolatedPg} from '../../scripts/test-embedded-pg-helper.mjs';
+if(!process.env.KX_EMBEDDED_PG_MODULE)throw Error('Requires pinned embedded PG; never remote');
+const source=await fs.readFile(new URL('../../supabase/deploy/core_2027_owner_media_credentials_REVIEW.sql',import.meta.url),'utf8');
+const fixture=await fs.readFile(new URL('./owner-media-credentials-fixture.sql.reference',import.meta.url),'utf8');
+const undo=await fs.readFile(new URL('../../supabase/rollbacks/core_2027_owner_media_credentials_DISABLE_REVIEW.sql',import.meta.url),'utf8');
+const {db,secondConnection:other}=await openIsolatedPg({label:'kx-owner-media-credentials'});
+const U=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};const ok=a=>{assert.ok(a);n++};const deny=async(p,re)=>{await assert.rejects(p,re);n++};
+const auth=async(c,uid=U(1),aal='aal2',live=true)=>c.query("select set_config('kx.uid',$1,false),set_config('kx.aal',$2,false),set_config('kx.live',$3,false),set_config('kx.sid',$4,false)",[uid,aal,String(live),uid===U(1)?U(101):U(102)]);
+const read=(c,type,subject)=>c.query('select public.app_kx_owner_media_credentials_read_review($1,$2) r',[type,subject]).then(x=>x.rows[0].r);
+const decide=(c,args)=>c.query('select public.app_kx_owner_media_credentials_decide_review($1,$2,$3,$4,$5,$6,$7,$8,$9) r',args).then(x=>x.rows[0].r);
+const args=(type,subject,kind,row,decision,req)=>[type,subject,kind,row.id,row.revision,decision,'Revisión documentada de prueba',U(req),true];
+const policy=(c,club,epoch,on,expiry,confirm=true)=>c.query('select public.kx_club_event_media_policy_next($1,$2,$3,$4,$5) r',[club,epoch,on,expiry,confirm]).then(x=>x.rows[0].r);
+const hrs=h=>new Date(Date.now()+h*3600000).toISOString();
+try{
+ await db.exec(fixture);
+ for(const id of [1,2,10,11,12,13,14,15,16])await db.query('insert into auth.users(id) values($1)',[U(id)]);
+ await db.query("insert into public.kombax_platform_admins values($1,true,'owner'),($2,true,'admin')",[U(1),U(2)]);
+ await db.query("insert into auth.sessions values($1,$2,null),($3,$4,null)",[U(101),U(1),U(102),U(2)]);
+ for(const [id,age] of [[1,35],[2,35],[10,25],[11,17],[12,15],[13,30],[14,20],[15,26],[16,23]])await db.query("insert into public.kombax_account_private_r117 values($1,(current_date-make_interval(years=>$2))::date)",[U(id),age]);
+ await db.query('insert into public.clubes values($1,true),($2,true)',[U(20),U(21)]);
+ await db.query('insert into public.socios values($1,$2),($3,$2),($4,$5)',[U(30),U(20),U(31),U(32),U(21)]);
+ await db.query("insert into kx_club_card_private.guardian_requests(id,club_id,socio_id,guardian_user,tutor_link_id,state,revision,expires_on) values($1,$2,$3,$4,$5,'pending',1,null),($6,$2,$7,$8,$9,'verified',2,current_date+30),($10,$11,$12,$13,$14,'pending',1,null)",[U(40),U(20),U(30),U(13),U(70),U(41),U(31),U(14),U(71),U(42),U(21),U(32),U(15),U(72)]);
+ await db.query("insert into kx_club_card_private.consents values($1,$2,1,'approved',null,current_date+40,true,'club_document'),($1,$3,1,'approved',null,current_date+30,true,'holder_online'),($4,$5,1,'approved',null,current_date+10,true,'club_document')",[U(20),U(30),U(31),U(21),U(32)]);
+ await db.query("insert into kx_club_card_onboarding_private.notices values($1,'pending_guardian'),($2,'pending_guardian')",[U(40),U(41)]);
+ for(const [a,card,profile,tier,requested,verified,expire] of [[1,50,80,'sport','advanced',true,1],[10,51,81,'sport','advanced',true,1],[11,52,82,'sport','pro',true,1],[12,53,83,'sport','pro',true,1],[13,54,84,'sport','advanced',false,1],[14,55,85,'pro','pro',true,1],[15,56,86,'sport','advanced',true,-1]]){
+  await db.query("insert into public.perfiles_kombax_directos values($1,$2,'activo','normal',$3,'competidor')",[U(profile),U(a),verified?'verificado':'no_iniciada']);
+  await db.query("insert into kx_sport_id_private.cards(account_id,id,token,profile_id,tier,requested_tier,state,expires_at) values($1,$2,$3,$4,$5,$6,'active',now()+make_interval(days=>$7))",[U(a),U(card),U(card+1000),U(profile),tier,requested,expire]);
+ }
+ await db.query('insert into kx_club_fighter_private.publication_grants(id,account_id,fixture_current) values($1,$2,true),($3,$4,false)',[U(90),U(10),U(91),U(11)]);
+ await db.query('insert into kx_club_fighter_private.sport_doc_age_referrals values($1,$2)',[U(10),U(90)]);
+ await db.query('insert into private.kx_core_buyer_age_verification values($1,$2,now())',[U(10),U(92)]);
+ await db.query('insert into kombax_marketplace.buyer_identity_documents values($1,$2,$3)',[U(93),U(92),U(10)]);
+ await db.exec(source);
+ eq((await db.query("select has_function_privilege('authenticated','public.app_kx_owner_media_credentials_read_review(text,uuid)','execute') a,has_function_privilege('anon','public.app_kx_owner_media_credentials_read_review(text,uuid)','execute') b,has_schema_privilege('authenticated','kx_owner_media_credentials_review','usage') c,has_table_privilege('authenticated','kx_owner_media_credentials_review.audit','select') d")).rows[0],{a:true,b:false,c:false,d:false});
+ await db.exec('set role authenticated');await other.query('set role authenticated');
+ await auth(db,U(2));await deny(read(db,'club',U(20)),/OWNER_AAL2_REQUIRED/);await deny(policy(db,U(20),null,true,hrs(24)),/OWNER_AAL2_REQUIRED/);
+ await auth(db,U(1),'aal1');await deny(read(db,'club',U(20)),/OWNER_AAL2_REQUIRED/);await deny(policy(db,U(20),null,true,hrs(24)),/OWNER_AAL2_REQUIRED/);
+ await auth(db,U(1),'aal2',false);await deny(read(db,'club',U(20)),/OWNER_AAL2_REQUIRED/);await auth(db);await auth(other);
+ await deny(read(db,'account',U(1)),/OWNER_MEDIA_SUBJECT_INVALID/);await deny(read(db,'club',U(99)),/OWNER_MEDIA_SUBJECT_INVALID/);
+ let c=await read(db,'club',U(20)),o=await read(db,'club',U(21)),a=await read(db,'account',U(10));
+ eq(c.gate_enabled,false);eq(c.guardian_requests.length,2);eq(o.guardian_requests.length,1);eq(c.recorded_card_scopes.recorded_approved,2);eq(c.recorded_card_scopes.recorded_documentary,1);
+ eq(c.technical.private_sport_portrait,false);eq(c.technical.public_sport_portrait,false);eq(c.club_event_media.enabled,false);
+ let g=c.guardian_requests.find(x=>x.id===U(40)),v=c.guardian_requests.find(x=>x.id===U(41)),card=a.sport_ids[0];
+ eq(g.approval_available,false);eq(v.current,true);eq(a.existing_age_cases[0].evidence_available,true);eq(a.document_age_cases[0].review_ready,true);
+ ok(!JSON.stringify(c).includes(U(42)));ok(!JSON.stringify(a).includes(U(1051)));ok(!JSON.stringify(a).includes(U(93)));ok(!JSON.stringify(a).includes(U(92)));eq(a.recorded_card_scopes,null);
+ await deny(decide(db,args('account',U(10),'sport_id',card,'approve',200)),/OWNER_MEDIA_REVIEW_OFF/);
+ // Existing event media policy independently scoped with exact epoch, expiry, explicit confirmation and AAL2, not affected by new gate.
+ await deny(policy(db,U(20),null,true,hrs(24*91)),/MEDIA_POLICY_EXPIRY/);await deny(policy(db,U(20),null,true,hrs(24),false),/OWNER_AAL2_REQUIRED/);
+ let pol=await policy(db,U(20),null,true,hrs(48));eq(pol.enabled,true);eq((await read(db,'club',U(21))).club_event_media.enabled,false);
+ await deny(policy(db,U(20),null,true,hrs(72)),/MEDIA_STALE/);await deny(policy(db,U(20),pol.epoch,true,hrs(2)),/MEDIA_USE_EXPLICIT_REVOCATION/);
+ await db.exec('reset role');await db.query('insert into kx_club_event_media_next.activation values($1,$2,true,$3,$3,now()+interval \'1 day\')',[U(94),U(20),pol.epoch]);await db.exec('set role authenticated');
+ let extended=await policy(db,U(20),pol.epoch,true,hrs(72));eq(extended.epoch,pol.epoch);
+ let revoked=await policy(db,U(20),extended.epoch,false,null);eq(revoked.enabled,false);ok(revoked.epoch!==extended.epoch);
+ await db.exec('reset role');eq((await db.query('select enabled from kx_club_event_media_next.activation where event_id=$1',[U(94)])).rows[0].enabled,false);await db.exec('update kx_owner_media_credentials_review.gate set enabled=true where singleton');await db.exec('set role authenticated');
+ await deny(decide(db,args('club',U(21),'guardian',g,'reject',201)),/OWNER_MEDIA_SCOPE/);
+ await deny(decide(db,args('club',U(20),'guardian',g,'approve',202)),/OWNER_MEDIA_GUARDIAN_EVIDENCE_REQUIRED/);
+ await deny(decide(db,args('club',U(20),'guardian',{...g,revision:'stale'},'reject',203)),/OWNER_MEDIA_STALE/);
+ let request=args('club',U(20),'guardian',g,'reject',204),pair=await Promise.all([decide(db,request),decide(other,request)]);
+ eq(pair.map(x=>x.reused).sort(),[false,true]);eq(pair[0].data.state,'rejected');eq(pair[0].consent_granted,false);
+ await deny(decide(db,[...request.slice(0,5),'approve',...request.slice(6)]),/OWNER_MEDIA_REQUEST_CONFLICT/);
+ let gr=await decide(db,args('club',U(20),'guardian',v,'revoke',205));eq(gr.data.state,'revoked');eq(gr.consent_granted,false);eq((await read(db,'club',U(20))).recorded_card_scopes.recorded_approved,1);
+ await deny(decide(db,args('account',U(11),'sport_id',card,'approve',206)),/OWNER_MEDIA_SCOPE/);
+ for(const id of [12,13,15]){let row=(await read(db,'account',U(id))).sport_ids[0];eq(row.approval_available,false);await deny(decide(db,args('account',U(id),'sport_id',row,'approve',id+300)),/OWNER_MEDIA_SPORT_ID_EVIDENCE_REQUIRED/);}
+ eq(card.approval_available,true);
+ let approved=await decide(db,args('account',U(10),'sport_id',card,'approve',207));eq(approved.data.tier,'advanced');eq(approved.consent_granted,false);
+ await deny(decide(db,args('account',U(10),'sport_id',card,'revoke',208)),/OWNER_MEDIA_STALE/);
+ let minor=(await read(db,'account',U(11))).sport_ids[0];eq(minor.approval_available,true); // Sport ID legacy 16+, not adult public sports fiche or image consent.
+ let reject=await decide(db,args('account',U(11),'sport_id',minor,'reject',209));eq(reject.data.requested_tier,'sport');
+ let high=(await read(db,'account',U(14))).sport_ids[0];let down=await decide(db,args('account',U(14),'sport_id',high,'downgrade',210));eq(down.data.tier,'sport');
+ let off=await decide(db,args('account',U(14),'sport_id',down.data,'revoke',211));eq(off.data.state,'revoked');
+ await db.exec('reset role');await other.query('reset role');
+ eq((await db.query('select count(*)::int n from kx_owner_media_credentials_review.audit')).rows[0].n,6);
+ eq((await db.query('select count(*)::int n from kx_sport_id_private.reviews')).rows[0].n,4);
+ eq((await db.query('select count(*)::int n from kx_club_card_private.fixture_events')).rows[0].n,2);
+ eq((await db.query("select count(*)::int n from kx_club_card_private.guardian_requests where evidence_ref is not null")).rows[0].n,0);
+ eq((await db.query("select count(*)::int n from kx_club_card_private.consents where state='approved'")).rows[0].n,2);
+ await db.exec('begin');await db.exec('select enabled from kx_owner_media_credentials_review.gate where singleton for share');
+ let waiting=false;const disabling=other.query(undo).then(()=>{waiting=true;});await new Promise(r=>setTimeout(r,150));eq(waiting,false);await db.exec('commit');await disabling;eq(waiting,true);
+ eq((await db.query('select enabled from kx_owner_media_credentials_review.gate')).rows[0].enabled,false);eq((await db.query('select count(*)::int n from kx_owner_media_credentials_review.audit')).rows[0].n,6);
+ eq((await db.query("select has_function_privilege('authenticated','public.app_kx_owner_media_credentials_read_review(text,uuid)','execute') a")).rows[0].a,false);
+ console.log('PASS '+n+' native exact media/credential owner scope, AAL2, expiry, revocation, idempotency, no consent or public image mutation; rollback race');
+}finally{await db.close()}
