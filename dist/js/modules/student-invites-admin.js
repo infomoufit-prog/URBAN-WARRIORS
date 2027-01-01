@@ -40,8 +40,29 @@ export async function listStudentInvites(){
    canRevoke=false;rows=await backend.readRpc('app_kombax_student_invites_list_r280',{p_club_id:clubId});
   }
   if(!fresh())return {rows:[],available:false,canRevoke:false};
-  return {rows:Array.isArray(rows)?rows.filter(r=>r?.id&&Object.hasOwn(labels,r.status)):[],available:Array.isArray(rows),canRevoke:canRevoke&&Array.isArray(rows)};
+  const valid=Array.isArray(rows)&&rows.every(r=>r?.id&&Object.hasOwn(labels,r.status));
+  // r281 returns at most 100 records; absence from a full/truncated or old
+  // result is not proof of expiry, revocation or lack of an invitation.
+  return {rows:Array.isArray(rows)?rows.filter(r=>r?.id&&Object.hasOwn(labels,r.status)):[],available:Array.isArray(rows),canRevoke:canRevoke&&Array.isArray(rows),completeHistory:canRevoke&&valid&&rows.length<100};
  }catch{return {rows:[],available:false,canRevoke:false}}
+}
+// Presentation only: an invitation is not a membership or a verified account.
+// Never infer a pupil's invitation from email; the same tutor may have several
+// pupils, and future-member invitations have no bound pupil ID.
+export function memberInvitationBadge(member,model,now=Date.now()){
+ if(member?.kombax_acceso_estado!=='invitacion_pendiente')return null;
+ const unknown={label:'Estado de acceso sin confirmar',tone:'warn'};
+ if(!member.id||!model?.available||!Array.isArray(model.rows))return unknown;
+ const bound=model.rows.filter(r=>r.socio_id===member.id);
+ const evaluated=bound.map(row=>({row,...invitationHistoryRecipient(row,now)}));
+ if(evaluated.some(x=>x.canDeliver))return {label:'Invitación pendiente',tone:'warn'};
+ const blocked=evaluated.find(x=>x.live&&x.blocked);
+ if(blocked)return {label:S(blocked.labelKey),tone:'warn'};
+ if(model.completeHistory!==true||!evaluated.length||evaluated.some(x=>x.row.status==='accepted'))return unknown;
+ if(evaluated.every(x=>x.row.status==='revoked'))return {label:S('revoked'),tone:'neutral'};
+ if(evaluated.every(x=>x.row.status==='revoked'||x.row.status==='expired'||x.expired))
+  return {label:labels.expired,tone:'neutral'};
+ return unknown;
 }
 export function studentInvitesPanel(model){
  if(!roleCanSend())return '';
