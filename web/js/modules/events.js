@@ -76,7 +76,7 @@ function eventForm(event=null,disciplines=[],onSaved=renderEvents){
     {name:'edad_min',label:'Edad mínima',type:'number',min:0,max:120},{name:'edad_max',label:'Edad máxima',type:'number',min:0,max:120},{name:'peso_min',label:'Peso mínimo (kg)',type:'number',min:0,step:'0.1'},{name:'peso_max',label:'Peso máximo (kg)',type:'number',min:0,step:'0.1'},
     {name:'categoria_texto',label:'Categoría',maxLength:180},{name:'grado_minimo_texto',label:'Grado mínimo',maxLength:180},{name:'cuota_inscripcion',label:'Cuota de inscripción (€)',type:'number',min:0,step:'0.01'},{name:'autorizacion_requerida',label:'Requiere autorización',type:'checkbox'},
     {name:'documentacion_requerida',label:'Documentación requerida',type:'textarea',rows:3,full:true,maxLength:1500},{name:'observaciones_requisitos',label:'Otros requisitos / indicaciones',type:'textarea',rows:3,full:true,maxLength:2000}
-  ],submitText:event?'Guardar cambios':'Crear evento',onSubmit:async v=>{if(!valid()||!manager())throw Error(ec('changed'));const payload={...initial,...v,id:event?.id||null};if(!requestId){requestId=crypto.randomUUID();snapshot=JSON.stringify(payload);}else if(snapshot!==JSON.stringify(payload))throw Error(ec('changed'));const saved=await repos.events.save(payload,{clubId,actorId,requestId,valid});if(!valid())return;if(!saved?.id||event&&String(saved.id)!==String(event.id))throw Error(C('changed'));toast(event?C('saved'):ec('internalSaved'));closeModal();await onSaved(saved);},closeOnlyOwned:true}),valid);
+  ],submitText:event?'Guardar cambios':'Crear evento',onSubmit:async v=>{if(!valid()||!manager())throw Error(ec('changed'));const payload={...initial,...v,id:event?.id||null};if(!requestId){requestId=crypto.randomUUID();snapshot=JSON.stringify(payload);}else if(snapshot!==JSON.stringify(payload))throw Error(ec('changed'));const saved=await repos.events.save(payload,{clubId,actorId,requestId,valid});if(!valid())return;if(!saved?.id||event&&String(saved.id)!==String(event.id))throw Error(C('changed'));toast(event?C('saved'):ec('internalSaved'));closeModal();if(!event&&clubEventMediaGate()&&onSaved===renderEvents)await onSaved({openId:saved.id});else await onSaved(saved);},closeOnlyOwned:true}),valid);
 }
 
 function externalForm(event,participant=null,onSaved){
@@ -197,7 +197,7 @@ async function openEvent(event,disciplines,allMembers){
   }catch(error){setError(error);}
 }
 
-export async function renderEvents({create=false}={}){
+export async function renderEvents({create=false,openId=null}={}){
   setMainHtml('<div class="loading-card">Cargando eventos…</div>');
   try{
     const canManage=manager(),valid=captureCommerceContext({anchor:null});
@@ -217,5 +217,6 @@ export async function renderEvents({create=false}={}){
     if(create&&canManage)eventForm(null,disciplines,renderEvents);
     document.querySelectorAll('.event-open').forEach(b=>b.addEventListener('click',()=>{const event=all.find(e=>e.id===b.dataset.id);if(event)openEvent(event,disciplines,members);}));
     document.querySelectorAll('.event-load-more').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.state;if(!eventStateLimits[key])return;eventStateLimits[key]=Math.min(300,eventStateLimits[key]+10);renderEvents();}));
+    if(openId&&clubEventMediaGate()&&canManage&&valid()){const justSaved=active.find(x=>x.id===openId&&x.club_id===state.session?.club_id);if(justSaved)await openEvent(justSaved,disciplines,members);}
   }catch(error){setError(error);setMainHtml(`${pageHeader(t('events.title'))}${empty('No se pudieron cargar los eventos',humanError(error))}`);}
 }
