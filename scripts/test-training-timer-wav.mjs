@@ -24,5 +24,23 @@ assert.match(ui,/if\(!competition&&Object\.hasOwn\(trainingSoundFiles,effect\)\)
 assert.match(ui,/if\(!competition\)\{if\(effect==='prepare'\)effect='tick';if\(effect!=='tick'\)return;music\?\.duck\(180\);\}/);
 assert.match(ui,/sharedRoutine\?legacySoundTypes:soundTypes/);
 const sw=await readFile(new URL('../web/service-worker.js',import.meta.url),'utf8');
-for(const file of Object.values(trainingSoundFiles))assert.ok(sw.includes(file));
+// The worker caches bundled assets on first use; installing it must not download audio.
+const {runInNewContext}=await import('node:vm');
+const handlers={},stored=new Map(),network=[];
+const cache={match:async req=>stored.get(req.url)?.clone(),put:async(req,res)=>{stored.set(req.url,res.clone());}};
+const scope='https://fixture.invalid/';
+let skipped=false,claimed=false;
+const fakeFetch=async req=>{network.push(req.url);return new Response('fixture',{headers:{'content-type':req.url.includes('.css')?'text/css':'audio/wav','cache-control':'public'}});};
+const self={registration:{scope},location:{origin:'https://fixture.invalid'},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:async()=>{skipped=true},clients:{claim:async()=>{claimed=true}}};
+runInNewContext(sw,{self,URL,Request,Response,caches:{open:async()=>cache,keys:async()=>[],delete:async()=>true},fetch:fakeFetch});
+let task;handlers.install({waitUntil:p=>{task=p}});await task;
+assert.ok(skipped);assert.equal(network.filter(u=>u.endsWith('.wav')).length,0,'audio never blocks install');
+handlers.activate({waitUntil:p=>{task=p}});await task;assert.ok(claimed);
+for(const file of Object.values(trainingSoundFiles)){
+ const req=new Request(scope+'assets/training-timer/sounds/'+file);
+ const before=network.length;handlers.fetch({request:req,respondWith:p=>{task=p}});await task;
+ assert.ok(stored.has(req.url));assert.equal(network.length,before+1);
+ handlers.fetch({request:req,respondWith:p=>{task=p}});await task;assert.equal(network.length,before+1,'second request uses offline cache');
+}
+let handled=false;handlers.fetch({request:new Request(scope+'assets/training-timer/sounds/gong.wav',{headers:{range:'bytes=0-8'}}),respondWith:()=>{handled=true}});assert.equal(handled,false,'range remains native');
 console.log('OK: six original training cues, selector, countdown and offline asset contract');
