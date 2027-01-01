@@ -1,3 +1,4 @@
+import {openArenaAwards,arenaAwardsLabel} from './arena-awards.js';
 import {openRoundTimer} from '../ui/round-timer.js';
 import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import {eventFedManualCopy as MC} from '../i18n/event-federation-credential-copy.js';
@@ -1212,6 +1213,11 @@ async function renderEventOperationsCenter(eventId,seed=null){
     const groupHost=document.querySelector('.kx-event-operations-page');
     if(groupHost&&validCenter()){
       const deskHost=groupHost.querySelector('[data-kx-event-desk-shortcut]');
+      if(releaseReady('arenaAwards20255')&&event.can_manage===true&&principalScope&&!state.session?.support_mode&&deskHost){
+        const medal=document.createElement('button');medal.type='button';medal.className='btn btn-ghost';medal.textContent=arenaAwardsLabel();
+        medal.addEventListener('click',()=>{if(validCenter()&&medal.isConnected)void openArenaAwards({eventId:event.id,name:event.nombre,isCurrent:validCenter})});
+        deskHost.append(medal);
+      }
       const deskCurrent=()=>validCenter()&&groupHost.isConnected&&deskHost?.isConnected&&event.can_manage===true&&principalScope?.type==='club'&&sameId(principalScope.id,state.session?.club_id)&&!state.session?.support_mode;
       if(deskCurrent()&&releaseReady('eventFightDesk'))void authorizedFightDeskScope(event.id,{isCurrent:deskCurrent}).then(scope=>{
         if(!scope||!deskCurrent()||!releaseReady('eventFightDesk')||!sameId(scope.club,principalScope.id))return;
