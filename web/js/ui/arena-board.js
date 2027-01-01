@@ -43,6 +43,7 @@ const css=`
 .kx-arena .arena-live{color:#83f0b5;font-weight:750}
 .kx-arena .arena-list{display:grid;gap:10px}
 .kx-arena .arena-ranking{display:grid;gap:6px;padding:12px;background:#141e2b;border:1px solid #34465b;border-radius:12px}
+.kx-arena [hidden]{display:none!important}
 .kx-arena .arena-ranking table{width:100%;border-collapse:collapse;text-align:left;color:#f2f6fc}
 .kx-arena .arena-ranking th,.kx-arena .arena-ranking td{padding:9px 5px;border-bottom:1px solid #34465b}
 .kx-arena:fullscreen{overflow:auto;border-radius:0;padding:clamp(16px,4vw,48px)}
@@ -53,10 +54,10 @@ const css=`
 @media(min-width:950px){.kx-arena .arena-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
 const node=(tag,value='',cls='')=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n};
-export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFight,onProfile,photoUrl=()=>'',privateEvent=false,interval=10000,sponsors=[],allowPresentation=false}={}){
+export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFight,onProfile,photoUrl=()=>'',privateEvent=false,interval=10000,sponsors=[],allowPresentation=false,eventId=''}={}){
  if(!host||!isCurrent())return {dispose(){}};
  if(!document.getElementById('kx-arena-style')){const style=node('style',css);style.id='kx-arena-style';document.head.append(style)}
- let rows=initial,disposed=false,busy=false,timer=null,lastSignature='',lastGood=false,showRanking=false;
+ let rows=initial,disposed=false,busy=false,timer=null,lastSignature='',showRanking=false,queued=false,partnerNames=sponsors;
  host.classList.add('kx-arena');
  const header=node('header');header.append(node('strong','KOMBAX ARENA'),node('h2',title||'Cartelera y resultados'),node('small',privateEvent?'Evento privado · acceso autorizado':'Cartelera y resultados oficiales'));
  const metrics=node('div','','arena-metrics'),tools=node('div','','arena-tools'),status=node('small','Actualización automática cada 10 s'),list=node('div','','arena-list');
@@ -69,14 +70,13 @@ export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFigh
  rankToggle.onclick=()=>{showRanking=!showRanking;rankToggle.setAttribute('aria-pressed',String(showRanking));draw()};
  if(allowPresentation){const full=node('button','Pantalla completa');full.type='button';full.onclick=async()=>{if(!valid())return;try{if(document.fullscreenElement===host)await document.exitFullscreen();else await host.requestFullscreen()}catch{status.textContent='Pantalla completa no disponible'}};tools.append(full)}
  const partnerStrip=node('section','','arena-sponsors');
- const names=[...new Set(sponsors.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))].slice(0,30);
- if(names.length){partnerStrip.append(node('small','Patrocinadores'));for(const name of names)partnerStrip.append(node('span',name))}
+ function drawSponsors(){partnerStrip.replaceChildren();const names=[...new Set(partnerNames.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))].slice(0,30);if(names.length){partnerStrip.append(node('small','Patrocinadores'));for(const name of names)partnerStrip.append(node('span',name))}}
  host.replaceChildren(header,metrics,tools,status,list,ranking,partnerStrip);
  const valid=()=>!disposed&&host.isConnected&&isCurrent();
- function clear(){rows=[];metrics.replaceChildren();list.replaceChildren();ranking.replaceChildren();partnerStrip.replaceChildren();status.textContent='Información no disponible';}
+ function clear(){rows=[];partnerNames=[];metrics.replaceChildren();list.replaceChildren();ranking.replaceChildren();partnerStrip.replaceChildren();status.textContent='Información no disponible';}
  function draw(){
   if(!valid())return;
-  metrics.replaceChildren();for(const [v,l] of [[rows.length,'Combates'],[rows.filter(r=>r.state==='live').length,'En curso'],[rows.filter(r=>r.state==='done').length,'Resultados']]){const d=node('div');d.append(node('b',String(v)),node('small',l));metrics.append(d)}
+  drawSponsors();metrics.replaceChildren();for(const [v,l] of [[rows.length,'Combates'],[rows.filter(r=>r.state==='live').length,'En curso'],[rows.filter(r=>r.state==='done').length,'Resultados']]){const d=node('div');d.append(node('b',String(v)),node('small',l));metrics.append(d)}
   const old=ring.value;ring.replaceChildren();for(const k of ['',...new Set(rows.map(r=>r.ring).filter(Boolean))]){const o=node('option',k||'Todos los rings');o.value=k;ring.append(o)}if([...ring.options].some(o=>o.value===old))ring.value=old;
   const q=search.value.trim().toLocaleLowerCase();list.replaceChildren();
   for(const r of rows.filter(r=>(select.value==='all'||r.state===select.value)&&(!ring.value||r.ring===ring.value)&&(!q||[r.a.name,r.b.name,r.a.club,r.b.club].join(' ').toLocaleLowerCase().includes(q)))){
@@ -89,9 +89,9 @@ export function mountArena(host,{title,initial=[],load,isCurrent=()=>true,onFigh
   ranking.hidden=!showRanking;ranking.replaceChildren();if(showRanking){ranking.append(node('h3','Victorias por club'),node('small','Balance de combates confirmados; no equivale a medallas ni clasificación federativa.'));const table=node('table'),head=node('tr');for(const h of ['Club','Victorias','Derrotas']){const th=node('th',h);th.scope='col';head.append(th)}const thead=node('thead');thead.append(head);table.append(thead);const tbody=node('tbody');for(const x of arenaClubResults(rows)){const tr=node('tr');tr.append(node('td',x.club),node('td',String(x.wins)),node('td',String(x.losses)));tbody.append(tr)}table.append(tbody);ranking.append(table)}
  }
  function dispose(){if(disposed)return;disposed=true;clearTimeout(timer);document.removeEventListener('visibilitychange',wake);contextEvents.forEach(e=>window.removeEventListener(e,changed));clear()}
- async function tick(){if(disposed)return;if(!valid()){dispose();return}if(busy)return;clearTimeout(timer);busy=true;try{if(!document.hidden){const next=await load();if(!valid()){dispose();return}if(!Array.isArray(next))throw Error('Arena unavailable');const signature=JSON.stringify(next);if(signature!==lastSignature){rows=next;lastSignature=signature;draw()}lastGood=true;status.textContent='Actualizado · '+new Date().toLocaleTimeString();}}catch{if(valid()){lastSignature='';lastGood=false;clear();status.textContent='No se pudo verificar el acceso o actualizar los resultados.'}}finally{busy=false;if(valid())timer=setTimeout(tick,interval)}}
+ async function tick(){if(disposed)return;if(!valid()){dispose();return}if(busy){queued=true;return}clearTimeout(timer);busy=true;try{if(!document.hidden){const next=await load();if(!valid()){dispose();return}const data=Array.isArray(next)?{rows:next,sponsors:[]}:next;if(!Array.isArray(data?.rows)||!Array.isArray(data?.sponsors))throw Error('Arena unavailable');const signature=JSON.stringify(data);if(signature!==lastSignature){rows=data.rows;partnerNames=data.sponsors;lastSignature=signature;draw()}status.textContent='Actualizado · '+new Date().toLocaleTimeString();}}catch{if(valid()){lastSignature='';clear();status.textContent='No se pudo verificar el acceso o actualizar los resultados.'}}finally{busy=false;if(valid()){const delay=queued?200:interval;queued=false;timer=setTimeout(tick,delay)}}}
  function wake(){if(!valid()){dispose();return}if(!document.hidden)void tick()}
- function changed(e){if(!valid()){dispose();return}void tick()}
+ function changed(e){if(!valid()){dispose();return}if(e.type==='kx:arena-results-changed'&&(String(e.detail?.eventId)!==String(eventId)||e.detail?.privateEvent!==privateEvent))return;void tick()}
  const contextEvents=['kombax-identity-changed','kx-workspace-identity-changed','uw-kombax-private-context-changed','hashchange','popstate','kx:arena-results-changed'];
  search.oninput=select.onchange=ring.onchange=draw;refresh.onclick=()=>void tick();document.addEventListener('visibilitychange',wake);contextEvents.forEach(e=>window.addEventListener(e,changed));draw();void tick();return {dispose};
 }

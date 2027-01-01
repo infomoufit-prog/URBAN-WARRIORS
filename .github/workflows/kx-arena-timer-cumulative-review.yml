@@ -167,6 +167,7 @@ jobs:
           fi
           export KX_CHROMIUM="$KOMBAX_CHROMIUM_PATH"
           mkdir -p "$RUNNER_TEMP/kx-training-timer-demo" "$RUNNER_TEMP/kx-competition-timer-demo"
+          node scripts/test-arena-board-browser.cjs
           KX_TIMER_EVIDENCE_DIR="$RUNNER_TEMP/kx-training-timer-demo" node scripts/test-round-timer-browser.cjs
           node review/class-timer-routine/class-routine-browser.cjs
           KX_CAPTURE="$RUNNER_TEMP/kx-competition-timer-demo" node review/mesa-combate/connected-rings-browser.cjs
