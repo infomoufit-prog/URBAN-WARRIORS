@@ -21,7 +21,7 @@ for(const [effect,file] of Object.entries(trainingSoundFiles)){
 }
 const ui=await readFile(new URL('../web/js/ui/round-timer.js',import.meta.url),'utf8');
 assert.match(ui,/if\(!competition&&Object\.hasOwn\(trainingSoundFiles,effect\)\)/);
-assert.match(ui,/if\(!competition\)\{if\(effect==='prepare'\)effect='tick';if\(effect!=='tick'\)return;\}/);
+assert.match(ui,/if\(!competition\)\{if\(effect==='prepare'\)effect='tick';if\(effect!=='tick'\)return;music\?\.duck\(180\);\}/);
 assert.match(ui,/sharedRoutine\?legacySoundTypes:soundTypes/);
 const sw=await readFile(new URL('../web/service-worker.js',import.meta.url),'utf8');
 for(const file of Object.values(trainingSoundFiles))assert.ok(sw.includes(file));
