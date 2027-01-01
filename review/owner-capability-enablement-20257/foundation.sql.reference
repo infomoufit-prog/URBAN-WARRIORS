@@ -1,0 +1,58 @@
+-- UNAPPLIED REVIEW FOUNDATION: no production migration, no authenticated EXECUTE.
+-- Gate OFF. This intentionally cannot grant, revoke, modify payment, role or readiness.
+begin;
+create schema kx_owner_function_catalog_review;
+revoke all on schema kx_owner_function_catalog_review from public,anon,authenticated;
+create table kx_owner_function_catalog_review.gate(singleton boolean primary key check(singleton),enabled boolean not null default false);
+alter table kx_owner_function_catalog_review.gate enable row level security;
+revoke all on kx_owner_function_catalog_review.gate from public,anon,authenticated;
+insert into kx_owner_function_catalog_review.gate(singleton,enabled) values(true,false);
+create function kx_owner_function_catalog_review.catalog()
+returns table(feature_id text, area text, label text, category text, subject_types text, policy text, consumer_contract text)
+language sql stable set search_path='' as $sql$
+ values
+('events_publish','Events','Eventos públicos','commercial','club,direct_profile','plan_quota_or_punctual','app_kombax_eventos_mutate_v253'),
+('events_ticketing','Events','Ticketing','commercial','event','event_scoped_activation','event_ticketing_active_r628'),
+('content_promotion','Events','Promoción','commercial','content','exact_content_and_period','promotion_can_serve_r64'),
+('showcase_catalog_plus_25','Showcase','Ampliación de catálogo','commercial','club,direct_profile','blocks_and_pricing','provider_showcase_capacity_r72'),
+('showcase_commerce','Showcase','Comercio','commercial','club,direct_profile','plan_or_activation','provider_commerce_allowed_r64'),
+('showcase_marketplace','Showcase','Vendedores','regulated','showcase_provider','dedicated_verification','app_kombax_marketplace_owner_seller_review_r627'),
+('showcase_professional_services','Showcase','Servicios profesionales','free','direct_profile','role_listing','app_kombax_commercial_owner_service_mutate_r628'),
+('internal_events','Club','Eventos privados','role','club','native_club_role','evento.guardar'),
+('fight_desk','Events','Mesa de combate','feature','event','server_gate_event_role','app_kx_fight_desk_review'),
+('fight_desk_history','Events','Historial de Mesa','feature','event','server_gate_event_role','app_kx_fight_desk_review'),
+('fight_desk_rings','Events','Mesas por ring','feature','event','server_gate_event_ring_role','app_kx_fight_desk_review'),
+('club_member_sport_record','Club','Ficha deportiva privada','feature','club','server_gate_member_scope','kx_club_member_sport_record_read_20237'),
+('sport_record_publication','Club','Publicar en Descubrir','privacy','club','adult_evidence_consent_canonical','kx_member_sport_public_set_20237'),
+('sport_record_portrait','Club','Foto privada y pública','privacy','club','separate_portrait_scope','kx_member_sport_portrait_status_20241'),
+('interclub_pass','Club','Pases Interclub','feature','event','server_gate_club_role','app_kx_interclub_configure_20249'),
+('family_cards','Club','Carnets familiares','feature','club','server_gate_guardian_scope','kx_family_card_issue_20249'),
+('nutrition','Club','Nutrición y seguimiento','privacy','private_member','adult_eligibility_private_consent','app_kx_nutrition_context_20236'),
+('federation_licenses','Federación','Licencias y equipo','role','direct_profile','federation_verification_role','app_kombax_federation_context_v200'),
+('federation_competitions','Federación','Competiciones y resultados','feature','direct_profile','federation_scope_source','app_kx_federation_competition_scope_review'),
+('federation_awards','Federación','Medallero privado','feature','direct_profile','federation_scope_provenance','kx_fed_award_review'),
+('brand_showcase','Marca','Escaparate marca','role','direct_profile','brand_eligibility_capacity','provider_showcase_capacity_r72'),
+('brand_events','Marca','Eventos de marca','commercial','direct_profile','organizer_and_quota','app_kombax_eventos_mutate_v253'),
+('training_timer','Club','Temporizador libre','free','public','none','local_timer')
+$sql$;
+revoke all on function kx_owner_function_catalog_review.catalog() from public,anon,authenticated;
+-- Exact authenticated Owner / AAL2 / live session are prerequisites independently.
+-- No actor ID supplied by client. No subject records, grant or readiness exposed.
+create function public.app_kx_owner_function_catalog_review()
+returns jsonb language plpgsql stable security definer set search_path='' as $sql$
+begin
+  if auth.uid() is null or not coalesce(public.app_kombax_es_platform_admin_v055(),false)
+     or not coalesce(private.kombax_security_owner_aal2_v149(),false)
+     or not coalesce(kx_event_publication_private.session_live(),false) then
+    raise exception 'OWNER_AAL2_LIVE_SESSION_REQUIRED' using errcode='42501';
+  end if;
+  if not coalesce((select g.enabled from kx_owner_function_catalog_review.gate g where g.singleton=true),false) then
+    raise exception 'OWNER_FUNCTION_ENABLEMENT_UNAVAILABLE' using errcode='42501';
+  end if;
+  return jsonb_build_object('review_only',true,'mutation_allowed',false,'features',
+   coalesce((select jsonb_agg(to_jsonb(c)||jsonb_build_object('state','integration_required','mutation_allowed',false) order by c.area,c.label) from kx_owner_function_catalog_review.catalog() c),'[]'::jsonb));
+end;
+$sql$;
+revoke all on function public.app_kx_owner_function_catalog_review() from public,anon,authenticated;
+-- No authenticated or anon access is granted. No activation statement exists.
+commit;
