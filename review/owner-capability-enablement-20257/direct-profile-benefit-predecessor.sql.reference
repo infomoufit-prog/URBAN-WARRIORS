@@ -1,0 +1,28 @@
+create or replace function kombax_commercial.effective_benefit_r97(p_subject_type text,p_subject_id uuid,p_at timestamptz default now())
+returns text language sql stable security definer set search_path='' as $$
+ with selected as (
+  select b.plan_code,b.source from kombax_commercial.plan_benefits_r97 b
+  where b.subject_type=p_subject_type and b.subject_id=p_subject_id and b.starts_at<=p_at and b.ends_at>p_at
+  order by b.created_at desc limit 1
+ )
+ select case when p_subject_type='club' and b.source in('owner_manual_founder','owner_manual_courtesy')
+ and coalesce((select case s.modalidad when 'enterprise' then 3 when 'premium' then 2 when 'club' then 1 else 99 end
+ from public.kombax_suscripciones s where s.sujeto_tipo='club' and s.sujeto_id=p_subject_id and s.estado in('prueba','activa')
+ and (s.inicia_en is null or s.inicia_en<=p_at) and (s.termina_en is null or s.termina_en>p_at)
+ order by s.actualizado_en desc,s.creado_en desc limit 1),0)>case b.plan_code when 'enterprise' then 3 when 'premium' then 2 when 'club' then 1 else 0 end
+ then null else b.plan_code end from selected b;
+$$;
+CREATE OR REPLACE FUNCTION kombax_commercial.active_plan_r64(p_subject_type text, p_subject_id uuid)
+ RETURNS text
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+ select coalesce(
+   kombax_commercial.effective_benefit_r97(p_subject_type,p_subject_id,now()),
+   (select s.modalidad from public.kombax_suscripciones s
+    where s.sujeto_tipo=case when p_subject_type='direct_profile' then 'perfil_directo' else p_subject_type end
+      and s.sujeto_id=p_subject_id and s.estado in('prueba','activa')
+      and (s.inicia_en is null or s.inicia_en<=now()) and (s.termina_en is null or s.termina_en>now())
+    order by s.actualizado_en desc,s.creado_en desc limit 1));
+$function$;
