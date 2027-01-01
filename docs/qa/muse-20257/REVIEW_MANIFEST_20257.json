@@ -5,32 +5,17 @@
   "production_source_previous": "3ef28c7e5ee1704384b06cc5133dd1f91cbd331c",
   "source_review": {
     "guest_arena_route": "1d9bee3abc86e5e8d6940b32b90f10b853566a69",
-    "initial_review": "a972a2e1899c389a89785a68e06d396dbfc8b516"
+    "initial_review": "a972a2e1899c389a89785a68e06d396dbfc8b516",
+    "owner": "7fb591a4f013dd3546822199e45c282700fbcf01",
+    "arena_release": "aa99e1d9e91f1c043962c164d245510b65fe8612",
+    "work_premium_organizer": "0ea2880e2e77f8cb745c1000686364fa763551e2",
+    "event_compliance": "73ad87d199e4bac4deb5952aa2c51300cc7ec868",
+    "selected_commercial": "016e7d88ee049ad8f3b2e0374f50b66a6cafac85",
+    "platform_finance": "37fe769367e7d6d3cef87caf55c76243c78806d9",
+    "owner_qa_localized": "8bfaa026a7917c69e5086fa3eddbe0a1d6e3bdb3",
+    "account_minimized": "a353c2542acd5d8e2e3c151765de6c26b14866e4"
   },
-  "scope": "Narrow guest public Events entry repair: bounded exact-ID read-only public slug resolver, only already-public discoverable competitive events, no training/invitation/private/draft visibility or result change; actual contextual Arena link and cover, focus on existing public event Arena anchor, free Training Timer untouched. All prior configuration and 81 production values unchanged. No writes or production activation during review. Health/version and source-backed Assist route metadata refreshed.",
-  "local_review_evidence": {
-    "r79_candidates": 5403,
-    "r79_unresolved": 0,
-    "invariant_checks": 571,
-    "original_sql_exact": 1066,
-    "new_review_sql": 3,
-    "public_resolver_pg17_12_two_connections": "5 public accepted / 11 denied, exact session/ACL/mode/revocation/rollback; no writes to real data",
-    "readonly_live_preflight": "7/7 exact hashes and resolver absent; postgres default function ACL owner only",
-    "public_resolver_definition_md5": "9b7b49f3bfe29bf16d43a3222be72d3b",
-    "independent_guest_browser_widths": 5,
-    "knowledge_checks": 3856,
-    "knowledge_topics": 189,
-    "navigation_checks": 47,
-    "assist_capability_checks": 290,
-    "assist_context_checks": 562,
-    "mirror_files": 1247,
-    "javascript_files": 901,
-    "imports": 3315,
-    "enabled_locales": 8,
-    "production_environment_values": 81,
-    "arena_activation_checks": 42,
-    "club_event_media_activation_checks": 26
-  },
+  "scope": "Integrated 20257 review only: public Arena eligible guest entry, modular Owner operations, organization contracts and scoped commercial requests, temporary plan benefits, aggregate platform finance, minimized Owner account lookup, manual verified QA incident ledger, and event compliance declarations. Work Mesa SQL retained as already-installed historical evidence, not reapplied; gates remain OFF. No production writes, no automatic verification or payment/Stripe authorization, no physical-PWA certification. See exact ordered operator plan.",
   "edge_source_closures": {
     "health": [
       {
@@ -47,8 +32,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579",
-        "git_blob": "91cafa0f87d51653919e7b5b8f1bddeaecd6b8a1"
+        "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8",
+        "git_blob": "93f54e282ad2da4b37d031a4e104271060777e1e"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -72,13 +57,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "db5032fb6c3a65acddbcd066c0278a8afc9e5e7a2bdeedaf4078f18470560ab5",
-        "git_blob": "4ab3c9329b26434902626dc3ebcdf016375fc7ac"
+        "sha256": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
+        "git_blob": "5d482734da495747cff19203bb240f827a1b2d76"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "2f65e0dced831bd000f45349b4293e510234332a9edb130b4bfdc9958da8b2f8",
-        "git_blob": "34387415df97ebedbafb82293d0c2db60342ccb0"
+        "sha256": "5b97c04ce1c290ba62524925ce46a60f0aaabfe4962bba6418ca3041726000e1",
+        "git_blob": "32e74e88393b10138cc0a4a88b384abc8b78aab6"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -114,8 +99,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579",
-        "git_blob": "91cafa0f87d51653919e7b5b8f1bddeaecd6b8a1"
+        "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8",
+        "git_blob": "93f54e282ad2da4b37d031a4e104271060777e1e"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -139,13 +124,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "db5032fb6c3a65acddbcd066c0278a8afc9e5e7a2bdeedaf4078f18470560ab5",
-        "git_blob": "4ab3c9329b26434902626dc3ebcdf016375fc7ac"
+        "sha256": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
+        "git_blob": "5d482734da495747cff19203bb240f827a1b2d76"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "2f65e0dced831bd000f45349b4293e510234332a9edb130b4bfdc9958da8b2f8",
-        "git_blob": "34387415df97ebedbafb82293d0c2db60342ccb0"
+        "sha256": "5b97c04ce1c290ba62524925ce46a60f0aaabfe4962bba6418ca3041726000e1",
+        "git_blob": "32e74e88393b10138cc0a4a88b384abc8b78aab6"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -176,8 +161,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "db5032fb6c3a65acddbcd066c0278a8afc9e5e7a2bdeedaf4078f18470560ab5",
-        "git_blob": "4ab3c9329b26434902626dc3ebcdf016375fc7ac"
+        "sha256": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
+        "git_blob": "5d482734da495747cff19203bb240f827a1b2d76"
       },
       {
         "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
@@ -247,8 +232,8 @@
   "changed_files": [
     {
       "path": ".github/workflows/kx-public-arena-entry-20257.yml",
-      "sha256": "f59a4f86b0007751c0651cac8e13bc245381c5cd558852312e3e5697c98fe971",
-      "git_blob": "5c0596b2c6b1f8d3f7f76739583851cafb8cb48c"
+      "sha256": "e00868d4a08c8fcdcf13d0387b89b5f9040c22695fa7dbcc90193f8fd8abb0c4",
+      "git_blob": "a88518b4880457530920c1ccd06ec65e0c70c8e3"
     },
     {
       "path": "android/app/build.gradle",
@@ -297,8 +282,8 @@
     },
     {
       "path": "android/app/src/main/assets/www/js/modules/kombax-events.js",
-      "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17",
-      "git_blob": "d259759b7aea541bb29884931795b34fde250a6a"
+      "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2",
+      "git_blob": "8611a531767c189a7af41a1c84aa27c954353531"
     },
     {
       "path": "android/app/src/main/assets/www/js/modules/public-explorers-r316.js",
@@ -367,8 +352,8 @@
     },
     {
       "path": "dist/js/modules/kombax-events.js",
-      "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17",
-      "git_blob": "d259759b7aea541bb29884931795b34fde250a6a"
+      "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2",
+      "git_blob": "8611a531767c189a7af41a1c84aa27c954353531"
     },
     {
       "path": "dist/js/modules/public-explorers-r316.js",
@@ -397,13 +382,13 @@
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "b8f66007eeccb968f6d5190a46587f51ac2c68a5ed447e3e4941e952f54db960",
-      "git_blob": "394635a845cd119f14e374c83b478c9d4cd27b75"
+      "sha256": "d8ac8b0b038e6f77cc0f41bf77481e010c8e5f949ec44ef5a70d8648724b2ce6",
+      "git_blob": "06c20dd5b846e124100059cfd81694053160eb2d"
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "cb671b2f693d7d258c1510fbd673af0926dbfabe7cf291e8c908ebe3ea6e93cc",
-      "git_blob": "eaaf4d7c7cf42e825d4cffb9024cc8c01bb62077"
+      "sha256": "be37103fb82576b6154d5f9b976364ca3c9c9f0912e337976f1b6d64dce028d8",
+      "git_blob": "d3c55593a3ce903f0e6d7788414b2d3048b85ae9"
     },
     {
       "path": "scripts/test-public-arena-entry-20257-browser.cjs",
@@ -417,8 +402,8 @@
     },
     {
       "path": "scripts/test-ux-20251-invariant-contract.mjs",
-      "sha256": "99a210732bfc103049a0a4366c5b3717c37b1f63b8dbb2af1d42ac319b151951",
-      "git_blob": "114f1ad134402cbeccde649b3c9c96107c44a208"
+      "sha256": "a7f217156216b656454732232ffa349bcf08be0dc2955d301127e694490a8c1f",
+      "git_blob": "3eda5edd21b824b5c6826f9efad69f0d7fc952fd"
     },
     {
       "path": "supabase/deploy/core_2027_public_arena_routes_20257_PREFLIGHT.sql",
@@ -432,13 +417,13 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-master-r278.json",
-      "sha256": "db5032fb6c3a65acddbcd066c0278a8afc9e5e7a2bdeedaf4078f18470560ab5",
-      "git_blob": "4ab3c9329b26434902626dc3ebcdf016375fc7ac"
+      "sha256": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
+      "git_blob": "5d482734da495747cff19203bb240f827a1b2d76"
     },
     {
       "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-      "sha256": "2f65e0dced831bd000f45349b4293e510234332a9edb130b4bfdc9958da8b2f8",
-      "git_blob": "34387415df97ebedbafb82293d0c2db60342ccb0"
+      "sha256": "5b97c04ce1c290ba62524925ce46a60f0aaabfe4962bba6418ca3041726000e1",
+      "git_blob": "32e74e88393b10138cc0a4a88b384abc8b78aab6"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -492,8 +477,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17",
-      "git_blob": "d259759b7aea541bb29884931795b34fde250a6a"
+      "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2",
+      "git_blob": "8611a531767c189a7af41a1c84aa27c954353531"
     },
     {
       "path": "web/js/modules/public-explorers-r316.js",
@@ -542,23 +527,182 @@
       "no_production_deploy": true
     }
   },
-  "operator_plan": "docs/07_QA_AUDITS/KX-20257-PUBLIC-ARENA-ENTRY-REVIEW.md",
+  "operator_plan": "docs/07_QA_AUDITS/OWNER_20257_INTEGRATED_ROLLOUT_REVIEW.md",
   "review_sql": [
+    {
+      "path": "review/mesa-combate/desk-history-premium-organizers-20270101_INSTALL.sql",
+      "sha256": "2d88889e8934701fad3aff24fce8cabee6dafb652145d83e2a3eb7c2bc11c94b",
+      "git_blob": "b92b0c5e9c4995c79cb6f9fc94dd1e20e9831360",
+      "status": "already_installed_gated_OFF_do_not_reapply"
+    },
+    {
+      "path": "review/mesa-combate/desk-premium-organizers-20270101_REVIEW.sql",
+      "sha256": "7ba0d12d3ae2008c481e4af747bb20d4a3f3e477dc147ccfde138af3d2235179",
+      "git_blob": "e252b3cdd5b7b91a75e59266566044a46c25b27d",
+      "status": "already_installed_gated_OFF_do_not_reapply"
+    },
+    {
+      "path": "review/mesa-combate/desk-premium-organizers-20270101_ROLLBACK.sql",
+      "sha256": "a4a493b45476ed4d7fde7b0d611f8e5076b27fcc67e21cd913bf27c37218ba0c",
+      "git_blob": "409bb455adf0fb85f0f1f1556fb77a1550ec5b1c",
+      "status": "already_installed_gated_OFF_do_not_reapply"
+    },
+    {
+      "path": "review/mesa-combate/desk-ring-premium-organizers-20270101_INSTALL.sql",
+      "sha256": "f75b861039d87264708328c4354b2a6cb60ccd683c31598c3f4e2675f7715f7e",
+      "git_blob": "9150be52758312fce8710c1ed9edc798d7320771",
+      "status": "already_installed_gated_OFF_do_not_reapply"
+    },
+    {
+      "path": "review/mesa-combate/desk-ring-premium-organizers-20270101_REVIEW.sql",
+      "sha256": "5c8fc3c83c3cfbda036a8c5b113989afd1d72b8e13c531d5241426029bed5c72",
+      "git_blob": "572452d7e1fb43c7be120e7f15abf3685841366b",
+      "status": "already_installed_gated_OFF_do_not_reapply"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_compliance_diagnostic_REVIEW.sql",
+      "sha256": "c4556dec5b851eab4163e9bbf5741d601a9a48061cfc5e6ba632fb48603acb23",
+      "git_blob": "1cbf9816e4898daac10e1f982bc5554425437b41",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_compliance_mutation_hardening_REVIEW.sql",
+      "sha256": "941174eae6dcd8466d18f5742156450162299f2f90c25a5fd579436a1f2d636f",
+      "git_blob": "1e5f7c44aefd348d4e11324666a8182e16016427",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_compliance_r630_PREFLIGHT_READONLY.sql",
+      "sha256": "ca9a4bbee646ea0d4f883131b2a39656b500d09046946ec8e8bb32468e32dfaf",
+      "git_blob": "7fe54108b503dc7e403ae8e72e7fd510eb44bdbf",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_account_lookup_minimization_REVIEW.sql",
+      "sha256": "a43433beb49d270a50354808a08ea3c5b07bd94a06757852cb59139b3704ef94",
+      "git_blob": "6dd81b8be2398c765e3a52d7cbe1532e47df77df",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_club_administration_REVIEW.sql",
+      "sha256": "df8e3cd6b6dc4bfeb9bb8808a0e43e1a44e43efa4a3bed74feaef71ad06403aa",
+      "git_blob": "f8fdc74b605f0c14dd1f63e5f5307237dd1935c9",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_commercial_operations_REVIEW.sql",
+      "sha256": "ce9472e89ceaa3340f58678c7c5915eb0807c74070f817ea981f1b2c6549afaf",
+      "git_blob": "7e7e3cd49a7e485e5a4200be2ec27c957aeb5613",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_direct_profile_benefit_REVIEW.sql",
+      "sha256": "bd634b850ec295d03f4f36aa9dcce219ab0d463869ba3067959117ee23205df7",
+      "git_blob": "29f32415dabae3910d0a6a6d6597d1bedbb9e150",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_plan_bonus_templates_REVIEW.sql",
+      "sha256": "befddf0d902835565729045145fed2ad22d619842e26842c3fb9ab9f10eef0db",
+      "git_blob": "e2977cccb8aae3182e0a9a2e9c513c4cea4a168b",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_platform_finance_REVIEW.sql",
+      "sha256": "a9f5d8549c5845a791a746089ab4a3d88c7e8c73a6cf0058943bee91f87a7ec9",
+      "git_blob": "93c1e34c4bca73a5ab9439977e64837a9d470a7b",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_qa_review_REVIEW.sql",
+      "sha256": "8050ec7ecceed91d0b46eaee5fd2d23c1c674f5206e5dba93fdaa6a8cef10eb1",
+      "git_blob": "d07b1dfde8aa0ba61ca29d823f47701d67764acf",
+      "status": "review_only_not_applied"
+    },
     {
       "path": "supabase/deploy/core_2027_public_arena_routes_20257_PREFLIGHT.sql",
       "sha256": "2baa42f79e333d90f005c5bd9a0e0482d0b30cf2c4f47426082bce999c1e5ca3",
-      "git_blob": "ae3cab1ec70701dca07892eab226a0c4e877edf1"
+      "git_blob": "ae3cab1ec70701dca07892eab226a0c4e877edf1",
+      "status": "review_only_not_applied"
     },
     {
       "path": "supabase/deploy/core_2027_public_arena_routes_20257_REVIEW.sql",
       "sha256": "d1856fb2c15693253a17fb0537801a729069ba69bbd008da653408243349bbdb",
-      "git_blob": "16fc4abd4cd772d79c4560997119146db24929db"
+      "git_blob": "16fc4abd4cd772d79c4560997119146db24929db",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_owner_commercial_operations_DISABLE_REVIEW.sql",
+      "sha256": "a8f6e619f5aefe2e4941220d72c0a5ccefb32e47dff098f031164c19ede97aee",
+      "git_blob": "ddc7b64f3150dac816f5df11c42bae8112dbdc32",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_owner_direct_profile_benefit_DISABLE_REVIEW.sql",
+      "sha256": "961fccdd96ac00e231930b53c4841095579721eabf3ce80741df68d63abd5cf7",
+      "git_blob": "82ed8f6f42018a96a3f27580ae5ba02fa14fabd0",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_owner_platform_finance_DISABLE_REVIEW.sql",
+      "sha256": "77e0b40026afacdd270d3905255ecc4b73904c6238de9d48832605dd15832135",
+      "git_blob": "fce135a2a1c911f562b15c7dbe198d05d589661d",
+      "status": "review_only_not_applied"
     },
     {
       "path": "supabase/rollbacks/core_2027_public_arena_routes_20257_ROLLBACK.sql",
       "sha256": "eea1e2930e78136d9eaf1deb2d3643907d26e59c5f148277a5974db50b124f45",
-      "git_blob": "2c0dc1d0f5bb1bdff21099e7592e8cc543141e8d"
+      "git_blob": "2c0dc1d0f5bb1bdff21099e7592e8cc543141e8d",
+      "status": "review_only_not_applied"
     }
   ],
-  "previous_review_manifest": "docs/qa/muse-20256/REVIEW_MANIFEST_20256.json"
+  "previous_review_manifest": "docs/qa/muse-20256/REVIEW_MANIFEST_20256.json",
+  "arena_prior_review_evidence": {
+    "r79_candidates": 5403,
+    "r79_unresolved": 0,
+    "invariant_checks": 571,
+    "original_sql_exact": 1066,
+    "new_review_sql": 3,
+    "public_resolver_pg17_12_two_connections": "5 public accepted / 11 denied, exact session/ACL/mode/revocation/rollback; no writes to real data",
+    "readonly_live_preflight": "7/7 exact hashes and resolver absent; postgres default function ACL owner only",
+    "public_resolver_definition_md5": "9b7b49f3bfe29bf16d43a3222be72d3b",
+    "independent_guest_browser_widths": 5,
+    "knowledge_checks": 3856,
+    "knowledge_topics": 189,
+    "navigation_checks": 47,
+    "assist_capability_checks": 290,
+    "assist_context_checks": 562,
+    "mirror_files": 1247,
+    "javascript_files": 901,
+    "imports": 3315,
+    "enabled_locales": 8,
+    "production_environment_values": 81,
+    "arena_activation_checks": 42,
+    "club_event_media_activation_checks": 26
+  },
+  "arena_prior_operator_plan": "docs/07_QA_AUDITS/KX-20257-PUBLIC-ARENA-ENTRY-REVIEW.md",
+  "local_review_evidence": {
+    "r79_candidates": 5408,
+    "r79_unresolved": 0,
+    "runtime_copy_phrases": 1522,
+    "runtime_copy_unresolved": 0,
+    "invariant_checks": 589,
+    "original_sql_exact": 1066,
+    "mirror_files": 1269,
+    "enabled_locales": 8,
+    "knowledge_checks": 3856,
+    "owner_route_browser_widths": 5,
+    "owner_account_browser_checks": 34,
+    "owner_qa_browser_widths": 4,
+    "owner_qa_labels_per_locale": 107,
+    "owner_finance_browser_checks": 20,
+    "owner_commercial_browser_widths": 2,
+    "owner_commercial_native_checks": 59,
+    "owner_finance_native_checks": 233,
+    "owner_account_native_checks": 30,
+    "event_compliance_browser_widths": 4,
+    "event_center_browser_widths": 4,
+    "guest_arena_browser_widths": 5,
+    "full_release_suite": "pending at source freeze; final sealed report and CI separate"
+  }
 }
