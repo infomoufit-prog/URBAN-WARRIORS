@@ -5,7 +5,8 @@
   "source_review": {
     "training_timer_logo_exercise": "63be584e8a379eaf6260b3e97bad2b2d3e2d895f",
     "competition_timer": "8eaf349095827077daf3e00cb1b0830d146b48d6",
-    "sports_age_navigation": "d22f4623cb3cccfd1ae5704a7472d05c67fdb819"
+    "sports_age_navigation": "d22f4623cb3cccfd1ae5704a7472d05c67fdb819",
+    "release_translation_contract": "test-only exact 27 keys: new ageOnly in manager and holderAgeAccess in Portal; real alias consumers P, SPS and sportAgeCopy; all enabled rows and Catalan row complete, no fallback"
   },
   "scope": "Review-only integration of free training timer and separate authorized competition round timer. No database or permission changes, no automatic official writes, no new capability activation. Preserve published civil-year and age fixtures. Physical PWA and real audio output not certified. Narrow correction of existing sports record age evidence navigation (holder without Competidor, existing legitimate grant); no new age proof method, no consent or publication bypass and no automatic publication. Assist conditional, holder/manager read-only guidance; no action from Family/Monitor. Adult record requires independent valid evidence; real record remains private until evidence confirmed.",
   "edge_source_closures": {
@@ -467,6 +468,11 @@
       "git_blob": "2ca6d9661960d43717a486b39d2441f708984778"
     },
     {
+      "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
+      "sha256": "a145f7e940a71dba9133928e4f18475457d20ac7594ef48dfbb497d0cbbc98ac",
+      "git_blob": "1412c0a85f03d33c8587637707428fc37a963f40"
+    },
+    {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
       "sha256": "9b2318d30e9e9e5c6d6b50bbb3daf2ea7c644a92d8898f0a6e54accf2deba2e7",
       "git_blob": "664e6df85ca350ab2d2c8bae55bdf8b2d1d2759e"
@@ -480,6 +486,11 @@
       "path": "review/mesa-combate/connected-rings-browser.cjs",
       "sha256": "03e1524ec626d2fdabcaf10b0adde9aa1a30b4debd7d829fa63462f5f65fb096",
       "git_blob": "85a0d1820a9cc0261122ab1dfff6484d373089a5"
+    },
+    {
+      "path": "scripts/i18n-validate.mjs",
+      "sha256": "c50b753dc7b8edf1ac65d898f5b728fc179febb938d8eeb213e604fdbf654cd2",
+      "git_blob": "aac649520648611810c25f38e6d195fac1f28aec"
     },
     {
       "path": "scripts/test-assist-context-route-20251-browser.cjs",
@@ -704,6 +715,11 @@
     "assist_focus_guards": 16,
     "physical_pwa_audio": "not verified; no publication claims",
     "live_sports_publication": "not claimed; valid proof required",
-    "production_equivalent_and_full_ci": "pending on exact final tree"
-  }
+    "production_equivalent_and_full_ci": "pending on exact final tree",
+    "i18n_strict_master_keys": 2141,
+    "i18n_strict_active_refs": 1349,
+    "sports_publication_copy_keys": 27,
+    "i18n_warning_groups": 0
+  },
+  "previous_candidate_same_runtime": "1ab2e6721664f91bd3b0653bb124d045c2973b37"
 }

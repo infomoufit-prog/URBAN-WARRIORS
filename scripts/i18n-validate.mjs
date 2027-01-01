@@ -67,12 +67,14 @@ const stepCatalog=fs.readFileSync(path.join(root,'web/js/i18n/sport-publication-
 const stepKeys=JSON.parse(stepCatalog.match(/const keys=(\[[^\n]+\]);/)?.[1]||'[]');
 const stepRows=JSON.parse(stepCatalog.match(/const rows=(\{[\s\S]+?\});\nexport/)?.[1]||'{}');
 const stepRefs=new Set();
-for(const name of ['federation-directory-publication','member-sport-portrait','member-sport-publication','member-sport-record']){
- const src=fs.readFileSync(path.join(root,'web/js/modules/'+name+'.js'),'utf8');
- for(const call of src.matchAll(/\bP\(([^)]*)\)/g))for(const key of call[1].matchAll(/['"]([^'"]+)['"]/g))stepRefs.add(key[1]);
+// The holder portal and scoped Assist now reuse the same strict catalog via explicit aliases.
+for(const [file,alias] of [['web/js/modules/federation-directory-publication.js','P'],['web/js/modules/member-sport-portrait.js','P'],['web/js/modules/member-sport-publication.js','P'],['web/js/modules/member-sport-record.js','P'],['web/js/modules/portal.js','SPS'],['web/js/i18n/assist-context-route-copy.js','sportAgeCopy']]){
+ const src=fs.readFileSync(path.join(root,file),'utf8');
+ for(const call of src.matchAll(new RegExp('\\b'+alias+'\\(([^)]*)\\)','g')))for(const key of call[1].matchAll(/['"]([^'"]+)['"]/g))stepRefs.add(key[1]);
 }
+const expectedStepKeys=['ready','pending','linked','linkedReady','linkedMissing','permission','permissionReady','permissionMissing','age','ageReady','ageAfterPermission','ageMissing','ageAction','ageInstructions','photoIndependent','existing','publishBasic','authority','authorityExplain','signedScopes','preview','previewNotice','fedPhotoLimit','weight','reviewPermission','ageOnly','holderAgeAccess'];
 report.member_sport_publication_steps_20249_active_translation_references=stepRefs.size;
-if(stepKeys.length!==25||new Set(stepKeys).size!==25||stepRefs.size!==25||[...stepRefs].some(k=>!stepKeys.includes(k))||stepKeys.some(k=>!stepRefs.has(k)))report.errors.push({surface:'member sports publication 20249 steps',expected_references:25,actual_references:stepRefs.size,catalog_keys:stepKeys.length});
+if(stepKeys.length!==expectedStepKeys.length||new Set(stepKeys).size!==expectedStepKeys.length||stepRefs.size!==expectedStepKeys.length||expectedStepKeys.some(k=>!stepKeys.includes(k)||!stepRefs.has(k))||[...stepRefs].some(k=>!stepKeys.includes(k))||stepKeys.some(k=>!stepRefs.has(k)))report.errors.push({surface:'member sports publication 20249 steps',expected_references:expectedStepKeys.length,actual_references:stepRefs.size,catalog_keys:stepKeys.length});
 const stepMissingLocales=locales.filter(l=>!Object.hasOwn(stepRows,l)),stepInactiveLocales=Object.keys(stepRows).filter(l=>!locales.includes(l));
 if(stepMissingLocales.length||stepInactiveLocales.some(l=>l!=='ca'))report.errors.push({surface:'member sports publication 20249 steps',missing_locales:stepMissingLocales,unexpected_locales:stepInactiveLocales.filter(l=>l!=='ca')});
 // The existing dormant Catalan row is not an enabled locale. Validate its shape without enabling it.

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T18:41:35.621Z",
+  "generated_at": "2027-01-01T01:57:52.778Z",
   "master_locale": "es",
   "master_catalog_keys": 2141,
   "locales": {
@@ -91,7 +91,7 @@
   },
   "public_directory_active_translation_references": 66,
   "member_sport_publication_active_translation_references": 15,
-  "member_sport_publication_steps_20249_active_translation_references": 25,
+  "member_sport_publication_steps_20249_active_translation_references": 27,
   "federation_bout_copy_keys": 25,
   "event_federation_manual_copy_keys": 4,
   "remaining_ui_es_es_hardcodes": []
