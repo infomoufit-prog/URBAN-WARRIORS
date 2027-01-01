@@ -2,7 +2,8 @@
 export const CLUB_AREAS=Object.freeze([
  {id:'home',label:'Inicio',icon:'home',routes:['workspace','dashboard']},
  {id:'people',label:'Personas',icon:'users',routes:['members','enrollments','requests']},
- {id:'training',label:'Entrenamiento',icon:'calendar',routes:['sessions','groups','catalog','attendance','progress','tracking','events']},
+ {id:'training',label:'Entrenamiento',icon:'calendar',routes:['sessions','groups','catalog','attendance','progress','tracking']},
+ {id:'events',label:'Eventos',icon:'calendar',routes:['events']},
  {id:'finance',label:'Finanzas',icon:'wallet',routes:['finance','reminders']},
  {id:'community',label:'Mi comunidad',icon:'network',routes:['communications','community']},
  {id:'material',label:'Material',icon:'package',routes:['material']},

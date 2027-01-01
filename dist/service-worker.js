@@ -26,6 +26,15 @@ async function loadVersionedCss(request){
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   await Promise.allSettled(essentialCss.map(path=>loadVersionedCss(new Request(new URL(path,self.registration.scope)))));
+  // Fixed public training cues only; cache complete WAVs, never private media or ranges.
+  const trainingSounds=['campana-ring.wav','bocina.wav','gong.wav','silbato.wav','cuenta-atras.wav','final.wav'];
+  const audioCache=await caches.open(STATIC_CACHE);
+  await Promise.allSettled(trainingSounds.map(async name=>{
+    const request=new Request(new URL('assets/training-timer/sounds/'+name,self.registration.scope));
+    const response=await fetch(request);
+    const control=response.headers.get('cache-control')||'',vary=response.headers.get('vary')||'',type=response.headers.get('content-type')||'';
+    if(response.status===200&&!response.redirected&&!/^text\/html\b/i.test(type)&&!/(?:^|,)\s*(?:private|no-store)\b/i.test(control)&&!/(?:^|,)\s*(?:authorization|cookie|\*)\s*(?:,|$)/i.test(vary))await audioCache.put(request,response);
+  }));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('kombax-')&&key!==STATIC_CACHE)await caches.delete(key);await self.clients.claim();})()));
