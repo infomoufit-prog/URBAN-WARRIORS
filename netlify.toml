@@ -72,6 +72,8 @@ KX_ENABLE_ARENA_AWARDS_20255_PRODUCTION = "true"
 KX_ENABLE_ARENA_PRIVATE_PORTRAIT_NEXT_PRODUCTION = "true"
 KX_ENABLE_ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT_PRODUCTION = "true"
 KX_ENABLE_ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT_PRODUCTION = "true"
+# Private club media replaces the legacy UI only in the exact approved production artifact; server rollout remains closed.
+KX_ENABLE_CLUB_EVENT_MEDIA_NEXT_PRODUCTION = "true"
 # 20249: client manual/private features, independently gated by reviewed, explicitly authorized server rollout.
 KX_ENABLE_FAMILY_CARD_20249_PRODUCTION = "true"
 KX_ENABLE_INTERCLUB_PRIVATE_20249_PRODUCTION = "true"

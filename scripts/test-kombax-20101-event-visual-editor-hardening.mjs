@@ -14,7 +14,7 @@ const eventGatewayVersion=Math.max(0,...[...repos.matchAll(/app_kombax_eventos_m
 ok(publicReaderVersion>=178,'runtime consume lector público v178 o superior');
 ok(eventGatewayVersion>=178,'runtime consume gateway v178 o superior');
 ok(/uploadVisual\(evento_id,kind,file\)/.test(repos),'organizador puede subir cartel/banner desde el editor');
-ok(/uploadParticipantPhoto\(evento_id,file\)/.test(repos),'organizador puede subir foto pública de participante externo');
+ok(/uploadParticipantPhoto\(evento_id,file,valid=null\)/.test(repos)&&/participantPhotoAllowed/.test(events)&&/readPublicVisibility\(backend,'events',event.id\)/.test(events),'organizador puede subir foto pública de participante externo con autorización y contexto vigentes');
 ok(/banner_focus_x/.test(events)&&/cartel_focus_y/.test(events),'editor persiste focales de cartel y banner');
 ok(/wireEventVisualEditor/.test(events)&&/pointermove/.test(events)&&/Arrastra para reencuadrar/.test(events),'editor permite reencuadre directo por arrastre');
 ok(/posterFocusStyle\(e\)/.test(events)&&/posterFocusStyle\(event\)/.test(events),'cartelera y detalle respetan encuadre persistente');

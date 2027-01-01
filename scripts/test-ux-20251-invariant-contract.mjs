@@ -7,14 +7,14 @@ import {releaseConfig,androidArtifactConfig,releasePermissionsPolicy} from './pr
 const root=path.resolve(import.meta.dirname,'..');
 const base=JSON.parse(await fs.readFile(path.join(root,'review/ux-acceptance-20251/frozen-boundary.json'),'utf8'));
 const sha=x=>createHash('sha256').update(x).digest('hex');
-const arenaGates=['arenaRealtime','arenaAwards20255','arenaPrivatePortraitNext','arenaPrivatePortraitWithdrawalsNext'];
+const arenaGates=['clubEventMediaNext','arenaRealtime','arenaAwards20255','arenaPrivatePortraitNext','arenaPrivatePortraitWithdrawalsNext'];
 const beforeArena=x=>{const y=structuredClone(x);for(const n of arenaGates)delete y[n];return y;};
 const digestConfig=x=>{const y=structuredClone(x);y.release.backendCapabilities=beforeArena(y.release.backendCapabilities);for(const k of ['revision','version','build','backendVersion'])delete y.release[k];return sha(JSON.stringify(y));};
 const walk=async(dir)=>{const items=await fs.readdir(path.join(root,dir),{withFileTypes:true});let out=[];for(const item of items){const p=path.posix.join(dir,item.name);if(item.isDirectory())out.push(...await walk(p));else if(item.isFile()&&p.endsWith('.sql'))out.push(p);}return out;};
 let count=0;const eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;};
 for(const file of ['web/config.js','dist/config.js','android/app/src/main/assets/www/config.js']){
  const c={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,file),'utf8'),c);const v=c.window.UW_CONFIG;eq(digestConfig(v),base.configDigest,file+' UX-only configuration (except version)');
- eq(Object.keys(v.release.backendCapabilities).length,base.capabilityCount+arenaGates.length,file+' exact prior capabilities and four Arena review-only additions');
+ eq(Object.keys(v.release.backendCapabilities).length,base.capabilityCount+arenaGates.length,file+' exact prior capabilities and four Arena and one private club media review-only additions');
  for(const [key,value] of Object.entries(base.capabilities))eq(v.release.backendCapabilities[key],value,file+' '+key+' default unchanged');
  for(const name of arenaGates)eq(v.release.backendCapabilities[name],false,file+' '+name+' default hard OFF');
 }
@@ -22,9 +22,9 @@ for(const [file,digest] of Object.entries(base.guardFiles)){
  const raw=await fs.readFile(path.join(root,file));
  if(file==='netlify.toml'){
   const block='# Arena 20255 conditional UI/transport only. Server gates, private source consent and physical acceptance stay independent; no effect until authorized deployment.\n'+['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].map(n=>'KX_ENABLE_'+n+'_PRODUCTION = "true"\n').join('');
-  const toml=raw.toString('utf8');eq(toml.split('[context.production.environment]\n'+block).length,2,'one exact Arena-only production opt-in block');eq(sha(toml.replace(block,'')),digest,'all previous Netlify settings byte-exact');
-  eq(sha(raw),'4122975986b7162e70347d50fef7fd37374687a15f8d206226007c0091afe255','exact reviewed Netlify Arena opt-ins only');
- }else eq(sha(raw),file==='scripts/production-artifact.mjs'?'6c92fc9d326010610612e7af23e728d82741fe942595aa9cc8f81ab9ec18ea4b':digest,file+' exact original policy or reviewed conditional Arena opt-ins');
+  const full=raw.toString('utf8'),nextBlock='# Private club media replaces the legacy UI only in the exact approved production artifact; server rollout remains closed.\nKX_ENABLE_CLUB_EVENT_MEDIA_NEXT_PRODUCTION = "true"\n';eq(full.split(nextBlock).length,2,'one exact additional private club event media env');const toml=full.replace(nextBlock,'');eq(toml.split('[context.production.environment]\n'+block).length,2,'one exact Arena-only production opt-in block');eq(sha(toml.replace(block,'')),digest,'all previous Netlify settings byte-exact');
+  eq(sha(toml),'4122975986b7162e70347d50fef7fd37374687a15f8d206226007c0091afe255','exact reviewed Netlify Arena opt-ins only');
+ }else eq(sha(raw),file==='scripts/production-artifact.mjs'?'a3bf6314b6d00ddf2d4d584beb453148c8f58dbcf9cb39bb1b6d4faa719bd6e0':digest,file+' exact original policy or reviewed conditional Arena opt-ins');
 }
 // The 20253 correction authorizes exactly three new isolated finance review SQL files,
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
@@ -55,7 +55,7 @@ const forged=structuredClone(v);for(const n of [...base.neverOpen,...base.indepe
 const prod={CONTEXT:'production'},preview={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
 const hashJson=x=>sha(JSON.stringify(x));
 for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','forged']){
- const e={...env};if(mode==='forged')for(const name of [...base.forgeEnv,...['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].flatMap(n=>['KX_ENABLE_'+n+'_PRODUCTION','KX_ENABLE_'+n+'_PREVIEW'])])e[name]='true';
+ const e={...env};if(mode==='forged')e.KX_ENABLE_CLUB_EVENT_MEDIA_NEXT_PRODUCTION=e.KX_ENABLE_CLUB_EVENT_MEDIA_NEXT_PREVIEW='true';if(mode==='forged')for(const name of [...base.forgeEnv,...['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].flatMap(n=>['KX_ENABLE_'+n+'_PRODUCTION','KX_ENABLE_'+n+'_PREVIEW'])])e[name]='true';
  const cfg=releaseConfig(mode==='forged'?forged:v,e),apk=androidArtifactConfig(cfg,e),expected=base.scenarios[env.CONTEXT+':'+mode];
  eq(hashJson(beforeArena(cfg.release.backendCapabilities)),expected.web,'exact baseline web policy '+env.CONTEXT+':'+mode);
  eq(hashJson(beforeArena(apk.release.backendCapabilities)),expected.apk,'exact baseline APK policy '+env.CONTEXT+':'+mode);

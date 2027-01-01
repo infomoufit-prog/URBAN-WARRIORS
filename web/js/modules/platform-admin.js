@@ -10,6 +10,7 @@ import {eventPublicationAvailable,openEventPublication} from './event-publicatio
 import {clubCardCopy} from '../i18n/club-card-copy.js';
 import {clubCardOwner} from '../core/club-card-model.js';
 import {releaseReady} from '../core/release-readiness.js';
+import {clubEventMediaGate} from './club-event-media-next.js';
 import {ownerLearningTitle,mountOwnerLearning} from '../ui/assist-owner-learning.js';
 import {OWNER_REPORT_TYPES,ownerReportKind,ownerInsightSections,ownerInsightsCsv} from '../core/owner-insights-r278.js';
 import { getLocale as kxGetLocale, t } from '../i18n/index.js';
@@ -303,6 +304,7 @@ async function openClubAdmin(clubId){
       <section><h4>Equipo activo</h4>${team.length?`<div class="kx-admin-team">${team.map(m=>`<article><div><strong>${esc(m.nombre||m.perfil_id)}</strong><small>${esc(m.coordinacion?'Coordinación':m.rol)}</small><div class="kx-admin-permission-tags">${(m.permisos||[]).filter(x=>x.activo).map(x=>`<span>${esc(permissionLabel(x.permiso))}</span>`).join('')||'<span>Sin permisos públicos adicionales</span>'}</div></div><button class="btn btn-ghost btn-sm" data-admin-team-permission="${esc(m.perfil_id)}">Permisos públicos</button></article>`).join('')}</div>`:empty('Sin equipo','No hay miembros activos.')}</section>
       <section><h4>Identidades conectadas</h4><div class="kx-admin-club-stats"><span>Social <strong>${data.social_profile_id?'Disponible':'Pendiente'}</strong></span><span>Showcase <strong>${data.showcase_provider_id?'Disponible':'Pendiente'}</strong></span></div><div class="row-actions">${data.social_profile_id?`<button class="btn btn-primary btn-sm" id="admin-open-club-public">Ver perfil público</button>`:''}</div></section>
     ${state.session?.platform_level==='owner'?'<div data-qa-enterprise-owner></div>':''}
+    ${state.session?.platform_level==='owner'&&clubEventMediaGate()?'<div data-club-event-media-owner></div>':''}
     </div>`;
     const modal=openDetail({title:c.nombre||'Club',subtitle:'Administración global KOMBAX',body,width:'920px',className:'kx-platform-club-modal'});
     const qaSlot=modal.wrap.querySelector('[data-qa-enterprise-owner]');
@@ -311,6 +313,7 @@ async function openClubAdmin(clubId){
       bindCommerceViewGuard(qaValid,modal);
       void import('../ui/qa-enterprise-owner.js').then(m=>m.mountQaEnterpriseOwner(qaSlot,{clubId,valid:qaValid,read:id=>backend.globalReadRpc('app_kx_chus_qa_enterprise_status_20248',{p_club:id}),write:(args,valid)=>backend.globalWriteRpc('app_kx_chus_qa_enterprise_20248',args,valid)})).catch(()=>{});
     }
+    const mediaOwner=modal.wrap.querySelector('[data-club-event-media-owner]');if(mediaOwner&&qaValid())void import('../ui/club-event-media-owner-next.js').then(m=>m.mountClubEventMediaOwnerNext(mediaOwner,{clubId,valid:qaValid})).catch(()=>{});
     modal.wrap.querySelector('#admin-open-club-public')?.addEventListener('click',()=>openKombaxPublicProfile(data.social_profile_id));
     modal.wrap.querySelectorAll('[data-admin-team-permission]').forEach(b=>b.addEventListener('click',()=>openForm({title:'Permiso público de equipo',subtitle:'La persona seguirá actuando con su propia cuenta, pero podrá representar públicamente al Club en el área elegida.',fields:[{name:'permiso',label:'Permiso',type:'select',required:true,options:[{value:'social.act_as_club',label:'Actuar como Club en Social'},{value:'profile.public.manage',label:'Gestionar perfil público'},{value:'showcase.manage',label:'Gestionar Showcase'},{value:'relations.manage',label:'Gestionar Mi red'},{value:'contacts.manage',label:'Gestionar contactos'}]},{name:'activo',label:'Conceder permiso',type:'checkbox',value:true,full:true}],submitText:'Guardar',onSubmit:async v=>{await repos.platformAdmin.setTeamPermission(clubId,b.dataset.adminTeamPermission,v.permiso,v.activo===true);toast('Permiso actualizado');}})));
   }catch(error){setError(error);}

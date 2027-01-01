@@ -1,7 +1,7 @@
 import {packLocaleResources} from './pack-locale-resources.mjs';
 import fs from 'node:fs/promises';import path from 'node:path';import vm from 'node:vm';
 const root=path.resolve(import.meta.dirname,'..');
-const arenaReviewGates=['arenaRealtime','arenaAwards20255','arenaPrivatePortraitNext','arenaPrivatePortraitWithdrawalsNext'];
+const arenaReviewGates=['clubEventMediaNext','arenaRealtime','arenaAwards20255','arenaPrivatePortraitNext','arenaPrivatePortraitWithdrawalsNext'];
 export const productionRef='poggsobhtutbuagjiydc';
 export function releaseConfig(config,env){
  const next=structuredClone(config),preview=['deploy-preview','branch-deploy'].includes(env.CONTEXT);
@@ -63,6 +63,10 @@ export function releaseConfig(config,env){
  ac.arenaPrivatePortraitWithdrawalsNext=Boolean(arenaOpt('ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'));
  // Independent ephemeral event upload: no dependence on the disabled global sport-photo source.
  ac.arenaPrivatePortraitNext=Boolean(arenaOpt('ARENA_PRIVATE_PORTRAIT_NEXT')&&arenaOpt('ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT')&&ac.arenaPrivatePortraitWithdrawalsNext&&ac.eventWorkspace);
+ // Separate private club event media rollout: one UI path only. Existing server
+ // legacy gate must remain OFF; Owner AAL2 and exact club rollout stay backend-controlled.
+ ac.clubEventMediaNext=Boolean(arenaOpt('CLUB_EVENT_MEDIA_NEXT')&&ac.eventWorkspace);
+ if(ac.clubEventMediaNext)ac.clubEventCover20235=false;
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }

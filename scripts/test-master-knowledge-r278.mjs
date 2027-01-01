@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===70&&supplements.articles.length===115,'70 original core topics and 109 original specialized cases plus six Arena cases');
+ok(master.articles.length===70&&supplements.articles.length===119,'70 original core topics, 115 prior specialized cases and four exact event-visual cases');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -149,6 +149,6 @@ for(const [query] of arenaCases.slice(1))for(const audience of [{kind:'public'},
 ok(!review50Source(arenaCases[4][0],{kind:'club',type:'club',role:'alumno',paid:true,userId:'qa'}).some(x=>x.title===arenaCases[4][0]),'member receives own choice guide, not staff portrait guide');
 const holderArena=review50Source(arenaCases[5][0],arenaCases[5][1]).find(x=>x.title===arenaCases[5][0]);ok(holderArena.steps.join(' ').includes('Pulsa Subir')&&holderArena.checks.join(' ').includes('no se copia de la ficha deportiva'),'Arena holder guide describes new independent upload, not prior photo reuse');
 const staffArena=review50Source(arenaCases[4][0],arenaCases[4][1]).find(x=>x.title===arenaCases[4][0]);ok(staffArena.steps.join(' ').includes('foto temporal')&&staffArena.checks.join(' ').includes('No se reutiliza el origen deportivo'),'Arena staff guide explains independent source and private scope');
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 185 topics, six audience layers, Owner isolation, retrieval and bounded context');
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 189 topics, six audience layers, Owner isolation, retrieval and bounded context');
 
 const timerMeta={};const timerGuide=usageHelpContent('Dónde abro cronómetro Tabata gratuito',{},'es',{kind:'public'},[],[],[],timerMeta)[0].text;ok(timerMeta.guide_ids.includes('training-timer-free')&&timerGuide.includes('Temporizador gratuito'),'public timer guide without login');

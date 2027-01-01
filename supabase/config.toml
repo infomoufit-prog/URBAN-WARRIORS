@@ -112,3 +112,7 @@ verify_jwt = true
 # Independent ephemeral event portrait upload; explicit review, no activation.
 [functions.arena-event-portrait-next]
 verify_jwt = true
+
+# Private club event media upload; explicit JWT check, server gate OFF on installation.
+[functions.club-event-media-next]
+verify_jwt = true

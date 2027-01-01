@@ -3082,14 +3082,14 @@
     {
       "id": "review-20255-arena-public",
       "guide_id": "events-explore",
-      "title": "KOMBAX Arena: cartelera y resultados públicos",
-      "keywords": "arena cartelera resultados oficiales actualización pantalla marcador público",
+      "title": "KOMBAX Arena · Resultados: cartelera y resultados públicos",
+      "keywords": "arena cartelera resultados oficiales actualización pantalla marcador público tablero de resultados arena de resultados pantalla completa",
       "meaning": "Arena pública consulta únicamente la cartelera y resultados oficiales autorizados del evento. No es una mesa de edición ni un medallero oficial.",
       "steps": [
-        "Explora Events y abre un evento público con cartelera Arena. Busca por peleador, club o ring; puedes actualizar manualmente y la vista consulta cada diez segundos. La señal Realtime requiere habilitación real del servicio; si no está activa o falla, continúa la consulta autorizada. Pantalla completa solo en la vista pública."
+        "Events → Explorar → evento público → Arena · Resultados. Consulta la cartelera y resultados autorizados y utiliza Pantalla completa cuando esté disponible. La señal Realtime requiere activación del servicio; si no está disponible, utiliza Actualizar."
       ],
       "checks": [
-        "No interpretar victoria por club como medalla, no prometer actualización inmediata ni acceso a eventos privados."
+        "No confundir con Mesa de combate, Training Timer ni medallero. La proyección pública no permite editar resultados."
       ],
       "sources": [
         {
@@ -3243,6 +3243,115 @@
           "path": "web/js/core/assist-arena-portrait-guide.js",
           "line": 12,
           "sha256": "d95b4c05149551c8b8914edc5410bbda4d9292add038a559a5dc00cd1c86a879"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20256-arena-display-private",
+      "guide_id": "events",
+      "title": "Arena privada: proyección sin datos personales",
+      "keywords": "arena privada tablero de resultados pantalla pública sin datos personales proyectar anonimizar evento interno",
+      "meaning": "Proyectar la cartelera privada no equivale a hacer un evento público. Solo gestor del evento exacto.",
+      "steps": [
+        "Mi Club → Eventos internos → abre tu evento autorizado → Arena · Resultados → Pantalla pública sin datos personales cuando se habilite. Vista separada y anónima, cerrar para regresar a gestión."
+      ],
+      "checks": [
+        "Nunca proyectes pantalla de gestión ni fotos privadas, nombres, clubes o datos de inscripción. Mesa de combate y Training Timer son otras herramientas."
+      ],
+      "sources": [
+        {
+          "path": "web/js/core/assist-arena-results-guide.js",
+          "line": 11,
+          "sha256": "8121af9bdd56cd268079bc235166ed1ef96fb6e8400f5208d0e1c1dd872f5df2"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20256-event-public-participant",
+      "guide_id": "events-create",
+      "title": "Inscripción y publicación expresa de un participante en Events",
+      "keywords": "autorizar participante público foto autorización cartelera inscripcion publicar visible foto enlace editar oculto",
+      "meaning": "Guardar una inscripción o editar datos no publica automáticamente a la persona. La imagen exige autorización separada.",
+      "steps": [
+        "Events → Mis eventos → evento exacto → Participantes. Inscribe o selecciona al competidor, y marca la autorización expresa de cartelera pública solo si corresponde. Una inscripción privada se guarda sin foto. Para foto externa utiliza archivo o URL pública verificable, confirma la autorización de imagen y conserva el evento público ya habilitado."
+      ],
+      "checks": [
+        "No usar carnets, fotos privadas ni enlaces firmados. Si falta autorización, no marques. Los controles del formulario no sustituyen prueba legal de consentimiento ni revocan URLs públicas ya distribuidas. El álbum usa referencias sin duplicar archivo."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/kombax-events.js",
+          "line": 1593,
+          "sha256": "4fc2011d68a908bad836989d79397cf119a61868851f897be2445e436ea3ba10"
+        },
+        {
+          "path": "web/js/core/event-participant-public-visibility.js",
+          "line": 4,
+          "sha256": "6ce0a96087022723107122eab4543bfc6593a29e89155bb816b7db94d576f5c4"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20256-event-public-media",
+      "guide_id": "events-create",
+      "title": "Portada y álbum oficial del evento",
+      "keywords": "portada banner cartel álbum fotos vídeos foto referencia límite 30 evento público privado",
+      "meaning": "Portada, foto de participante público y álbum protegido tienen destinos y permisos distintos.",
+      "steps": [
+        "Mis eventos → Constructor → Portada y banner: usa imagen apta para publicación cuando el servidor permita el evento. Álbum y multimedia: hasta 30 fotos (incluidas referencias), 5 vídeos almacenados y 5 enlaces externos; reutiliza un cartel o foto expresamente pública sin duplicar el archivo."
+      ],
+      "checks": [
+        "Las fotos privadas de eventos internos utilizan un flujo propio y no se trasladan al bucket público. No publiques referencias de participantes o combates ocultos ni obtengas sus enlaces firmados. No confundir con consentimiento del retrato efímero de Arena."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/kombax-events.js",
+          "line": 872,
+          "sha256": "4fc2011d68a908bad836989d79397cf119a61868851f897be2445e436ea3ba10"
+        },
+        {
+          "path": "web/js/core/repositories.js",
+          "line": 1057,
+          "sha256": "0840eca783630b2c23456c5236a5b5ffebf7749ea1794ee577a6257e9a7f27fb"
+        },
+        {
+          "path": "docs/review/event-public-linked-media-visibility-20256_REVIEW.sql",
+          "line": 10,
+          "sha256": "2fa43cb674c6222bd22a23150013fb7a58b758e2c93539afa8ba1b2ebe967711"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20256-club-event-media",
+      "guide_id": "events",
+      "title": "Portada y galería privadas del evento interno del club",
+      "keywords": "portada galería privada evento interno club multimedia permiso subir foto retirar imagen",
+      "meaning": "Multimedia de gestión privada, no fotografías de personas identificables ni publicación pública. Activación distinta del retrato Arena.",
+      "steps": [
+        "Mi Club → Eventos internos → abre tu evento autorizado → Portada y galería privadas. Dirección o Secretaría, si el servidor permite, confirma propósito y activa; elige material sin datos personales ni personas identificables y confirma derechos. Guarda portada o añade galería y retira cuando corresponda. Los miembros autorizados ven solo portada."
+      ],
+      "checks": [
+        "No implica que una foto de alumno, familiar o participante externo sea publicable. Permiso del club y vigencia del evento se verifican en servidor; si no está habilitado no subir ni usar una URL pública alternativa."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/club-event-media-next.js",
+          "line": 16,
+          "sha256": "60be39ed63c5a3562005760cbd8da6b7a2a4175ae34716e06e7d0249a10fdd17"
+        },
+        {
+          "path": "web/js/core/assist-club-event-media-guide.js",
+          "line": 10,
+          "sha256": "758d57954bd5a6f86dbd7932c5e7d08ab7f37130e4bbd90de85e9e4e05ff125a"
+        },
+        {
+          "path": "docs/review/club-event-media-next_REVIEW.sql",
+          "line": 4,
+          "sha256": "fe668705d4eaa4ce1941bb2e60fbf79980f9212584ee515860c431177f3ec571"
         }
       ],
       "review_status": "source_reviewed"

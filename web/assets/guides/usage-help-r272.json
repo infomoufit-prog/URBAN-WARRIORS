@@ -485,7 +485,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR mesa cronometro asaltos ring interclub resultado provisional arena medallero foto",
+      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR mesa cronometro asaltos ring interclub resultado provisional arena medallero foto arena resultados tablero pantalla pública sin datos personales autorización participante foto",
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
@@ -498,7 +498,9 @@
         "En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física.",
         "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. En Mi Club → Eventos internos, abre el evento editable → Cronómetro de asaltos para usar el reloj local.",
         "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
-        "Arena privada: medallero autorizado y retrato de evento voluntario, solo con sus permisos y habilitación."
+        "Arena privada: medallero autorizado y retrato de evento voluntario, solo con sus permisos y habilitación.",
+        "Arena · Resultados del evento interno: si eres gestor del evento exacto, utiliza Pantalla pública sin datos personales para una proyección anónima separada de gestión.",
+        "Portada y galería privadas del evento interno requieren permiso del club y Dirección/Secretaría autorizadas. Solo material sin personas identificables ni datos personales, no se reutiliza como foto pública; miembros autorizados ven portada, no galería."
       ],
       "rules": [
         "Los eventos son contenido del club; no sustituyen a las sesiones de entrenamiento.",
@@ -1608,7 +1610,7 @@
       "summary": "Descubrir eventos y consultar entradas",
       "route": "kombax-events",
       "scope": "public",
-      "keywords": "events evento seminario ticket entrada comprar explorar mesa cronometro asaltos ring interclub resultado provisional arena resultados cartelera",
+      "keywords": "events evento seminario ticket entrada comprar explorar mesa cronometro asaltos ring interclub resultado provisional arena resultados cartelera arena resultados tablero pantalla pública sin datos personales autorización participante foto",
       "steps": [
         "Abre KOMBAX Events y busca el evento o seminario.",
         "Revisa organizador, lugar, fecha, condiciones y entradas disponibles.",
@@ -1618,7 +1620,7 @@
         "En el área personal de Events abre Mis entradas y usa Ver o descargar PDF para guardar el ticket en tu dispositivo; el acceso se confirma en el servidor con su QR único. El grupo Consultas del evento aparece si el organizador lo ha abierto y puedes unirte voluntariamente con cuenta adulta elegible; también se accede desde Mensajería.",
         "En KOMBAX Events, junto a Explorar eventos, abre Training Timer · uso libre sin cuenta ni datos de evento. No registra resultados.",
         "Mesa de combate profesional y reloj de uso libre son herramientas distintas. Si la Mesa no está habilitada para eventos reales, se muestra un aviso y el reloj gratuito permanece disponible. Si se habilita, una cuenta consulta únicamente eventos autorizados; los resultados son provisionales y no se validan automáticamente.",
-        "En Arena consulta resultados oficiales del evento; si la señal no está activa, actualiza normalmente."
+        "Arena · Resultados consulta cartelera y resultados públicos autorizados; usa Pantalla completa si está disponible. Si la señal Realtime no está activada, Actualizar."
       ],
       "source": {
         "file": "web/js/modules/kombax-events.js",
@@ -1638,7 +1640,7 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado arena resultados tablero pantalla pública sin datos personales autorización participante foto",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
@@ -1658,7 +1660,8 @@
         "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. También puedes abrir el reloj local desde Mis Eventos → Centro del evento → Cronómetro de asaltos.",
         "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
         "En Mis Eventos → Centro del evento, la entrada a Entradas y Ticketing es única; la lista de activación conserva su estado sin duplicar la acción. El control deportivo y la acreditación siguen independientes de la venta de entradas.",
-        "Medallero privado: solo el organizador autorizado, desde Mis Eventos → Centro, si está habilitado."
+        "Medallero privado: solo el organizador autorizado, desde Mis Eventos → Centro, si está habilitado.",
+        "Inscripción privada no equivale a publicación. En Participantes marca la autorización expresa para cartelera pública y, separadamente, para usar una foto pública si corresponde. En Álbum no mezcles referencias privadas ni dupliques imágenes."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

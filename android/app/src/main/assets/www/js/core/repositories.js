@@ -144,13 +144,15 @@ async function kombaxShowcaseMutation(operation,payload={},assertCurrent=null){
   invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);
   return response.data;
 }
-async function kombaxEventsMutation(operation,payload={}){
+async function kombaxEventsMutation(operation,payload={},valid=null){
   const requestId=crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const args={p_operation:operation,p_payload:{...payload,workspace_club_id:session()?.club_id||null},p_request_id:requestId};
+  const assertCurrent=()=>{if(valid&&!valid())throw Error('KX_CONTEXT_CHANGED');};assertCurrent();
+  const rpc=(name)=>{assertCurrent();return backend.globalWriteRpc(name,args,valid);};
   let response;
-  try{response=await backend.globalWriteRpc('app_kombax_eventos_mutate_v253',args);}
-  catch(error){if(!isMissingRpc(error,'app_kombax_eventos_mutate_v253'))throw error;try{response=await backend.globalWriteRpc('app_kombax_eventos_mutate_v191',args);}catch(r191){if(!isMissingRpc(r191,'app_kombax_eventos_mutate_v191'))throw r191;try{response=await backend.globalWriteRpc('app_kombax_eventos_mutate_v189',args);}catch(inner){if(!isMissingRpc(inner,'app_kombax_eventos_mutate_v189'))throw inner;try{response=await backend.globalWriteRpc('app_kombax_eventos_mutate_v181',args);}catch(legacy){if(!isMissingRpc(legacy,'app_kombax_eventos_mutate_v181'))throw legacy;response=await backend.globalWriteRpc('app_kombax_eventos_mutate_v175',args);}}}}
-  if(!response?.ok||response.operation!==operation||response.request_id!==requestId)throw new Error(`Respuesta KOMBAX Eventos no verificable para ${operation}.`);
+  try{response=await rpc('app_kombax_eventos_mutate_v253');}
+  catch(error){if(!isMissingRpc(error,'app_kombax_eventos_mutate_v253'))throw error;try{response=await rpc('app_kombax_eventos_mutate_v191');}catch(r191){if(!isMissingRpc(r191,'app_kombax_eventos_mutate_v191'))throw r191;try{response=await rpc('app_kombax_eventos_mutate_v189');}catch(inner){if(!isMissingRpc(inner,'app_kombax_eventos_mutate_v189'))throw inner;try{response=await rpc('app_kombax_eventos_mutate_v181');}catch(legacy){if(!isMissingRpc(legacy,'app_kombax_eventos_mutate_v181'))throw legacy;response=await rpc('app_kombax_eventos_mutate_v175');}}}}
+  assertCurrent();if(!response?.ok||response.operation!==operation||response.request_id!==requestId)throw new Error(`Respuesta KOMBAX Eventos no verificable para ${operation}.`);
   invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);
   return response.data;
 }
@@ -196,8 +198,8 @@ function mediaUploadError(error,label){
   if(code==='402')return new Error(label+': el almacenamiento ha alcanzado una limitación del servicio. Contacta con soporte.');
   return new Error(label+': no se pudo completar la subida'+(/^[0-9A-Z_]{3,20}$/.test(code)?' ('+code+')':'')+'. Comprueba la conexión y vuelve a intentarlo.',{cause:error});
 }
-async function uploadMediaWithDiagnostic(bucket,path,file,label){
-  try{return await backend.upload(bucket,path,file,false);}
+async function uploadMediaWithDiagnostic(bucket,path,file,label,valid=null){
+  try{return await backend.upload(bucket,path,file,false,valid);}
   catch(error){const diagnostic=mediaUploadError(error,label);diagnostic.code='KX_MEDIA_UPLOAD';throw diagnostic;}
 }
 async function uploadKombaxSocialMedia(socialId,type,file,{enAlbum=false,audience='publica'}={}){
@@ -1065,7 +1067,8 @@ export const repos={
       await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,kind==='banner'?'Portada del evento':'Cartel del evento');
       return {path,url:backend.publicUrl('kombax-public-media',path),width:prepared.width||null,height:prepared.height||null};
     },
-    async uploadParticipantPhoto(evento_id,file){
+    async uploadParticipantPhoto(evento_id,file,valid=null){
+      const actor=session()?.id;if(valid&&!valid())throw Error('KX_CONTEXT_CHANGED');
       if(!session()?.id)throw new Error('Inicia sesión en KOMBAX.');
       if(!evento_id)throw new Error('Evento no disponible.');
       if(!file?.size)throw new Error('Selecciona una imagen.');
@@ -1073,17 +1076,18 @@ export const repos={
       const prepared=await optimizeImage(file,{maxEdge:1600,maxBytes:4*1024*1024});
       const ext=prepared.file.type==='image/png'?'png':prepared.file.type==='image/webp'?'webp':'jpg';
       const token=crypto.randomUUID?.()||Math.random().toString(36).slice(2);
-      const path=`${session().id}/events/${evento_id}/fighters/${Date.now()}-${token}.${ext}`;
-      await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Retrato de participante');
+      if(valid&&!valid())throw Error('KX_CONTEXT_CHANGED');
+      const path=`${actor}/events/${evento_id}/fighters/${Date.now()}-${token}.${ext}`;
+      await uploadMediaWithDiagnostic('kombax-public-media',path,prepared.file,'Retrato de participante',valid);
       return {path,url:backend.publicUrl('kombax-public-media',path),width:prepared.width||null,height:prepared.height||null};
     },
     save:(payload)=>kombaxEventsMutation('event.save',payload),
     addEntity:(payload)=>kombaxEventsMutation('event.entity.add',payload),
     removeEntity:(entity_id)=>kombaxEventsMutation('event.entity.remove',{entity_id}),
     respondInvitation:(entity_id,aceptar)=>kombaxEventsMutation('event.entity.respond',{entity_id,aceptar:aceptar===true}),
-    submitParticipant:(payload)=>kombaxEventsMutation('event.participant.submit',payload),
+    submitParticipant:(payload,valid=null)=>kombaxEventsMutation('event.participant.submit',payload,valid),
     setParticipantStatus:(participant_id,estado)=>kombaxEventsMutation('event.participant.status',{participant_id,estado}),
-    updateParticipant:(payload)=>kombaxEventsMutation('event.participant.update',payload),
+    updateParticipant:(payload,valid=null)=>kombaxEventsMutation('event.participant.update',payload,valid),
     withdrawParticipant:(participant_id)=>kombaxEventsMutation('event.participant.withdraw',{participant_id}),
     saveFight:(payload)=>kombaxEventsMutation('event.fight.save',payload),
     removeFight:(fight_id)=>kombaxEventsMutation('event.fight.remove',{fight_id}),
