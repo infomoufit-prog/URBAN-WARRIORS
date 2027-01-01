@@ -3509,8 +3509,8 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c",
-      "lines": 1900,
+      "sha256": "e588b85cf325c632e33d708152af5f4bd92ca6dfb614a15fdeb20e38a24cd95b",
+      "lines": 1902,
       "exports": [
         {
           "name": "openEventTicketCategories",
@@ -4717,8 +4717,8 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "ff188370c663ba5cc00ae4a8a1b874ab877ace76646562719894aac0337a0996",
-      "lines": 537,
+      "sha256": "109057b2480b7ee3bde1cb29f552603e745c470bdd6cabe30833599a29f8e961",
+      "lines": 541,
       "exports": [
         {
           "name": "renderPlatformAdmin",
@@ -6605,11 +6605,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579"
+      "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579"
+      "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8"
     }
   ]
 }

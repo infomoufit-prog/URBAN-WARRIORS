@@ -1,3 +1,5 @@
+import {captureCommerceContext} from '../core/commerce-context-guard.js';
+import {eventComplianceDiagnostic,eventComplianceStatusMarkup,eventComplianceLabel,openEventCompliance} from './event-compliance.js';
 import {backend} from '../core/backend.js';
 import {state} from '../core/state.js';
 import {esc,humanError} from '../core/utils.js';
@@ -7,7 +9,7 @@ import {sportIdUuid} from '../core/sport-id-model.js';
 import {t} from '../i18n/index.js';
 const C=k=>t(['events','freeAdmission',k].join('.'));
 const rpc=(name,event)=>backend.globalReadRpc(name,{p_event:event});
-const w=(name,event,payload={})=>backend.globalWriteRpc(name,{p_event:event,...payload});
+const w=(name,event,payload={},guard=null)=>backend.globalWriteRpc(name,{p_event:event,...payload},guard);
 const statusLabel=v=>C(v==='used'?'used':v==='cancelled'?'cancelled':'active');
 const code=token=>'KXFREE:'+token;
 const current=()=>state.session?.id||null;
@@ -21,12 +23,13 @@ export async function checkFreeAdmissionCode(eventId,raw){
  return {...r,message:r?.reason==='FREE_CHECKIN_NOT_OPEN'?C('scanWindow'):r?.outcome==='valid'?C('checkedIn'):r?.outcome==='already_used'?C('used'):r?.outcome==='cancelled'?C('cancelled'):C('unavailable')};
 }
 export async function openFreeEventManager(event){
- const id=current();if(!id||!sportIdUuid(event?.id)||!live(id))return;
+ const id=current(),scope=captureCommerceContext();if(!id||!sportIdUuid(event?.id)||!live(id)||!scope())return;
  try{
-  const s=await rpc('kx_free_event_manager_v1',event.id);if(!live(id))return;
-  const {wrap,close}=openDetail({title:C('title'),subtitle:event.nombre||'KOMBAX Events',width:'720px',body:'<p>'+esc(C('separate'))+'</p><p>'+esc(C('requirements'))+'</p><div class="kx-ticket-manager-summary"><article><small>'+esc(C('reserved'))+'</small><strong>'+Number(s?.reserved||0)+'</strong></article><article><small>'+esc(C('used'))+'</small><strong>'+Number(s?.used||0)+'</strong></article><article><small>'+esc(C('capacity'))+'</small><strong>'+Number(s?.capacity||0)+'</strong></article></div><p role="status">'+esc(s?.ready===true?(s?.enabled?C('enabled'):C('disabled')):C('blockedRequirements'))+'</p><div class="row-actions">'+(s?.ready?'<button type="button" class="btn btn-primary" data-kx-free-config>'+esc(C('configure'))+'</button>':'')+(s?.enabled?'<button type="button" class="btn btn-ghost" data-kx-free-stop>'+esc(C('disable'))+'</button>':'')+'</div>'});
-  wrap.querySelector('[data-kx-free-config]')?.addEventListener('click',()=>{if(!live(id))return;close?.();openForm({title:C('configure'),subtitle:C('separate'),fields:[{name:'label',label:C('category'),required:true,maxLength:90,value:s.label||C('title')},{name:'capacity',label:C('capacity'),type:'number',required:true,min:'1',max:String(s.max_capacity),step:'1',value:s.capacity||s.max_capacity},{name:'confirm',type:'checkbox',label:C('confirmEnable'),required:true,value:false}],submitText:C('configure'),onSubmit:async v=>{if(!live(id)||v.confirm!==true)throw Error(C('confirmEnable'));try{await w('kx_free_event_configure_v1',event.id,{p_enabled:true,p_capacity:Number(v.capacity),p_label:String(v.label).trim()});toast(C('enabled'));}catch(e){throw Error(freeError(e));}}});});
-  wrap.querySelector('[data-kx-free-stop]')?.addEventListener('click',()=>{if(!live(id))return;close?.();openForm({title:C('disable'),subtitle:C('disableNote'),fields:[{name:'confirm',type:'checkbox',label:C('disable'),required:true,value:false}],submitText:C('disable'),onSubmit:async v=>{if(!live(id)||v.confirm!==true)throw Error(C('disableNote'));await w('kx_free_event_configure_v1',event.id,{p_enabled:false,p_capacity:null,p_label:null});toast(C('disabled'));}});});
+  const [s,diagnostic]=await Promise.all([rpc('kx_free_event_manager_v1',event.id),eventComplianceDiagnostic(event,scope)]);if(!live(id)||!scope())return;
+  const {wrap,close}=openDetail({title:C('title'),subtitle:event.nombre||'KOMBAX Events',width:'720px',body:'<p>'+esc(C('separate'))+'</p><p>'+esc(C('requirements'))+'</p>'+eventComplianceStatusMarkup(diagnostic)+'<div class="kx-ticket-manager-summary"><article><small>'+esc(C('reserved'))+'</small><strong>'+Number(s?.reserved||0)+'</strong></article><article><small>'+esc(C('used'))+'</small><strong>'+Number(s?.used||0)+'</strong></article><article><small>'+esc(C('capacity'))+'</small><strong>'+Number(s?.capacity||0)+'</strong></article></div><p role="status">'+esc(s?.ready===true?(s?.enabled?C('enabled'):C('disabled')):C('blockedRequirements'))+'</p><div class="row-actions">'+(s?.ready?'<button type="button" class="btn btn-primary" data-kx-free-config>'+esc(C('configure'))+'</button>':'')+'<button type="button" class="btn btn-ghost" data-kx-event-compliance>'+esc(eventComplianceLabel())+'</button>'+(s?.enabled?'<button type="button" class="btn btn-ghost" data-kx-free-stop>'+esc(C('disable'))+'</button>':'')+'</div>'});
+  wrap.querySelector('[data-kx-event-compliance]')?.addEventListener('click',()=>{if(!live(id)||!scope()||!wrap.isConnected)return;close?.();void openEventCompliance(event,{isCurrent:scope,onDone:()=>openFreeEventManager(event)});});
+  wrap.querySelector('[data-kx-free-config]')?.addEventListener('click',()=>{if(!live(id)||!scope()||!wrap.isConnected)return;close?.();openForm({title:C('configure'),subtitle:C('separate'),fields:[{name:'label',label:C('category'),required:true,maxLength:90,value:s.label||C('title')},{name:'capacity',label:C('capacity'),type:'number',required:true,min:'1',max:String(s.max_capacity),step:'1',value:s.capacity||s.max_capacity},{name:'confirm',type:'checkbox',label:C('confirmEnable'),required:true,value:false}],submitText:C('configure'),onSubmit:async v=>{if(!live(id)||!scope()||v.confirm!==true)throw Error(C('confirmEnable'));try{await w('kx_free_event_configure_v1',event.id,{p_enabled:true,p_capacity:Number(v.capacity),p_label:String(v.label).trim()},scope);toast(C('enabled'));}catch(e){throw Error(freeError(e));}}});});
+  wrap.querySelector('[data-kx-free-stop]')?.addEventListener('click',()=>{if(!live(id)||!scope()||!wrap.isConnected)return;close?.();openForm({title:C('disable'),subtitle:C('disableNote'),fields:[{name:'confirm',type:'checkbox',label:C('disable'),required:true,value:false}],submitText:C('disable'),onSubmit:async v=>{if(!live(id)||!scope()||v.confirm!==true)throw Error(C('disableNote'));await w('kx_free_event_configure_v1',event.id,{p_enabled:false,p_capacity:null,p_label:null},scope);toast(C('disabled'));}});});
  }catch(e){if(live(id))toast(freeError(e),'error');}
 }
 export async function mountFreeEventAdmissions(root,event){
