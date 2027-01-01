@@ -332,7 +332,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789",
           "line": 49
         }
       ],
@@ -354,7 +354,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789",
           "line": 36
         }
       ],
@@ -376,7 +376,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789",
           "line": 41
         }
       ],
@@ -420,7 +420,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789",
           "line": 123
         }
       ],
@@ -442,7 +442,7 @@
       "sources": [
         {
           "path": "web/js/modules/finance-premium.js",
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789",
           "line": 160
         }
       ],
@@ -1025,7 +1025,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 736,
-          "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6"
+          "sha256": "871a32bf5dafa6f4bf29d152fd512c5c33c4b7301e873d78d87db7b7cc2a90d4"
         }
       ],
       "review_status": "source_reviewed"
@@ -1184,7 +1184,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 126,
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789"
         }
       ],
       "review_status": "source_reviewed"
@@ -1351,7 +1351,7 @@
         "Identifica el destinatario, concepto, importe, moneda y vencimiento.",
         "Comprueba los métodos realmente disponibles.",
         "Confirma una única creación y comprueba su referencia y estado.",
-        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
+        "Para anular un cargo erróneo elegible, en Finanzas Premium → Más herramientas → Cargos abre el detalle exacto y elige Anular cargo erróneo, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda. Una deuda válida requiere un trámite independiente de condonación todavía no disponible. Rechazar un pago comunicado no elimina la deuda; un rechazo documentado puede preceder a la anulación de un cargo erróneo si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
         "Assist puede sugerir destinatario por nombre, concepto e importe si son inequívocos; importes contradictorios quedan por confirmar. El gestor selecciona la persona exacta del propio club y revisa antes de confirmar. Si hay nombres indistinguibles, no se elige automáticamente ni se muestran identificadores internos.",
         "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
@@ -1397,8 +1397,8 @@
         "Revisa el cargo, importe, método y justificante permitido.",
         "El responsable autorizado contrasta la recepción.",
         "Comprueba el estado y la política documental antes de emitir.",
-        "Para condonar o anular una cuota impagada, en Finanzas Premium → Cargos abre el detalle exacto, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda, aunque se conserva el importe original. Rechazar un pago comunicado no condona; un rechazo manual documentado puede preceder a una anulación separada si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
-        "Para anular o condonar deuda, Assist solo propone búsqueda y motivo si se indican inequívocamente. Selecciona la cuota impagada exacta y confirma por separado; rechazar un pago no es condonar la deuda. No se elimina histórico, recibo ni pago validado, ni se genera un ingreso por condonar.",
+        "Para anular un cargo erróneo elegible, en Finanzas Premium → Más herramientas → Cargos abre el detalle exacto y elige Anular cargo erróneo, indica motivo y confirma. Dirección o Tesorería pueden hacerlo sin borrar la trazabilidad; deja de contar como deuda. Una deuda válida requiere un trámite independiente de condonación todavía no disponible. Rechazar un pago comunicado no elimina la deuda; un rechazo documentado puede preceder a la anulación de un cargo erróneo si no existe pago pendiente, validado, parcial, recibo ni intento de proveedor.",
+        "Para anular un cargo erróneo, Assist propone búsqueda y motivo si son inequívocos. Selecciona la cuota impagada exacta y confirma por separado. Condonar una deuda válida necesita un trámite independiente todavía no disponible; no se transforma en anulación ni en rechazo de pago. No se elimina el historial ni se genera un ingreso.",
         "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "checks": [
@@ -1408,7 +1408,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 126,
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789"
         },
         {
           "path": "web/js/core/assist-conversation-flow.js",
@@ -1521,7 +1521,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 126,
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789"
         }
       ],
       "review_status": "source_reviewed"
@@ -1544,7 +1544,7 @@
         {
           "path": "web/js/modules/finance-premium.js",
           "line": 202,
-          "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b"
+          "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789"
         }
       ],
       "review_status": "source_reviewed"
@@ -2613,7 +2613,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 195,
-          "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6"
+          "sha256": "871a32bf5dafa6f4bf29d152fd512c5c33c4b7301e873d78d87db7b7cc2a90d4"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
