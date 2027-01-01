@@ -1,8 +1,11 @@
+import {openArenaAwards,arenaAwardsLabel} from './arena-awards.js';
 import {openRoundTimer} from '../ui/round-timer.js';
 import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import {eventFedManualCopy as MC} from '../i18n/event-federation-credential-copy.js';
 import {eventParticipationScope} from '../core/event-participation-scope.js';
 import {mountArena,arenaRows} from '../ui/arena-board.js';
+import {arenaRealtimeSubscribe} from '../core/arena-realtime.js';
+import {accountContextKey} from '../core/account-context.js';
 import {openFightDeskReview,authorizedFightDeskScope} from './fight-desk-review.js';
 import {eventCenterUxCopy as UX} from '../i18n/event-center-ux-copy.js';
 import {deskCopy as dc} from '../i18n/fight-desk-review-copy.js';
@@ -47,7 +50,7 @@ import {examplesAllowed} from '../core/release-readiness.js';
 import {mountEventParticipantChat} from './event-participant-chat-r315.js';
 import { localeTag as kxLocaleTag } from '../i18n/formatters.js';
 import { repos } from '../core/repositories.js';
-import { backend } from '../core/backend.js';
+import { backend,client } from '../core/backend.js';
 import { eventDisplayImage } from '../core/public-event-art-r337.js';
 import { readPublicVisibility,publicationFeedback } from '../core/public-visibility-r337.js';
 import { esc, humanError } from '../core/utils.js';
@@ -642,9 +645,9 @@ function fightCardPosterSection(event,media=[]){
 
 function mountPublicArena(host,event,{landing=false}={}){
  if(!host||event.visibilidad!=='publico')return;
- let latest={...event,can_manage:false};const actor=state.session?.id||null,club=state.session?.club_id||null;const current=()=>host.isConnected&&(state.session?.id||null)===actor&&(state.session?.club_id||null)===club;
+ let latest={...event,can_manage:false};const session=state.session,context=accountContextKey(session,client.session?.user?.id);const current=()=>host.isConnected&&state.session===session&&accountContextKey(state.session,client.session?.user?.id)===context;
  const project=e=>arenaRows(e.fights||[],(e.participants||[]).filter(p=>p.estado_inscripcion==='aceptada'));
- const handle=mountArena(host,{title:publicText(event.nombre,'KOMBAX Evento'),initial:[],isCurrent:current,allowPresentation:true,eventId:event.id,photoUrl:(url)=>safeImage(url)||'',onProfile:id=>openKombaxPublicProfile(id),onFight:id=>{const f=(latest.fights||[]).find(x=>String(x.id)===id);if(f){const safe=f.resultado_estado==='oficial'?f:{...f,resultado_estado:'pendiente',resultado:null,metodo_resultado:null,ganador_participante_id:null,resultado_notas_publicas:null};openFightPreview(latest,safe)}},load:async()=>{const fresh=await repos.kombaxEvents.detailBySlug(event.slug);if(!current()||!fresh||String(fresh.id)!==String(event.id)||fresh.visibilidad!=='publico')throw Error('ARENA_DENIED');latest={...fresh,can_manage:false};return {rows:project(fresh),sponsors:(fresh.entities||[]).filter(x=>x.estado==='aceptada'&&['patrocinador','patrocinador_principal','patrocinador_oficial'].includes(x.rol)).map(x=>entityDisplayName(x))}}});
+ const handle=mountArena(host,{title:publicText(event.nombre,'KOMBAX Evento'),initial:[],isCurrent:current,allowPresentation:true,eventId:event.id,subscribe:releaseReady('arenaRealtime')?hooks=>arenaRealtimeSubscribe({...hooks,eventId:event.id,url:client.url,key:client.key}):null,photoUrl:(url)=>safeImage(url)||'',onProfile:id=>openKombaxPublicProfile(id),onFight:id=>{const f=(latest.fights||[]).find(x=>String(x.id)===id);if(f){const safe=f.resultado_estado==='oficial'?f:{...f,resultado_estado:'pendiente',resultado:null,metodo_resultado:null,ganador_participante_id:null,resultado_notas_publicas:null};openFightPreview(latest,safe)}},load:async()=>{const fresh=await repos.kombaxEvents.detailBySlug(event.slug);if(!current()||!fresh||String(fresh.id)!==String(event.id)||fresh.visibilidad!=='publico')throw Error('ARENA_DENIED');latest={...fresh,can_manage:false};return {rows:project(fresh),sponsors:(fresh.entities||[]).filter(x=>x.estado==='aceptada'&&['patrocinador','patrocinador_principal','patrocinador_oficial'].includes(x.rol)).map(x=>entityDisplayName(x))}}});
  host.closest('.detail-modal')?.addEventListener('kx:modal-before-close',()=>handle.dispose(),{once:true});
 }
 function fightsSection(event,fights=[],media=[]){
@@ -1212,6 +1215,11 @@ async function renderEventOperationsCenter(eventId,seed=null){
     const groupHost=document.querySelector('.kx-event-operations-page');
     if(groupHost&&validCenter()){
       const deskHost=groupHost.querySelector('[data-kx-event-desk-shortcut]');
+      if(releaseReady('arenaAwards20255')&&event.can_manage===true&&principalScope&&!state.session?.support_mode&&deskHost){
+        const medal=document.createElement('button');medal.type='button';medal.className='btn btn-ghost';medal.textContent=arenaAwardsLabel();
+        medal.addEventListener('click',()=>{if(validCenter()&&medal.isConnected)void openArenaAwards({eventId:event.id,name:event.nombre,isCurrent:validCenter})});
+        deskHost.append(medal);
+      }
       const deskCurrent=()=>validCenter()&&groupHost.isConnected&&deskHost?.isConnected&&event.can_manage===true&&principalScope?.type==='club'&&sameId(principalScope.id,state.session?.club_id)&&!state.session?.support_mode;
       if(deskCurrent()&&releaseReady('eventFightDesk'))void authorizedFightDeskScope(event.id,{isCurrent:deskCurrent}).then(scope=>{
         if(!scope||!deskCurrent()||!releaseReady('eventFightDesk')||!sameId(scope.club,principalScope.id))return;

@@ -1295,8 +1295,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 949,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 952,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1375,8 +1375,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 194,
-          "sha256": "95bbdd830bcbfd18f7c7cd9335473b7c7148d05decc4749b4be2caa4097274b7"
+          "line": 198,
+          "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -2220,8 +2220,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "95bbdd830bcbfd18f7c7cd9335473b7c7148d05decc4749b4be2caa4097274b7",
-          "line": 212
+          "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b",
+          "line": 216
         }
       ],
       "review_status": "source_reviewed"
@@ -3194,8 +3194,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 949,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 952,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -3522,8 +3522,8 @@
         },
         {
           "path": "web/js/modules/federation-competition-scope.js",
-          "line": 18,
-          "sha256": "8363b9c156c4b192aa103f7a62671395081b37b5444645c6087c0d30f998a1e0"
+          "line": 19,
+          "sha256": "85f5bbecca7ae0b018e0782c1fb17b305312f3ba66398d197cc81dafaf30a994"
         },
         {
           "path": "web/js/modules/federation-sport-portrait-20250.js",
@@ -4253,8 +4253,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 949,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 952,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -4341,8 +4341,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 949,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 952,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -4401,8 +4401,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 194,
-          "sha256": "95bbdd830bcbfd18f7c7cd9335473b7c7148d05decc4749b4be2caa4097274b7"
+          "line": 198,
+          "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",

@@ -675,8 +675,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 18,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 21,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         }
       ],
       "review_status": "source_reviewed"
@@ -719,8 +719,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 18,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 21,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -2895,13 +2895,13 @@
       "sources": [
         {
           "path": "web/js/modules/federation-competition-scope.js",
-          "line": 18,
-          "sha256": "8363b9c156c4b192aa103f7a62671395081b37b5444645c6087c0d30f998a1e0"
+          "line": 19,
+          "sha256": "85f5bbecca7ae0b018e0782c1fb17b305312f3ba66398d197cc81dafaf30a994"
         },
         {
           "path": "web/js/modules/federation-competition-scope.js",
-          "line": 56,
-          "sha256": "8363b9c156c4b192aa103f7a62671395081b37b5444645c6087c0d30f998a1e0"
+          "line": 57,
+          "sha256": "85f5bbecca7ae0b018e0782c1fb17b305312f3ba66398d197cc81dafaf30a994"
         }
       ],
       "review_status": "source_reviewed"
@@ -3017,8 +3017,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1209,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 1212,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3058,8 +3058,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1209,
-          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
+          "line": 1212,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3075,6 +3075,164 @@
           "path": "web/js/modules/fight-desk-review.js",
           "line": 146,
           "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20255-arena-public",
+      "guide_id": "events-explore",
+      "title": "KOMBAX Arena: cartelera y resultados públicos",
+      "keywords": "arena cartelera resultados oficiales actualización pantalla marcador público",
+      "meaning": "Arena pública consulta únicamente la cartelera y resultados oficiales autorizados del evento. No es una mesa de edición ni un medallero oficial.",
+      "steps": [
+        "Explora Events y abre un evento público con cartelera Arena. Busca por peleador, club o ring; puedes actualizar manualmente y la vista consulta cada diez segundos. La señal Realtime está preparada pero no activa; si falla, continúa la consulta autorizada. Pantalla completa solo en la vista pública."
+      ],
+      "checks": [
+        "No interpretar victoria por club como medalla, no prometer actualización inmediata ni acceso a eventos privados."
+      ],
+      "sources": [
+        {
+          "path": "web/js/ui/arena-board.js",
+          "line": 59,
+          "sha256": "d927cced7ea960be407460d612174fcee930cca6dc1edb62c658d5af9d0e84d4"
+        },
+        {
+          "path": "web/js/modules/kombax-events.js",
+          "line": 650,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20255-arena-awards-organizer",
+      "guide_id": "events-create",
+      "title": "Medallero privado del organizador",
+      "keywords": "medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
+      "meaning": "Medallero privado en revisión, no disponible hasta activación y autorización exactas. El premio se otorga expresamente; una victoria no es una medalla.",
+      "steps": [
+        "Cuando esté habilitado y seas el organizador autorizado: Events → Mis eventos → Centro → Medallero privado. Otorga sobre el acta oficial vigente y el inscrito elegible; revisa y confirma. Tras cierre no se otorga ni corrige; se puede revocar solo con permiso.",
+        "Club afiliado: Mi Club → Mis federaciones → Competiciones y resultados → evento autorizado → Medallero privado; solo consulta sus inscritos, si están habilitadas las capacidades independientes."
+      ],
+      "checks": [
+        "No publica palmarés, no modifica ficha deportiva ni genera un título automáticamente. Sin permiso/activación, no disponible."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/arena-awards.js",
+          "line": 17,
+          "sha256": "c9b44f6a79e7bbd4a2153d8fc5a6763c7d66f585b3d6335ad7cdb7e4385bbe8f"
+        },
+        {
+          "path": "web/js/modules/kombax-events.js",
+          "line": 1218,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20255-arena-awards-club",
+      "guide_id": "events",
+      "title": "Medallero privado del club",
+      "keywords": "medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
+      "meaning": "Medallero privado en revisión, no disponible hasta activación y autorización exactas. El premio se otorga expresamente; una victoria no es una medalla.",
+      "steps": [
+        "Cuando esté habilitado y seas el organizador autorizado: Events → Mis eventos → Centro → Medallero privado. Otorga sobre el acta oficial vigente y el inscrito elegible; revisa y confirma. Tras cierre no se otorga ni corrige; se puede revocar solo con permiso.",
+        "Club afiliado: Mi Club → Mis federaciones → Competiciones y resultados → evento autorizado → Medallero privado; solo consulta sus inscritos, si están habilitadas las capacidades independientes."
+      ],
+      "checks": [
+        "No publica palmarés, no modifica ficha deportiva ni genera un título automáticamente. Sin permiso/activación, no disponible."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/arena-awards.js",
+          "line": 17,
+          "sha256": "c9b44f6a79e7bbd4a2153d8fc5a6763c7d66f585b3d6335ad7cdb7e4385bbe8f"
+        },
+        {
+          "path": "web/js/modules/kombax-events.js",
+          "line": 1218,
+          "sha256": "6e10bc5f8e0c78d19794daf66b16cd171b872d983ab2d51f801c1a3691d07bfc"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20255-arena-awards-fed",
+      "guide_id": "profile-federation",
+      "title": "Medallero privado federativo y consulta afiliada",
+      "keywords": "medallero federación medallas afiliación premios acta oficial título cinturón",
+      "meaning": "Medallero privado federativo en revisión: no está disponible hasta activación. La procedencia federativa es histórica y exige autoridad exacta en la emisión.",
+      "steps": [
+        "Cuando esté habilitado: Federación → Competiciones y resultados → evento organizado → Medallero privado; concesión expresa desde acta oficial exacta. Título/cinturón requiere declaración previa y una capacidad independiente. Club afiliado, vía Mis federaciones, consulta solo sus inscritos autorizados."
+      ],
+      "checks": [
+        "No publicar medallero colectivo, no inferir título de una victoria, no conceder permisos ni abrir un expediente ajeno."
+      ],
+      "sources": [
+        {
+          "path": "web/js/modules/arena-awards.js",
+          "line": 17,
+          "sha256": "c9b44f6a79e7bbd4a2153d8fc5a6763c7d66f585b3d6335ad7cdb7e4385bbe8f"
+        },
+        {
+          "path": "web/js/modules/federation-competition-scope.js",
+          "line": 1,
+          "sha256": "85f5bbecca7ae0b018e0782c1fb17b305312f3ba66398d197cc81dafaf30a994"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20255-arena-portrait-staff",
+      "guide_id": "events",
+      "title": "Foto de participante en Arena privada del club",
+      "keywords": "foto arena privada evento cartelera iniciales autorización retrato plantilla gestor",
+      "meaning": "Foto privada de Arena en revisión, no disponible hasta activaciones específicas. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto ya existente y consentida para ese evento.",
+      "steps": [
+        "En Mi Club → Eventos internos → Cartelera → KOMBAX Arena, solo aparece el retrato cuando existe fuente privada válida, inscripción confirmada y autorización voluntaria vigente del titular para ese evento. Si no, aparecen iniciales. Retirar o expirar elimina el retrato de la vista."
+      ],
+      "checks": [
+        "Carnet, ficha, autorización general o foto pública no autorizan aquí. No se sube una foto nueva ni se muestra en pantalla pública. No representa al titular."
+      ],
+      "sources": [
+        {
+          "path": "web/js/core/arena-private-portrait-next.js",
+          "line": 23,
+          "sha256": "19f956ccf4c87e30ddbd981d812df8f26d2c4baadf6361e623607e57f6791f5c"
+        },
+        {
+          "path": "web/js/modules/events.js",
+          "line": 156,
+          "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20255-arena-portrait-holder",
+      "guide_id": "member-events",
+      "title": "Autorizar o retirar mi foto en Arena privada",
+      "keywords": "mi foto arena privada autorización evento titular retirar consentimiento inscripción",
+      "meaning": "Elección voluntaria del titular adulto vinculado, en revisión y aún no activa. Solo para su inscripción confirmada y un evento exacto.",
+      "steps": [
+        "Cuando esté habilitado: Mi Club → Eventos internos → tu inscripción confirmada → Foto en Arena privada. Revisa el aviso, elige expresamente autorizar o retirar. Se usan únicamente fotos privadas ya autorizadas y almacenadas; si no hay permiso, aparecen iniciales. La retirada no cancela la inscripción."
+      ],
+      "checks": [
+        "No se presume autorización, no se puede firmar en nombre de otro, no hay publicación ni uso fuera del evento."
+      ],
+      "sources": [
+        {
+          "path": "web/js/core/arena-private-portrait-next.js",
+          "line": 69,
+          "sha256": "19f956ccf4c87e30ddbd981d812df8f26d2c4baadf6361e623607e57f6791f5c"
+        },
+        {
+          "path": "web/js/modules/events.js",
+          "line": 157,
+          "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
         }
       ],
       "review_status": "source_reviewed"

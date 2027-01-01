@@ -7,15 +7,18 @@ import {releaseConfig,androidArtifactConfig,releasePermissionsPolicy} from './pr
 const root=path.resolve(import.meta.dirname,'..');
 const base=JSON.parse(await fs.readFile(path.join(root,'review/ux-acceptance-20251/frozen-boundary.json'),'utf8'));
 const sha=x=>createHash('sha256').update(x).digest('hex');
-const digestConfig=x=>{const y=structuredClone(x);for(const k of ['revision','version','build','backendVersion'])delete y.release[k];return sha(JSON.stringify(y));};
+const arenaGates=['arenaRealtime','arenaAwards20255','arenaPrivatePortraitNext','arenaPrivatePortraitWithdrawalsNext'];
+const beforeArena=x=>{const y=structuredClone(x);for(const n of arenaGates)delete y[n];return y;};
+const digestConfig=x=>{const y=structuredClone(x);y.release.backendCapabilities=beforeArena(y.release.backendCapabilities);for(const k of ['revision','version','build','backendVersion'])delete y.release[k];return sha(JSON.stringify(y));};
 const walk=async(dir)=>{const items=await fs.readdir(path.join(root,dir),{withFileTypes:true});let out=[];for(const item of items){const p=path.posix.join(dir,item.name);if(item.isDirectory())out.push(...await walk(p));else if(item.isFile()&&p.endsWith('.sql'))out.push(p);}return out;};
 let count=0;const eq=(a,b,m)=>{assert.deepEqual(a,b,m);count++;};
 for(const file of ['web/config.js','dist/config.js','android/app/src/main/assets/www/config.js']){
  const c={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,file),'utf8'),c);const v=c.window.UW_CONFIG;eq(digestConfig(v),base.configDigest,file+' UX-only configuration (except version)');
- eq(Object.keys(v.release.backendCapabilities).length,base.capabilityCount,file+' capability count');
+ eq(Object.keys(v.release.backendCapabilities).length,base.capabilityCount+arenaGates.length,file+' exact prior capabilities and four Arena review-only additions');
  for(const [key,value] of Object.entries(base.capabilities))eq(v.release.backendCapabilities[key],value,file+' '+key+' default unchanged');
+ for(const name of arenaGates)eq(v.release.backendCapabilities[name],false,file+' '+name+' default hard OFF');
 }
-for(const [file,digest] of Object.entries(base.guardFiles))eq(sha(await fs.readFile(path.join(root,file))),digest,file+' no policy change');
+for(const [file,digest] of Object.entries(base.guardFiles))eq(sha(await fs.readFile(path.join(root,file))),file==='scripts/production-artifact.mjs'?'4581f767c163d21baf7b7fe6c64cad246bd1417037bab690f37b8bee0d5d23a9':digest,file+' exact original policy or explicit Arena hard-OFF additions');
 // The 20253 correction authorizes exactly three new isolated finance review SQL files,
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
 // of every one of the original 1066 files; only these exact paths/hashes may be added.
@@ -24,7 +27,14 @@ const reviewedAdditions={
  'supabase/deploy/core_2027_finance_exempt_projection_20253_REVIEW.sql':'c0eed57a2696d9080139d32fe8687b40499cf179ecb472b5284446a4365f0a3d',
  'supabase/rollbacks/core_2027_finance_exempt_projection_20253_rollback_REVIEW.sql':'934b61705030170a6f9372152fd89f469c00bf8b5fd23d91076374b64cb5aae7',
  'docs/review/nutrition-competitor-eligibility-20253_REVIEW.sql':'c4e8325463ffa430970fcc2562199d252cd7719486255ced1d5f7e1a7509bcf9',
- 'docs/review/nutrition-competitor-eligibility-20253_ROLLBACK.sql':'c2e40e4b53dbc4b5e0d41c56b25b2f03105b9268b03dda3631a819942344b958'
+ 'docs/review/nutrition-competitor-eligibility-20253_ROLLBACK.sql':'c2e40e4b53dbc4b5e0d41c56b25b2f03105b9268b03dda3631a819942344b958',
+ 'supabase/deploy/core_2027_arena_realtime_PREFLIGHT.sql':'53e4a2cfcaf3224dee2e6764de8d9113c8a10e744b11c1563b51532c21407719',
+ 'supabase/deploy/core_2027_arena_realtime_REVIEW.sql':'79ea8d1c4966fddc58074083b8bb1accbd7ba41996a19fe72e16108554688acf',
+ 'supabase/rollbacks/core_2027_arena_realtime_ROLLBACK.sql':'96e6081734073d47672e51b419350f5a17529b5875ea053697dcbf56f1e1ac2b',
+ 'review/arena-awards/arena-awards-review.sql':'59e05445f9e7520857ad044cc5d990d8d838258c9158f0378a5bc199cb156ee2',
+ 'review/arena-awards/preflight-read-only.sql':'6ee6420b561afe98d92b1ee7927188a95c75c5c9e3c4f45bbdf946ed0b03b5a1',
+ 'docs/review/arena-private-portrait-next_REVIEW.sql':'a058b0bf0674bdf1d94b3b07807ef436d3a66e78c484827db3d288506a091830',
+ 'docs/review/arena-private-portrait-next_DISABLE.sql':'54469bc14dc9212ab37da0e12bc154c0362fdaca86d5d68f4fe5140cc2c41f2f'
 };
 for(const [n,digest] of Object.entries(reviewedAdditions))eq(sha(await fs.readFile(path.join(root,n))),digest,'exact operator-reviewed addition '+n);
 const allNames=(await Promise.all(['supabase','review'].map(walk))).flat().sort();
@@ -33,17 +43,18 @@ eq(allNames.filter(n=>Object.hasOwn(reviewedAdditions,n)),scopedAdditions,'only 
 eq(allNames.length,base.sqlCount+scopedAdditions.length,'no other new or removed SQL');
 const names=allNames.filter(n=>!Object.hasOwn(reviewedAdditions,n));eq(names.length,base.sqlCount,'original frozen SQL count unchanged');const sql=createHash('sha256');for(const n of names)sql.update(n+'\0'+sha(await fs.readFile(path.join(root,n)))+'\0');eq(sql.digest('hex'),base.sqlDigest,'all original SQL files exact frozen baseline');
 const c={window:{}};vm.runInNewContext(await fs.readFile(path.join(root,'web/config.js'),'utf8'),c);const v=c.window.UW_CONFIG;
-const forged=structuredClone(v);for(const n of [...base.neverOpen,...base.independent])forged.release.backendCapabilities[n]=true;
+const forged=structuredClone(v);for(const n of [...base.neverOpen,...base.independent,...arenaGates])forged.release.backendCapabilities[n]=true;
 const prod={CONTEXT:'production'},preview={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
 const hashJson=x=>sha(JSON.stringify(x));
 for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','forged']){
- const e={...env};if(mode==='forged')for(const name of base.forgeEnv)e[name]='true';
+ const e={...env};if(mode==='forged')for(const name of [...base.forgeEnv,...['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].flatMap(n=>['KX_ENABLE_'+n+'_PRODUCTION','KX_ENABLE_'+n+'_PREVIEW'])])e[name]='true';
  const cfg=releaseConfig(mode==='forged'?forged:v,e),apk=androidArtifactConfig(cfg,e),expected=base.scenarios[env.CONTEXT+':'+mode];
- eq(hashJson(cfg.release.backendCapabilities),expected.web,'exact baseline web policy '+env.CONTEXT+':'+mode);
- eq(hashJson(apk.release.backendCapabilities),expected.apk,'exact baseline APK policy '+env.CONTEXT+':'+mode);
+ eq(hashJson(beforeArena(cfg.release.backendCapabilities)),expected.web,'exact baseline web policy '+env.CONTEXT+':'+mode);
+ eq(hashJson(beforeArena(apk.release.backendCapabilities)),expected.apk,'exact baseline APK policy '+env.CONTEXT+':'+mode);
  eq(hashJson(releasePermissionsPolicy(cfg,e)),expected.permissionsPolicy,'exact baseline permissions policy');
+ for(const n of arenaGates){eq(cfg.release.backendCapabilities[n],false,n+' artifact hard OFF');eq(apk.release.backendCapabilities[n],false,n+' APK hard OFF');eq(androidArtifactConfig(forged,e).release.backendCapabilities[n],false,n+' raw forged APK hard OFF');}
  for(const n of base.neverOpen){eq(cfg.release.backendCapabilities[n],false,n+' remains hard OFF in '+env.CONTEXT);eq(apk.release.backendCapabilities[n],false,n+' remains hard OFF in APK');}
  if(mode==='normal')for(const n of base.independent){eq(cfg.release.backendCapabilities[n],false,n+' independent default OFF');eq(apk.release.backendCapabilities[n],false,n+' independent default OFF APK');}
  if(env.CONTEXT==='production')assert.match(releasePermissionsPolicy(cfg,e),/camera=\(\)/);
 }
-console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only five exact 20253 review additions; all 110 default capabilities and protected gates preserved; no production camera');
+console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253 and Arena review SQL additions; all 110 original default capabilities and four new hard-OFF Arena gates preserved; no production camera');

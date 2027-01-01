@@ -1075,7 +1075,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR enviar inscritos competidores club federado evento lista federacion inscripciones check in pesaje llegada QR competidor licencia apto no apto control deportivo grupo equipo participantes asistentes chat evento consultas evento organización mesa cronometro asaltos ring interclub resultado provisional",
+      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR enviar inscritos competidores club federado evento lista federacion inscripciones check in pesaje llegada QR competidor licencia apto no apto control deportivo grupo equipo participantes asistentes chat evento consultas evento organización mesa cronometro asaltos ring interclub resultado provisional medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar foto arena privada evento cartelera iniciales autorización retrato plantilla gestor",
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
@@ -1180,6 +1180,29 @@
           "checks": [
             "Nunca concedas permiso por consultar la guía o tener un rol de otro evento.",
             "Confirmación y validación oficial son operaciones distintas."
+          ]
+        },
+        {
+          "title": "Medallero privado del club",
+          "keywords": "medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
+          "meaning": "Medallero privado en revisión, no disponible hasta activación y autorización exactas. El premio se otorga expresamente; una victoria no es una medalla.",
+          "steps": [
+            "Cuando esté habilitado y seas el organizador autorizado: Events → Mis eventos → Centro → Medallero privado. Otorga sobre el acta oficial vigente y el inscrito elegible; revisa y confirma. Tras cierre no se otorga ni corrige; se puede revocar solo con permiso.",
+            "Club afiliado: Mi Club → Mis federaciones → Competiciones y resultados → evento autorizado → Medallero privado; solo consulta sus inscritos, si están habilitadas las capacidades independientes."
+          ],
+          "checks": [
+            "No publica palmarés, no modifica ficha deportiva ni genera un título automáticamente. Sin permiso/activación, no disponible."
+          ]
+        },
+        {
+          "title": "Foto de participante en Arena privada del club",
+          "keywords": "foto arena privada evento cartelera iniciales autorización retrato plantilla gestor",
+          "meaning": "Foto privada de Arena en revisión, no disponible hasta activaciones específicas. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto ya existente y consentida para ese evento.",
+          "steps": [
+            "En Mi Club → Eventos internos → Cartelera → KOMBAX Arena, solo aparece el retrato cuando existe fuente privada válida, inscripción confirmada y autorización voluntaria vigente del titular para ese evento. Si no, aparecen iniciales. Retirar o expirar elimina el retrato de la vista."
+          ],
+          "checks": [
+            "Carnet, ficha, autorización general o foto pública no autorizan aquí. No se sube una foto nueva ni se muestra en pantalla pública. No representa al titular."
           ]
         }
       ]
@@ -1679,7 +1702,7 @@
       "roles": [
         "alumno"
       ],
-      "keywords": "evento actividad competición fecha participación club ",
+      "keywords": "evento actividad competición fecha participación club  mi foto arena privada autorización evento titular retirar consentimiento inscripción",
       "steps": [
         "Abre Eventos.",
         "Consulta fecha, descripción y detalles disponibles.",
@@ -1694,7 +1717,19 @@
       "scope": "club",
       "memberOnly": true,
       "concept": "Consulta eventos, actividades y competiciones publicadas para tu entorno.",
-      "explanations": []
+      "explanations": [
+        {
+          "title": "Autorizar o retirar mi foto en Arena privada",
+          "keywords": "mi foto arena privada autorización evento titular retirar consentimiento inscripción",
+          "meaning": "Elección voluntaria del titular adulto vinculado, en revisión y aún no activa. Solo para su inscripción confirmada y un evento exacto.",
+          "steps": [
+            "Cuando esté habilitado: Mi Club → Eventos internos → tu inscripción confirmada → Foto en Arena privada. Revisa el aviso, elige expresamente autorizar o retirar. Se usan únicamente fotos privadas ya autorizadas y almacenadas; si no hay permiso, aparecen iniciales. La retirada no cancela la inscripción."
+          ],
+          "checks": [
+            "No se presume autorización, no se puede firmar en nombre de otro, no hay publicación ni uso fuera del evento."
+          ]
+        }
+      ]
     },
     {
       "id": "member-material",
@@ -2370,7 +2405,7 @@
       "id": "profile-federation",
       "title": "Gestión de federación y licencias",
       "summary": "Gestión de federación y licencias",
-      "keywords": "federación federados licencias clubes vencimientos federación activación permisos licencias inscripciones recibidas inscritos evento club interconexión transmisión coordinar aval licencia consentimiento participación clubes evento federado inscripción delegada club licencias titular consentimiento publicación oficial afiliar club federacion vínculo solicitud aceptar renovación afiliacion bilateral renovar licencia federados temporada caducada licencia club próximo vencimiento tasa licencia cuota federacion propuesta tarifa importe club afiliado estadisticas federados clubes afiliados licencias categorias territorio informe federativo licencia interna federación carnet validación registro club temporada emitir licencia federativa revisar licencia aprobar licencia",
+      "keywords": "federación federados licencias clubes vencimientos federación activación permisos licencias inscripciones recibidas inscritos evento club interconexión transmisión coordinar aval licencia consentimiento participación clubes evento federado inscripción delegada club licencias titular consentimiento publicación oficial afiliar club federacion vínculo solicitud aceptar renovación afiliacion bilateral renovar licencia federados temporada caducada licencia club próximo vencimiento tasa licencia cuota federacion propuesta tarifa importe club afiliado estadisticas federados clubes afiliados licencias categorias territorio informe federativo licencia interna federación carnet validación registro club temporada emitir licencia federativa revisar licencia aprobar licencia medallero federación medallas afiliación premios acta oficial título cinturón",
       "steps": [
         "Entra en Mi Federación.",
         "En Mi Federación usa los cinco accesos directos: Administración federativa, Mis federados, Licencias, Clubes afiliados y Finanzas de mi organización. Las demás herramientas (incluidos documentos, Social, Descubrir, Events y Showcase) están agrupadas en Más; algunos accesos requieren permisos adicionales.",
@@ -2521,6 +2556,17 @@
           "checks": [
             "Sólo federación organizadora verificada o espejo propio del club afiliado según autorización vigente.",
             "El título declarado o pendiente nunca equivale a validación oficial o grado técnico."
+          ]
+        },
+        {
+          "title": "Medallero privado federativo y consulta afiliada",
+          "keywords": "medallero federación medallas afiliación premios acta oficial título cinturón",
+          "meaning": "Medallero privado federativo en revisión: no está disponible hasta activación. La procedencia federativa es histórica y exige autoridad exacta en la emisión.",
+          "steps": [
+            "Cuando esté habilitado: Federación → Competiciones y resultados → evento organizado → Medallero privado; concesión expresa desde acta oficial exacta. Título/cinturón requiere declaración previa y una capacidad independiente. Club afiliado, vía Mis federaciones, consulta solo sus inscritos autorizados."
+          ],
+          "checks": [
+            "No publicar medallero colectivo, no inferir título de una victoria, no conceder permisos ni abrir un expediente ajeno."
           ]
         }
       ]
@@ -3293,7 +3339,7 @@
       "summary": "Descubrir eventos y consultar entradas",
       "route": "kombax-events",
       "scope": "public",
-      "keywords": "events evento seminario ticket entrada comprar explorar eventos entradas fecha lugar descubrir entrada ticket qr cámara lector acceso repetido duplicado billetera mis entradas mesa cronometro asaltos ring interclub resultado provisional",
+      "keywords": "events evento seminario ticket entrada comprar explorar eventos entradas fecha lugar descubrir entrada ticket qr cámara lector acceso repetido duplicado billetera mis entradas mesa cronometro asaltos ring interclub resultado provisional arena cartelera resultados oficiales actualización pantalla marcador público",
       "steps": [
         "Abre KOMBAX Events y busca el evento o seminario.",
         "Revisa organizador, lugar, fecha, condiciones y entradas disponibles.",
@@ -3345,6 +3391,17 @@
           "checks": [
             "No confundas QR de Sport ID o carnet privado con entrada; no uses dos veces una autorización."
           ]
+        },
+        {
+          "title": "KOMBAX Arena: cartelera y resultados públicos",
+          "keywords": "arena cartelera resultados oficiales actualización pantalla marcador público",
+          "meaning": "Arena pública consulta únicamente la cartelera y resultados oficiales autorizados del evento. No es una mesa de edición ni un medallero oficial.",
+          "steps": [
+            "Explora Events y abre un evento público con cartelera Arena. Busca por peleador, club o ring; puedes actualizar manualmente y la vista consulta cada diez segundos. La señal Realtime está preparada pero no activa; si falla, continúa la consulta autorizada. Pantalla completa solo en la vista pública."
+          ],
+          "checks": [
+            "No interpretar victoria por club como medalla, no prometer actualización inmediata ni acceso a eventos privados."
+          ]
         }
       ]
     },
@@ -3354,7 +3411,7 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial promotora profesional organizar seminario puntual logo ticket entradas imagen organizador evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara evento interno privado club abierto federado aval organizador ticketing deportivo crear evento interno inscripción federada competidor evento cuota publicación evento plan borrador fecha mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial promotora profesional organizar seminario puntual logo ticket entradas imagen organizador evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara evento interno privado club abierto federado aval organizador ticketing deportivo crear evento interno inscripción federada competidor evento cuota publicación evento plan borrador fecha mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
@@ -3487,6 +3544,18 @@
           "checks": [
             "Nunca concedas permiso por consultar la guía o tener un rol de otro evento.",
             "Confirmación y validación oficial son operaciones distintas."
+          ]
+        },
+        {
+          "title": "Medallero privado del organizador",
+          "keywords": "medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
+          "meaning": "Medallero privado en revisión, no disponible hasta activación y autorización exactas. El premio se otorga expresamente; una victoria no es una medalla.",
+          "steps": [
+            "Cuando esté habilitado y seas el organizador autorizado: Events → Mis eventos → Centro → Medallero privado. Otorga sobre el acta oficial vigente y el inscrito elegible; revisa y confirma. Tras cierre no se otorga ni corrige; se puede revocar solo con permiso.",
+            "Club afiliado: Mi Club → Mis federaciones → Competiciones y resultados → evento autorizado → Medallero privado; solo consulta sus inscritos, si están habilitadas las capacidades independientes."
+          ],
+          "checks": [
+            "No publica palmarés, no modifica ficha deportiva ni genera un título automáticamente. Sin permiso/activación, no disponible."
           ]
         }
       ]

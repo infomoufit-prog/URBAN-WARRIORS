@@ -593,6 +593,122 @@
         "review/class-timer-routine/class-routine-browser.cjs",
         "review/class-timer-routine/class-routine-gate.test.mjs"
       ]
+    },
+    {
+      "id": "arena-realtime-review",
+      "gates": [
+        "arenaRealtime"
+      ],
+      "defaults": {
+        "arenaRealtime": false
+      },
+      "guides": [
+        "events-explore",
+        "events"
+      ],
+      "mode": "conditional-guide",
+      "routes": [
+        "public-event-arena",
+        "private-club-event-arena"
+      ],
+      "anchors": [
+        [
+          "web/js/core/arena-realtime.js",
+          "arenaRealtimeSubscribe"
+        ],
+        [
+          "web/js/modules/kombax-events.js",
+          "releaseReady('arenaRealtime')"
+        ],
+        [
+          "web/js/modules/events.js",
+          "releaseReady('arenaRealtime')"
+        ]
+      ],
+      "tests": [
+        "scripts/test-arena-realtime.mjs",
+        "scripts/test-arena-realtime-sql.mjs",
+        "scripts/test-arena-realtime-browser.cjs"
+      ]
+    },
+    {
+      "id": "arena-awards-review",
+      "gates": [
+        "arenaAwards20255"
+      ],
+      "defaults": {
+        "arenaAwards20255": false
+      },
+      "guides": [
+        "events-create",
+        "events",
+        "profile-federation"
+      ],
+      "mode": "conditional-guide",
+      "routes": [
+        "managed-event-center",
+        "federation-event",
+        "affiliated-club-event"
+      ],
+      "anchors": [
+        [
+          "web/js/modules/arena-awards.js",
+          "releaseReady('arenaAwards20255')"
+        ],
+        [
+          "web/js/modules/federation-competition-scope.js",
+          "openArenaAwards"
+        ],
+        [
+          "web/js/modules/kombax-events.js",
+          "openArenaAwards"
+        ]
+      ],
+      "tests": [
+        "review/arena-awards/arena-awards.test.mjs",
+        "review/arena-awards/integrated-dependencies.test.mjs",
+        "review/arena-awards/arena-awards-browser.cjs",
+        "review/arena-awards/arena-awards-event-center-browser.cjs"
+      ]
+    },
+    {
+      "id": "arena-private-portrait-review",
+      "gates": [
+        "arenaPrivatePortraitNext",
+        "arenaPrivatePortraitWithdrawalsNext"
+      ],
+      "defaults": {
+        "arenaPrivatePortraitNext": false,
+        "arenaPrivatePortraitWithdrawalsNext": false
+      },
+      "guides": [
+        "events",
+        "member-events"
+      ],
+      "mode": "conditional-guide",
+      "routes": [
+        "private-event-participant-holder",
+        "private-event-staff"
+      ],
+      "anchors": [
+        [
+          "web/js/core/arena-private-portrait-next.js",
+          "releaseReady('arenaPrivatePortraitNext')"
+        ],
+        [
+          "web/js/core/arena-private-portrait-next.js",
+          "releaseReady('arenaPrivatePortraitWithdrawalsNext')"
+        ],
+        [
+          "web/js/modules/events.js",
+          "mountArenaPortraitChoice"
+        ]
+      ],
+      "tests": [
+        "scripts/test-arena-private-portrait-next-isolated.mjs",
+        "scripts/test-arena-private-portrait-next-browser.cjs",
+        "scripts/test-arena-private-portrait-next-entry-browser.cjs"
+      ]
     }
   ]
 }

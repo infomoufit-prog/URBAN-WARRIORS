@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===70&&supplements.articles.length===109,'70 core topics plus 109 specialized cases (106 existing and 3 scoped UX 20251)');
+ok(master.articles.length===70&&supplements.articles.length===115,'70 original core topics and 109 original specialized cases plus six Arena cases');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -133,6 +133,20 @@ for(const a of [{kind:'public'},{kind:'profile',type:'espectador',userId:'qa'},{
 for(const [query,audience,expected] of [['Cómo comprobar invitación y cuenta vinculada',qaClub53,'falta el historial completo'],['Horarios, sesiones y check-in',{kind:'club',type:'club',role:'alumno',userId:'qa'},'grupos autorizados del alumno seleccionado'],['Sesiones, clases y recurrencia',qaClub53,'calendario horario de Madrid']]){const result=usageHelpContent(query,{},'es',audience,[],[],[],{})[0].text;ok(result.includes(expected),'actual 20253 V2 bounded route '+query);}
 for(const audience of [{kind:'public'},{kind:'profile',type:'espectador',userId:'qa'}]){ok(!usageHelpContent('Cómo comprobar invitación y cuenta vinculada',{},'es',audience,[],[],[],{})[0].text.includes('falta el historial completo'),'private invitation state not returned to outside audience');ok(!usageHelpContent('Horarios, sesiones y check-in',{},'es',audience,[],[],[],{})[0].text.includes('grupos autorizados del alumno seleccionado'),'private pupil schedule not offered to outside audience');}
 const elapsedGuide=usageHelpContent('Horarios, sesiones y check-in',{},'es',{kind:'club',type:'club',role:'alumno',userId:'qa'},[],[],[],{})[0].text;ok(elapsedGuide.includes('pendiente de cierre')&&elapsedGuide.split('Guías publicadas: ')[1].split('\nHilo reciente')[0].length<=7000,'elapsed is not completion, private scoped guidance remains bounded');
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 179 topics, six audience layers, Owner isolation, retrieval and bounded context');
+// The six additional Arena cases must be actually retrieved in their relevant
+// contexts; merely listing guide IDs is not enough. Review-only instructions never
+// confer access or label a win as a medal. The provider budget remains unchanged.
+const arenaCases=[
+ ['KOMBAX Arena: cartelera y resultados públicos',{kind:'public'},/Realtime está preparada pero no activa/],
+ ['Medallero privado del organizador',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/no disponible hasta activación/],
+ ['Medallero privado del club',{kind:'club',type:'club',role:'direccion',verified:true,paid:true,userId:'qa'},/una victoria no es una medalla/],
+ ['Medallero privado federativo y consulta afiliada',{kind:'profile',type:'federacion',verified:true,paid:true,userId:'qa'},/no está disponible hasta activación/],
+ ['Foto de participante en Arena privada del club',{kind:'club',type:'club',role:'direccion',paid:true,userId:'qa'},/Solo Dirección o Secretaría/],
+ ['Autorizar o retirar mi foto en Arena privada',{kind:'club',type:'club',role:'alumno',userId:'qa'},/aún no activa/]
+];
+for(const [query,audience,condition] of arenaCases){const entries=review50Source(query,audience);const exact=entries.find(x=>x.title===query);ok(exact&&condition.test(JSON.stringify(exact)),'actual scoped Arena review answer '+query);}
+for(const [query] of arenaCases.slice(1))for(const audience of [{kind:'public'},{kind:'profile',type:'espectador',verified:false,paid:false,userId:'qa'}])ok(!review50Source(query,audience).some(x=>x.title===query),'private Arena topic not offered to visitor/spectator '+query);
+ok(!review50Source(arenaCases[4][0],{kind:'club',type:'club',role:'alumno',paid:true,userId:'qa'}).some(x=>x.title===arenaCases[4][0]),'member receives own choice guide, not staff portrait guide');
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 185 topics, six audience layers, Owner isolation, retrieval and bounded context');
 
 const timerMeta={};const timerGuide=usageHelpContent('Dónde abro cronómetro Tabata gratuito',{},'es',{kind:'public'},[],[],[],timerMeta)[0].text;ok(timerMeta.guide_ids.includes('training-timer-free')&&timerGuide.includes('Temporizador gratuito'),'public timer guide without login');
