@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {openIsolatedPg} from '../../scripts/test-embedded-pg-helper.mjs';
 if(!process.env.KX_EMBEDDED_PG_MODULE)throw Error('Requires pinned embedded PG; no remote connection');
-const sql=await fs.readFile(new URL('./direct-profile-benefit.sql.reference',import.meta.url),'utf8');
+const deploy=process.env.KX_DIRECT_BENEFIT_DEPLOY_REVIEW==='1';
+const sql=await fs.readFile(new URL(deploy?'../../supabase/deploy/core_2027_owner_direct_profile_benefit_REVIEW.sql':'./direct-profile-benefit.sql.reference',import.meta.url),'utf8');
 const predecessor=await fs.readFile(new URL('./direct-profile-benefit-predecessor.sql.reference',import.meta.url),'utf8');
 const {db,secondConnection:other}=await openIsolatedPg({label:'kx-direct-benefit'});
 const U=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
@@ -35,7 +36,11 @@ try{
  eq(await plan(db,'club',U(40)),'enterprise');eq(await plan(db,'direct_profile',U(26)),'federation');
  const rawBefore=(await db.query('select count(*)::int n from kombax_commercial.plan_benefits_r97')).rows[0].n;
  await db.exec(sql);await auth(db);await auth(other);
- const acl=(await db.query("select has_function_privilege('authenticated','public.app_kx_owner_direct_benefit_read_review(uuid)','execute') auth,has_schema_privilege('authenticated','kx_owner_direct_benefit_review','usage') usage")).rows[0];eq(acl,{auth:false,usage:false});
+ const acl=(await db.query("select has_function_privilege('authenticated','public.app_kx_owner_direct_benefit_read_review(uuid)','execute') auth,has_schema_privilege('authenticated','kx_owner_direct_benefit_review','usage') usage")).rows[0];eq(acl,{auth:deploy,usage:false});
+ if(deploy){
+  const api=(await db.query("select has_function_privilege('authenticated','public.app_kx_owner_direct_benefit_mutate_review(uuid,uuid,text,text,text,text,timestamptz,timestamptz,text,uuid,boolean)','execute') auth,has_function_privilege('anon','public.app_kx_owner_direct_benefit_read_review(uuid)','execute') anonread,has_table_privilege('authenticated','kx_owner_direct_benefit_review.grants','select') raw")).rows[0];eq(api,{auth:true,anonread:false,raw:false});
+  await db.exec('set role authenticated');await auth(db,U(2),false);await deny(read(db,U(20)),/OWNER_AAL2_REQUIRED/);await auth(db);eq((await read(db,U(20))).gate_enabled,false);await db.exec('reset role');
+ }
  await deny(mutate(db,await args(db,U(100),U(20),'brand_growth',hours(0),hours(48))),/DIRECT_BENEFIT_REVIEW_OFF/);
  // Disposable fixture gate only, never production.
  await db.exec('update kx_owner_direct_benefit_review.gate set enabled=true where singleton');
@@ -70,5 +75,10 @@ try{
  eq((await db.query('select count(*)::int n from kombax_commercial.plan_benefits_r97')).rows[0].n,rawBefore+1); // only explicit legacy fixture insert
  eq((await db.query('select count(*)::int n from public.kombax_suscripciones')).rows[0].n,3); // only explicit paid fixture
  eq((await db.query('select verificacion_estado v from public.perfiles_kombax_directos where id=$1',[U(22)])).rows[0].v,'no_iniciada');
+ if(deploy){
+  const r=await fs.readFile(new URL('../../supabase/rollbacks/core_2027_owner_direct_profile_benefit_DISABLE_REVIEW.sql',import.meta.url),'utf8');
+  await db.exec('update kx_owner_direct_benefit_review.gate set enabled=true where singleton');
+  await db.exec(r);eq((await db.query('select enabled from kx_owner_direct_benefit_review.gate')).rows[0].enabled,false);eq((await db.query("select has_function_privilege('authenticated','public.app_kx_owner_direct_benefit_read_review(uuid)','execute') a")).rows[0].a,false);eq((await db.query('select count(*)::int n from kx_owner_direct_benefit_review.audit')).rows[0].n,5);eq(await plan(db,'direct_profile',U(20)),'brand_enterprise');eq(await plan(db,'club',U(40)),'enterprise');
+ }
  console.log('PASS '+count+' direct courtesy tests; exact club predecessor, native concurrent idempotency, paid and legacy precedence, no raw row/verification/payment/credit mutation');
 }finally{await db.close()}

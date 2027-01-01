@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const m=JSON.parse(await readFile(new URL('./media-rights-owner.json',import.meta.url),'utf8'));
+let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};const ok=a=>{assert.ok(a);n++};
+eq(m.rows.length,13);eq(new Set(m.rows.map(r=>r.id)).size,13);for(const r of m.rows){for(const k of ['id','path','authorizedActor','contract','technicalReadiness','consentRule','ownerAction'])ok(typeof r[k]==='string'&&r[k].length>0);eq(r.blanketOverride,false)}
+const by=Object.fromEntries(m.gates.map(g=>[g.gate,g.state]));eq(Object.keys(by).length,21);eq(by.member_portrait,{public_enabled:false,private_enabled:false});eq(by.club_fighter_portrait.enabled,false);eq(by.directory_web_portrait.enabled,true);eq(by.enrollment_card_scope.enabled,false);eq(by.enrollment_sport_scope.enabled,true);eq(by.club_card_seal.enabled,false);eq(m.aggregateActive,{clubPolicies:0,clubEventActivations:0,arenaActivations:0});for(const key of ['clubEventMedia','arenaPortrait']){eq(m.edgeTransport[key].required,'true');ok(m.edgeTransport[key].configuredValue.includes('unverified'))};eq(m.sourceAge.independentAccountMin,16);ok(m.sourceAge.publicSportsFiche.includes('adult'));eq(m.sourceAge.juniorDirectory,'deferred');console.log('PASS '+n+' static rights/age inventory checks (not live activation)');
