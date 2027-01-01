@@ -1,0 +1,64 @@
+// Real disposable PostgreSQL only. Test fixture is explicitly not production authorization.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {openIsolatedPg} from '../../scripts/test-embedded-pg-helper.mjs';
+if(!process.env.KX_EMBEDDED_PG_MODULE)throw Error('Requires pinned embedded PostgreSQL; no remote DB');
+const migration=await fs.readFile(new URL('./bonus-templates.sql.reference',import.meta.url),'utf8');
+const {db,secondConnection:other}=await openIsolatedPg({label:'kx-bonus-lab'});
+let count=0; const ok=(v,m)=>{assert.ok(v,m);count++},eq=(x,y,m)=>{assert.deepEqual(x,y,m);count++};
+const denied=async(p,re)=>{await assert.rejects(p,re);count++};
+const U=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const prefix='kx_owner_bonus_lab_review.';
+const auth=async(c,uid=U(1),owner=true)=>c.query("select set_config('kx.test_uid',$1,false),set_config('kx.test_owner',$2,false)",[uid,String(owner)]);
+const call=async(c,name,args=[])=>{const out=await c.query('select '+prefix+name+'('+args.map((_,i)=>'$'+(i+1)).join(',')+') as data',args);return out.rows[0].data};
+try {
+ await db.exec(`create role anon;create role authenticated;create schema auth;create schema kx_event_publication_private;
+ create function auth.uid() returns uuid language sql stable as $f$ select nullif(current_setting('kx.test_uid',true),'')::uuid $f$;
+ create function kx_event_publication_private.owner_live() returns boolean language sql stable as $f$ select coalesce(current_setting('kx.test_owner',true),'')='true' $f$;`);
+ await db.exec(migration);
+ await auth(db);await auth(other);
+ const gate=(await db.query('select enabled from '+prefix+'gate where singleton')).rows[0];eq(gate.enabled,false);
+ const acl=(await db.query("select has_schema_privilege('authenticated','kx_owner_bonus_lab_review','usage') usage,has_function_privilege('authenticated','kx_owner_bonus_lab_review.assign_template(uuid,uuid,integer,uuid,text,uuid,text)','execute') execute,has_table_privilege('authenticated','kx_owner_bonus_lab_review.assignments','select,insert,update,delete') table_access")).rows[0];
+ eq(acl,{usage:false,execute:false,table_access:false});
+ const tmplArgs=[U(100),U(10),0,'Cortesía DEMO',['qa_internal_events','qa_private_sport_record'],'club',7,'Batería sintética','active'];
+ await denied(call(db,'save_template',tmplArgs),/QA_BONUS_LAB_OFF/);
+ // Disposable fixture only: never copy these changes to real staging/production.
+ await db.exec('update '+prefix+'gate set enabled=true where singleton');
+ await db.query('insert into '+prefix+'qa_scopes values($1,\'club\',$1,true,true),($2,\'club\',$2,true,true),($1,\'internal_event\',$3,true,true),($1,\'protected_draft_event\',$4,true,true)',[U(20),U(21),U(22),U(23)]);
+ await auth(db,U(2),false);await denied(call(db,'save_template',tmplArgs),/QA_BONUS_OWNER_REQUIRED/);await auth(db);
+ const first=await call(db,'save_template',tmplArgs);eq(first.version,1);eq(first.runtime_enabled,false);eq(await call(db,'save_template',tmplArgs),first);
+ await denied(call(db,'save_template',[...tmplArgs.slice(0,3),'Nombre cambiado',...tmplArgs.slice(4)]),/QA_BONUS_REQUEST_CONFLICT/);
+ await auth(other,U(2),true);await denied(call(other,'save_template',tmplArgs),/QA_BONUS_REQUEST_CONFLICT/);await auth(other);
+ await denied(call(db,'save_template',[U(101),U(11),0,'No legal',['seller_verified'],'club',7,'No permitida','active']),/violates check constraint/);
+ await denied(call(db,'save_template',[U(102),U(11),0,'Exceso días',['qa_internal_events'],'club',31,'No permitida','active']),/violates check constraint/);
+ await denied(call(db,'save_template',[U(103),U(11),0,'Cruce alcance',['qa_private_mesa'],'club',7,'No permitida','active']),/violates check constraint/);
+ await denied(call(db,'assign_template',[U(104),U(10),1,U(99),'club',U(99),'Tenant ajeno']),/QA_BONUS_SCOPE_DENIED/);
+ await denied(call(db,'assign_template',[U(105),U(10),1,U(20),'internal_event',U(22),'Scope distinto']),/QA_BONUS_TEMPLATE_NOT_ACTIVE_OR_SCOPED/);
+ const params=[U(110),U(10),1,U(20),'club',U(20),'Asignación piloto'];
+ const assignment=await call(db,'assign_template',params);eq(assignment.runtime_enabled,false);eq(assignment.payment_performed,false);
+ eq(await call(db,'assign_template',params),assignment);
+ await denied(call(db,'assign_template',[U(111),...params.slice(1)]),/QA_BONUS_ACTIVE_EXISTS/);
+ const v2=await call(db,'save_template',[U(112),U(10),1,'Versión editada',['qa_internal_events'],'club',20,'Nueva versión','active']);eq(v2.version,2);
+ const status=await call(db,'assignment_state',[assignment.assignment]);eq(status.snapshot.duration_days,7);eq(status.snapshot.features,['qa_internal_events','qa_private_sport_record']);eq(status.state,'synthetic_active');
+ await denied(call(db,'assign_template',[U(113),U(10),1,U(21),'club',U(21),'Versión antigua']),/QA_BONUS_REVISION_CONFLICT/);
+ const grant2=[U(114),U(10),2,U(21),'club',U(21),'Concurrencia exacta'];
+ const pair=await Promise.allSettled([call(db,'assign_template',grant2),call(other,'assign_template',[U(115),...grant2.slice(1)])]);
+ eq(pair.filter(x=>x.status==='fulfilled').length,1);ok(pair.find(x=>x.status==='rejected').reason.message.includes('QA_BONUS_ACTIVE_EXISTS'));
+ const second=pair.find(x=>x.status==='fulfilled').value;
+ const v3=await call(db,'save_template',[U(116),U(10),2,'Retirada',['qa_internal_events'],'club',20,'Retirar plantilla','retired']);eq(v3.version,3);
+ await denied(call(db,'assign_template',[U(117),U(10),3,U(21),'club',U(21),'Plantilla retirada']),/QA_BONUS_TEMPLATE_NOT_ACTIVE_OR_SCOPED/);
+ eq((await call(db,'assignment_state',[assignment.assignment])).state,'synthetic_active');
+ const revokeArgs=[U(118),assignment.assignment,'Fin de prueba'];
+ const revoked=await call(db,'revoke_assignment',revokeArgs);eq(revoked.revoked,true);eq(await call(db,'revoke_assignment',revokeArgs),revoked);
+ eq((await call(db,'assignment_state',[assignment.assignment])).state,'revoked');
+ await db.query('update '+prefix+'assignments set starts_at=now()-interval \'2 days\', ends_at=now()-interval \'1 day\' where id=$1',[second.assignment]);
+ eq((await call(db,'assignment_state',[second.assignment])).state,'expired');
+ // Separate exact event QA templates; not a public event/actual ticket or entitlement.
+ const tv=await call(db,'save_template',[U(119),U(12),0,'Mesa privada',['qa_private_mesa'],'internal_event',1,'Laboratorio','active']);eq(tv.version,1);
+ const tm=await call(db,'assign_template',[U(120),U(12),1,U(20),'internal_event',U(22),'Mesa sintética']);eq(tm.runtime_enabled,false);
+ const tix=await call(db,'save_template',[U(121),U(13),0,'Ticketing sin venta',['qa_ticketing_no_sale'],'protected_draft_event',1,'Laboratorio','active']);eq(tix.version,1);
+ const tq=await call(db,'assign_template',[U(122),U(13),1,U(20),'protected_draft_event',U(23),'Sin venta real']);eq(tq.payment_performed,false);
+ const d=(await db.query('select count(*)::int as n from '+prefix+'requests')).rows[0];ok(d.n>=10);
+ await db.exec('update '+prefix+'gate set enabled=false where singleton');await denied(call(db,'assignment_state',[tm.assignment]),/QA_BONUS_LAB_OFF/);
+ console.log('PASS '+count+' bonus template fixture checks, 2 sessions concurrent exact scope, zero runtime/payment grants');
+}finally{await db.close()}

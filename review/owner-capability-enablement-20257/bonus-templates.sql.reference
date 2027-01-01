@@ -1,0 +1,136 @@
+-- UNAPPLIED ISOLATED QA REVIEW. No production authorization. No public RPC or client EXECUTE.
+begin;
+create schema kx_owner_bonus_lab_review;
+revoke all on schema kx_owner_bonus_lab_review from public,anon,authenticated;
+create table kx_owner_bonus_lab_review.gate(singleton boolean primary key check(singleton),enabled boolean not null default false);
+insert into kx_owner_bonus_lab_review.gate values(true,false);
+-- Populated only by isolated fixture setup. Not an enrollment table, not a row copied from production.
+create table kx_owner_bonus_lab_review.qa_scopes(
+  club_id uuid not null, scope_kind text not null check(scope_kind in ('club','internal_event','protected_draft_event')),
+  scope_id uuid not null, fixture_only boolean not null check(fixture_only), enabled boolean not null default false,
+  primary key(club_id,scope_kind,scope_id),check(scope_kind<>'club' or scope_id=club_id));
+create table kx_owner_bonus_lab_review.template_head(id uuid primary key,current_version integer not null check(current_version>0));
+create table kx_owner_bonus_lab_review.template_versions(
+  template_id uuid not null references kx_owner_bonus_lab_review.template_head(id),
+  version integer not null check(version>0), label text not null check(char_length(label) between 2 and 100),
+  feature_codes text[] not null check(cardinality(feature_codes) between 1 and 2),
+  scope_kind text not null check(scope_kind in ('club','internal_event','protected_draft_event')),
+  duration_days integer not null check(duration_days between 1 and 30), reason text not null check(char_length(reason) between 5 and 500),
+  state text not null check(state in ('draft','active','retired')),created_by uuid not null,created_at timestamptz not null default now(),
+  primary key(template_id,version),
+  check((scope_kind='club' and feature_codes <@ array['qa_internal_events','qa_private_sport_record']::text[])
+   or(scope_kind='internal_event' and feature_codes=array['qa_private_mesa']::text[])
+   or(scope_kind='protected_draft_event' and feature_codes=array['qa_ticketing_no_sale']::text[])));
+create table kx_owner_bonus_lab_review.assignments(
+ id uuid primary key default gen_random_uuid(),template_id uuid not null,template_version integer not null,
+ club_id uuid not null,scope_kind text not null,scope_id uuid not null,
+ snapshot jsonb not null, reason text not null check(char_length(reason) between 5 and 500),
+ starts_at timestamptz not null,ends_at timestamptz not null,created_by uuid not null,
+ revoked_at timestamptz,revoked_by uuid,revoke_reason text,
+ check(ends_at>starts_at),check((revoked_at is null)=(revoked_by is null)),check((revoked_at is null)=(revoke_reason is null)),
+ foreign key(template_id,template_version) references kx_owner_bonus_lab_review.template_versions(template_id,version),
+ foreign key(club_id,scope_kind,scope_id) references kx_owner_bonus_lab_review.qa_scopes(club_id,scope_kind,scope_id));
+create table kx_owner_bonus_lab_review.requests(
+ id uuid primary key,actor uuid not null,action text not null, fingerprint jsonb not null,response jsonb not null,
+ created_at timestamptz not null default now());
+-- requests is append-only QA audit of accepted commands; no update/delete path.
+alter table kx_owner_bonus_lab_review.gate enable row level security;
+alter table kx_owner_bonus_lab_review.qa_scopes enable row level security;
+alter table kx_owner_bonus_lab_review.template_head enable row level security;
+alter table kx_owner_bonus_lab_review.template_versions enable row level security;
+alter table kx_owner_bonus_lab_review.assignments enable row level security;
+alter table kx_owner_bonus_lab_review.requests enable row level security;
+revoke all on all tables in schema kx_owner_bonus_lab_review from public,anon,authenticated;
+create function kx_owner_bonus_lab_review.assert_lab_owner()
+returns void language plpgsql security definer set search_path='' as $f$
+declare e boolean;
+begin
+ if auth.uid() is null or not coalesce(kx_event_publication_private.owner_live(),false) then
+  raise exception 'QA_BONUS_OWNER_REQUIRED' using errcode='42501';end if;
+ select enabled into e from kx_owner_bonus_lab_review.gate where singleton for share;
+ if e is distinct from true then raise exception 'QA_BONUS_LAB_OFF' using errcode='42501';end if;
+end $f$;
+create function kx_owner_bonus_lab_review.replay(p_request uuid,p_action text,p_fingerprint jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare r kx_owner_bonus_lab_review.requests;
+begin
+ if p_request is null then raise exception 'QA_BONUS_REQUEST_REQUIRED';end if;
+ perform pg_advisory_xact_lock(hashtextextended('kx-owner-bonus-lab:'||p_request::text,0));
+ select * into r from kx_owner_bonus_lab_review.requests where id=p_request;
+ if not found then return null;end if;
+ if r.actor<>auth.uid() or r.action<>p_action or r.fingerprint<>p_fingerprint then raise exception 'QA_BONUS_REQUEST_CONFLICT';end if;
+ return r.response;
+end $f$;
+create function kx_owner_bonus_lab_review.save_template(
+ p_request uuid,p_template uuid,p_expected_version int,p_name text,p_features text[],p_scope_kind text,p_days int,p_reason text,p_state text)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare h int;n int;prev jsonb;out jsonb;f jsonb;
+begin
+ perform kx_owner_bonus_lab_review.assert_lab_owner();
+ if p_template is null or p_expected_version is null or p_expected_version<0 or p_features is null or cardinality(p_features)<>(select count(distinct x) from unnest(p_features) x) then raise exception 'QA_BONUS_TEMPLATE_INVALID';end if;
+ f:=jsonb_build_object('template',p_template,'expected',p_expected_version,'name',p_name,'features',p_features,'scope',p_scope_kind,'days',p_days,'reason',p_reason,'state',p_state);
+ prev:=kx_owner_bonus_lab_review.replay(p_request,'template',f);if prev is not null then return prev;end if;
+ insert into kx_owner_bonus_lab_review.template_head(id,current_version) values(p_template,1) on conflict do nothing;
+ if found then
+  if p_expected_version<>0 then raise exception 'QA_BONUS_REVISION_CONFLICT';end if;n:=1;
+ else
+  select current_version into h from kx_owner_bonus_lab_review.template_head where id=p_template for update;
+  if h<>p_expected_version then raise exception 'QA_BONUS_REVISION_CONFLICT';end if;n:=h+1;
+ end if;
+ insert into kx_owner_bonus_lab_review.template_versions(template_id,version,label,feature_codes,scope_kind,duration_days,reason,state,created_by)
+ values(p_template,n,btrim(p_name),p_features,p_scope_kind,p_days,btrim(p_reason),p_state,auth.uid());
+ update kx_owner_bonus_lab_review.template_head set current_version=n where id=p_template;
+ out:=jsonb_build_object('review_only',true,'template',p_template,'version',n,'state',p_state,'runtime_enabled',false);
+ insert into kx_owner_bonus_lab_review.requests values(p_request,auth.uid(),'template',f,out,now());return out;
+end $f$;
+create function kx_owner_bonus_lab_review.assign_template(
+ p_request uuid,p_template uuid,p_version int,p_club uuid,p_scope_kind text,p_scope uuid,p_reason text)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare v kx_owner_bonus_lab_review.template_versions;h int;r jsonb;f jsonb;out jsonb;g uuid;end_at timestamptz;scope_on boolean;
+begin
+ perform kx_owner_bonus_lab_review.assert_lab_owner();
+ if p_club is null or p_scope is null or p_template is null or p_version is null or char_length(coalesce(btrim(p_reason),'')) not between 5 and 500 then raise exception 'QA_BONUS_ASSIGN_INVALID';end if;
+ f:=jsonb_build_object('template',p_template,'version',p_version,'club',p_club,'scope_kind',p_scope_kind,'scope',p_scope,'reason',p_reason);
+ r:=kx_owner_bonus_lab_review.replay(p_request,'assign',f);if r is not null then return r;end if;
+ select enabled into scope_on from kx_owner_bonus_lab_review.qa_scopes where club_id=p_club and scope_kind=p_scope_kind and scope_id=p_scope and fixture_only for update;
+ if scope_on is distinct from true then raise exception 'QA_BONUS_SCOPE_DENIED';end if;
+ select current_version into h from kx_owner_bonus_lab_review.template_head where id=p_template for share;
+ if h is distinct from p_version then raise exception 'QA_BONUS_REVISION_CONFLICT';end if;
+ select * into v from kx_owner_bonus_lab_review.template_versions where template_id=p_template and version=p_version;
+ if v.state is distinct from 'active' or v.scope_kind is distinct from p_scope_kind then raise exception 'QA_BONUS_TEMPLATE_NOT_ACTIVE_OR_SCOPED';end if;
+ -- One unexpired grant of same template per exact scope; edit does not duplicate/replace old assignment.
+ if exists(select 1 from kx_owner_bonus_lab_review.assignments a where a.template_id=p_template and a.club_id=p_club and a.scope_kind=p_scope_kind and a.scope_id=p_scope and a.revoked_at is null and a.ends_at>now()) then raise exception 'QA_BONUS_ACTIVE_EXISTS';end if;
+ end_at:=now()+make_interval(days=>v.duration_days);
+ insert into kx_owner_bonus_lab_review.assignments(template_id,template_version,club_id,scope_kind,scope_id,snapshot,reason,starts_at,ends_at,created_by)
+ values(p_template,p_version,p_club,p_scope_kind,p_scope,jsonb_build_object('name',v.label,'features',v.feature_codes,'duration_days',v.duration_days,'origin','synthetic_courtesy','template_reason',v.reason),btrim(p_reason),now(),end_at,auth.uid()) returning id into g;
+ out:=jsonb_build_object('review_only',true,'assignment',g,'ends_at',end_at,'runtime_enabled',false,'payment_performed',false);
+ insert into kx_owner_bonus_lab_review.requests values(p_request,auth.uid(),'assign',f,out,now());return out;
+end $f$;
+create function kx_owner_bonus_lab_review.revoke_assignment(p_request uuid,p_assignment uuid,p_reason text)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare a kx_owner_bonus_lab_review.assignments;r jsonb;f jsonb;out jsonb;
+begin
+ perform kx_owner_bonus_lab_review.assert_lab_owner();
+ if p_assignment is null or char_length(coalesce(btrim(p_reason),'')) not between 5 and 500 then raise exception 'QA_BONUS_REVOKE_INVALID';end if;
+ f:=jsonb_build_object('assignment',p_assignment,'reason',p_reason);
+ r:=kx_owner_bonus_lab_review.replay(p_request,'revoke',f);if r is not null then return r;end if;
+ select * into a from kx_owner_bonus_lab_review.assignments where id=p_assignment for update;
+ if not found or a.revoked_at is not null then raise exception 'QA_BONUS_ASSIGNMENT_NOT_ACTIVE';end if;
+ update kx_owner_bonus_lab_review.assignments set revoked_at=now(),revoked_by=auth.uid(),revoke_reason=btrim(p_reason) where id=p_assignment;
+ out:=jsonb_build_object('review_only',true,'assignment',p_assignment,'revoked',true,'runtime_enabled',false);
+ insert into kx_owner_bonus_lab_review.requests values(p_request,auth.uid(),'revoke',f,out,now());return out;
+end $f$;
+-- No product consumer, no actual authorization or state change. Fixture audit read only.
+create function kx_owner_bonus_lab_review.assignment_state(p_assignment uuid)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare a kx_owner_bonus_lab_review.assignments;e boolean;
+begin
+ perform kx_owner_bonus_lab_review.assert_lab_owner();
+ select * into a from kx_owner_bonus_lab_review.assignments where id=p_assignment;
+ if not found then raise exception 'QA_BONUS_ASSIGNMENT_NOT_FOUND';end if;
+ select enabled into e from kx_owner_bonus_lab_review.qa_scopes where club_id=a.club_id and scope_kind=a.scope_kind and scope_id=a.scope_id and fixture_only;
+ return jsonb_build_object('review_only',true,'state',case when a.revoked_at is not null then 'revoked' when a.ends_at<=now() then 'expired' when e is distinct from true then 'scope_disabled' else 'synthetic_active' end,'snapshot',a.snapshot,'ends_at',a.ends_at,'runtime_enabled',false,'payment_performed',false);
+end $f$;
+revoke all on all functions in schema kx_owner_bonus_lab_review from public,anon,authenticated;
+-- NO activation statement, no public API, no real products/payments/entitlements written.
+commit;
