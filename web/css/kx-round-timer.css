@@ -54,3 +54,10 @@
 .kx-round-timer .kx-timer-audio .kx-timer-fields :is(select,button){min-width:0;width:100%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
 .kx-round-timer [data-timer-screen-total]{font-size:13px;font-weight:700;color:#e5e6e9!important;margin:8px 0 0!important}
 .kx-round-timer:not([data-timer-status=idle]) [data-timer-screen-total]{display:none}
+.kx-timer-entry-kicker,.kx-round-timer .kx-timer-kicker,.kx-timer-dash-content>.kx-timer-kicker{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kx-timer-brand-logo{width:28px;height:28px;object-fit:contain;flex:0 0 28px}
+.kx-round-timer [data-timer-exercise-display]{font-size:clamp(13px,3vw,18px);font-weight:750;color:#fff;overflow-wrap:anywhere;margin:8px 0 2px}
+.kx-round-timer .kx-timer-exercise-picker{display:grid;gap:6px;color:#e3e5e9;font-size:13px;margin:0 0 10px}
+.kx-round-timer .kx-timer-exercise-picker select{min-width:0;width:100%;min-height:44px;background:#1a1e26;color:white;border:1px solid #535a66;border-radius:8px;font-size:16px;padding:8px}
+@media(max-width:600px){.kx-timer-brand-logo{width:24px;height:24px;flex-basis:24px}}
+@media(orientation:landscape) and (max-height:500px){.kx-timer-brand-logo{width:21px;height:21px;flex-basis:21px}.kx-round-timer [data-timer-exercise-display]{margin:4px 0}}

@@ -25,3 +25,11 @@ const preview={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://demo-ref.s
 assert.equal(releaseConfig(config,preview).release.backendCapabilities.customClasses20236,true);
 assert.equal(androidArtifactConfig(releaseConfig(config,preview),preview).release.backendCapabilities.customClasses20236,false);
 console.log('PASS custom class model; all 8 locales; invalid plans; scoped role; mirrored PWA/APK; guarded release flags');
+const {customClassTimerExercises}=await import('../web/js/core/custom-class-model.js');
+const exerciseFixture={custom_plan_revision:1,custom_plan:{version:1,exercises:[{kind:'jump_rope',rounds:5,duration_min:3},{kind:'custom',name:'<b>DEMO</b>',duration_min:100}]}};
+assert.equal(customClassTimerExercises(exerciseFixture).length,2);
+assert.equal(customClassTimerExercises(exerciseFixture)[0].work,180);
+assert.equal(customClassTimerExercises(exerciseFixture)[1].work,null);
+assert.equal(customClassTimerExercises(exerciseFixture)[1].label,'<b>DEMO</b>');
+assert.deepEqual(customClassTimerExercises({...exerciseFixture,custom_plan_revision:0}),[]);
+console.log('PASS 5 selected exercise label/timing checks');

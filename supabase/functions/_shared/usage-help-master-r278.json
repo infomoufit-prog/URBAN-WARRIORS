@@ -650,12 +650,12 @@
         {
           "path": "web/js/core/custom-class-model.js",
           "line": 38,
-          "sha256": "4a32dc3257dc17556259feca55acf697ef436dcf6ee0ac6d7f9fe9f3a8911d7e"
+          "sha256": "479107ade74e9fa1443f3f240f4618dd4cd02e557acc829acd25fd90fc625d38"
         },
         {
           "path": "web/js/modules/training.js",
           "line": 71,
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
         },
         {
           "path": "web/js/core/class-timer-routine.js",
@@ -665,7 +665,7 @@
         {
           "path": "web/js/ui/round-timer.js",
           "line": 51,
-          "sha256": "d05eb37d003ecf010b7e5ae22c2ba6d3de9de531401b66e42c1b2242d4ba0ec2"
+          "sha256": "6511eccf0181fb2f0385b506f60f29da5c4f768e74fea2ab3f69efefd88dbe74"
         },
         {
           "path": "review/class-timer-routine/class-routine-review.sql",
@@ -711,7 +711,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
           "line": 28
         },
         {
@@ -758,7 +758,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
           "line": 28
         },
         {
@@ -808,7 +808,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf",
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
           "line": 28
         }
       ],
@@ -4671,7 +4671,7 @@
         "En KOMBAX Events → Training Timer · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
         "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados.",
         "En Inicio, la tarjeta KOMBAX Training Timer invita a «Empieza tu entrenamiento gratis». También en el perfil Competidor → Accesos directos, junto a Mi alimentación cuando está habilitada. El reloj sigue gratuito y no modifica datos de nutrición.",
-        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si un único ejercicio de clase personalizada ya tiene asaltos y duración, puedes aplicar voluntariamente esa referencia como tiempo de trabajo por asalto. El temporizador no cambia el horario ni guarda una rutina por clase.",
+        "En el panel del club, el gestor tiene una tarjeta contextual inferior para preparar entrenamiento (Clases) o iniciar el reloj; Monitor conserva su acceso directo superior. Si la clase es personalizada, aparece el ejercicio del plan en el reloj; si hay varios, elige el actual. Aplica voluntariamente la referencia de asaltos y duración solo cuando esté definida. El temporizador no cambia el horario ni guarda una rutina por clase.",
         "Puedes escribir «5 asaltos de 3 minutos y descanso 1:30» o «5×3/1:30» para preparar el temporizador gratuito: cinco rondas de trabajo de tres minutos y descanso de noventa segundos. Si los valores son contradictorios o incompletos, revisa manualmente. Nunca inicia automáticamente ni registra resultados."
       ],
       "checks": [
@@ -4701,7 +4701,7 @@
         {
           "path": "web/js/ui/round-timer.js",
           "line": 23,
-          "sha256": "d05eb37d003ecf010b7e5ae22c2ba6d3de9de531401b66e42c1b2242d4ba0ec2"
+          "sha256": "6511eccf0181fb2f0385b506f60f29da5c4f768e74fea2ab3f69efefd88dbe74"
         },
         {
           "path": "web/js/core/round-timer-wake-lock.js",
@@ -4721,12 +4721,12 @@
         {
           "path": "web/js/modules/training.js",
           "line": 71,
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
         },
         {
           "path": "web/js/core/custom-class-model.js",
           "line": 38,
-          "sha256": "4a32dc3257dc17556259feca55acf697ef436dcf6ee0ac6d7f9fe9f3a8911d7e"
+          "sha256": "479107ade74e9fa1443f3f240f4618dd4cd02e557acc829acd25fd90fc625d38"
         },
         {
           "path": "web/js/core/round-timer.js",

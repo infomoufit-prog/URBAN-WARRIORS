@@ -36,3 +36,10 @@ export function customClassError(error){
 // An explicit, single planned exercise is only a local timing suggestion.
 // Never infer a per-round duration from several exercises or write back to the class.
 export function customClassTimerSuggestion(session){const plan=readCustomPlan(session);if(!plan||plan.exercises.length!==1)return null;const item=plan.exercises[0];return Number.isInteger(item.rounds)&&item.rounds>=1&&item.rounds<=99&&Number.isInteger(item.duration_min)&&item.duration_min>=1&&item.duration_min<=60?Object.freeze({rounds:item.rounds,work:item.duration_min*60}):null;}
+
+// A validated session plan may supply transient labels for the local timer.
+// Labels and selection never become saved timer preferences or server routines.
+export function customClassTimerExercises(session){
+ const plan=readCustomPlan(session);if(!plan)return [];
+ return plan.exercises.map(item=>Object.freeze({label:customExerciseName(item),rounds:item.rounds,work:item.duration_min&&item.duration_min<=60?item.duration_min*60:null}));
+}

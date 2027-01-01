@@ -283,7 +283,7 @@
         {
           "path": "web/js/modules/training.js",
           "line": 30,
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
         }
       ],
       "review_status": "source_reviewed"
@@ -305,7 +305,7 @@
         {
           "path": "web/js/modules/training.js",
           "line": 164,
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
         }
       ],
       "review_status": "source_reviewed"
@@ -2306,7 +2306,7 @@
         {
           "path": "web/js/modules/training.js",
           "line": 177,
-          "sha256": "128d9d20314a03650bcc0e0614b758efd09893e12c578eda90d4ba49004c9ccf"
+          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
         }
       ],
       "review_status": "source_reviewed"
