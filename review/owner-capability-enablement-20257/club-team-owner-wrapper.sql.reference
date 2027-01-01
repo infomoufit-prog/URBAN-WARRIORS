@@ -1,0 +1,49 @@
+-- UNAPPLIED review-only additive wrapper for EXACT five existing public team powers.
+begin;
+create schema kx_owner_club_team_review;
+revoke all on schema kx_owner_club_team_review from public,anon,authenticated;
+create table kx_owner_club_team_review.gate(singleton boolean primary key check(singleton),enabled boolean not null default false);
+insert into kx_owner_club_team_review.gate values(true,false);
+create table kx_owner_club_team_review.requests(request_id uuid primary key,actor uuid not null,fingerprint jsonb not null,response jsonb not null,created_at timestamptz not null default now());
+alter table kx_owner_club_team_review.gate enable row level security;
+alter table kx_owner_club_team_review.requests enable row level security;
+revoke all on all tables in schema kx_owner_club_team_review from public,anon,authenticated;
+create function public.app_kx_owner_club_public_permission_review(p_club uuid,p_profile uuid,p_permission text,p_active boolean,p_expected_active boolean,p_request uuid,p_reason text,p_confirm boolean)
+returns jsonb language plpgsql security definer set search_path='' as $f$
+declare actor uuid:=auth.uid();e boolean;current_value boolean;club_active boolean;prior kx_owner_club_team_review.requests;fingerprint jsonb;out jsonb;
+begin
+ if actor is null or not coalesce(kx_event_publication_private.owner_live(),false) then raise exception 'OWNER_AAL2_LIVE_SESSION_REQUIRED' using errcode='42501';end if;
+ select enabled into e from kx_owner_club_team_review.gate where singleton for share;
+ if e is distinct from true then raise exception 'OWNER_CLUB_PERMISSION_REVIEW_OFF' using errcode='42501';end if;
+ if p_club is null or p_profile is null or p_request is null or p_active is null or p_confirm is distinct from true or p_permission is null
+ or p_permission not in ('social.act_as_club','profile.public.manage','showcase.manage','relations.manage','contacts.manage')
+ or char_length(btrim(coalesce(p_reason,''))) not between 10 and 500 then raise exception 'OWNER_CLUB_PERMISSION_INVALID';end if;
+ -- Request UUID serialized. Exact fingerprint protects replay across club/target/power.
+ perform pg_advisory_xact_lock(hashtextextended('kx-owner-club-team:'||p_request::text,0));
+ fingerprint:=jsonb_build_object('club',p_club,'profile',p_profile,'permission',p_permission,'active',p_active,'expected_active',p_expected_active,'reason',btrim(p_reason));
+ select * into prior from kx_owner_club_team_review.requests where request_id=p_request;
+ if found and (prior.actor<>actor or prior.fingerprint<>fingerprint) then raise exception 'OWNER_CLUB_PERMISSION_REQUEST_CONFLICT';end if;
+ select activo into club_active from public.clubes where id=p_club for update;
+ if not found or (p_active and club_active is distinct from true) then raise exception 'OWNER_CLUB_PERMISSION_SCOPE_DENIED' using errcode='42501';end if;
+ -- Narrow existing membership contract to staff; no membership creation, no role changes.
+ perform 1 from public.miembros_club where club_id=p_club and perfil_id=p_profile and activo
+ and (not p_active or rol::text in ('direccion','secretaria','economia','comunicacion','monitor','coordinacion')) for share;
+ if not found or not coalesce(kx_event_publication_private.owner_live(),false) then raise exception 'OWNER_CLUB_PERMISSION_SCOPE_DENIED' using errcode='42501';end if;
+ if prior.request_id is not null then return prior.response;end if;
+ select activo into current_value from public.kombax_club_team_permissions where club_id=p_club and perfil_id=p_profile and permiso=p_permission for update;
+ if current_value is distinct from p_expected_active then raise exception 'OWNER_CLUB_PERMISSION_STALE';end if;
+ if not p_active and current_value is distinct from true then raise exception 'OWNER_CLUB_PERMISSION_NOT_ACTIVE';end if;
+ if p_active and current_value is true then raise exception 'OWNER_CLUB_PERMISSION_ALREADY_ACTIVE';end if;
+ -- Same existing consumer table/keys; no subscription, legal, role, seller, moderation or expiry mutation.
+ insert into public.kombax_club_team_permissions(club_id,perfil_id,permiso,activo,concedido_por)
+ values(p_club,p_profile,p_permission,p_active,actor)
+ on conflict(club_id,perfil_id,permiso) do update set activo=excluded.activo,concedido_por=excluded.concedido_por,actualizado_en=now();
+ out:=jsonb_build_object('ok',true,'review_only',true,'club_id',p_club,'perfil_id',p_profile,'permiso',p_permission,'activo',p_active,'expiry_supported',false);
+ insert into public.kombax_actor_audit(actor_perfil_id,club_id,accion,objeto_tipo,objeto_id,detalle)
+ values(actor,p_club,'kombax.platform.team.permission.set','platform_admin',p_profile,out||jsonb_build_object('reason',btrim(p_reason),'origin','owner_club_team_review','request_id',p_request));
+ insert into kx_owner_club_team_review.requests values(p_request,actor,fingerprint,out,now());
+ return out;
+end $f$;
+revoke all on function public.app_kx_owner_club_public_permission_review(uuid,uuid,text,boolean,boolean,uuid,text,boolean) from public,anon,authenticated;
+-- No authenticated/anon grant and no activation statement; legacy Owner/team pathways unchanged.
+commit;
