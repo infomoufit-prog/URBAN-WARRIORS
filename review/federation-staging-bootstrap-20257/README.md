@@ -44,3 +44,21 @@ Incluso una igualdad exacta del subconjunto retorna BLOQUEADO: no acredita la se
 El contrato vigente de clubes elegibles contempla Premium para organizar y un máximo de dos primeras publicaciones/mes; los borradores no consumen esa cuota. El contrato de organizador directo federativo exige autoridad del perfil activo/verificado y estado de workflow apto. La política de publicación federativa admite los códigos canónicos `federation`, `federation_partner`, `federacion_institucional`; no se ha encontrado código canónico literal `federation_premium`, ni evidencia de que la interfaz lo envíe. Confirmar nomenclatura comercial por separado y probar el contrato real. Un plan no concede verificación. La Federación Tester actual no reúne la condición activa/verificada; no se ha modificado.
 
 **Conclusión:** coste de ejecución del laboratorio local cero adicional. El staging persistente y una URL protegida de acceso real para Muse siguen pendientes del baseline estructural íntegro, autorización específica y verificación de coste/acceso. No se promete habilitación completa hasta comprobarlos.
+
+### Segundo preflight: dependencia estática y exportación nativa
+
+La clausura estática de las raíces de aplicación (excluye las raíces gestionadas Auth/Storage, pero conserva las referenciadas) está reproducida en `dependency-closure.sql`; solo se leen metadatos estructurales. La captura verifica **48 tablas, 128 funciones, 449 restricciones, 224 índices, 292 defaults, 114 triggers, 44 políticas y 30 esquemas**, incluyendo dependencias gestionadas por el proveedor. Es un límite inferior, no un inventario completo: PostgreSQL no registra todas las dependencias de cuerpos PL/pgSQL ni SQL dinámico en `pg_depend`. El visualizador de tablas no cubre estas partes de seguridad, permisos, dependencias y lógica. El intento de copia desde el visualizador no entregó texto accesible (el dashboard notificó copia, pero el portapapeles documentado devolvió vacío); no se inventa el contenido.
+
+Para obtener el archivo nativo con Supabase CLI v3.8.0, en un ordenador autorizado con Docker y autenticación CLI realizada personalmente por Owner, verificar primero la versión y ayuda:
+
+```bash
+supabase --version
+supabase db dump --help
+supabase db dump --remote=poggsobhtutbuagjiydc -f kombax-schema-reference.sql
+# Archivo separado solo para extraer y revisar políticas/triggers propios de Auth/Storage:
+supabase db dump --remote=poggsobhtutbuagjiydc --schema auth,storage -f kombax-managed-schema-reference.sql
+```
+
+La referencia oficial [supabase db dump](https://supabase.com/docs/reference/cli/supabase-db-dump) confirma `--remote=<ref|branch|url>` y que la exportación por defecto no incluye filas ni roles personalizados; el CLI excluye esquemas internos gestionados. Verificar que la línea Target identifica producción, solo con exportación de estructura. Si solicita una contraseña de conexión, introducirla personalmente en la herramienta autorizada, sin enviarla por chat ni registrarla en código; no resetearla. El login de agente no está permitido por la herramienta, no se intenta eludir. El archivo gestionado no es una migración; revisar únicamente políticas/triggers de aplicación que referencian funciones propias, siguiendo [la guía de restauración oficial](https://supabase.com/docs/guides/self-hosting/restore-from-platform). No usar `--data-only`, `--role-only`, backup con datos, ni conectar a otro proyecto como sustituto. Revisar los archivos de estructura para descartar cláusulas con URLs/secretos/configuraciones sensibles y obtener una copia privada antes de compartir. No restaurar directamente al sandbox ni modificar su configuración de privilegios por defecto hasta haber certificado el plan y sus diferencias.
+
+La autorización del CEO para ambos laboratorios, local y staging privado, permite preparar la batería Premium Club/Federación, pero no constituye evidencia de identidad federativa verificada ni de paridad de producción. Las migraciones nuevas de historial Desk/Premium y otras capacidades deben permanecer con su gate desactivado hasta la aceptación específica.

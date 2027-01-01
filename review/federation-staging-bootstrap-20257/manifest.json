@@ -2884,6 +2884,18 @@
       "bytes": 2646,
       "sha256": "dee10526dad7225bda76a7de44579bdd8ea42be0e12f542e09c7d22d522fbf1c",
       "md5": "6b56fa55ecf4bf578e3846ba1a23ab12"
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/dependency-closure.sql",
+      "bytes": 5824,
+      "sha256": "7ecf85dcd940dc322a42bfbc2c99bdfc5dea5dbf7042ee5e462a60580b0fdb92",
+      "md5": "d8a5b617e1d6510cb5b668b0de46c038"
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/dependency-closure.json",
+      "bytes": 5880,
+      "sha256": "be9282bb620b0aad55a74758e86f5d857f1ce0664ac7255e42f054d55214517c",
+      "md5": "b2ddd0d56fa7eb919993ca2172351f86"
     }
   ]
 }

@@ -1,0 +1,331 @@
+{
+  "scope": "STATIC_CATALOG_LOWER_BOUND_ONLY",
+  "rows": [
+    {
+      "type": "table constraint",
+      "schema": "public",
+      "n": 403,
+      "roots": 0
+    },
+    {
+      "type": "default value",
+      "schema": null,
+      "n": 292,
+      "roots": 0
+    },
+    {
+      "type": "index",
+      "schema": "public",
+      "n": 197,
+      "roots": 0
+    },
+    {
+      "type": "trigger",
+      "schema": null,
+      "n": 114,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "public",
+      "n": 77,
+      "roots": 36
+    },
+    {
+      "type": "policy",
+      "schema": null,
+      "n": 44,
+      "roots": 0
+    },
+    {
+      "type": "table",
+      "schema": "public",
+      "n": 43,
+      "roots": 37
+    },
+    {
+      "type": "schema",
+      "schema": null,
+      "n": 30,
+      "roots": 0
+    },
+    {
+      "type": "table constraint",
+      "schema": "kombax_commercial",
+      "n": 20,
+      "roots": 0
+    },
+    {
+      "type": "table constraint",
+      "schema": "kombax_payments",
+      "n": 17,
+      "roots": 0
+    },
+    {
+      "type": "index",
+      "schema": "auth",
+      "n": 15,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_club_card_private",
+      "n": 7,
+      "roots": 0
+    },
+    {
+      "type": "index",
+      "schema": "kombax_commercial",
+      "n": 6,
+      "roots": 0
+    },
+    {
+      "type": "table constraint",
+      "schema": "kx_event_model_private",
+      "n": 6,
+      "roots": 0
+    },
+    {
+      "type": "index",
+      "schema": "kombax_payments",
+      "n": 5,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_club_fighter_private",
+      "n": 4,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_event_fed_coord_private",
+      "n": 4,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_arena_portrait_private",
+      "n": 3,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_fed_card_private",
+      "n": 3,
+      "roots": 0
+    },
+    {
+      "type": "table constraint",
+      "schema": "auth",
+      "n": 3,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kombax_commercial",
+      "n": 2,
+      "roots": 2
+    },
+    {
+      "type": "function",
+      "schema": "kx_club_event_media_next",
+      "n": 2,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_directory",
+      "n": 2,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_event_model_private",
+      "n": 2,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_event_publication_private",
+      "n": 2,
+      "roots": 2
+    },
+    {
+      "type": "function",
+      "schema": "kx_event_sport_control_private",
+      "n": 2,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_interclub_private_20249",
+      "n": 2,
+      "roots": 0
+    },
+    {
+      "type": "table",
+      "schema": "kombax_commercial",
+      "n": 2,
+      "roots": 1
+    },
+    {
+      "type": "type",
+      "schema": "public",
+      "n": 2,
+      "roots": 0
+    },
+    {
+      "type": "extension",
+      "schema": null,
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "auth",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kombax_pilot",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_arena_realtime_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_club_record_validation_20247",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_enrollment_sheet_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_event_club_reg_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_event_lifecycle_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_event_match_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_family_card_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_fed_aff_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_fed_bout_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_fed_coord_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_fed_directory_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_fed_fin_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "kx_free_event_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "function",
+      "schema": "private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "index",
+      "schema": "kx_event_model_private",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "operator class",
+      "schema": "extensions",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "operator family",
+      "schema": "extensions",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "table",
+      "schema": "auth",
+      "n": 1,
+      "roots": 0
+    },
+    {
+      "type": "table",
+      "schema": "kombax_payments",
+      "n": 1,
+      "roots": 1
+    },
+    {
+      "type": "table",
+      "schema": "kx_event_model_private",
+      "n": 1,
+      "roots": 1
+    }
+  ],
+  "totals": {
+    "table constraint": 449,
+    "default value": 292,
+    "index": 224,
+    "trigger": 114,
+    "function": 128,
+    "policy": 44,
+    "table": 48,
+    "schema": 30,
+    "type": 2,
+    "extension": 1,
+    "operator class": 1,
+    "operator family": 1
+  }
+}

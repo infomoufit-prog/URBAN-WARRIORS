@@ -38,7 +38,7 @@ for rel in ['qa/fixtures/federation-events-20212-schema.sql','scripts/test-event
     manifest['offline_test_sequence'].append({**digest(REPO/rel),'mode':'TEST_ONLY_NO_REMOTE'})
 for name in native_names:
     manifest['offline_test_sequence'].append({**digest(REPO/'supabase/deploy'/name),'mode':'TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS'})
-for n in ['preflight.sql','reference-schema.json','sandbox-schema.json','baseline-dependencies.json']:
+for n in ['preflight.sql','reference-schema.json','sandbox-schema.json','baseline-dependencies.json','dependency-closure.sql','dependency-closure.json']:
     manifest['schema_snapshots'].append(digest(HERE/n))
 (HERE/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 print(f"9 exact historical provider references: {len(ledger)}; offline fixture sequence {len(manifest['offline_test_sequence'])}; archived sources {len(manifest['archived_sources'])}")
