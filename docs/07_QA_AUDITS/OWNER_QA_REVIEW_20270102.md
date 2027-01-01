@@ -16,4 +16,4 @@ After approved migration and actual deployed route verification, root's authoriz
 ## Verification
 - PostgreSQL 17.12 loopback tests apply actual new SQL with synthetic dependency guards: role/AAL denial, append-only, exact retry, collision, stale scope, no free text or raw payload, build-linked telemetry, blocked vs failed classification, closed-by-PASS and no resurrection by an unrelated later blocked retest; service projection exact seven columns and table denial.
 - Chromium synthetic contextual module at 360/390/844/1280 verifies denial, actual Owner interface, explicit evidence confirmation, ambiguous response retry using same request, readback, retest and closed state. No production writes or transport used.
-- Spanish and English UI strings; other supported locales fall back to English pending translated Owner copy.
+- 107 strings supplied in all eight supported locales (ES, EN, FR, PT, IT, DE, FIL, TH); exact completeness checked.
