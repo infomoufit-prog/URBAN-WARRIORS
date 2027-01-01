@@ -110,10 +110,12 @@ const deskQ='Cómo abrir mesa del evento o cronómetro de asaltos';
 for(const audience of [{kind:'club',type:'club',role:'direccion',paid:true,premium:true,userId:'qa'},{kind:'profile',type:'profesional',verified:true,paid:true,premium:true,userId:'qa'}]){
  const text=usageHelpContent(deskQ,{},'es',audience,[],[],[],{})[0].text;
  ok(text.includes('Cronómetro de asaltos para preparar un tiempo local')&&text.includes('solo si la Mesa profesional está habilitada y tienes permiso para ese evento')&&text.includes('no valida un historial deportivo'),'actual bounded guidance distinguishes local timer from contextual event desk');
+ ok(text.includes('evento autorizado → combate → Abrir cronómetro')&&text.includes('doble campana')&&text.includes('no guarda el resultado oficial ni incluye series de entrenamiento'),'actual bounded competition-specific guidance, never official result or fitness controls');
 }
-for(const audience of [{kind:'profile',type:'espectador',userId:'qa'},{kind:'club',role:'monitor',userId:'qa'}]){
+for(const audience of [{kind:'profile',type:'espectador',userId:'qa'},{kind:'club',role:'monitor',userId:'qa'},{kind:'public'}]){
  const text=usageHelpContent(deskQ,{},'es',audience,[],[],[],{})[0].text;
  ok(!text.includes('solo si la Mesa profesional está habilitada y tienes permiso para ese evento'),'private desk context not offered to read-only/unauthorized audience');
+ ok(!text.includes('evento autorizado → combate → Abrir cronómetro')&&!text.includes('doble campana'),'competition-specific management route withheld from unauthorized audience');
 }
 const stranger=usageHelpContent(privacyQ,{},'es',{kind:'profile',type:'espectador',userId:'qa'},[],[],[],{})[0].text;ok(!stranger.includes('el alumno titular abre Privacidad del carnet del club junto a los carnets')&&!stranger.includes('Mis carnets: privacidad del carnet privado del club y familiar seleccionado'),'member-private scoped route not retrieved for spectator; general conditional education may remain');
 const familyRequestQ='Cómo añadir menor sin grupo ni disciplina';

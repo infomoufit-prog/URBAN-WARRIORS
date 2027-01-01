@@ -1,0 +1,574 @@
+{
+  "build": 20252,
+  "previous_build": 20251,
+  "review_base": "90aa90f52210bcd86cd685501dd5bffeb874c219",
+  "source_review": {
+    "training_timer_logo_exercise": "63be584e8a379eaf6260b3e97bad2b2d3e2d895f",
+    "competition_timer": "8eaf349095827077daf3e00cb1b0830d146b48d6"
+  },
+  "scope": "Review-only integration of free training timer and separate authorized competition round timer. No database or permission changes, no automatic official writes, no new capability activation. Preserve published civil-year and age fixtures. Physical PWA and real audio output not certified.",
+  "edge_source_closures": {
+    "health": [
+      {
+        "path": "supabase/functions/health/index.ts",
+        "sha256": "4ae57ada9b7896868cb0052a3bb7f9b634a2d2e40419f93a75ec408b2838eedc",
+        "git_blob": "b8ba2724d0478a9dde193cf724e6d8c535a3fb5c"
+      }
+    ],
+    "kombax-usage-help": [
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2",
+        "git_blob": "c9fc9ad27c8575bda09d56369625a481b2049198"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "ee287840cdb03e27af55676255e060da2f87d130b47569e2cef2d9481e92d0bb",
+        "git_blob": "3bb7ed1035b6e79ba11bf1a22f5dadbd60055f5e"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "b64604d424e4c67d19c7811410058d0c411a6861c4a72bedafe0b0d010c3b40a",
+        "git_blob": "f86b3034afaa2b4f9d4de8c05892f2e60c7a121f"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-usage-help/index.ts",
+        "sha256": "ad8f429ad995326adfe6e48e959a6a0bde02e47b72b40d377721604883bdc8ef",
+        "git_blob": "16e37c9c92140dd4b36481f4ca0fd7c544893b6f"
+      }
+    ],
+    "kombax-assist-r38": [
+      {
+        "path": "supabase/functions/_shared/assist-authorized-context.mjs",
+        "sha256": "689fb681398bdd3e4908f3ccf0189c52c4d4ecd513b9c345478a1141bc77ed38",
+        "git_blob": "f840290cdd13307e65b9276d349a3d745f27df95"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-management-gate.mjs",
+        "sha256": "89ae3223c918cfb8f30d2927e4b17cb023b2c489952983eecad19b80e58f943e",
+        "git_blob": "d2db8a93eb0c751cc2389fca398c54c6055abb9f"
+      },
+      {
+        "path": "supabase/functions/_shared/assist-resume-token.mjs",
+        "sha256": "d1052838824443bfb7aaa724a63948725c8af0c97a62918756bda517ffae4c86",
+        "git_blob": "14cb48e0872077d9d3a81c7e8f5abd8177ea8b9d"
+      },
+      {
+        "path": "supabase/functions/_shared/migration-aggregate.mjs",
+        "sha256": "46b5af48576fa0cf65b187f7ebe5f150a79b56c1d0e495c99b9aff4e9f1f9706",
+        "git_blob": "e4911a5edfa5a9f5c179be6da9dbb77e2c14db7b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-catalog.json",
+        "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2",
+        "git_blob": "c9fc9ad27c8575bda09d56369625a481b2049198"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
+        "sha256": "15147c9b5fbe2b3d2aad9a78db94e61ccd1ecdf1415e2978a9ba2286064171be",
+        "git_blob": "3a44517eafdf42b57bbc997dcf243d4b241ab99b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-faq-r277.json",
+        "sha256": "bc163e9dfface897a5e3822f4728029db756eccd5057477b679cfc05c6fbe6f0",
+        "git_blob": "589014cc68b49cbc8bf5af8b4d382672c67c799b"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-guide.ts",
+        "sha256": "2e4d39e664cc7b148c28c4f630b4396f4b4930474374aae9ae6d9dce01356449",
+        "git_blob": "335a338d8df4975c41453dec9c18586f10e65df6"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-knowledge.js",
+        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "ee287840cdb03e27af55676255e060da2f87d130b47569e2cef2d9481e92d0bb",
+        "git_blob": "3bb7ed1035b6e79ba11bf1a22f5dadbd60055f5e"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+        "sha256": "b64604d424e4c67d19c7811410058d0c411a6861c4a72bedafe0b0d010c3b40a",
+        "git_blob": "f86b3034afaa2b4f9d4de8c05892f2e60c7a121f"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/deno.json",
+        "sha256": "06ad4a63295e104b0e9daf746524fb928b2b12186987e2c1b7e8e40178b79d2f",
+        "git_blob": "cf9293b529afde846fdc6facb0e91032f2b8442f"
+      },
+      {
+        "path": "supabase/functions/kombax-assist-r38/index.ts",
+        "sha256": "34c1ebdeb32d09f9665fc92a3009276093e3321206fce40170760dc8503f9595",
+        "git_blob": "ca273787b0e4a3c72c5c16f31900cc711d412297"
+      }
+    ],
+    "kombax-owner-agents-r105": [
+      {
+        "path": "supabase/functions/_shared/owner-insights-r278.js",
+        "sha256": "0e87c7594a715feec3141cad2cd5c7c44926ec038a2dc922e205df5e09b0de79",
+        "git_blob": "45290f2af2f657b782884bc0c78c32d469341258"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-knowledge-r278.ts",
+        "sha256": "30aa3bcf5112441d54f70b1c6571b9f46aea76a5db9c9e84e6fbfd26fa4fb060",
+        "git_blob": "a3bca444f6b78916af9f470258941db8ef120752"
+      },
+      {
+        "path": "supabase/functions/_shared/owner-master-r278.json",
+        "sha256": "92764aa9a9103bf7000db882cfd8688b6c7a57d5b70cfd71c08ddbfd2eff2767",
+        "git_blob": "3fed53462234833d7ccee9ff28322f62ddc4b02f"
+      },
+      {
+        "path": "supabase/functions/_shared/usage-help-master-r278.json",
+        "sha256": "ee287840cdb03e27af55676255e060da2f87d130b47569e2cef2d9481e92d0bb",
+        "git_blob": "3bb7ed1035b6e79ba11bf1a22f5dadbd60055f5e"
+      },
+      {
+        "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
+        "sha256": "6fdd41727e4e12d4ccf59e2774c9dc0fa22107720067c184082bd44445e98686",
+        "git_blob": "d9467b596e0c3d7c40e167a4e816a323c6db0f43"
+      }
+    ],
+    "directory-web-portrait-v1": [
+      {
+        "path": "supabase/functions/directory-web-portrait-v1/index.ts",
+        "sha256": "228163b06fd852833a86d8ccb1337abc2f37e0f40062fc709204a7086b151ba3",
+        "git_blob": "d180cd6e32c23c849cdc26b226ce222e75b4c1c2"
+      },
+      {
+        "path": "supabase/functions/directory-web-portrait-v1/sanitize.mjs",
+        "sha256": "4818e1b26e3d549dd03e163c6f661e4dd4bf2a6c95d790f55416e1b3d0156aeb",
+        "git_blob": "d0b0c92e5adeb4432dfd692eed37b29dba372092"
+      },
+      {
+        "path": "supabase/functions/directory-web-portrait-v1/transport.mjs",
+        "sha256": "dd810374a28ffcec0c48d27453dbe0e7fb5dfbe4bf14ef2ba79f04ffbc2f16fc",
+        "git_blob": "53880bd3e873132349f6ae3838786b9f94a756ea"
+      }
+    ]
+  },
+  "changed_files": [
+    {
+      "path": ".github/workflows/kx-integration-20252-review.yml",
+      "sha256": "43593937e129adf06ad11aa6cc2cd119d0fa15362a64ecca2edcc38c98d95980",
+      "git_blob": "e79ac6f6a95078967ebcb577243d534d672951a4"
+    },
+    {
+      "path": ".github/workflows/kx-training-timer-premium-start-review.yml",
+      "sha256": "9a9d13c2375307ecd4c6bee77f080a343037428ac4984278d59d42bff9c6e3d7",
+      "git_blob": "fe6c632e463a1e9bb155383e4d16409e6195a3df"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "93f0f73caca27baca593a736080605b87d92a82dd1d0ce853630b5b71632be6a",
+      "git_blob": "b82914e7d08eba37c64f8ec867ea5a97434a36b5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
+      "sha256": "6b741f44e2f3163a0cad28a33eadd37afb3058acee120b1c3efadc5711311fc6",
+      "git_blob": "2e16a3464ffb3178e371abc60b1dbe3b006f6a5e"
+    },
+    {
+      "path": "android/app/src/main/assets/www/assets/guides/usage-help-r272.json",
+      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2",
+      "git_blob": "c9fc9ad27c8575bda09d56369625a481b2049198"
+    },
+    {
+      "path": "android/app/src/main/assets/www/child-safety.html",
+      "sha256": "b9a11e4ad2465ff23876fb942709a44bcc069b436fd209b022fcee608bb01ff6",
+      "git_blob": "c0aeab5008759bb0fbf1ad6a51925475e9447c0b"
+    },
+    {
+      "path": "android/app/src/main/assets/www/config.js",
+      "sha256": "2d802188b77b22bcb04a13d0019e6f96d0aefe5188c7661a98fef2584ce51aea",
+      "git_blob": "7240eeb6151dd5c8714d4aee4aa71f1db3e4f4db"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/kombax-premium.css",
+      "sha256": "78d028f3573b23d8b3e1c6e027164e94f1b36c01e804ebf4e5416fa22cae77f4",
+      "git_blob": "1d593bcc45783f740bda608d47ae94fd2bab18fb"
+    },
+    {
+      "path": "android/app/src/main/assets/www/css/kx-round-timer.css",
+      "sha256": "86662c0bc8603895a771cacc6eea3f06fb850c3c29c10f69e957be195c26055a",
+      "git_blob": "27d54b43b21e39ef27f862fce5928ca3d4fff310"
+    },
+    {
+      "path": "android/app/src/main/assets/www/delete-account.html",
+      "sha256": "c48c49240f47987ae2532eb42252ae6133654cdba67c1ae181a89e165821ee9e",
+      "git_blob": "16e4774aadaab26ba1838de8746a2bcc9116fa71"
+    },
+    {
+      "path": "android/app/src/main/assets/www/directorio-deportivo.html",
+      "sha256": "cfe33eb7dcd79a5b7b0aa4ed70e2fbed21b4bae2f21f59794fc7e2fffbcf27ee",
+      "git_blob": "3fa37508adfa111934f88be5166f135e3405185a"
+    },
+    {
+      "path": "android/app/src/main/assets/www/event-workspace.html",
+      "sha256": "0c0263d508306a9c6ebf79ba2fe2786c826a768bf2c88ae52b088e210e65c452",
+      "git_blob": "cb653d6c6b95abbf402939e0a5c1173c512bf503"
+    },
+    {
+      "path": "android/app/src/main/assets/www/index.html",
+      "sha256": "b90c3d3c9ff07e22feb977de4d99177f69d29c89f7fefa32804ff7d6aae8da1a",
+      "git_blob": "a89a5fce1694c5bbe65962b66f524a843369650f"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/custom-class-model.js",
+      "sha256": "479107ade74e9fa1443f3f240f4618dd4cd02e557acc829acd25fd90fc625d38",
+      "git_blob": "ead321b25ae71c90c7be376ae7e8b12d4e97b2bf"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/round-timer.js",
+      "sha256": "d8ecf92a51828210ca96800d6ad14a863521fd72a659e60c1039d0c5c7b393fb",
+      "git_blob": "92587c685c6fb60b55eb2b28cf9d04b3ab1a9792"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/competition-timer-copy.js",
+      "sha256": "ade9224f758a4e3ed4452c67b1ce5f5afbde270ec2b6b700c9700437d50bbf35",
+      "git_blob": "778f547808804587d8e793e30b8b6136c4e14e03"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/round-timer-copy.js",
+      "sha256": "958da68081a98b944d2d43352e451f44804b6010a655017cf20dad7ecaa619f3",
+      "git_blob": "c36407bf2a1d961cbb19c43c9171f16696f670da"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/fight-desk-review.js",
+      "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6",
+      "git_blob": "02e0b97560b6fabd626c41048c54a1a9a7151654"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/training.js",
+      "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
+      "git_blob": "83faf1cf4faf3590ab6c106de580e5827c40f585"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/round-timer.js",
+      "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03",
+      "git_blob": "d17f72b03915d1870c82251535a08db496391933"
+    },
+    {
+      "path": "android/app/src/main/assets/www/privacy.html",
+      "sha256": "7e7070a24b3c2d25ff1b94a4bf35661a1db66b08f7cf15222ee20c3beebf323a",
+      "git_blob": "74ba3e2fee8c4bfdde8caebf7a3e7736dd8c13ef"
+    },
+    {
+      "path": "android/app/src/main/assets/www/service-worker.js",
+      "sha256": "85eb4d0b24da60f8e51ee163e3d3467850c3a4d029a8dc01f8b3b61ec751f7cb",
+      "git_blob": "c23ad18df9bca84f7c6a766273bef7cc78db34e2"
+    },
+    {
+      "path": "android/app/src/main/assets/www/terms.html",
+      "sha256": "8cd9fcd455009d09d160cd351edd93d15a0cb225fa323b1455cda105e6614e5d",
+      "git_blob": "9621a95e006297c53ec73a7a65ad66da902abe7b"
+    },
+    {
+      "path": "android/app/src/main/java/com/urbanwarriors/app/MainActivity.java",
+      "sha256": "81c4fa760411e4d4a31d46b2ef247bd047117b1e160040e8a7e9595efaa9399f",
+      "git_blob": "89b2665db729532ef213ab75fb874bab46baec74"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-master-r278.json",
+      "sha256": "6b741f44e2f3163a0cad28a33eadd37afb3058acee120b1c3efadc5711311fc6",
+      "git_blob": "2e16a3464ffb3178e371abc60b1dbe3b006f6a5e"
+    },
+    {
+      "path": "dist/assets/guides/usage-help-r272.json",
+      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2",
+      "git_blob": "c9fc9ad27c8575bda09d56369625a481b2049198"
+    },
+    {
+      "path": "dist/child-safety.html",
+      "sha256": "b9a11e4ad2465ff23876fb942709a44bcc069b436fd209b022fcee608bb01ff6",
+      "git_blob": "c0aeab5008759bb0fbf1ad6a51925475e9447c0b"
+    },
+    {
+      "path": "dist/config.js",
+      "sha256": "2d802188b77b22bcb04a13d0019e6f96d0aefe5188c7661a98fef2584ce51aea",
+      "git_blob": "7240eeb6151dd5c8714d4aee4aa71f1db3e4f4db"
+    },
+    {
+      "path": "dist/css/kombax-premium.css",
+      "sha256": "78d028f3573b23d8b3e1c6e027164e94f1b36c01e804ebf4e5416fa22cae77f4",
+      "git_blob": "1d593bcc45783f740bda608d47ae94fd2bab18fb"
+    },
+    {
+      "path": "dist/css/kx-round-timer.css",
+      "sha256": "86662c0bc8603895a771cacc6eea3f06fb850c3c29c10f69e957be195c26055a",
+      "git_blob": "27d54b43b21e39ef27f862fce5928ca3d4fff310"
+    },
+    {
+      "path": "dist/delete-account.html",
+      "sha256": "c48c49240f47987ae2532eb42252ae6133654cdba67c1ae181a89e165821ee9e",
+      "git_blob": "16e4774aadaab26ba1838de8746a2bcc9116fa71"
+    },
+    {
+      "path": "dist/directorio-deportivo.html",
+      "sha256": "cfe33eb7dcd79a5b7b0aa4ed70e2fbed21b4bae2f21f59794fc7e2fffbcf27ee",
+      "git_blob": "3fa37508adfa111934f88be5166f135e3405185a"
+    },
+    {
+      "path": "dist/event-workspace.html",
+      "sha256": "0c0263d508306a9c6ebf79ba2fe2786c826a768bf2c88ae52b088e210e65c452",
+      "git_blob": "cb653d6c6b95abbf402939e0a5c1173c512bf503"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "b90c3d3c9ff07e22feb977de4d99177f69d29c89f7fefa32804ff7d6aae8da1a",
+      "git_blob": "a89a5fce1694c5bbe65962b66f524a843369650f"
+    },
+    {
+      "path": "dist/js/core/custom-class-model.js",
+      "sha256": "479107ade74e9fa1443f3f240f4618dd4cd02e557acc829acd25fd90fc625d38",
+      "git_blob": "ead321b25ae71c90c7be376ae7e8b12d4e97b2bf"
+    },
+    {
+      "path": "dist/js/core/round-timer.js",
+      "sha256": "d8ecf92a51828210ca96800d6ad14a863521fd72a659e60c1039d0c5c7b393fb",
+      "git_blob": "92587c685c6fb60b55eb2b28cf9d04b3ab1a9792"
+    },
+    {
+      "path": "dist/js/i18n/competition-timer-copy.js",
+      "sha256": "ade9224f758a4e3ed4452c67b1ce5f5afbde270ec2b6b700c9700437d50bbf35",
+      "git_blob": "778f547808804587d8e793e30b8b6136c4e14e03"
+    },
+    {
+      "path": "dist/js/i18n/round-timer-copy.js",
+      "sha256": "958da68081a98b944d2d43352e451f44804b6010a655017cf20dad7ecaa619f3",
+      "git_blob": "c36407bf2a1d961cbb19c43c9171f16696f670da"
+    },
+    {
+      "path": "dist/js/modules/fight-desk-review.js",
+      "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6",
+      "git_blob": "02e0b97560b6fabd626c41048c54a1a9a7151654"
+    },
+    {
+      "path": "dist/js/modules/training.js",
+      "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
+      "git_blob": "83faf1cf4faf3590ab6c106de580e5827c40f585"
+    },
+    {
+      "path": "dist/js/ui/round-timer.js",
+      "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03",
+      "git_blob": "d17f72b03915d1870c82251535a08db496391933"
+    },
+    {
+      "path": "dist/privacy.html",
+      "sha256": "7e7070a24b3c2d25ff1b94a4bf35661a1db66b08f7cf15222ee20c3beebf323a",
+      "git_blob": "74ba3e2fee8c4bfdde8caebf7a3e7736dd8c13ef"
+    },
+    {
+      "path": "dist/service-worker.js",
+      "sha256": "85eb4d0b24da60f8e51ee163e3d3467850c3a4d029a8dc01f8b3b61ec751f7cb",
+      "git_blob": "c23ad18df9bca84f7c6a766273bef7cc78db34e2"
+    },
+    {
+      "path": "dist/terms.html",
+      "sha256": "8cd9fcd455009d09d160cd351edd93d15a0cb225fa323b1455cda105e6614e5d",
+      "git_blob": "9621a95e006297c53ec73a7a65ad66da902abe7b"
+    },
+    {
+      "path": "docs/AUDITORIA_MODULOS_R278.json",
+      "sha256": "29a2d805239102d557406c8da8f61210ba55b50a846098d89797d4b047213c26",
+      "git_blob": "1db5420fd5fc20f2486f2ce368c9ac54558f81e5"
+    },
+    {
+      "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
+      "sha256": "a76969f2edae825758a0297b8e74c04004c03e1aa914109eb9aed60cb58b7189",
+      "git_blob": "1f6f2fca2670110f8a8fb722b41235260cdcff24"
+    },
+    {
+      "path": "package.json",
+      "sha256": "9703c63dec199ab3a072b15ee6a13181535027c9278c2056bbc7981b0df2a3ec",
+      "git_blob": "575bda6ddbf8d95f58efc2fee5e113c11f562aef"
+    },
+    {
+      "path": "review/mesa-combate/connected-rings-browser.cjs",
+      "sha256": "03e1524ec626d2fdabcaf10b0adde9aa1a30b4debd7d829fa63462f5f65fb096",
+      "git_blob": "85a0d1820a9cc0261122ab1dfff6484d373089a5"
+    },
+    {
+      "path": "scripts/test-club-custom-class-model.mjs",
+      "sha256": "459fbe54a42aed6e7da408d80866c135d4b64c216452338f4e72c7b7bcde48f7",
+      "git_blob": "69bb97eaf948a588be75bdc69c8d4df4f16bc1e2"
+    },
+    {
+      "path": "scripts/test-master-knowledge-r278.mjs",
+      "sha256": "e78971afb99634a11a7f0295c4c2b946527bceaa3160f3e688a04b257f542e1a",
+      "git_blob": "0151f900212139adcdd21efd776f0d5f9d666a50"
+    },
+    {
+      "path": "scripts/test-muse-event-center-sport-browser.cjs",
+      "sha256": "909bd744115d33bde654d5f0168bdda5e475466f79b29dc979846538c37211ac",
+      "git_blob": "f8cb819352d6a6d1bda8cde85aa26806c252b907"
+    },
+    {
+      "path": "scripts/test-private-club-event-20235-browser.cjs",
+      "sha256": "10a6c7293dc1aa9582f29c6eb88e09fe7f9d0a1614bac9657df36c089b0804f4",
+      "git_blob": "d4f94ff1c132e8790e161f09e88d6afef078ad7e"
+    },
+    {
+      "path": "scripts/test-round-timer-browser.cjs",
+      "sha256": "fba2ce2d8d52e58a58cb2eecd7064076a622cb62034c09fbb929fae8e98c7308",
+      "git_blob": "7227f84c7cc639d33f537e75b9c942da54584d62"
+    },
+    {
+      "path": "scripts/test-round-timer-model.mjs",
+      "sha256": "4b1ee81cba4a9ae3b2f8ecd7e242f88e9fd8a70b5538c0758f924de439bd3ff9",
+      "git_blob": "fd5ece5aade6048c7b24f5dc64cc8bac91f7e962"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-catalog.json",
+      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2",
+      "git_blob": "c9fc9ad27c8575bda09d56369625a481b2049198"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-master-r278.json",
+      "sha256": "ee287840cdb03e27af55676255e060da2f87d130b47569e2cef2d9481e92d0bb",
+      "git_blob": "3bb7ed1035b6e79ba11bf1a22f5dadbd60055f5e"
+    },
+    {
+      "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
+      "sha256": "b64604d424e4c67d19c7811410058d0c411a6861c4a72bedafe0b0d010c3b40a",
+      "git_blob": "f86b3034afaa2b4f9d4de8c05892f2e60c7a121f"
+    },
+    {
+      "path": "supabase/functions/health/index.ts",
+      "sha256": "4ae57ada9b7896868cb0052a3bb7f9b634a2d2e40419f93a75ec408b2838eedc",
+      "git_blob": "b8ba2724d0478a9dde193cf724e6d8c535a3fb5c"
+    },
+    {
+      "path": "web/assets/guides/usage-help-master-r278.json",
+      "sha256": "6b741f44e2f3163a0cad28a33eadd37afb3058acee120b1c3efadc5711311fc6",
+      "git_blob": "2e16a3464ffb3178e371abc60b1dbe3b006f6a5e"
+    },
+    {
+      "path": "web/assets/guides/usage-help-r272.json",
+      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2",
+      "git_blob": "c9fc9ad27c8575bda09d56369625a481b2049198"
+    },
+    {
+      "path": "web/child-safety.html",
+      "sha256": "b9a11e4ad2465ff23876fb942709a44bcc069b436fd209b022fcee608bb01ff6",
+      "git_blob": "c0aeab5008759bb0fbf1ad6a51925475e9447c0b"
+    },
+    {
+      "path": "web/config.js",
+      "sha256": "2d802188b77b22bcb04a13d0019e6f96d0aefe5188c7661a98fef2584ce51aea",
+      "git_blob": "7240eeb6151dd5c8714d4aee4aa71f1db3e4f4db"
+    },
+    {
+      "path": "web/css/kombax-premium.css",
+      "sha256": "78d028f3573b23d8b3e1c6e027164e94f1b36c01e804ebf4e5416fa22cae77f4",
+      "git_blob": "1d593bcc45783f740bda608d47ae94fd2bab18fb"
+    },
+    {
+      "path": "web/css/kx-round-timer.css",
+      "sha256": "86662c0bc8603895a771cacc6eea3f06fb850c3c29c10f69e957be195c26055a",
+      "git_blob": "27d54b43b21e39ef27f862fce5928ca3d4fff310"
+    },
+    {
+      "path": "web/delete-account.html",
+      "sha256": "c48c49240f47987ae2532eb42252ae6133654cdba67c1ae181a89e165821ee9e",
+      "git_blob": "16e4774aadaab26ba1838de8746a2bcc9116fa71"
+    },
+    {
+      "path": "web/directorio-deportivo.html",
+      "sha256": "cfe33eb7dcd79a5b7b0aa4ed70e2fbed21b4bae2f21f59794fc7e2fffbcf27ee",
+      "git_blob": "3fa37508adfa111934f88be5166f135e3405185a"
+    },
+    {
+      "path": "web/event-workspace.html",
+      "sha256": "0c0263d508306a9c6ebf79ba2fe2786c826a768bf2c88ae52b088e210e65c452",
+      "git_blob": "cb653d6c6b95abbf402939e0a5c1173c512bf503"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "b90c3d3c9ff07e22feb977de4d99177f69d29c89f7fefa32804ff7d6aae8da1a",
+      "git_blob": "a89a5fce1694c5bbe65962b66f524a843369650f"
+    },
+    {
+      "path": "web/js/core/custom-class-model.js",
+      "sha256": "479107ade74e9fa1443f3f240f4618dd4cd02e557acc829acd25fd90fc625d38",
+      "git_blob": "ead321b25ae71c90c7be376ae7e8b12d4e97b2bf"
+    },
+    {
+      "path": "web/js/core/round-timer.js",
+      "sha256": "d8ecf92a51828210ca96800d6ad14a863521fd72a659e60c1039d0c5c7b393fb",
+      "git_blob": "92587c685c6fb60b55eb2b28cf9d04b3ab1a9792"
+    },
+    {
+      "path": "web/js/i18n/competition-timer-copy.js",
+      "sha256": "ade9224f758a4e3ed4452c67b1ce5f5afbde270ec2b6b700c9700437d50bbf35",
+      "git_blob": "778f547808804587d8e793e30b8b6136c4e14e03"
+    },
+    {
+      "path": "web/js/i18n/round-timer-copy.js",
+      "sha256": "958da68081a98b944d2d43352e451f44804b6010a655017cf20dad7ecaa619f3",
+      "git_blob": "c36407bf2a1d961cbb19c43c9171f16696f670da"
+    },
+    {
+      "path": "web/js/modules/fight-desk-review.js",
+      "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6",
+      "git_blob": "02e0b97560b6fabd626c41048c54a1a9a7151654"
+    },
+    {
+      "path": "web/js/modules/training.js",
+      "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
+      "git_blob": "83faf1cf4faf3590ab6c106de580e5827c40f585"
+    },
+    {
+      "path": "web/js/ui/round-timer.js",
+      "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03",
+      "git_blob": "d17f72b03915d1870c82251535a08db496391933"
+    },
+    {
+      "path": "web/privacy.html",
+      "sha256": "7e7070a24b3c2d25ff1b94a4bf35661a1db66b08f7cf15222ee20c3beebf323a",
+      "git_blob": "74ba3e2fee8c4bfdde8caebf7a3e7736dd8c13ef"
+    },
+    {
+      "path": "web/service-worker.js",
+      "sha256": "85eb4d0b24da60f8e51ee163e3d3467850c3a4d029a8dc01f8b3b61ec751f7cb",
+      "git_blob": "c23ad18df9bca84f7c6a766273bef7cc78db34e2"
+    },
+    {
+      "path": "web/terms.html",
+      "sha256": "8cd9fcd455009d09d160cd351edd93d15a0cb225fa323b1455cda105e6614e5d",
+      "git_blob": "9621a95e006297c53ec73a7a65ad66da902abe7b"
+    }
+  ]
+}

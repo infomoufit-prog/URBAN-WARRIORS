@@ -38,3 +38,7 @@ console.log(n+' model checks including advanced language ambiguity PASS');
 const {timerCopy}=await import('../web/js/i18n/round-timer-copy.js');
 for(const locale of ['es','en','fr','pt','it','de','th','fil'])for(const key of ['prepare','prepareSeconds','advancedTraining','seriesCount','seriesLabel','seriesRest','seriesRestTime','repTarget','repNote','cooldown','cooldownTime','totalTime','localRoutine','routineSlot','localOpen','localSave','localNote','localReplace','localSaved','localLoaded','localFailed'])check(timerCopy(key,locale)!==key,true);
 console.log(n+' cumulative model and eight-locale copy checks PASS');
+const {competitionTimerCopy}=await import('../web/js/i18n/competition-timer-copy.js');
+for(const locale of ['es','en','fr','pt','it','de','th','fil'])for(const key of ['roundDuration','startCue','finishCue','doubleBell','warmupPhase','workPhase','competition'])check(competitionTimerCopy(key,locale)!==key&&competitionTimerCopy(key,locale).length>0,true);
+check(competitionTimerCopy('doubleBell','es'),'Doble campana');check(competitionTimerCopy('workPhase','es'),'Asalto en curso');
+console.log(n+' cumulative model and eight-locale competition copy checks PASS');

@@ -115,7 +115,8 @@ export async function openFightDeskReview(scope=null,{isCurrent=()=>true}={}){
  // Opt-in anonymous same-device screen; remove identity data from DOM, no URL or public token.
  const fresh=await call('list');selectSheet(fresh);if(sheet.can_present!==true)throw Error();
  const active=ringMode()&&Array.isArray(sheet.active_turns)?sheet.active_turns:sheet.rows.filter(r=>r.state==='live');
- host.replaceChildren(text('h2',C('display')),text('p',C('anonymous')));
+ host.className='kx-desk-panel kx-desk-room';const brand=text('div');brand.className='kx-desk-brand';const logo=text('img');logo.src='/assets/brand/kombax-symbol-white.png';logo.alt='';brand.append(logo,text('small','KOMBAX'));
+ host.replaceChildren(brand,text('h2',C('display')),text('p',C('anonymous')));
  for(const row of active){const box=text('section');box.style.cssText='padding:24px;margin:12px 0;border:1px solid #444;border-top:4px solid #e34b58;border-radius:12px;text-align:center';const h=text('h3',row.orden>0?C('turn')+' '+row.orden:C('active'));h.style.fontSize='clamp(2rem,7vw,5rem)';box.append(h);const corners=flex(text('div'));corners.append(text('strong',C('red')),text('span','VS'),text('strong',C('blue')));box.append(corners);host.append(box);}
  if(!active.length)host.append(text('p',C('waiting')));
  host.append(action(C('back'),()=>{if(document.fullscreenElement===host)document.exitFullscreen?.().catch(()=>{});void load()}));

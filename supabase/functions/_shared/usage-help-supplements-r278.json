@@ -2800,7 +2800,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 79,
-          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
+          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
         },
         {
           "path": "review/mesa-combate/desk-ring-assignment-review.sql",
@@ -2828,7 +2828,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 79,
-          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
+          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
         },
         {
           "path": "review/mesa-combate/desk-ring-assignment-review.sql",
@@ -2871,11 +2871,13 @@
       "id": "review-20251-event-desk-context",
       "guide_id": "events-create",
       "title": "Mesa del organizador: abrir mesa del evento o cronómetro de asaltos",
-      "keywords": "abrir mesa del evento cronometro de asaltos control deportivo reloj local mesa contextual resultados provisionales",
+      "keywords": "abrir mesa del evento cronometro de asaltos control deportivo reloj local mesa contextual resultados provisionales cronómetro de competición campana preparación asaltos ring",
       "meaning": "El reloj local de asaltos no es la Mesa de combate profesional ni registra tiempos o resultados oficiales.",
       "steps": [
         "Si gestionas el evento, abre Mis Eventos → Centro del evento → Cronómetro de asaltos para preparar un tiempo local.",
         "Abrir mesa del evento aparece en el centro o detalle interno solo si la Mesa profesional está habilitada y tienes permiso para ese evento. Si no aparece, no está disponible para ese contexto.",
+        "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. También puedes abrir el reloj local desde Mis Eventos → Centro del evento → Cronómetro de asaltos.",
+        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
         "La mesa profesional maneja resultados provisionales; no valida un historial deportivo ni da acceso a otros eventos. El reloj libre de entrenamiento sigue disponible por separado."
       ],
       "checks": [
@@ -2892,6 +2894,16 @@
           "path": "web/js/i18n/event-center-ux-copy.js",
           "line": 4,
           "sha256": "5ab5a0f9e7ca2abb1c484559e16baa9a392c5bb174f521debbae52f32dbf7e74"
+        },
+        {
+          "path": "web/js/ui/round-timer.js",
+          "line": 40,
+          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
+        },
+        {
+          "path": "web/js/modules/fight-desk-review.js",
+          "line": 143,
+          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
         }
       ],
       "review_status": "source_reviewed"
@@ -2900,11 +2912,13 @@
       "id": "review-20251-event-desk-context-club",
       "guide_id": "events",
       "title": "Mesa del club: abrir mesa del evento o cronómetro de asaltos",
-      "keywords": "abrir mesa del evento cronometro de asaltos control deportivo reloj local mesa contextual resultados provisionales",
+      "keywords": "abrir mesa del evento cronometro de asaltos control deportivo reloj local mesa contextual resultados provisionales cronómetro de competición campana preparación asaltos ring",
       "meaning": "El reloj local de asaltos no es la Mesa de combate profesional ni registra tiempos o resultados oficiales.",
       "steps": [
         "Si gestionas el evento, abre Mis Eventos → Centro del evento → Cronómetro de asaltos para preparar un tiempo local.",
         "Abrir mesa del evento aparece en el centro o detalle interno solo si la Mesa profesional está habilitada y tienes permiso para ese evento. Si no aparece, no está disponible para ese contexto.",
+        "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. En Mi Club → Eventos internos, abre el evento editable → Cronómetro de asaltos para usar el reloj local.",
+        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
         "La mesa profesional maneja resultados provisionales; no valida un historial deportivo ni da acceso a otros eventos. El reloj libre de entrenamiento sigue disponible por separado."
       ],
       "checks": [
@@ -2921,6 +2935,16 @@
           "path": "web/js/i18n/event-center-ux-copy.js",
           "line": 4,
           "sha256": "5ab5a0f9e7ca2abb1c484559e16baa9a392c5bb174f521debbae52f32dbf7e74"
+        },
+        {
+          "path": "web/js/ui/round-timer.js",
+          "line": 40,
+          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
+        },
+        {
+          "path": "web/js/modules/fight-desk-review.js",
+          "line": 143,
+          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
         }
       ],
       "review_status": "source_reviewed"

@@ -1694,3 +1694,8 @@ body:has(.kx-attendance-premium) #kx-usage-help-root:not(:has(.kx-usage-help-lau
 @media (max-width:620px){.kx-event-ops-hub{padding:10px}.kx-event-ops-hub .kx-event-ops-tools{grid-template-columns:1fr}.kx-event-ops-hub .kx-event-ops-tool{min-height:70px;padding:10px}.kx-event-ops-group-nav .btn{font-size:.77rem}}
 
 .kx-fedcomp-panel :is(.kx-fedcomp-stats,.kx-fedcomp-controls,.kx-fedcomp-calendar,.kx-fedcomp-pages)[hidden]{display:none!important}
+
+/* KOMBAX Mesa anonymous same-device scoreboard, not a live feed. */
+.kx-desk-room{padding:clamp(10px,2vw,20px);background:#101317;border-radius:12px;color:#f8f8fa}
+.kx-desk-room .kx-desk-brand img{width:clamp(28px,4vw,48px);height:clamp(28px,4vw,48px)}
+.kx-desk-room:fullscreen{background:#101317;padding:clamp(18px,4vw,48px);overflow:auto;border-radius:0;align-content:start}

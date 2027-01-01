@@ -2415,8 +2415,8 @@
     },
     {
       "path": "web/js/modules/fight-desk-review.js",
-      "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f",
-      "lines": 150,
+      "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6",
+      "lines": 152,
       "exports": [
         {
           "name": "authorizedFightDeskScope",
@@ -6483,7 +6483,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "7eed61e3b91a3ca16815a70486cb34ad8234d789c912913f4d05e9212a430981"
+      "sha256": "b90c3d3c9ff07e22feb977de4d99177f69d29c89f7fefa32804ff7d6aae8da1a"
     },
     {
       "path": "web/js/app.js",
@@ -6520,11 +6520,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "ad05d10c446995deac7b52fbefda43149e61fe3c822430184735e458b99939d0"
+      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "ad05d10c446995deac7b52fbefda43149e61fe3c822430184735e458b99939d0"
+      "sha256": "9c4c8542c1f24ec15a4f3e2fc73ff0015ddc916487c3c3d40704163c8a9c36d2"
     }
   ]
 }

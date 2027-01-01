@@ -61,3 +61,41 @@
 .kx-round-timer .kx-timer-exercise-picker select{min-width:0;width:100%;min-height:44px;background:#1a1e26;color:white;border:1px solid #535a66;border-radius:8px;font-size:16px;padding:8px}
 @media(max-width:600px){.kx-timer-brand-logo{width:24px;height:24px;flex-basis:24px}}
 @media(orientation:landscape) and (max-height:500px){.kx-timer-brand-logo{width:21px;height:21px;flex-basis:21px}.kx-round-timer [data-timer-exercise-display]{margin:4px 0}}
+
+/* Competition profile: same clock, separate vocabulary and display; no fitness controls. */
+.kx-round-timer[data-kx-round-timer=combat] .kx-competition-phase-icon{display:inline-grid;place-items:center;vertical-align:middle;width:22px;height:22px;margin-right:8px;color:#ff737a}
+.kx-round-timer[data-kx-round-timer=combat] .kx-competition-phase-icon svg{width:100%;height:100%}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase-label]{display:inline-block;vertical-align:middle;letter-spacing:.1em}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase=rest] .kx-competition-phase-icon{color:#8ce6b5}
+.kx-round-timer[data-kx-round-timer=combat] :is([data-timer-phase=prepare],[data-timer-phase=warmup]) .kx-competition-phase-icon{color:#ffdc91}
+.kx-round-timer[data-kx-round-timer=combat] .kx-timer-screen[data-timer-phase=warmup]{background:radial-gradient(ellipse at top,#503015,#151517 80%);border-color:#af793b}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase=warmup] [data-timer-phase-label]{color:#ffdc91}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase=warmup] progress{accent-color:#ffc56e}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase=complete] .kx-competition-phase-icon{color:#d9ecfa}
+.kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-sound{display:flex}
+.kx-round-timer[data-kx-round-timer=combat] .kx-timer-presets>.btn{flex:1 1 45%}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase=work]:not([data-timer-status=idle]) [data-timer-clock]{color:#ffb1b8}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase=rest] [data-timer-clock]{color:#b4f7cf}
+.kx-round-timer[data-kx-round-timer=combat] [data-timer-phase=warmup] [data-timer-clock]{color:#ffdc91}
+@media (prefers-reduced-motion:reduce){.kx-round-timer[data-kx-round-timer=combat] .kx-competition-phase-icon{animation:none!important;transition:none!important}}
+
+/* Competition brand remains beside the clock, including short landscape large view. */
+.kx-round-timer[data-kx-round-timer=combat] .kx-timer-heading-icon{background:#101317;border-color:#a03946;box-shadow:none}
+.kx-round-timer[data-kx-round-timer=combat] .kx-timer-heading-icon .kx-timer-brand-logo{width:34px;height:34px;object-fit:contain;display:block;margin:0}
+.kx-round-timer[data-kx-round-timer=combat] .kx-timer-kicker{display:block}
+.kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-header p{display:none}
+.kx-round-timer[data-kx-round-timer=combat].kx-timer-large [data-timer-screen-total]{display:none}
+@media (orientation:landscape) and (max-height:500px){
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-inner{padding:8px 10px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-header{margin-bottom:5px;gap:8px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-heading-icon{width:38px;height:38px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-heading-icon .kx-timer-brand-logo{width:27px;height:27px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-heading h2{font-size:16px;margin:0}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-kicker{font-size:10px;margin-bottom:1px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-screen{padding:7px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large [data-timer-clock],.kx-round-timer[data-kx-round-timer=combat].kx-timer-large [data-timer-phase=prepare] [data-timer-clock]{font-size:clamp(60px,24vh,118px);line-height:1}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large [data-timer-round],.kx-round-timer[data-kx-round-timer=combat].kx-timer-large [data-timer-next]{margin:4px 0;font-size:13px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-controls{margin:6px 0;gap:5px}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-start-options{margin:0}
+ .kx-round-timer[data-kx-round-timer=combat].kx-timer-large .kx-timer-awake{display:none}
+}

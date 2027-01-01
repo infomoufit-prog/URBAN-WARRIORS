@@ -664,8 +664,8 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 51,
-          "sha256": "6511eccf0181fb2f0385b506f60f29da5c4f768e74fea2ab3f69efefd88dbe74"
+          "line": 40,
+          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
         },
         {
           "path": "review/class-timer-routine/class-routine-review.sql",
@@ -1218,7 +1218,9 @@
         "Cuando el cartel privado esté habilitado, el gestor de Mi Club puede subirlo o sustituirlo sin perder el anterior si falla la operación. Los miembros del mismo club pueden verlo en eventos visibles. Si existe vínculo explícito y aprobado con Events público, el gestor puede seleccionar el cartel público autorizado; no publica el evento interno ni enlaza por nombre.",
         "En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa.",
         "El nuevo Plan B de verificación de credenciales para Control deportivo federado está preparado solo en entorno de revisión: no está disponible en producción hasta validar el contrato deportivo independiente. Verificar licencia original o reconocimiento expreso del carnet de club requiere inscripción aceptada exacta al evento, consentimiento vigente y federación emisora autorizada. El carnet club o sello anterior no equivale por sí solo a licencia ni reconocimiento para ese evento. No confundir con entrada o marcar llegada, pesaje o aptitud por escanear. En revisión se puede verificar por QR manual o cámara local; no usar datos reales ni afirmar cámara física validada.",
-        "Cuando el verificador manual independiente esté habilitado, Mis Eventos → Centro → Participantes → Verificar acreditación en la fila de un competidor KOMBAX con inscripción aceptada. El organizador autorizado consulta el código manual del carnet federativo original o carnet de club expresamente reconocido para esa inscripción exacta; la federación emisora, política y consentimiento deben estar vigentes. No usa cámara ni registra llegada, pesaje, aptitud o entrada; no abre una ficha privada ni muestra deuda o identificadores. Si no se confirma, revisa habilitación del servicio, inscripción aceptada, permiso y consentimiento; no significa necesariamente credencial inválida. El control deportivo original y cámara siguen cerrados en producción, no se activan al consultar."
+        "Cuando el verificador manual independiente esté habilitado, Mis Eventos → Centro → Participantes → Verificar acreditación en la fila de un competidor KOMBAX con inscripción aceptada. El organizador autorizado consulta el código manual del carnet federativo original o carnet de club expresamente reconocido para esa inscripción exacta; la federación emisora, política y consentimiento deben estar vigentes. No usa cámara ni registra llegada, pesaje, aptitud o entrada; no abre una ficha privada ni muestra deuda o identificadores. Si no se confirma, revisa habilitación del servicio, inscripción aceptada, permiso y consentimiento; no significa necesariamente credencial inválida. El control deportivo original y cámara siguen cerrados en producción, no se activan al consultar.",
+        "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. En Mi Club → Eventos internos, abre el evento editable → Cronómetro de asaltos para usar el reloj local.",
+        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -1342,7 +1344,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 24,
-          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
+          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
         }
       ],
       "review_status": "source_reviewed"
@@ -4144,7 +4146,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 24,
-          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
+          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
         },
         {
           "path": "web/js/core/assist-fight-desk-guide.js",
@@ -4186,7 +4188,9 @@
         "En un evento público, Comprar entradas es distinto de Solicitar participación y Preguntar al organizador. Solo las identidades activas elegibles pueden iniciar consultas organizativas o solicitar plaza: club gestor, federación, competidor, profesional con especialidad habilitada (entrenador, médico, árbitro, representante) o Marca patrocinadora. Un miembro simple solicita por su club; un Espectador puede comprar entradas, y conserva conversaciones de asistentes ya autorizadas. Una solicitud no concede plaza, acreditación ni permiso de gestión; el organizador la revisa.",
         "Si gestionas el evento, abre Mis Eventos → Centro del evento → Cronómetro de asaltos. Es un reloj local de apoyo: no registra tiempos ni resultados oficiales.",
         "Si está habilitada la Mesa de combate profesional, Events → Mesa de combate muestra solo eventos autorizados. En el centro o detalle interno, Abrir mesa del evento aparece únicamente con permiso del evento; nunca valida automáticamente resultados.",
-        "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa."
+        "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa.",
+        "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. También puedes abrir el reloj local desde Mis Eventos → Centro del evento → Cronómetro de asaltos.",
+        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo."
       ],
       "checks": [
         "Comprueba la identidad organizadora y la visibilidad efectiva del evento.",
@@ -4284,7 +4288,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 24,
-          "sha256": "06f00d0b63016269cbce4f802e34df1b209ba167bca1918874d598589c80094f"
+          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
         },
         {
           "path": "web/js/core/assist-fight-desk-guide.js",
@@ -4700,8 +4704,8 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 23,
-          "sha256": "6511eccf0181fb2f0385b506f60f29da5c4f768e74fea2ab3f69efefd88dbe74"
+          "line": 40,
+          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
         },
         {
           "path": "web/js/core/round-timer-wake-lock.js",
