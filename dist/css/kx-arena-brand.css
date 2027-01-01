@@ -153,3 +153,10 @@
 .kx-arena-presentation .arena-result{font-size:clamp(.85rem,1.15vw,1.3rem)}
 .kx-arena-presentation .arena-ranking th,.kx-arena-presentation .arena-ranking td{font-size:clamp(.9rem,1.3vw,1.5rem)}
 @media (min-width:1050px) and (min-height:580px){.kx-arena-presentation>header h2{font-size:clamp(1.7rem,2.5vw,3rem)}.kx-arena-presentation .arena-bout{padding:clamp(14px,1.4vw,24px)}.kx-arena-presentation .arena-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}}
+/* Dedicated light-weight original Arena cover art. Actual brand symbol remains a separate asset. */
+.kx-arena>header{min-height:clamp(112px,12vw,176px);background-image:linear-gradient(90deg,#101318fa 0%,#101318e8 50%,#10131860 75%),url('../assets/events/arena-results-cover.svg');background-position:center,right center;background-size:cover,cover}
+.kx-arena>header>strong{font-size:clamp(.72rem,1.1vw,.94rem);text-transform:uppercase}
+.kx-arena-presentation>header{min-height:clamp(86px,9vw,142px)}
+@media (max-width:620px){.kx-arena>header{background-image:linear-gradient(90deg,#101318f8,#101318cc),url('../assets/events/arena-results-cover.svg');background-position:center,right center}}
+/* 720p venue monitors: fit the first three bout cards, including their result lines. */
+@media (min-width:1050px) and (max-height:850px){.kx-arena.kx-arena-presentation{padding:18px;gap:9px}.kx-arena-presentation>header{min-height:84px;grid-template-columns:58px minmax(0,1fr);padding:12px}.kx-arena-presentation>header h2{font-size:clamp(1.6rem,2.4vw,2.2rem)}.kx-arena-presentation .arena-metrics>div{padding:10px 14px}.kx-arena-presentation .arena-metrics b{font-size:clamp(1.8rem,3.2vw,2.7rem)}.kx-arena-presentation .arena-bout{padding:12px;gap:7px}.kx-arena-presentation .arena-side img,.kx-arena-presentation .arena-side .arena-initial{height:clamp(70px,8vw,100px)}}
