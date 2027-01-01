@@ -102,3 +102,22 @@
 
 /* Session-local workout music; wrap controls at narrow mobile widths. */
 .kx-training-music .kx-timer-audio{display:grid;gap:.65rem;min-width:0}.kx-training-music input[type=file],.kx-training-music select{width:100%;min-width:0;max-width:100%}.kx-training-music-controls{display:flex;flex-wrap:wrap;gap:.5rem}.kx-training-music [data-music-status]{overflow-wrap:anywhere;margin:0}.kx-training-music audio{display:none}
+/* Shared display mode uses the existing local engine, with native fullscreen and modal fallback. */
+.kx-round-timer.kx-timer-large{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#090c10}
+.kx-round-timer.kx-timer-large .kx-timer-inner{box-sizing:border-box;min-height:100%;width:100%;display:flex;flex-direction:column;justify-content:flex-start;background:#090c10;color:#f7f7f5;padding:clamp(9px,1.5vw,32px)}
+.kx-round-timer.kx-timer-large .kx-timer-inner:fullscreen{width:100%;height:100%;overflow:auto}
+.kx-round-timer.kx-timer-large .kx-timer-screen{flex:1 0 auto;min-height:0;display:grid;align-content:center;justify-items:stretch;gap:clamp(3px,.5vw,10px);padding:clamp(10px,2vw,30px);box-shadow:inset 0 0 45px #0005,0 0 22px #ffffff08}
+.kx-round-timer.kx-timer-large .kx-timer-heading p{display:none}
+.kx-round-timer.kx-timer-large .kx-timer-heading h2{font-size:clamp(17px,2.6vw,34px)}
+.kx-round-timer.kx-timer-large .kx-timer-kicker{display:flex;align-items:center;gap:5px}
+.kx-round-timer.kx-timer-large .kx-timer-controls{flex-wrap:wrap;margin:8px 0;gap:8px}
+.kx-round-timer.kx-timer-large .kx-timer-controls .btn{min-height:44px;font-weight:800}
+.kx-round-timer.kx-timer-large .kx-timer-awake{margin:0}
+.kx-round-timer.kx-timer-large .kx-timer-start-options{margin:0}
+.kx-round-timer.kx-timer-large [data-timer-phase-label]{font-size:clamp(17px,2.5vw,42px);font-weight:850}
+.kx-round-timer.kx-timer-large [data-timer-round]{font-size:clamp(15px,2vw,28px)}
+.kx-round-timer.kx-timer-large [data-timer-clock],.kx-round-timer.kx-timer-large [data-timer-phase=prepare] [data-timer-clock]{font-size:clamp(67px,min(27vw,36dvh),410px);line-height:1.04}
+.kx-round-timer.kx-timer-large [data-timer-next]{font-size:clamp(13px,1.35vw,22px);margin:3px 0}
+.kx-round-timer.kx-timer-large .kx-timer-screen progress{height:clamp(8px,1.1vw,16px);margin:4px 0}
+.kx-round-timer.kx-timer-large[data-kx-round-timer=combat] .kx-competition-phase-icon{justify-self:center;margin:0;width:clamp(22px,2.2vw,42px);height:clamp(22px,2.2vw,42px)}
+@media(orientation:landscape) and (max-height:500px){.kx-round-timer.kx-timer-large .kx-timer-inner{min-height:100%;padding:8px}.kx-round-timer.kx-timer-large .kx-timer-screen{padding:6px;gap:2px}.kx-round-timer.kx-timer-large [data-timer-clock],.kx-round-timer.kx-timer-large [data-timer-phase=prepare] [data-timer-clock]{font-size:clamp(60px,25dvh,118px)}.kx-round-timer.kx-timer-large [data-timer-phase-label]{font-size:16px}.kx-round-timer.kx-timer-large .kx-timer-awake label{min-height:28px}.kx-round-timer.kx-timer-large .kx-timer-controls .btn{flex-basis:0}}
