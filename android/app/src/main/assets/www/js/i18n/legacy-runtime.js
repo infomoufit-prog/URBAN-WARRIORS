@@ -205,7 +205,8 @@ function localizeElementAttrs(el,locale){
   if(!el||el.nodeType!==1||shouldSkip(el))return;
   if(!originalAttrs.has(el))originalAttrs.set(el,new Map());
   const originals=originalAttrs.get(el);
-  for(const attr of ATTRIBUTES){if(!el.hasAttribute(attr))continue;if(!originals.has(attr))originals.set(attr,el.getAttribute(attr)||'');const source=originals.get(attr);const next=localizeSystemText(source,locale);if(el.getAttribute(attr)!==next)el.setAttribute(attr,next);}
+  // Components marking managed attributes supply their own current-locale labels.
+  for(const attr of ATTRIBUTES){if(el.hasAttribute('data-kx-managed-i18n-attrs')&&(attr==='title'||attr==='aria-label'))continue;if(!el.hasAttribute(attr))continue;if(!originals.has(attr))originals.set(attr,el.getAttribute(attr)||'');const source=originals.get(attr);const next=localizeSystemText(source,locale);if(el.getAttribute(attr)!==next)el.setAttribute(attr,next);}
 }
 export function localizeKombaxDom(root=document,locale=getLocale()){
   if(!root||typeof document==='undefined')return root;
