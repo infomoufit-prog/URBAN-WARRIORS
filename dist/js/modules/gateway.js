@@ -903,7 +903,7 @@ export function openGlobalDiscoverFromSocial(){
 }
 async function openGlobalArea(renderer,{onBack,title,messaging=false}){
   const key=title==='KOMBAX Social'?'social':title==='KOMBAX Showcase'?'showcase':title==='KOMBAX Events'?'events':'';if(key)localStorage.setItem('kombax_last_global_view',key);
-  setAppHtml(`<div class="kx-global-module-shell"${messaging?' data-kx-messaging-view':''}><header class="kx-global-module-top"><button class="gateway-icon-button" id="kx-global-area-back" type="button" aria-label="${t('marketing.gateway.actions.back')}">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span>${esc(title)}</span></header><main id="main-view" class="main-view"><div class="loading-card">Abriendo ${esc(title)}…</div></main></div>`);
+  setAppHtml(`<div class="kx-global-module-shell"${key==='social'?' data-kx-global-social':''}${messaging?' data-kx-messaging-view':''}><header class="kx-global-module-top"><button class="gateway-icon-button" id="kx-global-area-back" type="button" aria-label="${t('marketing.gateway.actions.back')}">${icon('chevronLeft',{size:22})}</button>${mark({compact:true})}<span>${esc(title)}</span></header><main id="main-view" class="main-view"><div class="loading-card">Abriendo ${esc(title)}…</div></main></div>`);
   document.getElementById('kx-global-area-back')?.addEventListener('click',onBack||(()=>renderGlobalHome()));
   try{await renderer();}catch(error){setError(error);}
 }

@@ -5,10 +5,16 @@ const UUID=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i;
 const bad=()=>{throw Error('KX_ASSIST_VOID_INVALID');};
 const feeFields='id,club_id,socio_id,origen,estado,importe,stripe_payment_intent_id,pagada_en,concepto_publico,periodo,vencimiento';
 const blockedPayments='(estado_validacion.is.null,estado_validacion.neq.rechazado,metodo.is.null,metodo.not.in.(efectivo,transferencia,bizum,otro),comunicado_por.is.null,rechazado_en.is.null,motivo_rechazo.is.null,validado_en.not.is.null,validado_por.not.is.null)';
+// Distinguish a valid debt waiver from correction of an erroneous charge.
+export function assistDebtForgivenessIntent(text){
+ const original=String(text||'').trim();if(/ยกหนี้/u.test(original))return true;
+ const q=original.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ return /(?:\b(?:condon\w*|perdon\w*|perdo\w*|remiss\w*|exoner\w*|waiv\w*|forgiv\w*|remise|remettre|erlasse\w*|patawar\w*|pagpapatawad)\b|ยกหนี้)/u.test(q)&&/(?:\b(?:cuot\w*|deud\w*|carg\w*|fee\w*|debt\w*|due\w*|charge\w*|cotisation\w*|quota\w*|schuld\w*|gebuhr\w*|credito|divid\w*|debit\w*|dett\w*|creanc\w*|forderung\w*|utang)\b|หนี้)/u.test(q);
+}
 export function assistFeeVoidIntent(text){
  const q=String(text||'').trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
- if(!q||q.length>500||/\b(?:no|nunca|y luego|despues|tambien|rechaz\w*|pag\w*|devuel\w*|refund|reject|paid)\b/.test(q))return false;
- return /^(?:(?:quiero|necesito)\s+|por favor\s+)?(?:anula\w*|condona\w*|void|waive|annul\w*|erlasse\w*|storni\w*|kanselahin|ยกเลิก)\s*(?:\b|(?=[^a-z]))/u.test(q)&&/\b(?:cuota\w*|deuda\w*|cargo\w*|fee\w*|due\w*|charge\w*|cotisation\w*|quota\w*|gebuhr\w*|kredito)\b|ค่าธรรมเนียม|หนี้/u.test(q)&&!/\bpuntual\b/.test(q);
+ if(!q||q.length>500||assistDebtForgivenessIntent(q)||/\b(?:no|nunca|y luego|despues|tambien|rechaz\w*|pag\w*|devuel\w*|refund|reject|paid)\b/.test(q))return false;
+ return /^(?:(?:quiero|necesito)\s+|por favor\s+)?(?:anula\w*|void|annul\w*|storni\w*|kanselahin|ยกเลิก)\s*(?:\b|(?=[^a-z]))/u.test(q)&&/\b(?:cuota\w*|deuda\w*|cargo\w*|fee\w*|due\w*|charge\w*|cotisation\w*|quota\w*|gebuhr\w*|kredito)\b|ค่าธรรมเนียม|หนี้/u.test(q)&&!/\bpuntual\b/.test(q);
 }
 export function createAssistFeeVoid(scope,{assertCurrent,transport=financeChatTransport}={}){
  if(!scope||!financeCorrectionRoles.includes(scope.role)||!UUID.test(scope.club)||typeof assertCurrent!=='function')bad();

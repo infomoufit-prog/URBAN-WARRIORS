@@ -56,13 +56,16 @@ export function enhanceSubviewExitControls(root=document){
   if(root.id==='main-view'||root.querySelector('#main-view')){
     const main=root.id==='main-view'?root:root.querySelector('#main-view');
     const header=main?.querySelector('.page-head');
+    // Global Social already has a context-aware Back/Close in its outer shell.
+    // Do not inject a second generic pair into its page header. Club and nested views keep their own controls.
+    const globalSocialExit=Boolean(main?.closest('[data-kx-global-social]')?.querySelector('#kx-global-area-back'));
     if(main&&state.route==='workspace'&&!header&&!main.querySelector('.kx-auto-view-nav')){
       const nav=document.createElement('div');nav.className='kx-auto-view-nav';
       nav.innerHTML=`<button type="button" class="btn btn-ghost kx-subview-back" aria-label="Volver">${icon('chevronLeft',{size:16})} Volver</button><button type="button" class="icon-btn kx-subview-close" aria-label="Cerrar" title="Cerrar">${icon('close',{size:18})}</button>`;
       nav.querySelector('.kx-subview-back').addEventListener('click',()=>goBackOrFallback('#dashboard'));
       nav.querySelector('.kx-subview-close').addEventListener('click',()=>{location.hash='#dashboard';});main.prepend(nav);
     }
-    if(header&&!main?.querySelector('.fv2-workspace-nav')&&!header.querySelector('.kx-subview-back,[aria-label="Volver"],button[id$="-back"]')){
+    if(header&&!globalSocialExit&&!main?.querySelector('.fv2-workspace-nav')&&!header.querySelector('.kx-subview-back,[aria-label="Volver"],button[id$="-back"]')){
       const actions=header.querySelector('.page-actions')||header;
       const back=document.createElement('button');back.type='button';back.className='btn btn-ghost kx-auto-page-back kx-subview-back';back.setAttribute('aria-label','Volver');back.innerHTML=`${icon('chevronLeft',{size:16})}<span>Volver</span>`;
       back.addEventListener('click',()=>goBackOrFallback('#dashboard'));
