@@ -1298,7 +1298,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -3197,7 +3197,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -4257,7 +4257,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -4346,7 +4346,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "e999e6afaa8371bf35ba36a7655dd9027c2720069d146bf1670e234cf9cc0b17"
         },
         {
           "path": "web/js/modules/event-connections.js",

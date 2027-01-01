@@ -51,7 +51,10 @@ const reviewedAdditions={
  'docs/review/event-public-linked-media-visibility-20256_ROLLBACK.sql':'0b7a9a71e6e0b2548e5337c4ed40273b526b87affc5de156018198cef2803998',
  'docs/review/club-event-media-next_DISABLE.sql':'5966fa47a0cef54ef1cf8bd8e4aa549554b2bab9754da950fc1b061c797e6ea0',
  'docs/review/club-event-media-next_REVIEW.sql':'573572c5f3101a9af6eb88d51866e0977cb25f5f6d3b49c81a9bf0cab329db62',
- 'docs/review/club-event-media-next_SCHEDULE_REVIEW.sql':'50375b5588b04f3a4a3fb06f27e94036ea498f0cd6261163870ec31341921acd'
+ 'docs/review/club-event-media-next_SCHEDULE_REVIEW.sql':'50375b5588b04f3a4a3fb06f27e94036ea498f0cd6261163870ec31341921acd',
+ 'supabase/deploy/core_2027_public_arena_routes_20257_PREFLIGHT.sql':'2baa42f79e333d90f005c5bd9a0e0482d0b30cf2c4f47426082bce999c1e5ca3',
+ 'supabase/deploy/core_2027_public_arena_routes_20257_REVIEW.sql':'d1856fb2c15693253a17fb0537801a729069ba69bbd008da653408243349bbdb',
+ 'supabase/rollbacks/core_2027_public_arena_routes_20257_ROLLBACK.sql':'eea1e2930e78136d9eaf1deb2d3643907d26e59c5f148277a5974db50b124f45'
 };
 for(const [n,digest] of Object.entries(reviewedAdditions))eq(sha(await fs.readFile(path.join(root,n))),digest,'exact operator-reviewed addition '+n);
 const allNames=(await Promise.all(['supabase','review'].map(walk))).flat().sort();
@@ -74,4 +77,4 @@ for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','f
  if(mode==='normal')for(const n of base.independent){eq(cfg.release.backendCapabilities[n],false,n+' independent default OFF');eq(apk.release.backendCapabilities[n],false,n+' independent default OFF APK');}
  if(env.CONTEXT==='production')assert.match(releasePermissionsPolicy(cfg,e),/camera=\(\)/);
 }
-console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253, Arena and 20256 private/public media review SQL additions; all 110 original default capabilities and four new Arena and one private club media default-OFF, spoof denied and explicit production-only opt-ins preserved; no production camera');
+console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253, Arena and 20256 private/public media and 20257 public Arena route review SQL additions; all 110 original default capabilities and four new Arena and one private club media default-OFF, spoof denied and explicit production-only opt-ins preserved; no production camera');
