@@ -1,0 +1,1016 @@
+{
+  "scope": "metadata and exact source only",
+  "rows": [
+    {
+      "id": "club_private_card",
+      "path": "Club → Alumnos → Carnet privado",
+      "authorizedActor": "Club manager exact member / holder or guardian",
+      "contract": "kx_club_card_consent_v1 / consent_decide_v2 / withdraw_v1",
+      "technicalReadiness": "private_club_card enabled; documentary enabled; roster_portrait enabled; identification enabled",
+      "consentRule": "Proof of exact consent/physical signed documentary reference, separate print/photo rights, guardian relation, withdrawal. Existing enrollment reuse only exact scope; native enrollment card scope gate OFF.",
+      "ownerAction": "Owner can review policy/status; no generic ability to fabricate student consent or force photo.",
+      "blanketOverride": false
+    },
+    {
+      "id": "club_card_portrait",
+      "path": "Club → carnet → foto",
+      "authorizedActor": "Exact holder/guardian or authorized manager with documented permission",
+      "contract": "kx_club_card_portrait_permission_record_v2 / revoke_v2; club-card-portrait-v1",
+      "technicalReadiness": "club card portrait/maintenance backend enabled",
+      "consentRule": "Private portrait/print-specific evidence; storage transport, exact account/session, resize and withdrawal. No public image rights.",
+      "ownerAction": "Display technical readiness and evidence; no blanket per-club grant; existing manager/holder flow.",
+      "blanketOverride": false
+    },
+    {
+      "id": "club_event_cover_gallery",
+      "path": "Club → eventos privados → portada/galería",
+      "authorizedActor": "Actual club/event organizer and exact scope",
+      "contract": "kx_club_event_media_policy_next (Owner) / activate_next (event) / club-event-media-next",
+      "technicalReadiness": "frontend clubEventMediaNext=true; 0 active club policy/event activation; upload env default false",
+      "consentRule": "Owner policy 1–90d expected epoch/confirmation/revoke; separate exact event activation; private media only, image rights required; upload env explicitly true independently.",
+      "ownerAction": "Existing actual Owner scoped policy; disclose activation/transport/consent separately.",
+      "blanketOverride": false
+    },
+    {
+      "id": "arena_private_portrait",
+      "path": "Evento interno → Arena cartelera → imagen participante",
+      "authorizedActor": "Exact participant/account registration incl holder choice",
+      "contract": "kx_arena_portrait_choice_next / choice_status_next / upload_next (service only)",
+      "technicalReadiness": "frontend Arena portrait true; 0 active event activations; upload env default false",
+      "consentRule": "Event activation epoch, exact registration/member/account, separate notice choice, expiry/revoke; private audience display anonymous, no public photo from fullscreen.",
+      "ownerAction": "No discovered Owner grant UI for event activation: integration required; never use club-event-media grant for person portrait.",
+      "blanketOverride": false
+    },
+    {
+      "id": "member_sport_private",
+      "path": "Club → alumno → ficha deportiva privada",
+      "authorizedActor": "Active member, exact club manager + live session",
+      "contract": "kx_club_member_sport_record_read_20237/save_20237",
+      "technicalReadiness": "member directory/transition gates true",
+      "consentRule": "Private record no public authority; exact canonical/member revision, provenance and separate publication.",
+      "ownerAction": "Existing role path; no Owner override, do not infer consent/photo.",
+      "blanketOverride": false
+    },
+    {
+      "id": "member_sport_public",
+      "path": "Ficha deportiva → publicar Descubrir",
+      "authorizedActor": "Adult verified holder/public-specific authorization + exact club or holder role",
+      "contract": "kx_member_sport_public_set_20237 / public_status_20237; enrollment scope reuse",
+      "technicalReadiness": "adult evidence/publication/transition gates true; native sport scope true",
+      "consentRule": "Adult 18+ evidence, linked identity, specific public scope and canonical record. Existing record/consent can be reused only with exact valid version. Retraction independent, public history/totals separate.",
+      "ownerAction": "Owner evidence review may resolve actual age documentation, not substitute consent or publish minor.",
+      "blanketOverride": false
+    },
+    {
+      "id": "member_sport_portrait",
+      "path": "Ficha deportiva → foto privada/pública",
+      "authorizedActor": "Exact holder or club manager with documented rights, distinct public consent",
+      "contract": "kx_member_sport_portrait_status_20241 / attest / remove; save service-only",
+      "technicalReadiness": "both member private/public portrait backend OFF; club fighter portrait OFF",
+      "consentRule": "Dedicated portrait scopes separate from ficha publishing. Photo not implied by inscription or activity imagery; enforce original age/guardian policy.",
+      "ownerAction": "No per-club generic override; integration/gate activation and evidence separately reviewed.",
+      "blanketOverride": false
+    },
+    {
+      "id": "sport_id_private_portrait",
+      "path": "Perfil → Sport ID → foto",
+      "authorizedActor": "Own verified holder/actual ID scope",
+      "contract": "sport-id-portrait-v1; internal kx_sid_portrait_* service RPCs",
+      "technicalReadiness": "maintenance/transport/write backend gates true; Edge readiness and actual auth separate",
+      "consentRule": "Own private image only, exact UID/session/policy/revision, revoke and purge maintenance; no public photo by default. Level review separate.",
+      "ownerAction": "Owner sees readiness/level review; no side-door upload on behalf of arbitrary person.",
+      "blanketOverride": false
+    },
+    {
+      "id": "directory_web_portrait",
+      "path": "Descubrir → foto pública",
+      "authorizedActor": "Exact public directory holder with proper verified authority",
+      "contract": "kx_directory_web_portrait_status_v1 / remove / edge directory-web-portrait-v1",
+      "technicalReadiness": "directory web portrait backend gate true; public projection RPC anon only allowlisted",
+      "consentRule": "Public projection explicitly authorized, no private paths, source scope independent from private capture. Revocation removes projection; age/verification separate.",
+      "ownerAction": "No blanket public imagery switch, no PII in projection.",
+      "blanketOverride": false
+    },
+    {
+      "id": "federation_document_intake",
+      "path": "Mi Club → Mis federaciones → Assist archivos",
+      "authorizedActor": "Exact club document manager/member relationship",
+      "contract": "app_kx_entity_docs_access + private bucket intake; federation-document-intake.js",
+      "technicalReadiness": "existing role/scope + file transport; OCR analysis only via authorized Assist",
+      "consentRule": "Upload scanned/JPG/PDF; exact selected member, explicit review/confirm before archive. No unapproved OCR cost; private document by default.",
+      "ownerAction": "Owner technical status only; no universal access to real documents.",
+      "blanketOverride": false
+    },
+    {
+      "id": "federation_document_share",
+      "path": "Mis federaciones → archivo → compartir",
+      "authorizedActor": "Club requester + exact holder consent + federation confirmation/current bilateral term",
+      "contract": "app_kx_fed_doc_share_request/decide/list/access_20236; edge federation-private-document-20236",
+      "technicalReadiness": "fed_doc_share backend enabled",
+      "consentRule": "Exact grant holder/topic/federation/term, revision, view/download reauth, revocation; no blanket federation access.",
+      "ownerAction": "Owner cannot grant holder consent nor bypass affiliate terms.",
+      "blanketOverride": false
+    },
+    {
+      "id": "federation_public_directory",
+      "path": "Federación → ficha/directorio",
+      "authorizedActor": "Verified federation role + licence/athlete scope + evidence/holder",
+      "contract": "kx_federation_directory_attest_v1 / publish / revoke",
+      "technicalReadiness": "fed_directory backend enabled; federation portrait review may have missing RPCs separately",
+      "consentRule": "Exact evidence/date/expiry and athlete; no whole official badge or photo inference; adult/public eligibility.",
+      "ownerAction": "Owner evidence review/technical status, not replace federation authority or publish minor.",
+      "blanketOverride": false
+    },
+    {
+      "id": "identity_and_age",
+      "path": "Owner → Verificaciones → acreditación de edad / Sport ID",
+      "authorizedActor": "Owner exact evidence review; identity owner/guardian actual",
+      "contract": "kx_member_sport_age_owner_decide_20237 / kx_sport_doc_age_owner_approve_20237 / kx_sport_id_owner_review_v1",
+      "technicalReadiness": "adult evidence and sport doc age enabled",
+      "consentRule": "Original evidence checked, exact identity and policy/revision. Account 16+ independent, public sports ficha adult verified path 18+; minors guardian/private. Junior directory deferred.",
+      "ownerAction": "Owner can review evidence legitimately, never fake date/guardian or lower age rules.",
+      "blanketOverride": false
+    }
+  ],
+  "gates": [
+    {
+      "gate": "private_club_card",
+      "state": {
+        "enabled": true,
+        "documentary_enabled": true,
+        "roster_portrait_enabled": true
+      }
+    },
+    {
+      "gate": "club_card_seal",
+      "state": {
+        "enabled": false
+      }
+    },
+    {
+      "gate": "club_card_identification",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "club_card_portrait",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "club_card_portrait_maintenance",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "member_adult_evidence",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "member_directory",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "member_portrait",
+      "state": {
+        "public_enabled": false,
+        "private_enabled": false
+      }
+    },
+    {
+      "gate": "member_sport_transition",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "club_fighter_portrait",
+      "state": {
+        "enabled": false
+      }
+    },
+    {
+      "gate": "member_publication",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "sport_doc_age",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "directory_web_portrait",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "enrollment_card_scope",
+      "state": {
+        "enabled": false
+      }
+    },
+    {
+      "gate": "enrollment_sport_scope",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "fed_directory",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "fed_doc_share",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "sport_id_portrait_maintenance",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "sport_id_portrait_transport",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "sport_id_portrait_write",
+      "state": {
+        "enabled": true
+      }
+    },
+    {
+      "gate": "sport_record_scope",
+      "state": {
+        "enabled": true
+      }
+    }
+  ],
+  "relations": [
+    {
+      "schema": "kx_arena_portrait_private",
+      "relname": "activation",
+      "columns": "event_id,club_id,enabled,epoch,expires_at"
+    },
+    {
+      "schema": "kx_arena_portrait_private",
+      "relname": "grants",
+      "columns": "id,event_id,club_id,registration_id,socio_id,account_id,activation_epoch,notice_version,granted_at,expires_at,revoked_at,uploaded_at,purged_at"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "config",
+      "columns": "singleton,enabled,documentary_enabled,roster_portrait_enabled"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "consents",
+      "columns": "club_id,socio_id,version,actor,guardian_request_id,policy_version,policy_digest,state,print_copy,decided_at,revoked_at,expires_on,portrait_local,portrait_policy_version,portrait_policy_digest,source_kind,document_ref,document_signed_on,document_holder,document_guardian_id,document_roster_guardian"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "federation_seal_config_20238",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "identification_config_20248",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "portrait_config_v1",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "portrait_maintenance_config_v2",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "portrait_manager_permissions_v2",
+      "columns": "club_id,socio_id,consent_version,holder,actor,source_kind,document_ref,signed_on,policy_version,policy_digest,state,created_at,revoked_at"
+    },
+    {
+      "schema": "kx_club_card_private",
+      "relname": "roster_portrait_permissions_v1",
+      "columns": "club_id,socio_id,consent_version,document_ref,signed_on,actor,print_photo,policy_version,policy_digest,state,created_at,revoked_at"
+    },
+    {
+      "schema": "kx_club_event_media_next",
+      "relname": "activation",
+      "columns": "event_id,club_id,enabled,epoch,policy_epoch,expires_at"
+    },
+    {
+      "schema": "kx_club_event_media_next",
+      "relname": "club_policy",
+      "columns": "club_id,enabled,epoch,expires_at,owner_actor"
+    },
+    {
+      "schema": "kx_club_event_media_next",
+      "relname": "policy_audit",
+      "columns": "club_id,owner_actor,enabled,epoch,expires_at,reason,recorded_at"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "member_adult_evidence_config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "member_directory_config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "member_portrait_config_20241",
+      "columns": "singleton,private_enabled,public_enabled"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "member_sport_transition_config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "portrait_config_20241",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "publication_config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "publication_grants",
+      "columns": "id,club_id,socio_id,account_id,source,grant_actor,document_id,document_date,external_reference,evidence_valid_until,invitation_id,version,notice_digest,granted_at,revoked_at,revision,last_published_at,enrollment_record_id"
+    },
+    {
+      "schema": "kx_club_fighter_private",
+      "relname": "sport_doc_age_config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_directory",
+      "relname": "web_portrait_gate_v1",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_enrollment_sheet_private",
+      "relname": "card_scope_gate_20236",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_enrollment_sheet_private",
+      "relname": "sport_scope_gate_20247",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_fed_directory_private",
+      "relname": "config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_fed_directory_private",
+      "relname": "grants",
+      "columns": "id,federation_id,competitor_id,athlete_id,account_id,licence_id,licence_discipline,actor_id,evidence_ref,signed_on,valid_until,notice_version,notice_digest,granted_at,revision,revoked_at,published_at"
+    },
+    {
+      "schema": "kx_fed_doc_share_private",
+      "relname": "config",
+      "columns": "id,enabled"
+    },
+    {
+      "schema": "kx_fed_doc_share_private",
+      "relname": "grants",
+      "columns": "id,club_id,federation_id,document_id,socio_id,holder_id,term_id,purpose,scope_version,requested_by,request_id,requested_at,consented_at,confirmed_by,confirmed_at,revoked_at,revoked_by,revision"
+    },
+    {
+      "schema": "kx_sport_id_private",
+      "relname": "portrait_maintenance_config_v2",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_sport_id_private",
+      "relname": "portrait_transport_config_v3",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_sport_id_private",
+      "relname": "portrait_write_config_v2",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_sport_record_private",
+      "relname": "config",
+      "columns": "singleton,enabled"
+    },
+    {
+      "schema": "kx_sport_record_private",
+      "relname": "grants",
+      "columns": "id,athlete_id,account_id,club_grant_id,relation_id,grant_actor,source,document_id,document_date,allow_public,public_totals,public_history,granted_at,revoked_at"
+    }
+  ],
+  "rpcMetadata": [
+    {
+      "proname": "app_kx_fed_doc_share_access_20236",
+      "args": "p_grant uuid, p_fed uuid, p_revision integer",
+      "hash": "d6288565a8380fb56a1128ce99d564e6",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kx_fed_doc_share_decide_20236",
+      "args": "p_grant uuid, p_revision integer, p_scope text, p_action text, p_confirm boolean",
+      "hash": "2adc540e95256e924ec157c1b9938360",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kx_fed_doc_share_list_20236",
+      "args": "p_side text, p_subject uuid",
+      "hash": "363090f28dde6611f8802d85c7dde728",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kx_fed_doc_share_request_20236",
+      "args": "p_club uuid, p_fed uuid, p_doc uuid, p_term uuid, p_purpose text, p_request uuid, p_confirm boolean",
+      "hash": "7fec375500b8bf009ae47c5e6c42885d",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portrait_choice_next",
+      "args": "p_club uuid, p_event uuid, p_registration uuid, p_expected uuid, p_revision uuid, p_authorize boolean, p_confirm boolean, p_notice_version text, p_choice_revision text",
+      "hash": "acc0345fa6190845ffcf4e59e0bd9629",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portrait_choice_status_next",
+      "args": "p_club uuid, p_event uuid, p_registration uuid",
+      "hash": "20e3bab2de86cf2c8159a9e2d1b6dba2",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portrait_upload_next",
+      "args": "p_actor uuid, p_session uuid, p_club uuid, p_event uuid, p_registration uuid, p_grant uuid, p_expected uuid, p_request uuid, p_jpeg text",
+      "hash": "8b380c04508e90feae747884e296f6af",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portraits_read_next",
+      "args": "p_club uuid, p_event uuid, p_registrations uuid[], p_known jsonb",
+      "hash": "9658758ca32223a7837e839b91246b5c",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_consent_decide_v1",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer, p_policy_version text, p_approved boolean, p_print_copy boolean",
+      "hash": "75f48a1081907eb8218304c4854f6c0d",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_consent_decide_v2",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer, p_policy_version text, p_approved boolean, p_print_copy boolean, p_portrait_local boolean, p_portrait_policy_version text",
+      "hash": "249b735f25649d9022a87f59faf9c64d",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_consent_v1",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "1c68bbe3b5d757fc5cc0a37f346cc80e",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_consent_withdraw_v1",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer",
+      "hash": "0888c9c15cc914f6f69def4acb198a9f",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_portrait_availability_v2",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "382e31e83b8bf977b012e52518d87dc6",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_portrait_permission_record_v2",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer, p_policy text, p_document_ref uuid, p_signed_on date, p_confirm boolean",
+      "hash": "f151bab4e620b5352ad0297b0d72f377",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_portrait_permission_revoke_v2",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer",
+      "hash": "c31d4ada00af38f23b5ae5a497381aef",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_portrait_permission_status_v2",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "9daa56d03cddf39a92762f704358f213",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_roster_portrait_record_v1",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer, p_policy text, p_document_ref uuid, p_signed_on date, p_print_photo boolean, p_confirm boolean",
+      "hash": "10db4820643cbef8a1cf7b413ef763ba",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_card_roster_portrait_revoke_v1",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer",
+      "hash": "a1bff094bdef93d0731404b13ae764ea",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_activate_next",
+      "args": "p_club uuid, p_event uuid, p_confirm boolean, p_notice text",
+      "hash": "da5c0703e3c6d7162a78303002171eb2",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_cover_card_next",
+      "args": "p_club uuid, p_event uuid, p_known uuid",
+      "hash": "6ba326c27a0903bf8c8b99d213c4ec9d",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_list_next",
+      "args": "p_club uuid, p_event uuid",
+      "hash": "b7405ed13dec0362ee4c85852a975b19",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_policy_next",
+      "args": "p_club uuid, p_expected uuid, p_enable boolean, p_expires timestamp with time zone, p_confirm boolean",
+      "hash": "eb85669229f0bd374a23c3aaf2d377dc",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_policy_status_next",
+      "args": "p_club uuid",
+      "hash": "ced75514ee18c643eeef83d5f6a24f14",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_read_next",
+      "args": "p_club uuid, p_event uuid, p_slot integer, p_revision uuid",
+      "hash": "12db27512ee652e5c335f75dba2db6a2",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_remove_next",
+      "args": "p_club uuid, p_event uuid, p_slot integer, p_revision uuid",
+      "hash": "5f166369f9a00ddcbed39cc04de276bf",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_event_media_upload_next",
+      "args": "p_actor uuid, p_session uuid, p_club uuid, p_event uuid, p_slot integer, p_epoch uuid, p_expected uuid, p_request uuid, p_notice text, p_confirm boolean, p_jpeg text",
+      "hash": "3101d530c260922c6b537ef9f2b9548a",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_directory_web_portrait_remove_v1",
+      "args": "p_competitor uuid",
+      "hash": "56755e3b4f901660531be02a57ede26b",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_directory_web_portrait_save_v1",
+      "args": "p_actor uuid, p_session uuid, p_competitor uuid, p_publication_at timestamp with time zone, p_expected_revision uuid, p_jpeg text, p_consent_version text",
+      "hash": "dd379f0562ccaff282d63f4c9244a805",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_directory_web_portrait_status_v1",
+      "args": "p_competitor uuid",
+      "hash": "934ce20ae82952903e86e1f89d44f8d4",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_directory_web_portrait_v1",
+      "args": "p_slug text",
+      "hash": "12a7966ec040d4deb7d4c6bd26e0baa0",
+      "auth": true,
+      "anon": true
+    },
+    {
+      "proname": "kx_member_sport_enrollment_reuse_public_photo_20247",
+      "args": "p_club uuid, p_socio uuid, p_record uuid",
+      "hash": "60fe65844a88eb4aecff06f5d9620f33",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_native_scope_status_20247",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "2c9d1126684037df6d284224a93cf900",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_portrait_attest_20241",
+      "args": "p_club uuid, p_socio uuid, p_doc uuid, p_ref uuid, p_signed date, p_until date, p_confirm boolean",
+      "hash": "0589f0066704022a25a7ac09476720cd",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_portrait_holder_status_20241",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "e4df9b863a07233d3034c4d6b0358756",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_portrait_remove_20241",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "6b5b28d679a6cd9861fd56d3b9018e51",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_portrait_save_20241",
+      "args": "p_actor uuid, p_session uuid, p_club uuid, p_socio uuid, p_expected_revision uuid, p_jpeg text",
+      "hash": "29a7d94cd617f6b6740f1692ec34704a",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_portrait_status_20241",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "8dc9b1ff709eff0bdff967b551fd8641",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_public_extras_20241",
+      "args": "p_slug text",
+      "hash": "1c99b0a37aa7c3a79abd261a032c29c3",
+      "auth": true,
+      "anon": true
+    },
+    {
+      "proname": "kx_member_sport_public_extras_attest_20241",
+      "args": "p_club uuid, p_socio uuid, p_photo boolean, p_totals boolean, p_confirm boolean",
+      "hash": "3cac418b32db27e459f1b805ccb2c280",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_public_extras_revoke_20241",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "b2d409e43fe9d6c8a75d55ac0c820c39",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_public_set_20237",
+      "args": "p_club uuid, p_socio uuid, p_candidate uuid, p_candidate_revision bigint, p_publication_revision bigint, p_publish boolean, p_confirm boolean",
+      "hash": "782a9dc614dd1de81349f9980ae4273d",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_member_sport_public_status_20237",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "d9e370fd92411afd4d89672ee7e70633",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_sport_record_scopes_20236",
+      "args": "p_kind text, p_context uuid, p_athlete uuid, p_member uuid",
+      "hash": "f68b32ee7d61a9ef7c7d3c48b6a448fb",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_federation_directory_v200",
+      "args": "p_query text, p_limit integer",
+      "hash": "e5ed3623dd5c0e72573d4937a12fa2da",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "app_kombax_federation_license_documents_v200",
+      "args": "p_license_id uuid",
+      "hash": "8442a4610059c9dd7ca61e69a94c7d13",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_fighter_portrait_attest_20241",
+      "args": "p_club uuid, p_socio uuid, p_grant uuid, p_confirm boolean",
+      "hash": "c991393ac394a8fc30b9d05ade9ebd00",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_fighter_portrait_remove_20241",
+      "args": "p_grant uuid",
+      "hash": "b4750b94a5026936df8c6831ba61b4c5",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_fighter_portrait_save_20241",
+      "args": "p_actor uuid, p_session uuid, p_club uuid, p_socio uuid, p_grant uuid, p_publication_at timestamp with time zone, p_expected_revision uuid, p_jpeg text",
+      "hash": "fac59e3fab95e589612dec1c4003df05",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_club_fighter_portrait_status_20241",
+      "args": "p_club uuid, p_socio uuid",
+      "hash": "65cbf290284db26f4308630d8ceb1ffe",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_federation_directory_attest_v1",
+      "args": "p_fed uuid, p_competitor uuid, p_license uuid, p_reference uuid, p_signed date, p_until date, p_version text, p_confirm boolean",
+      "hash": "c40bcc8322b01ebe6228cf7137803b8d",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_federation_directory_mine_v1",
+      "args": "",
+      "hash": "f2bfe665e7b510395bb340d2c68240cf",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_federation_directory_publish_v1",
+      "args": "p_fed uuid, p_competitor uuid, p_license uuid, p_grant uuid, p_revision integer, p_weight numeric",
+      "hash": "6803f9cd0b1c40da96cc1995ccd1b9d8",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_federation_directory_revoke_v1",
+      "args": "p_grant uuid",
+      "hash": "b381ac6c221c5d62b7a885365673d252",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_federation_directory_roster_v1",
+      "args": "p_fed uuid, p_query text",
+      "hash": "5b378549d966e2a91edf0c7e1a41ff4e",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_federation_directory_status_v1",
+      "args": "p_fed uuid, p_competitor uuid, p_license uuid",
+      "hash": "1b02ca45c0f10f655ae79b8bb8d632f4",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_transport_enabled_v3",
+      "args": "",
+      "hash": "4e84d3a79f1137515f03665477c09f69",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portrait_choice_next",
+      "args": "p_club uuid, p_event uuid, p_registration uuid, p_expected uuid, p_revision uuid, p_authorize boolean, p_confirm boolean, p_notice_version text, p_choice_revision text",
+      "hash": "acc0345fa6190845ffcf4e59e0bd9629",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portrait_choice_status_next",
+      "args": "p_club uuid, p_event uuid, p_registration uuid",
+      "hash": "20e3bab2de86cf2c8159a9e2d1b6dba2",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portrait_upload_next",
+      "args": "p_actor uuid, p_session uuid, p_club uuid, p_event uuid, p_registration uuid, p_grant uuid, p_expected uuid, p_request uuid, p_jpeg text",
+      "hash": "8b380c04508e90feae747884e296f6af",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portraits_read_next",
+      "args": "p_club uuid, p_event uuid, p_registrations uuid[], p_known jsonb",
+      "hash": "9658758ca32223a7837e839b91246b5c",
+      "auth": true,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_attach_v1",
+      "args": "p_actor uuid, p_session uuid, p_card uuid, p_token uuid, p_revision timestamp with time zone, p_id uuid",
+      "hash": "a76f706bd37deed95f629ebbc57d8a5b",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_cleanup_candidates_v1",
+      "args": "p_limit integer",
+      "hash": "435721d5829ecf7fae43ac13600017ec",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_cleanup_confirm_v1",
+      "args": "p_id uuid",
+      "hash": "16fce04e6029be32fcae05177bed69a2",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_maintenance_begin_v2",
+      "args": "p_jti_hash text, p_expires_at timestamp with time zone",
+      "hash": "5bc8397ee22432e53470130d986e34f1",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_maintenance_finish_v2",
+      "args": "p_jti_hash text, p_purged integer, p_failed integer, p_probe_ok boolean",
+      "hash": "c3b1412866dfaf1a665091916a024bc1",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_read_v1",
+      "args": "p_actor uuid, p_session uuid, p_card uuid, p_token uuid, p_revision timestamp with time zone",
+      "hash": "7c2673d307412574d41f316f8259fe13",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_remove_v1",
+      "args": "p_actor uuid, p_session uuid, p_card uuid, p_token uuid, p_revision timestamp with time zone, p_expected uuid",
+      "hash": "30b7b65a905e0a8cceacbdf22271a0c8",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_reserve_epoch_v1",
+      "args": "p_actor uuid, p_session uuid, p_card uuid, p_token uuid, p_revision timestamp with time zone, p_request uuid, p_expected uuid, p_consent text, p_sha256 text, p_size integer, p_epoch uuid",
+      "hash": "75d281874b7d870907048665b154cfda",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_reserve_v1",
+      "args": "p_actor uuid, p_session uuid, p_card uuid, p_token uuid, p_revision timestamp with time zone, p_request uuid, p_expected uuid, p_consent text, p_sha256 text, p_size integer",
+      "hash": "2c56318f698298e531e0d9790989bc6a",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_save_epoch_v1",
+      "args": "p_actor uuid, p_session uuid, p_card uuid, p_token uuid, p_revision timestamp with time zone",
+      "hash": "878c17be6771b754714cf656b2e4b2f6",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_transport_enabled_v3",
+      "args": "",
+      "hash": "4e84d3a79f1137515f03665477c09f69",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_withdraw_account_v1",
+      "args": "p_actor uuid, p_session uuid",
+      "hash": "ca0a46ea6ded99ba4e186a94557f229b",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_sid_portrait_write_ready_v2",
+      "args": "",
+      "hash": "562a9dbe18ab780709a318f66f084f84",
+      "auth": false,
+      "anon": false
+    },
+    {
+      "proname": "kx_arena_portrait_choice_next",
+      "args": "p_club uuid, p_event uuid, p_registration uuid, p_expected uuid, p_revision uuid, p_authorize boolean, p_confirm boolean, p_notice_version text, p_choice_revision text",
+      "hash": "acc0345fa6190845ffcf4e59e0bd9629",
+      "auth": true
+    },
+    {
+      "proname": "kx_arena_portrait_upload_next",
+      "args": "p_actor uuid, p_session uuid, p_club uuid, p_event uuid, p_registration uuid, p_grant uuid, p_expected uuid, p_request uuid, p_jpeg text",
+      "hash": "8b380c04508e90feae747884e296f6af",
+      "auth": false
+    },
+    {
+      "proname": "kx_cc_portrait_remove_v1",
+      "args": "p_actor uuid, p_session uuid, p_club uuid, p_socio uuid, p_expected uuid",
+      "hash": "16df81f8d73518f06899e9393491691c",
+      "auth": false
+    },
+    {
+      "proname": "kx_club_card_photo_choice_withdraw_v2",
+      "args": "p_invitation_id uuid, p_scope text",
+      "hash": "1d4a9264c866ec85e6ff8a3dcb10b175",
+      "auth": true
+    },
+    {
+      "proname": "kx_club_card_photo_choices_mine_v2",
+      "args": "",
+      "hash": "bcba874ed793183a55614065453a2573",
+      "auth": true
+    },
+    {
+      "proname": "kx_club_card_portrait_permission_record_v2",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer, p_policy text, p_document_ref uuid, p_signed_on date, p_confirm boolean",
+      "hash": "f151bab4e620b5352ad0297b0d72f377",
+      "auth": true
+    },
+    {
+      "proname": "kx_club_card_portrait_permission_revoke_v2",
+      "args": "p_club uuid, p_socio uuid, p_expected_version integer",
+      "hash": "c31d4ada00af38f23b5ae5a497381aef",
+      "auth": true
+    }
+  ],
+  "aggregateActive": {
+    "clubPolicies": 0,
+    "clubEventActivations": 0,
+    "arenaActivations": 0
+  },
+  "edgeTransport": {
+    "clubEventMedia": {
+      "flag": "KX_CLUB_EVENT_MEDIA_UPLOAD_ENABLED",
+      "required": "true",
+      "configuredValue": "unverified; default OFF"
+    },
+    "arenaPortrait": {
+      "flag": "KX_ARENA_EVENT_PORTRAIT_UPLOAD_ENABLED",
+      "required": "true",
+      "configuredValue": "unverified; default OFF"
+    },
+    "sportId": {
+      "flag": "KX_ENABLE_SPORT_ID_PORTRAIT",
+      "readyRule": "not false AND backend transport gate AND authenticated edge prerequisites",
+      "configuredValue": "not inspected"
+    }
+  },
+  "sourceAge": {
+    "independentAccountMin": 16,
+    "publicSportsFiche": "adult verified gate, separate publication consent",
+    "juniorDirectory": "deferred",
+    "legacySocialMember": "legacy member Social actor predicate >=14 exists; not independent account or sports fiche permission, audit separately"
+  }
+}
