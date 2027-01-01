@@ -703,6 +703,7 @@
     "event_compliance_browser_widths": 4,
     "event_center_browser_widths": 4,
     "guest_arena_browser_widths": 5,
-    "full_release_suite": "pending at source freeze; final sealed report and CI separate"
+    "full_release_suite": "pending at source freeze; final sealed report and CI separate",
+    "documentary_guardian_rollover_regression": "Prior frozen CI and local failed at hardcoded 2027-01-01. Synthetic fixture now derives authoritative Madrid day, denies expired and >1-year boundary, confirms inclusive same-day then rollback, future approval. PGlite and native PG17.12 each PASS 74 checks /11 DTO. No production SQL or policy modified."
   }
 }

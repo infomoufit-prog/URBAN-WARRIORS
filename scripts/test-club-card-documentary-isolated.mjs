@@ -96,8 +96,15 @@ try{
  await as(adult);eq((await q(call('my_withdrawals',50,0))).total,1);
  await e('reset role');await e(fs.readFileSync(new URL('../supabase/deploy/core_2027_club_card_documentary_deactivation_REVIEW.sql',import.meta.url),'utf8'));await e('update kx_club_card_private.config set enabled=false');await as(adult);eq((await q(call('consent_withdraw',C,sA,1))).state,'revoked');
  await e('reset role;update kx_club_card_private.config set enabled=true,documentary_enabled=true');await as(mgr);eq((await q(verify(C,c.token))).valid,false);await deny(doc(C,sA,id(5006)));await deny(issue(C,sA,enA,3,id(5007),true));
- await as(guardian);const g=await q(call('guardian_request',C,sKid,id(5010)));await as(owner,'authenticated',uidSession(owner),'aal1');await deny(call('guardian_review',g.request_id,g.revision,'approve',id(5011),'2027-01-01',true));
- await as(owner);eq((await q(call('guardian_review',g.request_id,g.revision,'approve',id(5011),'2027-01-01',true))).state,'verified');
+ // Dates come from the same authoritative Madrid business-day clock used by
+ // the reviewed SQL. Test the real lower/upper boundaries; no wall-date fixture.
+ await e('reset role');const guardianDates=await q("select jsonb_build_object('today',kx_club_card_private.today()::text,'past',(kx_club_card_private.today()-1)::text,'future',(kx_club_card_private.today()+30)::text,'over',(kx_club_card_private.today()+interval '1 year'+interval '1 day')::date::text) v");
+ await as(guardian);const g=await q(call('guardian_request',C,sKid,id(5010)));await as(owner,'authenticated',uidSession(owner),'aal1');await deny(call('guardian_review',g.request_id,g.revision,'approve',id(5011),guardianDates.future,true));
+ await as(owner);await deny(call('guardian_review',g.request_id,g.revision,'approve',id(5011),guardianDates.past,true),/CLUB_CARD_GUARDIAN_EVIDENCE_REQUIRED/);await deny(call('guardian_review',g.request_id,g.revision,'approve',id(5011),guardianDates.over,true),/CLUB_CARD_GUARDIAN_EVIDENCE_REQUIRED/);
+ // Equality is intentionally permitted through the current Madrid day. Prove
+ // it without changing the persistent fixture, then issue normal future proof.
+ await e('begin');try{eq((await q(call('guardian_review',g.request_id,g.revision,'approve',id(5011),guardianDates.today,true))).state,'verified');}finally{await e('rollback');}
+ eq((await q(call('guardian_review',g.request_id,g.revision,'approve',id(5011),guardianDates.future,true))).state,'verified');
  await as(mgr);eq((await q(call('consent',C,sKid))).can_record_document,true);r=await q(doc(C,sKid,id(5012),true,false));eq(r.authorization_source,'club_document');eq(r.portrait_local_allowed,false);c=await q(issue(C,sKid,enKid,0,id(5013)));eq(c.card.portrait_local_allowed,false);
  await as(guardian);eq((await q(call('my_withdrawals',50,0))).total,1);eq((await q(call('consent_withdraw',C,sKid,1))).state,'revoked');await as(mgr);eq((await q(verify(C,c.token))).valid,false);await deny(doc(C,sKid,id(5014)));
  // Prior online objection and linkage loss remain ineligible.
