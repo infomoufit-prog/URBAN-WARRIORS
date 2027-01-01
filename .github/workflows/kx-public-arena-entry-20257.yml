@@ -1,13 +1,13 @@
-name: KOMBAX public Arena entry 20257 cumulative QA
+name: KOMBAX 20257 integrated review QA
 on:
   push:
-    branches: [review/integration-guest-arena-20257-20270101]
+    branches: [review/integration-guest-arena-20257-20270101, review/kx-20257-owner-arena-work-20270102]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   cumulative:
-    if: github.ref == 'refs/heads/review/integration-guest-arena-20257-20270101'
+    if: github.ref == 'refs/heads/review/integration-guest-arena-20257-20270101' || github.ref == 'refs/heads/review/kx-20257-owner-arena-work-20270102'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -60,6 +60,11 @@ jobs:
           node scripts/test-assist-arena-results-guide-20256.mjs
           node scripts/test-assist-club-event-media-guide-20256.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-public-arena-routes-20257-sql.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node review/owner-capability-enablement-20257/test-owner-commercial-operations.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-owner-platform-finance-review.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-owner-account-lookup-minimization-review.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-owner-qa-review-20257-isolated.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-event-compliance-diagnostic-20257-isolated.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-event-public-fight-visibility-20256-sql.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-event-public-linked-media-visibility-20256-sql.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-club-event-media-next-isolated.mjs
@@ -152,7 +157,7 @@ jobs:
           node scripts/verify-build-compatibility.mjs
           node scripts/i18n-r79-full-product-audit.mjs --strict
   browser:
-    if: github.ref == 'refs/heads/review/integration-guest-arena-20257-20270101'
+    if: github.ref == 'refs/heads/review/integration-guest-arena-20257-20270101' || github.ref == 'refs/heads/review/kx-20257-owner-arena-work-20270102'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -197,6 +202,12 @@ jobs:
           export KX_CHROMIUM="$KOMBAX_CHROMIUM_PATH"
           mkdir -p "$RUNNER_TEMP/kx-training-timer-demo" "$RUNNER_TEMP/kx-competition-timer-demo"
           node scripts/test-public-arena-entry-20257-browser.cjs
+          node scripts/test-owner-direct-benefit-browser.cjs
+          node scripts/test-owner-commercial-operations-browser.cjs
+          node scripts/test-owner-platform-finance-browser.cjs
+          node scripts/test-owner-account-index-route-browser.cjs
+          node scripts/test-owner-qa-review-20257-browser.cjs
+          node scripts/test-event-compliance-review-20257-browser.cjs
           node scripts/test-arena-display-browser.cjs
           node scripts/test-event-mesa-cover-visual-browser.cjs
           node scripts/test-arena-display-privacy-browser.cjs

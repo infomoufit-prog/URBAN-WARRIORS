@@ -3,15 +3,20 @@ import {ownerCommandCenterCopy as C} from '../i18n/owner-command-center-copy.js'
 import {esc} from '../core/utils.js';
 import {icon} from './icons.js';
 import {t} from '../i18n/index.js';
+import {ownerModularCopy as M} from '../i18n/owner-modular-copy.js';
 export const ownerHqUrl='https://kombax-hq-workspace.infomoufit.chatgpt.site';
 const groups=Object.freeze({
  overview:['owner-summary','owner-alerts','owner-pilot','owner-pilot-requests'],
- identities:['owner-clubs','owner-identities','owner-verifications','owner-professional-credentials','owner-sport-id','owner-club-card-guardians','owner-market-verifications'],
- business:['owner-showcase','owner-commercial','owner-plan-requests','owner-event-publication'],
+ identities:['owner-clubs','owner-organizations'],
+ people:['owner-identities','owner-accounts'],
+ verification:['owner-verifications','owner-event-compliance','owner-professional-credentials','owner-sport-id','owner-club-card-guardians','owner-market-verifications'],
+ business:['owner-capabilities','owner-plan-bonuses','owner-commercial','owner-event-publication','owner-showcase'],
+ finance:['owner-finance','owner-plan-requests'],
  intelligence:['owner-analytics','owner-ai-economy','owner-help-learning','owner-agents'],
- operations:['owner-operations','owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit','owner-technical']
+ operations:['owner-operations','owner-contracts','owner-team','owner-qa-review','owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit','owner-technical']
 });
-const groupIcons={overview:'activity',identities:'users',business:'wallet',intelligence:'sparkles',operations:'shieldCheck'};
+const groupIcons={overview:'activity',identities:'users',people:'user',verification:'shieldCheck',business:'wallet',finance:'wallet',intelligence:'sparkles',operations:'shieldCheck'};
+const descriptions={identities:'organizationsDesc',people:'peopleDesc',verification:'verificationDesc',business:'businessDesc',finance:'financeDesc'};
 const activeBySession=new WeakMap(),mounts=new WeakMap();
 // UTC date matches the daily aggregate collector. Unknown is never presented as zero or fresh.
 export function ownerAnalyticsFreshness(metrics,now=Date.now()){
@@ -48,27 +53,34 @@ export function mountOwnerCommandCenter(box,{session,build,valid=()=>true}={}){
  const hero=document.createElement('section');hero.className='kx-owner-command-hero';
  hero.innerHTML=`<div class="kx-owner-hero-copy"><span>${esc(C('eyebrow'))}</span><h2>${esc(C('title'))}</h2><p>${esc(C('subtitle'))}</p><small>BUILD ${esc(Number.isInteger(Number(build))?String(build):'—')}</small><div class="kx-owner-hero-quick"><button type="button" class="btn btn-ghost" data-owner-analytics-shortcut aria-controls="owner-analytics">${icon('activity',{size:17})} ${esc(C('analyticsShortcut'))}</button><button type="button" class="btn btn-ghost" data-owner-report-shortcut aria-controls="owner-analytics">${icon('clipboard',{size:17})} ${esc(AV('reports'))}</button></div></div><div class="kx-owner-hq-access" data-kx-owner-hq><div class="kx-owner-hq-logo">${icon('message',{size:24})}</div><div><h3>${esc(C('hqTitle'))}</h3><p>${esc(C('hqDesc'))}</p>${ownerHqLink({className:'btn btn-primary'})}<small>${esc(C('privateNote'))}</small></div></div>`;
  const tabs=document.createElement('nav');tabs.className='kx-owner-section-nav';tabs.setAttribute('aria-label',C('quick'));
- tabs.innerHTML=Object.keys(groups).map(key=>`<button type="button" class="kx-owner-section-tab" data-owner-group="${key}" aria-pressed="false">${icon(groupIcons[key],{size:20})}<span><strong>${esc(C(key))}</strong><small>${esc(C(key+'Desc'))}</small></span></button>`).join('');
+ tabs.innerHTML=Object.keys(groups).map(key=>`<button type="button" class="kx-owner-section-tab" data-owner-group="${key}" aria-pressed="false">${icon(groupIcons[key],{size:20})}<span><strong>${esc(M(key)||C(key))}</strong><small>${esc(descriptions[key]?M(descriptions[key]):C(key+'Desc'))}</small></span></button>`).join('');
  const legacy=box.querySelector(':scope > .kx-owner-control-nav');if(!legacy)return;
  box.insertBefore(hero,legacy);box.insertBefore(tabs,legacy);
  const sections=[...box.children].filter(el=>el.id&&ownerGroupForId(el.id));
+ const selectedByGroup=new Map();
+ // Create one compact sub-navigation for all existing sections; never mount a second copy.
+ legacy.replaceChildren();
+ for(const node of sections){const button=document.createElement('button');button.type='button';button.dataset.ownerJump=node.id;button.textContent=node.querySelector('h3')?.textContent?.trim()|| (node.id==='owner-summary'?M('overview'):node.id==='owner-analytics'?C('analyticsShortcut'):node.id);legacy.append(button);}
  const buttons=[...legacy.querySelectorAll('[data-owner-jump]')];
- const switchGroup=(key,{scroll=false}={})=>{
+ const switchGroup=(key,{scroll=false,target=null}={})=>{
   if(!valid()||!groups[key]||!box.isConnected)return false;
-  activeBySession.set(session,key);
-  for(const node of sections)node.hidden=ownerGroupForId(node.id)!==key;
-  const first=sections.find(node=>!node.hidden&&node.classList.contains('kx-platform-section'));if(first?.classList.contains('is-collapsed')){first.classList.remove('is-collapsed');const toggle=first.querySelector('[data-owner-section-toggle]');toggle?.setAttribute('aria-expanded','true');const label=toggle?.querySelector('span');if(label)label.textContent=t('common.actions.close');}
-  for(const button of buttons)button.hidden=ownerGroupForId(button.dataset.ownerJump)!==key;
+  const ids=groups[key].filter(id=>sections.some(node=>node.id===id));if(!ids.length)return false;
+  const chosen=ids.includes(target)?target:ids.includes(selectedByGroup.get(key))?selectedByGroup.get(key):ids[0];
+  selectedByGroup.set(key,chosen);activeBySession.set(session,key);
+  for(const node of sections)node.hidden=node.id!==chosen;
+  const first=sections.find(node=>node.id===chosen);if(first?.classList.contains('is-collapsed')){first.classList.remove('is-collapsed');const toggle=first.querySelector('[data-owner-section-toggle]');toggle?.setAttribute('aria-expanded','true');const label=toggle?.querySelector('span');if(label)label.textContent=t('common.actions.close');}
+  for(const button of buttons){button.hidden=ownerGroupForId(button.dataset.ownerJump)!==key;button.setAttribute('aria-pressed',String(button.dataset.ownerJump===chosen));}
   legacy.hidden=!buttons.some(button=>!button.hidden);
   for(const button of tabs.querySelectorAll('[data-owner-group]')){button.setAttribute('aria-pressed',String(button.dataset.ownerGroup===key));button.classList.toggle('is-active',button.dataset.ownerGroup===key);}
+  box.dispatchEvent(new CustomEvent('kx-owner-page',{detail:{id:chosen}}));
   if(scroll)tabs.scrollIntoView({block:'nearest',behavior:'smooth'});
   return true;
  };
  for(const button of tabs.querySelectorAll('[data-owner-group]'))button.addEventListener('click',()=>switchGroup(button.dataset.ownerGroup,{scroll:true}));
- const showAnalytics=(reports=false)=>{if(!switchGroup('intelligence'))return;const section=box.querySelector('#owner-analytics');if(!section)return;const panel=section.querySelector('#kx-owner-analytics-panel');for(const node of [section,panel].filter(Boolean)){node.classList.remove('is-collapsed');const toggle=node.querySelector(':scope > .section-title [data-owner-section-toggle]');toggle?.setAttribute('aria-expanded','true');const label=toggle?.querySelector('span');if(label)label.textContent=t('common.actions.close');}(reports?section.querySelector('.kx-owner-report-index')||section:section).scrollIntoView({block:'start',behavior:'smooth'});};
+ const showAnalytics=(reports=false)=>{if(!switchGroup('intelligence',{target:'owner-analytics'}))return;const section=box.querySelector('#owner-analytics');if(!section)return;const panel=section.querySelector('#kx-owner-analytics-panel');for(const node of [section,panel].filter(Boolean)){node.classList.remove('is-collapsed');const toggle=node.querySelector(':scope > .section-title [data-owner-section-toggle]');toggle?.setAttribute('aria-expanded','true');const label=toggle?.querySelector('span');if(label)label.textContent=t('common.actions.close');}(reports?section.querySelector('.kx-owner-report-index')||section:section).scrollIntoView({block:'start',behavior:'smooth'});};
  hero.querySelector('[data-owner-analytics-shortcut]')?.addEventListener('click',()=>showAnalytics());
  hero.querySelector('[data-owner-report-shortcut]')?.addEventListener('click',()=>showAnalytics(true));
  mounts.set(box,switchGroup);switchGroup(activeBySession.get(session)||'overview');
  return switchGroup;
 }
-export function revealOwnerGroupForSection(section){const box=section?.closest('#kx-platform-admin-body'),key=ownerGroupForId(section?.id);if(box&&key)mounts.get(box)?.(key);}
+export function revealOwnerGroupForSection(section){const box=section?.closest('#kx-platform-admin-body'),key=ownerGroupForId(section?.id);if(box&&key)mounts.get(box)?.(key,{target:section.id});}
