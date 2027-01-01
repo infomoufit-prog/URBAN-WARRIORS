@@ -485,7 +485,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR mesa cronometro asaltos ring interclub resultado provisional",
+      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR mesa cronometro asaltos ring interclub resultado provisional arena medallero foto",
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
@@ -497,7 +497,8 @@
         "El club con participación vigente puede preparar la propuesta de inscripción de su propio competidor adulto elegible. El titular revisa, confirma o retira desde su identidad deportiva; una propuesta no es alta ni licencia confirmada. La confirmación canónica mantiene la inscripción pendiente hasta que el responsable autorizado la revise. No se cobra ni se publica automáticamente.",
         "En control deportivo de revisión aislada, la cámara solo se activa por acción explícita. Escanea un QR de carnet y verifica con el servidor el evento, titular y consentimiento vigentes. Sin conexión no registra una llegada; el modo manual usa el mismo contrato. No se guarda imagen ni QR. La PWA instalada requiere comprobación física.",
         "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. En Mi Club → Eventos internos, abre el evento editable → Cronómetro de asaltos para usar el reloj local.",
-        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo."
+        "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
+        "Arena privada: medallero autorizado y retrato de evento voluntario, solo con sus permisos y habilitación."
       ],
       "rules": [
         "Los eventos son contenido del club; no sustituyen a las sesiones de entrenamiento.",
@@ -849,11 +850,12 @@
       "roles": [
         "alumno"
       ],
-      "keywords": "evento actividad competición fecha participación club",
+      "keywords": "evento actividad competición fecha participación club arena foto autorización",
       "steps": [
         "Abre Eventos.",
         "Consulta fecha, descripción y detalles disponibles.",
-        "Sigue las indicaciones del club cuando el evento requiera una acción o participación."
+        "Sigue las indicaciones del club cuando el evento requiera una acción o participación.",
+        "En tu inscripción, Foto en Arena privada permite elegir o retirar solo si el servidor autoriza; no es pública."
       ],
       "rules": [
         "Un evento no sustituye al horario habitual de clases.",
@@ -1245,7 +1247,7 @@
       "id": "profile-federation",
       "title": "Gestión de federación y licencias",
       "summary": "Gestión de federación y licencias",
-      "keywords": "federación federados licencias clubes vencimientos federación activación permisos licencias inscripciones recibidas inscritos evento club interconexión transmisión coordinar aval licencia consentimiento participación clubes evento federado inscripción delegada club licencias titular consentimiento publicación oficial emitir licencia federativa revisar licencia aprobar licencia",
+      "keywords": "federación federados licencias clubes vencimientos federación activación permisos licencias inscripciones recibidas inscritos evento club interconexión transmisión coordinar aval licencia consentimiento participación clubes evento federado inscripción delegada club licencias titular consentimiento publicación oficial emitir licencia federativa revisar licencia aprobar licencia medallero privado",
       "steps": [
         "Entra en Mi Federación.",
         "En Mi Federación usa los cinco accesos directos: Administración federativa, Mis federados, Licencias, Clubes afiliados y Finanzas de mi organización. Las demás herramientas (incluidos documentos, Social, Descubrir, Events y Showcase) están agrupadas en Más; algunos accesos requieren permisos adicionales.",
@@ -1262,7 +1264,8 @@
         "El carnet federativo privado es independiente de Sport ID, del carnet privado del club y de la ficha deportiva pública. En Mi Federación → Licencias → Carnet federativo, los gestores autorizados pueden emitir sobre una licencia v200 activa, verificada y vigente, editar dos colores y utilizar el logotipo de la federación. Titular: Mis licencias; alumno/tutor: Mi perfil. Imprime o guarda PDF con dos caras y QR de validez sin datos personales. La renovación depende de la licencia; revocación y cambios de fuente invalidan el QR. Si no hay licencia elegible, no se puede emitir. Para menores exige tutor legal verificado y autorización federativa específica.",
         "KOMBAX Sport ID físico es un único carnet personal por cuenta: Dirección y demás equipo del club, alumno, familiar/tutor, federación, marca, competidor, profesional y media pueden abrirlo desde su identidad autorizada. Nivel 1 autodeclarado con cuenta confirmada, 16 años cumplidos e identidad no espectador. Una cuenta exclusivamente Espectador no es elegible. El titular es la persona, no la entidad. Nivel 2/3 mantiene verificación Owner y el contexto personal activo. La privacidad de menores se conserva y no se crea un carnet adicional al cambiar de contexto.",
         "Abre el chatbot Assist y selecciona una tarea para preparar afiliaciones, licencias, inscripciones y coordinación, consultar resumen y proponer competiciones privadas. Confirma solo las tareas permitidas; las aprobaciones oficiales siguen en el formulario.",
-        "Mi Federación → Licencias: localiza la solicitud y abre Revisar licencia sólo si aparece con tu permiso. Revisar, aprobar o activar una licencia no equivale a proponer una tasa."
+        "Mi Federación → Licencias: localiza la solicitud y abre Revisar licencia sólo si aparece con tu permiso. Revisar, aprobar o activar una licencia no equivale a proponer una tasa.",
+        "Medallero privado en Competiciones y resultados: autorización exacta, si está habilitado; no palmarés público."
       ],
       "rules": [],
       "roles": [
@@ -1605,7 +1608,7 @@
       "summary": "Descubrir eventos y consultar entradas",
       "route": "kombax-events",
       "scope": "public",
-      "keywords": "events evento seminario ticket entrada comprar explorar mesa cronometro asaltos ring interclub resultado provisional",
+      "keywords": "events evento seminario ticket entrada comprar explorar mesa cronometro asaltos ring interclub resultado provisional arena resultados cartelera",
       "steps": [
         "Abre KOMBAX Events y busca el evento o seminario.",
         "Revisa organizador, lugar, fecha, condiciones y entradas disponibles.",
@@ -1614,7 +1617,8 @@
         "El ticket válido se presenta después de confirmar el pago o admisión gratuita autorizada. Un ticket DEMO, no verificado, cancelado o ya consumido no abre un QR utilizable. Mis entradas tiene acceso de cuenta, no comparte datos de otro espacio; cambiar contexto cierra el visor.",
         "En el área personal de Events abre Mis entradas y usa Ver o descargar PDF para guardar el ticket en tu dispositivo; el acceso se confirma en el servidor con su QR único. El grupo Consultas del evento aparece si el organizador lo ha abierto y puedes unirte voluntariamente con cuenta adulta elegible; también se accede desde Mensajería.",
         "En KOMBAX Events, junto a Explorar eventos, abre Training Timer · uso libre sin cuenta ni datos de evento. No registra resultados.",
-        "Mesa de combate profesional y reloj de uso libre son herramientas distintas. Si la Mesa no está habilitada para eventos reales, se muestra un aviso y el reloj gratuito permanece disponible. Si se habilita, una cuenta consulta únicamente eventos autorizados; los resultados son provisionales y no se validan automáticamente."
+        "Mesa de combate profesional y reloj de uso libre son herramientas distintas. Si la Mesa no está habilitada para eventos reales, se muestra un aviso y el reloj gratuito permanece disponible. Si se habilita, una cuenta consulta únicamente eventos autorizados; los resultados son provisionales y no se validan automáticamente.",
+        "En Arena consulta resultados oficiales del evento; si la señal no está activa, actualiza normalmente."
       ],
       "source": {
         "file": "web/js/modules/kombax-events.js",
@@ -1634,7 +1638,7 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
@@ -1653,7 +1657,8 @@
         "Para acreditaciones de participantes, sólo el organizador autorizado: Events → Mis Eventos → Centro → Participantes → Verificar acreditación si la verificación manual está habilitada y la inscripción es aceptada. No equivale a control de entradas, pesaje, llegada o resultados. Si no está habilitada, no se puede ofrecer como operativa.",
         "Si la Mesa está habilitada y tienes permiso para el evento, abre Events → Mesa de combate → evento autorizado → combate → Abrir cronómetro. También puedes abrir el reloj local desde Mis Eventos → Centro del evento → Cronómetro de asaltos.",
         "El cronómetro de competición utiliza preparación de 0–60 segundos, calentamiento opcional, 3×3 o 5×3, duración y descanso ajustables, campana, tono, doble campana, silbato o silencio. Es local: no inicia automáticamente, no guarda el resultado oficial ni incluye series de entrenamiento. La vista grande muestra el reloj en el mismo dispositivo.",
-        "En Mis Eventos → Centro del evento, la entrada a Entradas y Ticketing es única; la lista de activación conserva su estado sin duplicar la acción. El control deportivo y la acreditación siguen independientes de la venta de entradas."
+        "En Mis Eventos → Centro del evento, la entrada a Entradas y Ticketing es única; la lista de activación conserva su estado sin duplicar la acción. El control deportivo y la acreditación siguen independientes de la venta de entradas.",
+        "Medallero privado: solo el organizador autorizado, desde Mis Eventos → Centro, si está habilitado."
       ],
       "source": {
         "file": "web/js/modules/managed-profile-hub.js",

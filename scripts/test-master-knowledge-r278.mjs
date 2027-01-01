@@ -137,12 +137,12 @@ const elapsedGuide=usageHelpContent('Horarios, sesiones y check-in',{},'es',{kin
 // contexts; merely listing guide IDs is not enough. Review-only instructions never
 // confer access or label a win as a medal. The provider budget remains unchanged.
 const arenaCases=[
- ['KOMBAX Arena: cartelera y resultados públicos',{kind:'public'},/Realtime está preparada pero no activa/],
- ['Medallero privado del organizador',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/no disponible hasta activación/],
+ ['KOMBAX Arena: cartelera y resultados públicos',{kind:'public'},/Realtime requiere habilitación real del servicio/],
+ ['Medallero privado del organizador',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/disponible solo con activación real/],
  ['Medallero privado del club',{kind:'club',type:'club',role:'direccion',verified:true,paid:true,userId:'qa'},/una victoria no es una medalla/],
- ['Medallero privado federativo y consulta afiliada',{kind:'profile',type:'federacion',verified:true,paid:true,userId:'qa'},/no está disponible hasta activación/],
+ ['Medallero privado federativo y consulta afiliada',{kind:'profile',type:'federacion',verified:true,paid:true,userId:'qa'},/solo si el servidor lo activa/],
  ['Foto de participante en Arena privada del club',{kind:'club',type:'club',role:'direccion',paid:true,userId:'qa'},/Solo Dirección o Secretaría/],
- ['Autorizar o retirar mi foto en Arena privada',{kind:'club',type:'club',role:'alumno',userId:'qa'},/aún no activa/]
+ ['Autorizar o retirar mi foto en Arena privada',{kind:'club',type:'club',role:'alumno',userId:'qa'},/disponible solo si el servidor autoriza/]
 ];
 for(const [query,audience,condition] of arenaCases){const entries=review50Source(query,audience);const exact=entries.find(x=>x.title===query);ok(exact&&condition.test(JSON.stringify(exact)),'actual scoped Arena review answer '+query);}
 for(const [query] of arenaCases.slice(1))for(const audience of [{kind:'public'},{kind:'profile',type:'espectador',verified:false,paid:false,userId:'qa'}])ok(!review50Source(query,audience).some(x=>x.title===query),'private Arena topic not offered to visitor/spectator '+query);

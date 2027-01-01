@@ -3086,7 +3086,7 @@
       "keywords": "arena cartelera resultados oficiales actualización pantalla marcador público",
       "meaning": "Arena pública consulta únicamente la cartelera y resultados oficiales autorizados del evento. No es una mesa de edición ni un medallero oficial.",
       "steps": [
-        "Explora Events y abre un evento público con cartelera Arena. Busca por peleador, club o ring; puedes actualizar manualmente y la vista consulta cada diez segundos. La señal Realtime está preparada pero no activa; si falla, continúa la consulta autorizada. Pantalla completa solo en la vista pública."
+        "Explora Events y abre un evento público con cartelera Arena. Busca por peleador, club o ring; puedes actualizar manualmente y la vista consulta cada diez segundos. La señal Realtime requiere habilitación real del servicio; si no está activa o falla, continúa la consulta autorizada. Pantalla completa solo en la vista pública."
       ],
       "checks": [
         "No interpretar victoria por club como medalla, no prometer actualización inmediata ni acceso a eventos privados."
@@ -3110,7 +3110,7 @@
       "guide_id": "events-create",
       "title": "Medallero privado del organizador",
       "keywords": "medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
-      "meaning": "Medallero privado en revisión, no disponible hasta activación y autorización exactas. El premio se otorga expresamente; una victoria no es una medalla.",
+      "meaning": "Medallero privado disponible solo con activación real y autorización exactas; si el servidor no lo habilita, no disponible. El premio se otorga expresamente; una victoria no es una medalla.",
       "steps": [
         "Cuando esté habilitado y seas el organizador autorizado: Events → Mis eventos → Centro → Medallero privado. Otorga sobre el acta oficial vigente y el inscrito elegible; revisa y confirma. Tras cierre no se otorga ni corrige; se puede revocar solo con permiso.",
         "Club afiliado: Mi Club → Mis federaciones → Competiciones y resultados → evento autorizado → Medallero privado; solo consulta sus inscritos, si están habilitadas las capacidades independientes."
@@ -3137,7 +3137,7 @@
       "guide_id": "events",
       "title": "Medallero privado del club",
       "keywords": "medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
-      "meaning": "Medallero privado en revisión, no disponible hasta activación y autorización exactas. El premio se otorga expresamente; una victoria no es una medalla.",
+      "meaning": "Medallero privado disponible solo con activación real y autorización exactas; si el servidor no lo habilita, no disponible. El premio se otorga expresamente; una victoria no es una medalla.",
       "steps": [
         "Cuando esté habilitado y seas el organizador autorizado: Events → Mis eventos → Centro → Medallero privado. Otorga sobre el acta oficial vigente y el inscrito elegible; revisa y confirma. Tras cierre no se otorga ni corrige; se puede revocar solo con permiso.",
         "Club afiliado: Mi Club → Mis federaciones → Competiciones y resultados → evento autorizado → Medallero privado; solo consulta sus inscritos, si están habilitadas las capacidades independientes."
@@ -3164,7 +3164,7 @@
       "guide_id": "profile-federation",
       "title": "Medallero privado federativo y consulta afiliada",
       "keywords": "medallero federación medallas afiliación premios acta oficial título cinturón",
-      "meaning": "Medallero privado federativo en revisión: no está disponible hasta activación. La procedencia federativa es histórica y exige autoridad exacta en la emisión.",
+      "meaning": "Medallero privado federativo disponible solo si el servidor lo activa y autoriza el ámbito exacto. La procedencia federativa es histórica y exige autoridad exacta en la emisión.",
       "steps": [
         "Cuando esté habilitado: Federación → Competiciones y resultados → evento organizado → Medallero privado; concesión expresa desde acta oficial exacta. Título/cinturón requiere declaración previa y una capacidad independiente. Club afiliado, vía Mis federaciones, consulta solo sus inscritos autorizados."
       ],
@@ -3190,7 +3190,7 @@
       "guide_id": "events",
       "title": "Foto de participante en Arena privada del club",
       "keywords": "foto arena privada evento cartelera iniciales autorización retrato plantilla gestor",
-      "meaning": "Foto privada de Arena en revisión, no disponible hasta activaciones específicas. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto ya existente y consentida para ese evento.",
+      "meaning": "Foto privada de Arena disponible solo con activaciones específicas, autorización de origen y consentimiento vigente. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto ya existente y consentida para ese evento.",
       "steps": [
         "En Mi Club → Eventos internos → Cartelera → KOMBAX Arena, solo aparece el retrato cuando existe fuente privada válida, inscripción confirmada y autorización voluntaria vigente del titular para ese evento. Si no, aparecen iniciales. Retirar o expirar elimina el retrato de la vista."
       ],
@@ -3216,7 +3216,7 @@
       "guide_id": "member-events",
       "title": "Autorizar o retirar mi foto en Arena privada",
       "keywords": "mi foto arena privada autorización evento titular retirar consentimiento inscripción",
-      "meaning": "Elección voluntaria del titular adulto vinculado, en revisión y aún no activa. Solo para su inscripción confirmada y un evento exacto.",
+      "meaning": "Elección voluntaria del titular adulto vinculado, disponible solo si el servidor autoriza el evento y la operación. Solo para su inscripción confirmada y un evento exacto.",
       "steps": [
         "Cuando esté habilitado: Mi Club → Eventos internos → tu inscripción confirmada → Foto en Arena privada. Revisa el aviso, elige expresamente autorizar o retirar. Se usan únicamente fotos privadas ya autorizadas y almacenadas; si no hay permiso, aparecen iniciales. La retirada no cancela la inscripción."
       ],

@@ -66,6 +66,11 @@
   # Use the actual isolated Netlify preview origin; production Supabase remains forbidden.
   command = "KX_TEST_WEB_URL=\"$DEPLOY_PRIME_URL\" npm run release:build"
 [context.production.environment]
+# Arena 20255 conditional UI/transport only. Server gates, private source consent and physical acceptance stay independent; no effect until authorized deployment.
+KX_ENABLE_ARENA_REALTIME_PRODUCTION = "true"
+KX_ENABLE_ARENA_AWARDS_20255_PRODUCTION = "true"
+KX_ENABLE_ARENA_PRIVATE_PORTRAIT_NEXT_PRODUCTION = "true"
+KX_ENABLE_ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT_PRODUCTION = "true"
 # 20249: client manual/private features, independently gated by reviewed, explicitly authorized server rollout.
 KX_ENABLE_FAMILY_CARD_20249_PRODUCTION = "true"
 KX_ENABLE_INTERCLUB_PRIVATE_20249_PRODUCTION = "true"

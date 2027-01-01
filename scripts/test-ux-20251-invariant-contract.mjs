@@ -18,7 +18,14 @@ for(const file of ['web/config.js','dist/config.js','android/app/src/main/assets
  for(const [key,value] of Object.entries(base.capabilities))eq(v.release.backendCapabilities[key],value,file+' '+key+' default unchanged');
  for(const name of arenaGates)eq(v.release.backendCapabilities[name],false,file+' '+name+' default hard OFF');
 }
-for(const [file,digest] of Object.entries(base.guardFiles))eq(sha(await fs.readFile(path.join(root,file))),file==='scripts/production-artifact.mjs'?'4581f767c163d21baf7b7fe6c64cad246bd1417037bab690f37b8bee0d5d23a9':digest,file+' exact original policy or explicit Arena hard-OFF additions');
+for(const [file,digest] of Object.entries(base.guardFiles)){
+ const raw=await fs.readFile(path.join(root,file));
+ if(file==='netlify.toml'){
+  const block='# Arena 20255 conditional UI/transport only. Server gates, private source consent and physical acceptance stay independent; no effect until authorized deployment.\n'+['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].map(n=>'KX_ENABLE_'+n+'_PRODUCTION = "true"\n').join('');
+  const toml=raw.toString('utf8');eq(toml.split('[context.production.environment]\n'+block).length,2,'one exact Arena-only production opt-in block');eq(sha(toml.replace(block,'')),digest,'all previous Netlify settings byte-exact');
+  eq(sha(raw),'4d0e8bb1f78f23a04ae09b067b188b43b6b72433c99686e35744394c3282d97b','exact reviewed Netlify Arena opt-ins only');
+ }else eq(sha(raw),file==='scripts/production-artifact.mjs'?'70615da25b64db4bddd7514930f2c4aa94a058b5603519dd0de6bb9ecac0bc95':digest,file+' exact original policy or reviewed conditional Arena opt-ins');
+}
 // The 20253 correction authorizes exactly three new isolated finance review SQL files,
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
 // of every one of the original 1066 files; only these exact paths/hashes may be added.
@@ -57,4 +64,4 @@ for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','f
  if(mode==='normal')for(const n of base.independent){eq(cfg.release.backendCapabilities[n],false,n+' independent default OFF');eq(apk.release.backendCapabilities[n],false,n+' independent default OFF APK');}
  if(env.CONTEXT==='production')assert.match(releasePermissionsPolicy(cfg,e),/camera=\(\)/);
 }
-console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253 and Arena review SQL additions; all 110 original default capabilities and four new hard-OFF Arena gates preserved; no production camera');
+console.log('PASS '+count+' UX-only invariants: 20250 policy/config and all 1066 original SQL unchanged; only exact 20253 and Arena review SQL additions; all 110 original default capabilities and four new Arena default-OFF, spoof denied and explicit production-only opt-ins preserved; no production camera');

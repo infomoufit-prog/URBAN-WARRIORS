@@ -37,7 +37,8 @@ export function releaseConfig(config,env){
  next.release.backendCapabilities.federationAwards20250=false;
  // Class routines remain review-only. Neither preview nor production env can enable this contract.
  next.release.backendCapabilities.classTimerRoutineNext=false;
- // Arena review-only: no deploy environment may enable these independent contracts.
+ // Arena source defaults and forged config never grant a capability. Explicit
+ // production-only opt-ins are evaluated below after existing dependencies.
  for(const name of arenaReviewGates)next.release.backendCapabilities[name]=false;
  // 20247: this new validation decision remains independent of publication and age eligibility.
  next.release.backendCapabilities.privateClubCardIdentification20248=fedFlag('PRIVATE_CLUB_CARD_IDENTIFICATION_20248')&&next.release.backendCapabilities.privateClubCards===true;
@@ -50,6 +51,17 @@ export function releaseConfig(config,env){
  next.release.backendCapabilities.memberSportPortrait20241=fedFlag('MEMBER_SPORT_PORTRAIT_20241')&&next.release.backendCapabilities.memberSportPortraitWithdrawals20241===true&&next.release.backendCapabilities.memberSportRecord20237===true;
  next.release.backendCapabilities.memberSportPublicExtras20241=fedFlag('MEMBER_SPORT_PUBLIC_EXTRAS_20241')&&next.release.backendCapabilities.memberSportPortrait20241===true&&next.release.backendCapabilities.memberSportPublication20237===true;
  next.release.backendCapabilities.clubFighterPortrait20241=fedFlag('CLUB_FIGHTER_PORTRAIT_20241')&&next.release.backendCapabilities.directoryWebPortrait===true&&next.release.backendCapabilities.clubFighterDelegation20220===true;
+ // Reviewed Arena web pilot eligibility: exact production hosting context only.
+ // These are UI/transport switches, never server authorization or consent.
+ const arenaProduction=Boolean(productionSite&&next.supabase?.enabled===true&&env.NETLIFY==='true'&&env.BRANCH==='main'&&env.URL==='https://kombax.es');
+ const arenaOpt=name=>arenaProduction&&env['KX_ENABLE_'+name+'_PRODUCTION']==='true';
+ const ac=next.release.backendCapabilities;
+ ac.arenaRealtime=Boolean(arenaOpt('ARENA_REALTIME')&&ac.publicEventsExplorer&&ac.eventWorkspace);
+ ac.arenaAwards20255=Boolean(arenaOpt('ARENA_AWARDS_20255')&&ac.eventWorkspace&&ac.eventOps20235);
+ // Withdrawal is intentionally independent of a current grant/source gate; the
+ // exact holder/registration and prior consent are verified by the RPC.
+ ac.arenaPrivatePortraitWithdrawalsNext=Boolean(arenaOpt('ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'));
+ ac.arenaPrivatePortraitNext=Boolean(arenaOpt('ARENA_PRIVATE_PORTRAIT_NEXT')&&ac.arenaPrivatePortraitWithdrawalsNext&&ac.eventWorkspace&&ac.memberSportRecord20237&&ac.memberSportPortrait20241);
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }

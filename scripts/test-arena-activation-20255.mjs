@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {releaseConfig,androidArtifactConfig,releasePermissionsPolicy} from './production-artifact.mjs';
+const c={window:{}};vm.runInNewContext(readFileSync('web/config.js','utf8'),c);const raw=c.window.UW_CONFIG;
+const gates=['arenaRealtime','arenaAwards20255','arenaPrivatePortraitNext','arenaPrivatePortraitWithdrawalsNext'];
+const envKeys=['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].map(s=>'KX_ENABLE_'+s+'_PRODUCTION');
+const toml=readFileSync('netlify.toml','utf8');const production=toml.split('[context.production.environment]\n')[1];
+const values=Object.fromEntries([...production.matchAll(/^[ \t]*(KX_ENABLE_\w+) = "([^"]+)"$/gm)].map(x=>[x[1],x[2]]));
+const prod={...values,CONTEXT:'production',NETLIFY:'true',BRANCH:'main',URL:'https://kombax.es',DEPLOY_PRIME_URL:'https://kombax.es'};
+assert.equal(Object.keys(values).length,79,'75 existing + four reviewed Arena UI opt-ins');for(const k of envKeys)assert.equal(values[k],'true');
+const forged=structuredClone(raw);for(const n of gates){assert.equal(raw.release.backendCapabilities[n],false);forged.release.backendCapabilities[n]=true;}
+let n=0;const eq=(a,b,m)=>{assert.deepEqual(a,b,m);n++};const only=(x,expect)=>eq(gates.map(k=>x.release.backendCapabilities[k]),expect,'exact Arena output');const off=[false,false,false,false],on=[true,true,true,true];
+const authorized=releaseConfig(raw,prod);only(authorized,on);only(androidArtifactConfig(authorized,prod),off);
+const noEnv={...prod};for(const k of envKeys)delete noEnv[k];const prior=releaseConfig(raw,noEnv);only(prior,off);only(releaseConfig(forged,noEnv),off);
+const sansArena=x=>{const y=structuredClone(x);for(const k of gates)delete y.release.backendCapabilities[k];return y;};eq(sansArena(authorized),sansArena(prior),'no changes to previous production config or flags');eq(releasePermissionsPolicy(authorized,prod),releasePermissionsPolicy(prior,noEnv),'no camera or media expansion');
+for(const bad of [{BRANCH:'review/test'},{NETLIFY:'false'},{URL:'https://staging.invalid'},{URL:'https://www.kombax.es'},{CONTEXT:'local'}])only(releaseConfig(forged,{...prod,...bad}),off);
+for(const mutate of [x=>x.supabase.url='https://isolate.supabase.co',x=>x.supabase.enabled=false,x=>x.release.webUrl='https://staging.invalid']){const broken=structuredClone(forged);mutate(broken);only(releaseConfig(broken,prod),off);}
+for(const CONTEXT of ['deploy-preview','branch-deploy']){const env={...prod,CONTEXT,KX_TEST_SUPABASE_URL:'https://isolate.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};for(const k of envKeys)env[k.replace('_PRODUCTION','_PREVIEW')]='true';const x=releaseConfig(forged,env);only(x,off);only(androidArtifactConfig(x,env),off);only(androidArtifactConfig(forged,env),off);}
+only(androidArtifactConfig(forged,prod),off);
+const missing=(key,expect)=>only(releaseConfig(raw,{...prod,[key]:'false'}),expect);
+missing('KX_ENABLE_PUBLIC_EVENTS_PRODUCTION',[false,true,true,true]);
+missing('KX_ENABLE_EVENT_WORKSPACE_PRODUCTION',[false,false,false,true]);
+missing('KX_ENABLE_EVENT_STAFF_20235_PRODUCTION',[true,false,true,true]);
+missing('KX_ENABLE_MEMBER_SPORT_RECORD_20237_PRODUCTION',[true,true,false,true]);
+missing('KX_ENABLE_MEMBER_SPORT_PORTRAIT_20241_PRODUCTION',[true,true,false,true]);
+missing('KX_ENABLE_MEMBER_SPORT_PORTRAIT_WITHDRAWALS_20241_PRODUCTION',[true,true,false,true]);
+missing(envKeys[0],[false,true,true,true]);missing(envKeys[1],[true,false,true,true]);missing(envKeys[2],[true,true,false,true]);missing(envKeys[3],[true,true,false,false]);
+for(const k of ['eventFightDeskHistory20250','eventFightDeskRing20250','federationCompetitionScope20250','federationAwards20250','classTimerRoutineNext','federationPortraitManage20250','federationSportPortrait20250'])eq(authorized.release.backendCapabilities[k],false,k+' remains independently OFF');
+console.log('PASS '+n+' Arena activation-ready artifact checks: exact host, production context and four opt-ins, disabled raw config/preview/APK, dependencies, independent withdrawal, prior gates and policy unchanged');
+if(process.argv.includes('--artifact')){
+ const parse=file=>{const c={window:{}};vm.runInNewContext(readFileSync(file,'utf8'),c);return c.window.UW_CONFIG;};
+ const web=parse('publish/config.js'),native=parse('android/app/src/main/assets/www/config.js');
+ only(web,on);only(native,off);
+ eq(sansArena(web),sansArena(authorized),'exact generated production web config');
+ eq(sansArena(native),sansArena(authorized),'Android differs only in the four Arena review gates');
+ const headers=readFileSync('publish/_headers','utf8');assert.ok(headers.includes("connect-src 'self' https://poggsobhtutbuagjiydc.supabase.co wss://poggsobhtutbuagjiydc.supabase.co;"));assert.ok(headers.includes('Permissions-Policy: '+releasePermissionsPolicy(authorized,prod)));
+ console.log('PASS production output actual config/Android mirrors, exact approved CSP websocket host, existing permissions unchanged');
+}

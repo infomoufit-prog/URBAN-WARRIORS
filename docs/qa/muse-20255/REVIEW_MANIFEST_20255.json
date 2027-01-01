@@ -9,14 +9,14 @@
     "medal": "0b5aee633e6db2815ee8444a1d52bfbd0342a07e",
     "portrait": "78cb74cdc880129c586cc7c27b6af8027657074c"
   },
-  "scope": "Review-only Arena signal, private explicit awards, event-scoped private portrait and holder withdrawal. Combined stronger account/actor context guard. Four new client gates hard OFF in every artifact, previous permissions unchanged. No production migration/deploy, no actual Realtime service, no physical camera/PWA or real consent certification. Operational prerequisites and separate GO in ARENA_OPERATOR_PLAN_20255.md. Original six supplied WAV mirrors exact, local files/external links unchanged.",
+  "scope": "Activation-ready review-only Arena: exact production web host and four explicit opt-ins (no policy changes to prior 75 variables or 110 capability defaults), source/default/preview/APK remain OFF, backend gates and exact event/consent/role independent; no production deployment or activation until CEO approval and runtime/physical acceptance. Existing R272 fallback and Edge catalog byte-identical with compact conditional guidance; detailed six supplemental routes preserve 7000 context budget. Original six supplied WAV mirrored exact.",
   "local_review_evidence": {
-    "invariant_checks": 534,
+    "invariant_checks": 536,
     "original_sql_exact": 1066,
     "previous_review_sql_exact": 5,
     "new_review_sql_exact": 7,
     "immutable_default_capabilities": 110,
-    "new_arena_gates_hard_off": 4,
+    "new_arena_gates_hard_off": "source/preview/APK/raw forged; web exact production opt-in only",
     "r79_candidates": 5396,
     "r79_unresolved": 0,
     "knowledge_checks": 3740,
@@ -35,7 +35,14 @@
     "integrated_browser_suites": 8,
     "integrated_browser_log_sha256": "4b9b5133be3af074e86571fea15f08c8a55da9ce3fcff352bddea0f366cecc63",
     "integrated_browser_pass_lines": 30,
-    "full_exact_ci_production_build": "pending exact final tree; no release authorized"
+    "full_exact_ci_production_build": "pending final exact successor; no release authorized",
+    "activation_mapping_checks": 38,
+    "original_toml_production_env": 75,
+    "review_production_env": 79,
+    "navigation_catalog_parity_checks": 47,
+    "full_local_cumulative_pre_build_commands": 86,
+    "full_local_cumulative_pre_build_log_sha256": "8efd394b723b84a097ce362dd4e3e9d277f0cd582c7a97b3addc23946c65b11a",
+    "focused_browser_log_sha256": "2bfc42c999a0a93962cc7efcf5a6e20a1d3fdb0a90c7da8b01fd8bb46b37731a"
   },
   "edge_source_closures": {
     "health": [
@@ -53,8 +60,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "973ab7bacaa8aed3b6b84668b0a3d32937cce429c0d56f970498658f9a1c14e0",
-        "git_blob": "cd19b090c995c09444180f60b931e5daa550c0db"
+        "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
+        "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -83,8 +90,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "bb4baa12f1f22e3e71af1bdea6346e63c450e9933c198ab8df8b31c0aaa71794",
-        "git_blob": "2a3c89e00a5f3255101f085c61b8cec6df7c8529"
+        "sha256": "2f2541e4733ae93cb6ec270e996c53769435b840bae62e116a61e50246e396ef",
+        "git_blob": "8022c7483519fed47e4ce3faa85d748eb2c3c1b3"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -120,8 +127,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "973ab7bacaa8aed3b6b84668b0a3d32937cce429c0d56f970498658f9a1c14e0",
-        "git_blob": "cd19b090c995c09444180f60b931e5daa550c0db"
+        "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
+        "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -150,8 +157,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "bb4baa12f1f22e3e71af1bdea6346e63c450e9933c198ab8df8b31c0aaa71794",
-        "git_blob": "2a3c89e00a5f3255101f085c61b8cec6df7c8529"
+        "sha256": "2f2541e4733ae93cb6ec270e996c53769435b840bae62e116a61e50246e396ef",
+        "git_blob": "8022c7483519fed47e4ce3faa85d748eb2c3c1b3"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -218,6 +225,11 @@
   },
   "changed_files": [
     {
+      "path": ".github/workflows/kx-arena-activation-20255.yml",
+      "sha256": "23bc19753cc45b71d70130a90df0a3b6cf9edcc119303c0a0453c44e6573c922",
+      "git_blob": "8c5baaba08aaf045602de92b1e8cb3632e1f2f4e"
+    },
+    {
       "path": ".github/workflows/kx-arena-integration-20255.yml",
       "sha256": "0c458c6626e74fa102d7f7766d5ce53e067c155228ac7c97460a9201d222bfe0",
       "git_blob": "63bb45d42df1ae618d8dae2773d690678fee4fa8"
@@ -244,13 +256,13 @@
     },
     {
       "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
-      "sha256": "c90a1b98818d4e89b8f97aa02985f76860f7535cb95024b80646b9ec85ec6f5f",
-      "git_blob": "cb8270459981ad02bde971ebdd467635be20ac57"
+      "sha256": "9f6fce6538fd0c82ec2c23c729f749c7c866a55171ac9e085b8562118ff5fd4e",
+      "git_blob": "5a06a38a01f5a198d60595d0736fc73fe34bf8c9"
     },
     {
       "path": "android/app/src/main/assets/www/assets/guides/usage-help-r272.json",
-      "sha256": "99297c19ae1eb3883bcc619fd3262987af186cee76e40db879d25bcb069a7b14",
-      "git_blob": "b0cf4d27f8cfeb790272232964981f3d0a796ce1"
+      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
+      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
     },
     {
       "path": "android/app/src/main/assets/www/assets/training-timer/sounds/bocina.wav",
@@ -474,13 +486,13 @@
     },
     {
       "path": "dist/assets/guides/usage-help-master-r278.json",
-      "sha256": "c90a1b98818d4e89b8f97aa02985f76860f7535cb95024b80646b9ec85ec6f5f",
-      "git_blob": "cb8270459981ad02bde971ebdd467635be20ac57"
+      "sha256": "9f6fce6538fd0c82ec2c23c729f749c7c866a55171ac9e085b8562118ff5fd4e",
+      "git_blob": "5a06a38a01f5a198d60595d0736fc73fe34bf8c9"
     },
     {
       "path": "dist/assets/guides/usage-help-r272.json",
-      "sha256": "99297c19ae1eb3883bcc619fd3262987af186cee76e40db879d25bcb069a7b14",
-      "git_blob": "b0cf4d27f8cfeb790272232964981f3d0a796ce1"
+      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
+      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
     },
     {
       "path": "dist/assets/training-timer/sounds/bocina.wav",
@@ -709,8 +721,8 @@
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "87988d0779fa3f10ce1aa70f78f161e051dd15a8b64a8241e13c42a8bde1dfd1",
-      "git_blob": "57249689d226c05d73c91d5a939add31157d7f1a"
+      "sha256": "8dde29da217e715fa5821e47a025963972f2b5099f452cf2dc82f62061d0667e",
+      "git_blob": "cad692f160f57c20cc24b96b396978edd59632b1"
     },
     {
       "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
@@ -719,8 +731,8 @@
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "aa499eccb93ae6c17eaf9e81842b724b4ba0c048b1242cd5ea056682d886cab0",
-      "git_blob": "35b87e72fba2e539dfcec45e115d2f7a554e9028"
+      "sha256": "2e15853338ae2fe096cff579bb30bc96c52990e18cb910c0bb6bdb581380f5fe",
+      "git_blob": "677c5d0c4d26cb10523277df94c560b7a4ab88f3"
     },
     {
       "path": "docs/qa/muse-20253/SECRET_SCAN_20253.md",
@@ -749,8 +761,8 @@
     },
     {
       "path": "docs/qa/muse-20255/ARENA_OPERATOR_PLAN_20255.md",
-      "sha256": "bc3560a105c0dc595c13b429c993a3ecf5bb4b0cb8bf75b413a94450dbeb198e",
-      "git_blob": "91aa8fd5058084f6c98f68459604b34f29c3fbc0"
+      "sha256": "27fe2c2aa374e10328beec5c6edb9ece7a6e030e2c467878a8a07cfd0628cabf",
+      "git_blob": "cf2f89f72879b77193483651dba9c72d98b02b21"
     },
     {
       "path": "docs/review/arena-private-portrait-next_DISABLE.sql",
@@ -773,9 +785,14 @@
       "git_blob": "5f5bc0e4b35b6065f462186f7df4a73d1dd72570"
     },
     {
+      "path": "netlify.toml",
+      "sha256": "4d0e8bb1f78f23a04ae09b067b188b43b6b72433c99686e35744394c3282d97b",
+      "git_blob": "52dfd8530af6f015fe0fafcbb9342b9be65c7bf8"
+    },
+    {
       "path": "package.json",
-      "sha256": "353e20d186878f09c33884d0acade9c8d316b7bd9c3f32c4b4f09547662ba6ad",
-      "git_blob": "9f17fc1ad24a5055c93149eb31c023c5a9931965"
+      "sha256": "f31cc15b50a5086c5bb6bce05879683b05ba096a6775e24179aa7f70dcffe786",
+      "git_blob": "d3e9d3b0c18bbd97aeeab4bb99175fd8990c8cfd"
     },
     {
       "path": "review/arena-awards/README.md",
@@ -819,8 +836,13 @@
     },
     {
       "path": "scripts/production-artifact.mjs",
-      "sha256": "4581f767c163d21baf7b7fe6c64cad246bd1417037bab690f37b8bee0d5d23a9",
-      "git_blob": "6504db8b2cfe85464a877de452a509bb89af069c"
+      "sha256": "70615da25b64db4bddd7514930f2c4aa94a058b5603519dd0de6bb9ecac0bc95",
+      "git_blob": "ad023abfddae3a7c7d60493759e855d30fc0d8a6"
+    },
+    {
+      "path": "scripts/test-arena-activation-20255.mjs",
+      "sha256": "9cd9a288c86fde592df83dd5282e0a36400e05c9759be1d46d2490e2d5e8d005",
+      "git_blob": "4864367b33682a125d101a550771a8b13a610aa4"
     },
     {
       "path": "scripts/test-arena-board-browser.cjs",
@@ -899,8 +921,8 @@
     },
     {
       "path": "scripts/test-master-knowledge-r278.mjs",
-      "sha256": "235d27107d7bbe036c7d4205fa452d80a26de60ec3b72a867466d2a6843d0b21",
-      "git_blob": "beb9de82fc7d9365b5fd76c1a5686094b5677aa4"
+      "sha256": "ff5f8770d6d90aef0c6bc45dd14316b5f191ab00ba5a600f381f44c6911730b9",
+      "git_blob": "74835cbd1121f5ea406e56e68478ee88c0846339"
     },
     {
       "path": "scripts/test-navigation-help-r272.mjs",
@@ -934,8 +956,8 @@
     },
     {
       "path": "scripts/test-ux-20251-invariant-contract.mjs",
-      "sha256": "2dbba536a701501aef25819054563003656a75836afb743dc7a1515e28e7205d",
-      "git_blob": "597181d2a7b592a2add0b1b7f950fa159d84fed1"
+      "sha256": "5bc5a912e1209afcbcfde4a80080e6242ae2023f6ecf43a6ac6c9d2cdb4172e8",
+      "git_blob": "d9b0d7ac3371984d0c620062269da1dc3e5b0a05"
     },
     {
       "path": "supabase/deploy/core_2027_arena_realtime_PREFLIGHT.sql",
@@ -949,8 +971,8 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "973ab7bacaa8aed3b6b84668b0a3d32937cce429c0d56f970498658f9a1c14e0",
-      "git_blob": "cd19b090c995c09444180f60b931e5daa550c0db"
+      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
+      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
     },
     {
       "path": "supabase/functions/_shared/usage-help-master-r278.json",
@@ -959,8 +981,8 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-      "sha256": "bb4baa12f1f22e3e71af1bdea6346e63c450e9933c198ab8df8b31c0aaa71794",
-      "git_blob": "2a3c89e00a5f3255101f085c61b8cec6df7c8529"
+      "sha256": "2f2541e4733ae93cb6ec270e996c53769435b840bae62e116a61e50246e396ef",
+      "git_blob": "8022c7483519fed47e4ce3faa85d748eb2c3c1b3"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -974,13 +996,13 @@
     },
     {
       "path": "web/assets/guides/usage-help-master-r278.json",
-      "sha256": "c90a1b98818d4e89b8f97aa02985f76860f7535cb95024b80646b9ec85ec6f5f",
-      "git_blob": "cb8270459981ad02bde971ebdd467635be20ac57"
+      "sha256": "9f6fce6538fd0c82ec2c23c729f749c7c866a55171ac9e085b8562118ff5fd4e",
+      "git_blob": "5a06a38a01f5a198d60595d0736fc73fe34bf8c9"
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "99297c19ae1eb3883bcc619fd3262987af186cee76e40db879d25bcb069a7b14",
-      "git_blob": "b0cf4d27f8cfeb790272232964981f3d0a796ce1"
+      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
+      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
     },
     {
       "path": "web/assets/training-timer/sounds/bocina.wav",
@@ -1197,5 +1219,6 @@
       "sha256": "f14e5f9fccc1383650524f69f0cb559a5c932e14b7eee6b90547c8d53ee105d1",
       "git_blob": "4276974f34b815cc06b7322b66f654efe0764f83"
     }
-  ]
+  ],
+  "activation_ready_base": "30f032a9e052370a09dab4ab36efbb285607364a"
 }

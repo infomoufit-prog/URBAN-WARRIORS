@@ -6452,11 +6452,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "99297c19ae1eb3883bcc619fd3262987af186cee76e40db879d25bcb069a7b14"
+      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "973ab7bacaa8aed3b6b84668b0a3d32937cce429c0d56f970498658f9a1c14e0"
+      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e"
     }
   ]
 }
