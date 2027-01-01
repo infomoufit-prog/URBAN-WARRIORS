@@ -665,7 +665,7 @@
         {
           "path": "web/js/ui/round-timer.js",
           "line": 51,
-          "sha256": "0129cf5f2a9b0740d77d43c27570f7cd3b3a905a0a3111336f53f112cbb9f405"
+          "sha256": "d05eb37d003ecf010b7e5ae22c2ba6d3de9de531401b66e42c1b2242d4ba0ec2"
         },
         {
           "path": "review/class-timer-routine/class-routine-review.sql",
@@ -4701,7 +4701,7 @@
         {
           "path": "web/js/ui/round-timer.js",
           "line": 23,
-          "sha256": "0129cf5f2a9b0740d77d43c27570f7cd3b3a905a0a3111336f53f112cbb9f405"
+          "sha256": "d05eb37d003ecf010b7e5ae22c2ba6d3de9de531401b66e42c1b2242d4ba0ec2"
         },
         {
           "path": "web/js/core/round-timer-wake-lock.js",

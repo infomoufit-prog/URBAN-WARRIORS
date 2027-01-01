@@ -48,3 +48,9 @@
 .kx-round-timer.kx-timer-large [data-timer-phase=prepare] [data-timer-clock]{font-size:clamp(94px,min(32vw,39vh),260px)}
 @media(orientation:landscape) and (max-height:500px){.kx-round-timer [data-timer-phase=prepare] [data-timer-clock]{font-size:clamp(70px,28vh,118px)}.kx-round-timer.kx-timer-large [data-timer-phase=prepare] [data-timer-clock]{font-size:clamp(70px,36vh,150px)}.kx-round-timer:not([data-timer-status=idle]) .kx-timer-header p{display:none}}
 .kx-round-timer select:focus-visible{outline:2px solid #9ed5ff;outline-offset:2px}
+/* Each sound selector/preview remains fully readable at narrow widths. */
+.kx-round-timer .kx-timer-audio .kx-timer-fields{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.kx-round-timer .kx-timer-audio .kx-timer-fields label{min-width:0;gap:7px}
+.kx-round-timer .kx-timer-audio .kx-timer-fields :is(select,button){min-width:0;width:100%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.kx-round-timer [data-timer-screen-total]{font-size:13px;font-weight:700;color:#e5e6e9!important;margin:8px 0 0!important}
+.kx-round-timer:not([data-timer-status=idle]) [data-timer-screen-total]{display:none}
