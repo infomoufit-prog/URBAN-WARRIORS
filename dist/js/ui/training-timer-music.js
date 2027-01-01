@@ -5,12 +5,7 @@ export const MUSIC_PROVIDERS=Object.freeze([
  ['Apple Music','https://music.apple.com/'],
  ['Deezer','https://www.deezer.com/']
 ]);
-const copy={
- es:['Música de entrenamiento','Seleccionar canciones del dispositivo','Anterior','Reproducir','Pausar','Siguiente','Volumen de música','Aleatorio','Repetir lista','Prioridad a los avisos','Sin canciones seleccionadas','No se pudo reproducir este archivo.','Abrir otra plataforma','Inicia tu música en la otra aplicación y vuelve al temporizador. La reproducción simultánea depende del dispositivo. Usa música con los derechos correspondientes.','Los archivos permanecen en tu dispositivo durante esta sesión.'],
- en:['Workout music','Choose songs from your device','Previous','Play','Pause','Next','Music volume','Shuffle','Repeat playlist','Prioritize timer cues','No songs selected','Unable to play this file.','Open another platform','Start music in the other app and return to the timer. Simultaneous playback depends on your device. Use music you have rights to play.','Files stay on your device for this session.'],
- ca:['Música d’entrenament','Selecciona cançons del dispositiu','Anterior','Reprodueix','Pausa','Següent','Volum de música','Aleatori','Repeteix la llista','Prioritat dels avisos','Cap cançó seleccionada','No s’ha pogut reproduir el fitxer.','Obre una altra plataforma','Inicia la música a l’altra aplicació i torna al temporitzador. La reproducció simultània depèn del dispositiu. Utilitza música amb els drets corresponents.','Els fitxers es mantenen al dispositiu durant aquesta sessió.']
-};
-const labels=locale=>copy[String(locale).split('-')[0]]||copy.en;
+import {trainingMusicLabels as labels} from '../i18n/training-arena-copy.js';
 export function trainingMusicMarkup(locale){
  const [title,choose,prev,play,pause,next,volume,shuffle,repeat,priority,empty,error,external,note,local]=labels(locale);
  return `<details class="kx-timer-advanced kx-training-music" data-training-music><summary>♫ <span>${title}</span></summary>

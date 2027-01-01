@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import {trainingMusicLabels,trainingSoundLabels,arenaLabel,localizeTrainingArenaText} from '../web/js/i18n/training-arena-copy.js';
+import {trainingMusicMarkup,MUSIC_PROVIDERS} from '../web/js/ui/training-timer-music.js';
+import {trainingSampleLabel,trainingSoundFiles} from '../web/js/ui/training-timer-sounds.js';
+import {localizeSystemText} from '../web/js/i18n/legacy-runtime.js';
+const locales=['es','en','fr','pt','it','de','th','fil'];
+const arena=['Evento privado · acceso autorizado','Actualización automática cada 10 s','Buscar peleador o club','Pantalla completa no disponible','Información no disponible','PRÓXIMO','Ver combate','Balance de combates confirmados; no equivale a medallas ni clasificación federativa.','No se pudo verificar el acceso o actualizar los resultados.'];
+for(const locale of locales){const music=trainingMusicLabels(locale);assert.equal(music.length,15);assert.ok(music.every(x=>typeof x==='string'&&x.trim()));if(locale!=='en')assert.notDeepEqual(music,trainingMusicLabels('en'));const markup=trainingMusicMarkup(locale);for(const label of music)assert.ok(markup.includes(label));assert.equal(MUSIC_PROVIDERS.length,4);for(const [,url] of MUSIC_PROVIDERS)assert.ok(markup.includes(url));assert.equal(trainingSoundLabels[locale].length,6);for(const [i,id] of Object.keys(trainingSoundFiles).entries())assert.equal(trainingSampleLabel(id,locale),trainingSoundLabels[locale][i]);for(const label of arena){const translated=arenaLabel(label,locale);assert.ok(translated);if(locale!=='es'){assert.notEqual(translated,label);assert.equal(localizeTrainingArenaText(label,locale),translated);assert.equal(localizeSystemText(label,locale),translated);}}assert.equal(localizeTrainingArenaText('Fixture Club Name',locale),'');}
+console.log('PASS 8 enabled locales: local music controls, six original sound labels, Arena visible/accessible copy; no translation of club or participant data');

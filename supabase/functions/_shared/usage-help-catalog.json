@@ -1342,7 +1342,7 @@
         "Indica importe, fecha y método. Para un pago parcial, registra solo lo recibido.",
         "Confirma una sola vez y comprueba el saldo restante y el estado del pago.",
         "Si el pago está pendiente de validación, aún no cuenta como cobrado. Revisa Conciliar pagos; el explorador histórico conserva los filtros y funciones de validación.",
-        "Para anular o condonar deuda, Assist solo propone búsqueda y motivo si se indican inequívocamente. Selecciona la cuota impagada exacta y confirma por separado; rechazar un pago no es condonar la deuda. No se elimina histórico, recibo ni pago validado, ni se genera un ingreso por condonar.",
+        "Para anular un cargo erróneo, Assist propone búsqueda y motivo si son inequívocos. Selecciona la cuota impagada exacta y confirma por separado. Condonar una deuda válida necesita un trámite independiente todavía no disponible; no se transforma en anulación ni en rechazo de pago. No se elimina el historial ni se genera un ingreso.",
         "Las cuotas exentas, anuladas o canceladas conservan importe original e historial, pero no se ofrecen para pago ni computan como deuda cobrable. Un pago rechazado no elimina la deuda; los pagos validados y recibos se conservan. Si hay historial contradictorio, revisa antes de corregir. No se genera un ingreso por una cuota cerrada."
       ],
       "source": {

@@ -2673,7 +2673,7 @@
     },
     {
       "path": "web/js/modules/finance-premium.js",
-      "sha256": "9d1afbd7a3550c73359f17971b8ceaeb6254d66cccbc6d3768962d603ca84a9b",
+      "sha256": "dc7a40e106f7da55df3af6ec4c4692ee23e253484749fe6fc5c05b504a002789",
       "lines": 347,
       "exports": [
         {
@@ -2841,7 +2841,7 @@
     },
     {
       "path": "web/js/modules/gateway.js",
-      "sha256": "10460660274247fbbb32ca0bc51f6ebed77b96d9b9855670593f904fc4012e19",
+      "sha256": "6a56b5d365aa2b3c0aa8d134d7c62e58221c4d752d1e43c487787f31b4b3d6c1",
       "lines": 1437,
       "exports": [
         {
@@ -6496,7 +6496,7 @@
   "navigation_sources": [
     {
       "path": "web/index.html",
-      "sha256": "c9824f86e96397748ff8c658d957d1f0501525d872c12de45c234f6da29c1c55"
+      "sha256": "210afeed71d5d2b3b24b42a077008f08357c8d73bc1ed7542606ef1f01e8a427"
     },
     {
       "path": "web/js/app.js",
@@ -6504,8 +6504,8 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "29c704fced6639fd06eb0945322bee8ce5c0338f16023f7228fdfa36379349b6",
-      "lines": 734
+      "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3",
+      "lines": 739
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
@@ -6533,11 +6533,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54"
+      "sha256": "973ab7bacaa8aed3b6b84668b0a3d32937cce429c0d56f970498658f9a1c14e0"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54"
+      "sha256": "973ab7bacaa8aed3b6b84668b0a3d32937cce429c0d56f970498658f9a1c14e0"
     }
   ]
 }
