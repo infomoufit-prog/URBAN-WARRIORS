@@ -1,0 +1,225 @@
+-- KOMBAX 20.101 · R28 · Profile & Capability Foundation
+-- Additive foundation for Professional + Spectator. No Club finance or Events schema changes.
+begin;
+
+insert into public.kombax_capacidades(clave,descripcion,sensible) values
+  ('profile.self.read','Lectura de la identidad KOMBAX propia o gestionada',false),
+  ('profile.settings.manage','Gestión de preferencias del perfil KOMBAX',true),
+  ('privacy.self','Acceso a privacidad del sujeto propio o gestionado',true),
+  ('support.self','Acceso al centro de soporte del sujeto propio o gestionado',true),
+  ('showcase.read','Exploración de KOMBAX Showcase',false),
+  ('events.public.read','Lectura de KOMBAX Events públicos',false),
+  ('professional.profile.manage','Gestión de identidad Profesional propia',true),
+  ('professional.credentials.manage','Gestión de acreditaciones profesionales propias',true),
+  ('events.public.engage','Guardar interés y avisos sobre KOMBAX Eventos',false)
+on conflict(clave) do nothing;
+
+create table if not exists public.kombax_profesional_especialidades_v196(
+  codigo text primary key check(codigo ~ '^[a-z][a-z0-9_.-]{2,80}$'),
+  nombre text not null unique check(char_length(btrim(nombre)) between 3 and 120),
+  descripcion text not null check(char_length(btrim(descripcion)) between 3 and 500),
+  orden smallint not null default 100,
+  activa boolean not null default true,
+  creada_en timestamptz not null default now(),
+  actualizada_en timestamptz not null default now()
+);
+insert into public.kombax_profesional_especialidades_v196(codigo,nombre,descripcion,orden) values
+  ('entrenador','Entrenador autónomo','Entrenamiento, enseñanza y servicios técnicos independientes.',10),
+  ('representante_manager','Representante / Manager','Representación profesional y gestión de relaciones aceptadas.',20),
+  ('medico_sanitario','Médico / Sanitario deportivo','Actividad sanitaria o de soporte médico deportivo acreditable.',30),
+  ('arbitro_juez','Árbitro / Juez','Actividad arbitral u oficial en deportes de contacto.',40),
+  ('promotor_organizador','Promotor / Organizador','Organización y promoción profesional de eventos.',50)
+on conflict(codigo) do update set nombre=excluded.nombre,descripcion=excluded.descripcion,orden=excluded.orden,activa=true,actualizada_en=now();
+
+alter table public.kombax_profesional_especialidades_v196 enable row level security;
+drop policy if exists kombax_profesional_especialidades_read_v196 on public.kombax_profesional_especialidades_v196;
+create policy kombax_profesional_especialidades_read_v196 on public.kombax_profesional_especialidades_v196
+for select to anon,authenticated using(activa=true);
+revoke all on public.kombax_profesional_especialidades_v196 from public;
+grant select on public.kombax_profesional_especialidades_v196 to anon,authenticated;
+
+create table if not exists public.kombax_perfil_persona_privada_v196(
+  perfil_directo_id uuid primary key references public.perfiles_kombax_directos(id) on delete cascade,
+  fecha_nacimiento date not null check(fecha_nacimiento>=date '1900-01-01'),
+  age_gate_version text not null default 'r28-age-gate-v1' check(char_length(age_gate_version) between 3 and 80),
+  creada_por uuid not null references public.perfiles(id) on delete restrict,
+  creada_en timestamptz not null default now(),
+  actualizada_en timestamptz not null default now()
+);
+alter table public.kombax_perfil_persona_privada_v196 enable row level security;
+revoke all on public.kombax_perfil_persona_privada_v196 from public,anon,authenticated;
+drop policy if exists kombax_perfil_persona_privada_select_v196 on public.kombax_perfil_persona_privada_v196;
+create policy kombax_perfil_persona_privada_select_v196 on public.kombax_perfil_persona_privada_v196
+for select to authenticated using(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'));
+drop policy if exists kombax_perfil_persona_privada_insert_v196 on public.kombax_perfil_persona_privada_v196;
+create policy kombax_perfil_persona_privada_insert_v196 on public.kombax_perfil_persona_privada_v196
+for insert to authenticated with check(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin') and creada_por=auth.uid());
+drop policy if exists kombax_perfil_persona_privada_update_v196 on public.kombax_perfil_persona_privada_v196;
+create policy kombax_perfil_persona_privada_update_v196 on public.kombax_perfil_persona_privada_v196
+for update to authenticated using(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'))
+with check(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'));
+
+create table if not exists public.kombax_profesional_perfiles_v196(
+  perfil_directo_id uuid primary key references public.perfiles_kombax_directos(id) on delete cascade,
+  especialidad_principal text not null references public.kombax_profesional_especialidades_v196(codigo) on delete restrict,
+  creada_en timestamptz not null default now(),
+  actualizada_en timestamptz not null default now()
+);
+alter table public.kombax_profesional_perfiles_v196 enable row level security;
+revoke all on public.kombax_profesional_perfiles_v196 from public,anon,authenticated;
+drop policy if exists kombax_profesional_perfiles_select_v196 on public.kombax_profesional_perfiles_v196;
+create policy kombax_profesional_perfiles_select_v196 on public.kombax_profesional_perfiles_v196
+for select to authenticated using(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'read'));
+drop policy if exists kombax_profesional_perfiles_insert_v196 on public.kombax_profesional_perfiles_v196;
+create policy kombax_profesional_perfiles_insert_v196 on public.kombax_profesional_perfiles_v196
+for insert to authenticated with check(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'));
+drop policy if exists kombax_profesional_perfiles_update_v196 on public.kombax_profesional_perfiles_v196;
+create policy kombax_profesional_perfiles_update_v196 on public.kombax_profesional_perfiles_v196
+for update to authenticated using(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'))
+with check(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'));
+
+create table if not exists public.kombax_profesional_especialidades_secundarias_v196(
+  perfil_directo_id uuid not null references public.kombax_profesional_perfiles_v196(perfil_directo_id) on delete cascade,
+  especialidad_codigo text not null references public.kombax_profesional_especialidades_v196(codigo) on delete restrict,
+  creada_en timestamptz not null default now(),
+  primary key(perfil_directo_id,especialidad_codigo)
+);
+alter table public.kombax_profesional_especialidades_secundarias_v196 enable row level security;
+revoke all on public.kombax_profesional_especialidades_secundarias_v196 from public,anon,authenticated;
+drop policy if exists kombax_profesional_sec_select_v196 on public.kombax_profesional_especialidades_secundarias_v196;
+create policy kombax_profesional_sec_select_v196 on public.kombax_profesional_especialidades_secundarias_v196
+for select to authenticated using(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'read'));
+drop policy if exists kombax_profesional_sec_insert_v196 on public.kombax_profesional_especialidades_secundarias_v196;
+create policy kombax_profesional_sec_insert_v196 on public.kombax_profesional_especialidades_secundarias_v196
+for insert to authenticated with check(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'));
+drop policy if exists kombax_profesional_sec_delete_v196 on public.kombax_profesional_especialidades_secundarias_v196;
+create policy kombax_profesional_sec_delete_v196 on public.kombax_profesional_especialidades_secundarias_v196
+for delete to authenticated using(public.app_kombax_puede_gestionar_perfil_v070(perfil_directo_id,'admin'));
+
+create unique index if not exists uq_kombax_profesional_por_cuenta_v196
+  on public.perfiles_kombax_directos(perfil_id) where tipo='profesional';
+create unique index if not exists uq_kombax_espectador_por_cuenta_v196
+  on public.perfiles_kombax_directos(perfil_id) where tipo='espectador';
+
+create table if not exists public.kombax_profile_base_capabilities_v196(
+  perfil_tipo text not null check(perfil_tipo in ('competidor','marca','federacion','profesional','espectador')),
+  capacidad_clave text not null references public.kombax_capacidades(clave) on delete restrict,
+  requiere_verificacion boolean not null default false,
+  primary key(perfil_tipo,capacidad_clave)
+);
+alter table public.kombax_profile_base_capabilities_v196 enable row level security;
+revoke all on public.kombax_profile_base_capabilities_v196 from public;
+grant select on public.kombax_profile_base_capabilities_v196 to authenticated;
+drop policy if exists kombax_profile_base_caps_read_v196 on public.kombax_profile_base_capabilities_v196;
+create policy kombax_profile_base_caps_read_v196 on public.kombax_profile_base_capabilities_v196
+for select to authenticated using(true);
+
+insert into public.kombax_profile_base_capabilities_v196(perfil_tipo,capacidad_clave,requiere_verificacion)
+select t.tipo,c.cap,false from (values('competidor'),('marca'),('federacion'),('profesional'),('espectador')) t(tipo)
+cross join (values('profile.self.read'),('privacy.self'),('support.self'),('showcase.read'),('events.public.read')) c(cap)
+on conflict do nothing;
+insert into public.kombax_profile_base_capabilities_v196(perfil_tipo,capacidad_clave,requiere_verificacion) values
+  ('profesional','professional.profile.manage',false),
+  ('profesional','professional.credentials.manage',false),
+  ('profesional','social.read',false),
+  ('profesional','social.publish',true),
+  ('espectador','social.read',false),
+  ('espectador','events.public.engage',false)
+on conflict do nothing;
+
+create or replace function public.app_kombax_profile_age_v196(p_birth_date date)
+returns integer language sql stable set search_path=public as $$
+  select case when p_birth_date is null then null else extract(year from age(current_date,p_birth_date))::integer end;
+$$;
+revoke all on function public.app_kombax_profile_age_v196(date) from public,anon,authenticated;
+
+create or replace function public.app_kombax_professional_specialties_valid_v196(p_primary text,p_secondary jsonb default '[]'::jsonb)
+returns boolean language sql stable security definer set search_path=public as $$
+  select exists(select 1 from public.kombax_profesional_especialidades_v196 s where s.codigo=p_primary and s.activa)
+    and jsonb_typeof(coalesce(p_secondary,'[]'::jsonb))='array'
+    and jsonb_array_length(coalesce(p_secondary,'[]'::jsonb))<=4
+    and not exists(
+      select 1 from jsonb_array_elements_text(coalesce(p_secondary,'[]'::jsonb)) x(code)
+      where code=p_primary or not exists(select 1 from public.kombax_profesional_especialidades_v196 s where s.codigo=code and s.activa)
+    )
+    and (select count(*)=count(distinct code) from jsonb_array_elements_text(coalesce(p_secondary,'[]'::jsonb)) x(code));
+$$;
+revoke all on function public.app_kombax_professional_specialties_valid_v196(text,jsonb) from public,anon,authenticated;
+
+create or replace function public.app_kombax_profile_capabilities_v196(p_perfil_directo_id uuid)
+returns table(capacidad_clave text,origen text,sensible boolean)
+language plpgsql stable security definer set search_path=public,auth as $$
+declare v_type text;v_verified boolean;
+begin
+  if auth.uid() is null then raise exception 'AUTH_REQUIRED';end if;
+  select d.tipo,(d.estado='activo' and d.verificacion_estado='verificado' and d.workflow_estado in ('verified','limited'))
+    into v_type,v_verified from public.perfiles_kombax_directos d where d.id=p_perfil_directo_id;
+  if v_type is null then raise exception 'KOMBAX_PROFILE_NOT_FOUND';end if;
+  if not public.app_kombax_puede_gestionar_perfil_v070(p_perfil_directo_id,'read') then raise exception 'KOMBAX_PROFILE_NOT_MANAGED';end if;
+  return query
+  with effective as(
+    select b.capacidad_clave,'base'::text origin from public.kombax_profile_base_capabilities_v196 b
+    where b.perfil_tipo=v_type and (not b.requiere_verificacion or v_verified)
+    union
+    select e.capacidad_clave,coalesce(e.origen,'manual') from public.kombax_entitlements e
+    where e.sujeto_tipo='perfil_directo' and e.sujeto_id=p_perfil_directo_id and e.activa
+      and e.inicia_en<=now() and (e.termina_en is null or e.termina_en>now())
+    union
+    select 'profile.direct.manage','manager' where public.app_kombax_puede_gestionar_perfil_v070(p_perfil_directo_id,'edit')
+  )
+  select x.capacidad_clave,min(x.origin),coalesce(c.sensible,false)
+  from effective x left join public.kombax_capacidades c on c.clave=x.capacidad_clave
+  group by x.capacidad_clave,c.sensible order by x.capacidad_clave;
+end $$;
+revoke all on function public.app_kombax_profile_capabilities_v196(uuid) from public,anon;
+grant execute on function public.app_kombax_profile_capabilities_v196(uuid) to authenticated;
+
+create or replace function public.app_kombax_profile_taxonomy_v196()
+returns jsonb language sql stable set search_path=public as $$
+  select jsonb_build_object(
+    'profile_types',jsonb_build_array(
+      jsonb_build_object('code','club','kind','tenant','verification','required'),
+      jsonb_build_object('code','miembro','kind','membership','verification','club_age_relation'),
+      jsonb_build_object('code','competidor','kind','direct','min_age',16,'verification','required_for_badge'),
+      jsonb_build_object('code','marca','kind','direct','verification','required'),
+      jsonb_build_object('code','federacion','kind','direct','verification','required'),
+      jsonb_build_object('code','profesional','kind','direct','min_age',18,'verification','required_for_sensitive_capabilities'),
+      jsonb_build_object('code','espectador','kind','direct','min_age',16,'verification','none','public_profile_default',false)
+    ),
+    'professional_specialties',coalesce((select jsonb_agg(jsonb_build_object('code',s.codigo,'name',s.nombre,'description',s.descripcion) order by s.orden,s.nombre) from public.kombax_profesional_especialidades_v196 s where s.activa),'[]'::jsonb),
+    'competitor_is_professional_subtype',false,
+    'version','r28-v196'
+  );
+$$;
+revoke all on function public.app_kombax_profile_taxonomy_v196() from public;
+grant execute on function public.app_kombax_profile_taxonomy_v196() to anon,authenticated;
+
+create or replace function public.app_kombax_mis_perfiles_v196()
+returns table(
+  id uuid,tipo text,slug text,nombre_publico text,descripcion text,workflow_estado text,verificacion_estado text,publico boolean,
+  ubicacion text,disciplinas text[],categoria text,club_declarado text,web_publica text,avatar_path text,banner_path text,
+  origen_identidad_social_id uuid,manager_role text,servicio_estado text,plan_codigo text,social_profile_id uuid,actualizado_en timestamptz,
+  profesional_especialidad_principal text,profesional_especialidades_secundarias text[],age_gate_met boolean,capacidades text[]
+)
+language sql stable security definer set search_path=public,auth as $$
+  select d.id,d.tipo,d.slug,d.nombre_publico,d.descripcion,d.workflow_estado,d.verificacion_estado,d.publico,d.ubicacion,d.disciplinas,d.categoria,d.club_declarado,d.web_publica,d.avatar_path,d.banner_path,
+    d.origen_identidad_social_id,
+    case when public.app_kombax_support_direct_profile_v140(d.id) then 'owner_support' when d.perfil_id=auth.uid() then 'owner' else g.rol end,
+    coalesce(s.estado,'inactiva'),s.modalidad,(select sp.id from public.kombax_social_perfiles sp where sp.perfil_directo_id=d.id limit 1),d.actualizado_en,
+    pp.especialidad_principal,
+    coalesce((select array_agg(ps.especialidad_codigo order by ps.especialidad_codigo) from public.kombax_profesional_especialidades_secundarias_v196 ps where ps.perfil_directo_id=d.id),'{}'::text[]),
+    case when d.tipo='profesional' then public.app_kombax_profile_age_v196(priv.fecha_nacimiento)>=18 when d.tipo='espectador' then public.app_kombax_profile_age_v196(priv.fecha_nacimiento)>=16 else true end,
+    coalesce((select array_agg(c.capacidad_clave order by c.capacidad_clave) from public.app_kombax_profile_capabilities_v196(d.id) c),'{}'::text[])
+  from public.perfiles_kombax_directos d
+  left join public.kombax_perfil_gestores g on g.perfil_directo_id=d.id and g.perfil_id=auth.uid() and g.estado='activo'
+  left join lateral(select x.estado,x.modalidad from public.kombax_suscripciones x where x.sujeto_tipo='perfil_directo' and x.sujeto_id=d.id order by x.actualizado_en desc limit 1)s on true
+  left join public.kombax_profesional_perfiles_v196 pp on pp.perfil_directo_id=d.id
+  left join public.kombax_perfil_persona_privada_v196 priv on priv.perfil_directo_id=d.id
+  where d.perfil_id=auth.uid() or g.id is not null or public.app_kombax_support_direct_profile_v140(d.id)
+  order by case when public.app_kombax_support_direct_profile_v140(d.id) then 0 else 1 end,d.creado_en;
+$$;
+revoke all on function public.app_kombax_mis_perfiles_v196() from public,anon;
+grant execute on function public.app_kombax_mis_perfiles_v196() to authenticated;
+
+notify pgrst,'reload schema';
+commit;

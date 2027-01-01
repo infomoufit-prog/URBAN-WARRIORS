@@ -1,0 +1,108 @@
+-- KOMBAX 20.101 R33 · hardening de permisos, directorio federativo y storage.
+begin;
+
+insert into public.kombax_capacidades(clave,descripcion,sensible) values
+ ('federation.clubs.manage','Gestionar la relación de la propia Federación con clubes',true)
+on conflict(clave) do update set descripcion=excluded.descripcion,sensible=excluded.sensible;
+
+insert into public.kombax_profile_base_capabilities_v196(perfil_tipo,capacidad_clave,requiere_verificacion)
+values('federacion','federation.clubs.manage',true)
+on conflict do nothing;
+
+insert into public.kombax_federation_role_capabilities_v200(role_code,capability_key) values
+ ('presidencia','federation.clubs.manage'),
+ ('secretaria','federation.clubs.manage'),
+ ('coordinacion','federation.clubs.manage')
+on conflict do nothing;
+
+create or replace function public.app_kombax_federation_team_has_capability_v200(p_federation_profile_id uuid,p_capability text)
+returns boolean language sql stable security definer set search_path=public,auth as $$
+ select auth.uid() is not null
+ and exists(
+   select 1 from public.perfiles_kombax_directos d
+   where d.id=p_federation_profile_id
+     and d.tipo='federacion'
+     and d.estado='activo'
+     and d.verificacion_estado='verificado'
+ )
+ and (
+   public.app_kombax_es_platform_admin_v055()
+   or public.app_kombax_puede_gestionar_perfil_v070(p_federation_profile_id,'admin')
+   or exists(
+     select 1
+     from public.kombax_federation_team_v200 t
+     join public.kombax_federation_role_capabilities_v200 rc on rc.role_code=t.role_code
+     where t.federation_profile_id=p_federation_profile_id
+       and t.perfil_id=auth.uid()
+       and t.status='active'
+       and rc.capability_key=p_capability
+   )
+ );
+$$;
+revoke all on function public.app_kombax_federation_team_has_capability_v200(uuid,text) from public,anon;
+grant execute on function public.app_kombax_federation_team_has_capability_v200(uuid,text) to authenticated;
+
+create or replace function public.app_kombax_federation_directory_v200(p_query text default '',p_limit integer default 100)
+returns table(id uuid,nombre_publico text,slug text,verificacion_estado text)
+language sql stable security definer set search_path=public,auth as $$
+ select d.id,d.nombre_publico,d.slug,d.verificacion_estado
+ from public.perfiles_kombax_directos d
+ where auth.uid() is not null
+   and d.tipo='federacion'
+   and d.estado='activo'
+   and d.verificacion_estado='verificado'
+   and (
+     btrim(coalesce(p_query,''))=''
+     or d.nombre_publico ilike '%'||btrim(p_query)||'%'
+     or d.slug ilike '%'||btrim(p_query)||'%'
+   )
+ order by d.nombre_publico
+ limit least(200,greatest(1,coalesce(p_limit,100)));
+$$;
+revoke all on function public.app_kombax_federation_directory_v200(text,integer) from public,anon;
+grant execute on function public.app_kombax_federation_directory_v200(text,integer) to authenticated;
+
+drop policy if exists federation_license_documents_delete_v200 on storage.objects;
+create policy federation_license_documents_delete_v200 on storage.objects for delete to authenticated
+using(
+ bucket_id='federation-license-documents'
+ and (storage.foldername(name))[1]=auth.uid()::text
+);
+
+create or replace function public.kombax_preserve_stronger_profile_manager_role_r33()
+returns trigger language plpgsql set search_path=public as $$
+begin
+ if old.rol in ('owner','admin','editor') and new.rol='viewer' then new.rol:=old.rol;end if;
+ return new;
+end $$;
+drop trigger if exists trg_kombax_preserve_stronger_profile_manager_role_r33 on public.kombax_perfil_gestores;
+create trigger trg_kombax_preserve_stronger_profile_manager_role_r33
+before update of rol on public.kombax_perfil_gestores
+for each row execute function public.kombax_preserve_stronger_profile_manager_role_r33();
+
+create or replace function public.app_kombax_federation_relationship_save_v200(p_federation_profile_id uuid,p_club_id uuid,p_status text default 'active',p_relationship_label text default 'afiliado',p_private_note text default '')
+returns uuid language plpgsql security definer set search_path=public,auth as $$
+declare v_id uuid;v_status text:=lower(coalesce(nullif(btrim(p_status),''),'active'));
+begin
+ if auth.uid() is null then raise exception 'AUTH_REQUIRED';end if;
+ if p_federation_profile_id is null or p_club_id is null or v_status not in ('pending','active','paused','rejected','ended') then raise exception 'KOMBAX_FEDERATION_RELATION_INVALID';end if;
+ if not exists(select 1 from public.perfiles_kombax_directos d where d.id=p_federation_profile_id and d.tipo='federacion') then raise exception 'KOMBAX_FEDERATION_REQUIRED';end if;
+ if not public.tiene_rol_club(p_club_id,'direccion','secretaria','coordinacion')
+    and not public.app_kombax_federation_team_has_capability_v200(p_federation_profile_id,'federation.clubs.manage')
+    and not public.app_kombax_es_platform_admin_v055() then
+   raise exception 'KOMBAX_FEDERATION_RELATION_ACCESS_DENIED';
+ end if;
+ insert into public.kombax_federation_club_relationships_v200(federation_profile_id,club_id,status,relationship_label,private_note,requested_by,approved_by)
+ values(p_federation_profile_id,p_club_id,v_status,left(coalesce(nullif(btrim(p_relationship_label),''),'afiliado'),80),left(coalesce(p_private_note,''),2000),auth.uid(),case when v_status='active' then auth.uid() else null end)
+ on conflict(federation_profile_id,club_id) do update
+ set status=excluded.status,relationship_label=excluded.relationship_label,private_note=excluded.private_note,
+     approved_by=case when excluded.status='active' then auth.uid() else public.kombax_federation_club_relationships_v200.approved_by end,
+     updated_at=now()
+ returning id into v_id;
+ return v_id;
+end $$;
+revoke all on function public.app_kombax_federation_relationship_save_v200(uuid,uuid,text,text,text) from public,anon;
+grant execute on function public.app_kombax_federation_relationship_save_v200(uuid,uuid,text,text,text) to authenticated;
+
+notify pgrst,'reload schema';
+commit;

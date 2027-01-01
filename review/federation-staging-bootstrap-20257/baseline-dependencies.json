@@ -1,0 +1,103 @@
+[
+  {
+    "relname": "app_mutation_requests",
+    "relkind": "r",
+    "cols": 7,
+    "constraints": 1,
+    "indexes": 3,
+    "custom_triggers": 0,
+    "rls_policies": 0,
+    "fk_parent_tables": null,
+    "trigger_functions": null
+  },
+  {
+    "relname": "eventos_competicion",
+    "relkind": "r",
+    "cols": 32,
+    "constraints": 25,
+    "indexes": 5,
+    "custom_triggers": 5,
+    "rls_policies": 1,
+    "fk_parent_tables": [
+      "public.clubes",
+      "public.disciplinas",
+      "public.perfiles"
+    ],
+    "trigger_functions": [
+      "kx_arena_portrait_private.retire_event",
+      "kx_club_event_media_next.event_changed",
+      "kx_event_model_private.internal_active_club",
+      "kx_interclub_private_20249.invalidate_event",
+      "public.app_guard_ciclo_v038"
+    ]
+  },
+  {
+    "relname": "kombax_capacidades",
+    "relkind": "r",
+    "cols": 4,
+    "constraints": 2,
+    "indexes": 1,
+    "custom_triggers": 0,
+    "rls_policies": 0,
+    "fk_parent_tables": null,
+    "trigger_functions": null
+  },
+  {
+    "relname": "kombax_entitlements",
+    "relkind": "r",
+    "cols": 10,
+    "constraints": 6,
+    "indexes": 3,
+    "custom_triggers": 1,
+    "rls_policies": 0,
+    "fk_parent_tables": [
+      "public.kombax_capacidades",
+      "public.perfiles"
+    ],
+    "trigger_functions": [
+      "public.app_validar_sujeto_kombax_v040"
+    ]
+  },
+  {
+    "relname": "kombax_solicitudes_alta",
+    "relkind": "r",
+    "cols": 19,
+    "constraints": 11,
+    "indexes": 5,
+    "custom_triggers": 10,
+    "rls_policies": 0,
+    "fk_parent_tables": [
+      "public.clubes",
+      "public.perfiles",
+      "public.perfiles_kombax_directos"
+    ],
+    "trigger_functions": [
+      "public.app_kombax_account_identity_guard_r100",
+      "public.app_kombax_account_type_lock_r100",
+      "public.app_kombax_club_application_provision_v097",
+      "public.app_kombax_club_plan_application_guard_r642",
+      "public.app_kombax_club_plan_request_after_verify_r642",
+      "public.app_kombax_direct_commercial_plan_application_guard_r66",
+      "public.app_kombax_direct_commercial_plan_request_after_verify_r66",
+      "public.app_kombax_owner_notify_verification_r114",
+      "public.app_kombax_owner_verification_lifecycle_r118",
+      "public.app_kombax_pilot_club_autoprovision_r117"
+    ]
+  },
+  {
+    "relname": "perfiles_club_publicos",
+    "relkind": "r",
+    "cols": 25,
+    "constraints": 25,
+    "indexes": 3,
+    "custom_triggers": 1,
+    "rls_policies": 0,
+    "fk_parent_tables": [
+      "public.clubes",
+      "public.perfiles"
+    ],
+    "trigger_functions": [
+      "public.app_kombax_social_sync_club_public_v051"
+    ]
+  }
+]

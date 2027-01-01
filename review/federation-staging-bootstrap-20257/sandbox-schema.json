@@ -1,0 +1,4420 @@
+{
+  "functions": [
+    {
+      "args": "",
+      "present": true,
+      "body_md5": "20054548ba2003f61a6bcb472175700b",
+      "volatility": "s",
+      "object_name": "jwt",
+      "result_type": "jsonb",
+      "schema_name": "auth",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "args": "",
+      "present": true,
+      "body_md5": "ea3b41bf29e2ad573067939329aa088e",
+      "volatility": "s",
+      "object_name": "uid",
+      "result_type": "uuid",
+      "schema_name": "auth",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "active_plan_r64",
+      "result_type": null,
+      "schema_name": "kombax_commercial",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "assert_event_publication_allowed_r64",
+      "result_type": null,
+      "schema_name": "kombax_commercial",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "discoverable",
+      "result_type": null,
+      "schema_name": "kx_event_publication_private",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "session_live",
+      "result_type": null,
+      "schema_name": "kx_event_publication_private",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_club_federation_staff_v200",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_es_platform_admin_v055",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_event_can_view_v236",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_event_visibility_mode_v236",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_evento_bundle_v253",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_evento_combates_v161",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_evento_media_v175",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_evento_participantes_page_v253",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_evento_puede_gestionar_v160",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_evento_slug_v253",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_eventos_mis_organizadores_v160",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_eventos_mutate_v253",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_eventos_organizador_contexto_v171",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_eventos_publicos_v178",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_eventos_sujeto_legacy_r118",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_eventos_sujeto_puede_organizar_v160",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_federation_context_v200",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_federation_mutate_fedonly_r263",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_federation_team_has_capability_v200",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_license_can_read_v200",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_license_holder_owned_v200",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_managed_profile_hub_v197",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_managed_profile_hub_v200",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_profile_capabilities_v196",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_puede_gestionar_perfil_v070",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kombax_uuid_or_null_v070",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_club_registration_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_communications_demo_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_federated_competition_report_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_federation_coord_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_license_consent_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_matchmaking_context_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_model_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_publication_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_sport_control_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    },
+    {
+      "args": null,
+      "present": false,
+      "body_md5": null,
+      "volatility": null,
+      "object_name": "app_kx_event_sport_roster_v1",
+      "result_type": null,
+      "schema_name": "public",
+      "anon_execute": null,
+      "security_definer": null,
+      "authenticated_execute": null
+    }
+  ],
+  "relations": [
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "factor_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "aal",
+          "type": "auth.aal_level",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "not_after",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "refreshed_at",
+          "type": "timestamp without time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "user_agent",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ip",
+          "type": "inet",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "tag",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "oauth_client_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "refresh_token_hmac_key",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "refresh_token_counter",
+          "type": "bigint",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "scopes",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "sessions_oauth_client_id_fkey",
+          "type": "f",
+          "definition_md5": "c4f580b1dc5ad2e8ab794f93feaeaa8e"
+        },
+        {
+          "name": "sessions_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "sessions_scopes_length",
+          "type": "c",
+          "definition_md5": "362d37150ea09bd49581c5d0be4b7f55"
+        },
+        {
+          "name": "sessions_user_id_fkey",
+          "type": "f",
+          "definition_md5": "85d8b2f5f0c0f6b4dcb854efb61a8cb1"
+        }
+      ],
+      "object_name": "sessions",
+      "schema_name": "auth",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "instance_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "aud",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "role",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "email",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "encrypted_password",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "email_confirmed_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "invited_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "confirmation_token",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "confirmation_sent_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "recovery_token",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "recovery_sent_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "email_change_token_new",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "email_change",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "email_change_sent_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "last_sign_in_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "raw_app_meta_data",
+          "type": "jsonb",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "raw_user_meta_data",
+          "type": "jsonb",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "is_super_admin",
+          "type": "boolean",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "not_null": false,
+          "default_md5": "44aa2e80afbbf95e893573263b34addb"
+        },
+        {
+          "name": "phone_confirmed_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "phone_change",
+          "type": "text",
+          "not_null": false,
+          "default_md5": "5001af52b868852e1ace9362f2f67171"
+        },
+        {
+          "name": "phone_change_token",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": "5001af52b868852e1ace9362f2f67171"
+        },
+        {
+          "name": "phone_change_sent_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "confirmed_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": "398d2c8876264500a4949b4c83baf6ee"
+        },
+        {
+          "name": "email_change_token_current",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": "5001af52b868852e1ace9362f2f67171"
+        },
+        {
+          "name": "email_change_confirm_status",
+          "type": "smallint",
+          "not_null": false,
+          "default_md5": "cfcd208495d565ef66e7dff9f98764da"
+        },
+        {
+          "name": "banned_until",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "reauthentication_token",
+          "type": "character varying(255)",
+          "not_null": false,
+          "default_md5": "5001af52b868852e1ace9362f2f67171"
+        },
+        {
+          "name": "reauthentication_sent_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "is_sso_user",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "is_anonymous",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "users_email_change_confirm_status_check",
+          "type": "c",
+          "definition_md5": "759f08e043740f30d7db42be732500d7"
+        },
+        {
+          "name": "users_phone_key",
+          "type": "u",
+          "definition_md5": "8290b0effc81a3188aa9ae8b92932208"
+        },
+        {
+          "name": "users_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        }
+      ],
+      "object_name": "users",
+      "schema_name": "auth",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "plan_benefits_r97",
+      "schema_name": "kombax_commercial",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "subject_type",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "subject_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "club_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "showcase_provider_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "stripe_account_id",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "country",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "a1dae618ed5449ab49ff8ad9f2fb17ab"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "3d0c12821e68f0fc31291c72ad568aa9"
+        },
+        {
+          "name": "details_submitted",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "charges_enabled",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "payouts_enabled",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "requirements_due",
+          "type": "jsonb",
+          "not_null": true,
+          "default_md5": "8b4b2df56ad0773943ef9179742da01b"
+        },
+        {
+          "name": "requirements_eventually_due",
+          "type": "jsonb",
+          "not_null": true,
+          "default_md5": "8b4b2df56ad0773943ef9179742da01b"
+        },
+        {
+          "name": "disabled_reason",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "charge_model",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "5a60fcae950d767ea27b01c124573ff6"
+        },
+        {
+          "name": "stripe_fees_payer",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "edfade6e50f706c64cfd57f35390c591"
+        },
+        {
+          "name": "losses_responsibility",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "aaf8375148a861fde4c8f2217a6eec5b"
+        },
+        {
+          "name": "stripe_dashboard_type",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "4c00107749a6dd144e747edd04030a42"
+        },
+        {
+          "name": "configuration_compatible",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "b326b5062b2f0e69046810717534cb09"
+        },
+        {
+          "name": "federation_profile_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "requirements_pending_verification",
+          "type": "jsonb",
+          "not_null": true,
+          "default_md5": "8b4b2df56ad0773943ef9179742da01b"
+        },
+        {
+          "name": "stripe_api_version",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "last_synced_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "event_organizer_profile_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "card_payments_status",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "186a391358656bb143bed327b3632761"
+        },
+        {
+          "name": "sepa_debit_payments_status",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "186a391358656bb143bed327b3632761"
+        },
+        {
+          "name": "payouts_status",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "186a391358656bb143bed327b3632761"
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "connected_accounts_check",
+          "type": "c",
+          "definition_md5": "be8f806c6acc6a29a647f04c1bb061e3"
+        },
+        {
+          "name": "connected_accounts_club_id_fkey",
+          "type": "f",
+          "definition_md5": "dd1024dfaa9ed1393c36aac98d979dcc"
+        },
+        {
+          "name": "connected_accounts_compatible_r62",
+          "type": "c",
+          "definition_md5": "a1b68d01b932a6d5356925e078e03020"
+        },
+        {
+          "name": "connected_accounts_created_by_fkey",
+          "type": "f",
+          "definition_md5": "2381e37fb4f2a2d25210002668052f2a"
+        },
+        {
+          "name": "connected_accounts_dashboard_r62",
+          "type": "c",
+          "definition_md5": "c91bdfb1e2674d7e7d63b34fc1c116ff"
+        },
+        {
+          "name": "connected_accounts_direct_model_r62",
+          "type": "c",
+          "definition_md5": "ac1d07c579c9186d64c8a794113eea26"
+        },
+        {
+          "name": "connected_accounts_event_organizer_profile_id_fkey",
+          "type": "f",
+          "definition_md5": "2b934b662478cb8de9b84e44d35e4590"
+        },
+        {
+          "name": "connected_accounts_federation_profile_id_fkey",
+          "type": "f",
+          "definition_md5": "3b4b2759cc34c90931e7f29ade16ae9c"
+        },
+        {
+          "name": "connected_accounts_fee_payer_r62",
+          "type": "c",
+          "definition_md5": "f8d5757cc2650bec7344a0b9dc8161fd"
+        },
+        {
+          "name": "connected_accounts_losses_r62",
+          "type": "c",
+          "definition_md5": "d6a062aa370ff10e60767b1c6fbe8159"
+        },
+        {
+          "name": "connected_accounts_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "connected_accounts_showcase_provider_id_fkey",
+          "type": "f",
+          "definition_md5": "4016f262d56963d764a23fab2d2d2533"
+        },
+        {
+          "name": "connected_accounts_status_check",
+          "type": "c",
+          "definition_md5": "a48229837fba4a51d5506645c824d371"
+        },
+        {
+          "name": "connected_accounts_stripe_account_id_check",
+          "type": "c",
+          "definition_md5": "e7ec5d15799101a2eaa9eb1c2fee3f58"
+        },
+        {
+          "name": "connected_accounts_stripe_account_id_key",
+          "type": "u",
+          "definition_md5": "9cbc3ba042134000e5d8529993792ca4"
+        },
+        {
+          "name": "connected_accounts_subject_type_check",
+          "type": "c",
+          "definition_md5": "5e7a412fb17d4f74b3037416d3927d3b"
+        },
+        {
+          "name": "connected_accounts_subject_type_subject_id_key",
+          "type": "u",
+          "definition_md5": "b2cc7c33f1c6f318b53414015228c552"
+        }
+      ],
+      "object_name": "connected_accounts",
+      "schema_name": "kombax_payments",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "settings",
+      "schema_name": "kx_event_model_private",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "app_mutation_requests",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "nombre",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "lema",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "cif",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "telefono",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "direccion",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "web",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "logo_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "portada_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "color_primario",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "5548b45cc80fb6e222656e5373d2e725"
+        },
+        {
+          "name": "color_secundario",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "98a44f29a3d89100020dc599fe9a96e5"
+        },
+        {
+          "name": "idioma",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "40e9a5557bba30c753bb71e8ce6d1c31"
+        },
+        {
+          "name": "zona_horaria",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "8fb600095564cfd74e89e58b205122ea"
+        },
+        {
+          "name": "activo",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "b326b5062b2f0e69046810717534cb09"
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "theme_id",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "7c442fb35c10403be86c2a890b711e92"
+        },
+        {
+          "name": "branding_version",
+          "type": "integer",
+          "not_null": true,
+          "default_md5": "c4ca4238a0b923820dcc509a6f75849b"
+        },
+        {
+          "name": "branding_actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "branding_actualizado_por",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "recibo_prefijo",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "logo_presentation",
+          "type": "jsonb",
+          "not_null": true,
+          "default_md5": "f3db357cf4f4a03883484fa3281a056c"
+        },
+        {
+          "name": "portada_presentation",
+          "type": "jsonb",
+          "not_null": true,
+          "default_md5": "f3db357cf4f4a03883484fa3281a056c"
+        }
+      ],
+      "present": true,
+      "policies": [
+        {
+          "cmd": "w",
+          "name": "clubes_gestion",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": "61afaa3d795d6010bb3dd20f12ac5df1",
+          "using_md5": "61afaa3d795d6010bb3dd20f12ac5df1"
+        },
+        {
+          "cmd": "r",
+          "name": "clubes_publicos",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": null,
+          "using_md5": "f5eb347ee60a3f73c714d46cc774ad6d"
+        }
+      ],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "clubes_branding_actualizado_por_fkey",
+          "type": "f",
+          "definition_md5": "adf20832387d81f5b498fc5a1dca45a0"
+        },
+        {
+          "name": "clubes_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "clubes_recibo_prefijo_v096_check",
+          "type": "c",
+          "definition_md5": "bb4748307baabab756dc73e8f469bee8"
+        },
+        {
+          "name": "clubes_slug_key",
+          "type": "u",
+          "definition_md5": "687397275d0e852fb2a4b50394adffee"
+        },
+        {
+          "name": "clubes_theme_id_v039",
+          "type": "c",
+          "definition_md5": "4d861c9fd5cc9dc12f14638acbbe8ffb"
+        }
+      ],
+      "object_name": "clubes",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "eventos_competicion",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_capacidades",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_entitlements",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_event_visibility_clubs_v236",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_event_visibility_v236",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_evento_combates_publicos",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_evento_entidades",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_evento_media",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "evento_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "origen",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "1703390ae44674c0510f11cba941435f"
+        },
+        {
+          "name": "competidor_social_profile_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "presentado_por_social_profile_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "club_social_profile_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "nombre_publico",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "foto_url_externa",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "club_nombre",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "disciplina",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "categoria",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "peso",
+          "type": "numeric(6,2)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "estado_inscripcion",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "30eb75142a748d6e382e14dd75863211"
+        },
+        {
+          "name": "visible_publico",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "b326b5062b2f0e69046810717534cb09"
+        },
+        {
+          "name": "notas_publicas",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "creado_por",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "ddeb331049bfce569b78a580d1e1abe4"
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "kombax_evento_participante_foto_ck",
+          "type": "c",
+          "definition_md5": "6ecb4b3a84abf64cab6dcfdcc367d9af"
+        },
+        {
+          "name": "kombax_evento_participante_origen_ck",
+          "type": "c",
+          "definition_md5": "54c487c291c6a68cd772716dabc6fea9"
+        },
+        {
+          "name": "kombax_evento_participantes_p_competidor_social_profile_id_fkey",
+          "type": "f",
+          "definition_md5": "e97668252c653fc8ab42e14486cc28c5"
+        },
+        {
+          "name": "kombax_evento_participantes_p_presentado_por_social_profil_fkey",
+          "type": "f",
+          "definition_md5": "409695aaf891c694e1b52d5ed89fc430"
+        },
+        {
+          "name": "kombax_evento_participantes_publico_club_social_profile_id_fkey",
+          "type": "f",
+          "definition_md5": "2d08706cb7b87eeda07507fe442c1cfb"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_categoria_check",
+          "type": "c",
+          "definition_md5": "817175deaf9c44c5fce39d96c6599c84"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_club_nombre_check",
+          "type": "c",
+          "definition_md5": "fca7260b966764a792be0dd5cfaaf352"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_creado_por_fkey",
+          "type": "f",
+          "definition_md5": "1294819aa46553590abe35a02320e836"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_disciplina_check",
+          "type": "c",
+          "definition_md5": "9bc3dd676ccdd6b2d5b82139e0dda426"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_estado_inscripcion_check",
+          "type": "c",
+          "definition_md5": "9d16a16f5046c8e64e0c8158cc55ef69"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_evento_id_fkey",
+          "type": "f",
+          "definition_md5": "f59bf41bc925d9834fdb6342e89cd331"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_nombre_publico_check",
+          "type": "c",
+          "definition_md5": "2591e4266079102735658e2023aa42b9"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_notas_publicas_check",
+          "type": "c",
+          "definition_md5": "772135beae1293f75858191a8742be44"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_origen_check",
+          "type": "c",
+          "definition_md5": "67499a4ceefb75bcf9f2eadec51ac8df"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_peso_check",
+          "type": "c",
+          "definition_md5": "b73f9ae27af1729b53cc616e2cbd64c9"
+        },
+        {
+          "name": "kombax_evento_participantes_publicos_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        }
+      ],
+      "object_name": "kombax_evento_participantes_publicos",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "tipo",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "nombre",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "resumen",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "descripcion",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "f4faf3ff65acaf20708119817624f55e"
+        },
+        {
+          "name": "visibilidad",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "e1c9e314c41f9cb6bd942a7e7f3c1fbd"
+        },
+        {
+          "name": "fecha_inicio",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "fecha_fin",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "timezone",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "8fb600095564cfd74e89e58b205122ea"
+        },
+        {
+          "name": "lugar_nombre",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "municipio",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "provincia",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "pais",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "3974c17249abc340e48bc0f68030c6ef"
+        },
+        {
+          "name": "cartel_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "banner_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "tema_visual",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "9a7de5efad681cff41c1c09bc4ede3ae"
+        },
+        {
+          "name": "creador_tipo",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "creador_club_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "creador_perfil_directo_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "organizador_nombre",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "creado_por",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "ddeb331049bfce569b78a580d1e1abe4"
+        },
+        {
+          "name": "publicado_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "direccion",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "codigo_postal",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "mapa_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "web_oficial_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "inscripcion_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "inscripciones_abren_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "inscripciones_cierran_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "inscripcion_precio_desde",
+          "type": "numeric(10,2)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "inscripciones_info",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "tickets_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "tickets_proveedor",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "tickets_abren_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "tickets_cierran_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ticket_precio_desde",
+          "type": "numeric(10,2)",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "entradas_info",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "streaming_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "aforo",
+          "type": "integer",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "acceso_info",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "86e751880b3791dd7c2efae188915799"
+        },
+        {
+          "name": "cartel_focus_x",
+          "type": "numeric",
+          "not_null": true,
+          "default_md5": "c0c7c76d30bd3dcaefc96f40275bdc0a"
+        },
+        {
+          "name": "cartel_focus_y",
+          "type": "numeric",
+          "not_null": true,
+          "default_md5": "c0c7c76d30bd3dcaefc96f40275bdc0a"
+        },
+        {
+          "name": "banner_focus_x",
+          "type": "numeric",
+          "not_null": true,
+          "default_md5": "c0c7c76d30bd3dcaefc96f40275bdc0a"
+        },
+        {
+          "name": "banner_focus_y",
+          "type": "numeric",
+          "not_null": true,
+          "default_md5": "c0c7c76d30bd3dcaefc96f40275bdc0a"
+        },
+        {
+          "name": "ticketing_enabled",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "ticketing_mode",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "3efd06564e0691c4ca7f3df332cbb312"
+        },
+        {
+          "name": "ticket_currency",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "71b815aee7d03b70c1fa3c9e8540e9f2"
+        },
+        {
+          "name": "ticket_price_minor",
+          "type": "integer",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ticket_capacity",
+          "type": "integer",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ticket_limit_per_order",
+          "type": "integer",
+          "not_null": true,
+          "default_md5": "1679091c5a880faf6fb5e6087eb1b2dc"
+        },
+        {
+          "name": "ticket_contact_email",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ticket_contact_phone",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ticket_accent",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "e983b7c3e71fb0b4e21f2df7c5e53be1"
+        },
+        {
+          "name": "ticket_use_event_banner",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "b326b5062b2f0e69046810717534cb09"
+        },
+        {
+          "name": "ticket_logo_entity_ids",
+          "type": "uuid[]",
+          "not_null": true,
+          "default_md5": "30c8ce2479a7d03ad0036cb8f8bf8a8d"
+        },
+        {
+          "name": "ticket_doors_open_text",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ticket_access_point",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ticket_instructions",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "kombax_event_ticket_accent_r6253",
+          "type": "c",
+          "definition_md5": "f92ae0469bab915f686cd86029d08134"
+        },
+        {
+          "name": "kombax_event_ticket_access_point_r6253",
+          "type": "c",
+          "definition_md5": "88e4d3996ad1e78877088861d1df17f8"
+        },
+        {
+          "name": "kombax_event_ticket_capacity_r625",
+          "type": "c",
+          "definition_md5": "d653e11c400825284bb17da4c7e9f7ea"
+        },
+        {
+          "name": "kombax_event_ticket_contact_email_r6252",
+          "type": "c",
+          "definition_md5": "02aa2388ce95917986226e9e0ef66d29"
+        },
+        {
+          "name": "kombax_event_ticket_contact_phone_r6252",
+          "type": "c",
+          "definition_md5": "acd93973ca592b02c616282d6343f185"
+        },
+        {
+          "name": "kombax_event_ticket_currency_r625",
+          "type": "c",
+          "definition_md5": "343a789a6bb425f60f5778c7b57fd8ee"
+        },
+        {
+          "name": "kombax_event_ticket_doors_r6253",
+          "type": "c",
+          "definition_md5": "9a2a6de855a24df604d700c9b3922814"
+        },
+        {
+          "name": "kombax_event_ticket_instructions_r6253",
+          "type": "c",
+          "definition_md5": "5c14e9f65c694c9ce27532e22f85706d"
+        },
+        {
+          "name": "kombax_event_ticket_limit_r625",
+          "type": "c",
+          "definition_md5": "546004ee75504f8380559d1dc9e231e3"
+        },
+        {
+          "name": "kombax_event_ticket_logo_count_r6253",
+          "type": "c",
+          "definition_md5": "44b895a4104e7b4d7610b64a3bbc9938"
+        },
+        {
+          "name": "kombax_event_ticket_price_r625",
+          "type": "c",
+          "definition_md5": "c2eddc8da91e1d70ab6f9827534ca82e"
+        },
+        {
+          "name": "kombax_event_ticketing_mode_r625",
+          "type": "c",
+          "definition_md5": "4929ef655fdad96ea1c37a4d700db606"
+        },
+        {
+          "name": "kombax_eventos_banner_focus_x_ck",
+          "type": "c",
+          "definition_md5": "5cab51ba80c9b11ba7bf100b75634950"
+        },
+        {
+          "name": "kombax_eventos_banner_focus_y_ck",
+          "type": "c",
+          "definition_md5": "cc84e2bed180fbd3e4c56d5af237e4f3"
+        },
+        {
+          "name": "kombax_eventos_cartel_focus_x_ck",
+          "type": "c",
+          "definition_md5": "40b802d61882387e55ed6b3a82e1493d"
+        },
+        {
+          "name": "kombax_eventos_cartel_focus_y_ck",
+          "type": "c",
+          "definition_md5": "87b41fe2a15e6fc45d378b2dcc9f93d6"
+        },
+        {
+          "name": "kombax_eventos_publicos_creado_por_fkey",
+          "type": "f",
+          "definition_md5": "1294819aa46553590abe35a02320e836"
+        },
+        {
+          "name": "kombax_eventos_publicos_creador_ck",
+          "type": "c",
+          "definition_md5": "036cc706dc82746453d6641e7c0c32df"
+        },
+        {
+          "name": "kombax_eventos_publicos_creador_club_id_fkey",
+          "type": "f",
+          "definition_md5": "bab5e9d23ceaa1327ba9c28c19476b0f"
+        },
+        {
+          "name": "kombax_eventos_publicos_creador_perfil_directo_id_fkey",
+          "type": "f",
+          "definition_md5": "717f9709276044489ad0d646e0c3594c"
+        },
+        {
+          "name": "kombax_eventos_publicos_creador_tipo_check",
+          "type": "c",
+          "definition_md5": "ea2300f1748266a37e349f44c559c6d3"
+        },
+        {
+          "name": "kombax_eventos_publicos_descripcion_check",
+          "type": "c",
+          "definition_md5": "73c18f59bb8bec5949dfed9b97296c1a"
+        },
+        {
+          "name": "kombax_eventos_publicos_direccion_v173_ck",
+          "type": "c",
+          "definition_md5": "cc0fcb8de54be1f4d7e444584ef0199f"
+        },
+        {
+          "name": "kombax_eventos_publicos_estado_check",
+          "type": "c",
+          "definition_md5": "fd58c02d9a60aaf879b60854862a1df8"
+        },
+        {
+          "name": "kombax_eventos_publicos_fechas_ck",
+          "type": "c",
+          "definition_md5": "2f219048b07fd059606b225909a27aa5"
+        },
+        {
+          "name": "kombax_eventos_publicos_https_v173_ck",
+          "type": "c",
+          "definition_md5": "7aca3da69c9f6a8ad00f5a38e47dddb7"
+        },
+        {
+          "name": "kombax_eventos_publicos_info_v173_ck",
+          "type": "c",
+          "definition_md5": "b728f9df0589cdeaea2a378a99b5e7d3"
+        },
+        {
+          "name": "kombax_eventos_publicos_lugar_nombre_check",
+          "type": "c",
+          "definition_md5": "c01f405325e32dcfcd35a54fb52680c9"
+        },
+        {
+          "name": "kombax_eventos_publicos_municipio_check",
+          "type": "c",
+          "definition_md5": "ab10fdda6733ade3b021be0231814dab"
+        },
+        {
+          "name": "kombax_eventos_publicos_nombre_check",
+          "type": "c",
+          "definition_md5": "3f33addb4836dd44008d488fcbc57d34"
+        },
+        {
+          "name": "kombax_eventos_publicos_organizador_nombre_check",
+          "type": "c",
+          "definition_md5": "24fbaa6ad96709a46d3a27416da6be36"
+        },
+        {
+          "name": "kombax_eventos_publicos_pais_check",
+          "type": "c",
+          "definition_md5": "633f4eb98bd2837bdd78942fd0a62533"
+        },
+        {
+          "name": "kombax_eventos_publicos_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "kombax_eventos_publicos_prices_v173_ck",
+          "type": "c",
+          "definition_md5": "052108c10767a27759a5c3a8db8e1d5a"
+        },
+        {
+          "name": "kombax_eventos_publicos_provincia_check",
+          "type": "c",
+          "definition_md5": "23f104dcda74d072104af922a2fad77f"
+        },
+        {
+          "name": "kombax_eventos_publicos_resumen_check",
+          "type": "c",
+          "definition_md5": "f45bbe3ce35e781fcf42846dd729f611"
+        },
+        {
+          "name": "kombax_eventos_publicos_slug_check",
+          "type": "c",
+          "definition_md5": "7d917211830684ec8bc98ae0a8540320"
+        },
+        {
+          "name": "kombax_eventos_publicos_slug_key",
+          "type": "u",
+          "definition_md5": "687397275d0e852fb2a4b50394adffee"
+        },
+        {
+          "name": "kombax_eventos_publicos_tema_visual_check",
+          "type": "c",
+          "definition_md5": "c2dafc04d377d8d76c33e3b2280431ff"
+        },
+        {
+          "name": "kombax_eventos_publicos_timezone_check",
+          "type": "c",
+          "definition_md5": "6326079f277d8e59ac315ba5ed61fa8b"
+        },
+        {
+          "name": "kombax_eventos_publicos_tipo_check",
+          "type": "c",
+          "definition_md5": "d47bd52105caeddde3815912c9536c2e"
+        },
+        {
+          "name": "kombax_eventos_publicos_visibilidad_check",
+          "type": "c",
+          "definition_md5": "484173a27934151d4bed58e0dbec5e31"
+        },
+        {
+          "name": "kombax_eventos_publicos_windows_v173_ck",
+          "type": "c",
+          "definition_md5": "b95be5c5f2b86f6539a597e5898c3e44"
+        }
+      ],
+      "object_name": "kombax_eventos_publicos",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_club_relationships_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_license_audit_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_license_document_shares_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_license_documents_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_license_shares_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_licenses_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_role_capabilities_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_team_invitations_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_federation_team_v200",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_perfil_gestores",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_plan_capacidades",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_plan_limites",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_planes",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "perfil_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "nivel",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "ac0948d08e5b779108769f2c0c45ab35"
+        },
+        {
+          "name": "activo",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "b326b5062b2f0e69046810717534cb09"
+        },
+        {
+          "name": "asignado_por",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "motivo",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "kombax_platform_admins_asignado_por_fkey",
+          "type": "f",
+          "definition_md5": "7c9f7763c4be7487d67d7ab2cda0071e"
+        },
+        {
+          "name": "kombax_platform_admins_motivo_check",
+          "type": "c",
+          "definition_md5": "ccd0e5d96f8859cc586c2b247d7d80c6"
+        },
+        {
+          "name": "kombax_platform_admins_nivel_check",
+          "type": "c",
+          "definition_md5": "b2d67acecccc591af6df0255dd276b92"
+        },
+        {
+          "name": "kombax_platform_admins_perfil_id_fkey",
+          "type": "f",
+          "definition_md5": "829bb0f082ff2e2b216dc88e74ec54d0"
+        },
+        {
+          "name": "kombax_platform_admins_pkey",
+          "type": "p",
+          "definition_md5": "404744c34d66fb9fb0fdea65deff6201"
+        }
+      ],
+      "object_name": "kombax_platform_admins",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "perfil_directo_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "especialidad_principal",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "creada_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizada_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "kombax_profesional_perfiles_v196_especialidad_principal_fkey",
+          "type": "f",
+          "definition_md5": "d4a51fd04ea6d1b18ab9c571dafc84f4"
+        },
+        {
+          "name": "kombax_profesional_perfiles_v196_perfil_directo_id_fkey",
+          "type": "f",
+          "definition_md5": "7942dc2b224ea39fd0e098135ba777cd"
+        },
+        {
+          "name": "kombax_profesional_perfiles_v196_pkey",
+          "type": "p",
+          "definition_md5": "6322aa94b5c897e2431b8430787b880a"
+        }
+      ],
+      "object_name": "kombax_profesional_perfiles_v196",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_professional_specialty_capabilities_v198",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_profile_base_capabilities_v196",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "sujeto_tipo",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "club_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "identidad_social_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "perfil_directo_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "nombre_publico",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "bio",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "avatar_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "banner_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "verificado",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "visible",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "b326b5062b2f0e69046810717534cb09"
+        },
+        {
+          "name": "publicar_habilitado",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "contacto_habilitado",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "861062bda191edd80c38cbeb33e0afbe"
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "avatar_path",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "banner_path",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "banner_position_x",
+          "type": "numeric(5,2)",
+          "not_null": true,
+          "default_md5": "c0c7c76d30bd3dcaefc96f40275bdc0a"
+        },
+        {
+          "name": "banner_position_y",
+          "type": "numeric(5,2)",
+          "not_null": true,
+          "default_md5": "c0c7c76d30bd3dcaefc96f40275bdc0a"
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "kombax_social_banner_position_x_v131",
+          "type": "c",
+          "definition_md5": "0f087fddc7b0673c5b2a094953b6e745"
+        },
+        {
+          "name": "kombax_social_banner_position_y_v131",
+          "type": "c",
+          "definition_md5": "d28c4866de08882a1d55fa532ec178ae"
+        },
+        {
+          "name": "kombax_social_perfiles_bio_check",
+          "type": "c",
+          "definition_md5": "de183aba2edfe845e3e95b9c8d3ed30e"
+        },
+        {
+          "name": "kombax_social_perfiles_check",
+          "type": "c",
+          "definition_md5": "f21375eeaf96b3e38b977979691874d5"
+        },
+        {
+          "name": "kombax_social_perfiles_check1",
+          "type": "c",
+          "definition_md5": "2be384401e281c00752995b71bdb5c01"
+        },
+        {
+          "name": "kombax_social_perfiles_club_id_fkey",
+          "type": "f",
+          "definition_md5": "fea4afd7d917b12c4f5804c53b661a6f"
+        },
+        {
+          "name": "kombax_social_perfiles_estado_check",
+          "type": "c",
+          "definition_md5": "6b935abb109195429699f1bb88aee6f1"
+        },
+        {
+          "name": "kombax_social_perfiles_identidad_social_id_fkey",
+          "type": "f",
+          "definition_md5": "1915fa294a526b9dd99bc17cb51944d1"
+        },
+        {
+          "name": "kombax_social_perfiles_nombre_publico_check",
+          "type": "c",
+          "definition_md5": "543923c5b022c2eb9148963346830d92"
+        },
+        {
+          "name": "kombax_social_perfiles_perfil_directo_id_fkey",
+          "type": "f",
+          "definition_md5": "7942dc2b224ea39fd0e098135ba777cd"
+        },
+        {
+          "name": "kombax_social_perfiles_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "kombax_social_perfiles_slug_check",
+          "type": "c",
+          "definition_md5": "7d917211830684ec8bc98ae0a8540320"
+        },
+        {
+          "name": "kombax_social_perfiles_slug_key",
+          "type": "u",
+          "definition_md5": "687397275d0e852fb2a4b50394adffee"
+        },
+        {
+          "name": "kombax_social_perfiles_sujeto_tipo_check",
+          "type": "c",
+          "definition_md5": "e16135e1647c9bb8075e36dff691bd3b"
+        }
+      ],
+      "object_name": "kombax_social_perfiles",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "kombax_solicitudes_alta",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "club_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "perfil_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "rol",
+          "type": "rol_club",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "activo",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "b326b5062b2f0e69046810717534cb09"
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "coordinacion",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        }
+      ],
+      "present": true,
+      "policies": [
+        {
+          "cmd": "*",
+          "name": "miembros_gestion",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": "2a31179a1ba8d4a3e22d869a72637c55",
+          "using_md5": "2a31179a1ba8d4a3e22d869a72637c55"
+        },
+        {
+          "cmd": "r",
+          "name": "miembros_lectura",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": null,
+          "using_md5": "df32d3b6bd049912c6882315a4d08239"
+        }
+      ],
+      "force_rls": false,
+      "anon_select": true,
+      "constraints": [
+        {
+          "name": "miembros_club_club_id_fkey",
+          "type": "f",
+          "definition_md5": "fea4afd7d917b12c4f5804c53b661a6f"
+        },
+        {
+          "name": "miembros_club_club_id_perfil_id_rol_key",
+          "type": "u",
+          "definition_md5": "8473b77dfd1c4af1003b7ca580fec36f"
+        },
+        {
+          "name": "miembros_club_perfil_id_fkey",
+          "type": "f",
+          "definition_md5": "829bb0f082ff2e2b216dc88e74ec54d0"
+        },
+        {
+          "name": "miembros_club_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        }
+      ],
+      "object_name": "miembros_club",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      },
+      "authenticated_select": true,
+      "authenticated_privileges": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": true,
+        "TRUNCATE": true,
+        "REFERENCES": true
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "club_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "perfil_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "rol_destino",
+          "type": "rol_club",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "audiencia",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "clave",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "tipo",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "ce6046c9f4e32bca6948c7060204eded"
+        },
+        {
+          "name": "titulo",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "cuerpo",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "ruta",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "datos",
+          "type": "jsonb",
+          "not_null": true,
+          "default_md5": "f3db357cf4f4a03883484fa3281a056c"
+        },
+        {
+          "name": "leida",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "leida_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "programada_para",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "creada_por",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "push_enviado_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "push_intentos",
+          "type": "smallint",
+          "not_null": true,
+          "default_md5": "cfcd208495d565ef66e7dff9f98764da"
+        },
+        {
+          "name": "push_error",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "ciclo_estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "861062bda191edd80c38cbeb33e0afbe"
+        },
+        {
+          "name": "archivado_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "archivado_por",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "papelera_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "papelera_por",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "restaurar_hasta",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "subject_type",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "subject_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "notificaciones_archivado_por_fkey",
+          "type": "f",
+          "definition_md5": "52dd22b1a30beeae28a6e7d555cec49b"
+        },
+        {
+          "name": "notificaciones_ciclo_estado_v038",
+          "type": "c",
+          "definition_md5": "b02b6f62886f1c12ed3ab0b1bfd145e2"
+        },
+        {
+          "name": "notificaciones_club_id_fkey",
+          "type": "f",
+          "definition_md5": "fea4afd7d917b12c4f5804c53b661a6f"
+        },
+        {
+          "name": "notificaciones_creada_por_fkey",
+          "type": "f",
+          "definition_md5": "3e337f5f112965302b369a05c1dbcddf"
+        },
+        {
+          "name": "notificaciones_papelera_por_fkey",
+          "type": "f",
+          "definition_md5": "55f9c7057ab3900c6bc5e3619a427b14"
+        },
+        {
+          "name": "notificaciones_perfil_id_fkey",
+          "type": "f",
+          "definition_md5": "829bb0f082ff2e2b216dc88e74ec54d0"
+        },
+        {
+          "name": "notificaciones_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "notificaciones_subject_scope_v199",
+          "type": "c",
+          "definition_md5": "07ab30336bdb465db8ee762e00c37472"
+        }
+      ],
+      "object_name": "notificaciones",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "nombre",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "apellidos",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "telefono",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "avatar_url",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "avatar_path",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "avatar_presentation",
+          "type": "jsonb",
+          "not_null": true,
+          "default_md5": "f3db357cf4f4a03883484fa3281a056c"
+        },
+        {
+          "name": "preferred_locale",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        }
+      ],
+      "present": true,
+      "policies": [
+        {
+          "cmd": "w",
+          "name": "perfil_actualizar",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": "ea1f5df45681e1946eaa85c22966d773",
+          "using_md5": "ea1f5df45681e1946eaa85c22966d773"
+        },
+        {
+          "cmd": "r",
+          "name": "perfil_propio",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": null,
+          "using_md5": "ea1f5df45681e1946eaa85c22966d773"
+        }
+      ],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "perfiles_id_fkey",
+          "type": "f",
+          "definition_md5": "0061c9fb3a9abcf2edbcd4a42467a9c3"
+        },
+        {
+          "name": "perfiles_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "perfiles_preferred_locale_i18n_b01_check",
+          "type": "c",
+          "definition_md5": "d29e19569dcff48620e525183b49e57f"
+        }
+      ],
+      "object_name": "perfiles",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": null,
+      "kind": null,
+      "columns": [],
+      "present": false,
+      "policies": [],
+      "force_rls": null,
+      "anon_select": null,
+      "constraints": [],
+      "object_name": "perfiles_club_publicos",
+      "schema_name": "public",
+      "anon_privileges": null,
+      "authenticated_select": null,
+      "authenticated_privileges": null
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "perfil_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "tipo",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "nombre_publico",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "descripcion",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "f4faf3ff65acaf20708119817624f55e"
+        },
+        {
+          "name": "verificacion_estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "a976c34cc288e9e2f582c4d7a87a5446"
+        },
+        {
+          "name": "publico",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "moderacion_estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "5faf44da99b17dc6d380115123847087"
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "workflow_estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "c248d674101d8b24c97279095c3a6dde"
+        },
+        {
+          "name": "ubicacion",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "disciplinas",
+          "type": "text[]",
+          "not_null": true,
+          "default_md5": "f81a5133416544064d5b9b182f73a6e1"
+        },
+        {
+          "name": "categoria",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "club_declarado",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "web_publica",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "avatar_path",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "banner_path",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "verificado_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "verificado_por",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "social_activo",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "social_activado_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "social_normas_version",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "origen_identidad_social_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "fecha_nacimiento_verificada",
+          "type": "date",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "verificacion_version",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "1526740dd55be4824e03af3e5aaee9b8"
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "perfiles_kombax_directos_descripcion_check",
+          "type": "c",
+          "definition_md5": "c202b1b4a1a2c54ec6700851027f4644"
+        },
+        {
+          "name": "perfiles_kombax_directos_disciplinas_check",
+          "type": "c",
+          "definition_md5": "c27ef26369262063184344132f553acb"
+        },
+        {
+          "name": "perfiles_kombax_directos_estado_check",
+          "type": "c",
+          "definition_md5": "5c63b4b9bc0e286fdee08eb424b19af2"
+        },
+        {
+          "name": "perfiles_kombax_directos_moderacion_estado_check",
+          "type": "c",
+          "definition_md5": "f7119ba4e4bfbc2c7525141cccb38ea0"
+        },
+        {
+          "name": "perfiles_kombax_directos_nombre_publico_check",
+          "type": "c",
+          "definition_md5": "543923c5b022c2eb9148963346830d92"
+        },
+        {
+          "name": "perfiles_kombax_directos_origen_identidad_social_id_fkey",
+          "type": "f",
+          "definition_md5": "cf953a1b43f9af599ee961fc391700aa"
+        },
+        {
+          "name": "perfiles_kombax_directos_perfil_id_fkey",
+          "type": "f",
+          "definition_md5": "829bb0f082ff2e2b216dc88e74ec54d0"
+        },
+        {
+          "name": "perfiles_kombax_directos_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "perfiles_kombax_directos_slug_check",
+          "type": "c",
+          "definition_md5": "7d917211830684ec8bc98ae0a8540320"
+        },
+        {
+          "name": "perfiles_kombax_directos_slug_key",
+          "type": "u",
+          "definition_md5": "687397275d0e852fb2a4b50394adffee"
+        },
+        {
+          "name": "perfiles_kombax_directos_tipo_check",
+          "type": "c",
+          "definition_md5": "fb95f333674ae222f665705b3ad3b6c8"
+        },
+        {
+          "name": "perfiles_kombax_directos_verificacion_estado_check",
+          "type": "c",
+          "definition_md5": "c1a6d01bd8d39268f764b5cf1e3da140"
+        },
+        {
+          "name": "perfiles_kombax_directos_verificado_por_fkey",
+          "type": "f",
+          "definition_md5": "fecb3fcfcde85782adde5ccff9d775cc"
+        },
+        {
+          "name": "perfiles_kombax_directos_web_publica_check",
+          "type": "c",
+          "definition_md5": "170aa5bdcace4960037390235731c0ad"
+        },
+        {
+          "name": "perfiles_kombax_directos_workflow_estado_check",
+          "type": "c",
+          "definition_md5": "fcedc6f0ab74bbaf48a5cc648d73c29e"
+        }
+      ],
+      "object_name": "perfiles_kombax_directos",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "club_id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "perfil_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "nombre",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "apellidos",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "fecha_nacimiento",
+          "type": "date",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "telefono",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "contacto_emergencia",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "telefono_emergencia",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "861062bda191edd80c38cbeb33e0afbe"
+        },
+        {
+          "name": "fecha_alta",
+          "type": "date",
+          "not_null": true,
+          "default_md5": "2c030db9110271d1d8efc0664c88de15"
+        },
+        {
+          "name": "fecha_baja",
+          "type": "date",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "motivo_baja",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "tarifa_id",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "notas_internas",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "creado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "tutor_nombre",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "grado_texto",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "kombax_acceso_estado",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "947dd76adbd9f814d253e9c4eecfe54c"
+        },
+        {
+          "name": "kombax_acceso_email",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "kombax_acceso_modo",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "kombax_acceso_actualizado_en",
+          "type": "timestamp with time zone",
+          "not_null": true,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "kombax_vinculado_en",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        }
+      ],
+      "present": true,
+      "policies": [
+        {
+          "cmd": "*",
+          "name": "socios_gestion",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": "e1204aad9b7086e33fd6fdee7e6c2078",
+          "using_md5": "e1204aad9b7086e33fd6fdee7e6c2078"
+        },
+        {
+          "cmd": "r",
+          "name": "socios_lectura",
+          "roles": [
+            "PUBLIC"
+          ],
+          "check_md5": null,
+          "using_md5": "dcacfe46cfd235235ceefa13eed3f410"
+        }
+      ],
+      "force_rls": false,
+      "anon_select": false,
+      "constraints": [
+        {
+          "name": "fk_socios_tarifa_club",
+          "type": "f",
+          "definition_md5": "d74af610f3ddf6b1a1fd1bcf3d5bc1d1"
+        },
+        {
+          "name": "socios_club_id_fkey",
+          "type": "f",
+          "definition_md5": "fea4afd7d917b12c4f5804c53b661a6f"
+        },
+        {
+          "name": "socios_club_id_id_key",
+          "type": "u",
+          "definition_md5": "21f569423170263730efd7c9c10a5940"
+        },
+        {
+          "name": "socios_estado_check",
+          "type": "c",
+          "definition_md5": "a01a39823e76c0f5b41e0ddd85f1453c"
+        },
+        {
+          "name": "socios_kombax_acceso_estado_check",
+          "type": "c",
+          "definition_md5": "8fa10db321e5cef02d0b9c169f4a333d"
+        },
+        {
+          "name": "socios_kombax_acceso_modo_check",
+          "type": "c",
+          "definition_md5": "18ec9bb986656cd269cb94947b5c0f47"
+        },
+        {
+          "name": "socios_perfil_id_fkey",
+          "type": "f",
+          "definition_md5": "afb744dd94527c370a174f0c513f33e3"
+        },
+        {
+          "name": "socios_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        }
+      ],
+      "object_name": "socios",
+      "schema_name": "public",
+      "anon_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": false,
+      "authenticated_privileges": {
+        "DELETE": false,
+        "INSERT": false,
+        "SELECT": false,
+        "UPDATE": false,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": true,
+          "default_md5": null
+        },
+        {
+          "name": "owner",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "public",
+          "type": "boolean",
+          "not_null": false,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "avif_autodetection",
+          "type": "boolean",
+          "not_null": false,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "file_size_limit",
+          "type": "bigint",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "allowed_mime_types",
+          "type": "text[]",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "owner_id",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "type",
+          "type": "storage.buckettype",
+          "not_null": true,
+          "default_md5": "5485714ce72f40c6ffe2818e53862fca"
+        },
+        {
+          "name": "versioning_status",
+          "type": "text",
+          "not_null": true,
+          "default_md5": "63c248537d1b4fd4346b2a9fdab80c93"
+        },
+        {
+          "name": "lifecycle_configuration",
+          "type": "jsonb",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "lifecycle_configuration_generation",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        }
+      ],
+      "present": true,
+      "policies": [],
+      "force_rls": false,
+      "anon_select": true,
+      "constraints": [
+        {
+          "name": "buckets_lifecycle_configuration_pair_check",
+          "type": "c",
+          "definition_md5": "8ab704b1e9b6d3b352ee627be25d1152"
+        },
+        {
+          "name": "buckets_lifecycle_configuration_shape_check",
+          "type": "c",
+          "definition_md5": "7081eb4a5d6997a885f9aa46e10a9dae"
+        },
+        {
+          "name": "buckets_lifecycle_configuration_standard_only_check",
+          "type": "c",
+          "definition_md5": "7da5700c5c8fd72c4b2477f1fae46f56"
+        },
+        {
+          "name": "buckets_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        },
+        {
+          "name": "buckets_versioning_standard_only_check",
+          "type": "c",
+          "definition_md5": "3705d86bc1c7a8420a3130c600f3eeec"
+        },
+        {
+          "name": "buckets_versioning_status_check",
+          "type": "c",
+          "definition_md5": "243285ca65c9836f911c96b530d1034c"
+        }
+      ],
+      "object_name": "buckets",
+      "schema_name": "storage",
+      "anon_privileges": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": true,
+      "authenticated_privileges": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    },
+    {
+      "rls": true,
+      "kind": "r",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true,
+          "default_md5": "f3b72bb359a50b640590970a2ab8e514"
+        },
+        {
+          "name": "bucket_id",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "owner",
+          "type": "uuid",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "last_accessed_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": "75230039beb12ce952f24927f2bfa2f2"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "path_tokens",
+          "type": "text[]",
+          "not_null": false,
+          "default_md5": "c4a7508a4dc51cf699a0187b121cf908"
+        },
+        {
+          "name": "version",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "owner_id",
+          "type": "text",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "user_metadata",
+          "type": "jsonb",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "archived_at",
+          "type": "timestamp with time zone",
+          "not_null": false,
+          "default_md5": null
+        },
+        {
+          "name": "is_delete_marker",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        },
+        {
+          "name": "is_versioned",
+          "type": "boolean",
+          "not_null": true,
+          "default_md5": "68934a3e9455fa72420237eb05902327"
+        }
+      ],
+      "present": true,
+      "policies": [
+        {
+          "cmd": "d",
+          "name": "kx carnet owner delete",
+          "roles": [
+            "authenticated"
+          ],
+          "check_md5": null,
+          "using_md5": "bc63da4a27a9fed7a3b8faa4cccdf629"
+        },
+        {
+          "cmd": "a",
+          "name": "kx carnet owner insert",
+          "roles": [
+            "authenticated"
+          ],
+          "check_md5": "bc63da4a27a9fed7a3b8faa4cccdf629",
+          "using_md5": null
+        },
+        {
+          "cmd": "r",
+          "name": "kx carnet private read",
+          "roles": [
+            "authenticated"
+          ],
+          "check_md5": null,
+          "using_md5": "5cabed2b8b3f82cff206622b5d41a8a8"
+        },
+        {
+          "cmd": "*",
+          "name": "kx_group_images_r313_no_client",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "check_md5": "35fd7c8737f79cc9a3f2233e055d4c77",
+          "using_md5": "35fd7c8737f79cc9a3f2233e055d4c77"
+        },
+        {
+          "cmd": "*",
+          "name": "kx_private_event_media_r322_no_client",
+          "roles": [
+            "anon",
+            "authenticated"
+          ],
+          "check_md5": "110b21dc47a55318ada37f088fc906d2",
+          "using_md5": "110b21dc47a55318ada37f088fc906d2"
+        }
+      ],
+      "force_rls": false,
+      "anon_select": true,
+      "constraints": [
+        {
+          "name": "objects_bucketId_fkey",
+          "type": "f",
+          "definition_md5": "7d59449dc108c67c37986a9d87ad757f"
+        },
+        {
+          "name": "objects_pkey",
+          "type": "p",
+          "definition_md5": "4c6419b3704337bbfe50f018842a9ad3"
+        }
+      ],
+      "object_name": "objects",
+      "schema_name": "storage",
+      "anon_privileges": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      },
+      "authenticated_select": true,
+      "authenticated_privileges": {
+        "DELETE": true,
+        "INSERT": true,
+        "SELECT": true,
+        "UPDATE": true,
+        "TRIGGER": false,
+        "TRUNCATE": false,
+        "REFERENCES": false
+      }
+    }
+  ]
+}

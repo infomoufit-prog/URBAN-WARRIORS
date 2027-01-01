@@ -1,0 +1,2889 @@
+{
+  "format": 1,
+  "state": "BLOCKED_SCHEMA_BASELINE_MISSING",
+  "release_base": "3ef28c7e5ee1704384b06cc5133dd1f91cbd331c",
+  "lab_parent": "e9cc0a790726bafeadbfd11ebe2d9b13e985360f",
+  "provider_first_ledger_version": "20260817163856",
+  "provider_ledger_rows_at_capture": 758,
+  "current_baseline_blockers": [
+    "public.app_mutation_requests",
+    "public.kombax_solicitudes_alta",
+    "public.perfiles_club_publicos",
+    "public.eventos_competicion",
+    "public.kombax_entitlements",
+    "public.kombax_capacidades"
+  ],
+  "provider_ledger": [
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20260818142148_kombax_profile_governance_managers_20044.sql.reference",
+      "bytes": 13595,
+      "sha256": "2a9b101ae5ff55c79d0fa059fcc2cb13c99329d7107931a98fcb44ccfd0fe65b",
+      "md5": "021ce505303f7ee1e0df283347daf017",
+      "provider_version": "20260818142148",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "0159b26b81f4c653030b6dc0f7780dc61c6d48326d5a562a412282ece0f385c1",
+          "bytes": 202
+        },
+        {
+          "ordinal": 2,
+          "kind": "alter_table",
+          "target": "public.perfiles_kombax_directos",
+          "sha256": "a075f9e3d6fd499799ac701ba9ab2b1404e9de0aa3a5053339bababd8c473efb",
+          "bytes": 321
+        },
+        {
+          "ordinal": 3,
+          "kind": "alter_table",
+          "target": "public.kombax_solicitudes_alta",
+          "sha256": "cb521c635c0803290fa67a3eee4418ff8eaca7de87e125adcf98f816bfbb7d4e",
+          "bytes": 340
+        },
+        {
+          "ordinal": 4,
+          "kind": "alter_table",
+          "target": "public.perfiles_kombax_directos",
+          "sha256": "5ef5cf1edc7e85a8e89cb14cf6292554a943bfa7044218d2f0db3d49bb9cc8bc",
+          "bytes": 300
+        },
+        {
+          "ordinal": 5,
+          "kind": "unknown",
+          "target": "drop",
+          "sha256": "2ba17480e91ea5760726d51a9bd050471f405b82e101fcd849c103fab00bd82c",
+          "bytes": 66
+        },
+        {
+          "ordinal": 6,
+          "kind": "create_index",
+          "target": "uq_kombax_competidor_por_cuenta_v070",
+          "sha256": "3ca52a373db544fe071aead9a2862552fc8773c5d07a2f8ffe32215a8629ced1",
+          "bytes": 144
+        },
+        {
+          "ordinal": 7,
+          "kind": "create_index",
+          "target": "idx_kombax_directos_owner_tipo_v070",
+          "sha256": "eabae9660e260ba3e2ac32edceaf1d76a4ce6c85c868db8bda2f74a6d182b990",
+          "bytes": 130
+        },
+        {
+          "ordinal": 8,
+          "kind": "create_index",
+          "target": "uq_kombax_competidor_origen_identidad_v070",
+          "sha256": "be9a9c5f020105536f32458ddde7272e5460a8f0fb015b3bdc52be50b6583991",
+          "bytes": 212
+        },
+        {
+          "ordinal": 9,
+          "kind": "unknown",
+          "target": "drop",
+          "sha256": "85d830fff9f251828d182fcb053451df793a6fe526292dedbe3c46e95fc5c5e3",
+          "bytes": 157
+        },
+        {
+          "ordinal": 10,
+          "kind": "create_index",
+          "target": "uq_kombax_solicitud_directa_abierta_v070",
+          "sha256": "04a763047cfd6bfb404ee16f3c6c62773afd20c9d19f805b51e4368fccc0e259",
+          "bytes": 240
+        },
+        {
+          "ordinal": 11,
+          "kind": "create_index",
+          "target": "uq_kombax_solicitud_club_abierta_v070",
+          "sha256": "f1115633ae0adb49f86906206b93cbda367213dbc276cea5f2b446fda4cd6f1d",
+          "bytes": 241
+        },
+        {
+          "ordinal": 12,
+          "kind": "create_table",
+          "target": "public.kombax_perfil_gestores",
+          "sha256": "c894cfe50da72c6a827d6010175f0a9e3db5bc535210c746a7edfe0701234454",
+          "bytes": 655
+        },
+        {
+          "ordinal": 13,
+          "kind": "create_index",
+          "target": "idx_kombax_perfil_gestores_actor_v070",
+          "sha256": "911f965789e7359779580d6114cddab7b2b6d72d37f3745ad2ab4b6394fb9cdf",
+          "bytes": 139
+        },
+        {
+          "ordinal": 14,
+          "kind": "alter_table",
+          "target": "public.kombax_perfil_gestores",
+          "sha256": "259c25e2a26e492efee362622d10ca9075e823af9a5f7c96b9a55698fe028aa3",
+          "bytes": 69
+        },
+        {
+          "ordinal": 15,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "c7908307a7bd14cba19083f9f23ac4166814706ff29579567d1526fbbd1e943d",
+          "bytes": 76
+        },
+        {
+          "ordinal": 16,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_perfil_gestores",
+          "sha256": "645f6ccd78fc1f70bc8306b8c01a40fa5635f42fb27ceb04f2cad325b1c8e018",
+          "bytes": 294
+        },
+        {
+          "ordinal": 17,
+          "kind": "create_table",
+          "target": "public.kombax_verificacion_eventos",
+          "sha256": "7d63ef6d22c0475031930075fd8c4a99724b540d3b6c97c33b625f4c687dcde1",
+          "bytes": 769
+        },
+        {
+          "ordinal": 18,
+          "kind": "create_index",
+          "target": "idx_kombax_verificacion_eventos_v070",
+          "sha256": "fc1a51cae574dcbdc0cfef531d2c7b33b4e56eff453f902e217e8a0e95a101a3",
+          "bytes": 150
+        },
+        {
+          "ordinal": 19,
+          "kind": "alter_table",
+          "target": "public.kombax_verificacion_eventos",
+          "sha256": "59bb353f0c3548632646d5745f3c2da2e485ca838603a86aabb68197fd4062a4",
+          "bytes": 74
+        },
+        {
+          "ordinal": 20,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "a9b170941ab61db9398c5eb3279f499bd65b501d285bbfeff3a9c5115d8098f6",
+          "bytes": 81
+        },
+        {
+          "ordinal": 21,
+          "kind": "create_function",
+          "target": "public.app_kombax_uuid_or_null_v070",
+          "sha256": "e8bd142cf9ea9f940a2f0eda249cf518748342560778b5665e7aec477f4befaa",
+          "bytes": 256
+        },
+        {
+          "ordinal": 22,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "2cf91a064e8358b3991a5d6e55ad7006f5d82de37e80c12354aeffdaa1add308",
+          "bytes": 83
+        },
+        {
+          "ordinal": 23,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "6191bba979e3038e35b154e3fe91d224e98dba7c025303e867d6cdc05c550d80",
+          "bytes": 86
+        },
+        {
+          "ordinal": 24,
+          "kind": "create_function",
+          "target": "public.app_kombax_puede_gestionar_perfil_v070",
+          "sha256": "0806dcc321bc874ee88bf11cfdaa6f6dea588efba2ae25d11eeff94c1a2e3773",
+          "bytes": 854
+        },
+        {
+          "ordinal": 25,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "dcab932011a56e4d26eda104315c206446cb245a8b65c2a05042d3e4696f1cdb",
+          "bytes": 98
+        },
+        {
+          "ordinal": 26,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "9f4021bbd06dd361fca7c156e7ab508da0580294097000322d53a8f77f76beab",
+          "bytes": 101
+        },
+        {
+          "ordinal": 27,
+          "kind": "drop_policy",
+          "target": "perfiles_kombax_directos_propios_v040",
+          "sha256": "9bf7271717f1cfd229e4a44a3b0c180a62df91ca2717fe93120147e7637efd78",
+          "bytes": 193
+        },
+        {
+          "ordinal": 28,
+          "kind": "drop_policy",
+          "target": "perfiles_kombax_directos_gestion_v070",
+          "sha256": "959f5fc986bd71359760f6e17a95827d7209a7a0604e1b033bf533eb6ae79623",
+          "bytes": 96
+        },
+        {
+          "ordinal": 29,
+          "kind": "create_policy",
+          "target": "perfiles_kombax_directos_gestion_v070",
+          "sha256": "aa6e14c9d88a049053167a8c0a34f2b3531e393d31c5a9bcf6f5bf9a93b2341d",
+          "bytes": 180
+        },
+        {
+          "ordinal": 30,
+          "kind": "drop_policy",
+          "target": "kombax_public_media_insert_v043",
+          "sha256": "2edbe564b4579ff5dc803c0f8a57e60ae625e99c51ce12789b2a2162e51cf39b",
+          "bytes": 158
+        },
+        {
+          "ordinal": 31,
+          "kind": "drop_policy",
+          "target": "kombax_public_media_insert_v064",
+          "sha256": "d75d400c5eeff08c2eb2ced12bb4f7f3c316e0260ec0fc275694f41654c5d4a6",
+          "bytes": 74
+        },
+        {
+          "ordinal": 32,
+          "kind": "create_policy",
+          "target": "kombax_public_media_insert_v070",
+          "sha256": "b3ad610dde63bb76141fb686e026c0b8064fe2527fd5ac28be4f51de91294db8",
+          "bytes": 372
+        },
+        {
+          "ordinal": 33,
+          "kind": "drop_policy",
+          "target": "kombax_public_media_update_v043",
+          "sha256": "925b6f9d2331eb9f073efff3dcf98a4e9da807d511952e9f8af32536aa8ca6ce",
+          "bytes": 74
+        },
+        {
+          "ordinal": 34,
+          "kind": "create_policy",
+          "target": "kombax_public_media_update_v070",
+          "sha256": "89304e9bc87d10f3061608547fef352075f0d217d345cdc88ba4be1ff840f739",
+          "bytes": 418
+        },
+        {
+          "ordinal": 35,
+          "kind": "drop_policy",
+          "target": "kombax_public_media_delete_v043",
+          "sha256": "31c5698f1537422ceac224019b0ff311e705a5cf433802339dbf256706168b34",
+          "bytes": 74
+        },
+        {
+          "ordinal": 36,
+          "kind": "create_policy",
+          "target": "kombax_public_media_delete_v070",
+          "sha256": "7e51db50a844a7a8fc0bd407e0eb2e838b16ce21016762535e6ffe07f969948d",
+          "bytes": 188
+        },
+        {
+          "ordinal": 37,
+          "kind": "create_function",
+          "target": "public.app_kombax_media_guard_v043",
+          "sha256": "0b4c9e9304a5b09de7f9485b1b01619358e474d06fa14934d31f34a5423a65ed",
+          "bytes": 1300
+        },
+        {
+          "ordinal": 38,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "d290d3907a56e5fb3bfc8e88cce3b1bfdab673857248c4f2ad18c653703b7023",
+          "bytes": 92
+        },
+        {
+          "ordinal": 39,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_managers_v070",
+          "sha256": "d75da52259c13f93570dea9382d364a84d9d4dc88e90d6549b362432a8b93768",
+          "bytes": 832
+        },
+        {
+          "ordinal": 40,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "6e4686e819cc6a29a7189c01e224adc4de92b08e68f4b18463f0062898cba18d",
+          "bytes": 87
+        },
+        {
+          "ordinal": 41,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "e39082519584ccb872a81777f089b5750eda0ef157753db7282abb00ee69d22d",
+          "bytes": 90
+        },
+        {
+          "ordinal": 42,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_manager_mutate_v070",
+          "sha256": "5bb184c2d0ec9b0a249a2571bbde093050a2fa616a886b1f946385704dd4b488",
+          "bytes": 2979
+        },
+        {
+          "ordinal": 43,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "0cbf78f0b1d7435283c4f097363ed5d004700cd4deb64b07bf73944c9461461e",
+          "bytes": 104
+        },
+        {
+          "ordinal": 44,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "85da57b28cd3ca8353978f17fc16aad5947d68c3a10662b2e580cf17346756d7",
+          "bytes": 107
+        },
+        {
+          "ordinal": 45,
+          "kind": "notify",
+          "target": null,
+          "sha256": "b079578cbf6f7b90189d1aaea3bf03d79e9a5c1a1a8167748d51517c1e31a8a5",
+          "bytes": 31
+        },
+        {
+          "ordinal": 46,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20260818142247_kombax_plans_entitlements_20044.sql.reference",
+      "bytes": 19450,
+      "sha256": "044d8e3f2c4a4494743de75cc8064f5899a0ba3ed7fafd581583744df1f36088",
+      "md5": "3049ddcb443d09a75e85cfd4aa5b3062",
+      "provider_version": "20260818142247",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "fc19a098a779ea4e617f0a8932365e21395d25b7114fb424c2409fb2ec5127fd",
+          "bytes": 224
+        },
+        {
+          "ordinal": 2,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_capacidades",
+          "sha256": "cfa4ecb179089af3e85912739b6212a1122836e610fe6a2db83fd4803c15555b",
+          "bytes": 1180
+        },
+        {
+          "ordinal": 3,
+          "kind": "create_table",
+          "target": "public.kombax_planes",
+          "sha256": "a8acbfe4fc1355f81dfe5cce46bef4caee002ffb90b3271e86042248c6949528",
+          "bytes": 596
+        },
+        {
+          "ordinal": 4,
+          "kind": "create_table",
+          "target": "public.kombax_plan_capacidades",
+          "sha256": "6fe9afda307dd21fd8014071a6c0537c7a298ded15593712438956d813a45138",
+          "bytes": 288
+        },
+        {
+          "ordinal": 5,
+          "kind": "create_table",
+          "target": "public.kombax_plan_limites",
+          "sha256": "8add10a3a224c2552ce2a78824a207eb1f5af390382749b94b3f50ea34719ba0",
+          "bytes": 357
+        },
+        {
+          "ordinal": 6,
+          "kind": "alter_table",
+          "target": "public.kombax_planes",
+          "sha256": "1aab3db34503ae0e2bc60acd62ec45dddc43c3cf82ce661efb57b6eb495ab5ef",
+          "bytes": 60
+        },
+        {
+          "ordinal": 7,
+          "kind": "alter_table",
+          "target": "public.kombax_plan_capacidades",
+          "sha256": "fdac205abfcf04bfbfedf174dd92313ba3e5f4ee12a0c6c9dd3a3ea81e9b01db",
+          "bytes": 70
+        },
+        {
+          "ordinal": 8,
+          "kind": "alter_table",
+          "target": "public.kombax_plan_limites",
+          "sha256": "9791b1cd1b472962f9f2a22663f3be12bcd5061cb771e5fd5636200d98ea5b0c",
+          "bytes": 66
+        },
+        {
+          "ordinal": 9,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "102df271905b77e60ba649a5bc9e8adb45f4b5beab748c0cd8c1b2430cb01744",
+          "bytes": 125
+        },
+        {
+          "ordinal": 10,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_planes",
+          "sha256": "561e7d8b4a227b130e5119f8575d37d5cf1ad59e1635e1ad1c3e15a152c15c77",
+          "bytes": 893
+        },
+        {
+          "ordinal": 11,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_plan_capacidades",
+          "sha256": "0967382cfa33772f994edc425dd2bd1b2e1389d1631b1b238c6eb9f34a29dd21",
+          "bytes": 1678
+        },
+        {
+          "ordinal": 12,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_plan_limites",
+          "sha256": "c6733f20394777c6e714e466460c6e2e4f39d4d3015d4686a69908159d3356d9",
+          "bytes": 651
+        },
+        {
+          "ordinal": 13,
+          "kind": "create_index",
+          "target": "uq_kombax_suscripcion_abierta_v071",
+          "sha256": "dfd397aec1c44f3bdcb825891c78796c85a882c2212442a9ff65fd345eb44481",
+          "bytes": 175
+        },
+        {
+          "ordinal": 14,
+          "kind": "create_function",
+          "target": "public.app_kombax_perfil_servicio_v071",
+          "sha256": "bb585e8686f2967e5f7969ffd8f3e10d2e64fb64a4840455420fca09de7cb01c",
+          "bytes": 878
+        },
+        {
+          "ordinal": 15,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ca3c2d32f8babe8f2e74b8221dfef5a0db15fb047ea25b0353f939eba931bbe2",
+          "bytes": 86
+        },
+        {
+          "ordinal": 16,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "5f3b139eea6edd2ba2b0eba8f971d18c2fc646ec67a755fd452399162a2d1ed6",
+          "bytes": 89
+        },
+        {
+          "ordinal": 17,
+          "kind": "create_function",
+          "target": "public.app_kombax_perfil_servicio_activo_v071",
+          "sha256": "4a83a0ed6169dc4b6f0d087d27b09c16547a1724b9fe9b6bfc96e760a8f78662",
+          "bytes": 294
+        },
+        {
+          "ordinal": 18,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "9d7ee704c1c238cb1bf75fc113499da8b9bd176db8be8d70e8f0c18af5ef3507",
+          "bytes": 93
+        },
+        {
+          "ordinal": 19,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "69daa74a51d6244ea4fbbed34f03de96524f1503c79943f89b6df243492708ca",
+          "bytes": 96
+        },
+        {
+          "ordinal": 20,
+          "kind": "create_function",
+          "target": "public.app_kombax_plan_limite_v071",
+          "sha256": "d95dab86d8cdecfd950dd2ff93acf677c0ffff28c699eb37a2621b94636a6ad3",
+          "bytes": 699
+        },
+        {
+          "ordinal": 21,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "7116e81a5451755ab87bb72402ab71b7a856ff4fab80c314e6bbd2e1d7e11ff6",
+          "bytes": 87
+        },
+        {
+          "ordinal": 22,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "66edf655ea39d255e10e23ccb8509b0ae2ded0aa30276004ac615c3f1e937a9a",
+          "bytes": 90
+        },
+        {
+          "ordinal": 23,
+          "kind": "create_function",
+          "target": "public.app_kombax_reconcile_entitlements_v071",
+          "sha256": "746172413f01be8bca64677c5dd9f8b4794f3d8a0470980242331f99122e9d46",
+          "bytes": 1766
+        },
+        {
+          "ordinal": 24,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "7896dc1062b4e1c75bdb925d8f975b9d40e4f83c3e84d8df167e0a03a1d7d1a9",
+          "bytes": 112
+        },
+        {
+          "ordinal": 25,
+          "kind": "update_candidate",
+          "target": "public.kombax_entitlements",
+          "sha256": "61434dce3977c881cd5defa429b47d0ffa50510873b59648b9fa65e299257d12",
+          "bytes": 373
+        },
+        {
+          "ordinal": 26,
+          "kind": "create_function",
+          "target": "public.app_kombax_badge_tipo_v069",
+          "sha256": "4172b5b191ce8884c8baaa1acc26158a9b32ead23d345d96a16a509b2f6ff609",
+          "bytes": 699
+        },
+        {
+          "ordinal": 27,
+          "kind": "create_function",
+          "target": "public.app_kombax_social_badge_guard_v069",
+          "sha256": "4744b02d713d414f9fff0df9fc07eb9da3c926219291af2ecc95919c59fdd52c",
+          "bytes": 833
+        },
+        {
+          "ordinal": 28,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "f12eb8bb89561cd5a31044974d8f756136a08afa2bf42cc5d9e89f793242beee",
+          "bytes": 99
+        },
+        {
+          "ordinal": 29,
+          "kind": "create_function",
+          "target": "public.app_kombax_social_sync_directo_v041",
+          "sha256": "a731f90edd8b20daf42f48490acee56a1746a51906c9c97e0050621a3044f97c",
+          "bytes": 1663
+        },
+        {
+          "ordinal": 30,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "7459bb490b98b97660621d1ff6986478ee83fc05402dc1905290b6aea16147ad",
+          "bytes": 100
+        },
+        {
+          "ordinal": 31,
+          "kind": "create_function",
+          "target": "public.app_kombax_media_guard_v043",
+          "sha256": "50f69438e392742aafae876234702adaa407577d4d454b307ac3e28267e8fb65",
+          "bytes": 1666
+        },
+        {
+          "ordinal": 32,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "d290d3907a56e5fb3bfc8e88cce3b1bfdab673857248c4f2ad18c653703b7023",
+          "bytes": 92
+        },
+        {
+          "ordinal": 33,
+          "kind": "create_function",
+          "target": "public.app_kombax_subscription_mutate_v071",
+          "sha256": "94b5e8607dd7956bf681d731b5d72a7c75e1fa82f1a0a1cbc87642be1da7f5ef",
+          "bytes": 3028
+        },
+        {
+          "ordinal": 34,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "25a6cf2bbb4d1667345763369691d24fcd168c0bb85894c923ff86f22a8b22cc",
+          "bytes": 101
+        },
+        {
+          "ordinal": 35,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "7f9733ab97797a96ea85c878e8ce7432cc3a316eb5a2c1145547381e376f40b3",
+          "bytes": 104
+        },
+        {
+          "ordinal": 36,
+          "kind": "notify",
+          "target": null,
+          "sha256": "b079578cbf6f7b90189d1aaea3bf03d79e9a5c1a1a8167748d51517c1e31a8a5",
+          "bytes": 31
+        },
+        {
+          "ordinal": 37,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20260830221459_kombax_profile_capability_foundation_20101_r28.sql.reference",
+      "bytes": 17127,
+      "sha256": "8b4392d28e4b9a390acba419c8d3417e7356662b03ac1748419541f19349e55d",
+      "md5": "5d60f9bc509e11a0fabeb3f16f6ad8dc",
+      "provider_version": "20260830221459",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "d9d14ab389e7241def74793cde34c3087cbf67fa02798ada03457db996939074",
+          "bytes": 160
+        },
+        {
+          "ordinal": 2,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_capacidades",
+          "sha256": "f4f41d4c1ed1219a59e61eb27f98d7b2dac2ef3d1e6c6bc3c4b6fbc77b36692f",
+          "bytes": 824
+        },
+        {
+          "ordinal": 3,
+          "kind": "create_table",
+          "target": "public.kombax_profesional_especialidades_v196",
+          "sha256": "bed7368e66637ce155670ca5420a21e6cfdb93cbfafda05eabf6523e32e1d580",
+          "bytes": 496
+        },
+        {
+          "ordinal": 4,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_profesional_especialidades_v196",
+          "sha256": "206fdfbc93a242cbdb765f2c8f0215f9c620d51b0e18e0ace2fbaeb98b36dd1c",
+          "bytes": 807
+        },
+        {
+          "ordinal": 5,
+          "kind": "alter_table",
+          "target": "public.kombax_profesional_especialidades_v196",
+          "sha256": "d206104fa9e6fae327dd023a40920a092fe36a24b3840e6aa3913020adb1f560",
+          "bytes": 86
+        },
+        {
+          "ordinal": 6,
+          "kind": "drop_policy",
+          "target": "kombax_profesional_especialidades_read_v196",
+          "sha256": "9d4861d37adaa6c6e9e164bb0e6336a8f4c0d24d902bb1d22739257ca7fb6410",
+          "bytes": 116
+        },
+        {
+          "ordinal": 7,
+          "kind": "create_policy",
+          "target": "kombax_profesional_especialidades_read_v196",
+          "sha256": "bf6511c53feddf2f5ef5ffcddcf25c1346cf32effd63e39377b58dd7315245c6",
+          "bytes": 160
+        },
+        {
+          "ordinal": 8,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "6b398ad7db644a5a35c90870848a849a6d81c3d5ef3d6b0b948f2ecbd4131dcc",
+          "bytes": 73
+        },
+        {
+          "ordinal": 9,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "c0c97670c3c2ee94b8596ea90f77c70956fd932cff62a719a6a85a8049b59ffd",
+          "bytes": 85
+        },
+        {
+          "ordinal": 10,
+          "kind": "create_table",
+          "target": "public.kombax_perfil_persona_privada_v196",
+          "sha256": "a0b229268ffc694d1854c027b2e4fe7f774b80e6f979e90487ed26ae131fa64c",
+          "bytes": 546
+        },
+        {
+          "ordinal": 11,
+          "kind": "alter_table",
+          "target": "public.kombax_perfil_persona_privada_v196",
+          "sha256": "02a12c9032e3e31ff51b99ff67390b67c8e01fad9e2587d4d526cfc74813a690",
+          "bytes": 81
+        },
+        {
+          "ordinal": 12,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "87adfe157f5ed8f3f55f39844222dcd744432102d6c05cf84c520e28685b22a1",
+          "bytes": 88
+        },
+        {
+          "ordinal": 13,
+          "kind": "drop_policy",
+          "target": "kombax_perfil_persona_privada_select_v196",
+          "sha256": "1115a3c48a1df44aa21ae91af1f898c033a0a116549f9bed29eeb178ceacd0a7",
+          "bytes": 110
+        },
+        {
+          "ordinal": 14,
+          "kind": "create_policy",
+          "target": "kombax_perfil_persona_privada_select_v196",
+          "sha256": "57e3cacdb3cdbd6615648f334afa75bd3202dfa4e60c742f7514d178ee12d1c9",
+          "bytes": 210
+        },
+        {
+          "ordinal": 15,
+          "kind": "drop_policy",
+          "target": "kombax_perfil_persona_privada_insert_v196",
+          "sha256": "19a5e280ba7b66a4c83e27aba69cfc1e332448dba38b437d9828549daabf7deb",
+          "bytes": 110
+        },
+        {
+          "ordinal": 16,
+          "kind": "create_policy",
+          "target": "kombax_perfil_persona_privada_insert_v196",
+          "sha256": "4a410017dc41f1a1e223c865c9a8fe0ba4f0add342332f91c2a863772c0d6d9e",
+          "bytes": 241
+        },
+        {
+          "ordinal": 17,
+          "kind": "drop_policy",
+          "target": "kombax_perfil_persona_privada_update_v196",
+          "sha256": "a7310e61178c3d1e93182ed5a1d598575fb23ae7b2cc62b5de25f6a2faed97b4",
+          "bytes": 110
+        },
+        {
+          "ordinal": 18,
+          "kind": "create_policy",
+          "target": "kombax_perfil_persona_privada_update_v196",
+          "sha256": "d856cb7c4396fb6c2ee5ebcb0f98918149781402b1d74d9187898196ae3a596b",
+          "bytes": 295
+        },
+        {
+          "ordinal": 19,
+          "kind": "create_table",
+          "target": "public.kombax_profesional_perfiles_v196",
+          "sha256": "03ca6bddf3f26d2d10a15179fb3868d8134387b2a3e957556ecf6e8be1d633be",
+          "bytes": 399
+        },
+        {
+          "ordinal": 20,
+          "kind": "alter_table",
+          "target": "public.kombax_profesional_perfiles_v196",
+          "sha256": "a77555d448b5558d6cdfe1b1dc4bf8ffd323f8c55fd7860d3cf0c91efc3b5061",
+          "bytes": 79
+        },
+        {
+          "ordinal": 21,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "3129d579c113414c9c27fb14a96ed1bd0d5f4f341cc3182794022702d3def08a",
+          "bytes": 86
+        },
+        {
+          "ordinal": 22,
+          "kind": "drop_policy",
+          "target": "kombax_profesional_perfiles_select_v196",
+          "sha256": "e00ffd933a5806f54231b71f9e20b910ee05eba8d44a3b27d82908ea3047b422",
+          "bytes": 106
+        },
+        {
+          "ordinal": 23,
+          "kind": "create_policy",
+          "target": "kombax_profesional_perfiles_select_v196",
+          "sha256": "49ad464b492b48e8f83d3cb7c120ea15a5198e6cfea8c165c802c3c049ec83a1",
+          "bytes": 205
+        },
+        {
+          "ordinal": 24,
+          "kind": "drop_policy",
+          "target": "kombax_profesional_perfiles_insert_v196",
+          "sha256": "96aa4eb7714adb647494ed61d55f587eac48c552d91d1f82479b398da74d13b6",
+          "bytes": 106
+        },
+        {
+          "ordinal": 25,
+          "kind": "create_policy",
+          "target": "kombax_profesional_perfiles_insert_v196",
+          "sha256": "bc0c6e151817b7692e27599993c6f2cf77a1f71d6f5d586aada9ffd8a4aac43c",
+          "bytes": 211
+        },
+        {
+          "ordinal": 26,
+          "kind": "drop_policy",
+          "target": "kombax_profesional_perfiles_update_v196",
+          "sha256": "2cf82c0eb437dea398245cc8f438bc6ad0a0dcb169a6844e5f73681c061791e9",
+          "bytes": 106
+        },
+        {
+          "ordinal": 27,
+          "kind": "create_policy",
+          "target": "kombax_profesional_perfiles_update_v196",
+          "sha256": "1d5808c51320da8e17bacd25f8cccfce60cc25200b88f843a76e18a24d4a4fcf",
+          "bytes": 291
+        },
+        {
+          "ordinal": 28,
+          "kind": "create_table",
+          "target": "public.kombax_profesional_especialidades_secundarias_v196",
+          "sha256": "3690beec7f068284b2c5b9c91200ee5333aa4e0911794dfaaccceac357e4291f",
+          "bytes": 435
+        },
+        {
+          "ordinal": 29,
+          "kind": "alter_table",
+          "target": "public.kombax_profesional_especialidades_secundarias_v196",
+          "sha256": "5ba105ac3ddc7e7ba259e35d63109f4535c7162a0d2e379da20dbc14aa952b22",
+          "bytes": 97
+        },
+        {
+          "ordinal": 30,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "bb75c71672df1e2a142f1686cf4470396cc70d229d8ee2cc95caa1ef709d560d",
+          "bytes": 104
+        },
+        {
+          "ordinal": 31,
+          "kind": "drop_policy",
+          "target": "kombax_profesional_sec_select_v196",
+          "sha256": "aa8215777cdf0329b24d3199ecfe8ac313eadd7bff5816b2eee37c8bb3c85da2",
+          "bytes": 119
+        },
+        {
+          "ordinal": 32,
+          "kind": "create_policy",
+          "target": "kombax_profesional_sec_select_v196",
+          "sha256": "2fb9005a04197041ca2a41136498f9ae141003ebfc45b54fbfd86c720d2ae705",
+          "bytes": 218
+        },
+        {
+          "ordinal": 33,
+          "kind": "drop_policy",
+          "target": "kombax_profesional_sec_insert_v196",
+          "sha256": "34730e666e1f3b272477986ee460b3d726fd5d475cc83d7e2ce0e24378a68a86",
+          "bytes": 119
+        },
+        {
+          "ordinal": 34,
+          "kind": "create_policy",
+          "target": "kombax_profesional_sec_insert_v196",
+          "sha256": "38b54af9743f6c29c2d3d8ca0f7e44e47751e53e4cda7eece2fa98d7c65e811a",
+          "bytes": 224
+        },
+        {
+          "ordinal": 35,
+          "kind": "drop_policy",
+          "target": "kombax_profesional_sec_delete_v196",
+          "sha256": "3bc7c5e4d1a69602b7756d2284d9dbbc393f33e21b345cdc8fb630cdd55f47e7",
+          "bytes": 119
+        },
+        {
+          "ordinal": 36,
+          "kind": "create_policy",
+          "target": "kombax_profesional_sec_delete_v196",
+          "sha256": "38ed69c19fa84ba0be5d7ec2dbad365f4e2f31d35d48f2a26329381121b1ab9f",
+          "bytes": 219
+        },
+        {
+          "ordinal": 37,
+          "kind": "create_index",
+          "target": "uq_kombax_profesional_por_cuenta_v196",
+          "sha256": "0ad73129e2c61a0222406630e15532d2b9bc7e2dbb23c5dcbed09580c9116291",
+          "bytes": 147
+        },
+        {
+          "ordinal": 38,
+          "kind": "create_index",
+          "target": "uq_kombax_espectador_por_cuenta_v196",
+          "sha256": "0057fd4b0118f0d6884449cc949d7f2f122513ccb63a0310e16606ca2e669587",
+          "bytes": 144
+        },
+        {
+          "ordinal": 39,
+          "kind": "create_table",
+          "target": "public.kombax_profile_base_capabilities_v196",
+          "sha256": "06eff69e573e4dcfbf73aa0434ecb02506ebbba47fa1368c204d14473f6b864e",
+          "bytes": 386
+        },
+        {
+          "ordinal": 40,
+          "kind": "alter_table",
+          "target": "public.kombax_profile_base_capabilities_v196",
+          "sha256": "2dea2ef3034cd27a1cdd62c6fc2326f5922eac69856b447e4d89e73208dd46c3",
+          "bytes": 84
+        },
+        {
+          "ordinal": 41,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "9fd3c15f24e465b6632c647cc275c685f53c20761b861b2e57af27cc83f0249b",
+          "bytes": 72
+        },
+        {
+          "ordinal": 42,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "615882c643702a920c4e7993700870b28db03765d06eb3067047c677412e46d9",
+          "bytes": 79
+        },
+        {
+          "ordinal": 43,
+          "kind": "drop_policy",
+          "target": "kombax_profile_base_caps_read_v196",
+          "sha256": "e7ea4762cbe0327ac0b726ebc114ef4a7178f26cc02407ee0b4a71328f23149b",
+          "bytes": 106
+        },
+        {
+          "ordinal": 44,
+          "kind": "create_policy",
+          "target": "kombax_profile_base_caps_read_v196",
+          "sha256": "2b21c718ba0620e43b5a972216406783f65ff586fa95aad06a0a3a634ff2bbab",
+          "bytes": 138
+        },
+        {
+          "ordinal": 45,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_profile_base_capabilities_v196",
+          "sha256": "2adef34a20464c63ee549b733742c09f9cac5c21271e4349491bfb2b3d673bdd",
+          "bytes": 374
+        },
+        {
+          "ordinal": 46,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_profile_base_capabilities_v196",
+          "sha256": "245df0abe8ee9f2904da5d092e020d796ecc43153d4b619dfc8507fff2d03792",
+          "bytes": 417
+        },
+        {
+          "ordinal": 47,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_age_v196",
+          "sha256": "c6a08e8a41ee21134f8ff2aee3e53673e8548511497529cbb7460d62774aef0e",
+          "bytes": 270
+        },
+        {
+          "ordinal": 48,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "f86a38a653300357eee9a5d90fc8c46eb780c9adaa4f9d3faff6e2cefa465abf",
+          "bytes": 96
+        },
+        {
+          "ordinal": 49,
+          "kind": "create_function",
+          "target": "public.app_kombax_professional_specialties_valid_v196",
+          "sha256": "01565d1281a5481f085f5de4fdfd2636bf2de03a8a906a214ea5c853b4c99e89",
+          "bytes": 842
+        },
+        {
+          "ordinal": 50,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ba415714bf76a5791c906e513b6914e6198841c161dac6a271b31c1781ef9e6b",
+          "bytes": 121
+        },
+        {
+          "ordinal": 51,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_capabilities_v196",
+          "sha256": "0d3203dc1de25084aaea255385a63beed008e35b243af44a29730404b007b75f",
+          "bytes": 1645
+        },
+        {
+          "ordinal": 52,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "04f8db779b5f9ba2d2a4b852f5f85eb681177f4bf520a758fdfca183b5a2e35c",
+          "bytes": 91
+        },
+        {
+          "ordinal": 53,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "645a511d6612edc476a350c135a6c4d3f9fb9e06e66ef83d4c62813842ca45f9",
+          "bytes": 94
+        },
+        {
+          "ordinal": 54,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_taxonomy_v196",
+          "sha256": "88547ac2b1e72e3f1b77acb961efd9013e26fd2743450876646c4dcb43094250",
+          "bytes": 1263
+        },
+        {
+          "ordinal": 55,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ca56eab7b365dbd96fa95297bf581389b7ade3b21329af053b32ee4c3d6fcbc9",
+          "bytes": 78
+        },
+        {
+          "ordinal": 56,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "08e44c597ca0169e6e213681112e9472841454f026b7f7ca263e34950b380402",
+          "bytes": 91
+        },
+        {
+          "ordinal": 57,
+          "kind": "create_function",
+          "target": "public.app_kombax_mis_perfiles_v196",
+          "sha256": "45f4c3194b7edf55957ec48e9b78bf96f3dcc21aedede816adfd4e53c0b0c04b",
+          "bytes": 2548
+        },
+        {
+          "ordinal": 58,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "57ea334e9f83d22895a8544e575497c7cc3c0ba845aca7334c1a217c2af31179",
+          "bytes": 79
+        },
+        {
+          "ordinal": 59,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "d68f6d72bc40b716ecda53023782b63a3b2b487035b498f89aa4107f08f7ee38",
+          "bytes": 82
+        },
+        {
+          "ordinal": 60,
+          "kind": "notify",
+          "target": null,
+          "sha256": "b079578cbf6f7b90189d1aaea3bf03d79e9a5c1a1a8167748d51517c1e31a8a5",
+          "bytes": 31
+        },
+        {
+          "ordinal": 61,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20260831094145_kombax_managed_profile_hubs_20101_r29.sql.reference",
+      "bytes": 3772,
+      "sha256": "9bdf16f7e9c738b7704d1b53c9333e86620f312299b5c7bae67ef94f66050a3a",
+      "md5": "169a471b4404e8b0d5317e2556d53e94",
+      "provider_version": "20260831094145",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b",
+          "bytes": 6
+        },
+        {
+          "ordinal": 2,
+          "kind": "create_function",
+          "target": "public.app_kombax_managed_profile_hub_v197",
+          "sha256": "760439bf3b52359636c32c1c8b1b8ff9be49018ed29b904a9622907fb2484147",
+          "bytes": 3545
+        },
+        {
+          "ordinal": 3,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "58ead95553858893de97aafd41b1a711b0c96956b50eccec5c3d30407b380c01",
+          "bytes": 90
+        },
+        {
+          "ordinal": 4,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "e03a593bc52caccf5623c0bf5e6bdb692036af9318ecef6a44c4ac82a5542b75",
+          "bytes": 93
+        },
+        {
+          "ordinal": 5,
+          "kind": "notify",
+          "target": null,
+          "sha256": "28aab143b6a432fd2afe62d6f2a4f5992b0ca747981209b1ffd02c1f1cee629c",
+          "bytes": 30
+        },
+        {
+          "ordinal": 6,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20260831094845_kombax_professional_relations_operations_20101_r30.sql.reference",
+      "bytes": 41038,
+      "sha256": "16b28be6789f1ba1312a078992bddadf8b816b477c9485ff1002761cbdd237ef",
+      "md5": "09f76dd46b3bd73bbf4203e57a047f84",
+      "provider_version": "20260831094845",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "edd65695b320db381bb184e32a5dfcc16b4d4c822f560f090224bb840c63958b",
+          "bytes": 6
+        },
+        {
+          "ordinal": 2,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_capacidades",
+          "sha256": "58957cedfac30d836d73d6b8974c89f5f9db4ac0e761ba11aee8f734862beeb5",
+          "bytes": 1429
+        },
+        {
+          "ordinal": 3,
+          "kind": "create_table",
+          "target": "public.kombax_professional_specialty_capabilities_v198",
+          "sha256": "205d37026f9c2d0b17746d6714e51bb2caac3d52b8774e3c345577db06b7d86d",
+          "bytes": 394
+        },
+        {
+          "ordinal": 4,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_specialty_capabilities_v198",
+          "sha256": "c48d8adb0811a92c139e3b3f8218330259b0a8caba55e67f25129acc1750cec9",
+          "bytes": 94
+        },
+        {
+          "ordinal": 5,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "73214964e39fbcb45508a8e3d2945e412f217c2cae519f6447fb82e30ba869c4",
+          "bytes": 101
+        },
+        {
+          "ordinal": 6,
+          "kind": "create_policy",
+          "target": "kombax_prof_specialty_caps_read_v198",
+          "sha256": "98e4bb0649da1f00cc59d3a31345aa69155dd9e839dec1e62317c4857ec9160a",
+          "bytes": 150
+        },
+        {
+          "ordinal": 7,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "8546d88cc5c127335cb9bcf804d1c77235d12dc2382860f0abbd566bd27fbf25",
+          "bytes": 89
+        },
+        {
+          "ordinal": 8,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_professional_specialty_capabilities_v198",
+          "sha256": "9915edd927b075b5aae54bada3e839aa905c0bbd736a3a7027ccc0f0805a9d4b",
+          "bytes": 1412
+        },
+        {
+          "ordinal": 9,
+          "kind": "create_table",
+          "target": "public.kombax_professional_clients_v198",
+          "sha256": "9e902dc922c052af8f726b6ca9a44cef4b0dc8616be00ebc757dec4298b320b3",
+          "bytes": 681
+        },
+        {
+          "ordinal": 10,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_clients_profile_v198",
+          "sha256": "5760aa0a1419c13f89af782f99a191fc5d8d2a43f341d0929ee881485bd9d88c",
+          "bytes": 160
+        },
+        {
+          "ordinal": 11,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_clients_v198",
+          "sha256": "f9f5015bd38470cfcaf4e05dddb14be688f1acb28a6bdfa457e1582998906472",
+          "bytes": 79
+        },
+        {
+          "ordinal": 12,
+          "kind": "create_policy",
+          "target": "kombax_prof_clients_select_v198",
+          "sha256": "34053cfd3bd3a6ce92f971ef32ed5b70ce04b0849c9f0e809a35c1246773c453",
+          "bytes": 203
+        },
+        {
+          "ordinal": 13,
+          "kind": "create_policy",
+          "target": "kombax_prof_clients_insert_v198",
+          "sha256": "b47ff89df691fec3c0c9b5dbb2705a4642d9177c1cd4e068b95ec07b435d93fd",
+          "bytes": 235
+        },
+        {
+          "ordinal": 14,
+          "kind": "create_policy",
+          "target": "kombax_prof_clients_update_v198",
+          "sha256": "a7f3fbb6aa1abf78abbbd26effeb7daa7c3541b155d1315a1b8cee4c1c0fd7ae",
+          "bytes": 293
+        },
+        {
+          "ordinal": 15,
+          "kind": "create_policy",
+          "target": "kombax_prof_clients_delete_v198",
+          "sha256": "8a0c1b87692d14e6ee46544600c4d32fb94624f593d6704fcb78b5f909c7047d",
+          "bytes": 204
+        },
+        {
+          "ordinal": 16,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "6da659b0e0951cbf304eec469afae7adc7916c11733a502c1a95e9ab7549448b",
+          "bytes": 86
+        },
+        {
+          "ordinal": 17,
+          "kind": "create_table",
+          "target": "public.kombax_professional_sessions_v198",
+          "sha256": "a02494728742b1786cc3110a9a25f975178a4d4193529d4d3af9507713fed6f4",
+          "bytes": 898
+        },
+        {
+          "ordinal": 18,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_sessions_profile_v198",
+          "sha256": "c8932f5c48ae57fb2b954fae329c22e26d4e14edaface42f079b735ce99558be",
+          "bytes": 150
+        },
+        {
+          "ordinal": 19,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_sessions_client_v198",
+          "sha256": "03c5b251255a9f3058faa1097565f684fced1ac6a5fa204e7112576c70b48a26",
+          "bytes": 148
+        },
+        {
+          "ordinal": 20,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_sessions_v198",
+          "sha256": "f85c81066ddc1b41ffa91c5e3bd5d26dd1da2988474a755d5f02cbe800bec58d",
+          "bytes": 80
+        },
+        {
+          "ordinal": 21,
+          "kind": "create_policy",
+          "target": "kombax_prof_sessions_select_v198",
+          "sha256": "8423ed7a9c923ebb7c26fc25fd252259ab286bbdd8ef08aec583cb4d6af13e0e",
+          "bytes": 205
+        },
+        {
+          "ordinal": 22,
+          "kind": "create_policy",
+          "target": "kombax_prof_sessions_insert_v198",
+          "sha256": "04efd55c6b98f6875fcecc0429d60ffc628d8694850ebe316b1c767898a431ab",
+          "bytes": 237
+        },
+        {
+          "ordinal": 23,
+          "kind": "create_policy",
+          "target": "kombax_prof_sessions_update_v198",
+          "sha256": "053c8354c1560577371666eae6b14103b37dd36280b205be5c5804a164547f29",
+          "bytes": 295
+        },
+        {
+          "ordinal": 24,
+          "kind": "create_policy",
+          "target": "kombax_prof_sessions_delete_v198",
+          "sha256": "8b4cf9f33b87280929b0a7e554e75e2073a3179c183c40afc71970266fdac7ab",
+          "bytes": 206
+        },
+        {
+          "ordinal": 25,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "db428a8a0ed0ca7ccf01d24bd49619545890c24339ba080be8626d9590a95bd6",
+          "bytes": 87
+        },
+        {
+          "ordinal": 26,
+          "kind": "create_table",
+          "target": "public.kombax_professional_credentials_v198",
+          "sha256": "e65f5b6e6f5f3946d5cabc7a1f20bf4bd0c04828f50c1e93dbc1cf189acd9774",
+          "bytes": 904
+        },
+        {
+          "ordinal": 27,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_credentials_profile_v198",
+          "sha256": "983ad531afdc52a1b1620fb6b5870ee6b71b56341418d4a768fa2da3f24c1133",
+          "bytes": 163
+        },
+        {
+          "ordinal": 28,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_credentials_v198",
+          "sha256": "f087ca5276487d822b99cc65b07a8d56a2c9c9db14feb8016b229e868f8f2773",
+          "bytes": 83
+        },
+        {
+          "ordinal": 29,
+          "kind": "create_policy",
+          "target": "kombax_prof_credentials_select_v198",
+          "sha256": "82a3eaf3a59185e1569bd6d02896370a7711f0894a56f2a6d6e6a95db62ec856",
+          "bytes": 211
+        },
+        {
+          "ordinal": 30,
+          "kind": "create_policy",
+          "target": "kombax_prof_credentials_insert_v198",
+          "sha256": "1f0827d4ecd6024e075912d43f6f4680e0429b3a183c813b5de0179d85233f46",
+          "bytes": 243
+        },
+        {
+          "ordinal": 31,
+          "kind": "create_policy",
+          "target": "kombax_prof_credentials_update_v198",
+          "sha256": "792a81b4fee2f235b58599e6ce76498fa4f76d859d3c7ce71a8b6371c77c37c8",
+          "bytes": 301
+        },
+        {
+          "ordinal": 32,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "f865e214654ce8a04de8d8ffdb4485ddc5bd77002430b6840de0d0da0c86195d",
+          "bytes": 90
+        },
+        {
+          "ordinal": 33,
+          "kind": "create_table",
+          "target": "public.kombax_professional_availability_v198",
+          "sha256": "30783906b495055f5d7b95104877b2d2afa032594fe600192752e1d00c9dded7",
+          "bytes": 709
+        },
+        {
+          "ordinal": 34,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_availability_profile_v198",
+          "sha256": "4b70de8f94e39352e3e4b283d135fd9844476881e40c924679a6fc6bc758d795",
+          "bytes": 153
+        },
+        {
+          "ordinal": 35,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_availability_v198",
+          "sha256": "d65a8355de045b6b0042236ff91746da8743201c6cb9fd974236d1e94116fdb9",
+          "bytes": 84
+        },
+        {
+          "ordinal": 36,
+          "kind": "create_policy",
+          "target": "kombax_prof_availability_select_v198",
+          "sha256": "fa3c2ccbfcc7a5a7cf330056f1d791ffee7f2e582da5cd92c293376478d456d5",
+          "bytes": 213
+        },
+        {
+          "ordinal": 37,
+          "kind": "create_policy",
+          "target": "kombax_prof_availability_insert_v198",
+          "sha256": "c449e187f5fafe06b423a1ff0027e29c54aa1ea78935010a894bd76c856bd264",
+          "bytes": 245
+        },
+        {
+          "ordinal": 38,
+          "kind": "create_policy",
+          "target": "kombax_prof_availability_update_v198",
+          "sha256": "2d20dedd93ef12ccae17d14e43457a1bd723290fb17d5f3b86d2ebe2f5161bf1",
+          "bytes": 303
+        },
+        {
+          "ordinal": 39,
+          "kind": "create_policy",
+          "target": "kombax_prof_availability_delete_v198",
+          "sha256": "8af7fac00aa91c59052305cd69577f9081da8723b9b023f25b0e48f486b53a6e",
+          "bytes": 214
+        },
+        {
+          "ordinal": 40,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ae340fcbcd3c08e68667131a74f6991269bb3a4484580f28847898be21d0a7a9",
+          "bytes": 91
+        },
+        {
+          "ordinal": 41,
+          "kind": "create_table",
+          "target": "public.kombax_professional_delegations_v198",
+          "sha256": "8054a47b49fca8d530a5f06bfbdd2b78c513751002d926d25ee125b28bd312cd",
+          "bytes": 1159
+        },
+        {
+          "ordinal": 42,
+          "kind": "create_index",
+          "target": "uq_kombax_prof_delegation_active_v198",
+          "sha256": "75208a587af36e34b35c4e0d5ccd516eb56fc4415bd1ad890d55f65dc971a033",
+          "bytes": 218
+        },
+        {
+          "ordinal": 43,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_delegation_target_v198",
+          "sha256": "896dab73866b21a96abd9127e734209cb1f25a44d3b837724001f6aa8b2142ee",
+          "bytes": 156
+        },
+        {
+          "ordinal": 44,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_delegation_manager_v198",
+          "sha256": "1af6462c06e48f3ba6d8877d541a7b023de482017c5e30a74b70a5603ef1af1a",
+          "bytes": 163
+        },
+        {
+          "ordinal": 45,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_delegations_v198",
+          "sha256": "8ba729eb8b92b5f150959e5c7bb47cdfc993d6e153a859c492e885c34ae184a4",
+          "bytes": 83
+        },
+        {
+          "ordinal": 46,
+          "kind": "create_policy",
+          "target": "kombax_prof_delegations_select_v198",
+          "sha256": "cffb02c6b4391d460dd2d16e5683dd8f684c9be1ca9ab438d72237b9e6dfab49",
+          "bytes": 286
+        },
+        {
+          "ordinal": 47,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "f247300ecadfa0f3099377732d0f5fb4e570e2ea1887fba6c27c9f3b9f2dbe61",
+          "bytes": 90
+        },
+        {
+          "ordinal": 48,
+          "kind": "create_table",
+          "target": "public.kombax_professional_assignments_v198",
+          "sha256": "74fcefd9fbd26e015081c52a8a7482ef7ac1311978d85595f8184ef62ea186ae",
+          "bytes": 867
+        },
+        {
+          "ordinal": 49,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_assignments_profile_v198",
+          "sha256": "7fff2b4c1c967233820b6ec060334178e0ca3609ef5055d3b8fae42a3a19b2a9",
+          "bytes": 164
+        },
+        {
+          "ordinal": 50,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_assignments_event_v198",
+          "sha256": "133fa831417465da3a21189015f3728c714e57d8dedb33d57c74bd1e260f1cab",
+          "bytes": 147
+        },
+        {
+          "ordinal": 51,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_assignments_v198",
+          "sha256": "898ca62b913205529e9b65daa1081f2de2651ff667af2df8e58acf27e4106c63",
+          "bytes": 83
+        },
+        {
+          "ordinal": 52,
+          "kind": "create_policy",
+          "target": "kombax_prof_assignments_select_v198",
+          "sha256": "bb774c4e8327757768b2859a68da13dd01ad60800c05d4e29e6007e95762f884",
+          "bytes": 270
+        },
+        {
+          "ordinal": 53,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "80915249d9ea478239199e1a8672be24c5e9ea09c86262c88370a08c48ba470a",
+          "bytes": 90
+        },
+        {
+          "ordinal": 54,
+          "kind": "create_table",
+          "target": "public.kombax_professional_audit_v198",
+          "sha256": "054957e24c1dda4de34fc6410be86b850c58aff27cc6c217a0a257002a1153ef",
+          "bytes": 544
+        },
+        {
+          "ordinal": 55,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_audit_subject_v198",
+          "sha256": "d7df107f46991bef43cdb4e89b9af5bc202623e346684470945df8583501e50e",
+          "bytes": 145
+        },
+        {
+          "ordinal": 56,
+          "kind": "create_index",
+          "target": "idx_kombax_prof_audit_target_v198",
+          "sha256": "973f7eb1274f57d9ea917b40531bca009d3865f531f08c2a907f44453ec0bbc5",
+          "bytes": 174
+        },
+        {
+          "ordinal": 57,
+          "kind": "alter_table",
+          "target": "public.kombax_professional_audit_v198",
+          "sha256": "6f59072c888ac108a97e223683c5851d1390b8cbd02c1fffd4135c98cc74db29",
+          "bytes": 77
+        },
+        {
+          "ordinal": 58,
+          "kind": "create_policy",
+          "target": "kombax_prof_audit_select_v198",
+          "sha256": "6a4d4279d1ee9ffdc9f3a1d21eb6dfe46f99dec522f771a065ef094b12084f7e",
+          "bytes": 398
+        },
+        {
+          "ordinal": 59,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "a9df2d1c5ec173af4986c2c432cccfaa3f004c78361a9777ced9b63481ae02f8",
+          "bytes": 84
+        },
+        {
+          "ordinal": 60,
+          "kind": "create_function",
+          "target": "public.app_kombax_professional_has_specialty_v198",
+          "sha256": "97aa594d27ff2de2cd68a9d479c27dfb5c3264ec98f1c27f8baec64c69502b92",
+          "bytes": 635
+        },
+        {
+          "ordinal": 61,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "1392964232cce35af6e3fd7d0b0b8bd23d5bb56588fdd4f101a547181f4c1276",
+          "bytes": 102
+        },
+        {
+          "ordinal": 62,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "f48fe08949a45ffe00feaee06a55f62a189b67bf7ce26a142ea713d6e1d4e0cf",
+          "bytes": 105
+        },
+        {
+          "ordinal": 63,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_capabilities_v196",
+          "sha256": "6d9710b4f43c833cc684c342347bfc8c9d0724ec8cc8b1661883f2ba6bccdcf3",
+          "bytes": 2146
+        },
+        {
+          "ordinal": 64,
+          "kind": "create_function",
+          "target": "public.app_kombax_professional_workspace_v198",
+          "sha256": "fc7a605e7ae070f063f97ebf220e0d0425d196b18dfbaac27e6f1f56c429fb91",
+          "bytes": 4735
+        },
+        {
+          "ordinal": 65,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "359b22bc5f3e790d8238540b7666bb4e92649c8b8fd3e3882ab60ad5796e1d53",
+          "bytes": 93
+        },
+        {
+          "ordinal": 66,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "22bddb77ca6323bb3e2e88ebc1889276484809beb902f8acbe9909c45e3b5d45",
+          "bytes": 96
+        },
+        {
+          "ordinal": 67,
+          "kind": "create_function",
+          "target": "public.app_kombax_professional_mutate_v198",
+          "sha256": "76edfeb02b28d26fe0bf6ebb20e5fe9985abba17dc81893ef40c9ec5b830e5c3",
+          "bytes": 15755
+        },
+        {
+          "ordinal": 68,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "cac7cdececcdbe29a75b2e68136b107af7f37c2e47fb06429c458ab4414feda7",
+          "bytes": 101
+        },
+        {
+          "ordinal": 69,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ec32fa4aed470cb7c94060a04d589cf1fb12dcfba50a4e51fe3eb335d4bce95c",
+          "bytes": 104
+        },
+        {
+          "ordinal": 70,
+          "kind": "notify",
+          "target": null,
+          "sha256": "b079578cbf6f7b90189d1aaea3bf03d79e9a5c1a1a8167748d51517c1e31a8a5",
+          "bytes": 31
+        },
+        {
+          "ordinal": 71,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20260831111254_kombax_federation_licenses_admin_20101_r33.sql.reference",
+      "bytes": 63884,
+      "sha256": "5802559718b6734385453faae040676e016e0cee9d44575d97aec0510fa1935b",
+      "md5": "d6e2b4e80844089439792556516bc087",
+      "provider_version": "20260831111254",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "97f92d330970bb6c2b7607ec51f7bb51f6906a91752ea39c48eb399b95ac72b8",
+          "bytes": 100
+        },
+        {
+          "ordinal": 2,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_capacidades",
+          "sha256": "fb063e7921c28581c12162745dbc58f8979fff0c8f570bfb9d8f6c055d3d660a",
+          "bytes": 1858
+        },
+        {
+          "ordinal": 3,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_profile_base_capabilities_v196",
+          "sha256": "61c6596b756a621a24716c0e6b23f8e1abfc9a1c043468bad6c5f8bbe28daed0",
+          "bytes": 581
+        },
+        {
+          "ordinal": 4,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_professional_specialty_capabilities_v198",
+          "sha256": "78499dc650dc7ef7bf06f8f6ab06292357ba358e64c0917ff92154c605618795",
+          "bytes": 356
+        },
+        {
+          "ordinal": 5,
+          "kind": "alter_table",
+          "target": "public.kombax_perfil_gestores",
+          "sha256": "c60660562043c369163eb53c0f617b215aa7eed9483f625268d0a0682e8efa6a",
+          "bytes": 204
+        },
+        {
+          "ordinal": 6,
+          "kind": "alter_table",
+          "target": "public.kombax_perfil_gestores",
+          "sha256": "769e24a4045639431cd6694e792e3a44a9ec9b853a4b4c80c77e1fd1744af211",
+          "bytes": 198
+        },
+        {
+          "ordinal": 7,
+          "kind": "create_table",
+          "target": "public.kombax_federation_club_relationships_v200",
+          "sha256": "d6701da4cd3d6b6849be3ae2a6384ce5d4f2f7201077b90d41979adc2cde763f",
+          "bytes": 914
+        },
+        {
+          "ordinal": 8,
+          "kind": "create_index",
+          "target": "idx_kombax_fed_club_relationships_fed_v200",
+          "sha256": "54e8f3acb3bcc26fde045315a99ddb57a143c7835d8b3b24def29486f9dd788c",
+          "bytes": 169
+        },
+        {
+          "ordinal": 9,
+          "kind": "create_index",
+          "target": "idx_kombax_fed_club_relationships_club_v200",
+          "sha256": "a2c8ba9e9ebf2fa77ea0c022af07aeaf83ffb05ccf10d4d9bd78cc2d33ea3068",
+          "bytes": 156
+        },
+        {
+          "ordinal": 10,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_club_relationships_v200",
+          "sha256": "5d51e6e771b06bdec60d6b80fd0bd3dc73983b77157b485fea1996730c6bd230",
+          "bytes": 88
+        },
+        {
+          "ordinal": 11,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "93ac47b68decdc8b058ab64c15f1b9109882b385aadb7c43fef6a5e52c215e89",
+          "bytes": 95
+        },
+        {
+          "ordinal": 12,
+          "kind": "create_table",
+          "target": "public.kombax_federation_role_capabilities_v200",
+          "sha256": "dea40c0fa8e9e2bb4d7ff9b641942f449c99893a811c3eda091c7af0d86e1a35",
+          "bytes": 390
+        },
+        {
+          "ordinal": 13,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_role_capabilities_v200",
+          "sha256": "e923d7d04f307b910e58e5bfb715b1f26955027a5583a1c153692a68c7dafe4d",
+          "bytes": 87
+        },
+        {
+          "ordinal": 14,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "7ab867e0ebb052240be5d83851d6e405716ad7501dd7d5fb2e3bae7b3e3767ea",
+          "bytes": 94
+        },
+        {
+          "ordinal": 15,
+          "kind": "create_policy",
+          "target": "kombax_fed_role_caps_read_v200",
+          "sha256": "058d0386c182d1f5d1098b0168576ba5b91a91fd300cda4539c74d73c95f0635",
+          "bytes": 137
+        },
+        {
+          "ordinal": 16,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "22a298ddf55e96a0f8caca8b4a4e753c7b5ecb33d0892f42bffec7209844189a",
+          "bytes": 82
+        },
+        {
+          "ordinal": 17,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_federation_role_capabilities_v200",
+          "sha256": "a3d26dc8d7948537a1ee983853ebcb75415a6d4e7b485f1227def4d852af97e8",
+          "bytes": 1264
+        },
+        {
+          "ordinal": 18,
+          "kind": "create_table",
+          "target": "public.kombax_federation_team_v200",
+          "sha256": "bccc8f11c0795615c0f3489cf2201a7c78ff1bcf2e080d2c680fa3dac3a70cb2",
+          "bytes": 743
+        },
+        {
+          "ordinal": 19,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_team_profile_v200",
+          "sha256": "9bdefe3ad692cd9da1883ca8dbc370f970b024a40a7e8b528097c605ec0fa235",
+          "bytes": 146
+        },
+        {
+          "ordinal": 20,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_team_v200",
+          "sha256": "a7d56dfeb8c1370f1baf6bf58272b82d8bdb9bcde760f38891d739e1a55e34e2",
+          "bytes": 74
+        },
+        {
+          "ordinal": 21,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "3524d9ab1eaa59f2b395fd9465e60adcd721119d52bc2a20f544d21344995fa6",
+          "bytes": 81
+        },
+        {
+          "ordinal": 22,
+          "kind": "create_table",
+          "target": "public.kombax_federation_team_invitations_v200",
+          "sha256": "86e0b9ca67a3826791d289f0294743e8aa579d096aba994309a248cb5c263d34",
+          "bytes": 1023
+        },
+        {
+          "ordinal": 23,
+          "kind": "create_index",
+          "target": "uq_kombax_federation_team_invite_code_v200",
+          "sha256": "2d2d83ca7c37c2ded323f392724d820fa0986c883475c388695e244074101b1e",
+          "bytes": 141
+        },
+        {
+          "ordinal": 24,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_team_invite_email_v200",
+          "sha256": "71beb715d43d902090cb8414459cbe04a7eb7731a74bb7724ed7288709025e41",
+          "bytes": 160
+        },
+        {
+          "ordinal": 25,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_team_invite_profile_v200",
+          "sha256": "445494fbc74c1e1f7762d22f8d92827bd10a9940d9366cb648c89d6f48836cd6",
+          "bytes": 171
+        },
+        {
+          "ordinal": 26,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_team_invitations_v200",
+          "sha256": "331bfcc80fbd364bca403929bdfc64ab0d75b22a8b7672d0139d38dc03fe970f",
+          "bytes": 86
+        },
+        {
+          "ordinal": 27,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "f99a0670783b51df6ac4dd221c07b8d477ae5227a3cf5479e7ac85ecae9b1eae",
+          "bytes": 93
+        },
+        {
+          "ordinal": 28,
+          "kind": "create_table",
+          "target": "public.kombax_federation_licenses_v200",
+          "sha256": "70286b99de0d9438af3e663cdd569274358932d43d506bcf8d46fd80002f276c",
+          "bytes": 1933
+        },
+        {
+          "ordinal": 29,
+          "kind": "create_index",
+          "target": "uq_kombax_federation_license_number_v200",
+          "sha256": "ab05f8b82243116d67cc5a02a5ac1c20504848003e37a87ab2021c6162731a18",
+          "bytes": 226
+        },
+        {
+          "ordinal": 30,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_licenses_fed_v200",
+          "sha256": "d76355382c25932c533b0fd43c975e2739aac2e8b2e47afd3e72b5d8518b6345",
+          "bytes": 167
+        },
+        {
+          "ordinal": 31,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_licenses_club_v200",
+          "sha256": "851c6eb321dc1e59d9bb39afa684cbdf87f33ca284ec1f921db6d36495cd2b80",
+          "bytes": 169
+        },
+        {
+          "ordinal": 32,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_licenses_holder_profile_v200",
+          "sha256": "0af3e0436af0e4e596e849f6111b19ef8037e985b345597275e2fcaf3826a1a8",
+          "bytes": 199
+        },
+        {
+          "ordinal": 33,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_licenses_holder_direct_v200",
+          "sha256": "8e127b4f597d960308bdd2faf970fe0a204b1b455dcc62ac4b12c5e27fa92a3e",
+          "bytes": 212
+        },
+        {
+          "ordinal": 34,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_licenses_v200",
+          "sha256": "4dbf3f8be1c5cf51046e7cee0f02f25baa4f7eae448fcb3ea5318add402cc3a8",
+          "bytes": 78
+        },
+        {
+          "ordinal": 35,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "fa67d682188ddedc07827196460c860739bb0b7f5c28133614a28c016212202e",
+          "bytes": 85
+        },
+        {
+          "ordinal": 36,
+          "kind": "create_table",
+          "target": "public.kombax_federation_license_shares_v200",
+          "sha256": "70b99fcf1302b6ac0e6d7faa163a2e9851034b31ce2d5f568091a7b3ca5eed38",
+          "bytes": 631
+        },
+        {
+          "ordinal": 37,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_license_shares_recipient_v200",
+          "sha256": "60d1844bdf2e7602e1e9cc73a434ee7905de00df2893b71b79613e0beaf95b4b",
+          "bytes": 168
+        },
+        {
+          "ordinal": 38,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_license_shares_v200",
+          "sha256": "5b3becdbea22a7785033ee5a94df182673eb08b9d5ef5a9667e15d9ceddd7daf",
+          "bytes": 84
+        },
+        {
+          "ordinal": 39,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ad68271d920f10478b4cff0628849757266554788e6f21a1e6cd6680bb8a4cd1",
+          "bytes": 91
+        },
+        {
+          "ordinal": 40,
+          "kind": "create_table",
+          "target": "public.kombax_federation_license_documents_v200",
+          "sha256": "615fa210622f14051e5de491dd8fc339427078f351aa5dc1446da4914f91fc66",
+          "bytes": 863
+        },
+        {
+          "ordinal": 41,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_license_documents_license_v200",
+          "sha256": "30c3e7ad1759a2e5f1dc8a7595921d035a0ba46f9af55c044c1bbebc282a4743",
+          "bytes": 166
+        },
+        {
+          "ordinal": 42,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_license_documents_v200",
+          "sha256": "d5d371e895b57c62266bb8f2d6fc47a80389717246349dfc072c8b5e0263bdfe",
+          "bytes": 87
+        },
+        {
+          "ordinal": 43,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "c35c7ec716e579ca1e9926bdf066405abbe70cfc9cbdca1505a689a4b70eb8d7",
+          "bytes": 94
+        },
+        {
+          "ordinal": 44,
+          "kind": "create_table",
+          "target": "public.kombax_federation_license_document_shares_v200",
+          "sha256": "b58adc8724815b438a556bd20862ae517686fb9d3280382e616cf8110f4d2839",
+          "bytes": 664
+        },
+        {
+          "ordinal": 45,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_doc_shares_recipient_v200",
+          "sha256": "f3b690956f7954ae943dbbe12c7b81f33e949468b6bac1506db7c5edd3223ba2",
+          "bytes": 173
+        },
+        {
+          "ordinal": 46,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_license_document_shares_v200",
+          "sha256": "a7522771718baa99471c939ab37f0b0e4056a451d91360e36049cbc9dc18f592",
+          "bytes": 93
+        },
+        {
+          "ordinal": 47,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "cf31790271260df77dbc0c752e9d88c37d5f16a8ca914009b70595e541a9b660",
+          "bytes": 100
+        },
+        {
+          "ordinal": 48,
+          "kind": "create_table",
+          "target": "public.kombax_federation_license_audit_v200",
+          "sha256": "9537184092c2eed0713b33da2feb890107e04ca2cafdaeb0625e8f8682e476fa",
+          "bytes": 733
+        },
+        {
+          "ordinal": 49,
+          "kind": "create_index",
+          "target": "idx_kombax_federation_license_audit_v200",
+          "sha256": "80f5ddfff17dc06cb5037108a7292a1830bfeb72f95d5021f51e4ecbf2626aa6",
+          "bytes": 155
+        },
+        {
+          "ordinal": 50,
+          "kind": "alter_table",
+          "target": "public.kombax_federation_license_audit_v200",
+          "sha256": "0eee8d1008b36deb3d06f81cf05d2cb365af5938288c0b31ddfe586f4ca7a029",
+          "bytes": 83
+        },
+        {
+          "ordinal": 51,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "af11e9c2985d4345c76aadd93474ab992ba1001bce511683774c8be2a222c9a4",
+          "bytes": 90
+        },
+        {
+          "ordinal": 52,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_team_has_capability_v200",
+          "sha256": "d955f5eabaa75f7c37cf77f59bb0612064dc6f08fe236edbfbb6287a40c62168",
+          "bytes": 892
+        },
+        {
+          "ordinal": 53,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "2e6b6341ee9f256aa9b4c61ee15ea6a03bcd21618556319bd1d0180d39b8e09d",
+          "bytes": 106
+        },
+        {
+          "ordinal": 54,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "612cbde86f8a4ccfcc269bf59819df8d5b079531d09da90557fbd53c8803aa5a",
+          "bytes": 109
+        },
+        {
+          "ordinal": 55,
+          "kind": "create_function",
+          "target": "public.app_kombax_license_holder_owned_v200",
+          "sha256": "83a0cbb239efc3cea791dd9dd270492aff4ace47f4e21599829cfdeb9d326def",
+          "bytes": 598
+        },
+        {
+          "ordinal": 56,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "05c1ee1880859802fd473072d8f9ed7b810f33056654da960349ae5b22588167",
+          "bytes": 91
+        },
+        {
+          "ordinal": 57,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "7c84d8a8a8da18ce37b2eff6a63cd991af62f54766fe67274453207887670aa7",
+          "bytes": 94
+        },
+        {
+          "ordinal": 58,
+          "kind": "create_function",
+          "target": "public.app_kombax_license_can_read_v200",
+          "sha256": "84629c58db50d823c3bc36cb7f39e6aeea3d57887faa73f4be10443c66c2b930",
+          "bytes": 1902
+        },
+        {
+          "ordinal": 59,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "c37f74cafbbf86318a9dfba6c579b99c1510fd77b9cbe4e994d7ddef97294b23",
+          "bytes": 87
+        },
+        {
+          "ordinal": 60,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "4e34e07cb6c07cc0a05d4a82776a09dc22204644c91d0a619a05826efb0709e4",
+          "bytes": 90
+        },
+        {
+          "ordinal": 61,
+          "kind": "create_function",
+          "target": "public.app_kombax_license_document_can_read_v200",
+          "sha256": "73c2069ce062c1b04ea0342804daaf292d5257e154d03144e0d1604b1b38cb93",
+          "bytes": 1738
+        },
+        {
+          "ordinal": 62,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "716b52e87158e8ce99ce52fcf9f9de409a7badff5fc2a92276873085b2a7c788",
+          "bytes": 96
+        },
+        {
+          "ordinal": 63,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ae3b760a655467a21ae54532e68e51717bd00c6c8d61cc23f32d8f542e234e6e",
+          "bytes": 99
+        },
+        {
+          "ordinal": 64,
+          "kind": "insert_reference_candidate",
+          "target": "storage.buckets",
+          "sha256": "08f5f805d0bc9c44ad6a88a1a8545621355bedcb456053f68db89f53ec228a26",
+          "bytes": 347
+        },
+        {
+          "ordinal": 65,
+          "kind": "drop_policy",
+          "target": "federation_license_documents_insert_v200",
+          "sha256": "c6a6167324be13c27b7c3a3468fa5a327f142a62ff3508506f9d33cf2db855a9",
+          "bytes": 84
+        },
+        {
+          "ordinal": 66,
+          "kind": "create_policy",
+          "target": "federation_license_documents_insert_v200",
+          "sha256": "5ac250192dff5b738ce57f8ce62883079955a9c72674487935dd5f7d467b5cfc",
+          "bytes": 207
+        },
+        {
+          "ordinal": 67,
+          "kind": "drop_policy",
+          "target": "federation_license_documents_delete_v200",
+          "sha256": "7cd8c4166b8f6ea70ab4ae09dd9c194946f3ce7365dcf7de98c8ed0f79d894df",
+          "bytes": 83
+        },
+        {
+          "ordinal": 68,
+          "kind": "create_policy",
+          "target": "federation_license_documents_delete_v200",
+          "sha256": "ad23ba1cdac5c296a3dfe662277fd1a657ed69f5f0e80f713360f2ceb66ce945",
+          "bytes": 262
+        },
+        {
+          "ordinal": 69,
+          "kind": "drop_policy",
+          "target": "federation_license_documents_read_v200",
+          "sha256": "8bd6fc7f5f63871990839b66fa69051d9e3845440f2d89fa56dfc0309533235a",
+          "bytes": 81
+        },
+        {
+          "ordinal": 70,
+          "kind": "create_policy",
+          "target": "federation_license_documents_read_v200",
+          "sha256": "80f88606d8b4f1769a2ad3f3e564161ff890985c39b7b70d7f6b9343d36d2bb4",
+          "bytes": 208
+        },
+        {
+          "ordinal": 71,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_invitation_code_v200",
+          "sha256": "ec074ea2421950e11667eaf01728fefc2b4cebbe03a936973f4f3c0afef352a0",
+          "bytes": 556
+        },
+        {
+          "ordinal": 72,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "21e3b926328798d29d2e56d32ebeab33dfb774eb884af3269072a453d15ab514",
+          "bytes": 107
+        },
+        {
+          "ordinal": 73,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_context_v200",
+          "sha256": "82e57e9886a81db6a2c343e047a367fe0a26f0b6d1ad89f6561a554707419cd5",
+          "bytes": 6861
+        },
+        {
+          "ordinal": 74,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "12ed98d60b9f689225a80b3198db4f9105c73bee67d06f7667c821cbc0e05012",
+          "bytes": 89
+        },
+        {
+          "ordinal": 75,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "453b25a840edf784d3d16997415aa794930a4217ba5485ab72af404f8b13b1dc",
+          "bytes": 92
+        },
+        {
+          "ordinal": 76,
+          "kind": "create_function",
+          "target": "public.app_kombax_club_federation_context_v200",
+          "sha256": "1adb7e571ab44a3e9d1635da872e4e03e9deda88fee9be6a8bd62b9f834e6bc1",
+          "bytes": 2546
+        },
+        {
+          "ordinal": 77,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "957b2dea40057fe83a0ba0f38d5e9b4784cf3cf1e3e6fc07976644f9c50d3160",
+          "bytes": 94
+        },
+        {
+          "ordinal": 78,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "be3005d20c456cb4510a013912b3aaa7933a0f5a0b0578eeb1e58ca8a496afb8",
+          "bytes": 97
+        },
+        {
+          "ordinal": 79,
+          "kind": "create_function",
+          "target": "public.app_kombax_self_licenses_v200",
+          "sha256": "2c87c5862feeab1b79bce853cf4131d5877e95d99372a92ce5d149e3859eff78",
+          "bytes": 1700
+        },
+        {
+          "ordinal": 80,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "46d991c0c31e12d5bc7c78d3813853a6088e8cb70e551e3a2dddd037f83eb035",
+          "bytes": 84
+        },
+        {
+          "ordinal": 81,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "3f445e7c96011de6cb0ae882277dae60ea4a917748f4a0b7f6ac078e4262932d",
+          "bytes": 87
+        },
+        {
+          "ordinal": 82,
+          "kind": "create_function",
+          "target": "public.app_kombax_professional_authorized_licenses_v200",
+          "sha256": "f236e6976e2cba7d29d059b8397000b2be966726ce6633b7f241626e71cd98c0",
+          "bytes": 2237
+        },
+        {
+          "ordinal": 83,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "4cd796c2a73277b897a1da30718a24ad86143d21800267167b6e7b94ff7833f9",
+          "bytes": 103
+        },
+        {
+          "ordinal": 84,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "60c6d5417ef49a6e20567224595ca4402e83b1d4849eafbec7d658f9129e91c1",
+          "bytes": 106
+        },
+        {
+          "ordinal": 85,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_team_pending_invitations_v200",
+          "sha256": "e7c55ed5cf3e26a3608950c28236d62a1f164596fac9ceae9b6a242351c5ed58",
+          "bytes": 775
+        },
+        {
+          "ordinal": 86,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "d9c278ca238c0d2951693b9958d3d8973b11c68ba0886894879ebfbbd3b94d01",
+          "bytes": 102
+        },
+        {
+          "ordinal": 87,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "0c31898d494a41ac92bed5f498ffe4d11a4c8552e8c52f0dc95f6ff7c89fabc6",
+          "bytes": 105
+        },
+        {
+          "ordinal": 88,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_mutate_v200",
+          "sha256": "738f9fb2648af87b5c7b395ad270fbb15eee758f10d4f3dba3b91fe13aba0417",
+          "bytes": 19125
+        },
+        {
+          "ordinal": 89,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "6df5e194df12e8f09aad0e61dc95a2f88ad1cb8c4d862b850710421af46ae0df",
+          "bytes": 99
+        },
+        {
+          "ordinal": 90,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "1807a65dc7667f57a189f270451b3f250f41ab82414b39f37942c322a55a1bae",
+          "bytes": 102
+        },
+        {
+          "ordinal": 91,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_invitation_email_payload_v200",
+          "sha256": "43df67b90f91a6e8954de456c20b4e4e5e5a97c3b8dbf21176eeb782bcf52bc8",
+          "bytes": 1150
+        },
+        {
+          "ordinal": 92,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "d896f712ba6e39480452eb074c028d23817ceb11b78aac0686a365a790da709f",
+          "bytes": 106
+        },
+        {
+          "ordinal": 93,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "e26dc40d97762b246418c22e445c864e6d011ee9af1e53ff290d3d9350bdd0c1",
+          "bytes": 109
+        },
+        {
+          "ordinal": 94,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_invitation_email_state_v200",
+          "sha256": "52ebc889b99f9dbc1ddabb80102a711d170f2ce0c6c40f4e4f11231e9667c923",
+          "bytes": 1095
+        },
+        {
+          "ordinal": 95,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "a43149b6dc8f2f83d3fb365f8bf7b029c111f152b1311c96b56cf68a76b93205",
+          "bytes": 114
+        },
+        {
+          "ordinal": 96,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "21c37c1a98b22b31e5a54a34dd1829895e5407dc8e3b14b4e486858352bff41c",
+          "bytes": 117
+        },
+        {
+          "ordinal": 97,
+          "kind": "create_function",
+          "target": "public.app_kombax_managed_profile_hub_v200",
+          "sha256": "dd0eb934046217c1605a12d9c1836f29ed8f4812d5bace858d066cc7528757cc",
+          "bytes": 1895
+        },
+        {
+          "ordinal": 98,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "b885b898f64a301a53397f548c79207ab7c98ceea8ce552e6a2c478d1e144cd8",
+          "bytes": 90
+        },
+        {
+          "ordinal": 99,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "53aee701a0bffc7aa52fa104db37d3858e0c0bece6f57d6372a7b9a5f883ea84",
+          "bytes": 93
+        },
+        {
+          "ordinal": 100,
+          "kind": "notify",
+          "target": null,
+          "sha256": "b079578cbf6f7b90189d1aaea3bf03d79e9a5c1a1a8167748d51517c1e31a8a5",
+          "bytes": 31
+        },
+        {
+          "ordinal": 101,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20260831111634_kombax_federation_licenses_r33_hardening.sql.reference",
+      "bytes": 5962,
+      "sha256": "5e11d7f8c05f23eba6d4fd3bb10ac595d414c1075d0463e4b6056b953dce2966",
+      "md5": "436724ed2dd432957cce8c3fa6f4abfb",
+      "provider_version": "20260831111634",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "c91ce0d541c586854201e7007e44412b5bc9d2382a528a1db3910318d98d5c28",
+          "bytes": 86
+        },
+        {
+          "ordinal": 2,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_capacidades",
+          "sha256": "afc2646863a03915e2fe2a76a830d14cd94d87d97f50dc119b99677c47e71d48",
+          "bytes": 263
+        },
+        {
+          "ordinal": 3,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_profile_base_capabilities_v196",
+          "sha256": "c8b2e61d0c69617c9a1ea40e7c9bde0900520f2371285c7eef5075aaadc07961",
+          "bytes": 185
+        },
+        {
+          "ordinal": 4,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_federation_role_capabilities_v200",
+          "sha256": "e1464b7cfa5d00dcb9b7d8f5fa8d338041fa4afa66c586ee3a5252d53551aa40",
+          "bytes": 249
+        },
+        {
+          "ordinal": 5,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_team_has_capability_v200",
+          "sha256": "cfcd16861d6752685602ac72c54c8651bd442b81702c977b5c6dc521ed30952a",
+          "bytes": 932
+        },
+        {
+          "ordinal": 6,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "2e6b6341ee9f256aa9b4c61ee15ea6a03bcd21618556319bd1d0180d39b8e09d",
+          "bytes": 106
+        },
+        {
+          "ordinal": 7,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "612cbde86f8a4ccfcc269bf59819df8d5b079531d09da90557fbd53c8803aa5a",
+          "bytes": 109
+        },
+        {
+          "ordinal": 8,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_directory_v200",
+          "sha256": "f34bf092b9d4324b729c4fac4d5c32d3d70e45fcf9ed06b860e16160188fc3ac",
+          "bytes": 733
+        },
+        {
+          "ordinal": 9,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "365409749552bace2fd6755ad9778b07126333051e93ea9ac5262de5a646a89f",
+          "bytes": 99
+        },
+        {
+          "ordinal": 10,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "85d2158517eb42c29d9ee52582f52007037ef25af1f384ae6aeb3b470231356a",
+          "bytes": 102
+        },
+        {
+          "ordinal": 11,
+          "kind": "drop_policy",
+          "target": "federation_license_documents_delete_v200",
+          "sha256": "6bd8261cbc76bfe164fddbf280547d967ae1f5c779f20db212d73ca4bcdd47bc",
+          "bytes": 84
+        },
+        {
+          "ordinal": 12,
+          "kind": "create_policy",
+          "target": "federation_license_documents_delete_v200",
+          "sha256": "e5009b4cd03b0aad9f2d8eb20f825171e318a9104d90e27103dad5ea03def77f",
+          "bytes": 206
+        },
+        {
+          "ordinal": 13,
+          "kind": "create_function",
+          "target": "public.kombax_preserve_stronger_profile_manager_role_r33",
+          "sha256": "4595f1fee4c466944747fec2cafd54a868698fcea9919fc52afcac3342ad850d",
+          "bytes": 269
+        },
+        {
+          "ordinal": 14,
+          "kind": "drop_trigger",
+          "target": "trg_kombax_preserve_stronger_profile_manager_role_r33",
+          "sha256": "5c6d0b4a0f5b967257e97fe1832cfb9264e50f5d917515fdd2e7f9891de98d99",
+          "bytes": 111
+        },
+        {
+          "ordinal": 15,
+          "kind": "create_trigger",
+          "target": "trg_kombax_preserve_stronger_profile_manager_role_r33",
+          "sha256": "5dfffef84d7be5c050d09b3b5250443952d3010a1f8fd8db15f004b7ddd07608",
+          "bytes": 213
+        },
+        {
+          "ordinal": 16,
+          "kind": "create_function",
+          "target": "public.app_kombax_federation_relationship_save_v200",
+          "sha256": "38c2e3544b6583d9021d216d4be00be7b6a6f1409f84fcf701f6caa31ffcd333",
+          "bytes": 1935
+        },
+        {
+          "ordinal": 17,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "ea63168ed7f7407803207d517e77791789264b582c2f9ee369177ed8e955c433",
+          "bytes": 119
+        },
+        {
+          "ordinal": 18,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "6a8ab455729571bb2482b410226aa43dbeb5eb0f5388120cbaead064197e620e",
+          "bytes": 122
+        },
+        {
+          "ordinal": 19,
+          "kind": "notify",
+          "target": null,
+          "sha256": "b079578cbf6f7b90189d1aaea3bf03d79e9a5c1a1a8167748d51517c1e31a8a5",
+          "bytes": 31
+        },
+        {
+          "ordinal": 20,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20261005142904_kombax_professional_accreditation_scope_r120.sql.reference",
+      "bytes": 8045,
+      "sha256": "9315ce85515c4fd6efab6a3be997eba96a3309659c86d670f608dd6510985a2b",
+      "md5": "2a15c9417d7492f6232b9d19377fc1fc",
+      "provider_version": "20261005142904",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "38cf749d1056f3b19cb63373672bf2ef7057106ac4e2e9b185fa48c4267ea88f",
+          "bytes": 242
+        },
+        {
+          "ordinal": 2,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_profesional_especialidades_v196",
+          "sha256": "0013b0267f40f0418e97a8c4d878a4402c14ed2555b6b00ab74765ae8abbcb2f",
+          "bytes": 434
+        },
+        {
+          "ordinal": 3,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_professional_specialty_capabilities_v198",
+          "sha256": "cdcb9b9dec7a668b5bd86487ec80cd08a4ff8fe0af437b215cff8a63c9479a00",
+          "bytes": 312
+        },
+        {
+          "ordinal": 4,
+          "kind": "create_table",
+          "target": "public.kombax_specialty_service_requirements_r120",
+          "sha256": "fa26481bc220f1670855b161ecf195cf4884e29e68e77044833b47837bf14e32",
+          "bytes": 448
+        },
+        {
+          "ordinal": 5,
+          "kind": "alter_table",
+          "target": "public.kombax_specialty_service_requirements_r120",
+          "sha256": "70d7ed69a421a12db06dd1cf1b82f554570dee74b7eaf704442360dc94659336",
+          "bytes": 89
+        },
+        {
+          "ordinal": 6,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "4ddaa8557b0669764fe6b4f17d059cf1075f1e1757504a8798a064b4be8df77c",
+          "bytes": 96
+        },
+        {
+          "ordinal": 7,
+          "kind": "insert_reference_candidate",
+          "target": "public.kombax_specialty_service_requirements_r120",
+          "sha256": "825d73038b6a21495c692c62636b7f4d34cf14685ae823cf68f745c618bc971a",
+          "bytes": 345
+        },
+        {
+          "ordinal": 8,
+          "kind": "create_function",
+          "target": "public.app_kombax_specialty_accredited_r120",
+          "sha256": "7afcc76fa61302d230822051c7e996d20d4c1f8342f40d81a3ab60212e5f47c8",
+          "bytes": 1365
+        },
+        {
+          "ordinal": 9,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "d8cfd560505e7ea44eaebd468e63a7009b4d0e549ffa963d96370e653c5cdd7a",
+          "bytes": 96
+        },
+        {
+          "ordinal": 10,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "eb7ffcd949e2d2512aa92f7e1f0e90115c448c3886022abce905f18d6c38ac5e",
+          "bytes": 99
+        },
+        {
+          "ordinal": 11,
+          "kind": "create_function",
+          "target": "public.app_kombax_credential_change_reset_r120",
+          "sha256": "6de5c90962f6444ad95552a5c2cf3db98958e16099b9967da145a0453b66dfb2",
+          "bytes": 866
+        },
+        {
+          "ordinal": 12,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "a00b8e747600411b4305d4daf0c3a3c9a06194ab77509496fd7ed1f603bf9197",
+          "bytes": 104
+        },
+        {
+          "ordinal": 13,
+          "kind": "create_trigger",
+          "target": "kombax_credential_change_reset_r120",
+          "sha256": "432a6402398897825d245145836837b2f735e402d820fa1f276272e50d068717",
+          "bytes": 192
+        },
+        {
+          "ordinal": 14,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_capabilities_v196",
+          "sha256": "4b0b153cb7bd328196a7bd73cc56afa473579f57140c41b4dcd39256badf8120",
+          "bytes": 3163
+        },
+        {
+          "ordinal": 15,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "04f8db779b5f9ba2d2a4b852f5f85eb681177f4bf520a758fdfca183b5a2e35c",
+          "bytes": 91
+        },
+        {
+          "ordinal": 16,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "645a511d6612edc476a350c135a6c4d3f9fb9e06e66ef83d4c62813842ca45f9",
+          "bytes": 94
+        },
+        {
+          "ordinal": 17,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/provider-ledger/20261005143523_kombax_professional_team_private_scope_r120.sql.reference",
+      "bytes": 8613,
+      "sha256": "54239fcedc7d965a4c3c58f025b7d976d7999d717fb5c2c643f5bbc649e3c146",
+      "md5": "289744da34679ac5098207000991ddc7",
+      "provider_version": "20261005143523",
+      "mode": "STRUCTURAL_REFERENCE_ONLY_NO_REPLAY",
+      "statements": [
+        {
+          "ordinal": 1,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "5968b0417f478220208317a85b381bb86a26ac85a6bf05abde6c7140e3218e63",
+          "bytes": 93
+        },
+        {
+          "ordinal": 2,
+          "kind": "create_function",
+          "target": "public.app_kombax_profile_capabilities_v196",
+          "sha256": "d292e096143d67f9d60ead5461e5416d512e025db2793c855dd24380dfa68228",
+          "bytes": 3416
+        },
+        {
+          "ordinal": 3,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "04f8db779b5f9ba2d2a4b852f5f85eb681177f4bf520a758fdfca183b5a2e35c",
+          "bytes": 91
+        },
+        {
+          "ordinal": 4,
+          "kind": "grant_revoke",
+          "target": null,
+          "sha256": "645a511d6612edc476a350c135a6c4d3f9fb9e06e66ef83d4c62813842ca45f9",
+          "bytes": 94
+        },
+        {
+          "ordinal": 5,
+          "kind": "create_function",
+          "target": "public.app_kombax_professional_workspace_v198",
+          "sha256": "45662e902eb8d608ce7f5248ba83095481e8396e0b85107dbb8aa787dbce62a9",
+          "bytes": 4910
+        },
+        {
+          "ordinal": 6,
+          "kind": "transaction",
+          "target": null,
+          "sha256": "dcf65a4aff5900d6a93f2ecbd4d5dc5a5bcee2b4f68b358ad111e1820abb3cbe",
+          "bytes": 8
+        }
+      ]
+    }
+  ],
+  "archived_sources": [
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/015_mutation_governance_v160.sql",
+      "bytes": 38450,
+      "sha256": "9d9133936ba6c918a1e395a6b68a1734ab95f4236c29f95a4e1f6aa6dc219f62",
+      "md5": "dddd403b4c9c6f1ed465d8b6d6eda54e",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/033_events_competitions.sql",
+      "bytes": 33764,
+      "sha256": "ffe6c539583ec4f429c500906f79d2ad8b3c7869f1292608f3cbbcf76a89a9ba",
+      "md5": "027c252f5f64b2d96f39eaef21ec9294",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/035_club_public_profile.sql",
+      "bytes": 16805,
+      "sha256": "e27ef391dcd21818056c869f96ecb2a2b4bede4195fbed88fd190176075bbb42",
+      "md5": "da1a0689070113ddf0609127668f6e2e",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/040_kombax_gateway_multiclub.sql",
+      "bytes": 8550,
+      "sha256": "46541def10d94f2dd859d470471bb5bd271e80f9a40c5d5818295dce083dae01",
+      "md5": "802f305d3e7685fb33600da1b0cfdaa7",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/043_kombax_profiles_verification_album.sql",
+      "bytes": 32580,
+      "sha256": "268a54080eeb2b65994292fe8f30ec280a269798ce8406205c3a43956a3604ba",
+      "md5": "e7f7cb44960e2f9c48ae95da9edc3c97",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/160_kombax_events_organizations_20091.sql",
+      "bytes": 26124,
+      "sha256": "707df00620ff23fa6439c5612de57ddf2bc775071d1dfd1b2e7bd6f1cde9db12",
+      "md5": "fbc14d67904453e636442fbc83eea1eb",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/161_kombax_events_fighters_fight_cards_20092.sql",
+      "bytes": 25969,
+      "sha256": "9d7bec866673d25459d26a7212589338bfe78c04eeba8fc656ca01fa7c3dfc64",
+      "md5": "a20c74df9458c2e5c0217574c4b28da8",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/165_kombax_events_media_highlights_20094.sql",
+      "bytes": 13872,
+      "sha256": "6c29f8db8908f46b93ce6335c3be9dc2514c4772eaf40203dfd56e3533483834",
+      "md5": "9bcd1a458ba6c78ed8188c704fd65ec4",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    },
+    {
+      "path": "supabase/migration_archive/R306_no_ejecutar/236_kombax_event_visibility_r40.sql",
+      "bytes": 17228,
+      "sha256": "f8aea39740a633b928a9eead3c73f6d6a96b756e7bd3d6aa25a5944a393bffac",
+      "md5": "2c5b797ffc97bde6cd1c56c6baac97f9",
+      "mode": "ARCHIVE_DO_NOT_EXECUTE"
+    }
+  ],
+  "offline_test_sequence": [
+    {
+      "path": "qa/fixtures/federation-events-20212-schema.sql",
+      "bytes": 18172,
+      "sha256": "d9b5114738afc7c4c91334408262c5a214a66a2866b9f38dacf2effad5a89db7",
+      "md5": "e496128d74671d3dc1a3d132fbcd1b4f",
+      "mode": "TEST_ONLY_NO_REMOTE"
+    },
+    {
+      "path": "scripts/test-events-20212-integrated-sql.mjs",
+      "bytes": 38712,
+      "sha256": "b4d37fc51edce3d1fee4ba3642bfee1d06f57e09a00aa335f2002488a4bebf9d",
+      "md5": "b25384a5721ced7945b36b982c004968",
+      "mode": "TEST_ONLY_NO_REMOTE"
+    },
+    {
+      "path": "supabase/deploy/r323_test_event_registration_schema_ONLY.sql",
+      "bytes": 2707,
+      "sha256": "b9f13fda3ed5e48ac64b999e6c70ad0d4cead60f0ef00e3c9511c17c56c3bd73",
+      "md5": "62f3014430f799aa38690da051d2350b",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_federation_affiliations_REVIEW.sql",
+      "bytes": 20976,
+      "sha256": "9134b9c0b48794e69d6bda9cc9214af24bdc17dfdd0d8cf94e8f60a37cce6bdc",
+      "md5": "2a3d7ed2dff2659715ec411a9be2488a",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_federation_coordination_REVIEW.sql",
+      "bytes": 15749,
+      "sha256": "70c41b4eb0374ba0265597d6d48258f9cc3f19b7767809a43f25b2e18b1891a6",
+      "md5": "58db47843649bb9ab9538ce93030f6f6",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_federation_event_transfer_REVIEW.sql",
+      "bytes": 37516,
+      "sha256": "998bda2641465a07f37b187a85dc20f63b7de462196148f3478317e0a94a0ae4",
+      "md5": "ec09519406e040a01d5c58aefb9f63a7",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_model_20211_REVIEW.sql",
+      "bytes": 10866,
+      "sha256": "ea6733053ce0cbcea8b48ea14eb599f81824abd7d1b3225304ae02abaf8bf9ef",
+      "md5": "f6920bd151a1324c9c320af53bc55111",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_federation_coordination_20211_REVIEW.sql",
+      "bytes": 31004,
+      "sha256": "795ea20f80724be52faa0ceeab1a1c65a0c7e0e501294b2dceeb970a4cef15dc",
+      "md5": "4e3897ab8909682fbe23d62491ab7719",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_federated_license_20211_REVIEW.sql",
+      "bytes": 12409,
+      "sha256": "0743d0b3b6f861de364f499da8b9daf9bb5c28aaca7e5077533892170a64af9b",
+      "md5": "b41142fc104f5f4766ac1495155482c1",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_sport_control_REVIEW.sql",
+      "bytes": 38210,
+      "sha256": "f7f177e6556999a284117c2b23f4d27667adb4dc2d99f997a238ea4e5380f5cb",
+      "md5": "c2fd6fa51867b227cb262c97abfe4ae5",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_matchmaking_REVIEW.sql",
+      "bytes": 18136,
+      "sha256": "ade77955a9ee190cfaff7380ff9d795342cd5ee6869a9d6322842e19fa4fb370",
+      "md5": "f118e03a3a0a71c5716e86efebb62305",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_communications_demo_REVIEW.sql",
+      "bytes": 14067,
+      "sha256": "0d3ed7adf7b97bc03c5f922feccc13fc96c828a78d57ece70c2351d2fc1409f6",
+      "md5": "6e845f3a119d4ba54807c10a43c4a97f",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_federated_publication_20212_REVIEW.sql",
+      "bytes": 62531,
+      "sha256": "21c6e71298453e516a89cf691213a6e0e012f0c459fb846177c89bb7d634d8e2",
+      "md5": "c672fb7ebb57c3d54d00113e89791329",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_license_live_session_20212_REVIEW.sql",
+      "bytes": 2774,
+      "sha256": "db04d9b5e0d8cb74ac45ba4f60464da60490ce76c45395a5e28ca57f5b06579a",
+      "md5": "20bc5df10d6b461b5d233c827761b5d7",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_club_registration_20212_REVIEW.sql",
+      "bytes": 35310,
+      "sha256": "22bd1cb38528461c6b8f137e42350d65c70dbb0b5928675b03ff01e43cbd58b9",
+      "md5": "d9e7e434b4ac87da02029dd6c83be5bc",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_sport_apt_policy_20212_REVIEW.sql",
+      "bytes": 10739,
+      "sha256": "ff71abbd77257591acee5995f55dd1cf409c2b6ee43899d94c560d184c63c430",
+      "md5": "ad1f1391f2259bb06c0ad04a5a0acccf",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_matchmaking_control_20212_REVIEW.sql",
+      "bytes": 15991,
+      "sha256": "cb65c788767fa2f3e64b2b68eba48c740169782da6b06d92d053a83f7b3fb6e3",
+      "md5": "2e5656f3e3f34900db32dbf1aba4ac0b",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_event_matchmaking_policy_20212_REVIEW.sql",
+      "bytes": 7217,
+      "sha256": "1b4164c4098fe4f6676597ef68b51d7d7e050aaaecdd685d0c36926dc90f99e4",
+      "md5": "dd517c2568ed8167ab76539289f5466e",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    },
+    {
+      "path": "supabase/deploy/core_2027_federated_competition_report_20212_REVIEW.sql",
+      "bytes": 13642,
+      "sha256": "e87bfc7eb15d7f40c507416e16559e1858c391a0773f06b4fed9d312e68272d8",
+      "md5": "697889086db822b8e56c9c8d96320ac6",
+      "mode": "TEST_ONLY_SEQUENCE_NOT_STAGING_MIGRATIONS"
+    }
+  ],
+  "schema_snapshots": [
+    {
+      "path": "review/federation-staging-bootstrap-20257/preflight.sql",
+      "bytes": 6847,
+      "sha256": "e280cd49c23e4553b7300663df4a9b252af003de8ab182f44c07310f8e7ee80b",
+      "md5": "9ef51fbb26a6d1cb6a7e93eb1ad39f88"
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/reference-schema.json",
+      "bytes": 259847,
+      "sha256": "5473a99ce5bf3b3feb613f2e1d997f089ac59e7d9895a33efd22b98aec3d16ff",
+      "md5": "1169b70c9331aaf2a3fc455bd8a2547a"
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/sandbox-schema.json",
+      "bytes": 119351,
+      "sha256": "85f35e6f3fbc60dd2b223e29ff22f3c3c31f9189bd4a97736129e8eeaf9b5fe6",
+      "md5": "6a8b808f0257ab8f230d68663560dfb5"
+    },
+    {
+      "path": "review/federation-staging-bootstrap-20257/baseline-dependencies.json",
+      "bytes": 2646,
+      "sha256": "dee10526dad7225bda76a7de44579bdd8ea42be0e12f542e09c7d22d522fbf1c",
+      "md5": "6b56fa55ecf4bf578e3846ba1a23ab12"
+    }
+  ]
+}
