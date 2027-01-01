@@ -97,6 +97,11 @@ const rows={
  directEligible:'El perfil debe estar activo y verificado. La cortesía no valida la identidad, vendedor, cobros ni créditos de IA.|Profile must be active and verified. A benefit never verifies identity, seller, payments or AI credits.|Profil actif et vérifié requis. Un avantage ne valide ni identité, vendeur, paiements ou crédits IA.|Perfil ativo e verificado necessário. Benefício não valida identidade, vendedor, pagamentos nem créditos IA.|Profilo attivo e verificato necessario. Il beneficio non convalida identità, venditore, pagamenti o crediti IA.|Aktives, geprüftes Profil erforderlich. Vorteil bestätigt weder Identität noch Verkäufer, Zahlungen oder KI-Guthaben.|โปรไฟล์ต้องใช้งานและยืนยันแล้ว สิทธิไม่ยืนยันตัวตน ผู้ขาย การชำระหรือเครดิต AI|Dapat active at verified ang profile. Hindi patunay ng identidad, seller, bayad o AI credits ang benefit.',
  directConflict:'No se solapa con una suscripción, beneficio previo o cortesía vigente. La suscripción válida posterior tiene prioridad.|No overlap with any subscription, prior benefit or current courtesy. A later valid subscription takes priority.|Aucun chevauchement avec un abonnement ou avantage. Un abonnement valide ultérieur est prioritaire.|Sem sobreposição com subscrição ou benefício vigente. Subscrição válida posterior tem prioridade.|Nessuna sovrapposizione con abbonamento o beneficio. L’abbonamento valido successivo ha priorità.|Keine Überschneidung mit Abonnement oder Vorteil. Ein später gültiges Abonnement hat Vorrang.|ไม่ซ้อนกับการสมัครหรือสิทธิเดิม การสมัครที่ถูกต้องภายหลังมีลำดับก่อน|Walang overlap sa subscription o kasalukuyang benefit. May priority ang valid na susunod na subscription.',
 
+ benefitActive:'Vigente|Active|Actif|Vigente|Attivo|Aktiv|ใช้งาน|Aktibo',
+ benefitScheduled:'Programado|Scheduled|Programmé|Agendado|Programmato|Geplant|กำหนดเวลา|Naka-iskedyul',
+ benefitExpired:'Finalizado|Expired|Expiré|Expirado|Scaduto|Abgelaufen|หมดอายุ|Nag-expire',
+ benefitRevoked:'Revocado|Revoked|Révoqué|Revogado|Revocato|Widerrufen|เพิกถอน|Binawi',
+
 };
 export const ownerAuthorityKeys=Object.freeze(Object.keys(rows));
 export function ownerAuthorityCopy(key,locale=getLocale()){const i=locales.indexOf(locale);return rows[key]?.split('|')[i<0?0:i]||'';}

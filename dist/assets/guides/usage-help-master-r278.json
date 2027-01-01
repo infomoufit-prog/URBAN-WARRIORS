@@ -2319,7 +2319,7 @@
       "steps": [
         "Abre la gestión de eventos de tu identidad.",
         "Prepara el evento, fechas y aforo.",
-        "Consulta la activación puntual y los requisitos del ticketing.",
+        "Consulta la activación puntual y los requisitos del ticketing. Events → Mis Eventos → Centro del evento → Requisitos del evento: el organizador autorizado declara políticas de cancelación y devolución, recinto, aforo y permisos o seguro reales. Guardar no publica ni activa entradas. Entradas gratuitas tiene diagnóstico separado de Stripe; el acceso requiere revisión de requisitos, identidad verificada y disponibilidad confirmada. Owner consulta Revisión de requisitos de eventos con autenticación reforzada, sin declarar ni aprobar automáticamente por el organizador.",
         "Completa los requisitos comerciales antes de publicar o cobrar entradas.",
         "Ventas y entradas requieren organizador exacto. Los documentos conservan la marca y banner autorizados; los tickets DEMO no sirven para el acceso. Los recibos de pago requieren evidencia conciliada; la factura PDF voluntaria es un borrador no fiscal.",
         "En el candidato DEMO 20211 aislado, el organizador puede revisar la coordinación institucional y proponer encuentros privados, con requisitos explícitos de edad, peso, licencia, modalidad y experiencia. Se exige revisión humana; la función no publica ni certifica una fight card oficial. No se ha certificado el circuito completo.",

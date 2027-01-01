@@ -30,6 +30,8 @@ for(const [file,digest] of Object.entries(base.guardFiles)){
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
 // of every one of the original 1066 files; only these exact paths/hashes may be added.
 const reviewedAdditions={
+ 'supabase/deploy/core_2027_event_compliance_mutation_hardening_REVIEW.sql':'941174eae6dcd8466d18f5742156450162299f2f90c25a5fd579436a1f2d636f',
+ 'supabase/deploy/core_2027_event_compliance_diagnostic_REVIEW.sql':'c4556dec5b851eab4163e9bbf5741d601a9a48061cfc5e6ba632fb48603acb23',
  'review/mesa-combate/desk-history-premium-organizers-20270101_INSTALL.sql':'2d88889e8934701fad3aff24fce8cabee6dafb652145d83e2a3eb7c2bc11c94b',
  'review/mesa-combate/desk-premium-organizers-20270101_REVIEW.sql':'7ba0d12d3ae2008c481e4af747bb20d4a3f3e477dc147ccfde138af3d2235179',
  'review/mesa-combate/desk-premium-organizers-20270101_ROLLBACK.sql':'a4a493b45476ed4d7fde7b0d611f8e5076b27fcc67e21cd913bf27c37218ba0c',

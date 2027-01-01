@@ -9,7 +9,7 @@ const groups=Object.freeze({
  overview:['owner-summary','owner-alerts','owner-pilot','owner-pilot-requests'],
  identities:['owner-clubs','owner-organizations'],
  people:['owner-identities','owner-accounts'],
- verification:['owner-verifications','owner-professional-credentials','owner-sport-id','owner-club-card-guardians','owner-market-verifications'],
+ verification:['owner-verifications','owner-event-compliance','owner-professional-credentials','owner-sport-id','owner-club-card-guardians','owner-market-verifications'],
  business:['owner-capabilities','owner-plan-bonuses','owner-commercial','owner-event-publication','owner-showcase'],
  finance:['owner-finance','owner-plan-requests'],
  intelligence:['owner-analytics','owner-ai-economy','owner-help-learning','owner-agents'],
