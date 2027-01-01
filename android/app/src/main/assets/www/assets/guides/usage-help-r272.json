@@ -855,7 +855,7 @@
         "Abre Eventos.",
         "Consulta fecha, descripción y detalles disponibles.",
         "Sigue las indicaciones del club cuando el evento requiera una acción o participación.",
-        "En tu inscripción, Foto en Arena privada permite elegir o retirar solo si el servidor autoriza; no es pública."
+        "En tu inscripción, Foto en Arena privada permite autorizar, subir o retirar tu foto temporal si el servidor autoriza; no es pública."
       ],
       "rules": [
         "Un evento no sustituye al horario habitual de clases.",

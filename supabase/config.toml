@@ -108,3 +108,7 @@ verify_jwt = true
 # Private club-card portraits: explicit review candidate, no deployment or activation by this change.
 [functions.club-card-portrait-v1]
 verify_jwt = true
+
+# Independent ephemeral event portrait upload; explicit review, no activation.
+[functions.arena-event-portrait-next]
+verify_jwt = true

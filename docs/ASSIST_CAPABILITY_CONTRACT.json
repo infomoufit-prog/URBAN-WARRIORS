@@ -688,7 +688,8 @@
       "mode": "conditional-guide",
       "routes": [
         "private-event-participant-holder",
-        "private-event-staff"
+        "private-event-staff",
+        "private-event-holder-upload"
       ],
       "anchors": [
         [
@@ -702,12 +703,26 @@
         [
           "web/js/modules/events.js",
           "mountArenaPortraitChoice"
+        ],
+        [
+          "supabase/functions/arena-event-portrait-next/index.ts",
+          "createArenaEventPortraitTransport"
+        ],
+        [
+          "web/js/core/assist-arena-portrait-guide.js",
+          "arenaPortraitGuide(text"
+        ],
+        [
+          "web/js/ui/usage-help.js",
+          "assist-arena-portrait-guide.js"
         ]
       ],
       "tests": [
         "scripts/test-arena-private-portrait-next-isolated.mjs",
         "scripts/test-arena-private-portrait-next-browser.cjs",
-        "scripts/test-arena-private-portrait-next-entry-browser.cjs"
+        "scripts/test-arena-private-portrait-next-entry-browser.cjs",
+        "scripts/test-arena-event-portrait-transport-next.mjs",
+        "scripts/test-assist-arena-portrait-guide-20255.mjs"
       ]
     }
   ]

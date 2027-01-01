@@ -1662,7 +1662,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 15,
-          "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3"
+          "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -4524,7 +4524,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3",
+          "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b",
           "line": 636
         },
         {
@@ -4828,8 +4828,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 644,
-          "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3"
+          "line": 650,
+          "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b"
         },
         {
           "path": "web/js/ui/round-timer.js",

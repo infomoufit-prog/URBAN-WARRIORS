@@ -7,42 +7,53 @@
   "source_review": {
     "realtime": "8b13d9bb502dd261212559874962947b7d7ac510",
     "medal": "0b5aee633e6db2815ee8444a1d52bfbd0342a07e",
-    "portrait": "78cb74cdc880129c586cc7c27b6af8027657074c"
+    "portrait": "78cb74cdc880129c586cc7c27b6af8027657074c",
+    "portrait_independent": "a51ae34e8cfd93f409529465013fa0795e9f554d",
+    "realtime_slow_guard": "2ea1ae2d239f09229a94f5ed89e84c7d14322dab"
   },
-  "scope": "Activation-ready review-only Arena: exact production web host and four explicit opt-ins (no policy changes to prior 75 variables or 110 capability defaults), source/default/preview/APK remain OFF, backend gates and exact event/consent/role independent; no production deployment or activation until CEO approval and runtime/physical acceptance. Existing R272 fallback and Edge catalog byte-identical with compact conditional guidance; detailed six supplemental routes preserve 7000 context budget. Original six supplied WAV mirrored exact.",
+  "scope": "Final activation-ready review-only Arena: independent voluntary event-scoped temporary portrait upload with Edge JWT/service-only SQL/expiry and maintenance, no use of global athlete photo source; measured Realtime bounded cold connection guard with minimal signal and existing RPC fallback; official private explicit medals unchanged; free Arena portrait Assist guidance with exact role/scope/gate, no upload/provider. Five exact production-only UI/transport+source opt-ins (80 vs original75), four raw/preview/APK client gates OFF, prior policy exact. Reviewed migration/cron/Edge installation and actual server/holder/physical acceptance separate; no production writes/deploy. Original six supplied WAV mirrors exact.",
   "local_review_evidence": {
-    "invariant_checks": 536,
+    "invariant_checks": 537,
     "original_sql_exact": 1066,
     "previous_review_sql_exact": 5,
-    "new_review_sql_exact": 7,
+    "new_review_sql_exact": 8,
     "immutable_default_capabilities": 110,
     "new_arena_gates_hard_off": "source/preview/APK/raw forged; web exact production opt-in only",
     "r79_candidates": 5396,
     "r79_unresolved": 0,
-    "knowledge_checks": 3740,
+    "knowledge_checks": 3748,
     "knowledge_topics": 185,
-    "assist_capability_checks": 265,
+    "assist_capability_checks": 270,
     "assist_context_checks": 562,
-    "mirror_files": 1231,
-    "javascript_files": 887,
-    "imports": 3270,
+    "mirror_files": 1233,
+    "javascript_files": 889,
+    "imports": 3275,
     "locales": 8,
     "medal_native_pg": 15,
     "medal_actual_dependency_pg": 51,
-    "portrait_pglite": 49,
-    "portrait_native_pg": 53,
+    "portrait_pglite": 66,
+    "portrait_native_pg": 68,
     "realtime_native_two_sessions": "PASS",
-    "integrated_browser_suites": 8,
-    "integrated_browser_log_sha256": "4b9b5133be3af074e86571fea15f08c8a55da9ce3fcff352bddea0f366cecc63",
-    "integrated_browser_pass_lines": 30,
+    "integrated_browser_suites": 10,
+    "integrated_browser_log_sha256": "f01a9fb21bd1d3dbfbbb08a946499a221711303338eeefb16daecfa13fb02c55",
+    "integrated_browser_pass_lines": 33,
     "full_exact_ci_production_build": "pending final exact successor; no release authorized",
-    "activation_mapping_checks": 38,
+    "activation_mapping_checks": 42,
     "original_toml_production_env": 75,
-    "review_production_env": 79,
+    "review_production_env": 80,
     "navigation_catalog_parity_checks": 47,
-    "full_local_cumulative_pre_build_commands": 86,
-    "full_local_cumulative_pre_build_log_sha256": "8efd394b723b84a097ce362dd4e3e9d277f0cd582c7a97b3addc23946c65b11a",
-    "focused_browser_log_sha256": "2bfc42c999a0a93962cc7efcf5a6e20a1d3fdb0a90c7da8b01fd8bb46b37731a"
+    "full_local_cumulative_pre_build_commands": 87,
+    "full_local_cumulative_pre_build_log_sha256": "bc1b1f545060fd7d1804c3572e83b763f48c7f60f2660522ba53afb0845ab087",
+    "focused_browser_log_sha256": "2bfc42c999a0a93962cc7efcf5a6e20a1d3fdb0a90c7da8b01fd8bb46b37731a",
+    "assist_arena_guide_checks": 215,
+    "assist_actual_browser_turns": 287,
+    "assist_actual_enabled_locales": 8,
+    "portrait_edge_transport": 16,
+    "portrait_edge_deno": "2.5.6 PASS",
+    "realtime_sandbox": "actual anonymous synthetic fixture wire PASS; no actual authenticated production, prior proxy open7.972/8.180/9.710s, new18s guard local only; quarantine unchanged",
+    "final_assist_browser_log_sha256": "8a8859866852d0d8041204532f6b0f8df100a526bb433477c3801d36d91daa79",
+    "new_guide_test_separate": "PASS215, metadata tests rerun exact",
+    "baseline_prior_full_browser": "3ef6: 128 local browser commands exit0 including historical source + prior review; final affected full 10 suites and new Assist exact. Final remote full browser required."
   },
   "edge_source_closures": {
     "health": [
@@ -60,8 +71,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
-        "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
+        "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6",
+        "git_blob": "230887c173e3217c75b62ce4e69055c74cacb60b"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -85,13 +96,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "b9b0cec08751fa95a8bac99a84c1f72cd3f76add1bcb1b40877e1675a42d1f8c",
-        "git_blob": "0418e4ae8a5ea1dbfbe94577e0a7a4c1f9cd0403"
+        "sha256": "747975cecb55e3344bc80f4b0cdac23948198b5efbf63ce553a55fb811ffb1c6",
+        "git_blob": "04967213c8d3b63be3ed0787299de7f2e561d901"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "2f2541e4733ae93cb6ec270e996c53769435b840bae62e116a61e50246e396ef",
-        "git_blob": "8022c7483519fed47e4ce3faa85d748eb2c3c1b3"
+        "sha256": "aa39dcf4d9d42f4e7c3f33feddbe0359147c7299def020cd0400f23a5000d94d",
+        "git_blob": "2683a0527251479b703e9ef09fe058bf0898bed4"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -127,8 +138,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
-        "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
+        "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6",
+        "git_blob": "230887c173e3217c75b62ce4e69055c74cacb60b"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -152,13 +163,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "b9b0cec08751fa95a8bac99a84c1f72cd3f76add1bcb1b40877e1675a42d1f8c",
-        "git_blob": "0418e4ae8a5ea1dbfbe94577e0a7a4c1f9cd0403"
+        "sha256": "747975cecb55e3344bc80f4b0cdac23948198b5efbf63ce553a55fb811ffb1c6",
+        "git_blob": "04967213c8d3b63be3ed0787299de7f2e561d901"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "2f2541e4733ae93cb6ec270e996c53769435b840bae62e116a61e50246e396ef",
-        "git_blob": "8022c7483519fed47e4ce3faa85d748eb2c3c1b3"
+        "sha256": "aa39dcf4d9d42f4e7c3f33feddbe0359147c7299def020cd0400f23a5000d94d",
+        "git_blob": "2683a0527251479b703e9ef09fe058bf0898bed4"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -189,8 +200,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "b9b0cec08751fa95a8bac99a84c1f72cd3f76add1bcb1b40877e1675a42d1f8c",
-        "git_blob": "0418e4ae8a5ea1dbfbe94577e0a7a4c1f9cd0403"
+        "sha256": "747975cecb55e3344bc80f4b0cdac23948198b5efbf63ce553a55fb811ffb1c6",
+        "git_blob": "04967213c8d3b63be3ed0787299de7f2e561d901"
       },
       {
         "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
@@ -221,6 +232,23 @@
         "sha256": "b0be41148da6eb21d041069bb5afe95e2888492b4946655ab63f9dbd1feba95d",
         "git_blob": "78851c4ef36bdb08966fbefbf4eadd3c4e5de02b"
       }
+    ],
+    "arena-event-portrait-next": [
+      {
+        "path": "supabase/functions/arena-event-portrait-next/index.ts",
+        "sha256": "828642748eb685033b00a82507ac824424c0096888dd3f3f9723580c84cf96f4",
+        "git_blob": "862633926dcf1d37a229e554a1b4d427eb77c481"
+      },
+      {
+        "path": "supabase/functions/arena-event-portrait-next/transport.mjs",
+        "sha256": "a84a2432b8cb210d44a19aece88f454363dcf519075608578de1935639341942",
+        "git_blob": "fdfa604f12d627cf58f83e5f7d7a45851cd776ac"
+      },
+      {
+        "path": "supabase/functions/directory-web-portrait-v1/sanitize.mjs",
+        "sha256": "4818e1b26e3d549dd03e163c6f661e4dd4bf2a6c95d790f55416e1b3d0156aeb",
+        "git_blob": "d0b0c92e5adeb4432dfd692eed37b29dba372092"
+      }
     ]
   },
   "changed_files": [
@@ -228,6 +256,11 @@
       "path": ".github/workflows/kx-arena-activation-20255.yml",
       "sha256": "23bc19753cc45b71d70130a90df0a3b6cf9edcc119303c0a0453c44e6573c922",
       "git_blob": "8c5baaba08aaf045602de92b1e8cb3632e1f2f4e"
+    },
+    {
+      "path": ".github/workflows/kx-arena-final-20255.yml",
+      "sha256": "3e2eb72d64a859edf807c2e07c583836dd588eb234b81531889e430b1d36c444",
+      "git_blob": "3dffa04b38903e83d2a21a711d66305ad2b7f856"
     },
     {
       "path": ".github/workflows/kx-arena-integration-20255.yml",
@@ -256,13 +289,13 @@
     },
     {
       "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
-      "sha256": "9f6fce6538fd0c82ec2c23c729f749c7c866a55171ac9e085b8562118ff5fd4e",
-      "git_blob": "5a06a38a01f5a198d60595d0736fc73fe34bf8c9"
+      "sha256": "05f0e09fc1caa2dca42ba9071e453fecf1d1957c5a123fa137d63b00b991ce15",
+      "git_blob": "9aaa3c95321ce6ee748922b92250f1c4a13f1588"
     },
     {
       "path": "android/app/src/main/assets/www/assets/guides/usage-help-r272.json",
-      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
-      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
+      "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6",
+      "git_blob": "230887c173e3217c75b62ce4e69055c74cacb60b"
     },
     {
       "path": "android/app/src/main/assets/www/assets/training-timer/sounds/bocina.wav",
@@ -336,13 +369,18 @@
     },
     {
       "path": "android/app/src/main/assets/www/js/core/arena-private-portrait-next.js",
-      "sha256": "19f956ccf4c87e30ddbd981d812df8f26d2c4baadf6361e623607e57f6791f5c",
-      "git_blob": "06d532566905ee2960fc70d17a84f495e445bd60"
+      "sha256": "55aee117510822e2c87c5b6075bb11e0f11086de7163bd3172f57b3fb1876742",
+      "git_blob": "93c0da7c1ecaa586e392883b50e070dfc20a9346"
     },
     {
       "path": "android/app/src/main/assets/www/js/core/arena-realtime.js",
-      "sha256": "91ad3d8e9b76db5b091fb283f8a58704f59b31bb4b5b3e4810d9f4672bf8d771",
-      "git_blob": "dd058c4842c3abdea666c6e7374f926c95075990"
+      "sha256": "d1cb20c436c12d8ca9b30d3ee40c46b6f91a311e6b21de33fc8870c2d6510187",
+      "git_blob": "ba75e6e4302ca393b2f1c2f8adc53f15f95e2177"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/assist-arena-portrait-guide.js",
+      "sha256": "d95b4c05149551c8b8914edc5410bbda4d9292add038a559a5dc00cd1c86a879",
+      "git_blob": "dbd1d92204ad35aeac608cbe9d2e0c234579770f"
     },
     {
       "path": "android/app/src/main/assets/www/js/core/assist-fee-void.js",
@@ -361,8 +399,13 @@
     },
     {
       "path": "android/app/src/main/assets/www/js/i18n/arena-private-portrait-copy.js",
-      "sha256": "740f917f5d0eb19f2d7edd7f069bcf151cc4dc35c35253da02b5cc9de07df3f3",
-      "git_blob": "18053e33ba0e15131073c9cf1fde7de063116871"
+      "sha256": "1a6ecb61abe41b0fd8f702af81e22399da8f88283765baa35611c84d4024feae",
+      "git_blob": "a7ea6d91e77443a75f1eeebbb394bb9d723e303c"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/i18n/assist-arena-portrait-copy.js",
+      "sha256": "8836a30f0bc3da5ff33f2e97da9ed18bcc55d97d563b773b2e6513eb24ad2060",
+      "git_blob": "5ba128d303c0f36091a07ca68d784e00166e9f8f"
     },
     {
       "path": "android/app/src/main/assets/www/js/i18n/assist-conversation-copy.js",
@@ -461,8 +504,8 @@
     },
     {
       "path": "android/app/src/main/assets/www/js/ui/usage-help.js",
-      "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3",
-      "git_blob": "ef5ff008b358662c3e85c1e792d8b968e2bebd1f"
+      "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b",
+      "git_blob": "3b85e56aedc0221a5597bfcc51fe4445774ef7ee"
     },
     {
       "path": "android/app/src/main/assets/www/privacy.html",
@@ -486,13 +529,13 @@
     },
     {
       "path": "dist/assets/guides/usage-help-master-r278.json",
-      "sha256": "9f6fce6538fd0c82ec2c23c729f749c7c866a55171ac9e085b8562118ff5fd4e",
-      "git_blob": "5a06a38a01f5a198d60595d0736fc73fe34bf8c9"
+      "sha256": "05f0e09fc1caa2dca42ba9071e453fecf1d1957c5a123fa137d63b00b991ce15",
+      "git_blob": "9aaa3c95321ce6ee748922b92250f1c4a13f1588"
     },
     {
       "path": "dist/assets/guides/usage-help-r272.json",
-      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
-      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
+      "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6",
+      "git_blob": "230887c173e3217c75b62ce4e69055c74cacb60b"
     },
     {
       "path": "dist/assets/training-timer/sounds/bocina.wav",
@@ -566,13 +609,18 @@
     },
     {
       "path": "dist/js/core/arena-private-portrait-next.js",
-      "sha256": "19f956ccf4c87e30ddbd981d812df8f26d2c4baadf6361e623607e57f6791f5c",
-      "git_blob": "06d532566905ee2960fc70d17a84f495e445bd60"
+      "sha256": "55aee117510822e2c87c5b6075bb11e0f11086de7163bd3172f57b3fb1876742",
+      "git_blob": "93c0da7c1ecaa586e392883b50e070dfc20a9346"
     },
     {
       "path": "dist/js/core/arena-realtime.js",
-      "sha256": "91ad3d8e9b76db5b091fb283f8a58704f59b31bb4b5b3e4810d9f4672bf8d771",
-      "git_blob": "dd058c4842c3abdea666c6e7374f926c95075990"
+      "sha256": "d1cb20c436c12d8ca9b30d3ee40c46b6f91a311e6b21de33fc8870c2d6510187",
+      "git_blob": "ba75e6e4302ca393b2f1c2f8adc53f15f95e2177"
+    },
+    {
+      "path": "dist/js/core/assist-arena-portrait-guide.js",
+      "sha256": "d95b4c05149551c8b8914edc5410bbda4d9292add038a559a5dc00cd1c86a879",
+      "git_blob": "dbd1d92204ad35aeac608cbe9d2e0c234579770f"
     },
     {
       "path": "dist/js/core/assist-fee-void.js",
@@ -591,8 +639,13 @@
     },
     {
       "path": "dist/js/i18n/arena-private-portrait-copy.js",
-      "sha256": "740f917f5d0eb19f2d7edd7f069bcf151cc4dc35c35253da02b5cc9de07df3f3",
-      "git_blob": "18053e33ba0e15131073c9cf1fde7de063116871"
+      "sha256": "1a6ecb61abe41b0fd8f702af81e22399da8f88283765baa35611c84d4024feae",
+      "git_blob": "a7ea6d91e77443a75f1eeebbb394bb9d723e303c"
+    },
+    {
+      "path": "dist/js/i18n/assist-arena-portrait-copy.js",
+      "sha256": "8836a30f0bc3da5ff33f2e97da9ed18bcc55d97d563b773b2e6513eb24ad2060",
+      "git_blob": "5ba128d303c0f36091a07ca68d784e00166e9f8f"
     },
     {
       "path": "dist/js/i18n/assist-conversation-copy.js",
@@ -691,8 +744,8 @@
     },
     {
       "path": "dist/js/ui/usage-help.js",
-      "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3",
-      "git_blob": "ef5ff008b358662c3e85c1e792d8b968e2bebd1f"
+      "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b",
+      "git_blob": "3b85e56aedc0221a5597bfcc51fe4445774ef7ee"
     },
     {
       "path": "dist/privacy.html",
@@ -715,14 +768,19 @@
       "git_blob": "6549908f1fba89a4c5405d0c6fffec7bc4258ec0"
     },
     {
+      "path": "docs/07_QA_AUDITS/KX-ARENA-REALTIME-SLOW-CONNECT-REVIEW.md",
+      "sha256": "503446b87d74ba43fa12cd608fc7dce96f56b6088ac5ebff473df54bee6d4cde",
+      "git_blob": "d70e8b5b75f8a49e3d00e2b122afa2cfedbcd35c"
+    },
+    {
       "path": "docs/ASSIST_CAPABILITY_CONTRACT.json",
-      "sha256": "722b66fd4afe888d1a9547b7365340b18233695f7e9a36d25a82d4810f2d9658",
-      "git_blob": "1f477d837b6595c58f37215cb3091cecfa1c96cf"
+      "sha256": "8aae1ac644a964f2da47f3576ec06759dd58a50b8f1c84d73e6c1bd37459b127",
+      "git_blob": "4fcb92844b9e3ab92ab21c90f9682bd0fd576bc9"
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "8dde29da217e715fa5821e47a025963972f2b5099f452cf2dc82f62061d0667e",
-      "git_blob": "cad692f160f57c20cc24b96b396978edd59632b1"
+      "sha256": "7bb989d00bfb36d018c4662189a5730002ec25ada6b1242e0a2bd8b7d7a35023",
+      "git_blob": "497c5d4dbbe5375a89e740bf92b7a31740d18d04"
     },
     {
       "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
@@ -731,8 +789,8 @@
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "2e15853338ae2fe096cff579bb30bc96c52990e18cb910c0bb6bdb581380f5fe",
-      "git_blob": "677c5d0c4d26cb10523277df94c560b7a4ab88f3"
+      "sha256": "8fb891445b71d897b442687ab86a3b21c23f33a788ba26dbb85f4e58a60f06ae",
+      "git_blob": "a3daa24f536051fad61b6801cfc782571bbf992e"
     },
     {
       "path": "docs/qa/muse-20253/SECRET_SCAN_20253.md",
@@ -761,23 +819,28 @@
     },
     {
       "path": "docs/qa/muse-20255/ARENA_OPERATOR_PLAN_20255.md",
-      "sha256": "27fe2c2aa374e10328beec5c6edb9ece7a6e030e2c467878a8a07cfd0628cabf",
-      "git_blob": "cf2f89f72879b77193483651dba9c72d98b02b21"
+      "sha256": "02e13a7ef67fbf73631be52babbd297d202cfe4c072e4c99b9275d79e87757b8",
+      "git_blob": "9b9c7a131d63121df729165f7affe636d4824f35"
     },
     {
       "path": "docs/review/arena-private-portrait-next_DISABLE.sql",
-      "sha256": "54469bc14dc9212ab37da0e12bc154c0362fdaca86d5d68f4fe5140cc2c41f2f",
-      "git_blob": "f233cc7caf55700132c80368542e42169085857e"
+      "sha256": "77fd576f70c389b92cdd7e06aa3c7263020c03dc70606289e31be39ea78c4384",
+      "git_blob": "42b3d940af59c5e143704e13db97827342272a9c"
     },
     {
       "path": "docs/review/arena-private-portrait-next_PLAN.md",
-      "sha256": "5f4158b7f7294101d598f5929a2012aac39869790a3671598c245ac494891e47",
-      "git_blob": "d29b0d6454879698cf77681ec97ce1009aad4a11"
+      "sha256": "5fe475e158d8e1c5211b3ebd2891392769270a0ee7c656f8a92bd6513dbf8993",
+      "git_blob": "a1402da9ef8bfd785ab3f7b9049a9c8d50e8bb8f"
     },
     {
       "path": "docs/review/arena-private-portrait-next_REVIEW.sql",
-      "sha256": "a058b0bf0674bdf1d94b3b07807ef436d3a66e78c484827db3d288506a091830",
-      "git_blob": "4a37fa949e9386ca1a06f8cdeca63809cd79582f"
+      "sha256": "a2c06c2bc6c80fd833d0af964a780124a81530631afa40754d18da09692c0c5d",
+      "git_blob": "630816f831969b8ce5d37cfaaae2e6391919ed82"
+    },
+    {
+      "path": "docs/review/arena-private-portrait-next_SCHEDULE_REVIEW.sql",
+      "sha256": "c23bc62110c24d355134c7629aa0d17e456fe18fda8374563f058309acb49524",
+      "git_blob": "0e05f6517c88513d2ba211eb0728d503752a94e0"
     },
     {
       "path": "docs/review/showcase-social-layout-20254.md",
@@ -786,13 +849,13 @@
     },
     {
       "path": "netlify.toml",
-      "sha256": "4d0e8bb1f78f23a04ae09b067b188b43b6b72433c99686e35744394c3282d97b",
-      "git_blob": "52dfd8530af6f015fe0fafcbb9342b9be65c7bf8"
+      "sha256": "4122975986b7162e70347d50fef7fd37374687a15f8d206226007c0091afe255",
+      "git_blob": "d6ded3124af48aca42ac427c34bcfbe9012b839c"
     },
     {
       "path": "package.json",
-      "sha256": "f31cc15b50a5086c5bb6bce05879683b05ba096a6775e24179aa7f70dcffe786",
-      "git_blob": "d3e9d3b0c18bbd97aeeab4bb99175fd8990c8cfd"
+      "sha256": "747557b75ed39dc74233b242b05740420a64f4981d8ee85402aaf42fa2667475",
+      "git_blob": "177cd0280344b2d0b96974bd8f261d17f224774e"
     },
     {
       "path": "review/arena-awards/README.md",
@@ -836,13 +899,13 @@
     },
     {
       "path": "scripts/production-artifact.mjs",
-      "sha256": "70615da25b64db4bddd7514930f2c4aa94a058b5603519dd0de6bb9ecac0bc95",
-      "git_blob": "ad023abfddae3a7c7d60493759e855d30fc0d8a6"
+      "sha256": "6c92fc9d326010610612e7af23e728d82741fe942595aa9cc8f81ab9ec18ea4b",
+      "git_blob": "e62f31bdf0d01aa2c2b91792aeed159b5c80eb1e"
     },
     {
       "path": "scripts/test-arena-activation-20255.mjs",
-      "sha256": "9cd9a288c86fde592df83dd5282e0a36400e05c9759be1d46d2490e2d5e8d005",
-      "git_blob": "4864367b33682a125d101a550771a8b13a610aa4"
+      "sha256": "ba29a560eb1d02c24fb2d268955aab62ff73580e1c4302974a517ccb920e66c6",
+      "git_blob": "8146bf75a5bdd3185539eced537d09a84ed3cb1e"
     },
     {
       "path": "scripts/test-arena-board-browser.cjs",
@@ -855,34 +918,39 @@
       "git_blob": "56e3adb0aa10644273b8f9cf24cfac5fc86af03d"
     },
     {
+      "path": "scripts/test-arena-event-portrait-transport-next.mjs",
+      "sha256": "3e526509f25a52d65f3971aa8a5be99818964e1cbaae9f37ff63c0793030fb51",
+      "git_blob": "51cb2ebfcc40b6dd038b8b30e784b5e131cbbf4c"
+    },
+    {
       "path": "scripts/test-arena-independent-acceptance-20255-browser.cjs",
       "sha256": "85e1f3c297b8785e3d8d38b21a1886a32997f00ce94648bae7f7f48b843118b8",
       "git_blob": "ccb059ccd76e2e89be439be9dd4e936d41c35e69"
     },
     {
       "path": "scripts/test-arena-independent-photo-20255-browser.cjs",
-      "sha256": "19daee0803e9534e7ec8a6cabd8eb89022bbdc2332429a835fc19960312add29",
-      "git_blob": "4ed6ae8f2b44707189eaefd73f23b4303cba753e"
+      "sha256": "83ecdd3f1e93736446e46464750e2a7909f0d6037f4d883593e16aca09cb12dc",
+      "git_blob": "ccb33442058440d006bb4841fb44a3fa28b45ac0"
     },
     {
       "path": "scripts/test-arena-private-locales-20255.mjs",
-      "sha256": "47ef9f1d21bf37dd0554520aa608e846fd9dcd2d84a302ef0febb2325ffbf338",
-      "git_blob": "f28dce53df2410074632abe491cf1cdad1c7c0dd"
+      "sha256": "cf1bda813a81dfc89e86bc73617554437f8f627cbbcc206e34f0230927f2c7e4",
+      "git_blob": "e77ad05c72a2a67dccbb791fe9a72efd8fe6aef8"
     },
     {
       "path": "scripts/test-arena-private-portrait-next-browser.cjs",
-      "sha256": "57ff55903c55055fe2ab03b5960d779a23da60c63f13a9d011757bbbdaa447de",
-      "git_blob": "6daa51751db8ee7f71dc0a6f001ba105f8a51d1a"
+      "sha256": "afef2572bcf04743aadcd779ac782f8e8d1c7194d5b5fd8cc83127a8db44c257",
+      "git_blob": "bddb40575341b8ce013ae77561677502037e4024"
     },
     {
       "path": "scripts/test-arena-private-portrait-next-entry-browser.cjs",
-      "sha256": "5b4d86e5246767366d3d46b95c3e9b714fa46d2a5dc7af342e3f61162ece6855",
-      "git_blob": "553ab5a9b471ba3514fa58c8463447da0b9b9051"
+      "sha256": "11dcab31c80b9dd1af1a1d92e7be9a2844cc6b1dc47fef663d5f71413fae05f4",
+      "git_blob": "620a1f97add04f7dc3ce99ad124a30c3ad1b9765"
     },
     {
       "path": "scripts/test-arena-private-portrait-next-isolated.mjs",
-      "sha256": "74211da83bb2dd9c76b137c57f461a394e2dbcebd387ab17e8b361da5c3836d3",
-      "git_blob": "64f04e5a98c73828d90a690a7b17efb91b604f7b"
+      "sha256": "30c412462b580e01d00a9817e1ea9907f4d6fa8c5b4f35b287218fafb41fc202",
+      "git_blob": "6a730a7f446f0b180f5ac882f7259637ae28677b"
     },
     {
       "path": "scripts/test-arena-realtime-browser.cjs",
@@ -896,8 +964,18 @@
     },
     {
       "path": "scripts/test-arena-realtime.mjs",
-      "sha256": "043694f13849c62e609de78e52b91c481459e8c09aa75d8bec0bb89e8eae5e73",
-      "git_blob": "046dcf8dc2d1327c20b89cb4bb2e3f5a326967e5"
+      "sha256": "c2ccbb09e77d21034826a1152da075ffa8323cd3f0187d399de861956e420713",
+      "git_blob": "b82b59fdb86254fdb4a7dc0aabee69769361e56f"
+    },
+    {
+      "path": "scripts/test-assist-arena-portrait-guide-20255.mjs",
+      "sha256": "f8ec856881f59e6639d0b3eec8d1130760c0c9b75261a3e59e23685cf8277c43",
+      "git_blob": "56dd73203fef87693c3c0b58caa0a4fcbf629743"
+    },
+    {
+      "path": "scripts/test-assist-context-route-20251-browser.cjs",
+      "sha256": "8575098c5ef0d1343369911a78119237182f8597cfea050ea360ecfb386d6f77",
+      "git_blob": "c22885fddea71d6a63b08adc4f01af89fedc48d9"
     },
     {
       "path": "scripts/test-assist-dock-locale-20253-browser.cjs",
@@ -921,8 +999,8 @@
     },
     {
       "path": "scripts/test-master-knowledge-r278.mjs",
-      "sha256": "ff5f8770d6d90aef0c6bc45dd14316b5f191ab00ba5a600f381f44c6911730b9",
-      "git_blob": "74835cbd1121f5ea406e56e68478ee88c0846339"
+      "sha256": "44faa7615a80b9575a99d9656251d698c45aea0f144cdb32688daafc60401241",
+      "git_blob": "2f583c9f47397d84f91f223e8527684bf8cbcc43"
     },
     {
       "path": "scripts/test-navigation-help-r272.mjs",
@@ -956,8 +1034,13 @@
     },
     {
       "path": "scripts/test-ux-20251-invariant-contract.mjs",
-      "sha256": "5bc5a912e1209afcbcfde4a80080e6242ae2023f6ecf43a6ac6c9d2cdb4172e8",
-      "git_blob": "d9b0d7ac3371984d0c620062269da1dc3e5b0a05"
+      "sha256": "1e17c2b069c3a18a677e7cd1377b61c0a1e23e5857c7ef912fdd354f4cea014a",
+      "git_blob": "7fad3ad9c4e5683b4a5ac89b51f34d1bcc902a8d"
+    },
+    {
+      "path": "supabase/config.toml",
+      "sha256": "b8abedd32a6dfa7bba591f34b8554452e561e3fd233fced5bce0b39d0c878975",
+      "git_blob": "ba9f850a7f0e58455ae2ade2fd7f9bcb67a6499a"
     },
     {
       "path": "supabase/deploy/core_2027_arena_realtime_PREFLIGHT.sql",
@@ -971,18 +1054,28 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
-      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
+      "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6",
+      "git_blob": "230887c173e3217c75b62ce4e69055c74cacb60b"
     },
     {
       "path": "supabase/functions/_shared/usage-help-master-r278.json",
-      "sha256": "b9b0cec08751fa95a8bac99a84c1f72cd3f76add1bcb1b40877e1675a42d1f8c",
-      "git_blob": "0418e4ae8a5ea1dbfbe94577e0a7a4c1f9cd0403"
+      "sha256": "747975cecb55e3344bc80f4b0cdac23948198b5efbf63ce553a55fb811ffb1c6",
+      "git_blob": "04967213c8d3b63be3ed0787299de7f2e561d901"
     },
     {
       "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-      "sha256": "2f2541e4733ae93cb6ec270e996c53769435b840bae62e116a61e50246e396ef",
-      "git_blob": "8022c7483519fed47e4ce3faa85d748eb2c3c1b3"
+      "sha256": "aa39dcf4d9d42f4e7c3f33feddbe0359147c7299def020cd0400f23a5000d94d",
+      "git_blob": "2683a0527251479b703e9ef09fe058bf0898bed4"
+    },
+    {
+      "path": "supabase/functions/arena-event-portrait-next/index.ts",
+      "sha256": "828642748eb685033b00a82507ac824424c0096888dd3f3f9723580c84cf96f4",
+      "git_blob": "862633926dcf1d37a229e554a1b4d427eb77c481"
+    },
+    {
+      "path": "supabase/functions/arena-event-portrait-next/transport.mjs",
+      "sha256": "a84a2432b8cb210d44a19aece88f454363dcf519075608578de1935639341942",
+      "git_blob": "fdfa604f12d627cf58f83e5f7d7a45851cd776ac"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -996,13 +1089,13 @@
     },
     {
       "path": "web/assets/guides/usage-help-master-r278.json",
-      "sha256": "9f6fce6538fd0c82ec2c23c729f749c7c866a55171ac9e085b8562118ff5fd4e",
-      "git_blob": "5a06a38a01f5a198d60595d0736fc73fe34bf8c9"
+      "sha256": "05f0e09fc1caa2dca42ba9071e453fecf1d1957c5a123fa137d63b00b991ce15",
+      "git_blob": "9aaa3c95321ce6ee748922b92250f1c4a13f1588"
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "4f5c0cc3bcf7e840f8c235b8846840e1a9ecec13028abfc6cf9623ba7e79c06e",
-      "git_blob": "97efc5646cd0cb413fc0b6d2a62f39772fb59fc6"
+      "sha256": "5d41d88e526d65d1d7c97ac9a80aead1c29943aafd54c2b132b7c8035722dfc6",
+      "git_blob": "230887c173e3217c75b62ce4e69055c74cacb60b"
     },
     {
       "path": "web/assets/training-timer/sounds/bocina.wav",
@@ -1076,13 +1169,18 @@
     },
     {
       "path": "web/js/core/arena-private-portrait-next.js",
-      "sha256": "19f956ccf4c87e30ddbd981d812df8f26d2c4baadf6361e623607e57f6791f5c",
-      "git_blob": "06d532566905ee2960fc70d17a84f495e445bd60"
+      "sha256": "55aee117510822e2c87c5b6075bb11e0f11086de7163bd3172f57b3fb1876742",
+      "git_blob": "93c0da7c1ecaa586e392883b50e070dfc20a9346"
     },
     {
       "path": "web/js/core/arena-realtime.js",
-      "sha256": "91ad3d8e9b76db5b091fb283f8a58704f59b31bb4b5b3e4810d9f4672bf8d771",
-      "git_blob": "dd058c4842c3abdea666c6e7374f926c95075990"
+      "sha256": "d1cb20c436c12d8ca9b30d3ee40c46b6f91a311e6b21de33fc8870c2d6510187",
+      "git_blob": "ba75e6e4302ca393b2f1c2f8adc53f15f95e2177"
+    },
+    {
+      "path": "web/js/core/assist-arena-portrait-guide.js",
+      "sha256": "d95b4c05149551c8b8914edc5410bbda4d9292add038a559a5dc00cd1c86a879",
+      "git_blob": "dbd1d92204ad35aeac608cbe9d2e0c234579770f"
     },
     {
       "path": "web/js/core/assist-fee-void.js",
@@ -1101,8 +1199,13 @@
     },
     {
       "path": "web/js/i18n/arena-private-portrait-copy.js",
-      "sha256": "740f917f5d0eb19f2d7edd7f069bcf151cc4dc35c35253da02b5cc9de07df3f3",
-      "git_blob": "18053e33ba0e15131073c9cf1fde7de063116871"
+      "sha256": "1a6ecb61abe41b0fd8f702af81e22399da8f88283765baa35611c84d4024feae",
+      "git_blob": "a7ea6d91e77443a75f1eeebbb394bb9d723e303c"
+    },
+    {
+      "path": "web/js/i18n/assist-arena-portrait-copy.js",
+      "sha256": "8836a30f0bc3da5ff33f2e97da9ed18bcc55d97d563b773b2e6513eb24ad2060",
+      "git_blob": "5ba128d303c0f36091a07ca68d784e00166e9f8f"
     },
     {
       "path": "web/js/i18n/assist-conversation-copy.js",
@@ -1201,8 +1304,8 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3",
-      "git_blob": "ef5ff008b358662c3e85c1e792d8b968e2bebd1f"
+      "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b",
+      "git_blob": "3b85e56aedc0221a5597bfcc51fe4445774ef7ee"
     },
     {
       "path": "web/privacy.html",
@@ -1220,5 +1323,20 @@
       "git_blob": "4276974f34b815cc06b7322b66f654efe0764f83"
     }
   ],
-  "activation_ready_base": "30f032a9e052370a09dab4ab36efbb285607364a"
+  "activation_ready_base": "30f032a9e052370a09dab4ab36efbb285607364a",
+  "edge_review_contracts": {
+    "arena-event-portrait-next": {
+      "verify_jwt": true,
+      "config": {
+        "path": "supabase/config.toml",
+        "sha256": "b8abedd32a6dfa7bba591f34b8554452e561e3fd233fced5bce0b39d0c878975",
+        "git_blob": "ba9f850a7f0e58455ae2ade2fd7f9bcb67a6499a"
+      },
+      "external_pinned_import": "npm:jpeg-js@0.4.4",
+      "server_enable_secret": "KX_ARENA_EVENT_PORTRAIT_UPLOAD_ENABLED (OFF until separate scope/consent/maintenance approval)",
+      "allowed_origin": "https://kombax.es",
+      "no_production_deploy": true
+    }
+  },
+  "final_base": "3ef6aa097c2873775bcd922121fcd5f6958b1f55"
 }

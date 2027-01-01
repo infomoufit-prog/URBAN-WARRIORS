@@ -18,9 +18,10 @@ export function arenaRealtimeSubscribe({eventId,privateEvent=false,url,key,getTo
  function pulse(){if(!canConnect()){detach();return;}if(auth()!==token||heartbeatRef){fail();return;}try{heartbeatRef=push('heartbeat',{},'phoenix');heart=setTimer(pulse,25000);}catch{fail();}}
  function refresh(){if(!canConnect()||debounce!==null)return;debounce=setTimer(()=>{debounce=null;if(canConnect())onRefresh();},120);}
  function connect(){retry=null;if(!canConnect()||socket)return;token=auth();if(!token){fail();return;}let local;try{local=new Socket(endpoint.toString());}catch{fail();return;}socket=local;const generation=++serial;
- const still=()=>generation===serial&&socket===local&&canConnect();guard=setTimer(()=>{if(generation===serial)fail()},8000);
+ const still=()=>generation===serial&&socket===local&&canConnect();// Allow realistic cold mobile/proxy handshakes; polling already runs independently.
+ guard=setTimer(()=>{if(generation===serial)fail()},18000);
  local.onerror=local.onclose=()=>{if(generation===serial)fail()};
- local.onopen=()=>{if(!still()||auth()!==token){fail();return;}try{joinRef=String(++ref);push('phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:bindings,private:false},access_token:token},topic,joinRef);}catch{fail();}};
+ local.onopen=()=>{if(generation!==serial||socket!==local)return;if(!still()||auth()!==token){fail();return;}try{joinRef=String(++ref);push('phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:bindings,private:false},access_token:token},topic,joinRef);}catch{fail();}};
  local.onmessage=e=>{if(!still()){if(generation===serial)detach();return;}if(auth()!==token){fail();return;}
  let m;try{if(typeof e.data!=='string'||e.data.length>16384)return;m=JSON.parse(e.data)}catch{return;}
  if(m.topic==='phoenix'&&m.event==='phx_reply'&&m.ref===heartbeatRef){if(m.payload?.status==='ok')heartbeatRef=null;else fail();return;}

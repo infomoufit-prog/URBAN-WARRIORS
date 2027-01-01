@@ -1075,7 +1075,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR enviar inscritos competidores club federado evento lista federacion inscripciones check in pesaje llegada QR competidor licencia apto no apto control deportivo grupo equipo participantes asistentes chat evento consultas evento organización mesa cronometro asaltos ring interclub resultado provisional medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar foto arena privada evento cartelera iniciales autorización retrato plantilla gestor",
+      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR enviar inscritos competidores club federado evento lista federacion inscripciones check in pesaje llegada QR competidor licencia apto no apto control deportivo grupo equipo participantes asistentes chat evento consultas evento organización mesa cronometro asaltos ring interclub resultado provisional medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar foto arena privada evento cartelera iniciales autorización retrato plantilla gestor subir temporal vista previa caducidad",
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
@@ -1196,13 +1196,13 @@
         },
         {
           "title": "Foto de participante en Arena privada del club",
-          "keywords": "foto arena privada evento cartelera iniciales autorización retrato plantilla gestor",
-          "meaning": "Foto privada de Arena disponible solo con activaciones específicas, autorización de origen y consentimiento vigente. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto ya existente y consentida para ese evento.",
+          "keywords": "foto arena privada evento cartelera iniciales autorización retrato plantilla gestor subir temporal vista previa caducidad",
+          "meaning": "Foto privada de Arena disponible solo con activaciones específicas y consentimiento vigente. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto temporal aportada por el titular para ese evento.",
           "steps": [
-            "En Mi Club → Eventos internos → Cartelera → KOMBAX Arena, solo aparece el retrato cuando existe fuente privada válida, inscripción confirmada y autorización voluntaria vigente del titular para ese evento. Si no, aparecen iniciales. Retirar o expirar elimina el retrato de la vista."
+            "En Mi Club → Eventos internos → Cartelera → KOMBAX Arena, solo aparece el retrato si el titular adulto vinculado, inscrito y confirmado, ha autorizado el evento y subido su foto temporal. Si no, aparecen iniciales. Retirar o expirar elimina el retrato de la vista."
           ],
           "checks": [
-            "Carnet, ficha, autorización general o foto pública no autorizan aquí. No se sube una foto nueva ni se muestra en pantalla pública. No representa al titular."
+            "Carnet, ficha, autorización general o foto pública no autorizan aquí. No se reutiliza el origen deportivo ni se muestra en pantalla pública. No representa al titular."
           ]
         }
       ]
@@ -1702,7 +1702,7 @@
       "roles": [
         "alumno"
       ],
-      "keywords": "evento actividad competición fecha participación club  mi foto arena privada autorización evento titular retirar consentimiento inscripción",
+      "keywords": "evento actividad competición fecha participación club  mi foto arena privada autorización evento titular retirar consentimiento inscripción subir temporal vista previa caducidad",
       "steps": [
         "Abre Eventos.",
         "Consulta fecha, descripción y detalles disponibles.",
@@ -1720,13 +1720,13 @@
       "explanations": [
         {
           "title": "Autorizar o retirar mi foto en Arena privada",
-          "keywords": "mi foto arena privada autorización evento titular retirar consentimiento inscripción",
-          "meaning": "Elección voluntaria del titular adulto vinculado, disponible solo si el servidor autoriza el evento y la operación. Solo para su inscripción confirmada y un evento exacto.",
+          "keywords": "mi foto arena privada autorización evento titular retirar consentimiento inscripción subir temporal vista previa caducidad",
+          "meaning": "Elección voluntaria del titular adulto vinculado, disponible solo si el servidor autoriza el evento y la operación. Foto nueva y temporal, solo para su inscripción confirmada y un evento exacto.",
           "steps": [
-            "Cuando esté habilitado: Mi Club → Eventos internos → tu inscripción confirmada → Foto en Arena privada. Revisa el aviso, elige expresamente autorizar o retirar. Se usan únicamente fotos privadas ya autorizadas y almacenadas; si no hay permiso, aparecen iniciales. La retirada no cancela la inscripción."
+            "Cuando esté habilitado: Mi Club → Eventos internos → tu inscripción confirmada → Foto en Arena privada. Revisa el aviso, elige autorizar, selecciona una imagen opcional y revisa la vista previa local. Pulsa Subir para enviarla. Puedes reemplazarla o retirar el permiso sin cancelar la inscripción."
           ],
           "checks": [
-            "No se presume autorización, no se puede firmar en nombre de otro, no hay publicación ni uso fuera del evento."
+            "No se presume autorización, no se puede firmar en nombre de otro, no hay publicación ni uso fuera del evento. La foto caduca y se elimina según el contrato; no se copia de la ficha deportiva."
           ]
         }
       ]

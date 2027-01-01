@@ -61,7 +61,8 @@ export function releaseConfig(config,env){
  // Withdrawal is intentionally independent of a current grant/source gate; the
  // exact holder/registration and prior consent are verified by the RPC.
  ac.arenaPrivatePortraitWithdrawalsNext=Boolean(arenaOpt('ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'));
- ac.arenaPrivatePortraitNext=Boolean(arenaOpt('ARENA_PRIVATE_PORTRAIT_NEXT')&&ac.arenaPrivatePortraitWithdrawalsNext&&ac.eventWorkspace&&ac.memberSportRecord20237&&ac.memberSportPortrait20241);
+ // Independent ephemeral event upload: no dependence on the disabled global sport-photo source.
+ ac.arenaPrivatePortraitNext=Boolean(arenaOpt('ARENA_PRIVATE_PORTRAIT_NEXT')&&arenaOpt('ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT')&&ac.arenaPrivatePortraitWithdrawalsNext&&ac.eventWorkspace);
  next.features={...next.features,demoDirectory:false,showcaseDemo:false,localExamples:false};
  return next;
 }

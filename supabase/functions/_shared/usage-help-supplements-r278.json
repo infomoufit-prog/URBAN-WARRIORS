@@ -1024,8 +1024,8 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "line": 737,
-          "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3"
+          "line": 743,
+          "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b"
         }
       ],
       "review_status": "source_reviewed"
@@ -2613,7 +2613,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 196,
-          "sha256": "8f6ec903ceadb1bf47209e9a2ebb86e928ab808e0459be6c6e8f68d34e21c4d3"
+          "sha256": "1f3638faf2d527793e8f192d27768a45fe92c05b2cd406b9832f4c304b34217b"
         },
         {
           "path": "web/js/modules/federation-document-share.js",
@@ -3189,24 +3189,29 @@
       "id": "review-20255-arena-portrait-staff",
       "guide_id": "events",
       "title": "Foto de participante en Arena privada del club",
-      "keywords": "foto arena privada evento cartelera iniciales autorización retrato plantilla gestor",
-      "meaning": "Foto privada de Arena disponible solo con activaciones específicas, autorización de origen y consentimiento vigente. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto ya existente y consentida para ese evento.",
+      "keywords": "foto arena privada evento cartelera iniciales autorización retrato plantilla gestor subir temporal vista previa caducidad",
+      "meaning": "Foto privada de Arena disponible solo con activaciones específicas y consentimiento vigente. Solo Dirección o Secretaría autorizadas del mismo club pueden ver la foto temporal aportada por el titular para ese evento.",
       "steps": [
-        "En Mi Club → Eventos internos → Cartelera → KOMBAX Arena, solo aparece el retrato cuando existe fuente privada válida, inscripción confirmada y autorización voluntaria vigente del titular para ese evento. Si no, aparecen iniciales. Retirar o expirar elimina el retrato de la vista."
+        "En Mi Club → Eventos internos → Cartelera → KOMBAX Arena, solo aparece el retrato si el titular adulto vinculado, inscrito y confirmado, ha autorizado el evento y subido su foto temporal. Si no, aparecen iniciales. Retirar o expirar elimina el retrato de la vista."
       ],
       "checks": [
-        "Carnet, ficha, autorización general o foto pública no autorizan aquí. No se sube una foto nueva ni se muestra en pantalla pública. No representa al titular."
+        "Carnet, ficha, autorización general o foto pública no autorizan aquí. No se reutiliza el origen deportivo ni se muestra en pantalla pública. No representa al titular."
       ],
       "sources": [
         {
           "path": "web/js/core/arena-private-portrait-next.js",
-          "line": 23,
-          "sha256": "19f956ccf4c87e30ddbd981d812df8f26d2c4baadf6361e623607e57f6791f5c"
+          "line": 22,
+          "sha256": "55aee117510822e2c87c5b6075bb11e0f11086de7163bd3172f57b3fb1876742"
         },
         {
           "path": "web/js/modules/events.js",
           "line": 156,
           "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
+        },
+        {
+          "path": "web/js/core/assist-arena-portrait-guide.js",
+          "line": 12,
+          "sha256": "d95b4c05149551c8b8914edc5410bbda4d9292add038a559a5dc00cd1c86a879"
         }
       ],
       "review_status": "source_reviewed"
@@ -3215,24 +3220,29 @@
       "id": "review-20255-arena-portrait-holder",
       "guide_id": "member-events",
       "title": "Autorizar o retirar mi foto en Arena privada",
-      "keywords": "mi foto arena privada autorización evento titular retirar consentimiento inscripción",
-      "meaning": "Elección voluntaria del titular adulto vinculado, disponible solo si el servidor autoriza el evento y la operación. Solo para su inscripción confirmada y un evento exacto.",
+      "keywords": "mi foto arena privada autorización evento titular retirar consentimiento inscripción subir temporal vista previa caducidad",
+      "meaning": "Elección voluntaria del titular adulto vinculado, disponible solo si el servidor autoriza el evento y la operación. Foto nueva y temporal, solo para su inscripción confirmada y un evento exacto.",
       "steps": [
-        "Cuando esté habilitado: Mi Club → Eventos internos → tu inscripción confirmada → Foto en Arena privada. Revisa el aviso, elige expresamente autorizar o retirar. Se usan únicamente fotos privadas ya autorizadas y almacenadas; si no hay permiso, aparecen iniciales. La retirada no cancela la inscripción."
+        "Cuando esté habilitado: Mi Club → Eventos internos → tu inscripción confirmada → Foto en Arena privada. Revisa el aviso, elige autorizar, selecciona una imagen opcional y revisa la vista previa local. Pulsa Subir para enviarla. Puedes reemplazarla o retirar el permiso sin cancelar la inscripción."
       ],
       "checks": [
-        "No se presume autorización, no se puede firmar en nombre de otro, no hay publicación ni uso fuera del evento."
+        "No se presume autorización, no se puede firmar en nombre de otro, no hay publicación ni uso fuera del evento. La foto caduca y se elimina según el contrato; no se copia de la ficha deportiva."
       ],
       "sources": [
         {
           "path": "web/js/core/arena-private-portrait-next.js",
-          "line": 69,
-          "sha256": "19f956ccf4c87e30ddbd981d812df8f26d2c4baadf6361e623607e57f6791f5c"
+          "line": 68,
+          "sha256": "55aee117510822e2c87c5b6075bb11e0f11086de7163bd3172f57b3fb1876742"
         },
         {
           "path": "web/js/modules/events.js",
           "line": 157,
           "sha256": "1e75acaef1f4382427d0951a099c063c643a014f312d6740b57aec6b654b8d6b"
+        },
+        {
+          "path": "web/js/core/assist-arena-portrait-guide.js",
+          "line": 12,
+          "sha256": "d95b4c05149551c8b8914edc5410bbda4d9292add038a559a5dc00cd1c86a879"
         }
       ],
       "review_status": "source_reviewed"

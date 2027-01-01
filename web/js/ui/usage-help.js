@@ -635,6 +635,12 @@ async function answer(){
   if(fightDeskGuideIntent(question,{fileSelected})){message(fightDeskGuideAnswer({session:state.session,locale:helpLocale()}));return;}
   if(!fileSelected&&!/\binterclub\b/i.test(question)&&(!/\bmesa de combate\b/i.test(question)||/\b(?:temporizador|cron[oó]metro|tabata|timer)\b/i.test(question))){const timer=timerGuideRequest(question);if(timer){const reply=TimerCopy(timerGuideRoute(context));const article=message(reply+' '+TimerCopy('freeTrainingNote')+(timer.needsValues?' '+TimerCopy('guideReview'):''), 'assistant','<button type="button" class="btn btn-ghost btn-sm" data-help-timer>'+esc(TimerCopy(timer.kind==='free'?'freeAction':'freeTraining'))+'</button>');const b=article.querySelector('[data-help-timer]');b.onclick=()=>{if(sameScope(captured)&&b.isConnected)openRoundTimer({kind:timer.kind,scopeId:timer.kind==='free'?'events-free':'free-training',isCurrent:()=>sameScope(captured)&&b.isConnected,initialConfig:timer.config,initialMode:timer.mode});};return;}}
 
+  // The explicitly scoped Arena photo guide is free and read-only; never
+  // confuse its natural language with chat attachment analysis or upload.
+  if(!fileSelected&&/\barena\b/i.test(question)){
+    const {arenaPortraitGuide,arenaPortraitGuideAnswer}=await import('../core/assist-arena-portrait-guide.js');if(!sameScope(captured))return;
+    const plan=arenaPortraitGuide(question,{session:publicOnly||context.initial||!context.userId?null:state.session,workspace:usageWorkspaceContext(),tenantRef:context.tenantRef},{fileSelected,clubRoutes:getClubRoutes()});if(plan){message(arenaPortraitGuideAnswer(plan,helpLocale()));return;}
+  }
   // New credential routes are deterministic guidance, not authority to execute.
   // Intercept before attachment analysis/provider routing, without reading files.
   if(context.userId&&!publicOnly&&!context.initial&&!fileSelected){

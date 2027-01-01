@@ -21,10 +21,10 @@ for(const file of ['web/config.js','dist/config.js','android/app/src/main/assets
 for(const [file,digest] of Object.entries(base.guardFiles)){
  const raw=await fs.readFile(path.join(root,file));
  if(file==='netlify.toml'){
-  const block='# Arena 20255 conditional UI/transport only. Server gates, private source consent and physical acceptance stay independent; no effect until authorized deployment.\n'+['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].map(n=>'KX_ENABLE_'+n+'_PRODUCTION = "true"\n').join('');
+  const block='# Arena 20255 conditional UI/transport only. Server gates, private source consent and physical acceptance stay independent; no effect until authorized deployment.\n'+['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].map(n=>'KX_ENABLE_'+n+'_PRODUCTION = "true"\n').join('');
   const toml=raw.toString('utf8');eq(toml.split('[context.production.environment]\n'+block).length,2,'one exact Arena-only production opt-in block');eq(sha(toml.replace(block,'')),digest,'all previous Netlify settings byte-exact');
-  eq(sha(raw),'4d0e8bb1f78f23a04ae09b067b188b43b6b72433c99686e35744394c3282d97b','exact reviewed Netlify Arena opt-ins only');
- }else eq(sha(raw),file==='scripts/production-artifact.mjs'?'70615da25b64db4bddd7514930f2c4aa94a058b5603519dd0de6bb9ecac0bc95':digest,file+' exact original policy or reviewed conditional Arena opt-ins');
+  eq(sha(raw),'4122975986b7162e70347d50fef7fd37374687a15f8d206226007c0091afe255','exact reviewed Netlify Arena opt-ins only');
+ }else eq(sha(raw),file==='scripts/production-artifact.mjs'?'6c92fc9d326010610612e7af23e728d82741fe942595aa9cc8f81ab9ec18ea4b':digest,file+' exact original policy or reviewed conditional Arena opt-ins');
 }
 // The 20253 correction authorizes exactly three new isolated finance review SQL files,
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
@@ -40,8 +40,9 @@ const reviewedAdditions={
  'supabase/rollbacks/core_2027_arena_realtime_ROLLBACK.sql':'96e6081734073d47672e51b419350f5a17529b5875ea053697dcbf56f1e1ac2b',
  'review/arena-awards/arena-awards-review.sql':'59e05445f9e7520857ad044cc5d990d8d838258c9158f0378a5bc199cb156ee2',
  'review/arena-awards/preflight-read-only.sql':'6ee6420b561afe98d92b1ee7927188a95c75c5c9e3c4f45bbdf946ed0b03b5a1',
- 'docs/review/arena-private-portrait-next_REVIEW.sql':'a058b0bf0674bdf1d94b3b07807ef436d3a66e78c484827db3d288506a091830',
- 'docs/review/arena-private-portrait-next_DISABLE.sql':'54469bc14dc9212ab37da0e12bc154c0362fdaca86d5d68f4fe5140cc2c41f2f'
+ 'docs/review/arena-private-portrait-next_REVIEW.sql':'a2c06c2bc6c80fd833d0af964a780124a81530631afa40754d18da09692c0c5d',
+ 'docs/review/arena-private-portrait-next_DISABLE.sql':'77fd576f70c389b92cdd7e06aa3c7263020c03dc70606289e31be39ea78c4384',
+ 'docs/review/arena-private-portrait-next_SCHEDULE_REVIEW.sql':'c23bc62110c24d355134c7629aa0d17e456fe18fda8374563f058309acb49524'
 };
 for(const [n,digest] of Object.entries(reviewedAdditions))eq(sha(await fs.readFile(path.join(root,n))),digest,'exact operator-reviewed addition '+n);
 const allNames=(await Promise.all(['supabase','review'].map(walk))).flat().sort();
@@ -54,7 +55,7 @@ const forged=structuredClone(v);for(const n of [...base.neverOpen,...base.indepe
 const prod={CONTEXT:'production'},preview={CONTEXT:'deploy-preview',KX_TEST_SUPABASE_URL:'https://isolated-test.supabase.co',KX_TEST_WEB_URL:'https://staging.invalid',KX_TEST_SUPABASE_KEY:'sb_publishable_fake'};
 const hashJson=x=>sha(JSON.stringify(x));
 for(const env of [prod,preview,{CONTEXT:'local'}])for(const mode of ['normal','forged']){
- const e={...env};if(mode==='forged')for(const name of [...base.forgeEnv,...['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].flatMap(n=>['KX_ENABLE_'+n+'_PRODUCTION','KX_ENABLE_'+n+'_PREVIEW'])])e[name]='true';
+ const e={...env};if(mode==='forged')for(const name of [...base.forgeEnv,...['ARENA_REALTIME','ARENA_AWARDS_20255','ARENA_PRIVATE_PORTRAIT_NEXT','ARENA_PRIVATE_PORTRAIT_SOURCE_NEXT','ARENA_PRIVATE_PORTRAIT_WITHDRAWALS_NEXT'].flatMap(n=>['KX_ENABLE_'+n+'_PRODUCTION','KX_ENABLE_'+n+'_PREVIEW'])])e[name]='true';
  const cfg=releaseConfig(mode==='forged'?forged:v,e),apk=androidArtifactConfig(cfg,e),expected=base.scenarios[env.CONTEXT+':'+mode];
  eq(hashJson(beforeArena(cfg.release.backendCapabilities)),expected.web,'exact baseline web policy '+env.CONTEXT+':'+mode);
  eq(hashJson(beforeArena(apk.release.backendCapabilities)),expected.apk,'exact baseline APK policy '+env.CONTEXT+':'+mode);
