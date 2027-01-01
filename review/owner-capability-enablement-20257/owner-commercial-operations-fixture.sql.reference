@@ -1,0 +1,113 @@
+-- isolated synthetic schema (never remote); legacy guard-tested bodies exact, role/legal/payment support stubs explicit.
+create role anon;
+create role authenticated;
+create schema auth;
+create schema kombax_commercial;
+create schema kombax_marketplace;
+create schema kombax_payments;
+create schema kombax_compliance;
+create schema kx_event_publication_private;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('kx.uid',true),'')::uuid $$;
+create function auth.jwt() returns jsonb language sql stable as $$ select jsonb_build_object('aal',current_setting('kx.aal',true)) $$;
+create function kx_event_publication_private.session_live() returns boolean language sql stable as $$ select current_setting('kx.live',true)='true' $$;
+create function kx_event_publication_private.owner_actor(p_actor uuid) returns boolean language sql stable as $$ select p_actor='00000000-0000-4000-8000-000000000001' and current_setting('kx.owner',true)='true' $$;
+create function public.app_kombax_es_platform_admin_v055() returns boolean language sql stable as $$ select current_setting('kx.admin',true)='true' $$;
+create table public.kombax_platform_admins(perfil_id uuid,activo boolean,nivel text);
+create table public.clubes(id uuid primary key,nombre text,activo boolean,fixture_plan text);
+create table public.perfiles_kombax_directos(id uuid primary key,tipo text,estado text,verificacion_estado text,workflow_estado text,moderacion_estado text,nombre_publico text,fixture_plan text);
+create table public.kombax_eventos_publicos(id uuid primary key,nombre text,estado text,ticket_capacity integer,ticketing_mode text,ticketing_enabled boolean,fecha_fin timestamptz,creador_tipo text,creador_club_id uuid,creador_perfil_directo_id uuid,organizador_nombre text);
+create table public.kombax_showcase_marcas(id uuid primary key,nombre text,estado text,verificada boolean,sujeto_tipo text,club_id uuid,perfil_directo_id uuid,creado_en timestamptz default now(),fixture_policy boolean,fixture_base boolean,fixture_compliance boolean);
+create table kombax_commercial.service_access(id uuid primary key,subject_type text,subject_id uuid,service_code text,status text,source text,requested_by uuid,reviewed_by uuid,requested_at timestamptz default now(),reviewed_at timestamptz,activated_at timestamptz,review_note text,created_at timestamptz default now(),updated_at timestamptz default now());
+create table kombax_commercial.service_events(id bigint generated always as identity primary key,service_access_id uuid,actor_user_id uuid,event_type text,from_status text,to_status text,detail jsonb,request_id uuid,created_at timestamptz default now());
+create table kombax_commercial.entitlements_r64(id uuid primary key default gen_random_uuid(),subject_type text,subject_id uuid,entitlement_code text,status text,starts_at timestamptz,ends_at timestamptz,scope_id uuid);
+create table kombax_marketplace.seller_applications(id uuid primary key,provider_id uuid unique,status text,compliance_statement boolean,marketplace_statement boolean,review_note text,reviewed_by uuid,reviewed_at timestamptz,updated_at timestamptz default now());
+create table kombax_marketplace.seller_events(id uuid primary key default gen_random_uuid(),application_id uuid,actor_user_id uuid,event_type text,from_status text,to_status text,detail jsonb,request_id uuid unique);
+create table kombax_payments.connected_accounts(subject_type text,subject_id uuid,status text,charges_enabled boolean,payouts_enabled boolean);
+create function kombax_commercial.active_plan_r64(p_subject_type text,p_subject_id uuid) returns text language sql stable as $$ select case p_subject_type when 'club' then (select fixture_plan from public.clubes where id=p_subject_id) when 'direct_profile' then (select fixture_plan from public.perfiles_kombax_directos where id=p_subject_id) end $$;
+create function kombax_marketplace.base_verification_r627(p_provider uuid) returns jsonb language sql stable as $$ select jsonb_build_object('verified',fixture_base) from public.kombax_showcase_marcas where id=p_provider $$;
+create function kombax_marketplace.seller_policies_ready_r627(p_provider uuid) returns boolean language sql stable as $$ select fixture_policy from public.kombax_showcase_marcas where id=p_provider $$;
+create function kombax_compliance.seller_allowed_r630(p_provider uuid) returns boolean language sql stable as $$ select fixture_compliance from public.kombax_showcase_marcas where id=p_provider $$;
+create function kx_event_publication_private.owner_live() returns boolean language sql stable security definer set search_path='' as $fixture$
+ select coalesce(kx_event_publication_private.session_live() and auth.jwt()->>'aal'='aal2' and kx_event_publication_private.owner_actor(auth.uid()) and public.app_kombax_es_platform_admin_v055(),false)
+$fixture$;
+
+create function kombax_marketplace.is_owner_r627(p_actor uuid) returns boolean language sql stable security definer set search_path='' as $fixture$ select exists(select 1 from public.kombax_platform_admins a where a.perfil_id=p_actor and a.activo); $fixture$;
+
+create function kombax_commercial.entitlement_active_r64(p_subject_type text,p_subject_id uuid,p_code text,p_scope_id uuid) returns boolean language sql stable security definer set search_path='' as $fixture$
+  select exists(
+    select 1 from kombax_commercial.entitlements_r64 e
+    where e.subject_type=p_subject_type and e.subject_id=p_subject_id and e.entitlement_code=p_code and e.status='active'
+      and (e.starts_at is null or e.starts_at<=now()) and (e.ends_at is null or e.ends_at>now())
+      and (p_scope_id is null or e.scope_id is null or e.scope_id=p_scope_id)
+  );
+$fixture$;
+
+create function kombax_payments.event_seller_r625(p_event uuid) returns jsonb language plpgsql stable security definer set search_path='' as $fixture$
+declare e public.kombax_eventos_publicos;d public.perfiles_kombax_directos;m public.kombax_showcase_marcas;v_type text;v_id uuid;v_name text;
+begin
+  select * into strict e from public.kombax_eventos_publicos where id=p_event;
+  if e.creador_tipo='club' then
+    v_type:='club';v_id:=e.creador_club_id;
+    select c.nombre into v_name from public.clubes c where c.id=v_id;
+  elsif e.creador_tipo='perfil_directo' then
+    select * into strict d from public.perfiles_kombax_directos where id=e.creador_perfil_directo_id and estado='activo' and verificacion_estado='verificado';
+    v_name:=d.nombre_publico;
+    if d.tipo='federacion' then
+      v_type:='federation';v_id:=d.id;
+    elsif d.tipo='marca' then
+      select * into m from public.kombax_showcase_marcas where perfil_directo_id=d.id and estado='publicada' order by creado_en limit 1;
+      if m.id is null then raise exception 'EVENT_BRAND_SHOWCASE_PROVIDER_REQUIRED'; end if;
+      v_type:='showcase_provider';v_id:=m.id;v_name:=m.nombre;
+    elsif d.tipo in('profesional','competidor') then
+      v_type:='event_organizer';v_id:=d.id;
+    else
+      raise exception 'EVENT_SELLER_PROFILE_NOT_SUPPORTED';
+    end if;
+  else
+    raise exception 'EVENT_SELLER_NOT_RESOLVED';
+  end if;
+  return jsonb_build_object('subject_type',v_type,'subject_id',v_id,'seller_name',coalesce(nullif(e.organizador_nombre,''),v_name,'KOMBAX Event'));
+end $fixture$;
+
+create function kombax_commercial.seller_plan_r64(p_subject_type text,p_subject_id uuid) returns text language plpgsql stable security definer set search_path='' as $fixture$
+declare v_provider public.kombax_showcase_marcas;v_plan text;
+begin
+  if p_subject_type='club' then return kombax_commercial.active_plan_r64('club',p_subject_id); end if;
+  if p_subject_type in('federation','event_organizer') then return kombax_commercial.active_plan_r64('direct_profile',p_subject_id); end if;
+  if p_subject_type='showcase_provider' then
+    select * into v_provider from public.kombax_showcase_marcas where id=p_subject_id;
+    if not found then return null; end if;
+    if v_provider.sujeto_tipo='club' and v_provider.club_id is not null then
+      return kombax_commercial.active_plan_r64('club',v_provider.club_id);
+    elsif v_provider.perfil_directo_id is not null then
+      return kombax_commercial.active_plan_r64('direct_profile',v_provider.perfil_directo_id);
+    end if;
+  end if;
+  return null;
+end $fixture$;
+
+create function kombax_commercial.event_ticketing_active_r628(p_event_id uuid) returns boolean language plpgsql stable security definer set search_path='' as $fixture$
+declare v_seller jsonb;v_plan text;
+begin
+  v_seller:=kombax_payments.event_seller_r625(p_event_id);
+  v_plan:=kombax_commercial.seller_plan_r64(v_seller->>'subject_type',(v_seller->>'subject_id')::uuid);
+  if v_plan in('enterprise','brand_enterprise') then return true; end if;
+  return exists(select 1 from kombax_commercial.service_access a where a.subject_type='event' and a.subject_id=p_event_id and a.service_code='events_ticketing' and a.status='active')
+    or kombax_commercial.entitlement_active_r64('event',p_event_id,'EVENT_TICKETING',p_event_id);
+end $fixture$;
+
+create function kombax_marketplace.seller_ready_r627(p_provider uuid) returns boolean language sql stable security definer set search_path='' as $fixture$ select exists(select 1 from public.kombax_showcase_marcas m where m.id=p_provider and m.verificada and m.estado='publicada') and exists(select 1 from kombax_marketplace.seller_applications s where s.provider_id=p_provider and s.status='verified') and kombax_marketplace.seller_policies_ready_r627(p_provider) and kombax_compliance.seller_allowed_r630(p_provider) and exists(select 1 from kombax_payments.connected_accounts a where a.subject_type='showcase_provider' and a.subject_id=p_provider and a.status='active' and a.charges_enabled and a.payouts_enabled); $fixture$;
+
+create function public.app_kombax_commercial_owner_service_mutate_r628(p_access_id uuid,p_status text,p_note text,p_request_id uuid) returns jsonb language plpgsql  security definer set search_path='' as $fixture$
+declare v_uid uuid:=auth.uid();a kombax_commercial.service_access;v_old text;v_status text:=lower(coalesce(p_status,''));
+begin
+  if v_uid is null or p_request_id is null or not kombax_marketplace.is_owner_r627(v_uid) then raise exception 'PLATFORM_ADMIN_REQUIRED'; end if;
+  if v_status not in ('under_review','active','suspended','rejected','cancelled') then raise exception 'SERVICE_STATUS_INVALID'; end if;
+  select * into strict a from kombax_commercial.service_access where id=p_access_id for update;v_old:=a.status;
+  update kombax_commercial.service_access set status=v_status,reviewed_by=v_uid,reviewed_at=now(),activated_at=case when v_status='active' then coalesce(activated_at,now()) else activated_at end,review_note=left(nullif(btrim(p_note),''),2000),source='owner',updated_at=now() where id=a.id returning * into a;
+  insert into kombax_commercial.service_events(service_access_id,actor_user_id,event_type,from_status,to_status,detail,request_id) values(a.id,v_uid,'owner.service.review',v_old,v_status,jsonb_build_object('note',left(coalesce(p_note,''),2000)),p_request_id);
+  return jsonb_build_object('ok',true,'request_id',p_request_id,'data',to_jsonb(a));
+end $fixture$;
+
+create function public.app_kombax_marketplace_owner_seller_review_r627(p_application_id uuid,p_status text,p_note text,p_request_id uuid) returns jsonb language plpgsql  security definer set search_path='' as $fixture$ declare v_uid uuid:=(select auth.uid());s kombax_marketplace.seller_applications;v_old text; begin if v_uid is null or p_request_id is null or not kombax_marketplace.is_owner_r627(v_uid) then raise exception 'PLATFORM_OWNER_REQUIRED'; end if; if p_status not in('under_review','needs_information','verified','limited','suspended','rejected') then raise exception 'SELLER_REVIEW_STATUS_INVALID'; end if; select * into s from kombax_marketplace.seller_applications where id=p_application_id for update; if s.id is null then raise exception 'SELLER_APPLICATION_NOT_FOUND'; end if; if exists(select 1 from kombax_marketplace.seller_events e where e.request_id=p_request_id) then return jsonb_build_object('ok',true,'request_id',p_request_id,'data',to_jsonb(s),'reused',true); end if; if p_status='verified' then if not coalesce((kombax_marketplace.base_verification_r627(s.provider_id)->>'verified')::boolean,false) then raise exception 'KOMBAX_BASE_VERIFICATION_REQUIRED'; end if; if not kombax_marketplace.seller_policies_ready_r627(s.provider_id) then raise exception 'SELLER_POLICIES_REQUIRED'; end if; if not s.compliance_statement or not s.marketplace_statement then raise exception 'SELLER_DECLARATIONS_REQUIRED'; end if; end if; v_old:=s.status; update kombax_marketplace.seller_applications set status=p_status,review_note=left(nullif(btrim(p_note),''),2000),reviewed_by=v_uid,reviewed_at=now(),updated_at=now() where id=s.id returning * into s; insert into kombax_marketplace.seller_events(application_id,actor_user_id,event_type,from_status,to_status,detail,request_id) values(s.id,v_uid,'owner.seller.review',v_old,p_status,jsonb_build_object('note',left(coalesce(p_note,''),2000)),p_request_id); return jsonb_build_object('ok',true,'request_id',p_request_id,'data',to_jsonb(s),'selling_ready',kombax_marketplace.seller_ready_r627(s.provider_id)); end $fixture$;
+
