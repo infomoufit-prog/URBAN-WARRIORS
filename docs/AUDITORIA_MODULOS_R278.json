@@ -1730,12 +1730,12 @@
     },
     {
       "path": "web/js/modules/events.js",
-      "sha256": "5a9687197d2e7dda19d5c21bd0eedd875db93bccffa6a333639cd8ab1e1d1f4c",
-      "lines": 211,
+      "sha256": "95bbdd830bcbfd18f7c7cd9335473b7c7148d05decc4749b4be2caa4097274b7",
+      "lines": 216,
       "exports": [
         {
           "name": "renderEvents",
-          "line": 190
+          "line": 194
         }
       ],
       "repositories": [
@@ -1762,6 +1762,7 @@
         "portal.visibleMembers"
       ],
       "imports": [
+        "../ui/arena-board.js",
         "../ui/round-timer.js",
         "../i18n/round-timer-copy.js",
         "../i18n/event-center-ux-copy.js",
@@ -2418,16 +2419,16 @@
     },
     {
       "path": "web/js/modules/fight-desk-review.js",
-      "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6",
-      "lines": 152,
+      "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814",
+      "lines": 155,
       "exports": [
         {
           "name": "authorizedFightDeskScope",
-          "line": 16
+          "line": 18
         },
         {
           "name": "openFightDeskReview",
-          "line": 24
+          "line": 26
         }
       ],
       "repositories": [],
@@ -3443,40 +3444,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369",
-      "lines": 1874,
+      "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a",
+      "lines": 1884,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 951
+          "line": 959
         },
         {
           "name": "buyEventTickets",
-          "line": 989
+          "line": 997
         },
         {
           "name": "openMyEventTickets",
-          "line": 1048
+          "line": 1056
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1132
+          "line": 1140
         },
         {
           "name": "openEvent",
-          "line": 1512
+          "line": 1520
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1737
+          "line": 1746
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1851
+          "line": 1860
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1866
+          "line": 1875
         }
       ],
       "repositories": [
@@ -3569,6 +3570,7 @@
         "payments.refundEventBatch"
       ],
       "imports": [
+        "../ui/arena-board.js",
         "../ui/round-timer.js",
         "../i18n/round-timer-copy.js",
         "../i18n/event-federation-credential-copy.js",

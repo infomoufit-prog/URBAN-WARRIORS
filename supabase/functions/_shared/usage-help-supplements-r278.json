@@ -675,8 +675,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 17,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "line": 18,
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         }
       ],
       "review_status": "source_reviewed"
@@ -719,8 +719,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 17,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "line": 18,
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -2923,8 +2923,8 @@
       "sources": [
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 79,
-          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
+          "line": 82,
+          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
         },
         {
           "path": "review/mesa-combate/desk-ring-assignment-review.sql",
@@ -2951,8 +2951,8 @@
       "sources": [
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 79,
-          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
+          "line": 82,
+          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
         },
         {
           "path": "review/mesa-combate/desk-ring-assignment-review.sql",
@@ -3017,8 +3017,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1201,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "line": 1209,
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3027,13 +3027,13 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 40,
-          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
+          "line": 43,
+          "sha256": "5e4e5ec602d7f3c0dd3a0aacbc16ca90e5f956032f7ce990edf33fc297dd21ba"
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 143,
-          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
+          "line": 146,
+          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
         }
       ],
       "review_status": "source_reviewed"
@@ -3058,8 +3058,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1201,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "line": 1209,
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3068,13 +3068,13 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 40,
-          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
+          "line": 43,
+          "sha256": "5e4e5ec602d7f3c0dd3a0aacbc16ca90e5f956032f7ce990edf33fc297dd21ba"
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 143,
-          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
+          "line": 146,
+          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
         }
       ],
       "review_status": "source_reviewed"

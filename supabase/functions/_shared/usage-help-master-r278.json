@@ -700,8 +700,8 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 40,
-          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
+          "line": 43,
+          "sha256": "5e4e5ec602d7f3c0dd3a0aacbc16ca90e5f956032f7ce990edf33fc297dd21ba"
         },
         {
           "path": "review/class-timer-routine/class-routine-review.sql",
@@ -1296,7 +1296,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1375,8 +1375,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 190,
-          "sha256": "5a9687197d2e7dda19d5c21bd0eedd875db93bccffa6a333639cd8ab1e1d1f4c"
+          "line": 194,
+          "sha256": "95bbdd830bcbfd18f7c7cd9335473b7c7148d05decc4749b4be2caa4097274b7"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -1395,8 +1395,8 @@
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 24,
-          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
+          "line": 26,
+          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
         }
       ],
       "review_status": "source_reviewed"
@@ -2220,8 +2220,8 @@
       "sources": [
         {
           "path": "web/js/modules/events.js",
-          "sha256": "5a9687197d2e7dda19d5c21bd0eedd875db93bccffa6a333639cd8ab1e1d1f4c",
-          "line": 208
+          "sha256": "95bbdd830bcbfd18f7c7cd9335473b7c7148d05decc4749b4be2caa4097274b7",
+          "line": 212
         }
       ],
       "review_status": "source_reviewed"
@@ -3195,7 +3195,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -4254,7 +4254,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -4273,8 +4273,8 @@
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 24,
-          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
+          "line": 26,
+          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
         },
         {
           "path": "web/js/core/assist-fight-desk-guide.js",
@@ -4342,7 +4342,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 949,
-          "sha256": "78e8fdfe4010794aeb144a9210c6f35561dd3703b518a24db6e448da12ed7369"
+          "sha256": "014c5ffd42fb50cda6323e53261f45c7685204870e3e140e1e222baf4af9df1a"
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -4401,8 +4401,8 @@
         },
         {
           "path": "web/js/modules/events.js",
-          "line": 190,
-          "sha256": "5a9687197d2e7dda19d5c21bd0eedd875db93bccffa6a333639cd8ab1e1d1f4c"
+          "line": 194,
+          "sha256": "95bbdd830bcbfd18f7c7cd9335473b7c7148d05decc4749b4be2caa4097274b7"
         },
         {
           "path": "web/js/modules/club-event-cover-20235.js",
@@ -4416,8 +4416,8 @@
         },
         {
           "path": "web/js/modules/fight-desk-review.js",
-          "line": 24,
-          "sha256": "2902e893a5b71506a7078357bcf356d1ad75ac194a04014661063aa81d4273b6"
+          "line": 26,
+          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
         },
         {
           "path": "web/js/core/assist-fight-desk-guide.js",
@@ -4833,8 +4833,8 @@
         },
         {
           "path": "web/js/ui/round-timer.js",
-          "line": 40,
-          "sha256": "feccb2f9ba089a1d5897f9a84f86fdddc755368003981abca401b2a63db56e03"
+          "line": 43,
+          "sha256": "5e4e5ec602d7f3c0dd3a0aacbc16ca90e5f956032f7ce990edf33fc297dd21ba"
         },
         {
           "path": "web/js/core/round-timer-wake-lock.js",
