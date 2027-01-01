@@ -224,8 +224,8 @@ export async function openClubFighterPublication(clubId,socioId,eligibility=null
   const alternative=document.createElement('button');alternative.type='button';alternative.className='btn btn-ghost';alternative.textContent=D('external');alternative.onclick=()=>{if(live()&&existing.wrap.isConnected)external();};existing.form.querySelector('.modal-actions')?.prepend(alternative);
  }catch(error){if(live())toast(publicationError(error),'error');}
 }
-export async function openClubFighterDelegation(){
- const session=state.session,context=accountContextKey(session),current=()=>state.session===session&&accountContextKey(state.session)===context&&releaseReady('clubFighterDelegationWithdrawals20220');
+export async function openClubFighterDelegation({isCurrent=()=>true}={}){
+ const session=state.session,context=accountContextKey(session),current=()=>isCurrent()&&state.session===session&&accountContextKey(state.session)===context&&releaseReady('clubFighterDelegationWithdrawals20220');
  if(!session?.id||session.support_mode||!current())return;
  try{
   const data=await read('kx_club_fighter_grants_mine_v1',{});if(!current()||data?.version!==VERSION)throw Error(D('review'));
