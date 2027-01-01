@@ -1,13 +1,14 @@
-# KOMBAX — acceso público Arena 20257, revisión final (no publicada)
+# KOMBAX — 20257 revisión integrada Owner, Events, QA (no publicada)
 Build: 20257
-Commit analizado: 36dddc8c25d5d09c57f883aacb2f68fb0a52a973
-Árbol analizado: 8941b1451d2c744de52b8a6babb01d107c371eeb
-Commit local equivalente: 80e3bd21492a730af0fafb6e516e359e3e6aabd9
-Huella SHA256 de cobertura: 5f810da71039a81682efccccd3810c9aac60b868c2f37bab779b3b9ba5be47e3
+Commit analizado: ddd8e80658891be8b44801b46d976cf49362a786
+Árbol analizado: b38f6ea7d84955ab7125fdf61d3bbfb2c8e0be73
+Commit local equivalente: 4f04a6171ec54dd7d5fea0747c68dc51dd4205e0
+Huella SHA256 de cobertura: c46ced62224de3b1f0065766b638ebd0089ec1a6a26326aaabb2de1eb5136d82
 Resultado: PASS
 Hallazgos confirmados sin resolver: 0
-Ámbito: 8771 archivos rastreados, 7757 de texto y 1014 binarios/no UTF-8. Excluido únicamente este informe nuevo en la huella para evitar autorreferencia.
+Ámbito: 8887 archivos rastreados, 7873 texto y 1014 binarios/no UTF-8. Excluido únicamente este informe nuevo en la huella para evitar autorreferencia.
 Comando: Secretlint 10.1.1 + preset recommend 10.1.1, scripts/qa-secret-scan-20209.py, Node 22.24.0.
-Cero errores de escaneo. Los tres candidatos sintéticos (dos BasicAuth y uno de formato suplementario), explicados y revisados en 20256, están byte-idénticos al árbol publicado 3ef28c7e5ee1704384b06cc5133dd1f91cbd331c. No nuevo candidato ni valores de credenciales. Exact matching tree remote pre-report and local scanner artifact.
 
-R79 estricta 5403/0; 3856 conocimiento, 189 temas, 47 navegación, 290 capacidad Assist, 562 contextuales, 571 invariantes; 42 Arena y 26 mapping vigente. 5 tamaños actual guest, 4 Arena, privacidad de proyección, 4 navegación pública (536 puntos, cero intercepción), 5 Timer; PostgreSQL 17.12 dos conexiones con 5 rutas autorizadas/11 excluidas, ACL y rollback; preflight vivo 7/7 solamente lectura y RPC ausente. 81 variables prod y todos los gates previos sin cambios. No ampliación de permisos, datos públicos, fotos, medallero o Realtime. La nueva ruta requiere instalar la función de lectura exacta solo tras autorización; si falta, lista y Timer siguen disponibles. Plan de preflight/reversión en docs/07_QA_AUDITS/KX-20257-PUBLIC-ARENA-ENTRY-REVIEW.md. No producción.
+Cero errores de escaneo. Los dos candidatos BasicAuth y un candidato suplementario de formato son exactamente los tres fixtures sintéticos previamente explicados en 20256. Los candidatos y sus archivos son byte-idénticos a 3ef28c7e5ee1704384b06cc5133dd1f91cbd331c; cero nuevos candidatos, cero credenciales confirmadas. No se exponen valores ni datos de usuarios. Huella calculada sobre 8,886 archivos rastreados distintos, incluido el manifiesto, excluido solo este informe. El commit remoto previo al informe y el árbol local escaneado tienen exactamente el mismo árbol Git.
+
+R79 estricto 5408/0, runtime 1522/1522, 589 invariantes con 1066 SQL originales intactos, 3856 conocimiento, 1269 archivos web=dist=Android. Navegador Owner real 5 tamaños, cuentas 34 casos, QA 4 tamaños, 107 etiquetas ×8 idiomas, finanzas20, comercio2 tamaños, compliance/centro Events 4 tamaños, guest Arena 5 tamaños; pruebas aisladas PG17.12/Node22 comerciales59, finanzas233, cuentas30, QA y compliance PASS. No equivalen a sesión real Owner, PWA instalada, pagos, proveedor Stripe, consentimiento real, ni activación de gates. Full suite/CI del árbol sellado pendiente de ejecución al emitir este informe de escaneo. Ver orden de migraciones y reversión en OWNER_20257_INTEGRATED_ROLLOUT_REVIEW.md. No producción.
