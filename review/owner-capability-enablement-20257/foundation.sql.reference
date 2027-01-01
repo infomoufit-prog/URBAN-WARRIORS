@@ -41,7 +41,8 @@ revoke all on function kx_owner_function_catalog_review.catalog() from public,an
 create function public.app_kx_owner_function_catalog_review()
 returns jsonb language plpgsql stable security definer set search_path='' as $sql$
 begin
-  if auth.uid() is null or not coalesce(public.app_kombax_es_platform_admin_v055(),false)
+  if auth.uid() is null or not exists(select 1 from public.kombax_platform_admins a where a.perfil_id=auth.uid() and a.activo and a.nivel='owner')
+     or not coalesce(public.app_kombax_es_platform_admin_v055(),false)
      or not coalesce(private.kombax_security_owner_aal2_v149(),false)
      or not coalesce(kx_event_publication_private.session_live(),false) then
     raise exception 'OWNER_AAL2_LIVE_SESSION_REQUIRED' using errcode='42501';

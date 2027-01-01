@@ -10,6 +10,7 @@ try {
   await db.exec(`
 create role anon;
 create role authenticated;
+create table public.kombax_platform_admins(perfil_id uuid primary key,nivel text not null check(nivel in('owner','admin')),activo boolean not null);
 create schema auth;
 create schema private;
 create schema kx_event_publication_private;
@@ -26,7 +27,10 @@ grant usage on schema public to anon,authenticated;
   assert.equal((await db.query('select count(*)::int as n from kx_owner_function_catalog_review.catalog()')).rows[0].n,23);
   await assert.rejects(db.exec('select public.app_kx_owner_function_catalog_review()'),/OWNER_AAL2_LIVE_SESSION_REQUIRED/);
   const actor="00000000-0000-4000-8000-000000000001";
+  await db.query("insert into public.kombax_platform_admins values($1,'admin',true)",[actor]);
   await db.exec("select set_config('kx.test_uid','"+actor+"',false),set_config('kx.test_owner','true',false),set_config('kx.test_aal2','true',false),set_config('kx.test_live','true',false)");
+  await assert.rejects(db.exec('select public.app_kx_owner_function_catalog_review()'),/OWNER_AAL2_LIVE_SESSION_REQUIRED/);
+  await db.query("update public.kombax_platform_admins set nivel='owner' where perfil_id=$1",[actor]);
   await assert.rejects(db.exec('select public.app_kx_owner_function_catalog_review()'),/OWNER_FUNCTION_ENABLEMENT_UNAVAILABLE/);
   await db.exec('set role authenticated');
   await assert.rejects(db.exec('select public.app_kx_owner_function_catalog_review()'),/permission denied/);
