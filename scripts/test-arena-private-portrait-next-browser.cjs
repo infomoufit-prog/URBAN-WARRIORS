@@ -16,14 +16,14 @@ for(const width of [360,390,430,768,844,1280]){
   const p=[{id:r,club_id:club,evento_id:event,socio_id:id(9),estado:'confirmado',externo:false,nombre:'DEMO Homónimo',photo:'https://invalid.example/private.jpg'},{id:other,club_id:club,evento_id:event,socio_id:null,estado:'confirmado',externo:true,nombre:'DEMO Homónimo',photo:photo}];
   const f=[{id:id(10),club_id:club,evento_id:event,estado:'en_curso',participante_a_id:r,participante_b_id:other,orden:1}];
   const q=window.qa={p,f,club,event,grant,revision,r,photo,staff,holder,state,calls:[],mode:'allow',valid:true,grantActive:false};
-  const notice='Autorizo voluntariamente que mi foto deportiva privada ya guardada se muestre solo al equipo de gestión autorizado (dirección y secretaría) de este club en la Arena de este evento interno, hasta que finalice, venza el permiso o lo retire. No se publica ni se comparte con otros participantes, familias, clubes o redes. Puedo retirar este permiso sin afectar a mi inscripción.';
-  const read=async(name,args,current)=>{q.calls.push({name,args});if(name==='kx_arena_portrait_choice_status_next')return{registration:r,version:'arena-internal-staff-portrait-v1',notice,active:q.grantActive,can_authorize:true,can_withdraw:q.grantActive,grant:q.grantActive?grant:null,revision,choice_revision:'a'.repeat(64)};if(name==='kx_arena_portrait_choice_next'){q.grantActive=args.p_authorize;return{registration:r,active:q.grantActive,grant:q.grantActive?grant:null};}
+  const {notice,arenaPortraitNoticeVersion:version}=await import('/js/i18n/arena-private-portrait-copy.js');
+  const read=async(name,args,current)=>{q.calls.push({name,args});if(name==='kx_arena_portrait_choice_status_next')return{registration:r,version,notice,active:q.grantActive,can_authorize:true,can_withdraw:q.grantActive,can_upload:q.grantActive,present:false,grant:q.grantActive?grant:null,revision:null,choice_revision:'a'.repeat(64)};if(name==='kx_arena_portrait_choice_next'){q.grantActive=args.p_authorize;return{registration:r,active:q.grantActive,grant:q.grantActive?grant:null};}
    if(q.mode==='hold')await new Promise(ok=>q.release=ok);
-   if(q.mode==='malicious')return {club,event,rows:[{registration:r,grant,photo:'https://invalid.example/image.jpg'}]};
-   if(q.mode==='cross')return {club,event:id(99),rows:[{registration:r,grant,photo}]};
+   if(q.mode==='malicious')return {club,event,rows:[{registration:r,grant,revision,photo:'https://invalid.example/image.jpg'}]};
+   if(q.mode==='cross')return {club,event:id(99),rows:[{registration:r,grant,revision,photo}]};
    if(q.mode==='revoke')return {club,event,rows:[]};
    if(q.mode==='fail')throw Error('denied');
-   return {club,event,rows:[{registration:r,grant,photo:args.p_known[r]===grant?null:photo}]};
+   return {club,event,rows:[{registration:r,grant,revision,photo:args.p_known[r]===revision?null:photo}]};
   };
   q.start=()=>{q.projection?.dispose();q.handle?.dispose();const host=document.querySelector('#arena');q.projection=privateArenaPortraitProjection({host,club,event,isCurrent:()=>q.valid,read});q.handle=mountArena(host,{title:'DEMO interno',privateEvent:true,eventId:event,isCurrent:()=>q.valid,interval:60000,photoUrl:q.projection.photoUrl,load:()=>q.projection.project(f,p)});};
   q.start();
@@ -36,7 +36,7 @@ for(const width of [360,390,430,768,844,1280]){
  A.ok((await page.locator('.arena-side.red img').getAttribute('src')).startsWith('data:image/jpeg;base64,'));
  A.deepEqual(await page.evaluate(()=>qa.calls[0].args.p_registrations),[await page.evaluate(()=>qa.r)]);
  await page.getByRole('button',{name:'Actualizar',exact:true}).click();
- await page.waitForFunction(()=>qa.calls.length===2);A.deepEqual(await page.evaluate(()=>qa.calls[1].args.p_known),{[await page.evaluate(()=>qa.r)]:await page.evaluate(()=>qa.grant)});
+ await page.waitForFunction(()=>qa.calls.length===2);A.deepEqual(await page.evaluate(()=>qa.calls[1].args.p_known),{[await page.evaluate(()=>qa.r)]:await page.evaluate(()=>qa.revision)});
  A.ok(await page.evaluate(()=>!Object.values(localStorage).some(x=>x.includes(qa.photo))&&!Object.values(sessionStorage).some(x=>x.includes(qa.photo))));
  for(const mode of ['malicious','cross','fail','revoke']){
   await page.evaluate(mode=>{qa.mode=mode;},mode);await page.getByRole('button',{name:'Actualizar',exact:true}).click();await page.waitForFunction(()=>document.querySelectorAll('.arena-side img').length===0);
@@ -58,12 +58,12 @@ for(const width of [360,390,430,768,844,1280]){
  await page.evaluate(()=>{qa.state.session={id:qa.holder,club_id:qa.club,rol:'alumno',scope:'club'};qa.choice.dispose();qa.choice=qa.mountChoice();});
  const choose=page.locator('#choice');await choose.getByText('Foto en Arena privada',{exact:true}).waitFor();A.match(await choose.innerText(),/dirección y secretaría/);
  const auth=choose.getByRole('button',{name:'Autorizar en este evento',exact:true});A.equal(await auth.isDisabled(),true);
- await choose.getByRole('checkbox').check();await auth.click();await choose.getByText('Autorización vigente',{exact:true}).waitFor();
+ await choose.getByRole('checkbox').check();await auth.click();await choose.getByText('Permiso concedido · falta subir foto',{exact:true}).waitFor();
  const write=await page.evaluate(()=>qa.calls.filter(x=>x.name==='kx_arena_portrait_choice_next').at(-1).args);A.equal(write.p_authorize,true);A.equal(write.p_confirm,true);A.equal(write.p_registration,await page.evaluate(()=>qa.r));
  // Disabled new grant with withdrawals still allowed.
  await page.evaluate(()=>{window.UW_CONFIG.release.backendCapabilities.arenaPrivatePortraitNext=false;window.UW_CONFIG.release.backendCapabilities.arenaPrivatePortraitWithdrawalsNext=true;qa.choice.dispose();qa.choice=qa.mountChoice();});
- await choose.getByRole('button',{name:'Retirar autorización'}).waitFor();A.equal(await choose.getByRole('button',{name:'Autorizar en este evento'}).count(),0);
- await choose.getByRole('checkbox').check();await choose.getByRole('button',{name:'Retirar autorización'}).click();await choose.getByText('Sin autorización vigente',{exact:true}).waitFor();
+ await choose.getByRole('button',{name:'Retirar permiso y foto'}).waitFor();A.equal(await choose.getByRole('button',{name:'Autorizar en este evento'}).count(),0);
+ await choose.getByRole('checkbox').check();await choose.getByRole('button',{name:'Retirar permiso y foto'}).click();await choose.getByText('Sin autorización vigente',{exact:true}).waitFor();
  A.equal(await page.evaluate(()=>qa.grantActive),false);
  A.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));A.deepEqual(external,[]);A.deepEqual(errors,[]);
  await page.evaluate(()=>{qa.choice.dispose();qa.projection.dispose();qa.handle.dispose();});await page.close();
