@@ -1,0 +1,61 @@
+name: KOMBAX exact Arena Timer security review
+on:
+  push:
+    branches: [review/arena-timer-cumulative-20270101]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/review/arena-timer-cumulative-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scan exact baseline and candidate without printing secret values
+        run: |
+          git fetch --depth=1 origin d37ee28094da6638b7af13cb2221f422347bcacd
+          npm install --prefix "$RUNNER_TEMP/kx-secretlint" --no-audit --no-fund --save-exact secretlint@10.1.1 @secretlint/secretlint-rule-preset-recommend@10.1.1
+          printf '%s\n' '{"rules":[{"id":"@secretlint/secretlint-rule-preset-recommend"}]}' > "$RUNNER_TEMP/kx-secretlint/.secretlintrc.json"
+          export SECRET_LINT_CLI="$RUNNER_TEMP/kx-secretlint/node_modules/.bin/secretlint"
+          export SECRET_LINT_CONFIG="$RUNNER_TEMP/kx-secretlint/.secretlintrc.json"
+          python scripts/qa-secret-scan-20209.py . d37ee28094da6638b7af13cb2221f422347bcacd "$RUNNER_TEMP/baseline-scan.json"
+          python scripts/qa-secret-scan-20209.py . HEAD "$RUNNER_TEMP/candidate-scan.json"
+          python - <<'PY'
+          import json,os,subprocess,hashlib,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])
+          a=json.loads((p/'baseline-scan.json').read_text())
+          b=json.loads((p/'candidate-scan.json').read_text())
+          assert not a['scan_errors'] and not b['scan_errors'], 'scanner error'
+          for key in ['secretlint_candidates','supplemental_candidates']:
+              assert sorted(map(lambda v:json.dumps(v,sort_keys=True),a[key]))==sorted(map(lambda v:json.dumps(v,sort_keys=True),b[key])), 'scan candidates changed; human review required'
+              for item in b[key]:
+                  name=item['file']
+                  before=subprocess.check_output(['git','rev-parse','d37ee28094da6638b7af13cb2221f422347bcacd:'+name]).strip()
+                  after=subprocess.check_output(['git','rev-parse','HEAD:'+name]).strip()
+                  assert before==after, 'candidate finding file changed'
+          report='docs/qa/muse-20253/SECRET_SCAN_20253.md'
+          manifest='docs/qa/muse-20253/SECRET_SCAN_PATHS_20253.json'
+          names=sorted(f for f in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if f and f!=report)
+          assert names==json.loads(pathlib.Path(manifest).read_text()), 'manifest coverage mismatch'
+          digest=hashlib.sha256()
+          for f in names:
+              data=pathlib.Path(f).read_bytes()
+              digest.update((f+'\0'+hashlib.sha256(data).hexdigest()+'\0').encode())
+          sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          tree=subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip()
+          lines=['# Escaneo de secretos del candidato Arena y Training Timer','Build: 20253','Commit analizado: '+sha,'Árbol analizado: '+tree,'Huella SHA256 de cobertura: '+digest.hexdigest(),'Resultado: PASS','Hallazgos confirmados sin resolver: 0',f"Ámbito: {b['tracked']} archivos rastreados, {b['text_files']} texto y {b['non_utf8_binary']} binarios/no UTF-8. Excluido únicamente el informe de la huella.",'Comando: Secretlint 10.1.1 + preset recommend 10.1.1, scripts/qa-secret-scan-20209.py.','Hallazgos coincidentes con la base anteriormente revisada; archivos de hallazgos byte-idénticos; sin errores. No certifica servicios, hardware ni despliegue.']
+          (p/'SECRET_SCAN_20253.md').write_text('\n'.join(lines)+'\n')
+          print('\n'.join(lines))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: exact-arena-timer-security-evidence
+          path: ${{ runner.temp }}/SECRET_SCAN_20253.md
+          retention-days: 7
