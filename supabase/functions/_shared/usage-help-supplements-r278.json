@@ -2924,7 +2924,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 82,
-          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
+          "sha256": "4ba034aae32d3c069ad2ed207d5aebc7a56d2884f7ae0d178ec143d3822116bb"
         },
         {
           "path": "review/mesa-combate/desk-ring-assignment-review.sql",
@@ -2952,7 +2952,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 82,
-          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
+          "sha256": "4ba034aae32d3c069ad2ed207d5aebc7a56d2884f7ae0d178ec143d3822116bb"
         },
         {
           "path": "review/mesa-combate/desk-ring-assignment-review.sql",
@@ -3033,7 +3033,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 146,
-          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
+          "sha256": "4ba034aae32d3c069ad2ed207d5aebc7a56d2884f7ae0d178ec143d3822116bb"
         }
       ],
       "review_status": "source_reviewed"
@@ -3074,7 +3074,7 @@
         {
           "path": "web/js/modules/fight-desk-review.js",
           "line": 146,
-          "sha256": "b5022d0760c1084eead2f715b7105c073899cacfc08d442ba4192682143d4814"
+          "sha256": "4ba034aae32d3c069ad2ed207d5aebc7a56d2884f7ae0d178ec143d3822116bb"
         }
       ],
       "review_status": "source_reviewed"

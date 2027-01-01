@@ -27,7 +27,7 @@ export async function openFightDeskReview(scope=null,{isCurrent=()=>true}={}){
  if(!releaseReady('eventFightDesk')||!state.session?.id||state.session.support_mode||!isCurrent())return;
  if(scope&&(!scopeOk(scope)||scope.source==='interclub'&&state.session.club_id!==scope.club))return;
  installDeskProStyle();
- const valid=captureCommerceContext();const modal=openDetail({title:C('title'),subtitle:C('private'),width:'1050px',closeMode:'back',body:'<section data-kx-fight-desk></section>'});
+ const valid=captureCommerceContext();const modal=openDetail({title:C('title'),subtitle:C('private'),width:'1240px',closeMode:'back',body:'<section data-kx-fight-desk></section>'});
  modal.discard=()=>discardModalLayer(modal.wrap);bindCommerceViewGuard(valid,modal);
  const host=modal.wrap.querySelector('[data-kx-fight-desk]');const current=()=>valid()&&host.isConnected&&isCurrent()&&releaseReady('eventFightDesk');
  let sheet=null,busy=false,pending=null,history=null,historyPending=null,historyNotice='',ringFilter=null,assignmentPending=null;
@@ -35,7 +35,7 @@ export async function openFightDeskReview(scope=null,{isCurrent=()=>true}={}){
  function message(key){if(!current())return;host.replaceChildren(text('p',C(key)),action(C('refresh'),()=>void load()));}
  const selectSheet=s=>{if(!packet(s,scope))throw Error('MESA_INVALID');sheet=s;};
  async function load(){if(!current()||busy)return;busy=true;host.replaceChildren(text('p',C('loading')));try{
- if(!scope){const out=await call('index');if(!Array.isArray(out?.events)||out.events.length>100)throw Error();host.replaceChildren(text('h2',C('choose')));if(!out.events.length)host.append(text('p',C('none')));
+ if(!scope){const out=await call('index');if(!Array.isArray(out?.events)||out.events.length>100)throw Error();host.className='kx-desk-panel kx-desk-index';const cover=text('header');cover.className='kx-desk-hero';const brand=text('div');brand.className='kx-desk-brand';const logo=text('img');logo.src='/assets/brand/kombax-symbol-white.png';logo.alt='';brand.append(logo,text('small','KOMBAX · '+C('title')+' · Premium'));cover.append(brand,text('h2',C('choose')),text('p',C('private')));host.replaceChildren(cover);if(!out.events.length)host.append(text('p',C('none')));
  for(const r of out.events){if(!asId(r.id)||!asId(r.club))throw Error();const b=action(r.title||C('title'),()=>{scope={source:'events',club:r.club,event:r.id};void load()});host.append(b);}return;}
  selectSheet(await call('list',ringFilter===null?{}:{ring:ringFilter}));await loadHistory();paint();
  }catch{message('denied')}finally{busy=false;}}
@@ -128,7 +128,7 @@ export async function openFightDeskReview(scope=null,{isCurrent=()=>true}={}){
  host.append(action(C('refresh'),()=>{room().catch(()=>message('denied'))}));
  }
  function paint(){
- if(!current()||!sheet)return;host.replaceChildren();host.className='kx-desk-panel';const intro=text('header');intro.className='kx-desk-hero';const brand=text('div');brand.className='kx-desk-brand';const logo=text('img');logo.src='/assets/brand/kombax-symbol-white.png';logo.alt='';brand.append(logo,text('small','KOMBAX · Premium'));intro.append(brand,text('h2',sheet.title),text('p',C('provisional')));
+ if(!current()||!sheet)return;host.replaceChildren();host.className='kx-desk-panel';const intro=text('header');intro.className='kx-desk-hero';const brand=text('div');brand.className='kx-desk-brand';const logo=text('img');logo.src='/assets/brand/kombax-symbol-white.png';logo.alt='';brand.append(logo,text('small','KOMBAX · '+C('title')+' · Premium'));intro.append(brand,text('h2',sheet.title),text('p',C('provisional')));
  const counters=flex(text('div'));counters.className='kx-desk-counters';for(const s of ['wait','live','done']){const g=text('div');const n=text('strong',ringMode()&&Array.isArray(sheet.ring_counts)?sheet.ring_counts.reduce((sum,r)=>sum+Number(r[s]||0),0):sheet.rows.filter(x=>x.state===s).length);n.style.fontSize='1.6rem';g.append(n,text('p',C(s)));counters.append(g);}intro.append(counters);
  if(ringMode()){const counts=Array.isArray(sheet.ring_counts)?sheet.ring_counts:null;const keys=counts?counts.map(r=>r.ring):[...new Set(sheet.rows.map(r=>ringKey(r.ring)))];if(ringFilter!==null&&!keys.includes(ringFilter))ringFilter=null;
   const heading=text('h3',C('ringCentral'));intro.append(heading,text('p',C('ringBrief')));const groups=flex(text('div'));groups.className='kx-desk-rings';const all=action(C('ringAll'),()=>{if(busy)return;ringFilter=null;void load()});all.setAttribute('aria-pressed',String(ringFilter===null));groups.append(all);
@@ -136,16 +136,16 @@ export async function openFightDeskReview(scope=null,{isCurrent=()=>true}={}){
   if(ringCanAssign()){const d=text('details');d.className='kx-desk-assignment';d.append(text('summary',C('ringAssignment')));d.ontoggle=()=>{if(d.open&&d.childElementCount===1)void assignmentPanel(d)};intro.append(d)}
  }
 
- if(sheet.can_present===true)intro.append(action(C('display'),()=>{room().catch(()=>message('denied'))}));
- intro.append(action(C('refresh'),()=>void load()));if(historyEnabled()&&!history)intro.append(text('p',C('historyDenied')));if(historyNotice){const n=text('p',historyNotice);n.setAttribute('role','status');intro.append(n)}host.append(intro);
- for(const row of sheet.rows.filter(r=>ringFilter===null||ringKey(r.ring)===ringFilter)){const box=text('article');box.className='kx-desk-bout';box.dataset.state=row.state;box.style.overflowWrap='anywhere';const top=flex(text('div'));const status=text('small',C(row.state));status.className='kx-desk-status';top.append(text('strong',row.orden>0?C('turn')+' '+row.orden:C('bout')),status);box.append(top,text('p',[row.category,row.ring].filter(Boolean).join(' · ')));
+ const headerActions=flex(text('div'));headerActions.className='kx-desk-header-actions';if(sheet.can_present===true)headerActions.append(action(C('display'),()=>{room().catch(()=>message('denied'))}));
+ headerActions.append(action(C('refresh'),()=>void load()));intro.append(headerActions);if(historyEnabled()&&!history)intro.append(text('p',C('historyDenied')));if(historyNotice){const n=text('p',historyNotice);n.setAttribute('role','status');intro.append(n)}host.append(intro);
+ for(const row of sheet.rows.filter(r=>ringFilter===null||ringKey(r.ring)===ringFilter)){const box=text('article');box.className='kx-desk-bout';box.dataset.state=row.state;box.style.overflowWrap='anywhere';const top=flex(text('div'));top.className='kx-desk-bout-head';const status=text('small',C(row.state));status.className='kx-desk-status';top.append(text('strong',row.orden>0?C('turn')+' '+row.orden:C('bout')),status);const meta=text('p',[row.category,row.ring].filter(Boolean).join(' · '));meta.className='kx-desk-bout-meta';box.append(top,meta);
  const corners=flex(text('div'));corners.className='kx-desk-corners';for(const [key,color] of [['red','#e34b58'],['blue','#6eafff']]){const g=text('div');g.style.cssText='flex:1;min-width:100px;border-top:3px solid '+color+';padding:10px;';g.className='kx-desk-corner '+key;g.append(text('small',C(key)),text('h3',row[key]||C(key)));corners.append(g);}box.append(corners);
  const canOperate=!ringMode()||row.can_operate===true;if(!canOperate)box.append(text('p',C('ringReadOnly')));
  if(canOperate&&row.state==='wait'){const start=action(C('start'),()=>void mutate(row,'start'));start.classList.add('kx-desk-start');box.append(start);}
  if(canOperate&&(row.state==='live'||row.state==='wait')){
  const controls=flex(text('div'));controls.className='kx-desk-actions';controls.append(action(C('clock'),async()=>{if(!current())return;try{const fresh=await call('list',ringFilter===null?{}:{ring:ringFilter});selectSheet(fresh);if(!sheet.rows.some(x=>x.id===row.id&&x.state===row.state&&x.revision===row.revision&&(!ringMode()||x.can_operate===true)))throw Error();const key=await timerScope(row);const m=await import('../ui/round-timer.js');if(current())await m.openRoundTimer({kind:'combat',scopeId:key,isCurrent:current});}catch{message('denied')}}));
  const select=text('select');select.setAttribute('aria-label',C('decision'));const none=text('option',C('decision'));none.value='';select.append(none);for(const k of ['red','blue','draw','no_decision']){const o=text('option',C(k));o.value=k;select.append(o);}const finish=action(C('finish'),()=>{if(select.value&&window.confirm(C('confirm')))void mutate(row,row.state==='wait'?'record':'finish',select.value)});finish.classList.add('kx-desk-finish');finish.disabled=true;select.addEventListener('change',()=>{finish.disabled=!select.value});controls.append(select,finish);box.append(controls);}
- if(row.state==='done'&&['red','blue','draw','no_decision'].includes(row.decision))box.append(text('p',C('recorded')+': '+C(row.decision)));
+ if(row.state==='done'&&['red','blue','draw','no_decision'].includes(row.decision)){const result=text('p',C('recorded')+': '+C(row.decision));result.className='kx-desk-recorded';box.append(result)}
  historyControls(row,box);host.append(box);}
  if(!sheet.rows.length)host.append(text('p',C('noBouts')));
  host.append(text('p',C('manage')));
