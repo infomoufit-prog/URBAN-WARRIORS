@@ -6520,11 +6520,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "3dce7d2e989c2755eed320c1484d1ed5ea1a55ccd4dcfe4f96b27832dbc2d713"
+      "sha256": "2670618e963675ae5fdf67a9200ef01b591167e945e37cd78256a683b0843dec"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "3dce7d2e989c2755eed320c1484d1ed5ea1a55ccd4dcfe4f96b27832dbc2d713"
+      "sha256": "2670618e963675ae5fdf67a9200ef01b591167e945e37cd78256a683b0843dec"
     }
   ]
 }

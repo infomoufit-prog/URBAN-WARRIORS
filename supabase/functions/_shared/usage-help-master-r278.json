@@ -665,7 +665,7 @@
         {
           "path": "web/js/ui/round-timer.js",
           "line": 51,
-          "sha256": "5c05b07b74bc0dcb1a5adeafe4cfd049ef628a6ffa9fac78892bfff25e2aa3ad"
+          "sha256": "0129cf5f2a9b0740d77d43c27570f7cd3b3a905a0a3111336f53f112cbb9f405"
         },
         {
           "path": "review/class-timer-routine/class-routine-review.sql",
@@ -4666,8 +4666,8 @@
       "prerequisites": [],
       "steps": [
         "En Inicio y en la portada sin cuenta, abre Temporizador gratuito. Elige Cronómetro, Asaltos, Tabata o Intervalos.",
-        "Ajusta asaltos, segundos de trabajo y descanso. Pulsa Iniciar, Pausar, Reanudar o Reiniciar. Pantalla grande amplía los dígitos.",
-        "En Opciones de sonido activa el sonido si lo deseas, selecciona campana, silbato, tono, aplausos o silencio por fase, volumen, cuenta atrás y vibración si el dispositivo lo permite.",
+        "Ajusta asaltos, segundos de trabajo y descanso. Pulsa Iniciar, Pausar, Reanudar o Reiniciar. Pantalla grande amplía los dígitos. Preparación de 0 a 60 segundos (3 por defecto) antes de entrenar; no consume tiempo de trabajo. Abre Series, repeticiones y enfriamiento para ajustar series, descanso entre series, objetivo de repeticiones (no conteo) y enfriamiento. Tiempo total incluye todas las fases. Guarda o abre hasta cuatro rutinas numeradas solo en este dispositivo; nunca inician solas.",
+        "Activa o silencia Aviso sonoro. En Opciones de sonido elige y escucha campana, silbato, tono, aplausos o silencio por fase (inicio, descanso, fin), volumen, avisos finales y vibración si el dispositivo lo permite. No se garantizan avisos con la aplicación oculta.",
         "En KOMBAX Events → Training Timer · uso libre puedes usar el mismo reloj, sin datos ni control del evento. En el chat de Assist pide abrir el temporizador o preparar tres asaltos de trabajo y descanso: abre el botón que muestra el chat, comprueba los valores y pulsa Iniciar.",
         "Durante el reloj, marca Mantener pantalla activa si tu dispositivo lo permite. Solo intenta mantener la pantalla encendida mientras corre el reloj; pausa, final, reinicio y cierre liberan el bloqueo. Si no está disponible o se oculta la aplicación, los avisos no están garantizados.",
         "En Inicio, la tarjeta KOMBAX Training Timer invita a «Empieza tu entrenamiento gratis». También en el perfil Competidor → Accesos directos, junto a Mi alimentación cuando está habilitada. El reloj sigue gratuito y no modifica datos de nutrición.",
@@ -4701,7 +4701,7 @@
         {
           "path": "web/js/ui/round-timer.js",
           "line": 23,
-          "sha256": "5c05b07b74bc0dcb1a5adeafe4cfd049ef628a6ffa9fac78892bfff25e2aa3ad"
+          "sha256": "0129cf5f2a9b0740d77d43c27570f7cd3b3a905a0a3111336f53f112cbb9f405"
         },
         {
           "path": "web/js/core/round-timer-wake-lock.js",
@@ -4731,7 +4731,7 @@
         {
           "path": "web/js/core/round-timer.js",
           "line": 47,
-          "sha256": "6f5b9b73e3b667b84fe4b4603fb0c7ae974428fbec303a39882b0eda5226ce7d"
+          "sha256": "d8ecf92a51828210ca96800d6ad14a863521fd72a659e60c1039d0c5c7b393fb"
         },
         {
           "path": "web/js/core/assist-context-route-guide.js",
