@@ -15,7 +15,7 @@ for(const width of [360,390,430,768,1280]){
   repos.platformAdmin.clientIncidents=async()=>[];repos.platformAdmin.profiles=async()=>[];repos.platformAdmin.deletionQueue=async()=>[];repos.platformAdmin.metrics=async()=>window.qa?.metricsUnavailable?null:metrics;repos.platformAdmin.ownerInsights=async()=>({ok:false});
   repos.platformAdmin.pilotMetrics=async()=>({ok:true,slots_total:4,slots_used:2,registration_open:false,phase:'DEMO',entities:[],members_active_total:116,members_linked_total:78});
   repos.platformAdmin.ownerAgentSnapshot=async()=>({ok:true,turns:[],reports:[],documents:[]});
-  window.qa={state,renderPlatformAdmin,renderPlatformAdminAccess,calls:0};backend.beginPlatformAdminAccess=async()=>{qa.calls++;throw Error('DEMO login denial')};
+  window.qa={state,renderPlatformAdmin,renderPlatformAdminAccess,calls:0};repos.platformAdmin.entities=async()=>[{id:'00000000-0000-4000-8000-000000000001',nombre:'DEMO Federación',entidad_tipo:'federacion'},{id:'00000000-0000-4000-8000-000000000002',nombre:'DEMO Marca',entidad_tipo:'marca'}];repos.commercial.context=async(type,id)=>({subject_type:type,subject_id:id,audience:id.endsWith('1')?'federation':'brand',plan_code:id.endsWith('1')?'federation_partner':'brand',billing_cycle:'annual',commerce_active:false,pending_plan_requests:[]});backend.beginPlatformAdminAccess=async()=>{qa.calls++;throw Error('DEMO login denial')};
   state.session={id:'qa-ordinary',scope:'kombax',rol:'kombax',platform_admin:false};await renderPlatformAdmin();
  });
  assert.equal(await page.locator('.kx-owner-section-nav').count(),0);
@@ -43,6 +43,10 @@ for(const width of [360,390,430,768,1280]){
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'overflow '+width+' '+group);
   if(out&&[390,1280].includes(width)&&['overview','intelligence'].includes(group)){await page.locator('.kx-owner-command-hero').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'owner-'+group+'-'+width+'.png')});}
  }
+
+ await page.locator('[data-owner-group="operations"]').click();await page.locator('.kx-owner-control-nav [data-owner-jump="owner-contracts"]').click();await page.waitForSelector('[data-dossier-list]');assert.match(await page.locator('#owner-contracts').innerText(),/72/);
+ await page.locator('[data-dossier-type]').selectOption('federation');await page.waitForSelector('[data-dossier-entity-select] option[value="00000000-0000-4000-8000-000000000001"]',{state:'attached'});await page.locator('[data-dossier-entity-select]').selectOption('00000000-0000-4000-8000-000000000001');await page.waitForSelector('[data-entity-open]');assert.match(await page.locator('[data-dossier-context]').innerText(),/federation partner/);await page.locator('[data-dossier-tab="actions"]').click();assert.ok(await page.locator('[data-dossier-list] article').count());assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'dossier overflow '+width);await page.locator('[data-dossier-tab="gates"]').click();assert.match(await page.locator('[data-dossier-list]').innerText(),/técnicos/);
+ if(out&&[390,1280].includes(width)){await page.locator('[data-dossier-tab="capabilities"]').click();await page.locator('#owner-contracts').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'owner-contracts-real-'+width+'.png')});}
  await page.locator('[data-owner-group="intelligence"]').click();await page.locator('.kx-owner-control-nav [data-owner-jump="owner-analytics"]').click();await page.locator('#kx-owner-brief-pdf').click();await page.waitForSelector('.kx-private-pdf-viewer a[download]:visible',{timeout:15000});
  assert.ok(await page.locator('.kx-private-pdf-viewer a[download]').getAttribute('href').then(v=>v.startsWith('blob:')));
  await page.locator('#modal-close').click();assert.equal(await page.locator('.kx-private-pdf-viewer').count(),0);
