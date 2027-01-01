@@ -7,9 +7,11 @@ export async function cached(key,loader,{ttl=15000,force=false}={}){
   if(!force&&current?.promise)return current.promise;
   const started=performance.now();
   const promise=Promise.resolve().then(loader).then(value=>{
-    entries.set(key,{value,expires:Date.now()+Math.max(0,Number(ttl)||0)});
+    // Invalidation or a force/new optimistic value may supersede this request.
+    // The old request must not repopulate the cache or erase its newer result.
+    if(entries.get(key)?.promise===promise)entries.set(key,{value,expires:Date.now()+Math.max(0,Number(ttl)||0)});
     recordMetric(key,performance.now()-started,true);return value;
-  }).catch(error=>{entries.delete(key);recordMetric(key,performance.now()-started,false);throw error;});
+  }).catch(error=>{if(entries.get(key)?.promise===promise)entries.delete(key);recordMetric(key,performance.now()-started,false);throw error;});
   entries.set(key,{promise,expires:0,value:current?.value});
   return promise;
 }

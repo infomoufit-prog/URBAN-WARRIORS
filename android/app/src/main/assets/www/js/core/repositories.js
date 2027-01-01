@@ -2,9 +2,9 @@ import {saveInternalEventScoped,mutateInternalEventScoped} from './event-model-r
 import {showcaseInquiryScopedRpc} from './showcase-inquiry-rpc.js';
 import {showcaseDraftScopedRpc} from './showcase-draft-scoped-rpc.js';
 import {inspectMigrationFiles} from './assist-attachments.js';
-import { backend } from './backend.js';
+import { backend,client } from './backend.js';
 import {supportPrivacyScopedRpc} from './support-privacy-rpc.js';
-import {accountContextKey} from './account-context.js';
+import {accountContextKey,accountContextChanged,createContextClock} from './account-context.js';
 import {approvedPortalIds,scopedPortalMembers} from './private-membership-context.js';
 import { getLocale } from '../i18n/index.js';
 import {profileEditorCopy} from '../i18n/profile-editor-copy.js';
@@ -52,7 +52,26 @@ async function calendarRange(start,end,columns='*',groupFilter=''){
 }
 async function mutation(op,payload,options){const out=await backend.mutate(op,payload,options);invalidateCache(`${session()?.club_id||'public'}:${session()?.id||'anonymous'}:`);return out}
 const privateEventMutation=(op,payload,scope)=>scope?mutateInternalEventScoped(op,payload,scope).then(out=>{invalidateCache(scope.clubId+':'+scope.actorId+':');return out;}):mutation(op,payload);
-const cachedRead=(suffix,loader,ttl=45000,force=false)=>cached(tenantKey(session(),suffix),loader,{ttl,force});
+// The cache belongs to the exact authenticated account and selected role. The
+// generation is opaque; it changes even for A -> B -> A and old entries are
+// removed. Preserve the club:user prefix used by explicit mutation invalidation.
+const repoCacheClock=createContextClock(()=>JSON.stringify([accountContextKey(session()),client.session?.user?.id||null]));
+let repoCacheTicket=repoCacheClock.snapshot();
+function syncRepoCache(){
+ const ticket=repoCacheClock.snapshot();
+ if(ticket.key!==repoCacheTicket.key||ticket.generation!==repoCacheTicket.generation){invalidateCache();repoCacheTicket=ticket;}
+ return ticket;
+}
+if(typeof window!=='undefined')window.addEventListener(accountContextChanged,()=>{repoCacheClock.invalidate();syncRepoCache();});
+function captureRepoCache(){
+ const ticket=syncRepoCache(),actor=session(),auth=client.session?.user?.id,prefix=tenantKey(actor,'scope:'+ticket.generation+':');
+ const current=()=>session()===actor&&(!auth||auth===actor?.id)&&repoCacheClock.current(ticket);
+ return {actor,key:suffix=>prefix+suffix,current,assert(){if(!current())throw Error('KOMBAX_CONTEXT_CHANGED');}};
+}
+function scopedCachedRead(scope,suffix,loader,ttl,force){
+ scope.assert();return cached(scope.key(suffix),async()=>{scope.assert();const value=await loader();scope.assert();return value;},{ttl,force}).then(value=>{scope.assert();return value;});
+}
+const cachedRead=(suffix,loader,ttl=45000,force=false)=>scopedCachedRead(captureRepoCache(),suffix,loader,ttl,force);
 async function enrichEventTicketing(rows=[]){
   const list=Array.isArray(rows)?rows:[];const ids=[...new Set(list.map(x=>x?.id).filter(Boolean))];if(!ids.length)return list;
   try{
@@ -108,7 +127,7 @@ async function removeOwnedShowcaseImages(urls=[]){
   }
   return removed;
 }
-const notificationKey=(limit=120)=>tenantKey(session(),`notifications:${Math.min(300,Math.max(20,Number(limit)||120))}`);
+const notificationSuffix=(limit=120)=>`notifications:${Math.min(300,Math.max(20,Number(limit)||120))}`;
 // Compatibilidad de regresión: app_kombax_social_mutate_v067 queda solo como marcador histórico; runtime 20.045 usa v083.
 async function kombaxSocialMutation(operation,payload={}){
   const requestId=crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -441,15 +460,16 @@ async function uploadKombaxVerificationDocument(applicationId,kind,file){
   catch(error){await backend.remove('kombax-verification-docs',path).catch(()=>{});throw error;}
 }
 async function notificationList(limit=120,{force=false}={}){
-  const safeLimit=Math.min(300,Math.max(20,Number(limit)||120));
-  return cached(notificationKey(safeLimit),async()=>{
+  const safeLimit=Math.min(300,Math.max(20,Number(limit)||120)),scope=captureRepoCache(),actor=scope.actor;
+  const readCenter=name=>{scope.assert();return backend.readRpc(name,{p_club_id:actor?.club_id,p_limit:safeLimit});};
+  return scopedCachedRead(scope,notificationSuffix(safeLimit),async()=>{
     try{
-      const rows=await rpcWithFallback(()=>backend.readRpc('app_notificaciones_centro_v133',{p_club_id:session()?.club_id,p_limit:safeLimit}),()=>backend.readRpc('app_notificaciones_centro_v037',{p_club_id:session()?.club_id,p_limit:safeLimit}),'app_notificaciones_centro_v133');
+      const rows=await rpcWithFallback(()=>readCenter('app_notificaciones_centro_v133'),()=>readCenter('app_notificaciones_centro_v037'),'app_notificaciones_centro_v133');scope.assert();
       if(Array.isArray(rows))return rows;
     }catch(error){
-      if(!/app_notificaciones_centro_v133|app_notificaciones_centro_v037|404|schema cache|could not find/i.test(String(error?.message||'')))console.warn('Centro de notificaciones optimizado:',error);
+      scope.assert();if(!/app_notificaciones_centro_v133|app_notificaciones_centro_v037|404|schema cache|could not find/i.test(String(error?.message||'')))console.warn('Centro de notificaciones optimizado:',error);
     }
-    const [items,reads,actionRows]=await Promise.all([
+    scope.assert();const [items,reads,actionRows]=await Promise.all([
       read('notificaciones',`select=*&${filterClub()}&ciclo_estado=eq.activo&order=creado_en.desc&limit=${safeLimit}`),
       session()?.id?read('notificaciones_lecturas',`select=notificacion_id,leida_en&perfil_id=eq.${enc(session().id)}&limit=${Math.min(600,Math.max(100,safeLimit*2))}`).catch(()=>[]):Promise.resolve([]),
       session()?.club_id?backend.readRpc('app_notificaciones_accionables_v034',{p_club_id:session().club_id}).catch(()=>[]):Promise.resolve([])
@@ -458,19 +478,19 @@ async function notificationList(limit=120,{force=false}={}){
     const readAt=new Map((reads||[]).map(x=>[x.notificacion_id,x.leida_en]));
     const actionMap=new Map((actionRows||[]).map(x=>[x.notificacion_id,x.requiere_accion===true]));
     return (items||[]).map(n=>({...n,requiere_accion:actionMap.get(n.id)===true,leida:Boolean(n.leida)||sharedRead.has(n.id),leida_en:n.leida_en||(sharedRead.has(n.id)?readAt.get(n.id):null)}));
-  },{ttl:12000,force});
+  },12000,force);
 }
 
 async function optimisticNotificationMutation(operation,payload,predicate){
-  const key=notificationKey(300);const current=peekCache(key)||await notificationList(300);
+  const scope=captureRepoCache(),key=scope.key(notificationSuffix(300));const current=peekCache(key)||await notificationList(300);scope.assert();
   const previous=current.map(item=>({...item}));const now=new Date().toISOString();
   const optimistic=current.map(item=>predicate(item)?{...item,leida:true,leida_en:item.leida_en||now}:item);
   cacheValue(key,optimistic,12000);window.dispatchEvent(new CustomEvent('uw-notifications-changed',{detail:{optimistic:true}}));
   try{
-    const out=await backend.mutate(operation,{...payload,club_id:session()?.club_id});
-    await notificationList(300,{force:true});window.dispatchEvent(new CustomEvent('uw-notifications-changed',{detail:{persisted:true}}));return out;
+    scope.assert();const out=await backend.mutate(operation,{...payload,club_id:scope.actor?.club_id});scope.assert();
+    await notificationList(300,{force:true});scope.assert();window.dispatchEvent(new CustomEvent('uw-notifications-changed',{detail:{persisted:true}}));return out;
   }catch(error){
-    cacheValue(key,previous,12000);window.dispatchEvent(new CustomEvent('uw-notifications-changed',{detail:{rollback:true}}));throw error;
+    if(scope.current()){cacheValue(key,previous,12000);window.dispatchEvent(new CustomEvent('uw-notifications-changed',{detail:{rollback:true}}));}throw error;
   }
 }
 
@@ -478,7 +498,7 @@ export const repos={
   dashboard:{
     async load(){
       return cachedRead('dashboard:load',async()=>{
-        const c=session()?.club_id; const q=`club_id=eq.${enc(c)}`;const clock=localAttendanceClock(),day=clock.slice(0,10),time=clock.slice(11);const sessionColumns='id,grupo_id,fecha,hora_inicio,hora_fin,estado,monitor_nombre';
+        const c=session()?.club_id; const q=`club_id=eq.${enc(c)}`;const clock=localAttendanceClock(),day=clock.slice(0,10),time=clock.slice(11);const sessionColumns=['id','grupo_id','fecha','hora_inicio','hora_fin','estado','monitor_nombre'].join(',');
         const safe=async(table,query)=>{try{return await read(table,query)}catch{return[]}};
         const [groups,members,fees,sessions,notificationSummary,pre,payments,enrollments]=await Promise.all([
           safe('grupos',`select=id,nombre,disciplina_id,activo,plazas,monitor_nombre,monitor_principal_id&${q}`),(session()?.rol==='monitor'?backend.readRpc('app_kombax_mis_alumnos_v057',{p_club_id:c}).catch(()=>[]):safe('socios',`select=id,nombre,apellidos,estado&${q}`)),
@@ -751,7 +771,7 @@ export const repos={
     review:(notificacion_id)=>optimisticNotificationMutation('notificacion.revisar',{notificacion_id},n=>n.id===notificacion_id),
     markGroup:(tipo)=>optimisticNotificationMutation('notificacion.leer_grupo',{tipo},n=>n.tipo===tipo&&n.requiere_accion!==true),
     markInformative:()=>optimisticNotificationMutation('notificacion.leer_todas',{},n=>n.requiere_accion!==true),
-    invalidate:()=>invalidateCache(tenantKey(session(),'notifications:')),
+    invalidate:()=>invalidateCache(captureRepoCache().key('notifications:')),
     // Mi club no ofrece opt-out por categoría. Esta operación existe solo para
     // mantener el contrato RC10 y reestablece siempre las cuatro categorías a true.
     enforceClubPush:()=>mutation('notificaciones.preferencias',{push_general:true,push_finanzas:true,push_sesiones:true,push_comunidad:true}),

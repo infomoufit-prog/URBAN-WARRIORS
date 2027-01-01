@@ -2,6 +2,7 @@ import {openRoundTimer,roundTimerDashboardMarkup} from '../ui/round-timer.js';
 import {timerCopy as TimerCopy} from '../i18n/round-timer-copy.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
+import {accountContextKey} from '../core/account-context.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {mountManualFinanceProjection} from './manual-finance-projection.js';
 import { accessCopy } from '../i18n/r281-access-copy.js';
@@ -22,9 +23,12 @@ const bind=(selector,fn)=>document.querySelectorAll(selector).forEach(el=>el.add
 let disposeDashboardManualProjection=()=>{};
 export async function renderDashboard({onNavigate=null,allowedRoutes=[]}={}){
   disposeDashboardManualProjection();disposeDashboardManualProjection=()=>{};
+  const dashboardSession=state.session,context=accountContextKey(dashboardSession),route=state.route;
   setMainHtml(`<div class="loading-card">${esc(t('admin.dashboard.loading'))}</div>`);
+  const loading=document.querySelector('#main-view .loading-card');
+  const currentDashboard=()=>state.session===dashboardSession&&accountContextKey(state.session)===context&&state.route===route&&!!loading?.isConnected;
   try{
-    const dashboardSession=state.session;const role=dashboardSession?.rol;const d=await repos.dashboard.load();if(state.session!==dashboardSession)return;const clock=localAttendanceClock(),today=clock.slice(0,10);
+    const role=dashboardSession?.rol;const d=await repos.dashboard.load();if(!currentDashboard())return;const clock=localAttendanceClock(),today=clock.slice(0,10);
     const activeMembers=d.members.filter(x=>x.estado==='activo');const activeGroups=d.groups.filter(x=>x.activo);const pendingFees=d.fees.filter(x=>['pendiente','vencida','parcialmente_pagada'].includes(x.estado));const overdue=d.fees.filter(x=>x.estado==='vencida');
     const pendingAmount=pendingFees.reduce((sum,x)=>sum+Number(x.importe||0),0);const future=upcomingCalendarSessions(d.sessions,clock);
     const unreadCount=Number(d.notificationSummary?.club_unread_items||0);const pendingPre=d.pre.filter(x=>['enviada','en_revision','pendiente_documentacion','lista_espera'].includes(x.estado));const pendingPayments=d.payments.filter(x=>x.estado_validacion==='pendiente');
@@ -87,7 +91,7 @@ export async function renderDashboard({onNavigate=null,allowedRoutes=[]}={}){
       document.querySelector('#main-view [data-kx-migration-assist]')?.addEventListener('click',openMigrationPreparation);
     }
     document.querySelectorAll('#main-view [data-nav]').forEach(b=>b.addEventListener('click',()=>(document.querySelector(`.nav-item[data-nav="${b.dataset.nav}"]`)??document.querySelector(`.bottom-nav [data-nav="${b.dataset.nav}"]`))?.click()));
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Inicio')} ${empty('No se pudo cargar el panel',humanError(e))}`)}
+  }catch(e){if(!currentDashboard()||e?.message==='KOMBAX_CONTEXT_CHANGED')return;setError(e);setMainHtml(`${pageHeader('Inicio')} ${empty('No se pudo cargar el panel',humanError(e))}`)}
 }
 
 function disciplineFields(){return [

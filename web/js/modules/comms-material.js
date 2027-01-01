@@ -8,7 +8,7 @@ import {openClubCounterSales} from './club-counter-sales.js';
 import {productViewToolbar,bindProductView} from '../ui/product-catalog-view.js';
 import { repos } from '../core/repositories.js';
 import { state } from '../core/state.js';
-import {accountContextKey,accountContextChanged} from '../core/account-context.js';
+import {accountContextKey,accountContextChanged,createContextClock} from '../core/account-context.js';
 import {creationScope,sameCreationScope} from '../core/assist-actions.js';
 import {assistActionCopy as actionCopy} from '../i18n/assist-actions-copy.js';
 import { has } from '../core/permissions.js';
@@ -199,10 +199,16 @@ const notificationRoute=(route)=>({fees:'finance',materials:'material',home:'das
 const SYSTEM_NOTIFICATION_TYPES=new Set(['clase','cuota','aviso_cobro','pago','validacion_pago','recibo','reserva_sesion','sesion_cambio']);
 const localizedNotificationCopy=(n)=>SYSTEM_NOTIFICATION_TYPES.has(String(n?.tipo||''))?{title:localizeSystemText(n?.titulo||''),body:localizeSystemText(n?.cuerpo||'')}:{title:n?.titulo||'',body:n?.cuerpo||''};
 
+const notificationScopeClock=createContextClock(()=>accountContextKey(state.session,client.session?.user?.id));
+if(typeof window!=='undefined')window.addEventListener(accountContextChanged,()=>notificationScopeClock.invalidate());
 export async function renderNotifications(){
+  const notificationSession=state.session,ticket=notificationScopeClock.snapshot(),route=state.route;
+  const currentScope=()=>state.session===notificationSession&&notificationScopeClock.current(ticket)&&state.route===route;
   setMainHtml('<div class="loading-card">Cargando notificaciones…</div>');
+  const loading=document.querySelector('#main-view .loading-card');
+  const currentNotifications=()=>currentScope()&&!!loading?.isConnected;
   try{
-    const items=await repos.notifications.list({limit:notificationLimit});
+    const items=await repos.notifications.list({limit:notificationLimit});if(!currentNotifications())return;
     const nativePush=Boolean(window.UrbanWarriorsNative?.getNotificationPermissionState);
     const permissionState=nativePush?String(window.UrbanWarriorsNative.getNotificationPermissionState()||'prompt'):'unavailable';
     const pushAction=nativePush?`<button class="btn btn-ghost" id="notification-permission">${permissionState==='granted'?'Notificaciones activadas':permissionState==='settings'||permissionState==='rationale'?'Abrir ajustes de notificaciones':'Activar notificaciones'}</button>`:'';
@@ -228,15 +234,17 @@ export async function renderNotifications(){
     }).join('');
     const unread=items.filter(n=>!n.leida).length;const actionUnread=items.filter(n=>!n.leida&&n.requiere_accion===true).length;const informativeUnread=items.filter(n=>!n.leida&&n.requiere_accion!==true).length;
     setMainHtml(`${pageHeader('Notificaciones','Limpia avisos informativos sin perder tareas pendientes',`${pushAction}${informativeUnread?'<button class="btn btn-primary" id="mark-all-read">Marcar informativas como leídas</button>':''}`,'Cuenta')}<div class="metrics"><div class="metric"><span>Sin leer</span><strong>${unread}</strong><small>${informativeUnread} informativas</small></div><div class="metric"><span>Sin leer que requieren acción</span><strong>${actionUnread}</strong><small>se mantienen hasta resolver la tarea</small></div><div class="metric"><span>Grupos</span><strong>${grouped.size}</strong><small>categorías activas</small></div></div>${actionUnread?'<div class="alert alert-warning notification-action-note"><strong>Hay tareas pendientes</strong><span>“Marcar informativas como leídas” nunca oculta estas tareas. Abre “Revisar” y resuélvelas en su apartado para cerrarlas.</span></div>':''}<div class="notification-groups">${groupCards||empty('Sin notificaciones')}</div>${items.length>=notificationLimit&&notificationLimit<300?'<div class="load-more-wrap"><button class="btn btn-ghost" id="load-more-notifications">Cargar avisos anteriores</button></div>':''}<p class="muted" style="margin-top:14px">El centro carga el historial de forma progresiva. Los avisos antiguos no se descargan todos de golpe.</p>`);
-    const pushAccount=client.session?.user?.id;
+    const pushAccount=client.session?.user?.id,view=document.querySelector('.notification-groups');
+    const currentView=()=>currentScope()&&!!view?.isConnected;
+    const runNotificationAction=async(action,success)=>{if(!currentView())return;let pending;try{pending=Promise.resolve(action()).then(value=>({value}),error=>({error}));}catch(error){pending=Promise.resolve({error});}await renderNotifications();const result=await pending;if(!currentScope())return;if(result.error){if(result.error.message!=='KOMBAX_CONTEXT_CHANGED')setError(result.error);}else toast(success(result.value));if(currentScope())await renderNotifications();};
     const pushHost=document.createElement('div');
     document.querySelector('.notification-groups')?.before(pushHost);
-    void mountWebPushSettings(pushHost,{nativeAction:false,account:pushAccount,rpc:(name,args)=>client.rpc(name,args),locale:getLocale(),current:()=>!!pushAccount&&client.session?.user?.id===pushAccount&&!state.session?.support_mode&&pushHost.isConnected});
-    bind('.mark-read',async(id,el)=>{el.disabled=true;const pending=repos.notifications.markRead(id);await renderNotifications();try{await pending;toast('Notificación leída y guardada');await renderNotifications();}catch(e){setError(e);await renderNotifications();}});
-    document.getElementById('mark-all-read')?.addEventListener('click',async()=>{const pending=repos.notifications.markInformative();await renderNotifications();try{const out=await pending;toast(`${Number(out?.marcadas_informativas??informativeUnread)} avisos informativos marcados como leídos`);await renderNotifications();}catch(e){setError(e);await renderNotifications();}});
-    document.querySelectorAll('.mark-group').forEach(b=>b.addEventListener('click',async()=>{const cat=b.dataset.category;const group=[...grouped.values()].find(g=>g.key===cat);const types=[...new Set((group?.items||[]).filter(n=>!n.leida&&n.requiere_accion!==true).map(n=>n.tipo))];const pending=Promise.all(types.map(t=>repos.notifications.markGroup(t)));await renderNotifications();try{await pending;toast('Avisos informativos del grupo marcados como leídos');await renderNotifications();}catch(e){setError(e);await renderNotifications();}}));
-    document.querySelectorAll('.review-notification').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;b.disabled=true;const route=notificationRoute(b.dataset.route);if(location.hash!==`#${route}`)location.hash=`#${route}`;else window.dispatchEvent(new HashChangeEvent('hashchange'));}));
-    document.getElementById('load-more-notifications')?.addEventListener('click',()=>{notificationLimit=Math.min(300,notificationLimit+80);repos.notifications.invalidate();renderNotifications();});
-    document.getElementById('notification-permission')?.addEventListener('click',()=>{try{if(permissionState==='granted'||permissionState==='settings'||permissionState==='rationale'){window.UrbanWarriorsNative.openNotificationSettings();toast('Revisa el permiso global de KOMBAX en Ajustes');}else{window.UrbanWarriorsNative.requestNotifications();toast('Android mostrará la solicitud oficial de notificaciones');}setTimeout(()=>renderNotifications(),900);}catch(e){setError(e)}});
-  }catch(e){setError(e);setMainHtml(`${pageHeader('Notificaciones')} ${empty('No se pudieron cargar las notificaciones',humanError(e))}`)}
+    void mountWebPushSettings(pushHost,{nativeAction:false,account:pushAccount,rpc:(name,args)=>client.rpc(name,args),locale:getLocale(),current:()=>currentView()&&!!pushAccount&&client.session?.user?.id===pushAccount&&!state.session?.support_mode&&pushHost.isConnected});
+    bind('.mark-read',async(id,el)=>{if(!currentView())return;el.disabled=true;await runNotificationAction(()=>repos.notifications.markRead(id),()=> 'Notificación leída y guardada');});
+    document.getElementById('mark-all-read')?.addEventListener('click',()=>runNotificationAction(()=>repos.notifications.markInformative(),out=>`${Number(out?.marcadas_informativas??informativeUnread)} avisos informativos marcados como leídos`));
+    document.querySelectorAll('.mark-group').forEach(b=>b.addEventListener('click',async()=>{const cat=b.dataset.category;const group=[...grouped.values()].find(g=>g.key===cat);const types=[...new Set((group?.items||[]).filter(n=>!n.leida&&n.requiere_accion!==true).map(n=>n.tipo))];await runNotificationAction(()=>Promise.all(types.map(t=>repos.notifications.markGroup(t))),()=> 'Avisos informativos del grupo marcados como leídos');}));
+    document.querySelectorAll('.review-notification').forEach(b=>b.addEventListener('click',()=>{if(!currentView()||b.disabled)return;b.disabled=true;const route=notificationRoute(b.dataset.route);if(location.hash!==`#${route}`)location.hash=`#${route}`;else window.dispatchEvent(new HashChangeEvent('hashchange'));}));
+    document.getElementById('load-more-notifications')?.addEventListener('click',()=>{if(!currentView())return;notificationLimit=Math.min(300,notificationLimit+80);repos.notifications.invalidate();renderNotifications();});
+    document.getElementById('notification-permission')?.addEventListener('click',()=>{if(!currentView())return;try{if(permissionState==='granted'||permissionState==='settings'||permissionState==='rationale'){window.UrbanWarriorsNative.openNotificationSettings();toast('Revisa el permiso global de KOMBAX en Ajustes');}else{window.UrbanWarriorsNative.requestNotifications();toast('Android mostrará la solicitud oficial de notificaciones');}setTimeout(()=>{if(currentView())renderNotifications();},900);}catch(e){setError(e)}});
+  }catch(e){if(!currentNotifications()||e?.message==='KOMBAX_CONTEXT_CHANGED')return;setError(e);setMainHtml(`${pageHeader('Notificaciones')} ${empty('No se pudieron cargar las notificaciones',humanError(e))}`)}
 }
