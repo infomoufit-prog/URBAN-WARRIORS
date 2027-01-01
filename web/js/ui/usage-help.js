@@ -324,8 +324,12 @@ function localReply(text,topics){
  relatedGuide(reply,[topic,...topics.slice(1)]);
 }
 async function loadGuideCatalog(){
- let response=await fetch(new URL('../../assets/guides/usage-help-master-r278.json?v=r278',import.meta.url));
- if(!response.ok)response=await fetch(new URL('../../assets/guides/usage-help-r272.json?v=r275-natural',import.meta.url));
+ // The previous PWA worker may still control this page during release activation.
+ // Give each public guide an exact build URL so it cannot return the old catalog.
+ const build=String(window.UW_CONFIG?.release?.build||'');
+ const guideUrl=path=>{const url=new URL(path,import.meta.url);if(/^\d{1,10}$/.test(build))url.searchParams.set('build',build);return url;};
+ let response=await fetch(guideUrl('../../assets/guides/usage-help-master-r278.json?v=r278'));
+ if(!response.ok)response=await fetch(guideUrl('../../assets/guides/usage-help-r272.json?v=r275-natural'));
  if(!response.ok)throw Error('guide_unavailable');return (await response.json()).guides;
 }
 function clearPendingManagement(){managementRevision++;if(managementOffer){managementOffer.querySelectorAll('button').forEach(button=>button.disabled=true);managementOffer=null;}}
