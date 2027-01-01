@@ -10,6 +10,7 @@ import {clubCardCopy} from '../i18n/club-card-copy.js';
 import {clubCardPortal} from '../core/club-card-model.js';
 import {releaseReady} from '../core/release-readiness.js';
 import {customClassName,customClassSummary} from '../core/custom-class-model.js';
+import {customClassCopy} from '../i18n/custom-class-copy.js';
 import {openCustomClassDetail,customClassViewButton} from '../ui/custom-class.js';
 import {portalLocalDateTime,portalSessionPhase} from '../core/portal-session-display.js';
 import { t } from '../i18n/index.js';
@@ -32,7 +33,7 @@ import {nutritionCopy as NC} from '../i18n/nutrition-copy-20236.js';
 import {bindEnrollmentGroups,validateEnrollmentSelection} from '../core/member-enrollment.js';
 
 const DAYS=['','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-let portalWeekOffset=0;
+let portalWeekOffset=0,portalWeekScope='';
 const portalWeekTitle=(offset,start,end)=>offset===0?'Esta semana':offset===1?'Semana siguiente':offset===-1?'Semana anterior':`${dateFmt(start)} – ${dateFmt(end)}`;
 function socialGeneralCardHtml(status){
   if(!status)return '';
@@ -79,17 +80,18 @@ async function loadPortalBase(guard){
   const [enrollments,disciplines,grades,groups]=await Promise.all([repos.portal.enrollments({socioIds}),repos.catalog.disciplines(),repos.catalog.grades(),repos.groups.list()]);
   const member=activeMember(members,guard);return {members,member,socioIds,enrollments,disciplines,grades,groups};
 }
+const portalGroupIds=base=>base.member?[...new Set(base.enrollments.filter(x=>x.socio_id===base.member.id&&x.activa&&x.grupo_id).map(x=>x.grupo_id))]:[];
 async function loadPortalDashboard(guard){
   const base=await loadPortalBase(guard);guard.assert();
-  const [sessions,reservations,rawProgress,fees,graduations,summaryRows]=await Promise.all([repos.portal.sessions(),repos.portal.reservations({socioIds:base.socioIds}),repos.progress.list(),repos.portal.fees({socioIds:base.socioIds}),repos.portal.graduations({socioIds:base.socioIds}),repos.notifications.headerSummary().catch(()=>[])]);
+  const [sessions,reservations,rawProgress,fees,graduations,summaryRows]=await Promise.all([repos.portal.sessions({groupIds:portalGroupIds(base)}),repos.portal.reservations({socioIds:base.socioIds}),repos.progress.list(),repos.portal.fees({socioIds:base.socioIds}),repos.portal.graduations({socioIds:base.socioIds}),repos.notifications.headerSummary().catch(()=>[])]);
   const allowed=new Set(base.socioIds.map(String));
   const progressRows=(rawProgress||[]).filter(x=>allowed.has(String(x.socio_id)));
   const notificationSummary=Array.isArray(summaryRows)?(summaryRows[0]||{}):(summaryRows||{});
   return {...base,sessions,reservations,progressRows,fees,graduations,notificationSummary};
 }
-async function loadPortalSchedule(guard){
+async function loadPortalSchedule(guard,range){
   const base=await loadPortalBase(guard);guard.assert();
-  const [schedules,sessions,reservations]=await Promise.all([repos.portal.schedules(),repos.portal.sessions(),repos.portal.reservations({socioIds:base.socioIds})]);
+  const [schedules,sessions,reservations]=await Promise.all([repos.portal.schedules(),repos.portal.sessions({range,groupIds:portalGroupIds(base)}),repos.portal.reservations({socioIds:base.socioIds})]);
   return {...base,schedules,sessions,reservations};
 }
 async function loadPortalProfile(guard){
@@ -125,7 +127,7 @@ export async function renderPortalDashboard(){
       <div style="height:18px"></div>
       ${card('Acciones rápidas',`<div class="action-grid"><button class="action-tile" data-action="portal-checkin"><span>${icon('checkCircle')}</span><strong>Registrar acceso</strong><small>Check-in para una clase de hoy</small></button><button class="action-tile" data-nav="finance"><span>${icon('wallet')}</span><strong>Informar un pago</strong><small>Cuotas y justificantes</small></button><button class="action-tile" data-nav="material"><span>${icon('package')}</span><strong>Solicitar material</strong><small>Catálogo y pedidos</small></button><button class="action-tile" data-nav="requests"><span>${icon('plus')}</span><strong>Nueva solicitud</strong><small>Otro deporte, grupo o menor</small></button><button class="action-tile" data-nav="communications"><span>${icon('megaphone')}</span><strong>Comunicaciones</strong><small>Noticias y eventos del club</small></button><button class="action-tile" data-nav="profile"><span>${icon('chart')}</span><strong>Mi perfil</strong><small>Perfil KOMBAX y progreso privado</small></button></div>`)}
       <div class="grid-2">${card('Progreso',`<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:10px"><div><small class="muted">ASISTENCIA</small><div style="font-size:30px;font-weight:900;margin-top:5px">${pct}%</div></div><div style="text-align:right"><small class="muted">${present} presentes de ${total}</small></div></div>${progress(pct)}<div class="timeline" style="margin-top:20px">${d.graduations.filter(x=>x.socio_id===d.member.id).slice(0,4).map(g=>`<div class="timeline-item"><strong>Graduación · ${esc(d.grades.find(x=>x.id===g.grado_id)?.nombre||'Nuevo grado')}</strong><small>${dateFmt(g.fecha)}</small></div>`).join('')||'<div class="timeline-item"><strong>Tu evolución empieza aquí</strong><small>Las graduaciones aparecerán en este espacio.</small></div>'}</div>`)}
-      ${card('Próxima actividad',ns?quickRow(icon('clock'),rel.group?.nombre||'Clase',`${dateFmt(ns.fecha)} · ${String(ns.hora_inicio||'').slice(0,5)}${ns.hora_fin?`–${String(ns.hora_fin).slice(0,5)}`:''}`,(()=>{const r=d.reservations.find(x=>x.sesion_id===ns.id&&x.socio_id===d.member.id);const reservation=r?.estado==='confirmada'?`${badge('Asistencia confirmada','ok')}<button class="btn btn-ghost btn-sm" data-action="portal-cancel-next" data-id="${esc(ns.id)}">Cancelar asistencia</button>`:`<button class="btn btn-primary btn-sm" data-action="portal-reserve-next" data-id="${esc(ns.id)}">Confirmar asistencia</button>`;const checkin=String(ns.fecha)===isoDate()?'<button class="btn btn-ghost btn-sm" data-action="portal-checkin">Check-in</button>':'';return `<div class="row-actions">${reservation}${checkin}</div>`;})()):empty('Sin clases próximas','Cuando haya una sesión programada para tus grupos aparecerá aquí.'))}</div>`);
+      ${card('Próxima actividad',ns?quickRow(icon('clock'),customClassName(ns,d.groups.find(g=>g.id===ns.grupo_id)?.nombre||'Clase'),`${dateFmt(ns.fecha)} · ${String(ns.hora_inicio||'').slice(0,5)}${ns.hora_fin?`–${String(ns.hora_fin).slice(0,5)}`:''}`,(()=>{const r=d.reservations.find(x=>x.sesion_id===ns.id&&x.socio_id===d.member.id);const reservation=r?.estado==='confirmada'?`${badge('Asistencia confirmada','ok')}<button class="btn btn-ghost btn-sm" data-action="portal-cancel-next" data-id="${esc(ns.id)}">Cancelar asistencia</button>`:`<button class="btn btn-primary btn-sm" data-action="portal-reserve-next" data-id="${esc(ns.id)}">Confirmar asistencia</button>`;const checkin=String(ns.fecha)===isoDate()?'<button class="btn btn-ghost btn-sm" data-action="portal-checkin">Check-in</button>':'';return `<div class="row-actions">${reservation}${checkin}</div>`;})()):empty('Sin clases próximas','Cuando haya una sesión programada para tus grupos aparecerá aquí.'))}</div>`);
     memberBind(d.members,renderPortalDashboard);bindInternalNav();document.querySelectorAll('[data-action="portal-checkin"]').forEach(b=>b.addEventListener('click',()=>openCheckin(d,d.member)));
     document.querySelector('[data-action="portal-reserve-next"]')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{assertMember();await repos.portal.reserveSession(b.dataset.id,d.member.id);toast('Asistencia confirmada');await renderPortalDashboard();}catch(error){setError(error);b.disabled=false;}});
     document.querySelector('[data-action="portal-cancel-next"]')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{assertMember();await repos.portal.cancelSessionReservation(b.dataset.id,d.member.id);toast('Asistencia cancelada');await renderPortalDashboard();}catch(error){setError(error);b.disabled=false;}});
@@ -144,13 +146,14 @@ export async function renderPortalSchedule(){
   setMainHtml('<div class="loading-card">Cargando horarios…</div>');
   const guard=portalLoadingGuard();
   try{
-    const d=await loadPortalSchedule(guard);guard.assert();if(!d.member){setMainHtml(`${pageHeader('Horarios')} ${empty('Sin alumno vinculado')}`);return;}
+    const scope=portalScope();if(scope!==portalWeekScope){portalWeekScope=scope;portalWeekOffset=0;}
+    const range=weekRange(portalWeekOffset);const d=await loadPortalSchedule(guard,range);guard.assert();if(!d.member){setMainHtml(`${pageHeader('Horarios')} ${empty('Sin alumno vinculado')}`);return;}
     const assertMember=memberActionGuard(d.member);
-    const rel=enrollmentSummary(d,d.member);const gids=new Set(rel.links.map(x=>x.grupo_id));const sched=d.schedules.filter(x=>gids.has(x.grupo_id));const range=weekRange(portalWeekOffset);const sessions=sortSessionsForWeek(d.sessions.filter(x=>gids.has(x.grupo_id)&&String(x.fecha)>=range.start&&String(x.fecha)<=range.end&&x.estado!=='cancelada'),portalWeekOffset);
+    const rel=enrollmentSummary(d,d.member);const gids=new Set(rel.links.map(x=>x.grupo_id));const sched=d.schedules.filter(x=>gids.has(x.grupo_id));const sessions=sortSessionsForWeek(d.sessions.filter(x=>gids.has(x.grupo_id)&&String(x.fecha)>=range.start&&String(x.fecha)<=range.end&&x.estado!=='cancelada'),portalWeekOffset);
     const scheduleRows=sched.map(h=>`<tr><td><strong>${esc(d.groups.find(g=>g.id===h.grupo_id)?.nombre||'Grupo')}</strong></td><td>${esc(DAYS[h.dia_semana]||'—')}</td><td>${esc(String(h.hora_inicio||'').slice(0,5))}–${esc(String(h.hora_fin||'').slice(0,5))}</td></tr>`);
     const nowKey=portalLocalDateTime();
-    const phaseLabel=s=>({programada:'Programada',en_curso:'En curso',finalizada:'Finalizada',cancelada:'Cancelada'}[portalSessionPhase(s,nowKey)]);
-    const sessionAttendanceAction=(s)=>{const r=d.reservations.find(x=>x.sesion_id===s.id&&x.socio_id===d.member.id);const confirmed=r?.estado==='confirmada';const phase=portalSessionPhase(s,nowKey);if(phase==='finalizada')return badge('Finalizada','neutral');if(phase!=='programada')return badge(phaseLabel(s),'neutral');return confirmed?`${badge('Asistencia confirmada','ok')}<button class="btn btn-ghost btn-sm cancel-reservation" data-id="${esc(s.id)}">Cancelar asistencia</button>`:`<button class="btn btn-primary btn-sm reserve-session" data-id="${esc(s.id)}">Confirmar asistencia</button>`;};
+    const phaseLabel=s=>{const phase=portalSessionPhase(s,nowKey);if(phase==='finalizada'&&s.estado!=='completada')return customClassCopy('calendarElapsed');return {programada:'Programada',en_curso:'En curso',finalizada:'Finalizada',cancelada:'Cancelada'}[phase];};
+    const sessionAttendanceAction=(s)=>{const r=d.reservations.find(x=>x.sesion_id===s.id&&x.socio_id===d.member.id);const confirmed=r?.estado==='confirmada';const phase=portalSessionPhase(s,nowKey);if(phase==='finalizada')return badge(phaseLabel(s),'neutral');if(phase!=='programada')return badge(phaseLabel(s),'neutral');return confirmed?`${badge('Asistencia confirmada','ok')}<button class="btn btn-ghost btn-sm cancel-reservation" data-id="${esc(s.id)}">Cancelar asistencia</button>`:`<button class="btn btn-primary btn-sm reserve-session" data-id="${esc(s.id)}">Confirmar asistencia</button>`;};
     const upcoming=d.sessions.filter(s=>gids.has(s.grupo_id)&&portalSessionPhase(s,nowKey)==='programada').sort((a,b)=>`${a.fecha} ${a.hora_inicio}`.localeCompare(`${b.fecha} ${b.hora_inicio}`));
     const next=upcoming[0]||null;
     const nextCard=next?card('Próxima sesión',quickRow(String(next.fecha).slice(8,10),customClassName(next,d.groups.find(g=>g.id===next.grupo_id)?.nombre||'Clase'),`${dateFmt(next.fecha)} · ${String(next.hora_inicio||'').slice(0,5)}${next.hora_fin?`–${String(next.hora_fin).slice(0,5)}`:''} · ${phaseLabel(next)}${customClassSummary(next)?' · '+customClassSummary(next):''}`,`<div class="row-actions">${customClassViewButton(next)}${sessionAttendanceAction(next)}${next.fecha===isoDate()?`<button class="btn btn-ghost btn-sm check-session" data-id="${esc(next.id)}">Check-in</button>`:''}</div>`)):empty('Sin próximas sesiones','Cuando el club programe una sesión para tus grupos aparecerá aquí.');

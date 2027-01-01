@@ -63,7 +63,8 @@
         "Desde Equipo consulta o cambia el código de miembros del equipo.",
         "Coloca el código de alumnos junto al QR del cartel de descarga.",
         "Pulsa Mostrar código para revelar el código general; compártelo solo con las personas autorizadas. Cambiarlo invalida el anterior.",
-        "El correo de invitación se enmascara en listados y se revisa antes de reenviar."
+        "El correo de invitación se enmascara en listados y se revisa antes de reenviar.",
+        "En Personas → Alumnos, «Invitación pendiente» requiere una invitación vigente vinculada a esa ficha. Si solo constan invitaciones antiguas, revisa su caducidad o revocación; si falta el historial completo, el estado queda sin confirmar. No atribuyas un vínculo por coincidencia de correo ni reenvíes automáticamente."
       ],
       "rules": [
         "Los códigos admiten 4 o 5 dígitos y pueden rotarse cuando el club quiera.",
@@ -256,7 +257,8 @@
         "Una sesión pasada puede estar finalizada o sin pasar lista; no se debe ofrecer check-in o reserva obsoletos.",
         "En Mi Club → Clases → Temporizador de entrenamiento, usa el reloj general o el de una sesión programada o en curso, si tu rol y sesión están autorizados. No cambia la asistencia.",
         "En una clase personalizada con un solo ejercicio y asaltos/duración explícitos, el reloj ofrece aplicar esos valores como referencia de trabajo por asalto. Comprueba descanso y alarmas voluntariamente; no modifica el plan guardado ni guarda por clase.",
-        "Si se habilita expresamente Rutina de esta clase, en Mi Club → Clases → sesión exacta → Temporizador de entrenamiento puedes consultar y cargar ajustes guardados. Solo Dirección, Coordinación, Secretaría o Monitor con el alcance y permiso de edición de esa sesión pueden guardar o retirar la rutina. Un monitor asignado a una clase independiente creada por el gestor puede consultarla, no editarla. Ajustes de tiempo y alarmas separados del horario y plan: no registra asistencia, no inicia automáticamente y no se comparte entre clubes."
+        "Si se habilita expresamente Rutina de esta clase, en Mi Club → Clases → sesión exacta → Temporizador de entrenamiento puedes consultar y cargar ajustes guardados. Solo Dirección, Coordinación, Secretaría o Monitor con el alcance y permiso de edición de esa sesión pueden guardar o retirar la rutina. Un monitor asignado a una clase independiente creada por el gestor puede consultarla, no editarla. Ajustes de tiempo y alarmas separados del horario y plan: no registra asistencia, no inicia automáticamente y no se comparte entre clubes.",
+        "En Mi Club → Clases, consulta Esta semana, Semana anterior o Semana siguiente. Se usa el calendario horario de Madrid; las clases próximas se ordenan por fecha y hora y no se confunden con sesiones ya pasadas. La consulta respeta el club activo y el rol autorizado; navegar por semanas no cambia ni da por completada una sesión."
       ],
       "rules": [
         "Los cambios de una sesión no deben alterar indebidamente toda la serie.",
@@ -781,7 +783,9 @@
       "steps": [
         "Abre Horarios para consultar tus grupos y clases.",
         "Revisa la próxima sesión y, si está disponible, confirma o cancela tu asistencia.",
-        "El día de la clase utiliza Check-in cuando el club lo tenga habilitado."
+        "El día de la clase utiliza Check-in cuando el club lo tenga habilitado.",
+        "En el horario de Alumno o Familiar, se consultan únicamente los grupos autorizados del alumno seleccionado y el club activo. La semana y sus horas corresponden al horario de Madrid; las clases próximas no se confunden con citas lejanas o ya pasadas. Cambiar de alumno o de club actualiza las sesiones sin mezclar accesos.",
+        "Una sesión cuyo horario ha transcurrido pero aún no se ha cerrado aparece como pendiente de cierre; no equivale a una clase que el club ya haya finalizado."
       ],
       "rules": [
         "Solo aparecen grupos y sesiones vinculados a tu ficha.",

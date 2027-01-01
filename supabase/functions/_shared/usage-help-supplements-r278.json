@@ -105,8 +105,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 117,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 119,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         }
       ],
       "review_status": "source_reviewed"
@@ -129,7 +129,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 167,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         }
       ],
       "review_status": "source_reviewed"
@@ -151,7 +151,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 85,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         }
       ],
       "review_status": "source_reviewed"
@@ -173,7 +173,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 85,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         }
       ],
       "review_status": "source_reviewed"
@@ -194,8 +194,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "e9a42b93d131d6178b5b92c2e4d0e4ab04f97dfe842fb1ed2c58aea08f85d20e",
-          "line": 26
+          "sha256": "baabc2656350fc0943da6391d1e4aa51e0f149b0f94dfa42f6d4587a01a79778",
+          "line": 32
         }
       ],
       "review_status": "source_reviewed"
@@ -274,7 +274,8 @@
       "meaning": "Una sesión es una actividad programada. La recurrencia prepara repeticiones según el flujo disponible; no es un cobro recurrente.",
       "steps": [
         "Selecciona el grupo o disciplina y las fechas.",
-        "Revisa las sesiones creadas antes de repetir el proceso."
+        "Revisa las sesiones creadas antes de repetir el proceso.",
+        "En Mi Club → Clases, consulta Esta semana, Semana anterior o Semana siguiente. Se usa el calendario horario de Madrid; las clases próximas se ordenan por fecha y hora y no se confunden con sesiones ya pasadas. La consulta respeta el club activo y el rol autorizado; navegar por semanas no cambia ni da por completada una sesión."
       ],
       "checks": [
         "Comprueba si ya existe la sesión para evitar duplicados."
@@ -282,8 +283,13 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 30,
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
+          "line": 31,
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7"
+        },
+        {
+          "path": "web/js/core/repositories.js",
+          "line": 41,
+          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904"
         }
       ],
       "review_status": "source_reviewed"
@@ -304,8 +310,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 164,
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
+          "line": 166,
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7"
         }
       ],
       "review_status": "source_reviewed"
@@ -1229,7 +1235,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 167,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         },
         {
           "path": "web/js/modules/sport-card-organizations.js",
@@ -1276,7 +1282,8 @@
         "Si la dirección es errónea, utiliza revocación y nueva invitación cuando esté disponible.",
         "Confirma el vínculo antes de atribuir permisos.",
         "Correo rechazado no significa pendiente de envío. Revisa la dirección, conserva el historial y no reenvíes automáticamente.",
-        "Los dominios reservados de ejemplo no se admiten para enviar invitaciones. Usa el correo real autorizado del titular o tutor; no confundas un rechazo con un envío pendiente."
+        "Los dominios reservados de ejemplo no se admiten para enviar invitaciones. Usa el correo real autorizado del titular o tutor; no confundas un rechazo con un envío pendiente.",
+        "En Personas → Alumnos, «Invitación pendiente» requiere una invitación vigente vinculada a esa ficha. Si solo constan invitaciones antiguas, revisa su caducidad o revocación; si falta el historial completo, el estado queda sin confirmar. No atribuyas un vínculo por coincidencia de correo ni reenvíes automáticamente."
       ],
       "checks": [
         "No compartas códigos secretos ni cambies el correo del usuario por inferencia."
@@ -1285,7 +1292,7 @@
         {
           "path": "web/js/modules/student-invites-admin.js",
           "line": 29,
-          "sha256": "970ba032f10ac89e2b1e70e278cc5ff31b128d0856e78c20f8b183fe251b4d11"
+          "sha256": "62adc716279a3f8e9b959bdc03ef22f49600f37b94dd1193555e1bc8c974960a"
         },
         {
           "path": "supabase/functions/invite-email/index.ts",
@@ -2070,7 +2077,8 @@
         "Indica grupo y fecha",
         "Confirma hora inicial y final",
         "Revisa la programación",
-        "Comprueba sesión o serie guardada"
+        "Comprueba sesión o serie guardada",
+        "En Mi Club → Clases, consulta Esta semana, Semana anterior o Semana siguiente. Se usa el calendario horario de Madrid; las clases próximas se ordenan por fecha y hora y no se confunden con sesiones ya pasadas. La consulta respeta el club activo y el rol autorizado; navegar por semanas no cambia ni da por completada una sesión."
       ],
       "checks": [
         "No programar fechas pasadas ni duplicar sesiones."
@@ -2080,6 +2088,16 @@
           "path": "web/js/core/assist-training-event-workflows.js",
           "line": 15,
           "sha256": "458abbf467214b83f0d14929e014f2bbeda20614d738d5b0ff0784a55db0f42c"
+        },
+        {
+          "path": "web/js/modules/training.js",
+          "line": 26,
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7"
+        },
+        {
+          "path": "web/js/core/repositories.js",
+          "line": 41,
+          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904"
         }
       ],
       "review_status": "source_reviewed"
@@ -2376,7 +2394,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 122,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         }
       ],
       "review_status": "source_reviewed"
@@ -2399,8 +2417,8 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "line": 177,
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
+          "line": 179,
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7"
         }
       ],
       "review_status": "source_reviewed"
@@ -2560,7 +2578,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 46,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         },
         {
           "path": "web/js/ui/club-card.js",
@@ -2644,7 +2662,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 126,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         },
         {
           "path": "web/js/modules/club-fighter-portrait.js",
@@ -2738,8 +2756,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 214,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 217,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2785,8 +2803,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 214,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 217,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -2963,18 +2981,18 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 259,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 262,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 255,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 258,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 273,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 276,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         }
       ],
       "review_status": "source_reviewed"

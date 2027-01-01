@@ -8,9 +8,13 @@
     "showcase": "bcbe53df04b459e97a814b0ec0af3c870727111d",
     "assist_navigation": "5ba899942060ca481a4f97deb34402d91e67da9a",
     "finance_invite": "7e34eb672f33747b702c0d7408c95ea98be5f2b3",
-    "pwa_guide_cache": "e39a06f86ef7fd58e153d8d9a1487e35d1c95117"
+    "pwa_guide_cache": "e39a06f86ef7fd58e153d8d9a1487e35d1c95117",
+    "invitation_badge": "d002a47604ed1e0823bf90c7c43f052fa742d9d8",
+    "class_calendar": "c06a74939675206160e5f88fc2fd57206ac5eef4",
+    "portal_elapsed_label": "6d27ee03914afc49508150d2cf9352a5772d104b",
+    "role_scoped_cache": "8c118d8003b25ab0411ccbcfd1976519c81e6cff"
   },
-  "scope": "Review-only corrective QA cycle: role-bound navigation, minimal read-only nutrition eligibility, closure of legacy waived debt projections with history preserved, invitation expiry, Showcase fresh exact detail and context, one event ticketing action, conservative Assist suggestions, optional administrative adult email, and build-qualified PWA guide cache. No new capability activation, no real payments/messages, no broad age or photo changes. Two independently reviewed operator-only backend corrections are not automatic migrations; all original SQL and gates unchanged. Physical PWA/audio/actual camera or real commerce remain separate acceptance.",
+  "scope": "Review-only corrective QA cycle: role-bound navigation, minimal read-only nutrition eligibility, closure of legacy waived debt projections with history preserved, invitation expiry, Showcase fresh exact detail and context, one event ticketing action, conservative Assist suggestions, optional administrative adult email, build-qualified PWA guide cache, complete-history invitation labels, Madrid civil weekly calendar, authorized selected pupil sessions, explicit elapsed vs recorded completion, and role-scoped cache isolation. No new capability activation, no real payments/messages, no broad age or photo changes. Two independently reviewed operator-only backend corrections are not automatic migrations; all original SQL and gates unchanged. Physical PWA/audio/actual camera or real commerce remain separate acceptance.",
   "local_review_evidence": {
     "invariant_checks": 443,
     "original_sql_exact": 1066,
@@ -20,32 +24,26 @@
     "i18n_active_refs": 1349,
     "i18n_enabled_locales": 8,
     "i18n_warnings": 0,
-    "r79_candidates": 5382,
+    "r79_candidates": 5384,
     "r79_unresolved": 0,
-    "knowledge_checks": 3552,
+    "knowledge_checks": 3574,
     "assist_context": 562,
     "assist_contract": 225,
     "mirror_files": 1216,
     "javascript_files": 878,
-    "imports": 3232,
+    "imports": 3239,
     "finance_native_pg_assertions": 53,
     "finance_pglite_assertions": 53,
     "nutrition_eligibility_sql": 26,
     "invitation_expiry_assertions": 84,
+    "calendar_and_invitation_browser_widths": 12,
+    "role_cache_browser_widths": 4,
+    "integrated_tail_browser_widths": 18,
+    "integrated_tail_log_sha256": "e6b3f83742313c763da89a2bf9a542c53bf134911ea83f8731f287d359c13370",
+    "invite_deno_typecheck": "Deno 2.5.6 isolated exact source, --node-modules-dir=auto, EXIT0",
+    "prior_v1_production_build": "db424f117de0650907823526c33d76c50872af1e Node22.24/75 production env: 418 PASS, no P2/failures; new V2 must be retested",
     "independent_review": "multiple exact actual browser and synthetic SQL, separate external security review no new concrete exploit; see source commits and review docs",
-    "full_exact_ci_production_build": "pending on final exact candidate",
-    "focused_combined_browser": {
-      "pwa_update_offline": 2,
-      "navigation_eight_roles": 4,
-      "assist_turns": 244,
-      "showcase_exact_detail": 4,
-      "closed_fee_legacy_projection": 4,
-      "nutrition_sidebar_views": 6,
-      "nutrition_browser_sql_assertions": 276,
-      "event_center_views": 4,
-      "event_ticketing_states_per_view": 3
-    },
-    "focused_combined_status": "all seven actual suites exit0; no provider/network or production actions"
+    "full_exact_ci_production_build": "pending on final exact candidate"
   },
   "operator_preflight": {
     "nutrition_eligibility": {
@@ -87,8 +85,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
-        "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+        "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54",
+        "git_blob": "173556559ce01b025ce22b5f63efa2d9220d0769"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -112,13 +110,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
-        "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+        "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
+        "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "f9fe22b72e002b8ba734d7ccf045650c2576ca15616655233bd09b2d7ce03828",
-        "git_blob": "db6166c7558127bd96d374b5dd619c8357b8d935"
+        "sha256": "34ec0d86305f28612349781e90d0794f3f8e945fb0fb29af39140ba0e4fd18e6",
+        "git_blob": "b034adaefec048ba266c101e60ca134db9605cae"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -154,8 +152,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
-        "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+        "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54",
+        "git_blob": "173556559ce01b025ce22b5f63efa2d9220d0769"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -179,13 +177,13 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
-        "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+        "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
+        "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "f9fe22b72e002b8ba734d7ccf045650c2576ca15616655233bd09b2d7ce03828",
-        "git_blob": "db6166c7558127bd96d374b5dd619c8357b8d935"
+        "sha256": "34ec0d86305f28612349781e90d0794f3f8e945fb0fb29af39140ba0e4fd18e6",
+        "git_blob": "b034adaefec048ba266c101e60ca134db9605cae"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -216,8 +214,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
-        "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+        "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
+        "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
       },
       {
         "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
@@ -253,8 +251,8 @@
   "changed_files": [
     {
       "path": ".github/workflows/kx-integration-20253-review.yml",
-      "sha256": "7b3b6cdf3ff0dd22a7a3fd4d6398a6267b8a61e75b3c8636d3376e7048ecf59b",
-      "git_blob": "b513fb0d0d95d5983ae11b4a274add881600a0ca"
+      "sha256": "d641265e40b196339053fa0dbcdd68980c8de98e5ea2941636c37767723f7a72",
+      "git_blob": "136862da21784ec0057c72b21138282cb14a453b"
     },
     {
       "path": "android/app/build.gradle",
@@ -263,13 +261,13 @@
     },
     {
       "path": "android/app/src/main/assets/www/assets/guides/usage-help-master-r278.json",
-      "sha256": "4cd2a8141b1d5660f32d9a306764daae78e15a2a40170455b0e7937494a9048a",
-      "git_blob": "379ae94ce4520a26869c872d7b086c54831ad58f"
+      "sha256": "f74c728e843f37c094f574d2af12feb71f09b07a2809b669276bdd2747b032a0",
+      "git_blob": "e0ac3025c033c4059dfabb9da270207d2eb673fc"
     },
     {
       "path": "android/app/src/main/assets/www/assets/guides/usage-help-r272.json",
-      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
-      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+      "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54",
+      "git_blob": "173556559ce01b025ce22b5f63efa2d9220d0769"
     },
     {
       "path": "android/app/src/main/assets/www/child-safety.html",
@@ -327,9 +325,34 @@
       "git_blob": "a6c1f62bfb675b3f996e2876c550175dce9f6ec8"
     },
     {
+      "path": "android/app/src/main/assets/www/js/core/portal-session-display.js",
+      "sha256": "a668f0740bd7c0840159f6bc5d6840db5c031e60f89f4170827ddb7c5f431029",
+      "git_blob": "b233ec49dc8aabd37123ccd02ecdb297813fa81d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/query-cache.js",
+      "sha256": "fbc78ec4aa75c9714f56ad8ef1a374cd76934d666ace93c33f3aa9910a4b9445",
+      "git_blob": "96c38766d7102f208fa1f1dc76709c70f59c2032"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/repositories.js",
+      "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904",
+      "git_blob": "92ce1d9a45dc3a3cff671cc1eb43298799425c05"
+    },
+    {
       "path": "android/app/src/main/assets/www/js/core/team-admin-verified.js",
       "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f",
       "git_blob": "d80834b42a2e6ecddb72f6dcbc56736795ed22aa"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/tester-fixes-r337.js",
+      "sha256": "a8d5c934d6cc13b666303e4e61f36c175e7f9761b512a500f18df418c73445a2",
+      "git_blob": "46ebe2b6a587bda327a8a55baf14ae215ec5ff46"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/core/utils.js",
+      "sha256": "3acdaa5651a2ad7935cbec8678000e09e44caa0f4169a2c48e2ca7fbf19ca605",
+      "git_blob": "64fd27b665d644eaee245e29ac42fdfb336fdf2d"
     },
     {
       "path": "android/app/src/main/assets/www/js/i18n/assist-context-route-copy.js",
@@ -347,9 +370,29 @@
       "git_blob": "d2eb5d5fa02b6cb1b3736b604cc531a5e3f2aefb"
     },
     {
+      "path": "android/app/src/main/assets/www/js/i18n/custom-class-copy.js",
+      "sha256": "4b5d42f6fed7d866e6ee987b2f056d68fb546d4013eeaa6e7c2764e104973f76",
+      "git_blob": "2b5dc27d69a789e7a78b672d8fd6ac662ae14f38"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/comms-material.js",
+      "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d",
+      "git_blob": "5a0217c069bf242f1719e34627f3a58597a6dc17"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/dashboard-catalog.js",
+      "sha256": "baabc2656350fc0943da6391d1e4aa51e0f149b0f94dfa42f6d4587a01a79778",
+      "git_blob": "7a5e09c96c5ae069e166ab1b0f3dcfadf9c6d8bd"
+    },
+    {
       "path": "android/app/src/main/assets/www/js/modules/finance.js",
       "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5",
       "git_blob": "17ec54129a5910f03fbd9a0bf7d0419307b4ac38"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/groups-members.js",
+      "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242",
+      "git_blob": "9e2ccb01d3d26f14902df577c71ce021fef32e8c"
     },
     {
       "path": "android/app/src/main/assets/www/js/modules/kombax-events.js",
@@ -362,9 +405,24 @@
       "git_blob": "b0c2e1919fa579e14d951467bcc274d78db67b4f"
     },
     {
+      "path": "android/app/src/main/assets/www/js/modules/portal.js",
+      "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b",
+      "git_blob": "28253dd6923e9506c98502646f42a6e61c4a806e"
+    },
+    {
       "path": "android/app/src/main/assets/www/js/modules/showcase-public.js",
       "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
       "git_blob": "245ec600d35933ea915cab2a7f299c9fe4df4313"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/student-invites-admin.js",
+      "sha256": "62adc716279a3f8e9b959bdc03ef22f49600f37b94dd1193555e1bc8c974960a",
+      "git_blob": "756da9bf4e6a8a6e6cdc9791de0deef0fc1c9a3d"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/modules/training.js",
+      "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7",
+      "git_blob": "d2f9bf14ed361ebbabeea4898429cce036496f32"
     },
     {
       "path": "android/app/src/main/assets/www/js/ui/assist-fee-void.js",
@@ -413,13 +471,13 @@
     },
     {
       "path": "dist/assets/guides/usage-help-master-r278.json",
-      "sha256": "4cd2a8141b1d5660f32d9a306764daae78e15a2a40170455b0e7937494a9048a",
-      "git_blob": "379ae94ce4520a26869c872d7b086c54831ad58f"
+      "sha256": "f74c728e843f37c094f574d2af12feb71f09b07a2809b669276bdd2747b032a0",
+      "git_blob": "e0ac3025c033c4059dfabb9da270207d2eb673fc"
     },
     {
       "path": "dist/assets/guides/usage-help-r272.json",
-      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
-      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+      "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54",
+      "git_blob": "173556559ce01b025ce22b5f63efa2d9220d0769"
     },
     {
       "path": "dist/child-safety.html",
@@ -477,9 +535,34 @@
       "git_blob": "a6c1f62bfb675b3f996e2876c550175dce9f6ec8"
     },
     {
+      "path": "dist/js/core/portal-session-display.js",
+      "sha256": "a668f0740bd7c0840159f6bc5d6840db5c031e60f89f4170827ddb7c5f431029",
+      "git_blob": "b233ec49dc8aabd37123ccd02ecdb297813fa81d"
+    },
+    {
+      "path": "dist/js/core/query-cache.js",
+      "sha256": "fbc78ec4aa75c9714f56ad8ef1a374cd76934d666ace93c33f3aa9910a4b9445",
+      "git_blob": "96c38766d7102f208fa1f1dc76709c70f59c2032"
+    },
+    {
+      "path": "dist/js/core/repositories.js",
+      "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904",
+      "git_blob": "92ce1d9a45dc3a3cff671cc1eb43298799425c05"
+    },
+    {
       "path": "dist/js/core/team-admin-verified.js",
       "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f",
       "git_blob": "d80834b42a2e6ecddb72f6dcbc56736795ed22aa"
+    },
+    {
+      "path": "dist/js/core/tester-fixes-r337.js",
+      "sha256": "a8d5c934d6cc13b666303e4e61f36c175e7f9761b512a500f18df418c73445a2",
+      "git_blob": "46ebe2b6a587bda327a8a55baf14ae215ec5ff46"
+    },
+    {
+      "path": "dist/js/core/utils.js",
+      "sha256": "3acdaa5651a2ad7935cbec8678000e09e44caa0f4169a2c48e2ca7fbf19ca605",
+      "git_blob": "64fd27b665d644eaee245e29ac42fdfb336fdf2d"
     },
     {
       "path": "dist/js/i18n/assist-context-route-copy.js",
@@ -497,9 +580,29 @@
       "git_blob": "d2eb5d5fa02b6cb1b3736b604cc531a5e3f2aefb"
     },
     {
+      "path": "dist/js/i18n/custom-class-copy.js",
+      "sha256": "4b5d42f6fed7d866e6ee987b2f056d68fb546d4013eeaa6e7c2764e104973f76",
+      "git_blob": "2b5dc27d69a789e7a78b672d8fd6ac662ae14f38"
+    },
+    {
+      "path": "dist/js/modules/comms-material.js",
+      "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d",
+      "git_blob": "5a0217c069bf242f1719e34627f3a58597a6dc17"
+    },
+    {
+      "path": "dist/js/modules/dashboard-catalog.js",
+      "sha256": "baabc2656350fc0943da6391d1e4aa51e0f149b0f94dfa42f6d4587a01a79778",
+      "git_blob": "7a5e09c96c5ae069e166ab1b0f3dcfadf9c6d8bd"
+    },
+    {
       "path": "dist/js/modules/finance.js",
       "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5",
       "git_blob": "17ec54129a5910f03fbd9a0bf7d0419307b4ac38"
+    },
+    {
+      "path": "dist/js/modules/groups-members.js",
+      "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242",
+      "git_blob": "9e2ccb01d3d26f14902df577c71ce021fef32e8c"
     },
     {
       "path": "dist/js/modules/kombax-events.js",
@@ -512,9 +615,24 @@
       "git_blob": "b0c2e1919fa579e14d951467bcc274d78db67b4f"
     },
     {
+      "path": "dist/js/modules/portal.js",
+      "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b",
+      "git_blob": "28253dd6923e9506c98502646f42a6e61c4a806e"
+    },
+    {
       "path": "dist/js/modules/showcase-public.js",
       "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
       "git_blob": "245ec600d35933ea915cab2a7f299c9fe4df4313"
+    },
+    {
+      "path": "dist/js/modules/student-invites-admin.js",
+      "sha256": "62adc716279a3f8e9b959bdc03ef22f49600f37b94dd1193555e1bc8c974960a",
+      "git_blob": "756da9bf4e6a8a6e6cdc9791de0deef0fc1c9a3d"
+    },
+    {
+      "path": "dist/js/modules/training.js",
+      "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7",
+      "git_blob": "d2f9bf14ed361ebbabeea4898429cce036496f32"
     },
     {
       "path": "dist/js/ui/assist-fee-void.js",
@@ -557,6 +675,11 @@
       "git_blob": "ce0d293aaee68ace3d7adec874fac9fcc26fff79"
     },
     {
+      "path": "docs/07_QA_AUDITS/KX-20253-ACCOUNT-CONTEXT-CACHE-REVIEW.md",
+      "sha256": "56e1892edf11ec9943148287be7cb1121db9ee589c9dff8c1b8ca68ce3017649",
+      "git_blob": "bb5af1e1aaed548cf47e3fbbfbcfd0e94f6cec58"
+    },
+    {
       "path": "docs/07_QA_AUDITS/KX-20253-FINANCE-EXEMPT-PROJECTION-REVIEW.md",
       "sha256": "4292fa0749ed99492595148814bc8e75233bc707c08fe28ef9e8a3a34622c7ea",
       "git_blob": "6722844b0ed5ed7d30fd7528b85b18fa4d011c83"
@@ -568,18 +691,18 @@
     },
     {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
-      "sha256": "a7e61dbd18999076291289f05ba6fa875f3b3a50c57640062fedf09a9126c939",
-      "git_blob": "c199fa05cb1660cd849f1836d2303a59612812d8"
+      "sha256": "7b05e4baed24b557a49298b6e6837f6e8203f996d858f79b3cdd81e5b95905fd",
+      "git_blob": "2754172950e9c867d68fc8b50e4f19f76bb6226d"
     },
     {
       "path": "docs/i18n/KOMBAX_I18N_VALIDATION.json",
-      "sha256": "46d7f4bb2f67a5f0a12fe1b0d3a39962a8b191ac223662e2a301e1b0af1d5473",
-      "git_blob": "db4163dc0a6541bd36738d837c0e52e27b17737b"
+      "sha256": "85af493bce1004defdc69f63f6936dcccf001c96e05d40a51490574e6ea46b3e",
+      "git_blob": "613fdb7c387ed658fffe1354c02bf71b5af20739"
     },
     {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
-      "sha256": "89d177bc8f6ed6790b69ec52da3ea73af8ae00218a0b4533d62718553d91f624",
-      "git_blob": "7daa2eaba6908d81e054ed5281f862c0b833e3b9"
+      "sha256": "e18e4a6dc6f03c5ff213af2d5cfb1de305381c827423dcef7f013cba5d547e07",
+      "git_blob": "987faacbf5189fbd26ff24cff4cb3c7c60df3dd1"
     },
     {
       "path": "docs/review/nutrition-competitor-eligibility-20253_PLAN.md",
@@ -608,8 +731,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "66c91be5c1a96344854212b8414369b1262dc9666aed7dd232a01f19c23ef105",
-      "git_blob": "0f099756a806fc3587343f8ce39abdfe60f0baee"
+      "sha256": "64c7dc793535ab3a46c51cc87c272e02def65fcbd840dfe9270737c16fdc998a",
+      "git_blob": "35a916debddd0e5f468ebdfc512744e68aa58833"
     },
     {
       "path": "scripts/fixtures/finance-exempt-projection-20253-viewdefs.json",
@@ -683,8 +806,8 @@
     },
     {
       "path": "scripts/test-master-knowledge-r278.mjs",
-      "sha256": "14465dd0fbe9fa9c36f18fb126f0f0c545693bf5c61e925d771000cc6f8ac0ba",
-      "git_blob": "014b08c5751389e27066b96159d2e0ac534337b5"
+      "sha256": "16995f390caaf7fc3091864613149666ae3d3d010ad5615cebeb9898cab1852f",
+      "git_blob": "0b7899ed545f94fd9b76a526c92c4381c48308ee"
     },
     {
       "path": "scripts/test-muse-event-center-sport-browser.cjs",
@@ -712,14 +835,44 @@
       "git_blob": "82db7ccd06fb68c6378ddb5fa84013dc0792428a"
     },
     {
+      "path": "scripts/test-qa-20253-class-calendar-browser.cjs",
+      "sha256": "70d539ef2a8ba165cce9f88b3357f8fc5330bf4798ec0491377e5e01dfb5e1ac",
+      "git_blob": "e39c3eb6851e76caa3963979445f1365707d23f0"
+    },
+    {
+      "path": "scripts/test-qa-20253-class-calendar.mjs",
+      "sha256": "68bd9c96d093b3c0ddfc8d1846c7997d852ba03a18d4a1ac6b7059c5d6aaaa23",
+      "git_blob": "2d7070efdb20247f730710c6c47753a3b40319d9"
+    },
+    {
       "path": "scripts/test-qa-20253-navigation-browser.cjs",
       "sha256": "15304bf9183d4fc77ebae4695264500d430f1c32140d29ae3dcc1962e6b2aeb6",
       "git_blob": "45ce9b8aee6186b86c0d8f8c0deb1e32138ba3cc"
     },
     {
+      "path": "scripts/test-qa-20253-portal-calendar-browser.cjs",
+      "sha256": "6730c036947bbc36ccb7f91cb2983c0bb0c11e737187a846d225d3c580eafab7",
+      "git_blob": "75e5dff27c4736ecc44a7ee1a37fa326625baa10"
+    },
+    {
+      "path": "scripts/test-query-cache-role-20253-browser.cjs",
+      "sha256": "1d65c451bf11e2645ce6390d0053c87ed5104d92115e021f96c3d0ebb09bf7b1",
+      "git_blob": "f049c995f0166ac2216750edd23b64cfac52bf62"
+    },
+    {
+      "path": "scripts/test-query-cache-role-20253.mjs",
+      "sha256": "780e56a13fbec1e353bb5b7db10a4cba94b381e1d08cc2489dd4a2401bb7bd1c",
+      "git_blob": "06284a8829e589f650e1767af92c0c9b9a99eb37"
+    },
+    {
       "path": "scripts/test-showcase-public-detail-context-20253-browser.mjs",
       "sha256": "352f168034229feaf3bb9c34408bd5b81c4b78e348e98ff4e9288f33d49d3612",
       "git_blob": "220fd91c2916c66c0474ae4aa4a5998983a6405b"
+    },
+    {
+      "path": "scripts/test-student-invite-badge-20253-browser.cjs",
+      "sha256": "c6276bedcb9f5bcce6cbc7ca4aa94191a29f9f9c536d1537eb642d9fc2724cb7",
+      "git_blob": "7f62524d50bd1dd8bc53bc752d4796e5b17f712a"
     },
     {
       "path": "scripts/test-ux-20251-invariant-contract.mjs",
@@ -738,18 +891,18 @@
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
-      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+      "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54",
+      "git_blob": "173556559ce01b025ce22b5f63efa2d9220d0769"
     },
     {
       "path": "supabase/functions/_shared/usage-help-master-r278.json",
-      "sha256": "5749e7259a736d22bc3c533613b6cff764cc9021355a61ad6c64014569a6a3eb",
-      "git_blob": "422e6c4fdb656bf201fb849eb113c3c52984ef73"
+      "sha256": "390a5584acfb48bc816f411c832eb02b1b9b7e1a422a593f46d61e2721c834ce",
+      "git_blob": "c2af307aafbd0f6191ea3ca13ff3a7f29339f281"
     },
     {
       "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-      "sha256": "f9fe22b72e002b8ba734d7ccf045650c2576ca15616655233bd09b2d7ce03828",
-      "git_blob": "db6166c7558127bd96d374b5dd619c8357b8d935"
+      "sha256": "34ec0d86305f28612349781e90d0794f3f8e945fb0fb29af39140ba0e4fd18e6",
+      "git_blob": "b034adaefec048ba266c101e60ca134db9605cae"
     },
     {
       "path": "supabase/functions/health/index.ts",
@@ -768,13 +921,13 @@
     },
     {
       "path": "web/assets/guides/usage-help-master-r278.json",
-      "sha256": "4cd2a8141b1d5660f32d9a306764daae78e15a2a40170455b0e7937494a9048a",
-      "git_blob": "379ae94ce4520a26869c872d7b086c54831ad58f"
+      "sha256": "f74c728e843f37c094f574d2af12feb71f09b07a2809b669276bdd2747b032a0",
+      "git_blob": "e0ac3025c033c4059dfabb9da270207d2eb673fc"
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "3b9c2b1697e1223a53dd5d1040db331d882e6622aea53288da449bdd1da1b5f7",
-      "git_blob": "880a9237a349428696e130803ed2a7ac55bf14bc"
+      "sha256": "83a65b72ff691d0eddb155e887ff325b4b4b1543c23cfd36282565a3ba1d1c54",
+      "git_blob": "173556559ce01b025ce22b5f63efa2d9220d0769"
     },
     {
       "path": "web/child-safety.html",
@@ -832,9 +985,34 @@
       "git_blob": "a6c1f62bfb675b3f996e2876c550175dce9f6ec8"
     },
     {
+      "path": "web/js/core/portal-session-display.js",
+      "sha256": "a668f0740bd7c0840159f6bc5d6840db5c031e60f89f4170827ddb7c5f431029",
+      "git_blob": "b233ec49dc8aabd37123ccd02ecdb297813fa81d"
+    },
+    {
+      "path": "web/js/core/query-cache.js",
+      "sha256": "fbc78ec4aa75c9714f56ad8ef1a374cd76934d666ace93c33f3aa9910a4b9445",
+      "git_blob": "96c38766d7102f208fa1f1dc76709c70f59c2032"
+    },
+    {
+      "path": "web/js/core/repositories.js",
+      "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904",
+      "git_blob": "92ce1d9a45dc3a3cff671cc1eb43298799425c05"
+    },
+    {
       "path": "web/js/core/team-admin-verified.js",
       "sha256": "7b15d4b32b00ab818a70685bed23b6765613ced0e89204ae14ef01047e33804f",
       "git_blob": "d80834b42a2e6ecddb72f6dcbc56736795ed22aa"
+    },
+    {
+      "path": "web/js/core/tester-fixes-r337.js",
+      "sha256": "a8d5c934d6cc13b666303e4e61f36c175e7f9761b512a500f18df418c73445a2",
+      "git_blob": "46ebe2b6a587bda327a8a55baf14ae215ec5ff46"
+    },
+    {
+      "path": "web/js/core/utils.js",
+      "sha256": "3acdaa5651a2ad7935cbec8678000e09e44caa0f4169a2c48e2ca7fbf19ca605",
+      "git_blob": "64fd27b665d644eaee245e29ac42fdfb336fdf2d"
     },
     {
       "path": "web/js/i18n/assist-context-route-copy.js",
@@ -852,9 +1030,29 @@
       "git_blob": "d2eb5d5fa02b6cb1b3736b604cc531a5e3f2aefb"
     },
     {
+      "path": "web/js/i18n/custom-class-copy.js",
+      "sha256": "4b5d42f6fed7d866e6ee987b2f056d68fb546d4013eeaa6e7c2764e104973f76",
+      "git_blob": "2b5dc27d69a789e7a78b672d8fd6ac662ae14f38"
+    },
+    {
+      "path": "web/js/modules/comms-material.js",
+      "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d",
+      "git_blob": "5a0217c069bf242f1719e34627f3a58597a6dc17"
+    },
+    {
+      "path": "web/js/modules/dashboard-catalog.js",
+      "sha256": "baabc2656350fc0943da6391d1e4aa51e0f149b0f94dfa42f6d4587a01a79778",
+      "git_blob": "7a5e09c96c5ae069e166ab1b0f3dcfadf9c6d8bd"
+    },
+    {
       "path": "web/js/modules/finance.js",
       "sha256": "9b6a409cfed53d2e2b069c81ba06a6894c5fc2f2fac421ede05e863e6a5266f5",
       "git_blob": "17ec54129a5910f03fbd9a0bf7d0419307b4ac38"
+    },
+    {
+      "path": "web/js/modules/groups-members.js",
+      "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242",
+      "git_blob": "9e2ccb01d3d26f14902df577c71ce021fef32e8c"
     },
     {
       "path": "web/js/modules/kombax-events.js",
@@ -867,9 +1065,24 @@
       "git_blob": "b0c2e1919fa579e14d951467bcc274d78db67b4f"
     },
     {
+      "path": "web/js/modules/portal.js",
+      "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b",
+      "git_blob": "28253dd6923e9506c98502646f42a6e61c4a806e"
+    },
+    {
       "path": "web/js/modules/showcase-public.js",
       "sha256": "927cf3c990feec40dbf947dfe19077acfe50b4c2da6d63449067e72c659adb06",
       "git_blob": "245ec600d35933ea915cab2a7f299c9fe4df4313"
+    },
+    {
+      "path": "web/js/modules/student-invites-admin.js",
+      "sha256": "62adc716279a3f8e9b959bdc03ef22f49600f37b94dd1193555e1bc8c974960a",
+      "git_blob": "756da9bf4e6a8a6e6cdc9791de0deef0fc1c9a3d"
+    },
+    {
+      "path": "web/js/modules/training.js",
+      "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7",
+      "git_blob": "d2f9bf14ed361ebbabeea4898429cce036496f32"
     },
     {
       "path": "web/js/ui/assist-fee-void.js",

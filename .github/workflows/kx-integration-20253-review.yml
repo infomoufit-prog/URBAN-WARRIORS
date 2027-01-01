@@ -28,7 +28,9 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/kx-deno" --no-audit --no-fund deno@2.5.6
           "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --config supabase/functions/kombax-usage-help/deno.json supabase/functions/kombax-usage-help/index.ts
-          "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock supabase/functions/invite-email/index.ts
+          mkdir -p "$RUNNER_TEMP/kx-invite-email-edge-check"
+          cp supabase/functions/invite-email/index.ts "$RUNNER_TEMP/kx-invite-email-edge-check/index.ts"
+          (cd "$RUNNER_TEMP/kx-invite-email-edge-check" && "$RUNNER_TEMP/kx-deno/node_modules/.bin/deno" check --no-lock --node-modules-dir=auto index.ts)
           mkdir -p "$RUNNER_TEMP/kx-federation-edge-types"
           cp supabase/functions/federation-private-document-20236/{index.ts,handler.mjs} "$RUNNER_TEMP/kx-federation-edge-types/"
           printf '%s\n' '{"private":true,"dependencies":{"@supabase/supabase-js":"2.112.3"}}' > "$RUNNER_TEMP/kx-federation-edge-types/package.json"
@@ -57,6 +59,8 @@ jobs:
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-finance-exempt-projection-20253-sql.mjs
           node scripts/test-invitation-expiry-20253.mjs
           node scripts/test-nutrition-competitor-eligibility-20253.mjs
+          node scripts/test-qa-20253-class-calendar.mjs
+          node scripts/test-query-cache-role-20253.mjs
           node scripts/test-round-timer-model.mjs
           node scripts/test-round-timer-wake-lock.mjs
           node review/mesa-combate/desk-pg.test.mjs
@@ -165,6 +169,9 @@ jobs:
           node scripts/test-public-entry-ux-20251-browser.cjs
           node scripts/test-showcase-public-detail-context-20253-browser.mjs
           node scripts/test-qa-20253-navigation-browser.cjs
+          node scripts/test-qa-20253-class-calendar-browser.cjs
+          node scripts/test-query-cache-role-20253-browser.cjs
+          node scripts/test-qa-20253-portal-calendar-browser.cjs
           node scripts/test-pwa-assist-guide-build-browser.cjs
           node scripts/test-personal-inbox-ux-20251-browser.cjs
           node scripts/test-assist-context-route-20251-browser.cjs
@@ -246,6 +253,7 @@ jobs:
           node scripts/test-customer-copy-browser-20240.cjs
           node scripts/test-finance-focus-return-browser.cjs
           node scripts/test-finance-closed-legacy-20253-browser.cjs
+          node scripts/test-student-invite-badge-20253-browser.cjs
           node scripts/test-manual-reconciliation-browser.cjs
           node scripts/test-manual-finance-projection-browser.cjs
           node scripts/test-assist-private-guide-browser.cjs

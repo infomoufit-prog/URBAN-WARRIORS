@@ -1,7 +1,7 @@
+import {localAttendanceClock} from './tester-fixes-r337.js';
 // Display state from the club's explicit status and the scheduled start/end.
 export function portalLocalDateTime(now=new Date()){
- const n=v=>String(v).padStart(2,'0');
- return `${now.getFullYear()}-${n(now.getMonth()+1)}-${n(now.getDate())} ${n(now.getHours())}:${n(now.getMinutes())}`;
+ return localAttendanceClock(now).slice(0,16);
 }
 export function portalSessionPhase(s,nowKey=portalLocalDateTime()){
  if(s.estado==='cancelada')return 'cancelada';

@@ -39,8 +39,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/modules/resource-center.js",
@@ -59,8 +59,8 @@
         },
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "line": 58,
-          "sha256": "e9a42b93d131d6178b5b92c2e4d0e4ab04f97dfe842fb1ed2c58aea08f85d20e"
+          "line": 64,
+          "sha256": "baabc2656350fc0943da6391d1e4aa51e0f149b0f94dfa42f6d4587a01a79778"
         }
       ],
       "review_status": "source_reviewed"
@@ -134,7 +134,8 @@
         "Desde Equipo consulta o cambia el código de miembros del equipo.",
         "Coloca el código de alumnos junto al QR del cartel de descarga.",
         "Pulsa Mostrar código para revelar el código general; compártelo solo con las personas autorizadas. Cambiarlo invalida el anterior.",
-        "El correo de invitación se enmascara en listados y se revisa antes de reenviar."
+        "El correo de invitación se enmascara en listados y se revisa antes de reenviar.",
+        "En Personas → Alumnos, «Invitación pendiente» requiere una invitación vigente vinculada a esa ficha. Si solo constan invitaciones antiguas, revisa su caducidad o revocación; si falta el historial completo, el estado queda sin confirmar. No atribuyas un vínculo por coincidencia de correo ni reenvíes automáticamente."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -164,6 +165,11 @@
           "path": "web/js/modules/auth-recovery.js",
           "sha256": "f3be815b8be5610d56e8dd8e50f765a624d72d05c4061d89ef87acbb5e6bd6a6",
           "line": 46
+        },
+        {
+          "path": "web/js/modules/student-invites-admin.js",
+          "line": 52,
+          "sha256": "62adc716279a3f8e9b959bdc03ef22f49600f37b94dd1193555e1bc8c974960a"
         }
       ],
       "review_status": "source_reviewed"
@@ -211,13 +217,13 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee",
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242",
           "line": 232
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/ui/club-member-link-resolution.js",
@@ -336,8 +342,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/core/club-card-model.js",
@@ -417,7 +423,7 @@
         {
           "path": "web/js/modules/groups-members.js",
           "line": 126,
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee"
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242"
         },
         {
           "path": "web/js/ui/club-card.js",
@@ -583,8 +589,8 @@
       "sources": [
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "sha256": "e9a42b93d131d6178b5b92c2e4d0e4ab04f97dfe842fb1ed2c58aea08f85d20e",
-          "line": 26
+          "sha256": "baabc2656350fc0943da6391d1e4aa51e0f149b0f94dfa42f6d4587a01a79778",
+          "line": 32
         }
       ],
       "review_status": "source_reviewed"
@@ -623,7 +629,7 @@
       "sources": [
         {
           "path": "web/js/modules/groups-members.js",
-          "sha256": "cce5be112c263ab4265712424f0c8bb8172e04742f976f43daeee638677d64ee",
+          "sha256": "3ed103b2dd4acd0fe5535c531805773ac82e3459a2fdf6885bbd58eafdf49242",
           "line": 85
         }
       ],
@@ -645,7 +651,8 @@
         "Si está habilitada Clase personalizada, en Mi Club → Entrenamiento → Clases → Crear clase, elige Personalizada. No requiere grupo: programa fecha/hora y de uno a doce ejercicios (comba, burpees, correr o uno propio) con duración, rondas, repeticiones e intensidad opcionales. Gestor, secretaría o coordinación pueden guardar sin monitor y asignarlo más tarde. Un monitor activo puede crear sus clases independientes propias, con su identidad fija; las asignadas por otro gestor se consultan según permiso. Puedes asociar un grupo real voluntariamente, preservando la sesión canónica. Sin grupo, es una agenda independiente, no crea matrículas, alumnos, reservas ni asistencias. Las clases normales y semanales siguen intactas. Si no aparece Personalizada, no está habilitada.",
         "En Mi Club → Clases → Temporizador de entrenamiento, usa el reloj general o el de una sesión programada o en curso, si tu rol y sesión están autorizados. No cambia la asistencia.",
         "En una clase personalizada con un solo ejercicio y asaltos/duración explícitos, el reloj ofrece aplicar esos valores como referencia de trabajo por asalto. Comprueba descanso y alarmas voluntariamente; no modifica el plan guardado ni guarda por clase.",
-        "Si se habilita expresamente Rutina de esta clase, en Mi Club → Clases → sesión exacta → Temporizador de entrenamiento puedes consultar y cargar ajustes guardados. Solo Dirección, Coordinación, Secretaría o Monitor con el alcance y permiso de edición de esa sesión pueden guardar o retirar la rutina. Un monitor asignado a una clase independiente creada por el gestor puede consultarla, no editarla. Ajustes de tiempo y alarmas separados del horario y plan: no registra asistencia, no inicia automáticamente y no se comparte entre clubes."
+        "Si se habilita expresamente Rutina de esta clase, en Mi Club → Clases → sesión exacta → Temporizador de entrenamiento puedes consultar y cargar ajustes guardados. Solo Dirección, Coordinación, Secretaría o Monitor con el alcance y permiso de edición de esa sesión pueden guardar o retirar la rutina. Un monitor asignado a una clase independiente creada por el gestor puede consultarla, no editarla. Ajustes de tiempo y alarmas separados del horario y plan: no registra asistencia, no inicia automáticamente y no se comparte entre clubes.",
+        "En Mi Club → Clases, consulta Esta semana, Semana anterior o Semana siguiente. Se usa el calendario horario de Madrid; las clases próximas se ordenan por fecha y hora y no se confunden con sesiones ya pasadas. La consulta respeta el club activo y el rol autorizado; navegar por semanas no cambia ni da por completada una sesión."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -683,8 +690,8 @@
         },
         {
           "path": "web/js/modules/training.js",
-          "line": 71,
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
+          "line": 73,
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7"
         },
         {
           "path": "web/js/core/class-timer-routine.js",
@@ -700,6 +707,11 @@
           "path": "review/class-timer-routine/class-routine-review.sql",
           "line": 52,
           "sha256": "a85bc1cac86ef71325070e7a55e907d581f2179a33942e79f17b80cbf2c802fa"
+        },
+        {
+          "path": "web/js/core/repositories.js",
+          "line": 41,
+          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904"
         }
       ],
       "review_status": "source_reviewed"
@@ -740,7 +752,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7",
           "line": 28
         },
         {
@@ -787,7 +799,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7",
           "line": 28
         },
         {
@@ -837,7 +849,7 @@
       "sources": [
         {
           "path": "web/js/modules/training.js",
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282",
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7",
           "line": 28
         }
       ],
@@ -1116,7 +1128,7 @@
         {
           "path": "web/js/modules/comms-material.js",
           "line": 81,
-          "sha256": "6bcf499c8bdccc00581d8ba93fc236327c2bc7bc100bd932a50faa618e9bf27f"
+          "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d"
         },
         {
           "path": "web/js/modules/finance.js",
@@ -1173,7 +1185,7 @@
         {
           "path": "web/js/modules/comms-material.js",
           "line": 81,
-          "sha256": "6bcf499c8bdccc00581d8ba93fc236327c2bc7bc100bd932a50faa618e9bf27f"
+          "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d"
         },
         {
           "path": "web/js/modules/profile-conversations.js",
@@ -1187,8 +1199,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "3e5c7bce73660154230c928f1f71a8960c9dcd364054cd7ee5b49a17919123bb",
-          "line": 1380
+          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904",
+          "line": 1431
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1571,7 +1583,7 @@
         {
           "path": "web/js/modules/comms-material.js",
           "line": 81,
-          "sha256": "6bcf499c8bdccc00581d8ba93fc236327c2bc7bc100bd932a50faa618e9bf27f"
+          "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d"
         },
         {
           "path": "web/js/modules/showcase.js",
@@ -1740,8 +1752,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -1996,8 +2008,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/ui/components.js",
@@ -2019,7 +2031,9 @@
         "Abre Horarios para consultar tus grupos y clases.",
         "Revisa la próxima sesión y, si está disponible, confirma o cancela tu asistencia.",
         "El día de la clase utiliza Check-in cuando el club lo tenga habilitado.",
-        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario."
+        "Cuando Clase personalizada esté habilitada, abre Ver plan en una sesión existente; si pertenece a un grupo, el mismo detalle aparece en Asistencia o Mis clases / Horarios para el miembro de ese grupo. La clase independiente se consulta, edita o cancela desde la agenda del personal autorizado; no crea grupo ni asistencia. El plan de ejercicios no modifica por sí mismo la asistencia, la reserva o el horario.",
+        "En el horario de Alumno o Familiar, se consultan únicamente los grupos autorizados del alumno seleccionado y el club activo. La semana y sus horas corresponden al horario de Madrid; las clases próximas no se confunden con citas lejanas o ya pasadas. Cambiar de alumno o de club actualiza las sesiones sin mezclar accesos.",
+        "Una sesión cuyo horario ha transcurrido pero aún no se ha cerrado aparece como pendiente de cierre; no equivale a una clase que el club ya haya finalizado."
       ],
       "checks": [
         "Comprueba la cuenta, el espacio y la identidad activos.",
@@ -2042,13 +2056,23 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/ui/custom-class.js",
           "line": 10,
           "sha256": "de2dbcc878efa691e952b85311b793cf13a7632dac72be22a281a02928081de8"
+        },
+        {
+          "path": "web/js/core/portal-session-display.js",
+          "line": 3,
+          "sha256": "a668f0740bd7c0840159f6bc5d6840db5c031e60f89f4170827ddb7c5f431029"
+        },
+        {
+          "path": "web/js/core/repositories.js",
+          "line": 41,
+          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904"
         }
       ],
       "review_status": "source_reviewed"
@@ -2091,8 +2115,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/modules/finance.js",
@@ -2157,7 +2181,7 @@
         {
           "path": "web/js/modules/comms-material.js",
           "line": 81,
-          "sha256": "6bcf499c8bdccc00581d8ba93fc236327c2bc7bc100bd932a50faa618e9bf27f"
+          "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d"
         }
       ],
       "review_status": "source_reviewed"
@@ -2237,7 +2261,7 @@
         {
           "path": "web/js/modules/comms-material.js",
           "line": 81,
-          "sha256": "6bcf499c8bdccc00581d8ba93fc236327c2bc7bc100bd932a50faa618e9bf27f"
+          "sha256": "3b4a762ce2219f072938ef1e4893c7eb9fa02fc29ac23b46e7746dd6da5d624d"
         }
       ],
       "review_status": "source_reviewed"
@@ -2406,8 +2430,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/core/web-push.js",
@@ -2457,8 +2481,8 @@
       "sources": [
         {
           "path": "web/js/modules/portal.js",
-          "line": 113,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 115,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         }
       ],
       "review_status": "source_reviewed"
@@ -2615,8 +2639,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 214,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 217,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -3042,8 +3066,8 @@
         },
         {
           "path": "web/js/modules/portal.js",
-          "line": 214,
-          "sha256": "9f0cdb989b943cfa2af64e6ee85749ffb1228e237f70bffea65100e547bfb9f1"
+          "line": 217,
+          "sha256": "db20d5c9ea5c9dde751ba187624cfd9712c4c7b00b0cd7b2a2d5853642827d1b"
         },
         {
           "path": "web/js/ui/managed-profile-navigation.js",
@@ -3954,8 +3978,8 @@
         },
         {
           "path": "web/js/core/repositories.js",
-          "sha256": "3e5c7bce73660154230c928f1f71a8960c9dcd364054cd7ee5b49a17919123bb",
-          "line": 1308
+          "sha256": "f86471104a47a0b88d4a4a231636fd62d4aaa7c83982fea198c17762221b8904",
+          "line": 1359
         }
       ],
       "review_status": "source_reviewed"
@@ -4824,13 +4848,13 @@
         },
         {
           "path": "web/js/modules/dashboard-catalog.js",
-          "line": 58,
-          "sha256": "e9a42b93d131d6178b5b92c2e4d0e4ab04f97dfe842fb1ed2c58aea08f85d20e"
+          "line": 64,
+          "sha256": "baabc2656350fc0943da6391d1e4aa51e0f149b0f94dfa42f6d4587a01a79778"
         },
         {
           "path": "web/js/modules/training.js",
-          "line": 71,
-          "sha256": "d7ccb4538c9722f3d8bffe724d2b78620d565b2be894aa49aec511abfbe15282"
+          "line": 73,
+          "sha256": "35f8d9d1970c0f9d549166a230c0eef031d9c397b26308777ac3142bbdb7a1e7"
         },
         {
           "path": "web/js/core/custom-class-model.js",
