@@ -12,7 +12,7 @@ export function clubAreasHtml(navItems,active){
 export function clubAreaNavigationHtml(navItems,route){
  const area=clubAreaForRoute(navItems,route);if(!area||area.items.length<2)return '';
  const label=areaLabel(area,navItems);
- if(area.items.length>6){
+ if(area.items.length>6||(area.id==='training'&&area.items.length>3)){
   const first=area.id==='training'?['sessions','attendance','groups']:area.id==='administration'?['users','documents','settings']:[];
   const primary=first.map(id=>area.items.find(item=>item.id===id)).filter(Boolean);
   const secondary=area.items.filter(item=>!primary.includes(item));
