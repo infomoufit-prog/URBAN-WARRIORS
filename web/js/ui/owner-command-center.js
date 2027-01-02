@@ -46,6 +46,18 @@ export function ownerAnalyticsSeries(daily,key){
  const values=rows.filter(r=>r.value!==null).map(r=>r.value);
  return {rows,segments,max:values.length?Math.max(...values):null};
 }
+// Local navigation search; never queries entities, documents or permissions.
+export function ownerSectionSearch(entries,query){
+ if(typeof query!=='string')return [];
+ const normalize=v=>String(v??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+ const terms=normalize(query.slice(0,120)).split(/\s+/).filter(Boolean);
+ if(!terms.length||!Array.isArray(entries))return [];
+ return entries.filter(entry=>{
+  if(typeof entry?.id!=='string'||typeof entry.label!=='string'||!entry.label.trim())return false;
+  const hay=normalize(entry.label+' '+(typeof entry.group==='string'?entry.group:''));
+  return terms.every(term=>hay.includes(term));
+ });
+}
 export const ownerGroupForId=id=>Object.keys(groups).find(key=>groups[key].includes(id))||null;
 export function ownerHqLink({className='btn btn-ghost',label=C('hqOpen')}={}){return `<a class="${esc(className)}" href="${ownerHqUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${icon('message',{size:17})} ${esc(label)}</a>`;}
 export function mountOwnerCommandCenter(box,{session,build,valid=()=>true}={}){
@@ -77,6 +89,33 @@ export function mountOwnerCommandCenter(box,{session,build,valid=()=>true}={}){
   return true;
  };
  for(const button of tabs.querySelectorAll('[data-owner-group]'))button.addEventListener('click',()=>switchGroup(button.dataset.ownerGroup,{scroll:true}));
+ // Search only actual mounted Owner sections. Recheck context before navigation.
+ const searchBox=document.createElement('section');searchBox.className='kx-owner-search';
+ const searchLabel=document.createElement('label');searchLabel.textContent=C('sectionSearch');
+ const searchInput=document.createElement('input');searchInput.type='search';searchInput.placeholder=C('sectionSearchPlaceholder');searchInput.maxLength=120;searchInput.autocomplete='off';searchInput.spellcheck=false;searchLabel.append(searchInput);
+ const searchStatus=document.createElement('p');searchStatus.className='muted';searchStatus.setAttribute('role','status');searchStatus.hidden=true;
+ const searchResults=document.createElement('div');searchResults.className='kx-owner-search-results';searchResults.hidden=true;
+ searchBox.append(searchLabel,searchStatus,searchResults);box.insertBefore(searchBox,legacy);
+ const resetSearch=()=>{searchResults.replaceChildren();searchResults.hidden=true;searchStatus.textContent='';searchStatus.hidden=true;};
+ const renderSearch=()=>{
+  resetSearch();
+  if(!valid()||!box.isConnected||!searchBox.isConnected||!searchInput.value.trim())return;
+  const entries=sections.filter(s=>s.isConnected&&s.parentElement===box).map(s=>({id:s.id,label:s.querySelector('h3')?.textContent?.trim()||'',group:M(ownerGroupForId(s.id))||C(ownerGroupForId(s.id))||''}));
+  const matches=ownerSectionSearch(entries,searchInput.value);
+  if(!matches.length){searchStatus.textContent=C('sectionSearchEmpty');searchStatus.hidden=false;return;}
+  for(const entry of matches){
+   const b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent=entry.label;
+   b.onclick=()=>{
+    if(!valid()||!box.isConnected||!searchBox.isConnected||!b.isConnected||!sections.some(s=>s.id===entry.id&&s.isConnected&&s.parentElement===box))return;
+    if(switchGroup(ownerGroupForId(entry.id),{target:entry.id,scroll:true})){searchInput.value='';resetSearch();}
+   };
+   searchResults.append(b);
+  }
+  searchResults.hidden=false;
+ };
+ searchInput.addEventListener('input',renderSearch);
+ searchInput.addEventListener('keydown',event=>{if(event.key==='Escape'){searchInput.value='';resetSearch();}else if(event.key==='Enter'&&searchResults.children.length===1){event.preventDefault();searchResults.firstElementChild?.click();}});
+
  const showAnalytics=(reports=false)=>{if(!switchGroup('intelligence',{target:'owner-analytics'}))return;const section=box.querySelector('#owner-analytics');if(!section)return;const panel=section.querySelector('#kx-owner-analytics-panel');for(const node of [section,panel].filter(Boolean)){node.classList.remove('is-collapsed');const toggle=node.querySelector(':scope > .section-title [data-owner-section-toggle]');toggle?.setAttribute('aria-expanded','true');const label=toggle?.querySelector('span');if(label)label.textContent=t('common.actions.close');}(reports?section.querySelector('.kx-owner-report-index')||section:section).scrollIntoView({block:'start',behavior:'smooth'});};
  hero.querySelector('[data-owner-analytics-shortcut]')?.addEventListener('click',()=>showAnalytics());
  hero.querySelector('[data-owner-report-shortcut]')?.addEventListener('click',()=>showAnalytics(true));
