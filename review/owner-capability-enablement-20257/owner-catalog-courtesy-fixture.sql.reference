@@ -1,0 +1,147 @@
+-- isolated synthetic schema and exact predecessor bodies. Never connect to live.
+create role anon;
+create role authenticated;
+create role service_role;
+create schema auth;
+create schema kombax_commercial;
+create schema kombax_marketplace;
+create schema kombax_pilot;
+create schema kx_event_publication_private;
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('kx.uid',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql stable as $$select jsonb_build_object('aal',current_setting('kx.aal',true))$$;
+create function kx_event_publication_private.session_live() returns boolean language sql stable as $$select current_setting('kx.live',true)='true'$$;
+create function kx_event_publication_private.owner_actor(a uuid) returns boolean language sql stable as $$select a='00000000-0000-4000-8000-000000000001' and current_setting('kx.owner',true)='true'$$;
+create function public.app_kombax_es_platform_admin_v055() returns boolean language sql stable as $$select current_setting('kx.admin',true)='true'$$;
+create function kx_event_publication_private.owner_live() returns boolean language sql stable security definer set search_path='' as $fixture$
+ select coalesce(kx_event_publication_private.session_live() and auth.jwt()->>'aal'='aal2' and kx_event_publication_private.owner_actor(auth.uid()) and public.app_kombax_es_platform_admin_v055(),false)
+$fixture$;
+create function public.app_kombax_es_moderador_v041() returns boolean language sql stable as $$select current_setting('kx.admin',true)='true'$$;
+create function public.app_kombax_puede_gestionar_perfil_v070(u uuid,p text) returns boolean language sql stable as $$select false$$;
+create function public.app_kombax_plan_limite_v071(u uuid,p text) returns integer language sql stable as $$select 0$$;
+create table public.clubes(id uuid primary key,nombre text,activo boolean,fixture_plan text);
+create table public.perfiles_kombax_directos(id uuid primary key,perfil_id uuid,tipo text,estado text,verificacion_estado text,workflow_estado text,moderacion_estado text,nombre_publico text,fixture_plan text);
+create table public.kombax_solicitudes_alta(id uuid primary key,club_id uuid,perfil_directo_id uuid,tipo text,estado text,nombre_publico text,datos_verificacion jsonb default '{}',datos_publicos jsonb default '{}',revisado_en timestamptz,actualizado_en timestamptz default now());
+create table public.kombax_showcase_marcas(id uuid primary key,sujeto_tipo text,club_id uuid,perfil_directo_id uuid,nombre text,verificada boolean,estado text);
+create table public.kombax_showcase_gestores(marca_id uuid,perfil_id uuid,activo boolean);
+create table public.kombax_entitlements(sujeto_tipo text,sujeto_id uuid,capacidad_clave text,activa boolean,inicia_en timestamptz,termina_en timestamptz);
+create table public.miembros_club(club_id uuid,perfil_id uuid,activo boolean,rol text,coordinacion boolean);
+create table public.kombax_showcase_elementos(id uuid primary key,marca_id uuid,estado text,galeria jsonb default '[]',commerce_enabled boolean default false,publicado_en timestamptz,creado_en timestamptz default now(),actualizado_en timestamptz default now(),actualizado_por uuid);
+create table public.kombax_actor_audit(actor_perfil_id uuid,accion text,objeto_tipo text,objeto_id uuid,detalle jsonb);
+create table kombax_commercial.plan_pricing_r64(plan_code text primary key,standard_monthly_minor integer);
+create table kombax_commercial.legacy_catalog_capacity_r118(provider_id uuid,slots integer);
+create table kombax_commercial.entitlements_r64(id uuid primary key default gen_random_uuid(),subject_type text,subject_id uuid,entitlement_code text,status text,starts_at timestamptz,ends_at timestamptz);
+create table kombax_pilot.competitor_grants(profile_id uuid,account_id uuid,cohort_id text);
+create function kombax_commercial.active_plan_r64(t text,s uuid) returns text language sql stable as $$select case t when 'club' then (select fixture_plan from public.clubes where id=s) when 'direct_profile' then (select fixture_plan from public.perfiles_kombax_directos where id=s) end$$;
+create function kombax_marketplace.base_verification_r627(p_provider uuid) returns jsonb language plpgsql stable security definer set search_path='' as $fixture$ declare m public.kombax_showcase_marcas;v public.kombax_solicitudes_alta;d public.perfiles_kombax_directos; begin select * into m from public.kombax_showcase_marcas where id=p_provider; if m.id is null then return '{}'::jsonb; end if; if m.sujeto_tipo='club' then select * into v from public.kombax_solicitudes_alta s where s.club_id=m.club_id and s.tipo='club' and s.estado='verified' order by s.revisado_en desc nulls last,s.actualizado_en desc limit 1; else select * into d from public.perfiles_kombax_directos where id=m.perfil_directo_id; select * into v from public.kombax_solicitudes_alta s where s.perfil_directo_id=m.perfil_directo_id and s.tipo=m.sujeto_tipo and s.estado='verified' order by s.revisado_en desc nulls last,s.actualizado_en desc limit 1; end if; if v.id is null and d.id is not null and d.verificacion_estado='verificado' then return jsonb_build_object('verified',true,'application_id',null,'type',d.tipo,'name',d.nombre_publico,'legal_name',d.nombre_publico,'tax_id','','country','ES','registered_address','','support_email','','support_phone','','responsible','','responsible_role','','verification_source','direct_profile'); end if; if v.id is null then return jsonb_build_object('verified',false); end if; return jsonb_build_object('verified',true,'application_id',v.id,'type',v.tipo,'name',v.nombre_publico,'legal_name',coalesce(v.datos_verificacion->>'nombre_legal',v.nombre_publico),'tax_id',coalesce(v.datos_verificacion->>'cif',v.datos_verificacion->>'tax_id',''),'country',coalesce(v.datos_publicos->>'pais','España'),'registered_address',coalesce(v.datos_verificacion->>'direccion',''),'support_email',coalesce(v.datos_verificacion->>'email_oficial',v.datos_verificacion->>'email_corporativo',''),'support_phone',coalesce(v.datos_verificacion->>'telefono',''),'responsible',coalesce(v.datos_verificacion->>'responsable',''),'responsible_role',coalesce(v.datos_verificacion->>'rol_responsable',v.datos_verificacion->>'cargo',''),'verification_source','application'); end $fixture$;
+create function public.app_kombax_showcase_puede_gestionar_v045(p_provider_id uuid) returns boolean language sql stable security definer set search_path='' as $fixture$
+  select public.app_kombax_es_moderador_v041()
+ or exists(select 1 from public.kombax_showcase_marcas m where m.id=p_provider_id and m.perfil_directo_id is not null and public.app_kombax_puede_gestionar_perfil_v070(m.perfil_directo_id,'edit'))
+    or exists(select 1 from public.kombax_showcase_gestores g join public.kombax_showcase_marcas gm on gm.id=g.marca_id where g.marca_id=p_provider_id and g.perfil_id=auth.uid() and g.activo and (gm.sujeto_tipo<>'club' or (coalesce(kombax_commercial.active_plan_r64('club',gm.club_id),'') in('club','premium','enterprise','club_saas','club_pro') or exists(select 1 from public.kombax_solicitudes_alta a where a.club_id=gm.club_id and a.tipo='club' and a.estado='verified'))))
+    or exists(select 1 from public.kombax_showcase_marcas m join public.perfiles_kombax_directos d on d.id=m.perfil_directo_id join public.kombax_entitlements e on e.sujeto_tipo='perfil_directo' and e.sujeto_id=d.id and e.capacidad_clave='showcase.publish' and e.activa and e.inicia_en<=now() and (e.termina_en is null or e.termina_en>now()) where m.id=p_provider_id and m.sujeto_tipo='marca' and d.perfil_id=auth.uid() and d.tipo='marca' and d.estado='activo' and d.verificacion_estado='verificado')
+    or exists(select 1 from public.kombax_showcase_marcas m join public.miembros_club mc on mc.club_id=m.club_id where m.id=p_provider_id and m.sujeto_tipo='club' and mc.perfil_id=auth.uid() and mc.activo and (mc.rol in ('direccion','secretaria','comunicacion') or coalesce(mc.coordinacion,false)) and (coalesce(kombax_commercial.active_plan_r64('club',m.club_id),'') in('club','premium','enterprise','club_saas','club_pro') or exists(select 1 from public.kombax_solicitudes_alta a where a.club_id=m.club_id and a.tipo='club' and a.estado='verified')));
+$fixture$;
+CREATE OR REPLACE FUNCTION kombax_commercial.provider_showcase_capacity_r72(p_provider_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+ v_provider public.kombax_showcase_marcas;v_subject_type text;v_subject_id uuid;v_direct_type text;v_plan text;
+ v_base integer;v_blocks integer:=0;v_total integer;v_active integer:=0;v_archived integer:=0;v_out integer:=0;
+ v_plan_monthly integer:=0;v_enterprise_monthly integer;v_effective_monthly integer;v_recommend boolean:=false;
+begin
+ select * into v_provider from public.kombax_showcase_marcas where id=p_provider_id;
+ if not found then raise exception 'SHOWCASE_PROVIDER_NOT_FOUND'; end if;
+ if v_provider.sujeto_tipo='club' then v_subject_type:='club';v_subject_id:=v_provider.club_id;
+ else v_subject_type:='direct_profile';v_subject_id:=v_provider.perfil_directo_id; end if;
+ v_plan:=kombax_commercial.active_plan_r64(v_subject_type,v_subject_id);
+ if v_provider.sujeto_tipo='club' then
+   if v_plan in('enterprise','club_saas') then v_base:=null;
+   elsif v_plan in('premium','club_pro') then v_base:=25;
+   else v_base:=15; end if;
+ else
+   select tipo into v_direct_type from public.perfiles_kombax_directos where id=v_provider.perfil_directo_id;
+   if v_direct_type='marca' then
+     if v_plan in('brand_enterprise') then v_base:=null;
+     elsif v_plan in('brand_growth','marca_profesional') then v_base:=100;
+     else v_base:=25; end if;
+   elsif v_direct_type='federacion' then v_base:=0;
+   else v_base:=coalesce(nullif(public.app_kombax_plan_limite_v071(v_provider.perfil_directo_id,'showcase.items'),0),case when v_direct_type='competidor' then 15 else 30 end); end if;
+ end if;
+ if v_plan is null and coalesce(v_direct_type,'club')<>'profesional' then select coalesce((select slots from kombax_commercial.legacy_catalog_capacity_r118 where provider_id=p_provider_id),0) into v_base;end if;
+ -- Owner-authorized five-profile pilot: catalog presentation only, never seller approval.
+ if v_direct_type='competidor' and v_base is not null and exists(
+   select 1 from kombax_pilot.competitor_grants g
+   join public.perfiles_kombax_directos d on d.id=g.profile_id and d.perfil_id=g.account_id
+   where g.profile_id=v_provider.perfil_directo_id and g.cohort_id='competitor-pilot-five-fix18'
+     and d.tipo='competidor' and d.estado='activo' and d.verificacion_estado='verificado'
+     and d.workflow_estado in ('verified','limited')
+ ) then v_base:=greatest(v_base,15);end if;
+ if v_base is not null and v_base>=0 then
+   select count(*)::integer into v_blocks from kombax_commercial.entitlements_r64 e
+   where e.subject_type=v_subject_type and e.subject_id=v_subject_id and e.entitlement_code='SHOWCASE_CATALOG_PLUS_25'
+     and e.status='active' and coalesce(e.starts_at,now())<=now() and (e.ends_at is null or e.ends_at>now());
+ end if;
+ v_total:=case when v_base is null then null else v_base+(v_blocks*25) end;
+ select count(*)::integer into v_active from public.kombax_showcase_elementos where marca_id=p_provider_id and estado='publicado';
+ select count(*)::integer into v_archived from public.kombax_showcase_elementos where marca_id=p_provider_id and estado='archivado';
+ select count(*)::integer into v_out from public.kombax_showcase_elementos where marca_id=p_provider_id and estado='fuera_capacidad';
+ if v_plan is not null then select standard_monthly_minor into v_plan_monthly from kombax_commercial.plan_pricing_r64 where plan_code=v_plan; end if;
+ if v_provider.sujeto_tipo='club' then select standard_monthly_minor into v_enterprise_monthly from kombax_commercial.plan_pricing_r64 where plan_code='enterprise';
+ elsif v_direct_type='marca' then select standard_monthly_minor into v_enterprise_monthly from kombax_commercial.plan_pricing_r64 where plan_code='brand_enterprise'; end if;
+ v_effective_monthly:=coalesce(v_plan_monthly,0)+(v_blocks*800);
+ v_recommend:=v_enterprise_monthly is not null and v_plan not in('enterprise','brand_enterprise') and v_effective_monthly>=v_enterprise_monthly;
+ return jsonb_build_object('provider_id',p_provider_id,'subject_type',v_subject_type,'subject_id',v_subject_id,'plan_code',v_plan,
+   'base_limit',v_base,'extra_blocks',v_blocks,'extra_slots',v_blocks*25,'total_limit',v_total,'unlimited',v_total is null,
+   'active_products',v_active,'archived_products',v_archived,'out_of_capacity_products',v_out,
+   'available_slots',case when v_total is null then null else greatest(v_total-v_active,0) end,
+   'addon',jsonb_build_object('code','SHOWCASE_CATALOG_PLUS_25','slots',25,'days',30,'price_minor',800,'renewable',true,'stackable',true),
+   'effective_monthly_minor',v_effective_monthly,'enterprise_monthly_minor',v_enterprise_monthly,'enterprise_upgrade_recommended',v_recommend);
+end $function$;
+CREATE OR REPLACE FUNCTION public.app_kombax_showcase_capacity_r72(p_provider_id uuid, p_reconcile boolean DEFAULT true)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare v_cap jsonb;v_limit integer;v_active integer;v_over integer;
+begin
+ if auth.uid() is null then raise exception 'AUTH_REQUIRED'; end if;
+ if not public.app_kombax_showcase_puede_gestionar_v045(p_provider_id) then raise exception 'SHOWCASE_MANAGEMENT_REQUIRED'; end if;
+ v_cap:=kombax_commercial.provider_showcase_capacity_r72(p_provider_id);v_limit:=nullif(v_cap->>'total_limit','')::integer;v_active:=coalesce((v_cap->>'active_products')::integer,0);
+ if p_reconcile and v_limit is not null and v_active>v_limit then
+   v_over:=v_active-v_limit;
+   with overflow as(
+     select id from public.kombax_showcase_elementos where marca_id=p_provider_id and estado='publicado'
+     order by coalesce(publicado_en,creado_en) desc,id desc limit v_over
+   ) update public.kombax_showcase_elementos e set estado='fuera_capacidad',commerce_enabled=false,actualizado_en=now(),actualizado_por=auth.uid()
+     from overflow o where e.id=o.id;
+   insert into public.kombax_actor_audit(actor_perfil_id,accion,objeto_tipo,objeto_id,detalle)
+   values(auth.uid(),'showcase.capacity.reconcile','showcase_provider',p_provider_id,jsonb_build_object('moved_out_of_capacity',v_over,'limit',v_limit));
+   v_cap:=kombax_commercial.provider_showcase_capacity_r72(p_provider_id);
+ end if;
+ return v_cap;
+end $function$;
+CREATE OR REPLACE FUNCTION public.app_kombax_showcase_item_guard_v045()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare v_cap jsonb;v_limit integer;v_count integer;
+begin
+ if jsonb_typeof(coalesce(new.galeria,'[]'::jsonb))<>'array' or jsonb_array_length(coalesce(new.galeria,'[]'::jsonb))>3 then raise exception 'SHOWCASE_GALLERY_MAX_3_ADDITIONAL'; end if;
+ if new.estado='publicado' and (tg_op='INSERT' or old.estado is distinct from 'publicado' or old.marca_id is distinct from new.marca_id) then
+   v_cap:=kombax_commercial.provider_showcase_capacity_r72(new.marca_id);v_limit:=nullif(v_cap->>'total_limit','')::integer;
+   if v_limit=0 then raise exception 'SHOWCASE_PLAN_REQUIRED'; end if;
+   if v_limit is not null then select count(*) into v_count from public.kombax_showcase_elementos where marca_id=new.marca_id and estado='publicado' and id<>new.id;
+     if v_count>=v_limit then raise exception 'SHOWCASE_VISIBLE_LIMIT_REACHED_%',v_limit; end if; end if;
+ end if;
+ return new;
+end $function$;
+revoke all on function kombax_commercial.provider_showcase_capacity_r72(uuid),public.app_kombax_showcase_item_guard_v045() from public,anon,authenticated;
+grant execute on function kombax_commercial.provider_showcase_capacity_r72(uuid),public.app_kombax_showcase_item_guard_v045() to service_role;
+revoke all on function public.app_kombax_showcase_capacity_r72(uuid,boolean) from public,anon;
+grant execute on function public.app_kombax_showcase_capacity_r72(uuid,boolean) to authenticated;
+create trigger showcase_item_guard_v045 before insert or update of estado, galeria, marca_id on public.kombax_showcase_elementos for each row execute function public.app_kombax_showcase_item_guard_v045();
