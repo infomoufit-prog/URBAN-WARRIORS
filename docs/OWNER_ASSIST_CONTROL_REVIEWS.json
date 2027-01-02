@@ -420,6 +420,222 @@
           "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
         }
       ]
+    },
+    {
+      "id": "explicit-delete-archive-revoke-20257",
+      "domain": "owner-governance",
+      "ownerMode": "local",
+      "ownerReason": "Registry classification and navigation only. No generic hard delete, no financial/audit erasure, no automatic consent override. Existing guarded request review, status, moderation, archive and revocation are distinct. Destructive executor remains subject to separate audit.",
+      "assistGuides": [
+        "privacy",
+        "identity-choose"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs"
+      ],
+      "note": "Explicit deletion/retention disposition per all 32 domains, localized in eight languages; exact existing UI and server contract anchors for five additional deletion-related routes, no broad write. Dedicated privacy request navigation only; no certification of irreversible executor.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/core/assist-governance-guide.js",
+          "before": "76226f6d696b7d9347965b9be3ec2557918dc0e7607461d6aba6892269dc14c7",
+          "after": "1f87679910f671df76ca815887e92fb192c33f26c943117c310f2e777d98bdf8"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/core/owner-assist-governance-registry.js",
+          "before": "674313cc51f7114888fdce371dc82751a9ad9c7de69aeaf7f8127cf869a12d1a",
+          "after": "e099afbff1eb9b2a48d2fafa11b5de0fc7219182d69010ef149b72c4cd7cbfd8"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-assist-governance-copy.js",
+          "before": "916f1448b61fc9da1ca713fffcfb23681eb4b3c91e33a11b0de03e73a9cc1ba3",
+          "after": "937bee23292cf16bbedc0ce3834796a7e58d252dd4c01a893d0216c6d37ee237"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-governance-registry.js",
+          "before": "ecd531d64a422375d870bbcab2765ac15fc4dcab60c4e2b9fba164c1ffb61ba9",
+          "after": "fcd655401b599a4b63b704958735c89cc65053e846363e23b65d96a6c3e031d0"
+        }
+      ]
+    },
+    {
+      "id": "team-controls-1841d299-exact-20257",
+      "domain": "assist",
+      "ownerMode": "review",
+      "ownerControl": "team-task-review",
+      "ownerReason": "Existing Owner team dialogue with strict live Owner AAL2, scoped draft/approve/revoke, bounded authorization and exact existing transport grant revocation only. Draft gate stays OFF. No identity provisioning, transport dispatch, scheduler, moderation or agent execution.",
+      "assistGuides": [
+        "assist-data"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs",
+        "scripts/test-owner-team-controls-review.mjs",
+        "scripts/test-owner-team-controls-ui-contract.mjs",
+        "scripts/test-owner-team-controls-browser.cjs"
+      ],
+      "note": "Exact Team source1841d299 from corrected7a599. Remove nonexistent R280 consumer, add strict read/write review wrappers. Preserve existing route and prior QA Work Center. Distinguish planned actor label from actual independent identity and R306 grant.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/modules/owner-agent-approvals.js",
+          "before": "decd45300e2c43f1ed61fe3863a16cd591c5cb707245e6011806143417061004",
+          "after": "266ff8c4ceb6609150b658077f3d06496dca2874e2f35a3182bdcfe53f2e3011"
+        },
+        {
+          "kind": "file",
+          "key": ".github/workflows/kx-public-arena-entry-20257.yml",
+          "before": "dfd2952071bf93e2bd19c641161d66b03bbb9d6a1c6670cc0205e702383ce608",
+          "after": "36f1dce08ad47a06803f2582267e606151c4458a8093b98fa4ca333b46ce82f2"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_owner_team_controls_REVIEW.sql",
+          "before": null,
+          "after": "cddfcc9b2abc8918f180f1bd5de8922a18972cce3cac62ebdfc62944b95d6eaf"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/core_2027_owner_team_controls_ROLLBACK.sql",
+          "before": null,
+          "after": "ebc0d0f1c4d11ad2697db1219e065dadec67fd03afc1cb4783473f4eb26f9d16"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-team-controls-copy.js",
+          "before": null,
+          "after": "b03798396482cfcafa449213132eef37893fcce42dfebe1c47cadfee54be2660"
+        },
+        {
+          "kind": "rpc",
+          "key": "kx_hq_owner_queue_r280",
+          "before": "de971de475d7236e85adbeaf247b523674aedfc0246e148a265d11c91bbba65d",
+          "after": null
+        },
+        {
+          "kind": "rpc",
+          "key": "kx_owner_team_mutate_review",
+          "before": null,
+          "after": "de971de475d7236e85adbeaf247b523674aedfc0246e148a265d11c91bbba65d"
+        },
+        {
+          "kind": "rpc",
+          "key": "kx_owner_team_read_review",
+          "before": null,
+          "after": "de971de475d7236e85adbeaf247b523674aedfc0246e148a265d11c91bbba65d"
+        }
+      ]
+    },
+    {
+      "id": "historical-singular-rollback-coverage-20257",
+      "domain": "platform",
+      "ownerMode": "local",
+      "ownerReason": "Existing 15 historical singular rollback sources are newly covered by exact hashes solely for release governance; no rollback executed, newly certified or made available as Owner action.",
+      "assistGuides": [
+        "start",
+        "account-login"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs"
+      ],
+      "note": "Explicit coverage of pre-existing identity/discovery/contact/request/notification, student record/enrollment, public entry, event index/media and commercial rollback files in singular directory. Preserve byte-identical historical files; future changes require matching classified review, not blanket baseline regeneration.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "supabase/rollback/317_kombax_r118_multifacet_identity_core.rollback.sql",
+          "before": null,
+          "after": "6e12db67c3ed3ca2ba797f1e7729870d545e9f5d44e0a0b0fbd3ad4cc00bfbae"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/319_kombax_r118_canonical_person_discovery.rollback.sql",
+          "before": null,
+          "after": "fd2822118a6c277bbb53cddb3717177a87fc3e1dc96d74562c41ffd18d3e737a"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/320_kombax_r118_discovery_contact_limit.rollback.sql",
+          "before": null,
+          "after": "22a34b7bc85c52d82c80181e0679a19033b1bb8fdd2c404b6d67623dd4bc013a"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/321_kombax_r118_request_outcome_notifications.rollback.sql",
+          "before": null,
+          "after": "7f49a8dd73397a65eb1e573237c1735e1ca0463fd0fdb70403b947cb499f72a7"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/322_kombax_r118_already_linked_request_guard.rollback.sql",
+          "before": null,
+          "after": "b35bbf18e4f9d304258d3381557ef0e35c0b69a0e2569766e2bbf14d9d48b838"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/323_kombax_r118_notification_lifecycle_gateway.rollback.sql",
+          "before": null,
+          "after": "fdfc660cee681bc2f13e7792b5ff8157176bd0ee6d5af511acdf153d402636b6"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/324_kombax_r118_resolved_link_notification_cleanup.rollback.sql",
+          "before": null,
+          "after": "7230aa7ef86eae354a9cedd7c96e80629f3860d64b82b7a65e607111d5d11950"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/core_2027_club_sport_record_validation_20247.rollback.sql",
+          "before": null,
+          "after": "eb498a03746a55310b49c275a8d60379cfc38d4c597d8e20e3a52c92d9fb5a27"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/core_2027_enrollment_document_fields_20246.rollback.sql",
+          "before": null,
+          "after": "f75353dd0f7e99aec9d21ef8504689e68a347206b5211e34f281248698eaf4ea"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/r333_club_enrollment_integrity_previous.sql",
+          "before": null,
+          "after": "c48460db9e138dcbe86674f3807c18537510c4cadbb4d057ee70e3b352ff02fa"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/r333_enrollment_capacity_previous.sql",
+          "before": null,
+          "after": "020dbbda13df51ec2f2a97bf5c2ed8340948eb791433d1b2b96ecdeac4663b3f"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/r334_public_entry_previous.sql",
+          "before": null,
+          "after": "0a1ae070c15bf081eb3186978b86776eeaecfb894ee2c1d3a9ed1a028ba4c3ac"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/rollback_169_kombax_events_fk_indexes_20094.sql",
+          "before": null,
+          "after": "db1c155063533a507df18e6eccff169dabbf730a18781f6ea3b87bb6ad9991b7"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/rollback_170_kombax_events_media_asset_acl_20094.sql",
+          "before": null,
+          "after": "e3f9adbe72feed3fcdb4c16b1ac66aa8f7f8545adf63160a93061eb4a99fd18d"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/rollback_r63_commercial_compliance.sql",
+          "before": null,
+          "after": "7a4532b1ee870f014a3d1668f9a742601e311cb6999c21638c0614a9924abf40"
+        }
+      ]
     }
   ]
 }

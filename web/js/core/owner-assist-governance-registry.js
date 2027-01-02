@@ -47,7 +47,12 @@ export const governanceRegistry=Object.freeze({
         "club",
         "miembro",
         "familia"
-      ]
+      ],
+      "deletion": {
+        "mode": "tenant",
+        "controls": [],
+        "reason": "tenant"
+      }
     },
     {
       "id": "club-settings",
@@ -79,7 +84,14 @@ export const governanceRegistry=Object.freeze({
       ],
       "identities": [
         "club"
-      ]
+      ],
+      "deletion": {
+        "mode": "deactivate",
+        "controls": [
+          "club-status"
+        ],
+        "reason": "deactivate"
+      }
     },
     {
       "id": "commercial",
@@ -116,7 +128,15 @@ export const governanceRegistry=Object.freeze({
         "profesional",
         "competidor",
         "media"
-      ]
+      ],
+      "deletion": {
+        "mode": "revoke",
+        "controls": [
+          "club-plan",
+          "direct-plan"
+        ],
+        "reason": "revoke"
+      }
     },
     {
       "id": "public-events",
@@ -177,7 +197,14 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "revoke",
+        "controls": [
+          "publication-evidence"
+        ],
+        "reason": "publication"
+      }
     },
     {
       "id": "event-operations",
@@ -229,7 +256,12 @@ export const governanceRegistry=Object.freeze({
         "federacion",
         "profesional",
         "competidor"
-      ]
+      ],
+      "deletion": {
+        "mode": "tenant",
+        "controls": [],
+        "reason": "tenant"
+      }
     },
     {
       "id": "event-results",
@@ -262,7 +294,12 @@ export const governanceRegistry=Object.freeze({
         "competidor",
         "profesional",
         "miembro"
-      ]
+      ],
+      "deletion": {
+        "mode": "retain",
+        "controls": [],
+        "reason": "retain"
+      }
     },
     {
       "id": "event-media",
@@ -294,7 +331,14 @@ export const governanceRegistry=Object.freeze({
         "federacion",
         "competidor",
         "miembro"
-      ]
+      ],
+      "deletion": {
+        "mode": "revoke",
+        "controls": [
+          "club-event-media"
+        ],
+        "reason": "media"
+      }
     },
     {
       "id": "event-ticketing",
@@ -329,7 +373,14 @@ export const governanceRegistry=Object.freeze({
         "familia",
         "media",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "revoke",
+        "controls": [
+          "ticketing-and-seller"
+        ],
+        "reason": "ticketing"
+      }
     },
     {
       "id": "event-promotion",
@@ -361,7 +412,14 @@ export const governanceRegistry=Object.freeze({
         "marca",
         "profesional",
         "media"
-      ]
+      ],
+      "deletion": {
+        "mode": "revoke",
+        "controls": [
+          "promotion-exact"
+        ],
+        "reason": "revoke"
+      }
     },
     {
       "id": "private-events",
@@ -388,7 +446,12 @@ export const governanceRegistry=Object.freeze({
         "club",
         "miembro",
         "familia"
-      ]
+      ],
+      "deletion": {
+        "mode": "tenant",
+        "controls": [],
+        "reason": "tenant"
+      }
     },
     {
       "id": "showcase",
@@ -435,7 +498,15 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "reconcile",
+        "controls": [
+          "catalog-courtesy-25",
+          "expired-courtesy-reconcile"
+        ],
+        "reason": "reconcile"
+      }
     },
     {
       "id": "seller-buyer",
@@ -469,7 +540,14 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "moderate",
+        "controls": [
+          "ticketing-and-seller"
+        ],
+        "reason": "seller"
+      }
     },
     {
       "id": "social-profile",
@@ -524,7 +602,15 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "moderate",
+        "controls": [
+          "report-resolution",
+          "profile-status"
+        ],
+        "reason": "moderate"
+      }
     },
     {
       "id": "moderation",
@@ -563,7 +649,14 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "moderate",
+        "controls": [
+          "report-resolution"
+        ],
+        "reason": "moderate"
+      }
     },
     {
       "id": "verification",
@@ -604,7 +697,12 @@ export const governanceRegistry=Object.freeze({
         "profesional",
         "competidor",
         "media"
-      ]
+      ],
+      "deletion": {
+        "mode": "unsupported",
+        "controls": [],
+        "reason": "unsupported"
+      }
     },
     {
       "id": "sport-record",
@@ -670,7 +768,12 @@ export const governanceRegistry=Object.freeze({
         "federacion",
         "competidor",
         "miembro"
-      ]
+      ],
+      "deletion": {
+        "mode": "holder",
+        "controls": [],
+        "reason": "sport"
+      }
     },
     {
       "id": "cards",
@@ -716,7 +819,15 @@ export const governanceRegistry=Object.freeze({
         "competidor",
         "miembro",
         "familia"
-      ]
+      ],
+      "deletion": {
+        "mode": "revoke",
+        "controls": [
+          "selected-guardian-case",
+          "selected-sport-id-case"
+        ],
+        "reason": "revoke"
+      }
     },
     {
       "id": "federation",
@@ -791,7 +902,14 @@ export const governanceRegistry=Object.freeze({
         "marca",
         "media",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "deactivate",
+        "controls": [
+          "profile-status"
+        ],
+        "reason": "deactivate"
+      }
     },
     {
       "id": "professional",
@@ -831,7 +949,14 @@ export const governanceRegistry=Object.freeze({
       "permissions": [],
       "identities": [
         "profesional"
-      ]
+      ],
+      "deletion": {
+        "mode": "deactivate",
+        "controls": [
+          "profile-status"
+        ],
+        "reason": "deactivate"
+      }
     },
     {
       "id": "brand",
@@ -871,7 +996,14 @@ export const governanceRegistry=Object.freeze({
         "marca",
         "competidor",
         "profesional"
-      ]
+      ],
+      "deletion": {
+        "mode": "deactivate",
+        "controls": [
+          "profile-status"
+        ],
+        "reason": "deactivate"
+      }
     },
     {
       "id": "training",
@@ -923,7 +1055,12 @@ export const governanceRegistry=Object.freeze({
         "competidor",
         "profesional",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "tenant",
+        "controls": [],
+        "reason": "tenant"
+      }
     },
     {
       "id": "nutrition",
@@ -949,7 +1086,12 @@ export const governanceRegistry=Object.freeze({
       "identities": [
         "competidor",
         "miembro"
-      ]
+      ],
+      "deletion": {
+        "mode": "holder",
+        "controls": [],
+        "reason": "holder"
+      }
     },
     {
       "id": "finance",
@@ -1001,7 +1143,12 @@ export const governanceRegistry=Object.freeze({
         "profesional",
         "miembro",
         "familia"
-      ]
+      ],
+      "deletion": {
+        "mode": "retain",
+        "controls": [],
+        "reason": "finance"
+      }
     },
     {
       "id": "payments",
@@ -1040,7 +1187,12 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "retain",
+        "controls": [],
+        "reason": "finance"
+      }
     },
     {
       "id": "communications",
@@ -1091,7 +1243,12 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "holder",
+        "controls": [],
+        "reason": "holder"
+      }
     },
     {
       "id": "documents",
@@ -1129,7 +1286,12 @@ export const governanceRegistry=Object.freeze({
         "profesional",
         "miembro",
         "familia"
-      ]
+      ],
+      "deletion": {
+        "mode": "tenant",
+        "controls": [],
+        "reason": "tenant"
+      }
     },
     {
       "id": "assist",
@@ -1173,7 +1335,16 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "archive",
+        "controls": [
+          "agent-conversation-archive",
+          "team-task-review",
+          "team-transport-revoke"
+        ],
+        "reason": "assist"
+      }
     },
     {
       "id": "privacy",
@@ -1218,7 +1389,14 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "delete-review",
+        "controls": [
+          "account-deletion-review"
+        ],
+        "reason": "delete-review"
+      }
     },
     {
       "id": "platform",
@@ -1261,7 +1439,12 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "retain",
+        "controls": [],
+        "reason": "retain"
+      }
     },
     {
       "id": "timer",
@@ -1289,7 +1472,12 @@ export const governanceRegistry=Object.freeze({
         "miembro",
         "familia",
         "espectador"
-      ]
+      ],
+      "deletion": {
+        "mode": "local",
+        "controls": [],
+        "reason": "local"
+      }
     },
     {
       "id": "owner-governance",
@@ -1318,7 +1506,15 @@ export const governanceRegistry=Object.freeze({
         "club",
         "federacion",
         "marca"
-      ]
+      ],
+      "deletion": {
+        "mode": "revoke",
+        "controls": [
+          "club-plan",
+          "direct-plan"
+        ],
+        "reason": "revoke"
+      }
     },
     {
       "id": "owner-qa",
@@ -1339,7 +1535,12 @@ export const governanceRegistry=Object.freeze({
         "club",
         "federacion",
         "marca"
-      ]
+      ],
+      "deletion": {
+        "mode": "retain",
+        "controls": [],
+        "reason": "qa"
+      }
     }
   ],
   "identities": [
@@ -2412,6 +2613,30 @@ export const governanceRegistry=Object.freeze({
       ],
       "contract": "supabase/deploy/core_2027_owner_catalog_courtesy_REVIEW.sql",
       "contractSymbol": "app_kx_owner_catalog_courtesy_decide_review"
+    },
+    {
+      "id": "team-task-review",
+      "mode": "review",
+      "domain": "assist",
+      "target": "owner-team",
+      "anchor": [
+        "web/js/modules/owner-agent-approvals.js",
+        "kx_owner_team_mutate_review"
+      ],
+      "contract": "supabase/deploy/core_2027_owner_team_controls_REVIEW.sql",
+      "contractSymbol": "kx_owner_team_mutate_review"
+    },
+    {
+      "id": "team-transport-revoke",
+      "mode": "review",
+      "domain": "assist",
+      "target": "owner-team",
+      "anchor": [
+        "web/js/modules/owner-agent-approvals.js",
+        "data-team-grants"
+      ],
+      "contract": "supabase/deploy/core_2027_owner_team_controls_REVIEW.sql",
+      "contractSymbol": "kx_hq_owner_grants_r306"
     }
   ],
   "legacyNavigationExtensions": [
@@ -2490,5 +2715,57 @@ export const governanceRegistry=Object.freeze({
       "web/js/modules/managed-profile-hub.js",
       "Espectador no dispone de álbum ni publica en el feed Social"
     ]
+  ],
+  "deletionControls": [
+    {
+      "id": "account-deletion-review",
+      "target": "owner-privacy",
+      "anchor": [
+        "web/js/modules/platform-admin.js",
+        "data-admin-delete-review"
+      ],
+      "contract": "supabase/migration_archive/R306_no_ejecutar/119_kombax_privacy_deletion_owner_20071.sql",
+      "contractSymbol": "app_kombax_eliminacion_mutate_v047"
+    },
+    {
+      "id": "club-status",
+      "target": "owner-support-entity",
+      "anchor": [
+        "web/js/modules/platform-admin.js",
+        "repos.platformAdmin.entityStatus"
+      ],
+      "contract": "supabase/migration_archive/R306_no_ejecutar/114_kombax_global_admin_moderation_20069.sql",
+      "contractSymbol": "kombax.admin.entity.status.set"
+    },
+    {
+      "id": "profile-status",
+      "target": "owner-support-entity",
+      "anchor": [
+        "web/js/modules/platform-admin.js",
+        "kx-admin-entity-moderation"
+      ],
+      "contract": "supabase/migration_archive/R306_no_ejecutar/114_kombax_global_admin_moderation_20069.sql",
+      "contractSymbol": "kombax.admin.entity.moderation.set"
+    },
+    {
+      "id": "report-resolution",
+      "target": "owner-reports",
+      "anchor": [
+        "web/js/modules/platform-admin.js",
+        "function openReport(item,onDone)"
+      ],
+      "contract": "supabase/migration_archive/R306_no_ejecutar/239_kombax_social_mutation_visibility_r47.sql",
+      "contractSymbol": "app_kombax_social_mutate_v123"
+    },
+    {
+      "id": "agent-conversation-archive",
+      "target": "owner-agents",
+      "anchor": [
+        "web/js/modules/platform-admin.js",
+        "data-owner-conversation-archive"
+      ],
+      "contract": "supabase/migration_archive/R306_no_ejecutar/295_kombax_owner_conversations_r107.sql",
+      "contractSymbol": "app_kombax_owner_agent_conversation_mutate_r107"
+    }
   ]
 });
