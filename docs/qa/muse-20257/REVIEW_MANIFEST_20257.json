@@ -24,7 +24,8 @@
     "event_publication_courtesy": "95bd8e7a53fc632056b2dc730b9dd25a29eb0d5a",
     "event_ticket_courtesy": "fea7f8701d7baa4c4e891c9e911bb0a250786d8f",
     "owner_privacy": "631a221a6d7e20650dc42b86855f496d25b8299d",
-    "final_frozen_E": "e5180fdb35c5f582927c0928b9f96ec11fd6f19c"
+    "final_frozen_E": "e5180fdb35c5f582927c0928b9f96ec11fd6f19c",
+    "sealed_E_prior_fixture_issue": "96caa4a0e45bb6580bbdbe0d5647467bc70e7ded"
   },
   "scope": "Integrated 20257 review only: public Arena eligible guest entry, modular Owner operations, organization contracts and scoped commercial requests, temporary plan benefits, aggregate platform finance, minimized Owner account lookup, manual verified QA incident ledger, and event compliance declarations. Work Mesa SQL retained as already-installed historical evidence, not reapplied; gates remain OFF. No production writes, no automatic verification or payment/Stripe authorization, no physical-PWA certification. See exact ordered operator plan. Final source E extends exact certified Stage A with Owner/Assist governed registry (frozen baseline + 14 append-only reviews), Work Center, exact club/person media and credential review, selected provider catalog bonus, team task drafts, federation_partner parity, selected-event index, single-event publication and Ticketing courtesy, and hardened privacy/deletion review. All new operational gates remain OFF; no payment or legal verification override, no actual provider session or account deletion, no external agent dispatch. Independent event and consent scopes retained. Final localization correction and guide anchor preserve routes, legal/role scope, exact Edge/SQL and all 115 gates.",
   "edge_source_closures": {
@@ -808,7 +809,7 @@
   "local_review_evidence": {
     "source": "e5180fdb35c5f582927c0928b9f96ec11fd6f19c",
     "tree": "cf06883b093ef687b21bfd593330361e9e263fff",
-    "raw_web_dist_android_tree": "see final scan report exact corrected tree",
+    "raw_web_dist_android_tree": "31c4c87931ade05e0854e0eaf3684335c058a91f",
     "governance_checks": 14837,
     "governance_append_only_records": 16,
     "invariant_checks": 605,
@@ -823,7 +824,12 @@
     "governed_source_corrections": "Strict R79 detected 15 real strings + one compound privacy status/date fragment; localized exact aliases, preserved denial and authority; build pretest caught stale selected club-media guide anchor and now actual child mount. No policy, migration, Edge, provider or capability gate changes.",
     "assist_capability_contract_checks": 292,
     "assist_context_checks": 562,
-    "r79_runtime_copy": "final strict rerun and exact final CI pending"
+    "r79_runtime_copy": "final strict rerun and exact final CI pending",
+    "r79_candidates": 5416,
+    "r79_unresolved": 0,
+    "production_equivalent_artifact": "Node22.24/81 production environment values + CONTEXT=production; legal gate, raw 1288 files three exact mirrors, 8 packed locales, no demo publish, R307, 942 JS/3446 imports PASS; exact full cumulative CI separate",
+    "readonly_live_preflight": "95/95 procedure fingerprint/ACL/definition checks and 20/20 prerequisite catalog conditions; no production writes. Existing Stripe attach boolean service_role exact; existing new Owner manual-benefit sources 0. NoWork reapply. Sequential dependency preflights remain required.",
+    "account_browser_selector_regression": "Prior exact E CI browser stopped because fixture generic article button matched Support + new Media action. Corrected test to require exact DEMO Cuenta 1, each exact distinct button, click Support only; actual browser 40 PASS on 390/1280; runtime unchanged."
   },
   "stage_a_exact_evidence": {
     "commit": "7a599b9268518e0c62189c3867850716e554938c",
