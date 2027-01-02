@@ -98,6 +98,7 @@ begin
  if p_request is null or p_action is null or p_action not in('draft','approve','revoke_task','revoke_grant') or jsonb_typeof(p_payload) is distinct from 'object' or length(p_payload::text)>4000 or p_confirm is distinct from true then raise exception 'OWNER_TEAM_INVALID';end if;
  fp:=jsonb_build_object('action',p_action,'payload',p_payload);
  perform pg_advisory_xact_lock(hashtextextended(p_request::text,0));
+ if kx_owner_team_private.owner_guard() is distinct from u then raise exception 'OWNER_AAL2_REQUIRED' using errcode='42501';end if;
  select * into oldreq from kx_owner_team_private.requests where request_id=p_request;
  if found then
   if oldreq.owner_id<>u or oldreq.fingerprint is distinct from fp then raise exception 'OWNER_TEAM_REQUEST_CONFLICT' using errcode='42501';end if;
@@ -139,6 +140,7 @@ begin
   perform public.kx_hq_owner_grants_r306(g.id);
   v_id:=g.id;v_revision:=null;
  end if;
+ if kx_owner_team_private.owner_guard() is distinct from u then raise exception 'OWNER_AAL2_REQUIRED' using errcode='42501';end if;
  res:=jsonb_build_object('ok',true,'id',v_id,'revision',v_revision,'action',p_action,'request_id',p_request,'reused',false,'dispatch_verified',false,'schedule_verified',false);
  insert into kx_owner_team_private.requests(request_id,owner_id,fingerprint,result) values(p_request,u,fp,res);
  insert into kx_owner_team_private.audit(owner_id,record_id,action,revision,request_id) values(u,v_id,p_action,v_revision,p_request);

@@ -34,7 +34,9 @@ export async function openOwnerAgentApprovals(){
  const modal=openDetail({title:L('title'),subtitle:L('subtitle'),body,width:'880px'}),{wrap}=modal;
  const valid=()=>context()&&!anchor.closest('[hidden]')&&state.session?.platform_level==='owner'&&!state.session.support_mode&&wrap.isConnected;
  const unbind=bindCommerceViewGuard(valid,modal);let alive=true;
- wrap.addEventListener('kx:modal-before-close',()=>{alive=false;unbind?.();},{once:true});
+ const ownerBox=anchor.closest('#kx-platform-admin-body');const checkPage=()=>{if(!valid()&&wrap.isConnected){wrap.replaceChildren();modal.close();}};
+ ownerBox?.addEventListener('kx-owner-page',checkPage);
+ wrap.addEventListener('kx:modal-before-close',()=>{alive=false;unbind?.();ownerBox?.removeEventListener('kx-owner-page',checkPage);},{once:true});
  const form=wrap.querySelector('form'),notice=wrap.querySelector('[data-team-status]'),taskList=wrap.querySelector('[data-team-tasks]'),grantList=wrap.querySelector('[data-team-grants]'),retry=wrap.querySelector('[data-team-retry]'),prev=wrap.querySelector('[data-team-prev]'),next=wrap.querySelector('[data-team-next]');
  const byName=n=>form.elements.namedItem(n);
  let page=1,model=null,busy=false,pending=null;
