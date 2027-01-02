@@ -7,6 +7,16 @@ export function validOwnerFinance(r){
  const s=r.provider_snapshot,a=r.requests;
  return (s.last_sync===null||Number.isFinite(Date.parse(s.last_sync))&&Date.parse(s.last_sync)<=Date.parse(r.as_of))&&s.active+s.trialing+s.attention+s.ended+s.unknown_or_expired===s.total&&a.live_open+a.live_completed<=a.live&&a.test_open+a.test_completed<=a.test;
 }
+// Export only the same allowlisted aggregate snapshot; no accounting amounts or private data.
+export function ownerFinanceCSV(r){
+ if(!validOwnerFinance(r))throw Error('OWNER_FINANCE_EXPORT_UNCONFIRMED');
+ const rows=[['section','metric','value'],['metadata','as_of',new Date(r.as_of).toISOString()],['metadata','scope','platform_aggregates_only'],['metadata','request_window_days',r.request_window_days],['metadata','subscription_mode_resolved',false],['metadata','club_private_finance_included',false]];
+ for(const [section,keys] of Object.entries(groups))for(const key of keys)rows.push([section,key,r[section][key]]);
+ rows.push(['provider_snapshot','last_sync',r.provider_snapshot.last_sync===null?'':new Date(r.provider_snapshot.last_sync).toISOString()]);
+ rows.push(['financial_actuals','available',false]);
+ for(const key of ['revenue_minor','invoices_total','collected_minor','reconciled_minor'])rows.push(['financial_actuals',key,'']);
+ return '\uFEFF'+rows.map(row=>row.map(cell=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
+}
 export function mountOwnerPlatformFinance(slot,{valid,read,locale='es'}){
  let seq=0,dead=false,expires=0,timer=null;
  const current=()=>!dead&&slot.isConnected&&valid()&&!document.hidden;
@@ -26,7 +36,20 @@ export function mountOwnerPlatformFinance(slot,{valid,read,locale='es'}){
   list('snapshot',[['total',number(s.total)],['active',number(s.active)],['trial',number(s.trialing)],['attention',number(s.attention)],['ended',number(s.ended)],['uncertain',number(s.unknown_or_expired)],['sync',s.last_sync?new Date(s.last_sync).toLocaleString(locale):label('unavailable')]]);
   list('requests',[['live',number(a.live)+' · '+label('open')+' '+number(a.live_open)+' · '+label('completed')+' '+number(a.live_completed)],['test',number(a.test)+' · '+label('open')+' '+number(a.test_open)+' · '+label('completed')+' '+number(a.test_completed)],['uncertain',number(a.mode_unknown)]]);
   list('plans',[['live',number(p.live)],['test',number(p.test)]]);
-  slot.append(node('p',label('actuals'),'alert'));refreshButton();
+  slot.append(node('p',label('actuals'),'alert'));
+  const exportSeq=seq,b=node('button',label('exportCsv'),'btn btn-ghost');b.type='button';
+  b.onclick=()=>{
+   if(!b.isConnected||exportSeq!==seq||!current()||!expires||Date.now()>=expires){if(exportSeq===seq&&current())clear();return;}
+   let url=null,a=null;
+   try{
+    const csv=ownerFinanceCSV(r);
+    url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a=document.createElement('a');a.href=url;a.download='kombax-finance-review-'+new Date(r.as_of).toISOString().slice(0,10)+'.csv';
+    document.body.append(a);a.click();
+   }catch{if(exportSeq===seq&&current()){b.disabled=true;slot.append(node('p',label('unavailable'),'alert'));}}
+   finally{if(a)a.remove();if(url){const issued=url;setTimeout(()=>URL.revokeObjectURL(issued),1000);}}
+  };
+  slot.append(b);refreshButton();
  };
  async function load(){
   const n=++seq;expires=0;if(!current()){slot.replaceChildren();return;}block();slot.append(node('p',label('loading')));
