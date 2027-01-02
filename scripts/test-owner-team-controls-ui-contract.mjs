@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const get=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const readPath='web/js/modules/owner-agent-approvals.js',copyPath='web/js/i18n/owner-team-controls-copy.js';
+const source=get(readPath),copy=get(copyPath);
+for(const prefix of ['dist/','android/app/src/main/assets/www/']){assert.equal(get(prefix+readPath.slice(4)),source);assert.equal(get(prefix+copyPath.slice(4)),copy);}
+const imp=s=>import('data:text/javascript;base64,'+Buffer.from(s).toString('base64'));
+const {ownerTeamCopyRows,ownerTeamLocales,ownerTeamCopy}=await imp(copy.replace(/^import .*?;\n/,'const getLocale=()=>\'es\';\n'));
+assert.equal(ownerTeamLocales.length,8);
+for(const [k,v] of Object.entries(ownerTeamCopyRows)){assert.equal(v.split('|').length,8,k);for(const l of ownerTeamLocales)assert.ok(ownerTeamCopy(k,l),k+' '+l);}
+const {ownerTeamReadValid,ownerTeamReceiptMatches}=await imp(source.replace(/^import .*?;\n/gm,''));
+const id='10000000-0000-4000-8000-000000000001',request='20000000-0000-4000-8000-000000000001',due=new Date(Date.now()+3600000).toISOString();
+const payload={target:'claude',scope:'revision',channel:'auditoria',brief:'Revisar fixtures',evidence:'test',due_at:due,stop_at:due,cadence_minutes:0};
+const task={...payload,id,state:'draft',revision:1,approved_until:null,audit:[{action:'draft',at:due}]};
+const empty={ok:true,drafts_enabled:false,dispatch_verified:false,schedule_verified:false,page:1,task_total:0,grant_total:0,tasks:[],grants:[]};
+const model={...empty,drafts_enabled:true,task_total:1,tasks:[task]};
+assert.ok(ownerTeamReadValid(empty));assert.ok(ownerTeamReadValid(model));
+for(const bad of [{...model,dispatch_verified:true},{...model,schedule_verified:true},{...model,tasks:[{...task,state:'sent'}]},{...model,tasks:[{...task,revision:'1'}]},{...model,grants:[{id}]}])assert.equal(ownerTeamReadValid(bad),false);
+const req={p_request:request,p_action:'draft',p_payload:payload,p_confirm:true};
+const receipt={ok:true,id,request_id:request,action:'draft',revision:1,dispatch_verified:false,schedule_verified:false};
+assert.ok(ownerTeamReceiptMatches(receipt,model,req));
+assert.equal(ownerTeamReceiptMatches({...receipt,request_id:id},model,req),false);
+assert.equal(ownerTeamReceiptMatches(receipt,{...model,tasks:[{...task,brief:'Other'}]},req),false);
+assert.equal(ownerTeamReceiptMatches(receipt,{...model,tasks:[{...task,state:'approved'}]},req),false);
+const revoke={...receipt,action:'revoke_grant',revision:null};
+const grant={id,agent:'chus',channels:['general'],scopes:['read'],expires_at:due,revoked_at:due,active:false,revision:'a'.repeat(64)};
+const grantView={...empty,grants:[grant],grant_total:1};
+assert.ok(ownerTeamReceiptMatches(revoke,grantView,{...req,p_action:'revoke_grant',p_payload:{id,expected:'b'.repeat(64)}}));
+assert.equal(ownerTeamReceiptMatches(revoke,{...grantView,grants:[{...grant,active:true}]},{...req,p_action:'revoke_grant',p_payload:{id}}),false);
+assert.ok(source.includes('captureCommerceContext')&&source.includes('bindCommerceViewGuard')&&source.includes('globalWriteRpc')&&!source.includes('kx_hq_owner_queue_r280'));
+assert.ok(!/provision_grant|check_transport_r306|sendExternal|invokeFunction\(/.test(source));
+console.log('PASS 8 locale copy matrices, mirrored modules, fail-closed readback, scoped receipt and transport revocation boundaries');
