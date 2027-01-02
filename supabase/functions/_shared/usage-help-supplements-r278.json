@@ -676,7 +676,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 21,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         }
       ],
       "review_status": "source_reviewed"
@@ -720,7 +720,7 @@
         {
           "path": "web/js/modules/kombax-events.js",
           "line": 21,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/modules/event-ticket-access-reader.js",
@@ -3017,8 +3017,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1214,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 1215,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3058,8 +3058,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1214,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 1215,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/i18n/event-center-ux-copy.js",
@@ -3099,8 +3099,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 652,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 653,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         }
       ],
       "review_status": "source_reviewed"
@@ -3126,8 +3126,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1220,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 1221,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         }
       ],
       "review_status": "source_reviewed"
@@ -3153,8 +3153,8 @@
         },
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1220,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 1221,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         }
       ],
       "review_status": "source_reviewed"
@@ -3284,8 +3284,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 1593,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 1594,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/core/event-participant-public-visibility.js",
@@ -3310,8 +3310,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 872,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 873,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/core/repositories.js",
@@ -3353,6 +3353,60 @@
           "path": "docs/review/club-event-media-next_REVIEW.sql",
           "line": 4,
           "sha256": "573572c5f3101a9af6eb88d51866e0977cb25f5f6d3b49c81a9bf0cab329db62"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20257-event-courtesy-club",
+      "guide_id": "events",
+      "title": "Cupo mensual agotado de publicación de eventos del club",
+      "keywords": "publicar evento publicación cortesía cupo mensual límite agotado bono publicación gratuita premium growth publicar tercer evento",
+      "meaning": "Cortesía de una publicación exacta en revisión, desactivada hasta aprobación. No es un cobro ni una autorización legal.",
+      "steps": [
+        "Si el cupo mensual está agotado, guarda como borrador. Si la publicación de cortesía está habilitada y eres organizador autorizado, consulta Mis Eventos → Constructor del evento → Publicación de cortesía. Solo Owner con autenticación reforzada puede conceder una publicación de un borrador público exacto y verificado, con cupo agotado; si no aparece no está habilitada.",
+        "No activa Ticketing, Stripe, Destacar, ventas ni evita requisitos legales. Los planes ilimitados no necesitan un bono. No se puede conceder, publicar o confirmar automáticamente desde Assist."
+      ],
+      "checks": [
+        "Comprueba el borrador, identidad y publicación efectiva; si no está habilitada, no se puede ofrecer como operativa."
+      ],
+      "sources": [
+        {
+          "path": "web/js/ui/event-publication-courtesy.js",
+          "line": 1,
+          "sha256": "6e4a1225cefb8999052a60e7166eb93ab3cd26b81ff7eff964552e35ae440df4"
+        },
+        {
+          "path": "supabase/deploy/core_2027_event_publication_courtesy_REVIEW.sql",
+          "line": 1,
+          "sha256": "f7e708091261c2a2cc3f97601bafa2b67202a94b6b65e5b7a3d0916674dfb7cf"
+        }
+      ],
+      "review_status": "source_reviewed"
+    },
+    {
+      "id": "review-20257-event-courtesy-organizer",
+      "guide_id": "events-create",
+      "title": "Publicación de cortesía del organizador con cupo mensual agotado",
+      "keywords": "publicar evento publicación cortesía cupo mensual límite agotado bono publicación gratuita premium growth publicar tercer evento",
+      "meaning": "Cortesía de una publicación exacta en revisión, desactivada hasta aprobación. No es un cobro ni una autorización legal.",
+      "steps": [
+        "Si el cupo mensual está agotado, guarda como borrador. Si la publicación de cortesía está habilitada y eres organizador autorizado, consulta Mis Eventos → Constructor del evento → Publicación de cortesía. Solo Owner con autenticación reforzada puede conceder una publicación de un borrador público exacto y verificado, con cupo agotado; si no aparece no está habilitada.",
+        "No activa Ticketing, Stripe, Destacar, ventas ni evita requisitos legales. Los planes ilimitados no necesitan un bono. No se puede conceder, publicar o confirmar automáticamente desde Assist."
+      ],
+      "checks": [
+        "Comprueba el borrador, identidad y publicación efectiva; si no está habilitada, no se puede ofrecer como operativa."
+      ],
+      "sources": [
+        {
+          "path": "web/js/ui/event-publication-courtesy.js",
+          "line": 1,
+          "sha256": "6e4a1225cefb8999052a60e7166eb93ab3cd26b81ff7eff964552e35ae440df4"
+        },
+        {
+          "path": "supabase/deploy/core_2027_event_publication_courtesy_REVIEW.sql",
+          "line": 1,
+          "sha256": "f7e708091261c2a2cc3f97601bafa2b67202a94b6b65e5b7a3d0916674dfb7cf"
         }
       ],
       "review_status": "source_reviewed"

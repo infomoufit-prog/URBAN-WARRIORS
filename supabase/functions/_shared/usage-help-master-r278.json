@@ -1297,8 +1297,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 955,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -3196,8 +3196,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 955,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -4256,8 +4256,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 955,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -4299,6 +4299,7 @@
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
         "La publicación del evento y el ticketing requieren sus capacidades o activaciones correspondientes.",
+        "Si el cupo mensual está agotado, guarda como borrador. Solo cuando esté habilitada la publicación de cortesía, el Owner autorizado puede conceder una única publicación pública para un borrador exacto verificado, desde Owner → Operaciones → Publicación de cortesía; el organizador consulta su estado en Mis Eventos → Constructor del evento → Publicación de cortesía. No activa ventas, Ticketing, Stripe, Destacar ni evita los requisitos legales. Los planes con publicación ilimitada no necesitan este bono. Si no aparece, no está habilitada; no afirmar que se concedió.",
         "Configura aforo, entradas y el logo del ticket cuando la función esté habilitada; revisa la vista previa.",
         "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe.",
         "Al pedir crear un evento desde Assist, se prepara el formulario del organizador exacto. Se guarda como borrador no público mediante la confirmación del formulario, sin vender entradas.",
@@ -4345,8 +4346,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c"
+          "line": 955,
+          "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12"
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -4432,6 +4433,11 @@
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
           "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
+        },
+        {
+          "path": "web/js/ui/event-publication-courtesy.js",
+          "line": 1,
+          "sha256": "6e4a1225cefb8999052a60e7166eb93ab3cd26b81ff7eff964552e35ae440df4"
         }
       ],
       "review_status": "source_reviewed"

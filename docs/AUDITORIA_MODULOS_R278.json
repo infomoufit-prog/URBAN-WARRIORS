@@ -3509,40 +3509,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "3663d306e3c09dc463ad82e6cce9f77cb7a72e6c78e55518795e79d15703f30c",
-      "lines": 1900,
+      "sha256": "7d4f26171a7013422ef39b4a7bc87717b38e3a662c21b5a48dbceae4d4f73a12",
+      "lines": 1902,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 964
+          "line": 965
         },
         {
           "name": "buyEventTickets",
-          "line": 1002
+          "line": 1003
         },
         {
           "name": "openMyEventTickets",
-          "line": 1061
+          "line": 1062
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1145
+          "line": 1146
         },
         {
           "name": "openEvent",
-          "line": 1530
+          "line": 1531
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1763
+          "line": 1765
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1877
+          "line": 1879
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1892
+          "line": 1894
         }
       ],
       "repositories": [
@@ -3734,7 +3734,8 @@
         "../ui/event-giveaway-lifecycle.js",
         "../ui/free-event-admissions.js",
         "./event-federation-credential-manual.js",
-        "../ui/free-event-admissions.js"
+        "../ui/free-event-admissions.js",
+        "../ui/event-publication-courtesy.js"
       ],
       "guide_ids": [
         "events",
@@ -4717,12 +4718,12 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "ff188370c663ba5cc00ae4a8a1b874ab877ace76646562719894aac0337a0996",
-      "lines": 537,
+      "sha256": "55663f83dfa20e0c43cc19c8bfdee26f494847cf60aaab921a77967855d1f3ae",
+      "lines": 539,
       "exports": [
         {
           "name": "renderPlatformAdmin",
-          "line": 454
+          "line": 455
         }
       ],
       "repositories": [
@@ -4812,7 +4813,8 @@
         "../ui/sport-id-owner.js",
         "../ui/event-promotions-owner.js",
         "../ui/club-card.js",
-        "./owner-agent-approvals.js"
+        "./owner-agent-approvals.js",
+        "../ui/event-publication-courtesy.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
@@ -6581,11 +6583,11 @@
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
-      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+      "sha256": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a"
     },
     {
       "path": "supabase/functions/_shared/usage-help-knowledge.js",
-      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+      "sha256": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a"
     },
     {
       "path": "supabase/functions/_shared/usage-help-guide.ts",
@@ -6605,11 +6607,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579"
+      "sha256": "122ec35cde2115c0ea87e98e5f4bc2250460c7a5fc02206b3fb105e32917657f"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "09ef9c4be065c1374870da87af7dc5817bfb83dc1342d8a9f69ecfecac394579"
+      "sha256": "122ec35cde2115c0ea87e98e5f4bc2250460c7a5fc02206b3fb105e32917657f"
     }
   ]
 }
