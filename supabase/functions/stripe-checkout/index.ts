@@ -148,7 +148,9 @@ Deno.serve(async(request:Request)=>{
     if(kind==='showcase_order'){assertShowcaseSession(session,prepared,showcaseMode);assertStockSession(session);}
     if(kind==='event_ticket'){
       assertEventSession(session,prepared,eventMode,eventExpiry,tierId);
-      await serviceRpc('app_kx_event_attach_attempt_v1',{p_attempt_id:attemptId,p_actor_id:user.id,p_stripe_account:account,p_livemode:eventMode,p_session_id:session.id,p_payment_intent_id:session.payment_intent||null,p_expires_at:eventExpiry});
+      const attached=await serviceRpc('app_kx_event_attach_attempt_v1',{p_attempt_id:attemptId,p_actor_id:user.id,p_stripe_account:account,p_livemode:eventMode,p_session_id:session.id,p_payment_intent_id:session.payment_intent||null,p_expires_at:eventExpiry});
+      // The service records the provider session for reconciliation, but can deny delivery after revocation.
+      if(attached!==true)return json(409,{ok:false,error:'event_ticket_authorization_changed'});
       if(session.status!=='open'||!session.url)return json(409,{ok:false,error:'event_checkout_already_completed_or_expired'});
     }else await serviceRpc('app_stripe_attempt_attach_internal_v259',{p_attempt_id:attemptId,p_checkout_session_id:session.id,p_payment_intent_id:session.payment_intent||null,p_setup_intent_id:null});
     return json(200,{ok:true,url:session.url,session_id:session.id,request_id:requestId});

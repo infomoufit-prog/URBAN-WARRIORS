@@ -44,6 +44,16 @@ export function helpAudienceAllowed(topic,context={}){
 export function selectHelpTopics(guides=[],query='',context={},limit=3){
  guides=guides.filter(g=>helpAudienceAllowed(g,context));
  const tokens=helpQueryTokens(guides,query);if(!tokens.length)return [];
+ // Exact courtesy publication guidance is never a seller/preparation or generic social action.
+ const courtesyQuery=normalizeHelpText(query);
+ if(new Set(guides.map(g=>g.id)).size>1&&/\b(?:evento|eventos|events)\b/.test(courtesyQuery)&&/\b(?:cortesia|cupo mensual agotado|limite mensual de publicaciones)\b/.test(courtesyQuery)&&!/\by (?:crea|crear|alta|registrar|cobrar|conciliar)\b/.test(courtesyQuery)){
+   const club=context.kind==='club'&&['direccion','coordinacion','secretaria','comunicacion'].includes(context.role)&&context.verified===true&&context.paid===true;
+   const organizer=context.kind==='profile'&&['marca','federacion'].includes(context.type)&&context.verified===true&&context.paid===true;
+   if(!club&&!organizer)return [];
+   const priority=club?['events-create','events']:['events-create'];
+   const scoped=guides.filter(g=>priority.includes(g.id)&&(!g.supplement||String(g.supplement.id).startsWith('review-20257-event-courtesy-')));
+   return scoped.sort((a,b)=>Number(Boolean(b.supplement))-Number(Boolean(a.supplement))||priority.indexOf(a.id)-priority.indexOf(b.id)).slice(0,limit);
+ }
  // Billing terminology must not fall through to an unrelated public overview.
  // Keep the existing audience/role gate and let callers show no-guide if denied.
  if(new Set(guides.map(g=>g.id)).size>1&&/\b(factur(?:a|as|acion)|invoice(?:s)?|rechnung(?:en)?|fattur(?:a|e)|fatur(?:a|as))\b/.test(normalizeHelpText(query))){

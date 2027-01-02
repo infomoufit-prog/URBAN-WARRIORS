@@ -1297,8 +1297,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2"
+          "line": 955,
+          "sha256": "ba4bf967a05142ac8dae944e666cc570b4e559bd79a26835ec37fae3d0fda107"
         },
         {
           "path": "web/js/modules/federation-event-transfer.js",
@@ -1664,7 +1664,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 15,
-          "sha256": "bc1e429536ffb79610a147ecc0ec71adb3c1a8c2779a85dc2076744a4382dedd"
+          "sha256": "df92dce5a44abd156e4c7a53fd579b158807a0015758190551f3e09ad1e5f643"
         },
         {
           "path": "web/js/modules/federation-document-intake.js",
@@ -3196,8 +3196,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2"
+          "line": 955,
+          "sha256": "ba4bf967a05142ac8dae944e666cc570b4e559bd79a26835ec37fae3d0fda107"
         },
         {
           "path": "web/js/modules/professional-operations.js",
@@ -4256,8 +4256,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2"
+          "line": 955,
+          "sha256": "ba4bf967a05142ac8dae944e666cc570b4e559bd79a26835ec37fae3d0fda107"
         },
         {
           "path": "web/js/modules/event-payment-documents.js",
@@ -4299,6 +4299,7 @@
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
         "La publicación del evento y el ticketing requieren sus capacidades o activaciones correspondientes.",
+        "Si el cupo mensual está agotado, guarda como borrador. Solo cuando esté habilitada la publicación de cortesía, el Owner autorizado puede conceder una única publicación pública para un borrador exacto verificado, desde Owner → Operaciones → Publicación de cortesía; el organizador consulta su estado en Mis Eventos → Constructor del evento → Publicación de cortesía. No activa ventas, Ticketing, Stripe, Destacar ni evita los requisitos legales. Los planes con publicación ilimitada no necesitan este bono. Si no aparece, no está habilitada; no afirmar que se concedió.",
         "Configura aforo, entradas y el logo del ticket cuando la función esté habilitada; revisa la vista previa.",
         "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe.",
         "Al pedir crear un evento desde Assist, se prepara el formulario del organizador exacto. Se guarda como borrador no público mediante la confirmación del formulario, sin vender entradas.",
@@ -4345,8 +4346,8 @@
       "sources": [
         {
           "path": "web/js/modules/kombax-events.js",
-          "line": 954,
-          "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2"
+          "line": 955,
+          "sha256": "ba4bf967a05142ac8dae944e666cc570b4e559bd79a26835ec37fae3d0fda107"
         },
         {
           "path": "web/js/modules/event-connections.js",
@@ -4432,6 +4433,11 @@
           "path": "web/js/core/assist-context-route-guide.js",
           "line": 34,
           "sha256": "95a9972353173215ca5097ef955c63bcedeb04b4690c72e159f16c82d5cdf244"
+        },
+        {
+          "path": "web/js/ui/event-publication-courtesy.js",
+          "line": 1,
+          "sha256": "f342d6e63edacb3e6549e689253b909eb7a04decfa2e261145f7d7eaed6cfd71"
         }
       ],
       "review_status": "source_reviewed"
@@ -4528,7 +4534,7 @@
         },
         {
           "path": "web/js/ui/usage-help.js",
-          "sha256": "bc1e429536ffb79610a147ecc0ec71adb3c1a8c2779a85dc2076744a4382dedd",
+          "sha256": "df92dce5a44abd156e4c7a53fd579b158807a0015758190551f3e09ad1e5f643",
           "line": 638
         },
         {
@@ -4833,7 +4839,7 @@
         {
           "path": "web/js/ui/usage-help.js",
           "line": 652,
-          "sha256": "bc1e429536ffb79610a147ecc0ec71adb3c1a8c2779a85dc2076744a4382dedd"
+          "sha256": "df92dce5a44abd156e4c7a53fd579b158807a0015758190551f3e09ad1e5f643"
         },
         {
           "path": "web/js/ui/round-timer.js",

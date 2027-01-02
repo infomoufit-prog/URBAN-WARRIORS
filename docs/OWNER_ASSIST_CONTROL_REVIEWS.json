@@ -636,6 +636,350 @@
           "after": "7a4532b1ee870f014a3d1668f9a742601e311cb6999c21638c0614a9924abf40"
         }
       ]
+    },
+    {
+      "id": "ticket-courtesy-fea7f870-exact-20257",
+      "domain": "event-ticketing",
+      "ownerMode": "review",
+      "ownerControl": "general-timed-ticketing-grant",
+      "ownerReason": "Strict Owner AAL2, exact event+organization, timed, reason+confirmation+readback. Gate OFF. No charge, refund, connected provider verification or payment. Already delivered sessions may remain valid. Edge attach must be deployed and verified before backend guard activation.",
+      "assistGuides": [
+        "events-create",
+        "profile-events"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs",
+        "review/owner-capability-enablement-20257/test-owner-ticket-courtesy.mjs",
+        "scripts/test-owner-ticket-courtesy-browser.cjs",
+        "scripts/test-commerce-checkout-edge-isolated.mjs"
+      ],
+      "note": "Exact reviewed SQL and checkout closure fea7f870; native101, browser4, live guards18, provider mock negative. No operational approval.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "supabase/functions/stripe-checkout/index.ts",
+          "before": "4aabd023e8b6d5ba386d73d077a6be60ae2566596f4ecc9d651931ff264bf8a5",
+          "after": "e8cb771640f51d8245667e0523d685a87e2a56a6de6713d8899175b91bba7b54"
+        },
+        {
+          "kind": "file",
+          "key": "review/owner-capability-enablement-20257/owner-ticket-courtesy-fixture.sql.reference",
+          "before": null,
+          "after": "b38e56a8a419272ec4c0a8ec202f92282f38521823353da074b4fb75749b46e4"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_owner_ticket_courtesy_REVIEW.sql",
+          "before": null,
+          "after": "61722e18c54da5c0386f5f1936776d17d99534f745a11671e3b10c46b5eb7261"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollbacks/core_2027_owner_ticket_courtesy_DISABLE_REVIEW.sql",
+          "before": null,
+          "after": "520ae1ea7ed03da99fdef6af387028e93fc200477dbf35c801084acbd6105056"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-ticket-courtesy-copy.js",
+          "before": null,
+          "after": "5171e8b9ee82918b504c506b3bcb405cff1413d383e6d9a82644598df7d4d57e"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-ticket-courtesy.js",
+          "before": null,
+          "after": "7cac2a075cd07dae0b8cd850374b7ad88973944b943256557c3be0589232479d"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kx_owner_ticket_courtesy_decide_review",
+          "before": null,
+          "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kx_owner_ticket_courtesy_read_review",
+          "before": null,
+          "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
+        }
+      ]
+    },
+    {
+      "id": "publication-courtesy-95bd8e7a-exact-20257",
+      "domain": "public-events",
+      "ownerMode": "review",
+      "ownerControl": "exact-event-quota-bonus",
+      "ownerReason": "One never-published public draft, exhausted verified quota, bounded consent and revocation. No actual publication, ticketing, sales, Stripe or compliance waiver. Gate OFF; retained courtesy ledger prevents hard deletion, use archive/cancellation.",
+      "assistGuides": [
+        "events-create",
+        "events",
+        "profile-events"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs",
+        "scripts/test-event-publication-courtesy-20257-isolated.mjs",
+        "scripts/test-event-publication-courtesy-20257-browser.cjs",
+        "scripts/test-event-publication-courtesy-knowledge-20257.mjs",
+        "scripts/test-master-knowledge-r278.mjs"
+      ],
+      "note": "Exact95bd with semantic merged builder lifetime and selected organization DTO validation. Existing 70+119 guidance preserved plus exactly two conditional articles; changed source anchors explicitly mapped from 7a599. Live preflight39 PASS.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "supabase/functions/_shared/usage-help-catalog.json",
+          "before": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8",
+          "after": "ed5a46240722a9d9153a07f1d4c113e81c75baa54b737ee9c4e5c6594cf98ae1"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/functions/_shared/usage-help-knowledge.js",
+          "before": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+          "after": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/functions/_shared/usage-help-master-r278.json",
+          "before": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
+          "after": "ffb6abbe3299ce7c3bb63a5d641f6b109bcc683aba27721cb1878bf3e7c851e5"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/functions/_shared/usage-help-supplements-r278.json",
+          "before": "5b97c04ce1c290ba62524925ce46a60f0aaabfe4962bba6418ca3041726000e1",
+          "after": "8fd5e43f39a2eb3e54c72d1f2d69167abcfcdf28644676312db103d8c6233576"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/core/usage-help-knowledge.js",
+          "before": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
+          "after": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/modules/kombax-events.js",
+          "before": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2",
+          "after": "ba4bf967a05142ac8dae944e666cc570b4e559bd79a26835ec37fae3d0fda107"
+        },
+        {
+          "kind": "file",
+          "key": "docs/AUDITORIA_MODULOS_R278.json",
+          "before": null,
+          "after": "5e1e663045586708c43b2e584c36f277b2a10caba92c0518de905120a92eb56a"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_event_publication_courtesy_REVIEW.sql",
+          "before": null,
+          "after": "f7e708091261c2a2cc3f97601bafa2b67202a94b6b65e5b7a3d0916674dfb7cf"
+        },
+        {
+          "kind": "file",
+          "key": "web/assets/guides/usage-help-master-r278.json",
+          "before": null,
+          "after": "d82690cf8bfb17132cf4810daba186a27c2635b542c2dc62ca0bb1f8e5882173"
+        },
+        {
+          "kind": "file",
+          "key": "web/assets/guides/usage-help-r272.json",
+          "before": null,
+          "after": "ed5a46240722a9d9153a07f1d4c113e81c75baa54b737ee9c4e5c6594cf98ae1"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/event-courtesy-copy.js",
+          "before": null,
+          "after": "1c9a124fdcc47492d32a8e7f015e37161e5d3f50f51e30a929d1e6d864dd0d9e"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/event-publication-courtesy.js",
+          "before": null,
+          "after": "f342d6e63edacb3e6549e689253b909eb7a04decfa2e261145f7d7eaed6cfd71"
+        },
+        {
+          "kind": "rpc",
+          "key": "kx_event_publication_courtesy_owner_v1",
+          "before": null,
+          "after": "5c4140dd351e2ec59c8e2935f88b26111eac29b1cb5930b7678616094afb25c8"
+        },
+        {
+          "kind": "rpc",
+          "key": "kx_event_publication_courtesy_read_v1",
+          "before": null,
+          "after": "5c4140dd351e2ec59c8e2935f88b26111eac29b1cb5930b7678616094afb25c8"
+        }
+      ]
+    },
+    {
+      "id": "privacy-review-631a221a-exact-20257",
+      "domain": "privacy",
+      "ownerMode": "review",
+      "ownerControl": "privacy-account-request-review",
+      "ownerReason": "Owner live AAL2 scoped request review; holder request/cancel remains; account-only irreversible execution gate OFF; no generic profile/club deletion or file/provider completion, exact audit proof needed. Specific content delete strict Owner remains distinct from reversible hide.",
+      "assistGuides": [
+        "privacy",
+        "identity-choose"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs",
+        "scripts/test-owner-privacy-controls-review.mjs",
+        "scripts/test-owner-privacy-controls-browser.cjs",
+        "scripts/test-owner-privacy-controls-ui-contract.mjs"
+      ],
+      "note": "Exact scoped privacy module and migrations from631a221; stop eager previous queue, exact route lazy hook. Native12, browser4, live preflight12. Separate legal/provider retention review required before execution.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/modules/owner-content-moderation.js",
+          "before": "cb6a6359e1a777c283b035303f95e151647304ff6109245c3e80f4fd439864f7",
+          "after": "c4dcf88a5c82d36af24ba24f1dbb498e521f4b0565341d8352e8500985313c3d"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_owner_privacy_controls_REVIEW.sql",
+          "before": null,
+          "after": "a9545c16a01798d3b3b9d8546b47a46213788f1a5906962817373f7f3e7d3929"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollback/core_2027_owner_privacy_controls_ROLLBACK.sql",
+          "before": null,
+          "after": "3b927ea85cd4c836cd54ec21aa02c7038a44bd691218db6aeb436d01b4645103"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-privacy-review-copy.js",
+          "before": null,
+          "after": "1deabfa42885992d1659886b3fb22a60df3db331ec4bfebc476e22a0797dcb98"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-privacy-review.js",
+          "before": null,
+          "after": "f49e3982a2dcae2007a6b5c4c2198a4e011e43532de5a3587fe244c27ea1124b"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kombax_eliminacion_mutate_v047",
+          "before": "1e70a1186c3f5fc9f3bb8f7a3f934877f890cff13656b946fed456f808f6006a",
+          "after": "a7c95f66df5f299363ce5f3df8fb6bf4cd681287ea5a593addaf70cb3047eaf5"
+        },
+        {
+          "kind": "rpc",
+          "key": "kx_owner_privacy_read_review",
+          "before": null,
+          "after": "545dba36c120b05d7ad90905dc8c64354b7bb0d59d4b90fea1431f570ea57aa2"
+        }
+      ]
+    },
+    {
+      "id": "selected-event-control-index-20257",
+      "domain": "owner-governance",
+      "ownerMode": "local",
+      "ownerReason": "Read-only list of exact selected club/brand/federation events without service request requirement. Actual authenticated live Owner AAL2. Bounded query/page, no arbitrary ID, no grants or mutations. Selected ticketing/publication controls independently check scope, gate, confirmation and readback. Assist only routes.",
+      "assistGuides": [
+        "events-create",
+        "profile-events",
+        "assist-data"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs",
+        "scripts/test-owner-selected-event-index-review.mjs",
+        "scripts/test-owner-selected-event-controls-browser.cjs"
+      ],
+      "note": "Native PostgreSQL17.12 20 cases; real route scope verified with selected existing events. No changes to canonical 115 gate declarations or previous 9 review records.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/core/assist-governance-guide.js",
+          "before": "1f87679910f671df76ca815887e92fb192c33f26c943117c310f2e777d98bdf8",
+          "after": "b612eb8473effc3e63f4095485c88a9707247c1e5b24ad55aef14e84ee0a07e0"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/core/owner-assist-governance-registry.js",
+          "before": "e099afbff1eb9b2a48d2fafa11b5de0fc7219182d69010ef149b72c4cd7cbfd8",
+          "after": "140fbe2901c9da1ccb93a3b3a64830f138130fb1ebbd3cbb28bfedf8d26c3e48"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-assist-governance-copy.js",
+          "before": "937bee23292cf16bbedc0ce3834796a7e58d252dd4c01a893d0216c6d37ee237",
+          "after": "cd8a7e4b3f02a7e4982d29b03049d33f9457082571ab48915c191a61f8ffc659"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/modules/platform-admin.js",
+          "before": "921343b6e006656063e4311ef255c9d95c26707322ea05d0ed2c5b07df272c0c",
+          "after": "3a2f698bf6193be980627f01f089b969ae6729ecb20afcbc0611fdd5b8dc9520"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-contracts-dossier.js",
+          "before": "ce5b82f58ccfd0832eee4556cda752731a878243ff46d22b772f6c26a90df516",
+          "after": "b52992f2dfa71091738963a8c4fe9de391e684bab57a66eb908cf1b246d6f824"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_owner_selected_event_index_REVIEW.sql",
+          "before": null,
+          "after": "18ad08d9db5867b26ed0e0afe27b128211c17bb3fb25282a0014dbd1a92dd4b5"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollbacks/core_2027_owner_selected_event_index_DISABLE_REVIEW.sql",
+          "before": null,
+          "after": "8118ded83192d3b614136dee0c8f1a8ab10126f144b2ea9ca6d355ffa6864fe9"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-selected-event-controls-copy.js",
+          "before": null,
+          "after": "b2ebf52e2415ec033344c0f2e93ac86bccda8932321ed67921a55fb5b5ba0d76"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-selected-event-controls.js",
+          "before": null,
+          "after": "03eeafb7baf6e1d26a8d90cdf9958607a1447b9861afeb583954380dd691caa9"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kx_owner_selected_event_index_review",
+          "before": null,
+          "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
+        }
+      ]
+    },
+    {
+      "id": "final-regression-wiring-20257",
+      "domain": "owner-governance",
+      "ownerMode": "local",
+      "ownerReason": "Only native/browser review tests executed on the existing isolated CI branch; no service, migration or release gate activated.",
+      "assistGuides": [
+        "events-create",
+        "profile-events",
+        "privacy"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-selected-event-index-review.mjs",
+        "scripts/test-owner-selected-event-controls-browser.cjs"
+      ],
+      "note": "Exact new tests in existing review-only workflow and exact reviewed SQL additions invariant; no broad SQL baseline refresh.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": ".github/workflows/kx-public-arena-entry-20257.yml",
+          "before": "36f1dce08ad47a06803f2582267e606151c4458a8093b98fa4ca333b46ce82f2",
+          "after": "f243be69fbb7a5ddf7e76d0c7947850ec66ef7b16220274e7db76d507018b25c"
+        }
+      ]
     }
   ]
 }

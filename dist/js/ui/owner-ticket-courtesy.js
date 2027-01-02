@@ -1,0 +1,45 @@
+import {ownerTicketCourtesyCopy as copy} from '../i18n/owner-ticket-courtesy-copy.js';
+const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(x);
+const digest=x=>typeof x==='string'&&/^[0-9a-f]{32}$/i.test(x),count=x=>Number.isSafeInteger(x)&&x>=0,stamp=x=>typeof x==='string'&&Number.isFinite(Date.parse(x)),tri=x=>x===true||x===false||x===null;
+const el=(tag,text='',cls='')=>{const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x;};
+const btn=(text,fn,style='ghost')=>{const b=el('button',text,'btn btn-'+style);b.type='button';b.onclick=fn;return b;};
+const local=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+export function mountOwnerTicketCourtesy(slot,{scope,valid,read,write,locale}={}){
+ if(!slot?.isConnected||!scope||!uuid(scope.id)||!uuid(scope.eventId)||!['club','direct_profile'].includes(scope.type)||typeof valid!=='function'||typeof read!=='function'||typeof write!=='function'||!valid())return null;
+ const {id,eventId,type}=scope,T=k=>copy(k,locale),args={p_type:type,p_subject:id,p_event:eventId};
+ let seq=0,disposed=false,busy=false,data=null,preview=null;
+ const current=()=>!disposed&&slot.isConnected&&valid()&&id===scope.id&&eventId===scope.eventId&&type===scope.type;
+ const section=el('section','','kx-platform-section');section.dataset.ownerTicketCourtesy='';section.append(el('h3',T('title')),el('p',T('intro'),'muted'));
+ const status=el('p','','muted'),content=el('div'),editor=el('div');status.setAttribute('role','status');status.setAttribute('aria-live','polite');content.dataset.courtesyRows='';editor.dataset.courtesyEditor='';section.append(status,content,editor);slot.replaceChildren(section);
+ const say=k=>{if(current())status.textContent=T(k)};
+ const date=v=>stamp(v)?new Date(v).toLocaleString(locale||undefined):'—';
+ const validRow=r=>uuid(r?.id)&&count(r.max_capacity)&&r.max_capacity<=1000&&stamp(r.starts_at)&&stamp(r.ends_at)&&Date.parse(r.ends_at)>Date.parse(r.starts_at)&&(r.revoked_at==null||stamp(r.revoked_at));
+ const accept=r=>r?.ok===true&&r.review_only===true&&r.event_id===eventId&&r.subject_type===type&&r.subject_id===id&&typeof r.title==='string'&&stamp(r.event_end)&&typeof r.gate_enabled==='boolean'&&typeof r.eligible==='boolean'&&digest(r.revision)&&r.courtesy_activation_charge_minor===0&&r.charge_performed===false&&r.existing_sessions_cancelled===false&&r.checkout_tested===false&&r.payment_status==='unconfirmed'&&(r.ticket_capacity===null||count(r.ticket_capacity))&&count(r.pending_courtesy_reservations)&&count(r.delivered_courtesy_sessions)&&r.delivered_courtesy_sessions<=r.pending_courtesy_reservations&&Array.isArray(r.courtesies)&&r.courtesies.length<=50&&r.courtesies.every(validRow)&&['legacy_access','effective_commercial_access','courtesy_current','free_admission_conflict','organizer_verified','contracts_ready','compliance_ready','connected_ready'].every(k=>tri(r[k]));
+ async function refresh(message=''){if(!current()||busy)return;const t=++seq;data=null;preview=null;content.replaceChildren();editor.replaceChildren();say('loading');try{const r=await read(args,()=>current()&&seq===t);if(!current()||seq!==t)return;if(!accept(r))throw Error();data=r;draw();say(message||'ready');}catch{if(current()&&seq===t){say('unavailable');content.append(btn(T('refresh'),()=>void refresh()));}}}
+ const stateOf=r=>r.revoked_at?'revoked':Date.parse(r.ends_at)<=Date.now()?'expired':Date.parse(r.starts_at)>Date.now()?'scheduled':'period';
+ function draw(){if(!current()||!data)return;content.replaceChildren();editor.replaceChildren();preview=null;
+ const yes=x=>T(x===true?'yes':x===false?'no':'unknown');content.append(el('h4',data.title));
+ const stats=el('div','','kx-admin-club-stats');
+ for(const [key,value] of [['legacy',yes(data.legacy_access)],['courtesy',yes(data.courtesy_current)],['effective',yes(data.effective_commercial_access)],['capacity',data.ticket_capacity===null?'—':String(data.ticket_capacity)],['eventEnd',date(data.event_end)],['organizer',yes(data.organizer_verified)],['contracts',yes(data.contracts_ready)],['compliance',yes(data.compliance_ready)],['connected',yes(data.connected_ready)],['reserved',String(data.pending_courtesy_reservations)],['delivered',String(data.delivered_courtesy_sessions)]]){const x=el('span');x.append(el('span',T(key)+' '),el('strong',value));stats.append(x);}content.append(stats,el('p',T('notPayment'),'muted'),el('p',T('expiryNote'),'muted'));
+ if(data.gate_enabled!==true)content.append(el('p',T('off'),'muted'));else if(!data.eligible)content.append(el('p',T('ineligible'),'muted'));
+ if(data.free_admission_conflict===true)content.append(el('p',T('freeConflict'),'muted'));
+ content.append(el('h4',T('history')));const list=el('div','','kx-platform-review-list');
+ for(const g of data.courtesies){const row=el('article'),label=el('div'),st=stateOf(g);label.append(el('strong',T(st)+' · '+T('capacity')+': '+g.max_capacity),el('small',date(g.starts_at)+' → '+date(g.ends_at)));row.append(label);
+ if(data.gate_enabled&&!g.revoked_at&&st!=='expired')row.append(btn(T('revoke'),()=>prepare('revoke',g,null),'danger'));list.append(row);}
+ if(!data.courtesies.length)list.append(el('p',T('empty'),'muted'));content.append(list);
+ if(data.gate_enabled&&data.eligible&&count(data.ticket_capacity)&&data.ticket_capacity>0&&data.ticket_capacity<=1000){const details=el('details');details.append(el('summary',T('grant')));const form=el('form','','kx-owner-list-tools');form.style.display='grid';form.style.gap='.7rem';const fld=(label,input)=>{const l=el('label',T(label));input.style.width='100%';l.append(input);form.append(l);};
+ const start=el('input'),end=el('input');start.type=end.type='datetime-local';start.required=end.required=true;const now=new Date(),later=new Date(Math.min(now.getTime()+30*864e5,Date.parse(data.event_end)));start.value=local(now);end.value=local(later);end.max=local(new Date(data.event_end));fld('start',start);fld('end',end);
+ const b=el('button',T('prepare'),'btn btn-primary');b.type='submit';form.append(b);form.onsubmit=e=>{e.preventDefault();if(!current()||busy)return;const s=new Date(start.value),z=new Date(end.value);if(!Number.isFinite(+s)||!Number.isFinite(+z)||z<=s||+s<Date.now()-5*60e3||+s>Date.now()+90*864e5||+z-Math.max(+s,Date.now())>90*864e5||+z>Date.parse(data.event_end)){say('invalidDate');return;}prepare('grant',null,{start:s.toISOString(),end:z.toISOString()});};details.append(form);content.append(details);}
+ content.append(btn(T('refresh'),()=>void refresh()));
+ }
+ function prepare(action,g,params){if(!current()||busy||!data?.gate_enabled||action==='grant'&&!data.eligible||action==='revoke'&&(!g||g.revoked_at))return;const ticket=seq,req=crypto.randomUUID();preview={action,g,params,ticket,req};editor.replaceChildren();
+ const box=el('div','','alert');box.setAttribute('role','group');box.append(el('strong',T(action)+' · '+data.title),el('p',T('notPayment')),el('p',T('expiryNote')));if(params)box.append(el('p',date(params.start)+' → '+date(params.end)));
+ const reason=el('textarea');reason.rows=3;reason.minLength=10;reason.maxLength=500;reason.style.width='100%';const rl=el('label',T('reason'));rl.append(reason);
+ const confirm=el('input');confirm.type='checkbox';const cl=el('label');cl.append(confirm,document.createTextNode(' '+T('confirmAction')));
+ const actions=el('div','','row-actions'),ok=btn(T('confirm'),()=>void submit(preview,reason,confirm,box),'primary'),cancel=btn(T('cancel'),()=>{if(!busy){preview=null;editor.replaceChildren();}});ok.disabled=true;const check=()=>ok.disabled=!confirm.checked||reason.value.trim().length<10||reason.value.trim().length>500;reason.oninput=confirm.onchange=check;actions.append(cancel,ok);box.append(rl,cl,actions);editor.append(box);reason.focus();};
+ async function submit(p,reason,confirm,box){if(!p||preview!==p||!current()||busy||seq!==p.ticket||!data?.gate_enabled||!confirm.checked||reason.value.trim().length<10||reason.value.trim().length>500)return;
+ busy=true;box.querySelectorAll('button,input,textarea').forEach(x=>x.disabled=true);let confirmed=false;
+ try{const r=await write({...args,p_action:p.action,p_grant:p.g?.id||null,p_start:p.params?.start||null,p_end:p.params?.end||null,p_reason:reason.value.trim(),p_revision:data.revision,p_request:p.req,p_confirm:true},()=>current()&&seq===p.ticket);if(!current()||seq!==p.ticket)return;if(!accept(r)||r.request_id!==p.req||r.operation!==p.action)throw Error();const fresh=await read(args,()=>current()&&seq===p.ticket);if(!current()||seq!==p.ticket)return;if(!accept(fresh)||fresh.revision!==r.revision)throw Error();data=fresh;confirmed=true;draw();say('saved');}
+ catch{if(current()&&seq===p.ticket){preview=null;editor.replaceChildren();say('unavailable');}}finally{busy=false;if(current()&&!confirmed&&seq===p.ticket)void refresh('unavailable');}}
+ void refresh();return {dispose(){disposed=true;seq++;data=null;preview=null;if(section.parentNode===slot)section.remove();}};
+}

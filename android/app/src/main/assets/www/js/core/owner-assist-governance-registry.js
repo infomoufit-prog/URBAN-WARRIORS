@@ -201,7 +201,8 @@ export const governanceRegistry=Object.freeze({
       "deletion": {
         "mode": "revoke",
         "controls": [
-          "publication-evidence"
+          "publication-evidence",
+          "exact-event-quota-bonus"
         ],
         "reason": "publication"
       }
@@ -377,7 +378,8 @@ export const governanceRegistry=Object.freeze({
       "deletion": {
         "mode": "revoke",
         "controls": [
-          "ticketing-and-seller"
+          "ticketing-and-seller",
+          "general-timed-ticketing-grant"
         ],
         "reason": "ticketing"
       }
@@ -1494,7 +1496,10 @@ export const governanceRegistry=Object.freeze({
       "guides": [
         "service-activate",
         "privacy",
-        "identity-choose"
+        "identity-choose",
+        "events-create",
+        "profile-events",
+        "assist-data"
       ],
       "capabilities": [],
       "actions": [],
@@ -2452,7 +2457,7 @@ export const governanceRegistry=Object.freeze({
         "web/js/modules/owner-content-moderation.js",
         "renderOwnerContentModeration"
       ],
-      "contract": "supabase/migration_archive/R306_no_ejecutar/20261004072423_kombax_visual_moderation_r118.sql",
+      "contract": "supabase/deploy/core_2027_owner_privacy_controls_REVIEW.sql",
       "contractSymbol": "app_kombax_content_action_r118"
     },
     {
@@ -2478,12 +2483,15 @@ export const governanceRegistry=Object.freeze({
     },
     {
       "id": "exact-event-quota-bonus",
-      "mode": "integration",
+      "mode": "review",
       "domain": "public-events",
-      "target": null,
-      "anchor": null,
-      "contract": null,
-      "contractSymbol": null
+      "target": "owner-contracts",
+      "anchor": [
+        "web/js/ui/owner-selected-event-controls.js",
+        "mountEventCourtesy"
+      ],
+      "contract": "supabase/deploy/core_2027_event_publication_courtesy_REVIEW.sql",
+      "contractSymbol": "kx_event_publication_courtesy_owner_v1"
     },
     {
       "id": "catalog-courtesy-25",
@@ -2499,12 +2507,15 @@ export const governanceRegistry=Object.freeze({
     },
     {
       "id": "general-timed-ticketing-grant",
-      "mode": "integration",
+      "mode": "review",
       "domain": "event-ticketing",
-      "target": null,
-      "anchor": null,
-      "contract": null,
-      "contractSymbol": null
+      "target": "owner-contracts",
+      "anchor": [
+        "web/js/ui/owner-selected-event-controls.js",
+        "mountOwnerTicketCourtesy"
+      ],
+      "contract": "supabase/deploy/core_2027_owner_ticket_courtesy_REVIEW.sql",
+      "contractSymbol": "app_kx_owner_ticket_courtesy_decide_review"
     },
     {
       "id": "global-role-override",
@@ -2637,6 +2648,18 @@ export const governanceRegistry=Object.freeze({
       ],
       "contract": "supabase/deploy/core_2027_owner_team_controls_REVIEW.sql",
       "contractSymbol": "kx_hq_owner_grants_r306"
+    },
+    {
+      "id": "privacy-account-request-review",
+      "mode": "review",
+      "domain": "privacy",
+      "target": "owner-privacy",
+      "anchor": [
+        "web/js/modules/platform-admin.js",
+        "data-owner-privacy-review"
+      ],
+      "contract": "supabase/deploy/core_2027_owner_privacy_controls_REVIEW.sql",
+      "contractSymbol": "kx_owner_privacy_read_review"
     }
   ],
   "legacyNavigationExtensions": [
@@ -2722,10 +2745,10 @@ export const governanceRegistry=Object.freeze({
       "target": "owner-privacy",
       "anchor": [
         "web/js/modules/platform-admin.js",
-        "data-admin-delete-review"
+        "data-owner-privacy-review"
       ],
-      "contract": "supabase/migration_archive/R306_no_ejecutar/119_kombax_privacy_deletion_owner_20071.sql",
-      "contractSymbol": "app_kombax_eliminacion_mutate_v047"
+      "contract": "supabase/deploy/core_2027_owner_privacy_controls_REVIEW.sql",
+      "contractSymbol": "kx_owner_privacy_read_review"
     },
     {
       "id": "club-status",

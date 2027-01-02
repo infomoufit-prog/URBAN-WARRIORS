@@ -485,7 +485,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR mesa cronometro asaltos ring interclub resultado provisional arena medallero foto arena resultados tablero pantalla pública sin datos personales autorización participante foto",
+      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR mesa cronometro asaltos ring interclub resultado provisional arena medallero foto arena resultados tablero pantalla pública sin datos personales autorización participante foto cortesía cupo mensual agotado límite mensual publicación gratuita bono publicar tercer evento",
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
@@ -1640,11 +1640,12 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado arena resultados tablero pantalla pública sin datos personales autorización participante foto",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado arena resultados tablero pantalla pública sin datos personales autorización participante foto cortesía cupo mensual agotado límite mensual publicación gratuita bono publicar tercer evento",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
         "La publicación del evento y el ticketing requieren sus capacidades o activaciones correspondientes.",
+        "Si el cupo mensual está agotado, guarda como borrador. Solo cuando esté habilitada la publicación de cortesía, el Owner autorizado puede conceder una única publicación pública para un borrador exacto verificado, desde Owner → Operaciones → Publicación de cortesía; el organizador consulta su estado en Mis Eventos → Constructor del evento → Publicación de cortesía. No activa ventas, Ticketing, Stripe, Destacar ni evita los requisitos legales. Los planes con publicación ilimitada no necesitan este bono. Si no aparece, no está habilitada; no afirmar que se concedió.",
         "Configura aforo, entradas y el logo del ticket cuando la función esté habilitada; revisa la vista previa.",
         "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe.",
         "Al pedir crear un evento desde Assist, se prepara el formulario del organizador exacto. Se guarda como borrador no público mediante la confirmación del formulario, sin vender entradas.",

@@ -5,7 +5,7 @@ import supplements from '../supabase/functions/_shared/usage-help-supplements-r2
 import catalog from '../supabase/functions/_shared/usage-help-catalog.json' with {type:'json'};
 import {usageHelpContent} from '../supabase/functions/_shared/usage-help-guide.ts';import {helpAudienceAllowed,helpQuestionIntent} from '../web/js/core/usage-help-knowledge.js';
 let n=0;const ok=(v,m)=>{assert.ok(v,m);n++};const ids=new Map(catalog.guides.map(g=>[g.id,g]));
-ok(master.articles.length===70&&supplements.articles.length===119,'70 original core topics, 115 prior specialized cases and four exact event-visual cases');
+ok(master.articles.length===70&&supplements.articles.length===121,'70 original core topics, 115 prior specialized cases and four exact event-visual cases');
 ok(sourceFingerprint('const n=1;\r\n')===sourceFingerprint('const n=1;\n'),'Git checkout line endings do not invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=2;\n'),'functional edits still invalidate reviewed sources');
 ok(sourceFingerprint('const n=1;\n')!==sourceFingerprint('const n=1; \n'),'no trimming hides other source changes');
@@ -151,6 +151,6 @@ const holderArena=review50Source(arenaCases[5][0],arenaCases[5][1]).find(x=>x.ti
 const staffArena=review50Source(arenaCases[4][0],arenaCases[4][1]).find(x=>x.title===arenaCases[4][0]);ok(staffArena.steps.join(' ').includes('foto temporal')&&staffArena.checks.join(' ').includes('No se reutiliza el origen deportivo'),'Arena staff guide explains independent source and private scope');
 for(const [query,audience,condition] of [['Arena privada: proyección sin datos personales',{kind:'club',type:'club',role:'direccion',paid:true,userId:'qa'},/vista separada y anónima|proyección anónima/is],['Inscripción y publicación expresa de un participante en Events',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/no publica automáticamente|autorización expresa/is],['Portada y álbum oficial del evento',{kind:'profile',type:'profesional',verified:true,paid:true,userId:'qa'},/30 fotos|30 fotografías/is],['Portada y galería privadas del evento interno del club',{kind:'club',type:'club',role:'direccion',paid:true,userId:'qa'},/solo material|personas identificables/is]]){const exact=review50Source(query,audience).find(x=>x.title===query);ok(exact&&condition.test(JSON.stringify(exact)),'actual 20256 scoped guide '+query);}
 for(const query of ['Arena privada: proyección sin datos personales','Portada y galería privadas del evento interno del club'])ok(!review50Source(query,{kind:'public'}).some(x=>x.title===query),'private guide not offered to visitor '+query);
-console.log('PASS '+n+' master knowledge checks: sources, freshness, 189 topics, six audience layers, Owner isolation, retrieval and bounded context');
+console.log('PASS '+n+' master knowledge checks: sources, freshness, 191 topics, six audience layers, Owner isolation, retrieval and bounded context');
 
 const timerMeta={};const timerGuide=usageHelpContent('Dónde abro cronómetro Tabata gratuito',{},'es',{kind:'public'},[],[],[],timerMeta)[0].text;ok(timerMeta.guide_ids.includes('training-timer-free')&&timerGuide.includes('Temporizador gratuito'),'public timer guide without login');

@@ -1,0 +1,20 @@
+import {getLocale} from './index.js';
+const locales=['es','en','fr','pt','it','de','th','fil'];
+const rows={
+ title:'Eventos existentes de la entidad|Existing organization events|Événements existants de l’organisation|Eventos existentes da entidade|Eventi esistenti dell’entità|Bestehende Veranstaltungen der Organisation|กิจกรรมที่มีอยู่ขององค์กร|Kasalukuyang events ng organisasyon',
+ intro:'Selecciona un evento guardado de esta entidad, incluso sin solicitud previa. Solo se consulta el listado: cada cortesía se comprueba y confirma de forma independiente.|Select a saved event of this organization, even without a prior request. The list is read-only: each courtesy is checked and confirmed independently.|Sélectionnez un événement enregistré de cette organisation, même sans demande préalable. Liste en lecture seule : chaque concession est vérifiée et confirmée indépendamment.|Selecione um evento guardado desta entidade, mesmo sem pedido prévio. Lista só de consulta; cada cortesia é verificada e confirmada separadamente.|Seleziona un evento salvato di questa entità, anche senza richiesta precedente. Lista in sola lettura; ogni cortesia è verificata e confermata separatamente.|Wähle eine gespeicherte Veranstaltung dieser Organisation, auch ohne vorherigen Antrag. Die Liste ist nur lesbar; jede Kulanz wird einzeln geprüft und bestätigt.|เลือกกิจกรรมที่บันทึกขององค์กรนี้ แม้ไม่มีคำขอก่อนหน้า รายการอ่านอย่างเดียว สิทธิพิเศษแต่ละรายการตรวจสอบและยืนยันแยกกัน|Pumili ng naka-save na event ng organisasyong ito kahit walang naunang request. Read-only ang list; hiwalay na sinusuri at kinukumpirma ang bawat courtesy.',
+ search:'Buscar evento|Find event|Rechercher un événement|Procurar evento|Cerca evento|Veranstaltung suchen|ค้นหากิจกรรม|Maghanap ng event',
+ select:'Seleccionar evento|Select event|Sélectionner un événement|Selecionar evento|Seleziona evento|Veranstaltung auswählen|เลือกกิจกรรม|Pumili ng event',
+ ticket:'Cortesía de Ticketing|Ticketing courtesy|Concession billetterie|Cortesia Ticketing|Cortesia Ticketing|Ticketing-Kulanz|สิทธิพิเศษตั๋ว|Ticketing courtesy',
+ publication:'Cortesía de publicación|Publication courtesy|Concession de publication|Cortesia de publicação|Cortesia di pubblicazione|Veröffentlichungskulanz|สิทธิพิเศษเผยแพร่|Publication courtesy',
+ pending:'Publicación de cortesía pendiente de activación.|Publication courtesy awaiting activation.|Concession de publication en attente d’activation.|Cortesia de publicação aguarda ativação.|Cortesia di pubblicazione in attesa di attivazione.|Veröffentlichungskulanz wartet auf Freigabe.|สิทธิพิเศษเผยแพร่รอเปิดใช้|Publication courtesy naghihintay ng activation.',
+ loading:'Consultando eventos…|Reading events…|Consultation des événements…|A consultar eventos…|Consultazione eventi…|Veranstaltungen werden gelesen…|กำลังอ่านกิจกรรม…|Binabasa ang events…',
+ unavailable:'No se pudo confirmar el listado o la autorización Owner.|Event list or Owner authorization could not be confirmed.|Liste ou autorisation Owner non confirmée.|Lista ou autorização Owner não confirmada.|Elenco o autorizzazione Owner non confermata.|Veranstaltungsliste oder Owner-Berechtigung nicht bestätigt.|ยืนยันรายการหรือสิทธิ Owner ไม่ได้|Hindi makumpirma ang list o Owner authorization.',
+ empty:'No hay eventos en esta consulta.|No events match this query.|Aucun événement pour cette recherche.|Sem eventos nesta consulta.|Nessun evento per questa ricerca.|Keine Veranstaltungen in dieser Abfrage.|ไม่มีกิจกรรมในการค้นหานี้|Walang event sa query na ito.',
+ previous:'Anterior|Previous|Précédent|Anterior|Precedente|Zurück|ก่อนหน้า|Nakaraan',
+ next:'Siguiente|Next|Suivant|Seguinte|Successivo|Weiter|ถัดไป|Susunod',
+ page:'Página|Page|Page|Página|Pagina|Seite|หน้า|Pahina',
+ unknown:'Nombre no disponible|Name unavailable|Nom indisponible|Nome indisponível|Nome non disponibile|Name nicht verfügbar|ชื่อไม่พร้อมใช้|Hindi available ang pangalan'
+};
+export const selectedEventCopy=(k,l=getLocale())=>rows[k]?.split('|')[Math.max(0,locales.indexOf(l))]||'';
+export const selectedEventCopyKeys=Object.freeze(Object.keys(rows));

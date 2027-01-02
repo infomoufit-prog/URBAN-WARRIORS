@@ -30,6 +30,23 @@ for(const [file,digest] of Object.entries(base.guardFiles)){
 // plus two documentation-only nutrition eligibility SQL files. Preserve the hash
 // of every one of the original 1066 files; only these exact paths/hashes may be added.
 const reviewedAdditions={
+ 'supabase/deploy/core_2027_event_publication_courtesy_REVIEW.sql':'f7e708091261c2a2cc3f97601bafa2b67202a94b6b65e5b7a3d0916674dfb7cf',
+ 'supabase/deploy/core_2027_mesa_federation_partner_REVIEW.sql':'aff0f62a8b791eee118e43df5e78526c4d34ba48e394f16de1fe4d676328980b',
+ 'supabase/deploy/core_2027_owner_catalog_courtesy_REVIEW.sql':'8622b48096f79801728e5cedcb20aaaf5c7b5ac62d9731ef3e60b0d0383ff8b9',
+ 'supabase/deploy/core_2027_owner_media_credentials_REVIEW.sql':'c3eddbba4bd83a1b4295006114cbdc67176afbc0f341c57d953436e4c0e9ce97',
+ 'supabase/deploy/core_2027_owner_privacy_controls_REVIEW.sql':'a9545c16a01798d3b3b9d8546b47a46213788f1a5906962817373f7f3e7d3929',
+ 'supabase/deploy/core_2027_owner_selected_event_index_REVIEW.sql':'18ad08d9db5867b26ed0e0afe27b128211c17bb3fb25282a0014dbd1a92dd4b5',
+ 'supabase/deploy/core_2027_owner_team_controls_REVIEW.sql':'cddfcc9b2abc8918f180f1bd5de8922a18972cce3cac62ebdfc62944b95d6eaf',
+ 'supabase/deploy/core_2027_owner_ticket_courtesy_REVIEW.sql':'61722e18c54da5c0386f5f1936776d17d99534f745a11671e3b10c46b5eb7261',
+ 'supabase/deploy/core_2027_owner_work_center_REVIEW.sql':'7b26e884ed4a63b1a729dadb00f14f80a4755131edfe43b524348567c751f9b8',
+ 'supabase/rollback/core_2027_owner_privacy_controls_ROLLBACK.sql':'3b927ea85cd4c836cd54ec21aa02c7038a44bd691218db6aeb436d01b4645103',
+ 'supabase/rollback/core_2027_owner_team_controls_ROLLBACK.sql':'ebc0d0f1c4d11ad2697db1219e065dadec67fd03afc1cb4783473f4eb26f9d16',
+ 'supabase/rollbacks/core_2027_mesa_federation_partner_ROLLBACK_REVIEW.sql':'25ee4a227d08fb0cf0d5408e598b21021df50d52a329518346dbf2e52e15aa98',
+ 'supabase/rollbacks/core_2027_owner_catalog_courtesy_DISABLE_REVIEW.sql':'022294db7c7919ba39304f0fb7ee9be9d76d3355361356ecd75d30330e3aeb87',
+ 'supabase/rollbacks/core_2027_owner_media_credentials_DISABLE_REVIEW.sql':'2f4bf87e98f2b7ede9072293fd2236b1bb38e9be7a1be4de236271afe98db99d',
+ 'supabase/rollbacks/core_2027_owner_selected_event_index_DISABLE_REVIEW.sql':'8118ded83192d3b614136dee0c8f1a8ab10126f144b2ea9ca6d355ffa6864fe9',
+ 'supabase/rollbacks/core_2027_owner_ticket_courtesy_DISABLE_REVIEW.sql':'520ae1ea7ed03da99fdef6af387028e93fc200477dbf35c801084acbd6105056',
+
  'supabase/deploy/core_2027_owner_account_lookup_minimization_REVIEW.sql':'a43433beb49d270a50354808a08ea3c5b07bd94a06757852cb59139b3704ef94',
  'supabase/deploy/core_2027_owner_qa_review_REVIEW.sql':'8050ec7ecceed91d0b46eaee5fd2d23c1c674f5206e5dba93fdaa6a8cef10eb1',
  'supabase/deploy/core_2027_event_compliance_r630_PREFLIGHT_READONLY.sql':'ca9a4bbee646ea0d4f883131b2a39656b500d09046946ec8e8bb32468e32dfaf',

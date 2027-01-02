@@ -3509,40 +3509,40 @@
     },
     {
       "path": "web/js/modules/kombax-events.js",
-      "sha256": "ee803b9fc254c35a9e709f0fedd4732740b18cf9014776dbd799ff6d32191db2",
-      "lines": 1902,
+      "sha256": "ba4bf967a05142ac8dae944e666cc570b4e559bd79a26835ec37fae3d0fda107",
+      "lines": 1905,
       "exports": [
         {
           "name": "openEventTicketCategories",
-          "line": 964
+          "line": 966
         },
         {
           "name": "buyEventTickets",
-          "line": 1002
+          "line": 1004
         },
         {
           "name": "openMyEventTickets",
-          "line": 1061
+          "line": 1063
         },
         {
           "name": "renderMyEventsCenter",
-          "line": 1145
+          "line": 1147
         },
         {
           "name": "openEvent",
-          "line": 1530
+          "line": 1533
         },
         {
           "name": "openAssistEventDraft",
-          "line": 1763
+          "line": 1768
         },
         {
           "name": "renderPublicKombaxEventLanding",
-          "line": 1877
+          "line": 1882
         },
         {
           "name": "renderKombaxEvents",
-          "line": 1892
+          "line": 1897
         }
       ],
       "repositories": [
@@ -3635,6 +3635,7 @@
         "payments.refundEventBatch"
       ],
       "imports": [
+        "../ui/event-compliance.js",
         "./arena-awards.js",
         "../ui/round-timer.js",
         "../i18n/round-timer-copy.js",
@@ -3658,6 +3659,7 @@
         "./event-ticket-access-reader.js",
         "../i18n/event-publication-copy.js",
         "./event-publication.js",
+        "../ui/event-publication-courtesy.js",
         "../i18n/event-creation-copy.js",
         "../core/event-creation-model.js",
         "../core/event-model-rpc.js",
@@ -3734,6 +3736,7 @@
         "../ui/event-giveaway-lifecycle.js",
         "../ui/free-event-admissions.js",
         "./event-federation-credential-manual.js",
+        "../ui/event-publication-courtesy.js",
         "../ui/free-event-admissions.js"
       ],
       "guide_ids": [
@@ -4515,45 +4518,53 @@
     },
     {
       "path": "web/js/modules/owner-agent-approvals.js",
-      "sha256": "decd45300e2c43f1ed61fe3863a16cd591c5cb707245e6011806143417061004",
-      "lines": 30,
+      "sha256": "266ff8c4ceb6609150b658077f3d06496dca2874e2f35a3182bdcfe53f2e3011",
+      "lines": 74,
       "exports": [
         {
+          "name": "ownerTeamReceiptMatches",
+          "line": 21
+        },
+        {
           "name": "openOwnerAgentApprovals",
-          "line": 9
+          "line": 28
         }
       ],
       "repositories": [],
       "imports": [
         "../core/backend.js",
+        "../core/state.js",
         "../core/utils.js",
-        "../ui/components.js"
+        "../ui/components.js",
+        "../core/commerce-context-guard.js",
+        "../i18n/owner-team-controls-copy.js"
       ],
       "guide_ids": [],
       "review": "source_indexed_not_live_certification"
     },
     {
       "path": "web/js/modules/owner-content-moderation.js",
-      "sha256": "cb6a6359e1a777c283b035303f95e151647304ff6109245c3e80f4fd439864f7",
-      "lines": 66,
+      "sha256": "c4dcf88a5c82d36af24ba24f1dbb498e521f4b0565341d8352e8500985313c3d",
+      "lines": 67,
       "exports": [
         {
           "name": "safeModerationUrl",
-          "line": 11
+          "line": 12
         },
         {
           "name": "moderationGallery",
-          "line": 14
+          "line": 15
         },
         {
           "name": "renderOwnerContentModeration",
-          "line": 23
+          "line": 24
         }
       ],
       "repositories": [
         "kombaxSocial.mediaAccessUrl"
       ],
       "imports": [
+        "../i18n/owner-privacy-review-copy.js",
         "./owner-hq-moderation.js",
         "./showcase-compliance.js",
         "../core/moderation-filters.js",
@@ -4717,15 +4728,16 @@
     },
     {
       "path": "web/js/modules/platform-admin.js",
-      "sha256": "50437459b14ddf3ddc348351ca22063fa064b5f775f547e46c415da9a00c110b",
-      "lines": 579,
+      "sha256": "3a2f698bf6193be980627f01f089b969ae6729ecb20afcbc0611fdd5b8dc9520",
+      "lines": 584,
       "exports": [
         {
           "name": "renderPlatformAdmin",
-          "line": 465
+          "line": 468
         }
       ],
       "repositories": [
+        "commercial.context",
         "commercial.requestPlan",
         "kombaxSocial.moderate",
         "platformAdmin.activateCommercialPlan",
@@ -4740,13 +4752,11 @@
         "platformAdmin.createClub",
         "platformAdmin.dashboard",
         "platformAdmin.decideCommercialEntitlement",
-        "platformAdmin.deletionQueue",
         "platformAdmin.entities",
         "platformAdmin.entityDetail",
         "platformAdmin.entitySessionEnd",
         "platformAdmin.entitySessionStart",
         "platformAdmin.entityStatus",
-        "platformAdmin.executeDeletion",
         "platformAdmin.founderBenefit",
         "platformAdmin.marketplace",
         "platformAdmin.marketplaceBuyerDetail",
@@ -4771,7 +4781,6 @@
         "platformAdmin.rejectCommercialPlan",
         "platformAdmin.releaseContract",
         "platformAdmin.reviewApplication",
-        "platformAdmin.reviewDeletion",
         "platformAdmin.setModerator",
         "platformAdmin.setPilotReadiness",
         "platformAdmin.setProfileService",
@@ -4781,19 +4790,27 @@
         "platformAdmin.verificationDocumentUrl"
       ],
       "imports": [
+        "../i18n/owner-qa-review-copy.js",
+        "../i18n/owner-privacy-review-copy.js",
+        "../i18n/owner-work-center-copy.js",
+        "../i18n/owner-authority-inventory.js",
+        "../i18n/event-compliance-copy.js",
         "../i18n/event-promotions-owner-copy.js",
         "../ui/owner-command-center.js",
         "../i18n/owner-analytics-visual-copy.js",
         "../core/owner-analytics-visuals.js",
+        "../i18n/owner-authority-copy.js",
+        "../i18n/owner-bonus-copy.js",
+        "../i18n/owner-modular-copy.js",
         "../i18n/owner-command-center-copy.js",
         "../core/private-pdf-viewer.js",
         "../core/commerce-context-guard.js",
         "../i18n/event-publication-copy.js",
         "./event-publication.js",
+        "../ui/event-publication-courtesy.js",
         "../i18n/club-card-copy.js",
         "../core/club-card-model.js",
         "../core/release-readiness.js",
-        "./club-event-media-next.js",
         "../ui/assist-owner-learning.js",
         "../core/owner-insights-r278.js",
         "../i18n/index.js",
@@ -4808,10 +4825,21 @@
         "./public-profile.js",
         "../core/owner-dashboard-report.js",
         "../ui/qa-enterprise-owner.js",
-        "../ui/club-event-media-owner-next.js",
+        "../ui/owner-club-administration.js",
+        "../ui/owner-media-credentials.js",
+        "../ui/owner-work-center.js",
+        "../ui/owner-qa-review.js",
+        "../ui/owner-platform-finance-review.js",
         "../ui/sport-id-owner.js",
+        "../ui/event-compliance.js",
         "../ui/event-promotions-owner.js",
+        "../ui/event-publication-courtesy.js",
         "../ui/club-card.js",
+        "../ui/owner-account-index-review.js",
+        "../ui/owner-media-credentials.js",
+        "../ui/owner-contracts-dossier.js",
+        "../ui/owner-plan-bonus-templates.js",
+        "../ui/owner-privacy-review.js",
         "./owner-agent-approvals.js"
       ],
       "guide_ids": [],
@@ -6577,16 +6605,16 @@
     },
     {
       "path": "web/js/ui/usage-help.js",
-      "sha256": "bc1e429536ffb79610a147ecc0ec71adb3c1a8c2779a85dc2076744a4382dedd",
+      "sha256": "df92dce5a44abd156e4c7a53fd579b158807a0015758190551f3e09ad1e5f643",
       "lines": 748
     },
     {
       "path": "web/js/core/usage-help-knowledge.js",
-      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+      "sha256": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a"
     },
     {
       "path": "supabase/functions/_shared/usage-help-knowledge.js",
-      "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1"
+      "sha256": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a"
     },
     {
       "path": "supabase/functions/_shared/usage-help-guide.ts",
@@ -6606,11 +6634,11 @@
     },
     {
       "path": "web/assets/guides/usage-help-r272.json",
-      "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8"
+      "sha256": "ed5a46240722a9d9153a07f1d4c113e81c75baa54b737ee9c4e5c6594cf98ae1"
     },
     {
       "path": "supabase/functions/_shared/usage-help-catalog.json",
-      "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8"
+      "sha256": "ed5a46240722a9d9153a07f1d4c113e81c75baa54b737ee9c4e5c6594cf98ae1"
     }
   ]
 }

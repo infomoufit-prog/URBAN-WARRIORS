@@ -1075,7 +1075,7 @@
         "secretaria",
         "monitor"
       ],
-      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR enviar inscritos competidores club federado evento lista federacion inscripciones check in pesaje llegada QR competidor licencia apto no apto control deportivo grupo equipo participantes asistentes chat evento consultas evento organización mesa cronometro asaltos ring interclub resultado provisional medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar foto arena privada evento cartelera iniciales autorización retrato plantilla gestor subir temporal vista previa caducidad",
+      "keywords": "eventos competición actividad fecha inscripción recordatorio interconexión transmisión inscritos club federación afiliación competición inscripciones deportivas evento interno abierto federado llegada pesaje QR emparejamiento publicación oficial árbitro prueba seguro inscripción club cámara QR enviar inscritos competidores club federado evento lista federacion inscripciones check in pesaje llegada QR competidor licencia apto no apto control deportivo grupo equipo participantes asistentes chat evento consultas evento organización mesa cronometro asaltos ring interclub resultado provisional medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar foto arena privada evento cartelera iniciales autorización retrato plantilla gestor subir temporal vista previa caducidad cortesía cupo mensual agotado límite mensual publicación gratuita bono publicar tercer evento",
       "steps": [
         "Crea el evento con fecha y descripción.",
         "Configura los datos de participación disponibles.",
@@ -1205,6 +1205,18 @@
           ],
           "checks": [
             "Carnet, ficha, autorización general o foto pública no autorizan aquí. No se reutiliza el origen deportivo ni se muestra en pantalla pública. No representa al titular."
+          ]
+        },
+        {
+          "title": "Cupo mensual agotado de publicación de eventos del club",
+          "keywords": "publicar evento publicación cortesía cupo mensual límite agotado bono publicación gratuita premium growth publicar tercer evento",
+          "meaning": "Cortesía de una publicación exacta en revisión, desactivada hasta aprobación. No es un cobro ni una autorización legal.",
+          "steps": [
+            "Si el cupo mensual está agotado, guarda como borrador. Si la publicación de cortesía está habilitada y eres organizador autorizado, consulta Mis Eventos → Constructor del evento → Publicación de cortesía. Solo Owner con autenticación reforzada puede conceder una publicación de un borrador público exacto y verificado, con cupo agotado; si no aparece no está habilitada.",
+            "No activa Ticketing, Stripe, Destacar, ventas ni evita requisitos legales. Los planes ilimitados no necesitan un bono. No se puede conceder, publicar o confirmar automáticamente desde Assist."
+          ],
+          "checks": [
+            "Comprueba el borrador, identidad y publicación efectiva; si no está habilitada, no se puede ofrecer como operativa."
           ]
         }
       ]
@@ -3414,11 +3426,12 @@
       "summary": "Preparar un evento y su ticketing",
       "route": "my-events",
       "scope": "public",
-      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial promotora profesional organizar seminario puntual logo ticket entradas imagen organizador evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara evento interno privado club abierto federado aval organizador ticketing deportivo crear evento interno inscripción federada competidor evento cuota publicación evento plan borrador fecha mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar",
+      "keywords": "events evento crear organizar seminario ticketing logo entrada mis eventos archivar cancelar publicado excluido descubrir historial promotora profesional organizar seminario puntual logo ticket entradas imagen organizador evento interno abierto federado borrador aval aprobación oficial política evidencia seguro árbitro control de acceso lector entradas QR ticket utilizado duplicado puerta cámara evento interno privado club abierto federado aval organizador ticketing deportivo crear evento interno inscripción federada competidor evento cuota publicación evento plan borrador fecha mesa cronometro asaltos ring interclub resultado provisional acreditacion participante verificar acreditacion organizador medallero privado medallas oro plata bronce premios acta oficial otorgar corregir revocar cortesía cupo mensual agotado límite mensual publicación gratuita bono publicar tercer evento",
       "steps": [
         "Entra en Mis eventos de la identidad organizadora autorizada.",
         "Prepara título, descripción, fechas, ubicación e imágenes y revisa la información del organizador.",
         "La publicación del evento y el ticketing requieren sus capacidades o activaciones correspondientes.",
+        "Si el cupo mensual está agotado, guarda como borrador. Solo cuando esté habilitada la publicación de cortesía, el Owner autorizado puede conceder una única publicación pública para un borrador exacto verificado, desde Owner → Operaciones → Publicación de cortesía; el organizador consulta su estado en Mis Eventos → Constructor del evento → Publicación de cortesía. No activa ventas, Ticketing, Stripe, Destacar ni evita los requisitos legales. Los planes con publicación ilimitada no necesitan este bono. Si no aparece, no está habilitada; no afirmar que se concedió.",
         "Configura aforo, entradas y el logo del ticket cuando la función esté habilitada; revisa la vista previa.",
         "Publicar un evento no activa automáticamente los cobros: comprueba el estado del vendedor u organizador y de Stripe.",
         "Al pedir crear un evento desde Assist, se prepara el formulario del organizador exacto. Se guarda como borrador no público mediante la confirmación del formulario, sin vender entradas.",
@@ -3560,6 +3573,18 @@
           ],
           "checks": [
             "No publica palmarés, no modifica ficha deportiva ni genera un título automáticamente. Sin permiso/activación, no disponible."
+          ]
+        },
+        {
+          "title": "Publicación de cortesía del organizador con cupo mensual agotado",
+          "keywords": "publicar evento publicación cortesía cupo mensual límite agotado bono publicación gratuita premium growth publicar tercer evento",
+          "meaning": "Cortesía de una publicación exacta en revisión, desactivada hasta aprobación. No es un cobro ni una autorización legal.",
+          "steps": [
+            "Si el cupo mensual está agotado, guarda como borrador. Si la publicación de cortesía está habilitada y eres organizador autorizado, consulta Mis Eventos → Constructor del evento → Publicación de cortesía. Solo Owner con autenticación reforzada puede conceder una publicación de un borrador público exacto y verificado, con cupo agotado; si no aparece no está habilitada.",
+            "No activa Ticketing, Stripe, Destacar, ventas ni evita requisitos legales. Los planes ilimitados no necesitan un bono. No se puede conceder, publicar o confirmar automáticamente desde Assist."
+          ],
+          "checks": [
+            "Comprueba el borrador, identidad y publicación efectiva; si no está habilitada, no se puede ofrecer como operativa."
           ]
         }
       ]
