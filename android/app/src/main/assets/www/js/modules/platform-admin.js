@@ -438,7 +438,9 @@ function openEntityAdmin(entity,valid=()=>true){
 async function requestCriticalOwnerOtp(){
   const challenge=await backend.beginPlatformCriticalAccess();
   return new Promise((resolve,reject)=>{
-    openForm({title:'Confirmación crítica Owner',subtitle:`Esta operación es excepcionalmente destructiva. Se ha enviado un código de 6 dígitos a ${challenge.email_masked||challenge.email}.`,fields:[{name:'otp',label:'Código de seguridad',required:true,pattern:'[0-9]{6}',help:'Solo se exige para acciones críticas; el acceso normal al panel usa únicamente tu contraseña.'}],submitText:'Autorizar operación crítica',onSubmit:async v=>{try{await backend.completePlatformCriticalAccess(challenge.email,v.otp,challenge.challenge_id);toast('Autorización crítica verificada');resolve(true);}catch(error){reject(error);throw error;}}});
+    let cancelled=false;
+    const {wrap}=openForm({title:'Confirmación crítica Owner',subtitle:`Esta operación es excepcionalmente destructiva. Se ha enviado un código de 6 dígitos a ${challenge.email_masked||challenge.email}.`,fields:[{name:'otp',label:'Código de seguridad',required:true,pattern:'[0-9]{6}',help:'Solo se exige para acciones críticas; el acceso normal al panel usa únicamente tu contraseña.'}],submitText:'Autorizar operación crítica',closeOnlyOwned:true,onSubmit:async v=>{try{if(cancelled)return;await backend.completePlatformCriticalAccess(challenge.email,v.otp,challenge.challenge_id);if(cancelled)return;toast('Autorización crítica verificada');resolve(true);}catch(error){reject(error);throw error;}}});
+    wrap.addEventListener('kx:modal-before-close',()=>{cancelled=true;resolve(false);},{once:true});
   });
 }
 function bindOwnerSectionAccordions(box){

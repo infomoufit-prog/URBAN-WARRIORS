@@ -25,7 +25,8 @@
     "event_ticket_courtesy": "fea7f8701d7baa4c4e891c9e911bb0a250786d8f",
     "owner_privacy": "631a221a6d7e20650dc42b86855f496d25b8299d",
     "final_frozen_E": "e5180fdb35c5f582927c0928b9f96ec11fd6f19c",
-    "sealed_E_prior_fixture_issue": "96caa4a0e45bb6580bbdbe0d5647467bc70e7ded"
+    "sealed_E_prior_fixture_issue": "96caa4a0e45bb6580bbdbe0d5647467bc70e7ded",
+    "fixture_successor_failed_ci": "029c84acfbad3a6788cb2ab5f3720c67924c01fe"
   },
   "scope": "Integrated 20257 review only: public Arena eligible guest entry, modular Owner operations, organization contracts and scoped commercial requests, temporary plan benefits, aggregate platform finance, minimized Owner account lookup, manual verified QA incident ledger, and event compliance declarations. Work Mesa SQL retained as already-installed historical evidence, not reapplied; gates remain OFF. No production writes, no automatic verification or payment/Stripe authorization, no physical-PWA certification. See exact ordered operator plan. Final source E extends exact certified Stage A with Owner/Assist governed registry (frozen baseline + 14 append-only reviews), Work Center, exact club/person media and credential review, selected provider catalog bonus, team task drafts, federation_partner parity, selected-event index, single-event publication and Ticketing courtesy, and hardened privacy/deletion review. All new operational gates remain OFF; no payment or legal verification override, no actual provider session or account deletion, no external agent dispatch. Independent event and consent scopes retained. Final localization correction and guide anchor preserve routes, legal/role scope, exact Edge/SQL and all 115 gates.",
   "edge_source_closures": {
@@ -315,9 +316,19 @@
       "git_blob": "8611a531767c189a7af41a1c84aa27c954353531"
     },
     {
+      "path": "android/app/src/main/assets/www/js/modules/platform-admin.js",
+      "sha256": "f2b29c2d6b32a185d0e6f0c7885f59dce21333eb588666780598575e49eadc12",
+      "git_blob": "7db9703deab2193c05139cc675ea27f3261771f2"
+    },
+    {
       "path": "android/app/src/main/assets/www/js/modules/public-explorers-r316.js",
       "sha256": "bf07c5bb695dcf291b4aab2bdf2aa748703c114c7df50614600083e118647770",
       "git_blob": "b91f6919907868dc7e2944de1b2a108e60d077b5"
+    },
+    {
+      "path": "android/app/src/main/assets/www/js/ui/owner-privacy-review.js",
+      "sha256": "aadb4292e84b51f4d4847a4b7083198bda0025553b0d0908917ea969b2564057",
+      "git_blob": "3d06c92482dafcbb7576ba5c6038d3918264ebd2"
     },
     {
       "path": "android/app/src/main/assets/www/privacy.html",
@@ -385,9 +396,19 @@
       "git_blob": "8611a531767c189a7af41a1c84aa27c954353531"
     },
     {
+      "path": "dist/js/modules/platform-admin.js",
+      "sha256": "f2b29c2d6b32a185d0e6f0c7885f59dce21333eb588666780598575e49eadc12",
+      "git_blob": "7db9703deab2193c05139cc675ea27f3261771f2"
+    },
+    {
       "path": "dist/js/modules/public-explorers-r316.js",
       "sha256": "bf07c5bb695dcf291b4aab2bdf2aa748703c114c7df50614600083e118647770",
       "git_blob": "b91f6919907868dc7e2944de1b2a108e60d077b5"
+    },
+    {
+      "path": "dist/js/ui/owner-privacy-review.js",
+      "sha256": "aadb4292e84b51f4d4847a4b7083198bda0025553b0d0908917ea969b2564057",
+      "git_blob": "3d06c92482dafcbb7576ba5c6038d3918264ebd2"
     },
     {
       "path": "dist/privacy.html",
@@ -410,14 +431,39 @@
       "git_blob": "1792e2e88814fc2d5eec3a04d7a5c8b0c540172b"
     },
     {
+      "path": "docs/07_QA_AUDITS/OWNER_20257_INTEGRATED_ROLLOUT_REVIEW.md",
+      "sha256": "de4b754514138b853e858dd9a6dd33fe8fdace72609901cbb6c1c0248463877e",
+      "git_blob": "634bc5614dbcbeec1e3a5378dc973490ccde534e"
+    },
+    {
       "path": "docs/AUDITORIA_MODULOS_R278.json",
       "sha256": "d8ac8b0b038e6f77cc0f41bf77481e010c8e5f949ec44ef5a70d8648724b2ce6",
       "git_blob": "06c20dd5b846e124100059cfd81694053160eb2d"
     },
     {
+      "path": "docs/OWNER_ASSIST_CONTROL_REVIEWS.json",
+      "sha256": "b74fb657fa0b19552d71c817f5c85dbd636b72718c83203e53031c0641f6bc6b",
+      "git_blob": "981a5b04cfb6978eb1cd46509633f9225b4927d0"
+    },
+    {
       "path": "docs/i18n/R79_FULL_PRODUCT_AUDIT.json",
       "sha256": "be37103fb82576b6154d5f9b976364ca3c9c9f0912e337976f1b6d64dce028d8",
       "git_blob": "d3c55593a3ce903f0e6d7788414b2d3048b85ae9"
+    },
+    {
+      "path": "scripts/test-club-event-media-owner-next-browser.cjs",
+      "sha256": "a4a393a00a753e75ca9845bc562a907eb9c5aa0f754f3987e716b2926df86f6b",
+      "git_blob": "9898895f4e0111bf137e5c39d7e6709be11c00df"
+    },
+    {
+      "path": "scripts/test-kombax-20077-owner-password-critical-otp.mjs",
+      "sha256": "4361bd23136641a376b7b0dc65b7e4a8f57a087ef885b838fbd494fae3db7f94",
+      "git_blob": "1864c45fb853fe1f7a0649fd7713d6506828f490"
+    },
+    {
+      "path": "scripts/test-owner-privacy-controls-browser.cjs",
+      "sha256": "b897323ff5b6cc5fcd3085c0ffb79bfb36f4259032fd6011730df6f4cb066fb1",
+      "git_blob": "4fccd86ac67ed03454c1a4149f96375f6a23b4f4"
     },
     {
       "path": "scripts/test-public-arena-entry-20257-browser.cjs",
@@ -510,9 +556,19 @@
       "git_blob": "8611a531767c189a7af41a1c84aa27c954353531"
     },
     {
+      "path": "web/js/modules/platform-admin.js",
+      "sha256": "f2b29c2d6b32a185d0e6f0c7885f59dce21333eb588666780598575e49eadc12",
+      "git_blob": "7db9703deab2193c05139cc675ea27f3261771f2"
+    },
+    {
       "path": "web/js/modules/public-explorers-r316.js",
       "sha256": "bf07c5bb695dcf291b4aab2bdf2aa748703c114c7df50614600083e118647770",
       "git_blob": "b91f6919907868dc7e2944de1b2a108e60d077b5"
+    },
+    {
+      "path": "web/js/ui/owner-privacy-review.js",
+      "sha256": "aadb4292e84b51f4d4847a4b7083198bda0025553b0d0908917ea969b2564057",
+      "git_blob": "3d06c92482dafcbb7576ba5c6038d3918264ebd2"
     },
     {
       "path": "web/privacy.html",
@@ -809,9 +865,9 @@
   "local_review_evidence": {
     "source": "e5180fdb35c5f582927c0928b9f96ec11fd6f19c",
     "tree": "cf06883b093ef687b21bfd593330361e9e263fff",
-    "raw_web_dist_android_tree": "31c4c87931ade05e0854e0eaf3684335c058a91f",
-    "governance_checks": 14837,
-    "governance_append_only_records": 16,
+    "raw_web_dist_android_tree": "8983f6c0584e79c3e6d8b5123cf4b13006bc4189",
+    "governance_checks": 14855,
+    "governance_append_only_records": 17,
     "invariant_checks": 605,
     "original_sql_exact": 1066,
     "new_review_sql_count": 16,
@@ -829,7 +885,9 @@
     "r79_unresolved": 0,
     "production_equivalent_artifact": "Node22.24/81 production environment values + CONTEXT=production; legal gate, raw 1288 files three exact mirrors, 8 packed locales, no demo publish, R307, 942 JS/3446 imports PASS; exact full cumulative CI separate",
     "readonly_live_preflight": "95/95 procedure fingerprint/ACL/definition checks and 20/20 prerequisite catalog conditions; no production writes. Existing Stripe attach boolean service_role exact; existing new Owner manual-benefit sources 0. NoWork reapply. Sequential dependency preflights remain required.",
-    "account_browser_selector_regression": "Prior exact E CI browser stopped because fixture generic article button matched Support + new Media action. Corrected test to require exact DEMO Cuenta 1, each exact distinct button, click Support only; actual browser 40 PASS on 390/1280; runtime unchanged."
+    "account_browser_selector_regression": "Prior exact E CI browser stopped because fixture generic article button matched Support + new Media action. Corrected test to require exact DEMO Cuenta 1, each exact distinct button, click Support only; actual browser 40 PASS on 390/1280; runtime unchanged.",
+    "critical_otp_route_and_media_retest": "CI 53228684240: portable coverage digest differed from exact committed files (dirty generated worktree audit); browser legacy club media anchor relocated under selected-club credential wrapper. Exact scanned tree digest computed solely from committed archive. Legacy OTP assertion now checks actual mount/callback/strict true context; cancel settles false and stale post-OTP session disposes private view. Four isolated mounted layouts with gate OFF plus synthetic gate-on cancel/session replacement: zero executor calls. Four selected-club media layouts PASS exact scope, AAL1 denied, bounded grant/revoke, stale context. Execution remains OFF; actual OTP rotates the session and must be separately reviewed with AAL2 before enabling; no real deletion or provider.",
+    "raw_web_dist_android_tree_previous": "31c4c87931ade05e0854e0eaf3684335c058a91f"
   },
   "stage_a_exact_evidence": {
     "commit": "7a599b9268518e0c62189c3867850716e554938c",

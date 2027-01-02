@@ -1046,6 +1046,36 @@
           "after": "4696838c94167f4bb7a31de845f5339adb9c6edbfa885e867ca8b4ed53d84c8d"
         }
       ]
+    },
+    {
+      "id": "final-critical-otp-cancel-stale-context-20257",
+      "domain": "owner-governance",
+      "ownerMode": "local",
+      "ownerReason": "Preserve strict positive critical authorization, settle cancellation without a provider call, and erase an invalidated private view after OTP replaces the session. No deletion gate or authorization changes.",
+      "assistGuides": [
+        "privacy",
+        "assist-data"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-kombax-20077-owner-password-critical-otp.mjs",
+        "scripts/test-owner-privacy-controls-browser.cjs"
+      ],
+      "note": "Actual mounted synthetic cancel and session replacement in four layouts, zero executor calls. Legacy email OTP changes the session identity reference; keep irreversible execution OFF pending a separately reviewed fresh-authentication design with AAL2. Existing scoped legal review remains independent.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/modules/platform-admin.js",
+          "before": "3a2f698bf6193be980627f01f089b969ae6729ecb20afcbc0611fdd5b8dc9520",
+          "after": "f2b29c2d6b32a185d0e6f0c7885f59dce21333eb588666780598575e49eadc12"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-privacy-review.js",
+          "before": "9a9f7f8f968d5a89c93168d3f37bdd50b2c36619b0065722591d1ee32836a1e4",
+          "after": "aadb4292e84b51f4d4847a4b7083198bda0025553b0d0908917ea969b2564057"
+        }
+      ]
     }
   ]
 }
