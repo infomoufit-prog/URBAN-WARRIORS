@@ -1,3 +1,4 @@
+import {ownerPrivacyCopy as PRIV} from '../i18n/owner-privacy-review-copy.js';
 import {mountOwnerHqModeration} from './owner-hq-moderation.js';
 import {reviewProductCompliance} from './showcase-compliance.js';
 import {moderationDateBounds} from '../core/moderation-filters.js';
@@ -39,7 +40,7 @@ export async function renderOwnerContentModeration(){
   openForm({title:label(kind),subtitle:kind==='delete'?label('deleteNote'):label('auditNote'),fields,submitText:label('apply'),onSubmit:async value=>{
    value.confirmation=deletionConfirmation(value.confirmation);
    if(kind==='delete'&&value.confirmation!=='ELIMINAR')throw new Error(label('confirmation'));
-   await backend.globalWriteRpc('app_kombax_content_action_r118',{p_channel:selectedChannel,p_id:row.id,p_action:kind,p_reason:value.reason,p_patch:kind==='edit'?{text:value.text,...(selectedChannel==='showcase'?{title:value.title,summary:value.summary}:{})}:{},p_confirmation:value.confirmation||''});window.dispatchEvent(new CustomEvent('uw-kombax-content-changed'));toast(label('saved'));await load();
+   const receipt=await backend.globalWriteRpc('app_kombax_content_action_r118',{p_channel:selectedChannel,p_id:row.id,p_action:kind,p_reason:value.reason,p_patch:kind==='edit'?{text:value.text,...(selectedChannel==='showcase'?{title:value.title,summary:value.summary}:{})}:{},p_confirmation:value.confirmation||''});if(kind==='delete'&&(receipt?.ok!==true||!(receipt.history_retained===true&&receipt.permanently_deleted===false||receipt.permanently_deleted===true&&receipt.history_retained!==true)))throw Error(PRIV('unconfirmed'));window.dispatchEvent(new CustomEvent('uw-kombax-content-changed'));toast(kind==='delete'?PRIV(receipt.history_retained===true?'retainedContent':'removedContent'):label('saved'));await load();
   }});
  };
  const render=async ticket=>{
