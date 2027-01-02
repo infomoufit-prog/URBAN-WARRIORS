@@ -188,3 +188,34 @@ const deletionControlLabels={
 export const governanceDeletion=(key,locale='es')=>val(deletionLabels,key,locale);
 export const governanceDeletionReason=(key,locale='es')=>val(deletionReasons,key,locale);
 export const governanceDeletionControl=(key,locale='es')=>val(deletionControlLabels,key,locale)||governanceControl(key,locale);
+
+// Exact localized question and provenance copy. These are human-readable labels only;
+// canonical role/channel identifiers and server permissions remain unchanged.
+const governedQuestionRows=Object.freeze({
+ 'que permisos tengo':'Qué permisos tengo|What permissions do I have|Quelles sont mes autorisations|Que permissões tenho|Quali permessi ho|Welche Berechtigungen habe ich|ฉันมีสิทธิอะไร|Ano ang mga pahintulot ko',
+ 'que permisos tiene mi cuenta':'Qué permisos tiene mi cuenta|What permissions does my account have|Quelles autorisations possède mon compte|Que permissões tem a minha conta|Quali permessi ha il mio account|Welche Berechtigungen hat mein Konto|บัญชีของฉันมีสิทธิอะไร|Ano ang mga pahintulot ng account ko',
+ 'como funcionan mis permisos':'Cómo funcionan mis permisos|How do my permissions work|Comment fonctionnent mes autorisations|Como funcionam as minhas permissões|Come funzionano i miei permessi|Wie funktionieren meine Berechtigungen|สิทธิของฉันทำงานอย่างไร|Paano gumagana ang mga pahintulot ko',
+ 'que permisos tiene mi identidad':'Qué permisos tiene mi identidad|What permissions does my identity have|Quelles autorisations possède mon identité|Que permissões tem a minha identidade|Quali permessi ha la mia identità|Welche Berechtigungen hat meine Identität|ตัวตนของฉันมีสิทธิอะไร|Ano ang mga pahintulot ng identidad ko'
+});
+const governedOwnerQuestionRows=Object.freeze({
+ ownerPhoto:'Fotos, carnets y documentos por club o cuenta|Photos, cards and documents by club or account|Photos, cartes et documents par club ou compte|Fotos, cartões e documentos por clube ou conta|Foto, tessere e documenti per club o account|Fotos, Karten und Dokumente pro Verein oder Konto|ภาพ บัตร และเอกสารตามสโมสรหรือบัญชี|Mga larawan, card at dokumento kada club o account',
+ ownerDeletion:'Solicitudes de eliminación Owner|Owner deletion requests|Demandes de suppression Owner|Pedidos de eliminação Owner|Richieste di eliminazione Owner|Owner-Löschanträge|คำขอลบ Owner|Mga kahilingan sa pagbura ng Owner',
+ ownerEventCourtesy:'Cortesía de publicación de evento Owner|Owner event publication courtesy|Concession de publication événement Owner|Cortesia de publicação de evento Owner|Cortesia pubblicazione evento Owner|Owner-Veröffentlichungskulanz für Veranstaltungen|สิทธิพิเศษเผยแพร่กิจกรรม Owner|Cortesya sa event publication ng Owner'
+});
+const governedAliasRows=Object.freeze({
+ ...governedQuestionRows,
+ 'fotos carnets y documentos por club o cuenta':governedOwnerQuestionRows.ownerPhoto,
+ 'fotos cartoes e documentos por clube ou conta':governedOwnerQuestionRows.ownerPhoto,
+ 'pedidos de eliminacao owner':governedOwnerQuestionRows.ownerDeletion,
+ 'cortesia publicacion evento owner':governedOwnerQuestionRows.ownerEventCourtesy,
+ 'cortesia publicacao evento owner':governedOwnerQuestionRows.ownerEventCourtesy,
+ 'cortesia pubblicazione evento owner':governedOwnerQuestionRows.ownerEventCourtesy,
+ 'roles':'Roles|Role permissions|Rôles|Funções|Ruoli|Rollen|บทบาท|Mga tungkulin',
+ 'club-role-server':'Permisos del rol de club validados por el servidor|Server-validated club role permissions|Droits du rôle club validés par le serveur|Permissões de função do clube validadas pelo servidor|Permessi del ruolo club convalidati dal server|Servergeprüfte Vereinsrollenrechte|สิทธิ์บทบาทสโมสรที่เซิร์ฟเวอร์ตรวจสอบ|Club role permissions na napatunayan ng server',
+ 'global-role-override':'Gestión de permisos generales por función|General per-feature permission management|Gestion globale des droits par fonction|Gestão geral de permissões por função|Gestione generale permessi per funzione|Allgemeine Funktionsberechtigungen|จัดการสิทธิ์ฟังก์ชันทั่วไป|Pangkalahatang feature permissions',
+ 'Espectador no dispone de álbum ni publica en el feed Social':'Espectador no dispone de álbum ni publica en el feed Social|Spectators have no album and cannot post to the Social feed|Les spectateurs n’ont pas d’album et ne publient pas dans le fil Social|O espectador não dispõe de álbum nem publica no feed Social|Lo spettatore non dispone di album né pubblica nel feed Social|Zuschauer haben kein Album und können nicht im Social-Feed posten|ผู้ชมไม่มีอัลบั้มและไม่สามารถโพสต์ในฟีด Social|Walang album ang spectator at hindi maaaring mag-post sa Social feed',
+ 'producto':'Producto|Product|Produit|Produto|Prodotto|Produkt|ผลิตภัณฑ์|Produkto'
+});
+export const governanceLocalizedQuestions=Object.freeze(Object.values(governedQuestionRows).flatMap(x=>x.split('|')));
+export const governanceLocalizedOwnerQuestions=Object.freeze(Object.fromEntries(Object.entries(governedOwnerQuestionRows).map(([id,row])=>[id,Object.freeze(row.split('|'))])));
+export function localizeOwnerGovernanceExact(source,locale='es'){return val(governedAliasRows,source,locale);}

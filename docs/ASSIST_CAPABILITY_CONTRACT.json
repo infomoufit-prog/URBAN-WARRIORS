@@ -758,7 +758,15 @@
         ],
         [
           "web/js/modules/platform-admin.js",
-          "data-club-event-media-owner"
+          "data-owner-club-credentials"
+        ],
+        [
+          "web/js/modules/platform-admin.js",
+          "mountOwnerMediaCredentials(mediaOwner"
+        ],
+        [
+          "web/js/ui/owner-media-credentials.js",
+          "mountClubEventMediaOwnerNext(host,opts)"
         ],
         [
           "web/js/ui/club-event-media-owner-next.js",

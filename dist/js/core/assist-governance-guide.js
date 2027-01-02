@@ -1,8 +1,9 @@
 import {governanceRegistry as R} from './owner-assist-governance-registry.js';
-import {governanceCopy as C,governanceIdentity as ID,governanceDomain as D} from '../i18n/owner-assist-governance-copy.js';
+import {governanceCopy as C,governanceIdentity as ID,governanceDomain as D,governanceLocalizedQuestions,governanceLocalizedOwnerQuestions} from '../i18n/owner-assist-governance-copy.js';
 // Exact self-permission orientation, read only. No management, RPC, AI/provider, token or entitlement.
 const normalize=t=>String(t||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
 const intents=new Set([
+ ...governanceLocalizedQuestions,
  'que permisos tengo','que permisos tiene mi cuenta','que funciones tiene mi identidad','como funcionan mis permisos','que permisos tiene mi identidad',
  'what permissions do i have','what access do i have','what permissions does my account have','what permissions does my identity have','how do my permissions work',
  'quels sont mes droits','quelles sont mes autorisations','quels droits ai je','quelles autorisations ai je',
@@ -38,5 +39,5 @@ const ownerIntents=Object.freeze({
  ownerMarketing:['marketing y crecimiento owner','owner marketing and growth','marketing et croissance owner','marketing e crescimento owner','marketing e crescita owner','owner marketing und wachstum','การตลาดและการเติบโต owner','owner marketing at paglago']
 });
 const ownerRoutes=Object.freeze({ownerWork:['owner-work-center'],ownerQA:['owner-qa-review'],ownerRegistry:['owner-contracts'],ownerPhoto:['owner-clubs','owner-accounts'],ownerAnalytics:['owner-analytics'],ownerMarketing:['owner-analytics'],ownerCourtesy:['owner-contracts'],ownerTicketCourtesy:['owner-contracts'],ownerEventCourtesy:['owner-contracts'],ownerTeam:['owner-team'],ownerDeletion:['owner-privacy']});
-export function ownerGovernanceGuideIntent(text,{fileSelected=false}={}){if(fileSelected)return null;const normalized=normalize(text);return Object.keys(ownerIntents).find(k=>ownerIntents[k].some(x=>normalize(x)===normalized))||null;}
+export function ownerGovernanceGuideIntent(text,{fileSelected=false}={}){if(fileSelected)return null;const normalized=normalize(text);return Object.keys(ownerIntents).find(k=>[...ownerIntents[k],...(governanceLocalizedOwnerQuestions[k]||[])].some(x=>normalize(x)===normalized))||null;}
 export function ownerGovernanceGuideAnswer(intent,{locale='es',ownerScope=false}={}){const available=ownerScope&&Object.hasOwn(ownerRoutes,intent);return {summary:C(available?(intent==='ownerCourtesy'?'ownerCourtesyGuide':intent==='ownerTicketCourtesy'?'ownerTicketCourtesyGuide':intent==='ownerEventCourtesy'?'ownerEventCourtesyGuide':intent==='ownerTeam'?'ownerTeamGuide':intent==='ownerDeletion'?'ownerDeletionGuide':'ownerGuide'):'ownerGuideDenied',locale),targets:available?ownerRoutes[intent].map((id,i)=>({id,label:C(intent==='ownerPhoto'?(i===0?'ownerPhotoClub':'ownerPhotoAccount'):intent,locale)})):[]};}

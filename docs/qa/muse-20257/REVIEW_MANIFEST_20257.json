@@ -13,9 +13,20 @@
     "selected_commercial": "016e7d88ee049ad8f3b2e0374f50b66a6cafac85",
     "platform_finance": "37fe769367e7d6d3cef87caf55c76243c78806d9",
     "owner_qa_localized": "8bfaa026a7917c69e5086fa3eddbe0a1d6e3bdb3",
-    "account_minimized": "a353c2542acd5d8e2e3c151765de6c26b14866e4"
+    "account_minimized": "a353c2542acd5d8e2e3c151765de6c26b14866e4",
+    "certified_stage_a": "7a599b9268518e0c62189c3867850716e554938c",
+    "governance_work_media": "8b474e4a7bf4481d68fd4da0e06ff13fa811cc56",
+    "catalog_courtesy": "bc6ebf36a20efc224ba3f8077a6536cf3b50e29d",
+    "team_governance": "3cde9ef83546fc85945c12b8cfd833b1e9d1c3cd",
+    "work_center": "3093914f992759498758ae66af0aea59f263414b",
+    "media_credentials": "dc9a3cbe7cb749444b62919caf0d0c0243984f74",
+    "mesa_partner": "bd1effab2ab20b0f850ab9331d41e7adf5bc7c2b",
+    "event_publication_courtesy": "95bd8e7a53fc632056b2dc730b9dd25a29eb0d5a",
+    "event_ticket_courtesy": "fea7f8701d7baa4c4e891c9e911bb0a250786d8f",
+    "owner_privacy": "631a221a6d7e20650dc42b86855f496d25b8299d",
+    "final_frozen_E": "e5180fdb35c5f582927c0928b9f96ec11fd6f19c"
   },
-  "scope": "Integrated 20257 review only: public Arena eligible guest entry, modular Owner operations, organization contracts and scoped commercial requests, temporary plan benefits, aggregate platform finance, minimized Owner account lookup, manual verified QA incident ledger, and event compliance declarations. Work Mesa SQL retained as already-installed historical evidence, not reapplied; gates remain OFF. No production writes, no automatic verification or payment/Stripe authorization, no physical-PWA certification. See exact ordered operator plan.",
+  "scope": "Integrated 20257 review only: public Arena eligible guest entry, modular Owner operations, organization contracts and scoped commercial requests, temporary plan benefits, aggregate platform finance, minimized Owner account lookup, manual verified QA incident ledger, and event compliance declarations. Work Mesa SQL retained as already-installed historical evidence, not reapplied; gates remain OFF. No production writes, no automatic verification or payment/Stripe authorization, no physical-PWA certification. See exact ordered operator plan. Final source E extends exact certified Stage A with Owner/Assist governed registry (frozen baseline + 14 append-only reviews), Work Center, exact club/person media and credential review, selected provider catalog bonus, team task drafts, federation_partner parity, selected-event index, single-event publication and Ticketing courtesy, and hardened privacy/deletion review. All new operational gates remain OFF; no payment or legal verification override, no actual provider session or account deletion, no external agent dispatch. Independent event and consent scopes retained. Final localization correction and guide anchor preserve routes, legal/role scope, exact Edge/SQL and all 115 gates.",
   "edge_source_closures": {
     "health": [
       {
@@ -32,8 +43,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8",
-        "git_blob": "93f54e282ad2da4b37d031a4e104271060777e1e"
+        "sha256": "ed5a46240722a9d9153a07f1d4c113e81c75baa54b737ee9c4e5c6594cf98ae1",
+        "git_blob": "13fe28cda80a9fe0c5a79f126260617417d79754"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -52,18 +63,18 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-knowledge.js",
-        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
-        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+        "sha256": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a",
+        "git_blob": "16223a178cf8d197b79bec0200905e2803571053"
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
-        "git_blob": "5d482734da495747cff19203bb240f827a1b2d76"
+        "sha256": "ffb6abbe3299ce7c3bb63a5d641f6b109bcc683aba27721cb1878bf3e7c851e5",
+        "git_blob": "15192ce43e303554174aa871ffdf1f2148f677d2"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "5b97c04ce1c290ba62524925ce46a60f0aaabfe4962bba6418ca3041726000e1",
-        "git_blob": "32e74e88393b10138cc0a4a88b384abc8b78aab6"
+        "sha256": "8fd5e43f39a2eb3e54c72d1f2d69167abcfcdf28644676312db103d8c6233576",
+        "git_blob": "d8ed7094ebf0611a0081e74c8fa8c9731309c831"
       },
       {
         "path": "supabase/functions/kombax-usage-help/deno.json",
@@ -99,8 +110,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-catalog.json",
-        "sha256": "d1b970ffa1747353236b0aad77c78a91f0a6aec7aa5cbeeae4822299d87b7dd8",
-        "git_blob": "93f54e282ad2da4b37d031a4e104271060777e1e"
+        "sha256": "ed5a46240722a9d9153a07f1d4c113e81c75baa54b737ee9c4e5c6594cf98ae1",
+        "git_blob": "13fe28cda80a9fe0c5a79f126260617417d79754"
       },
       {
         "path": "supabase/functions/_shared/usage-help-dialogue-r280.js",
@@ -119,18 +130,18 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-knowledge.js",
-        "sha256": "19c752d7a9e450bf3f2c527c09361be8de78f81875687eb3617b0615c1a3d5c1",
-        "git_blob": "ab8f93022753d95c0f2f47ea67c7a6398181d7cc"
+        "sha256": "a775c7705b0cd0ade832a8a993c9c2455da5ff9667d635c2ee59a332d4054b0a",
+        "git_blob": "16223a178cf8d197b79bec0200905e2803571053"
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
-        "git_blob": "5d482734da495747cff19203bb240f827a1b2d76"
+        "sha256": "ffb6abbe3299ce7c3bb63a5d641f6b109bcc683aba27721cb1878bf3e7c851e5",
+        "git_blob": "15192ce43e303554174aa871ffdf1f2148f677d2"
       },
       {
         "path": "supabase/functions/_shared/usage-help-supplements-r278.json",
-        "sha256": "5b97c04ce1c290ba62524925ce46a60f0aaabfe4962bba6418ca3041726000e1",
-        "git_blob": "32e74e88393b10138cc0a4a88b384abc8b78aab6"
+        "sha256": "8fd5e43f39a2eb3e54c72d1f2d69167abcfcdf28644676312db103d8c6233576",
+        "git_blob": "d8ed7094ebf0611a0081e74c8fa8c9731309c831"
       },
       {
         "path": "supabase/functions/kombax-assist-r38/deno.json",
@@ -161,8 +172,8 @@
       },
       {
         "path": "supabase/functions/_shared/usage-help-master-r278.json",
-        "sha256": "8554d33cee701d108cb0c424b9b0e39e03b56aa7051270b5f3e9fae47d4dc648",
-        "git_blob": "5d482734da495747cff19203bb240f827a1b2d76"
+        "sha256": "ffb6abbe3299ce7c3bb63a5d641f6b109bcc683aba27721cb1878bf3e7c851e5",
+        "git_blob": "15192ce43e303554174aa871ffdf1f2148f677d2"
       },
       {
         "path": "supabase/functions/kombax-owner-agents-r105/index.ts",
@@ -226,6 +237,23 @@
         "path": "supabase/functions/club-event-media-next/transport.mjs",
         "sha256": "1492e1c8bdb30e28cbf3591399224fa629884d1b28fe3e30bf821b33f8a66434",
         "git_blob": "e1c7e1ac7b7c01c6816f0d7b6cfa33b09b669cf0"
+      }
+    ],
+    "stripe-checkout": [
+      {
+        "path": "supabase/functions/_shared/stripe-environment-handler.ts",
+        "sha256": "14c59fa8e2aaad553ab3d628ddded3eed02cccff105b111c6d919bd86e747b56",
+        "git_blob": "2497083e54d6756e809c352daa7f81ee2f01d041"
+      },
+      {
+        "path": "supabase/functions/_shared/stripe.ts",
+        "sha256": "4dc319352a22fa8ed97cb58d0b09bd8037dc12e85d051f6d2f2bba22895f658a",
+        "git_blob": "693d6055b68d14235638f28f4f7b2fbccae24ab1"
+      },
+      {
+        "path": "supabase/functions/stripe-checkout/index.ts",
+        "sha256": "e8cb771640f51d8245667e0523d685a87e2a56a6de6713d8899175b91bba7b54",
+        "git_blob": "c13cbddf47eca34ee67a4a399dbfc67b944ed936"
       }
     ]
   },
@@ -578,9 +606,27 @@
       "status": "review_only_not_applied"
     },
     {
+      "path": "supabase/deploy/core_2027_event_publication_courtesy_REVIEW.sql",
+      "sha256": "f7e708091261c2a2cc3f97601bafa2b67202a94b6b65e5b7a3d0916674dfb7cf",
+      "git_blob": "8e00c409b4d271478ade3143f6ca78c44b473111",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_mesa_federation_partner_REVIEW.sql",
+      "sha256": "aff0f62a8b791eee118e43df5e78526c4d34ba48e394f16de1fe4d676328980b",
+      "git_blob": "5daca2bc8f19b040401d6e15dafa03ba3110143d",
+      "status": "review_only_not_applied"
+    },
+    {
       "path": "supabase/deploy/core_2027_owner_account_lookup_minimization_REVIEW.sql",
       "sha256": "a43433beb49d270a50354808a08ea3c5b07bd94a06757852cb59139b3704ef94",
       "git_blob": "6dd81b8be2398c765e3a52d7cbe1532e47df77df",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_catalog_courtesy_REVIEW.sql",
+      "sha256": "8622b48096f79801728e5cedcb20aaaf5c7b5ac62d9731ef3e60b0d0383ff8b9",
+      "git_blob": "1a351b3aa445e686c69ad70c34237645106ccc8e",
       "status": "review_only_not_applied"
     },
     {
@@ -602,6 +648,12 @@
       "status": "review_only_not_applied"
     },
     {
+      "path": "supabase/deploy/core_2027_owner_media_credentials_REVIEW.sql",
+      "sha256": "c3eddbba4bd83a1b4295006114cbdc67176afbc0f341c57d953436e4c0e9ce97",
+      "git_blob": "3e5a48229988fd4141336534eb3936092e928c98",
+      "status": "review_only_not_applied"
+    },
+    {
       "path": "supabase/deploy/core_2027_owner_plan_bonus_templates_REVIEW.sql",
       "sha256": "befddf0d902835565729045145fed2ad22d619842e26842c3fb9ab9f10eef0db",
       "git_blob": "e2977cccb8aae3182e0a9a2e9c513c4cea4a168b",
@@ -614,9 +666,39 @@
       "status": "review_only_not_applied"
     },
     {
+      "path": "supabase/deploy/core_2027_owner_privacy_controls_REVIEW.sql",
+      "sha256": "a9545c16a01798d3b3b9d8546b47a46213788f1a5906962817373f7f3e7d3929",
+      "git_blob": "3d4d11cf0c8ee9c809757581b3fa5cc2dbc55936",
+      "status": "review_only_not_applied"
+    },
+    {
       "path": "supabase/deploy/core_2027_owner_qa_review_REVIEW.sql",
       "sha256": "8050ec7ecceed91d0b46eaee5fd2d23c1c674f5206e5dba93fdaa6a8cef10eb1",
       "git_blob": "d07b1dfde8aa0ba61ca29d823f47701d67764acf",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_selected_event_index_REVIEW.sql",
+      "sha256": "18ad08d9db5867b26ed0e0afe27b128211c17bb3fb25282a0014dbd1a92dd4b5",
+      "git_blob": "5c5edf0d3febc006229a7b4a35601cd2f4fd247d",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_team_controls_REVIEW.sql",
+      "sha256": "cddfcc9b2abc8918f180f1bd5de8922a18972cce3cac62ebdfc62944b95d6eaf",
+      "git_blob": "2695fe6d2fda2f781cfed19ae875298d33347d86",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_ticket_courtesy_REVIEW.sql",
+      "sha256": "61722e18c54da5c0386f5f1936776d17d99534f745a11671e3b10c46b5eb7261",
+      "git_blob": "82c6132a4f9c371651b50ada288c77bc98882681",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/deploy/core_2027_owner_work_center_REVIEW.sql",
+      "sha256": "7b26e884ed4a63b1a729dadb00f14f80a4755131edfe43b524348567c751f9b8",
+      "git_blob": "1d53aea4e1c7e63904fde59149a7b098e9ae7d7a",
       "status": "review_only_not_applied"
     },
     {
@@ -632,6 +714,30 @@
       "status": "review_only_not_applied"
     },
     {
+      "path": "supabase/rollback/core_2027_owner_privacy_controls_ROLLBACK.sql",
+      "sha256": "3b927ea85cd4c836cd54ec21aa02c7038a44bd691218db6aeb436d01b4645103",
+      "git_blob": "15030e70d9d71f0cd6cf72e54055d2310ae58266",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollback/core_2027_owner_team_controls_ROLLBACK.sql",
+      "sha256": "ebc0d0f1c4d11ad2697db1219e065dadec67fd03afc1cb4783473f4eb26f9d16",
+      "git_blob": "500de8702342ac359e9188791e356fc3781fbaa8",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_mesa_federation_partner_ROLLBACK_REVIEW.sql",
+      "sha256": "25ee4a227d08fb0cf0d5408e598b21021df50d52a329518346dbf2e52e15aa98",
+      "git_blob": "db747418706354dbef05d2de7b4273cce6df65f6",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_owner_catalog_courtesy_DISABLE_REVIEW.sql",
+      "sha256": "022294db7c7919ba39304f0fb7ee9be9d76d3355361356ecd75d30330e3aeb87",
+      "git_blob": "7b0464e07200be5cc8ba0c4aeacd6d104d928189",
+      "status": "review_only_not_applied"
+    },
+    {
       "path": "supabase/rollbacks/core_2027_owner_commercial_operations_DISABLE_REVIEW.sql",
       "sha256": "a8f6e619f5aefe2e4941220d72c0a5ccefb32e47dff098f031164c19ede97aee",
       "git_blob": "ddc7b64f3150dac816f5df11c42bae8112dbdc32",
@@ -644,9 +750,27 @@
       "status": "review_only_not_applied"
     },
     {
+      "path": "supabase/rollbacks/core_2027_owner_media_credentials_DISABLE_REVIEW.sql",
+      "sha256": "2f4bf87e98f2b7ede9072293fd2236b1bb38e9be7a1be4de236271afe98db99d",
+      "git_blob": "35a45d4b9531e2503b27f46a97aa2e50aab6f499",
+      "status": "review_only_not_applied"
+    },
+    {
       "path": "supabase/rollbacks/core_2027_owner_platform_finance_DISABLE_REVIEW.sql",
       "sha256": "77e0b40026afacdd270d3905255ecc4b73904c6238de9d48832605dd15832135",
       "git_blob": "fce135a2a1c911f562b15c7dbe198d05d589661d",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_owner_selected_event_index_DISABLE_REVIEW.sql",
+      "sha256": "8118ded83192d3b614136dee0c8f1a8ab10126f144b2ea9ca6d355ffa6864fe9",
+      "git_blob": "ba64155d2bf12f5a4137ec1a19f35467561a59b5",
+      "status": "review_only_not_applied"
+    },
+    {
+      "path": "supabase/rollbacks/core_2027_owner_ticket_courtesy_DISABLE_REVIEW.sql",
+      "sha256": "520ae1ea7ed03da99fdef6af387028e93fc200477dbf35c801084acbd6105056",
+      "git_blob": "4e4650ac4129812c2ca2167f059b7c602cddbf29",
       "status": "review_only_not_applied"
     },
     {
@@ -682,28 +806,56 @@
   },
   "arena_prior_operator_plan": "docs/07_QA_AUDITS/KX-20257-PUBLIC-ARENA-ENTRY-REVIEW.md",
   "local_review_evidence": {
-    "r79_candidates": 5408,
-    "r79_unresolved": 0,
-    "runtime_copy_phrases": 1522,
-    "runtime_copy_unresolved": 0,
-    "invariant_checks": 589,
+    "source": "e5180fdb35c5f582927c0928b9f96ec11fd6f19c",
+    "tree": "cf06883b093ef687b21bfd593330361e9e263fff",
+    "raw_web_dist_android_tree": "see final scan report exact corrected tree",
+    "governance_checks": 14837,
+    "governance_append_only_records": 16,
+    "invariant_checks": 605,
     "original_sql_exact": 1066,
-    "mirror_files": 1269,
-    "enabled_locales": 8,
-    "knowledge_checks": 3856,
-    "owner_route_browser_widths": 5,
-    "owner_account_browser_checks": 34,
-    "owner_qa_browser_widths": 4,
-    "owner_qa_labels_per_locale": 107,
-    "owner_finance_browser_checks": 20,
-    "owner_commercial_browser_widths": 2,
-    "owner_commercial_native_checks": 59,
-    "owner_finance_native_checks": 233,
-    "owner_account_native_checks": 30,
-    "event_compliance_browser_widths": 4,
-    "event_center_browser_widths": 4,
-    "guest_arena_browser_widths": 5,
-    "full_release_suite": "pending at source freeze; final sealed report and CI separate",
-    "documentary_guardian_rollover_regression": "Prior frozen CI and local failed at hardcoded 2027-01-01. Synthetic fixture now derives authoritative Madrid day, denies expired and >1-year boundary, confirms inclusive same-day then rollback, future approval. PGlite and native PG17.12 each PASS 74 checks /11 DTO. No production SQL or policy modified."
+    "new_review_sql_count": 16,
+    "native_postgresql": "17.12 loopback, two-session fixtures, no real data or provider",
+    "native_new_reviews": "Work Center, scoped media71, catalog77, team13 groups, ticket courtesy, privacy12 groups, selected event20, federation_partner51, publication courtesy actual predecessors and races: PASS independently rerun on source E",
+    "publication_guidance": "28 labels x 8, exact browser/Edge guide scopes",
+    "checkout_edge": "actual mocked handler incl false/null/object attach refusal, no checkout URL unless boolean true, no real charges",
+    "full_release_suite": "pending final sealed CI; exact Stage A prior green is not a substitute",
+    "physical_pwa_owner_provider": "not certified",
+    "governed_source_corrections": "Strict R79 detected 15 real strings + one compound privacy status/date fragment; localized exact aliases, preserved denial and authority; build pretest caught stale selected club-media guide anchor and now actual child mount. No policy, migration, Edge, provider or capability gate changes.",
+    "assist_capability_contract_checks": 292,
+    "assist_context_checks": 562,
+    "r79_runtime_copy": "final strict rerun and exact final CI pending"
+  },
+  "stage_a_exact_evidence": {
+    "commit": "7a599b9268518e0c62189c3867850716e554938c",
+    "tree": "856cb73e1247d7ffc0f05b3951da69e9878205d7",
+    "github_actions_run": 53220262168,
+    "result": "SUCCESS cumulative/browser",
+    "cumulative_pass": 448,
+    "browser_pass_log_lines": 704,
+    "previous_local_evidence": {
+      "r79_candidates": 5408,
+      "r79_unresolved": 0,
+      "runtime_copy_phrases": 1522,
+      "runtime_copy_unresolved": 0,
+      "invariant_checks": 589,
+      "original_sql_exact": 1066,
+      "mirror_files": 1269,
+      "enabled_locales": 8,
+      "knowledge_checks": 3856,
+      "owner_route_browser_widths": 5,
+      "owner_account_browser_checks": 34,
+      "owner_qa_browser_widths": 4,
+      "owner_qa_labels_per_locale": 107,
+      "owner_finance_browser_checks": 20,
+      "owner_commercial_browser_widths": 2,
+      "owner_commercial_native_checks": 59,
+      "owner_finance_native_checks": 233,
+      "owner_account_native_checks": 30,
+      "event_compliance_browser_widths": 4,
+      "event_center_browser_widths": 4,
+      "guest_arena_browser_widths": 5,
+      "full_release_suite": "pending at source freeze; final sealed report and CI separate",
+      "documentary_guardian_rollover_regression": "Prior frozen CI and local failed at hardcoded 2027-01-01. Synthetic fixture now derives authoritative Madrid day, denies expired and >1-year boundary, confirms inclusive same-day then rollback, future approval. PGlite and native PG17.12 each PASS 74 checks /11 DTO. No production SQL or policy modified."
+    }
   }
 }

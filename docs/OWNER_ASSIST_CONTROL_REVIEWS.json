@@ -980,6 +980,72 @@
           "after": "f243be69fbb7a5ddf7e76d0c7947850ec66ef7b16220274e7db76d507018b25c"
         }
       ]
+    },
+    {
+      "id": "final-r79-governed-localization-20257",
+      "domain": "owner-governance",
+      "ownerMode": "local",
+      "ownerReason": "Localized human-readable role provenance and exact query aliases; no changed role, permission, RPC, payment or dispatch. Privacy state/date escaping remains equivalent.",
+      "assistGuides": [
+        "privacy",
+        "assist-data"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/i18n-r79-full-product-audit.mjs",
+        "scripts/test-owner-privacy-controls-browser.cjs"
+      ],
+      "note": "R79 found fifteen untranslated exact strings and one compound status/date markup. Provide real eight-language copy and exact read-only orientation aliases, preserve mutation/attachment/unauthorized denial, govern legacy text runtime and keep baseline immutable.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/core/assist-governance-guide.js",
+          "before": "b612eb8473effc3e63f4095485c88a9707247c1e5b24ad55aef14e84ee0a07e0",
+          "after": "39927fb4fe8d2bfd62fcea4acfcda3ddea182eb50304d1f72400190d54203ea0"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-assist-governance-copy.js",
+          "before": "cd8a7e4b3f02a7e4982d29b03049d33f9457082571ab48915c191a61f8ffc659",
+          "after": "3e5109a3422dc5ffbda1dfbc99a1e25d909a9d070dd995bb4896d7ab739ccd7b"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-privacy-review.js",
+          "before": "f49e3982a2dcae2007a6b5c4c2198a4e011e43532de5a3587fe244c27ea1124b",
+          "after": "9a9f7f8f968d5a89c93168d3f37bdd50b2c36619b0065722591d1ee32836a1e4"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/legacy-runtime.js",
+          "before": null,
+          "after": "2438550804e7a75f261b31c1928e982b09d8f6f71d7d8c05b5b534f667f7d6f4"
+        }
+      ]
+    },
+    {
+      "id": "final-assist-club-media-route-20257",
+      "domain": "event-media",
+      "ownerMode": "local",
+      "ownerReason": "Update stale documentation anchor to existing selected-club credential panel, which invokes the exact original native club event media policy. No gate, grant or route authority changed.",
+      "assistGuides": [
+        "events",
+        "member-events"
+      ],
+      "tests": [
+        "scripts/test-assist-capability-contract.mjs",
+        "scripts/test-owner-media-credentials-browser.cjs",
+        "scripts/test-owner-governance-work-media-entry.cjs"
+      ],
+      "note": "Production-equivalent pretest rejected removed direct media host; replace with actual selected club host and child mount, retain native owner media anchor and existing release gate. No test bypass.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "docs/ASSIST_CAPABILITY_CONTRACT.json",
+          "before": "70a6aff77fdbd157b9718a0807bb17f247ac5d1ceaf595e490416c6c4893effd",
+          "after": "4696838c94167f4bb7a31de845f5339adb9c6edbfa885e867ca8b4ed53d84c8d"
+        }
+      ]
     }
   ]
 }
