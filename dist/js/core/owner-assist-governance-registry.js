@@ -2286,12 +2286,15 @@ export const governanceRegistry=Object.freeze({
     },
     {
       "id": "catalog-courtesy-25",
-      "mode": "integration",
+      "mode": "review",
       "domain": "showcase",
-      "target": null,
-      "anchor": null,
-      "contract": null,
-      "contractSymbol": null
+      "target": "owner-contracts",
+      "anchor": [
+        "web/js/ui/owner-commercial-operations.js",
+        "eligibleProvider(row)"
+      ],
+      "contract": "supabase/deploy/core_2027_owner_catalog_courtesy_REVIEW.sql",
+      "contractSymbol": "app_kx_owner_catalog_courtesy_decide_review"
     },
     {
       "id": "general-timed-ticketing-grant",
@@ -2397,6 +2400,18 @@ export const governanceRegistry=Object.freeze({
       ],
       "contract": "supabase/migration_archive/R306_no_ejecutar/20261016175613_owner_knowledge_reports_r278.sql",
       "contractSymbol": "app_kombax_owner_insights_r278"
+    },
+    {
+      "id": "expired-courtesy-reconcile",
+      "mode": "review",
+      "domain": "showcase",
+      "target": "owner-contracts",
+      "anchor": [
+        "web/js/ui/owner-catalog-courtesy.js",
+        "pending_reconciliation"
+      ],
+      "contract": "supabase/deploy/core_2027_owner_catalog_courtesy_REVIEW.sql",
+      "contractSymbol": "app_kx_owner_catalog_courtesy_decide_review"
     }
   ],
   "legacyNavigationExtensions": [

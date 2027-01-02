@@ -314,6 +314,112 @@
           "after": "25ee4a227d08fb0cf0d5408e598b21021df50d52a329518346dbf2e52e15aa98"
         }
       ]
+    },
+    {
+      "id": "catalog-courtesy-bc6ebf-selected-entry",
+      "domain": "showcase",
+      "ownerMode": "review",
+      "ownerControl": "catalog-courtesy-25",
+      "ownerReason": "Exact verified existing provider from selected organization sellers; separate Owner live AAL2 guarded non-charge capacity and explicit reconciliation; no general override, no payment or selling status change. Expiry prevents new over-capacity publication but existing excess remains until reconciliation.",
+      "assistGuides": [
+        "showcase",
+        "profile-showcase",
+        "showcase-publish"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-assist-governance-browser.cjs",
+        "scripts/test-owner-catalog-courtesy-browser.cjs",
+        "scripts/test-owner-catalog-courtesy-entry.cjs",
+        "review/owner-capability-enablement-20257/test-owner-catalog-courtesy.mjs"
+      ],
+      "note": "Exact bc6ebf source and original verified provider state; choose selected seller row, de-duplicate provider, context invalidation and server readback. Backend review gate remains OFF. Paid catalog slots/amount preserved, no automatic hiding or deletion. Other quota/ticketing integration still pending.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/core/assist-governance-guide.js",
+          "before": "947d7ff385edc00a497df0c25fbba6edbbf8df9e7ce5b272370aef8fa919c419",
+          "after": "76226f6d696b7d9347965b9be3ec2557918dc0e7607461d6aba6892269dc14c7"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/core/owner-assist-governance-registry.js",
+          "before": "f1757efc2452eeb89129132611c65903501658f7c9e1717e16b316907e0a734b",
+          "after": "674313cc51f7114888fdce371dc82751a9ad9c7de69aeaf7f8127cf869a12d1a"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-assist-governance-copy.js",
+          "before": "4992d1d4e45efbb9219f9b2afddd6547c32d0d9cef6eb80c15c316d340aa3a62",
+          "after": "916f1448b61fc9da1ca713fffcfb23681eb4b3c91e33a11b0de03e73a9cc1ba3"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/modules/platform-admin.js",
+          "before": "bd6d1dcd3a64f75694c5efa935b2e5e68d4e1b16261885e70e3864cc0438a8aa",
+          "after": "921343b6e006656063e4311ef255c9d95c26707322ea05d0ed2c5b07df272c0c"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-contracts-dossier.js",
+          "before": "8c6e7a1688c8b911885d41681a562e89728d576a4835a3ee2728980bfc542291",
+          "after": "ce5b82f58ccfd0832eee4556cda752731a878243ff46d22b772f6c26a90df516"
+        },
+        {
+          "kind": "file",
+          "key": ".github/workflows/kx-public-arena-entry-20257.yml",
+          "before": "6aa91a18d0e4458d510154f408e683ae94a8a6284eae0ac27033d09fe5069e43",
+          "after": "dfd2952071bf93e2bd19c641161d66b03bbb9d6a1c6670cc0205e702383ce608"
+        },
+        {
+          "kind": "file",
+          "key": "review/owner-capability-enablement-20257/owner-catalog-courtesy-fixture.sql.reference",
+          "before": null,
+          "after": "4866886baa273413730be73864173e4077672e700b16b7695d7bc53fd90c6e0b"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_owner_catalog_courtesy_REVIEW.sql",
+          "before": null,
+          "after": "8622b48096f79801728e5cedcb20aaaf5c7b5ac62d9731ef3e60b0d0383ff8b9"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollbacks/core_2027_owner_catalog_courtesy_DISABLE_REVIEW.sql",
+          "before": null,
+          "after": "022294db7c7919ba39304f0fb7ee9be9d76d3355361356ecd75d30330e3aeb87"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-catalog-courtesy-copy.js",
+          "before": null,
+          "after": "e2e62b311d2eb5c24d5660489ba50ac17110f6aa431a8d999cf9c1c7a1778a10"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-catalog-courtesy.js",
+          "before": null,
+          "after": "2b625bda177160d16ae1d93332893f253acda92e84f1f8d2eee18f1408f26ee4"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-commercial-operations.js",
+          "before": null,
+          "after": "d5f8d0af34c81f5ec7e35593490ee208bce1ac89f6180e4476b80376b34b41c0"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kx_owner_catalog_courtesy_decide_review",
+          "before": null,
+          "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kx_owner_catalog_courtesy_read_review",
+          "before": null,
+          "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
+        }
+      ]
     }
   ]
 }
