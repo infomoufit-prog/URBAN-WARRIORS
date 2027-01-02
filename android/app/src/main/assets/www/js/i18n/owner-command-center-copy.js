@@ -22,5 +22,48 @@ const analyticsCopy={
  th:['รายงานและการวิเคราะห์','ข้อมูลถึง','ข้อมูลล่าสุดเก่ากว่าเมื่อวาน ตัวเลขอาจไม่เป็นปัจจุบัน','ไม่สามารถโหลดข้อมูลวิเคราะห์ได้ ไม่มีการแสดงค่าที่แต่งขึ้น','รีเฟรชข้อมูล'],
  fil:['Mga ulat at analytics','Data hanggang','Mas matanda sa kahapon ang huling snapshot. Maaaring hindi napapanahon ang mga bilang.','Hindi ma-load ang analytics. Walang ipinapakitang kathang-isip na halaga.','I-refresh ang data']
 };
-export const ownerCommandCenterKeys=Object.freeze([...keys,'externalActivation',...analyticsKeys]);
-export function ownerCommandCenterCopy(k,locale=getLocale()){if(k==='externalActivation')return activation[locale]||activation.es;const ai=analyticsKeys.indexOf(k);if(ai>=0)return (analyticsCopy[locale]||analyticsCopy.es)[ai];const i=keys.indexOf(k);return i<0?'':(data[locale]||data.es)[i]||data.es[i];}
+const sectionSearchKeys=['sectionSearch','sectionSearchPlaceholder','sectionSearchEmpty'];
+const sectionSearchCopy={
+  "es": [
+    "Buscar sección de Owner",
+    "Escribe una sección o área",
+    "No hay secciones disponibles que coincidan."
+  ],
+  "en": [
+    "Search Owner sections",
+    "Enter a section or area",
+    "No available sections match."
+  ],
+  "fr": [
+    "Rechercher une section Owner",
+    "Saisissez une section ou une rubrique",
+    "Aucune section disponible ne correspond."
+  ],
+  "pt": [
+    "Pesquisar secções do Owner",
+    "Introduza uma secção ou área",
+    "Nenhuma secção disponível corresponde."
+  ],
+  "it": [
+    "Cerca sezioni Owner",
+    "Inserisci una sezione o area",
+    "Nessuna sezione disponibile corrisponde."
+  ],
+  "de": [
+    "Owner-Bereiche suchen",
+    "Bereich oder Abschnitt eingeben",
+    "Keine verfügbaren Bereiche stimmen überein."
+  ],
+  "th": [
+    "ค้นหาส่วนของ Owner",
+    "ป้อนส่วนหรือหมวดหมู่",
+    "ไม่พบส่วนที่พร้อมใช้งานตรงกับการค้นหา"
+  ],
+  "fil": [
+    "Maghanap ng seksyon ng Owner",
+    "Maglagay ng seksyon o lugar",
+    "Walang katugmang available na seksyon."
+  ]
+};
+export const ownerCommandCenterKeys=Object.freeze([...keys,'externalActivation',...analyticsKeys,...sectionSearchKeys]);
+export function ownerCommandCenterCopy(k,locale=getLocale()){const si=sectionSearchKeys.indexOf(k);if(si>=0)return (sectionSearchCopy[locale]||sectionSearchCopy.es)[si];if(k==='externalActivation')return activation[locale]||activation.es;const ai=analyticsKeys.indexOf(k);if(ai>=0)return (analyticsCopy[locale]||analyticsCopy.es)[ai];const i=keys.indexOf(k);return i<0?'':(data[locale]||data.es)[i]||data.es[i];}
