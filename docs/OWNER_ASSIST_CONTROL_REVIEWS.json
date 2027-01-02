@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "reviews": [
+    {
+      "id": "work-center-3093914-exact-entry",
+      "domain": "owner-qa",
+      "ownerMode": "read",
+      "ownerControl": "work-center",
+      "ownerReason": "Strict current Owner AAL2 scoped read. Existing QA ledger remains authoritative; no role grant, scheduler or work assignment. Existing reports preserved.",
+      "assistGuides": [
+        "privacy",
+        "assist-data"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-governance-work-media-entry.cjs",
+        "scripts/test-owner-work-center-20257-isolated.mjs",
+        "scripts/test-owner-work-center-20257-browser.cjs"
+      ],
+      "note": "Exact Work Center source 3093914 from QA8bf already present on corrected7a599. Wire one Owner operations route, original Analytics and Marketing report shortcuts, seven reports retained; profile data excluded.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/modules/platform-admin.js",
+          "before": "50437459b14ddf3ddc348351ca22063fa064b5f775f547e46c415da9a00c110b",
+          "after": "bd6d1dcd3a64f75694c5efa935b2e5e68d4e1b16261885e70e3864cc0438a8aa"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-command-center.js",
+          "before": "f63a35e85b9d78d934f2a1c4a8f408dc0fbf2e62ae446a7c44142bdfc780b5f2",
+          "after": "4e7384be89f81b23c23eb848e2b1d0143e8b04ead1cc56bc1904e3e5a18d05b0"
+        },
+        {
+          "kind": "file",
+          "key": ".github/workflows/kx-public-arena-entry-20257.yml",
+          "before": null,
+          "after": "6aa91a18d0e4458d510154f408e683ae94a8a6284eae0ac27033d09fe5069e43"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_owner_work_center_REVIEW.sql",
+          "before": null,
+          "after": "7b26e884ed4a63b1a729dadb00f14f80a4755131edfe43b524348567c751f9b8"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-work-center-copy.js",
+          "before": null,
+          "after": "76580733cec17b58ee39a1b6e9200a301b30a1e1db5ddd4feea710b4ae348d61"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-work-center.js",
+          "before": null,
+          "after": "ca8146b748323b36dfc8dd53cb3620cf333049db293b1da99ff49ab0fb978a5b"
+        },
+        {
+          "kind": "rpc",
+          "key": "kx_owner_work_center_v1",
+          "before": null,
+          "after": "3f6143724fde236687fb81caa26f60f8d830be660ccce1b3fdf8dcadf47bd498"
+        },
+        {
+          "kind": "surface",
+          "key": "ownerSections",
+          "before": [
+            "owner-accounts",
+            "owner-agents",
+            "owner-ai-economy",
+            "owner-alerts",
+            "owner-analytics",
+            "owner-audit",
+            "owner-capabilities",
+            "owner-club-card-guardians",
+            "owner-clubs",
+            "owner-commercial",
+            "owner-contracts",
+            "owner-event-compliance",
+            "owner-event-publication",
+            "owner-finance",
+            "owner-help-learning",
+            "owner-identities",
+            "owner-market-verifications",
+            "owner-operations",
+            "owner-organizations",
+            "owner-pilot",
+            "owner-pilot-requests",
+            "owner-plan-bonuses",
+            "owner-plan-requests",
+            "owner-privacy",
+            "owner-professional-credentials",
+            "owner-qa-review",
+            "owner-readiness",
+            "owner-reports",
+            "owner-showcase",
+            "owner-sport-id",
+            "owner-summary",
+            "owner-support-entity",
+            "owner-team",
+            "owner-technical",
+            "owner-verifications"
+          ],
+          "after": [
+            "owner-accounts",
+            "owner-agents",
+            "owner-ai-economy",
+            "owner-alerts",
+            "owner-analytics",
+            "owner-audit",
+            "owner-capabilities",
+            "owner-club-card-guardians",
+            "owner-clubs",
+            "owner-commercial",
+            "owner-contracts",
+            "owner-event-compliance",
+            "owner-event-publication",
+            "owner-finance",
+            "owner-help-learning",
+            "owner-identities",
+            "owner-market-verifications",
+            "owner-operations",
+            "owner-organizations",
+            "owner-pilot",
+            "owner-pilot-requests",
+            "owner-plan-bonuses",
+            "owner-plan-requests",
+            "owner-privacy",
+            "owner-professional-credentials",
+            "owner-qa-review",
+            "owner-readiness",
+            "owner-reports",
+            "owner-showcase",
+            "owner-sport-id",
+            "owner-summary",
+            "owner-support-entity",
+            "owner-team",
+            "owner-technical",
+            "owner-verifications",
+            "owner-work-center"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media-credentials-dc9a3cbe-selected-entry",
+      "domain": "cards",
+      "ownerMode": "review",
+      "ownerControl": "selected-guardian-case",
+      "ownerReason": "Selected exact club or account only, live AAL2 wrapper and stale revision confirmation. Guardian approve refused; Sport ID review depends on original evidence and age eligibility. No new consent or photo access.",
+      "assistGuides": [
+        "students",
+        "member-profile",
+        "profile-public"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-governance-work-media-entry.cjs",
+        "review/owner-capability-enablement-20257/test-owner-media-credentials.mjs",
+        "scripts/test-owner-media-credentials-browser.cjs"
+      ],
+      "note": "Exact reviewed SQL dc9a3cbe; same existing club private media authorization control, never duplicated. Separate account selection action does not enter support mode. No backend flag activation.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "review/owner-capability-enablement-20257/owner-media-credentials-fixture.sql.reference",
+          "before": null,
+          "after": "4a95008ac7b43655e458abdef557e99f890071ecbc44df6ed6a6533154aef03f"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_owner_media_credentials_REVIEW.sql",
+          "before": null,
+          "after": "c3eddbba4bd83a1b4295006114cbdc67176afbc0f341c57d953436e4c0e9ce97"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollbacks/core_2027_owner_media_credentials_DISABLE_REVIEW.sql",
+          "before": null,
+          "after": "2f4bf87e98f2b7ede9072293fd2236b1bb38e9be7a1be4de236271afe98db99d"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-media-credentials-copy.js",
+          "before": null,
+          "after": "59429473885f24a7bcc89e2a4552573adb957d30bec2131bbd327f79a4ea6c48"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-account-index-review.js",
+          "before": null,
+          "after": "97c8ae38ea7629f7b2ebff5189b29b0fe092ab667072e0c887f3a7ad7b88f327"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-media-credentials.js",
+          "before": null,
+          "after": "cb1e979c9a7b7aa1f694639cc485fab0b5d3124e8cb62684b6fc742056e32b61"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kx_owner_media_credentials_decide_review",
+          "before": null,
+          "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
+        },
+        {
+          "kind": "rpc",
+          "key": "app_kx_owner_media_credentials_read_review",
+          "before": null,
+          "after": "b8d1a0c1520a726f83ce35cb860b57fb3b559ffdb5a8f24bf3c52502317e56d4"
+        }
+      ]
+    },
+    {
+      "id": "age-evidence-selected-context-guard",
+      "domain": "sport-record",
+      "ownerMode": "evidence",
+      "ownerControl": "selected-age-evidence",
+      "ownerReason": "Holder-selected existing evidence and exact document case only via original guarded functions, no inference from enrollment, no age/publication rule change.",
+      "assistGuides": [
+        "profile-documents",
+        "students",
+        "member-profile"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-governance-work-media-entry.cjs",
+        "scripts/test-owner-media-credentials-browser.cjs"
+      ],
+      "note": "Preserve existing native case-review procedures, scope child view to selected account and clear on navigation/selection; no arbitrary age approval.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/ui/member-sport-age-review.js",
+          "before": null,
+          "after": "4dc0e9fae987e56e7901f2b79722fa6ae4d1dff849ba6b9ead277f55f7434fe7"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/member-sport-doc-age-review.js",
+          "before": null,
+          "after": "09dc31c09f31605634c1609d2ec42849a6b5b27ba2c35c6ec142a773970df255"
+        }
+      ]
+    },
+    {
+      "id": "owner-assist-navigation-registry-20257",
+      "domain": "assist",
+      "ownerMode": "local",
+      "ownerReason": "Exact local navigation hints only from genuine current Owner space with actual existing DOM routes and revalidation on click; no authority or AI provider use.",
+      "assistGuides": [
+        "assist-data"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-governance-work-media-entry.cjs",
+        "scripts/test-owner-assist-governance-browser.cjs"
+      ],
+      "note": "Eight localized Owner navigation hints only, ordinary user and Spectator unchanged; map new controls without granting authorization.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/core/assist-governance-guide.js",
+          "before": "6bc49b23897842033ca5b3143ad81d373ac84f8f612e3621cd70561dd9005eec",
+          "after": "947d7ff385edc00a497df0c25fbba6edbbf8df9e7ce5b272370aef8fa919c419"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/core/owner-assist-governance-registry.js",
+          "before": "735bd6b4fdf51efa6b1099c09262964b4a2e0dc254b4ae7fb8cf7cddd02c9a26",
+          "after": "f1757efc2452eeb89129132611c65903501658f7c9e1717e16b316907e0a734b"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/i18n/owner-assist-governance-copy.js",
+          "before": "82b397fa4ddd9e1b900a09d1b0ab3fe044a3627801a422e68d294b86e1545c66",
+          "after": "4992d1d4e45efbb9219f9b2afddd6547c32d0d9cef6eb80c15c316d340aa3a62"
+        },
+        {
+          "kind": "file",
+          "key": "web/js/ui/usage-help.js",
+          "before": "58903a9218106edacbc3df468b2a9e28f1fad27689e4bdbefc516bdb4410b794",
+          "after": "df92dce5a44abd156e4c7a53fd579b158807a0015758190551f3e09ad1e5f643"
+        }
+      ]
+    },
+    {
+      "id": "federation-partner-parity-bd1effab",
+      "domain": "event-operations",
+      "ownerMode": "tenant",
+      "ownerReason": "Correct canonical verified Federation Partner plan whitelist on existing event organizer authority; gate stays OFF, no fake entitlement, new role or automatic publication. Not a generic Owner toggle.",
+      "assistGuides": [
+        "events",
+        "profile-events",
+        "member-events"
+      ],
+      "tests": [
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-governance-work-media-entry.cjs",
+        "scripts/test-mesa-federation-partner-review.mjs"
+      ],
+      "note": "Exact narrowly guarded backend and rollback, no prior Work migration replay. Tenant exact event and verified organizer rules remain.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "supabase/deploy/core_2027_mesa_federation_partner_REVIEW.sql",
+          "before": null,
+          "after": "aff0f62a8b791eee118e43df5e78526c4d34ba48e394f16de1fe4d676328980b"
+        },
+        {
+          "kind": "file",
+          "key": "supabase/rollbacks/core_2027_mesa_federation_partner_ROLLBACK_REVIEW.sql",
+          "before": null,
+          "after": "25ee4a227d08fb0cf0d5408e598b21021df50d52a329518346dbf2e52e15aa98"
+        }
+      ]
+    }
+  ]
+}

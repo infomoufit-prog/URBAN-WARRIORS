@@ -64,6 +64,9 @@ jobs:
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-owner-platform-finance-review.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-owner-account-lookup-minimization-review.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-owner-qa-review-20257-isolated.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-owner-work-center-20257-isolated.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node review/owner-capability-enablement-20257/test-owner-media-credentials.mjs
+          KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-mesa-federation-partner-review.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-event-compliance-diagnostic-20257-isolated.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-event-public-fight-visibility-20256-sql.mjs
           KX_EMBEDDED_PG_MODULE="$RUNNER_TEMP/kx-pg-20249/node_modules/embedded-postgres/dist/index.js" node scripts/test-event-public-linked-media-visibility-20256-sql.mjs
@@ -207,6 +210,10 @@ jobs:
           node scripts/test-owner-platform-finance-browser.cjs
           node scripts/test-owner-account-index-route-browser.cjs
           node scripts/test-owner-qa-review-20257-browser.cjs
+          node scripts/test-owner-work-center-20257-browser.cjs
+          node scripts/test-owner-media-credentials-browser.cjs
+          node scripts/test-owner-assist-governance-browser.cjs
+          node scripts/test-owner-governance-work-media-entry.cjs
           node scripts/test-event-compliance-review-20257-browser.cjs
           node scripts/test-arena-display-browser.cjs
           node scripts/test-event-mesa-cover-visual-browser.cjs

@@ -13,7 +13,7 @@ const groups=Object.freeze({
  business:['owner-capabilities','owner-plan-bonuses','owner-commercial','owner-event-publication','owner-showcase'],
  finance:['owner-finance','owner-plan-requests'],
  intelligence:['owner-analytics','owner-ai-economy','owner-help-learning','owner-agents'],
- operations:['owner-operations','owner-contracts','owner-team','owner-qa-review','owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit','owner-technical']
+ operations:['owner-operations','owner-contracts','owner-team','owner-qa-review','owner-work-center','owner-support-entity','owner-reports','owner-privacy','owner-readiness','owner-audit','owner-technical']
 });
 const groupIcons={overview:'activity',identities:'users',people:'user',verification:'shieldCheck',business:'wallet',finance:'wallet',intelligence:'sparkles',operations:'shieldCheck'};
 const descriptions={identities:'organizationsDesc',people:'peopleDesc',verification:'verificationDesc',business:'businessDesc',finance:'financeDesc'};

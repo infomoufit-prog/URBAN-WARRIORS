@@ -1,0 +1,70 @@
+{
+  "scope": "Catalog-only function metadata; no user or commercial account rows",
+  "contracts": [
+    {
+      "nspname": "kombax_commercial",
+      "proname": "active_plan_r64",
+      "md5": "54a28f95d26df4924b93de653a88f712"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "assert_event_publication_allowed_r64",
+      "md5": "6850168b75c5247a61f168b38625937f"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "effective_benefit_r97",
+      "md5": "ded7b72327bc20f005dc2d7db56c5f64"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "event_ticketing_active_r628",
+      "md5": "5f1414ae05c55901e69d9fc5510e874a"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "promotion_can_serve_r64",
+      "md5": "521fe5147a3916b9f33d99b1c350e891"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "provider_commerce_allowed_r64",
+      "md5": "6f5e270dc7fd674504ce204409ff0364"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "provider_showcase_capacity_r72",
+      "md5": "c52762afca8a57b7478678be79fa9768"
+    },
+    {
+      "nspname": "public",
+      "proname": "app_kombax_commercial_admin_entitlement_decide_r642",
+      "md5": "2209ad5f1d3021cecdab56647d124649"
+    },
+    {
+      "nspname": "public",
+      "proname": "app_kombax_profile_capabilities_v196",
+      "md5": "1a072567178a7b102510028cd2183b5a"
+    },
+    {
+      "nspname": "public",
+      "proname": "app_kombax_usage_help_access_r272",
+      "md5": "1c64688694b1c8d719e5c191d9b0f4b8"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "entitlement_active_r64",
+      "md5": "2f29074ddce3bd44cb06c56e40500ce6"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "unconsumed_event_publication_entitlement_r64",
+      "md5": "0eeced4a759db0112b47050c2693fb3f"
+    },
+    {
+      "nspname": "kombax_commercial",
+      "proname": "verified_seller_subject_r118",
+      "md5": "a2b5ee1342a64d68689d8bb42c0394e8"
+    }
+  ]
+}
