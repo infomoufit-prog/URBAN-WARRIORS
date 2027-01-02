@@ -1076,6 +1076,30 @@
           "after": "aadb4292e84b51f4d4847a4b7083198bda0025553b0d0908917ea969b2564057"
         }
       ]
+    },
+    {
+      "id": "owner-independent-local-section-search-20270102",
+      "domain": "owner-governance",
+      "ownerMode": "local",
+      "ownerReason": "Search existing mounted administrative section titles and group labels only; revalidate current Owner context and existing navigation on click. No new route, RPC, access, permission, provider operation or entity data retrieval.",
+      "assistGuides": [
+        "identity-choose",
+        "assist-data"
+      ],
+      "tests": [
+        "scripts/test-owner-section-search-independent.mjs",
+        "scripts/test-owner-assist-governance-contract.mjs",
+        "scripts/test-owner-command-center-browser.cjs"
+      ],
+      "note": "Independent review branch, pure local search checks executed in isolation; full repository test, real Owner browser and latest candidate integration remain pending. Exact prior and successor source hashes; immutable baseline unchanged.",
+      "changes": [
+        {
+          "kind": "file",
+          "key": "web/js/ui/owner-command-center.js",
+          "before": "4e7384be89f81b23c23eb848e2b1d0143e8b04ead1cc56bc1904e3e5a18d05b0",
+          "after": "fa7685776310c36a074c53b0b329fcf284e9b6d2a40f303cbdfa2c3306de82d1"
+        }
+      ]
     }
   ]
 }
